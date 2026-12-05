@@ -10,7 +10,7 @@ Optimization mods are excluded. Original client-only entries are staged on the c
 
 ## Retained replacement trials
 
-The development manifest adds 14 candidates and 2 newly required dependencies to the native baseline. This gives 101 client JARs and 86 server JARs. The selected files passed the server-side GameTest and client-side data initialization. The graphical client initialized graphics and resources and exited cleanly. Original-pack behavior still needs the checks below.
+The development manifest adds 15 candidates and 2 newly required dependencies to the native baseline. This gives 102 client JARs and 87 server JARs. The selected files passed the server-side GameTest and client-side data initialization. A graphical launch before adding NaNny initialized graphics and resources and exited cleanly. Original-pack behavior still needs the checks below.
 
 | Original use | Candidate in the development pack | Result and remaining checks |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ The development manifest adds 14 candidates and 2 newly required dependencies to
 | Torchmaster | Magnum Torch 26.1.0 | Diamond torch item and recipe registered. Verify configured spawn ranges and account for other Torchmaster features. |
 | Construction Wand | Construction Wands Revived 4.0.2 | `constructionwand:infinity_wand` and `constructionwand:core_angel` still resolve. The Infinity Wand recipe registered. Test placement, undo, and the GTO AE2 supply adapter. |
 | Item Filters | FTB Filter System 26.1.2.3 | The smart filter registered with FTB Quests in the same runtime. Convert legacy filter definitions and test actual quest turn-ins. |
+| NaN Health Fixer | NaNny 1.0.1 | Loaded with a narrowly scoped [NeoForge override](../pack/config/fml.toml) for the typo in its Minecraft dependency range. A GameTest verified that it cancels NaN damage and healing, clears absorption after invalid damage, and allows ordinary healing events. |
 | Armor Points ++ | Overflowing Bars 26.1.0 | Client distribution initialized. Verify stacked health, armor, toughness, and absorption. |
 | Advanced Backups | FTB Backups 3 26.1.2.3 | Loaded. Verify a scheduled backup and restore using a disposable world. |
 | AdvancementNoMore | Advancement Disable 1.1.2 | Loaded. Test namespace policy with the converted progression. |
@@ -36,7 +37,6 @@ The development manifest adds 14 candidates and 2 newly required dependencies to
 | Build A Spell 1.0.3 | Loaded and registered its worn wand. GTO's Ars Nouveau spell, Source, ritual, and automation content remains open. |
 | Spice of Life Onion 1.5.6 | Loaded and registered its food book. Its variety rewards leave the original repeated-food penalty unresolved. |
 | World of Silence 1.5.0 | Loaded with the content group. Its JAR supplies a log-based recipe under the vanilla crafting-table ID. The runtime check confirmed that the four-plank recipe still worked in the trial profile. Deeper and Darker's Echo gear and progression remain unresolved. |
-| NaNny 1.0.1 | NeoForge rejected the file on startup. The JAR requires Minecraft `[1.26.1,1.26.2)` while the pack uses `26.1.2`. |
 | Iris as an Oculus substitute | Deferred with optimization mods. The proposed configuration requires Sodium. |
 
 ## Open integration issues
@@ -48,4 +48,4 @@ The development manifest adds 14 candidates and 2 newly required dependencies to
 - Book and Quill with a lectern and the vanilla movement gamerule are candidates for Useful Clipboard and Too Fast. Note sharing and high-speed travel still need player tests.
 - Full GTO progression, replacement behavior, and multiplayer compatibility remain later integration checks.
 
-Run `scripts/stage-pack.ps1` and `dev.ps1 runGameTestServer runData` as described in the [setup guide](../README.md). Set `-Ppack_smoke_vanilla_crafting_table=true` to exercise the vanilla crafting-table recipe on the base pack. The GameTest also accepts comma-separated `-Ppack_smoke_items` and `-Ppack_smoke_recipes` expectations for the staged pack.
+Run `scripts/stage-pack.ps1` and `dev.ps1 runGameTestServer runData` as described in the [setup guide](../README.md). Set `-Ppack_smoke_nanny=true` to exercise NaNny's event handlers, or `-Ppack_smoke_vanilla_crafting_table=true` to exercise the vanilla crafting-table recipe. The GameTest also accepts comma-separated `-Ppack_smoke_items` and `-Ppack_smoke_recipes` expectations for the staged pack.

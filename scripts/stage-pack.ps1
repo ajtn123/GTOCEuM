@@ -14,6 +14,17 @@ if ($manifest -cnotmatch ('(?m)^hash = "' + $indexHash + '"\r?$')) {
 $runRoot = Join-Path $workspace "local/pack-runs/$indexHash"
 $cache = (New-Item -ItemType Directory -Force (Join-Path $workspace 'local/pack-downloads')).FullName
 $index = Get-Content -LiteralPath (Join-Path $pack 'index.toml') -Raw
+$loaderConfig = Join-Path $pack 'config/fml.toml'
+$loaderEntry = [regex]::Match($index, '(?m)^file = "config/fml\.toml"\r?\nhash = "([0-9a-f]{64})"\r?$')
+if ($loaderEntry.Success -ne (Test-Path -LiteralPath $loaderConfig -PathType Leaf)) {
+    throw 'Pack loader configuration differs from the index. Run packwiz refresh first.'
+}
+if ($loaderEntry.Success) {
+    $loaderHash = (Get-FileHash -LiteralPath $loaderConfig -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($loaderHash -cne $loaderEntry.Groups[1].Value) {
+        throw 'Pack index hash mismatch for config/fml.toml'
+    }
+}
 $modEntries = [regex]::Matches($index, '(?m)^file = "(mods/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
 $mods = foreach ($entry in $modEntries) {
     $entryPath = Join-Path $pack $entry.Groups[1].Value
@@ -70,6 +81,10 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
     foreach ($mod in ($mods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath (Join-Path $cache $mod.Hash) -Destination (Join-Path $destination $mod.Name)
+    }
+    if ($loaderEntry.Success) {
+        $config = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/config")).FullName
+        Copy-Item -LiteralPath $loaderConfig -Destination $config
     }
 }
 Write-Output $runRoot

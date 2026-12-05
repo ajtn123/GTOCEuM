@@ -21,7 +21,7 @@ The first build downloads and recompiles Minecraft. If NeoForm reports a write e
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods into separate client and server development profiles under `local/pack-runs/`.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and packaged loader config into separate client and server development profiles under `local/pack-runs/`.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1

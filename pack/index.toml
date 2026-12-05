@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/fml.toml"
+hash = "b0e94f971134dd50b081452ee60adc44a485d3149052aea2fb43f0ac3e767cc8"
+
+[[files]]
 file = "mods/advancementdisable.pw.toml"
 hash = "26cd09178c20b97000fe2b32cc26172bd621738142fc4252c18afd437348c4f9"
 metafile = true
@@ -383,6 +387,11 @@ metafile = true
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
 hash = "5613063f92427aa41a25bcdc97c65bd2f3111cf44c9d6e7df2626733ccd637e9"
+metafile = true
+
+[[files]]
+file = "mods/nanny.pw.toml"
+hash = "f8925792b74be154c76f36c3ab3f42c34f2e9b9cf149a183da9b6f91b7ace29c"
 metafile = true
 
 [[files]]
