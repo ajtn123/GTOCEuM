@@ -127,7 +127,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Advanced Backups | FTB Backups 3 26.1.2.3 | Loaded. Verify scheduled backups and a restore in a disposable world. [Pack pin](../pack/mods/ftb-backups-3.pw.toml) |
 | AdvancementNoMore | Advancement Disable 1.1.2 | Loaded. Verify namespace policy with the converted progression. [Pack pin](../pack/mods/advancementdisable.pw.toml) |
 | Armor Points ++ | Overflowing Bars 26.1.0 | The client initialized. Verify stacked health, armor, toughness, and absorption. [Pack pin](../pack/mods/overflowing-bars.pw.toml) |
-| Ars Nouveau GTO Edition | Build A Spell 1.0.3 | The worn wand and its recipe registered. Map GTO spell, Source, ritual, automation, and recipe behavior onto the selected stack. [Pack pin](../pack/mods/build-a-spell.pw.toml) |
 | Deeper and Darker | World of Silence 1.5.0 | The architect crystal and its recipe registered. The vanilla crafting-table recipe passed. Map Echo gear and dimension progression. [Pack pin](../pack/mods/world-of-silence.pw.toml) |
 | EMI recipe viewing | Just Enough Items 29.54.0.123 | The client initialized. Port the required GTO recipe categories and transfer behavior to JEI. [Pack pin](../pack/mods/jei.pw.toml) |
 | Item Filters | FTB Filter System 26.1.2.3 | The smart filter loaded with FTB Quests. Convert legacy filter definitions and test quest turn-ins. [Pack pin](../pack/mods/ftb-filter-system.pw.toml) |
@@ -139,6 +138,12 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Torchmaster | Magnum Torch 26.1.0 | The diamond torch and its recipe registered. Verify configured spawn ranges and account for the other Torchmaster features. [Pack pin](../pack/mods/magnum-torch.pw.toml) |
 | Xtones Reworked | Rechiseled 1.2.6 | The chisel and its recipe registered. Map decorative variants and pack recipe references. [Pack pin](../pack/mods/rechiseled.pw.toml) |
 | Yeetus Experimentus | Hide Experimental Warning 1.3 | The client initialized. Verify world creation and loading dialogs. [Pack pin](../pack/mods/hide-experimental-warning.pw.toml) |
+
+### Temporary magic dependency
+
+| Currently staged | Verification | Planned transition |
+| --- | --- | --- |
+| Build A Spell 1.0.3 | The worn wand and its recipe registered. | Keep in the dependency test pack until the direct Ars Nouveau port passes the Source, crafting, ritual, and AE2 checks. [Pack pin](../pack/mods/build-a-spell.pw.toml) · [Port plan](forks/ars-nouveau.md) |
 
 ### Native options awaiting validation
 
@@ -163,7 +168,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus. |
 | GTOUtils | Restore the per-level indexes and queries used by the core. |
 | GTORenders | Restore halos, particles, effects, and related rendering hooks. |
-| Ars Meteorites | Restore meteorite summoning, resource costs, loot, and recipes against the selected magic stack. |
 | Ad Astra: Rocketed | Adapt its additional rocket tiers and their progression to Stellaris. |
 | Botarium, Duplicationless, Event Wrapper, and Render Blender | Trace their retained consumers and decide which APIs need adapters or separate ports. |
 
@@ -171,6 +175,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Existing GTO fork | 26.1.2 base | Rebase status and required behavior |
 | --- | --- | --- |
+| Ars Nouveau GTO Edition | Upstream 5.14.0 NeoForge source is the code candidate. GTO 4.12.29 is the behavior reference. | Direct port planned. Prioritize Source networks, Imbuement and Apparatus crafting, rituals, and optional AE2 Source storage. Personal spellcasting follows those systems. [Port plan](forks/ars-nouveau.md) |
 | Applied Energistics 2 GTO Edition | Upstream AE2 26.1.14-beta | Pending. Carry over GTO storage, blocking, pattern dispatch, and parallel crafting. The regular build is already staged. [Pack pin](../pack/mods/applied-energistics-2.pw.toml) |
 | Botania GTO Edition | Botania Revived 2.0.2 | Pending. Carry over GTO-specific mana, recipes, and progression against the adopted Botania stack. [Pack pin](../pack/mods/botania-revived.pw.toml) |
 | GregTech Modern GTO Edition | Base pending | Source port pending. The December 4 availability check found upstream builds for 1.21.x. Bring up materials, power tiers, machines, recipes, hatches, and multiblocks on 26.1.2. [Upstream files](https://modrinth.com/mod/gregtechceu-modern/versions) |
@@ -215,6 +220,12 @@ The 31 standalone optimization projects identified in the original pack are outs
 | Radium Reforged | Client and server |
 | Redirector [Modern] | Client and server |
 | Structure Layout Optimizer | Client and server |
+
+### Waiting on Ars Nouveau
+
+| Project | Follow-up |
+| --- | --- |
+| Ars Meteorites | Revisit when Ars Nouveau can run a Source-powered ritual. Restore the summoning recipes and Saturn-ring worldgen integration. The UHV Neutron Activator route remains part of the netherite progression. [Port plan](forks/ars-nouveau.md#ars-meteorites) |
 
 ## Removed
 
