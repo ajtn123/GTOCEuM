@@ -2,3 +2,7 @@
 	path = mods/betterp2p
 	url = https://github.com/ajtn123/BetterP2P.git
 	branch = 26.1.2
+[submodule "mods/ars-nouveau-gto"]
+	path = mods/ars-nouveau-gto
+	url = https://github.com/ajtn123/Ars-Nouveau.git
+	branch = 26.1.2
