@@ -1,0 +1,3 @@
+[submodule "mods/betterp2p"]
+	path = mods/betterp2p
+	url = https://github.com/ajtn123/BetterP2P.git
