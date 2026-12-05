@@ -6,8 +6,8 @@ Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. Port Ars Nouveau unde
 
 | Reference | Use |
 | --- | --- |
-| Upstream Ars Nouveau 5.14.0 at `a407067` | Starting code candidate. The corresponding release targets Minecraft 1.21.1 NeoForge, so its runtime APIs and resources need a 26.1.2 port. [Source revision](https://github.com/baileyholl/Ars-Nouveau/tree/a4070672b58183e0a59dd86f3e20ad45dda07d24) · [Published build](https://www.curseforge.com/minecraft/mc-mods/ars-nouveau/files/9924713) |
-| Ars Nouveau GTO Edition `1.20` at `dd90ba3` | Behavior reference for GTOCore's 4.12.29 pin. Use its Source transfer rules, recipe semantics, rituals, and integrated AE2 storage when checking the target. [GTO gameplay changes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
+| Upstream Ars Nouveau `1.20` at `2c74064` | Base of the standalone `26.1.2` branch in `mods/ars-nouveau-gto`. This Minecraft 1.20.1 Forge revision is the last LGPLv3 revision on upstream `1.20` and the base of GTO's fork. [Pinned source and license](https://github.com/baileyholl/Ars-Nouveau/tree/2c74064bc753600d9b6600f102f8163e2d6764dd) |
+| Ars Nouveau GTO Edition `1.20` at `dd90ba3` | Behavior reference for GTOCore's 4.12.29 pin. Apply the changes that belong inside Ars Nouveau on `26.1.2-gto` after the standalone port builds and starts. Check Source transfer rules, recipe semantics, rituals, and integrated AE2 storage. [GTO gameplay changes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
 | Build A Spell 1.0.3 | Currently staged for dependency testing. Switch the pack to the direct Ars Nouveau build once the first integration milestone passes. [Pack pin](../../pack/mods/build-a-spell.pw.toml) |
 
 ## Port order
@@ -26,7 +26,7 @@ Generate or convert recipes, tags, loot tables, and quest references from the pi
 
 ## Asset terms
 
-Use LGPL-3.0 code covered by the source license at the chosen revision, and verify the terms for each asset before packaging. Upstream 1.21.1 reserves its assets. The GTO fork documents its licensed older assets, its own additions, and separate CC BY-NC-SA 3.0 terms for AE2-derived textures. Use older assets whose provenance is verified, newly created assets, or assets with explicit permission. [Upstream license](https://github.com/baileyholl/Ars-Nouveau/blob/a4070672b58183e0a59dd86f3e20ad45dda07d24/license.txt) · [GTO asset provenance](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/README.md#许可证)
+Use the code and assets from the pinned LGPLv3 revision and preserve their notices. The November 27, 2026 license change at the tip of upstream `1.20` reserves both code and assets. The inspected upstream 1.21.1 release revision also reserves both. Pin imports by commit and check any separately licensed files before packaging. GTO documents its own LGPLv3 additions and separate CC BY-NC-SA 3.0 terms for AE2-derived textures. [Pinned 1.20 license](https://github.com/baileyholl/Ars-Nouveau/blob/2c74064bc753600d9b6600f102f8163e2d6764dd/license.txt) · [1.20 license change](https://github.com/baileyholl/Ars-Nouveau/commit/1d88b27f8368f5e224b48842db6cfb6dced64cbd) · [GTO asset provenance](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/README.md#许可证)
 
 ## Ars Meteorites
 
