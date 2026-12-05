@@ -1,0 +1,13 @@
+name = "Spice of Life Onion"
+filename = "Spice of Life Onion_NEOFORGE_v1.5.6_mc26.1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eHGYGKJz/versions/K4uDHMWQ/Spice%20of%20Life%20Onion_NEOFORGE_v1.5.6_mc26.1.2.jar"
+hash-format = "sha512"
+hash = "98c5becd26eb62ca9f0706a956e7f3c7a63f64124d39ebf8e36e03fb16fa89e9a9d53b3be01906a42c8453b3fea2e721126e314a3a9244708cbc7565b35d5a99"
+
+[update]
+[update.modrinth]
+mod-id = "eHGYGKJz"
+version = "K4uDHMWQ"

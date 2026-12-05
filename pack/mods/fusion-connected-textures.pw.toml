@@ -1,0 +1,13 @@
+name = "Fusion (Connected Textures)"
+filename = "fusion-1.3.17-neoforge-mc26.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/p19vrgc2/versions/pj1Dpuk8/fusion-1.3.17-neoforge-mc26.1.jar"
+hash-format = "sha512"
+hash = "c59909995a0057463d85f42f87045d8f97be97c8399afeb4769d10bd80ff8ff071c8de485a689a9d6c864555c4bc9e9d3053d85351830e90002bdda514c09617"
+
+[update]
+[update.modrinth]
+mod-id = "p19vrgc2"
+version = "pj1Dpuk8"

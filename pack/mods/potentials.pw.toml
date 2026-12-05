@@ -1,0 +1,13 @@
+name = "Potentials"
+filename = "potentials-neoforge-26.1.2-0.11.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/J9pKOkxP/versions/HHFGMGwc/potentials-neoforge-26.1.2-0.11.2.jar"
+hash-format = "sha512"
+hash = "2b025b7854846004793807bffe95128efc63c4442a3ebd0ce19cfbd7be8c5f67b333c24ac292dfea8a55f11709bca02df9edb3b4c22c3ca1a638013853c4dedb"
+
+[update]
+[update.modrinth]
+mod-id = "J9pKOkxP"
+version = "HHFGMGwc"

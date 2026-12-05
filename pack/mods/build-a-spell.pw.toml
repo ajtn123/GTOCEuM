@@ -1,0 +1,13 @@
+name = "Build A Spell"
+filename = "buildaspell-1.0.3-mc26.1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ibIQnOQs/versions/9uBjvUAf/buildaspell-1.0.3-mc26.1.2.jar"
+hash-format = "sha512"
+hash = "2985e244083ff24cb7901c598023f0cbd141cde189d43302d37fcd4beb63d16cd94446049ab2e8ed9f932390dff1d198c8511ea7587c011e50ad518f69bbdfc3"
+
+[update]
+[update.modrinth]
+mod-id = "ibIQnOQs"
+version = "9uBjvUAf"

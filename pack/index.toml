@@ -90,6 +90,11 @@ hash = "b537911730acd0f5dc4d572c5e17fd7d6b420c319628a16065a6c341205b5b5b"
 metafile = true
 
 [[files]]
+file = "mods/build-a-spell.pw.toml"
+hash = "c2d95f63a0c2dbd881ac97bc9217a7328ca4ac8817dedcce0e0776cb4513a30d"
+metafile = true
+
+[[files]]
 file = "mods/building-gadgets.pw.toml"
 hash = "64312863bc234a85eaa10adad9e31be611b8b0793b7016abba878a45ef0b2524"
 metafile = true
@@ -145,6 +150,11 @@ hash = "e79545aba97839b5f7c236e176efb04d684f1ba19c4aff64486344349787b054"
 metafile = true
 
 [[files]]
+file = "mods/creativecore.pw.toml"
+hash = "63145dbafe1465f2ee998ac97b4e3aec049809b9b92caed476d427f806e17eef"
+metafile = true
+
+[[files]]
 file = "mods/cryonicconfig.pw.toml"
 hash = "aabee0b6f02fbe8672f0e9e826b7df56ddbacb0e4c83a6e3d1cdcb4a84c955f6"
 metafile = true
@@ -182,6 +192,11 @@ metafile = true
 [[files]]
 file = "mods/ex-pattern-provider.pw.toml"
 hash = "da83646cffefe67e74bfb4fa7de3f8a8319a9cc7c30cbccedb3a5ae22e40540d"
+metafile = true
+
+[[files]]
+file = "mods/exoconfig.pw.toml"
+hash = "16cce0e6c0e59d14874ad225650da2a06bff45a0a67668325c0ed351fb8c23a7"
 metafile = true
 
 [[files]]
@@ -265,6 +280,11 @@ hash = "5b3f3a27ecf7216b787fb92ae61d4ac47952c04aa1590fa0db3ee6ba6ee6d747"
 metafile = true
 
 [[files]]
+file = "mods/fusion-connected-textures.pw.toml"
+hash = "fd094384a355618c5f3d4718d9c153f9157f12b62f7957abc203991cdb86dff4"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
 metafile = true
@@ -307,6 +327,11 @@ metafile = true
 [[files]]
 file = "mods/inventory-tweaks-refoxed.pw.toml"
 hash = "0c4fbccff488e1ef45ab170311a48b9fd50b760e48a24347d7d5d2f6ed312592"
+metafile = true
+
+[[files]]
+file = "mods/iris.pw.toml"
+hash = "c8679fb2e8557214c8c04177712832443c69fa44b791a319c51f7eff39006e17"
 metafile = true
 
 [[files]]
@@ -440,6 +465,11 @@ hash = "e66b78399d401ca18b0e60e813d503527d34b02a42125dec688690943a38e36f"
 metafile = true
 
 [[files]]
+file = "mods/potentials.pw.toml"
+hash = "57a534b20a1d85188e5b4add9c1047ffe065bb619e0c07378fbd22ca22f15446"
+metafile = true
+
+[[files]]
 file = "mods/prickle.pw.toml"
 hash = "d183c8bb1fbad27908d4a11c4d6f9e7d41524e9c0d3ea2e14824d07a3f93a40d"
 metafile = true
@@ -447,6 +477,11 @@ metafile = true
 [[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "735f2b928f27fb1c16e2436fcf1b7e246d03e1f7e8bcf23db5e2408a6e3cc4f4"
+metafile = true
+
+[[files]]
+file = "mods/rechiseled.pw.toml"
+hash = "e168a1be9b6a14d0a2c8855240cbf68e3186ab63665860e4ccf2947c849815a7"
 metafile = true
 
 [[files]]
@@ -470,6 +505,16 @@ hash = "3db64223746b3f8cf316e4efa28acd3506c2146a4483a955ed4a43165cb36570"
 metafile = true
 
 [[files]]
+file = "mods/sky-aesthetics.pw.toml"
+hash = "568bea5525f37602f1e4323a7966934ae3374559f030223fa095733b2c0dd88b"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "28ac0a3f463db9b3e3809080dada7e757cbbbb99c75ac99be509ad4d5c4268fa"
+metafile = true
+
+[[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
 hash = "31f0114d3828e50f2b02ce921caaeb3941a636753f59c88e6a51fb010c59a39a"
 metafile = true
@@ -482,6 +527,26 @@ metafile = true
 [[files]]
 file = "mods/spice-of-life-carrot-edition.pw.toml"
 hash = "8c3ab280a7e307a0ee3edda11ccff50f589ebe13b7a6b15d892cecd9e833a996"
+metafile = true
+
+[[files]]
+file = "mods/spice-of-life-onion.pw.toml"
+hash = "87b34a2df5ba33ce3264b23cf95627cbeb89099049d6f1494e256fbdfda7657e"
+metafile = true
+
+[[files]]
+file = "mods/stellaris.pw.toml"
+hash = "05b1714db1c39837be75176b8d92584238b8d83e65e9d04c958def5da8bb9230"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-config-lib.pw.toml"
+hash = "2d86bb507d2db8882d6495f6afa06dece961694fc2e405cdfb329fc443490e6e"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-core-lib.pw.toml"
+hash = "30445f4c74ad812ed5a6bfcca174854485075e8f4fe48a36ad6dc32252bf92b3"
 metafile = true
 
 [[files]]
@@ -502,6 +567,11 @@ metafile = true
 [[files]]
 file = "mods/when-dungeons-arise.pw.toml"
 hash = "0cd75ffafb20ec9048044e337b8c1720ee471a426c4dc6c389ba9a5765052bae"
+metafile = true
+
+[[files]]
+file = "mods/world-of-silence.pw.toml"
+hash = "05bb2e8540dd83f382329e19f303df8f6846bf36681142a62d728b31e8a0336b"
 metafile = true
 
 [[files]]
