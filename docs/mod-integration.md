@@ -175,7 +175,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Existing GTO fork | 26.1.2 base | Rebase status and required behavior |
 | --- | --- | --- |
-| Ars Nouveau GTO Edition | The `26.1.2` branch starts from the LGPLv3 revision `2c74064` of upstream `1.20`. GTO 4.12.29 is the behavior reference. | Standalone port pending. Prioritize Source networks, Imbuement and Apparatus crafting, rituals, and optional AE2 Source storage. Personal spellcasting follows those systems. [Port plan](forks/ars-nouveau.md) |
+| Ars Nouveau GTO Edition | The `26.1.2` branch starts from the LGPLv3 Ars Nouveau 5.4.1 revision `9f77918`. GTO 4.12.29 is the behavior reference. | Standalone port in progress. Prioritize Source networks, Imbuement and Apparatus crafting, rituals, and optional AE2 Source storage. Personal spellcasting follows those systems. [Port plan](forks/ars-nouveau.md) |
 | Applied Energistics 2 GTO Edition | Upstream AE2 26.1.14-beta | Pending. Carry over GTO storage, blocking, pattern dispatch, and parallel crafting. The regular build is already staged. [Pack pin](../pack/mods/applied-energistics-2.pw.toml) |
 | Botania GTO Edition | Botania Revived 2.0.2 | Pending. Carry over GTO-specific mana, recipes, and progression against the adopted Botania stack. [Pack pin](../pack/mods/botania-revived.pw.toml) |
 | GregTech Modern GTO Edition | Base pending | Source port pending. The December 4 availability check found upstream builds for 1.21.x. Bring up materials, power tiers, machines, recipes, hatches, and multiblocks on 26.1.2. [Upstream files](https://modrinth.com/mod/gregtechceu-modern/versions) |
