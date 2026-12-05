@@ -8,6 +8,20 @@ Commit `2fc2671` pins 85 JARs from 78 original projects and 7 newly required dep
 
 The development pack stages client-only mods on the client. Sodium is the scoped exception to the optimization exclusion because Iris requires it. The current development pack uses the GTOCEuM bootstrap core.
 
+### Regular upstream versions for GTO forks
+
+Checked CurseForge and Modrinth for regular upstream artifacts tagged Minecraft 26.1.2 and NeoForge on December 4, 2026. The three matching upstream artifacts already appear in the development lock.
+
+| Upstream mod | 26.1.2 development pack selection |
+| --- | --- |
+| Applied Energistics 2 | Regular AE2 26.1.14-beta. [Publisher file](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/9676909) |
+| ExtendedAE | Regular ExtendedAE 1.1.1. [Publisher file](https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider/files/9746796) |
+| Building Gadgets | Regular Building Gadgets 2 26.1.2.4. [Publisher file](https://www.curseforge.com/minecraft/mc-mods/building-gadgets/files/9964568) |
+| GregTech CEu Modern | A compatible upstream artifact is still pending. The upstream NeoForge files target 1.21.x. [Publisher files](https://modrinth.com/mod/gregtechceu-modern/versions) |
+| Botania | Botania Revived remains the selected base. No matching release was found on the official Botania project. [Official Botania files](https://www.curseforge.com/minecraft/mc-mods/botania/files/all) |
+| Ars Nouveau | Build A Spell remains the selected replacement. The official NeoForge release line targets 1.21.x. [Publisher files](https://www.curseforge.com/minecraft/mc-mods/ars-nouveau/files/all) |
+| EMI | JEI remains the selected recipe viewer. The official NeoForge release line targets 1.21.1. [Publisher files](https://modrinth.com/mod/emi/versions) |
+
 ## Retained replacement trials
 
 The development manifest adds 21 replacement candidates and 10 newly required dependencies to the native baseline. This gives 116 client JARs and 98 server JARs. The combined pack passed the server-side GameTest and client-side data initialization. The graphical client initialized resources with Iris and Sodium and exited cleanly. Original-pack behavior still needs the checks below.
