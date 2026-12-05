@@ -1,0 +1,13 @@
+name = "Advancement Disable"
+filename = "advancementdisable-neoforge-1.1.2+26.1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XIsVTmcm/versions/VOoRP8jv/advancementdisable-neoforge-1.1.2%2B26.1.2.jar"
+hash-format = "sha512"
+hash = "3672869b1905f1c60c37effbc37658696009983a8563acf61dc2076512402fbe63b8d9eefed1f984f56e1fcd83bcafe5e8cf0f8913ad9a31a338a6f14a8bf168"
+
+[update]
+[update.modrinth]
+mod-id = "XIsVTmcm"
+version = "VOoRP8jv"

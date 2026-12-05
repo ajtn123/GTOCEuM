@@ -1,0 +1,13 @@
+name = "MezzConfig"
+filename = "mezz_config-26.1.2-neoforge-0.7.1-standalone.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/DbkwO49N/mezz_config-26.1.2-neoforge-0.7.1-standalone.jar"
+hash-format = "sha512"
+hash = "d73fb4d436e62da20ffb61b801cd1711e62fdf85aadba5322cffd81aa0510bb8a6cb34231fbef0abce8ef03fb34bcd5c6140e51b320b87ad5423836007f63b37"
+
+[update]
+[update.modrinth]
+mod-id = "7tEfOcA7"
+version = "DbkwO49N"

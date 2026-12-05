@@ -1,0 +1,13 @@
+name = "Construction Wands Revived"
+filename = "ConstructionWandsRevived-26.1.2-4.0.2-NeoForge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/u2NJ7rzu/versions/bL9Prqeh/ConstructionWandsRevived-26.1.2-4.0.2-NeoForge.jar"
+hash-format = "sha512"
+hash = "e82f5dd41275fcc29e0606d54ddac195982f38fa0944e57e3b2bb1028a972f1e934612f3dc6f7cac56642ad9d6fcc45ed8420534f8c8177f4a730a4f7d30a0dc"
+
+[update]
+[update.modrinth]
+mod-id = "u2NJ7rzu"
+version = "bL9Prqeh"

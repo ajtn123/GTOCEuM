@@ -1,0 +1,13 @@
+name = "Hide Experimental Warning"
+filename = "hideexperimentalwarning-26.1.2-1.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Rm4OOdHd/versions/5XIwulAy/hideexperimentalwarning-26.1.2-1.3.jar"
+hash-format = "sha512"
+hash = "1a89fcbec8aed6a2ec7c60ea805e9d35f26527bd6e632080e626fadcdf64d80dd269a122149d7f380c879f45e4b055f68ac6e5a18917311c93599329f95e4e2f"
+
+[update]
+[update.modrinth]
+mod-id = "Rm4OOdHd"
+version = "5XIwulAy"

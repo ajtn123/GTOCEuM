@@ -1,6 +1,11 @@
 hash-format = "sha256"
 
 [[files]]
+file = "mods/advancementdisable.pw.toml"
+hash = "26cd09178c20b97000fe2b32cc26172bd621738142fc4252c18afd437348c4f9"
+metafile = true
+
+[[files]]
 file = "mods/ae2-import-export-card.pw.toml"
 hash = "866eb5e1e16d7c8b0e1119b32cc088c8afd0487b4e9ba3c223804f0ed3bd24ab"
 metafile = true
@@ -71,6 +76,16 @@ hash = "ef8f53c356b8b965f407544f98ba1442bcc60903ff31d9af72c14af8890b5d41"
 metafile = true
 
 [[files]]
+file = "mods/bilingual-tooltips.pw.toml"
+hash = "16c7a7f1831c951d2a085fa0021ed7acabb83f083fdb36bddec1baee5b8cb085"
+metafile = true
+
+[[files]]
+file = "mods/botania-revived.pw.toml"
+hash = "b537911730acd0f5dc4d572c5e17fd7d6b420c319628a16065a6c341205b5b5b"
+metafile = true
+
+[[files]]
 file = "mods/building-gadgets.pw.toml"
 hash = "64312863bc234a85eaa10adad9e31be611b8b0793b7016abba878a45ef0b2524"
 metafile = true
@@ -96,8 +111,18 @@ hash = "d0fae735921d88b89506a481b8368899b0f694a31188d7447428e472e476184d"
 metafile = true
 
 [[files]]
+file = "mods/collective.pw.toml"
+hash = "28723bd5dbfccd4c49079c42043400a785431fa193c4211db444ae52fdd5c5e3"
+metafile = true
+
+[[files]]
 file = "mods/configuration.pw.toml"
 hash = "9eaab2fbdacaf676786dfed7277b08b28e448b69f700cc62820c5421a9953b23"
+metafile = true
+
+[[files]]
+file = "mods/construction-wands-revived.pw.toml"
+hash = "7c9af0712760b482d2f525c088ddfed2eec286e7286e7eeb30192a2f162cca93"
 metafile = true
 
 [[files]]
@@ -161,6 +186,11 @@ hash = "8d0f3e17f96b895720a3d9bc73f71e46388f4dbea1ac4a6d3c2c0084d253f93c"
 metafile = true
 
 [[files]]
+file = "mods/extra-botany-revived.pw.toml"
+hash = "1de95d500b210c671eddfcafcb823f5cf0f14438738e673eb95e2287b5192d8c"
+metafile = true
+
+[[files]]
 file = "mods/extreme-sound-muffler.pw.toml"
 hash = "22d1859ddf426c57a209c0ebac804a21be524e16e104580c4bdca511e48a50c0"
 metafile = true
@@ -168,6 +198,11 @@ metafile = true
 [[files]]
 file = "mods/factory-blocks.pw.toml"
 hash = "d3ea1f2052e37deca272751e72880d93bf27fd4f6c7562174f723ac7440d606b"
+metafile = true
+
+[[files]]
+file = "mods/farmers-delight-neoforged.pw.toml"
+hash = "abb072c388aac6c27055459d3cf94f8b6b7fba0973d250851e41e01dbe9d6c77"
 metafile = true
 
 [[files]]
@@ -181,8 +216,18 @@ hash = "8fa9f7f9566c8fd31ae8540f8ab75596283694cfd9e5f8480bc1a02f9006c337"
 metafile = true
 
 [[files]]
+file = "mods/ftb-backups-3.pw.toml"
+hash = "097cc0db04b25d2991baf7756d8a8986001a070f808a06a7f18f4103ef966775"
+metafile = true
+
+[[files]]
 file = "mods/ftb-essentials.pw.toml"
 hash = "d4d25ebd58d3f7371e5eb39322c8a07c1b30706fc982edd08ea30000611bb1c4"
+metafile = true
+
+[[files]]
+file = "mods/ftb-filter-system.pw.toml"
+hash = "f5a83c19eb0cbde0413f40a0df3405eec758ef60ae7649f459ffd7f63f908f70"
 metafile = true
 
 [[files]]
@@ -221,6 +266,11 @@ hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
 metafile = true
 
 [[files]]
+file = "mods/globalpacks.pw.toml"
+hash = "16aec2405e6c54b342f1cca092bb7d44df9ad1e11709dba927862c2a7705b4f2"
+metafile = true
+
+[[files]]
 file = "mods/glodium.pw.toml"
 hash = "27b7d2b614124f6e0d99728aceb2516f33be4b7af12694a362d25f1a3404d82c"
 metafile = true
@@ -233,6 +283,11 @@ metafile = true
 [[files]]
 file = "mods/hang-glider.pw.toml"
 hash = "2d27c44cd5f08caff464d6b94fcc57111cfab548d994f137afdfc57d4a536635"
+metafile = true
+
+[[files]]
+file = "mods/hide-experimental-warning.pw.toml"
+hash = "168e6a263237776245bf78b4c64596a8599f508183930f9c4445526b2697dfc0"
 metafile = true
 
 [[files]]
@@ -253,6 +308,11 @@ metafile = true
 [[files]]
 file = "mods/jade.pw.toml"
 hash = "bef930641b05925e2e5e61557b46c2174db61d3858cd3f0b5ead0a909ad2eefb"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "fd0a22e514696ffb79c0d7ad6127c2575aa388e263b001c353a72d067ae1a34d"
 metafile = true
 
 [[files]]
@@ -281,6 +341,16 @@ hash = "3d655e77096471da2b0e71d785ad43d6861847a6984e01a83c0aff82a5774f8f"
 metafile = true
 
 [[files]]
+file = "mods/magnum-torch.pw.toml"
+hash = "7919bcfd7ce6eed404bc512cd4e3b8715af57909e4169361c6ecacac41063bc3"
+metafile = true
+
+[[files]]
+file = "mods/masterful-botany.pw.toml"
+hash = "57801b8a6c3f7bafce8950b94e6dd4e97845120a891b3d0aadb7e119ba6d1f5d"
+metafile = true
+
+[[files]]
 file = "mods/measurements.pw.toml"
 hash = "3264b7acc6887ee8705a16431619e39c56f3ce9f92fa9a312fb4da6cc6158e88"
 metafile = true
@@ -288,6 +358,11 @@ metafile = true
 [[files]]
 file = "mods/merequester.pw.toml"
 hash = "6140d5889f4fedfb0a7be8f9de1f4ae9ad2c95810050af475e7285e36b74aba7"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "07ed063dab3fe8866a9dd6808f8cf33a083c9a252949dc8bb0d7122d8321af99"
 metafile = true
 
 [[files]]
@@ -328,6 +403,11 @@ metafile = true
 [[files]]
 file = "mods/openblocks-elevator.pw.toml"
 hash = "df1b5edef26bc0563ce39780a17e70e142aa6bab25c8b1f7818e912fce6f3fa5"
+metafile = true
+
+[[files]]
+file = "mods/overflowing-bars.pw.toml"
+hash = "d469c3ae1716d172ca22c514ff29e66614ae8850968c5712a0467702d0c1a397"
 metafile = true
 
 [[files]]
@@ -424,11 +504,3 @@ metafile = true
 file = "mods/xaeros-world-map.pw.toml"
 hash = "98738dc8c8122e12bf104356721c6094fa1d92a62e7e8ec56f601facbd1d3e8d"
 metafile = true
-
-[[files]]
-file = "run-root.txt"
-hash = "aab4c15591c4fb5ea934fc0a36b2f449911b53cb224479598ab07796eab0354f"
-
-[[files]]
-file = "verification.log"
-hash = "9b1f7d3931a15a5a57effd2c257f85f494c52418402abac04e1de81fbe5cd9b7"

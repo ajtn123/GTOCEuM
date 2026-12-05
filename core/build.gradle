@@ -43,6 +43,10 @@ neoForge {
         gameTestServer {
             type = 'gameTestServer'
             programArguments.addAll '--tests', 'gtoceum_core:*', '--report', 'gametest-report.xml'
+            systemProperty 'gtoceum.smoke.items', providers.gradleProperty('pack_smoke_items').getOrElse('')
+            systemProperty 'gtoceum.smoke.recipes', providers.gradleProperty('pack_smoke_recipes').getOrElse('')
+            systemProperty 'gtoceum.smoke.vanilla_crafting_table',
+                    providers.gradleProperty('pack_smoke_vanilla_crafting_table').getOrElse('false')
         }
         data {
             clientData()

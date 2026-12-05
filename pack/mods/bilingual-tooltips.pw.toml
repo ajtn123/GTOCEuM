@@ -1,0 +1,13 @@
+name = "Bilingual Tooltips"
+filename = "bilingualtooltips-26.1.2-1.0.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Y15eDF9I/versions/zr31Fk2l/bilingualtooltips-26.1.2-1.0.1.jar"
+hash-format = "sha512"
+hash = "88eca77450cea4268af145cfc11587db548cc799a53acd9dc2a55791f79175aada226358fce7f2560223f0e4556ba1fb4a39b2f09376ae628281c2ea2ab342ca"
+
+[update]
+[update.modrinth]
+mod-id = "Y15eDF9I"
+version = "zr31Fk2l"
