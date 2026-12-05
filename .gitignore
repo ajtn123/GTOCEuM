@@ -1,2 +1,5 @@
 original/
 local/
+/core/.gradle/
+/core/build/
+/core/run/

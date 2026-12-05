@@ -1,0 +1,21 @@
+license = "MIT"
+
+[[mods]]
+modId = "gtoceum_core"
+version = "${mod_version}"
+displayName = "GTOCEuM Core"
+description = "Core module for the open GregTech Odyssey gameplay port."
+
+[[dependencies.gtoceum_core]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtoceum_core]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},26.2)"
+ordering = "NONE"
+side = "BOTH"

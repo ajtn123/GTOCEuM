@@ -1,0 +1,25 @@
+# GTOCEuM
+
+GTOCEuM is an open-source port of GregTech Odyssey gameplay to Minecraft **26.1.2** on NeoForge **26.1.2.130**. The development core uses standard NeoForge mod loading. This initial workspace contains the core bootstrap and an empty pack manifest.
+
+## Development
+
+Install a 64-bit JDK 25. On Windows, `dev.ps1` uses `JAVA_HOME`, the JDK on `PATH`, or a JDK 25 in `local/` or a common installation directory. It keeps the Gradle cache under `local/gradle-home/` by default.
+
+```powershell
+.\dev.ps1 build
+.\dev.ps1 runGameTestServer
+.\dev.ps1 runData
+.\dev.ps1 runClient
+```
+
+On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
+
+The first build downloads and recompiles Minecraft. If NeoForm reports a write error while compiling `package-info.java` in a sandboxed Windows shell, run the build from a regular PowerShell session.
+
+## Workspace
+
+- `core/` contains the ModDevGradle project and its headless loader smoke test.
+- `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)
+- `mods/` is the location for dependency forks as they enter development.
+- `original/` holds reference checkouts, and `local/` holds the port plans and workstation tooling. Git ignores both directories.

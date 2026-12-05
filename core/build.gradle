@@ -1,0 +1,75 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+group = 'dev.gtoceum'
+version = mod_version
+base.archivesName = 'gtoceum-core'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets {
+    main.resources.srcDir('src/generated/resources')
+    gameTest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
+
+neoForge {
+    version = neo_version
+    addModdingDependenciesTo(sourceSets.gameTest)
+
+    mods {
+        gtoceum_core {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gameTest)
+        }
+    }
+
+    runs {
+        configureEach {
+            gameDirectory = file("run/${name}")
+        }
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            programArguments.addAll '--tests', 'gtoceum_core:*', '--report', 'gametest-report.xml'
+        }
+        data {
+            clientData()
+            programArguments.addAll '--mod', 'gtoceum_core', '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath
+        }
+    }
+}
+
+tasks.named('downloadAssets', net.neoforged.nfrtgradle.DownloadAssets) {
+    // ModDevGradle defaults this tool to Java 21. Use the project's JDK for asset downloads.
+    javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
+}
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [
+        minecraft_version: minecraft_version,
+        neo_version: neo_version,
+        mod_version: mod_version,
+    ]
+    inputs.properties(metadata)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
+
+tasks.named('jar', Jar) {
+    from('../LICENSE') {
+        into 'META-INF'
+    }
+}
