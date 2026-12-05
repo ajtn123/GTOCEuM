@@ -163,7 +163,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus. |
 | GTOUtils | Restore the per-level indexes and queries used by the core. |
 | GTORenders | Restore halos, particles, effects, and related rendering hooks. |
-| Farmer's Respite | Restore kettle brewing and tea and coffee progression on Farmer's Delight Neoforged. The candidate source is all rights reserved, so verify terms for a fork or implement the feature independently. |
 | Ars Meteorites | Restore meteorite summoning, resource costs, loot, and recipes against the selected magic stack. |
 | Ad Astra: Rocketed | Adapt its additional rocket tiers and their progression to Stellaris. |
 | Botarium, Duplicationless, Event Wrapper, and Render Blender | Trace their retained consumers and decide which APIs need adapters or separate ports. |
@@ -221,6 +220,7 @@ The 31 standalone optimization projects identified in the original pack are outs
 
 | Project | Reason |
 | --- | --- |
+| Farmer's Respite | Omitted for now. Its kettle, tea, and coffee are part of the Food side progression. The ULV Assembler and Packer quests use its items as rewards, and their machine tasks can stay. During conversion, omit Respite-only quests and recipes, remove its loot and viewer hooks, and replace or omit the two ULV food rewards. The original team's Fabric branch has MIT code and reserves its assets. [Code license](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE) · [Asset terms](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE_ASSETS) |
 | GTO Seal Runtime | GTOCEuM uses open source builds and standard NeoForge mod loading. The bootstrap pack has no dependency on the legacy Seal runtime. |
 
 ## Open integration checks
