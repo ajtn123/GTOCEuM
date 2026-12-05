@@ -6,3 +6,11 @@
 	path = mods/ars-nouveau-gto
 	url = https://github.com/ajtn123/Ars-Nouveau.git
 	branch = 26.1.2
+[submodule "mods/modularui"]
+	path = mods/modularui
+	url = https://github.com/ajtn123/ModularUI-Modern.git
+	branch = 26.1.2
+[submodule "mods/gregtech-modern"]
+	path = mods/gregtech-modern
+	url = https://github.com/ajtn123/GregTech-Modern.git
+	branch = 26.1.2
