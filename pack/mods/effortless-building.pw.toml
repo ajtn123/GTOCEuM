@@ -1,0 +1,13 @@
+name = "Effortless Building"
+filename = "effortlessbuilding-neoforge-26.1.2-4.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1e96e5718b03d46ce1c369d1a6cc8a4b327be8cd"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8553874
+project-id = 302113

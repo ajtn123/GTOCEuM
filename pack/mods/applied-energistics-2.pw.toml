@@ -1,0 +1,13 @@
+name = "Applied Energistics 2"
+filename = "appliedenergistics2-26.1.14-beta.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "fdf22b72eeff78feba4ef3c3f335b839e3d8c59c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9676909
+project-id = 223794

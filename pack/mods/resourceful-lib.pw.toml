@@ -1,0 +1,13 @@
+name = "Resourceful Lib"
+filename = "ResourcefulLib-4.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b7b1ad354cf0e566782da065061882510ea8e0cb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9358032
+project-id = 570073

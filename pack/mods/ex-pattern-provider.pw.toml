@@ -1,0 +1,13 @@
+name = "ExtendedAE"
+filename = "ExtendedAE-26.1-1.1.1-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d35d3fcca3aa203dd736753c0d28736fc4302588"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9746796
+project-id = 892005

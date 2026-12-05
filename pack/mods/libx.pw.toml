@@ -1,0 +1,13 @@
+name = "LibX"
+filename = "LibX-26.1.2-7.0.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4c88a02423fcb014aaf7c909bcdc5056f5799d5a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9850860
+project-id = 412525

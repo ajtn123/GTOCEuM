@@ -1,0 +1,13 @@
+name = "End Remastered [NeoForge/Fabric]"
+filename = "endrem-neoforge-26.1-6.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "06d15588a80e9bb72fac45c164ad53b0284c6584"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8066485
+project-id = 404183

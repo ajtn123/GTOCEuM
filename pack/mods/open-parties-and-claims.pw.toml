@@ -1,0 +1,13 @@
+name = "Open Parties and Claims"
+filename = "open-parties-and-claims-neoforge-26.1.2-0.34.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5474c7ebbdeb71316f6e920925b5ea2cdbd4cf7f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9927850
+project-id = 636608

@@ -1,0 +1,13 @@
+name = "Just Enough Characters"
+filename = "jecharacters-26.1.2-neoforge-4.6.9.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "27140f9a9a9a05d9c7ac956ea636051a68fc343c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9163773
+project-id = 250702

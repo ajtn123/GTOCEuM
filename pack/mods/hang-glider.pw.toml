@@ -1,0 +1,13 @@
+name = "Hang Glider"
+filename = "hangglider-v26.1.2-mc26.1.x+neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "44378d98c2b3aa1dd22f7770b23d5ecb475049f3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8982539
+project-id = 852668

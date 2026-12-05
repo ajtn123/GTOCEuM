@@ -1,0 +1,13 @@
+name = "Immersive Aircraft"
+filename = "immersive_aircraft-neoforge-1.7.0+26.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d6092863b1172128adc8049ae838cd070e6a8bde"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9246722
+project-id = 666014

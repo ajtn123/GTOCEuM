@@ -8,6 +8,8 @@ version = mod_version
 base.archivesName = 'gtoceum-core'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+def gameRunRoot = providers.gradleProperty('game_run_root').orElse('run')
+
 sourceSets {
     main.resources.srcDir('src/generated/resources')
     gameTest {
@@ -29,7 +31,7 @@ neoForge {
 
     runs {
         configureEach {
-            gameDirectory = file("run/${name}")
+            gameDirectory = file("${gameRunRoot.get()}/${name}")
         }
         client {
             client()

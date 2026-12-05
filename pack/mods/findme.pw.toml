@@ -1,0 +1,13 @@
+name = "FindMe"
+filename = "findme-4.0.0-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5ecdf1c24f4f5c5c4d2350c5c0a557a17fdf01ed"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8282363
+project-id = 291936

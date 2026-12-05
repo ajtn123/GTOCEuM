@@ -1,0 +1,13 @@
+name = "ME Requester"
+filename = "merequester-neoforge-26.1.2-1.5.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7ed0f6cd851e13e8a3aa5c0b2c2f8f81f164db5c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9714194
+project-id = 688367

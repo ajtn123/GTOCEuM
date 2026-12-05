@@ -1,6 +1,6 @@
 # GTOCEuM
 
-GTOCEuM is an open-source port of GregTech Odyssey gameplay to Minecraft **26.1.2** on NeoForge **26.1.2.130**. The development core uses standard NeoForge mod loading. This initial workspace contains the core bootstrap and an empty pack manifest.
+GTOCEuM is an open-source port of GregTech Odyssey gameplay to Minecraft **26.1.2** on NeoForge **26.1.2.130**. The development core uses standard NeoForge mod loading. The development pack pins compatible upstream mods for integration testing.
 
 ## Development
 
@@ -16,6 +16,15 @@ Install a 64-bit JDK 25. On Windows, `dev.ps1` uses `JAVA_HOME`, the JDK on `PAT
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 
 The first build downloads and recompiles Minecraft. If NeoForm reports a write error while compiling `package-info.java` in a sandboxed Windows shell, run the build from a regular PowerShell session.
+
+## Pack smoke test
+
+`stage-pack.ps1` checks pack and download hashes, then installs the pinned mods into separate client and server development profiles under `local/pack-runs/`.
+
+```powershell
+$runRoot = .\scripts\stage-pack.ps1
+.\dev.ps1 runGameTestServer runData "-Pgame_run_root=$runRoot"
+```
 
 ## Workspace
 

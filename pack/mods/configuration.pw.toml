@@ -1,0 +1,13 @@
+name = "Configuration"
+filename = "configuration-neoforge-4.1.2+26.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c6d6a47c95a364c31b36f525fb19b7dbfeee4ca7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7910407
+project-id = 444699

@@ -1,0 +1,13 @@
+name = "AE2 Toggleable View Cell"
+filename = "AE2ToggleableViewCell-26.1-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ac6d052ac0f194d866a728e192dd861ee629b0ac"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8150916
+project-id = 1141472

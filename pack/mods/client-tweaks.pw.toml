@@ -1,0 +1,13 @@
+name = "Client Tweaks"
+filename = "clienttweaks-neoforge-26.1.2-26.1.2.9.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "1fffe174a2694644885a090fdf14f8e23eba3448"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10031318
+project-id = 251407

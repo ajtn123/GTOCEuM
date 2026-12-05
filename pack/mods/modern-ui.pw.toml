@@ -1,0 +1,13 @@
+name = "Modern UI"
+filename = "ModernUI-NeoForge-26.1.2-3.13.0.5-universal.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "1432b7e33358e4cd70a813138abb15ecac42706a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8248720
+project-id = 352491

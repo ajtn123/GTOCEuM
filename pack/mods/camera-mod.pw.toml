@@ -1,0 +1,13 @@
+name = "Camera Mod"
+filename = "camera-neoforge-1.1.9+26.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a8e3c20a8245edc46c68576e913903fce35ebab7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8657106
+project-id = 289310

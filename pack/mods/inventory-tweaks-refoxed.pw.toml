@@ -1,0 +1,13 @@
+name = "Inventory Tweaks - ReFoxed"
+filename = "invtweaks-26.1.2-1.4.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f79b5f2198a8bddb2d5a47f7a988bf2af0404a86"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9833230
+project-id = 976858

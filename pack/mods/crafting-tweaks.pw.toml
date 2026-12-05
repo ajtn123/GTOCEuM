@@ -1,0 +1,13 @@
+name = "Crafting Tweaks"
+filename = "craftingtweaks-neoforge-26.1.2-26.1.2.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "80f990c760a0ddb3dc5c93d2beaf63a992bcd4db"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9423830
+project-id = 233071

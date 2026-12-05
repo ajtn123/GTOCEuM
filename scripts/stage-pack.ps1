@@ -1,0 +1,75 @@
+param(
+    [string] $PackDirectory = (Join-Path $PSScriptRoot '../pack')
+)
+
+$ErrorActionPreference = 'Stop'
+$workspace = Split-Path -Parent $PSScriptRoot
+$pack = (Resolve-Path -LiteralPath $PackDirectory).Path
+$manifest = Get-Content -LiteralPath (Join-Path $pack 'pack.toml') -Raw
+$indexHash = (Get-FileHash -LiteralPath (Join-Path $pack 'index.toml') -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($manifest -cnotmatch ('(?m)^hash = "' + $indexHash + '"\r?$')) {
+    throw 'Pack index hash does not match pack.toml. Run packwiz refresh first.'
+}
+
+$runRoot = Join-Path $workspace "local/pack-runs/$indexHash"
+$cache = (New-Item -ItemType Directory -Force (Join-Path $workspace 'local/pack-downloads')).FullName
+$index = Get-Content -LiteralPath (Join-Path $pack 'index.toml') -Raw
+$modEntries = [regex]::Matches($index, '(?m)^file = "(mods/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
+$mods = foreach ($entry in $modEntries) {
+    $entryPath = Join-Path $pack $entry.Groups[1].Value
+    $entryHash = (Get-FileHash -LiteralPath $entryPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($entryHash -cne $entry.Groups[2].Value) { throw "Pack index hash mismatch for $entryPath" }
+    $metadata = Get-Content -LiteralPath $entryPath -Raw
+    $name = [regex]::Match($metadata, '(?m)^filename = "([^"\r\n/\\]+\.jar)"').Groups[1].Value
+    $side = [regex]::Match($metadata, '(?m)^side = "(client|server|both)"').Groups[1].Value
+    $format = [regex]::Match($metadata, '(?m)^hash-format = "(sha1|sha256|sha512)"').Groups[1].Value
+    $hash = [regex]::Match($metadata, '(?m)^hash = "([0-9a-f]+)"').Groups[1].Value
+    $url = [regex]::Match($metadata, '(?m)^url = "(https://[^"\r\n]+)"').Groups[1].Value
+    if (-not $name -or -not $side -or -not $format -or -not $hash) {
+        throw "Incomplete download metadata in $entryPath"
+    }
+    if (-not $url -and $metadata -match '(?m)^mode = "metadata:curseforge"') {
+        $fileId = [regex]::Match($metadata, '(?m)^file-id = (\d+)').Groups[1].Value
+        if ($fileId.Length -lt 4) { throw "Invalid CurseForge file ID in $entryPath" }
+        $folder = $fileId.Substring(0, $fileId.Length - 3)
+        $subfolder = [int]$fileId.Substring($fileId.Length - 3)
+        $url = "https://edge.forgecdn.net/files/$folder/$subfolder/$([uri]::EscapeDataString($name))"
+    }
+    if (-not $url) { throw "Missing HTTPS download URL in $entryPath" }
+    [pscustomobject]@{ Name = $name; Side = $side; Format = $format; Hash = $hash; Url = $url }
+}
+if (@($mods).Count -ne @(Get-ChildItem (Join-Path $pack 'mods') -Filter '*.pw.toml' -File -ErrorAction SilentlyContinue).Count) {
+    throw 'A mod metafile is missing from the index. Run packwiz refresh first.'
+}
+$duplicates = $mods | Group-Object Name | Where-Object Count -gt 1
+if ($duplicates) { throw "Duplicate mod filenames: $($duplicates.Name -join ', ')" }
+
+$failures = $mods | ForEach-Object -Parallel {
+    $mod = $_
+    $target = Join-Path $using:cache $mod.Hash
+    try {
+        if (-not (Test-Path -LiteralPath $target)) {
+            $pending = "$target.$([guid]::NewGuid().ToString('N')).partial"
+            Invoke-WebRequest -Uri $mod.Url -OutFile $pending -TimeoutSec 60
+            if ((Get-FileHash -LiteralPath $pending -Algorithm $mod.Format).Hash -ne $mod.Hash) {
+                throw 'Downloaded file hash mismatch'
+            }
+            Move-Item -LiteralPath $pending -Destination $target -Force
+        }
+        if ((Get-FileHash -LiteralPath $target -Algorithm $mod.Format).Hash -ne $mod.Hash) {
+            throw 'Cached file hash mismatch'
+        }
+    } catch {
+        "$($mod.Name) ($($mod.Url)): $($_.Exception.Message)"
+    }
+} -ThrottleLimit 8
+if ($failures) { throw ($failures -join [Environment]::NewLine) }
+
+foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
+    $side = if ($run -in @('client', 'data')) { 'client' } else { 'server' }
+    $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
+    foreach ($mod in ($mods | Where-Object Side -in @('both', $side))) {
+        Copy-Item -LiteralPath (Join-Path $cache $mod.Hash) -Destination (Join-Path $destination $mod.Name)
+    }
+}
+Write-Output $runRoot

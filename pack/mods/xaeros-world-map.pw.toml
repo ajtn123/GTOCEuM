@@ -1,0 +1,13 @@
+name = "Xaero's World Map"
+filename = "xaeroworldmap-neoforge-26.1.2-1.47.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "944089b4a17498e26e9bd26657bd12d5b8a7b213"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9323204
+project-id = 317780
