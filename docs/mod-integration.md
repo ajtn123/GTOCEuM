@@ -53,6 +53,12 @@ The development manifest adds 21 replacement candidates and 10 newly required de
 | Deeper and Darker | World of Silence 1.5.0 | The architect crystal item and recipe registered. The four-plank crafting-table recipe still worked in this profile. Map Echo gear and dimension-dependent progression to the accepted content. |
 | Oculus | Iris 1.11.4 and Sodium 0.9.2 | Both initialized on the client distribution. Verify shader packs and GTO renderer behavior in-game. |
 
+## Better P2P source port
+
+The Better P2P submodule targets Minecraft 26.1.2 with the pack's AE2 26.1.14-beta and Kotlin for Forge 6.5.0. Its GameTest verifies tunnel discovery, linking, renaming, linked-group type changes, unlinking, and Advanced Memory Card crafting and data. The packaged JAR passed the pack GameTest and client-side data initialization. In a fresh single-player world with the full pack, the card opened from the held item, selected the clicked AE2 tunnel, linked two tunnels over NeoForge networking, and retained the selection when resized. [Better P2P fork](https://github.com/ajtn123/BetterP2P/tree/26.1.2)
+
+For local integration, initialize the submodule with `git submodule update --init mods/betterp2p`, then run `./gradlew build` from the submodule with JDK 25 (`gradlew.bat build` on Windows). After staging the pack, copy `mods/betterp2p/build/libs/betterp2p-1.5.3+mc26.1.2.jar` into the `mods/` directories of the development profiles you want to run.
+
 ## Remaining mods requiring source work
 
 | Project | Required result |
@@ -64,7 +70,6 @@ The development manifest adds 21 replacement candidates and 10 newly required de
 | GTORenders | Restore required halos, particles, effects, and related rendering hooks. |
 | Applied Energistics 2 GTO Edition | Carry over the GTO blocking, pattern dispatch, parallel crafting, and storage behavior onto the upstream AE2 base. |
 | Botania GTO Edition | Carry over GTO-specific mana, recipes, and progression onto the accepted Botania stack. |
-| Better P2P | Restore discovery, linking, grouping, permissions, and synchronization of P2P tunnels. |
 | Farmer's Respite | Restore kettle brewing and tea and coffee progression on Farmer's Delight Neoforged. |
 | Ars Meteorites | Restore meteorite summoning, resource cost, loot, and recipe behavior against the selected magic stack. |
 
