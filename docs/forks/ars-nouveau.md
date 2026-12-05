@@ -24,9 +24,13 @@ Use the pack's pinned GeckoLib and Curios builds for the first compatibility che
 
 Generate or convert recipes, tags, loot tables, and quest references from the pinned sources with explicit ID mappings. Keep the Source costs and ingredients in data where the target API supports them. Verify datapack reload, dedicated server startup, and the client configuration in fresh worlds.
 
+The fork's `processResources` task converts legacy recipe ingredient fields during the build. It preserves recipe IDs, outputs, and Source costs. The first check covered all 663 bundled recipes and converted ingredient fields in 610 of them. Source storage and relay-position serialization passed an isolated check against the target classes. Full compilation and gameplay checks are pending.
+
 ## Asset terms
 
 Use the code and assets from `9f77918` and preserve their notices. Upstream `main` reserved the assets in the next commit, `ef7814a`, and later removed the LGPL grant for its code. Pin imports by commit and check any separately licensed files before packaging. GTO documents its own LGPLv3 additions and separate CC BY-NC-SA 3.0 terms for AE2-derived textures. [Pinned license](https://github.com/baileyholl/Ars-Nouveau/blob/9f77918ff2de65f1b7b7ea18a27daf6da544098c/license.txt) · [Asset license change](https://github.com/baileyholl/Ars-Nouveau/commit/ef7814a40f5992c99520b9e0733f5742f3aae739) · [Code license change](https://github.com/baileyholl/Ars-Nouveau/commit/838e8ed19cd3a0429df0bf5260e6d3649be5811b) · [GTO asset provenance](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/README.md#许可证)
+
+Ars Nouveau imported MineColonies pathfinding while that code carried GPLv3. Resolve the terms for distributing the combined port before publication. Preserve the separate BSD notice in the radial menu code and the MIT notices in the easing code in any binary distribution. [Ars import commit](https://github.com/baileyholl/Ars-Nouveau/commit/d760566d73fe60c16650ce228ee7f5a39a0d8e18) · [Historical MineColonies license](https://github.com/ldtteam/minecolonies/blob/d1ebb34de4124bbba9f535c9e3b81b79639b89fd/LICENSE)
 
 ## Ars Meteorites
 
