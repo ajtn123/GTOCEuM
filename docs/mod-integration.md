@@ -189,9 +189,40 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | ExtendedAE GTO Edition | Upstream ExtendedAE 1.1.1 | Review the GTO changes and retained callers before deciding which need a rebase or a core adapter. The regular build is already staged. [Pack pin](../pack/mods/ex-pattern-provider.pw.toml) |
 | Building Gadgets 2 GTO fork | Upstream Building Gadgets 2 26.1.2.4 | Review the fork's changes and retained callers. The regular build is already staged. [Pack pin](../pack/mods/building-gadgets.pw.toml) |
 
-## Deferred
+## Optimization
 
-The 31 standalone optimization projects identified in the original pack are outside the current integration pass. CoroUtil is also deferred because its known consumer, Mobtimizations, is deferred. Check for other consumers before bringing CoroUtil into the target pack.
+The original pack's 31 optimization projects were not ported one for one. The pack instead uses the set below, chosen from the NeoForge 26.1.2 releases. The full pack with GregTech Modern starts on a dedicated server and on the client with this set. [Pack lock](../pack/index.toml)
+
+| Mod | Side | Role |
+| --- | --- | --- |
+| ModernFix 5.27.27 | Client and server | Startup time, memory, and general fixes. GregTech Modern integrates with it. |
+| FerriteCore 9.0.0 | Client and server | Memory use of block states and models. |
+| Lithium 0.24.7 | Client and server | Game logic: entities, AI, block ticks, collisions. |
+| Structure Layout Optimizer 1.1.5 | Client and server | Jigsaw structure generation, for Dungeons Arise and Terralith. Needs Resourceful Config, already in the pack. |
+| AI Improvements 0.5.4 | Client and server | Mob AI goals. |
+| Clumps 26.1.2.1 | Client and server | Merges experience orbs. |
+| FastWorkbench, FastFurnace 10.0.0 and FastSuite 7.0.0 | Client and server | Recipe lookup caching. They need Placebo, already in the pack. |
+| spark 1.10.187 | Client and server | Profiler for finding lag. |
+| Sodium 0.9.2 | Client | Already in the pack as the Iris dependency. |
+| ImmediatelyFast 1.15.3 | Client | Immediate-mode rendering: text, GUIs, entities. |
+| Entity Culling 1.12.2 | Client | Skips hidden entities and block entities. |
+| More Culling 1.7.4 | Client | Culls leaves and other block faces. Needs Cloth Config, already in the pack. |
+| BadOptimizations 3.0.1 | Client | Small client render and tick optimizations. |
+| Gnetum 4.6.5 | Client | Caches the HUD. |
+| Dynamic FPS 3.11.7 | Client | Lowers the frame rate when the window is unfocused or hidden. |
+
+Rejected candidates:
+
+- Moonrise 1.0.3 replaces the chunk system. Open Parties and Claims fails to apply a mixin with it and the server does not start.
+- Sodium Extra and Reese's Sodium Options need the 0.9.4 Sodium beta, newer than the 0.9.2 pinned for Iris.
+- C2ME, ScalableLux and AsyncParticles have only alpha or beta builds and change threading.
+- Krypton, Starlight, Radium, Noisium, Embeddium and several others have no NeoForge 26.1.2 build.
+
+CoroUtil stays out of the pack, because its known consumer, Mobtimizations, has no 26.1.2 build. Check for other consumers before adding it.
+
+### Original optimization projects
+
+These are the original pack's optimization projects, for reference.
 
 | Original project | Original side |
 | --- | --- |

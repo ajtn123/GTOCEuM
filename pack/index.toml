@@ -25,6 +25,11 @@ hash = "1c0885fe4cecad5ce310a1cf01fa821d61bb501e1bb2052d3e26a22a4cdcb8a2"
 metafile = true
 
 [[files]]
+file = "mods/ai-improvements.pw.toml"
+hash = "f7e6f20f1c647cac788b7d1a07f40058fba8b4c4087be68a94076e70be848f72"
+metafile = true
+
+[[files]]
 file = "mods/apotheosis.pw.toml"
 hash = "98ca55f1f029d0a928204f3d77f7744f937fcfb44eb915cefd69d24f906be0f6"
 metafile = true
@@ -75,6 +80,11 @@ hash = "7572ae6ae46de99cf1bb238afef122db94e7fe7773ae45a79fa6a0beca7d9925"
 metafile = true
 
 [[files]]
+file = "mods/badoptimizations.pw.toml"
+hash = "bbd30d0fa6d15e6bdd416eb787b9d9f08a0b2fa23564ccf8c7ae39f410a7b211"
+metafile = true
+
+[[files]]
 file = "mods/balm.pw.toml"
 hash = "ef8f53c356b8b965f407544f98ba1442bcc60903ff31d9af72c14af8890b5d41"
 metafile = true
@@ -117,6 +127,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "d0fae735921d88b89506a481b8368899b0f694a31188d7447428e472e476184d"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "5c08af220231ecdeab389613147837da2219fca23999461d1c1caeecc92752bd"
 metafile = true
 
 [[files]]
@@ -175,6 +190,11 @@ hash = "44cde5b09df0356596fde470501920d8b1ca2dffa57ce296538ce3e0d6047a30"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "8fc9632e9c5dfa183fe0327b441c8b4ad52f3f553921553b231fed7de34b4ef5"
+metafile = true
+
+[[files]]
 file = "mods/easy-villagers.pw.toml"
 hash = "d0040743542967adc999faf3b53f221d0c462e992a1cb4177f9fac68479c3b5b"
 metafile = true
@@ -187,6 +207,11 @@ metafile = true
 [[files]]
 file = "mods/endremastered.pw.toml"
 hash = "61430a7168db74f3aee9f5fea655b1b2991ed71d8090960d7bd88df6f0d2a7fd"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "f668774bbc2579b95c0238b6215e8df7767f5741ddefaf97f5c0a1e3a2a13417"
 metafile = true
 
 [[files]]
@@ -222,6 +247,26 @@ metafile = true
 [[files]]
 file = "mods/farmers-delight-neoforged.pw.toml"
 hash = "abb072c388aac6c27055459d3cf94f8b6b7fba0973d250851e41e01dbe9d6c77"
+metafile = true
+
+[[files]]
+file = "mods/fastfurnace.pw.toml"
+hash = "46318025627dada911fc9f181ec18e7c88ad95e3796d23a450dbff15ec295c76"
+metafile = true
+
+[[files]]
+file = "mods/fastsuite.pw.toml"
+hash = "6d863a6f26a0377bd860cc0fdd9e0ab68022a9eccdf805b0eda2ba3cdfe22b65"
+metafile = true
+
+[[files]]
+file = "mods/fastworkbench.pw.toml"
+hash = "43d36b6c5560e5582bf7479864ecd5929eaa186fad00af2198f9d98cbe89f0d8"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "ecd9e70faca5584f8cb488905c333f9eeef03193674f03692a7bb32f1283fcdc"
 metafile = true
 
 [[files]]
@@ -300,6 +345,11 @@ hash = "27b7d2b614124f6e0d99728aceb2516f33be4b7af12694a362d25f1a3404d82c"
 metafile = true
 
 [[files]]
+file = "mods/gnetum.pw.toml"
+hash = "07d4693b1b190888a54b9d1e5dea390bd6947a968f276c6004b5e2d4b81699ef"
+metafile = true
+
+[[files]]
 file = "mods/guideme.pw.toml"
 hash = "98ab44d98234279f1b054067ea3ea7dc665658f3945c8c2174a7f178e9f2f0c3"
 metafile = true
@@ -312,6 +362,11 @@ metafile = true
 [[files]]
 file = "mods/hide-experimental-warning.pw.toml"
 hash = "168e6a263237776245bf78b4c64596a8599f508183930f9c4445526b2697dfc0"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "f1762e0e539220ad17b1f938afaf351a77c31a451177a7960de138fd028dfb00"
 metafile = true
 
 [[files]]
@@ -365,6 +420,11 @@ hash = "35200a3de9cc907871d9cef2a6ed98882d9d37b0530a54229846554394cd2d20"
 metafile = true
 
 [[files]]
+file = "mods/lithium.pw.toml"
+hash = "adb2963a56af6b46da4c101abbc3225e4c0ec82b17f1cc1fd543765fb9ebe631"
+metafile = true
+
+[[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "3d655e77096471da2b0e71d785ad43d6861847a6984e01a83c0aff82a5774f8f"
 metafile = true
@@ -400,6 +460,11 @@ hash = "4a564e0784f3a60b010f941a42cb3196bf746c3a8f3dda54051dcc1fd4761206"
 metafile = true
 
 [[files]]
+file = "mods/modernfix.pw.toml"
+hash = "2f032543e8dbd5e4d896197f77c3e4f23509e7d42b69b2996aac5a33089173de"
+metafile = true
+
+[[files]]
 file = "mods/modular-routers.pw.toml"
 hash = "0599e58b61792ebd63dc077da3ef5bb118406f45c5d733bcf66ce19edb102041"
 metafile = true
@@ -407,6 +472,11 @@ metafile = true
 [[files]]
 file = "mods/more-red.pw.toml"
 hash = "ce4e46a2bb871dae5f47ccabab2dfbcb2ccab9b03afeb64489c8bc9598424317"
+metafile = true
+
+[[files]]
+file = "mods/moreculling.pw.toml"
+hash = "59e63b9307816b4738f6f807b696984fd9652148e3cf3b20160ac4522dd2d7ce"
 metafile = true
 
 [[files]]
@@ -525,6 +595,11 @@ hash = "c58dd05c3d6948e9bd8b69fbc8ebc3da411dc6a32d4a9197eb323f3b6565a4e7"
 metafile = true
 
 [[files]]
+file = "mods/spark.pw.toml"
+hash = "4f849e035ef73fca068136a355b0594250ecaad7a23e36c807046b47e36858d9"
+metafile = true
+
+[[files]]
 file = "mods/spice-of-life-carrot-edition.pw.toml"
 hash = "8c3ab280a7e307a0ee3edda11ccff50f589ebe13b7a6b15d892cecd9e833a996"
 metafile = true
@@ -537,6 +612,11 @@ metafile = true
 [[files]]
 file = "mods/stellaris.pw.toml"
 hash = "05b1714db1c39837be75176b8d92584238b8d83e65e9d04c958def5da8bb9230"
+metafile = true
+
+[[files]]
+file = "mods/structure-layout-optimizer.pw.toml"
+hash = "d893d85ec6ba9f04c2d993f66419d907a762d87aff8e3866603f8bd271fce42d"
 metafile = true
 
 [[files]]
