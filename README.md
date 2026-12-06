@@ -6,7 +6,7 @@ The integration tables track upgrades, replacements, forks, and remaining gaps. 
 
 ## Development
 
-Install a 64-bit JDK 25. On Windows, `dev.ps1` uses `JAVA_HOME`, the JDK on `PATH`, or a JDK 25 in `local/` or a common installation directory. It keeps the Gradle cache under `local/gradle-home/` by default.
+Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and common JDK installation directories. Gradle uses the shared `~/.gradle` cache by default.
 
 ```powershell
 .\dev.ps1 build

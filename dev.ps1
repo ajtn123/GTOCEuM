@@ -9,8 +9,7 @@ if ($java) {
 $jdkDirectories = @(
     (Join-Path $env:ProgramFiles 'Microsoft'),
     (Join-Path $env:ProgramFiles 'Eclipse Adoptium'),
-    (Join-Path $env:ProgramFiles 'Java'),
-    (Join-Path $PSScriptRoot 'local')
+    (Join-Path $env:ProgramFiles 'Java')
 )
 foreach ($directory in $jdkDirectories) {
     if (Test-Path -LiteralPath $directory -PathType Container) {
@@ -29,16 +28,14 @@ if (-not $jdk) {
 }
 
 $previousJavaHome = $env:JAVA_HOME
-$previousGradleHome = $env:GRADLE_USER_HOME
 try {
     $env:JAVA_HOME = $jdk
-    if (-not $env:GRADLE_USER_HOME) {
-        $env:GRADLE_USER_HOME = Join-Path $PSScriptRoot 'local/gradle-home'
+    $tasks = @($args)
+    if ($tasks.Count -eq 0) {
+        $tasks = @('build')
     }
-    $tasks = if ($args.Count) { $args } else { @('build') }
     & (Join-Path $PSScriptRoot 'core/gradlew.bat') -p (Join-Path $PSScriptRoot 'core') @tasks
     exit $LASTEXITCODE
 } finally {
     $env:JAVA_HOME = $previousJavaHome
-    $env:GRADLE_USER_HOME = $previousGradleHome
 }

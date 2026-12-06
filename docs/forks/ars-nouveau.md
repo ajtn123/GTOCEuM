@@ -6,7 +6,7 @@ Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. Port Ars Nouveau unde
 
 | Reference | Use |
 | --- | --- |
-| Upstream Ars Nouveau 5.4.1 at `9f77918` | Base of the standalone `26.1.2` branch in `mods/ars-nouveau-gto`. This Minecraft 1.21.1 NeoForge revision uses LGPLv3 and precedes the asset license change. [Pinned source and license](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918ff2de65f1b7b7ea18a27daf6da544098c) |
+| Upstream Ars Nouveau 5.4.1 at `9f77918` | Base of the standalone `26.1.2` branch in `mods/ars-nouveau`. This Minecraft 1.21.1 NeoForge revision uses LGPLv3 and precedes the asset license change. [Pinned source and license](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918ff2de65f1b7b7ea18a27daf6da544098c) |
 | Ars Nouveau GTO Edition `1.20` at `dd90ba3` | Behavior reference for GTOCore's 4.12.29 pin. Apply the changes that belong inside Ars Nouveau on `26.1.2-gto` after the standalone port builds and starts. Check Source transfer rules, recipe semantics, rituals, and integrated AE2 storage. [GTO gameplay changes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
 | Build A Spell 1.0.3 | Currently staged for dependency testing. Switch the pack to the direct Ars Nouveau build once the first integration milestone passes. [Pack pin](../../pack/mods/build-a-spell.pw.toml) |
 
@@ -24,7 +24,7 @@ Use the pack's pinned GeckoLib and Curios builds for the first compatibility che
 
 Generate or convert recipes, tags, loot tables, and quest references from the pinned sources with explicit ID mappings. Keep the Source costs and ingredients in data where the target API supports them. Verify datapack reload, dedicated server startup, and the client configuration in fresh worlds.
 
-The fork's `processResources` task converts legacy recipe ingredient fields during the build. It preserves recipe IDs, outputs, and Source costs. The first check covered all 663 bundled recipes and converted ingredient fields in 610 of them. Source storage and relay-position serialization passed an isolated check against the target classes. Full compilation and gameplay checks are pending.
+The fork stores 26.1.2 recipe data directly in its resource files. The one-time migration updated ingredient fields in 610 of 663 recipes. The check compared every field, including outputs, Source costs, and crafting patterns, and confirmed the recipe IDs were preserved. Source storage and relay-position serialization passed an isolated check against the target classes. Full compilation and gameplay checks are pending.
 
 ## Asset terms
 
