@@ -38,11 +38,10 @@ Integrations without a 26.1.2 release are excluded from compilation in `build.gr
 
 ## Local build
 
-Use JDK 25. Gradle 9.2.1, ModDevGradle 2.0.149, and Lombok 1.18.42 come from the build. `mavenLocal()` resolves first, so publish the two source-built dependencies before compiling:
+Use JDK 25. Gradle 9.2.1, ModDevGradle 2.0.149, and Lombok 1.18.42 come from the build. `mavenLocal()` resolves first, so publish ModularUI before compiling. Registrate `MC26.1-1.5.7` comes from Registrate's own Maven, `maven.gegy.dev/releases`; it is built from `26.1/dev` at `dcc30fa`. [Registrate source](https://github.com/tterrag1098/Registrate/tree/dcc30fa)
 
-1. Registrate: no 26.1 artifact is published. Clone `tterrag1098/Registrate`, check out `26.1/dev` at `dcc30fa`, and run `gradlew.bat publishToMavenLocal`. The version comes from `git describe`, so set `registrate` in `gradle/forge.versions.toml` to the version that appears under `~/.m2/repository/com/tterrag/registrate/Registrate/`. [Registrate source](https://github.com/tterrag1098/Registrate/tree/dcc30fa)
-2. ModularUI: run `gradlew.bat publishToMavenLocal` in `mods/modularui`. [ModularUI port](modularui.md)
-3. GregTech Modern: run `gradlew.bat compileJava` in `mods/gregtech-modern`.
+1. ModularUI: run `gradlew.bat publishToMavenLocal` in `mods/modularui`. [ModularUI port](modularui.md)
+2. GregTech Modern: run `gradlew.bat compileJava` in `mods/gregtech-modern`.
 
 ## License and asset terms
 

@@ -166,7 +166,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Dependency | Source | Use |
 | --- | --- | --- |
 | ModularUI | `mods/modularui`, published with `publishToMavenLocal` | GregTech Modern's GUI library. [Port details](forks/modularui.md) |
-| Registrate | `tterrag1098/Registrate` `26.1/dev` at `dcc30fa`, published with `publishToMavenLocal` | GregTech Modern's registration library, embedded through jarJar under MPL-2.0. No 26.1 artifact is published. [Build steps](forks/gregtech-modern.md#local-build) |
 
 ### Source work pending
 
