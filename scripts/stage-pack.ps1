@@ -1,5 +1,9 @@
 param(
-    [string] $PackDirectory = (Join-Path $PSScriptRoot '../pack')
+    [string] $PackDirectory = (Join-Path $PSScriptRoot '../pack'),
+    # Build the local fork mods listed in local-mods.json before staging them.
+    [switch] $BuildLocalMods,
+    # Stage only the pinned mods.
+    [switch] $SkipLocalMods
 )
 
 $ErrorActionPreference = 'Stop'
@@ -55,6 +59,30 @@ if (@($mods).Count -ne @(Get-ChildItem (Join-Path $pack 'mods') -Filter '*.pw.to
 $duplicates = $mods | Group-Object Name | Where-Object Count -gt 1
 if ($duplicates) { throw "Duplicate mod filenames: $($duplicates.Name -join ', ')" }
 
+# Fork mods built from the submodules under mods/. packwiz cannot pin a local file, so they are listed in
+# local-mods.json and copied from their build output.
+$localMods = @()
+if (-not $SkipLocalMods) {
+    foreach ($localMod in (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'local-mods.json') -Raw | ConvertFrom-Json)) {
+        $project = Join-Path $workspace $localMod.project
+        if (-not (Test-Path -LiteralPath (Join-Path $project 'gradlew.bat') -PathType Leaf)) {
+            throw "$($localMod.name): $($localMod.project) is not checked out. Run git submodule update --init $($localMod.project)."
+        }
+        if ($BuildLocalMods) {
+            & (Join-Path $project 'gradlew.bat') -p $project $localMod.task
+            if ($LASTEXITCODE -ne 0) { throw "$($localMod.name): the $($localMod.task) task failed" }
+        }
+        $pattern = Join-Path $project $localMod.jar
+        $jars = @(Get-ChildItem -Path $pattern -File -ErrorAction SilentlyContinue)
+        if ($jars.Count -ne 1) {
+            throw "$($localMod.name): expected one JAR at $pattern, found $($jars.Count). Build it, or pass -BuildLocalMods."
+        }
+        $localMods += [pscustomobject]@{
+            Name = $localMod.name; Side = $localMod.side; Path = $jars[0].FullName; Pattern = Split-Path -Leaf $localMod.jar
+        }
+    }
+}
+
 $failures = $mods | ForEach-Object -Parallel {
     $mod = $_
     $target = Join-Path $using:cache $mod.Hash
@@ -81,6 +109,11 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
     foreach ($mod in ($mods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath (Join-Path $cache $mod.Hash) -Destination (Join-Path $destination $mod.Name)
+    }
+    foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
+        # replace an earlier build, which may carry another version in its name
+        Get-ChildItem -Path (Join-Path $destination $localMod.Pattern) -File | Remove-Item
+        Copy-Item -LiteralPath $localMod.Path -Destination $destination
     }
     if ($loaderEntry.Success) {
         $config = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/config")).FullName

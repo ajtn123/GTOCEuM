@@ -1,6 +1,6 @@
 # NeoForge 26.1.2 mod integration
 
-The reference is GregTech Odyssey at `45d9454`. GTOCEuM targets fresh worlds on Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The default pack stages 116 client JARs and 98 server JARs. The Better P2P source build is staged separately for local testing. [Pack lock](../pack/index.toml)
+The reference is GregTech Odyssey at `45d9454`. GTOCEuM targets fresh worlds on Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The default pack stages 133 client JARs and 109 server JARs, GregTech Modern included. The Better P2P source build is staged separately for local testing. [Pack lock](../pack/index.toml)
 
 ## Upgraded
 

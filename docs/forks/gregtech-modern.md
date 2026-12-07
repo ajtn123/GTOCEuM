@@ -57,6 +57,7 @@ Use JDK 25. Gradle 9.2.1, ModDevGradle 2.0.149, and Lombok 1.18.42 come from the
 
 1. ModularUI: run `gradlew.bat publishToMavenLocal` in `mods/modularui`. [ModularUI port](modularui.md)
 2. GregTech Modern: run `gradlew.bat compileJava` in `mods/gregtech-modern`. `runGameTestServer` runs the GameTests, and `runData` regenerates `src/generated/resources`.
+3. Pack: `scripts/stage-pack.ps1 -BuildLocalMods` builds the GregTech Modern JAR and stages it with the pinned mods. LDLib2 and Configuration come from the pack. [Pack smoke test](../../README.md#pack-smoke-test)
 
 ## License and asset terms
 

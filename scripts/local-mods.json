@@ -1,0 +1,9 @@
+[
+    {
+        "name": "GregTech Modern",
+        "project": "mods/gregtech-modern",
+        "task": "jar",
+        "jar": "build/libs/gtceu-26.1.2-*.jar",
+        "side": "both"
+    }
+]

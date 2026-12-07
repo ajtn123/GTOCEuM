@@ -24,7 +24,7 @@ The first build downloads and recompiles Minecraft. If NeoForm reports a write e
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and packaged loader config into separate client and server development profiles under `local/pack-runs/`.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and packaged loader config into separate client and server development profiles under `local/pack-runs/`. It also installs the fork mods listed in `scripts/local-mods.json` from their build output. Currently that is GregTech Modern, which bundles ModularUI and Registrate. Pass `-BuildLocalMods` to build them first; this needs `JAVA_HOME` set to JDK 25 and ModularUI published to Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1
