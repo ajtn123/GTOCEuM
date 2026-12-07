@@ -1,6 +1,6 @@
 # GregTech Modern GTO Edition port plan
 
-Rebuild the gameplay of GregTech Modern GTO Edition on the `26.1.2-gto` branch of `mods/gregtech-modern`, which starts from `26.1.2` at `91e8efce`. Gameplay must match the GTO edition that GregTech Odyssey ships. The architecture and the implementation are free to differ: the work is written against GregTech Modern 8, not replayed from GTO's 581 commits. [GregTech Modern port](gregtech-modern.md)
+Rebuild the gameplay of GregTech Modern GTO Edition on the `26.1.2-gto` branch of `mods/gregtech-modern`, which starts from `26.1.2` at `91e8efce`. Keep GregTech Modern 8's behavior, and change it only where the GTO edition changed it on purpose for gameplay. The architecture and the implementation are free to differ: the work is written against GregTech Modern 8, not replayed from GTO's 581 commits. [GregTech Modern port](gregtech-modern.md)
 
 ## References
 
@@ -16,7 +16,8 @@ Use the latest revision of each source. Check for newer ones before each phase.
 ## Approach
 
 - **Port behavior, not code.** Each GTO change is written against GregTech Modern 8's systems: ModularUI, GregTech's own sync and save code, Registrate 26.1 and GregTech's recipe lookup. GTO code is copied only where it fits as is. Copied code keeps LGPLv3 and credits the GTO edition.
-- **Check parity with data.** The same dump runs on upstream 1.7.0, the GTO edition and `26.1.2-gto`. A three-way report classifies each difference as GTO's change, upstream's change, or both. Every GTO change is a port item, an accepted difference listed in this file, or a bug. [Parity tools](../../scripts/parity/README.md)
+- **Port only intended gameplay changes.** Before porting a difference, read the GTO commit that made it. Dedicated commits and deliberate edits count. Side effects of refactors, recipe ID collisions and inlining slips do not, and neither do changes to implementation only, such as item ID layouts. Upstream's changes since 1.7.0 stay.
+- **Check parity with data.** The same dump runs on upstream 1.7.0, the GTO edition and `26.1.2-gto`. A three-way report classifies each difference as GTO's change, upstream's change, or both. Every GTO change is a port item or a difference listed in this file with its reason. [Parity tools](../../scripts/parity/README.md)
 - **Split the work with the GTOCEuM core.** GregTech keeps what GTO changed inside GregTech. Content GTOCore owns stays with the core port. GregTech adds the hooks the core needs, designed from what the core does rather than from GTO's API. 384 of the 643 GregTech classes GTOCore-Main imports do not exist in GregTech Modern 8.
 - **One feature per commit or short series** on `26.1.2-gto`, using Conventional Commits. Rebase the branch onto `26.1.2` when the base moves.
 
@@ -51,26 +52,28 @@ First report, GTO 26.11.29 against `26.1.2-gto` at `a71c1967`:
 | Covers | Advanced machine controller, recipe handler control | |
 | Config | `shouldWeatherOrTerrainExplosion` on; 4 options added (`dualChamberPressurizationMode`, `superStorageInteraction`, UI scheme and textures); hazards, ghost circuit and dumps removed | 6 defaults changed, such as ordered Assembly Line fluids and harder advanced iron recipes |
 
-Accepted differences: the glass block solidifier keeps its own recipe (12 ticks, 4 EU/t). In the GTO edition, the generic material block recipe overwrites it by sharing its ID (20 ticks, 7 EU/t).
+Differences kept, because GTO did not make them on purpose:
+- Distillery recipes generated from the distillation tower take twice the tower's duration. GTO's recipe refactor (`03d53193`) deleted `OverclockingLogic` and inlined `STD_DURATION_FACTOR` (0.5) where `STD_DURATION_FACTOR_INV` (2.0) was used, so its distillery recipes run four times faster.
+- The glass block solidifier keeps its own recipe (12 ticks, 4 EU/t). In the GTO edition, the generic material block recipe overwrites it by sharing its ID (20 ticks, 7 EU/t).
 
-Upstream's recipe changes are a gameplay difference from GTO. Recycling follows each item's crafting recipe, so it follows once crafting matches. Decide the rest per group in step 1. The dump does not cover crafting-table recipes yet.
+Upstream's changes since 1.7.0 stay, including its recipes and its content. The dump does not cover crafting-table recipes yet.
 
 ### 1. Content set and IDs
 
-Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance pipelines are removed (`9ea6ae0a`). Also ported: distillery recipes at half the tower's duration (`fd179ffe`), and machine explosions in rain on by default (`9d4d203e`).
-
+Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance pipelines are removed (`9ea6ae0a`), and machine explosions in rain and near fire are on by default (`9d4d203e`). GTO turned that default on in `f8001b17`, together with moving the check to an async tick.
 
 | Group | Plan |
 | --- | --- |
 | Removed by GTO and re-added by GTOCore: 21 GCYM large machines, the Alloy Blast Smelter, Mega Blast Furnace, Mega Vacuum Freezer, parallel hatches and ME parts | Keep them in GregTech until the core port has its own versions. Then a GregTech option skips registering them. Which side owns them is the core port's decision. |
-| Removed by GTO with no replacement: energy converters, passthrough hatches, ducts, long-distance pipelines | Remove them and their recipes. |
-| `turbine_rotor` | GTO replaced the single item, which kept its material in NBT, with one rotor item per material. Do the same. |
-| Added by upstream after 1.7.0 and absent from GTO: spoolers, welders, wireless chargers, monitors, spoilage, hydraulic armour, the Rotary Hearth Furnace, the equipment foundry, pipe casting molds, the wireless transmitter cover, composite and smart filters | Hide them and remove their recipes, unless the core port uses them. Turn spoilage off by default. |
-| Armour IDs: GTO kept `nanomuscle_*` and `quarktech_*`; GregTech Modern 8 renamed them `nano_fiber_*` and `quark_matter_*` | Keep the GregTech Modern 8 IDs and add the mapping to the conversion tables. Add GTO's `advanced_*` pieces as new items. |
+| Removed by GTO with no replacement: energy converters (`8e5fbd24`), passthrough hatches (`f7d37163`), long-distance pipelines (`71fd1ab5`) | Removed. |
+| Pollution: GTO deleted environmental hazards, ducts and their recipe condition (`c49d9ac2`). Material hazards and medical conditions stay. | Remove them. GregTech Modern 8 has environmental hazards off by default, so the visible change is the ducts. |
+| `turbine_rotor` | GTO replaced the single item, which kept its material in NBT, with one rotor item per material. Keep GregTech Modern 8's item unless coated rotors need the split. |
+| Added by upstream after 1.7.0 and absent from GTO: spoolers, welders, wireless chargers, monitors, spoilage, hydraulic armour, the Rotary Hearth Furnace, the equipment foundry, pipe casting molds, the wireless transmitter cover, composite and smart filters | Keep them. |
+| Armour IDs: GTO kept `nanomuscle_*` and `quarktech_*`; GregTech Modern 8 renamed them `nano_fiber_*` and `quark_matter_*` | Keep the GregTech Modern 8 IDs. Add GTO's `advanced_*` pieces as new items. |
 
 ### 2. Mechanics
 
-The highest priority. Verify each mechanic with a GameTest and the parity dump.
+The highest priority. Port each mechanic only after checking that GTO changed it on purpose, and verify it with a GameTest and the parity dump.
 
 | Area | GTO behavior | GTO commits |
 | --- | --- | --- |
@@ -84,8 +87,8 @@ The highest priority. Verify each mechanic with a GameTest and the parity dump.
 | Covers and filters | Advanced machine controller cover; recipe handler control cover; item ID, NBT and durability filters; fluid ID filter; filters working on output buses; side output settings | `3407ed8e`, `da69c5d3`, `d3534701` |
 | Tools and armour | Declarative tool system, chainsaws from MV to IV, Nano Saber I to IV, reworked nano and quark armour, 16 A charging, jetpack hover toggle, infinite spray can, data stick settings | `dbf251f2`, `77298573`, `3a6ba023`, `b4d2cb0b`, `a93e1b63` |
 | Mining | Enchantment slots on miners; crushing post-processing only on the Large Miner; no miner pipes | `896fbeef`, `efd4298b`, `3c7a1957` |
-| Removed systems | Pollution and environmental hazards, prospection data sharing. Bedrock fluid veins moved to GTOCore. | `c49d9ac2`, `b5b1dff2`, `c22426989` |
-| Config defaults | Match the reference, for example `shouldWeatherOrTerrainExplosion = true` | From the dump |
+| Removed systems | Prospection data sharing. Bedrock fluid veins moved to GTOCore. Pollution is in step 1. | `b5b1dff2`, `c22426989` |
+| Config defaults | Defaults GTO changed on purpose. Upstream's changed defaults stay. | From the dump |
 
 The commit hashes point to where to read GTO's behavior. Search the history for each area as its work starts.
 
@@ -110,7 +113,7 @@ These come last. Visuals: the Assembly Line beam colour (`assemblyLineLaser`), m
 ## Verification
 
 - **GameTests:** `runGameTestServer` keeps passing. Add a test for each mechanic in step 2.
-- **Parity:** the dump diff is empty, apart from the accepted differences listed here.
+- **Parity:** every remaining GTO-class difference in the report is listed here with its reason.
 - **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test)
 
 ## Licenses
