@@ -159,7 +159,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Project | GTOCEuM fork | Integration status |
 | --- | --- | --- |
 | Better P2P | `26.1.2` at `e5a5d76` | Built and verified with regular AE2. Available as a submodule and local JAR. [Port details](forks/better-p2p.md) |
-| ModularUI | `26.1.2` at `bdd28b4`, from upstream 3.3.1 | Compiles, and GregTech Modern's machine screens and schema page work in the client. Required by GregTech Modern 8. [Port details](forks/modularui.md) |
+| ModularUI | `26.1.2` at `2a5faed`, from upstream 3.3.1 | Compiles, and GregTech Modern's machine screens and schema page work in the client. Required by GregTech Modern 8. [Port details](forks/modularui.md) |
 
 ### Source-built dependencies
 

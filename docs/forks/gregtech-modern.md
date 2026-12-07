@@ -14,7 +14,7 @@ GTOCore needs a rewrite against GregTech Modern 8. Of its files, 1,224 import GT
 
 ## Status
 
-The `26.1.2` branch compiles, generates its data, and runs. 67 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `22681195` (bloom). Access transformers are validated again.
+The `26.1.2` branch compiles, generates its data, and runs. 69 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `216c8ca6` (Iris note). Access transformers are validated again.
 
 | Check | Result |
 | --- | --- |
@@ -26,13 +26,13 @@ The `26.1.2` branch compiles, generates its data, and runs. 67 commits sit on to
 
 | Integration | State |
 | --- | --- |
-| JEI, Jade, AE2, Curios, KubeJS 8, CC: Tweaked | Ported. The JEI multiblock preview renders. |
+| JEI, Jade, AE2, Curios, KubeJS 8, CC: Tweaked | Ported. The JEI multiblock preview renders, parts list included. |
 | Xaero's Minimap and World Map | Ported. Ore veins show as map icons with tooltips. |
 | ModernFix | Ported. |
 | FTB Library, Teams, and Quests | Compiled against 26.1.2. |
 | EMI and Embeddium | Removed. They are not in the pack. |
 | Create, Sable, JourneyMap, FTB Chunks, Argonauts, Heracles | Excluded from compilation in `build.gradle`, so they can be re-enabled later. None is in the pack. |
-| Sodium and Iris | Bloom faces are copied from Sodium's chunk meshing. GT's custom chunk passes are excluded: after the bloom port they only served the Sodium face layer pass. Normal machine and pipe rendering matches vanilla under Sodium. Bloom is off while an Iris shader pack is in use, as before 26.1. |
+| Sodium and Iris | Bloom faces are copied from Sodium's chunk meshing. GT's custom chunk passes are excluded: after the bloom port they only served the Sodium face layer pass. Normal machine and pipe rendering matches vanilla under Sodium. Machine overlays render without z-fighting under Sodium, near and at 16 blocks. Bloom is off while an Iris shader pack is in use, as before 26.1. GT's pipelines are assigned to Iris programs through its API, so Iris logs no missing programs for them. |
 
 ## 26.1 behavior notes
 

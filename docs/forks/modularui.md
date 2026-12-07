@@ -1,6 +1,6 @@
 # ModularUI source port
 
-ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The submodule in `mods/modularui` targets Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. GTOCEuM pins the fork's `26.1.2` branch at `bdd28b4`, which starts from upstream `1.21.1` at `7ea7292` (ModularUI 3.3.1). [Fork commit](https://github.com/ajtn123/ModularUI-Modern/commit/bdd28b4592cf9f6fbc8680b9f9f0f78d08b5e5af) · [Upstream base](https://github.com/brachy84/ModularUI-Modern/tree/7ea7292ffca915bb2f52a39fb0d3f71bb6ab10be)
+ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The submodule in `mods/modularui` targets Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. GTOCEuM pins the fork's `26.1.2` branch at `2a5faed`, which starts from upstream `1.21.1` at `7ea7292` (ModularUI 3.3.1). [Fork commit](https://github.com/ajtn123/ModularUI-Modern/commit/2a5faed58bbafa05bfe129c3e8847191dad511ed) · [Upstream base](https://github.com/brachy84/ModularUI-Modern/tree/7ea7292ffca915bb2f52a39fb0d3f71bb6ab10be)
 
 ## Verification
 
@@ -22,6 +22,8 @@ ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The sub
 | Access transformers | Remove `final` from `MutableComponent` so `ModularComponent` keeps its API, and from `AbstractContainerScreen.imageWidth` and `imageHeight`. |
 | Schema renderer | `SchemaRenderer` draws through a picture-in-picture renderer with a perspective projection. GregTech Modern's multiblock previews use it. |
 | Recipe access | The `WorldLoader` mixin hooks the head of `ReloadableServerResources.loadResources`, since clients have no recipe manager. |
+| Text | `GuiDraw.drawText(String)` applies `§` formatting codes, as `Font.drawInBatch` did before 26.1. |
+| JEI slots | A recipe viewer slot that JEI gave no slot, because it was created after the recipe layout, draws its first item and count. Upstream drew nothing there, which left GregTech Modern's multiblock parts list empty under JEI. |
 
 Fluid slots still use NeoForge's deprecated `IFluidTank` and `IFluidHandler` API. Moving to the transfer API changes ModularUI's public API and is deferred.
 
@@ -39,4 +41,4 @@ With JDK 25, run `gradlew.bat publishToMavenLocal` from the submodule. It publis
 
 ## License
 
-ModularUI uses LGPLv3. The fork keeps the upstream `LICENSE` and notices. [Pinned license](https://github.com/ajtn123/ModularUI-Modern/blob/bdd28b4592cf9f6fbc8680b9f9f0f78d08b5e5af/LICENSE)
+ModularUI uses LGPLv3. The fork keeps the upstream `LICENSE` and notices. [Pinned license](https://github.com/ajtn123/ModularUI-Modern/blob/2a5faed58bbafa05bfe129c3e8847191dad511ed/LICENSE)
