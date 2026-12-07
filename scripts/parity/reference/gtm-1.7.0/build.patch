@@ -1,0 +1,22 @@
+diff --git a/gradle/scripts/moddevgradle.gradle b/gradle/scripts/moddevgradle.gradle
+index aac87531c..74886b55d 100644
+--- a/gradle/scripts/moddevgradle.gradle
++++ b/gradle/scripts/moddevgradle.gradle
+@@ -77,6 +77,17 @@ legacyForge {
+             systemProperty('forge.enabledGameTestNamespaces', project.mod_id)
+         }
+ 
++        parityDump {
++            type = "gameTestServer"
++            sourceSet = sourceSets.main
++            ideName = "Parity Dump"
++
++            gameDirectory.set(file('run/parity'))
++            systemProperty('forge.enabledGameTestNamespaces', project.mod_id)
++            systemProperty('gtceu.parityDump', file('build/parity').absolutePath)
++            systemProperty('gtceu.parityDump.exit', 'true')
++        }
++
+         data {
+             data()
+             sourceSet = sourceSets.main

@@ -1,0 +1,35 @@
+diff --git a/dependencies.gradle b/dependencies.gradle
+index 2de7a843a..ef23c12ae 100644
+--- a/dependencies.gradle
++++ b/dependencies.gradle
+@@ -24,7 +24,7 @@ dependencies {
+ 
+     modRuntimeOnly("curse.maven:spark-361579:4738952")
+     modRuntimeOnly("curse.maven:modernfix-790626:9597914")
+-    modRuntimeOnly("dev:jecharacters:1.20.1-forge-4.5.11-dev-shadow")
++    // parity dump: client-only, breaks the server // modRuntimeOnly("dev:jecharacters:1.20.1-forge-4.5.11-dev-shadow")
+ 
+     modCompileOnly("mezz.jei:jei-1.20.1-forge-api:15.59.0.212")
+     modCompileOnly("mezz.jei:jei-1.20.1-common-api:15.59.0.212")
+diff --git a/gradle/scripts/moddevgradle.gradle b/gradle/scripts/moddevgradle.gradle
+index d383a97e1..561882497 100644
+--- a/gradle/scripts/moddevgradle.gradle
++++ b/gradle/scripts/moddevgradle.gradle
+@@ -42,6 +42,17 @@ legacyForge {
+             systemProperty('forge.enabledGameTestNamespaces', project.mod_id)
+         }
+ 
++        parityDump {
++            type = "gameTestServer"
++            sourceSet = sourceSets.main
++            ideName = "Parity Dump"
++
++            gameDirectory.set(file('run/parity'))
++            systemProperty('forge.enabledGameTestNamespaces', project.mod_id)
++            systemProperty('gtceu.parityDump', file('build/parity').absolutePath)
++            systemProperty('gtceu.parityDump.exit', 'true')
++        }
++
+         data {
+             data()
+             sourceSet = sourceSets.main

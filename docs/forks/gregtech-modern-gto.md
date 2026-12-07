@@ -1,20 +1,22 @@
 # GregTech Modern GTO Edition port plan
 
-Rebuild the gameplay of GregTech Modern GTO Edition on the `26.1.2-gto` branch of `mods/gregtech-modern`, which starts from `26.1.2` at `216c8ca6`. Gameplay must match the GTO edition that GregTech Odyssey ships. The architecture and the implementation are free to differ: the work is written against GregTech Modern 8, not replayed from GTO's 581 commits. [GregTech Modern port](gregtech-modern.md)
+Rebuild the gameplay of GregTech Modern GTO Edition on the `26.1.2-gto` branch of `mods/gregtech-modern`, which starts from `26.1.2` at `91e8efce`. Gameplay must match the GTO edition that GregTech Odyssey ships. The architecture and the implementation are free to differ: the work is written against GregTech Modern 8, not replayed from GTO's 581 commits. [GregTech Modern port](gregtech-modern.md)
 
 ## References
 
+Use the latest revision of each source. Check for newer ones before each phase.
+
 | Reference | Use |
 | --- | --- |
-| GTO edition 26.10.70 at `da69c5d3` | Behavior reference. GregTech Odyssey 0.6.0-dev21 pins this build (pack commit `2f00258`). [Source](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/da69c5d36) |
-| GTO edition 26.11.29, `gto` head at `8b8b8acd` | Later fixes and features. GTOCore-Main pins it. Take changes made after 26.10.70 only when the GTOCEuM core needs them. |
-| Upstream 1.7.0 at `5c18ed93` | GTO's branch point. Diff against it to separate GTO's changes from upstream's. |
-| `26.1.2` at `216c8ca6` | Base: upstream 8.0.0 ported to 26.1.2. |
+| GTO edition 26.11.29, `gto` head at `8b8b8acd` | Behavior reference. GTOCore-Main's `0.6.0` head (`a5edd56b`) pins this version. [Source](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/8b8b8acd0) |
+| Upstream 1.7.0 at `5c18ed93` | GTO's branch point. The parity report uses it to tell GTO's changes from upstream's. |
+| Upstream `1.21` head at `7cc39c93` | The base's upstream. Its two commits after `d49b4309` are on `26.1.2` (`e9becb1d`, `91e8efce`). |
+| `26.1.2` at `91e8efce` | Base: upstream 8.0.0 and later fixes, ported to 26.1.2. |
 
 ## Approach
 
 - **Port behavior, not code.** Each GTO change is written against GregTech Modern 8's systems: ModularUI, GregTech's own sync and save code, Registrate 26.1 and GregTech's recipe lookup. GTO code is copied only where it fits as is. Copied code keeps LGPLv3 and credits the GTO edition.
-- **Check parity with data.** A dump tool exports the same data from the reference and from `26.1.2-gto`. Every difference is a port item, an accepted difference listed in this file, or a bug.
+- **Check parity with data.** The same dump runs on upstream 1.7.0, the GTO edition and `26.1.2-gto`. A three-way report classifies each difference as GTO's change, upstream's change, or both. Every GTO change is a port item, an accepted difference listed in this file, or a bug. [Parity tools](../../scripts/parity/README.md)
 - **Split the work with the GTOCEuM core.** GregTech keeps what GTO changed inside GregTech. Content GTOCore owns stays with the core port. GregTech adds the hooks the core needs, designed from what the core does rather than from GTO's API. 384 of the 643 GregTech classes GTOCore-Main imports do not exist in GregTech Modern 8.
 - **One feature per commit or short series** on `26.1.2-gto`, using Conventional Commits. Rebase the branch onto `26.1.2` when the base moves.
 
@@ -36,15 +38,20 @@ None of GTO's libraries is ported. Each is replaced or dropped.
 
 ## Port order
 
-### 0. Setup and parity dump
+### 0. Setup and parity dump (done)
 
-Add a dump that writes these as sorted JSON:
-- registries: blocks, items, machines with tier, amperage and slot counts, covers;
-- materials, with flags and properties;
-- recipes, by ID, with inputs, outputs, EU/t, duration, chances and conditions;
-- tags and config defaults.
+`runParityDump` on `26.1.2-gto` writes registries, machines, covers, recipe types, recipes, materials, tags and config. Matching dumpers run on the 1.20.1 references. `scripts/parity/compare.py` writes the report.
 
-Run it on `26.1.2-gto` and on a 1.20.1 server that has the 26.10.70 jar and only the libraries it needs, without GTOCore. Commit the reference dump under `local/` and a script that diffs the two.
+First report, GTO 26.11.29 against `26.1.2-gto` at `a71c1967`:
+
+| Area | GTO's changes | Upstream's changes since 1.7.0 |
+| --- | --- | --- |
+| Blocks and items | 30 blocks and 164 items added, 123 blocks removed | 238 items added, 168 removed or renamed |
+| Recipes | 470 assembler recipes and the chainsaw recycling added; 397 field changes in matched recipes, mostly 4× faster distillery recipes, recycling of items whose crafting changed, no research scanning data, and `disable_distillery` on liquid air | About 4,500 recipes added (welder, spooler, ore variants per stone, recycling) and 3,850 field changes, mostly recycling |
+| Covers | Advanced machine controller, recipe handler control | |
+| Config | `shouldWeatherOrTerrainExplosion` on; 4 options added (`dualChamberPressurizationMode`, `superStorageInteraction`, UI scheme and textures); hazards, ghost circuit and dumps removed | 6 defaults changed, such as ordered Assembly Line fluids and harder advanced iron recipes |
+
+Upstream's recipe changes are a gameplay difference from GTO. Recycling follows each item's crafting recipe, so it follows once crafting matches. Decide the rest per group in step 1. The dump does not cover crafting-table recipes yet.
 
 ### 1. Content set and IDs
 
