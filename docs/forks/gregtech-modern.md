@@ -14,34 +14,49 @@ GTOCore needs a rewrite against GregTech Modern 8. Of its files, 1,224 import GT
 
 ## Status
 
-The `26.1.2` branch builds its dependencies, and the mechanical renames are done. It does not compile yet.
+The `26.1.2` branch compiles, generates its data, and runs. 63 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `6c56d488` (GameTests).
 
-| Commit | Change |
+| Check | Result |
 | --- | --- |
-| `c4fff042` | Targets 26.1.2 with JEI 29.54.0.123, AE2 26.1.14-beta, KubeJS 26.1.2-8.0.8 with Rhino 2101.2.8-build.91, Curios 15.0.0+26.1.2, Jade 26.1.12, FTB Library, Teams, Quests, and Chunks, Xaero's maps, and CC: Tweaked 1.120.0. Configuration is no longer embedded because the pack ships it. |
-| `3b788157` | Renames `ResourceLocation` to `Identifier`, `GuiGraphics` to `GuiGraphicsExtractor`, `ClickType` to `ContainerInput`, moves the `RenderType` package and `Util`, and switches the vanilla nullness annotations to JSpecify `@NullMarked`. |
+| Data generation | `runData` runs, and the generated resources are committed. |
+| Dedicated server | Starts and loads a world. 179 recipes for UEV and higher fail to parse, because 26.1 rejects their empty `gtceu:circuits/<tier>` tags. Before 26.1 they loaded but could not be crafted, so gameplay is the same. |
+| Client | Opens a world. Machines, their ModularUI screens, the schema page, covers, pipes, and machine items render, also under Sodium 0.9.2. |
+| GameTests | `runGameTestServer` passes all 178 required tests. |
 
-Integrations without a 26.1.2 release are excluded from compilation in `build.gradle` rather than deleted, so they can be re-enabled later. They are Create, Sable, Embeddium, ModernFix, Sodium, EMI, and JourneyMap, plus their mixins, `ArgonautsOwner`, and `HeraclesQuestCondition`. The pack ships Sodium 0.9.2, and GregTech Modern declared Sodium below 0.9. Access transformer validation is off until the targets removed in 26.1 are fixed.
+| Integration | State |
+| --- | --- |
+| JEI, Jade, AE2, Curios, KubeJS 8, CC: Tweaked | Ported. The JEI multiblock preview renders. |
+| Xaero's Minimap and World Map | Ported. Ore veins show as map icons with tooltips. |
+| ModernFix | Ported. |
+| FTB Library, Teams, and Quests | Compiled against 26.1.2. |
+| EMI and Embeddium | Removed. They are not in the pack. |
+| Create, Sable, JourneyMap, FTB Chunks, Argonauts, Heracles | Excluded from compilation in `build.gradle`, so they can be re-enabled later. None is in the pack. |
+| Sodium and Iris | GT's custom chunk passes are excluded, because they only serve bloom. Normal machine and pipe rendering matches vanilla under Sodium. |
 
-## Port order
+## 26.1 behavior notes
+
+- Bloom is off: `BloomShaderManager.isBloomActive()` returns false, and its renderer, listeners, mixins, and chunk passes are excluded.
+- 26.1 no longer passes the changed neighbor's position to `neighborChanged`. `NeighborUpdateSource` records it, so pipes recheck only the changed side.
+- GT saved data moved to `data/gtceu/<name>.dat` in each dimension folder. Data from an upgraded world is read from its old path and saved at the new one.
+- Vanilla containers expose copies of their stacks through NeoForge's resource handlers. Spoilage wraps them as modifiable handlers, so items in chests still spoil.
+- The GameTests keep their pre-26.1 positions, one block below the structure. The registration in `gametest/framework` replaces NeoForge's removed `@GameTestHolder` support. The 26.1 test area is enclosed in barriers, floor included.
+- KubeJS 8 has no recipe stages, and 26.1 has no mipped-cutout layer.
+
+## Remaining work
 
 | Work | Scope |
 | --- | --- |
-| Small API moves | `InteractionResult`, `ValueInput` and `ValueOutput` persistence, client and loader accessors, registry tag lookups, recipe access through `ServerLevel.recipeAccess()`, game rules, and block and item property IDs. |
-| Recipes and KubeJS | `api/recipe`, `data/recipe`, and `integration/kjs`. |
-| Items and armor | The equipment and armor material rework. |
-| Machines, covers, and screens | The sync system and the ModularUI screens. |
-| Datagen | Vanilla 26.1 model generators and Registrate 26.1 providers replace the NeoForge model builders. |
-| Client models and rendering | Machine, pipe, and facade models move to `BlockStateModel` and quad collections. Also bloom and particles. This is the largest and riskiest part. |
-| Integrations | Jade, AE2, maps, JEI, and CC: Tweaked. |
-| Tests and load checks | `gradlew test` boots the mod in NeoForge, then `runGameTestServer`. |
+| Bloom | Port the bloom renderer and chunk passes to 26.1 render pipelines. |
+| Access transformers | Validation is off in `moddevgradle.gradle` until the entries whose targets 26.1 removed are dropped. |
+| Code review | The geode provider passes a null level to state providers, and the fluid model references client classes from common code. |
+| GTO changes | Replay GTO's changes on `26.1.2-gto`. |
 
 ## Local build
 
 Use JDK 25. Gradle 9.2.1, ModDevGradle 2.0.149, and Lombok 1.18.42 come from the build. `mavenLocal()` resolves first, so publish ModularUI before compiling. Registrate `MC26.1-1.5.7` comes from Registrate's own Maven, `maven.gegy.dev/releases`; it is built from `26.1/dev` at `dcc30fa`. [Registrate source](https://github.com/tterrag1098/Registrate/tree/dcc30fa)
 
 1. ModularUI: run `gradlew.bat publishToMavenLocal` in `mods/modularui`. [ModularUI port](modularui.md)
-2. GregTech Modern: run `gradlew.bat compileJava` in `mods/gregtech-modern`.
+2. GregTech Modern: run `gradlew.bat compileJava` in `mods/gregtech-modern`. `runGameTestServer` runs the GameTests, and `runData` regenerates `src/generated/resources`.
 
 ## License and asset terms
 

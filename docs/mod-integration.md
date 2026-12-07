@@ -159,7 +159,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Project | GTOCEuM fork | Integration status |
 | --- | --- | --- |
 | Better P2P | `26.1.2` at `e5a5d76` | Built and verified with regular AE2. Available as a submodule and local JAR. [Port details](forks/better-p2p.md) |
-| ModularUI | `26.1.2` at `a92500f`, from upstream 3.3.1 | Compiles, and the GameTest server boots. Client GUIs are untested. Required by GregTech Modern 8. [Port details](forks/modularui.md) |
+| ModularUI | `26.1.2` at `bdd28b4`, from upstream 3.3.1 | Compiles, and GregTech Modern's machine screens and schema page work in the client. Required by GregTech Modern 8. [Port details](forks/modularui.md) |
 
 ### Source-built dependencies
 
@@ -185,7 +185,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Ars Nouveau GTO Edition | The `26.1.2` branch starts from the LGPLv3 Ars Nouveau 5.4.1 revision `9f77918`. GTO 4.12.29 is the behavior reference. | Standalone port in progress. Prioritize Source networks, Imbuement and Apparatus crafting, rituals, and optional AE2 Source storage. Personal spellcasting follows those systems. [Port plan](forks/ars-nouveau.md) |
 | Applied Energistics 2 GTO Edition | Upstream AE2 26.1.14-beta | Pending. Carry over GTO storage, blocking, pattern dispatch, and parallel crafting. The regular build is already staged. [Pack pin](../pack/mods/applied-energistics-2.pw.toml) |
 | Botania GTO Edition | Botania Revived 2.0.2 | Pending. Carry over GTO-specific mana, recipes, and progression against the adopted Botania stack. [Pack pin](../pack/mods/botania-revived.pw.toml) |
-| GregTech Modern GTO Edition | The `26.1.2` branch starts from upstream GregTech Modern 8.0.0 at `d49b4309`. GTO changes are replayed afterwards on `26.1.2-gto`. | Standalone port in progress. The build targets 26.1.2, but the source does not compile yet. Bring up materials, power tiers, machines, recipes, hatches, and multiblocks. [Port plan](forks/gregtech-modern.md) |
+| GregTech Modern GTO Edition | The `26.1.2` branch starts from upstream GregTech Modern 8.0.0 at `d49b4309`. GTO changes are replayed afterwards on `26.1.2-gto`. | Standalone port runs. The dedicated server and the client load worlds, and all 178 GameTests pass. The integrations with pack mods are ported. Bloom is off, and GTO changes are not replayed yet. [Port status](forks/gregtech-modern.md) |
 | ExtendedAE GTO Edition | Upstream ExtendedAE 1.1.1 | Review the GTO changes and retained callers before deciding which need a rebase or a core adapter. The regular build is already staged. [Pack pin](../pack/mods/ex-pattern-provider.pw.toml) |
 | Building Gadgets 2 GTO fork | Upstream Building Gadgets 2 26.1.2.4 | Review the fork's changes and retained callers. The regular build is already staged. [Pack pin](../pack/mods/building-gadgets.pw.toml) |
 
