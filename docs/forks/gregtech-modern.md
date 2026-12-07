@@ -19,7 +19,7 @@ The `26.1.2` branch compiles, generates its data, and runs. 65 commits sit on to
 | Check | Result |
 | --- | --- |
 | Data generation | `runData` runs, and the generated resources are committed. |
-| Dedicated server | Starts and loads a world. 179 recipes for UEV and higher fail to parse, because 26.1 rejects their empty `gtceu:circuits/<tier>` tags. Before 26.1 they loaded but could not be crafted, so gameplay is the same. |
+| Dedicated server | Starts and loads a world with all 39,965 recipes. The circuit tags for UEV to MAX are generated empty, because 26.1 rejects a recipe that names a missing tag. GT has no circuits for those tiers, so their recipes load but cannot be crafted, as before 26.1. |
 | Client | Opens a world. Machines, their ModularUI screens, the schema page, covers, pipes, and machine items render, also under Sodium 0.9.2. |
 | GameTests | `runGameTestServer` passes all 178 required tests. |
 
