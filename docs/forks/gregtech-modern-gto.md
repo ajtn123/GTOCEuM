@@ -75,6 +75,10 @@ Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance p
 
 The highest priority. Port each mechanic only after checking that GTO changed it on purpose, and verify it with a GameTest and the parity dump.
 
+Done on `26.1.2-gto`:
+- Dual input and output hatches from LV, buffers up to MAX and laser hatches at MAX, with GTO's dual hatch, buffer and uncapped fluid hatch sizes (`8f1ff615`, from `5831b433` and `0657713f`). GTO's slower auto-output (every 20 ticks instead of 5) is a performance change and is not ported.
+- The Machine Control Hatch (`fb3bea58`, from `ad398673`). Its recipe is in GTOCore. Unlike GTO, it leaves the multiblock alone while redstone mode is off.
+
 | Area | GTO behavior | GTO commits |
 | --- | --- | --- |
 | Recipe logic | Reworked recipe conditions, research and ingredients; overclocking without the generator path; ordered Assembly Line inputs; `euMultiplier` and `operationTime`; no maximum chance | `03d53193`, `907764cb`, `252380e4`, `8a3b9eb3`, `59984d6d` |
