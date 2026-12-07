@@ -14,7 +14,7 @@ GTOCore needs a rewrite against GregTech Modern 8. Of its files, 1,224 import GT
 
 ## Status
 
-The `26.1.2` branch compiles, generates its data, and runs. 63 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `6c56d488` (GameTests).
+The `26.1.2` branch compiles, generates its data, and runs. 65 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `8ee7a7aa` (geode listing). Access transformers are validated again.
 
 | Check | Result |
 | --- | --- |
@@ -47,8 +47,6 @@ The `26.1.2` branch compiles, generates its data, and runs. 63 commits sit on to
 | Work | Scope |
 | --- | --- |
 | Bloom | Port the bloom renderer and chunk passes to 26.1 render pipelines. |
-| Access transformers | Validation is off in `moddevgradle.gradle` until the entries whose targets 26.1 removed are dropped. |
-| Code review | The geode provider passes a null level to state providers, and the fluid model references client classes from common code. |
 | GTO changes | Replay GTO's changes on `26.1.2-gto`. |
 
 ## Local build
