@@ -81,6 +81,7 @@ Done on `26.1.2-gto`:
 - Item ID, NBT and durability filters and the fluid ID filter (`91793111`, from `f5e4176d`). Items keep data components instead of NBT in 26.1, so the NBT filter matches component data written as SNBT. GTO gives them no recipes.
 - The Advanced Machine Controller cover (`96d0c56a`, from `3407ed8e`). GTO restarts machines after GTOCore's power-loss shutdown rule; GregTech Modern 8 already suspends multiblocks after five power failures, so the cover hooks into that instead. Its recipe is in GTOCore.
 - The per-hatch recipe handling switch on item buses and fluid hatches, and the Recipe Handler Control cover with its recipe (`7d7a625b`, from `eb2478c9`). GTO skips inactive handlers in its own recipe handler unit; here the item and fluid handlers go inert.
+- The overclock count limit on electric multiblocks, 0 to 30 (`80199048`, from `eb2478c9`). It caps overclocks before parallels are derived, as in GTO. A side button sets it instead of GTO's number field.
 - The MV to IV chainsaws are already in GregTech Modern 8; the parity dump finds the same items in both.
 
 GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
