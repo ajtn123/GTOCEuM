@@ -49,7 +49,7 @@ The `26.1.2` branch compiles, generates its data, and runs. 69 commits sit on to
 
 | Work | Scope |
 | --- | --- |
-| GTO changes | Replay GTO's changes on `26.1.2-gto`. |
+| GTO changes | Rebuild the GTO edition's gameplay on `26.1.2-gto`. [Port plan](gregtech-modern-gto.md) |
 
 ## Local build
 
