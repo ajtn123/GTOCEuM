@@ -78,6 +78,12 @@ The highest priority. Port each mechanic only after checking that GTO changed it
 Done on `26.1.2-gto`:
 - Dual input and output hatches from LV, buffers up to MAX and laser hatches at MAX, with GTO's dual hatch, buffer and uncapped fluid hatch sizes (`8f1ff615`, from `5831b433` and `0657713f`). GTO's slower auto-output (every 20 ticks instead of 5) is a performance change and is not ported.
 - The Machine Control Hatch (`fb3bea58`, from `ad398673`). Its recipe is in GTOCore. Unlike GTO, it leaves the multiblock alone while redstone mode is off.
+- Item ID, NBT and durability filters and the fluid ID filter (`91793111`, from `f5e4176d`). Items keep data components instead of NBT in 26.1, so the NBT filter matches component data written as SNBT. GTO gives them no recipes.
+- The Advanced Machine Controller cover (`96d0c56a`, from `3407ed8e`). GTO restarts machines after GTOCore's power-loss shutdown rule; GregTech Modern 8 already suspends multiblocks after five power failures, so the cover hooks into that instead. Its recipe is in GTOCore.
+- The per-hatch recipe handling switch on item buses and fluid hatches, and the Recipe Handler Control cover with its recipe (`7d7a625b`, from `eb2478c9`). GTO skips inactive handlers in its own recipe handler unit; here the item and fluid handlers go inert.
+- The MV to IV chainsaws are already in GregTech Modern 8; the parity dump finds the same items in both.
+
+GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
 
 | Area | GTO behavior | GTO commits |
 | --- | --- | --- |
