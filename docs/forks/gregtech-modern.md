@@ -14,13 +14,14 @@ GTOCore needs a rewrite against GregTech Modern 8. Of its files, 1,224 import GT
 
 ## Status
 
-The `26.1.2` branch compiles, generates its data, and runs. 65 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `8ee7a7aa` (geode listing). Access transformers are validated again.
+The `26.1.2` branch compiles, generates its data, and runs. 67 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `22681195` (bloom). Access transformers are validated again.
 
 | Check | Result |
 | --- | --- |
 | Data generation | `runData` runs, and the generated resources are committed. |
 | Dedicated server | Starts and loads a world with all 39,965 recipes. The circuit tags for UEV to MAX are generated empty, because 26.1 rejects a recipe that names a missing tag. GT has no circuits for those tiers, so their recipes load but cannot be crafted, as before 26.1. |
 | Client | Opens a world. Machines, their ModularUI screens, the schema page, covers, pipes, and machine items render, also under Sodium 0.9.2. |
+| Bloom | Screenshots match upstream at `d49b4309` (1.21.1), for both bloom types, with and without Sodium. They differ by about 2 levels on average. |
 | GameTests | `runGameTestServer` passes all 178 required tests. |
 
 | Integration | State |
@@ -31,11 +32,13 @@ The `26.1.2` branch compiles, generates its data, and runs. 65 commits sit on to
 | FTB Library, Teams, and Quests | Compiled against 26.1.2. |
 | EMI and Embeddium | Removed. They are not in the pack. |
 | Create, Sable, JourneyMap, FTB Chunks, Argonauts, Heracles | Excluded from compilation in `build.gradle`, so they can be re-enabled later. None is in the pack. |
-| Sodium and Iris | GT's custom chunk passes are excluded, because they only serve bloom. Normal machine and pipe rendering matches vanilla under Sodium. |
+| Sodium and Iris | Bloom faces are copied from Sodium's chunk meshing. GT's custom chunk passes are excluded: after the bloom port they only served the Sodium face layer pass. Normal machine and pipe rendering matches vanilla under Sodium. Bloom is off while an Iris shader pack is in use, as before 26.1. |
 
 ## 26.1 behavior notes
 
-- Bloom is off: `BloomShaderManager.isBloomActive()` returns false, and its renderer, listeners, mixins, and chunk passes are excluded.
+- Bloom draws GT's own per-section meshes of the faces with bloom. They are collected while sections compile, from vanilla's `SectionCompiler` or Sodium's chunk meshing, because 26.1 has a fixed set of chunk layers. The `client.bloom.safe_mode` option is removed.
+- With Sodium, bloom faces keep their transparent texels, as GT's old Sodium chunk pass did. Without Sodium they are discarded, as the old safe mode did. Bordered lamps glow more with Sodium, as before.
+- `BloomPostChain` runs the old `bloom_unity` and `bloom_unreal` passes as 1.21.1 ran them: unblended, each output cleared first. The unity down-sampling passes draw nothing, because their program never set `ProjMat`. That is kept so unity bloom looks the same.
 - 26.1 no longer passes the changed neighbor's position to `neighborChanged`. `NeighborUpdateSource` records it, so pipes recheck only the changed side.
 - GT saved data moved to `data/gtceu/<name>.dat` in each dimension folder. Data from an upgraded world is read from its old path and saved at the new one.
 - Vanilla containers expose copies of their stacks through NeoForge's resource handlers. Spoilage wraps them as modifiable handlers, so items in chests still spoil.
@@ -46,7 +49,6 @@ The `26.1.2` branch compiles, generates its data, and runs. 65 commits sit on to
 
 | Work | Scope |
 | --- | --- |
-| Bloom | Port the bloom renderer and chunk passes to 26.1 render pipelines. |
 | GTO changes | Replay GTO's changes on `26.1.2-gto`. |
 
 ## Local build
