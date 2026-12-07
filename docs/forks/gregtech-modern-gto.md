@@ -51,9 +51,14 @@ First report, GTO 26.11.29 against `26.1.2-gto` at `a71c1967`:
 | Covers | Advanced machine controller, recipe handler control | |
 | Config | `shouldWeatherOrTerrainExplosion` on; 4 options added (`dualChamberPressurizationMode`, `superStorageInteraction`, UI scheme and textures); hazards, ghost circuit and dumps removed | 6 defaults changed, such as ordered Assembly Line fluids and harder advanced iron recipes |
 
+Accepted differences: the glass block solidifier keeps its own recipe (12 ticks, 4 EU/t). In the GTO edition, the generic material block recipe overwrites it by sharing its ID (20 ticks, 7 EU/t).
+
 Upstream's recipe changes are a gameplay difference from GTO. Recycling follows each item's crafting recipe, so it follows once crafting matches. Decide the rest per group in step 1. The dump does not cover crafting-table recipes yet.
 
 ### 1. Content set and IDs
+
+Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance pipelines are removed (`9ea6ae0a`). Also ported: distillery recipes at half the tower's duration (`fd179ffe`), and machine explosions in rain on by default (`9d4d203e`).
+
 
 | Group | Plan |
 | --- | --- |

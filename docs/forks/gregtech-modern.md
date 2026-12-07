@@ -14,7 +14,7 @@ GTOCore needs a rewrite against GregTech Modern 8. Of its files, 1,224 import GT
 
 ## Status
 
-The `26.1.2` branch compiles, generates its data, and runs. 69 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `216c8ca6` (Iris note). Access transformers are validated again.
+The `26.1.2` branch compiles, generates its data, and runs. 71 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `91e8efce`. The last two port upstream `1.21` fixes made after the base (`7b16bf3a`, `7cc39c93`). Access transformers are validated again.
 
 | Check | Result |
 | --- | --- |
