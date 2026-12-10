@@ -24,7 +24,11 @@ Use the pack's pinned GeckoLib and Curios builds for the first compatibility che
 
 Generate or convert recipes, tags, loot tables, and quest references from the pinned sources with explicit ID mappings. Keep the Source costs and ingredients in data where the target API supports them. Verify datapack reload, dedicated server startup, and the client configuration in fresh worlds.
 
-The fork stores 26.1.2 recipe data directly in its resource files. The one-time migration updated ingredient fields in 610 of 663 recipes. The check compared every field, including outputs, Source costs, and crafting patterns, and confirmed the recipe IDs were preserved. Source storage and relay-position serialization passed an isolated check against the target classes. Full compilation and gameplay checks are pending.
+The fork stores 26.1.2 recipe data directly in its resource files. The one-time ingredient migration updated 610 of 663 recipes and preserved their IDs, outputs, Source costs, and crafting patterns. The custom machine recipes use item templates so they can load before Minecraft finalizes item components.
+
+The standalone `26.1.2` branch builds and starts on NeoForge 26.1.2.130. A test server ran the packaged JAR and loaded 2,178 recipes with Curios and GeckoLib. The client entered a new world with the pack's JEI and Mezz Config builds. The tests exercised recipe sync, imbuement with Source from a jar, apparatus crafting with pedestal ingredients, Self Heal, the spellbook screen, Shady Wizard offers, the Sunrise ritual, Skyweave rendering, and mounting and dismounting a Scryer Crystal. The Archwood Forest biome was present in the runtime registry. The Source and lectern fixtures passed.
+
+The `26.1.2-gto` branch includes GTO's Sourcelink routing, splitter transfer limits, mining tags, and 64-bit Source amounts. The large Source jar recipe, handbook entry, and stacking behavior are in this branch. Tests check placement, shared capacity, bottom-up filling, deduplicated discovery, the per-transfer limit, and Source conservation when a middle jar is removed and the world is reopened. AE2 devices, remote Interact, turret drops, and the full pack still need integration work.
 
 ## Asset terms
 
