@@ -20,7 +20,7 @@ Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. Port Ars Nouveau unde
 | AE2 and GTO machines | Verify Source cells and the ME Source Jar against the pack's AE2 pin, including transfer accounting and restart. Check the GTO Mana Interface's Source conversion. Run the standalone port with AE2 absent and exercise the combined pack with AE2 installed. [AE2 pin](../../pack/mods/applied-energistics-2.pw.toml) |
 | Spellcasting and remaining content | Restore the spellbook, glyphs, personal mana, and dependent gameplay after the Source, crafting, ritual, and AE2 checks. |
 
-Use the pack's pinned GeckoLib and Curios builds for the first compatibility checks. Resolve the GTO fork's DataSyncLib, GTOUtils, and GTORenders uses as their ports become available. Keep GregTech, GTOCore, and GTOLib integration in the consuming project. [GeckoLib pin](../../pack/mods/geckolib.pw.toml) · [Curios pin](../../pack/mods/curios.pw.toml) · [GTO dependency notes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/AGENTS.md)
+Use the pack's pinned GeckoLib and Curios builds. The GTO branch uses the target platform's sync, world lookup, and rendering APIs for the behavior previously implemented through DataSyncLib, GTOUtils, and GTORenders. Keep GregTech, GTOCore, and GTOLib integration in the consuming project. [GeckoLib pin](../../pack/mods/geckolib.pw.toml) · [Curios pin](../../pack/mods/curios.pw.toml) · [GTO dependency notes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/AGENTS.md)
 
 Generate or convert recipes, tags, loot tables, and quest references from the pinned sources with explicit ID mappings. Keep the Source costs and ingredients in data where the target API supports them. Verify datapack reload, dedicated server startup, and the client configuration in fresh worlds.
 
@@ -28,7 +28,7 @@ The fork stores 26.1.2 recipe data directly in its resource files. The one-time 
 
 The standalone `26.1.2` branch builds and starts on NeoForge 26.1.2.130. A test server ran the packaged JAR and loaded 2,178 recipes with Curios and GeckoLib. The client entered a new world with the pack's JEI and Mezz Config builds. The tests exercised recipe sync, imbuement with Source from a jar, apparatus crafting with pedestal ingredients, Self Heal, the spellbook screen, Shady Wizard offers, the Sunrise ritual, Skyweave rendering, and mounting and dismounting a Scryer Crystal. The Archwood Forest biome was present in the runtime registry. The Source and lectern fixtures passed.
 
-The `26.1.2-gto` branch includes GTO's Sourcelink routing, splitter transfer limits, mining tags, and 64-bit Source amounts. The large Source jar recipe, handbook entry, and stacking behavior are in this branch. Tests check placement, shared capacity, bottom-up filling, deduplicated discovery, the per-transfer limit, and Source conservation when a middle jar is removed and the world is reopened. AE2 devices, remote Interact, turret drops, and the full pack still need integration work.
+The [GTO Edition port](ars-nouveau-gto.md) tracks the deliberate gameplay changes on `26.1.2-gto`, their source commits, and how they are verified.
 
 ## Asset terms
 
