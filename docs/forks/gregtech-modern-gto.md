@@ -10,7 +10,7 @@ Use the latest revision of each source. Check for newer ones before each phase.
 | --- | --- |
 | GTO edition 26.11.29, `gto` head at `8b8b8acd` | Behavior reference. GTOCore-Main's `0.6.0` head (`a5edd56b`) pins this version. [Source](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/8b8b8acd0) |
 | Upstream 1.7.0 at `5c18ed93` | GTO's branch point. The parity report uses it to tell GTO's changes from upstream's. |
-| Upstream `1.21` head at `7cc39c93` | The base's upstream. Its two commits after `d49b4309` are on `26.1.2` (`e9becb1d`, `91e8efce`). |
+| Upstream `1.21` head at `7cc39c93` | The base's upstream. |
 | `26.1.2` at `91e8efce` | Base: upstream 8.0.0 and later fixes, ported to 26.1.2. |
 
 ## Approach

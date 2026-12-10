@@ -2,19 +2,9 @@
 
 Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The submodule in `mods/gregtech-modern` tracks the fork's `26.1.2` branch, which starts from upstream `1.21` at `d49b4309` (GregTech Modern 8.0.0, Minecraft 1.21.1). GTO's changes are replayed afterwards on a separate `26.1.2-gto` branch. None of this work goes back upstream. [Fork branch](https://github.com/ajtn123/GregTech-Modern/tree/26.1.2) · [Upstream base](https://github.com/GregTechCEu/GregTech-Modern/tree/d49b4309aeb87ff006339cc473d517c5c2b0ceb8)
 
-## Base decision
-
-| Option | Finding |
-| --- | --- |
-| Port the GTO fork directly | The GTO fork (`gto`, 26.11.29) branched from upstream at `5c18ed93` (GregTech Modern 1.7.0, July 2025) and carries 581 commits. It depends on LDLib1, GTO's DataSyncLib (410 imports), and `com.gto.registrate` (257 imports). Upstream has also changed 1,555 of the 1,769 files GTO modified or deleted. |
-| Port upstream 8.0 (chosen) | GregTech Modern 8.0 replaced LDLib with ModularUI, which is already ported. [ModularUI port](modularui.md) |
-| Upstream `26.1` branch | Misnamed. It is still Minecraft 1.21.1 at `9bd36746` (April 2026). |
-
-GTOCore needs a rewrite against GregTech Modern 8. Of its files, 1,224 import GTO's GregTech Modern API, 278 use LDLib1, and 967 use the non-public GTOLib.
-
 ## Status
 
-The `26.1.2` branch compiles, generates its data, and runs. 71 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `91e8efce`. The last two port upstream `1.21` fixes made after the base (`7b16bf3a`, `7cc39c93`). Access transformers are validated again.
+The `26.1.2` branch compiles, generates its data, and runs. 71 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `91e8efce`.
 
 | Check | Result |
 | --- | --- |
