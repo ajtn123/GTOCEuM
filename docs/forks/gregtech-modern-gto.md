@@ -84,11 +84,11 @@ Done on `26.1.2-gto`:
 - The overclock count limit on electric multiblocks, 0 to 30 (`80199048`, from `eb2478c9`). It caps overclocks before parallels are derived, as in GTO. A side button sets it instead of GTO's number field.
 - The MV to IV chainsaws are already in GregTech Modern 8; the parity dump finds the same items in both.
 - ULV Super Chest and Tank, and GTO's power-of-two capacities for Super and Quantum storage (`fec145ef`, from `7ef4c0bc` and `5750bf14`). The ULV recipes are in GTOCore. GTO's insertable storage upgrades (`45db136a`) are not ported: GTO removed them again in `6096e891`.
-- Drawer-style interaction for Super and Quantum storage, behind the `superStorageInteraction` option, which defaults to GregTech's own (`175ec68b`). Holding the attack button to keep extracting is not yet checked in a live client.
+- Drawer-style interaction for Super and Quantum storage, behind the `superStorageInteraction` option, which defaults to GregTech's own (`175ec68b`). Holding the attack button keeps extracting, checked in a live client.
 - Filled Super Chest and Tank items take in what they are right-clicked with in an inventory, including container items such as shulker boxes and buckets (`1cbf4a7d`).
 - Coated turbine rotors and the `MAGICAL` material flag (`b01b7991`, from `bf08e387`, `d4e31305`, `4ee855cf` and `b9fa1571`). The coating recipes, the magical materials and Mending repair are in GTOCore. JEI tells coated rotors apart by body material only.
 - Nano Saber I to IV at MV, EV, LuV and UV, and 16 A charging for items that allow it (`a262f584`, from `3a6ba023`). The saber damage and energy options are removed, as in GTO. Grade I keeps GregTech's recipe; II to IV come from GTOCore. The tooltip is shorter than GTO's, which uses the armour rework's helpers.
-- The infinite spray can (`4275e298`, from `2a8af155`). It paints one block at a time and cycles colours on sneak-scroll. GregTech Modern 8 has no can-shake sound, so changing colour is silent. Its recipe is in GTOCore.
+- The infinite spray can (`4275e298`, from `2a8af155`). It paints one block at a time and cycles colours on sneak-scroll. GregTech Modern 8 has no can-shake sound, so changing colour is silent. Its recipe is in GTOCore. A live client test found its palette crashing and infinitely charged items reading as empty; both are fixed (`00b578a9`).
 
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
