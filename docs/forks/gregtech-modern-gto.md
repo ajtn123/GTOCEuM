@@ -69,7 +69,7 @@ Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance p
 | Pollution: GTO deleted environmental hazards, ducts and their recipe condition (`c49d9ac2`). Material hazards and medical conditions stay. | Removed (`a0157e6a`). The Air Scrubber now runs its carbon monoxide recipe anywhere, as in GTO; before, it needed pollution, which is off by default. |
 | `turbine_rotor` | GTO replaced the single item, which kept its material in NBT, with one rotor item per material. Kept GregTech Modern 8's item: coated rotors did not need the split. |
 | Added by upstream after 1.7.0 and absent from GTO: spoolers, welders, wireless chargers, monitors, spoilage, hydraulic armour, the Rotary Hearth Furnace, the equipment foundry, pipe casting molds, the wireless transmitter cover, composite and smart filters | Keep them. |
-| Armour IDs: GTO kept `nanomuscle_*` and `quarktech_*`; GregTech Modern 8 renamed them `nano_fiber_*` and `quark_matter_*` | Keep the GregTech Modern 8 IDs. Add GTO's `advanced_*` pieces as new items. |
+| Armour: GTO reworked its fixed nano and quark suites into four graded sets with `advanced_*` pieces (`b4d2cb0b`). GregTech Modern 8 replaced those suites with modular armour (`nano_fiber_*`, `quark_matter_*`) that takes battery, jetpack, speed, night-vision and shield modules. | Keep GregTech Modern 8's modular armour, like the other upstream additions, and do not port the rework. Revisit if GTO's armour balance should be rebuilt as module presets. |
 
 ### 2. Mechanics
 
@@ -87,6 +87,7 @@ Done on `26.1.2-gto`:
 - Drawer-style interaction for Super and Quantum storage, behind the `superStorageInteraction` option, which defaults to GregTech's own (`175ec68b`). Holding the attack button to keep extracting is not yet checked in a live client.
 - Filled Super Chest and Tank items take in what they are right-clicked with in an inventory, including container items such as shulker boxes and buckets (`1cbf4a7d`).
 - Coated turbine rotors and the `MAGICAL` material flag (`b01b7991`, from `bf08e387`, `d4e31305`, `4ee855cf` and `b9fa1571`). The coating recipes, the magical materials and Mending repair are in GTOCore. JEI tells coated rotors apart by body material only.
+- Nano Saber I to IV at MV, EV, LuV and UV, and 16 A charging for items that allow it (`a262f584`, from `3a6ba023`). The saber damage and energy options are removed, as in GTO. Grade I keeps GregTech's recipe; II to IV come from GTOCore. The tooltip is shorter than GTO's, which uses the armour rework's helpers.
 - The infinite spray can (`4275e298`, from `2a8af155`). It paints one block at a time and cycles colours on sneak-scroll. GregTech Modern 8 has no can-shake sound, so changing colour is silent. Its recipe is in GTOCore.
 
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
