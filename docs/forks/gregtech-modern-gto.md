@@ -150,6 +150,9 @@ Build the ModularUI screens for the controls from step 2: hatch and bus settings
 - run diagnostics;
 - tick time in Jade.
 
+Done:
+- Tick time in Jade (`bfd5de74`, from `d9b2f394` and `45dc7347`): the average per game tick over the last 100 ticks, and the slowest tick with Shift. Machines are timed only while looked at. GTO times about sixty call sites and lists them on Shift; here a machine's whole tick, with its traits and covers, is timed in one place. Pipes and the asynchronous structure check are not timed. Checked in a live client.
+
 ### 5. Visuals and performance
 
 These come last. Visuals: the Assembly Line beam colour (`assemblyLineLaser`), machine particles and GTO's colour schemes. Optimize only what profiling shows is slow: ticking, structure checks and recipe search.
@@ -158,7 +161,7 @@ These come last. Visuals: the Assembly Line beam colour (`assemblyLineLaser`), m
 
 - **GameTests:** `runGameTestServer` keeps passing. Add a test for each mechanic in step 2.
 - **Parity:** every remaining GTO-class difference in the report is listed here with its reason.
-- **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test)
+- **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test) It passed after step 2, with the GregTech jar from `8fe08a68`.
 
 ## Licenses
 
