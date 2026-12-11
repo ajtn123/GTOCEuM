@@ -123,7 +123,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Original project or feature | Adopted alternative | Verification and follow-up |
 | --- | --- | --- |
-| Ad Astra | Stellaris 2.0.11 | The antenna and its recipe registered. Sky Aesthetics 2.2.0 is staged on both sides. Verify launch, return, oxygen, and the Rocketed tiers. [Pack pin](../pack/mods/stellaris.pw.toml) |
+| Ad Astra | Stellaris 2.0.11 | The antenna and its recipe registered. A dedicated server resolved a datapack-defined orbit and applied its vacuum. GTO's destinations and progression need a core addon and data conversion. [Coverage and fork assessment](forks/stellaris.md) |
 | Advanced Backups | FTB Backups 3 26.1.2.3 | Loaded. Verify scheduled backups and a restore in a disposable world. [Pack pin](../pack/mods/ftb-backups-3.pw.toml) |
 | AdvancementNoMore | Advancement Disable 1.1.2 | Loaded. Verify namespace policy with the converted progression. [Pack pin](../pack/mods/advancementdisable.pw.toml) |
 | Armor Points ++ | Overflowing Bars 26.1.0 | The client initialized. Verify stacked health, armor, toughness, and absorption. [Pack pin](../pack/mods/overflowing-bars.pw.toml) |
@@ -170,7 +170,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus. |
 | GTOUtils | Restore the per-level indexes and queries used by the core. |
 | GTORenders | Restore halos, particles, effects, and related rendering hooks. |
-| Ad Astra: Rocketed | Adapt its additional rocket tiers and their progression to Stellaris. |
+| Ad Astra: Rocketed | Recreate the tier 5–7 progression with Stellaris modules and GTOCEuM server-side travel rules. [Port assessment](forks/stellaris.md) |
 | Botarium, Duplicationless, Event Wrapper, and Render Blender | Trace their retained consumers and decide which APIs need adapters or separate ports. |
 
 ## Rebased
