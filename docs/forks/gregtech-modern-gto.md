@@ -93,7 +93,7 @@ Done on `26.1.2-gto`:
 - The anti-clog switch on multi-slot item input buses, dual hatches and single-block machines (`ef02192d`, from `c3be443b`). While on, an item occupies at most one input slot. It is off by default, as in GTO. Multi-tank fluid inputs already hold one fluid per tank in GregTech Modern 8, which is GTO's default, so they have no switch. ME buses have none either.
 - The recipe lock on multiblocks and electric single-block machines (`b24d7201`, from `66fd17b3` and `d3534701`). It holds the recipe running when it is switched on, or else the next one found. As in GTO, machines without real recipes, miners, drills, the cleanroom and the research station have none.
 - The crate sort button (`74a86ebd`, from `d3534701`).
-- Multiblock overflow voiding (`d3534701`) is already in GregTech Modern 8 as the voiding mode button. GTO's side output panel from the same commit sets the output face from the screen, which GregTech Modern 8 does with a wrench; it belongs in step 4.
+- Multiblock overflow voiding (`d3534701`) is already in GregTech Modern 8 as the voiding mode button. GTO's side output panel from the same commit sets the output face from the screen, which GregTech Modern 8 does with a wrench; it is the side overview in step 4.
 - A live client test found every machine item named by a raw `item.gtceu.*` key, a 26.1 port bug; fixed in `493284b7`.
 
 - Least-loss energy routing (`6d8de1f4`, from `be6fd3dc`): energy reaches each receiver by the route with the least cable loss, then the fewest cables. The rest of that commit is already GregTech Modern 8 behaviour (over-voltage clamping and heat, 40 heat per extra amp, lossless wire loss) or GTO's own energy API and tooltips. GTO's round-robin start point for energy and fluid nets (`8fd14b2b`) is not ported, by decision: nets keep feeding the nearest receivers first.
@@ -112,7 +112,7 @@ Done on `26.1.2-gto`:
 - Mining otherwise needs nothing: GregTech Modern 8 already crushes ore only in the Large Miner (`efd4298b`). GTO's removal of miner pipes and the backfill option (`3c7a1957`) simplifies GTO's code rather than play, so it is not ported.
 - Config defaults need nothing: the one default GTO changed, `shouldWeatherOrTerrainExplosion` on, is already GregTech Modern 8's default.
 - Removed systems: GTO deleted the `/share_prospection_data` client command (`b5b1dff2`); GregTech Modern 8 keeps it, since the removal changes no play. GTO moved the bedrock fluid veins into GTOCore (`c22426989`); the core port should replace GregTech Modern 8's default veins rather than add to them.
-- Deferred to step 4: GTO's tool setting key (`dbf251f2`), where J adjusts a tool setting such as the mining area and Shift+J picks the setting. The rest of that commit is a declarative rewrite of the tool code with the same tool stats.
+- GTO's tool setting key (`dbf251f2`), where J adjusts a tool setting such as the mining area and Shift+J picks the setting, is ported in step 4. The rest of that commit is a declarative rewrite of the tool code with the same tool stats.
 - Not ported: the modular structure rework (`b6d23b8e`). It is an internal rewrite of GTO's machine builders, patterns and circuit slot, and GregTech Modern 8 has its own pattern system. Its muffler lines only drop preview shapes; no muffler behaviour changes.
 
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
@@ -140,19 +140,17 @@ The commit hashes point to where to read GTO's behavior. Search the history for 
 
 Add the extension points the core port needs, such as recipe modifiers, recipe handler search, machine traits and multiblock part hooks, as the core's systems are ported. Keep them small and documented, and do not recreate GTO's API names.
 
-### 4. Screens
+### 4. Screens (done)
 
-Build the ModularUI screens for the controls from step 2: hatch and bus settings, cover settings, storage modes and the maintenance hatch. Then add GTO's convenience views:
-- machine flowcharts;
-- the side overview;
-- highlighting a multiblock's parts in the world;
-- the structure preview with a free camera and the build panel;
-- run diagnostics;
-- tick time in Jade.
-
-Done:
-- Tick time in Jade (`bfd5de74`, from `d9b2f394` and `45dc7347`): the average per game tick over the last 100 ticks, and the slowest tick with Shift. Machines are timed only while looked at. GTO times about sixty call sites and lists them on Shift; here a machine's whole tick, with its traits and covers, is timed in one place. Pipes and the asynchronous structure check are not timed. Checked in a live client.
-- Part positions in the world (`1478473d`, from `c3691a08`): a button on a multiblock controller's screen boxes, for 30 seconds, the blocks a part can replace in green and the placed parts in blue. GTO also lists them in its structure preview, which is not ported. Checked in a live client.
+The step 2 controls need no new screens: the switches are buttons on the machine screens, and covers and filters already have ModularUI screens in GregTech Modern 8. GTO's convenience views are ported as below. Each was checked in a live client, and all 241 GameTests pass.
+- Tick time in Jade (`bfd5de74`, from `d9b2f394` and `45dc7347`): the average per game tick over the last 100 ticks, and the slowest tick with Shift. Machines are timed only while looked at. GTO times about sixty call sites and lists them on Shift; here a machine's whole tick, with its traits and covers, is timed in one place. Pipes and the asynchronous structure check are not timed.
+- Part positions in the world (`1478473d`, from `c3691a08`): a button on a multiblock controller's screen boxes, for 30 seconds, the blocks a part can replace in green and the placed parts in blue. GTO also lists them in its structure preview.
+- The tool setting key (`161a407e`, from `dbf251f2`): J cycles the held tool's setting, the mining area of area tools or the wrench mode, and Shift+J picks the setting. The tooltip names the key. It replaces GregTech Modern 8's mining area key, which had no effect.
+- The side overview (`0033f953`, from `d3534701`): a panel on machines with outputs shows the six sides as seen from the front, with their covers and item and fluid outputs. Left-click sets the item output, right-click the fluid output, and a cover opens its screen.
+- Run diagnostics (`a394ebe8`, from `9e4152e4`): a button on machines with recipes and on multiblocks lists why the machine is not running, such as an unformed structure, a pause, a waiting or failed recipe, maintenance, and blocked mufflers or rotor holders. GTO classifies each recipe check itself; here the reasons come from what GregTech already records. This button and the side overview sit in the left column, which has room.
+- Machine flowcharts (`f056df85`, from `adff5f6b`): a multiblock's screen opens a panel laid out as inputs, controller and outputs, with each part's contents, the energy parts' stored EU and the controller's diagnosis. GTO draws a pannable, zoomable chart with per-recipe checks on its own UI framework; this one is a ModularUI panel.
+- The structure preview's free camera (`e2ac7e8e`, from `b587e75d`): the movement keys fly the multiblock preview's view, in the recipe viewer and the terminal, with jump and sneak for up and down and sprint for speed. GregTech Modern 8's preview already turns, pans, zooms, picks layers, flips, sets slice counts, picks the block for each position and projects into the world.
+- Not ported: GTO's build panel (`f7d7a958`, `51227826`) and its preview screen. They sit on GTO's replacement structure system. GregTech Modern 8's terminal already builds a structure from the inventory and a linked ME network with the blocks chosen in its preview.
 
 ### 5. Visuals and performance
 
