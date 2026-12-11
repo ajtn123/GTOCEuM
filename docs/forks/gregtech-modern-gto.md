@@ -100,6 +100,11 @@ Done on `26.1.2-gto`:
 - The `dualChamberPressurizationMode` option (`c5f936cc`, from `64c54f59`). The default, 1, is GregTech Modern 8's rule; GTOCore uses 1 on easy and normal and 3 on expert, so the pack's core sets it.
 - Not ported: the multiblock energy reserve (`7f49130b`), which moves a GTOCore buffer into GT and draws from hatches less often. The 256, 1,024 and 4,096 A laser hatches are already in GregTech Modern 8.
 
+- Forming error messages (`33403902`, from `a1932ad5`). A multiblock that is not formed when its chunk loads tells its owner's team where it is. Members who are offline get the message when they join. Placing a controller sends nothing. The `sendMultiblockErrorMessages` option turns this off. GTO's pattern error wording does not apply, because GregTech Modern 8 rewrote pattern errors. GTOCore's in-world highlight and client command are not ported.
+- Tiered cleanrooms (`4112c302`, from `3f0bae10`): a sterile cleanroom also runs plain cleanroom recipes. The match compares tiers. GregTech Modern 8's `CleanroomType` API and recipe data stay as they are.
+- Not needed: the maintenance hatch retry fix (`36384778`, GTO #33). GregTech Modern 8's recipe logic keeps retrying every five ticks, so a fixed hatch restarts recipes anyway. A GameTest covers this (`ee1c4622`).
+- Not ported: the modular structure rework (`b6d23b8e`). It is an internal rewrite of GTO's machine builders, patterns and circuit slot, and GregTech Modern 8 has its own pattern system. Its muffler lines only drop preview shapes; no muffler behaviour changes.
+
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
 GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
