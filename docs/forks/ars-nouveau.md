@@ -8,7 +8,7 @@ Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. Port Ars Nouveau unde
 | --- | --- |
 | Upstream Ars Nouveau 5.4.1 at `9f77918` | Base of the standalone `26.1.2` branch in `mods/ars-nouveau`. This Minecraft 1.21.1 NeoForge revision uses LGPLv3 and precedes the asset license change. [Pinned source and license](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918ff2de65f1b7b7ea18a27daf6da544098c) |
 | Ars Nouveau GTO Edition `1.20` at `dd90ba3` | Behavior reference for GTOCore's 4.12.29 pin. Apply the changes that belong inside Ars Nouveau on `26.1.2-gto` after the standalone port builds and starts. Check Source transfer rules, recipe semantics, rituals, and integrated AE2 storage. [GTO gameplay changes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
-| Build A Spell 1.0.3 | Currently staged for dependency testing. Switch the pack to the direct Ars Nouveau build once the first integration milestone passes. [Pack pin](../../pack/mods/build-a-spell.pw.toml) |
+| `26.1.2-gto` at `88e09490b` | The pack stages GTO Edition alongside the pinned mods. This branch owns the GTO mechanics and optional AE2 Source integration. [Local staging list](../../scripts/local-mods.json) |
 
 ## Port order
 
@@ -27,6 +27,8 @@ Generate or convert recipes, tags, loot tables, and quest references from the pi
 The fork stores 26.1.2 recipe data directly in its resource files. The one-time ingredient migration updated 610 of 663 recipes and preserved their IDs, outputs, Source costs, and crafting patterns. The custom machine recipes use item templates so they can load before Minecraft finalizes item components.
 
 The standalone `26.1.2` branch builds and starts on NeoForge 26.1.2.130. A test server ran the packaged JAR and loaded 2,178 recipes with Curios and GeckoLib. The client entered a new world with the pack's JEI and Mezz Config builds. The tests exercised recipe sync, imbuement with Source from a jar, apparatus crafting with pedestal ingredients, Self Heal, the spellbook screen, Shady Wizard offers, the Sunrise ritual, Skyweave rendering, and mounting and dismounting a Scryer Crystal. The Archwood Forest biome was present in the runtime registry. The Source and lectern fixtures passed.
+
+`2ce779fce` restores the standalone data generator. It initializes default item components, serializes recipe tags through the registries, and keeps the Wilden den tag alongside the authored structures. The full generator and the packaged dedicated-server check passed.
 
 The [GTO Edition port](ars-nouveau-gto.md) tracks the deliberate gameplay changes on `26.1.2-gto`, their source commits, and how they are verified.
 

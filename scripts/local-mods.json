@@ -5,5 +5,12 @@
         "task": "jar",
         "jar": "build/libs/gtceu-26.1.2-*.jar",
         "side": "both"
+    },
+    {
+        "name": "Ars Nouveau GTO Edition",
+        "project": "mods/ars-nouveau",
+        "task": "shadowJar",
+        "jar": "build/libs/ars_nouveau-26.1.2-*-gto.jar",
+        "side": "both"
     }
 ]

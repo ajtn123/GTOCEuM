@@ -139,12 +139,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Xtones Reworked | Rechiseled 1.2.6 | The chisel and its recipe registered. Map decorative variants and pack recipe references. [Pack pin](../pack/mods/rechiseled.pw.toml) |
 | Yeetus Experimentus | Hide Experimental Warning 1.3 | The client initialized. Verify world creation and loading dialogs. [Pack pin](../pack/mods/hide-experimental-warning.pw.toml) |
 
-### Temporary magic dependency
-
-| Currently staged | Verification | Planned transition |
-| --- | --- | --- |
-| Build A Spell 1.0.3 | The worn wand and its recipe registered. | Keep in the dependency test pack until the direct Ars Nouveau port passes the Source, crafting, ritual, and AE2 checks. [Pack pin](../pack/mods/build-a-spell.pw.toml) · [Port plan](forks/ars-nouveau.md) |
-
 ### Native options awaiting validation
 
 | Original project | Option | Remaining check |
@@ -182,7 +176,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Existing GTO fork | 26.1.2 base | Rebase status and required behavior |
 | --- | --- | --- |
-| Ars Nouveau GTO Edition | The `26.1.2` branch starts from the LGPLv3 Ars Nouveau 5.4.1 revision `9f77918`. GTO 4.12.29 is the behavior reference. | Standalone port in progress. Prioritize Source networks, Imbuement and Apparatus crafting, rituals, and optional AE2 Source storage. Personal spellcasting follows those systems. [Port plan](forks/ars-nouveau.md) |
+| Ars Nouveau GTO Edition | The `26.1.2` branch starts from the LGPLv3 Ars Nouveau 5.4.1 revision `9f77918`. GTO 4.12.29 is the behavior reference. | The pack stages `26.1.2-gto` at `88e09490b`, including large Source jars and the optional AE2 Source network integration. [Port notes](forks/ars-nouveau-gto.md) |
 | Applied Energistics 2 GTO Edition | Upstream AE2 26.1.14-beta | Pending. Carry over GTO storage, blocking, pattern dispatch, and parallel crafting. The regular build is already staged. [Pack pin](../pack/mods/applied-energistics-2.pw.toml) |
 | Botania GTO Edition | Botania Revived 2.0.2 | Pending. Carry over GTO-specific mana, recipes, and progression against the adopted Botania stack. [Pack pin](../pack/mods/botania-revived.pw.toml) |
 | GregTech Modern GTO Edition | The `26.1.2` branch starts from upstream GregTech Modern 8.0.0 at `d49b4309`. The GTO edition's gameplay is rebuilt on `26.1.2-gto`, with 26.11.29 as the behavior reference. | Standalone port runs. The dedicated server and the client load worlds, and all 192 GameTests pass. The integrations with pack mods are ported, and bloom matches upstream. The GTO gameplay port is in progress. [Port status](forks/gregtech-modern.md) · [GTO port plan](forks/gregtech-modern-gto.md) |
@@ -269,6 +263,7 @@ These are the original pack's optimization projects, for reference.
 
 | Project | Reason |
 | --- | --- |
+| Build A Spell | Replaced the temporary magic dependency with the staged Ars Nouveau GTO Edition build. |
 | Farmer's Respite | Omitted for now. Its kettle, tea, and coffee are part of the Food side progression. The ULV Assembler and Packer quests use its items as rewards, and their machine tasks can stay. During conversion, omit Respite-only quests and recipes, remove its loot and viewer hooks, and replace or omit the two ULV food rewards. The original team's Fabric branch has MIT code and reserves its assets. [Code license](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE) · [Asset terms](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE_ASSETS) |
 | GTO Seal Runtime | GTOCEuM uses open source builds and standard NeoForge mod loading. |
 
@@ -280,6 +275,7 @@ These are the original pack's optimization projects, for reference.
 | Factory Blocks | Two Chipped workbench recipes were skipped. A 26.1.2 NeoForge Chipped artifact remains unverified. |
 | Apothic Enchanting and Mixin | The logs report a loot modifier parse error and an invalid Mixin refmap. |
 | Botania and Shrink | Client resource loading reports missing models in Botania's optional Sophisticated Storage integration and invalid powered-device models in Shrink. |
+| FTB Library entity icons | Client resource loading reports missing icon settings for some Ars Nouveau and other modded entities. |
 | Stellaris and World of Silence | The client entity-icon loader reports missing settings for several mobs. |
 | Pack gameplay | Full GTO progression, replacement behavior, and multiplayer compatibility need later checks. |
 

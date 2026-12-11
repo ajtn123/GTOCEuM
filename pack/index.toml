@@ -100,11 +100,6 @@ hash = "b537911730acd0f5dc4d572c5e17fd7d6b420c319628a16065a6c341205b5b5b"
 metafile = true
 
 [[files]]
-file = "mods/build-a-spell.pw.toml"
-hash = "c2d95f63a0c2dbd881ac97bc9217a7328ca4ac8817dedcce0e0776cb4513a30d"
-metafile = true
-
-[[files]]
 file = "mods/building-gadgets.pw.toml"
 hash = "64312863bc234a85eaa10adad9e31be611b8b0793b7016abba878a45ef0b2524"
 metafile = true

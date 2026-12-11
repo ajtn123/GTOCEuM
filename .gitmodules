@@ -5,7 +5,7 @@
 [submodule "mods/ars-nouveau"]
 	path = mods/ars-nouveau
 	url = https://github.com/ajtn123/Ars-Nouveau.git
-	branch = 26.1.2
+	branch = 26.1.2-gto
 [submodule "mods/modularui"]
 	path = mods/modularui
 	url = https://github.com/ajtn123/ModularUI-Modern.git
