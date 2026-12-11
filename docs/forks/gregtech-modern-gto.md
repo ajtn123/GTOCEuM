@@ -152,6 +152,7 @@ Build the ModularUI screens for the controls from step 2: hatch and bus settings
 
 Done:
 - Tick time in Jade (`bfd5de74`, from `d9b2f394` and `45dc7347`): the average per game tick over the last 100 ticks, and the slowest tick with Shift. Machines are timed only while looked at. GTO times about sixty call sites and lists them on Shift; here a machine's whole tick, with its traits and covers, is timed in one place. Pipes and the asynchronous structure check are not timed. Checked in a live client.
+- Part positions in the world (`1478473d`, from `c3691a08`): a button on a multiblock controller's screen boxes, for 30 seconds, the blocks a part can replace in green and the placed parts in blue. GTO also lists them in its structure preview, which is not ported. Checked in a live client.
 
 ### 5. Visuals and performance
 
