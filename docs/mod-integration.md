@@ -152,6 +152,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Project | GTOCEuM fork | Integration status |
 | --- | --- | --- |
+| Ars Meteorites | Local `26.1.2` at `435acc79`, based on Ars Meteorites 1.2.0 at `9e8daee4` | Both Source-powered ritual modes and the JEI recipe screen passed with Ars Nouveau GTO Edition in the local full-pack test profiles. [Port details](forks/ars-meteorites.md) |
 | Better P2P | `26.1.2` at `e5a5d76` | Built and verified with regular AE2. Available as a submodule and local JAR. [Port details](forks/better-p2p.md) |
 | ModularUI | `26.1.2` at `2a5faed`, from upstream 3.3.1 | Compiles, and GregTech Modern's machine screens and schema page work in the client. Required by GregTech Modern 8. [Port details](forks/modularui.md) |
 
@@ -253,12 +254,6 @@ These are the original pack's optimization projects, for reference.
 | Redirector [Modern] | Client and server |
 | Structure Layout Optimizer | Client and server |
 
-### Waiting on Ars Nouveau
-
-| Project | Follow-up |
-| --- | --- |
-| Ars Meteorites | Revisit when Ars Nouveau can run a Source-powered ritual. Restore the summoning recipes and Saturn-ring worldgen integration. The UHV Neutron Activator route remains part of the netherite progression. [Port plan](forks/ars-nouveau.md#ars-meteorites) |
-
 ## Removed
 
 | Project | Reason |
@@ -276,6 +271,7 @@ These are the original pack's optimization projects, for reference.
 | Apothic Enchanting and Mixin | The logs report a loot modifier parse error and an invalid Mixin refmap. |
 | Botania and Shrink | Client resource loading reports missing models in Botania's optional Sophisticated Storage integration and invalid powered-device models in Shrink. |
 | FTB Library entity icons | Client resource loading reports missing icon settings for some Ars Nouveau and other modded entities. |
+| GregTech datapack reload | GregTech Modern's recipe cloning fails on the unbound `c:acidic_osmium_solution` fluid tag during live reload. [Observed in the Ars Meteorites pack check](forks/ars-meteorites.md#local-build-and-pack-check) |
 | Stellaris and World of Silence | The client entity-icon loader reports missing settings for several mobs. |
 | Pack gameplay | Full GTO progression, replacement behavior, and multiplayer compatibility need later checks. |
 

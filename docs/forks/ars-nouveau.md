@@ -40,4 +40,4 @@ The combined port follows GPLv3 because it incorporates MineColonies pathfinding
 
 ## Ars Meteorites
 
-Resume the add-on after the brazier and Source transfer are working. Use the Ars Nouveau ritual path, preserve the meteorite recipe palettes and costs, and restore the registry used by GTO's Saturn-ring worldgen. Verify that the converted UHV quest retains its Neutron Activator route for netherite. [Ars Meteorites source](https://github.com/wanggugu197/Ars-Meteorites/tree/9e8daee4df4f1e0e4e2446cc4b6dcec77afa346a)
+Ars Meteorites has a separate 26.1.2 port. Its ritual uses Ars Nouveau's brazier and Source API, and its recipe registry remains available to GTOCEuM core. [Ars Meteorites port](ars-meteorites.md)
