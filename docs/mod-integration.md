@@ -139,14 +139,16 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Xtones Reworked | Rechiseled 1.2.6 | The chisel and its recipe registered. Map decorative variants and pack recipe references. [Pack pin](../pack/mods/rechiseled.pw.toml) |
 | Yeetus Experimentus | Hide Experimental Warning 1.3 | The client initialized. Verify world creation and loading dialogs. [Pack pin](../pack/mods/hide-experimental-warning.pw.toml) |
 
-### Native options awaiting validation
+### Native replacement validation
 
-| Original project | Option | Remaining check |
+Two dedicated-server issues affected the checks on NeoForge 26.1.2.130. Ars Nouveau GTO Edition failed to resolve the client-only `Screen` class while registering the Dominion Wand on both the Gradle and packaged server launchers. GregTech's bundled ModularUI failed to resolve the client-only `LocalPlayer` class during logout. Dedicated checks excluded Ars Nouveau and its dependent Ars Meteorites in disposable copies. The persistence checks also excluded GregTech. The model checks used the full staged client.
+
+| Original project | Option | Status |
 | --- | --- | --- |
-| Useful Clipboard | Book and Quill with a lectern | Test writing, sharing, and displaying notes in multiplayer. |
-| Too Fast | Vanilla player movement gamerule | Test GTO high-speed travel on a dedicated server. |
-| Fix Experience Bug | Test vanilla XP behavior | Compare displayed and spendable XP after a dimension change, reconnect, and restart. |
-| Model Gap Fix | Test vanilla model rendering | Check complex GTO item and block models for the original seams. |
+| Useful Clipboard | Book and Quill with a lectern | One player wrote and displayed two pages. A second player opened the same book and advanced to page two after a dedicated-server restart. This covers the shared-notes workflow. [Original clipboard features](https://www.curseforge.com/minecraft/mc-mods/useful-clipboard) |
+| Too Fast | `/gamerule minecraft:player_movement_check false` | The dedicated server rejected a 40-block player movement update with the default and accepted the same update with the rule set to `false`. The rule applies to all players, including elytra flight. GTO travel equipment still needs a playtest once ported. [Gamerule reference](https://minecraft.wiki/w/Gamerule) |
+| Fix Experience Bug | Built-in XP synchronization | Client and server XP agreed through the Nether and Stellaris Moon hops. The Moon anvil accepted the rename and charged seven XP points through Apothic Enchanting. The remaining XP matched after reconnecting and again after a clean dedicated-server restart. |
+| Model Gap Fix | Minecraft's built-in rendering fix | Mojang fixed MC-73186 in Java 1.21.11. Front and angled screenshots from the full staged client showed no visible unintended seams on the GregTech LV Macerator, AE2 ME Controller, Ars Source Jar, Arcane Pedestal, or held Dominion Wand. [Mojang release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-11) |
 
 ## Forked
 
