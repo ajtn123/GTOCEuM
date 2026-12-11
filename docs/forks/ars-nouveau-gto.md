@@ -50,6 +50,6 @@ Build with the installed JDK 25 and the shared Gradle cache. Run the packaged JA
 
 The `a62ab9c9c` checkpoint was tested with AE2 `26.1.14-beta` and GuideME `26.1.17-beta`. GameTests checked a powered ME drive, storage capacity and simulation, deduplicated ME jars, Source-to-AE conversion, actual acceptance on bus transfers, and linked Source and spell P2P endpoints. The client opened an untracked ME terminal containing Source. [GuideME pin](../../pack/mods/guideme.pw.toml)
 
-`f33a3c902` keeps the large Source jar recipe, mining tag, and English strings reproducible through Ars's data generator. The machine tag is authored alongside the other checked-in AE2 data. The development pack stages this revision in place of Build A Spell.
+`f33a3c902` keeps the large Source jar recipe, mining tag, and English strings reproducible through Ars's data generator. The machine tag is authored alongside the other checked-in AE2 data.
 
 The port implements the documented gameplay covered here for fresh worlds. The dedicated server, data generator, automated AE2 gameplay checks, and fresh full-pack client world passed. The checks cover representative mechanics and integrations. The pack-wide diagnostics are tracked in the [integration notes](../mod-integration.md#open-integration-checks).

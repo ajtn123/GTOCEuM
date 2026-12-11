@@ -258,7 +258,6 @@ These are the original pack's optimization projects, for reference.
 
 | Project | Reason |
 | --- | --- |
-| Build A Spell | Replaced the temporary magic dependency with the staged Ars Nouveau GTO Edition build. |
 | Farmer's Respite | Omitted for now. Its kettle, tea, and coffee are part of the Food side progression. The ULV Assembler and Packer quests use its items as rewards, and their machine tasks can stay. During conversion, omit Respite-only quests and recipes, remove its loot and viewer hooks, and replace or omit the two ULV food rewards. The original team's Fabric branch has MIT code and reserves its assets. [Code license](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE) · [Asset terms](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE_ASSETS) |
 | GTO Seal Runtime | GTOCEuM uses open source builds and standard NeoForge mod loading. |
 
