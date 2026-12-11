@@ -152,7 +152,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Project | GTOCEuM fork | Integration status |
 | --- | --- | --- |
-| Ars Meteorites | Local `26.1.2` at `435acc79`, based on Ars Meteorites 1.2.0 at `9e8daee4` | Both Source-powered ritual modes and the JEI recipe screen passed with Ars Nouveau GTO Edition in the local full-pack test profiles. [Port details](forks/ars-meteorites.md) |
+| Ars Meteorites | `mods/ars-meteorites`, `26.1.2` at `435acc79`, based on Ars Meteorites 1.2.0 at `9e8daee4` | Both Source-powered ritual modes and the JEI recipe screen passed with Ars Nouveau GTO Edition in the local full-pack test profiles. [Port details](forks/ars-meteorites.md) |
 | Better P2P | `26.1.2` at `e5a5d76` | Built and verified with regular AE2. Available as a submodule and local JAR. [Port details](forks/better-p2p.md) |
 | ModularUI | `26.1.2` at `2a5faed`, from upstream 3.3.1 | Compiles, and GregTech Modern's machine screens and schema page work in the client. Required by GregTech Modern 8. [Port details](forks/modularui.md) |
 

@@ -14,3 +14,7 @@
 	path = mods/gregtech-modern
 	url = https://github.com/ajtn123/GregTech-Modern.git
 	branch = 26.1.2
+[submodule "mods/ars-meteorites"]
+	path = mods/ars-meteorites
+	url = https://github.com/ajtn123/Ars-Meteorites.git
+	branch = 26.1.2

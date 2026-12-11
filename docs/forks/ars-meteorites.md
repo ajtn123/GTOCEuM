@@ -1,6 +1,6 @@
 # Ars Meteorites port
 
-The local `26.1.2` port at `435acc79` uses Ars Meteorites 1.2.0 from the upstream NeoForge `1.21.1` revision `9e8daee4`. It targets NeoForge 26.1.2.130 and Java 25. The original recipe data, tablet art, and direction indicator come from that revision. [Pinned source](https://github.com/wanggugu197/Ars-Meteorites/tree/9e8daee4df4f1e0e4e2446cc4b6dcec77afa346a)
+The `mods/ars-meteorites` submodule pins the `26.1.2` port at `435acc79`. The port uses Ars Meteorites 1.2.0 from the upstream NeoForge `1.21.1` revision `9e8daee4` and targets NeoForge 26.1.2.130 and Java 25. The original recipe data, tablet art, and direction indicator come from that revision. [Pinned source](https://github.com/wanggugu197/Ars-Meteorites/tree/9e8daee4df4f1e0e4e2446cc4b6dcec77afa346a)
 
 ## Port decisions
 
@@ -15,7 +15,7 @@ The Saturn-ring feature, GTO-specific meteorite palettes, and UHV progression be
 
 ## Local build and pack check
 
-Run `local/ars-meteorites/gradlew.bat -p local/ars-meteorites build` with the installed JDK 25. The local build discovers the staged fork's Ars Nouveau JAR. Set `-Pars_nouveau_jar=<path>` to use a different 26.1.2 Ars Nouveau build.
+Run `mods/ars-meteorites/gradlew.bat -p mods/ars-meteorites build` with the installed JDK 25. The local build discovers the sibling fork's Ars Nouveau JAR. Set `-Pars_nouveau_jar=<path>` to use a different 26.1.2 Ars Nouveau build.
 
 The pack check uses separate profiles under `local/meteorites-verification/pack`, with the packaged Meteorites JAR and the same Ars Nouveau GTO Edition build pinned by GTOCEuM at `f33a3c902`. [Ars GTO port](ars-nouveau-gto.md)
 
