@@ -90,6 +90,12 @@ Done on `26.1.2-gto`:
 - Nano Saber I to IV at MV, EV, LuV and UV, and 16 A charging for items that allow it (`a262f584`, from `3a6ba023`). The saber damage and energy options are removed, as in GTO. Grade I keeps GregTech's recipe; II to IV come from GTOCore. The tooltip is shorter than GTO's, which uses the armour rework's helpers.
 - The infinite spray can (`4275e298`, from `2a8af155`). It paints one block at a time and cycles colours on sneak-scroll. GregTech Modern 8 has no can-shake sound, so changing colour is silent. Its recipe is in GTOCore. A live client test found its palette crashing and infinitely charged items reading as empty; both are fixed (`00b578a9`).
 
+- The anti-clog switch on multi-slot item input buses, dual hatches and single-block machines (`ef02192d`, from `c3be443b`). While on, an item occupies at most one input slot. It is off by default, as in GTO. Multi-tank fluid inputs already hold one fluid per tank in GregTech Modern 8, which is GTO's default, so they have no switch. ME buses have none either.
+- The recipe lock on multiblocks and electric single-block machines (`b24d7201`, from `66fd17b3` and `d3534701`). It holds the recipe running when it is switched on, or else the next one found. As in GTO, machines without real recipes, miners, drills, the cleanroom and the research station have none.
+- The crate sort button (`74a86ebd`, from `d3534701`).
+- Multiblock overflow voiding (`d3534701`) is already in GregTech Modern 8 as the voiding mode button. GTO's side output panel from the same commit sets the output face from the screen, which GregTech Modern 8 does with a wrench; it belongs in step 4.
+- A live client test found every machine item named by a raw `item.gtceu.*` key, a 26.1 port bug; fixed in `493284b7`.
+
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
 GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
