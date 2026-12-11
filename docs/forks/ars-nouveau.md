@@ -7,8 +7,8 @@ Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. Port Ars Nouveau unde
 | Reference | Use |
 | --- | --- |
 | Upstream Ars Nouveau 5.4.1 at `9f77918` | Base of the standalone `26.1.2` branch in `mods/ars-nouveau`. This Minecraft 1.21.1 NeoForge revision uses LGPLv3 and precedes the asset license change. [Pinned source and license](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918ff2de65f1b7b7ea18a27daf6da544098c) |
-| Ars Nouveau GTO Edition `1.20` at `dd90ba3` | Behavior reference for GTOCore's 4.12.29 pin. Apply the changes that belong inside Ars Nouveau on `26.1.2-gto` after the standalone port builds and starts. Check Source transfer rules, recipe semantics, rituals, and integrated AE2 storage. [GTO gameplay changes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
-| `26.1.2-gto` at `88e09490b` | The pack stages GTO Edition alongside the pinned mods. This branch owns the GTO mechanics and optional AE2 Source integration. [Local staging list](../../scripts/local-mods.json) |
+| Ars Nouveau GTO Edition 4.12.29 at `dd90ba32` | Latest upstream `1.20` commit and behavior reference for GTO's mechanics and integrated AE2 storage. [GTO Edition reference](ars-nouveau-gto.md#references) |
+| Published `26.1.2-gto` at `f33a3c902` | The pack stages GTO Edition alongside the pinned mods. This branch owns the GTO mechanics and optional AE2 Source integration. [Local staging list](../../scripts/local-mods.json) |
 
 ## Port order
 
@@ -34,7 +34,7 @@ The [GTO Edition port](ars-nouveau-gto.md) tracks the deliberate gameplay change
 
 ## Asset terms
 
-Use the code and assets from `9f77918` and preserve their notices. Upstream `main` reserved the assets in the next commit, `ef7814a`, and later removed the LGPL grant for its code. Pin imports by commit and check any separately licensed files before packaging. GTO documents its own LGPLv3 additions and separate CC BY-NC-SA 3.0 terms for AE2-derived textures. [Pinned license](https://github.com/baileyholl/Ars-Nouveau/blob/9f77918ff2de65f1b7b7ea18a27daf6da544098c/license.txt) · [Asset license change](https://github.com/baileyholl/Ars-Nouveau/commit/ef7814a40f5992c99520b9e0733f5742f3aae739) · [Code license change](https://github.com/baileyholl/Ars-Nouveau/commit/838e8ed19cd3a0429df0bf5260e6d3649be5811b) · [GTO asset provenance](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/README.md#许可证)
+The standalone port uses Ars Nouveau 5.4.1 art from `9f77918`. Models and other resource definitions were adapted for 26.1.2. The two new spawn-egg tint masks were drawn for this port in `229300005` and use the original color palette. Upstream reserved the assets in the next commit, `ef7814a`, and later removed the LGPL grant for its code. [Pinned license](https://github.com/baileyholl/Ars-Nouveau/blob/9f77918ff2de65f1b7b7ea18a27daf6da544098c/license.txt) · [Asset license change](https://github.com/baileyholl/Ars-Nouveau/commit/ef7814a40f5992c99520b9e0733f5742f3aae739) · [Code license change](https://github.com/baileyholl/Ars-Nouveau/commit/838e8ed19cd3a0429df0bf5260e6d3649be5811b) · [GTO asset sources](ars-nouveau-gto.md#asset-sources)
 
 The combined port follows GPLv3 because it incorporates MineColonies pathfinding. The fork's `THIRD-PARTY-NOTICES.md` records the attribution. The build includes it in binary and source archives along with the GPLv3 text, the original Ars Nouveau LGPLv3 notice, and the existing BSD and MIT notices. Binary releases require the exact corresponding source. [Ars import commit](https://github.com/baileyholl/Ars-Nouveau/commit/d760566d73fe60c16650ce228ee7f5a39a0d8e18) · [GNU license compatibility](https://www.gnu.org/licenses/license-compatibility.html)
 

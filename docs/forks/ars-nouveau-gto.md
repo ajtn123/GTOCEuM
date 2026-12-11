@@ -6,9 +6,18 @@ Rebuild the deliberate gameplay changes of Ars Nouveau GTO Edition against the s
 
 | Revision | Use |
 | --- | --- |
-| GTO Edition 4.12.29 at `dd90ba32`, `1.20` head checked December 10, 2026 | Behavior reference. Compare the [gameplay notes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) with the commit that introduced each behavior. |
+| GTO Edition 4.12.29 at `dd90ba32e38db01f43dbb24b045133ef5c090d72` | Latest upstream commit on the default `1.20` branch, verified against the Git remote on December 10, 2026. This is the behavior reference. [Pinned commit](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/commit/dd90ba32e38db01f43dbb24b045133ef5c090d72) · [Gameplay notes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
 | Upstream Ars Nouveau 4.12.7 at `2c74064b` | GTO's branch point. Differences between this revision and standalone 5.4.1 can come from upstream. |
 | Standalone `26.1.2` at `2ce779fce`, based on 5.4.1 at `9f77918` | Target APIs, recipes, behavior, and shared data generation. [Standalone port](ars-nouveau.md) |
+| Published port `26.1.2-gto` at `f33a3c902027c8ece59b90b6dc1288f9774e827f` | GTOCEuM's staged fork. Its Git tree matches the tested `88e09490b` revision byte for byte. [Published port commit](https://github.com/ajtn123/Ars-Nouveau/commit/f33a3c902027c8ece59b90b6dc1288f9774e827f) |
+
+## Asset sources
+
+| Assets | Provenance |
+| --- | --- |
+| Base Ars Nouveau art | Inherited from the standalone port, which uses the pre-license-change Ars Nouveau 5.4.1 revision `9f77918`. [Standalone asset notes](ars-nouveau.md#asset-terms) |
+| Large Source jar | GregTech Odyssey's original texture, block models, item model, and blockstate match the files at `dd90ba32` byte for byte. The port supplies the Minecraft 26.1.2 item definition. [Pinned GTO artwork terms](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/README.md#许可证) |
+| AE2 Source devices | The port draws its own 17 PNGs for the ME jar, converters, cells, housing, and tunnels. The cable converter and P2P model definitions resolve shared geometry and textures through the installed AE2 mod's `ae2:` resources. Ars Énergistique supplied the gameplay reference. [Ars Énergistique](https://github.com/62832/ArsEnergistique) · [Pack's AE2 pin](../../pack/mods/applied-energistics-2.pw.toml) |
 
 ## Approach
 
@@ -41,4 +50,6 @@ Build with the installed JDK 25 and the shared Gradle cache. Run the packaged JA
 
 The `a62ab9c9c` checkpoint was tested with AE2 `26.1.14-beta` and GuideME `26.1.17-beta`. GameTests checked a powered ME drive, storage capacity and simulation, deduplicated ME jars, Source-to-AE conversion, actual acceptance on bus transfers, and linked Source and spell P2P endpoints. The client opened an untracked ME terminal containing Source. [GuideME pin](../../pack/mods/guideme.pw.toml)
 
-`88e09490b` keeps the large Source jar recipe and mining tag, and the large jar and AE2 English strings reproducible through Ars's data generator. The machine tag is authored alongside the other checked-in AE2 data. The development pack stages this revision in place of Build A Spell.
+`f33a3c902` keeps the large Source jar recipe, mining tag, and English strings reproducible through Ars's data generator. The machine tag is authored alongside the other checked-in AE2 data. The development pack stages this revision in place of Build A Spell.
+
+The port implements the documented gameplay covered here for fresh worlds. The dedicated server, data generator, automated AE2 gameplay checks, and fresh full-pack client world passed. The checks cover representative mechanics and integrations. The pack-wide diagnostics are tracked in the [integration notes](../mod-integration.md#open-integration-checks).
