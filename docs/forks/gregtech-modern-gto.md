@@ -142,7 +142,7 @@ Add the extension points the core port needs, such as recipe modifiers, recipe h
 
 ### 4. Screens (done)
 
-The step 2 controls need no new screens: the switches are buttons on the machine screens, and covers and filters already have ModularUI screens in GregTech Modern 8. GTO's convenience views are ported as below. Each was checked in a live client, and all 241 GameTests pass.
+The step 2 controls need no new screens: the switches are buttons on the machine screens, and covers and filters already have ModularUI screens in GregTech Modern 8. GTO's convenience views are ported as below. Each was checked in a live client, and all GameTests passed (241 at the time).
 - Tick time in Jade (`bfd5de74`, from `d9b2f394` and `45dc7347`): the average per game tick over the last 100 ticks, and the slowest tick with Shift. Machines are timed only while looked at. GTO times about sixty call sites and lists them on Shift; here a machine's whole tick, with its traits and covers, is timed in one place. Pipes and the asynchronous structure check are not timed.
 - Part positions in the world (`1478473d`, from `c3691a08`): a button on a multiblock controller's screen boxes, for 30 seconds, the blocks a part can replace in green and the placed parts in blue. GTO also lists them in its structure preview.
 - The tool setting key (`161a407e`, from `dbf251f2`): J cycles the held tool's setting, the mining area of area tools or the wrench mode, and Shift+J picks the setting. The tooltip names the key. It replaces GregTech Modern 8's mining area key, which had no effect.
@@ -154,7 +154,22 @@ The step 2 controls need no new screens: the switches are buttons on the machine
 
 ### 5. Visuals and performance
 
-These come last. Visuals: the Assembly Line beam colour (`assemblyLineLaser`), machine particles and GTO's colour schemes. Optimize only what profiling shows is slow: ticking, structure checks and recipe search.
+Performance was profiled with the manual-only `Benchmark` GameTest batch (`e5a9c9e6`) under Java Flight Recorder. It runs 300 powered LV machines on cable and item pipe lines, with a fifth of them idle, 16 lone controllers and six running Large Chemical Reactors for 12,000 ticks. Structure checks and recipe search barely show: GregTech Modern 8 checks a structure only when a block in it changes, and idle machines search only when their inputs change. GTO's work on its own structure, recipe and tick systems does not apply.
+
+Done, without changing behaviour. GregTech's machine ticking fell by about 18% in the benchmark:
+- Item and energy nets keep their routes when only the contents at a route's end change (`f1cb49a4`). Every item entering a chest at the end of a pipe made each source on the net walk it again.
+- Capability lookups on machines start from the cached trait lists instead of streaming every trait, and auto-output rechecks its neighbour only on the ticks it outputs (`f35d3d02`).
+- A running recipe's per-tick contents are rolled once, not copied every tick, unless they are ranged (`5b8be0d5`).
+
+Open, with side effects:
+- Capability caching. NeoForge capability lookups are still about a fifth of the benchmark's server thread. GregTech never calls `invalidateCapabilities`, so neither it nor other mods can safely use `BlockCapabilityCache` on its blocks. A cache held by another mod, such as an AE2 bus, keeps the old output side, filter mode or cover until the chunk reloads. Invalidating on every cover, output side, filter and facing change would fix that and allow caching in pipes, cables and auto-output. Other mods would see more invalidations.
+- GTO's slower auto-output and multiblock energy reserve, noted in step 2.
+
+Not ported: GTO's own tick scheduler (`97986473`, `34237414`), its structure memory and loading work (`9395cd84`, `85074828`, `35f2d398`), its recipe handler rewrite (`7a3454bc`, `cdaf49f5`) and its AE2-keyed material maps (`bf574e3b`) belong to systems GregTech Modern 8 replaced or lacks. Its binary components on the wire (`48bac095`) are already how 26.1 sends components. Its front-only energy output (`a0d48f52`) would also change which sides other energy machines output from.
+
+Visuals:
+- The Assembly Line beam colour is already GregTech Modern 8's `assemblyLineLaser` client option, with GTO's default.
+- Awaiting a decision, as they are matters of taste: GTO's machine particle rings (`35f2d398`), drawn by its own shader renderer, its UI colour schemes and texture packs (`591114ed`), made for its own UI framework, and the storage reskins (`817abd45`, `e77ba003`), which let a quantum chest or tank look like a chosen block.
 
 ## Verification
 
