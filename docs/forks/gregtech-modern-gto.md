@@ -96,6 +96,10 @@ Done on `26.1.2-gto`:
 - Multiblock overflow voiding (`d3534701`) is already in GregTech Modern 8 as the voiding mode button. GTO's side output panel from the same commit sets the output face from the screen, which GregTech Modern 8 does with a wrench; it belongs in step 4.
 - A live client test found every machine item named by a raw `item.gtceu.*` key, a 26.1 port bug; fixed in `493284b7`.
 
+- Least-loss energy routing (`6d8de1f4`, from `be6fd3dc`): energy reaches each receiver by the route with the least cable loss, then the fewest cables. The rest of that commit is already GregTech Modern 8 behaviour (over-voltage clamping and heat, 40 heat per extra amp, lossless wire loss) or GTO's own energy API and tooltips. GTO's round-robin start point for energy and fluid nets (`8fd14b2b`) is not ported, by decision: nets keep feeding the nearest receivers first.
+- The `dualChamberPressurizationMode` option (`c5f936cc`, from `64c54f59`). The default, 1, is GregTech Modern 8's rule; GTOCore uses 1 on easy and normal and 3 on expert, so the pack's core sets it.
+- Not ported: the multiblock energy reserve (`7f49130b`), which moves a GTOCore buffer into GT and draws from hatches less often. The 256, 1,024 and 4,096 A laser hatches are already in GregTech Modern 8.
+
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
 GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
