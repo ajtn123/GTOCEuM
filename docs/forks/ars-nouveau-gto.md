@@ -9,7 +9,8 @@ Rebuild the deliberate gameplay changes of Ars Nouveau GTO Edition against the s
 | GTO Edition 4.12.29 at `dd90ba32e38db01f43dbb24b045133ef5c090d72` | Latest upstream commit on the default `1.20` branch, verified against the Git remote on December 10, 2026. This is the behavior reference. [Pinned commit](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/commit/dd90ba32e38db01f43dbb24b045133ef5c090d72) · [Gameplay notes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
 | Upstream Ars Nouveau 4.12.7 at `2c74064b` | GTO's branch point. Differences between this revision and standalone 5.4.1 can come from upstream. |
 | Standalone `26.1.2` at `2ce779fce`, based on 5.4.1 at `9f77918` | Target APIs, recipes, behavior, and shared data generation. [Standalone port](ars-nouveau.md) |
-| Published port `26.1.2-gto` at `f33a3c902027c8ece59b90b6dc1288f9774e827f` | GTOCEuM's staged fork. Its Git tree matches the tested `88e09490b` revision byte for byte. [Published port commit](https://github.com/ajtn123/Ars-Nouveau/commit/f33a3c902027c8ece59b90b6dc1288f9774e827f) |
+| GTO Edition checkpoint at `f33a3c902027c8ece59b90b6dc1288f9774e827f` | Its Git tree matches the tested `88e09490b` revision byte for byte. [Published port commit](https://github.com/ajtn123/Ars-Nouveau/commit/f33a3c902027c8ece59b90b6dc1288f9774e827f) |
+| Staged `26.1.2-gto` at `963e4c903` | Includes the shared dedicated-server class-loading fixes. The packaged server started and shut down with Ars Meteorites and the rest of the staged server mods installed. |
 
 ## Asset sources
 

@@ -30,6 +30,8 @@ The standalone `26.1.2` branch builds and starts on NeoForge 26.1.2.130. A test 
 
 `2ce779fce` restores the standalone data generator. It initializes default item components, serializes recipe tags through the registries, and keeps the Wilden den tag alongside the authored structures. The full generator and the packaged dedicated-server check passed.
 
+The dedicated-server fix through `27f2fca2c` keeps screen construction in client classes and resolves the terminal packet's client handler only when it receives a packet on the client. The packaged standalone build started and saved a fresh world on NeoForge 26.1.2.130. GTO Edition carries the same fixes through `963e4c903`.
+
 The [GTO Edition port](ars-nouveau-gto.md) tracks the deliberate gameplay changes on `26.1.2-gto`, their source commits, and how they are verified.
 
 ## Asset terms

@@ -6,6 +6,9 @@ version = "${mod_version}"
 displayName = "GTOCEuM Core"
 description = "Core module for the open GregTech Odyssey gameplay port."
 
+[[mixins]]
+config = "gtoceum_core.mixins.json"
+
 [[dependencies.gtoceum_core]]
 modId = "minecraft"
 type = "required"

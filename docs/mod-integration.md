@@ -141,7 +141,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 ### Native replacement validation
 
-Two dedicated-server issues affected the checks on NeoForge 26.1.2.130. Ars Nouveau GTO Edition failed to resolve the client-only `Screen` class while registering the Dominion Wand on both the Gradle and packaged server launchers. GregTech's bundled ModularUI failed to resolve the client-only `LocalPlayer` class during logout. Dedicated checks excluded Ars Nouveau and its dependent Ars Meteorites in disposable copies. The persistence checks also excluded GregTech. The model checks used the full staged client.
+The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and its dependent Ars Meteorites because Ars loaded client classes at startup. The later Ars fix passed a full packaged dedicated-server startup and shutdown. The persistence checks also excluded GregTech because its bundled ModularUI tried to load the client-only `LocalPlayer` class on logout. The model checks used the full staged client.
 
 | Original project | Option | Status |
 | --- | --- | --- |
@@ -262,6 +262,14 @@ These are the original pack's optimization projects, for reference.
 | --- | --- |
 | Farmer's Respite | Omitted for now. Its kettle, tea, and coffee are part of the Food side progression. The ULV Assembler and Packer quests use its items as rewards, and their machine tasks can stay. During conversion, omit Respite-only quests and recipes, remove its loot and viewer hooks, and replace or omit the two ULV food rewards. The original team's Fabric branch has MIT code and reserves its assets. [Code license](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE) · [Asset terms](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE_ASSETS) |
 | GTO Seal Runtime | GTOCEuM uses open source builds and standard NeoForge mod loading. |
+
+## Client startup localization
+
+| Source | Pack-side change |
+| --- | --- |
+| OpenBlocks Elevator 1.16.4 | Close the JSON object in the two malformed bundled locales, Czech and British English, as they are read. Both translations loaded in the full client. [Current NeoForge 26.1.2 release](https://www.curseforge.com/minecraft/mc-mods/openblocks-elevator/files/9738049) |
+| Bilingual Tooltips 1.0.1 | Read translation files as JSON objects so repeated keys behave like Minecraft's loader. The full client recovered a JEI Chinese tooltip from a previously skipped file. [Current NeoForge 26.1.2 release](https://modrinth.com/mod/bilingual-tooltips/version/zr31Fk2l) |
+| Minecraft 26.1.2 | Skip the two missing legacy aliases for the profiling prompt and lava-source gamerule during client reload. Existing translations for the current keys are preserved. |
 
 ## Open integration checks
 
