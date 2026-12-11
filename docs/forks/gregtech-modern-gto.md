@@ -67,7 +67,7 @@ Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance p
 | Removed by GTO and re-added by GTOCore: 21 GCYM large machines, the Alloy Blast Smelter, Mega Blast Furnace, Mega Vacuum Freezer, parallel hatches and ME parts | Keep them in GregTech until the core port has its own versions. Then a GregTech option skips registering them. Which side owns them is the core port's decision. |
 | Removed by GTO with no replacement: energy converters (`8e5fbd24`), passthrough hatches (`f7d37163`), long-distance pipelines (`71fd1ab5`) | Removed. |
 | Pollution: GTO deleted environmental hazards, ducts and their recipe condition (`c49d9ac2`). Material hazards and medical conditions stay. | Removed (`a0157e6a`). The Air Scrubber now runs its carbon monoxide recipe anywhere, as in GTO; before, it needed pollution, which is off by default. |
-| `turbine_rotor` | GTO replaced the single item, which kept its material in NBT, with one rotor item per material. Keep GregTech Modern 8's item unless coated rotors need the split. |
+| `turbine_rotor` | GTO replaced the single item, which kept its material in NBT, with one rotor item per material. Kept GregTech Modern 8's item: coated rotors did not need the split. |
 | Added by upstream after 1.7.0 and absent from GTO: spoolers, welders, wireless chargers, monitors, spoilage, hydraulic armour, the Rotary Hearth Furnace, the equipment foundry, pipe casting molds, the wireless transmitter cover, composite and smart filters | Keep them. |
 | Armour IDs: GTO kept `nanomuscle_*` and `quarktech_*`; GregTech Modern 8 renamed them `nano_fiber_*` and `quark_matter_*` | Keep the GregTech Modern 8 IDs. Add GTO's `advanced_*` pieces as new items. |
 
@@ -79,10 +79,17 @@ Done on `26.1.2-gto`:
 - Dual input and output hatches from LV, buffers up to MAX and laser hatches at MAX, with GTO's dual hatch, buffer and uncapped fluid hatch sizes (`8f1ff615`, from `5831b433` and `0657713f`). GTO's slower auto-output (every 20 ticks instead of 5) is a performance change and is not ported.
 - The Machine Control Hatch (`fb3bea58`, from `ad398673`). Its recipe is in GTOCore. Unlike GTO, it leaves the multiblock alone while redstone mode is off.
 - Item ID, NBT and durability filters and the fluid ID filter (`91793111`, from `f5e4176d`). Items keep data components instead of NBT in 26.1, so the NBT filter matches component data written as SNBT. GTO gives them no recipes.
-- The Advanced Machine Controller cover (`96d0c56a`, from `3407ed8e`). GTO restarts machines after GTOCore's power-loss shutdown rule; GregTech Modern 8 already suspends multiblocks after five power failures, so the cover hooks into that instead. Its recipe is in GTOCore.
+- The Advanced Machine Controller cover (`96d0c56a`, from `3407ed8e`). GTO restarts machines after GTOCore's power-loss shutdown rule; GregTech Modern 8 already suspends multiblocks after five power failures, so the cover hooks into that instead. Its recipe is in GTOCore. A GameTest cuts a real multiblock's power and checks the restart (`e8574f8a`).
 - The per-hatch recipe handling switch on item buses and fluid hatches, and the Recipe Handler Control cover with its recipe (`7d7a625b`, from `eb2478c9`). GTO skips inactive handlers in its own recipe handler unit; here the item and fluid handlers go inert.
 - The overclock count limit on electric multiblocks, 0 to 30 (`80199048`, from `eb2478c9`). It caps overclocks before parallels are derived, as in GTO. A side button sets it instead of GTO's number field.
 - The MV to IV chainsaws are already in GregTech Modern 8; the parity dump finds the same items in both.
+- ULV Super Chest and Tank, and GTO's power-of-two capacities for Super and Quantum storage (`fec145ef`, from `7ef4c0bc` and `5750bf14`). The ULV recipes are in GTOCore. GTO's insertable storage upgrades (`45db136a`) are not ported: GTO removed them again in `6096e891`.
+- Drawer-style interaction for Super and Quantum storage, behind the `superStorageInteraction` option, which defaults to GregTech's own (`175ec68b`). Holding the attack button to keep extracting is not yet checked in a live client.
+- Filled Super Chest and Tank items take in what they are right-clicked with in an inventory, including container items such as shulker boxes and buckets (`1cbf4a7d`).
+- Coated turbine rotors and the `MAGICAL` material flag (`b01b7991`, from `bf08e387`, `d4e31305`, `4ee855cf` and `b9fa1571`). The coating recipes, the magical materials and Mending repair are in GTOCore. JEI tells coated rotors apart by body material only.
+- The infinite spray can (`4275e298`, from `2a8af155`). It paints one block at a time and cycles colours on sneak-scroll. GregTech Modern 8 has no can-shake sound, so changing colour is silent. Its recipe is in GTOCore.
+
+Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
 GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
 
