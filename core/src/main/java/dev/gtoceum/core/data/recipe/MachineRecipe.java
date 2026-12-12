@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 46 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 41 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -155,12 +155,17 @@ public final class MachineRecipe {
                 .outputItems(GTMachines.HULL[14]).save(CoreRecipes.output());
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("lv_thermal_generator"), new ItemStack(GTOMachines.THERMAL_GENERATOR[LV].asItem()), "ABA", "CDC", "EFE", 'B', GTItems.ELECTRIC_MOTOR_LV.asItem(), 'F', GTBlocks.FIREBOX_BRONZE.asItem(), 'D', GTMachines.HULL[LV].asItem(), 'C', CustomTags.LV_CIRCUITS, 'E', new MaterialEntry(TagPrefix.cableGtSingle, GTMaterials.Cobalt), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Invar));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("mv_thermal_generator"), new ItemStack(GTOMachines.THERMAL_GENERATOR[MV].asItem()), "ABA", "CDC", "EFE", 'B', GTItems.ELECTRIC_MOTOR_MV.asItem(), 'F', GTBlocks.FIREBOX_STEEL.asItem(), 'D', GTMachines.HULL[MV].asItem(), 'C', CustomTags.MV_CIRCUITS, 'E', new MaterialEntry(TagPrefix.cableGtSingle, GTMaterials.AnnealedCopper), 'A', new MaterialEntry(TagPrefix.plate, GTOMaterials.DarkSteel));
+
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("thermal_generator"), new ItemStack(GTOMachines.THERMAL_GENERATOR[0].asItem()), "PVP", "CMC", "WBW", 'M', GTMachines.HULL[0].asItem(), 'P', new MaterialEntry(plate, Steel), 'V', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(wireGtSingle, Lead), 'B', GTMachines.STEAM_SOLID_BOILER.first().asItem());
 
 
 
 
 
-
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_loom"), new ItemStack(GTOMachines.ULV_LOOM[0].asItem()), "CWC", "EME", "EWE", 'M', GTMachines.HULL[0].asItem(), 'E', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_chemical_reactor"), new ItemStack(GTOMachines.ULV_CHEMICAL_REACTOR[0].asItem()), "GRG", "WEW", "CMC", 'M', GTMachines.HULL[0].asItem(), 'R', new MaterialEntry(rotor, Tin), 'E', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy), 'G', Blocks.GLASS.asItem());
 
 
 

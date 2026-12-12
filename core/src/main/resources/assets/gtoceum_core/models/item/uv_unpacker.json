@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uv_unpacker",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

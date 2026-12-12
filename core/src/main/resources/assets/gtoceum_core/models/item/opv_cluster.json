@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/opv_cluster",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/opv/side"
+  }
+}

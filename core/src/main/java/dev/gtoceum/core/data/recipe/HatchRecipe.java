@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 34 recipes and 31 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 34 recipes and 15 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -115,7 +115,14 @@ final class HatchRecipe {
         }
 
         for (int tier = 1; tier < 4; tier++) {
+            var hatch = GTOMachines.ENERGY_INPUT_HATCH_4A[tier];
 
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("energy_hatch_4a_" + VN[tier].toLowerCase()))
+                    .inputItems(GTMachines.ENERGY_INPUT_HATCH[tier])
+                    .inputItems(WIRE_QUAD.get(tier), 2)
+                    .inputItems(PLATE.get(tier), 2)
+                    .outputItems(hatch)
+                    .duration(100).EUt(VA[tier]).save(CoreRecipes.output());
         }
 
         for (int tier = 1; tier < 4; tier++) {
@@ -123,6 +130,15 @@ final class HatchRecipe {
         }
 
         for (int tier = 1; tier < 4; tier++) {
+            var hatch = GTOMachines.ENERGY_OUTPUT_HATCH_4A[tier];
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dynamo_hatch_4a_" + VN[tier].toLowerCase()))
+                    .inputItems(GTMachines.ENERGY_OUTPUT_HATCH[tier])
+                    .inputItems(WIRE_QUAD.get(tier), 2)
+                    .inputItems(PLATE.get(tier), 2)
+                    .outputItems(hatch)
+                    .duration(100)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
         }
 
         for (int tier = 1; tier < 4; tier++) {
@@ -169,17 +185,149 @@ final class HatchRecipe {
                     Item pump = (CoreRecipes.item(PUMP.get(tier)));
                     MaterialEntry cable = (MaterialEntry) CABLE_OCT.get(tier);
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "16384_i"))
+                            .inputItems(SUBSTATION_ENERGY_INPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 8)
+                            .inputItems(sensor, 8)
+                            .inputItems(pump, 8)
+                            .inputItems(cable, 4)
+                            .circuitMeta(4)
+                            .outputItems(GTOMachines.LASER_INPUT_HATCH_16384[tier].asItem())
+                            .duration(2400)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "65536_i"))
+                            .inputItems(SUBSTATION_ENERGY_INPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 16)
+                            .inputItems(sensor, 16)
+                            .inputItems(pump, 16)
+                            .inputItems(cable, 8)
+                            .circuitMeta(5)
+                            .outputItems(GTOMachines.LASER_INPUT_HATCH_65536[tier].asItem())
+                            .duration(3200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "262144_i"))
+                            .inputItems(SUBSTATION_ENERGY_INPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 32)
+                            .inputItems(sensor, 32)
+                            .inputItems(pump, 32)
+                            .inputItems(cable, 16)
+                            .circuitMeta(6)
+                            .outputItems(GTOMachines.LASER_INPUT_HATCH_262144[tier].asItem())
+                            .duration(4800)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "1048576_i"))
+                            .inputItems(SUBSTATION_ENERGY_INPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 64)
+                            .inputItems(sensor, 64)
+                            .inputItems(pump, 64)
+                            .inputItems(cable, 32)
+                            .circuitMeta(7)
+                            .outputItems(GTOMachines.LASER_INPUT_HATCH_1048576[tier].asItem())
+                            .duration(6400)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "4194304_i"))
+                            .inputItems(SUBSTATION_ENERGY_INPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 128)
+                            .inputItems(sensor, 128)
+                            .inputItems(pump, 128)
+                            .inputItems(cable, 64)
+                            .circuitMeta(8)
+                            .outputItems(GTOMachines.LASER_INPUT_HATCH_4194304[tier].asItem())
+                            .duration(9600)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "16777216_i"))
+                            .inputItems(SUBSTATION_ENERGY_INPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 256)
+                            .inputItems(sensor, 256)
+                            .inputItems(pump, 256)
+                            .inputItems(cable, 128)
+                            .circuitMeta(9)
+                            .outputItems(GTOMachines.LASER_INPUT_HATCH_16777216[tier].asItem())
+                            .duration(14400)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "16384_o"))
+                            .inputItems(SUBSTATION_ENERGY_OUTPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 8)
+                            .inputItems(emitter, 8)
+                            .inputItems(pump, 8)
+                            .inputItems(cable, 4)
+                            .circuitMeta(4)
+                            .outputItems(GTOMachines.LASER_OUTPUT_HATCH_16384[tier].asItem())
+                            .duration(2400)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "65536_o"))
+                            .inputItems(SUBSTATION_ENERGY_OUTPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 16)
+                            .inputItems(emitter, 16)
+                            .inputItems(pump, 16)
+                            .inputItems(cable, 8)
+                            .circuitMeta(5)
+                            .outputItems(GTOMachines.LASER_OUTPUT_HATCH_65536[tier].asItem())
+                            .duration(3200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "262144_o"))
+                            .inputItems(SUBSTATION_ENERGY_OUTPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 32)
+                            .inputItems(emitter, 32)
+                            .inputItems(pump, 32)
+                            .inputItems(cable, 16)
+                            .circuitMeta(6)
+                            .outputItems(GTOMachines.LASER_OUTPUT_HATCH_262144[tier].asItem())
+                            .duration(4800)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "1048576_o"))
+                            .inputItems(SUBSTATION_ENERGY_OUTPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 64)
+                            .inputItems(emitter, 64)
+                            .inputItems(pump, 64)
+                            .inputItems(cable, 32)
+                            .circuitMeta(7)
+                            .outputItems(GTOMachines.LASER_OUTPUT_HATCH_1048576[tier].asItem())
+                            .duration(6400)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "4194304_o"))
+                            .inputItems(SUBSTATION_ENERGY_OUTPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 128)
+                            .inputItems(emitter, 128)
+                            .inputItems(pump, 128)
+                            .inputItems(cable, 64)
+                            .circuitMeta(8)
+                            .outputItems(GTOMachines.LASER_OUTPUT_HATCH_4194304[tier].asItem())
+                            .duration(9600)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(tierName + "16777216_o"))
+                            .inputItems(SUBSTATION_ENERGY_OUTPUT_HATCH[tier])
+                            .inputItems(lensDiamond, 256)
+                            .inputItems(emitter, 256)
+                            .inputItems(pump, 256)
+                            .inputItems(cable, 128)
+                            .circuitMeta(9)
+                            .outputItems(GTOMachines.LASER_OUTPUT_HATCH_16777216[tier].asItem())
+                            .duration(14400)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
                 }
             }
         }

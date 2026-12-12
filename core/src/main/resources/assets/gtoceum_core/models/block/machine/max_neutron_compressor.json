@@ -1,0 +1,19 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:max_neutron_compressor",
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/max_neutron_compressor/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/max_neutron_compressor/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/max_neutron_compressor/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/max_neutron_compressor/part_1"
+    }
+  }
+}

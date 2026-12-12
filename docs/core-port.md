@@ -45,7 +45,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
 5. **Recipe types and recipes.** The recipe types and GTOCore's own recipe loaders are done; see [Recipe types](#recipe-types) and [Recipes](#recipes). Next are GTOCore's copies of GregTech's loaders, recipe conditions and categories, and the recipe type hooks.
-6. **Machines,** by area, each with GameTests. The first area is done: the structure system, GTOLib's builder and generic machine classes as stand-ins, and the 93 multiblocks that need nothing more; see [Machines](#machines). Next are the parts and hatches, then GTOCore's own machine classes, area by area.
+6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, and the 371 machines that need nothing more; see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
 7. **Worldgen and dimensions.**
 
 ## Materials
@@ -227,7 +227,7 @@ The names, which also name each type's default recipe category, come from GTOCor
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-From GTOCore's 158 loader files the core adds 3,180 recipes in the pack. 1,150 recipes and 742 other statements are left out, mostly for machines, research, mods the pack does not have, the AE2 integration, recipe conditions and GTOLib builder features such as catalysts, lenses and the law cleanroom.
+From GTOCore's 158 loader files the core adds 3,326 recipes in the pack. 1,149 recipes and 707 other statements are left out, mostly for machines, research, mods the pack does not have, the AE2 integration, recipe conditions and GTOLib builder features such as catalysts, lenses and the law cleanroom.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -257,24 +257,33 @@ Not yet: the mana machines (Botania is not in the pack), the AE2 machines (with 
 
 **Stand-ins.** GTOLib is closed, and GTOCore's GregTech fork's structure API is not in GregTech Modern 8, so the core has stand-ins named as GTOCore uses them, written from that usage:
 - `api.pattern`: `Structure`, `Piece`, `Symbols`, `Slot`, `PortKey`, `ParamKey` and `MultiBlockFileReader` build GregTech Modern 8 patterns from GTOCore's structures. A piece's aisles become the pattern's slices. `MultiBlockFileReader` reads GTOCore's 234 `.mbs` structure files, which the core ships in `gtoceum_core/pattern/`. `GTOPredicates` and `StructureModuleKeys` are ported;
-- `api.registry`: `MultiblockBuilder` maps GTOLib's builder onto GregTech Modern 8's: rotation, appearance block, structure, renderers to models, tooltips, recipe types and overclocking. `MachineRegisterUtils.multiblock` registers with the core's registrate;
+- `api.registry`: `MultiblockBuilder` and `GTOMachineBuilder` map GTOLib's multiblock and single-block builders onto GregTech Modern 8's: rotation, appearance block, structure, renderers to models, tooltips, recipe types and overclocking. `MachineRegisterUtils` has GTOCore's registration helpers over the core's registrate: `machine`, `multiblock`, the tiered machines and multiblocks, the steam machines, and GregTech's simple machines, simple generators and laser hatches with GTOCore's overlays and amperages. `api.GTOValues` holds GTOLib's tier names, read back from GTOCore's language files;
+- `api.registry.model`: GTOCore's GregTech fork drew machines with renderers. Its overlay, maintenance, steam, generator and plain renderers become GregTech Modern 8's model generators. Where a model is missing, because GregTech Modern 8 renamed it or because it is one of GTOCore's own models, which wait for GTO's answer like the textures, the machine falls back to GregTech's plain hull or steam hatch. Machines without a renderer look like GregTech's hull;
 - `api.machine.multiblock`: `ElectricMultiblockMachine`, `CrossRecipeMultiblockMachine`, `CoilMultiblockMachine`, `CoilCrossRecipeMultiblockMachine`, `CustomParallelMultiblockMachine`, `CoilCustomParallelMultiblockMachine` and `GCYMMultiblockMachine` sit over GregTech Modern 8's workable and coil multiblocks, each with GTOLib's parallel limit: the Parallel Hatch's, the coil's (doubling for every 900 K, as GTOCore's tooltip says), or the machine's own. `IParallelMachine.PARALLEL` applies the limit. GTOLib's parallelizable overclocks also take a Parallel Hatch's parallel.
 
-`GTOPartAbility` extends `PartAbility` as GTOCore's did, so the static imports of GTOCore's definitions also reach GregTech's abilities. The steam multiblocks (`common.machine.multiblock.steam`) are ported over GregTech Modern 8's steam multiblock, with GTOCore's parallels and duration multipliers at the normal preset (8 and 1.5, large 32 and 1.2) in `GTORules`.
+`GTOPartAbility` extends `PartAbility` as GTOCore's did, so the static imports of GTOCore's definitions also reach GregTech's abilities. The steam multiblocks (`common.machine.multiblock.steam`) are ported over GregTech Modern 8's steam multiblock, with GTOCore's parallels and duration multipliers at the normal preset (8 and 1.5, large 32 and 1.2) in `GTORules`. Their parts (`common.machine.multiblock.part`) are ported too:
+- the Steam Vent Hatch vents from its front after each recipe through GregTech Modern 8's exhaust vent trait, and holds the next recipe while the vent is blocked. Carpet does not block it;
+- the large steam input hatches each take one steam fluid and hold GTOCore's capacities.
 
 **Differences from GTOCore.**
 - The cross-recipe machines run one recipe at a time with their parallel limit, because GregTech Modern 8 runs one recipe per machine.
 - GTOLib's tooltip helpers do nothing. GTOCore's own tooltips and stories (`GTOMachineTooltips`, `GTOMachineStories`, the Tips API), renderers, attributes and recipe modifiers are left out. Machines without GTOCore's recipe modifiers use the default ones.
-- Structure options that name parts not ported yet are left out (24), so those structures form without them for now. The steam multiblocks' required Steam Vent Hatch is one; the others are optional data holders and hatches.
+- Structure options that name parts not ported yet are left out (8), so those structures form without them for now. They are optional data holders and hatches.
 - Optional structure modules (`atPort`) are left out, so the structures are built without them.
 - Tier blocks such as glass accept any tier. GregTech Modern 8's predicates hold no match data, so mixed tiers are not reported.
-- Without the large steam hatches, steam multiblocks do not overclock.
+- Steam multiblocks do not overclock yet. GTOCore's large steam multiblocks overclock by the large steam hatch they use; that comes with GTOCore's steam recipe modifiers.
+- GregTech's simple machines and generators that GTOCore registers use GregTech Modern 8's overclock and generator logic. GTOCore's generator efficiency and its upgradeable overclock come with GTOCore's recipe modifiers.
+- The wireless energy hatches wait for GTMThings, which is not in the pack.
 
-**Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Machines that GTOCore drew with a renderer of their own look like their casing.
+**Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-**Left out** ([`core-port-machines.md`](core-port-machines.md)): 389 definitions. About 240 need GTOCore's own machine or part classes, 73 need the registration helpers for parts, hatches and single-block machines, and the rest need other GTOLib or GTOCore pieces, such as `GTOValues`, the space machine predicates, the tier casing machines and parts that are not ported yet.
+**Kept:** 371 machines: 93 multiblocks and 278 single-block machines, one per tier. **Left out** ([`core-port-machines.md`](core-port-machines.md)): 344 definitions. About 220 need GTOCore's own machine or part classes, 36 need the mana, wireless and no-energy machine helpers, and the rest need other GTOLib or GTOCore pieces, such as the space machine predicates, the tier casing machines, the mega turbine and photovoltaic helpers, and parts that are not ported yet.
 
-GameTest `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds. `gtoceum_core:gto_multiblock_forms` builds the Evaporation Plant from its pattern's preview, forms it, and checks its parallel limit.
+GameTests:
+- `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
+- `gtoceum_core:gto_multiblock_forms` builds the Evaporation Plant from its pattern's preview, forms it, and checks its parallel limit;
+- `gtoceum_core:gto_steam_multiblock_forms` forms the Steam Compressor with the Steam Vent Hatch its structure requires;
+- `gtoceum_core:gto_single_block_machines` checks the single-block machines: the count, the Arc Generator's recipe type, an IV 16,384 A laser target hatch, and that the Large Steam Input Hatch takes steam but not water.
 
 ## Language files
 

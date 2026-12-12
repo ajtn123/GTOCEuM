@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/uiv_loom",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/uiv_loom"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/uiv_loom",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/uiv_loom",
+      "y": 270
+    }
+  }
+}

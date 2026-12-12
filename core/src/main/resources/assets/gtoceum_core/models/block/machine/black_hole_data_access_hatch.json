@@ -1,0 +1,15 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:black_hole_data_access_hatch",
+  "replaceable_textures": [
+    "bottom",
+    "top",
+    "side"
+  ],
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/black_hole_data_access_hatch/part_0"
+    }
+  }
+}

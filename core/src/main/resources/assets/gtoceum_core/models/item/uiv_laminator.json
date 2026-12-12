@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uiv_laminator",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uiv/side"
+  }
+}

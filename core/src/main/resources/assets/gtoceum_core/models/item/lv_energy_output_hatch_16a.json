@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/lv_energy_output_hatch_16a",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/supercritical_steam_input_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/steam/bronze/side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/black_hole_data_access_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uiv/side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/zpm_unpacker",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}

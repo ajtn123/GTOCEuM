@@ -1,0 +1,15 @@
+{
+  "parent": "gtceu:block/casings/voltage/uiv",
+  "textures": {
+    "overlay_back": "gtoceum_core:block/machines/laser_welder/overlay_back",
+    "overlay_back_emissive": "gtoceum_core:block/machines/laser_welder/overlay_back_emissive",
+    "overlay_bottom": "gtoceum_core:block/machines/laser_welder/overlay_bottom",
+    "overlay_bottom_emissive": "gtoceum_core:block/machines/laser_welder/overlay_bottom_emissive",
+    "overlay_front": "gtoceum_core:block/machines/laser_welder/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/machines/laser_welder/overlay_front_emissive",
+    "overlay_side": "gtoceum_core:block/machines/laser_welder/overlay_side",
+    "overlay_side_emissive": "gtoceum_core:block/machines/laser_welder/overlay_side_emissive",
+    "overlay_top": "gtoceum_core:block/machines/laser_welder/overlay_top",
+    "overlay_top_emissive": "gtoceum_core:block/machines/laser_welder/overlay_top_emissive"
+  }
+}

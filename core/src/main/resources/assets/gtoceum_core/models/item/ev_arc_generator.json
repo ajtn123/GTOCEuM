@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ev_arc_generator",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ev/side"
+  }
+}

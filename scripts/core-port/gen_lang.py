@@ -92,15 +92,23 @@ def blocks(en, zh, generated):
 
 def machines(en, zh, generated):
     """Names of the machines the core's ported definitions register, from GTOCore's generated language files, or
-    from the Chinese name the definition carries and the registry name."""
-    call = re.compile(r'\bmultiblock\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"')
+    from the Chinese name the definition carries and the registry name. The machines are those
+    copy_machine_models.py copied models for."""
+    call = re.compile(r'\b(?:multiblock|machine)\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"')
+    chinese = {}
     for path in sorted((JAVA / 'common/data').rglob('*.java')):
-        for name, cn in call.findall(path.read_text(encoding='utf-8')):
-            key, gto_key = f'block.{NS}.{name}', f'block.gtocore.{name}'
-            if gto_key in generated:
-                zh[key], en[key] = generated[gto_key]
-            else:
-                zh[key], en[key] = java_string(cn), english(name)
+        chinese.update(call.findall(path.read_text(encoding='utf-8')))
+    outputs = CORE.parent / 'scripts/core-port/outputs/copy_machine_models.txt'
+    model = re.compile(r'^src/main/resources/assets/gtoceum_core/models/block/machine/([a-z0-9_]+)\.json$')
+    names = [m[1] for m in map(model.match, outputs.read_text(encoding='utf-8').splitlines()) if m]
+    for name in names:
+        key, gto_key = f'block.{NS}.{name}', f'block.gtocore.{name}'
+        if gto_key in generated:
+            zh[key], en[key] = generated[gto_key]
+        elif name in chinese:
+            zh[key], en[key] = java_string(chinese[name]), english(name)
+        else:
+            raise KeyError(f'GTOCore names no machine {name}')
 
 
 def tag_prefixes(en, zh, texts):

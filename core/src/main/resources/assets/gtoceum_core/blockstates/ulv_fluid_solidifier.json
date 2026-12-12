@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_fluid_solidifier",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_fluid_solidifier"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_fluid_solidifier",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_fluid_solidifier",
+      "y": 270
+    }
+  }
+}

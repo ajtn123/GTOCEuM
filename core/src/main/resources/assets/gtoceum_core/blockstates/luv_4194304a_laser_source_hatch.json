@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch",
+      "x": 90
+    },
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch",
+      "y": 180
+    },
+    "facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch",
+      "x": 270,
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "gtceu:block/casings/voltage/uhv",
+  "textures": {
+    "overlay_back": "gtoceum_core:block/machines/world_data_scanner/overlay_back",
+    "overlay_back_emissive": "gtoceum_core:block/machines/world_data_scanner/overlay_back_emissive",
+    "overlay_bottom": "gtoceum_core:block/machines/world_data_scanner/overlay_bottom",
+    "overlay_bottom_emissive": "gtoceum_core:block/machines/world_data_scanner/overlay_bottom_emissive",
+    "overlay_front": "gtoceum_core:block/machines/world_data_scanner/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/machines/world_data_scanner/overlay_front_emissive",
+    "overlay_side": "gtoceum_core:block/machines/world_data_scanner/overlay_side",
+    "overlay_side_emissive": "gtoceum_core:block/machines/world_data_scanner/overlay_side_emissive",
+    "overlay_top": "gtoceum_core:block/machines/world_data_scanner/overlay_top",
+    "overlay_top_emissive": "gtoceum_core:block/machines/world_data_scanner/overlay_top_emissive"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uev_laminator",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uev/side"
+  }
+}

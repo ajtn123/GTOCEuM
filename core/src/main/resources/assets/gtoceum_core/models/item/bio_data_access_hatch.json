@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/bio_data_access_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

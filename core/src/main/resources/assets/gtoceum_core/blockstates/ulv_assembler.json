@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_assembler",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_assembler"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_assembler",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ulv_assembler",
+      "y": 270
+    }
+  }
+}

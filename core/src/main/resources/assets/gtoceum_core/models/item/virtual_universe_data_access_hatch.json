@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/virtual_universe_data_access_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/opv/side"
+  }
+}

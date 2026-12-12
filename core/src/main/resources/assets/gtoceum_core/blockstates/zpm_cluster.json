@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/zpm_cluster",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/zpm_cluster"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/zpm_cluster",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/zpm_cluster",
+      "y": 270
+    }
+  }
+}

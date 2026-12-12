@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/luv_4194304a_laser_source_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

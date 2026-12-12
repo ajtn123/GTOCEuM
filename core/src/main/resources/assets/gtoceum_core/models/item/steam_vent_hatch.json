@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/steam_vent_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/steam/bronze/side"
+  }
+}

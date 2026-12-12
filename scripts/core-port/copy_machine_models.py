@@ -9,7 +9,6 @@ data run's output, which core's build would otherwise pack next to the script-wr
 # SPDX-License-Identifier: MIT
 import json
 import pathlib
-import re
 import shutil
 import sys
 
@@ -23,11 +22,8 @@ ASSETS = 'assets/gtoceum_core'
 
 
 def machine_names():
-    call = re.compile(r'\bmultiblock\("([a-z0-9_]+)"')
-    names = set()
-    for path in (CORE / 'src/main/java/dev/gtoceum/core/common/data').rglob('*.java'):
-        names |= set(call.findall(path.read_text(encoding='utf-8')))
-    return sorted(names)
+    """The machines the data run made models for: every machine the ported definitions register."""
+    return sorted(p.stem for p in (GENERATED / ASSETS / 'models/block/machine').glob('*.json'))
 
 
 def main():

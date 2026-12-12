@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/uv_262144a_laser_source_hatch",
+    "tints": [
+      {
+        "type": "gtceu:item_tint",
+        "index": 0
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 1
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 2
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 3
+      }
+    ]
+  }
+}

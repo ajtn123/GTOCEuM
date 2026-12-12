@@ -1,0 +1,15 @@
+{
+  "parent": "gtceu:block/casings/voltage/luv",
+  "textures": {
+    "overlay_back": "gtoceum_core:block/machines/arc_generator/overlay_back_active",
+    "overlay_back_emissive": "gtoceum_core:block/machines/arc_generator/overlay_back_active_emissive",
+    "overlay_bottom": "gtoceum_core:block/machines/arc_generator/overlay_bottom_active",
+    "overlay_bottom_emissive": "gtoceum_core:block/machines/arc_generator/overlay_bottom_active_emissive",
+    "overlay_front": "gtoceum_core:block/machines/arc_generator/overlay_front_active",
+    "overlay_front_emissive": "gtoceum_core:block/machines/arc_generator/overlay_front_active_emissive",
+    "overlay_side": "gtoceum_core:block/machines/arc_generator/overlay_side_active",
+    "overlay_side_emissive": "gtoceum_core:block/machines/arc_generator/overlay_side_active_emissive",
+    "overlay_top": "gtoceum_core:block/machines/arc_generator/overlay_top_active",
+    "overlay_top_emissive": "gtoceum_core:block/machines/arc_generator/overlay_top_active_emissive"
+  }
+}

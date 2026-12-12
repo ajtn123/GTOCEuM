@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uev_dehydrator",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uev/side"
+  }
+}

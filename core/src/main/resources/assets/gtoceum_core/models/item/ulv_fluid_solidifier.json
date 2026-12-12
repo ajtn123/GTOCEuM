@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ulv_fluid_solidifier",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ulv/side"
+  }
+}

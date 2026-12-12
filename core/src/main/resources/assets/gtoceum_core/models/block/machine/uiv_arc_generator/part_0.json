@@ -1,0 +1,15 @@
+{
+  "parent": "gtceu:block/casings/voltage/uiv",
+  "textures": {
+    "overlay_back": "gtoceum_core:block/machines/arc_generator/overlay_back",
+    "overlay_back_emissive": "gtoceum_core:block/machines/arc_generator/overlay_back_emissive",
+    "overlay_bottom": "gtoceum_core:block/machines/arc_generator/overlay_bottom",
+    "overlay_bottom_emissive": "gtoceum_core:block/machines/arc_generator/overlay_bottom_emissive",
+    "overlay_front": "gtoceum_core:block/machines/arc_generator/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/machines/arc_generator/overlay_front_emissive",
+    "overlay_side": "gtoceum_core:block/machines/arc_generator/overlay_side",
+    "overlay_side_emissive": "gtoceum_core:block/machines/arc_generator/overlay_side_emissive",
+    "overlay_top": "gtoceum_core:block/machines/arc_generator/overlay_top",
+    "overlay_top_emissive": "gtoceum_core:block/machines/arc_generator/overlay_top_emissive"
+  }
+}

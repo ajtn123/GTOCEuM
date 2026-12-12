@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ulv_lathe",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ulv/side"
+  }
+}

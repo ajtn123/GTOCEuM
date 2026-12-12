@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ev_unpacker",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ev_unpacker"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ev_unpacker",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/ev_unpacker",
+      "y": 270
+    }
+  }
+}

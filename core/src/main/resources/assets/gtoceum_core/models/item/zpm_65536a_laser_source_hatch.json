@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/zpm_65536a_laser_source_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}

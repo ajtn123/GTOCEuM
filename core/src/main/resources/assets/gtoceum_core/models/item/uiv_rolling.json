@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uiv_rolling",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uiv/side"
+  }
+}

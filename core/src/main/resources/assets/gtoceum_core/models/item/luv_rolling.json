@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/luv_rolling",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

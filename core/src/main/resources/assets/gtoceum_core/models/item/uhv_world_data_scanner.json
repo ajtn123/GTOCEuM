@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uhv_world_data_scanner",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

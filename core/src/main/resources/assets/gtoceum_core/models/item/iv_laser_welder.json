@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/iv_laser_welder",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/iv/side"
+  }
+}

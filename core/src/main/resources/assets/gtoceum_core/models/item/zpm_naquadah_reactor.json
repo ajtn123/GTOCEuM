@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/zpm_naquadah_reactor",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}

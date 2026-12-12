@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/max_16384a_laser_source_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/max/side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uhv_16777216a_laser_target_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

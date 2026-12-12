@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mv_world_data_scanner",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/mv/side"
+  }
+}

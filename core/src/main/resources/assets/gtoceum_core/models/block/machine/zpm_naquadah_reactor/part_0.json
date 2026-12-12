@@ -1,0 +1,18 @@
+{
+  "parent": "gtceu:block/machine/template/generator_machine",
+  "textures": {
+    "bottom": "gtceu:block/casings/voltage/zpm/bottom",
+    "overlay_back": "gtoceum_core:block/generators/naquadah_reactor/overlay_back",
+    "overlay_back_emissive": "gtoceum_core:block/generators/naquadah_reactor/overlay_back_emissive",
+    "overlay_bottom": "gtoceum_core:block/generators/naquadah_reactor/overlay_bottom",
+    "overlay_bottom_emissive": "gtoceum_core:block/generators/naquadah_reactor/overlay_bottom_emissive",
+    "overlay_front": "gtoceum_core:block/generators/naquadah_reactor/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/generators/naquadah_reactor/overlay_front_emissive",
+    "overlay_side": "gtoceum_core:block/generators/naquadah_reactor/overlay_side",
+    "overlay_side_emissive": "gtoceum_core:block/generators/naquadah_reactor/overlay_side_emissive",
+    "overlay_top": "gtoceum_core:block/generators/naquadah_reactor/overlay_top",
+    "overlay_top_emissive": "gtoceum_core:block/generators/naquadah_reactor/overlay_top_emissive",
+    "side": "gtceu:block/casings/voltage/zpm/side",
+    "top": "gtceu:block/casings/voltage/zpm/top"
+  }
+}
