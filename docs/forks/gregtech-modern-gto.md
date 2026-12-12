@@ -76,7 +76,7 @@ Done on `26.1.2-gto`: energy converters, passthrough hatches and long-distance p
 The highest priority. Port each mechanic only after checking that GTO changed it on purpose, and verify it with a GameTest and the parity dump.
 
 Done on `26.1.2-gto`:
-- Dual input and output hatches from LV, buffers up to MAX and laser hatches at MAX, with GTO's dual hatch, buffer and uncapped fluid hatch sizes (`8f1ff615`, from `5831b433` and `0657713f`). GTO's slower auto-output (every 20 ticks instead of 5) is a performance change and is not ported.
+- Dual input and output hatches from LV, buffers up to MAX and laser hatches at MAX, with GTO's dual hatch, buffer and uncapped fluid hatch sizes (`8f1ff615`, from `5831b433` and `0657713f`). GTO's slower auto-output (every 20 ticks instead of 5) is a performance change, so it is the `autoIOInterval` option instead, which defaults to GregTech Modern 8's 5 (`4eea0101`). It covers machines with auto-output, buses, hatches, tank valves, coke oven hatches, steam miners and steam boilers; GTOCore or a pack can set it to 20.
 - The Machine Control Hatch (`fb3bea58`, from `ad398673`). Its recipe is in GTOCore. Unlike GTO, it leaves the multiblock alone while redstone mode is off.
 - Item ID, NBT and durability filters and the fluid ID filter (`91793111`, from `f5e4176d`). Items keep data components instead of NBT in 26.1, so the NBT filter matches component data written as SNBT. GTO gives them no recipes.
 - The Advanced Machine Controller cover (`96d0c56a`, from `3407ed8e`). GTO restarts machines after GTOCore's power-loss shutdown rule; GregTech Modern 8 already suspends multiblocks after five power failures, so the cover hooks into that instead. Its recipe is in GTOCore. A GameTest cuts a real multiblock's power and checks the restart (`e8574f8a`).
@@ -98,7 +98,8 @@ Done on `26.1.2-gto`:
 
 - Least-loss energy routing (`6d8de1f4`, from `be6fd3dc`): energy reaches each receiver by the route with the least cable loss, then the fewest cables. The rest of that commit is already GregTech Modern 8 behaviour (over-voltage clamping and heat, 40 heat per extra amp, lossless wire loss) or GTO's own energy API and tooltips. GTO's round-robin start point for energy and fluid nets (`8fd14b2b`) is not ported, by decision: nets keep feeding the nearest receivers first.
 - The `dualChamberPressurizationMode` option (`c5f936cc`, from `64c54f59`). The default, 1, is GregTech Modern 8's rule; GTOCore uses 1 on easy and normal and 3 on expert, so the pack's core sets it.
-- Not ported: the multiblock energy reserve (`7f49130b`), which moves a GTOCore buffer into GT and draws from hatches less often. The 256, 1,024 and 4,096 A laser hatches are already in GregTech Modern 8.
+- Not from GTO: the `recipeDurationMultiplier` and `generatorDurationMultiplier` options (`3a9582cc`), both 1 by default. The first scales every recipe in GregTech machines, including steam, primitive, multiblock and research recipes; the second scales generator and boiler fuel, and with it the energy or steam per unit of fuel. They apply when a machine starts a recipe, before overclocking, and the recipe viewer shows the scaled time. GregTech Modern 8, GTO and GTOCore have no such option.
+- Not ported, by decision: the multiblock energy reserve (`7f49130b`), which moves a GTOCore buffer into GT and draws from hatches less often. In GregTech Modern 8 it brings no speed gain, while it empties hatches up to 10 ticks early and loses its buffer when the controller is broken. The 256, 1,024 and 4,096 A laser hatches are already in GregTech Modern 8.
 
 - Forming error messages (`33403902`, from `a1932ad5`). A multiblock that is not formed when its chunk loads tells its owner's team where it is. Members who are offline get the message when they join. Placing a controller sends nothing. The `sendMultiblockErrorMessages` option turns this off. GTO's pattern error wording does not apply, because GregTech Modern 8 rewrote pattern errors. GTOCore's in-world highlight and client command are not ported.
 - Tiered cleanrooms (`4112c302`, from `3f0bae10`): a sterile cleanroom also runs plain cleanroom recipes. The match compares tiers. GregTech Modern 8's `CleanroomType` API and recipe data stay as they are.
@@ -161,19 +162,23 @@ Done, without changing behaviour. GregTech's machine ticking fell by about 18% i
 - Capability lookups on machines start from the cached trait lists instead of streaming every trait, and auto-output rechecks its neighbour only on the ticks it outputs (`f35d3d02`).
 - A running recipe's per-tick contents are rolled once, not copied every tick, unless they are ranged (`5b8be0d5`).
 
-Open, with side effects:
-- Capability caching. NeoForge capability lookups are still about a fifth of the benchmark's server thread. GregTech never calls `invalidateCapabilities`, so neither it nor other mods can safely use `BlockCapabilityCache` on its blocks. A cache held by another mod, such as an AE2 bus, keeps the old output side, filter mode or cover until the chunk reloads. Invalidating on every cover, output side, filter and facing change would fix that and allow caching in pipes, cables and auto-output. Other mods would see more invalidations.
-- GTO's slower auto-output and multiblock energy reserve, noted in step 2.
+Capability invalidation and caching, not from GTO:
+- GregTech Modern 8 never invalidated its capabilities, so a `BlockCapabilityCache` held by another mod, such as an AE2 bus, kept the old output side, cover or shutter state until the chunk reloaded. GregTech now invalidates when a cover is placed or removed, a shutter opens or closes, a machine turns, an output side changes, input from the output side is toggled, and pipe connections or blocked sides change (`3c648519`). Filter covers are read on each transfer, so filter edits need no invalidation. Item pipe and cable handlers exist before their net forms and follow the pipe's current net. Other mods' caches on GregTech blocks see these invalidations.
+- With that in place, GregTech caches the neighbours it transfers to on most ticks: item and energy route ends and their covers, auto-output sides, the sides buses and hatches push to or pull from, and the sides energy containers output to (`3d537730`). Server thread samples in the benchmark fell from 1,046 to 901, and capability lookups from 196 to 34. Laser and optical pipe handlers still appear only once their net forms; GregTech does not cache them.
+- GTO's slower auto-output is the `autoIOInterval` option, noted in step 2. With the caches, setting it to 20 cuts the benchmark's auto-output samples from 160 to 107 but its server thread only from 901 to 881, as each cycle then moves more.
 
-Not ported: GTO's own tick scheduler (`97986473`, `34237414`), its structure memory and loading work (`9395cd84`, `85074828`, `35f2d398`), its recipe handler rewrite (`7a3454bc`, `cdaf49f5`) and its AE2-keyed material maps (`bf574e3b`) belong to systems GregTech Modern 8 replaced or lacks. Its binary components on the wire (`48bac095`) are already how 26.1 sends components. Its front-only energy output (`a0d48f52`) would also change which sides other energy machines output from.
+Not ported: GTO's own tick scheduler (`97986473`, `34237414`), its structure memory and loading work (`9395cd84`, `85074828`, `35f2d398`), its recipe handler rewrite (`7a3454bc`, `cdaf49f5`) and its AE2-keyed material maps (`bf574e3b`) belong to systems GregTech Modern 8 replaced or lacks. Its binary components on the wire (`48bac095`) are already how 26.1 sends components. Its front-only energy output (`a0d48f52`) is not ported, by decision: GregTech Modern 8 looks up neighbours only on the sides that output, so it saves nothing, and it would stop machines without a front, and other mods' containers, outputting from their other sides.
 
 Visuals:
 - The Assembly Line beam colour is already GregTech Modern 8's `assemblyLineLaser` client option, with GTO's default.
-- Awaiting a decision, as they are matters of taste: GTO's machine particle rings (`35f2d398`), drawn by its own shader renderer, its UI colour schemes and texture packs (`591114ed`), made for its own UI framework, and the storage reskins (`817abd45`, `e77ba003`), which let a quantum chest or tank look like a chosen block.
+- Recorded for later, by decision:
+  - GTO's machine particle rings (`35f2d398`), drawn by its own shader renderer. They would be new effects written for 26.1's render pipelines.
+  - Its UI colour schemes and texture packs (`591114ed`), made for its own UI framework. In GregTech Modern 8 a resource pack can override GregTech's ModularUI themes (`assets/<ns>/themes.json` and `themes/*.json`, over the themes in `GTGuiTheme`), without an in-game picker; GTO's Midnight and Condenser schemes would need rewriting as such themes. Untested.
+  - The storage reskins (`817abd45`, `e77ba003`): a Casing Appearance tab on Super and Quantum Chests and Tanks and the creative chest and tank, whose ghost slot makes the casing use a chosen block's texture. They need a trait, a renderer and model work.
 
 ## Verification
 
-- **GameTests:** `runGameTestServer` keeps passing. Add a test for each mechanic in step 2.
+- **GameTests:** `runGameTestServer` keeps passing (248 at `3d537730`). Add a test for each mechanic in step 2.
 - **Parity:** every remaining GTO-class difference in the report is listed here with its reason.
 - **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test) It passed after step 2, with the GregTech jar from `8fe08a68`.
 
