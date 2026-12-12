@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -21,7 +20,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.world.level.block.Blocks;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.MOLECULAR_TRANSFORMER_RECIPES;
 
@@ -145,6 +144,12 @@ final class MolecularTransformer {
                 .outputItems(TagPrefix.dust, GTOMaterials.Etrium)
                 .EUt(524288)
                 .duration(180)
+                .save(CoreRecipes.output());
+        MOLECULAR_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("quantum_entangled_singularity"))
+                .inputItems(AEItems.MATTER_BALL.asItem(), 250)
+                .outputItems(AEItems.SINGULARITY.asItem())
+                .EUt(1920)
+                .duration(18000)
                 .save(CoreRecipes.output());
     }
 }

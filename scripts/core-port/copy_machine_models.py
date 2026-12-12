@@ -21,9 +21,14 @@ GENERATED = CORE / 'src/generated/resources'
 ASSETS = 'assets/gtoceum_core'
 
 
+# Machines that core registers outside the ported definitions and ships hand-written files for: the AE2 integration's
+OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2'}
+
+
 def machine_names():
     """The machines the data run made models for: every machine the ported definitions register."""
-    return sorted(p.stem for p in (GENERATED / ASSETS / 'models/block/machine').glob('*.json'))
+    return sorted(p.stem for p in (GENERATED / ASSETS / 'models/block/machine').glob('*.json')
+                  if p.stem not in OWNED_ELSEWHERE)
 
 
 def main():
@@ -31,6 +36,8 @@ def main():
         sys.exit('No data run output: run ./gradlew runData in core/ first')
     outputs = Outputs(CORE, 'copy_machine_models')
     names = machine_names()
+    if not names:
+        sys.exit('The data run wrote no machine models: check that ./gradlew runData succeeded')
     for name in names:
         files = [f'{ASSETS}/blockstates/{name}.json', f'{ASSETS}/items/{name}.json',
                  f'{ASSETS}/models/block/machine/{name}.json', f'{ASSETS}/models/item/{name}.json']

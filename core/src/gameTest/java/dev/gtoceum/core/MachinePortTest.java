@@ -2,6 +2,9 @@
 package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
@@ -10,6 +13,7 @@ import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
 import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.LaserHatchPartMachine;
 
@@ -17,19 +21,29 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
+import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
+import dev.gtoceum.core.api.machine.multiblock.TierCasingCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.MultiBlockC;
+import dev.gtoceum.core.common.machine.multiblock.part.InfiniteWaterHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.LargeSteamHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamVentHatchMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.voiding.VoidOutputBusPartMachine;
 
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
 
@@ -45,9 +59,9 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 90;
+    private static final int MIN_PORTED_MULTIBLOCKS = 100;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
-    private static final int MIN_PORTED_SINGLE_BLOCKS = 270;
+    private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
     private MachinePortTest() {}
 
@@ -62,6 +76,10 @@ public final class MachinePortTest {
                     MachinePortTest::checkSingleBlockMachines);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_steam_multiblock_forms"),
                     MachinePortTest::checkSteamMultiblockForms);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_multiblock_parts"),
+                    MachinePortTest::checkMultiblockParts);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tier_casing_forms"),
+                    MachinePortTest::checkTierCasingForms);
         });
     }
 
@@ -137,6 +155,76 @@ public final class MachinePortTest {
                 "The Large Steam Input Hatch must take steam");
         helper.assertTrue(hatch.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.SIMULATE) == 0,
                 "The Large Steam Input Hatch must not take water");
+        helper.succeed();
+    }
+
+    /**
+     * GTOCore's multiblock parts: the void output bus deletes the outputs it takes and passes on its priority, the
+     * filtered void buses take their kinds of filter, the infinite water hatch never runs dry, and a screwdriver's
+     * swap turns a steam fluid input hatch into the output hatch with its fluid.
+     */
+    @SuppressWarnings("unchecked")
+    private static void checkMultiblockParts(GameTestHelper helper) {
+        BlockPos busPos = new BlockPos(1, 2, 1);
+        helper.setBlock(busPos, GTOMachines.VOID_OUTPUT_BUS.get().getBlock());
+        var bus = (VoidOutputBusPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(busPos));
+        helper.assertTrue(bus != null, "The Void Output Bus must place");
+        var handler = (IRecipeHandler<SizedIngredient>) bus.getRecipeHandlers().get(0).getHandlerMap()
+                .get(ItemRecipeCapability.CAP).get(0);
+        var outputs = new ArrayList<>(List.of(new SizedIngredient(Ingredient.of(Items.DIAMOND), 64)));
+        helper.assertTrue(handler.handleRecipeInner(IO.OUT, null, outputs, false).isEmpty(),
+                "The Void Output Bus must take every output");
+        bus.setPriority(-5);
+        helper.assertTrue(handler.getPriority() == -5, "The Void Output Bus must pass on its output priority");
+
+        BlockPos filterPos = new BlockPos(2, 2, 1);
+        helper.setBlock(filterPos, GTOMachines.TAG_FILTER_VOID_OUTPUT_BUS.get().getBlock());
+        var tagBus = (VoidOutputBusPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(filterPos));
+        helper.assertTrue(tagBus.getFilterHandler().canInsertFilterItem(GTItems.TAG_FILTER.asStack()),
+                "The Tag Filter Void Output Bus must take an item tag filter");
+        helper.assertFalse(tagBus.getFilterHandler().canInsertFilterItem(GTItems.ITEM_FILTER.asStack()),
+                "The Tag Filter Void Output Bus must not take an item filter");
+        helper.assertFalse(bus.getFilterHandler().canInsertFilterItem(GTItems.ITEM_FILTER.asStack()),
+                "The unfiltered Void Output Bus must not take a filter");
+
+        BlockPos waterPos = new BlockPos(3, 2, 1);
+        helper.setBlock(waterPos, GTOMachines.INFINITE_WATER_HATCH.get().getBlock());
+        var water = (InfiniteWaterHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(waterPos));
+        for (int i = 0; i < 3; i++) {
+            helper.assertTrue(water.tank.drainInternal(new FluidStack(Fluids.WATER, 1_000_000_000),
+                    IFluidHandler.FluidAction.EXECUTE).getAmount() == 1_000_000_000,
+                    "The Infinite Water Hatch must never run dry");
+        }
+
+        BlockPos steamPos = new BlockPos(4, 2, 1);
+        helper.setBlock(steamPos, GTOMachines.STEAM_FLUID_INPUT_HATCH.get().getBlock());
+        var steam = (SteamFluidHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(steamPos));
+        helper.assertTrue(steam.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000,
+                "The Steam Fluid Input Hatch must take water");
+        helper.assertTrue(steam.swapIO(), "The Steam Fluid Input Hatch must swap");
+        var swapped = MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(steamPos));
+        helper.assertTrue(swapped != null && swapped.getDefinition() == GTOMachines.STEAM_FLUID_OUTPUT_HATCH.get(),
+                "The swap must make a Steam Fluid Output Hatch");
+        helper.assertTrue(((SteamFluidHatchPartMachine) swapped).tank.getFluidInTank(0).getAmount() == 1000,
+                "The swapped hatch must keep the fluid");
+        helper.succeed();
+    }
+
+    /**
+     * A tier-casing multiblock reads its glass tier when it forms, and a glass-tiered machine's parallel is 4 to the
+     * power of that tier.
+     */
+    private static void checkTierCasingForms(GameTestHelper helper) {
+        var controller = form(helper, MultiBlockC.PHYSICAL_VAPOR_DEPOSITION.get());
+        helper.assertTrue(controller.isFormed(), "The Physical Vapor Deposition must form from its previewed blocks");
+        var tiered = (ITierCasingMachine) controller;
+        int tier = tiered.getCasingTier(GTORecipeDataKeys.GLASS_TIER);
+        helper.assertTrue(tier >= 1, "The formed Physical Vapor Deposition must read its glass tier, read " + tier);
+        helper.assertTrue(TierCasingCrossRecipeMultiblockMachine.glassParallel(tiered) == 1L << (2 * tier),
+                "The glass parallel must be 4 to the power of the glass tier");
         helper.succeed();
     }
 

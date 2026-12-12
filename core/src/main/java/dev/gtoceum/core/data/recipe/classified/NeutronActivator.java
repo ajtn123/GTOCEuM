@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +31,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES;
 
@@ -126,6 +125,19 @@ final class NeutronActivator {
                 .addData(GTORecipeDataKeys.EV_MIN, 1000)
                 .addData(GTORecipeDataKeys.EV_MAX, 1100)
                 .addData(GTORecipeDataKeys.EVT, 1600)
+                .save(CoreRecipes.output());
+        NEUTRON_ACTIVATOR_RECIPES.recipeBuilder(CoreRecipes.id("small_photonic_kristallite_dust"))
+                .inputItems(AEItems.MATTER_BALL.asItem(), 64)
+                .inputItems(TagPrefix.dust, GTOMaterials.Photonium, 16)
+                .notConsumable(GTOItems.HIGH_FREQUENCY_LASER.asStack())
+                .chancedInput(GTOBlocks.ELECTRON_PERMEABLE_AMPROSIUM_COATED_GLASS.asStack(), 75)
+                .outputItems(TagPrefix.dustSmall, GTOMaterials.PhotonicKristallite, 16)
+                .inputFluids(GTOMaterials.Quantanium, 1000)
+                .outputFluids(GTOMaterials.PhotonicKristallite.getFluid(4000))
+                .duration(1200)
+                .addData(GTORecipeDataKeys.EV_MIN, 960)
+                .addData(GTORecipeDataKeys.EV_MAX, 1080)
+                .addData(GTORecipeDataKeys.EVT, 1920)
                 .save(CoreRecipes.output());
         NEUTRON_ACTIVATOR_RECIPES.recipeBuilder(CoreRecipes.id("rearranged_cosmic_dust_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.ExcitedScorchingCosmicDust, 40)

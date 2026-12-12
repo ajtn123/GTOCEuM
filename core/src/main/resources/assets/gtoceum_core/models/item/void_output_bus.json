@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/void_output_bus",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

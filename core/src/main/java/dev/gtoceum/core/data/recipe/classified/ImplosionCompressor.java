@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 11 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -26,7 +26,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.world.level.block.Blocks;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.IMPLOSION_RECIPES;
@@ -107,7 +107,25 @@ final class ImplosionCompressor {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity_powderbarrel"))
+                .inputItems(AEItems.SINGULARITY.asItem())
+                .inputItems(GTOItems.WARPED_ENDER_PEARL)
+                .inputItems(GTBlocks.POWDERBARREL.asItem(), 8)
+                .outputItems(GTOItems.ENTANGLED_SINGULARITY)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity_itnt"))
+                .inputItems(AEItems.SINGULARITY.asItem())
+                .inputItems(GTOItems.WARPED_ENDER_PEARL)
+                .inputItems(GTBlocks.INDUSTRIAL_TNT.asItem())
+                .outputItems(GTOItems.ENTANGLED_SINGULARITY)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("heavy_duty_plate_3_tnt"))
                 .inputItems(GTOItems.HEAVY_DUTY_PLATE_2, 4)
@@ -141,8 +159,26 @@ final class ImplosionCompressor {
 
 
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity_dynamite"))
+                .inputItems(AEItems.SINGULARITY.asItem())
+                .inputItems(GTOItems.WARPED_ENDER_PEARL)
+                .inputItems(GTItems.DYNAMITE, 2)
+                .outputItems(GTOItems.ENTANGLED_SINGULARITY)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity_tnt"))
+                .inputItems(AEItems.SINGULARITY.asItem())
+                .inputItems(GTOItems.WARPED_ENDER_PEARL)
+                .inputItems(Blocks.TNT.asItem(), 4)
+                .outputItems(GTOItems.ENTANGLED_SINGULARITY)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("heavy_duty_plate_1_tnt"))
                 .inputItems(TagPrefix.plateDouble, GTMaterials.StainlessSteel, 4)
@@ -184,5 +220,10 @@ final class ImplosionCompressor {
                 .outputItems(GTOItems.HEAVY_DUTY_PLATE_1)
                 .save(CoreRecipes.output());
 
+        ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity"))
+                .inputItems(AEItems.SINGULARITY.asItem())
+                .inputItems(GTOItems.WARPED_ENDER_PEARL)
+                .outputItems(GTOItems.ENTANGLED_SINGULARITY)
+                .save(CoreRecipes.output());
     }
 }

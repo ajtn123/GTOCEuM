@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:entropy_flux_engine",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/casings/graviton_field_constraint_casing"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/entropy_flux_engine/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/entropy_flux_engine/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/entropy_flux_engine/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/entropy_flux_engine/part_1"
+    }
+  }
+}

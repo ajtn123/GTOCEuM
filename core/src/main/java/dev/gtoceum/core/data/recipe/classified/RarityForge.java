@@ -27,7 +27,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-
+import appeng.core.definitions.AEItems;
 
 
 

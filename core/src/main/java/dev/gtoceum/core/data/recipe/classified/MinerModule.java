@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 40 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 39 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -24,7 +24,7 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
-
+import appeng.core.definitions.AEBlocks;
 
 
 
@@ -49,6 +49,7 @@ final class MinerModule {
     }
 
     public static void init() {
+        buildMinerModule(6, 1, new ItemStack[] { ChemicalHelper.get(TagPrefix.ore, Chalcopyrite, 250), ChemicalHelper.get(TagPrefix.ore, Zeolite, 10), ChemicalHelper.get(TagPrefix.ore, Cassiterite, 10), ChemicalHelper.get(TagPrefix.ore, Realgar, 50), ChemicalHelper.get(TagPrefix.ore, Cinnabar, 60), new ItemStack(AEBlocks.SKY_STONE_BLOCK.block().asItem(), 80) });
         buildMinerModule(17, 1, new ItemStack[] { ChemicalHelper.get(TagPrefix.ore, Redstone, 180), ChemicalHelper.get(TagPrefix.ore, Ruby, 120), ChemicalHelper.get(TagPrefix.ore, Cinnabar, 60), ChemicalHelper.get(TagPrefix.ore, NetherQuartz, 240), ChemicalHelper.get(TagPrefix.ore, Quartzite, 80), new ItemStack(Blocks.ANCIENT_DEBRIS.asItem(), 50) });
 
         // 复用电路时用不同燃料区分，保留原有配方。

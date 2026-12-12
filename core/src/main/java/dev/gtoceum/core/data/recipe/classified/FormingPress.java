@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -26,7 +26,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.world.level.block.Blocks;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.FORMING_PRESS_RECIPES;
 
@@ -34,6 +34,36 @@ final class FormingPress {
 
     public static void init() {
         if (GTORules.RECIPE_TIER.isEasy()) {
+            FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("engineering_processor_p"))
+                    .notConsumable(AEItems.SILICON_PRESS.asItem())
+                    .notConsumable(AEItems.ENGINEERING_PROCESSOR_PRESS.asItem())
+                    .inputItems(TagPrefix.dust, GTMaterials.Diamond)
+                    .inputItems(TagPrefix.dust, GTMaterials.Silicon)
+                    .inputItems(TagPrefix.dust, GTMaterials.Redstone)
+                    .outputItems(AEItems.ENGINEERING_PROCESSOR.asItem())
+                    .EUt(480)
+                    .duration(20)
+                    .save(CoreRecipes.output());
+            FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("calculation_processor_p"))
+                    .notConsumable(AEItems.SILICON_PRESS.asItem())
+                    .notConsumable(AEItems.CALCULATION_PROCESSOR_PRESS.asItem())
+                    .inputItems(TagPrefix.dust, GTMaterials.CertusQuartz)
+                    .inputItems(TagPrefix.dust, GTMaterials.Silicon)
+                    .inputItems(TagPrefix.dust, GTMaterials.Redstone)
+                    .outputItems(AEItems.CALCULATION_PROCESSOR.asItem())
+                    .EUt(480)
+                    .duration(20)
+                    .save(CoreRecipes.output());
+            FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("logic_processor_p"))
+                    .notConsumable(AEItems.SILICON_PRESS.asItem())
+                    .notConsumable(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
+                    .inputItems(TagPrefix.dust, GTMaterials.Gold)
+                    .inputItems(TagPrefix.dust, GTMaterials.Silicon)
+                    .inputItems(TagPrefix.dust, GTMaterials.Redstone)
+                    .outputItems(AEItems.LOGIC_PROCESSOR.asItem())
+                    .EUt(480)
+                    .duration(20)
+                    .save(CoreRecipes.output());
         }
         FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("mica_based_sheet"))
                 .inputItems(GTOItems.MICA_BASED_PULP, 3)

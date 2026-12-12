@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -34,7 +34,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 
-
+import appeng.core.definitions.AEItems;
 
 
 
@@ -48,6 +48,13 @@ final class ArcGenerator {
 
     public static void init() {
 
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("fluix_pearl"))
+                .inputItems(TagPrefix.gem, GTMaterials.EnderPearl)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.Fluix)
+                .outputItems(AEItems.FLUIX_PEARL.asItem())
+                .EUt(30)
+                .duration(160)
+                .save(CoreRecipes.output());
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("piglin_head"))
                 .notConsumable(RegistriesUtils.getItem("minecraft:player_head"))
@@ -218,6 +225,13 @@ final class ArcGenerator {
                 .duration(80)
                 .save(CoreRecipes.output());
 
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("charged_certus_quartz_crystal"))
+                .circuitMeta(1)
+                .inputItems(TagPrefix.gem, GTMaterials.CertusQuartz)
+                .outputItems(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED.asItem())
+                .EUt(30)
+                .duration(60)
+                .save(CoreRecipes.output());
 
 
 

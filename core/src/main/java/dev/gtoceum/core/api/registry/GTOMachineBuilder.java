@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.registry;
 
+import dev.gtoceum.core.GtoceumCore;
+
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -215,7 +217,8 @@ public final class GTOMachineBuilder {
 
     public GTOMachineBuilder overlayTieredHullRenderer(String name) {
         hasModel = true;
-        builder.overlayTieredHullModel(name);
+        // GregTech's own overlayTieredHullModel(name) needs the overlay model; GTOCore's are not shipped
+        builder.model(MachineModel.overlayTieredHull(GtoceumCore.id("block/machine/part/" + name)));
         return this;
     }
 

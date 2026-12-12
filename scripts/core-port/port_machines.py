@@ -55,6 +55,8 @@ STAND_INS = {
     'com.gtocore.utils.register.MachineRegisterUtils': 'dev.gtoceum.core.api.registry.MachineRegisterUtils',
     'com.gtolib.api.registries.GTOMachineBuilder': 'dev.gtoceum.core.api.registry.GTOMachineBuilder',
     'com.gtolib.api.GTOValues': 'dev.gtoceum.core.api.GTOValues',
+    'com.gtolib.api.machine.feature.multiblock.ITierCasingMachine':
+        'dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine',
 }
 for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRenderer', 'MaintenanceHatchPartRenderer',
               'OverlaySteamMachineRenderer', 'SimpleGeneratorMachineRenderer', 'WorkableSteamMachineRenderer',

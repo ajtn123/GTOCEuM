@@ -38,7 +38,7 @@ import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 
 import net.minecraft.world.item.Items;
 
-
+import appeng.core.definitions.AEBlocks;
 
 
 

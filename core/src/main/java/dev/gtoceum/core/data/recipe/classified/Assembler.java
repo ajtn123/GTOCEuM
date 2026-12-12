@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 129 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 128 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -35,8 +35,8 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-
-
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 
 
 
@@ -101,6 +101,19 @@ final class Assembler {
 
 
         // Infinite spray can — unique recipe id / output; no other assembler recipe yields this item.
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("infinite_spray_can"))
+                .inputItems(GTItems.SPRAY_EMPTY.asItem())
+                .inputItems(AEItems.CELL_COMPONENT_16K.asItem())
+                .inputItems(AEBlocks.DENSE_ENERGY_CELL.block().asItem())
+                .inputItems(GTMachines.BATTERY_BUFFER_4[HV].asItem())
+                .inputItems(GTItems.ELECTRIC_MOTOR_HV.asItem())
+                .inputItems(GTItems.ELECTRIC_PUMP_HV.asItem())
+                .inputItems(GTBlocks.CASING_TEMPERED_GLASS.asItem())
+                .inputFluids(GTOMaterials.BifrostPerm, 144)
+                .outputItems(GTItems.INFINITE_SPRAY_CAN.asItem())
+                .EUt(VA[HV]) // 480 EU/t
+                .duration(300) // 15 s
+                .save(CoreRecipes.output());
 
 
 

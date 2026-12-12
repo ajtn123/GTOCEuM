@@ -23,7 +23,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.COMPRESSOR_RECIPES;
 

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/transliminal_oasis",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/bioactive_mechanical_casing"
+  }
+}

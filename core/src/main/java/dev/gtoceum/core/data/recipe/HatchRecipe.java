@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 34 recipes and 15 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 28 recipes and 13 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -72,13 +72,63 @@ final class HatchRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_uxv"), new ItemStack(GTMachines.ROTOR_HOLDER[UXV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[UXV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.Vibramantium), 'S', new MaterialEntry(TagPrefix.gearSmall, GTOMaterials.HastelloyK243));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_opv"), new ItemStack(GTMachines.ROTOR_HOLDER[OpV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[OpV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.HexaphaseCopper), 'S', new MaterialEntry(TagPrefix.gearSmall, GTOMaterials.TranscendentMetal));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("steam_fluid_input_hatch"), new ItemStack(GTOMachines.STEAM_FLUID_INPUT_HATCH.asItem()), " A ", " B ", "   ", 'A', RegistriesUtils.getItemStack("gtceu:wood_drum"), 'B', GTBlocks.BRONZE_HULL.asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("steam_fluid_output_hatch"), new ItemStack(GTOMachines.STEAM_FLUID_OUTPUT_HATCH.asItem()), "   ", " A ", " B ", 'A', GTBlocks.BRONZE_HULL.asItem(), 'B', RegistriesUtils.getItemStack("gtceu:wood_drum"));
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("void_output_bus"))
+                .inputItems(GTMachines.ITEM_EXPORT_BUS[GTValues.LV].asItem())
+                .inputItems(GTItems.COVER_ITEM_VOIDING)
+                .outputItems(GTOMachines.VOID_OUTPUT_BUS.asItem())
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("void_output_hatch"))
+                .inputItems(GTMachines.FLUID_EXPORT_HATCH[GTValues.LV].asItem())
+                .inputItems(GTItems.COVER_FLUID_VOIDING)
+                .outputItems(GTOMachines.VOID_OUTPUT_HATCH.asItem())
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("filter_void_output_bus"))
+                .inputItems(GTMachines.ITEM_EXPORT_BUS[GTValues.MV].asItem())
+                .inputItems(GTOMachines.VOID_OUTPUT_BUS.asItem())
+                .inputItems(GTItems.ITEM_FILTER, 9)
+                .inputItems(GTMachines.STEEL_CRATE.asItem())
+                .outputItems(GTOMachines.FILTER_VOID_OUTPUT_BUS.asItem())
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("filter_void_output_hatch"))
+                .inputItems(GTMachines.FLUID_EXPORT_HATCH[GTValues.MV].asItem())
+                .inputItems(GTOMachines.VOID_OUTPUT_HATCH.asItem())
+                .inputItems(GTItems.FLUID_FILTER, 9)
+                .inputItems(GTMachines.STEEL_DRUM.asItem())
+                .outputItems(GTOMachines.FILTER_VOID_OUTPUT_HATCH.asItem())
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("tag_filter_void_output_bus"))
+                .inputItems(GTMachines.ITEM_EXPORT_BUS[GTValues.HV].asItem())
+                .inputItems(GTOMachines.FILTER_VOID_OUTPUT_BUS.asItem())
+                .inputItems(GTItems.TAG_FILTER, 8)
+                .outputItems(GTOMachines.TAG_FILTER_VOID_OUTPUT_BUS.asItem())
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("tag_filter_void_output_hatch"))
+                .inputItems(GTMachines.FLUID_EXPORT_HATCH[GTValues.HV].asItem())
+                .inputItems(GTOMachines.FILTER_VOID_OUTPUT_HATCH.asItem())
+                .inputItems(GTItems.TAG_FLUID_FILTER, 8)
+                .outputItems(GTOMachines.TAG_FILTER_VOID_OUTPUT_HATCH.asItem())
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         if (GTORules.RECIPE_TIER.isEasy()) {
             for (int tier : tiersBetween(LV, MAX)) {

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -31,8 +31,8 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-
-
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.MACERATOR_RECIPES;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.ULTRA_FINE_GRINDING_RECIPES;
@@ -57,6 +57,12 @@ final class Macerator {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("silicon_dust"))
+                .inputItems(AEItems.SILICON.asItem())
+                .outputItems(TagPrefix.dust, GTMaterials.Silicon)
+                .EUt(16)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("draconium_dust"))
                 .inputItems(GTOBlocks.DRACONIUM_BLOCK_CHARGED.asItem())
@@ -110,6 +116,12 @@ final class Macerator {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("sky_dust"))
+                .inputItems(AEBlocks.SKY_STONE_BLOCK.block().asItem())
+                .outputItems(AEItems.SKY_DUST.asItem())
+                .EUt(2)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("treated_wood_dust"))
                 .inputItems(GTBlocks.TREATED_WOOD_PLANK.asItem())

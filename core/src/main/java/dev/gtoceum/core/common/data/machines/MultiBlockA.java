@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 20 machines, 66 builder calls and 2 other statements.
+// - Left out until what they use is ported: 18 machines, 71 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -27,6 +27,7 @@ import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
 
+import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
 import dev.gtoceum.core.api.machine.multiblock.*;
 
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -120,6 +121,34 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/casings/stainless_evaporation_casing"), GTCEu.id("block/multiblock/evaporation_plant"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> PLASMA_CONDENSER = multiblock("plasma_condenser", "等离子冷凝器",
+            TierCasingMultiblockMachine.createMachine(GTORecipeDataKeys.GLASS_TIER))
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.PLASMA_CONDENSER_RECIPES)
+            .perfectOCTooltips()
+            .block(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("plasma_condenser").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.COLD_ICE_CASING.get()))
+                            .wherePart('B', blocks(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('D', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('E', blocks(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get()))
+                            .where('F', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('G', blocks(GTOBlocks.OPTICAL_RESONANCE_CHAMBER.get()))
+                            .where('H', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get()))
+                            .where('I', blocks(GTOBlocks.LASER_CASING.get()))
+                            .where('J', GTOPredicates.glass())
+                            .where('K', blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
+                            .where('L', blocks(GTOBlocks.LASER_COOLING_CASING.get()))
+                            .where('M', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/antifreeze_heatproof_machine_casing"), GTCEu.id("block/multiblock/vacuum_freezer"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> RARE_EARTH_CENTRIFUGAL = multiblock("rare_earth_centrifugal", "稀土离心机", ElectricMultiblockMachine::new)
             .allRotation()
             .recipeTypes(GTORecipeTypes.RARE_EARTH_CENTRIFUGAL_RECIPES)
@@ -139,6 +168,54 @@ public final class MultiBlockA {
                             .where('d', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), GTCEu.id("block/multiblock/gcym/large_centrifuge"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_RARE_EARTH_CENTRIFUGAL = multiblock(
+            "comprehensive_tombarthite_processing_facility",
+            "稀土处理综合设施",
+            TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.RARE_EARTH_CENTRIFUGAL_RECIPES)
+            .laserTooltips()
+            .block(GTOBlocks.SPS_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("comprehensive_tombarthite_processing_facility").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('B', blocks(GTOBlocks.SPS_CASING.get()))
+                            .where('C', blocks(GTBlocks.CASING_HSSE_STURDY.get()))
+                            .where('D', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('E', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('F', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('G', GTOPredicates.light())
+                            .where('H', GTOPredicates.frame(GTMaterials.Duranium.get()))
+                            .where('I', blocks(GTOBlocks.PPS_CORROSION_RESISTANT_MECHANICAL_HOUSING.get()))
+                            .where('J', blocks(GTOBlocks.NEUTRONIUM_STABLE_CASING.get()))
+                            .where('K', GTOPredicates.frame(GTOMaterials.Amprosium.get()))
+                            .where('L', blocks(GTOBlocks.HASTELLOY_N_75_CASING.get()))
+                            .where('M', blocks(GTOBlocks.CALCIUM_OXIDE_CERAMIC_ANTI_METAL_CORROSION_MECHANICAL_BLOCK.get()))
+                            .where('N', blocks(GTOBlocks.STERILE_WATER_PLANT_CASING.get()))
+                            .where('O', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('P', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene.get()))
+                            .where('Q', blocks(GTOBlocks.INDUSTRIAL_FRAMELESS_GLASS.get()))
+                            .where('R', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('S', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('T', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('U', blocks(GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get()))
+                            .where('V', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .where('W', blocks(GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get()))
+                            .where('X', GTOPredicates.glass())
+                            .where('Y', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('Z', blocks(GTBlocks.HERMETIC_CASING_UHV.get()))
+                            .where('[', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .wherePart('\\', blocks(GTOBlocks.SPS_CASING.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where(']', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('^', controller(definition))
+                            .where('_', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/sps_casing"), GTCEu.id("block/multiblock/gcym/large_centrifuge"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> SPS_CRAFTING = multiblock("sps_crafting", "超临界合成机", ElectricMultiblockMachine::new)

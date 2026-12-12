@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -34,7 +34,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-
+import appeng.core.definitions.AEItems;
 
 
 
@@ -548,6 +548,17 @@ final class Incubator {
                 .duration(12000)
                 .save(CoreRecipes.output());
 
+        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("space_essence"))
+                .inputItems(TagUtils.createItemTag(GtoceumCore.id("vein_essence")))
+                .inputItems(AEItems.SKY_DUST.asItem())
+                .inputItems(TagPrefix.dustTiny, GTMaterials.NetherStar)
+                .inputFluids(GTMaterials.Biomass, 100)
+                .inputFluids(GTMaterials.SterileGrowthMedium, 10)
+                .outputItems(GTOItems.SPACE_ESSENCE)
+                .EUt(480)
+                .duration(1200)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY, 180)
+                .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("echo"))
                 .notConsumable(new ItemStack(Blocks.SCULK_SHRIEKER.asItem(), 64))

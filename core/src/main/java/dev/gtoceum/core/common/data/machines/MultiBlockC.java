@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 20 machines and 10 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 18 machines and 16 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -26,7 +26,7 @@ import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
-
+import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
 import dev.gtoceum.core.api.machine.multiblock.*;
 
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -338,6 +338,51 @@ public final class MultiBlockC {
                             .where('K', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/pressure_containment_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_VAPOR_DEPOSITION = multiblock("chemical_vapor_deposition", "化学气相沉积系统",
+            CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (2 * (m.getTier() - 1)), false, false))
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.CHEMICAL_VAPOR_DEPOSITION_RECIPES)
+            .block(GTBlocks.CASING_PTFE_INERT)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("chemical_vapor_deposition").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .wherePart('B', blocks(GTBlocks.CASING_PTFE_INERT.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', heatingCoils())
+                            .where('D', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('E', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('F', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('G', GTOPredicates.glass())
+                            .where('H', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PHYSICAL_VAPOR_DEPOSITION = multiblock("physical_vapor_deposition", "物理气相沉积系统",
+            TierCasingParallelMultiblockMachine.createParallel(m -> 1L << (2 * (m.getTier() - 1)), GTORecipeDataKeys.GLASS_TIER))
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.PHYSICAL_VAPOR_DEPOSITION_RECIPES)
+            .block(GTBlocks.PLASTCRETE)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("physical_vapor_deposition").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .wherePart('C', blocks(GTBlocks.PLASTCRETE.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('D', controller(definition))
+                            .where('E', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('F', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('J', GTOPredicates.glass())
+                            .where('G', blocks(GTBlocks.PLASTCRETE.get()))
+                            .where('H', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('I', blocks(GTBlocks.FILTER_CASING.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/cleanroom/plascrete"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> PLASMA_CENTRIFUGE = multiblock("plasma_centrifuge", "等离子离心机", ElectricMultiblockMachine::new)

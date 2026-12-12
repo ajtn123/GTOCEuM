@@ -31,8 +31,8 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-
-
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLY_LINE_RECIPES;
 

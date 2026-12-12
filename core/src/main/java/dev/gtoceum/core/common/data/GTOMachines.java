@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 135 machines, 11 builder calls and 4 other statements.
+// - Left out until what they use is ported: 126 machines, 22 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -20,6 +20,8 @@ import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.common.data.machines.*;
 
 import dev.gtoceum.core.common.machine.multiblock.part.*;
+
+import dev.gtoceum.core.common.machine.multiblock.part.voiding.*;
 
 import dev.gtoceum.core.config.GTORules;
 
@@ -213,6 +215,71 @@ public final class GTOMachines {
             .allRotation()
             .abilities(PartAbility.STEAM)
             .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/" + "steam_hatch")))
+            .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)
+            .tier(IV)
+            .allRotation()
+            .abilities(PartAbility.IMPORT_FLUIDS)
+            .renderer(() -> new OverlayTieredMachineRenderer(IV, GTCEu.id("block/machine/part/reservoir_hatch")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> VOID_OUTPUT_BUS = machine("void_output_bus", "虚空输出总线", VoidOutputBusPartMachine::new)
+            .tier(LV)
+            .allRotation()
+            .abilities(PartAbility.EXPORT_ITEMS)
+            .overlayTieredHullRenderer("void_bus")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> VOID_OUTPUT_HATCH = machine("void_output_hatch", "虚空输出仓", VoidOutputHatchPartMachine::new)
+            .tier(LV)
+            .allRotation()
+            .abilities(PartAbility.EXPORT_FLUIDS)
+            .overlayTieredHullRenderer("void_hatch")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> FILTER_VOID_OUTPUT_BUS = machine("filter_void_output_bus", "过滤虚空输出总线", FilterVoidOutputBusPartMachine::new)
+            .tier(MV)
+            .allRotation()
+            .abilities(PartAbility.EXPORT_ITEMS)
+            .overlayTieredHullRenderer("void_bus")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> FILTER_VOID_OUTPUT_HATCH = machine("filter_void_output_hatch", "过滤虚空输出仓", FilterVoidOutputHatchPartMachine::new)
+            .tier(MV)
+            .allRotation()
+            .abilities(PartAbility.EXPORT_FLUIDS)
+            .overlayTieredHullRenderer("void_hatch")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> TAG_FILTER_VOID_OUTPUT_BUS = machine("tag_filter_void_output_bus", "标签过滤虚空输出总线", TagFilterVoidOutputBusPartMachine::new)
+            .tier(HV)
+            .allRotation()
+            .abilities(PartAbility.EXPORT_ITEMS)
+            .overlayTieredHullRenderer("void_bus")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> TAG_FILTER_VOID_OUTPUT_HATCH = machine("tag_filter_void_output_hatch", "标签过滤虚空输出仓", TagFilterVoidOutputHatchPartMachine::new)
+            .tier(HV)
+            .allRotation()
+            .abilities(PartAbility.EXPORT_FLUIDS)
+            .overlayTieredHullRenderer("void_hatch")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> STEAM_FLUID_INPUT_HATCH = machine("steam_fluid_input_hatch", "蒸汽流体输入仓", holder -> new SteamFluidHatchPartMachine(holder, IO.IN))
+            .langValue("Fluid Input Hatch (Steam)")
+            .allRotation()
+            .abilities(GTOPartAbility.STEAM_IMPORT_FLUIDS)
+            .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/fluid_hatch.import")))
+            .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> STEAM_FLUID_OUTPUT_HATCH = machine("steam_fluid_output_hatch", "蒸汽流体输出仓", holder -> new SteamFluidHatchPartMachine(holder, IO.OUT))
+            .langValue("Fluid Output Hatch (Steam)")
+            .allRotation()
+            .abilities(GTOPartAbility.STEAM_EXPORT_FLUIDS)
+            .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/fluid_hatch.export")))
             .allowCoverOnFront(true)
             .register();
 

@@ -36,7 +36,7 @@ import com.gregtechceu.gtceu.common.item.armor.PowerlessJetpack;
 
 import net.minecraft.world.level.material.Fluid;
 
-
+import appeng.api.stacks.AEFluidKey;
 
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;

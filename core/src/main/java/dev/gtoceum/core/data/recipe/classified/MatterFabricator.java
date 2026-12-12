@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -16,7 +15,7 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.MATTER_FABRICATOR_RECIPES;
 
@@ -31,7 +30,21 @@ final class MatterFabricator {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        MATTER_FABRICATOR_RECIPES.recipeBuilder(CoreRecipes.id("uu_amplifier_1"))
+                .inputItems(GTOItems.SCRAP)
+                .circuitMeta(2)
+                .outputItems(AEItems.MATTER_BALL.asItem(), 64)
+                .EUt(491520)
+                .duration(1)
+                .save(CoreRecipes.output());
 
+        MATTER_FABRICATOR_RECIPES.recipeBuilder(CoreRecipes.id("uu_amplifier_2"))
+                .inputItems(GTOItems.SCRAP_BOX)
+                .circuitMeta(2)
+                .outputItems(AEItems.MATTER_BALL.asItem(), 576)
+                .EUt(1966080)
+                .duration(1)
+                .save(CoreRecipes.output());
 
         MATTER_FABRICATOR_RECIPES.recipeBuilder(CoreRecipes.id("uu_amplifier_a"))
                 .inputItems(GTOItems.SCRAP_BOX)

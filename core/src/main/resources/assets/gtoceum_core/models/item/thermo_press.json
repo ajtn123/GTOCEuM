@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/thermo_press",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/compressor_controller_casing"
+  }
+}

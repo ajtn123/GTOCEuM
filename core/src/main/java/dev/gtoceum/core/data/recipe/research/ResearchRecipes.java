@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 15 recipes and 1 other statement. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 10 recipes and 1 other statement. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.research;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -26,7 +26,7 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
-
+import appeng.core.definitions.AEItems;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
 
@@ -39,6 +39,11 @@ public final class ResearchRecipes {
     public static void init() {
         ScanningRecipes.init();
 
+        DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier1")).inputItems(AEItems.CELL_COMPONENT_1K).EUt(VA[LuV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 10).save(CoreRecipes.output());
+        DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier2")).inputItems(AEItems.CELL_COMPONENT_4K).EUt(2L * VA[LuV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 12).save(CoreRecipes.output());
+        DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier3")).inputItems(AEItems.CELL_COMPONENT_16K).EUt(3L * VA[LuV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 14).save(CoreRecipes.output());
+        DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier4")).inputItems(AEItems.CELL_COMPONENT_64K).EUt(VA[ZPM]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 16).save(CoreRecipes.output());
+        DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier5")).inputItems(AEItems.CELL_COMPONENT_256K).EUt(2L * VA[ZPM]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 18).save(CoreRecipes.output());
         DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier11")).inputItems(GTOItems.INFINITE_CELL_COMPONENT).EUt(2L * VA[UHV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 31 - 1).save(CoreRecipes.output());
 
 

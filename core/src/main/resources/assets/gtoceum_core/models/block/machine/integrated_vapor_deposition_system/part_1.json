@@ -1,0 +1,8 @@
+{
+  "parent": "gtceu:block/machine/template/cube_all/sided",
+  "textures": {
+    "all": "gtoceum_core:block/casings/iridium_casing",
+    "overlay_front": "gtceu:block/multiblock/fusion_reactor/overlay_front_active",
+    "overlay_front_emissive": "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive"
+  }
+}

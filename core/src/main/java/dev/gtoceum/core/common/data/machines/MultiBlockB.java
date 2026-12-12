@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 17 machines and 11 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 16 machines and 14 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -27,6 +27,7 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.CrossRecipeMultiblockMachine;
+import dev.gtoceum.core.api.machine.multiblock.TierCasingCrossRecipeMultiblockMachine;
 
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
 
@@ -249,6 +250,39 @@ public final class MultiBlockB {
                             .where('M', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/corrosion_proof_casing"), GTCEu.id("block/multiblock/gcym/large_brewer"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LIGHTNING_ROD = multiblock("lightning_rod", "引雷针", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
+            .nonYAxisRotation()
+            .recipeTypes(ARC_GENERATOR_RECIPES)
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .block(GTBlocks.CASING_PALLADIUM_SUBSTATION)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("lightning_rod").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('C', GTOPredicates.frame(GTMaterials.BlackSteel.get()))
+                            .where('D', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('E', blocks(GTOBlocks.LAFIUM_MECHANICAL_CASING.get()))
+                            .where('F', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('G', GTOPredicates.frame(GTMaterials.StainlessSteel.get()))
+                            .where('H', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('I', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('J', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('K', GTOPredicates.glass())
+                            .where('L', blocks(GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.get()))
+                            .where('M', blocks(GTOBlocks.MOLECULAR_COIL.get()))
+                            .where('N', blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                            .where('O', blocks(GTOBlocks.MAGNESIUM_OXIDE_CERAMIC_HIGH_TEMPERATURE_INSULATION_MECHANICAL_BLOCK.get()))
+                            .where('P', blocks(Blocks.POLISHED_DEEPSLATE_SLAB))
+                            .where('Q', GTOPredicates.light())
+                            .where('R', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_palladium_substation"), GtoceumCore.id("block/multiblock/general0"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> MAGNETIC_ENERGY_REACTION_FURNACE = multiblock("magnetic_energy_reaction_furnace", "磁能反应炉", CoilCrossRecipeMultiblockMachine::createCoilParallel)

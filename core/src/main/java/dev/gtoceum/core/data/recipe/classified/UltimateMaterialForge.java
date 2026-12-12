@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +22,7 @@ import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.ULTIMATE_MATERIAL_FORGE_RECIPES;
 
@@ -105,6 +104,16 @@ final class UltimateMaterialForge {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        ULTIMATE_MATERIAL_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("pellet_antimatter"))
+                .inputItems(AEItems.MATTER_BALL.asItem(), 64)
+                .inputItems(TagPrefix.nugget, GTOMaterials.Neutron)
+                .inputFluids(GTMaterials.UUMatter, 1000)
+                .inputFluids(GTOMaterials.Antihydrogen, 10)
+                .outputItems(GTOItems.PELLET_ANTIMATTER)
+                .chancedOutput(new ItemStack(GTOItems.VOID_MATTER.asItem()), 100)
+                .EUt(125829120)
+                .duration(2000)
+                .save(CoreRecipes.output());
 
         ULTIMATE_MATERIAL_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("essentia_matter"))
                 .inputItems(GTOItems.AMORPHOUS_MATTER)

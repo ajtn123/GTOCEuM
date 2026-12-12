@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/entropy_flux_engine",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/graviton_field_constraint_casing"
+  }
+}

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 155 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 148 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -43,8 +43,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 
-
-
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 
 
 
@@ -77,6 +77,7 @@ final class Vanilla {
 
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("facility_terminal"), new ItemStack(RegistriesUtils.getItem("ae2:facility_terminal")), "A C", "ABC", "ADC", 'A', AEItems.FORMATION_CORE.asItem(), 'B', TagUtils.createItemTag(RLUtils.ae("illuminated_panel")), 'C', AEItems.ANNIHILATION_CORE.asItem(), 'D', AEItems.LOGIC_PROCESSOR.asItem());
 
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ev_rocket_engine"), new ItemStack(GTOMachines.ROCKET_ENGINE_GENERATOR[GTValues.EV].asItem()), "ABA", "CDC", "EFE", 'A', new MaterialEntry(TagPrefix.rotor, GTMaterials.Lead), 'B', CustomTags.EV_CIRCUITS, 'C', GTItems.ELECTRIC_MOTOR_EV.asItem(), 'D', GTMachines.HULL[GTValues.EV].asItem(), 'E', new MaterialEntry(TagPrefix.cableGtDouble, GTMaterials.Steel), 'F', GTItems.ELECTRIC_PUMP_EV.asItem());
@@ -107,6 +108,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("neutronium_pipe_casing"), new ItemStack(GTOBlocks.AMPROSIUM_PIPE_CASING.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Neutronium), 'B', new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Neutronium), 'C', new MaterialEntry(TagPrefix.frameGt, GTMaterials.Neutronium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("iridium_pipe_casing"), new ItemStack(GTOBlocks.IRIDIUM_PIPE_CASING.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Iridium), 'B', new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Iridium), 'C', new MaterialEntry(TagPrefix.frameGt, GTMaterials.Iridium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("liquefaction_furnace"), new ItemStack(MultiBlockB.LIQUEFACTION_FURNACE.asItem()), "ABA", "CDC", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Invar), 'B', new MaterialEntry(TagPrefix.cableGtDouble, GTMaterials.Nickel), 'C', new ItemStack(Blocks.BLAST_FURNACE.asItem()), 'D', GTMachines.EXTRACTOR[GTValues.LV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("creative_energy_cell"), new ItemStack(AEBlocks.CREATIVE_ENERGY_CELL.block().asItem()), "AAA", "ABA", "AAA", 'A', new ItemStack(AEBlocks.DENSE_ENERGY_CELL.block().asItem()), 'B', GTItems.FIELD_GENERATOR_UV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_steam_furnace"), new ItemStack(MultiBlockA.LARGE_STEAM_FURNACE.asItem()), "ABA", "CDC", "EBE", 'A', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Potin), 'B', GTOItems.PRECISION_STEAM_MECHANISM.asItem(), 'C', GTOBlocks.REINFORCED_OBSIDIAN.asItem(), 'D', GTMultiMachines.STEAM_OVEN.asItem(), 'E', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.Potin));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("upgrade_smithing_template"), new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE.asItem()), "ABA", "ACA", "AAA", 'A', new MaterialEntry(TagPrefix.gem, GTMaterials.Diamond), 'B', new ItemStack(Blocks.NETHERITE_BLOCK.asItem()), 'C', new MaterialEntry(TagPrefix.rock, GTMaterials.Netherrack));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_bath"), new ItemStack(MultiBlockA.STEAM_BATH.asItem()), "ABA", "BCB", "DBD", 'A', new MaterialEntry(TagPrefix.screw, GTMaterials.Rubber), 'B', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'C', GTBlocks.CASING_BRONZE_PIPE.asItem(), 'D', new MaterialEntry(TagPrefix.gear, GTMaterials.Bronze));
@@ -137,6 +139,8 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("polymerization_reactor"), new ItemStack(MultiBlockG.POLYMERIZATION_REACTOR.asItem()), "ABA", "CDC", "EFE", 'A', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.VanadiumSteel), 'B', GTItems.ELECTRIC_PUMP_HV.asItem(), 'C', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.StainlessSteel), 'D', GTBlocks.COIL_KANTHAL.asItem(), 'E', CustomTags.EV_CIRCUITS, 'F', GTMachines.HULL[GTValues.HV].asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_lathe"), new ItemStack(GTOMachines.ULV_LATHE[GTValues.ULV].asItem()), "ABA", "CDE", "BAF", 'A', new MaterialEntry(TagPrefix.cableGtSingle, GTMaterials.RedAlloy), 'B', CustomTags.ULV_CIRCUITS, 'C', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'D', GTMachines.HULL[GTValues.ULV].asItem(), 'E', new MaterialEntry(TagPrefix.gem, GTMaterials.Diamond), 'F', GTOItems.ULV_ELECTRIC_PISTON.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_wiremill"), new ItemStack(GTOMachines.ULV_WIREMILL[GTValues.ULV].asItem()), "ABA", "CDC", "ABA", 'A', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'B', new MaterialEntry(TagPrefix.cableGtSingle, GTMaterials.RedAlloy), 'C', CustomTags.ULV_CIRCUITS, 'D', GTMachines.HULL[GTValues.ULV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("chemical_vapor_deposition"), new ItemStack(MultiBlockC.CHEMICAL_VAPOR_DEPOSITION.asItem()), "ABA", "CDC", "EBE", 'A', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Polytetrafluoroethylene), 'B', new MaterialEntry(TagPrefix.plate, GTMaterials.StainlessSteel), 'C', GTItems.FLUID_REGULATOR_HV.asItem(), 'D', GTMultiMachines.LARGE_CHEMICAL_REACTOR.asItem(), 'E', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.TungstenCarbide));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("physical_vapor_deposition"), new ItemStack(MultiBlockC.PHYSICAL_VAPOR_DEPOSITION.asItem()), "ABA", "CDC", "EBE", 'A', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Polybenzimidazole), 'B', new MaterialEntry(TagPrefix.plate, GTMaterials.TungstenSteel), 'C', GTItems.FLUID_REGULATOR_EV.asItem(), 'D', GTMachines.HULL[GTValues.EV].asItem(), 'E', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Chromium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("crystallization_chamber"), new ItemStack(MultiBlockG.CRYSTALLIZATION_CHAMBER.asItem()), "ABA", "CDC", "ABA", 'A', GTBlocks.COIL_CUPRONICKEL.asItem(), 'B', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.Gold), 'C', GTItems.FLUID_REGULATOR_MV.asItem(), 'D', GTMachines.AUTOCLAVE[GTValues.LV].asItem());
         if (GTORules.RECIPE_TIER.isExpert()) {
         } else if (GTORules.RECIPE_TIER.isNormal()) {
@@ -145,12 +149,15 @@ final class Vanilla {
 
         }
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("gas_compressor"), new ItemStack(MultiBlockG.GAS_COMPRESSOR.asItem()), "ABA", "CDC", "ABA", 'A', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.plateDense, GTMaterials.Steel), 'C', GTItems.FLUID_REGULATOR_LV.asItem(), 'D', GTMachines.COMPRESSOR[GTValues.LV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("infinite_water_hatch"), new ItemStack(GTOMachines.INFINITE_WATER_HATCH.asItem()), "ABA", "CDC", "ABA", 'A', GTItems.COVER_INFINITE_WATER.asItem(), 'B', RegistriesUtils.getItemStack("gtceu:tungsten_steel_drum"), 'C', GTItems.ELECTRIC_PUMP_IV.asItem(), 'D', RegistriesUtils.getItemStack("gtceu:reservoir_hatch"));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("fluid_cell"), new ItemStack(GTItems.FLUID_CELL.asItem()), " Ah", "CDC", "hA ", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Tin), 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Tin), 'D', new ItemStack(Items.GLASS_PANE.asItem()));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_vent_hatch"), new ItemStack(GTOMachines.STEAM_VENT_HATCH.asItem()), "ABA", "ACA", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'B', new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Bronze), 'C', new MaterialEntry(TagPrefix.rotor, GTMaterials.Bronze));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_crystallization_chamber"), new ItemStack(MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.asItem()), "ABA", "CDC", "EBE", 'A', CustomTags.UV_CIRCUITS, 'B', new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah), 'C', GTItems.FIELD_GENERATOR_LuV.asItem(), 'D', MultiBlockG.CRYSTALLIZATION_CHAMBER.asItem(), 'E', GTItems.SENSOR_LuV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("solar_heat_collector"), new ItemStack(GTOBlocks.SOLAR_HEAT_COLLECTOR_PIPE_CASING.asItem()), "AAA", "BBB", "CCC", 'A', new ItemStack(Items.TINTED_GLASS.asItem()), 'B', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Steel), 'C', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Silver));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("atomizing_condenser"), new ItemStack(MultiBlockH.ATOMIZING_CONDENSER.asItem()), "ABA", "CDC", "EFE", 'A', CustomTags.IV_CIRCUITS, 'B', GTItems.ELECTRIC_PUMP_EV.asItem(), 'C', new MaterialEntry(TagPrefix.wireGtDouble, GTMaterials.TungstenSteel), 'D', GTItems.FLUID_REGULATOR_EV.asItem(), 'E', GTBlocks.CASING_ALUMINIUM_FROSTPROOF.asItem(), 'F', new MaterialEntry(TagPrefix.ring, GTMaterials.TungstenSteel));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("thermo_press"), MultiBlockH.THERMO_PRESS.asStack(), "ABA", "CDC", "EFE", 'A', GTItems.ELECTRIC_PISTON_IV.asStack(), 'B', CustomTags.IV_CIRCUITS, 'C', new MaterialEntry(TagPrefix.pipeLargeFluid, GTMaterials.Titanium), 'D', GTItems.ELECTRIC_MOTOR_IV.asStack(), 'E', new MaterialEntry(TagPrefix.ingot, GTOMaterials.StructuralSteelQ690), 'F', GTBlocks.HERMETIC_CASING_IV.asStack());
 
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("algae_access_hatch"), RegistriesUtils.getItemStack("gtoceum_core:algae_access_hatch"), "ABA", "CDC", "AEA", 'A', GTOBlocks.BIOACTIVE_MECHANICAL_CASING.asStack(), 'B', new MaterialEntry(TagPrefix.pipeNormalRestrictive, GTMaterials.Americium), 'C', GTItems.ROBOT_ARM_UHV.asStack(), 'D', RegistriesUtils.getItemStack("gtoceum_core:me_storage_access_hatch"), 'E', new MaterialEntry(TagPrefix.pipeLargeFluid, GTOMaterials.Amprosium));

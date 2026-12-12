@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 21 machines and 5 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 15 machines and 19 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -22,6 +22,8 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
+
+import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
 
 import dev.gtoceum.core.api.machine.multiblock.*;
 
@@ -83,6 +85,74 @@ public final class MultiBlockH {
                             .where('O', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ENTROPY_FLUX_ENGINE = multiblock("entropy_flux_engine", "熵流引擎", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
+            .nonYAxisRotation()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .recipeTypes(GTORecipeTypes.DECAY_HASTENER_RECIPES)
+            .block(GTOBlocks.GRAVITON_FIELD_CONSTRAINT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("entropy_flux_engine").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.FUSION_CASING_MK5.get()))
+                            .where('B', blocks(GTOBlocks.FISSION_REACTOR_CASING.get()))
+                            .where('C', blocks(GTOBlocks.PBI_RADIATION_RESISTANT_MECHANICAL_ENCLOSURE.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.BlackSteel.get()))
+                            .where('E', blocks(GTOBlocks.STRONTIUM_CARBONATE_CERAMIC_RAY_ABSORBING_MECHANICAL_CUBE.get()))
+                            .where('F', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('G', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .where('H', blocks(GTOBlocks.QUARK_PIPE.get()))
+                            .where('I', blocks(GTOBlocks.ACCELERATED_PIPELINE.get()))
+                            .where('J', GTOPredicates.glass())
+                            .where('K', blocks(GTOBlocks.URUIUM_COIL_BLOCK.get()))
+                            .where('L', blocks(GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.get()))
+                            .wherePart('M', blocks(GTOBlocks.GRAVITON_FIELD_CONSTRAINT_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('N', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/graviton_field_constraint_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> TRANSLIMINAL_OASIS = multiblock("transliminal_oasis", "超限绿洲", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
+            .nonYAxisRotation()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .recipeTypes(GTORecipeTypes.GREENHOUSE_RECIPES)
+            .recipeTypes(GTORecipeTypes.TREE_GROWTH_SIMULATOR_RECIPES)
+            .block(GTOBlocks.BIOACTIVE_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("transliminal_oasis").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.STRENGTHEN_THE_BASE_BLOCK.get()))
+                            .where('B', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('C', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('D', blocks(GTOBlocks.STERILE_WATER_PLANT_CASING.get()))
+                            .where('E', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('F', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('G', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('H', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene.get()))
+                            .where('I', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('J', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get()))
+                            .where('K', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('L', GTOPredicates.glass())
+                            .where('M', blocks(Blocks.PACKED_MUD))
+                            .where('N', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('O', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .where('P', blocks(GTOBlocks.STRONTIUM_CARBONATE_CERAMIC_RAY_ABSORBING_MECHANICAL_CUBE.get()))
+                            .where('Q', blocks(GTOBlocks.BOROSILICATE_GLASS.get()))
+                            .where('R', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('S', blocks(GTOBlocks.FLOCCULATION_CASING.get()))
+                            .wherePart('T', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('U', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('X', GTOPredicates.light())
+                            .where('V', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/bioactive_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_FORGING_ANVIL = multiblock("neutron_forging_anvil", "中子锻砧", CrossRecipeMultiblockMachine::createHatchParallel)
@@ -235,12 +305,114 @@ public final class MultiBlockH {
             .register();
 
     // 巨型烧结阵列
+    public static final MachineEntry<MultiblockMachineDefinition> GIANT_SINTERING_ARRAY = multiblock("giant_sintering_array", "巨型烧结阵列",
+            CoilTieredCasingMultiblockMachine.createGlassTieredParallel(true, true))
+            .nonYAxisRotation()
+            .laserTooltips()
+            .recipeTypes(GTORecipeTypes.SINTERING_FURNACE_RECIPES)
+            .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("giant_sintering_array").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('B', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('C', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('D', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .where('E', blocks(GTOBlocks.BLAZE_CASING.get()))
+                            .where('F', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
+                            .where('G', GTOPredicates.glass())
+                            .where('H', heatingCoils())
+                            .wherePart('I', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get())
+                                    .or(autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('J', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('K', blocks(GTOBlocks.IRIDIUM_GEARBOX.get()))
+                            .where('L', GTOPredicates.frame(GTMaterials.NaquadahEnriched.get()))
+                            .where('M', controller(definition))
+                            .where('N', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get()))
+                            .where('O', abilities(MUFFLER)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
 
     // 智能筛选中枢
+    public static final MachineEntry<MultiblockMachineDefinition> SMART_FILTERING_HUB = multiblock("smart_siftering_hub", "智能筛选中枢",
+            TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
+            .nonYAxisRotation()
+            .multipleRecipesTooltips()
+            .laserTooltips()
+            .recipeTypes(GTORecipeTypes.SIFTER_RECIPES)
+            .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("smart_siftering_hub").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('B', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('C', GTOPredicates.glass())
+                            .where('D', GTOPredicates.frame(GTMaterials.TungstenSteel.get()))
+                            .where('E', blocks(GTOBlocks.IRIDIUM_GEARBOX.get()))
+                            .where('F', blocks(GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get()))
+                            .where('G', blocks(GTOBlocks.INCONEL_625_GEARBOX.get()))
+                            .where('H', blocks(GTOBlocks.INCONEL_625_CASING.get()))
+                            .where('I', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('J', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .wherePart('K', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('L', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('M', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('N', GTOPredicates.frame(GTOMaterials.Quantanium.get()))
+                            .where('O', GTOPredicates.frame(GTMaterials.HastelloyC276.get()))
+                            .where('P', controller(definition))
+                            .where('Q', GTOPredicates.frame(GTMaterials.Europium.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/cleanroom"))
+            .register();
 
     // 雾化冷凝器
+    public static final MachineEntry<MultiblockMachineDefinition> ATOMIZING_CONDENSER = multiblock("atomizing_condenser", "雾化冷凝器", TierCasingParallelMultiblockMachine.createParallel(m -> (4L * (m.getCasingTier(GTORecipeDataKeys.HERMETIC_CASING_TIER))), GTORecipeDataKeys.HERMETIC_CASING_TIER))
+            .nonYAxisRotation()
+            .specialParallelizableTooltips()
+            .recipeTypes(GTORecipeTypes.ATOMIZATION_CONDENSATION_RECIPES)
+            .parallelizableOverclock()
+            .block(GTBlocks.CASING_ALUMINIUM_FROSTPROOF)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("atomizing_condenser").build())
+                    .symbols(Symbols.create()
+                            .where('A', GTOPredicates.frame(GTMaterials.StainlessSteel.get()))
+                            .wherePart('B', blocks(GTBlocks.CASING_ALUMINIUM_FROSTPROOF.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', controller(definition))
+                            .where('D', hermeticCasing())
+                            .where('E', abilities(MUFFLER))
+                            .where('H', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_frost_proof"), GTCEu.id("block/multiblock/vacuum_freezer"))
+            .register();
 
     // 热压成型机
+    public static final MachineEntry<MultiblockMachineDefinition> THERMO_PRESS = multiblock("thermo_press", "热压成型机", TierCasingMultiblockMachine.createMachine(GTORecipeDataKeys.HERMETIC_CASING_TIER))
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .recipeTypes(GTORecipeTypes.THERMO_PRESSING_RECIPES)
+            .block(GTOBlocks.COMPRESSOR_CONTROLLER_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("thermo_press").build())
+                    .symbols(Symbols.create()
+                            .where('A', GTOPredicates.frame(GTMaterials.BlueSteel.get()))
+                            .where('B', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()))
+                            .where('C', blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
+                            .where('D', hermeticCasing())
+                            .where('E', blocks(GTOBlocks.COMPRESSOR_CONTROLLER_CASING.get()))
+                            .wherePart('F', blocks(GTOBlocks.COMPRESSOR_CONTROLLER_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('G', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/compressor_controller_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
 
     // 纺丝机
 

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/plasma_condenser",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/antifreeze_heatproof_machine_casing"
+  }
+}

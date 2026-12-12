@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/atomizing_condenser",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_frost_proof"
+  }
+}

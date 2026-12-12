@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/lightning_rod",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_palladium_substation"
+  }
+}

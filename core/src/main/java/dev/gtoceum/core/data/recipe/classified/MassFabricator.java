@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,13 +19,20 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
-
+import appeng.core.definitions.AEItems;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.MASS_FABRICATOR_RECIPES;
 
 final class MassFabricator {
 
     public static void init() {
+        MASS_FABRICATOR_RECIPES.recipeBuilder(CoreRecipes.id("uu_matter"))
+                .inputItems(AEItems.MATTER_BALL.asItem())
+                .inputFluids(GTOMaterials.UuAmplifier, 10)
+                .outputFluids(GTMaterials.UUMatter.getFluid(10))
+                .EUt(31457280)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         MASS_FABRICATOR_RECIPES.recipeBuilder(CoreRecipes.id("quasifissioning_plasma"))
                 .inputItems(TagPrefix.ingot, GTMaterials.Uranium238)

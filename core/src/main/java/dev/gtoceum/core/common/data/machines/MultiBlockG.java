@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 26 machines and 11 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 25 machines and 15 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -50,6 +50,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.Shapes;
+
+import appeng.api.stacks.AEKeyTypes;
+import appeng.core.definitions.AEBlocks;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.*;
@@ -338,6 +341,49 @@ public final class MultiBlockG {
                             .where('F', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/voltage/lv/side"), GtoceumCore.id("block/multiblock/general0"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> INTEGRATED_VAPOR_DEPOSITION_SYSTEM = multiblock("integrated_vapor_deposition_system", "综合气相沉积系统",
+            TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
+            .nonYAxisRotation()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .recipeTypes(CHEMICAL_VAPOR_DEPOSITION_RECIPES, PHYSICAL_VAPOR_DEPOSITION_RECIPES)
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("integrated_vapor_deposition_system").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get()))
+                            .where('B', GTOPredicates.frame(GTOMaterials.BabbittAlloy.get()))
+                            .where('C', blocks(GTOBlocks.SPS_CASING.get()))
+                            .where('D', GTOPredicates.glass())
+                            .where('E', GTOPredicates.frame(GTMaterials.NaquadahAlloy.get()))
+                            .where('F', blocks(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING.get()))
+                            .where('G', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('H', blocks(GTOBlocks.LAFIUM_MECHANICAL_CASING.get()))
+                            .where('I', blocks(GTOBlocks.HOLLOW_CASING.get()))
+                            .where('J', blocks(GTOBlocks.HERMETIC_CASING_UEV.get()))
+                            .where('K', blocks(GCYMBlocks.CASING_ATOMIC.get()))
+                            .where('L', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('M', GTOPredicates.frame(GTOMaterials.Laurenium.get()))
+                            .where('N', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .wherePart('O', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('P', controller(definition))
+                            .where('Q', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('R', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('S', blocks(GTOBlocks.STRONTIUM_CARBONATE_CERAMIC_RAY_ABSORBING_MECHANICAL_CUBE.get()))
+                            .where('T', blocks(GTOBlocks.NEUTRONIUM_STABLE_CASING.get()))
+                            .where('U', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('V', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene.get()))
+                            .where('W', blocks(GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.get()))
+                            .where('X', blocks(GCYMBlocks.CASING_CORROSION_PROOF.get()))
+                            .where('Y', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('Z', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .where('[', blocks(GTOBlocks.QUANTUM_GLASS.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static void init() {}

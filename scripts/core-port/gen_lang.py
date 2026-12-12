@@ -212,6 +212,16 @@ def ae_integration(en, zh):
         en[key], zh[key] = english_name, chinese_name
 
 
+def core_ui(en, zh):
+    """Texts of core's own machine screens. The priority texts are GTO's GregTech fork's output priority texts."""
+    labels = {
+        f'{NS}.gui.output_priority': ("Multiblock Output Priority", "多方块产出优先级"),
+        f'{NS}.gui.output_priority.desc': ("Higher values receive multiblock outputs first", "数值越大，越先接收多方块的产出"),
+    }
+    for key, (english_name, chinese_name) in labels.items():
+        en[key], zh[key] = english_name, chinese_name
+
+
 def main():
     en, zh = {}, {}
     generated = generated_lang()
@@ -226,6 +236,7 @@ def main():
     fluids(en, zh, generated)
     recipe_types(en, zh, generated)
     ae_integration(en, zh)
+    core_ui(en, zh)
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     en[f'itemGroup.{NS}.machine'], zh[f'itemGroup.{NS}.machine'] = 'GTOCEuM Core | Machines', 'GTOCEuM 核心 | 机器'

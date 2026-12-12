@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 43 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 42 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -40,8 +40,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
-
-
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 
 
 
@@ -605,6 +605,15 @@ final class AssemblerA {
                 .inputItems(CustomTags.LV_CIRCUITS, 2)
                 .outputItems(GTItems.COVER_SOLAR_PANEL_ULV)
                 .EUt(7)
+                .duration(200)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("solar_panel1"))
+                .inputItems(GTItems.PHOSPHORUS_WAFER, 2)
+                .inputItems(AEBlocks.QUARTZ_GLASS.asItem())
+                .inputItems(TagPrefix.wireGtQuadruple, GTMaterials.Graphene)
+                .inputItems(CustomTags.HV_CIRCUITS, 2)
+                .outputItems(GTItems.COVER_SOLAR_PANEL_LV)
+                .EUt(30)
                 .duration(200)
                 .save(CoreRecipes.output());
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_solar_panel"))

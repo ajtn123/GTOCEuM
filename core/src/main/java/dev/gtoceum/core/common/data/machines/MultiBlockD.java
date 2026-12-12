@@ -54,6 +54,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import appeng.api.stacks.AEItemKey;
+
 import static com.gregtechceu.gtceu.api.GTValues.LuV;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static dev.gtoceum.core.api.machine.part.GTOPartAbility.*;
