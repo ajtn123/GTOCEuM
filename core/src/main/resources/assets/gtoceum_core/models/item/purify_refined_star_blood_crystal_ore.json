@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/purify_refined_star_blood_crystal_ore"
+  }
+}

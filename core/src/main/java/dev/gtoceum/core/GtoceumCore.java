@@ -9,7 +9,9 @@ import net.neoforged.fml.common.Mod;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialIconSet;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
+import dev.gtoceum.core.common.data.GTOCreativeModeTabs;
 import dev.gtoceum.core.common.data.GTOElements;
+import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.material.GTMaterialExtend;
 import dev.gtoceum.core.common.data.material.MaterialIgnored;
@@ -26,6 +28,9 @@ public final class GtoceumCore {
         GTMaterialExtend.declare();
         GTOMaterials.init();
         GTOTagPrefix.init();
+        // The item tab must be declared before the items that go in it.
+        GTOCreativeModeTabs.init();
+        GTOItems.init();
 
         // Edits to GregTech's materials and prefixes. NeoForge runs each priority for every mod before the next one,
         // so HIGH runs after GregTech's own HIGHEST setup and before its alloy blast properties (NORMAL), which

@@ -43,7 +43,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 1. **Foundation.** Done. The core compiles against the GregTech fork from Maven Local, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from Maven Local.
 2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
-4. **Items and blocks.**
+4. **Items and blocks.** In progress; see [Items](#items).
 5. **Recipe types and recipes.**
 6. **Machines,** by area, each with GameTests.
 7. **Worldgen and dimensions.**
@@ -104,7 +104,6 @@ Not ported yet:
 
 | Part | What it does | When |
 | --- | --- | --- |
-| `MaterialIgnored`'s GTOCore items | The Neutron coin, Kevlar fiber and woven Kevlar replace generated items | Step 4, with the items |
 | `MaterialPostInit` | Layered block icon sets, fiber extrusion temperatures and wire voltages | With the recipes that use them |
 | `MaterialType` | GTOCore's material classification, from its recipe generator | Step 5 |
 | Textures and renderers | GTO's icon set textures, halo and cosmic renderers, and shader models | When GTO answers about textures, and with Render Blender |
@@ -136,6 +135,25 @@ Not ported yet:
 | The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
 
 The item textures are GTO's and wait for GTO's answer, so these items show missing textures.
+
+## Items
+
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers the 569 items that need no item class or behaviour of their own: crafting components, circuits, vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+
+GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
+- names and summary tooltips, from the language files;
+- item models, with the 26.1 client item definitions for them;
+- GTOCore's own item tags (vein essences, algae, algae fibers).
+
+The script also writes the GregTech tags that GTOCore names in code, such as circuit tiers and crafting tools. It resolves them through GregTech Modern 8's `CustomTags`, so they use GregTech Modern 8's tag paths, such as `gtceu:crafting_tools/file`.
+
+The client adds each item's `<description id>.tooltip` text under its name, as GTOCore does, plus the tier lines of GTOCore's circuits. GTOLib's animated text colours are replaced by fixed colours, except the full-colour tier, which cycles its hue.
+
+The item list in `GTOItems`' header shows what is left out and why: items with their own classes or behaviours, such as batteries, covers, drones, armour, AE2 cells, data items, food, buckets and reward bags. They come with the features that use them. Hand-made models, like the textures, wait for GTO's answer.
+
+`MaterialIgnored` now uses the Neutron Coin, Kevlar fiber and woven Kevlar items.
+
+With the circuit tags filled, GregTech's UHV-and-above machine recipes no longer log empty ingredients: 165 warnings drop to 6. GameTest `gtoceum_core:gto_items` checks the item count, the tags, durability, the tier tooltip line, the Neutron coin and both language files.
 
 ## Language files
 

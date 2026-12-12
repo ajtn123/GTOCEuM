@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
@@ -42,7 +43,10 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
 import dev.gtoceum.core.api.data.material.MaterialExtras;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
+import dev.gtoceum.core.api.lang.ItemTooltips;
 import dev.gtoceum.core.common.data.GTOElements;
+import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -60,6 +64,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_materials"), PortSmokeTest::checkMaterials);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tag_prefixes"), PortSmokeTest::checkTagPrefixes);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_material_edits"), PortSmokeTest::checkMaterialEdits);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_items"), PortSmokeTest::checkItems);
         });
     }
 
@@ -174,6 +179,34 @@ public final class PortSmokeTest {
                 "Desh's ingot must be Stellaris's");
             helper.assertFalse(BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(GtoceumCore.ID,
                 "desh_ingot")), "GregTech must not make a Desh ingot");
+        }
+        helper.succeed();
+    }
+
+    // GTOCore's plain items, with their tags, names and the items GregTech uses in place of its own.
+    private static void checkItems(GameTestHelper helper) {
+        long items = BuiltInRegistries.ITEM.keySet().stream()
+            .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
+            .count();
+        helper.assertTrue(items > 569, "Expected GTOCore's items, found " + items + " core items");
+        helper.assertTrue(GTOItems.BIOWARE_PROCESSOR.asStack().is(CustomTags.ZPM_CIRCUITS),
+            "The bioware processor must be a ZPM circuit");
+        helper.assertTrue(GTOItems.DISPOSABLE_FILE.asStack().is(CustomTags.CRAFTING_FILES),
+            "The disposable file must be a crafting file");
+        var veinEssence = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(GtoceumCore.ID, "vein_essence"));
+        helper.assertTrue(GTOItems.APATITE_VEIN_ESSENCE.asStack().is(veinEssence), "Vein essences must be tagged");
+        helper.assertTrue(GTOItems.GRINDBALL_SOAPSTONE.asStack().getMaxDamage() == 50,
+            "The soapstone grindball must last 50 uses");
+        helper.assertTrue(ChemicalHelper.get(GTOTagPrefix.COIN.get(), GTOMaterials.Neutron.get()).getItem()
+            == GTOItems.NEUTRON_COIN.get(), "Neutron's coin must be GTOCore's Neutron Coin");
+        helper.assertTrue(ItemTooltips.get(GTOItems.BIOWARE_PROCESSOR.get()).size() == 1,
+            "The bioware processor must have its tier line");
+        for (var lang : List.of("en_us", "zh_cn")) {
+            var names = readLang(lang);
+            for (var key : List.of("item.gtoceum_core.bioware_processor", "item.gtoceum_core.bioware_processor.tooltip",
+                    "gtoceum_core.tooltip.item.tier_circuit", "itemGroup.gtoceum_core.item")) {
+                helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
+            }
         }
         helper.succeed();
     }

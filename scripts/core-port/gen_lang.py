@@ -3,7 +3,7 @@
 Usage: python gen_lang.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
 
 GTOCore keeps its texts in code: the material builder calls carry the Chinese names, and data/lang has addCNEN(key,
-cn, en) calls. The output files hold texts from GTOCore, so they keep GTOCore's license (see core/NOTICE-GTO.md).
+cn, en) calls. Item names, their summary tooltips and other keys come from GTOCore's generated language files. The output files hold texts from GTOCore, so they keep GTOCore's license (see core/NOTICE-GTO.md).
 English material names follow GregTech Modern's rule (each word of the registry path capitalized) unless the material
 names one.
 """
@@ -17,6 +17,7 @@ GTO = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2])
 JAVA = CORE / 'src/main/java/dev/gtoceum/core'
 OUT = CORE / 'src/main/resources/assets/gtoceum_core/lang'
+GENERATED_LANG = pathlib.Path(sys.argv[1]) / 'src/generated/resources/assets/gtocore/lang'
 NS = 'gtoceum_core'
 
 
@@ -47,6 +48,26 @@ def gto_lang():
         for key, cn, en in call.findall(path.read_text(encoding='utf-8')):
             texts[key] = (java_string(cn), java_string(en))
     return texts
+
+
+def generated_lang():
+    """GTOCore's generated language files, as {key: (cn, en)}."""
+    en = json.loads((GENERATED_LANG / 'en_us.json').read_text(encoding='utf-8'))
+    zh = json.loads((GENERATED_LANG / 'zh_cn.json').read_text(encoding='utf-8'))
+    return {key: (zh[key], en[key]) for key in en if key in zh}
+
+
+def items(en, zh, generated):
+    """Names and summary tooltips of the items in core's GTOItems."""
+    source = (JAVA / 'common/data/GTOItems.java').read_text(encoding='utf-8')
+    for item_id in re.findall(r'\b(?:item|builder)\("([a-z0-9_]+)"', source):
+        for suffix in ('', '.tooltip'):
+            gto_key = f'item.gtocore.{item_id}{suffix}'
+            if gto_key in generated:
+                key = f'item.{NS}.{item_id}{suffix}'
+                zh[key], en[key] = generated[gto_key]
+            elif not suffix:
+                raise KeyError(f'GTOCore names no item {item_id}')
 
 
 def tag_prefixes(en, zh, texts):
@@ -80,11 +101,14 @@ def fluid_keys(en, zh):
 
 def main():
     en, zh = {}, {}
-    texts = gto_lang()
+    generated = generated_lang()
+    texts = generated | gto_lang()
     materials(en, zh)
     tag_prefixes(en, zh, texts)
     fluid_keys(en, zh)
     keys_used_in_core(en, zh, texts)
+    items(en, zh, generated)
+    en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in (('en_us', en), ('zh_cn', zh)):
         text = json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n'

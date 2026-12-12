@@ -15,7 +15,6 @@
 // - Ore byproducts are replaced with setOreByProducts, which replaces them in GregTech Modern 8.
 // - GregTech items are looked up with ChemicalHelper.getItemOrThrow: GregTech resolves these suppliers while tags load,
 //   before item components are bound, so no ItemStack may be made.
-// - Left out until GTOCore's items are ported: the Neutron coin and the Kevlar fiber and woven Kevlar.
 package dev.gtoceum.core.common.data.material;
 
 import java.util.function.Supplier;
@@ -35,6 +34,7 @@ import static com.gregtechceu.gtceu.common.data.GTItems.CARBON_FIBERS;
 import static com.gregtechceu.gtceu.common.data.GTItems.CARBON_MESH;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static dev.gtoceum.core.api.data.tag.GTOTagPrefix.*;
+import static dev.gtoceum.core.common.data.GTOItems.*;
 import static dev.gtoceum.core.common.data.GTOMaterials.*;
 
 public final class MaterialIgnored {
@@ -115,6 +115,10 @@ public final class MaterialIgnored {
         block(block, ElfGlass, "botania:elf_glass");
         block(block, BifrostPerm, "botania:bifrost_perm");
 
+        COIN.setIgnored(Neutron, () -> NEUTRON_COIN.get());
+
+        FIBER.setIgnored(Kevlar, () -> KEVLAR_FIBER.get());
+        FIBER_MESH.setIgnored(Kevlar, () -> WOVEN_KEVLAR.get());
         FIBER_TOW.setIgnored(Carbon, () -> CARBON_FIBERS.get());
         FIBER_MESH.setIgnored(Carbon, () -> CARBON_MESH.get());
         FIBER.setIgnored(BorosilicateGlass, () -> ChemicalHelper.getItemOrThrow(wireFine, BorosilicateGlass));
