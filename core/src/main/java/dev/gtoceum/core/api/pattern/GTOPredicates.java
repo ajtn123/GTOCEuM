@@ -1,0 +1,192 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// src/main/java/com/gtocore/api/pattern/GTOPredicates.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Moved from com.gtocore to dev.gtoceum.core and written against GregTech Modern 8's predicates.
+// - The tier blocks accept any block of their map. GregTech Modern 8's predicates hold no match data, so a machine
+//   that needs the tier finds it when its structure forms (TierCasingMultiblockMachine); mixed tiers are not
+//   reported as an issue while the structure is checked.
+// - The mana amplifier hatches are left out of autoGCYMAbilities until the mana machines are ported.
+// - ABS casings and lamps are listed here: the core's BlockMap does not hold them.
+// - Left out until what they need is ported: the rotor, ME storage, crafting storage, wireless energy, fission,
+//   data block, position recording and DTPF coil predicates.
+package dev.gtoceum.core.api.pattern;
+
+import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
+import com.gregtechceu.gtceu.api.multiblock.Predicates;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Block;
+
+import dev.gtoceum.core.api.machine.part.GTOPartAbility;
+import dev.gtoceum.core.common.block.BlockMap;
+import dev.gtoceum.core.common.data.GTOBlocks;
+
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Supplier;
+
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.abilities;
+
+public final class GTOPredicates {
+
+    private GTOPredicates() {}
+
+    public static MultiPredicate glass() {
+        return tierBlock(BlockMap.GLASSMAP);
+    }
+
+    public static MultiPredicate machineCasing() {
+        return tierBlock(BlockMap.MACHINECASINGMAP);
+    }
+
+    public static MultiPredicate integralFramework() {
+        return tierBlock(BlockMap.INTEGRALFRAMEWORKMAP);
+    }
+
+    public static MultiPredicate hermeticCasing() {
+        return tierBlock(BlockMap.HERMETIC_CASING);
+    }
+
+    public static MultiPredicate absBlocks() {
+        return Predicates.blocks("ABS casings", GTOBlocks.ABS_BLACK_CASING.get(), GTOBlocks.ABS_BLUE_CASING.get(),
+                GTOBlocks.ABS_BROWN_CASING.get(), GTOBlocks.ABS_GREEN_CASING.get(), GTOBlocks.ABS_GREY_CASING.get(),
+                GTOBlocks.ABS_LIME_CASING.get(), GTOBlocks.ABS_ORANGE_CASING.get(), GTOBlocks.ABS_RED_CASING.get(),
+                GTOBlocks.ABS_WHITE_CASING.get(), GTOBlocks.ABS_YELLOW_CASING.get(), GTOBlocks.ABS_CYAN_CASING.get(),
+                GTOBlocks.ABS_MAGENTA_CASING.get(), GTOBlocks.ABS_PINK_CASING.get(), GTOBlocks.ABS_PURPLE_CASING.get(),
+                GTOBlocks.ABS_LIGHT_BULL_CASING.get(), GTOBlocks.ABS_LIGHT_GREY_CASING.get());
+    }
+
+    public static MultiPredicate light() {
+        return Predicates.blocks("Lamps", GTBlocks.LAMPS.values().stream().map(entry -> (Block) entry.get())
+                .toArray(Block[]::new));
+    }
+
+    /** An ability's registered blocks and additional blocks as one counted predicate. */
+    public static MultiPredicate abilityBlocks(PartAbility ability, Block... additionalBlocks) {
+        List<Block> blocks = new ArrayList<>(ability.getAllBlocks());
+        blocks.addAll(List.of(additionalBlocks));
+        return Predicates.blocks(ability.getName(), blocks.toArray(Block[]::new));
+    }
+
+    public static MultiPredicate autoIOAbilities(GTRecipeType... recipeType) {
+        return Predicates.autoAbilities(recipeType, false, false, true, true, true, true);
+    }
+
+    public static MultiPredicate autoLaserAbilities(GTRecipeType... recipeType) {
+        MultiPredicate predicate = Predicates.autoAbilities(recipeType, false, false, true, true, true, true);
+        for (GTRecipeType type : recipeType) {
+            if (type.getMaxInputs(EURecipeCapability.CAP) > 0) {
+                predicate = predicate
+                        .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(0))
+                        .or(abilities(PartAbility.INPUT_LASER).setMaxGlobalLimited(2).setPreviewCount(1));
+                break;
+            } else if (type.getMaxOutputs(EURecipeCapability.CAP) > 0) {
+                predicate = predicate
+                        .or(abilities(PartAbility.OUTPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(0))
+                        .or(abilities(PartAbility.OUTPUT_LASER).setMaxGlobalLimited(2).setPreviewCount(1));
+                break;
+            }
+        }
+        return predicate;
+    }
+
+    public static MultiPredicate autoGCYMAbilities(GTRecipeType... recipeType) {
+        var predicate = Predicates.autoAbilities(recipeType, false, false, true, true, true, true)
+                .or(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(8)
+                        .setPreviewCount(1))
+                .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1));
+        return withResearch(predicate, recipeType);
+    }
+
+    public static MultiPredicate autoAccelerateAbilities(GTRecipeType... recipeType) {
+        var predicate = Predicates.autoAbilities(recipeType)
+                .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1));
+        return withResearch(predicate, recipeType);
+    }
+
+    public static MultiPredicate autoThreadLaserAbilities(GTRecipeType... recipeType) {
+        return autoLaserAbilities(recipeType)
+                .or(abilities(GTOPartAbility.THREAD_HATCH).setMaxGlobalLimited(1))
+                .or(abilities(GTOPartAbility.OVERCLOCK_HATCH).setMaxGlobalLimited(1))
+                .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1));
+    }
+
+    public static MultiPredicate autoSpaceMachineAbilities(GTRecipeType... recipeType) {
+        return autoGCYMAbilities(recipeType)
+                .or(abilities(PartAbility.INPUT_LASER).setMaxGlobalLimited(2))
+                .or(abilities(GTOPartAbility.THREAD_HATCH).setMaxGlobalLimited(1))
+                .or(abilities(GTOPartAbility.OVERCLOCK_HATCH).setMaxGlobalLimited(1))
+                .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1));
+    }
+
+    // GTOCore passes its recipe type fields, which are registry entries in GregTech Modern 8
+    public static MultiPredicate autoIOAbilities(GTRecipeTypeEntry... recipeType) {
+        return autoIOAbilities(types(recipeType));
+    }
+
+    public static MultiPredicate autoLaserAbilities(GTRecipeTypeEntry... recipeType) {
+        return autoLaserAbilities(types(recipeType));
+    }
+
+    public static MultiPredicate autoGCYMAbilities(GTRecipeTypeEntry... recipeType) {
+        return autoGCYMAbilities(types(recipeType));
+    }
+
+    public static MultiPredicate autoAccelerateAbilities(GTRecipeTypeEntry... recipeType) {
+        return autoAccelerateAbilities(types(recipeType));
+    }
+
+    public static MultiPredicate autoThreadLaserAbilities(GTRecipeTypeEntry... recipeType) {
+        return autoThreadLaserAbilities(types(recipeType));
+    }
+
+    public static MultiPredicate autoSpaceMachineAbilities(GTRecipeTypeEntry... recipeType) {
+        return autoSpaceMachineAbilities(types(recipeType));
+    }
+
+    private static GTRecipeType[] types(GTRecipeTypeEntry... entries) {
+        GTRecipeType[] types = new GTRecipeType[entries.length];
+        for (int i = 0; i < entries.length; i++) types[i] = entries[i].get();
+        return types;
+    }
+
+    private static MultiPredicate withResearch(MultiPredicate predicate, GTRecipeType... recipeType) {
+        for (GTRecipeType type : recipeType) {
+            if (type.isHasResearchSlot()) {
+                predicate = predicate.or(abilities(PartAbility.OPTICAL_DATA_RECEPTION).setMaxGlobalLimited(1));
+            }
+        }
+        return predicate;
+    }
+
+    /** The blocks of a tier map, lowest tier first. */
+    public static MultiPredicate tierBlock(Int2ObjectMap<Supplier<?>> map) {
+        Block[] blocks = map.int2ObjectEntrySet().stream()
+                .sorted(Comparator.comparingInt(Int2ObjectMap.Entry::getIntKey))
+                .map(entry -> (Block) entry.getValue().get())
+                .toArray(Block[]::new);
+        return Predicates.blocks("Tier blocks", blocks)
+                .addTooltips(Component.translatable("gtocore.machine.pattern.error.tier"));
+    }
+
+    /** GTOCore's tierBlock(map, key): the key names the tier in the recipe data and is not needed to match. */
+    public static MultiPredicate tierBlock(Int2ObjectMap<Supplier<?>> map, String tierKey) {
+        return tierBlock(map);
+    }
+
+    /** A frame of the material, or a pipe framed with it. */
+    public static MultiPredicate frame(Material frameMaterial) {
+        return Predicates.frames(frameMaterial);
+    }
+}

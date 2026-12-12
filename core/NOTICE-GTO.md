@@ -15,9 +15,11 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the plain items and blocks, the coil types and the block tier maps;
   - the fluids, effects and damage types;
   - the recipe types, recipe data keys and the slot limits GTOCore set on GregTech's recipe types;
-  - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read.
+  - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read;
+  - the multiblock definitions, the steam multiblocks, the part abilities, the structure predicates and the structure module keys.
 
-  They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.common.effect`, `dev.gtoceum.core.common.recipe`, `dev.gtoceum.core.data.recipe`, `dev.gtoceum.core.config`, `dev.gtoceum.core.api.data.material` and `dev.gtoceum.core.api.data.tag`.
+  They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.data.machines`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.common.effect`, `dev.gtoceum.core.common.machine`, `dev.gtoceum.core.common.recipe`, `dev.gtoceum.core.data.recipe`, `dev.gtoceum.core.config`, `dev.gtoceum.core.api.data.material`, `dev.gtoceum.core.api.data.tag`, `dev.gtoceum.core.api.machine.part` and `dev.gtoceum.core.api.pattern`. The last package also holds GTOCEuM's own MIT stand-ins; each file's header says which license it is under.
+- GTOCore's multiblock structure files, `src/main/resources/gtoceum_core/pattern/*.mbs` (in the jar at `gtoceum_core/pattern/`), are copied unchanged from GTOCore's `src/main/resources/pattern/` and are under the same license. They are binary, so this notice states it for them.
 - The language files `../localization/gtoceum_core/en_us.json` and `zh_cn.json`, packed into the jar as `assets/gtoceum_core/lang/`, hold texts from GTOCore's sources and generated language files, written by `scripts/core-port/gen_lang.py`. They are under the same license. JSON has no comments, so this notice states it for them.
 - These files come from GTOCore's generated resources, written by `scripts/core-port/port_items.py`, `port_blocks.py` and `port_fluids.py`, and are under the same license:
   - the blockstates in `src/main/resources/assets/gtoceum_core/blockstates/`;
@@ -26,5 +28,6 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the item, block and fluid tags in `src/main/resources/data/*/tags/`;
   - the block loot tables in `src/main/resources/data/gtoceum_core/loot_table/`;
   - the damage types in `src/main/resources/data/gtoceum_core/damage_type/`.
+- The machines' blockstates, models and client item definitions in the same directories are made by GregTech Modern 8's model builders from the ported machine definitions, in core's data run, and copied by `scripts/core-port/copy_machine_models.py` (listed in `scripts/core-port/outputs/copy_machine_models.txt`). They are under the same license.
 
 GTOCore's textures are licensed under CC BY-NC-SA 4.0 and its quest texts are All Rights Reserved. GTOCEuM Core contains neither yet.

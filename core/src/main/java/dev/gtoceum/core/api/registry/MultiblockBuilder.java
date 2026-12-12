@@ -1,0 +1,375 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.api.registry;
+
+import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
+import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifierList;
+import com.gregtechceu.gtceu.api.registry.registrate.builder.MultiblockMachineBuilder;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
+import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+/**
+ * GTOLib's multiblock builder, which GTOCore's machine definitions use, over GregTech Modern 8's. GTOLib is not
+ * available, so the methods are written from their names and GTOCore's usage:
+ * <ul>
+ * <li>{@code structure} and {@code pattern} set the pattern, {@code block} the appearance block, and the renderer
+ * methods GregTech Modern 8's models;</li>
+ * <li>{@code overclock}, {@code perfectOverclock} and the parallelizable variants choose the recipe modifiers. Every
+ * machine applies its own parallel limit ({@link IParallelMachine}); the parallelizable variants also take a
+ * Parallel Hatch's;</li>
+ * <li>GTOLib's tooltip helpers (laser, module, parallel and multiplier tooltips) are not ported and do nothing.
+ * Tooltips given as components are kept.</li>
+ * </ul>
+ * Calls GTOCore makes that have no counterpart here are left out by the machine converter and listed in
+ * docs/core-port-machines.md.
+ */
+public final class MultiblockBuilder {
+
+    private final MultiblockMachineBuilder<?> builder;
+    private final List<Component> tooltips = new ArrayList<>();
+    private RecipeModifier overclock = GTRecipeModifiers.OC_NON_PERFECT_SUBTICK;
+    private RecipeModifier parallel = IParallelMachine.PARALLEL;
+    private final List<RecipeModifier> extraModifiers = new ArrayList<>();
+    private boolean noRecipeModifier;
+    private boolean hasModel;
+    private Supplier<? extends Block> appearance;
+
+    public MultiblockBuilder(MultiblockMachineBuilder<?> builder) {
+        this.builder = builder;
+        builder.rotationState(RotationState.NON_Y_AXIS);
+    }
+
+    /** GregTech Modern 8's builder, for what this one does not cover. */
+    public MultiblockMachineBuilder<?> builder() {
+        return builder;
+    }
+
+    // Names and tooltips
+
+    public MultiblockBuilder langValue(String name) {
+        builder.langValue(name);
+        return this;
+    }
+
+    /** GTOLib's datagen language helper. The core's language generator works from the English names. */
+    public MultiblockBuilder genLang(String name) {
+        return this;
+    }
+
+    public MultiblockBuilder tooltips(Component... components) {
+        tooltips.addAll(List.of(components));
+        return this;
+    }
+
+    public MultiblockBuilder tooltips(Supplier<List<Component>> components) {
+        tooltips.addAll(components.get());
+        return this;
+    }
+
+    public MultiblockBuilder tooltipsSupplier(Supplier<List<Component>> components) {
+        return tooltips(components);
+    }
+
+    public MultiblockBuilder tooltipsComponent(Component component) {
+        tooltips.add(component);
+        return this;
+    }
+
+    public MultiblockBuilder tooltipsKey(String key, Object... args) {
+        tooltips.add(Component.translatable(key, args));
+        return this;
+    }
+
+    public MultiblockBuilder tips(Component... components) {
+        return tooltips(components);
+    }
+
+    public MultiblockBuilder addRecipeTypeTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder fromSourceTooltips(String source) {
+        return this;
+    }
+
+    public MultiblockBuilder moduleTooltips(PartAbility... abilities) {
+        return this;
+    }
+
+    public MultiblockBuilder perfectOCTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder laserTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder onlyLaserTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder multipleRecipesTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder eutMultiplierTooltips(double multiplier) {
+        return this;
+    }
+
+    public MultiblockBuilder durationMultiplierTooltips(double multiplier) {
+        return this;
+    }
+
+    public MultiblockBuilder coilParallelTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder parallelizableTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder specialParallelizableTooltips() {
+        return this;
+    }
+
+    public MultiblockBuilder notAllowSharedTooltips() {
+        return this;
+    }
+
+    // Behaviour
+
+    public MultiblockBuilder tier(int tier) {
+        builder.tier(tier);
+        return this;
+    }
+
+    public MultiblockBuilder maxTier(int tier) {
+        return this;
+    }
+
+    public MultiblockBuilder upgradable() {
+        return this;
+    }
+
+    public MultiblockBuilder workableInSpace() {
+        return this;
+    }
+
+    public MultiblockBuilder generator() {
+        builder.generator(true);
+        return this;
+    }
+
+    public MultiblockBuilder generator(boolean generator) {
+        builder.generator(generator);
+        return this;
+    }
+
+    public MultiblockBuilder allowCoverOnFront(boolean allow) {
+        builder.allowCoverOnFront(allow);
+        return this;
+    }
+
+    public MultiblockBuilder allowFlip(boolean allow) {
+        builder.allowFlip(allow);
+        return this;
+    }
+
+    public MultiblockBuilder shape(VoxelShape shape) {
+        builder.shape(shape);
+        return this;
+    }
+
+    public MultiblockBuilder abilities(PartAbility... abilities) {
+        builder.abilities(abilities);
+        return this;
+    }
+
+    public MultiblockBuilder nonYAxisRotation() {
+        builder.rotationState(RotationState.NON_Y_AXIS);
+        return this;
+    }
+
+    public MultiblockBuilder allRotation() {
+        builder.rotationState(RotationState.ALL);
+        return this;
+    }
+
+    public MultiblockBuilder noneRotation() {
+        builder.rotationState(RotationState.NONE);
+        return this;
+    }
+
+    // Recipes
+
+    public MultiblockBuilder recipeType(GTRecipeType type) {
+        builder.recipeType(holder(type));
+        return this;
+    }
+
+    public MultiblockBuilder recipeType(DeferredHolder<RecipeType<?>, GTRecipeType> type) {
+        builder.recipeType(type);
+        return this;
+    }
+
+    @SafeVarargs
+    public final MultiblockBuilder recipeTypes(DeferredHolder<RecipeType<?>, GTRecipeType>... types) {
+        builder.recipeTypes(types);
+        return this;
+    }
+
+    public MultiblockBuilder recipeTypes(GTRecipeType... types) {
+        for (GTRecipeType type : types) recipeType(type);
+        return this;
+    }
+
+    private static DeferredHolder<RecipeType<?>, GTRecipeType> holder(GTRecipeType type) {
+        return DeferredHolder.create(Registries.RECIPE_TYPE, type.id);
+    }
+
+    public MultiblockBuilder recipeModifier(RecipeModifier modifier) {
+        extraModifiers.add(modifier);
+        return this;
+    }
+
+    public MultiblockBuilder recipeModifiers(RecipeModifier... modifiers) {
+        extraModifiers.addAll(List.of(modifiers));
+        return this;
+    }
+
+    public MultiblockBuilder noRecipeModifier() {
+        noRecipeModifier = true;
+        return this;
+    }
+
+    public MultiblockBuilder overclock() {
+        overclock = GTRecipeModifiers.OC_NON_PERFECT_SUBTICK;
+        return this;
+    }
+
+    public MultiblockBuilder perfectOverclock() {
+        overclock = GTRecipeModifiers.OC_PERFECT_SUBTICK;
+        return this;
+    }
+
+    public MultiblockBuilder parallelizableOverclock() {
+        parallel = IParallelMachine.PARALLEL_OR_HATCH;
+        return overclock();
+    }
+
+    public MultiblockBuilder parallelizablePerfectOverclock() {
+        parallel = IParallelMachine.PARALLEL_OR_HATCH;
+        return perfectOverclock();
+    }
+
+    /** Mana is not ported: the machine overclocks as {@link #parallelizableOverclock()}. */
+    public MultiblockBuilder parallelizableManaOverclock() {
+        return parallelizableOverclock();
+    }
+
+    /** Steam multiblocks do not overclock in GregTech Modern 8. */
+    public MultiblockBuilder steamOverclock() {
+        overclock = null;
+        return this;
+    }
+
+    public MultiblockBuilder steamOverclock(int tier) {
+        return steamOverclock();
+    }
+
+    // Structure and looks
+
+    public MultiblockBuilder structure(Function<MultiblockMachineDefinition, IBlockPattern> structure) {
+        builder.pattern(structure);
+        return this;
+    }
+
+    public MultiblockBuilder pattern(Function<MultiblockMachineDefinition, IBlockPattern> pattern) {
+        builder.pattern(pattern);
+        return this;
+    }
+
+    public MultiblockBuilder block(Supplier<? extends Block> block) {
+        appearance = block;
+        builder.appearanceBlock(block);
+        return this;
+    }
+
+    public MultiblockBuilder appearanceBlock(Supplier<? extends Block> block) {
+        return block(block);
+    }
+
+    public MultiblockBuilder workableCasingRenderer(Identifier casing, Identifier overlay) {
+        hasModel = true;
+        builder.workableCasingModel(casing, overlay);
+        return this;
+    }
+
+    public MultiblockBuilder workableCasingRenderer(Identifier casing, Identifier overlay, boolean tint) {
+        return workableCasingRenderer(casing, overlay);
+    }
+
+    public MultiblockBuilder workableTieredHullRenderer(Identifier overlay) {
+        hasModel = true;
+        builder.workableTieredHullModel(overlay);
+        return this;
+    }
+
+    public MultiblockBuilder overlayTieredHullRenderer(String name) {
+        hasModel = true;
+        builder.overlayTieredHullModel(name);
+        return this;
+    }
+
+    /** GTOCore's own renderers are not ported: the machine renders with its model. */
+    public MultiblockBuilder hasTESR(boolean hasTESR) {
+        return this;
+    }
+
+    public MachineEntry<MultiblockMachineDefinition> register() {
+        if (!hasModel && appearance != null) {
+            // GTOCore drew these with renderers of their own, which are not ported: the controller looks like its
+            // casing
+            var casing = appearance;
+            builder.model((context, provider, model) -> GTMachineModels.createBasicMachineModel(
+                    BuiltInRegistries.BLOCK.getKey(casing.get()).withPrefix("block/"))
+                    .configureModel(context, provider, model));
+        }
+        if (!tooltips.isEmpty()) builder.tooltips(tooltips);
+        if (noRecipeModifier) {
+            builder.noRecipeModifier();
+        } else {
+            List<RecipeModifier> modifiers = new ArrayList<>();
+            modifiers.add(parallel);
+            modifiers.addAll(extraModifiers);
+            if (overclock != null) modifiers.add(overclock);
+            modifiers.add(GTRecipeModifiers.BATCH_MODE);
+            var list = new RecipeModifierList(modifiers.toArray(RecipeModifier[]::new));
+            builder.recipeModifier((machine, recipe) -> machine instanceof IOwnRecipeModifier own ?
+                    own.getOwnModifier(recipe) : list.getModifier(machine, recipe));
+        }
+        return builder.register();
+    }
+}

@@ -18,6 +18,14 @@ public final class GTORules {
     public static final TierRule FLUID_TIER = new TierRule(Tier.NORMAL);
     /** Defaults 3, 3 and 4 for the easy, normal and expert presets. */
     public static final IntRule CIRCUIT_ASSEMBLY_LINE_AMOUNT = new IntRule(3);
+    /** Defaults 1.2, 1.5 and 1.6. */
+    public static final DoubleRule STEAM_DURATION = new DoubleRule(1.5);
+    /** Defaults 16, 8 and 8. */
+    public static final IntRule STEAM_PARALLELS = new IntRule(8);
+    /** Defaults 1.0, 1.2 and 1.5. */
+    public static final DoubleRule LARGE_STEAM_DURATION = new DoubleRule(1.2);
+    /** Defaults 64, 32 and 32. */
+    public static final IntRule LARGE_STEAM_PARALLELS = new IntRule(32);
 
     public enum Tier {
         EASY,
@@ -48,6 +56,13 @@ public final class GTORules {
     public record IntRule(int value) {
 
         public int get() {
+            return value;
+        }
+    }
+
+    public record DoubleRule(double value) {
+
+        public double get() {
             return value;
         }
     }
