@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -9,6 +13,8 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,6 +56,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "core_loaded"), PortSmokeTest::checkProfile);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "datapack_reload"), PortSmokeTest::checkReload);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_materials"), PortSmokeTest::checkMaterials);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tag_prefixes"), PortSmokeTest::checkTagPrefixes);
         });
     }
 
@@ -96,6 +103,37 @@ public final class PortSmokeTest {
         helper.assertFalse(ChemicalHelper.get(TagPrefix.ingot.get(), desh).isEmpty(), "Desh must have an ingot item");
         helper.assertTrue("戴斯".equals(MaterialExtras.get("desh").chineseName()), "Desh must keep its Chinese name");
         helper.succeed();
+    }
+
+    // GTOCore's item forms, on GTOCore's and GregTech's materials.
+    private static void checkTagPrefixes(GameTestHelper helper) {
+        var catalyst = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "co_ac_ab_catalyst"));
+        helper.assertTrue(catalyst != Items.AIR, "Co/AC-AB must have a catalyst item");
+        helper.assertTrue(new ItemStack(catalyst).getMaxDamage() == 10000, "Catalysts must last 10000 uses");
+        helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(GtoceumCore.ID,
+            "orichalcum_motor_enclosure")), "Orichalcum must have component parts");
+        // GregTech's copper has fluid pipes, so GTOCore gives it curved plates
+        helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath("gtceu", "curved_copper_plate")),
+            "Copper must have a curved plate");
+        for (var lang : List.of("en_us", "zh_cn")) {
+            var names = readLang(lang);
+            for (var key : List.of("tag_prefix.gtoceum_core.catalyst", "material.gtoceum_core.co_ac_ab")) {
+                helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
+            }
+        }
+        helper.succeed();
+    }
+
+    private static JsonObject readLang(String lang) {
+        var path = "/assets/" + GtoceumCore.ID + "/lang/" + lang + ".json";
+        try (var stream = PortSmokeTest.class.getResourceAsStream(path)) {
+            if (stream == null) {
+                throw new IllegalStateException("Missing " + path);
+            }
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     // The pinned mods' pre-26.1 data files that LegacyDataFixes upgrades.

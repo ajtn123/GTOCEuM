@@ -1,0 +1,96 @@
+"""Generates GTOCEuM Core's English and Simplified Chinese language files from GTOCore's sources.
+
+Usage: python gen_lang.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
+
+GTOCore keeps its texts in code: the material builder calls carry the Chinese names, and data/lang has addCNEN(key,
+cn, en) calls. The output files hold texts from GTOCore, so they keep GTOCore's license (see core/NOTICE-GTO.md).
+English material names follow GregTech Modern's rule (each word of the registry path capitalized) unless the material
+names one.
+"""
+# SPDX-License-Identifier: MIT
+import json
+import pathlib
+import re
+import sys
+
+GTO = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore'
+CORE = pathlib.Path(sys.argv[2])
+JAVA = CORE / 'src/main/java/dev/gtoceum/core'
+OUT = CORE / 'src/main/resources/assets/gtoceum_core/lang'
+NS = 'gtoceum_core'
+
+
+def english(name):
+    return ' '.join(w.capitalize() for w in name.split('_'))
+
+
+def java_string(literal):
+    return json.loads('"' + literal + '"')
+
+
+def materials(en, zh):
+    call = re.compile(r'\b(?:material|magicMaterial)\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"(?:,\s*"((?:[^"\\]|\\.)*)")?,')
+    for path in sorted((JAVA / 'common/data/material').glob('*.java')):
+        for name, second, third in call.findall(path.read_text(encoding='utf-8')):
+            key = f'material.{NS}.{name}'
+            if third:
+                en[key], zh[key] = java_string(second), java_string(third)
+            else:
+                en[key], zh[key] = english(name), java_string(second)
+
+
+def gto_lang():
+    """addCNEN(key, cn, en) calls in GTOCore's data/lang."""
+    call = re.compile(r'addCNEN\("([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\)')
+    texts = {}
+    for path in sorted((GTO / 'data/lang').glob('*.java')):
+        for key, cn, en in call.findall(path.read_text(encoding='utf-8')):
+            texts[key] = (java_string(cn), java_string(en))
+    return texts
+
+
+def tag_prefixes(en, zh, texts):
+    source = (JAVA / 'api/data/tag/GTOTagPrefix.java').read_text(encoding='utf-8')
+    names = set(re.findall(r'(?:tagPrefix|component|target)\("([a-z_]+)"', source))
+    names |= set(re.findall(r'"tag_prefix\.gtoceum_core\.([a-z_]+)"', source))
+    for name in sorted(names):
+        cn, english_name = texts[f'tagprefix.{name}']
+        key = f'tag_prefix.{NS}.{name}'
+        en[key], zh[key] = english_name, cn
+
+
+def keys_used_in_core(en, zh, texts):
+    """GTOCore keys that core code uses under its own namespace, such as tooltips."""
+    used = set()
+    for path in JAVA.rglob('*.java'):
+        used |= set(re.findall(r'"(gtoceum_core\.[a-z0-9_.]+)"', path.read_text(encoding='utf-8')))
+    for key in sorted(used):
+        gto_key = 'gtocore.' + key[len(NS) + 1:]
+        if gto_key in texts:
+            zh[key], en[key] = texts[gto_key]
+
+
+def fluid_keys(en, zh):
+    call = re.compile(r'key\(\(?"([a-z_]+)"\)?,\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\)')
+    source = (GTO / 'common/data/GTOFluidStorageKey.java').read_text(encoding='utf-8')
+    for name, cn, english_name in call.findall(source):
+        key = f'{NS}.fluid.{name}'
+        en[key], zh[key] = java_string(english_name), java_string(cn)
+
+
+def main():
+    en, zh = {}, {}
+    texts = gto_lang()
+    materials(en, zh)
+    tag_prefixes(en, zh, texts)
+    fluid_keys(en, zh)
+    keys_used_in_core(en, zh, texts)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, data in (('en_us', en), ('zh_cn', zh)):
+        text = json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n'
+        (OUT / f'{name}.json').write_text(text, encoding='utf-8', newline='\n')
+    missing = [k for k in en if k.startswith(NS + '.') and k not in zh]
+    print(f'{len(en)} keys; missing Chinese: {missing}')
+
+
+main()

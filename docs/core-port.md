@@ -42,7 +42,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 
 1. **Foundation.** Done. The core compiles against the GregTech fork from Maven Local, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from Maven Local.
 2. **Materials.** Mostly done; see [Materials](#materials).
-3. **Tag prefixes** behind GTO's flags.
+3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.**
 5. **Recipe types and recipes.**
 6. **Machines,** by area, each with GameTests.
@@ -72,14 +72,46 @@ Not ported yet:
 | Part | What it does | When |
 | --- | --- | --- |
 | `GTMaterialExtend` | 357 edits to GregTech's own materials. It also replaces GregTech's Neutronium with Amprosium, so GTOCore's references to Neutronium, such as Hyper Fuel 3's components, mean Amprosium. | With a GregTech fork hook for material edits. Until then, those references use GregTech's Neutronium. |
-| `MaterialIgnored` | Item forms that GTOCore leaves out for some materials | Step 3 |
+| `MaterialIgnored` | Item forms that GTOCore leaves out for some materials | With a GregTech fork hook, as it edits GregTech's materials |
 | `MaterialPostInit` | Layered block icon sets, fiber extrusion temperatures and wire voltages | With the recipes that use them |
 | `MaterialType` | GTOCore's material classification, from its recipe generator | Step 5 |
-| Language files | English names come from the registry path or an explicit name. The Chinese names wait in `MaterialExtras` for data generation. | Before the first playable build |
 | Textures and renderers | GTO's icon set textures, halo and cosmic renderers, and shader models | When GTO answers about textures, and with Render Blender |
+
+## Tag prefixes
+
+`GTOTagPrefix` registers 35 of GTOCore's item forms through the core's registrate. Most of GTOCore's builder calls carry over unchanged:
+- catalysts, which last 10,000 uses;
+- nanites and contaminable nanites, milled forms, curved plates;
+- the six machine component parts;
+- rough blanks (a block), bricks, flakes, artificial gems, coins, crystal seeds, superconductor bases, particle sources;
+- the target bases, targets and excited targets, breeder rods and depleted breeder rods;
+- MXenes (named MBorene for boron materials) and their precursors;
+- fibers, fiber tows and fiber meshes, and nano forms.
+
+Items for a GregTech material register under `gtceu`, as GregTech Modern 8 does for every prefix; for example, copper gets `gtceu:curved_copper_plate`.
+
+Not ported yet:
+
+| Part | When |
+| --- | --- |
+| The ore prefixes for planet and modded stones | Step 7, with the stones |
+| Ion membranes | With the electrochemistry machines |
+| Connecting rods | With the bio-oscillation generator |
+| GTOCore's changes to GregTech's tiny dust, small dust and hot ingot conditions | With a GregTech fork hook |
+| The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
+
+The item textures are GTO's and wait for GTO's answer, so these items show missing textures.
+
+## Language files
+
+`scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` from GTOCore's sources:
+- material names: English from the registry path, as GregTech names its own materials, or the explicit name, and Chinese from the builder call;
+- prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls.
+
+Rerun it after porting anything with names. GTO's built language file names 76 materials by hand, and the community GTO-Translations repository corrects 317 English names. GTO-Translations is CC BY-NC-SA 4.0; using it would need its own file and attribution.
 
 ## Verification
 
 Before building the core, run `publishToMavenLocal` in `mods/gregtech-modern`. Then delete the sources jar it leaves in `build/libs/`, because `scripts/stage-pack.ps1` expects one GregTech jar there.
 
-The pack smoke test (`scripts/stage-pack.ps1 -BuildLocalMods` with `JAVA_HOME` set to JDK 25, then `dev.ps1 runGameTestServer "-Pgame_run_root=<runRoot>"` in `core/`) runs the core's GameTests in the full pack. Each step adds GameTests for what it ports. `gtoceum_core:gto_materials` checks that every declared material registers, and checks Desh's properties, element, ingot item and Chinese name.
+The pack smoke test (`scripts/stage-pack.ps1 -BuildLocalMods` with `JAVA_HOME` set to JDK 25, then `dev.ps1 runGameTestServer "-Pgame_run_root=<runRoot>"` in `core/`) runs the core's GameTests in the full pack. Each step adds GameTests for what it ports. `gtoceum_core:gto_materials` checks that every declared material registers, and checks Desh's properties, element, ingot item and Chinese name. `gtoceum_core:gto_tag_prefixes` checks a catalyst's durability, component parts, copper's curved plate and both language files.

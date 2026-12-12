@@ -5,6 +5,7 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.fml.common.Mod;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialIconSet;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOElements;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -17,6 +18,7 @@ public final class GtoceumCore {
         GTOElements.init();
         GTOMaterialIconSet.init();
         GTOMaterials.init();
+        GTOTagPrefix.init();
         LogUtils.getLogger().info("GTOCEuM Core initialized");
     }
 }
