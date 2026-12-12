@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: MIT
+// Gradle init script for scripts/core-port/port_recipes.py: prints a project's compile classpath, one "CP <path>" line
+// per entry, with `gradlew -q --init-script <this file> printCompileClasspath`.
+allprojects {
+    afterEvaluate {
+        tasks.register('printCompileClasspath') {
+            def classpath = configurations.compileClasspath
+            doLast { classpath.files.each { println "CP " + it } }
+        }
+    }
+}

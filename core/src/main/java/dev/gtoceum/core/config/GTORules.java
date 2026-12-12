@@ -1,0 +1,54 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// src/main/java/com/gtocore/config/GTORules.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Moved from com.gtocore to dev.gtoceum.core.
+// - A stand-in until GTOCore's rule system (GTOLib's rules and presets) is ported: only the rules the ported recipes
+//   read, fixed at the normal preset, GTOCore's default. Rules cannot be changed yet.
+package dev.gtoceum.core.config;
+
+public final class GTORules {
+
+    private GTORules() {}
+
+    public static final TierRule RECIPE_TIER = new TierRule(Tier.NORMAL);
+    public static final TierRule MOD_RECIPE_TIER = new TierRule(Tier.NORMAL);
+    public static final TierRule ORE_TIER = new TierRule(Tier.NORMAL);
+    public static final TierRule FLUID_TIER = new TierRule(Tier.NORMAL);
+    /** Defaults 3, 3 and 4 for the easy, normal and expert presets. */
+    public static final IntRule CIRCUIT_ASSEMBLY_LINE_AMOUNT = new IntRule(3);
+
+    public enum Tier {
+        EASY,
+        NORMAL,
+        EXPERT
+    }
+
+    public record TierRule(Tier tier) {
+
+        public boolean isEasy() {
+            return tier == Tier.EASY;
+        }
+
+        public boolean isNormal() {
+            return tier == Tier.NORMAL;
+        }
+
+        public boolean isExpert() {
+            return tier == Tier.EXPERT;
+        }
+
+        /** 1 for easy, 2 for normal and 3 for expert. */
+        public int level() {
+            return tier.ordinal() + 1;
+        }
+    }
+
+    public record IntRule(int value) {
+
+        public int get() {
+            return value;
+        }
+    }
+}

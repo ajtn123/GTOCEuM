@@ -14,9 +14,10 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the edits to GregTech's materials;
   - the plain items and blocks, the coil types and the block tier maps;
   - the fluids, effects and damage types;
-  - the recipe types.
+  - the recipe types, recipe data keys and the slot limits GTOCore set on GregTech's recipe types;
+  - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read.
 
-  They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.common.effect`, `dev.gtoceum.core.api.data.material` and `dev.gtoceum.core.api.data.tag`.
+  They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.common.effect`, `dev.gtoceum.core.common.recipe`, `dev.gtoceum.core.data.recipe`, `dev.gtoceum.core.config`, `dev.gtoceum.core.api.data.material` and `dev.gtoceum.core.api.data.tag`.
 - The language files `../localization/gtoceum_core/en_us.json` and `zh_cn.json`, packed into the jar as `assets/gtoceum_core/lang/`, hold texts from GTOCore's sources and generated language files, written by `scripts/core-port/gen_lang.py`. They are under the same license. JSON has no comments, so this notice states it for them.
 - These files come from GTOCore's generated resources, written by `scripts/core-port/port_items.py`, `port_blocks.py` and `port_fluids.py`, and are under the same license:
   - the blockstates in `src/main/resources/assets/gtoceum_core/blockstates/`;

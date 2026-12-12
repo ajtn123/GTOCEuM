@@ -1,0 +1,42 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// src/main/java/com/gtocore/common/recipe/RecipeTypeModify.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Moved from com.gtocore to dev.gtoceum.core.
+// - Only the slot limits are ported so far, set on GregTech Modern 8's recipe types after they register. The wiremill's
+//   single item input waits for GTOCore's copy of GregTech's wiremill recipes, since GregTech's own take a circuit.
+//   GTOCore's recipe build hooks (cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat
+//   Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, disassembly), the Large Chemical Reactor
+//   proxy, boiler generators and fuel caches, the Large Boiler temperature line and the forming press logic come with
+//   their features.
+package dev.gtoceum.core.common.recipe;
+
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+
+import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
+
+public final class RecipeTypeModify {
+
+    private RecipeTypeModify() {}
+
+    /** Runs once the recipe types are registered and before any recipe is built. */
+    public static void init() {
+        setMaxIOSize(COMBUSTION_GENERATOR_FUELS, 0, 0, 2, 0);
+        setMaxIOSize(GAS_TURBINE_FUELS, 0, 0, 2, 0);
+        setMaxIOSize(DUMMY_RECIPES, 1, 1, 1, 1);
+        setMaxIOSize(SIFTER_RECIPES, 1, 6, 1, 0);
+        setMaxIOSize(LASER_ENGRAVER_RECIPES, 2, 1, 2, 1);
+    }
+
+    /** GTOLib's setMaxIOSize: item inputs, item outputs, fluid inputs, fluid outputs. */
+    private static void setMaxIOSize(GTRecipeTypeEntry type, int itemIn, int itemOut, int fluidIn, int fluidOut) {
+        var recipeType = type.get();
+        recipeType.maxInputs.put(ItemRecipeCapability.CAP, itemIn);
+        recipeType.maxOutputs.put(ItemRecipeCapability.CAP, itemOut);
+        recipeType.maxInputs.put(FluidRecipeCapability.CAP, fluidIn);
+        recipeType.maxOutputs.put(FluidRecipeCapability.CAP, fluidOut);
+    }
+}

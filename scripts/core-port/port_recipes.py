@@ -1,0 +1,700 @@
+"""Ports GTOCore's recipe loaders into GTOCEuM Core.
+
+Usage: python port_recipes.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
+JAVA_HOME must point to JDK 25, and GregTech Modern must be published to Maven Local (see docs/core-port.md).
+
+Rewrites the GTOCore recipe sources listed in SOURCES into core/src/main/java/dev/gtoceum/core/data/recipe/:
+- imports point to the classes on core's compile classpath, found by name when a class moved (Forge to NeoForge,
+  ResourceLocation to Identifier, GTOCore to GTOCEuM Core), and GTOLib's helpers to the core's;
+- recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to CoreRecipes.output();
+- GTOLib's chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
+Then it compiles the result with javac and removes the innermost statement at each error, round by round, until the
+files compile. What it removes waits for content the core has not ported yet, such as machines, GTOLib features and
+other mods' items; docs/core-port-recipes.md lists it. Rerunning after porting more brings those recipes back.
+
+The output files keep GTOCore's license. CoreRecipeLoader runs the ported loaders in GTOCore's order.
+"""
+# SPDX-License-Identifier: MIT
+import collections
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import zipfile
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from java_source import argument, split_args  # noqa: E402
+from java_structure import Source, mask  # noqa: E402
+
+REVISION = 'a5edd56b'
+GTO_ROOT = pathlib.Path(sys.argv[1])
+GTO = GTO_ROOT / 'src/main/java/com/gtocore'
+CORE = pathlib.Path(sys.argv[2]).resolve()
+CORE_JAVA = CORE / 'src/main/java'
+OUT = CORE_JAVA / 'dev/gtoceum/core/data/recipe'
+REPORT = CORE.parent / 'docs/core-port-recipes.md'
+SCRIPT = pathlib.Path(__file__).parent
+
+# GTOCore's own recipe loaders, under data/recipe/. Not yet: GTOCore's copies of GregTech's loaders (gtm/, the
+# generated/ handlers, misc/ComponentRecipes and RecipeFilter), which need each change checked against GregTech
+# Modern 8, and the loaders for other mods (magic/, mod/, ae2/, builder/).
+SOURCES = sorted(
+    [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
+    + [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/processing').glob('*.java')]
+    + [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/research').glob('*.java')]
+    + ['generated/DyeRecipes.java', 'generated/ElementCopying.java', 'generated/GlassRecipe.java',
+       'generated/PetrochemRecipes.java', 'generated/RadiationHatchRecipes.java', 'generated/WoodRecipes.java',
+       'misc/SpaceStationRecipes.java', 'FuelRecipe.java', 'GCYRecipes.java', 'GTMTRecipe.java', 'HatchRecipe.java',
+       'MEHatchRecipes.java', 'MachineRecipe.java', 'MiscRecipe.java', 'OpticalRecipe.java', 'OrganRecipes.java',
+       'Temporary.java'])
+# The GTOCore loaders Data.commonInit runs, in its order, that are ported here
+ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'GTMTRecipe', 'GCYRecipes', 'MachineRecipe', 'MiscRecipe',
+                'misc.SpaceStationRecipes', 'OrganRecipes', 'FuelRecipe', 'processing.BrineRecipes',
+                'processing.MembraneMaterialRecipes', 'processing.NaquadahProcess', 'processing.PlatGroupMetals',
+                'processing.CompositeMaterialsProcessing', 'generated.ElementCopying', 'processing.StoneDustProcess',
+                'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
+                'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
+                'classified.$ClassifiedRecipe', 'Temporary']
+# Namespaces of mods the pack does not have; statements naming them wait for those mods
+ABSENT_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
+               'farmersdelight', 'farmersrespite', 'sophisticatedbackpacks', 'sophisticatedstorage', 'computercraft',
+               'sfm', 'gtmthings', 'torchmaster', 'apotheosis', 'ae2wtlib', 'deeperdarker'}
+ABSENT_RL = {'ad', 'bot', 'exbot', 'ars', 'fd', 'fr', 'sp'}
+# Classes that moved under another name
+RENAMED = {'net.minecraft.resources.ResourceLocation': 'net.minecraft.resources.Identifier'}
+CORE_PREFIXES = set(re.findall(r'public static (?:final )?\w+(?:<[^>]*>)? (\w+)\s*[=;]',
+                                (CORE_JAVA / 'dev/gtoceum/core/api/data/tag/GTOTagPrefix.java')
+                                .read_text(encoding='utf-8')))
+GTOLIB = {
+    'com.gtolib.GTOCore': 'dev.gtoceum.core.GtoceumCore',
+    'com.gtolib.utils.RegistriesUtils': 'dev.gtoceum.core.utils.RegistriesUtils',
+    'com.gtolib.utils.TagUtils': 'dev.gtoceum.core.utils.TagUtils',
+    'com.gtolib.utils.RLUtils': 'dev.gtoceum.core.utils.RLUtils',
+    'com.gtolib.api.recipe.RecipeBuilder': 'com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder',
+    'com.gtolib.api.recipe.RecipeType': 'com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry',
+}
+
+HEADER = '''\
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
+// src/main/java/com/gtocore/data/recipe/{source}
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Generated by scripts/core-port/port_recipes.py. Moved from com.gtocore to dev.gtoceum.core. Imports point to
+//   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core; the core's RegistriesUtils, TagUtils and RLUtils stand in
+//   for GTOLib's.
+// - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
+//   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
+'''
+LEFT_OUT = '''\
+// - Left out until what they use is ported: {what}. docs/core-port-recipes.md lists them.
+'''
+
+
+# Class index -------------------------------------------------------------------------------------------------------
+
+def classpath():
+    out = subprocess.run([str(CORE / ('gradlew.bat' if os.name == 'nt' else 'gradlew')), '-q', '--init-script',
+                          str(SCRIPT / 'classpath.init.gradle'), 'printCompileClasspath'],
+                         cwd=CORE, capture_output=True, text=True, check=True).stdout
+    return [line[3:].strip() for line in out.splitlines() if line.startswith('CP ')]
+
+
+def class_index(jars):
+    """Every class name on the classpath and in core's sources, by simple name."""
+    index = collections.defaultdict(set)
+    for jar in jars:
+        if not jar.endswith('.jar'):
+            continue
+        with zipfile.ZipFile(jar) as z:
+            for name in z.namelist():
+                if name.endswith('.class') and 'module-info' not in name and 'package-info' not in name:
+                    fqn = name[:-6].replace('/', '.').replace('$', '.')
+                    if not re.search(r'\.\d', fqn) and not name.startswith('META-INF'):
+                        index[fqn.rsplit('.', 1)[1]].add(fqn)
+    for path in CORE_JAVA.rglob('*.java'):
+        fqn = path.relative_to(CORE_JAVA).with_suffix('').as_posix().replace('/', '.')
+        index[fqn.rsplit('.', 1)[1]].add(fqn)
+    for source in SOURCES:
+        fqn = target_class(source)
+        index[fqn.rsplit('.', 1)[1]].add(fqn)
+    return index
+
+
+def target_class(source):
+    return 'dev.gtoceum.core.data.recipe.' + source[:-5].replace('/', '.')
+
+
+def resolve(fqn, index, known):
+    """The class GTOCore's import of fqn means on core's classpath, or None."""
+    if fqn in GTOLIB:
+        return GTOLIB[fqn]
+    fqn = RENAMED.get(fqn, fqn)
+    if fqn.startswith('com.gtolib.') or fqn.startswith('java.') or fqn.startswith('javax.'):
+        return fqn if fqn.startswith('java') else None
+    if fqn.startswith('com.gtocore.'):
+        fqn = 'dev.gtoceum.core.' + fqn[len('com.gtocore.'):]
+        return fqn if fqn in known else None
+    if fqn in known:
+        return fqn
+    candidates = index.get(fqn.rsplit('.', 1)[1], set())
+    if fqn.split('.')[0] in ('net', 'com', 'org', 'it') and len(candidates) > 1:
+        # A class that moved package: the candidate sharing most package names, if one does
+        parts = set(fqn.split('.')[:-1])
+        scored = sorted(((len(parts & set(c.split('.')[:-1])), c) for c in candidates), reverse=True)
+        if scored[0][0] > scored[1][0] and scored[0][0] >= 2:
+            return scored[0][1]
+        return None
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
+
+# Conversion --------------------------------------------------------------------------------------------------------
+
+def port_imports(text, index, known):
+    def line(m):
+        static, name, wildcard = m.group(1), m.group(2), m.group(3)
+        if static:
+            cls, member = (name, '*') if wildcard else name.rsplit('.', 1)
+            target = resolve(cls, index, known)
+            return f'import static {target}.{member};' if target else ''
+        if wildcard:
+            package = name if not name.startswith('com.gtocore.') else 'dev.gtoceum.core.' + name[12:]
+            return f'import {package}.*;' if any(k.startswith(package + '.') for k in known) else ''
+        target = resolve(name, index, known)
+        return f'import {target};' if target else ''
+
+    return re.sub(r'^import (static )?([\w.$]+?)(\.\*)?;', line, text, flags=re.M)
+
+
+def replace_calls(text, opening, convert):
+    """Replaces each `opening(...)` call, whose argument text convert maps to the replacement."""
+    out, pos = [], 0
+    while (i := text.find(opening, pos)) >= 0:
+        if opening[0].isalpha() and i > 0 and (text[i - 1].isalnum() or text[i - 1] in '_.'):
+            out.append(text[pos:i + len(opening)])
+            pos = i + len(opening)
+            continue
+        arg = argument(text[i:], opening)
+        end = i + len(opening) + len(arg) + 1
+        replacement, end = convert(arg, text, end)
+        out.append(text[pos:i] + replacement)
+        pos = end
+    out.append(text[pos:])
+    return ''.join(out)
+
+
+def port_chances(text):
+    def chance_of(arg, text, end):
+        while (m := re.match(r'\s*\.(risePerOverclock|dropPerOverclock)\(', text[end:])):
+            inner = argument(text[end:], m.group(0).lstrip())
+            end += text[end:].index(m.group(0).lstrip()) + len(m.group(0).lstrip()) + len(inner) + 1
+        return arg, end
+
+    text = replace_calls(text, 'Chance.of(', chance_of)
+    return replace_calls(text, 'new Chance(', lambda arg, text, end: (split_args(arg)[0], end))
+
+
+def port_recipe_ids(text):
+    text = re.sub(r'\b([A-Z][A-Z_0-9]*)\.builder\(', r'\1.recipeBuilder(', text)
+
+    def recipe_id(arg, text, end):
+        return f'.recipeBuilder(CoreRecipes.id({arg}))', end
+
+    return replace_calls(text, '.recipeBuilder(', recipe_id)
+
+
+def add_import(text, fqn, static=False):
+    line = f'import {"static " if static else ""}{fqn};'
+    if line in text:
+        return text
+    return re.sub(r'^(package [^;]+;\n)', lambda m: m.group(1) + '\n' + line + '\n', text, count=1, flags=re.M)
+
+
+def port_crafting(text):
+    """GregTech Modern 8's crafting helpers take the recipe output first. A name given as a string gets the core's
+    namespace, as GTOCore's did; GregTech's helpers would put it under gtceu."""
+    out, pos = [], 0
+    for m in re.finditer(r'\bVanillaRecipeHelper\.(\w+)\(', text):
+        if m.start() < pos:
+            continue
+        args = split_args(argument(text[m.start():], m.group(0)))
+        end = m.end() + len(argument(text[m.start():], m.group(0))) + 1
+        i = 0
+        while i < len(args) and args[i] in ('true', 'false'):
+            i += 1
+        if i < len(args) and args[i].startswith('"'):
+            args[i] = f'GtoceumCore.id({args[i]})'
+        out.append(text[pos:m.start()] + f'VanillaRecipeHelper.{m.group(1)}(CoreRecipes.output(), ' + ', '.join(args)
+                   + ')')
+        pos = end
+    out.append(text[pos:])
+    text = ''.join(out)
+    if 'GtoceumCore.id(' in text:
+        text = add_import(text, 'dev.gtoceum.core.GtoceumCore')
+    return text
+
+
+def port_tag_prefixes(text):
+    """GTOCore's GTOTagPrefix extended GregTech's TagPrefix, so GregTech's prefixes were reachable through it."""
+    def prefix(m):
+        return m.group(0) if m.group(1) in CORE_PREFIXES else f'TagPrefix.{m.group(1)}'
+
+    text = re.sub(r'\bGTOTagPrefix\.(\w+)\b(?!\()', prefix, text)
+    if 'TagPrefix.' in text:
+        text = add_import(text, 'com.gregtechceu.gtceu.api.data.tag.TagPrefix')
+    if 'import static dev.gtoceum.core.api.data.tag.GTOTagPrefix.*;' in text:
+        text = add_import(text, 'com.gregtechceu.gtceu.api.data.tag.TagPrefix.*', static=True)
+    return text
+
+
+def port(source, index, known):
+    text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
+    text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
+    text = port_imports(text, index, known)
+    text = re.sub(r'\bResourceLocation\b', 'Identifier', text)
+    text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
+    text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
+    text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
+    if 'import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;' in text:
+        text = re.sub(r'(?<![\w.])RecipeBuilder\b', 'GTRecipeBuilder', text)
+    if 'import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;' in text:
+        text = re.sub(r'(?<![\w.])RecipeType\b(?!<)', 'GTRecipeTypeEntry', text)
+    text = text.replace('"gtocore:', '"gtoceum_core:')
+    text = port_chances(text)
+    # Registrate's fluid entries hold the flowing fluid; GTOCore's recipes mean the source
+    text = re.sub(r'\b(GTOFluids\.[A-Z_0-9]+)\.get\(\)(?!\.getSource)', r'\1.get().getSource()', text)
+    # GregTech Modern 8 takes items, not blocks, as recipe items
+    text = re.sub(r'\.(inputItems|outputItems|notConsumable|chancedOutput|chancedInput)\((GTO?Blocks\.[A-Z_0-9]+)(?:\.get\(\))?([,)])',
+                  r'.\1(\2.asItem()\3', text)
+    # GregTech Modern 8's crafting components hold item stacks where GTOCore's held items
+    text = re.sub(r'\(Item\) ([A-Z_]+\.get\([^()]*\))', r'CoreRecipes.item(\1)', text)
+    # GTOLib took item IDs as strings
+    text = re.sub(r'\.(inputItems|outputItems)\(("[a-z0-9_]+:[a-z0-9_/.]+")', r'.\1(RegistriesUtils.getItem(\2)', text)
+    if 'RegistriesUtils.' in text:
+        text = add_import(text, 'dev.gtoceum.core.utils.RegistriesUtils')
+    text = port_recipe_ids(text)
+    text = re.sub(r'\.save\(\)', '.save(CoreRecipes.output())', text)
+    text = port_crafting(text)
+    text = port_tag_prefixes(text)
+    text = re.sub(r'\.cleanroom\(1\)', '.cleanroom(CleanroomType.CLEANROOM)', text)
+    text = re.sub(r'\.cleanroom\(2\)', '.cleanroom(CleanroomType.STERILE_CLEANROOM)', text)
+    if 'CleanroomType.' in text:
+        text = add_import(text, 'com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType')
+    text = re.sub(r'^(package [^;]+;\n)', r'\1\nimport dev.gtoceum.core.api.recipe.CoreRecipes;\n', text, count=1,
+                  flags=re.M)
+    return text
+
+
+def absent_mod(statement):
+    """The absent mod a statement names, if any: in an ID, or as a string of its own, such as a mod argument."""
+    for ns in re.findall(r'"(\w+)[:"]', statement):
+        if ns in ABSENT_MODS:
+            return ns
+    if (m := re.search(r'\bRLUtils\.(\w+)\(', statement)) and m.group(1) in ABSENT_RL:
+        return {'ad': 'ad_astra', 'bot': 'botania', 'exbot': 'extrabotany', 'ars': 'ars_nouveau',
+                'fd': 'farmersdelight', 'fr': 'farmersrespite', 'sp': 'sophisticatedbackpacks'}[m.group(1)]
+    return None
+
+
+# Compile and remove -------------------------------------------------------------------------------------------------
+
+class Ported:
+    def __init__(self, source, text):
+        self.source, self.text = source, text
+        self.path = OUT / source
+        self.removed = []  # (reason, description)
+
+    def remove(self, ranges, reasons):
+        for (s, e), reason in sorted(zip(ranges, reasons), reverse=True):
+            self.removed.append((reason, describe(self.text[s:e])))
+            # A statement on lines of its own takes its lines with it
+            line_start = self.text.rfind('\n', 0, s) + 1
+            line_end = self.text.find('\n', e)
+            line_end = len(self.text) if line_end < 0 else line_end
+            if not self.text[line_start:s].strip() and not self.text[e:line_end].strip():
+                s, e = line_start, min(line_end + 1, len(self.text))
+            self.text = self.text[:s] + self.text[e:]
+
+
+def describe(statement):
+    ids = re.findall(r'CoreRecipes\.id\(("[^"]*"[^()]*)\)', statement)
+    if ids:
+        return 'recipe ' + ', '.join(i.replace('"', '') for i in ids)
+    head = re.sub(r'\s+', ' ', statement).strip()
+    brace = re.sub(r'\s+', ' ', mask(statement)).strip().find('{')
+    head = head[:brace] + '{...}' if brace >= 0 else head
+    return head[:100]
+
+
+BUILDER_METHODS = set(re.findall(
+    r'^    public [^=;(]*?\b(\w+)\(',
+    (CORE.parent / 'mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/data/recipe/builder/GTRecipeBuilder.java')
+    .read_text(encoding='utf-8'), re.M)) | {'save', 'MANAt', 'catalyst', 'temperature', 'researchStation',
+                                             'researchNode', 'halfReaction', 'chancedFluidOutput'}
+BUILDER_USE = re.compile(r'^(?:if\s*\([^;{]*?\)\s*)?\{?\s*([a-z]\w*)\.(\w+)\(')
+
+
+def removal(source, text, pos):
+    """The spans to remove for an error at pos: the innermost statement, or, when that statement adds to a recipe
+    builder held in a variable, every statement using the variable in the block that declares it, so no recipe is
+    saved without part of it."""
+    chain = source.chain(pos)
+    if not chain:
+        return []
+    span = chain[-1][0]
+    m = BUILDER_USE.match(source.masked[span[0]:span[1]])
+    if not m or m.group(2) not in BUILDER_METHODS:
+        return [span]
+    var = m.group(1)
+    declaration = re.compile(r'\b(?:var|GTRecipeBuilder|RecipeBuilder)\s+' + var + r'\s*=')
+    uses = re.compile(r'\b' + var + r'\b')
+    for _, (bs, be) in reversed(chain):
+        siblings = source.statements(bs, be)
+        if any(declaration.search(source.masked[s:e]) for s, e in siblings):
+            return [(s, e) for s, e in siblings if uses.search(source.masked[s:e])]
+    return [chain[0][0] if len(chain) == 1 else chain[-2][0]]
+
+
+def outer_ranges(ranges):
+    """The ranges not inside another."""
+    ranges = sorted(set(ranges), key=lambda r: (r[0], -r[1]))
+    result = []
+    for r in ranges:
+        if not result or r[0] >= result[-1][1]:
+            result.append(r)
+    return result
+
+
+def remove_absent_mods(ported):
+    """Removes the statements that name mods the pack does not have, innermost first."""
+    while True:
+        source = Source(ported.text)
+        hits = []
+        for m in re.finditer(r'"(\w+)[:"]|\bRLUtils\.(\w+)\(', ported.text):
+            if (m.group(1) or '') in ABSENT_MODS or (m.group(2) or '') in ABSENT_RL:
+                span = source.innermost(m.start())
+                mod = absent_mod(ported.text[span[0]:span[1]]) if span else None
+                if span and mod:
+                    hits.extend((s, f'mod {mod}, not in the pack') for s in removal(source, ported.text, m.start()))
+        if not hits:
+            return
+        spans = outer_ranges([h[0] for h in hits])
+        reasons = {h[0]: h[1] for h in hits}
+        ported.remove(spans, [reasons[s] for s in spans])
+
+
+ERROR = re.compile(r'^(.+?\.java):(\d+): error: (.*)$')
+
+
+def compile_errors(files):
+    work = CORE / 'build/port-recipes'
+    work.mkdir(parents=True, exist_ok=True)
+    jars = CLASSPATH
+    args = ['-d', str(work / 'classes'), '-cp', os.pathsep.join(jars), '-sourcepath', str(CORE_JAVA),
+            '-implicit:none', '-proc:none', '-encoding', 'UTF-8', '-nowarn', '-Xmaxerrs', '1000000',
+            '--release', '25'] + [str(f) for f in files]
+    (work / 'args.txt').write_text('\n'.join(f'"{a}"'.replace('\\', '\\\\') for a in args), encoding='utf-8')
+    javac = pathlib.Path(os.environ['JAVA_HOME']) / 'bin' / 'javac'
+    result = subprocess.run([str(javac), '@' + str(work / 'args.txt')], capture_output=True, text=True,
+                            encoding='utf-8', errors='replace')
+    errors, lines = [], result.stderr.splitlines()
+    for i, line in enumerate(lines):
+        if (m := ERROR.match(line)):
+            caret = next((lines[k] for k in range(i + 1, min(i + 4, len(lines))) if lines[k].strip() == '^'), None)
+            column = caret.index('^') if caret else 0
+            detail = next((lines[k].strip() for k in range(i + 1, min(i + 6, len(lines)))
+                           if lines[k].strip().startswith('symbol:')), '')
+            errors.append((pathlib.Path(m.group(1)).resolve(), int(m.group(2)), column,
+                           (m.group(3) + (' ' + detail if detail else '')).strip()))
+    if result.returncode != 0 and not errors:
+        raise RuntimeError(result.stderr)
+    return errors
+
+
+# Fixes for differences javac points at: (message pattern, fix). A fix gets the text, the error offset and the
+# message's match, and returns (start, end, replacement) or None.
+MATERIALISH = r'(?:MaterialRegistryEntry|Material)'
+ITEMISH = r'(?:Item|Block|ItemEntry<[^,()]*>|BlockEntry<[^,()]*>|ItemLike|RegistryEntry<[^,()]*>)'
+NUMBER = r'(?:int|long)'
+
+
+def call_at(text, offset, names):
+    """(start, end, name, args) of the call to one of names whose `.name(` starts near offset."""
+    m = re.compile(r'\.?\s*(' + '|'.join(names) + r')\(').search(text, max(0, offset - 1), offset + 60)
+    if not m or m.start() > offset + 2:
+        return None
+    inner = argument(text[m.start():], m.group(0).lstrip())
+    start = m.start() + m.group(0).index(m.group(1))
+    return start, m.end() + len(inner) + 1, m.group(1), split_args(inner)
+
+
+def fix_fluid_amount(text, offset, match):
+    """outputFluids(material, [key,] amount): GregTech Modern 8 takes the material's fluid stack."""
+    call = call_at(text, offset, ['outputFluids', 'inputFluids', 'notConsumableFluid'])
+    if not call or len(call[3]) not in (2, 3):
+        return None
+    start, end, name, args = call
+    return start, end, f'{name}({args[0]}.getFluid({", ".join(args[1:])}))'
+
+
+def fix_fluid_of(text, offset, match):
+    """inputFluids(fluid, amount): GregTech Modern 8 takes a fluid stack."""
+    call = call_at(text, offset, ['outputFluids', 'inputFluids'])
+    if not call or len(call[3]) != 2:
+        return None
+    start, end, name, args = call
+    return start, end, f'{name}(new FluidStack({args[0]}, (int) ({args[1]})))'
+
+
+def fix_item_stack(text, offset, match):
+    """chancedOutput(item, [count,] chance), notConsumable(item, count): GregTech Modern 8 takes an item stack."""
+    call = call_at(text, offset, ['chancedOutput', 'chancedInput', 'notConsumable'])
+    if not call:
+        return None
+    start, end, name, args = call
+    if name == 'notConsumable' and len(args) == 2:
+        return start, end, f'{name}(new ItemStack({args[0]}, {args[1]}))'
+    if len(args) == 2:
+        return start, end, f'{name}(new ItemStack({args[0]}), {args[1]})'
+    if len(args) == 3:
+        return start, end, f'{name}(new ItemStack({args[0]}, {args[1]}), {args[2]})'
+    return None
+
+
+def fix_item_id(text, offset, match):
+    """notConsumable("id"): GTOLib looked the item up."""
+    call = call_at(text, offset, ['notConsumable', 'inputItems', 'outputItems'])
+    if not call or not call[3][0].startswith('"'):
+        return None
+    start, end, name, args = call
+    return start, end, f'{name}(RegistriesUtils.getItem({args[0]}){"".join(", " + a for a in args[1:])})'
+
+
+def fix_crafting_result(text, offset, match):
+    """GregTech Modern 8's crafting helpers take an item stack as the result."""
+    call = call_at(text, offset, [match.group(1)])
+    if not call:
+        return None
+    start, end, name, args = call
+    types = split_args(match.group(2))
+    i = next((k for k, t in enumerate(types) if t in ('Identifier', 'String')), None)
+    if i is None or i + 1 >= len(args) or not re.fullmatch(ITEMISH, types[i + 1]):
+        return None
+    args[i + 1] = f'new ItemStack({args[i + 1]})'
+    return start, end, f'{name}({", ".join(args)})'
+
+
+def fix_entry_value(text, offset, match):
+    """A material or prefix entry where GregTech Modern 8 takes the material or prefix itself."""
+    m = re.compile(r'[\w.]+').match(text, offset)
+    if not m or text[m.end():m.end() + 1] == '(':
+        return None
+    return m.end(), m.end(), '.get()'
+
+
+FIXES = [
+    (re.compile(r'no suitable method found for (?:outputFluids|inputFluids|notConsumableFluid)\(' + MATERIALISH
+                + r',(?:FluidStorageKey,)?' + NUMBER + r'\)'), fix_fluid_amount),
+    (re.compile(r'no suitable method found for (?:outputFluids|inputFluids)\(Fluid,' + NUMBER + r'\)'), fix_fluid_of),
+    (re.compile(r'no suitable method found for (?:chancedOutput|chancedInput|notConsumable)\(' + ITEMISH
+                + r',int(?:,int)?\)'), fix_item_stack),
+    (re.compile(r'no suitable method found for (?:notConsumable|inputItems|outputItems)\(String(?:,int)?\)'),
+     fix_item_id),
+    (re.compile(r'no suitable method found for (add\w+Recipe)\(([^)]*)\)'), fix_crafting_result),
+    (re.compile(r'incompatible types: (?:MaterialRegistryEntry|TagPrefixEntry) cannot be converted to '
+                r'(?:Material|TagPrefix)$'), fix_entry_value),
+]
+FIX_IMPORTS = {'new ItemStack(': 'net.minecraft.world.item.ItemStack',
+               'new FluidStack(': 'net.neoforged.neoforge.fluids.FluidStack',
+               'RegistriesUtils.': 'dev.gtoceum.core.utils.RegistriesUtils'}
+
+
+def fix(text, offset, message):
+    for pattern, fixer in FIXES:
+        if (m := pattern.search(message)):
+            return fixer(text, offset, m)
+    return None
+
+
+def reason(message):
+    if (m := re.search(r'symbol:\s+(\w+) (\S+)', message)):
+        return f'{m.group(2)} ({m.group(1)})'
+    return message
+
+
+def compile_and_remove(ported):
+    by_path = {p.path.resolve(): p for p in ported}
+    for round_number in range(1, 100):
+        for p in ported:
+            p.path.parent.mkdir(parents=True, exist_ok=True)
+            p.path.write_text(p.text, encoding='utf-8', newline='\n')
+        errors = compile_errors([p.path for p in ported])
+        print(f'round {round_number}: {len(errors)} errors')
+        if not errors:
+            return
+        found, sources, line_starts = collections.defaultdict(list), {}, {}
+        fixes = collections.defaultdict(list)
+        for path, line, column, message in errors:
+            if path not in by_path:
+                raise RuntimeError(f'Error outside the ported files: {path}:{line}: {message}')
+            p = by_path[path]
+            if path not in sources:
+                sources[path] = Source(p.text)
+                line_starts[path] = [0] + [m.end() for m in re.finditer('\n', p.text)]
+            offset = line_starts[path][line - 1] + column
+            if (edit := fix(p.text, offset, message)) and edit[2] != p.text[edit[0]:edit[1]]:
+                fixes[path].append(edit)
+                continue
+            spans = removal(sources[path], p.text, offset)
+            if not spans:
+                raise RuntimeError(f'No statement at {path}:{line}: {message}')
+            found[path].extend((span, reason(message)) for span in spans)
+        for path in set(found) | set(fixes):
+            p, hits = by_path[path], found.get(path, [])
+            spans = outer_ranges([h[0] for h in hits])
+            reasons = {}
+            for span, why in hits:
+                reasons.setdefault(span, why)
+            # Fixes outside the removed statements, applied from the end so offsets stay valid
+            edits = [e for e in outer_ranges([(s, e, r) for s, e, r in fixes.get(path, [])])
+                     if not any(s <= e[0] < t for s, t in spans)]
+            for start, end, replacement in sorted(edits, reverse=True):
+                shift = len(replacement) - (end - start)
+                p.text = p.text[:start] + replacement + p.text[end:]
+                spans = [(s + shift if s >= end else s, t + shift if t >= end else t) for s, t in spans]
+                reasons = {(s + shift if s >= end else s, t + shift if t >= end else t): w
+                           for (s, t), w in reasons.items()}
+            p.remove(spans, [reasons[s] for s in spans])
+            for marker, fqn in FIX_IMPORTS.items():
+                if marker in p.text:
+                    p.text = add_import(p.text, fqn)
+    raise RuntimeError('Too many rounds')
+
+
+# Recipe data keys --------------------------------------------------------------------------------------------------
+
+def write_data_keys():
+    """GTOCore's recipe data keys as the string keys GregTech Modern 8's recipe data uses."""
+    source = (GTO / 'common/data/GTORecipeDataKeys.java').read_text(encoding='utf-8')
+    keys = re.findall(r'public static final DataComponentKey<(\w+)> (\w+) = register\("(\w+)"', source)
+    tiers = re.findall(r'public static final TierDataKey (\w+) = registerTier\((?:GTOValues\.(\w+)|BlockMap\.(\w+))\)',
+                       source)
+    lines = [f'    /** {kind} */\n    public static final String {field} = "{name}";' for kind, field, name in keys]
+    lines.append('    public static final String[] PARAM = { PARAM1, PARAM2, PARAM3 };')
+    lines += [f'    public static final String {field} = "{(value or block).lower()}";' for field, value, block in tiers]
+    body = '\n'.join(lines)
+    (CORE_JAVA / 'dev/gtoceum/core/common/data/GTORecipeDataKeys.java').write_text(f'''\
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {REVISION}:
+// src/main/java/com/gtocore/common/data/GTORecipeDataKeys.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Generated by scripts/core-port/port_recipes.py. Moved from com.gtocore to dev.gtoceum.core.
+// - GregTech Modern 8 keeps recipe data in a compound tag, so the keys are its string keys. The comment on each key
+//   names the type GTOCore's typed key held.
+// - The tier keys take their names from GTOLib's GTOValues, which is not available: each is its field name in lower
+//   case, as BlockMap's hermetic_casing is.
+// - The half and paired reaction extensions are left out with the half reaction recipe types.
+package dev.gtoceum.core.common.data;
+
+public final class GTORecipeDataKeys {{
+
+    private GTORecipeDataKeys() {{}}
+
+{body}
+}}
+''', encoding='utf-8', newline='\n')
+
+
+# Output ------------------------------------------------------------------------------------------------------------
+
+def loader(known):
+    calls = '\n'.join(f'        {target_class(e.replace(".", "/") + ".java").rsplit(".", 1)[1]}.init();'
+                      for e in ENTRY_POINTS)
+    imports = '\n'.join(f'import {target_class(e.replace(".", "/") + ".java")};' for e in ENTRY_POINTS if '.' in e)
+    return f'''// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {REVISION}:
+// the GTOCore recipe loaders in src/main/java/com/gtocore/data/Data.java (commonInit)
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Generated by scripts/core-port/port_recipes.py. Runs the GTOCore recipe loaders the core has ported, in GTOCore's
+//   order. GregTech's own loaders run in GregTech Modern 8, before addons add theirs.
+package dev.gtoceum.core.data.recipe;
+
+{imports}
+
+public final class CoreRecipeLoader {{
+
+    private CoreRecipeLoader() {{}}
+
+    public static void init() {{
+{calls}
+    }}
+}}
+'''
+
+
+def finish(p):
+    removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
+    header = HEADER.format(revision=REVISION, source=p.source)
+    if p.removed:
+        what = ' and '.join(f'{n} {kind}{"s" if n != 1 else ""}' if kind == 'recipe' else
+                            f'{n} other statement{"s" if n != 1 else ""}' for kind, n in sorted(removed.items(),
+                                                                                                  reverse=True))
+        header += LEFT_OUT.format(what=what)
+    p.text = header + p.text
+    p.path.write_text(p.text, encoding='utf-8', newline='\n')
+
+
+def report(ported):
+    by_reason = collections.defaultdict(list)
+    for p in ported:
+        for why, description in p.removed:
+            by_reason[why].append((p.source, description))
+    total = sum(len(v) for v in by_reason.values())
+    recipes = sum(1 for v in by_reason.values() for _, d in v if d.startswith('recipe '))
+    lines = ['# GTOCore recipes left out', '',
+             'Generated by `scripts/core-port/port_recipes.py`. Its ported loaders leave out the statements below, '
+             'until what they use is ported. Rerunning the script after a port brings back what now compiles.', '',
+             f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
+    for why, items in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        lines.append(f'## {why}')
+        lines.append('')
+        files = collections.defaultdict(list)
+        for source, description in items:
+            files[source].append(description)
+        for source, descriptions in sorted(files.items()):
+            lines.append(f'- `{source}`: ' + '; '.join(f'`{d}`' for d in descriptions))
+        lines.append('')
+    REPORT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+
+
+def main():
+    global CLASSPATH
+    CLASSPATH = classpath()
+    write_data_keys()
+    index = class_index(CLASSPATH)
+    known = {fqn for names in index.values() for fqn in names}
+    for old in OUT.rglob('*.java') if OUT.exists() else []:
+        old.unlink()
+    ported = [Ported(source, port(source, index, known)) for source in SOURCES]
+    for p in ported:
+        remove_absent_mods(p)
+    loader_path = OUT / 'CoreRecipeLoader.java'
+    ported.append(Ported('CoreRecipeLoader.java', loader(known)))
+    compile_and_remove(ported)
+    loader_port = ported.pop()
+    for p in ported:
+        finish(p)
+    report(ported)
+    recipes = sum(1 for p in ported for _, d in p.removed if d.startswith('recipe '))
+    print(f'{len(ported)} files; {recipes} recipes and '
+          f'{sum(len(p.removed) for p in ported) - recipes} other statements left out')
+    if loader_port.removed:
+        print('Loader calls left out:', loader_port.removed)
+
+
+CLASSPATH = []
+main()

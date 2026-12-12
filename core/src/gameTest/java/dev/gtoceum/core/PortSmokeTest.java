@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
@@ -85,6 +86,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_blocks"), PortSmokeTest::checkBlocks);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_fluids"), PortSmokeTest::checkFluids);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipe_types"), PortSmokeTest::checkRecipeTypes);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipes"), PortSmokeTest::checkRecipes);
         });
     }
 
@@ -265,6 +267,37 @@ public final class PortSmokeTest {
     }
 
     // GTOCore's fluids, buckets, effects and damage types, and what Gelid Cryotheum and Blazing Pyrotheum do to mobs.
+    // GTOCore's own recipes, ported by scripts/core-port/port_recipes.py and added through GregTech's addon hook.
+    private static void checkRecipes(GameTestHelper helper) {
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        long ported = recipes.getRecipes().stream()
+            .filter(holder -> holder.id().identifier().getNamespace().equals(GtoceumCore.ID))
+            .count();
+        helper.assertTrue(ported >= MIN_PORTED_RECIPES, "Expected at least " + MIN_PORTED_RECIPES
+            + " ported GTOCore recipes, found " + ported);
+        for (String id : PORTED_RECIPES) {
+            helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, core(id))).isPresent(),
+                "Missing ported recipe " + id);
+        }
+        // GTOCore's recipe replaced GregTech's with the same name
+        helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id(REPLACED_RECIPE))).isEmpty(),
+            "GregTech's recipe " + REPLACED_RECIPE + " should be replaced by the ported one");
+        helper.succeed();
+    }
+
+    // 3,148 in the pack run when the recipes were ported
+    private static final long MIN_PORTED_RECIPES = 3_100;
+    private static final List<String> PORTED_RECIPES = List.of(
+        "arc_generator/piglin_head",
+        // a fluid stack of a core fluid, matched by its c: tag
+        "canner/sculk",
+        // item IDs given as strings
+        "precision_assembler/dyson_receiver_casing",
+        // fluid inputs where RecipeTypeModify widened GregTech's laser engraver
+        "laser_engraver/diamond_crystal_circuit",
+        "plasma_generator/tin");
+    private static final String REPLACED_RECIPE = "plasma_generator/tin";
+
     // GTOCore's own recipe types, registered with GregTech Modern 8's builder.
     private static void checkRecipeTypes(GameTestHelper helper) {
         long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()

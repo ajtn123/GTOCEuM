@@ -4,6 +4,13 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.addon.GTAddon;
 import com.gregtechceu.gtceu.api.addon.IGTAddon;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.resources.Identifier;
+
+import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.data.recipe.CoreRecipeLoader;
+
+import java.util.function.Consumer;
 
 /** Registers GTOCEuM Core with GregTech Modern as an addon. */
 @GTAddon(GtoceumCore.ID)
@@ -11,5 +18,20 @@ public final class CoreGTAddon implements IGTAddon {
     @Override
     public GTRegistrate getRegistrate() {
         return CoreRegistration.REGISTRATE;
+    }
+
+    /** GTOCore's recipes, after GregTech's own loaders. */
+    @Override
+    public void addRecipes(RecipeOutput provider) {
+        CoreRecipes.add(provider, CoreRecipeLoader::init);
+    }
+
+    /**
+     * GregTech's recipes that GTOCore's replace. GregTech adds recipes while it builds the server's resources and
+     * collects removals when the recipe manager applies them, so the core's recipes are saved by now.
+     */
+    @Override
+    public void removeRecipes(Consumer<Identifier> consumer) {
+        CoreRecipes.removeReplaced(consumer);
     }
 }

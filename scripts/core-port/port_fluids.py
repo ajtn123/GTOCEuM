@@ -69,6 +69,12 @@ def main():
             out.json(RESOURCES / 'data' / {'forge': 'c', 'gtocore': NS}.get(ns, ns) / 'tags/fluid' / f'{name}.json',
                      {'values': [v.replace('gtocore:', f'{NS}:') for v in values]})
 
+    # GregTech Modern 8 matches a fluid stack in a recipe by the tag c:<fluid path>, as its own fluids have
+    for name in fluids:
+        out.json(RESOURCES / 'data/c/tags/fluid' / f'{name}.json',
+                 {'values': [f'{NS}:{name}', f'{NS}:flowing_{name}']})
+    tags += len(fluids)
+
     damage_types = sorted((GTO_GENERATED / 'data/gtocore/damage_type').glob('*.json'))
     for path in damage_types:
         out.json(RESOURCES / 'data' / NS / 'damage_type' / path.name, gto_json(path))

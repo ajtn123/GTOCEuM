@@ -44,7 +44,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
-5. **Recipe types and recipes.** The recipe types are done; see [Recipe types](#recipe-types). The recipes are next.
+5. **Recipe types and recipes.** The recipe types and GTOCore's own recipe loaders are done; see [Recipe types](#recipe-types) and [Recipes](#recipes). Next are GTOCore's copies of GregTech's loaders, recipe conditions and categories, and the recipe type hooks.
 6. **Machines,** by area, each with GameTests.
 7. **Worldgen and dimensions.**
 
@@ -219,6 +219,35 @@ Left out until their features, as listed in the file header:
 - GTOCore's edits to GregTech's own recipe types: the assembler's research slot, the canner, chemical bath and fusion IO sizes, the packer's defaults, the fuel properties of the combustion generator and gas turbine, and the gas collector's intake hatch hook.
 
 The names, which also name each type's default recipe category, come from GTOCore's generated language files. GameTest `gtoceum_core:gto_recipe_types` checks the type count, the arc generator's ID, IO sizes, group and recipe category, and the magic group.
+
+## Recipes
+
+`scripts/core-port/port_recipes.py` ports GTOCore's own recipe loaders (`data/recipe/`) into `dev.gtoceum.core.data.recipe`. `CoreRecipeLoader` runs them in GTOCore's order from `CoreGTAddon.addRecipes`, after GregTech's loaders and before recycling. The script:
+- points imports to the classes on core's compile classpath, which `scripts/core-port/classpath.init.gradle` prints. GTOLib's helpers become the core's stand-ins: `RLUtils`, `RegistriesUtils` and `TagUtils` in `dev.gtoceum.core.utils`, and `GTORules` in `dev.gtoceum.core.config`. `GTORules` holds only the rules the recipes read, fixed at GTOCore's default normal preset. It also writes `GTORecipeDataKeys`;
+- adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
+- compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
+
+From GTOCore's 158 loader files the core adds 3,148 recipes in the pack. 1,156 recipes and 768 other statements are left out, mostly for machines, research, mods the pack does not have, the AE2 integration, recipe conditions and GTOLib builder features such as catalysts, lenses and the law cleanroom.
+
+**IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
+
+**Differences from GTOCore.**
+- Chances keep their base chance. GregTech Modern 8 has no per-tier chance boost.
+- The core's fluids get `c:<name>` fluid tags, because GregTech Modern 8 matches a recipe's fluid stack by that tag.
+- `RecipeTypeModify` sets only GTOCore's slot limits on GregTech's recipe types: fuel and air for the combustion generator and gas turbine, fluids for the sifter and laser engraver, and the dummy type's sizes. The wiremill's single item input waits for GTOCore's copy of GregTech's wiremill recipes, because GregTech's own take a circuit. It sets them in common setup, before any recipe is built. Its recipe build hooks also change GregTech's own recipes, so they come as their own step: cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, and disassembly.
+
+**Known issues in the pack run.**
+- 17 GregTech recipes clash with ported recipes under other names, such as GregTech's `steam_boiler/minecraft_lava` and the core's `steam_boiler/lava`. GTOCore's copies of GregTech's loaders change or drop these, so they are resolved with the review of those copies. Until then, GregTech's recipe lookup keeps whichever comes first.
+- 13 recipes overflow their type's slots. GTOCore's slot limits are the same, so GTOCore logged them too.
+- 3 recipes name machines that are not ported yet.
+- `TagUtils` maps the tags whose names changed: Forge's `cobblestone` and `stone` are the common `cobblestones` and `stones`, and GregTech Modern 8 names Plutonium `plutonium_239`.
+
+**Not yet ported:**
+- GTOCore's copies of GregTech's loaders (`gtm/`, the `generated/` handlers, `ForEachMaterial`, `GenerateDisassembly`, `misc/ComponentRecipes`) and `RecipeFilter`. Each copy needs a check for deliberate gameplay changes against GregTech Modern 8's loaders;
+- other mods' recipes (`magic/`, `mod/`, `ae2/`, `builder/`);
+- recipe conditions, recipe categories and research.
+
+GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few recipes the adaptations above recover, and that GregTech's `plasma_generator/tin` is replaced.
 
 ## Language files
 

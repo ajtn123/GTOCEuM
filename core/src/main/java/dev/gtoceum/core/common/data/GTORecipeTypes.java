@@ -53,6 +53,7 @@
 //     VACUUM_DRYING_RECIPES, DIGESTION_TREATMENT_RECIPES, LIQUEFACTION_FURNACE_RECIPES, REACTION_FURNACE_RECIPES,
 //     SINTERING_FURNACE_RECIPES, FIBER_EXTRUSION_RECIPES, SPACE_SMELTING_RECIPES, DRAWING_RECIPES,
 //     WATER_PURIFICATION_PLANT_RECIPES, CRYSTALLIZATION_RECIPES, ELEMENTAL_RESONANCE.
+// - GTOCore's names for GregTech's recipe types are aliases of GregTech Modern 8's entries.
 // - GTOCore's edits to GregTech's own recipe types are left out until GregTech Modern 8 can take them:
 //   GregTech recipe types: ASSEMBLER_RECIPES (setHasResearchSlot), CANNER_RECIPES (setMaxIOSize),
 //     CHEMICAL_BATH_RECIPES (setMaxIOSize), PACKER_RECIPES (prepareBuilder), GAS_COLLECTOR_RECIPES (onRecipeBuild),
@@ -66,6 +67,8 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.GTRecipeTypeBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.common.data.GCYMRecipeTypes;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 
@@ -79,6 +82,66 @@ public final class GTORecipeTypes {
 
     /** GTOCore's group for its magic recipe types. */
     public static final String MAGIC = "magic";
+
+    // GregTech's recipe types, under the names GTOCore's recipes use
+    public static final GTRecipeTypeEntry ALLOY_BLAST_RECIPES = GCYMRecipeTypes.ALLOY_BLAST_RECIPES;
+    public static final GTRecipeTypeEntry STEAM_BOILER_RECIPES = GTRecipeTypes.STEAM_BOILER_RECIPES;
+    public static final GTRecipeTypeEntry FURNACE_RECIPES = GTRecipeTypes.FURNACE_RECIPES;
+    public static final GTRecipeTypeEntry ALLOY_SMELTER_RECIPES = GTRecipeTypes.ALLOY_SMELTER_RECIPES;
+    public static final GTRecipeTypeEntry ARC_FURNACE_RECIPES = GTRecipeTypes.ARC_FURNACE_RECIPES;
+    public static final GTRecipeTypeEntry ASSEMBLER_RECIPES = GTRecipeTypes.ASSEMBLER_RECIPES;
+    public static final GTRecipeTypeEntry AUTOCLAVE_RECIPES = GTRecipeTypes.AUTOCLAVE_RECIPES;
+    public static final GTRecipeTypeEntry BENDER_RECIPES = GTRecipeTypes.BENDER_RECIPES;
+    public static final GTRecipeTypeEntry BREWING_RECIPES = GTRecipeTypes.BREWING_RECIPES;
+    public static final GTRecipeTypeEntry MACERATOR_RECIPES = GTRecipeTypes.MACERATOR_RECIPES;
+    public static final GTRecipeTypeEntry CANNER_RECIPES = GTRecipeTypes.CANNER_RECIPES;
+    public static final GTRecipeTypeEntry CENTRIFUGE_RECIPES = GTRecipeTypes.CENTRIFUGE_RECIPES;
+    public static final GTRecipeTypeEntry CHEMICAL_BATH_RECIPES = GTRecipeTypes.CHEMICAL_BATH_RECIPES;
+    public static final GTRecipeTypeEntry CHEMICAL_RECIPES = GTRecipeTypes.CHEMICAL_RECIPES;
+    public static final GTRecipeTypeEntry COMPRESSOR_RECIPES = GTRecipeTypes.COMPRESSOR_RECIPES;
+    public static final GTRecipeTypeEntry CUTTER_RECIPES = GTRecipeTypes.CUTTER_RECIPES;
+    public static final GTRecipeTypeEntry DISTILLERY_RECIPES = GTRecipeTypes.DISTILLERY_RECIPES;
+    public static final GTRecipeTypeEntry ELECTROLYZER_RECIPES = GTRecipeTypes.ELECTROLYZER_RECIPES;
+    public static final GTRecipeTypeEntry ELECTROMAGNETIC_SEPARATOR_RECIPES = GTRecipeTypes.ELECTROMAGNETIC_SEPARATOR_RECIPES;
+    public static final GTRecipeTypeEntry EXTRACTOR_RECIPES = GTRecipeTypes.EXTRACTOR_RECIPES;
+    public static final GTRecipeTypeEntry EXTRUDER_RECIPES = GTRecipeTypes.EXTRUDER_RECIPES;
+    public static final GTRecipeTypeEntry FERMENTING_RECIPES = GTRecipeTypes.FERMENTING_RECIPES;
+    public static final GTRecipeTypeEntry FLUID_HEATER_RECIPES = GTRecipeTypes.FLUID_HEATER_RECIPES;
+    public static final GTRecipeTypeEntry FLUID_SOLIDFICATION_RECIPES = GTRecipeTypes.FLUID_SOLIDFICATION_RECIPES;
+    public static final GTRecipeTypeEntry FORGE_HAMMER_RECIPES = GTRecipeTypes.FORGE_HAMMER_RECIPES;
+    public static final GTRecipeTypeEntry FORMING_PRESS_RECIPES = GTRecipeTypes.FORMING_PRESS_RECIPES;
+    public static final GTRecipeTypeEntry LATHE_RECIPES = GTRecipeTypes.LATHE_RECIPES;
+    public static final GTRecipeTypeEntry MIXER_RECIPES = GTRecipeTypes.MIXER_RECIPES;
+    public static final GTRecipeTypeEntry ORE_WASHER_RECIPES = GTRecipeTypes.ORE_WASHER_RECIPES;
+    public static final GTRecipeTypeEntry PACKER_RECIPES = GTRecipeTypes.PACKER_RECIPES;
+    public static final GTRecipeTypeEntry POLARIZER_RECIPES = GTRecipeTypes.POLARIZER_RECIPES;
+    public static final GTRecipeTypeEntry LASER_ENGRAVER_RECIPES = GTRecipeTypes.LASER_ENGRAVER_RECIPES;
+    public static final GTRecipeTypeEntry SIFTER_RECIPES = GTRecipeTypes.SIFTER_RECIPES;
+    public static final GTRecipeTypeEntry THERMAL_CENTRIFUGE_RECIPES = GTRecipeTypes.THERMAL_CENTRIFUGE_RECIPES;
+    public static final GTRecipeTypeEntry WIREMILL_RECIPES = GTRecipeTypes.WIREMILL_RECIPES;
+    public static final GTRecipeTypeEntry CIRCUIT_ASSEMBLER_RECIPES = GTRecipeTypes.CIRCUIT_ASSEMBLER_RECIPES;
+    public static final GTRecipeTypeEntry GAS_COLLECTOR_RECIPES = GTRecipeTypes.GAS_COLLECTOR_RECIPES;
+    public static final GTRecipeTypeEntry AIR_SCRUBBER_RECIPES = GTRecipeTypes.AIR_SCRUBBER_RECIPES;
+    public static final GTRecipeTypeEntry RESEARCH_STATION_RECIPES = GTRecipeTypes.RESEARCH_STATION_RECIPES;
+    public static final GTRecipeTypeEntry ROCK_BREAKER_RECIPES = GTRecipeTypes.ROCK_BREAKER_RECIPES;
+    public static final GTRecipeTypeEntry SCANNER_RECIPES = GTRecipeTypes.SCANNER_RECIPES;
+    public static final GTRecipeTypeEntry COMBUSTION_GENERATOR_FUELS = GTRecipeTypes.COMBUSTION_GENERATOR_FUELS;
+    public static final GTRecipeTypeEntry GAS_TURBINE_FUELS = GTRecipeTypes.GAS_TURBINE_FUELS;
+    public static final GTRecipeTypeEntry STEAM_TURBINE_FUELS = GTRecipeTypes.STEAM_TURBINE_FUELS;
+    public static final GTRecipeTypeEntry PLASMA_GENERATOR_FUELS = GTRecipeTypes.PLASMA_GENERATOR_FUELS;
+    public static final GTRecipeTypeEntry LARGE_BOILER_RECIPES = GTRecipeTypes.LARGE_BOILER_RECIPES;
+    public static final GTRecipeTypeEntry COKE_OVEN_RECIPES = GTRecipeTypes.COKE_OVEN_RECIPES;
+    public static final GTRecipeTypeEntry PRIMITIVE_BLAST_FURNACE_RECIPES = GTRecipeTypes.PRIMITIVE_BLAST_FURNACE_RECIPES;
+    public static final GTRecipeTypeEntry BLAST_RECIPES = GTRecipeTypes.BLAST_RECIPES;
+    public static final GTRecipeTypeEntry DISTILLATION_RECIPES = GTRecipeTypes.DISTILLATION_RECIPES;
+    public static final GTRecipeTypeEntry PYROLYSE_RECIPES = GTRecipeTypes.PYROLYSE_RECIPES;
+    public static final GTRecipeTypeEntry CRACKING_RECIPES = GTRecipeTypes.CRACKING_RECIPES;
+    public static final GTRecipeTypeEntry IMPLOSION_RECIPES = GTRecipeTypes.IMPLOSION_RECIPES;
+    public static final GTRecipeTypeEntry VACUUM_RECIPES = GTRecipeTypes.VACUUM_RECIPES;
+    public static final GTRecipeTypeEntry ASSEMBLY_LINE_RECIPES = GTRecipeTypes.ASSEMBLY_LINE_RECIPES;
+    public static final GTRecipeTypeEntry LARGE_CHEMICAL_RECIPES = GTRecipeTypes.LARGE_CHEMICAL_RECIPES;
+    public static final GTRecipeTypeEntry FUSION_RECIPES = GTRecipeTypes.FUSION_RECIPES;
+    public static final GTRecipeTypeEntry DUMMY_RECIPES = GTRecipeTypes.DUMMY_RECIPES;
 
     public static final GTRecipeTypeEntry HATCH_COMBINED = register("hatch_combined", DUMMY)
             .setXEIVisible(false)
