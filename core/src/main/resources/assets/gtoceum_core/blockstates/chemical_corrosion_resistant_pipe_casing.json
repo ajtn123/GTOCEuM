@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/chemical_corrosion_resistant_pipe_casing"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "gtoceum_core:block/casings/dyson_deployment_magnet/top",
+    "side": "gtoceum_core:block/casings/dyson_deployment_magnet/side",
+    "top": "gtoceum_core:block/casings/dyson_deployment_magnet/top"
+  }
+}

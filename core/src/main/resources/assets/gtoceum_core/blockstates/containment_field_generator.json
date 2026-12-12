@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/containment_field_generator"
+    }
+  }
+}

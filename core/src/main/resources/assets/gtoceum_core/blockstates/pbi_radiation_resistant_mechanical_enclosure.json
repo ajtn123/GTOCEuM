@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/pbi_radiation_resistant_mechanical_enclosure"
+    }
+  }
+}

@@ -70,6 +70,22 @@ def items(en, zh, generated):
                 raise KeyError(f'GTOCore names no item {item_id}')
 
 
+def blocks(en, zh, generated):
+    """Names and summary tooltips of the blocks in core's GTOBlocks."""
+    source = (JAVA / 'common/data/GTOBlocks.java').read_text(encoding='utf-8')
+    block_ids = re.findall(r'\b(?:casing|glass|active|stone|sand|block)\("([a-z0-9_]+)"', source)
+    block_ids += [t.lower() + '_hermetic_casing' for t in re.findall(r'\bhermetic\(GTValues\.(\w+)', source)]
+    block_ids += [c.lower() + '_coil_block' for c in re.findall(r'\bcoil\(CoilType\.(\w+)', source)]
+    for block_id in block_ids:
+        for suffix in ('', '.tooltip'):
+            gto_key = f'block.gtocore.{block_id}{suffix}'
+            if gto_key in generated:
+                key = f'block.{NS}.{block_id}{suffix}'
+                zh[key], en[key] = generated[gto_key]
+            elif not suffix:
+                raise KeyError(f'GTOCore names no block {block_id}')
+
+
 def tag_prefixes(en, zh, texts):
     source = (JAVA / 'api/data/tag/GTOTagPrefix.java').read_text(encoding='utf-8')
     names = set(re.findall(r'(?:tagPrefix|component|target)\("([a-z_]+)"', source))
@@ -108,6 +124,8 @@ def main():
     fluid_keys(en, zh)
     keys_used_in_core(en, zh, texts)
     items(en, zh, generated)
+    blocks(en, zh, generated)
+    en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in (('en_us', en), ('zh_cn', zh)):

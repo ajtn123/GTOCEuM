@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/cube_2_layer/all",
+  "textures": {
+    "bot_all": "gtoceum_core:block/coil/abyssalalloy_coil_block",
+    "top_all": "gtoceum_core:block/coil/abyssalalloy_coil_block_bloom"
+  }
+}

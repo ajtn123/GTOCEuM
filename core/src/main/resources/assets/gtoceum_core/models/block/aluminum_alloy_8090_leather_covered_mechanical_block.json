@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtoceum_core:block/casings/aluminum_alloy_8090_leather_covered_mechanical_block"
+  }
+}

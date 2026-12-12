@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/stable_base_casing"
+    }
+  }
+}

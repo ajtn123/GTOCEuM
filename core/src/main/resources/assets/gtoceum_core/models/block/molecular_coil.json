@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "gtoceum_core:block/casings/molecular_coil/top",
+    "side": "gtoceum_core:block/casings/molecular_coil/side",
+    "top": "gtoceum_core:block/casings/molecular_coil/top"
+  }
+}

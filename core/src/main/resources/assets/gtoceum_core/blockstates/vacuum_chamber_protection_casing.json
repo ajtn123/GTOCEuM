@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/vacuum_chamber_protection_casing"
+    }
+  }
+}

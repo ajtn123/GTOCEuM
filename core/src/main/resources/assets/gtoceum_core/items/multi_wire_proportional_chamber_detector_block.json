@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/multi_wire_proportional_chamber_detector_block"
+  }
+}

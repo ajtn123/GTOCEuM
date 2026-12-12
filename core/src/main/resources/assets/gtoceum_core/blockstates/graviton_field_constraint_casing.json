@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/graviton_field_constraint_casing"
+    }
+  }
+}

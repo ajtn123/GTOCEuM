@@ -1,0 +1,19 @@
+{
+  "values": [
+    "gtoceum_core:reinforced_obsidian",
+    "gtoceum_core:titan_stone",
+    "gtoceum_core:pluto_stone",
+    "gtoceum_core:io_stone",
+    "gtoceum_core:ganymede_stone",
+    "gtoceum_core:enceladus_stone",
+    "gtoceum_core:ceres_stone",
+    "gtoceum_core:saturn_ring_stone",
+    "gtoceum_core:essence_block",
+    "gtoceum_core:command_block_broken",
+    "gtoceum_core:chain_command_block_broken",
+    "gtoceum_core:infused_obsidian",
+    "gtoceum_core:draconium_block_charged",
+    "gtoceum_core:shining_obsidian",
+    "gtoceum_core:ender_obsidian"
+  ]
+}

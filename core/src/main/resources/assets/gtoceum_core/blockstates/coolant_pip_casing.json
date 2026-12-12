@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/coolant_pip_casing"
+    }
+  }
+}

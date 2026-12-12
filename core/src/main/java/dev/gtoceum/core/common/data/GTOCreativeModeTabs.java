@@ -8,7 +8,7 @@ import net.minecraft.world.item.CreativeModeTab;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
-/** GTOCEuM Core's creative tabs. Declaring a tab makes it the tab for the entries declared after it. */
+/** GTOCEuM Core's creative tabs. GTOItems and GTOBlocks each pick their tab before declaring their entries. */
 public final class GTOCreativeModeTabs {
     private GTOCreativeModeTabs() {}
 
@@ -16,6 +16,14 @@ public final class GTOCreativeModeTabs {
             builder -> builder.displayItems(new RegistrateDisplayItemsGenerator("item", REGISTRATE))
                     .icon(() -> GTOItems.PULSATING_CRYSTAL.asStack())
                     .title(Component.translatable("itemGroup.gtoceum_core.item"))
+                    .build())
+            .register();
+
+    public static final RegistryEntry<CreativeModeTab, CreativeModeTab> BLOCK = REGISTRATE.defaultCreativeTab("block",
+            builder -> builder.displayItems(new RegistrateDisplayItemsGenerator("block", REGISTRATE))
+                    .icon(() -> GTOBlocks.IRIDIUM_CASING.asStack())
+                    .title(Component.translatable("itemGroup.gtoceum_core.block"))
+                    .withTabsBefore(ITEM.getKey())
                     .build())
             .register();
 

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/spacecraft_thermal_shielding_casing"
+    }
+  }
+}

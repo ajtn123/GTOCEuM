@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/insulation_tile_mechanical_block"
+    }
+  }
+}

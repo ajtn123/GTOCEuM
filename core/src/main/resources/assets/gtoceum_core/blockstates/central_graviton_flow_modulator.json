@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/central_graviton_flow_modulator"
+    }
+  }
+}

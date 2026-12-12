@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/energetic_photovoltaic_block"
+    }
+  }
+}

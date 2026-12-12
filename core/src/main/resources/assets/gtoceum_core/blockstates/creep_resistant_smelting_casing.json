@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/creep_resistant_smelting_casing"
+    }
+  }
+}

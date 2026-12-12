@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtoceum_core:block/casings/singularity_reinforced_stellar_shielding_casing"
+  }
+}

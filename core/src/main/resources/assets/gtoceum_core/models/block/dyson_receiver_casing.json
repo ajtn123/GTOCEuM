@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "gtoceum_core:block/casings/dyson_receiver_casing/top",
+    "side": "gtoceum_core:block/casings/dyson_receiver_casing/side",
+    "top": "gtoceum_core:block/casings/dyson_receiver_casing/top"
+  }
+}

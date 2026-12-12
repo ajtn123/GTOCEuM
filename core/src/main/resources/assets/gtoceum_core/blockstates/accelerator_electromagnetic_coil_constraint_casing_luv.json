@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/accelerator_electromagnetic_coil_constraint_casing_luv"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/accelerator_electromagnetic_coil_constraint_casing_luv_active"
+    }
+  }
+}

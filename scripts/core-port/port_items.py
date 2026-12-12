@@ -15,8 +15,11 @@ Names are written by gen_lang.py from GTOCore's generated language files. The ou
 import json
 import pathlib
 import re
-import shutil
 import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from java_source import Outputs, argument, call, statements, string  # noqa: E402
 
 GTO_ROOT = pathlib.Path(sys.argv[1])
 GTM_ROOT = pathlib.Path(sys.argv[2])
@@ -63,6 +66,7 @@ import net.minecraft.world.item.Rarity;
 
 import dev.gtoceum.core.api.lang.TextStyles;
 
+import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 import static dev.gtoceum.core.api.registry.CoreItems.*;
 
 @SuppressWarnings("unused")
@@ -70,93 +74,15 @@ public final class GTOItems {{
 
     private GTOItems() {{}}
 
+    static {{
+        REGISTRATE.creativeModeTab(GTOCreativeModeTabs.ITEM);
+    }}
+
     public static void init() {{}}
 
 {declarations}
 }}
 '''
-
-
-def statements(source):
-    """Yields (type, field, initializer) for each `public static final ItemEntry<...> FIELD = ...;` declaration."""
-    start = re.compile(r'public static final ItemEntry<(.+?)> +(\w+) = ')
-    pos = 0
-    while (m := start.search(source, pos)):
-        i, depth, quote = m.end(), 0, None
-        while True:
-            c = source[i]
-            if quote:
-                if c == '\\':
-                    i += 1
-                elif c == quote:
-                    quote = None
-            elif c in '"\'':
-                quote = c
-            elif c in '([{':
-                depth += 1
-            elif c in ')]}':
-                depth -= 1
-            elif c == ';' and depth == 0:
-                break
-            i += 1
-        yield m.group(1).strip(), m.group(2), source[m.end():i].strip()
-        pos = i
-
-
-def split_args(text):
-    """Splits a call's top-level arguments."""
-    args, depth, quote, cur = [], 0, None, ''
-    for c in text:
-        if quote:
-            cur += c
-            if c == quote and not cur.endswith('\\' + quote):
-                quote = None
-            continue
-        if c in '"\'':
-            quote = c
-        elif c in '([{':
-            depth += 1
-        elif c in ')]}':
-            depth -= 1
-        elif c == ',' and depth == 0:
-            args.append(cur.strip())
-            cur = ''
-            continue
-        cur += c
-    if cur.strip():
-        args.append(cur.strip())
-    return args
-
-
-def call(init):
-    """Returns (helper, args, chained calls text) for `helper(args)...`."""
-    m = re.match(r'(\w+)\(', init)
-    depth, i = 0, m.end() - 1
-    for i in range(m.end() - 1, len(init)):
-        if init[i] == '(':
-            depth += 1
-        elif init[i] == ')':
-            depth -= 1
-            if depth == 0:
-                break
-    return m.group(1), split_args(init[m.end():i]), init[i + 1:].strip()
-
-
-def argument(text, opening):
-    """The text inside the balanced parentheses of the first `opening` call in text, or None."""
-    start = text.find(opening)
-    if start < 0:
-        return None
-    depth = 0
-    for i in range(start + len(opening) - 1, len(text)):
-        depth += {'(': 1, ')': -1}.get(text[i], 0)
-        if depth == 0:
-            return text[start + len(opening):i]
-    raise ValueError(f'Unbalanced {opening} in {text}')
-
-
-def string(arg):
-    return json.loads(arg)
 
 
 def snake(name):
@@ -239,24 +165,18 @@ def port():
     return ids, tags
 
 
-def write_json(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
-
-
 def resources(ids, tags):
     models = RESOURCES / 'assets' / NS / 'models/item'
     definitions = RESOURCES / 'assets' / NS / 'items'
-    for directory in (models, definitions):
-        shutil.rmtree(directory, ignore_errors=True)
+    out = Outputs(CORE, 'port_items')
     ported = set(ids)
     for item_id in ids:
         model = GTO_GENERATED / 'assets/gtocore/models/item' / f'{item_id}.json'
         if not model.exists():
             continue  # a hand-made GTOCore model, which waits for GTO's answer about its assets
         text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
-        write_json(models / f'{item_id}.json', json.loads(text))
-        write_json(definitions / f'{item_id}.json',
+        out.json(models / f'{item_id}.json', json.loads(text))
+        out.json(definitions / f'{item_id}.json',
                    {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
 
     # GTOCore's own tags
@@ -269,11 +189,10 @@ def resources(ids, tags):
             tags.setdefault(f'{NS}:{name}', []).extend(mine)
 
     tag_root = RESOURCES / 'data'
-    for ns in {t.split(':')[0] for t in tags} | {NS}:
-        shutil.rmtree(tag_root / ns / 'tags/item', ignore_errors=True)
     for tag_id, item_ids in sorted(tags.items()):
         ns, name = tag_id.split(':')
-        write_json(tag_root / ns / 'tags/item' / f'{name}.json', {'values': [f'{NS}:{i}' for i in item_ids]})
+        out.json(tag_root / ns / 'tags/item' / f'{name}.json', {'values': [f'{NS}:{i}' for i in item_ids]})
+    out.close()
 
 
 def main():

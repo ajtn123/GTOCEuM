@@ -68,12 +68,17 @@ import net.minecraft.world.item.Rarity;
 
 import dev.gtoceum.core.api.lang.TextStyles;
 
+import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 import static dev.gtoceum.core.api.registry.CoreItems.*;
 
 @SuppressWarnings("unused")
 public final class GTOItems {
 
     private GTOItems() {}
+
+    static {
+        REGISTRATE.creativeModeTab(GTOCreativeModeTabs.ITEM);
+    }
 
     public static void init() {}
 

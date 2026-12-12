@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/blackbody_radiation_protection_mechanical_housing"
+    }
+  }
+}

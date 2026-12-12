@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/mc_nylon_tensile_mechanical_shell"
+    }
+  }
+}

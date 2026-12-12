@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/pi_high_temperature_insulation_mechanical_housing"
+    }
+  }
+}

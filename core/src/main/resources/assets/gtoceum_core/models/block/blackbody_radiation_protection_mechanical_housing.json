@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtoceum_core:block/casings/blackbody_radiation_protection_mechanical_housing"
+  }
+}

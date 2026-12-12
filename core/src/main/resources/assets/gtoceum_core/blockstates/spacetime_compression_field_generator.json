@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/spacetime_compression_field_generator"
+    }
+  }
+}

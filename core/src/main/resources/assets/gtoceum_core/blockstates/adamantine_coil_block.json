@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/adamantine_coil_block"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/adamantine_coil_block_active"
+    }
+  }
+}

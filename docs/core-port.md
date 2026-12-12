@@ -43,7 +43,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 1. **Foundation.** Done. The core compiles against the GregTech fork from Maven Local, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from Maven Local.
 2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
-4. **Items and blocks.** In progress; see [Items](#items).
+4. **Items and blocks.** Plain items and blocks are done; see [Items](#items) and [Blocks](#blocks). Fluids, effects and damage types remain.
 5. **Recipe types and recipes.**
 6. **Machines,** by area, each with GameTests.
 7. **Worldgen and dimensions.**
@@ -154,6 +154,31 @@ The item list in `GTOItems`' header shows what is left out and why: items with t
 `MaterialIgnored` now uses the Neutron Coin, Kevlar fiber and woven Kevlar items.
 
 With the circuit tags filled, GregTech's UHV-and-above machine recipes no longer log empty ingredients: 165 warnings drop to 6. GameTest `gtoceum_core:gto_items` checks the item count, the tags, durability, the tier tooltip line, the Neutron coin and both language files.
+
+## Blocks
+
+`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 372 blocks:
+- machine casings in all of GTOCore's forms, glass casings and active casings;
+- the heating coils, which register with GregTech's coils after GregTech's eight;
+- the ULV and UEV to OpV hermetic casings, which complete GregTech Modern 8's LV to UHV set;
+- stone, sand, wood, leaves and reinforced obsidian.
+
+They register through `CoreBlocks`, which replaces GTOLib's block helpers and follows GregTech Modern 8's casing, glass, coil and hermetic helpers. They appear in the core's block tab.
+
+`BlockMap` keeps GTOCore's tier maps for multiblock patterns, such as glass, component assembly line casings and the space elevator modules. The tiered casings add themselves as they register. GregTech's machine and hermetic casings are added in `BlockMap.init`, in place of GTOCore's GregTech mixin. The terminal's block categories come with the terminal.
+
+The script takes blockstates, models and tags from GTOCore's generated resources:
+- Mining tags: GTOCore's pickaxe-and-wrench casings use `gtceu:mineable/pickaxe_or_wrench`, as GregTech Modern 8's casings do. Forge tags become common (`c`) tags.
+- Models: 35 blocks have hand-made models in GTOCore, and those wait for GTO's answer, like the textures. The hermetic casings and coils get models made as GregTech Modern 8 makes its own, from GregTech's model templates.
+- Loot: GTOCore gives its blocks drop-self loot at runtime, so the script writes drop-self loot tables.
+
+The 26.1 chunk render layer comes from the textures, so GTOCore's render layer settings are dropped. Glass casings are `TransparentBlock`s, as GregTech Modern 8's are.
+
+Left out until their features: wireless energy units, ME storage cores, the law filter casing (it needs GTOCore's cleanroom tiers), and blocks with their own classes. `GTOBlocks`' header lists them.
+
+Both port scripts record the resource files they write in `scripts/core-port/outputs/`. Each run removes only its own earlier files, because the item and block scripts share the `items/` and `models/item/` directories.
+
+GameTest `gtoceum_core:gto_blocks` checks the block count, a coil's registration and tier, the glass, hermetic and machine casing maps, the mining tags, a casing's drop and both language files.
 
 ## Language files
 

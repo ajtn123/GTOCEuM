@@ -9,6 +9,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.gregtechceu.gtceu.api.GTCEuAPI;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -25,6 +27,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,6 +35,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -45,6 +50,9 @@ import org.slf4j.Logger;
 import dev.gtoceum.core.api.data.material.MaterialExtras;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.lang.ItemTooltips;
+import dev.gtoceum.core.common.block.BlockMap;
+import dev.gtoceum.core.common.block.CoilType;
+import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOElements;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
@@ -65,6 +73,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tag_prefixes"), PortSmokeTest::checkTagPrefixes);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_material_edits"), PortSmokeTest::checkMaterialEdits);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_items"), PortSmokeTest::checkItems);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_blocks"), PortSmokeTest::checkBlocks);
         });
     }
 
@@ -205,6 +214,39 @@ public final class PortSmokeTest {
             var names = readLang(lang);
             for (var key : List.of("item.gtoceum_core.bioware_processor", "item.gtoceum_core.bioware_processor.tooltip",
                     "gtoceum_core.tooltip.item.tier_circuit", "itemGroup.gtoceum_core.item")) {
+                helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
+            }
+        }
+        helper.succeed();
+    }
+
+    // GTOCore's plain blocks: coils, tier maps, mining tags, drops and names.
+    private static void checkBlocks(GameTestHelper helper) {
+        long blocks = BuiltInRegistries.BLOCK.keySet().stream()
+            .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
+            .count();
+        helper.assertTrue(blocks >= 372, "Expected GTOCore's blocks, found " + blocks + " core blocks");
+        helper.assertTrue(GTCEuAPI.HEATING_COILS.get(CoilType.ETERNITY).get() == GTOBlocks.ETERNITY_COIL_BLOCK.get(),
+            "The Eternity coil must be one of GregTech's heating coils");
+        helper.assertTrue(CoilType.ABYSSALALLOY.getTier() == 8, "GTOCore's coils must come after GregTech's eight");
+        helper.assertTrue(BlockMap.GLASSMAP.get(GTValues.HV).get() == GTOBlocks.BOROSILICATE_GLASS.get(),
+            "Borosilicate glass must be the HV glass");
+        helper.assertTrue(BlockMap.HERMETIC_CASING.size() == 14, "Expected hermetic casings ULV to OpV, found "
+            + BlockMap.HERMETIC_CASING.keySet());
+        helper.assertTrue(BlockMap.MACHINECASINGMAP.size() == 15, "Expected GregTech's machine casings ULV to MAX");
+        helper.assertTrue(GTOBlocks.IRIDIUM_CASING.getDefaultState().is(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH),
+            "Casings must be mined like GregTech's");
+        helper.assertTrue(GTOBlocks.TITAN_GRUNT.getDefaultState().is(BlockTags.MINEABLE_WITH_SHOVEL),
+            "Sand blocks must be mined with a shovel");
+        var drops = GTOBlocks.IRIDIUM_CASING.getDefaultState().getDrops(new LootParams.Builder(helper.getLevel())
+            .withParameter(LootContextParams.ORIGIN, helper.absoluteVec(BlockPos.ZERO.getCenter()))
+            .withParameter(LootContextParams.TOOL, ItemStack.EMPTY));
+        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(GTOBlocks.IRIDIUM_CASING.asItem()),
+            "Casings must drop themselves, dropped " + drops);
+        for (var lang : List.of("en_us", "zh_cn")) {
+            var names = readLang(lang);
+            for (var key : List.of("block.gtoceum_core.iridium_casing", "block.gtoceum_core.uev_hermetic_casing",
+                    "block.gtoceum_core.eternity_coil_block", "itemGroup.gtoceum_core.block")) {
                 helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
             }
         }

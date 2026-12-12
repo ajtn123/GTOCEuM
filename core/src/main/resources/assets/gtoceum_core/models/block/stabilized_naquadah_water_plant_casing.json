@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "gtoceum_core:block/stabilized_naquadah_water_plant_casing_top",
+    "side": "gtoceum_core:block/stabilized_naquadah_water_plant_casing",
+    "top": "gtoceum_core:block/stabilized_naquadah_water_plant_casing_top"
+  }
+}
