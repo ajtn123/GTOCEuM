@@ -2,7 +2,9 @@ package dev.gtoceum.core;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -10,6 +12,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -24,16 +27,20 @@ import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import org.slf4j.Logger;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class PortSmokeTest {
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private PortSmokeTest() {}
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.TEST_FUNCTION, tests ->
-            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "core_loaded"), PortSmokeTest::checkProfile)
-        );
+        event.register(Registries.TEST_FUNCTION, tests -> {
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "core_loaded"), PortSmokeTest::checkProfile);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "datapack_reload"), PortSmokeTest::checkReload);
+        });
     }
 
     private static void checkProfile(GameTestHelper helper) {
@@ -47,6 +54,8 @@ public final class PortSmokeTest {
             checkNanny(helper, level);
         }
 
+        checkLegacyData(helper, level);
+
         for (var id : expectedIds("gtoceum.smoke.items")) {
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "Missing pack item " + id);
         }
@@ -55,6 +64,45 @@ public final class PortSmokeTest {
                 "Missing pack recipe " + id);
         }
         helper.succeed();
+    }
+
+    // The pinned mods' pre-26.1 data files that LegacyDataFixes upgrades.
+    private static void checkLegacyData(GameTestHelper helper, ServerLevel level) {
+        var server = level.getServer();
+        if (ModList.get().isLoaded("dungeons_arise")) {
+            // find_plague_asylum's parent had the legacy icon format
+            for (var name : List.of("find_keep_kayra", "find_plague_asylum")) {
+                var id = Identifier.fromNamespaceAndPath("dungeons_arise", name);
+                helper.assertTrue(server.getAdvancements().tree().get(id) != null, "Missing advancement " + id);
+            }
+            var ignoresEnsnaring = TagKey.create(Registries.ENTITY_TYPE,
+                Identifier.fromNamespaceAndPath("dungeons_arise", "ignores_ensnaring"));
+            helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.LINGERING_POTION).is(ignoresEnsnaring),
+                "Thrown potions must be in " + ignoresEnsnaring.location());
+        }
+        if (ModList.get().isLoaded("factory_blocks") && !ModList.get().isLoaded("chipped")) {
+            var recipe = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("factory_blocks", "mason_table"));
+            helper.assertFalse(server.getRecipeManager().byKey(recipe).isPresent(),
+                "Factory Blocks' Chipped recipes need Chipped");
+        }
+    }
+
+    // Reloads the datapacks as /reload does, and checks that the reload completes.
+    private static void checkReload(GameTestHelper helper) {
+        if (!Boolean.getBoolean("gtoceum.smoke.reload")) {
+            helper.succeed();
+            return;
+        }
+        var server = helper.getLevel().getServer();
+        CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
+        helper.succeedWhen(() -> {
+            helper.assertTrue(reload.isDone(), "The datapack reload is still running");
+            Throwable failure = reload.handle((ignored, error) -> error).join();
+            if (failure != null) {
+                LOGGER.error("Datapack reload failed", failure);
+                helper.fail("The datapack reload failed: " + failure);
+            }
+        });
     }
 
     private static void checkNanny(GameTestHelper helper, ServerLevel level) {

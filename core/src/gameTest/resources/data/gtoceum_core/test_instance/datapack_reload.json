@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "gtoceum_core:empty",
+  "max_ticks": 2400,
+  "function": "gtoceum_core:datapack_reload"
+}

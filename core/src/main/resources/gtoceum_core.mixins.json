@@ -3,6 +3,10 @@
   "minVersion": "0.8",
   "package": "dev.gtoceum.core.mixin",
   "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "SimpleJsonResourceReloadListenerMixin",
+    "TagLoaderMixin"
+  ],
   "client": [
     "BilingualTranslationLoaderMixin",
     "ClientLanguageMixin"

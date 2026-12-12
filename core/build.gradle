@@ -48,6 +48,7 @@ neoForge {
             systemProperty 'gtoceum.smoke.vanilla_crafting_table',
                     providers.gradleProperty('pack_smoke_vanilla_crafting_table').getOrElse('false')
             systemProperty 'gtoceum.smoke.nanny', providers.gradleProperty('pack_smoke_nanny').getOrElse('false')
+            systemProperty 'gtoceum.smoke.reload', providers.gradleProperty('pack_smoke_reload').getOrElse('false')
         }
         data {
             clientData()
