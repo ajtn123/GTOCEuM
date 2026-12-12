@@ -1,10 +1,11 @@
-license = "MIT"
+license = "MIT AND PolyForm-Noncommercial-1.0.0"
 
 [[mods]]
 modId = "gtoceum_core"
 version = "${mod_version}"
 displayName = "GTOCEuM Core"
 description = "Core module for the open GregTech Odyssey gameplay port."
+enumExtensions = "META-INF/enumextensions.json"
 
 [[mixins]]
 config = "gtoceum_core.mixins.json"
@@ -21,4 +22,11 @@ modId = "neoforge"
 type = "required"
 versionRange = "[${neo_version},26.2)"
 ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtoceum_core]]
+modId = "gtceu"
+type = "required"
+versionRange = "[${gtceu_version},)"
+ordering = "AFTER"
 side = "BOTH"

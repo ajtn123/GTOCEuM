@@ -9,12 +9,40 @@ base.archivesName = 'gtoceum-core'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 def gameRunRoot = providers.gradleProperty('game_run_root').orElse('run')
+// Pack profiles stage GregTech in their mods folder; standalone runs take it from Maven Local.
+def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
+
+repositories {
+    // The GregTech Modern GTO Edition fork and ModularUI: run publishToMavenLocal in mods/gregtech-modern and mods/modularui.
+    mavenLocal()
+    maven {
+        url = 'https://maven.gegy.dev/releases'
+        content { includeGroup 'com.tterrag.registrate' }
+    }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
 
 sourceSets {
     main.resources.srcDir('src/generated/resources')
     gameTest {
         compileClasspath += main.output
         runtimeClasspath += main.output
+    }
+}
+
+dependencies {
+    compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    if (standaloneRuns) {
+        localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     }
 }
 
@@ -69,6 +97,7 @@ tasks.named('processResources', ProcessResources) {
         minecraft_version: minecraft_version,
         neo_version: neo_version,
         mod_version: mod_version,
+        gtceu_version: gtceu_version,
     ]
     inputs.properties(metadata)
     filesMatching('META-INF/neoforge.mods.toml') {
@@ -77,7 +106,15 @@ tasks.named('processResources', ProcessResources) {
 }
 
 tasks.named('jar', Jar) {
+    // GTOCEuM's own code is MIT. Files ported from GTOCore keep their license, stated in each file; the jar carries
+    // every license text and GTO's required notice.
     from('../LICENSE') {
+        into 'META-INF'
+    }
+    from('LICENSES') {
+        into 'META-INF/LICENSES'
+    }
+    from('NOTICE-GTO.md') {
         into 'META-INF'
     }
 }

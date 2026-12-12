@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "GTOCEUM_CORE_LEGEND",
+      "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+      "parameters": {
+        "class": "dev/gtoceum/core/common/data/GTORarities$Proxies",
+        "field": "LEGEND"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "GTOCEUM_CORE_COSMIC",
+      "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+      "parameters": {
+        "class": "dev/gtoceum/core/common/data/GTORarities$Proxies",
+        "field": "COSMIC"
+      }
+    }
+  ]
+}

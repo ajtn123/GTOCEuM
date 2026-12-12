@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package dev.gtoceum.core.mixin;
 
 import com.google.gson.JsonElement;

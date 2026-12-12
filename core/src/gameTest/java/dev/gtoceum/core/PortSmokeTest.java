@@ -1,9 +1,14 @@
+// SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,6 +34,10 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
+import dev.gtoceum.core.api.data.material.MaterialExtras;
+import dev.gtoceum.core.common.data.GTOElements;
+import dev.gtoceum.core.common.data.GTOMaterials;
+
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class PortSmokeTest {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -40,6 +49,7 @@ public final class PortSmokeTest {
         event.register(Registries.TEST_FUNCTION, tests -> {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "core_loaded"), PortSmokeTest::checkProfile);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "datapack_reload"), PortSmokeTest::checkReload);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_materials"), PortSmokeTest::checkMaterials);
         });
     }
 
@@ -63,6 +73,28 @@ public final class PortSmokeTest {
             helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent(),
                 "Missing pack recipe " + id);
         }
+        helper.succeed();
+    }
+
+    // GTOCore's materials, ported to GregTech Modern's material registry.
+    private static void checkMaterials(GameTestHelper helper) {
+        long registered = GTRegistries.MATERIALS.stream()
+            .filter(material -> material.getResourceLocation().getNamespace().equals(GtoceumCore.ID))
+            .count();
+        int declared = MaterialExtras.names().size();
+        helper.assertTrue(declared > 1400, "Expected GTOCore's materials to be declared, found " + declared);
+        helper.assertTrue(registered == declared,
+            "Declared " + declared + " GTOCore materials but registered " + registered);
+
+        var desh = GTOMaterials.Desh.get();
+        helper.assertTrue(desh.getResourceLocation().equals(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "desh")),
+            "Desh must register as gtoceum_core:desh");
+        helper.assertTrue(desh.hasProperty(PropertyKey.INGOT) && desh.hasProperty(PropertyKey.ORE),
+            "Desh must have ingot and ore forms");
+        helper.assertTrue(desh.getMaterialRGB() == 0xf2a057, "Desh must keep GTOCore's color");
+        helper.assertTrue(desh.getElement() == GTOElements.DESH.get(), "Desh must be the element Desh");
+        helper.assertFalse(ChemicalHelper.get(TagPrefix.ingot.get(), desh).isEmpty(), "Desh must have an ingot item");
+        helper.assertTrue("戴斯".equals(MaterialExtras.get("desh").chineseName()), "Desh must keep its Chinese name");
         helper.succeed();
     }
 
