@@ -44,7 +44,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
-5. **Recipe types and recipes.**
+5. **Recipe types and recipes.** The recipe types are done; see [Recipe types](#recipe-types). The recipes are next.
 6. **Machines,** by area, each with GameTests.
 7. **Worldgen and dimensions.**
 
@@ -202,12 +202,30 @@ GameTest `gtoceum_core:gto_fluids` checks:
 - the language files;
 - that iron golems in Gelid Cryotheum and Blazing Pyrotheum take the right damage.
 
+## Recipe types
+
+`scripts/core-port/port_recipe_types.py` writes `GTORecipeTypes` from GTOCore's. It registers GTOCore's 149 own recipe types through the core's registrate with GregTech Modern 8's recipe type builder, under `gtoceum_core` and in their GTOCore groups (`magic` is GTOCore's own group). Each type keeps what the builder supports: IO sizes, EU direction, sound, simple builder defaults, recipe viewer visibility and research slots.
+
+The UI parts use GregTech Modern 8's UI layout builder:
+- progress bars become GregTech Modern 8's textures. The bath and mixer bars are circular, as GregTech's own are. Bars without a GregTech Modern 8 texture (arc furnace, unpacker, replicator, recycler and GTOCore's two space module bars) are arrows for now;
+- slot overlays name their slots. GTOCore's "last slot" overlays become ranges over the type's slots.
+
+The builder takes ModularUI drawables, so core compiles against ModularUI too (`modularui_version` in `core/gradle.properties`). GregTech's published metadata lists ModularUI for runtime only.
+
+Left out until their features, as listed in the file header:
+- GTOLib's recipe type options: data info, data requirements and properties shown in the recipe viewer, custom UI builders and slot layouts, ingredient and item converters, the search switch, placeholder energy, the small recipe map, `onRecipeBuild` hooks and GTOCore's own sounds;
+- the half reaction UI of the electroplating and fuel cell types;
+- the recycler's custom recipe logic;
+- GTOCore's edits to GregTech's own recipe types: the assembler's research slot, the canner, chemical bath and fusion IO sizes, the packer's defaults, the fuel properties of the combustion generator and gas turbine, and the gas collector's intake hatch hook.
+
+The names, which also name each type's default recipe category, come from GTOCore's generated language files. GameTest `gtoceum_core:gto_recipe_types` checks the type count, the arc generator's ID, IO sizes, group and recipe category, and the magic group.
+
 ## Language files
 
 `scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` into `localization/gtoceum_core/`, where all of GTOCEuM's language files live (see [`localization/README.md`](../localization/README.md)). Core's build packs them into the jar as `assets/gtoceum_core/lang/`. The texts come from GTOCore:
 - material names: English from the registry path, as GregTech names its own materials, or the explicit name, and Chinese from the builder call;
 - prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls;
-- item, block, fluid and effect names, summary tooltips, death messages and the other keys the core uses, from GTOCore's generated language files.
+- item, block, fluid, effect and recipe type names, summary tooltips, death messages and the other keys the core uses, from GTOCore's generated language files.
 
 Rerun it after porting anything with names. GTO's built language file names 76 materials by hand, and the community GTO-Translations repository corrects 317 English names. GTO-Translations is CC BY-NC-SA 4.0; using it would need its own file and attribution.
 

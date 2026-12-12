@@ -41,6 +41,8 @@ sourceSets {
 dependencies {
     compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling
+    compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
     if (standaloneRuns) {
         localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     }

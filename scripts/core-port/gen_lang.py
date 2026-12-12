@@ -126,6 +126,14 @@ def fluids(en, zh, generated):
         zh[f'effect.{NS}.{name}'], en[f'effect.{NS}.{name}'] = generated[f'effect.gtocore.{name}']
 
 
+def recipe_types(en, zh, generated):
+    """Names of the recipe types in core's GTORecipeTypes, which also name their default recipe categories.
+    GTOCore's generated language files have them as gtceu.<name>; GregTech Modern 8 reads recipe_type.<ns>.<name>."""
+    source = (JAVA / 'common/data/GTORecipeTypes.java').read_text(encoding='utf-8')
+    for name in re.findall(r'\bregister\("([a-z0-9_]+)"', source):
+        zh[f'recipe_type.{NS}.{name}'], en[f'recipe_type.{NS}.{name}'] = generated[f'gtceu.{name}']
+
+
 def fluid_keys(en, zh):
     call = re.compile(r'key\(\(?"([a-z_]+)"\)?,\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\)')
     source = (GTO / 'common/data/GTOFluidStorageKey.java').read_text(encoding='utf-8')
@@ -145,6 +153,7 @@ def main():
     items(en, zh, generated)
     blocks(en, zh, generated)
     fluids(en, zh, generated)
+    recipe_types(en, zh, generated)
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     OUT.mkdir(parents=True, exist_ok=True)

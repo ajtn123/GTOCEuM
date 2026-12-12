@@ -13,7 +13,8 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;
   - the plain items and blocks, the coil types and the block tier maps;
-  - the fluids, effects and damage types.
+  - the fluids, effects and damage types;
+  - the recipe types.
 
   They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.common.effect`, `dev.gtoceum.core.api.data.material` and `dev.gtoceum.core.api.data.tag`.
 - The language files `../localization/gtoceum_core/en_us.json` and `zh_cn.json`, packed into the jar as `assets/gtoceum_core/lang/`, hold texts from GTOCore's sources and generated language files, written by `scripts/core-port/gen_lang.py`. They are under the same license. JSON has no comments, so this notice states it for them.

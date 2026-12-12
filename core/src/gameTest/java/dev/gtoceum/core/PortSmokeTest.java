@@ -11,11 +11,14 @@ import java.util.concurrent.CompletableFuture;
 
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -59,6 +62,7 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOEffects;
 import dev.gtoceum.core.common.data.GTOElements;
 import dev.gtoceum.core.common.data.GTOFluids;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -80,6 +84,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_items"), PortSmokeTest::checkItems);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_blocks"), PortSmokeTest::checkBlocks);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_fluids"), PortSmokeTest::checkFluids);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipe_types"), PortSmokeTest::checkRecipeTypes);
         });
     }
 
@@ -260,6 +265,26 @@ public final class PortSmokeTest {
     }
 
     // GTOCore's fluids, buckets, effects and damage types, and what Gelid Cryotheum and Blazing Pyrotheum do to mobs.
+    // GTOCore's own recipe types, registered with GregTech Modern 8's builder.
+    private static void checkRecipeTypes(GameTestHelper helper) {
+        long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()
+            .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
+            .count();
+        helper.assertTrue(registered == 149, "Expected 149 GTOCore recipe types, found " + registered);
+        var arcGenerator = GTORecipeTypes.ARC_GENERATOR_RECIPES.get();
+        helper.assertTrue(arcGenerator.getId().equals(core("arc_generator")),
+            "Unexpected arc generator ID " + arcGenerator.getId());
+        helper.assertTrue(arcGenerator.getMaxInputs(ItemRecipeCapability.CAP) == 6
+                && arcGenerator.getMaxOutputs(FluidRecipeCapability.CAP) == 1,
+            "Arc generator must keep GTOCore's IO sizes");
+        helper.assertTrue(arcGenerator.group.equals(GTRecipeTypes.ELECTRIC), "Arc generator must be electric");
+        helper.assertTrue(GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get().group.equals(GTORecipeTypes.MAGIC),
+            "Alchemy cauldron must be in the magic group");
+        helper.assertTrue(GTRegistries.RECIPE_CATEGORIES.containsKey(core("arc_generator")),
+            "Arc generator must have its default recipe category");
+        helper.succeed();
+    }
+
     private static void checkFluids(GameTestHelper helper) {
         var xpJuice = GTOFluids.XP_JUICE.get().getSource();
         helper.assertTrue(xpJuice.defaultFluidState().is(Tags.Fluids.EXPERIENCE), "XP juice must be an experience fluid");

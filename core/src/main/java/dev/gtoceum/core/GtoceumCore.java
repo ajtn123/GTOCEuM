@@ -14,6 +14,7 @@ import dev.gtoceum.core.common.data.GTOCreativeModeTabs;
 import dev.gtoceum.core.common.data.GTOEffects;
 import dev.gtoceum.core.common.data.GTOElements;
 import dev.gtoceum.core.common.data.GTOFluids;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.material.GTMaterialExtend;
@@ -36,6 +37,7 @@ public final class GtoceumCore {
         GTOBlocks.init();
         GTOFluids.init();
         GTOEffects.init(modBus);
+        GTORecipeTypes.init();
 
         // Edits to GregTech's materials and prefixes. NeoForge runs each priority for every mod before the next one,
         // so HIGH runs after GregTech's own HIGHEST setup and before its alloy blast properties (NORMAL), which

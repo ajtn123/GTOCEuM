@@ -1,0 +1,1098 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// src/main/java/com/gtocore/common/data/GTORecipeTypes.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Moved from com.gtocore to dev.gtoceum.core. Recipe types register through GTOCEuM Core's registrate, under
+//   gtoceum_core, with GregTech Modern 8's recipe type builder. Names are data written by scripts/core-port/gen_lang.py,
+//   so the Chinese names are not repeated here.
+// - Progress bars and slot overlays use GregTech Modern 8's textures and UI layout builder. The bath and mixer bars are
+//   circular, as GregTech Modern 8's own are. Slot overlays name their slots: GTOCore's "last slot" overlays become
+//   ranges over the recipe type's slots.
+// - Progress bars without a GregTech Modern 8 texture are arrows for now:
+//   arc_furnace: STELLAR_FORGE_RECIPES, DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, LAVA_FURNACE_RECIPES.
+//   drilling_module: DRILLING_MODULE_RECIPES.
+//   mining_module: MINER_MODULE_RECIPES, SPACE_STATION_CONSTRUCTION_RECIPES.
+//   recycler: RECYCLER_RECIPES.
+//   replicator: MASS_FABRICATOR_RECIPES.
+//   unpacker: UNPACKER_RECIPES.
+// - Only the options GregTech Modern 8's builder has are ported. Left out until their features:
+//   addCustomRecipeLogic: RECYCLER_RECIPES.
+//   addDataInfo: DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES,
+//     FUEL_REFINING_RECIPES, ATOMIC_ENERGY_EXCITATION_RECIPES, VACUUM_DRYING_RECIPES, DIGESTION_TREATMENT_RECIPES,
+//     LIQUEFACTION_FURNACE_RECIPES, REACTION_FURNACE_RECIPES, SINTERING_FURNACE_RECIPES, FIBER_EXTRUSION_RECIPES,
+//     SPACE_SMELTING_RECIPES, DRAWING_RECIPES, CRYSTALLIZATION_RECIPES, SPACE_STATION_CONSTRUCTION_RECIPES,
+//     ALCHEMY_CAULDRON_RECIPES, CELESTIAL_CONDENSER_RECIPES.
+//   addDataProperty: NEUTRON_ACTIVATOR_RECIPES, FISSION_REACTOR_RECIPES, FAST_NEUTRON_BREEDER_REACTOR_RECIPES,
+//     FUEL_CELL_ENERGY_ABSORPTION_RECIPES, DATA_TESTING_RECIPES, BEAM_GENERATE_RECIPES, BEAM_POLARIZE_RECIPES,
+//     BIO_RESEARCH_RECIPES, ALCHEMY_CAULDRON_RECIPES.
+//   addDataRequirement: RADIATION_HATCH_RECIPES, NEUTRON_ACTIVATOR_RECIPES, STELLAR_FORGE_RECIPES,
+//     COMPONENT_ASSEMBLY_RECIPES, ASSEMBLER_MODULE_RECIPES, MINER_MODULE_RECIPES, DRILLING_MODULE_RECIPES,
+//     INCUBATOR_RECIPES, PCB_FACTORY_RECIPES, NANO_FORGE_RECIPES, ISA_MILL_RECIPES,
+//     FAST_NEUTRON_BREEDER_REACTOR_RECIPES, BIOCHEMICAL_REACTION_RECIPES, BIO_RESEARCH_RECIPES,
+//     NEUTRON_IRRADIATION_RECIPES, ELEMENTAL_RESONANCE.
+//   half reaction UI: ELECTROPLATING_RECIPES, FUEL_CELL_ENERGY_ABSORPTION_RECIPES.
+//   ingredientConverter: ELEMENT_COPYING_RECIPES, COSMOS_SIMULATION_RECIPES, LARGE_GAS_COLLECTOR_RECIPES,
+//     THREE_DIMENSIONAL_PRINTER_RECIPES.
+//   itemConverter: ELEMENT_COPYING_RECIPES, COSMOS_SIMULATION_RECIPES, LARGE_GAS_COLLECTOR_RECIPES,
+//     THREE_DIMENSIONAL_PRINTER_RECIPES.
+//   noSearch: BLOCK_CONVERSIONRECIPES, WATER_PURIFICATION_PLANT_RECIPES, SPACE_STATION_CONSTRUCTION_RECIPES.
+//   onRecipeBuild: LASER_WELDER_RECIPES, ROCKET_ENGINE_FUELS, INTEGRATED_ORE_PROCESSOR, STELLAR_FORGE_RECIPES,
+//     CIRCUIT_ASSEMBLY_LINE_RECIPES, SUPRACHRONAL_ASSEMBLY_LINE_RECIPES, ASSEMBLER_MODULE_RECIPES, PCB_FACTORY_RECIPES.
+//   prepareBuilder: COMPONENT_ASSEMBLY_RECIPES.
+//   setIconSupplier: SPACE_STATION_CONSTRUCTION_RECIPES.
+//   setPlaceholderEnergy: FUEL_CELL_ENERGY_ABSORPTION_RECIPES.
+//   setSlotLayout: SATELLITE_LAUNCH_RECIPES, HEAT_EXCHANGER_RECIPES, COMPONENT_ASSEMBLY_RECIPES, RANDOM_ORE_RECIPES,
+//     COSMOS_SIMULATION_RECIPES, CIRCUIT_ASSEMBLY_LINE_RECIPES, SUPRACHRONAL_ASSEMBLY_LINE_RECIPES,
+//     PRECISION_ASSEMBLER_RECIPES, ASSEMBLER_MODULE_RECIPES, DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.
+//   setSmallRecipeMap: MANA_FLOW_ASSEMBLER_RECIPES.
+//   setSound: ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES, DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES,
+//     SUPER_PARTICLE_COLLIDER_RECIPES.
+//   setUiBuilder: DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, COSMOS_SIMULATION_RECIPES,
+//     NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES, FUEL_REFINING_RECIPES, ATOMIC_ENERGY_EXCITATION_RECIPES,
+//     VACUUM_DRYING_RECIPES, DIGESTION_TREATMENT_RECIPES, LIQUEFACTION_FURNACE_RECIPES, REACTION_FURNACE_RECIPES,
+//     SINTERING_FURNACE_RECIPES, FIBER_EXTRUSION_RECIPES, SPACE_SMELTING_RECIPES, DRAWING_RECIPES,
+//     WATER_PURIFICATION_PLANT_RECIPES, CRYSTALLIZATION_RECIPES, ELEMENTAL_RESONANCE.
+// - GTOCore's edits to GregTech's own recipe types are left out until GregTech Modern 8 can take them:
+//   GregTech recipe types: ASSEMBLER_RECIPES (setHasResearchSlot), CANNER_RECIPES (setMaxIOSize),
+//     CHEMICAL_BATH_RECIPES (setMaxIOSize), PACKER_RECIPES (prepareBuilder), GAS_COLLECTOR_RECIPES (onRecipeBuild),
+//     COMBUSTION_GENERATOR_FUELS (onRecipeBuild), GAS_TURBINE_FUELS (onRecipeBuild), FUSION_RECIPES (setMaxIOSize,
+//     onRecipeBuild).
+// Generated by scripts/core-port/port_recipe_types.py.
+package dev.gtoceum.core.common.data;
+
+import brachy.modularui.drawable.progress.CircularProgressDrawable;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.registry.registrate.builder.GTRecipeTypeBuilder;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.common.data.GTSoundEntries;
+import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
+
+import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.*;
+import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
+
+@SuppressWarnings("unused")
+public final class GTORecipeTypes {
+
+    private GTORecipeTypes() {}
+
+    /** GTOCore's group for its magic recipe types. */
+    public static final String MAGIC = "magic";
+
+    public static final GTRecipeTypeEntry HATCH_COMBINED = register("hatch_combined", DUMMY)
+            .setXEIVisible(false)
+            .register();
+
+    public static final GTRecipeTypeEntry RADIATION_HATCH_RECIPES = register("radiation_hatch", MULTIBLOCK)
+            .setMaxIOSize(1, 0, 0, 0)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ARC_GENERATOR_RECIPES = register("arc_generator", ELECTRIC)
+            .setMaxIOSize(6, 1, 6, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setItemSlotsOverlay(IO.IN, 0, 4, GTGuiTextures.LIGHTNING_OVERLAY_2).setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry DEHYDRATOR_RECIPES = register("dehydrator", ELECTRIC)
+            .setMaxIOSize(2, 6, 2, 2)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry UNPACKER_RECIPES = register("unpacker", ELECTRIC)
+            .setMaxIOSize(2, 2, 0, 0)
+            .setEUIO(IO.IN)
+            .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(12).duration(10))
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setItemSlotOverlay(IO.IN, 1, GTGuiTextures.BOX_OVERLAY).setItemSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.BOXED_OVERLAY).setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry CLUSTER_RECIPES = register("cluster", ELECTRIC)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MOTOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ROLLING_RECIPES = register("rolling", ELECTRIC)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MOTOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_BENDING))
+            .register();
+
+    public static final GTRecipeTypeEntry LAMINATOR_RECIPES = register("laminator", ELECTRIC)
+            .setMaxIOSize(3, 1, 1, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setItemSlotsOverlay(IO.IN, 0, 2, GTGuiTextures.CIRCUIT_OVERLAY).setProgressBar(GTGuiTextures.PROGRESS_CIRCUIT_ASSEMBLER))
+            .register();
+
+    public static final GTRecipeTypeEntry SATELLITE_LAUNCH_RECIPES = register("satellite_launch", ELECTRIC)
+            .setMaxIOSize(3, 1, 1, 0)
+            .setEUIO(IO.IN)
+            .setXEIVisible(false)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry LOOM_RECIPES = register("loom", ELECTRIC)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MOTOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_WIREMILL))
+            .register();
+
+    public static final GTRecipeTypeEntry LASER_WELDER_RECIPES = register("laser_welder", ELECTRIC)
+            .setMaxIOSize(3, 1, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_WIREMILL))
+            .register();
+
+    public static final GTRecipeTypeEntry WORLD_DATA_SCANNER_RECIPES = register("world_data_scanner", ELECTRIC)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 2, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry VACUUM_PUMP_RECIPES = register("vacuum_pump", STEAM)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 0, 0, 0)
+            .setSound(GTSoundEntries.TURBINE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry THERMAL_GENERATOR_FUELS = register("thermal_generator", GENERATOR)
+            .setMaxIOSize(1, 0, 1, 0)
+            .setEUIO(IO.OUT)
+            .setSound(GTSoundEntries.COMBUSTION)
+            .UI(b -> b.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.FURNACE_OVERLAY_2).setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry SEMI_FLUID_GENERATOR_FUELS = register("semi_fluid_generator", GENERATOR)
+            .setMaxIOSize(0, 0, 2, 0)
+            .setEUIO(IO.OUT)
+            .setSound(GTSoundEntries.COMBUSTION)
+            .UI(b -> b.setFluidSlotOverlay(IO.IN, 1, GTGuiTextures.FURNACE_OVERLAY_2).setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry SUPERCRITICAL_STEAM_TURBINE_FUELS = register("supercritical_steam_turbine", GENERATOR)
+            .setMaxIOSize(0, 0, 1, 1)
+            .setEUIO(IO.OUT)
+            .setSound(GTSoundEntries.TURBINE)
+            .UI(b -> b.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.CENTRIFUGE_OVERLAY).setProgressBar(GTGuiTextures.PROGRESS_GAS_COLLECTOR))
+            .register();
+
+    public static final GTRecipeTypeEntry ROCKET_ENGINE_FUELS = register("rocket_engine", GENERATOR)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(0, 0, 1, 0)
+            .setSound(GTSoundEntries.JET_ENGINE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry NAQUADAH_REACTOR = register("naquadah_reactor", GENERATOR)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(0, 0, 1, 0)
+            .setSound(GTSoundEntries.COMBUSTION)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry EVAPORATION_RECIPES = register("evaporation", ELECTRIC)
+            .setMaxIOSize(0, 0, 1, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MOTOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES = register("electric_implosion_compressor", MULTIBLOCK)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setEUIO(IO.IN)
+            .prepareBuilder(recipeBuilder -> recipeBuilder.duration(20).EUt(GTValues.VA[GTValues.UV]))
+            .UI(b -> b.setItemSlotOverlay(IO.IN, 1, GTGuiTextures.IMPLOSION_OVERLAY_1).setItemSlotOverlay(IO.IN, 0, GTGuiTextures.IMPLOSION_OVERLAY_2).setItemSlotOverlay(IO.OUT, 0, GTGuiTextures.DUST_OVERLAY))
+            .register();
+
+    public static final GTRecipeTypeEntry DISASSEMBLY_RECIPES = register("disassembly", MULTIBLOCK)
+            .setMaxIOSize(1, 16, 0, 4)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry NEUTRON_ACTIVATOR_RECIPES = register("neutron_activator", MULTIBLOCK)
+            .setMaxIOSize(6, 3, 1, 1)
+            .setSound(GTSoundEntries.COOLING)
+            .register();
+
+    public static final GTRecipeTypeEntry HEAT_EXCHANGER_RECIPES = register("heat_exchanger", MULTIBLOCK)
+            .setMaxIOSize(0, 0, 2, 3)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_MIXER[0]).filledTexture(GTGuiTextures.PROGRESS_MIXER[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry ELEMENT_COPYING_RECIPES = register("element_copying", MULTIBLOCK)
+            .setMaxIOSize(1, 1, 1, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry INTEGRATED_ORE_PROCESSOR = register("integrated_ore_processor", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 9, 1, 0)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry FISSION_REACTOR_RECIPES = register("fission_reactor", MULTIBLOCK)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry STELLAR_FORGE_RECIPES = register("stellar_forge", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 2, 9, 2)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry COMPONENT_ASSEMBLY_RECIPES = register("component_assembly", MULTIBLOCK)
+            .setMaxIOSize(9, 1, 9, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry GREENHOUSE_RECIPES = register("greenhouse", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 1, 1, 0)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES = register("dimensionally_transcendent_plasma_forge", MULTIBLOCK)
+            .setMaxIOSize(2, 2, 2, 2)
+            .setEUIO(IO.IN)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry PLASMA_CONDENSER_RECIPES = register("plasma_condenser", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 2, 2, 2)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry RARE_EARTH_CENTRIFUGAL_RECIPES = register("rare_earth_centrifugal", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 17, 1, 1)
+            .setSound(GTSoundEntries.CENTRIFUGE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry TRANSCENDING_CRAFTING_RECIPES = register("transcending_crafting", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 1, 3, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MATTER_FABRICATOR_RECIPES = register("matter_fabricator", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 0, 1)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry LARGE_VOID_MINER_RECIPES = register("large_void_miner", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 4, 1, 0)
+            .setSound(GTSoundEntries.MINER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry RANDOM_ORE_RECIPES = register("random_ore", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(0, 200, 1, 0)
+            .setXEIVisible(false)
+            .setSound(GTSoundEntries.MINER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ANNIHILATE_GENERATOR_RECIPES = register("annihilate_generator", MULTIBLOCK)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry HYPER_REACTOR_RECIPES = register("hyper_reactor", MULTIBLOCK)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(0, 0, 2, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ADVANCED_HYPER_REACTOR_RECIPES = register("advanced_hyper_reactor", MULTIBLOCK)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(0, 0, 1, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry LARGE_NAQUADAH_REACTOR_RECIPES = register("large_naquadah_reactor", MULTIBLOCK)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(0, 0, 2, 0)
+            .setSound(GTSoundEntries.COMBUSTION)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry COSMOS_SIMULATION_RECIPES = register("cosmos_simulation", MULTIBLOCK)
+            .setMaxIOSize(1, 120, 1, 24)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SPACE_PROBE_SURFACE_RECEPTION_RECIPES = register("space_probe_surface_reception", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 0, 0, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DECAY_HASTENER_RECIPES = register("decay_hastener", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(0, 1, 1, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry RECYCLER_RECIPES = register("recycler", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MASS_FABRICATOR_RECIPES = register("mass_fabricator", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 0, 1, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry CIRCUIT_ASSEMBLY_LINE_RECIPES = register("circuit_assembly_line", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(16, 1, 4, 0)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SUPRACHRONAL_ASSEMBLY_LINE_RECIPES = register("suprachronal_assembly_line", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(16, 1, 4, 0)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .setHasResearchSlot(true)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry PRECISION_ASSEMBLER_RECIPES = register("precision_assembler", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(4, 1, 4, 0)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ASSEMBLER_MODULE_RECIPES = register("assembler_module", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(16, 1, 4, 0)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MINER_MODULE_RECIPES = register("miner_module", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 6, 1, 0)
+            .setSound(GTSoundEntries.MINER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DRILLING_MODULE_RECIPES = register("drilling_module", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 0, 1, 1)
+            .setSound(GTSoundEntries.MINER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry FISHING_GROUND_RECIPES = register("fishing_ground", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 2, 0, 0)
+            .setSound(GTSoundEntries.MINER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BLOCK_CONVERSIONRECIPES = register("block_conversion", MULTIBLOCK)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry INCUBATOR_RECIPES = register("incubator", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(6, 1, 2, 1)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry PCB_FACTORY_RECIPES = register("pcb_factory", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 2, 0)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry LAVA_FURNACE_RECIPES = register("lava_furnace", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 0, 0, 1)
+            .setSound(GTSoundEntries.FURNACE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry LARGE_GAS_COLLECTOR_RECIPES = register("large_gas_collector", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 0, 0, 1)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SPACE_GAS_COLLECTOR_RECIPES = register("space_gas_collector", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 0, 0, 1)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry AGGREGATION_DEVICE_RECIPES = register("aggregation_device", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(9, 1, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SUPER_PARTICLE_COLLIDER_RECIPES = register("super_particle_collider", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 2, 1)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES = register("dimensional_focus_engraving_array", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 2, 1)
+            .setSound(GTSoundEntries.ARC)
+            .setHasResearchSlot(true)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry PRECISION_LASER_ENGRAVER_RECIPES = register("precision_laser_engraver", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(9, 1, 1, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DIMENSIONALLY_TRANSCENDENT_SHOCK_RECIPES = register("dimensionally_transcendent_shock", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(9, 1, 6, 1)
+            .setSound(GTSoundEntries.MIXER)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry NEUTRON_COMPRESSOR_RECIPES = register("neutron_compressor", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setSound(GTSoundEntries.COMPRESSOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
+            .register();
+
+    public static final GTRecipeTypeEntry QUANTUM_FORCE_TRANSFORMER_RECIPES = register("quantum_force_transformer", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(18, 1, 3, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DRAGON_EGG_COPIER_RECIPES = register("dragon_egg_copier", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 2, 1, 0)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BEDROCK_DRILLING_RIG_RECIPES = register("bedrock_drilling_rig", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 0, 0)
+            .prepareBuilder(b -> b.EUt(7864320).duration(400))
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ULTIMATE_MATERIAL_FORGE_RECIPES = register("ultimate_material_forge", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 2, 2, 0)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DYSON_SPHERE_RECIPES = register("dyson_sphere", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 0, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry PETROCHEMICAL_PLANT_RECIPES = register("petrochemical_plant", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(0, 0, 2, 12)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES = register("nanites_integrated_processing_center", MULTIBLOCK)
+            .setMaxIOSize(9, 9, 9, 9)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry NANO_FORGE_RECIPES = register("nano_forge", MULTIBLOCK)
+            .setMaxIOSize(6, 1, 3, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry FUEL_REFINING_RECIPES = register("fuel_refining", MULTIBLOCK)
+            .setMaxIOSize(3, 0, 6, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ATOMIC_ENERGY_EXCITATION_RECIPES = register("atomic_energy_excitation", MULTIBLOCK)
+            .setMaxIOSize(3, 0, 6, 2)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ISA_MILL_RECIPES = register("isa_mill", MULTIBLOCK)
+            .setMaxIOSize(2, 1, 1, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry FLOTATING_BENEFICIATION_RECIPES = register("flotating_beneficiation", MULTIBLOCK)
+            .setMaxIOSize(2, 0, 1, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry VACUUM_DRYING_RECIPES = register("vacuum_drying", MULTIBLOCK)
+            .setMaxIOSize(0, 9, 1, 2)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ULTRA_FINE_GRINDING_RECIPES = register("ultra_fine_grinding", MULTIBLOCK)
+            .setMaxIOSize(1, 3, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DISSOLUTION_TREATMENT_RECIPES = register("dissolution_treatment", MULTIBLOCK)
+            .setMaxIOSize(2, 2, 2, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry DIGESTION_TREATMENT_RECIPES = register("digestion_treatment", MULTIBLOCK)
+            .setMaxIOSize(1, 1, 1, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry WOOD_DISTILLATION_RECIPES = register("wood_distillation", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 1, 20)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DESULFURIZER_RECIPES = register("desulfurizer", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(0, 1, 1, 1)
+            .setSound(GTSoundEntries.MIXER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry LIQUEFACTION_FURNACE_RECIPES = register("liquefaction_furnace", MULTIBLOCK)
+            .setMaxIOSize(1, 0, 0, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry REACTION_FURNACE_RECIPES = register("reaction_furnace", MULTIBLOCK)
+            .setMaxIOSize(3, 3, 3, 3)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry STEAM_CRACKING_RECIPES = register("steam_cracker", MULTIBLOCK)
+            .setMaxIOSize(0, 0, 1, 2)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.FIRE)
+            .UI(b -> b.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.CRACKING_OVERLAY_1).setFluidSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.CRACKING_OVERLAY_2).setProgressBar(GTGuiTextures.PROGRESS_CRACKING))
+            .register();
+
+    public static final GTRecipeTypeEntry CRUSHER_RECIPES = register("crusher", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 3, 0, 0)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setItemSlotOverlay(IO.IN, 0, GTGuiTextures.CRUSHED_ORE_OVERLAY).setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MOLECULAR_TRANSFORMER_RECIPES = register("molecular_transformer", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry THREE_DIMENSIONAL_PRINTER_RECIPES = register("three_dimensional_printer", MULTIBLOCK)
+            .setMaxIOSize(3, 1, 3, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SINTERING_FURNACE_RECIPES = register("sintering_furnace", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(4, 1, 3, 0)
+            .setSound(GTSoundEntries.FURNACE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry ISOSTATIC_PRESSING_RECIPES = register("isostatic_pressing", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 3, 3, 1)
+            .setSound(GTSoundEntries.COMPRESSOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
+            .register();
+
+    public static final GTRecipeTypeEntry CHEMICAL_VAPOR_DEPOSITION_RECIPES = register("chemical_vapor_deposition", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 1, 3, 1)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry TREE_GROWTH_SIMULATOR_RECIPES = register("tree_growth_simulator", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 2, 1, 0)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ELECTRIC_COOKING_RECIPES = register("electric_cooking", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(8, 3, 2, 0)
+            .setSound(GTSoundEntries.FURNACE)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry ELECTROPLATING_RECIPES = register("electrochemical_deposition", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(4, 2, 3, 2)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry FIBER_EXTRUSION_RECIPES = register("fiber_extrusion", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(4, 1, 3, 0)
+            .setSound(GTSoundEntries.COMPRESSOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BRICK_FURNACE_RECIPES = register("brick_furnace", MULTIBLOCK)
+            .setMaxIOSize(3, 1, 1, 0)
+            .setSound(GTSoundEntries.FURNACE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SPACE_SMELTING_RECIPES = register("space_smelting", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(12, 1, 6, 2)
+            .setSound(GTSoundEntries.FURNACE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SPACE_DEBRIS_COLLECTION_RECIPES = register("space_debris_collection", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 16, 0, 0)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SUPERMATERIAL_FORGING_RECIPES = register("supermaterial_forging", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(6, 1, 3, 1)
+            .setSound(GTSoundEntries.MACERATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MICROGRAVITY_NANOFABRICATION_RECIPES = register("microgravity_nanofabrication", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(6, 1, 3, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DRAWING_RECIPES = register("drawing", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setSound(GTSoundEntries.COMPRESSOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_WIREMILL))
+            .register();
+
+    public static final GTRecipeTypeEntry ROCKET_ASSEMBLER_RECIPES = register("rocket_assembler", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(9, 1, 3, 0)
+            .setHasResearchSlot(true)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry POLYMERIZATION_REACTOR_RECIPES = register("polymerization_reactor", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 1, 3, 2)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry WATER_PURIFICATION_PLANT_RECIPES = register("water_purification_plant", MULTIBLOCK)
+            .setMaxIOSize(0, 0, 1, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry PHYSICAL_VAPOR_DEPOSITION_RECIPES = register("physical_vapor_deposition", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 1, 3, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry CRYSTALLIZATION_RECIPES = register("crystallization", MULTIBLOCK)
+            .setMaxIOSize(3, 1, 2, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.FURNACE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_CRYSTALLIZATION))
+            .register();
+
+    public static final GTRecipeTypeEntry FAST_NEUTRON_BREEDER_REACTOR_RECIPES = register("fast_neutron_breeder_reactor", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 2, 1, 1)
+            .setSound(GTSoundEntries.TURBINE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BIOCHEMICAL_REACTION_RECIPES = register("biochemical_reaction", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 2, 5, 1)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry FUEL_CELL_ENERGY_ABSORPTION_RECIPES = register("fuel_cell_energy_absorption", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(6, 6, 6, 6)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry FUEL_CELL_ENERGY_RELEASE_RECIPES = register("fuel_cell_energy_release", MULTIBLOCK)
+            .setEUIO(IO.OUT)
+            .setMaxIOSize(1, 1, 2, 2)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BIOCHEMICAL_EXTRACTION_RECIPES = register("biochemical_extraction", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 6, 2, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry GAS_COMPRESSOR_RECIPES = register("gas_compressor", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(0, 0, 1, 1)
+            .setSound(GTSoundEntries.COMPRESSOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
+            .register();
+
+    public static final GTRecipeTypeEntry RARITY_FORGE_RECIPES = register("rarity_forge", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(4, 1, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
+            .register();
+
+    public static final GTRecipeTypeEntry THERMO_PRESSING_RECIPES = register("thermo_pressing", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(3, 1, 3, 0)
+            .setSound(GTSoundEntries.CHEMICAL)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry ATOMIZATION_CONDENSATION_RECIPES = register("atomization_condensation", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 2, 3, 3)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_MACERATE))
+            .register();
+
+    public static final GTRecipeTypeEntry PLASMA_CENTRIFUGE_RECIPES = register("plasma_centrifuge", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(1, 0, 1, 9)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry PLASMA_EXTRACTION_RECIPES = register("plasma_extraction", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(0, 0, 2, 2)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
+            .register();
+
+    public static final GTRecipeTypeEntry CRYSTAL_SCAN_RECIPES = register("crystal_scan", ELECTRIC)
+            .setMaxIOSize(1, 0, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.COMPUTATION)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry DATA_TESTING_RECIPES = register("data_form_density_testing", ELECTRIC)
+            .setMaxIOSize(2, 0, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.COMPUTATION)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BEAM_GENERATE_RECIPES = register("beam_generate", ELECTRIC)
+            .setMaxIOSize(2, 0, 0, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MOTOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BEAM_POLARIZE_RECIPES = register("beam_polarize", DUMMY)
+            .setMaxIOSize(0, 0, 1, 0)
+            .setSound(GTSoundEntries.MOTOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BEAM_GUIDED_COMPUTATION_TESTING_RECIPES = register("beam_guided_computation_testing", ELECTRIC)
+            .setMaxIOSize(2, 1, 2, 0)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.COMPUTATION)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry BIO_RESEARCH_RECIPES = register("bio_research", ELECTRIC)
+            .setMaxIOSize(4, 1, 2, 0)
+            .setSound(GTSoundEntries.COMPUTATION)
+            .setEUIO(IO.IN)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry NEUTRON_IRRADIATION_RECIPES = register("neutron_irradiation", ELECTRIC)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.MOTOR)
+            .setEUIO(IO.IN)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SOLAR_STORM_AGGREGATION_REACTOR_RECIPES = register("solar_storm_aggregation_reactor", MULTIBLOCK)
+            .setMaxIOSize(16, 1, 6, 1)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry SPACE_STATION_CONSTRUCTION_RECIPES = register("space_station_construction", MULTIBLOCK)
+            .setMaxIOSize(9, 0, 0, 0)
+            .setSound(GTSoundEntries.ASSEMBLER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry PIGMENT_MIXING_RECIPES = register("pigment_mixing", MULTIBLOCK)
+            .setMaxIOSize(5, 1, 1, 1)
+            .setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MIXER)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_MIXER[0]).filledTexture(GTGuiTextures.PROGRESS_MIXER[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry ALCHEMY_CAULDRON_RECIPES = register("alchemy_cauldron", MAGIC)
+            .setMaxIOSize(6, 6, 3, 3)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry CELESTIAL_CONDENSER_RECIPES = register("celestial_condenser", MAGIC)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_HEATER_RECIPES = register("mana_heater", MAGIC)
+            .setMaxIOSize(0, 0, 1, 0)
+            .setSound(GTSoundEntries.FURNACE)
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_INFUSER_RECIPES = register("mana_infuser", MAGIC)
+            .setMaxIOSize(3, 1, 0, 0)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_CONDENSER_RECIPES = register("mana_condenser", MAGIC)
+            .setMaxIOSize(15, 1, 3, 0)
+            .setSound(GTSoundEntries.FIRE)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry INDUSTRIAL_ALTAR_RECIPES = register("industrial_altar", MAGIC)
+            .setMaxIOSize(18, 1, 3, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry RUNE_ENGRAVING_RECIPES = register("rune_engraving", MAGIC)
+            .setMaxIOSize(6, 1, 3, 0)
+            .setSound(GTSoundEntries.REPLICATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_GARDEN_RECIPES = register("mana_garden", MAGIC)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 2, 2, 2)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_GARDEN_FUEL = register("mana_garden_fuel", MAGIC)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 0, 1, 0)
+            .setSound(GTSoundEntries.FIRE)
+            .UI(b -> b.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.FURNACE_OVERLAY_2).setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
+            .register();
+
+    public static final GTRecipeTypeEntry INFUSER_CORE_RECIPES = register("infuser_core", MAGIC)
+            .setMaxIOSize(18, 1, 3, 0)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_FLOW_ASSEMBLER_RECIPES = register("manaflow_assemble", MAGIC)
+            .setMaxIOSize(9, 1, 1, 0)
+            .setSound(GTSoundEntries.REPLICATOR)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry ELEMENTAL_RESONANCE = register("elemental_resonance", MAGIC)
+            .setMaxIOSize(6, 6, 3, 3)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry PURE_DAISY_RECIPES = register("pure_daisy", MAGIC)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.COOLING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry MANA_POOL_RECIPES = register("mana_pool", MAGIC)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry PETAL_APOTHECARY_RECIPES = register("petal_apothecary", MAGIC)
+            .setMaxIOSize(17, 1, 1, 0)
+            .setSound(GTSoundEntries.MIXER)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry RUNIC_ALTAR_RECIPES = register("runic_altar", MAGIC)
+            .setMaxIOSize(17, 1, 0, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_CRYSTALLIZATION))
+            .register();
+
+    public static final GTRecipeTypeEntry TERRA_PLATE_RECIPES = register("terra_plate", MAGIC)
+            .setMaxIOSize(18, 1, 1, 0)
+            .setSound(GTSoundEntries.ARC)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_CRYSTALLIZATION))
+            .register();
+
+    public static final GTRecipeTypeEntry PEDESTAL_RECIPES = register("pedestal", MAGIC)
+            .setMaxIOSize(2, 1, 0, 0)
+            .setSound(GTSoundEntries.FORGE_HAMMER)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry ELVEN_PORTAL_RECIPES = register("elven_portal", MAGIC)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setSound(GTSoundEntries.PORTAL_OPENING)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .register();
+
+    public static final GTRecipeTypeEntry IMBUEMENT_CHAMBER_RECIPES = register("imbuement_chamber", MAGIC)
+            .setMaxIOSize(6, 1, 0, 0)
+            .setSound(GTSoundEntries.BATH)
+            .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
+            .register();
+
+    public static final GTRecipeTypeEntry ENCHANTING_APPARATUS_RECIPES = register("enchanting_apparatus", MAGIC)
+            .setMaxIOSize(19, 1, 2, 0)
+            .setSound(GTSoundEntries.REPLICATOR)
+            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_CRYSTALLIZATION))
+            .register();
+
+    public static final GTRecipeTypeEntry F1A1B = register("f1a1b", MAGIC)
+            .setMaxIOSize(0, 0, 1, 1)
+            .setSound(GTSoundEntries.FURNACE)
+            .register();
+
+    public static void init() {}
+
+    private static GTRecipeTypeBuilder register(String name, String group) {
+        return REGISTRATE.recipeType(name, group);
+    }
+}
