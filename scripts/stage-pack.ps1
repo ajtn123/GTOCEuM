@@ -51,7 +51,7 @@ $mods = foreach ($entry in $modEntries) {
         $url = "https://edge.forgecdn.net/files/$folder/$subfolder/$([uri]::EscapeDataString($name))"
     }
     if (-not $url) { throw "Missing HTTPS download URL in $entryPath" }
-    [pscustomobject]@{ Name = $name; Side = $side; Format = $format; Hash = $hash; Url = $url }
+    [pscustomobject]@{ Name = $name; Side = $side; Format = $format; Hash = $hash; Url = $url; Metafile = Split-Path -Leaf $entryPath }
 }
 if (@($mods).Count -ne @(Get-ChildItem (Join-Path $pack 'mods') -Filter '*.pw.toml' -File -ErrorAction SilentlyContinue).Count) {
     throw 'A mod metafile is missing from the index. Run packwiz refresh first.'
@@ -60,10 +60,21 @@ $duplicates = $mods | Group-Object Name | Where-Object Count -gt 1
 if ($duplicates) { throw "Duplicate mod filenames: $($duplicates.Name -join ', ')" }
 
 # Fork mods built from the submodules under mods/. packwiz cannot pin a local file, so they are listed in
-# local-mods.json and copied from their build output.
+# local-mods.json and copied from their build output. A fork may replace an indexed mod on the same sides.
+$localSpecs = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'local-mods.json') -Raw | ConvertFrom-Json
 $localMods = @()
+$replacedPins = @{}
 if (-not $SkipLocalMods) {
-    foreach ($localMod in (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'local-mods.json') -Raw | ConvertFrom-Json)) {
+    foreach ($localMod in $localSpecs) {
+        if ($localMod.replaces) {
+            $pin = $mods | Where-Object Metafile -eq $localMod.replaces
+            if ($pin) {
+                if ($pin.Side -ne $localMod.side) {
+                    throw "$($localMod.name): replacement $($localMod.replaces) must be indexed for the same side."
+                }
+                $replacedPins.Add($pin.Metafile, $pin)
+            }
+        }
         $project = Join-Path $workspace $localMod.project
         if (-not (Test-Path -LiteralPath (Join-Path $project 'gradlew.bat') -PathType Leaf)) {
             throw "$($localMod.name): $($localMod.project) is not checked out. Run git submodule update --init $($localMod.project)."
@@ -77,13 +88,12 @@ if (-not $SkipLocalMods) {
         if ($jars.Count -ne 1) {
             throw "$($localMod.name): expected one JAR at $pattern, found $($jars.Count). Build it, or pass -BuildLocalMods."
         }
-        $localMods += [pscustomobject]@{
-            Name = $localMod.name; Side = $localMod.side; Path = $jars[0].FullName; Pattern = Split-Path -Leaf $localMod.jar
-        }
+        $localMods += [pscustomobject]@{ Side = $localMod.side; Path = $jars[0].FullName }
     }
 }
 
-$failures = $mods | ForEach-Object -Parallel {
+$activePins = $mods | Where-Object { -not $replacedPins.ContainsKey($_.Metafile) }
+$failures = $activePins | ForEach-Object -Parallel {
     $mod = $_
     $target = Join-Path $using:cache $mod.Hash
     try {
@@ -107,12 +117,19 @@ if ($failures) { throw ($failures -join [Environment]::NewLine) }
 foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     $side = if ($run -in @('client', 'data')) { 'client' } else { 'server' }
     $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
-    foreach ($mod in ($mods | Where-Object Side -in @('both', $side))) {
+    # Reusing a run directory may leave old fork builds or the pin that a fork replaces.
+    foreach ($localMod in $localSpecs) {
+        $pattern = Join-Path $destination (Split-Path -Leaf $localMod.jar)
+        Get-ChildItem -Path $pattern -File | ForEach-Object { Remove-Item -LiteralPath $_.FullName }
+    }
+    foreach ($pin in $replacedPins.Values) {
+        $jar = Join-Path $destination $pin.Name
+        if (Test-Path -LiteralPath $jar -PathType Leaf) { Remove-Item -LiteralPath $jar }
+    }
+    foreach ($mod in ($activePins | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath (Join-Path $cache $mod.Hash) -Destination (Join-Path $destination $mod.Name)
     }
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
-        # replace an earlier build, which may carry another version in its name
-        Get-ChildItem -Path (Join-Path $destination $localMod.Pattern) -File | Remove-Item
         Copy-Item -LiteralPath $localMod.Path -Destination $destination
     }
     if ($loaderEntry.Success) {

@@ -18,3 +18,7 @@
 	path = mods/ars-meteorites
 	url = https://github.com/ajtn123/Ars-Meteorites.git
 	branch = 26.1.2
+[submodule "mods/applied-energistics-2"]
+	path = mods/applied-energistics-2
+	url = https://github.com/ajtn123/Applied-Energistics-2.git
+	branch = 26.1.2-gto

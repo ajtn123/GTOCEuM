@@ -12,5 +12,13 @@
         "task": "shadowJar",
         "jar": "build/libs/ars_nouveau-26.1.2-*-gto.jar",
         "side": "both"
+    },
+    {
+        "name": "Applied Energistics 2 GTO Edition",
+        "project": "mods/applied-energistics-2",
+        "task": "jar",
+        "jar": "build/libs/appliedenergistics2-*-gto.jar",
+        "side": "both",
+        "replaces": "applied-energistics-2.pw.toml"
     }
 ]
