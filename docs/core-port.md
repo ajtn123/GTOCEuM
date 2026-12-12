@@ -41,7 +41,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 ## Port order
 
 1. **Foundation.** Done. The core compiles against the GregTech fork from Maven Local, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from Maven Local.
-2. **Materials.** Mostly done; see [Materials](#materials).
+2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.**
 5. **Recipe types and recipes.**
@@ -60,6 +60,39 @@ Ported:
 - The `LEGEND` and `COSMIC` rarities, as NeoForge enum extensions.
 - The three extra fluid storage keys.
 - 1,418 materials from `MagicMaterial`, `MaterialA`, `MaterialB`, `MaterialC`, `MaterialSpaceEra` and `MaterialComposite`, under `gtoceum_core`. None share a name with GregTech Modern 8's 657 materials.
+- `GTMaterialExtend`: GTOCore's four new materials (Amprosium, Platinum Metal, Palladium Metal, Naquadah Oxide Mixture) and its edits to GregTech's materials. These edits are flags, properties, components, ore byproducts, plasmas, high-pressure gases and carcinogen hazards.
+- `MaterialIgnored`: item forms that GTOCore leaves out, and the other mods' items that GregTech uses in their place.
+
+### Editing GregTech's materials
+
+The core needs no GregTech fork hook for this. GregTech Modern 8's `PostMaterialEvent` allows flag and property edits, and its tag prefixes take a new generation condition and ignored materials. The core listens at `HIGH` priority. NeoForge runs each priority for every mod before the next one, so the core's edits come after GregTech's own `HIGHEST` setup and before its alloy blast pass at `NORMAL`, which reads GTOCore's `DISABLE_ALLOY_PROPERTY` flags.
+
+**Neutronium and Amprosium.** GTOCore's swap is kept (user decision, 2026-12-12). At mod construction, the core declares Amprosium and assigns it to `GTMaterials.Neutronium`. `GTOMaterials.Neutron` keeps GregTech's `gtceu:neutronium`. GregTech reads the field only later, when it builds materials, recipes and tools. So its Neutronium recipes, the miner's and tool helper's pickaxe, the coated rotors and the Neutronium tool tier all use Amprosium, as in GTO. Neutron gets GTOCore's blast temperature of 17,690 K, its tools and rotor, and its coin.
+
+**Differences from GTOCore.** GregTech Modern 8 refuses to overwrite a property, so:
+- blast, tool, rotor, wire and hazard properties are removed before they are set;
+- ore properties are added only to materials that have none;
+- fluid, dust and ingot properties are added only where they are missing, which keeps GregTech Modern 8's own fluids.
+
+Rhodium-Plated Palladium does not get `DISABLE_ALLOY_PROPERTY`, because GTOCore also removes its blast property, which that flag requires.
+
+**Other mods' items.** These are looked up by ID, and only when their mod is loaded:
+- AE2: Fluix, Certus Quartz, ender dust;
+- Stellaris: Desh's raw ore, raw ore block, ingot and block;
+- Botania, Extra Botany and Masterful Botany: the metals, gems and blocks;
+- Ars Nouveau: the Source Gem.
+
+Stellaris has no Ostrum, Calorite, Etrium, steel, iron plate or iron rod items, and World of Silence has no soul crystal, soul dust or resonarium. GregTech makes those items itself.
+
+**Removed or changed in GregTech.** Rhodium-Plated Palladium loses its blast property, and with it GregTech's electric blast furnace recipe. GTOCore's own recipe comes in step 5.
+
+**Checks.** The pack's warnings and errors matched the run without these changes. The new tiny and small dust conditions removed no recipe that logs a warning. GameTest `gtoceum_core:gto_material_edits` checks:
+- the Neutronium field and the components that use it;
+- Neutron's blast temperature;
+- the alloy blast ordering and Rhodium-Plated Palladium's blast removal;
+- Oxygen's high-pressure gas;
+- the small and tiny dust conditions;
+- AE2's fluix crystal and Stellaris' Desh ingot standing in for GregTech's items.
 
 Changes from GTOCore:
 
@@ -71,8 +104,7 @@ Not ported yet:
 
 | Part | What it does | When |
 | --- | --- | --- |
-| `GTMaterialExtend` | 357 edits to GregTech's own materials. It also replaces GregTech's Neutronium with Amprosium, so GTOCore's references to Neutronium, such as Hyper Fuel 3's components, mean Amprosium. | With a GregTech fork hook for material edits. Until then, those references use GregTech's Neutronium. |
-| `MaterialIgnored` | Item forms that GTOCore leaves out for some materials | With a GregTech fork hook, as it edits GregTech's materials |
+| `MaterialIgnored`'s GTOCore items | The Neutron coin, Kevlar fiber and woven Kevlar replace generated items | Step 4, with the items |
 | `MaterialPostInit` | Layered block icon sets, fiber extrusion temperatures and wire voltages | With the recipes that use them |
 | `MaterialType` | GTOCore's material classification, from its recipe generator | Step 5 |
 | Textures and renderers | GTO's icon set textures, halo and cosmic renderers, and shader models | When GTO answers about textures, and with Render Blender |
@@ -90,6 +122,10 @@ Not ported yet:
 
 Items for a GregTech material register under `gtceu`, as GregTech Modern 8 does for every prefix; for example, copper gets `gtceu:curved_copper_plate`.
 
+GTOCore's conditions for GregTech's prefixes are ported too:
+- tiny and small dust only for materials that have another property besides dust, or GTOCore's `GENERATE_TINY_DUST` or `GENERATE_SMALL_DUST` flag;
+- no hot ingots for composite materials.
+
 Not ported yet:
 
 | Part | When |
@@ -97,7 +133,6 @@ Not ported yet:
 | The ore prefixes for planet and modded stones | Step 7, with the stones |
 | Ion membranes | With the electrochemistry machines |
 | Connecting rods | With the bio-oscillation generator |
-| GTOCore's changes to GregTech's tiny dust, small dust and hot ingot conditions | With a GregTech fork hook |
 | The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
 
 The item textures are GTO's and wait for GTO's answer, so these items show missing textures.
@@ -114,4 +149,4 @@ Rerun it after porting anything with names. GTO's built language file names 76 m
 
 Before building the core, run `publishToMavenLocal` in `mods/gregtech-modern`. Then delete the sources jar it leaves in `build/libs/`, because `scripts/stage-pack.ps1` expects one GregTech jar there.
 
-The pack smoke test (`scripts/stage-pack.ps1 -BuildLocalMods` with `JAVA_HOME` set to JDK 25, then `dev.ps1 runGameTestServer "-Pgame_run_root=<runRoot>"` in `core/`) runs the core's GameTests in the full pack. Each step adds GameTests for what it ports. `gtoceum_core:gto_materials` checks that every declared material registers, and checks Desh's properties, element, ingot item and Chinese name. `gtoceum_core:gto_tag_prefixes` checks a catalyst's durability, component parts, copper's curved plate and both language files.
+The pack smoke test (`scripts/stage-pack.ps1 -BuildLocalMods` with `JAVA_HOME` set to JDK 25, then `dev.ps1 runGameTestServer "-Pgame_run_root=<runRoot>"` in `core/`) runs the core's GameTests in the full pack. Each step adds GameTests for what it ports. `gtoceum_core:gto_materials` checks that every declared material registers, and checks Desh's properties, element, ingot item and Chinese name. `gtoceum_core:gto_tag_prefixes` checks a catalyst's durability, component parts, copper's curved plate and both language files. `gtoceum_core:gto_material_edits` checks the edits to GregTech's materials.

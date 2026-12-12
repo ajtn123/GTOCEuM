@@ -10,14 +10,17 @@
 //   language files.
 // - Left out until their parts are ported: the ore prefixes for planet and modded stones (worldgen), ion membranes
 //   (electrochemistry), connecting rods (the bio-oscillation generator), the radioactive halo renderer of particle
-//   sources, excited targets and breeder rods, and init()'s changes to GregTech's tiny dust, small dust and hot ingot
-//   conditions.
+//   sources, excited targets and breeder rods.
+// - init()'s changes to GregTech's tiny dust, small dust and hot ingot conditions are in modifyGregTechPrefixes(),
+//   which runs in GregTech Modern's PostMaterialEvent, once GregTech's prefixes are registered. needSmall() counts
+//   GregTech Modern 8's property keys, as MaterialProperties does not expose its map; GTOLib's keys do not exist here.
 package dev.gtoceum.core.api.data.tag;
 
 import java.util.regex.Pattern;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlag;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
@@ -213,6 +216,32 @@ public final class GTOTagPrefix {
     private GTOTagPrefix() {}
 
     public static void init() {}
+
+    /**
+     * A material gets tiny and small dust only if it has another property besides dust, or GTOCore's flag for it.
+     */
+    private static boolean needSmall(Material material) {
+        int size = 0;
+        for (var key : COUNTED_PROPERTIES) {
+            if (material.hasProperty(key)) size++;
+        }
+        return size > 1;
+    }
+
+    private static final PropertyKey<?>[] COUNTED_PROPERTIES = { PropertyKey.BLAST, PropertyKey.ALLOY_BLAST,
+            PropertyKey.DUST, PropertyKey.FLUID_PIPE, PropertyKey.FLUID, PropertyKey.GEM, PropertyKey.INGOT,
+            PropertyKey.POLYMER, PropertyKey.ITEM_PIPE, PropertyKey.ORE, PropertyKey.TOOL, PropertyKey.ARMOR,
+            PropertyKey.ROTOR, PropertyKey.WIRE, PropertyKey.WOOD };
+
+    public static void modifyGregTechPrefixes(PostMaterialEvent event) {
+        TagPrefix.dustTiny.value().generationCondition(TagPrefix.Conditions.hasDustProperty
+                .and(mat -> needSmall(mat) || mat.hasFlag(GTOMaterialFlags.GENERATE_TINY_DUST)));
+        TagPrefix.dustSmall.value().generationCondition(TagPrefix.Conditions.hasDustProperty
+                .and(mat -> needSmall(mat) || mat.hasFlag(GTOMaterialFlags.GENERATE_SMALL_DUST)));
+        TagPrefix.ingotHot.value().generationCondition(TagPrefix.Conditions.hasBlastProperty
+                .and(mat -> mat.getProperty(PropertyKey.BLAST).getBlastTemperature() > 1750)
+                .and(mat -> !mat.hasFlag(GTOMaterialFlags.COMPOSITE_MATERIAL)));
+    }
 
     private static TagPrefixEntry component(String name, String tagPath, long amount) {
         return REGISTRATE.tagPrefix(name)

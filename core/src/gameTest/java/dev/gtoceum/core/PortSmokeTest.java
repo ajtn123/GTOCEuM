@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
@@ -42,6 +43,7 @@ import org.slf4j.Logger;
 
 import dev.gtoceum.core.api.data.material.MaterialExtras;
 import dev.gtoceum.core.common.data.GTOElements;
+import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
@@ -57,6 +59,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "datapack_reload"), PortSmokeTest::checkReload);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_materials"), PortSmokeTest::checkMaterials);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tag_prefixes"), PortSmokeTest::checkTagPrefixes);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_material_edits"), PortSmokeTest::checkMaterialEdits);
         });
     }
 
@@ -120,6 +123,57 @@ public final class PortSmokeTest {
             for (var key : List.of("tag_prefix.gtoceum_core.catalyst", "material.gtoceum_core.co_ac_ab")) {
                 helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
             }
+        }
+        helper.succeed();
+    }
+
+    // GTOCore's edits to GregTech's materials and item forms (GTMaterialExtend, MaterialIgnored, GTOTagPrefix).
+    private static void checkMaterialEdits(GameTestHelper helper) {
+        var amprosium = Identifier.fromNamespaceAndPath(GtoceumCore.ID, "amprosium");
+        helper.assertTrue(GTMaterials.Neutronium.getId().equals(amprosium),
+            "GregTech's Neutronium field must be Amprosium, was " + GTMaterials.Neutronium.getId());
+        var neutron = GTOMaterials.Neutron.get();
+        helper.assertTrue(neutron.getResourceLocation().equals(Identifier.fromNamespaceAndPath("gtceu", "neutronium")),
+            "Neutron must be GregTech's neutronium");
+        helper.assertTrue(neutron.getProperty(PropertyKey.BLAST).getBlastTemperature() == 17690,
+            "Neutron must take GTOCore's blast temperature");
+        helper.assertTrue(GTMaterials.RutheniumTriniumAmericiumNeutronate.get().getMaterialComponents().stream()
+                .anyMatch(stack -> stack.material() == GTOMaterials.Amprosium.get()),
+            "Ruthenium Trinium Americium Neutronate must contain Amprosium");
+        helper.assertFalse(ChemicalHelper.get(TagPrefix.ingot.get(), GTOMaterials.Amprosium.get()).isEmpty(),
+            "Amprosium must have an ingot");
+
+        // Flags set in PostMaterialEvent at HIGH must be read by GregTech's alloy blast pass at NORMAL
+        helper.assertFalse(GTMaterials.YttriumBariumCuprate.hasProperty(PropertyKey.ALLOY_BLAST),
+            "Yttrium Barium Cuprate must not get an alloy blast property");
+        helper.assertFalse(GTMaterials.RhodiumPlatedPalladium.hasProperty(PropertyKey.BLAST),
+            "Rhodium-Plated Palladium must lose its blast property");
+        helper.assertTrue(GTMaterials.Seaborgium.hasProperty(PropertyKey.INGOT)
+                && GTMaterials.Seaborgium.hasProperty(PropertyKey.HAZARD), "Seaborgium must have an ingot and a hazard");
+        helper.assertTrue(GTMaterials.Oxygen.get().getFluid(GTOFluidStorageKey.HIGH_PRESSURE_GAS)
+                == GTOMaterials.HighPressureOxygen.get().getFluid(), "Oxygen's high-pressure gas must be GTOCore's");
+
+        // Dust-only materials get tiny and small dust only with GTOCore's flags
+        var sodiumHydroxide = GTMaterials.SodiumHydroxide.get();
+        helper.assertFalse(ChemicalHelper.get(TagPrefix.dustTiny.get(), sodiumHydroxide).isEmpty(),
+            "Sodium hydroxide must keep its tiny dust");
+        helper.assertTrue(ChemicalHelper.get(TagPrefix.dustSmall.get(), sodiumHydroxide).isEmpty(),
+            "Sodium hydroxide must have no small dust");
+        helper.assertFalse(ChemicalHelper.get(TagPrefix.dustSmall.get(), GTMaterials.Iron.get()).isEmpty(),
+            "Iron must keep its small dust");
+
+        // Other mods' items stand in for GregTech's
+        if (ModList.get().isLoaded("ae2")) {
+            helper.assertTrue(ChemicalHelper.get(TagPrefix.gem.get(), GTOMaterials.Fluix.get()).getItem()
+                == BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("ae2", "fluix_crystal")),
+                "Fluix's gem must be AE2's fluix crystal");
+        }
+        if (ModList.get().isLoaded("stellaris")) {
+            helper.assertTrue(ChemicalHelper.get(TagPrefix.ingot.get(), GTOMaterials.Desh.get()).getItem()
+                == BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("stellaris", "desh_ingot")),
+                "Desh's ingot must be Stellaris's");
+            helper.assertFalse(BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(GtoceumCore.ID,
+                "desh_ingot")), "GregTech must not make a Desh ingot");
         }
         helper.succeed();
     }
