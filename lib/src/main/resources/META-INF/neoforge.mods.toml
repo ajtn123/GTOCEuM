@@ -1,0 +1,21 @@
+license = "LGPL-3.0 AND PolyForm-Noncommercial-1.0.0"
+
+[[mods]]
+modId = "gtoceum_lib"
+version = "${mod_version}"
+displayName = "GTOCEuM Lib"
+description = "Ports of GregTech Odyssey's libraries (DataSyncLib, GTOUtils, GTORenders) under their original licenses."
+
+[[dependencies.gtoceum_lib]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtoceum_lib]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},26.2)"
+ordering = "NONE"
+side = "BOTH"

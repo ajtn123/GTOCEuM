@@ -20,5 +20,12 @@
         "jar": "build/libs/appliedenergistics2-*-gto.jar",
         "side": "both",
         "replaces": "applied-energistics-2.pw.toml"
+    },
+    {
+        "name": "GTOCEuM Lib",
+        "project": "lib",
+        "task": "jar",
+        "jar": "build/libs/gtoceum-lib-*.jar",
+        "side": "both"
     }
 ]

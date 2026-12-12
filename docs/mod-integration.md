@@ -169,9 +169,9 @@ The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and it
 | Project | Remaining work |
 | --- | --- |
 | GTOCore and GTOLib | Port or implement gameplay registrations, machine rules, recipes, quests, and integrations. The development pack uses the GTOCEuM bootstrap core. |
-| DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus. |
-| GTOUtils | Restore the per-level indexes and queries used by the core. |
-| GTORenders | Restore halos, particles, effects, and related rendering hooks. |
+| DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus, when needed, into `lib/` under the LGPL 3.0. [GTOCEuM Lib](../lib/README.md) |
+| GTOUtils | Restore the per-level indexes and queries used by the core, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
+| GTORenders | Restore halos, particles, effects, and related rendering hooks, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
 | Ad Astra: Rocketed | Recreate the tier 5–7 progression with Stellaris modules and GTOCEuM server-side travel rules. [Port assessment](forks/stellaris.md) |
 | Botarium, Duplicationless, Event Wrapper, and Render Blender | Trace their retained consumers and decide which APIs need adapters or separate ports. |
 

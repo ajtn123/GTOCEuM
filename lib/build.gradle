@@ -1,0 +1,41 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+group = 'dev.gtoceum'
+version = mod_version
+base.archivesName = 'gtoceum-lib'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = neo_version
+
+    mods {
+        gtoceum_lib {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [
+        minecraft_version: minecraft_version,
+        neo_version: neo_version,
+        mod_version: mod_version,
+    ]
+    inputs.properties(metadata)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
+
+tasks.named('jar', Jar) {
+    // Ported code keeps its original license; the jar carries every license text and the required notices.
+    from('LICENSES') {
+        into 'META-INF/LICENSES'
+    }
+    from('NOTICE.md') {
+        into 'META-INF'
+    }
+}
