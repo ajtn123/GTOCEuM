@@ -98,7 +98,7 @@ Done on `26.1.2-gto`:
 
 - Least-loss energy routing (`6d8de1f4`, from `be6fd3dc`): energy reaches each receiver by the route with the least cable loss, then the fewest cables. The rest of that commit is already GregTech Modern 8 behaviour (over-voltage clamping and heat, 40 heat per extra amp, lossless wire loss) or GTO's own energy API and tooltips. GTO's round-robin start point for energy and fluid nets (`8fd14b2b`) is not ported, by decision: nets keep feeding the nearest receivers first.
 - The `dualChamberPressurizationMode` option (`c5f936cc`, from `64c54f59`). The default, 1, is GregTech Modern 8's rule; GTOCore uses 1 on easy and normal and 3 on expert, so the pack's core sets it.
-- Not from GTO: the `recipeDurationMultiplier` and `generatorDurationMultiplier` options (`3a9582cc`), both 1 by default. The first scales every recipe in GregTech machines, including steam, primitive, multiblock and research recipes; the second scales generator and boiler fuel, and with it the energy or steam per unit of fuel. They apply when a machine starts a recipe, before overclocking, and the recipe viewer shows the scaled time. GregTech Modern 8, GTO and GTOCore have no such option.
+- Not from GTO: the `recipeDurationMultiplier` and `generatorDurationMultiplier` options (`3a9582cc`), both 1 by default. The first scales every recipe in GregTech machines, including steam, primitive, multiblock and research recipes; the second scales generator and boiler fuel, and with it the energy or steam per unit of fuel. They apply when a machine starts a recipe, before overclocking, and the recipe viewer shows the scaled time (in a live client, an HV centrifuge recipe read 16 s at 1 and 32 s at 2, with its total EU doubled). GregTech Modern 8, GTO and GTOCore have no such option.
 - Not ported, by decision: the multiblock energy reserve (`7f49130b`), which moves a GTOCore buffer into GT and draws from hatches less often. In GregTech Modern 8 it brings no speed gain, while it empties hatches up to 10 ticks early and loses its buffer when the controller is broken. The 256, 1,024 and 4,096 A laser hatches are already in GregTech Modern 8.
 
 - Forming error messages (`33403902`, from `a1932ad5`). A multiblock that is not formed when its chunk loads tells its owner's team where it is. Members who are offline get the message when they join. Placing a controller sends nothing. The `sendMultiblockErrorMessages` option turns this off. GTO's pattern error wording does not apply, because GregTech Modern 8 rewrote pattern errors. GTOCore's in-world highlight and client command are not ported.
@@ -167,6 +167,8 @@ Capability invalidation and caching, not from GTO:
 - With that in place, GregTech caches the neighbours it transfers to on most ticks: item and energy route ends and their covers, auto-output sides, the sides buses and hatches push to or pull from, and the sides energy containers output to (`3d537730`). Server thread samples in the benchmark fell from 1,046 to 901, and capability lookups from 196 to 34. Laser and optical pipe handlers still appear only once their net forms; GregTech does not cache them.
 - GTO's slower auto-output is the `autoIOInterval` option, noted in step 2. With the caches, setting it to 20 cuts the benchmark's auto-output samples from 160 to 107 but its server thread only from 901 to 881, as each cycle then moves more.
 
+Datapack reload, not from GTO: `/reload` failed with "Trying to access unbound tag `c:acidic_osmium_solution`". In 26.1 a reload binds the tags it loads only after the recipe manager has applied its recipes, and GregTech's `c:<fluid>` tags are new on each reload, so they are unbound until then. GregTech regenerated its child recipes, such as the distillery recipes made from distillation tower ones, and filled its recipe lookups at the end of `RecipeManager.apply`, which reads tag contents. It now does that when the server finalizes the recipes, after binding the tags, on the first load and on every reload (`fa8ab8ef`). `DatapackReloadTest` reloads and checks a regenerated distillery recipe and the distillation tower lookup.
+
 Not ported: GTO's own tick scheduler (`97986473`, `34237414`), its structure memory and loading work (`9395cd84`, `85074828`, `35f2d398`), its recipe handler rewrite (`7a3454bc`, `cdaf49f5`) and its AE2-keyed material maps (`bf574e3b`) belong to systems GregTech Modern 8 replaced or lacks. Its binary components on the wire (`48bac095`) are already how 26.1 sends components. Its front-only energy output (`a0d48f52`) is not ported, by decision: GregTech Modern 8 looks up neighbours only on the sides that output, so it saves nothing, and it would stop machines without a front, and other mods' containers, outputting from their other sides.
 
 Visuals:
@@ -178,9 +180,9 @@ Visuals:
 
 ## Verification
 
-- **GameTests:** `runGameTestServer` keeps passing (248 at `3d537730`). Add a test for each mechanic in step 2.
+- **GameTests:** `runGameTestServer` keeps passing (249 at `fa8ab8ef`). Add a test for each mechanic in step 2.
 - **Parity:** every remaining GTO-class difference in the report is listed here with its reason.
-- **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test) It passed after step 2, with the GregTech jar from `8fe08a68`.
+- **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test) It passed after step 2, with the GregTech jar from `8fe08a68`, and again with the jar from `fa8ab8ef`, including a datapack reload (`-Ppack_smoke_reload=true`).
 
 ## Licenses
 

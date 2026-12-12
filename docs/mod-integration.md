@@ -182,7 +182,7 @@ The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and it
 | Ars Nouveau GTO Edition | The `26.1.2` branch starts from Ars Nouveau 5.4.1 at `9f77918`. The latest upstream GTO Edition commit, `dd90ba32`, is the behavior reference. | The pack stages published `26.1.2-gto` at `f33a3c902`, including large Source jars and the optional AE2 Source network integration. [Port notes](forks/ars-nouveau-gto.md) |
 | Applied Energistics 2 GTO Edition | The `26.1.2-gto` branch starts from upstream AE2 `26.1.15-beta` at `7760419`. | The local build ports partial batch dispatch, pattern provider returns, network-first interface delivery, 64-bit transfers, terminal freeze and pins, the wireless access hook, and the brushable Sky Stone block. Core supplies archaeology placement and rewards, recipes, quests, and machine-specific rules. Facility management still needs work. [AE2 port notes](forks/applied-energistics-2.md) · [Upstream fallback pin](../pack/mods/applied-energistics-2.pw.toml) |
 | Botania GTO Edition | Botania Revived 2.0.2 | On hold until GTO settles its magic progression. The adopted Botania stack stays available for pack dependency testing. [Dependencies, progress, and test status](forks/botania.md) |
-| GregTech Modern GTO Edition | The `26.1.2` branch starts from upstream GregTech Modern 8.0.0 at `d49b4309`. The GTO edition's gameplay is rebuilt on `26.1.2-gto`, with 26.11.29 as the behavior reference. | Standalone port runs. The dedicated server and the client load worlds, and all 242 GameTests pass. The integrations with pack mods are ported, and bloom matches upstream. The GTO gameplay port is in progress. [Port status](forks/gregtech-modern.md) · [GTO port plan](forks/gregtech-modern-gto.md) |
+| GregTech Modern GTO Edition | The `26.1.2` branch starts from upstream GregTech Modern 8.0.0 at `d49b4309`. The GTO edition's gameplay is rebuilt on `26.1.2-gto`, with 26.11.29 as the behavior reference. | Standalone port runs. The dedicated server and the client load worlds, and all 249 GameTests pass. The integrations with pack mods are ported, and bloom matches upstream. The GTO gameplay port is in progress. [Port status](forks/gregtech-modern.md) · [GTO port plan](forks/gregtech-modern-gto.md) |
 | ExtendedAE GTO Edition | Upstream ExtendedAE 1.1.1 staged. 1.1.2 passed a dedicated-server smoke test with AE2 26.1.15-beta. | Convert the `expatternprovider` namespace references and verify the GTO transfer, providers, assemblers, and wireless behavior. Port the remaining add-on changes against the selected AE2 interface. [AE2 investigation](forks/applied-energistics-2.md#dependents-and-gaps) · [Pack pin](../pack/mods/ex-pattern-provider.pw.toml) |
 | Building Gadgets 2 GTO fork | Upstream Building Gadgets 2 26.1.2.4 | The current GTO pack uses the regular mod with a GTOCore Template Manager integration. The newer Matter Manipulator fork is a separate port choice. [Dependency and port assessment](forks/building-gadgets.md) |
 
@@ -271,17 +271,24 @@ These are the original pack's optimization projects, for reference.
 | Bilingual Tooltips 1.0.1 | Read translation files as JSON objects so repeated keys behave like Minecraft's loader. The full client recovered a JEI Chinese tooltip from a previously skipped file. [Current NeoForge 26.1.2 release](https://modrinth.com/mod/bilingual-tooltips/version/zr31Fk2l) |
 | Minecraft 26.1.2 | Skip the two missing legacy aliases for the profiling prompt and lava-source gamerule during client reload. Existing translations for the current keys are preserved. |
 
+## Data fixes
+
+GTOCEuM Core upgrades these files as they are read, so no third-party files are copied. `LegacyDataFixes` handles data files and tags, and `RecipeFixes` handles recipes through NeoForge's `ModifyRecipeJsonsEvent`. The pack smoke test checks them.
+
+| Source | Pack-side change |
+| --- | --- |
+| When Dungeons Arise 2.1.71 | Five advancements wrote their icons as `{"item": ...}`, the pre-1.20.5 format. They are read as `{"id": ...}`, which also restores `find_plague_asylum`, a child of one of them. The `ignores_ensnaring` entity tag listed `minecraft:potion`, which 1.21.5 split, so the tag and its predicate failed to load. It now lists the splash and lingering potions. |
+| Factory Blocks 1.4.2 | Its two Chipped workbench recipes load only when Chipped is installed. Chipped is not in the pack. |
+| Apothic Enchanting 2.1.0 | NeoForge 26.1 loads every file in `loot_modifiers` as a modifier, so the old `neoforge:global_loot_modifiers` list file is skipped. Apothic's `warden_tendril` modifier loads from its own file either way. |
+
 ## Open integration checks
 
 | Area | Finding or remaining check |
 | --- | --- |
-| When Dungeons Arise | Missing tag references and skipped advancements. |
-| Factory Blocks | Two Chipped workbench recipes were skipped. A 26.1.2 NeoForge Chipped artifact remains unverified. |
-| Apothic Enchanting and Mixin | The logs report a loot modifier parse error and an invalid Mixin refmap. |
-| Botania and Shrink | Client resource loading reports missing models in Botania's optional Sophisticated Storage integration and invalid powered-device models in Shrink. |
-| FTB Library entity icons | Client resource loading reports missing icon settings for some Ars Nouveau and other modded entities. |
-| GregTech datapack reload | GregTech Modern's recipe cloning fails on the unbound `c:acidic_osmium_solution` fluid tag during live reload. [Observed in the Ars Meteorites pack check](forks/ars-meteorites.md#local-build-and-pack-check) |
-| Stellaris and World of Silence | The client entity-icon loader reports missing settings for several mobs. |
+| When Dungeons Arise | `find_fishing_hut` and `find_thornborn_towers` name `find_small_prairie_house` as their parent, which the mod does not ship, so they stay unloaded. |
+| Botania and Shrink | Client item definitions fail to parse, without visible effect. Botania's optional Sophisticated Storage chests and barrels reference Sophisticated Storage's model types, and those items are not registered without that mod, which is not in the pack. Shrink ships two stray model files in `items/` with no matching items. Its real `shrinking_device` definition keeps the pre-1.21.4 `overrides`, which 26.1 ignores, so the device always shows its powered texture. |
+| Mixin refmaps | The "could not be read" warnings are harmless, because 26.1 runs with Mojang names and nothing is remapped. The single "Invalid REFMAP JSON" error comes from AE2 Toggleable View Cell, whose Mixin config names an empty refmap. It does not come from Apothic. |
+| FTB Library entity icons | FTB Library logs missing icon settings for Ars Nouveau, Botania and its add-ons, Stellaris and World of Silence mobs only in development mode, then falls back to its default icon. Players do not see these messages. World of Silence also lacks models for two sculk slime spawn eggs. |
 | Pack gameplay | Full GTO progression, replacement behavior, and multiplayer compatibility need later checks. |
 
-Run `scripts/stage-pack.ps1` and `dev.ps1 runGameTestServer runData` to reproduce the smoke tests. Use `-Ppack_smoke_nanny=true` for NaNny's event handlers, `-Ppack_smoke_vanilla_crafting_table=true` for the vanilla crafting-table recipe, and comma-separated `-Ppack_smoke_items` and `-Ppack_smoke_recipes` to check specific IDs. [Setup guide](../README.md)
+Run `scripts/stage-pack.ps1` and `dev.ps1 runGameTestServer runData` to reproduce the smoke tests. Use `-Ppack_smoke_nanny=true` for NaNny's event handlers, `-Ppack_smoke_reload=true` for a datapack reload as `/reload` runs it, `-Ppack_smoke_vanilla_crafting_table=true` for the vanilla crafting-table recipe, and comma-separated `-Ppack_smoke_items` and `-Ppack_smoke_recipes` to check specific IDs. [Setup guide](../README.md)
