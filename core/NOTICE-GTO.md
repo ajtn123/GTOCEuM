@@ -12,15 +12,17 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
 - Ported so far:
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;
-  - the plain items and blocks, the coil types and the block tier maps.
+  - the plain items and blocks, the coil types and the block tier maps;
+  - the fluids, effects and damage types.
 
-  They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.api.data.material` and `dev.gtoceum.core.api.data.tag`.
+  They are in `dev.gtoceum.core.common.data`, `dev.gtoceum.core.common.block`, `dev.gtoceum.core.common.effect`, `dev.gtoceum.core.api.data.material` and `dev.gtoceum.core.api.data.tag`.
 - The language files `../localization/gtoceum_core/en_us.json` and `zh_cn.json`, packed into the jar as `assets/gtoceum_core/lang/`, hold texts from GTOCore's sources and generated language files, written by `scripts/core-port/gen_lang.py`. They are under the same license. JSON has no comments, so this notice states it for them.
-- These files come from GTOCore's generated resources, written by `scripts/core-port/port_items.py` and `port_blocks.py`, and are under the same license:
+- These files come from GTOCore's generated resources, written by `scripts/core-port/port_items.py`, `port_blocks.py` and `port_fluids.py`, and are under the same license:
   - the blockstates in `src/main/resources/assets/gtoceum_core/blockstates/`;
   - the models in `src/main/resources/assets/gtoceum_core/models/`;
   - the client item definitions in `src/main/resources/assets/gtoceum_core/items/`;
-  - the item and block tags in `src/main/resources/data/*/tags/`;
-  - the block loot tables in `src/main/resources/data/gtoceum_core/loot_table/`.
+  - the item, block and fluid tags in `src/main/resources/data/*/tags/`;
+  - the block loot tables in `src/main/resources/data/gtoceum_core/loot_table/`;
+  - the damage types in `src/main/resources/data/gtoceum_core/damage_type/`.
 
 GTOCore's textures are licensed under CC BY-NC-SA 4.0 and its quest texts are All Rights Reserved. GTOCEuM Core contains neither yet.

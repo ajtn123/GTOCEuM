@@ -29,6 +29,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +43,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -53,7 +56,9 @@ import dev.gtoceum.core.api.lang.ItemTooltips;
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.block.CoilType;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOEffects;
 import dev.gtoceum.core.common.data.GTOElements;
+import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -74,6 +79,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_material_edits"), PortSmokeTest::checkMaterialEdits);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_items"), PortSmokeTest::checkItems);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_blocks"), PortSmokeTest::checkBlocks);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_fluids"), PortSmokeTest::checkFluids);
         });
     }
 
@@ -251,6 +257,53 @@ public final class PortSmokeTest {
             }
         }
         helper.succeed();
+    }
+
+    // GTOCore's fluids, buckets, effects and damage types, and what Gelid Cryotheum and Blazing Pyrotheum do to mobs.
+    private static void checkFluids(GameTestHelper helper) {
+        var xpJuice = GTOFluids.XP_JUICE.get().getSource();
+        helper.assertTrue(xpJuice.defaultFluidState().is(Tags.Fluids.EXPERIENCE), "XP juice must be an experience fluid");
+        helper.assertTrue(xpJuice.getFluidType().getDescriptionId().equals("fluid.gtoceum_core.xp_juice"),
+            "Unexpected fluid name key " + xpJuice.getFluidType().getDescriptionId());
+        helper.assertTrue(BuiltInRegistries.ITEM.getKey(xpJuice.getBucket()).equals(core("xp_juice_bucket")),
+            "XP juice must have its bucket");
+        helper.assertTrue(BuiltInRegistries.ITEM.getKey(GTOFluids.GELID_CRYOTHEUM.get().getBucket()).equals(core("gelid_cryotheum_bucket")),
+            "Gelid Cryotheum must have its bucket");
+        helper.assertTrue(GTOEffects.MYSTERIOUS_BOOST.isBound() && GTOEffects.LARGE_MYSTERIOUS_BOOST.isBound(),
+            "GTOCore's effects must be registered");
+        var damageTypes = helper.getLevel().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
+        for (var id : List.of("generic", "machine_heat_wave", "blast_furnace", "blazing_plasma", "drone")) {
+            helper.assertTrue(damageTypes.get(ResourceKey.create(Registries.DAMAGE_TYPE, core(id))).isPresent(),
+                "Missing damage type " + id);
+        }
+        for (var lang : List.of("en_us", "zh_cn")) {
+            var names = readLang(lang);
+            for (var key : List.of("fluid.gtoceum_core.xp_juice", "block.gtoceum_core.xp_juice",
+                    "item.gtoceum_core.gelid_cryotheum_bucket", "effect.gtoceum_core.mysterious_boost",
+                    "death.attack.blazing_plasma", "gtoceum_core.death.attack.machine_heat_wave")) {
+                helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
+            }
+        }
+
+        var cold = new BlockPos(0, 1, 0);
+        var hot = new BlockPos(0, 1, 3);
+        helper.setBlock(cold, BuiltInRegistries.BLOCK.getValue(core("gelid_cryotheum")));
+        helper.setBlock(hot, BuiltInRegistries.BLOCK.getValue(core("blazing_pyrotheum")));
+        var frozen = helper.spawn(EntityType.IRON_GOLEM, cold);
+        var burnt = helper.spawn(EntityType.IRON_GOLEM, hot);
+        var plasma = ResourceKey.create(Registries.DAMAGE_TYPE, core("blazing_plasma"));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(frozen.getHealth() < frozen.getMaxHealth() && frozen.hasEffect(MobEffects.SLOWNESS),
+                "Gelid Cryotheum must hurt and slow a mob in it");
+            helper.assertTrue(frozen.getLastDamageSource() != null && frozen.getLastDamageSource().is(DamageTypes.FREEZE),
+                "Gelid Cryotheum must freeze");
+            helper.assertTrue(burnt.getLastDamageSource() != null && burnt.getLastDamageSource().is(plasma),
+                "Blazing Pyrotheum must burn with blazing plasma");
+        });
+    }
+
+    private static Identifier core(String path) {
+        return Identifier.fromNamespaceAndPath(GtoceumCore.ID, path);
     }
 
     private static JsonObject readLang(String lang) {

@@ -10,9 +10,9 @@
 // - Vein essences and algae are declared by their item IDs.
 // - Tooltip lines use translatable components; GTOLib's StringUtils colours are TextStyles stand-ins.
 // - Item.Properties.defaultDurability is durability in 26.1.
+// - The Gelid Cryotheum and Blazing Pyrotheum buckets are declared with their fluids, in GTOFluids.
 // - Only the items without an item class or behaviour of their own are ported. Left out until their features:
 //   AffixCanvas: AFFIX_CANVAS.
-//   BucketItem: GELID_CRYOTHEUM_BUCKET, BLAZING_PYROTHEUM_BUCKET.
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
 //   ComponentItem: ORDER, TEMP_ORDER, REALLY_MAX_BATTERY, TRANSCENDENT_MAX_BATTERY, EXTREMELY_MAX_BATTERY,

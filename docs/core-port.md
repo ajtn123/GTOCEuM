@@ -43,7 +43,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 1. **Foundation.** Done. The core compiles against the GregTech fork from Maven Local, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from Maven Local.
 2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
-4. **Items and blocks.** Plain items and blocks are done; see [Items](#items) and [Blocks](#blocks). Fluids, effects and damage types remain.
+4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
 5. **Recipe types and recipes.**
 6. **Machines,** by area, each with GameTests.
 7. **Worldgen and dimensions.**
@@ -180,12 +180,34 @@ Both port scripts record the resource files they write in `scripts/core-port/out
 
 GameTest `gtoceum_core:gto_blocks` checks the block count, a coil's registration and tier, the glass, hermetic and machine casing maps, the mining tags, a casing's drop and both language files.
 
+## Fluids, effects and damage types
+
+`GTOFluids` declares GTOCore's 11 fluids through the core's registrate. Each has a source, a flowing fluid, a block and a bucket, with the same IDs as in GTOCore.
+
+Gelid Cryotheum and Blazing Pyrotheum used their own deferred registers and fluid classes in GTOCore. Those classes only set properties and textures, so the two fluids are now registrate fluids with GTOCore's properties. Their blocks keep their effects on mobs: Gelid Cryotheum slows and freezes, and Blazing Pyrotheum slows and burns with the `blazing_plasma` damage type. Blazing Pyrotheum's client particles (`SolarSurfaceFX`) come with GTOCore's renderers.
+
+The buckets are in the core's item tab until the core has a fluid tab.
+
+`GTOEffects` registers the two Machine God effects. `GTODamageTypes` gives GTOCore's damage sources and their death messages. The machine heat wave source takes the machine's name and temperature in place of GTOLib's `IHeatContainer`.
+
+`scripts/core-port/port_fluids.py` writes the data from GTOCore's generated resources:
+- the fluid blocks' blockstates and models. The two hand-made ones get the particle-only model that registrate makes for a fluid block;
+- the buckets' 26.1 item definitions, as NeoForge `fluid_container` models, keeping GTOCore's upside-down gas bucket for Vapor of Levity;
+- the `c:experience` tag for XP juice, in place of `forge:experience`;
+- the five damage types.
+
+GameTest `gtoceum_core:gto_fluids` checks:
+- the experience tag, the fluid name key and the buckets;
+- that the effects and damage types are registered;
+- the language files;
+- that iron golems in Gelid Cryotheum and Blazing Pyrotheum take the right damage.
+
 ## Language files
 
 `scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` into `localization/gtoceum_core/`, where all of GTOCEuM's language files live (see [`localization/README.md`](../localization/README.md)). Core's build packs them into the jar as `assets/gtoceum_core/lang/`. The texts come from GTOCore:
 - material names: English from the registry path, as GregTech names its own materials, or the explicit name, and Chinese from the builder call;
 - prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls;
-- item and block names, their summary tooltips and the other keys the core uses, from GTOCore's generated language files.
+- item, block, fluid and effect names, summary tooltips, death messages and the other keys the core uses, from GTOCore's generated language files.
 
 Rerun it after porting anything with names. GTO's built language file names 76 materials by hand, and the community GTO-Translations repository corrects 317 English names. GTO-Translations is CC BY-NC-SA 4.0; using it would need its own file and attribution.
 

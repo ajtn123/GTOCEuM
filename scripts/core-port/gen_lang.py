@@ -109,6 +109,21 @@ def keys_used_in_core(en, zh, texts):
         gto_key = 'gtocore.' + key[len(NS) + 1:]
         if gto_key in texts:
             zh[key], en[key] = texts[gto_key]
+    # Death messages that keep GTOCore's names, because the damage types' message IDs name them
+    for path in JAVA.rglob('*.java'):
+        for key in re.findall(r'"(death\.attack\.[a-z0-9_.]+)"', path.read_text(encoding='utf-8')):
+            zh[key], en[key] = texts[key]
+
+
+def fluids(en, zh, generated):
+    """Names of the fluids in core's GTOFluids, with their blocks and buckets, and of the effects in GTOEffects."""
+    source = (JAVA / 'common/data/GTOFluids.java').read_text(encoding='utf-8')
+    for name in re.findall(r'\bfluid\("([a-z0-9_]+)"', source):
+        for kind, key_id in (('block', name), ('fluid', name), ('item', name + '_bucket')):
+            zh[f'{kind}.{NS}.{key_id}'], en[f'{kind}.{NS}.{key_id}'] = generated[f'{kind}.gtocore.{key_id}']
+    source = (JAVA / 'common/data/GTOEffects.java').read_text(encoding='utf-8')
+    for name in re.findall(r'\.register\("([a-z0-9_]+)"', source):
+        zh[f'effect.{NS}.{name}'], en[f'effect.{NS}.{name}'] = generated[f'effect.gtocore.{name}']
 
 
 def fluid_keys(en, zh):
@@ -129,6 +144,7 @@ def main():
     keys_used_in_core(en, zh, texts)
     items(en, zh, generated)
     blocks(en, zh, generated)
+    fluids(en, zh, generated)
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     OUT.mkdir(parents=True, exist_ok=True)
