@@ -16,7 +16,7 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-
+import dev.gtoceum.core.common.data.machines.MultiBlockH;
 
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/petrochemical_plant",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/high_power_casing"
+  }
+}

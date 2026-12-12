@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_void_miner",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_robust_tungstensteel"
+  }
+}

@@ -90,6 +90,19 @@ def blocks(en, zh, generated):
                 raise KeyError(f'GTOCore names no block {block_id}')
 
 
+def machines(en, zh, generated):
+    """Names of the machines the core's ported definitions register, from GTOCore's generated language files, or
+    from the Chinese name the definition carries and the registry name."""
+    call = re.compile(r'\bmultiblock\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"')
+    for path in sorted((JAVA / 'common/data').rglob('*.java')):
+        for name, cn in call.findall(path.read_text(encoding='utf-8')):
+            key, gto_key = f'block.{NS}.{name}', f'block.gtocore.{name}'
+            if gto_key in generated:
+                zh[key], en[key] = generated[gto_key]
+            else:
+                zh[key], en[key] = java_string(cn), english(name)
+
+
 def tag_prefixes(en, zh, texts):
     source = (JAVA / 'api/data/tag/GTOTagPrefix.java').read_text(encoding='utf-8')
     names = set(re.findall(r'(?:tagPrefix|component|target)\("([a-z_]+)"', source))
@@ -152,10 +165,12 @@ def main():
     keys_used_in_core(en, zh, texts)
     items(en, zh, generated)
     blocks(en, zh, generated)
+    machines(en, zh, generated)
     fluids(en, zh, generated)
     recipe_types(en, zh, generated)
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
+    en[f'itemGroup.{NS}.machine'], zh[f'itemGroup.{NS}.machine'] = 'GTOCEuM Core | Machines', 'GTOCEuM 核心 | 机器'
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in (('en_us', en), ('zh_cn', zh)):
         text = json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n'

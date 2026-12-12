@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/advanced_sps_crafting",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/sps_casing"
+  }
+}

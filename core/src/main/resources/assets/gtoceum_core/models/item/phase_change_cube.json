@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/phase_change_cube",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/high_power_casing"
+  }
+}

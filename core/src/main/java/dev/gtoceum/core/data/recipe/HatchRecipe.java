@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import dev.gtoceum.core.common.data.GTOItems;
-
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.config.GTORules;
 

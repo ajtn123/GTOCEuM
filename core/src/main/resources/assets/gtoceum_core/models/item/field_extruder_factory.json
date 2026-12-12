@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/field_extruder_factory",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/high_power_casing"
+  }
+}

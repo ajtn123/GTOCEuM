@@ -1,0 +1,16 @@
+{
+  "parent": "gtceu:block/machine/template/cube_all/sided",
+  "textures": {
+    "all": "gtceu:block/casings/gcym/nonconducting_casing",
+    "overlay_back": "gtoceum_core:block/multiblock/general1/overlay_back_paused",
+    "overlay_back_emissive": "gtoceum_core:block/multiblock/general1/overlay_back_paused_emissive",
+    "overlay_bottom": "gtoceum_core:block/multiblock/general1/overlay_bottom_paused",
+    "overlay_bottom_emissive": "gtoceum_core:block/multiblock/general1/overlay_bottom_paused_emissive",
+    "overlay_front": "gtoceum_core:block/multiblock/general1/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/multiblock/general1/overlay_front_paused_emissive",
+    "overlay_side": "gtoceum_core:block/multiblock/general1/overlay_side_paused",
+    "overlay_side_emissive": "gtoceum_core:block/multiblock/general1/overlay_side_paused_emissive",
+    "overlay_top": "gtoceum_core:block/multiblock/general1/overlay_top_paused",
+    "overlay_top_emissive": "gtoceum_core:block/multiblock/general1/overlay_top_paused_emissive"
+  }
+}

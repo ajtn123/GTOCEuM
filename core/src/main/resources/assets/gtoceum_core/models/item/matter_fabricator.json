@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/matter_fabricator",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/high_power_casing"
+  }
+}

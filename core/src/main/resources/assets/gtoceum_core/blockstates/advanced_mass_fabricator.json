@@ -1,0 +1,190 @@
+{
+  "variants": {
+    "facing=down,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=down,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 90,
+      "y": 90
+    },
+    "facing=down,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 90
+    },
+    "facing=down,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 90,
+      "y": 180
+    },
+    "facing=down,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=down,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 180,
+      "y": 270
+    },
+    "facing=east,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=east,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 270,
+      "y": 180,
+      "z": 90
+    },
+    "facing=east,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 270,
+      "z": 90
+    },
+    "facing=east,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "y": 90
+    },
+    "facing=east,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=north,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "z": 90
+    },
+    "facing=north,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=north,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=north,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=north,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 180,
+      "y": 180,
+      "z": 90
+    },
+    "facing=south,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 180
+    },
+    "facing=south,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "y": 180,
+      "z": 90
+    },
+    "facing=south,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=south,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=south,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "y": 180
+    },
+    "facing=south,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 180,
+      "z": 90
+    },
+    "facing=up,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=up,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 270,
+      "y": 270
+    },
+    "facing=up,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 270,
+      "y": 180
+    },
+    "facing=up,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 270
+    },
+    "facing=up,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=up,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 270,
+      "y": 90
+    },
+    "facing=west,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    },
+    "facing=west,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 90,
+      "z": 90
+    },
+    "facing=west,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "facing=west,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator",
+      "y": 270
+    },
+    "facing=west,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/advanced_mass_fabricator"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/precision_assembly_center",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/iridium_casing"
+  }
+}

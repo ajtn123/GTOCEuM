@@ -1,0 +1,128 @@
+{
+  "variants": {
+    "facing=east,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 180,
+      "y": 270
+    },
+    "facing=east,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=east,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 270,
+      "y": 180,
+      "z": 90
+    },
+    "facing=east,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 270,
+      "z": 90
+    },
+    "facing=east,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "y": 90
+    },
+    "facing=east,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=north,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "z": 90
+    },
+    "facing=north,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=north,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=north,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=north,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 180,
+      "y": 180,
+      "z": 90
+    },
+    "facing=south,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 180
+    },
+    "facing=south,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "y": 180,
+      "z": 90
+    },
+    "facing=south,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=south,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=south,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "y": 180
+    },
+    "facing=south,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 180,
+      "z": 90
+    },
+    "facing=west,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    },
+    "facing=west,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 90,
+      "z": 90
+    },
+    "facing=west,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "facing=west,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber",
+      "y": 270
+    },
+    "facing=west,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/large_crystallization_chamber"
+    }
+  }
+}

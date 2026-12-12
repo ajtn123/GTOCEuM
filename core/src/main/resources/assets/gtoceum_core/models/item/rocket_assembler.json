@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/rocket_assembler",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_clean_stainless_steel"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:sps_crafting",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/fusion/fusion_casing_mk2"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/sps_crafting/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/sps_crafting/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/sps_crafting/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/sps_crafting/part_1"
+    }
+  }
+}

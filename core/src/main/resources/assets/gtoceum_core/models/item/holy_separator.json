@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/holy_separator",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/molecular_casing"
+  }
+}

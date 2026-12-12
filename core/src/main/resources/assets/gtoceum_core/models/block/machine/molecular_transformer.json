@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:molecular_transformer",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/solid/machine_casing_inert_ptfe"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/molecular_transformer/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/molecular_transformer/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/molecular_transformer/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/molecular_transformer/part_1"
+    }
+  }
+}

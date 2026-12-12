@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:compound_distillation_fractionator",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/casings/strengthen_the_base_block"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/compound_distillation_fractionator/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/compound_distillation_fractionator/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/compound_distillation_fractionator/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/compound_distillation_fractionator/part_1"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/star_ultimate_material_forge_factory",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/molecular_casing"
+  }
+}

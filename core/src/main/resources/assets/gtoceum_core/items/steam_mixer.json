@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/steam_mixer",
+    "tints": [
+      {
+        "type": "gtceu:item_tint",
+        "index": 0
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 1
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 2
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 3
+      }
+    ]
+  }
+}

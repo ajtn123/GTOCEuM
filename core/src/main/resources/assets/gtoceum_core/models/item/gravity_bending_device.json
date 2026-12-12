@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/gravity_bending_device",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/dimension_injection_casing"
+  }
+}

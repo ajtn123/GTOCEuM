@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/superconducting_electromagnetism",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/lafium_mechanical_casing"
+  }
+}

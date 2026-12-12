@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/high_temperature_reaction_hub",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/high_temperature_smelting_casing"
+  }
+}

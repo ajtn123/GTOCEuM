@@ -15,7 +15,7 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
-
+import dev.gtoceum.core.common.data.machines.SpaceMultiblock;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;

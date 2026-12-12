@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/steam_ore_washer",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_bronze_plated_bricks"
+  }
+}

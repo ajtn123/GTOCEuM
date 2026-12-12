@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/industrial_flotation_cell",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/hastelloy_n_75_casing"
+  }
+}

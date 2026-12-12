@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/neutronium_wire_cutting",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/high_power_casing"
+  }
+}

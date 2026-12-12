@@ -6,9 +6,11 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
+
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
-/** GTOCEuM Core's creative tabs. GTOItems and GTOBlocks each pick their tab before declaring their entries. */
+/** GTOCEuM Core's creative tabs. GTOItems and GTOBlocks each pick their tab before declaring their entries, and the core picks the machine tab before GTOMachines declares the machines. */
 public final class GTOCreativeModeTabs {
     private GTOCreativeModeTabs() {}
 
@@ -24,6 +26,15 @@ public final class GTOCreativeModeTabs {
                     .icon(() -> GTOBlocks.IRIDIUM_CASING.asStack())
                     .title(Component.translatable("itemGroup.gtoceum_core.block"))
                     .withTabsBefore(ITEM.getKey())
+                    .build())
+            .register();
+
+    public static final RegistryEntry<CreativeModeTab, CreativeModeTab> MACHINE = REGISTRATE.defaultCreativeTab(
+            "machine",
+            builder -> builder.displayItems(new RegistrateDisplayItemsGenerator("machine", REGISTRATE))
+                    .icon(() -> MultiBlockA.EVAPORATION_PLANT.asStack())
+                    .title(Component.translatable("itemGroup.gtoceum_core.machine"))
+                    .withTabsBefore(BLOCK.getKey())
                     .build())
             .register();
 

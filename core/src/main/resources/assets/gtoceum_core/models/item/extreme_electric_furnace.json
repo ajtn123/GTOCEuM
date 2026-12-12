@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/extreme_electric_furnace",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/naquadah_reinforced_plant_casing"
+  }
+}

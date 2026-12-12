@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/superconducting_magnetic_presser",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/iridium_casing"
+  }
+}

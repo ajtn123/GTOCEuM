@@ -292,7 +292,7 @@ public final class PortSmokeTest {
         helper.succeed();
     }
 
-    // 3,148 in the pack run when the recipes were ported
+    // 3,180 in the pack run with the first machines ported
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",

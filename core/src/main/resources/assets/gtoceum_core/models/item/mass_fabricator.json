@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mass_fabricator",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

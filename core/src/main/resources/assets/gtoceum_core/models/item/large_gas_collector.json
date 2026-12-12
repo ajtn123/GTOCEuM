@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_gas_collector",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_solid_steel"
+  }
+}

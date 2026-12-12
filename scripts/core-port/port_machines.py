@@ -1,0 +1,305 @@
+"""Ports GTOCore's machine definitions into GTOCEuM Core.
+
+Usage: python port_machines.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
+JAVA_HOME must point to JDK 25, and GregTech Modern must be published to Maven Local (see docs/core-port.md).
+
+Rewrites the GTOCore machine definition sources listed in SOURCES into core/src/main/java/dev/gtoceum/core/common/data/:
+- imports point to the classes on core's compile classpath, as port_recipes.py does. GTOCore's GregTech fork's
+  structure API and GTOLib's builder, structure reader and generic machine classes point to the core's stand-ins
+  (dev.gtoceum.core.api.pattern, api.registry and api.machine.multiblock);
+- definition fields hold GregTech Modern 8's MachineEntry.
+Then it compiles the result with javac, round by round, until the files compile. At each error it leaves out the
+innermost builder call that only adds to a machine (a tooltip, a renderer, a part option, a structure module), or
+else the whole definition. What it leaves out waits for content the core has not ported yet, such as GTOCore's own
+machine classes, renderers and tooltips; docs/core-port-machines.md lists it. Rerunning after porting more brings
+those machines back.
+
+The output files keep GTOCore's license.
+"""
+# SPDX-License-Identifier: MIT
+import collections
+import pathlib
+import re
+import sys
+import textwrap
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import port_recipes as pr  # noqa: E402
+from java_structure import Source  # noqa: E402
+
+GTO = pr.GTO
+CORE = pr.CORE
+CORE_JAVA = pr.CORE_JAVA
+OUT = CORE_JAVA / 'dev/gtoceum/core/common/data'
+REPORT = CORE.parent / 'docs/core-port-machines.md'
+
+# GTOCore's machine definitions, under common/data/. Not yet: the mana machines (Botania is not in the pack), the AE2
+# machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (GCYMMachines,
+# GTMachineModify), which need each change checked against GregTech Modern 8, and the space station protocols and
+# modules (StationModules, Towers, GTOMachineProtocols).
+SOURCES = ['GTOMachines.java'] + [f'machines/{name}.java' for name in [
+    'MultiBlockA', 'MultiBlockB', 'MultiBlockC', 'MultiBlockD', 'MultiBlockE', 'MultiBlockF', 'MultiBlockG',
+    'MultiBlockH', 'MultiBlockI', 'GeneratorMultiblock', 'GeneratorMultiblockRegisters', 'SpaceMultiblock',
+    'ExResearchMachines', 'OptionalMachine']]
+
+STAND_INS = {
+    'com.gregtechceu.gtceu.api.pattern.Predicates': 'com.gregtechceu.gtceu.api.multiblock.Predicates',
+    'com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate': 'com.gregtechceu.gtceu.api.multiblock.MultiPredicate',
+    'com.gregtechceu.gtceu.api.pattern.util.RelativeDirection':
+        'com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection',
+    'com.gregtechceu.gtceu.api.machine.multiblock.PartAbility':
+        'com.gregtechceu.gtceu.api.machine.multiblock.PartAbility',
+    'com.gtolib.utils.MultiBlockFileReader': 'dev.gtoceum.core.api.pattern.MultiBlockFileReader',
+    'com.gtolib.api.registries.MultiblockBuilder': 'dev.gtoceum.core.api.registry.MultiblockBuilder',
+    'com.gtocore.utils.register.MachineRegisterUtils': 'dev.gtoceum.core.api.registry.MachineRegisterUtils',
+}
+for _name in ['Structure', 'Symbols', 'Piece', 'Slot', 'PortKey', 'ParamKey']:
+    STAND_INS[f'com.gregtechceu.gtceu.api.machine.multiblockpro.{_name}'] = f'dev.gtoceum.core.api.pattern.{_name}'
+for _path in (CORE_JAVA / 'dev/gtoceum/core/api/machine/multiblock').glob('*.java'):
+    STAND_INS[f'com.gtolib.api.machine.multiblock.{_path.stem}'] = \
+        f'dev.gtoceum.core.api.machine.multiblock.{_path.stem}'
+
+WILDCARDS = {
+    'com.gtolib.api.machine.multiblock': 'dev.gtoceum.core.api.machine.multiblock',
+    'com.gregtechceu.gtceu.api.machine.multiblockpro': 'dev.gtoceum.core.api.pattern',
+}
+
+# Builder calls that only add to a machine or a structure: an error inside one leaves out the call, not the machine
+DROPPABLE = {
+    # Tooltips and language
+    'tips', 'tip', 'tooltips', 'tooltipsText', 'tooltipsKey', 'tooltipsComponent', 'tooltipsSupplier',
+    'addTooltipsFromClass', 'combinedTooltips', 'disabledCombined', 'ruleTooltips', 'moduleTooltips',
+    'fromSourceTooltips', 'tooltipBuilder', 'attribute', 'genLang',
+    # Looks
+    'renderer', 'hasTESR', 'modelRenderer', 'sidedWorkableCasingRenderer', 'partAppearance', 'shape', 'blockProp',
+    'itemProp', 'editableUI', 'additionalDisplay',
+    # Behaviour GTOLib adds
+    'mountedOn', 'onWorking', 'beforeWorking', 'recipeModifier', 'recipeModifiers', 'slots', 'upgradable', 'maxTier',
+    # Structure modules and part options
+    'atPort', 'port', 'portBefore', 'portAfter', 'or', 'addTooltips', 'setPreviewCount',
+}
+# The calls a machine is left out for, by name, when they are missing: the head of a definition is its factory
+MEMBER = re.compile(r'^\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:public|private|protected|static|final)\s+)*'
+                    r'[\w.<>\[\], ?]+\s+(\w+)\s*(=|;)')
+# Definition fields and the helpers that register definitions: GregTech Modern 8's builders return MachineEntry
+FIELD_RETYPE = re.compile(r'\b((?:public |private )?static(?: final)?) MultiblockMachineDefinition (\w+)'
+                          r'(\s*=|\s*\()')
+
+HEADER = '''\
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
+// src/main/java/com/gtocore/common/data/{source}
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes:
+// - Generated by scripts/core-port/port_machines.py. Moved from com.gtocore to dev.gtoceum.core. Imports point to
+//   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
+//   structure API and GTOLib's multiblock builder and generic machine classes.
+// - Definitions hold GregTech Modern 8's MachineEntry.
+'''
+LEFT_OUT = '''\
+// - Left out until what they use is ported: {what}. docs/core-port-machines.md lists them.
+'''
+
+
+class Ported:
+    def __init__(self, source, text):
+        self.source, self.text = source, text
+        self.path = OUT / source
+        self.removed = []  # (reason, description, kind): kind is 'machine', 'call' or 'other'
+
+    def cut(self, s, e, reason, kind, description):
+        self.removed.append((reason, description, kind))
+        line_start = self.text.rfind('\n', 0, s) + 1
+        line_end = self.text.find('\n', e)
+        line_end = len(self.text) if line_end < 0 else line_end
+        if not self.text[line_start:s].strip() and not self.text[e:line_end].strip():
+            s, e = line_start, min(line_end + 1, len(self.text))
+        self.text = self.text[:s] + self.text[e:]
+
+
+def target_class(source):
+    return 'dev.gtoceum.core.common.data.' + source[:-5].replace('/', '.')
+
+
+def port(source, index, known):
+    text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
+    text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
+    for package, target in WILDCARDS.items():
+        text = text.replace(f'import {package}.*;', f'import {target}.*;')
+    text = pr.port_imports(text, index, known)
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    text = re.sub(r'\bResourceLocation\b', 'Identifier', text)
+    text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
+    text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
+    text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
+    text = text.replace('"gtocore:', '"gtoceum_core:').replace('"gtocore.', '"gtoceum_core.')
+    text = FIELD_RETYPE.sub(r'\1 MachineEntry<MultiblockMachineDefinition> \2\3', text)
+    if 'MachineEntry<' in text:
+        text = pr.add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry')
+        text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition')
+    return text
+
+
+def describe(text):
+    m = MEMBER.match(text)
+    if m:
+        return m.group(1)
+    head = re.sub(r'\s+', ' ', text).strip()
+    return head[:100]
+
+
+def member_span(source, pos):
+    """The class member (or top-level statement) holding pos, and whether it is a field."""
+    chain = source.chain(pos)
+    if not chain:
+        return None, False
+    span = chain[1][0] if len(chain) > 1 else chain[0][0]
+    text = source.masked[span[0]:span[1]]
+    is_field = bool(MEMBER.match(text)) and MEMBER.match(text).group(2) == '=' and '(' not in \
+        text[:MEMBER.match(text).end(1)]
+    return span, is_field
+
+
+def droppable_call(source, span, pos):
+    """The `.name(...)` call to leave out for an error at pos inside span, as (start, end, name), or None: the
+    innermost call around pos when it only adds to the machine, or else the innermost enclosing call that does (an
+    `.or(...)` option holding a missing block, say)."""
+    masked = source.masked
+    calls = []
+    for m in re.finditer(r'\.\s*(\w+)\s*\(', masked[span[0]:span[1]]):
+        dot = span[0] + m.start()
+        close = source.close.get(span[0] + m.end() - 1)
+        if close is not None and dot <= pos <= close:
+            calls.append((close + 1 - dot, dot, close + 1, m.group(1)))
+    for _, dot, end, name in sorted(calls):
+        if name in DROPPABLE or name.endswith('Tooltips'):
+            start = dot
+            while start > span[0] and masked[start - 1].isspace():
+                start -= 1
+            return start, end, name
+    return None
+
+
+ENTRY_TO_DEFINITION = re.compile(r'incompatible types: (?:MachineEntry<MultiblockMachineDefinition> cannot be '
+                                 r'converted to (?:Multiblock)?MachineDefinition|GTRecipeTypeEntry cannot be '
+                                 r'converted to GTRecipeType)')
+
+
+def fix(text, offset, message):
+    if ENTRY_TO_DEFINITION.search(message):
+        m = re.compile(r'[\w.]+').match(text, offset)
+        if m:
+            return m.end(), m.end(), '.get()'
+    return pr.fix(text, offset, message)
+
+
+def compile_and_remove(ported):
+    by_path = {p.path.resolve(): p for p in ported}
+    for round_number in range(1, 200):
+        for p in ported:
+            p.path.parent.mkdir(parents=True, exist_ok=True)
+            p.path.write_text(p.text, encoding='utf-8', newline='\n')
+        errors = pr.compile_errors([p.path for p in ported])
+        print(f'round {round_number}: {len(errors)} errors', flush=True)
+        if not errors:
+            return
+        edits = collections.defaultdict(dict)  # path -> {(start, end): (replacement, reason, kind, description)}
+        for path, line, column, message in errors:
+            if path not in by_path:
+                raise RuntimeError(f'Error outside the ported files: {path}:{line}: {message}')
+            p = by_path[path]
+            source = Source(p.text)
+            line_starts = [0] + [m.end() for m in re.finditer('\n', p.text)]
+            offset = line_starts[line - 1] + column
+            if (edit := fix(p.text, offset, message)) and edit[2] != p.text[edit[0]:edit[1]]:
+                edits[path][(edit[0], edit[1])] = (edit[2], None, None, None)
+                continue
+            span, is_field = member_span(source, offset)
+            if span is None:
+                raise RuntimeError(f'No statement at {path}:{line}: {message}')
+            why = pr.reason(message)
+            if is_field and (call := droppable_call(source, span, offset)):
+                s, e, name = call
+                edits[path][(s, e)] = ('', why, 'call', f'{describe(p.text[span[0]:span[1]])}: .{name}(...)')
+                continue
+            if is_field:
+                edits[path][span] = ('', why, 'machine', describe(p.text[span[0]:span[1]]))
+                continue
+            # A method or initializer: the innermost statement, as for recipes
+            chain = source.chain(offset)
+            inner = chain[-1][0]
+            edits[path][inner] = ('', why, 'other', describe(p.text[inner[0]:inner[1]]))
+        for path, found in edits.items():
+            p = by_path[path]
+            spans = pr.outer_ranges(list(found))
+            for s, e in sorted(spans, reverse=True):
+                replacement, why, kind, description = found[(s, e)]
+                if why is None:
+                    p.text = p.text[:s] + replacement + p.text[e:]
+                else:
+                    p.cut(s, e, why, kind, description)
+    raise RuntimeError('Too many rounds')
+
+
+def finish(p):
+    # Conditions whose statements were all left out
+    p.text = re.sub(r'\n[ \t]*if \([^{};]*\) \{\s*\}[ \t]*(?=\n)', '', p.text)
+    p.text = re.sub(r'\n{3,}', '\n\n', p.text)
+    counts = collections.Counter(kind for _, _, kind in p.removed)
+    header = HEADER.format(revision=pr.REVISION, source=p.source)
+    if p.removed:
+        names = {'machine': 'machine', 'call': 'builder call', 'other': 'other statement'}
+        parts = [f'{counts[k]} {names[k]}{"s" if counts[k] != 1 else ""}' for k in names if counts[k]]
+        what = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+        lines = textwrap.wrap(LEFT_OUT.format(what=what).strip()[3:], 117, break_on_hyphens=False)
+        header += '// ' + lines[0] + '\n' + ''.join(f'//   {line}\n' for line in lines[1:])
+    p.text = header + p.text
+    p.path.write_text(p.text, encoding='utf-8', newline='\n')
+
+
+def report(ported):
+    lines = ['# GTOCore machines left out', '',
+             'Generated by `scripts/core-port/port_machines.py`. Its ported machine definitions leave out the '
+             'machines and builder calls below, until what they use is ported. Rerunning the script after a port '
+             'brings back what now compiles.', '']
+    for kind, title in [('machine', 'Machines'), ('call', 'Builder calls'), ('other', 'Other statements')]:
+        items = [(p.source, why, d) for p in ported for why, d, k in p.removed if k == kind]
+        lines += [f'## {title} ({len(items)})', '']
+        by_reason = collections.defaultdict(list)
+        for source, why, d in items:
+            by_reason[why].append((source, d))
+        for why, entries in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            files = collections.defaultdict(list)
+            for source, d in entries:
+                files[source].append(d)
+            lines.append(f'- {why} ({len(entries)}): ' + '; '.join(
+                f'`{s}`: ' + ', '.join(f'`{d}`' for d in ds) for s, ds in sorted(files.items())))
+        lines.append('')
+    REPORT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+
+
+def main():
+    pr.CLASSPATH = pr.classpath()
+    pr.GTOLIB.update(STAND_INS)
+    index = pr.class_index(pr.CLASSPATH)
+    for source in SOURCES:
+        fqn = target_class(source)
+        index[fqn.rsplit('.', 1)[1]].add(fqn)
+    known = {fqn for names in index.values() for fqn in names}
+    for source in SOURCES:
+        old = OUT / source
+        if old.exists():
+            old.unlink()
+    ported = [Ported(source, port(source, index, known)) for source in SOURCES]
+    compile_and_remove(ported)
+    for p in ported:
+        finish(p)
+    report(ported)
+    counts = collections.Counter(k for p in ported for _, _, k in p.removed)
+    kept = sum(len(re.findall(r'MachineEntry<MultiblockMachineDefinition> \w+ =', p.text)) for p in ported)
+    print(f'{len(ported)} files; {kept} multiblocks kept; left out: {dict(counts)}')
+
+
+if __name__ == '__main__':
+    main()

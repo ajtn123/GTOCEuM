@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/giant_flotation_tank",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/hastelloy_n_75_casing"
+  }
+}

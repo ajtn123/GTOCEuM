@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/neutron_compressor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/dimensionally_transcendent_casing"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_steam_mixer",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_bronze_plated_bricks"
+  }
+}

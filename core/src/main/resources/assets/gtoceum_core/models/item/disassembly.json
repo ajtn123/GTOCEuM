@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/disassembly",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/process_machine_casing"
+  }
+}

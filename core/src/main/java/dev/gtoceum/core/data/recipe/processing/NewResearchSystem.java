@@ -48,7 +48,7 @@ import static dev.gtoceum.core.common.data.GTOBlocks.PHASE_CHANGE_BIOCOMPUTER_CO
 import static dev.gtoceum.core.common.data.GTOItems.*;
 import static dev.gtoceum.core.common.data.GTOMaterials.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
-
+import static dev.gtoceum.core.common.data.machines.ExResearchMachines.*;
 
 
 public final class NewResearchSystem {

@@ -1,0 +1,128 @@
+{
+  "variants": {
+    "facing=east,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 180,
+      "y": 270
+    },
+    "facing=east,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=east,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 270,
+      "y": 180,
+      "z": 90
+    },
+    "facing=east,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 270,
+      "z": 90
+    },
+    "facing=east,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "y": 90
+    },
+    "facing=east,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=north,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "z": 90
+    },
+    "facing=north,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=north,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=north,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=north,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 180,
+      "y": 180,
+      "z": 90
+    },
+    "facing=south,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 180
+    },
+    "facing=south,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "y": 180,
+      "z": 90
+    },
+    "facing=south,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=south,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=south,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "y": 180
+    },
+    "facing=south,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 180,
+      "z": 90
+    },
+    "facing=west,upwards_facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,upwards_facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    },
+    "facing=west,upwards_facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 90,
+      "z": 90
+    },
+    "facing=west,upwards_facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "facing=west,upwards_facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center",
+      "y": 270
+    },
+    "facing=west,upwards_facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/precision_assembly_center"
+    }
+  }
+}

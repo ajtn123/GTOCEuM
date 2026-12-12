@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:dimensional_focus_engraving_array",
+  "variants": {
+    "": {
+      "model": "gtceu:block/laser_safe_engraving_casing"
+    }
+  }
+}

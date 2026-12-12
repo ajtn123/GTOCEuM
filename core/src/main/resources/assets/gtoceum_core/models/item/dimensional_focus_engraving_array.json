@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/dimensional_focus_engraving_array",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/laser_safe_engraving_casing"
+  }
+}

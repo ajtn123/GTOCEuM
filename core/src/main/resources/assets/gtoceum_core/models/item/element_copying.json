@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/element_copying",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/molecular_casing"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/three_dimensional_printer",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_stable_titanium"
+  }
+}

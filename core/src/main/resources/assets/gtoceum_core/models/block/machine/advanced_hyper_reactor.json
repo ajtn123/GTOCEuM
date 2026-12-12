@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:advanced_hyper_reactor",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/enhance_hyper_mechanical_casing"
+    }
+  }
+}

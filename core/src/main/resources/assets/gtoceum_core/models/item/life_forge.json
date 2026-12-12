@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/life_forge",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/sps_casing"
+  }
+}

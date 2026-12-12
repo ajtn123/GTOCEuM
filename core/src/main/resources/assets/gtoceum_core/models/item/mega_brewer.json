@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mega_brewer",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/corrosion_proof_casing"
+  }
+}

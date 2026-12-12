@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 135 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 129 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,9 +20,9 @@ import dev.gtoceum.core.utils.RegistriesUtils;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
-
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
+import dev.gtoceum.core.common.data.machines.*;
 
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -551,6 +551,21 @@ final class Assembler {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("molecular_transformer"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
+                .inputItems(GTItems.FIELD_GENERATOR_HV, 16)
+                .inputItems(GTItems.EMITTER_EV, 4)
+                .inputItems(GTItems.POWER_INTEGRATED_CIRCUIT, 4)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.BlackSteel, 8)
+                .inputItems(TagPrefix.plate, GTMaterials.NickelZincFerrite, 8)
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 4)
+                .inputItems(CustomTags.IV_CIRCUITS, 8)
+                .inputItems(TagPrefix.plate, GTMaterials.Ruthenium, 16)
+                .inputFluids(GTOMaterials.HastelloyN75, 1296)
+                .outputItems(MultiBlockC.MOLECULAR_TRANSFORMER.asItem())
+                .EUt(1920)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("antifreeze_heatproof_machine_casing"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.Inconel792)
@@ -1280,6 +1295,18 @@ final class Assembler {
                 .duration(1200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("disassembly"))
+                .inputItems(GTMultiMachines.ASSEMBLY_LINE.asItem())
+                .inputItems(TagPrefix.gear, GTMaterials.NaquadahAlloy, 4)
+                .inputItems(GTItems.ROBOT_ARM_LuV, 16)
+                .inputItems(GTItems.CONVEYOR_MODULE_LuV, 8)
+                .inputItems(GTItems.EMITTER_LuV, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.NaquadahAlloy, 4)
+                .inputFluids(GTMaterials.Naquadah, 1440)
+                .outputItems(MultiBlockA.DISASSEMBLY.asItem())
+                .EUt(7680)
+                .duration(800)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("inert_neutralization_water_plant_casing"))
@@ -1314,6 +1341,20 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("rare_earth_centrifugal"))
+                .inputItems(TagPrefix.plate, GTMaterials.Europium, 8)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV, 16)
+                .inputItems(TagPrefix.gear, GTMaterials.HSSS, 16)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.Mithril, 8)
+                .inputItems(TagPrefix.plate, GTMaterials.HSSE, 16)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Naquadria, 64)
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputItems(TagPrefix.plate, GTOMaterials.Stellite, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .outputItems(MultiBlockA.RARE_EARTH_CENTRIFUGAL.asItem())
+                .EUt(7864320)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dyson_deployment_magnet"))
@@ -1429,6 +1470,21 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("recycler"))
+                .inputItems(TagPrefix.plateDouble, GTMaterials.VanadiumSteel, 4)
+                .inputItems(TagPrefix.gear, GTMaterials.BlackBronze, 4)
+                .inputItems(TagPrefix.rod, GTOMaterials.EglinSteel, 8)
+                .inputItems(GTItems.ELECTRIC_MOTOR_HV, 4)
+                .inputItems(GTItems.EMITTER_HV, 4)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.EglinSteel, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Brass, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Tin, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 864)
+                .outputItems(MultiBlockA.RECYCLER.asItem())
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("cryogenic_interface"))
                 .inputItems(TagPrefix.plateDouble, GTMaterials.Graphene)
@@ -1875,6 +1931,21 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("large_gas_collector"))
+                .inputItems(GTMachines.GAS_COLLECTOR[GTValues.MV].asItem())
+                .inputItems(GTMachines.GAS_COLLECTOR[GTValues.HV].asItem())
+                .inputItems(GTMachines.GAS_COLLECTOR[GTValues.EV].asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_MV, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_HV, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_EV, 2)
+                .inputItems(CustomTags.LuV_CIRCUITS, 2)
+                .inputItems(TagPrefix.pipeHugeFluid, GTMaterials.Iridium)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.SterlingSilver, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .outputItems(MultiBlockA.LARGE_GAS_COLLECTOR.asItem())
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mc_nylon_tensile_mechanical_shell"))
@@ -1907,6 +1978,19 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("electric_implosion_compressor"))
+                .inputItems(GTMultiMachines.IMPLOSION_COMPRESSOR.asItem(), 8)
+                .inputItems(GTMachines.POWER_TRANSFORMER[GTValues.LuV].asItem(), 32)
+                .inputItems(GTMachines.DIODE[GTValues.LuV].asItem(), 32)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 16)
+                .inputItems(TagPrefix.cableGtHex, GTMaterials.Tritanium, 32)
+                .inputItems(TagPrefix.plateDense, GTMaterials.Obsidian, 16)
+                .inputItems(TagPrefix.plateDense, GTMaterials.TungstenSteel, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .outputItems(MultiBlockA.ELECTRIC_IMPLOSION_COMPRESSOR.asItem())
+                .EUt(30720)
+                .duration(600)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("reinforced_sterile_water_plant_casing"))
                 .inputItems(GTOBlocks.STERILE_WATER_PLANT_CASING.asItem())

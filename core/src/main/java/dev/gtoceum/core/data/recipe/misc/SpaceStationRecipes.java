@@ -17,7 +17,7 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
+import dev.gtoceum.core.common.data.machines.SpaceMultiblock;
 
 
 import dev.gtoceum.core.GtoceumCore;

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/compound_distillation_fractionator",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/strengthen_the_base_block"
+  }
+}

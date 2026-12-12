@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/decay_hastener",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/hyper_mechanical_casing"
+  }
+}

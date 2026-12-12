@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/swarm_core",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/hyper_mechanical_casing"
+  }
+}

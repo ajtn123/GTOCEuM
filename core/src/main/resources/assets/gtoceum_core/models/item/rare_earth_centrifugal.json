@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/rare_earth_centrifugal",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_sturdy_hsse"
+  }
+}

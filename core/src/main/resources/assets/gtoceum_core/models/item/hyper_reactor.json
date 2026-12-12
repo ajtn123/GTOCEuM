@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hyper_reactor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/enhance_hyper_mechanical_casing"
+  }
+}

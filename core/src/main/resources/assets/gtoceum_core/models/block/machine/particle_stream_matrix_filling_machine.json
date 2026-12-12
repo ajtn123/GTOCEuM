@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:particle_stream_matrix_filling_machine",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/casings/lafium_mechanical_casing"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/particle_stream_matrix_filling_machine/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/particle_stream_matrix_filling_machine/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/particle_stream_matrix_filling_machine/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/particle_stream_matrix_filling_machine/part_1"
+    }
+  }
+}

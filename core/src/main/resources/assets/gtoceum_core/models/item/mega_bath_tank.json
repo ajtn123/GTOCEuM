@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mega_bath_tank",
+  "textures": {
+    "particle": "gtoceum_core:block/reinforced_sterile_water_plant_casing"
+  }
+}

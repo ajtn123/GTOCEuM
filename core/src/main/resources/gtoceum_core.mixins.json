@@ -10,7 +10,9 @@
   ],
   "client": [
     "BilingualTranslationLoaderMixin",
-    "ClientLanguageMixin"
+    "ClientLanguageMixin",
+    "ModelProviderMixin",
+    "ExistingFileHelperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

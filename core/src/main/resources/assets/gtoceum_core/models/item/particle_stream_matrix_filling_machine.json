@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/particle_stream_matrix_filling_machine",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/lafium_mechanical_casing"
+  }
+}

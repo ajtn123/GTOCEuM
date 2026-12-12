@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/advanced_integrated_ore_processor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/dimension_injection_casing"
+  }
+}

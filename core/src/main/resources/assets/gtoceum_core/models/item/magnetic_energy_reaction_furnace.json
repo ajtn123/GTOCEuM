@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/magnetic_energy_reaction_furnace",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/nonconducting_casing"
+  }
+}

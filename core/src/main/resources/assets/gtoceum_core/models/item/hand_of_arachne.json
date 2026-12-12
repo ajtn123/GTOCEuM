@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hand_of_arachne",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/pressure_containment_casing"
+  }
+}
