@@ -1,8 +1,8 @@
 original/
 local/
-/core/.gradle/
-/core/build/
-/core/run/
-/lib/.gradle/
-/lib/build/
-/lib/run/
+
+**/.gradle/
+**/build/
+**/run/
+
+**/__pycache__/
