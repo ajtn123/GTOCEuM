@@ -13,6 +13,7 @@ def gameRunRoot = providers.gradleProperty('game_run_root').orElse('run')
 def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
 
 repositories {
+    mavenCentral()
     // The GregTech Modern GTO Edition fork and ModularUI: run publishToMavenLocal in mods/gregtech-modern and mods/modularui.
     mavenLocal()
     maven {
@@ -39,10 +40,18 @@ sourceSets {
 }
 
 dependencies {
+    def ae2 = files('../mods/applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar')
+    compileOnly ae2
+    gameTestCompileOnly ae2
+    if (standaloneRuns) {
+        localRuntime ae2
+        localRuntime 'org.appliedenergistics:guideme:26.1.17-beta'
+    }
     compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling
     compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
+    gameTestCompileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
     if (standaloneRuns) {
         localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     }

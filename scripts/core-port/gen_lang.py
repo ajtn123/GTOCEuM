@@ -163,6 +163,55 @@ def fluid_keys(en, zh):
         en[key], zh[key] = java_string(english_name), java_string(cn)
 
 
+def ae_integration(en, zh):
+    labels = {
+        'item.gtoceum_core.me_2in1_terminal': ("ME 2-in-1 Terminal", "ME 2合1终端"),
+        'item.gtoceum_core.wireless_facility_terminal': ("Wireless ME Facility Management Terminal", "无线 ME 设施管理终端"),
+        'item.gtoceum_core.tesseract_target_marker': ("Tesseract Target Marker", "超立方体目标标记器"),
+        'item.gtoceum_core.me_disk': ("ME Storage Disk", "ME 存储磁盘"),
+        'item.gtoceum_core.pattern_wildcard': ("ME Pattern Wildcard", "ME 样板通配符"),
+        'block.gtoceum_core.me_catalyst_pattern_buffer_v2': ("ME Catalyst Pattern Buffer", "ME 催化剂样板仓"),
+        'block.gtoceum_core.me_wildcard_pattern_buffer_v2': ("ME Wildcard Pattern Buffer", "ME 通配符样板仓"),
+        'block.gtoceum_core.crafting_cpu_interface': ("Crafting CPU Interface", "合成 CPU 接口"),
+        'block.gtoceum_core.me_super_computer_core': ("ME Super Computer Core", "ME 超级计算机核心"),
+        'block.gtoceum_core.me_wireless_access_control': ("ME Wireless Access Control", "ME 无线访问控制器"),
+        'block.gtoceum_core.me_disk_box': ("ME Disk Box", "ME 磁盘箱子"),
+        'block.gtoceum_core.me_disk_storage': ("ME Disk Storage", "ME 磁盘存储器"),
+        'block.gtoceum_core.me_storage_access_hatch': ("ME Storage Access Hatch", "ME 存储访问仓"),
+        'gtoceum_core.ae.array': ("Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses.", "连接一个 ME 存储访问仓、密封机械方块和输入总线。在总线中放入存储组件。"),
+        'block.gtoceum_core.advanced_tesseract': ("Advanced Tesseract", "高级超立方体"),
+        'gtoceum_core.ae.storm': ("A solar storm is blocking this connection.", "太阳风暴阻断了此连接。"),
+        'gtoceum_core.ae.denied': ("You do not have permission to use this network.", "你没有使用此网络的权限。"),
+        'gtoceum_core.ae.private': ("Only the owner has wireless access. Sneak-use to share with your team.", "仅所有者可无线访问。潜行使用以共享给队伍。"),
+        'gtoceum_core.ae.team': ("Wireless access is shared with your team. Sneak-use to stop sharing.", "无线访问已共享给队伍。潜行使用以停止共享。"),
+        'gtoceum_core.ae.structure': ("Place one CPU interface, tiered glass and a bank of crafting storage cores against the controller. A parallel hatch is optional.", "在主机旁放置一个 CPU 接口、分级玻璃和相连的合成存储核心。可选配并行仓。"),
+        'gtoceum_core.ae.cpu': ("%s bytes per job · %s patterns per step · %s threads · %s busy", "每个任务 %s 字节 · 每轮 %s 个样板 · %s 线程 · %s 个忙碌"),
+        'gtoceum_core.ae.routes': ("%s destinations. Sneak-use with an empty hand to take the marker.", "%s 个目标。潜行空手使用取出标记器。"),
+        'gtoceum_core.ae.marked': ("%s destinations · %s (%s)", "%s 个目标 · %s（%s）"),
+        'gtoceum_core.ae.disk': ("Disk usage %s / %s bytes. Sneak-use with an empty hand to eject.", "已用 %s / %s 字节。潜行空手使用弹出磁盘。"),
+        'gtoceum_core.ae.order_missing': ("Check missing materials and request craftable ones", "检查缺失材料并请求可合成的材料"),
+        'gtoceum_core.ae.order': ("Order missing inputs from this pattern", "请求此样板缺少的输入材料"),
+        'gtoceum_core.ae.encode': ("Switch to pattern encoding", "切换到样板编码"),
+        'gtoceum_core.ae.manage': ("Manage patterns on this network", "管理网络中的样板"),
+        'gtoceum_core.ae.next': ("Select the next pattern provider", "选择下一个样板供应器"),
+        'gtoceum_core.ae.send': ("Encode and send to the selected provider", "编码并发送至所选供应器"),
+        'gtoceum_core.ae.batch': ("Encode one copy for each visible provider", "为每个可见供应器编码一份样板"),
+        'gtoceum_core.ae.provider': ("Provider %s / %s · %s", "供应器 %s / %s · %s"),
+        'gtoceum_core.ae.sent': ("Delivered %s patterns", "已发送 %s 个样板"),
+        'gtoceum_core.ae.no_provider': ("No available pattern provider", "没有可用的样板供应器"),
+        'gtoceum_core.ae.no_orders': ("No additional craftable materials needed", "无需再合成材料"),
+        'gtoceum_core.ae.unavailable': ("%s × %s cannot be ordered automatically", "无法自动请求 %s × %s"),
+        'gtoceum_core.ae.wildcard': ("Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes.", "将通配符单独设为处理样板的输入或输出。连接的机器提供匹配配方。"),
+        'gtoceum_core.ae.catalyst': ("Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.", "将可重复使用的催化剂放入共享槽，不要将其编码为样板输入。"),
+    }
+    for tier, size in enumerate((1, 4, 16, 64, 256), 1):
+        labels[f'block.{NS}.t{tier}_crafting_storage_core'] = (
+            f'T{tier} Crafting Storage Core', f'T{tier} 合成存储核心')
+        labels[f'item.{NS}.cell_component_{size}m'] = (f'{size}M ME Storage Component', f'{size}M ME 存储组件')
+    for key, (english_name, chinese_name) in labels.items():
+        en[key], zh[key] = english_name, chinese_name
+
+
 def main():
     en, zh = {}, {}
     generated = generated_lang()
@@ -176,6 +225,7 @@ def main():
     machines(en, zh, generated)
     fluids(en, zh, generated)
     recipe_types(en, zh, generated)
+    ae_integration(en, zh)
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     en[f'itemGroup.{NS}.machine'], zh[f'itemGroup.{NS}.machine'] = 'GTOCEuM Core | Machines', 'GTOCEuM 核心 | 机器'

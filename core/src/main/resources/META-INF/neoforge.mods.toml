@@ -25,6 +25,12 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.gtoceum_core]]
+modId = "ae2"
+type = "optional"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gtoceum_core]]
 modId = "gtceu"
 type = "required"
 versionRange = "[${gtceu_version},)"

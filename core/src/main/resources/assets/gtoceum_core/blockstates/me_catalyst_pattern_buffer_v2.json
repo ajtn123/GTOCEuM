@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2",
+      "x": 90
+    },
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2",
+      "y": 180
+    },
+    "facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2",
+      "x": 270
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2",
+      "y": 270
+    }
+  }
+}

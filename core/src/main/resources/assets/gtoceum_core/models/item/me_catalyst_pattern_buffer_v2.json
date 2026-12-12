@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/me_catalyst_pattern_buffer_v2",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/iv/side"
+  }
+}

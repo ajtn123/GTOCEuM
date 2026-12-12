@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.ae;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import appeng.api.crafting.IPatternDetails;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.networking.crafting.ICraftingProvider;
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
+import appeng.crafting.pattern.AEProcessingPattern;
+import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.recipe.content.Content;
+import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import dev.gtoceum.core.CoreRegistration;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+
+final class PatternHatches {
+    static void register() {
+        register("me_catalyst_pattern_buffer_v2", false, "ME Catalyst Pattern Buffer");
+        register("me_wildcard_pattern_buffer_v2", true, "ME Wildcard Pattern Buffer");
+    }
+
+    private static void register(String id, boolean wildcard, String name) {
+        CoreRegistration.REGISTRATE.machine(id, info -> new Buffer(info, wildcard))
+                .tier(GTValues.IV).rotationState(RotationState.ALL)
+                .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS)
+                .colorOverlayTieredHullModel(GTCEu.id("block/overlay/appeng/me_buffer_hatch"))
+                .langValue(name)
+                .tooltips(Component.translatable("gtoceum_core.ae." + (wildcard ? "wildcard" : "catalyst")))
+                .register();
+    }
+
+    /** GT checks catalyst ingredients during simulation, then omits them from the consuming pass. */
+    static final class Catalysts extends NotifiableItemStackHandler {
+        Catalysts() {
+            super(9, IO.IN, IO.NONE);
+        }
+
+        @Override
+        public List<SizedIngredient> handleRecipeInner(IO io, GTRecipe recipe, List<SizedIngredient> left,
+                boolean simulate) {
+            if (!simulate || io != IO.IN || recipe == null) return left;
+            var catalysts = new ArrayList<SizedIngredient>();
+            var rest = new ArrayList<SizedIngredient>(left);
+            for (var input : recipe.getInputContents(ItemRecipeCapability.CAP)) {
+                if (input.chance() == 0 && input.content() instanceof SizedIngredient catalyst && rest.remove(catalyst)) {
+                    catalysts.add(catalyst);
+                }
+            }
+            if (catalysts.isEmpty()) return left;
+            var missing = super.handleRecipeInner(io, recipe, catalysts, true);
+            if (missing != null) rest.addAll(missing);
+            return rest;
+        }
+    }
+
+    public static final class Buffer extends MEPatternBufferPartMachine {
+        private final boolean wildcard;
+        private final Map<IPatternDetails, IPatternDetails> sources = new LinkedHashMap<>();
+        private GTRecipeType lastType;
+        private Object lastRecipes;
+        private boolean modified = true;
+
+        public Buffer(BlockEntityCreationInfo info, boolean wildcard) {
+            super(info, wildcard ? new NotifiableItemStackHandler(9, IO.IN, IO.NONE) : new Catalysts());
+            this.wildcard = wildcard;
+        }
+
+        @Override
+        public void onPatternChange(int index) {
+            super.onPatternChange(index);
+            modified = true;
+        }
+
+        private GTRecipeType recipeType() {
+            for (var controller : getControllers()) {
+                if (controller instanceof IRecipeLogicMachine machine) return machine.getRecipeType();
+            }
+            return null;
+        }
+
+        @Override
+        protected void update() {
+            super.update();
+            if (getLevel() instanceof ServerLevel level && level.getGameTime() % 20 == 0
+                    && (lastType != recipeType() || lastRecipes != level.getServer().getRecipeManager().recipeMap())) {
+                ICraftingProvider.requestUpdate(getMainNode());
+            }
+        }
+
+        @Override
+        public List<IPatternDetails> getAvailablePatterns() {
+            if (!(getLevel() instanceof ServerLevel level)) return List.of();
+            var type = recipeType();
+            var recipes = level.getServer().getRecipeManager().recipeMap();
+            if (modified || type != lastType || lastRecipes != recipes) {
+                modified = false;
+                lastType = type;
+                lastRecipes = recipes;
+                sources.clear();
+                for (var pattern : super.getAvailablePatterns()) {
+                    if (!(pattern instanceof AEProcessingPattern processing)) continue;
+                    var inputs = compact(processing.getSparseInputs());
+                    var outputs = compact(processing.getSparseOutputs());
+                    if (wildcard && (isWildcard(inputs) || isWildcard(outputs))) {
+                        if (type == null) continue;
+                        for (var holder : recipes.byType(type)) {
+                            var expanded = expand(holder.value(), inputs, outputs);
+                            if (expanded == null) continue;
+                            var details = PatternDetailsHelper.decodePattern(expanded, level);
+                            if (details != null) sources.putIfAbsent(details, pattern);
+                        }
+                    } else {
+                        sources.put(pattern, pattern);
+                    }
+                }
+            }
+            return List.copyOf(sources.keySet());
+        }
+
+        @Override
+        protected boolean matchesPattern(IPatternDetails installed, IPatternDetails requested) {
+            return installed.equals(sources.get(requested));
+        }
+
+        @Override
+        public boolean pushPattern(IPatternDetails pattern, KeyCounter[] inputs) {
+            getAvailablePatterns();
+            return sources.containsKey(pattern) && super.pushPattern(pattern, inputs);
+        }
+    }
+
+    private static List<GenericStack> compact(List<GenericStack> stacks) {
+        return stacks.stream().filter(java.util.Objects::nonNull).toList();
+    }
+
+    private static boolean isWildcard(List<GenericStack> stacks) {
+        return stacks.size() == 1 && stacks.getFirst().what().equals(AEItemKey.of(CoreAE.WILDCARD.get()));
+    }
+
+    static net.minecraft.world.item.ItemStack expand(GTRecipe recipe, List<GenericStack> input,
+            List<GenericStack> output) {
+        var inputs = convert(recipe, true);
+        var outputs = convert(recipe, false);
+        if (inputs.isEmpty() || outputs.isEmpty() || inputs.size() > AEProcessingPattern.MAX_INPUT_SLOTS
+                || outputs.size() > AEProcessingPattern.MAX_OUTPUT_SLOTS) return null;
+        if (!isWildcard(input) && !input.equals(inputs)) return null;
+        if (!isWildcard(output) && !output.equals(outputs)) return null;
+        return PatternDetailsHelper.encodeProcessingPattern(inputs, outputs);
+    }
+
+    private static List<GenericStack> convert(GTRecipe recipe, boolean input) {
+        var stacks = new ArrayList<GenericStack>();
+        for (var cap : List.of(ItemRecipeCapability.CAP, FluidRecipeCapability.CAP)) {
+            for (Content content : input ? recipe.getInputContents(cap) : recipe.getOutputContents(cap)) {
+                // Non-consumable catalysts are supplied by the shared handler. Never promise random outputs to AE.
+                if (content.chance() == 0 || !input && content.isChanced()) continue;
+                if (input && content.isChanced()) return List.of();
+                if (content.content() instanceof SizedIngredient ingredient) {
+                    var items = SizedIngredientExtensions.getItems(ingredient);
+                    if (items.length == 0 || items[0].isEmpty()) return List.of();
+                    stacks.add(new GenericStack(AEItemKey.of(items[0]), items[0].getCount()));
+                } else if (content.content() instanceof SizedFluidIngredient ingredient) {
+                    var fluids = SizedIngredientExtensions.getFluids(ingredient);
+                    if (fluids.length == 0 || fluids[0].isEmpty()) return List.of();
+                    stacks.add(new GenericStack(AEFluidKey.of(fluids[0]), fluids[0].getAmount()));
+                } else return List.of();
+            }
+        }
+        return stacks;
+    }
+}

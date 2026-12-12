@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:me_wildcard_pattern_buffer_v2",
+  "replaceable_textures": [
+    "bottom",
+    "top",
+    "side"
+  ],
+  "variants": {
+    "is_painted=false": {
+      "model": "gtceu:block/machine/me_pattern_buffer/part_0"
+    },
+    "is_painted=true": {
+      "model": "gtceu:block/machine/me_pattern_buffer/part_1"
+    }
+  }
+}

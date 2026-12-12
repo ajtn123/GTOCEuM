@@ -1,0 +1,18 @@
+{
+  "values": [
+    {"id": "gtoceum_core:advanced_tesseract", "required": false},
+    {"id": "gtoceum_core:me_disk_box", "required": false},
+    {"id": "gtoceum_core:me_disk_storage", "required": false},
+    {"id": "gtoceum_core:me_storage_access_hatch", "required": false},
+    {"id": "gtoceum_core:crafting_cpu_interface", "required": false},
+    {"id": "gtoceum_core:me_super_computer_core", "required": false},
+    {"id": "gtoceum_core:me_wireless_access_control", "required": false},
+    {"id": "gtoceum_core:me_catalyst_pattern_buffer_v2", "required": false},
+    {"id": "gtoceum_core:me_wildcard_pattern_buffer_v2", "required": false},
+    {"id": "gtoceum_core:t1_crafting_storage_core", "required": false},
+    {"id": "gtoceum_core:t2_crafting_storage_core", "required": false},
+    {"id": "gtoceum_core:t3_crafting_storage_core", "required": false},
+    {"id": "gtoceum_core:t4_crafting_storage_core", "required": false},
+    {"id": "gtoceum_core:t5_crafting_storage_core", "required": false}
+  ]
+}

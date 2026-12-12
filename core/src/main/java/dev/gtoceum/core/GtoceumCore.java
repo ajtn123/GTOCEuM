@@ -51,6 +51,9 @@ public final class GtoceumCore {
         GTORecipeTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
+        if (hasAE2Fork()) {
+            dev.gtoceum.core.ae.CoreAE.register(modBus);
+        }
 
         // Edits to GregTech's materials and prefixes. NeoForge runs each priority for every mod before the next one,
         // so HIGH runs after GregTech's own HIGHEST setup and before its alloy blast properties (NORMAL), which
@@ -61,5 +64,15 @@ public final class GtoceumCore {
         // GregTech's recipe types read their slot limits only when recipes and machines use them
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(RecipeTypeModify::init));
         LOGGER.info("GTOCEuM Core initialized");
+    }
+
+    public static boolean hasAE2Fork() {
+        if (!net.neoforged.fml.ModList.get().isLoaded("ae2")) return false;
+        try {
+            Class.forName("appeng.api.networking.IFacility", false, GtoceumCore.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException ignored) {
+            return false;
+        }
     }
 }

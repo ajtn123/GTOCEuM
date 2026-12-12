@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.ae;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+import appeng.api.AECapabilities;
+import appeng.api.features.GridLinkables;
+import appeng.api.networking.InterdimensionalLinkEvent;
+import appeng.api.networking.WirelessTerminalAccessEvent;
+import appeng.api.stacks.GenericStack;
+import appeng.api.upgrades.Upgrades;
+import appeng.core.definitions.AEItems;
+import appeng.items.materials.StorageComponentItem;
+import appeng.items.parts.PartItem;
+import appeng.items.tools.powered.WirelessTerminalItem;
+import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
+import dev.gtoceum.core.GtoceumCore;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class CoreAE {
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GtoceumCore.ID);
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GtoceumCore.ID);
+
+    public static final Supplier<PartItem<DualTerminal>> DUAL = ITEMS.registerItem("me_2in1_terminal",
+            p -> new PartItem<>(p, DualTerminal.class, DualTerminal::new));
+    public static final Supplier<WirelessFacility> WIRELESS = ITEMS.registerItem("wireless_facility_terminal",
+            p -> new WirelessFacility(p.stacksTo(1)));
+    public static final Supplier<Item> DRIVE = ITEMS.registerSimpleItem("me_disk", () -> new Item.Properties().stacksTo(1));
+    public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
+    static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
+    public static final Supplier<Item> MARKER = ITEMS.registerItem("tesseract_target_marker",
+            p -> new TargetMarker(p.stacksTo(1)));
+
+    public static final Supplier<NetworkBlock> CPU = machine("crafting_cpu_interface");
+    public static final Supplier<NetworkBlock> DISK = machine("me_disk_box");
+    public static final Supplier<NetworkBlock> ARRAY = machine("me_disk_storage");
+    public static final Supplier<NetworkBlock> ACCESS = machine("me_storage_access_hatch");
+    public static final Supplier<NetworkBlock> ROUTER = machine("advanced_tesseract");
+    public static final Supplier<NetworkBlock> SECURITY = machine("me_wireless_access_control");
+    public static final Supplier<NetworkBlock> SUPER = machine("me_super_computer_core");
+    public static final Supplier<BlockEntityType<NetworkMachine>> MACHINE = ENTITIES.register("me_machine", () -> {
+        var blocks = new NetworkBlock[] {CPU.get(), DISK.get(), ARRAY.get(), ACCESS.get(), ROUTER.get(),
+                SECURITY.get(), SUPER.get()};
+        var type = new BlockEntityType<>(NetworkMachine::new, blocks);
+        for (var block : blocks) {
+            block.setBlockEntity(NetworkMachine.class, type, null, NetworkMachine::tick);
+        }
+        return type;
+    });
+
+    private static Supplier<NetworkBlock> machine(String name) {
+        var block = BLOCKS.registerBlock(name, NetworkBlock::new, () -> BlockBehaviour.Properties.of().strength(3));
+        ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(GtoceumCore.ID, path);
+    }
+
+    public static void register(IEventBus bus) {
+        for (int tier = 1; tier <= 5; tier++) {
+            var block = BLOCKS.registerSimpleBlock("t" + tier + "_crafting_storage_core",
+                    () -> BlockBehaviour.Properties.of().strength(3));
+            ITEMS.registerSimpleBlockItem(block);
+            CORES.add(block);
+        }
+        for (int size : new int[] {1, 4, 16, 64, 256}) {
+            ITEMS.registerItem("cell_component_" + size + "m", p -> new StorageComponentItem(p, size * 1024));
+        }
+        ITEMS.register(bus);
+        BLOCKS.register(bus);
+        ENTITIES.register(bus);
+        PatternHatches.register();
+        bus.addListener(CoreAE::setup);
+        bus.addListener(CoreAE::capabilities);
+        bus.addListener(CoreAE::creative);
+        bus.addListener(TerminalAction::register);
+        NeoForge.EVENT_BUS.addListener(CoreAE::wirelessAccess);
+        NeoForge.EVENT_BUS.addListener((InterdimensionalLinkEvent event) -> {
+            if (NetworkMachine.stormBetween(event.first(), event.second())) event.block();
+        });
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) TerminalButtons.init();
+    }
+
+    private static void creative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == dev.gtoceum.core.common.data.GTOCreativeModeTabs.MACHINE.getKey()) {
+            ITEMS.getEntries().forEach(item -> event.accept(item.get()));
+        }
+    }
+
+    private static void setup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            GridLinkables.register(WIRELESS.get(), WirelessTerminalItem.LINKABLE_HANDLER);
+            Upgrades.add(AEItems.ENERGY_CARD, WIRELESS.get(), 2);
+        });
+    }
+
+    private static void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(Capabilities.Energy.ITEM,
+                (stack, access) -> new PoweredItemCapabilities(access, WIRELESS.get(), WIRELESS.get()), WIRELESS.get());
+        event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, MACHINE.get(),
+                (machine, context) -> machine.networked() ? machine : null);
+        event.registerBlockEntity(AECapabilities.PATTERN_PROVIDER_TARGETS, MACHINE.get(),
+                (machine, side) -> machine.router == null ? null : machine.router::destinations);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, MACHINE.get(),
+                (machine, side) -> machine.router == null ? null : machine.router.handler(Capabilities.Item.BLOCK));
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, MACHINE.get(),
+                (machine, side) -> machine.router == null ? null : machine.router.handler(Capabilities.Fluid.BLOCK));
+    }
+
+    private static void wirelessAccess(WirelessTerminalAccessEvent event) {
+        var grid = event.getGrid();
+        var player = event.getPlayer();
+        if (NetworkMachine.stormBetween(player.level(), grid.getPivot().getLevel())) {
+            event.deny(Component.translatable("gtoceum_core.ae.storm"));
+            return;
+        }
+        for (var machine : grid.getMachines(NetworkMachine.class)) {
+            if (machine.isSecurity() && !machine.authorized(player)) {
+                event.deny(Component.translatable("gtoceum_core.ae.denied"));
+                return;
+            }
+        }
+    }
+}

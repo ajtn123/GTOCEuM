@@ -84,7 +84,8 @@ if (-not $SkipLocalMods) {
             if ($LASTEXITCODE -ne 0) { throw "$($localMod.name): the $($localMod.task) task failed" }
         }
         $pattern = Join-Path $project $localMod.jar
-        $jars = @(Get-ChildItem -Path $pattern -File -ErrorAction SilentlyContinue)
+        $jars = @(Get-ChildItem -Path $pattern -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' })
         if ($jars.Count -ne 1) {
             throw "$($localMod.name): expected one JAR at $pattern, found $($jars.Count). Build it, or pass -BuildLocalMods."
         }

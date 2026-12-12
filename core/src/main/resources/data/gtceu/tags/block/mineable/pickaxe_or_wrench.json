@@ -347,6 +347,7 @@
     "gtoceum_core:phase_space_stabilization_casing",
     "gtoceum_core:laser_trap_casing",
     "gtoceum_core:phase_stabilization_casing",
-    "gtoceum_core:frequency_division_phase_locking_casing"
+    "gtoceum_core:frequency_division_phase_locking_casing",
+    "#gtoceum_core:ae_machines"
   ]
 }

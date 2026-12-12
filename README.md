@@ -20,7 +20,7 @@ Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and c
 
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 
-The core is a GregTech Modern addon and compiles against the GregTech fork in Maven Local. Run `gradlew publishToMavenLocal` in `mods/gregtech-modern` first, then delete the sources jar it leaves in `mods/gregtech-modern/build/libs/`, because the pack staging expects one jar there. Standalone runs take GregTech from Maven Local; pack runs take it from the staged profile.
+Before building core, run `gradlew publishToMavenLocal` in `mods/modularui` and then in `mods/gregtech-modern`. Run `gradlew jar` in `mods/applied-energistics-2`. Core compiles against those local builds. Pack runs load the staged mods. Staging skips sources and Javadoc JARs. See [AE2 gameplay and controls](docs/core-ae.md).
 
 The first build downloads and recompiles Minecraft. If NeoForm reports a write error while compiling `package-info.java` in a sandboxed Windows shell, run the build from a regular PowerShell session.
 

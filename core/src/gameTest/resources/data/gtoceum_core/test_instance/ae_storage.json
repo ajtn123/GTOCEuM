@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "gtoceum_core:machine_room",
+  "max_ticks": 120,
+  "function": "gtoceum_core:ae_storage"
+}

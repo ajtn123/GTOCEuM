@@ -264,7 +264,10 @@ def tags(blocks, out):
 
     for tag, ids in sorted(tagged.items()):
         ns, name = tag.split(':')
-        out.json(RESOURCES / 'data' / ns / 'tags/block' / f'{name}.json', {'values': [f'{NS}:{i}' for i in ids]})
+        values = [f'{NS}:{i}' for i in ids]
+        if tag == 'gtceu:mineable/pickaxe_or_wrench':
+            values.append(f'#{NS}:ae_machines')
+        out.json(RESOURCES / 'data' / ns / 'tags/block' / f'{name}.json', {'values': values})
     return tagged
 
 
