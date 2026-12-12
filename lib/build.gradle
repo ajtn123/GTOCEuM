@@ -28,6 +28,10 @@ tasks.named('processResources', ProcessResources) {
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(metadata)
     }
+    // All of GTOCEuM's language files live in ../localization/<namespace>/.
+    from('../localization/gtoceum_lib') {
+        into 'assets/gtoceum_lib/lang'
+    }
 }
 
 tasks.named('jar', Jar) {

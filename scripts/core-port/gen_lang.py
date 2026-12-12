@@ -2,8 +2,11 @@
 
 Usage: python gen_lang.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
 
+Writes localization/gtoceum_core/en_us.json and zh_cn.json, which core's build packs into its jar.
+
 GTOCore keeps its texts in code: the material builder calls carry the Chinese names, and data/lang has addCNEN(key,
-cn, en) calls. Item names, their summary tooltips and other keys come from GTOCore's generated language files. The output files hold texts from GTOCore, so they keep GTOCore's license (see core/NOTICE-GTO.md).
+cn, en) calls. Item and block names, their summary tooltips and other keys come from GTOCore's generated language
+files. The output files hold texts from GTOCore, so they keep GTOCore's license (see core/NOTICE-GTO.md).
 English material names follow GregTech Modern's rule (each word of the registry path capitalized) unless the material
 names one.
 """
@@ -16,7 +19,8 @@ import sys
 GTO = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2])
 JAVA = CORE / 'src/main/java/dev/gtoceum/core'
-OUT = CORE / 'src/main/resources/assets/gtoceum_core/lang'
+# All of GTOCEuM's language files live in localization/<namespace>/; core's build packs them into its jar.
+OUT = CORE.parent / 'localization/gtoceum_core'
 GENERATED_LANG = pathlib.Path(sys.argv[1]) / 'src/generated/resources/assets/gtocore/lang'
 NS = 'gtoceum_core'
 

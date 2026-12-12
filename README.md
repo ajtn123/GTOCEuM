@@ -37,6 +37,7 @@ $runRoot = .\scripts\stage-pack.ps1
 
 - `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. Files ported from GTOCore keep GTOCore's license, stated in each file. [GTOCore port](docs/core-port.md)
 - `lib/` builds GTOCEuM Lib, the home for ports from GregTech Odyssey's GTOUtils, GTORenders and DataSyncLib. Each file states its license. It is empty until a feature is needed. [Licensing](lib/README.md#licensing)
+- `localization/` holds the language files of everything this repository builds, one folder per namespace. [Localization](localization/README.md)
 - `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)
 - `mods/` is the location for dependency forks as they enter development.
 - `original/` holds reference checkouts, and `local/` holds the port plans and workstation tooling. Git ignores both directories.

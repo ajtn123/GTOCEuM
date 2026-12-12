@@ -182,9 +182,10 @@ GameTest `gtoceum_core:gto_blocks` checks the block count, a coil's registration
 
 ## Language files
 
-`scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` from GTOCore's sources:
+`scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` into `localization/gtoceum_core/`, where all of GTOCEuM's language files live (see [`localization/README.md`](../localization/README.md)). Core's build packs them into the jar as `assets/gtoceum_core/lang/`. The texts come from GTOCore:
 - material names: English from the registry path, as GregTech names its own materials, or the explicit name, and Chinese from the builder call;
-- prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls.
+- prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls;
+- item and block names, their summary tooltips and the other keys the core uses, from GTOCore's generated language files.
 
 Rerun it after porting anything with names. GTO's built language file names 76 materials by hand, and the community GTO-Translations repository corrects 317 English names. GTO-Translations is CC BY-NC-SA 4.0; using it would need its own file and attribution.
 
