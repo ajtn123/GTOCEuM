@@ -7,7 +7,11 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
@@ -33,8 +37,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -49,6 +55,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -343,21 +350,40 @@ public final class PortSmokeTest {
             }
         }
 
-        var cold = new BlockPos(0, 1, 0);
-        var hot = new BlockPos(0, 1, 3);
+        // Inside the fluid_pool structure, on its stone floor, so neighbouring tests and falls cannot move the mobs
+        var cold = new BlockPos(1, 1, 1);
+        var hot = new BlockPos(1, 1, 4);
         helper.setBlock(cold, BuiltInRegistries.BLOCK.getValue(core("gelid_cryotheum")));
         helper.setBlock(hot, BuiltInRegistries.BLOCK.getValue(core("blazing_pyrotheum")));
         var frozen = helper.spawn(EntityType.IRON_GOLEM, cold);
         var burnt = helper.spawn(EntityType.IRON_GOLEM, hot);
         var plasma = ResourceKey.create(Registries.DAMAGE_TYPE, core("blazing_plasma"));
+        // A mob in Blazing Pyrotheum also catches fire, so its last damage may be plain burning: check every damage
+        var frozenBy = trackDamage(frozen);
+        var burntBy = trackDamage(burnt);
         helper.succeedWhen(() -> {
             helper.assertTrue(frozen.getHealth() < frozen.getMaxHealth() && frozen.hasEffect(MobEffects.SLOWNESS),
                 "Gelid Cryotheum must hurt and slow a mob in it");
-            helper.assertTrue(frozen.getLastDamageSource() != null && frozen.getLastDamageSource().is(DamageTypes.FREEZE),
-                "Gelid Cryotheum must freeze");
-            helper.assertTrue(burnt.getLastDamageSource() != null && burnt.getLastDamageSource().is(plasma),
-                "Blazing Pyrotheum must burn with blazing plasma");
+            helper.assertTrue(frozenBy.contains(DamageTypes.FREEZE), "Gelid Cryotheum must freeze");
+            helper.assertTrue(burntBy.contains(plasma), "Blazing Pyrotheum must burn with blazing plasma; took "
+                + burntBy + ", alive " + burnt.isAlive() + " at " + helper.relativePos(burnt.blockPosition())
+                + ", block " + helper.getBlockState(hot));
         });
+    }
+
+    /** The damage types each tracked entity has taken. */
+    private static final Map<UUID, Set<ResourceKey<DamageType>>> DAMAGE_TAKEN = new ConcurrentHashMap<>();
+
+    private static Set<ResourceKey<DamageType>> trackDamage(Entity entity) {
+        return DAMAGE_TAKEN.computeIfAbsent(entity.getUUID(), uuid -> ConcurrentHashMap.newKeySet());
+    }
+
+    @SubscribeEvent
+    public static void recordDamage(LivingDamageEvent.Post event) {
+        var taken = DAMAGE_TAKEN.get(event.getEntity().getUUID());
+        if (taken != null) {
+            event.getSource().typeHolder().unwrapKey().ifPresent(taken::add);
+        }
     }
 
     private static Identifier core(String path) {

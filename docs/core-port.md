@@ -200,7 +200,7 @@ GameTest `gtoceum_core:gto_fluids` checks:
 - the experience tag, the fluid name key and the buckets;
 - that the effects and damage types are registered;
 - the language files;
-- that iron golems in Gelid Cryotheum and Blazing Pyrotheum take the right damage.
+- that iron golems in Gelid Cryotheum and Blazing Pyrotheum take the right damage. The test records every damage type each golem takes, because a golem in Blazing Pyrotheum also burns. It runs in `fluid_pool`, a structure with a stone floor that holds both fluids and golems.
 
 ## Recipe types
 
