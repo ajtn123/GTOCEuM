@@ -284,6 +284,12 @@ GTOCEuM Core upgrades these files as they are read, so no third-party files are 
 | Factory Blocks 1.4.2 | Its two Chipped workbench recipes load only when Chipped is installed. Chipped is not in the pack. |
 | Apothic Enchanting 2.1.0 | NeoForge 26.1 loads every file in `loot_modifiers` as a modifier, so the old `neoforge:global_loot_modifiers` list file is skipped. Apothic's `warden_tendril` modifier loads from its own file either way. |
 
+## Runtime fixes
+
+| Source | Pack-side change |
+| --- | --- |
+| NeoForge 26.1.2.130 | Minecraft 26.1 loads the data registries in parallel. Each NeoForge composite holder set decoded there, such as an `OrHolderSet`, adds a listener to the named tag sets it holds, and NeoForge keeps those listeners in a plain `ArrayList`. GregTech's ore and bedrock vein registries both combine biome tags, so world loading failed now and then with an `ArrayIndexOutOfBoundsException` from `HolderSet$Named.addInvalidationListener`. GTOCEuM Core's `HolderSetNamedMixin` synchronizes adding and running those listeners. |
+
 ## Open integration checks
 
 | Area | Finding or remaining check |
