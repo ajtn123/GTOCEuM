@@ -173,7 +173,7 @@ The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and it
 | GTOUtils | Restore the per-level indexes and queries used by the core, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
 | GTORenders | Restore halos, particles, effects, and related rendering hooks, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
 | Ad Astra: Rocketed | Recreate the tier 5–7 progression with Stellaris modules and GTOCEuM server-side travel rules. [Port assessment](forks/stellaris.md) |
-| Botarium, Duplicationless, Event Wrapper, and Render Blender | Trace their retained consumers and decide which APIs need adapters or separate ports. |
+| Render Blender | LGPL 3.0 rendering library from Re:Avaritia. GTOCore's endgame items use its `renderblender:halo` and `renderblender:cosmic` model loaders (21 and 12 item models: singularities, cosmic and infinity materials, catalysts, the neutron coin) and its vertex helpers in `HaloItemRenderer` and `TranslucentRenderer`. Fork it into `mods/` and port the loaders to 26.1's item models when those items are ported. Until then they would render as flat textures. [Render Blender source](https://github.com/Nova-Committee/RenderBlender) |
 
 ## Rebased
 
@@ -262,6 +262,9 @@ These are the original pack's optimization projects, for reference.
 | --- | --- |
 | Farmer's Respite | Omitted for now. Its kettle, tea, and coffee are part of the Food side progression. The ULV Assembler and Packer quests use its items as rewards, and their machine tasks can stay. During conversion, omit Respite-only quests and recipes, remove its loot and viewer hooks, and replace or omit the two ULV food rewards. The original team's Fabric branch has MIT code and reserves its assets. [Code license](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE) · [Asset terms](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE_ASSETS) |
 | GTO Seal Runtime | GTOCEuM uses open source builds and standard NeoForge mod loading. |
+| Botarium | Not needed. It was Ad Astra's transfer library, and GTOCore used it only in its Ad Astra integrations: space suit oxygen, the oxygen distributor, and the Space Elevator's planet menu. The pack uses Stellaris, and those features use NeoForge's transfer API and vanilla menus when they are rebuilt. |
+| Duplicationless | Not needed. Only GTO's GregTech fork used it, for `RegistryEntry` ID lookups; GregTech Modern 8 looks up registries directly. |
+| Event Wrapper | Not needed. ExtraBotany 1.20.1 required it, and no GTO code uses it. Extra Botany Revived 26.1.2 loads without it. |
 
 ## Client startup localization
 

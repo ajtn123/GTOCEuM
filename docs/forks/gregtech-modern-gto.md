@@ -33,7 +33,7 @@ None of GTO's libraries is ported. Each is replaced or dropped. A feature from G
 | GTOUtils (PolyForm Noncommercial) | Tick scheduler, `LoadedChunks`, `LevelStore` | Not needed for gameplay. If a feature is needed, port it into `lib/`. |
 | GTORenders (PolyForm Noncommercial) | Ring and particle effects | Cosmetic. Recorded for later; port the effects into `lib/` on 26.1's render pipelines. |
 | FastCollection, RecipeSearch | Collections and recipe lookup | No license, so they cannot be used. Use fastutil and GregTech Modern 8's lookup. |
-| Duplicationless | `RegistryEntry` helper | Not needed. |
+| Duplicationless | `RegistryEntry` helper | Not needed. GregTech Modern 8 looks up registries directly. |
 | AE2 keys as GregTech container storage | Internal inventories | Keep GregTech Modern 8's handlers. AE2 access uses the existing AE2 integration. |
 | EMI pages | Recipe and multiblock views | JEI, which the pack uses. Add JEI equivalents of GTO's EMI features where they matter. |
 
