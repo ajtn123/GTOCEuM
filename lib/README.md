@@ -22,7 +22,7 @@ Start every file with a header that names its source and license, for example:
 
 Also:
 - Keep a file to one source, because code from PolyForm and LGPL sources cannot share a file.
-- Do not copy PolyForm code into the LGPL and MIT projects, such as the GregTech Modern fork or GTOCEuM Core. They may depend on this mod.
+- Do not copy PolyForm code into the LGPL projects, such as the GregTech Modern fork. They may depend on this mod. GTOCEuM Core holds GTOCore ports under the same per-file rule ([GTOCore port](../docs/core-port.md)).
 - Record each port in `NOTICE.md`.
 - The jar carries `LICENSES/` and `NOTICE.md`. Keep them when the mod is distributed.
 

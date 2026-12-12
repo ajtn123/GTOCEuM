@@ -20,11 +20,13 @@ Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and c
 
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 
+The core is a GregTech Modern addon and compiles against the GregTech fork in Maven Local. Run `gradlew publishToMavenLocal` in `mods/gregtech-modern` first, then delete the sources jar it leaves in `mods/gregtech-modern/build/libs/`, because the pack staging expects one jar there. Standalone runs take GregTech from Maven Local; pack runs take it from the staged profile.
+
 The first build downloads and recompiles Minecraft. If NeoForm reports a write error while compiling `package-info.java` in a sandboxed Windows shell, run the build from a regular PowerShell session.
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and packaged loader config into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, and GTOCEuM Lib. The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks with JDK 25. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and packaged loader config into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, and GTOCEuM Lib. The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1
@@ -33,7 +35,7 @@ $runRoot = .\scripts\stage-pack.ps1
 
 ## Workspace
 
-- `core/` contains the ModDevGradle project and its headless loader smoke test.
+- `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. Files ported from GTOCore keep GTOCore's license, stated in each file. [GTOCore port](docs/core-port.md)
 - `lib/` builds GTOCEuM Lib, the home for ports from GregTech Odyssey's GTOUtils, GTORenders and DataSyncLib. Each file states its license. It is empty until a feature is needed. [Licensing](lib/README.md#licensing)
 - `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)
 - `mods/` is the location for dependency forks as they enter development.
