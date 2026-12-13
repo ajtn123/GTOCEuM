@@ -83,6 +83,10 @@ import dev.gtoceum.core.common.machine.multiblock.water.OzonationPurificationUni
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
+import dev.gtoceum.core.common.machine.multiblock.storage.WirelessEnergySubstationMachine;
+import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
+import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.CreativeRadiationHatch;
@@ -128,9 +132,9 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 153;
+    private static final int MIN_PORTED_MULTIBLOCKS = 154;
     /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
-    private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
+    private static final int MIN_PORTED_SINGLE_BLOCKS = 617;
 
     private MachinePortTest() {}
 
@@ -191,6 +195,7 @@ public final class MachinePortTest {
                     MachinePortTest::checkCoilTemperature);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_brick_kiln"),
                     MachinePortTest::checkBrickKiln);
+            tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -969,6 +974,94 @@ public final class MachinePortTest {
         helper.assertTrue(furnace.getTemperature() == coil + bonus,
                 "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
         helper.succeed();
+    }
+
+    private static void checkWirelessEnergy(GameTestHelper helper) {
+        var totals = new dev.gtoceum.core.common.block.WirelessTowerUnit.Totals();
+        totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
+        totals.add(GTOBlocks.MAX_SUPER_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
+        totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_TRANSFER_UNIT.get(), GTValues.MAX);
+        for (int i = 0; i < 10; i++) totals.add(GTOBlocks.MAX_SUPER_WIRELESS_ENERGY_TRANSFER_UNIT.get(), GTValues.MAX);
+        helper.assertTrue(totals.capacity().bitLength() > 63 && totals.throughput() == Long.MAX_VALUE &&
+                totals.tier() == GTValues.MAX, "MAX towers keep exact EU capacity and cap their rate without wrapping");
+        var level = helper.getLevel();
+        var pos = new BlockPos(5, 2, 5);
+        helper.setBlock(pos, MultiBlockG.WIRELESS_ENERGY_SUBSTATION.get().getBlock());
+        var tower = (WirelessEnergySubstationMachine) MetaMachine.getMachine(level, helper.absolutePos(pos));
+        var owner = java.util.UUID.randomUUID();
+        tower.setOwnerUUID(owner);
+        Direction back = tower.getFrontFacing().getOpposite();
+        Direction right = back.getCounterClockWise();
+        // Three interior cells. MV glass excludes the HV storage unit.
+        for (int y = 0; y < 3; y++) {
+            for (int z = 0; z < 5; z++) {
+                for (int x = -1; x <= 1; x++) {
+                    if (x == 0 && y == 0 && z == 0) continue;
+                    int faces = (x == 0 ? 0 : 1) + (y == 1 ? 0 : 1) + (z == 0 || z == 4 ? 1 : 0);
+                    var block = faces >= 2 ? GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.get() :
+                            faces == 1 ? GTBlocks.CASING_TEMPERED_GLASS.get() :
+                            z == 1 ? GTOBlocks.LV_WIRELESS_ENERGY_UNIT.get() :
+                            z == 2 ? GTOBlocks.LV_WIRELESS_ENERGY_TRANSFER_UNIT.get() :
+                            GTOBlocks.HV_WIRELESS_ENERGY_UNIT.get();
+                    level.setBlockAndUpdate(tower.getBlockPos().relative(back, z).relative(right, x).above(y),
+                            block.defaultBlockState());
+                }
+            }
+        }
+        tower.checkAndFormStructure();
+        helper.assertTrue(tower.isFormed() && tower.tier() == GTValues.MV, "The 3x3x5 tower supplies MV");
+        helper.assertTrue(tower.throughput() == 68 * 32 && tower.capacity().longValueExact() == 4 * 32 * 72000,
+                "Only LV storage and LV transfer should contribute");
+        var grid = WirelessGrid.get(level);
+        long tick = level.getGameTime();
+        helper.assertTrue(grid.transfer(owner, GTValues.HV, 1, true, tick) == 0, "No HV coverage");
+        helper.assertTrue(grid.transfer(owner, GTValues.MV, Long.MAX_VALUE, true, tick) == 2176 &&
+                grid.transfer(owner, GTValues.LV, 1, true, tick) == 0, "Hatches share the tower input budget");
+        helper.assertTrue(grid.transfer(java.util.UUID.randomUUID(), GTValues.LV, 1, false, tick) == 0,
+                "Other owners cannot withdraw");
+        var saved = tower.saveWithFullMetadata(level.registryAccess());
+        var restored = (WirelessEnergySubstationMachine) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
+                tower.getBlockPos(), tower.getBlockState(), saved, level.registryAccess());
+        helper.assertTrue(restored != null && restored.stored().longValueExact() == 2176,
+                "The controller's saved charge must survive a block entity round trip");
+        helper.assertTrue(grid.transfer(owner, GTValues.LV, 2176, false, tick) == 2176,
+                "The output budget is independent of input");
+        tower.invalidateStructure();
+        helper.assertTrue(grid.transfer(owner, GTValues.LV, 1, true, tick + 1) == 0, "No power without a tower");
+        tower.checkAndFormStructure();
+        helper.assertTrue(tower.isFormed(), "The tower can reconnect");
+
+        // Attach the parts directly so the test exercises their real tick subscriptions without a second factory.
+        var a = new BlockPos(1, 2, 1);
+        var b = a.east();
+        helper.setBlock(a, GTOMachines.WIRELESS_OUTPUT_HATCH_2[GTValues.LV].get().getBlock());
+        helper.setBlock(b, GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.LV].get().getBlock());
+        var sender = (WirelessEnergyHatch) MetaMachine.getMachine(level, helper.absolutePos(a));
+        var receiver = (WirelessEnergyHatch) MetaMachine.getMachine(level, helper.absolutePos(b));
+        for (var hatch : List.of(sender, receiver)) {
+            hatch.setOwnerUUID(owner);
+            hatch.addedToController(tower, DEFAULT_STRUCTURE);
+        }
+        var autoclavePos = b.east();
+        helper.setBlock(autoclavePos, GTMachines.AUTOCLAVE[GTValues.LV].get().getBlock());
+        var machine = (SimpleTieredMachine) MetaMachine.getMachine(level, helper.absolutePos(autoclavePos));
+        machine.setOwnerUUID(owner);
+        var covers = machine.getCoverContainer();
+        var cover = WirelessReceivers.cover(GTValues.LV, 1);
+        var stack = WirelessReceivers.item(GTValues.LV, 1).asStack();
+        helper.assertTrue(covers.placeCoverOnSide(Direction.UP, stack, cover, null), "LV receiver fits an LV machine");
+        helper.assertFalse(covers.placeCoverOnSide(Direction.DOWN, stack, cover, null), "Only one receiver per machine");
+        long capacity = machine.energyContainer.getEnergyCapacity();
+        machine.energyContainer.changeEnergy(capacity - 32);
+        receiver.setWorkingEnabled(false);
+        sender.energyContainer.changeEnergy(225);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(machine.energyContainer.getEnergyStored() == capacity, "The receiver fills the machine");
+            if (!receiver.isWorkingEnabled()) receiver.setWorkingEnabled(true);
+            helper.assertTrue(receiver.energyContainer.getEnergyStored() == 193 &&
+                    sender.energyContainer.getEnergyStored() == 0 && tower.stored().signum() == 0,
+                    "225 EU must split between one cover packet and the other hatch");
+        });
     }
 
     /** The Brick Kiln forms from bricks and runs the brick furnace recipes without energy. */

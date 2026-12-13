@@ -13,6 +13,7 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;
   - the plain items and blocks, the coil types and the block tier maps;
+  - the wireless tower structure, its storage and transfer units, and the receiver cover;
   - the fluids, effects and damage types;
   - the recipe types, recipe data keys and the slot limits GTOCore set on GregTech's recipe types;
   - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read;

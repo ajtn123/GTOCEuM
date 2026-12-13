@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uev_wireless_output_hatch_16384a",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uev/side"
+  }
+}

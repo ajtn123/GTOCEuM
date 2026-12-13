@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 23 machines and 19 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 22 machines and 21 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -263,6 +263,15 @@ public final class MultiBlockG {
                             .where(' ', air()))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> WIRELESS_ENERGY_SUBSTATION = multiblock("wireless_energy_substation", "无线能源塔", WirelessEnergySubstationMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME)
+            .structure(WirelessEnergySubstationMachine::structure)
+            .workableCasingRenderer(GtoceumCore.id("block/casings/wireless_energy_tower_frame"), GtoceumCore.id("block/multiblock/wireless_energy_tower"))
+
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> SINTERING_FURNACE = multiblock("sintering_furnace", "烧结炉", CoilMultiblockMachine.createCoilMachine(false, true))

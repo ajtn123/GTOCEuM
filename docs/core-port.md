@@ -45,7 +45,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
 5. **Recipe types and recipes.** The recipe types and GTOCore's own recipe loaders are done; see [Recipe types](#recipe-types) and [Recipes](#recipes). Next are GTOCore's copies of GregTech's loaders, recipe conditions and categories, and the recipe type hooks.
-6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, the void, infinite water and steam fluid parts, GTOLib's tier-casing multiblocks, GTOCore's large and mega turbines and large semi-fluid generator, the first small electric multiblocks, the vacuum and gravity recipe conditions with their pumps and hatches, GTOCore's third cleanroom level with its filter casing and cleaning hatches, the load regulating auto maintenance hatches, the catalyst hatches, towers with the neutron activator, its accelerators and the sensors, the radiation hatches with the biochemical reaction room and the incubators, the Isa mill with its grind ball hatch, the blaze blast furnace, the large coke oven, the large steam storage tank, the cold ice freezer, the Kerr-Newman homogenizer, the industrial flotation cell, the thermal power pump, the algae farm, the water purification plant with its eight units and their lens housing and indicator hatches, the rotor hatch, the checked temperature coil machines, the brick kiln, and the 484 machines that need nothing more; see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
+6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, the void, infinite water and steam fluid parts, GTOLib's tier-casing multiblocks, GTOCore's large and mega turbines and large semi-fluid generator, the first small electric multiblocks, the vacuum and gravity recipe conditions with their pumps and hatches, GTOCore's third cleanroom level with its filter casing and cleaning hatches, the load regulating auto maintenance hatches, the catalyst hatches, towers with the neutron activator, its accelerators and the sensors, the radiation hatches with the biochemical reaction room and the incubators, the Isa mill with its grind ball hatch, the blaze blast furnace, the large coke oven, the large steam storage tank, the cold ice freezer, the Kerr-Newman homogenizer, the industrial flotation cell, the thermal power pump, the algae farm, the water purification plant with its eight units and their lens housing and indicator hatches, the rotor hatch, the checked temperature coil machines, the brick kiln, and the [wireless energy grid](#wireless-energy); see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
 7. **Worldgen and dimensions.**
 
 ## Materials
@@ -157,7 +157,7 @@ With the circuit tags filled, GregTech's UHV-and-above machine recipes no longer
 
 ## Blocks
 
-`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 373 blocks:
+`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 413 blocks, including 40 wireless tower units.
 - machine casings in all of GTOCore's forms, glass casings and active casings;
 - the heating coils, which register with GregTech's coils after GregTech's eight;
 - the ULV and UEV to OpV hermetic casings, which complete GregTech Modern 8's LV to UHV set;
@@ -175,7 +175,7 @@ The script takes blockstates, models and tags from GTOCore's generated resources
 
 The 26.1 chunk render layer comes from the textures, so GTOCore's render layer settings are dropped. Glass casings are `TransparentBlock`s, as GregTech Modern 8's are.
 
-Left out until their features: wireless energy units, ME storage cores, and blocks with their own classes. `GTOBlocks`' header lists them.
+Left out until their features: ME storage cores, and blocks with their own classes. `GTOBlocks`' header lists them.
 
 Both port scripts record the resource files they write in `scripts/core-port/outputs/`. Each run removes only its own earlier files, because the item and block scripts share the `items/` and `models/item/` directories.
 
@@ -223,6 +223,8 @@ The names, which also name each type's default recipe category, come from GTOCor
 
 ## Recipes
 
+The recipe and machine converters compile intermediate Java sources in `core/build/port-recipes/src`. They request English compiler diagnostics so the conversion rules also work on localized JDKs. They write the converted loaders and machine definitions to the main source tree after the last compile round succeeds.
+
 The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-preset recipes from the project root with `python -I scripts/core-port/port_ae.py original/GTOCore-Main core`. The script reuses the general converter and writes only `GeneratedAERecipes.java`. Handwritten machine recipes and the list of upstream shortcuts live in `AEProgression.java`.
 
 `scripts/core-port/port_recipes.py` ports GTOCore's own recipe loaders (`data/recipe/`) into `dev.gtoceum.core.data.recipe`. `CoreRecipeLoader` runs them in GTOCore's order from `CoreGTAddon.addRecipes`, after GregTech's loaders and before recycling. The script:
@@ -230,7 +232,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The general converter adds 3,679 recipes from GTOCore's 158 loader files at the normal preset. Its initial pass left out 879 recipes and 673 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 3,754.
+The normal preset emits 4,004 recipe IDs from 158 loader files. The converter still omits 815 recipes and 670 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 4,079. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -326,7 +328,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 - The steam fluid hatches use GregTech's normal screen style, not GTOCore's steam one.
 - Steam multiblocks do not overclock yet. GTOCore's large steam multiblocks overclock by the large steam hatch they use; that comes with GTOCore's steam recipe modifiers.
 - GregTech's simple machines and generators that GTOCore registers use GregTech Modern 8's overclock and generator logic. GTOCore's generator efficiency and its upgradeable overclock come with GTOCore's recipe modifiers.
-- The wireless energy hatches wait for GTMThings, which is not in the pack.
+- The wireless grid currently links machines within one dimension. See [Wireless energy](#wireless-energy) for the supported parts and limits.
 - A limit set on an `.or(...)` of predicates applies to each predicate, as in the GregTech GTOCore was written for: the converter marks such unions `recursive()`, because GregTech Modern 8 limits the union as a whole.
 - GregTech Modern 8's predicates set no facing, so structure previews do not turn rotor holders outward.
 - Space is not a vacuum and planets set no gravity: the pack has no planets. Only the pumps and hatches meet the vacuum and gravity conditions. The gravity hatch's toggle takes the two values recipes ask for, in place of GTOCore's 0 to 100 field, and the vacuum pump's screen does not show its vacuum tier.
@@ -338,7 +340,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-**Kept:** 484 machines: 153 multiblocks and 331 single-block machines, one per tier. **Left out** ([`core-port-machines.md`](core-port-machines.md)): 248 definitions. About 210 need GTOCore's own machine or part classes, 36 need the mana, wireless and no-energy machine helpers, and the rest need other GTOLib or GTOCore pieces, such as the space machine predicates and GTOCore's changes to GregTech's machines (`GTMachineModify`). The photovoltaic helpers wait on GTOCore's photovoltaic machines, which make mana as well as power (Botania is not in the pack) and read GTOCore's planet API: their return statements name them, so the converter leaves out the whole helper (reported as "missing return statement").
+The port registers **771 machines** across 154 multiblocks and 617 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 221 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches. The remaining definitions depend on custom parts, the mana and space systems, or changes to GregTech's machines.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -369,6 +371,16 @@ GameTests:
 - `gtoceum_core:gto_water_purification_upper` forms the extreme temperature fluctuation unit and checks a second of liquid helium cooling, the laser's first lens and the degasser's requested fluids;
 - `gtoceum_core:gto_coil_temperature` forms the vacuum drying furnace and checks its temperature, coil parallel, temperature check and voltage bonus;
 - `gtoceum_core:gto_brick_kiln` forms the brick kiln and checks it runs the brick furnace recipes without energy.
+
+### Wireless energy
+
+Build a rectangular tower with an odd width of 3–11 blocks, a depth of 3–11 and a height of 3–20. Put the controller at the centre of the bottom front edge, use tower frames for all other edges and tiered glass for the faces. Fill the interior with storage units, transfer units or air. The lowest glass tier limits which units contribute. Each ordinary storage unit adds capacity and 4 A of throughput at its voltage. Transfer units add throughput. Super units multiply storage or transfer. A tower supplies one tier above its highest effective ordinary unit, up to MAX.
+
+A generator's wireless dynamo deposits EU. Wireless energy hatches and 1 A or 4 A receiver covers draw EU. Hatches only transfer when enabled and attached to a multiblock. Each server level keeps a live index of formed towers. Players share storage with their GregTech team. Each tower has separate per-tick input and output limits. A request can combine the throughput of towers that cover its voltage and draw on the team's storage in that dimension.
+
+Charge is saved on the controller. Unloading or invalidating the tower disconnects it. Reforming the same controller restores access. **Empty the tower before breaking the controller.** Its dropped item and the unit blocks do not carry the stored EU. Cross-dimensional relays, passive losses, high-tier grid scaling, priority scheduling and the grid map remain deferred. Hatches use GregTech's normal energy hatch models and receivers use its wireless transmitter art.
+
+The `gto_wireless_energy` GameTest builds a variable-size tower and checks glass limits, ownership, throughput in both directions, disconnection, saved charge and transfer through hatches and a receiver. The hatch attachments are simulated. The receiver runs on an LV autoclave. The recipe test checks the controller, an LV unit, the receiver and both LV hatches.
 
 ## Language files
 

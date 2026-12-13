@@ -26,6 +26,8 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.material.GTMaterialExtend;
 import dev.gtoceum.core.common.data.material.MaterialIgnored;
 import dev.gtoceum.core.common.recipe.RecipeTypeModify;
+import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 
 @Mod(GtoceumCore.ID)
 public final class GtoceumCore {
@@ -38,6 +40,7 @@ public final class GtoceumCore {
     }
 
     public GtoceumCore(IEventBus modBus) {
+        WirelessGrid.register(modBus);
         // Registrate entries must be declared before the registry events fire.
         GTOElements.init();
         GTOMaterialIconSet.init();
@@ -47,6 +50,7 @@ public final class GtoceumCore {
         GTOTagPrefix.init();
         GTOCreativeModeTabs.init();
         GTOItems.init();
+        WirelessReceivers.init();
         GTOBlocks.init();
         GTOFluids.init();
         GTOEffects.init(modBus);

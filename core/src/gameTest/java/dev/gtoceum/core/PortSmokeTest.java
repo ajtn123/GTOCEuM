@@ -296,6 +296,11 @@ public final class PortSmokeTest {
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",
+        "shaped/wireless_energy_substation",
+        "assembler/lv_wireless_energy_unit",
+        "assembler/wireless_energy_receive_cover_lv",
+        "laser_welder/wireless_energy_input_hatch_lv",
+        "laser_welder/wireless_energy_output_hatch_lv",
         // a fluid stack of a core fluid, matched by its c: tag
         "canner/sculk",
         // item IDs given as strings

@@ -3,6 +3,8 @@ package dev.gtoceum.core.api.registry;
 
 import java.util.function.Supplier;
 
+import dev.gtoceum.core.common.block.WirelessTowerUnit;
+
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.block.ActiveBlock;
@@ -42,6 +44,10 @@ public final class CoreBlocks {
     /** A machine casing that is one tier of a multiblock's tiered part. */
     public static BlockEntry<Block> casing(String id, Int2ObjectMap<Supplier<?>> tiers, int tier) {
         return tier(casing(id), tiers, tier);
+    }
+
+    public static BlockEntry<WirelessTowerUnit> wirelessUnit(String id, int tier, boolean transfer, boolean boost) {
+        return block(id, p -> new WirelessTowerUnit(p, tier, transfer, boost), () -> Blocks.IRON_BLOCK);
     }
 
     /** A glass casing. */

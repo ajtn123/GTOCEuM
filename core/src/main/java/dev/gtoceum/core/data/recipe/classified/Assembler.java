@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 82 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 72 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -2714,15 +2714,131 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_wireless_energy_unit"))
 
+                .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
+                .inputItems(GTItems.FIELD_GENERATOR_LV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Steel, 4)
+                .inputItems(CustomTags.LV_CIRCUITS)
+                .inputItems(TagPrefix.foil, GTMaterials.RedAlloy, 64)
+                .outputItems(GTOBlocks.LV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.EnderPearl, 1000)
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_wireless_energy_transfer_unit"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
+                .inputItems(GTItems.EMITTER_LV, 2)
+                .inputItems(GTItems.SENSOR_LV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Steel, 4)
+                .inputItems(CustomTags.LV_CIRCUITS)
+                .inputItems(TagPrefix.foil, GTMaterials.RedAlloy, 64)
+                .outputItems(GTOBlocks.LV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.EnderPearl, 1000)
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.LV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_MV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Aluminium, 4)
+                .inputItems(CustomTags.MV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_LOW_POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.MV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Nitrogen, 1000)
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.LV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_MV, 2)
+                .inputItems(GTItems.SENSOR_MV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Aluminium, 4)
+                .inputItems(CustomTags.MV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_LOW_POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.MV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Nitrogen, 1000)
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.MV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_HV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.BismuthBronze, 4)
+                .inputItems(CustomTags.HV_CIRCUITS)
+                .inputItems(GTItems.LOW_POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.HV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Helium, 1000)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.MV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_HV, 2)
+                .inputItems(GTItems.SENSOR_HV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.BismuthBronze, 4)
+                .inputItems(CustomTags.HV_CIRCUITS)
+                .inputItems(GTItems.LOW_POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.HV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Helium, 1000)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_wireless_energy_unit"))
+                .inputItems(GTOBlocks.HV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_EV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Palladium, 4)
+                .inputItems(CustomTags.EV_CIRCUITS)
+                .inputItems(GTItems.POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.EV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Radon, 1000)
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.HV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_EV, 2)
+                .inputItems(GTItems.SENSOR_EV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Palladium, 4)
+                .inputItems(CustomTags.EV_CIRCUITS)
+                .inputItems(GTItems.POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.EV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Radon, 1000)
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.EV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Ultimet, 4)
+                .inputItems(CustomTags.IV_CIRCUITS)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.IV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Argon, 1000)
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.EV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_IV, 2)
+                .inputItems(GTItems.SENSOR_IV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Ultimet, 4)
+                .inputItems(CustomTags.IV_CIRCUITS)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 8)
+                .outputItems(GTOBlocks.IV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Argon, 1000)
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("component_assembler"))
                 .inputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_LV.asItem(), 4)

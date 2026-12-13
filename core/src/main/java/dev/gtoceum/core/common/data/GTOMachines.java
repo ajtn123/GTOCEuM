@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 99 machines, 62 builder calls and 4 other statements.
+// - Left out until what they use is ported: 73 machines, 62 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -197,6 +197,59 @@ public final class GTOMachines {
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/" + "energy_hatch.output_16a")))
                     .register(),
             tiersBetween(LV, HV));
+
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_2 = registerWirelessEnergyHatch(IO.IN, 2,
+            PartAbility.INPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_2 = registerWirelessEnergyHatch(IO.OUT, 2,
+            PartAbility.OUTPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_4 = registerWirelessEnergyHatch(IO.IN, 4,
+            PartAbility.INPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_4 = registerWirelessEnergyHatch(IO.OUT, 4,
+            PartAbility.OUTPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_16 = registerWirelessEnergyHatch(IO.IN, 16,
+            PartAbility.INPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_16 = registerWirelessEnergyHatch(IO.OUT, 16,
+            PartAbility.OUTPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_64 = registerWirelessEnergyHatch(IO.IN, 64,
+            PartAbility.INPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_64 = registerWirelessEnergyHatch(IO.OUT, 64,
+            PartAbility.OUTPUT_ENERGY);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_256 = registerWirelessEnergyHatch(IO.IN, 256,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_256 = registerWirelessEnergyHatch(IO.OUT, 256,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_1024 = registerWirelessEnergyHatch(IO.IN, 1024,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_1024 = registerWirelessEnergyHatch(IO.OUT, 1024,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_4096 = registerWirelessEnergyHatch(IO.IN, 4096,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_4096 = registerWirelessEnergyHatch(IO.OUT, 4096,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_16384 = registerWirelessEnergyHatch(IO.IN, 16384,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_16384 = registerWirelessEnergyHatch(IO.OUT, 16384,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_65536 = registerWirelessEnergyHatch(IO.IN, 65536,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_65536 = registerWirelessEnergyHatch(IO.OUT, 65536,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_262144 = registerWirelessEnergyHatch(IO.IN, 262144,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_262144 = registerWirelessEnergyHatch(IO.OUT, 262144,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_1048576 = registerWirelessEnergyHatch(IO.IN, 1048576,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_1048576 = registerWirelessEnergyHatch(IO.OUT, 1048576,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_4194304 = registerWirelessEnergyHatch(IO.IN, 4194304,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_4194304 = registerWirelessEnergyHatch(IO.OUT, 4194304,
+            PartAbility.OUTPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_16777216 = registerWirelessEnergyHatch(IO.IN, 16777216,
+            PartAbility.INPUT_LASER);
+    public static final MachineEntry<MachineDefinition>[] WIRELESS_OUTPUT_HATCH_16777216 = registerWirelessEnergyHatch(IO.OUT, 16777216,
+            PartAbility.OUTPUT_LASER);
 
     public static final MachineEntry<MachineDefinition>[] LASER_INPUT_HATCH_16384 = registerLaserHatch(IO.IN, 16384,
             PartAbility.INPUT_LASER);

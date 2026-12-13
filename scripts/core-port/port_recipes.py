@@ -269,6 +269,17 @@ def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    # GTO splits the receiver covers between GTMThings and GTOItems. Core registers both series by tier.
+    def receiver(match):
+        tier = {'LUV': 'LuV', 'OPV': 'OpV'}.get(match[1], match[1])
+        return f'WirelessReceivers.item(GTValues.{tier}, {4 if match[2] else 1})'
+
+    converted = re.sub(r'\b(?:CustomItems|GTOItems)\.WIRELESS_ENERGY_RECEIVE_COVER_([A-Z]+)(_4A)?\b',
+                       receiver, text)
+    if converted != text:
+        text = add_import(converted, 'dev.gtoceum.core.common.wireless.energy.WirelessReceivers')
+        if 'import com.gregtechceu.gtceu.api.GTValues;' not in text:
+            text = add_import(text, 'com.gregtechceu.gtceu.api.GTValues')
     text = re.sub(r'\bResourceLocation\b', 'Identifier', text)
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
     text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
@@ -435,16 +446,25 @@ def remove_absent_mods(ported):
 ERROR = re.compile(r'^(.+?\.java):(\d+): error: (.*)$')
 
 
-def compile_errors(files):
+def compile_errors(ported):
     work = CORE / 'build/port-recipes'
     work.mkdir(parents=True, exist_ok=True)
+    # Keep intermediate (often uncompilable) rounds out of the source tree. Only rewrite changed units.
+    files = {}
+    for p in ported:
+        path = work / 'src' / p.path.relative_to(CORE_JAVA)
+        files[path] = p.path
+        if not path.exists() or path.read_text(encoding='utf-8') != p.text:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(p.text, encoding='utf-8', newline='\n')
     jars = CLASSPATH
     args = ['-d', str(work / 'classes'), '-cp', os.pathsep.join(jars), '-sourcepath', str(CORE_JAVA),
             '-implicit:none', '-proc:none', '-encoding', 'UTF-8', '-nowarn', '-Xmaxerrs', '1000000',
             '--release', '25'] + [str(f) for f in files]
     (work / 'args.txt').write_text('\n'.join(f'"{a}"'.replace('\\', '\\\\') for a in args), encoding='utf-8')
     javac = pathlib.Path(os.environ['JAVA_HOME']) / 'bin' / 'javac'
-    result = subprocess.run([str(javac), '@' + str(work / 'args.txt')], capture_output=True, text=True,
+    # Both porters parse English javac diagnostics, regardless of the workstation locale.
+    result = subprocess.run([str(javac), '-J-Duser.language=en', '@' + str(work / 'args.txt')], capture_output=True, text=True,
                             encoding='utf-8', errors='replace')
     errors, lines = [], result.stderr.splitlines()
     for i, line in enumerate(lines):
@@ -453,7 +473,8 @@ def compile_errors(files):
             column = caret.index('^') if caret else 0
             detail = next((lines[k].strip() for k in range(i + 1, min(i + 6, len(lines)))
                            if lines[k].strip().startswith('symbol:')), '')
-            errors.append((pathlib.Path(m.group(1)).resolve(), int(m.group(2)), column,
+            path = pathlib.Path(m.group(1)).resolve()
+            errors.append((files.get(path, path), int(m.group(2)), column,
                            (m.group(3) + (' ' + detail if detail else '')).strip()))
     if result.returncode != 0 and not errors:
         raise RuntimeError(result.stderr)
@@ -574,10 +595,7 @@ def reason(message):
 def compile_and_remove(ported):
     by_path = {p.path.resolve(): p for p in ported}
     for round_number in range(1, 100):
-        for p in ported:
-            p.path.parent.mkdir(parents=True, exist_ok=True)
-            p.path.write_text(p.text, encoding='utf-8', newline='\n')
-        errors = compile_errors([p.path for p in ported])
+        errors = compile_errors(ported)
         print(f'round {round_number}: {len(errors)} errors')
         if not errors:
             return
@@ -724,15 +742,20 @@ def main():
     write_data_keys()
     index = class_index(CLASSPATH)
     known = {fqn for names in index.values() for fqn in names}
-    for old in OUT.rglob('*.java') if OUT.exists() else []:
-        old.unlink()
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
     for p in ported:
         remove_absent_mods(p)
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
+    current = {p.path for p in ported}
+    for old in OUT.rglob('*.java'):
+        if old not in current:
+            old.unlink()
+    for p in ported:
+        p.path.parent.mkdir(parents=True, exist_ok=True)
     loader_port = ported.pop()
+    loader_path.write_text(loader_port.text, encoding='utf-8', newline='\n')
     for p in ported:
         finish(p)
     report(ported)

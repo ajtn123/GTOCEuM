@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 28 recipes and 13 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 11 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMachines;
@@ -197,38 +199,276 @@ final class HatchRecipe {
 
         }
 
+        List<ItemEntry<ComponentItem>> WIRELESS_ENERGY_RECEIVE_COVER = List.of(
+                WirelessReceivers.item(GTValues.LV, 1),
+                WirelessReceivers.item(GTValues.MV, 1),
+                WirelessReceivers.item(GTValues.HV, 1),
+                WirelessReceivers.item(GTValues.EV, 1),
+                WirelessReceivers.item(GTValues.IV, 1),
+                WirelessReceivers.item(GTValues.LuV, 1),
+                WirelessReceivers.item(GTValues.ZPM, 1),
+                WirelessReceivers.item(GTValues.UV, 1),
+                WirelessReceivers.item(GTValues.UHV, 1),
+                WirelessReceivers.item(GTValues.UEV, 1),
+                WirelessReceivers.item(GTValues.UIV, 1),
+                WirelessReceivers.item(GTValues.UXV, 1),
+                WirelessReceivers.item(GTValues.OpV, 1),
+                WirelessReceivers.item(GTValues.MAX, 1));
 
+        List<ItemEntry<ComponentItem>> WIRELESS_ENERGY_RECEIVE_COVER_4A = List.of(
+                WirelessReceivers.item(GTValues.LV, 4),
+                WirelessReceivers.item(GTValues.MV, 4),
+                WirelessReceivers.item(GTValues.HV, 4),
+                WirelessReceivers.item(GTValues.EV, 4),
+                WirelessReceivers.item(GTValues.IV, 4),
+                WirelessReceivers.item(GTValues.LuV, 4),
+                WirelessReceivers.item(GTValues.ZPM, 4),
+                WirelessReceivers.item(GTValues.UV, 4),
+                WirelessReceivers.item(GTValues.UHV, 4),
+                WirelessReceivers.item(GTValues.UEV, 4),
+                WirelessReceivers.item(GTValues.UIV, 4),
+                WirelessReceivers.item(GTValues.UXV, 4),
+                WirelessReceivers.item(GTValues.OpV, 4),
+                WirelessReceivers.item(GTValues.MAX, 4));
 
         for (int tier : tiersBetween(LV, MAX)) {
             String tierName = VN[tier].toLowerCase();
 
+            LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName))
+                    .inputItems(GTMachines.ENERGY_INPUT_HATCH[tier].asItem())
+                    .inputItems(WIRELESS_ENERGY_RECEIVE_COVER.get(tier - 1).asItem())
+                    .inputItems(coverEnergyDetector)
+                    .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[tier].asItem())
+                    .duration(200)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
 
+            LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName))
+                    .inputItems(GTMachines.ENERGY_OUTPUT_HATCH[tier].asItem())
+                    .inputItems(WIRELESS_ENERGY_RECEIVE_COVER.get(tier - 1).asItem())
+                    .inputItems(coverEnergyDetector)
+                    .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_2[tier].asItem())
+                    .duration(200)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
 
+            LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_4a"))
+                    .inputItems(tier > HV ? GTMachines.ENERGY_INPUT_HATCH_4A[tier].asItem() : GTOMachines.ENERGY_INPUT_HATCH_4A[tier].asItem())
+                    .inputItems(WIRELESS_ENERGY_RECEIVE_COVER.get(tier - 1).asItem(), 2)
+                    .inputItems(coverEnergyDetector)
+                    .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_4[tier].asItem())
+                    .duration(200)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
 
+            LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_16a"))
+                    .inputItems(tier > HV ? GTMachines.ENERGY_INPUT_HATCH_16A[tier].asItem() : GTOMachines.ENERGY_INPUT_HATCH_16A[tier].asItem())
+                    .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem())
+                    .inputItems(coverEnergyDetector)
+                    .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_16[tier].asItem())
+                    .duration(200)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
 
+            LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_4a"))
+                    .inputItems(tier > HV ? GTMachines.ENERGY_OUTPUT_HATCH_4A[tier].asItem() : GTOMachines.ENERGY_OUTPUT_HATCH_4A[tier].asItem())
+                    .inputItems(WIRELESS_ENERGY_RECEIVE_COVER.get(tier - 1).asItem(), 2)
+                    .inputItems(coverEnergyDetector)
+                    .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_4[tier].asItem())
+                    .duration(200)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
 
+            LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_16a"))
+                    .inputItems(tier > HV ? GTMachines.ENERGY_OUTPUT_HATCH_16A[tier].asItem() : GTOMachines.ENERGY_OUTPUT_HATCH_16A[tier].asItem())
+                    .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem())
+                    .inputItems(coverEnergyDetector)
+                    .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_16[tier].asItem())
+                    .duration(200)
+                    .EUt(VA[tier])
+                    .save(CoreRecipes.output());
 
             if (tier > HV) {
+                LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_64a"))
+                        .inputItems(GTMachines.SUBSTATION_ENERGY_INPUT_HATCH[tier].asItem())
+                        .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 2)
+                        .inputItems(coverEnergyDetector)
+                        .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_64[tier].asItem())
+                        .duration(200)
+                        .EUt(VA[tier])
+                        .save(CoreRecipes.output());
 
+                LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_64a"))
+                        .inputItems(GTMachines.SUBSTATION_ENERGY_OUTPUT_HATCH[tier].asItem())
+                        .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 2)
+                        .inputItems(coverEnergyDetector)
+                        .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_64[tier].asItem())
+                        .duration(200)
+                        .EUt(VA[tier])
+                        .save(CoreRecipes.output());
 
                 if (tier > EV) {
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_256a"))
+                            .inputItems(GTMachines.LASER_INPUT_HATCH_256[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 2)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_256[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_1024a"))
+                            .inputItems(GTMachines.LASER_INPUT_HATCH_1024[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 4)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_1024[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_4096a"))
+                            .inputItems(GTMachines.LASER_INPUT_HATCH_4096[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 8)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_4096[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_16384a"))
+                            .inputItems(GTOMachines.LASER_INPUT_HATCH_16384[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 12)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_16384[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_65536a"))
+                            .inputItems(GTOMachines.LASER_INPUT_HATCH_65536[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 16)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_65536[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_262144a"))
+                            .inputItems(GTOMachines.LASER_INPUT_HATCH_262144[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 24)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_262144[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_1048576a"))
+                            .inputItems(GTOMachines.LASER_INPUT_HATCH_1048576[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 32)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_1048576[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_4194304a"))
+                            .inputItems(GTOMachines.LASER_INPUT_HATCH_4194304[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 64)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_4194304[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName + "_16777216a"))
+                            .inputItems(GTOMachines.LASER_INPUT_HATCH_16777216[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 64)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_INPUT_HATCH_16777216[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_256a"))
+                            .inputItems(GTMachines.LASER_OUTPUT_HATCH_256[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 2)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_256[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_1024a"))
+                            .inputItems(GTMachines.LASER_OUTPUT_HATCH_1024[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 4)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_1024[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_4096a"))
+                            .inputItems(GTMachines.LASER_OUTPUT_HATCH_4096[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 8)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_4096[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_16384a"))
+                            .inputItems(GTOMachines.LASER_OUTPUT_HATCH_16384[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 12)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_16384[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_65536a"))
+                            .inputItems(GTOMachines.LASER_OUTPUT_HATCH_65536[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 16)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_65536[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_262144a"))
+                            .inputItems(GTOMachines.LASER_OUTPUT_HATCH_262144[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 24)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_262144[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_1048576a"))
+                            .inputItems(GTOMachines.LASER_OUTPUT_HATCH_1048576[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 32)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_1048576[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "_4194304a"))
+                            .inputItems(GTOMachines.LASER_OUTPUT_HATCH_4194304[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 64)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_4194304[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
+                    LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_output_hatch_" + tierName + "16777216a"))
+                            .inputItems(GTOMachines.LASER_OUTPUT_HATCH_16777216[tier].asItem())
+                            .inputItems(WIRELESS_ENERGY_RECEIVE_COVER_4A.get(tier - 1).asItem(), 64)
+                            .inputItems(activeTransformer)
+                            .outputItems(GTOMachines.WIRELESS_OUTPUT_HATCH_16777216[tier].asItem())
+                            .duration(200)
+                            .EUt(VA[tier])
+                            .save(CoreRecipes.output());
 
                     Item sensor = (CoreRecipes.item(SENSOR.get(tier)));
                     Item emitter = (CoreRecipes.item(EMITTER.get(tier)));

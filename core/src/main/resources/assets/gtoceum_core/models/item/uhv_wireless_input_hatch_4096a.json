@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uhv_wireless_input_hatch_4096a",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

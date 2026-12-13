@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/wireless_energy_substation",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/wireless_energy_tower_frame"
+  }
+}

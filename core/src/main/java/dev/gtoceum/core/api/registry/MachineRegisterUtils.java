@@ -31,6 +31,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 import dev.gtoceum.core.CoreRegistration;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
 import dev.gtoceum.core.api.registry.model.OverlayTieredMachineRenderer;
 import dev.gtoceum.core.api.registry.model.SimpleGeneratorMachineRenderer;
 
@@ -48,7 +49,7 @@ import static com.gregtechceu.gtceu.api.GTValues.*;
  * tooltips. GTOCore also passed Chinese names for its language generator; the core's language files come from
  * GTOCore's, so they are not used.
  * <p>
- * Not here yet: the wireless energy hatches (GTMThings is not in the pack), the mana machines, and the machines on
+ * Not here yet: the mana machines and the machines on
  * GTOLib's {@code SimpleNoEnergyMachine}.
  */
 public final class MachineRegisterUtils {
@@ -177,6 +178,22 @@ public final class MachineRegisterUtils {
                                                                                   Int2IntFunction tankScalingFunction,
                                                                                   int... tiers) {
         return registerSimpleGenerator(name, cn, recipeType, tankScalingFunction, tiers);
+    }
+
+    public static MachineEntry<MachineDefinition>[] registerWirelessEnergyHatch(IO io, int amps, PartAbility ability) {
+        String direction = io == IO.IN ? "input" : "output";
+        String name = "wireless_" + direction + "_hatch" + (amps == 2 ? "" : "_" + amps + "a");
+        int first = amps > 64 ? IV : amps == 64 ? EV : LV;
+        return registerTieredMachines(name, null,
+                (info, tier) -> new WirelessEnergyHatch(info, tier, io, amps), (tier, builder) -> builder
+                        .allRotation()
+                        .abilities(ability)
+                        .tooltips(Component.translatable("gtceu.universal.tooltip.voltage_" + (io == IO.IN ? "in" : "out"),
+                                        FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                                Component.translatable("gtceu.universal.tooltip.amperage_" + (io == IO.IN ? "in" : "out"), amps))
+                        .renderer(() -> new OverlayTieredMachineRenderer(tier,
+                                GTCEu.id("block/machine/part/energy_" + direction + "_hatch")))
+                        .register(), tiersBetween(first, MAX));
     }
 
     /** Laser hatches with GTOCore's amperages, as GregTech registers its own. */

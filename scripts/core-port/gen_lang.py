@@ -69,6 +69,11 @@ def items(en, zh, generated):
     tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
         item_ids += [f'{name}_{tier.lower()}' for tier in tiers[tiers.index(low):tiers.index(high) + 1]]
+    for tier in tiers[1:]:
+        for amps in (1, 4):
+            key = f"item.{NS}.{tier.lower()}_{'4a_' if amps == 4 else ''}wireless_energy_receive_cover"
+            en[key] = f'{tier} {amps}A Wireless Energy Receiver'
+            zh[key] = f'{tier} {amps}A 无线能源接收器'
     for item_id in item_ids:
         for suffix in ('', '.tooltip'):
             gto_key = f'item.gtocore.{item_id}{suffix}'
@@ -82,7 +87,7 @@ def items(en, zh, generated):
 def blocks(en, zh, generated):
     """Names and summary tooltips of the blocks in core's GTOBlocks."""
     source = (JAVA / 'common/data/GTOBlocks.java').read_text(encoding='utf-8')
-    block_ids = re.findall(r'\b(?:casing|glass|active|stone|sand|block|cleanroomFilter)\("([a-z0-9_]+)"', source)
+    block_ids = re.findall(r'\b(?:casing|glass|active|stone|sand|block|cleanroomFilter|wirelessUnit)\("([a-z0-9_]+)"', source)
     block_ids += [t.lower() + '_hermetic_casing' for t in re.findall(r'\bhermetic\(GTValues\.(\w+)', source)]
     block_ids += [c.lower() + '_coil_block' for c in re.findall(r'\bcoil\(CoilType\.(\w+)', source)]
     for block_id in block_ids:

@@ -130,6 +130,8 @@ def port():
         tags.setdefault(gt_tags[constant.removeprefix('CustomTags.')], []).append(item_id)
 
     for typ, field, init in statements(source):
+        if init.startswith('registerTieredCover(') and field.startswith('WIRELESS_ENERGY_RECEIVE_COVER_'):
+            continue  # WirelessReceivers registers the whole series, including MAX
         if not re.match(r'\w+\(', init):
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
@@ -211,6 +213,12 @@ def resources(ids, tags):
         out.json(models / f'{item_id}.json', json.loads(text))
         out.json(definitions / f'{item_id}.json',
                    {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
+
+    # The receiver uses GregTech's transmitter as its temporary model.
+    for tier in 'lv mv hv ev iv luv zpm uv uhv uev uiv uxv opv max'.split():
+        for amps in ('', '4a_'):
+            out.json(definitions / f'{tier}_{amps}wireless_energy_receive_cover.json',
+                     {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/wireless_transmitter_cover'}})
 
     # GTOCore's own tags
     for path in sorted((GTO_GENERATED / 'data/gtocore/tags/items').rglob('*.json')):

@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.common.wireless.energy;
+
+import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.cover.CoverDefinition;
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+import com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer;
+import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
+import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.core.Holder;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
+
+/** One series for each amperage, including MAX which GTO registers separately. */
+public final class WirelessReceivers {
+    private record Receiver(ItemEntry<ComponentItem> item, Holder<CoverDefinition> cover) {}
+
+    private static final List<Receiver> SINGLE = register(1);
+    private static final List<Receiver> QUAD = register(4);
+
+    private WirelessReceivers() {}
+
+    public static void init() {}
+
+    private static List<Receiver> register(int amps) {
+        List<Receiver> entries = new ArrayList<>();
+        for (int tier = GTValues.LV; tier <= GTValues.MAX; tier++) {
+            int voltageTier = tier;
+            String id = GTValues.VNL[tier] + (amps == 4 ? "_4a" : "") + "_wireless_energy_receive_cover";
+            var cover = REGISTRATE.cover(id, (def, holder, side) ->
+                    new WirelessReceiveCover(def, holder, side, voltageTier, amps),
+                    () -> () -> new SimpleCoverRenderer(GTCEu.id("block/cover/wireless_transmitter")));
+            var item = REGISTRATE.item(id, ComponentItem::new)
+                    .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover))).register();
+            entries.add(new Receiver(item, cover));
+        }
+        return List.copyOf(entries);
+    }
+
+    private static Receiver receiver(int tier, int amps) {
+        return switch (amps) {
+            case 1 -> SINGLE.get(tier - GTValues.LV);
+            case 4 -> QUAD.get(tier - GTValues.LV);
+            default -> throw new IllegalArgumentException("Invalid receiver amperage " + amps);
+        };
+    }
+
+    public static ItemEntry<ComponentItem> item(int tier, int amps) {
+        return receiver(tier, amps).item();
+    }
+
+    public static CoverDefinition cover(int tier, int amps) {
+        return receiver(tier, amps).cover().value();
+    }
+}

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 128 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 127 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -150,6 +150,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("ulv_input_hatch"), new ItemStack(GTMachines.FLUID_IMPORT_HATCH[GTValues.ULV].asItem()), " A ", "hBw", " C ", 'B', GTItems.STICKY_RESIN.asItem(), 'C', GTMachines.HULL[GTValues.ULV].asItem(), 'A', new MaterialEntry(TagPrefix.block, GTMaterials.Glass));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("ulv_output_bus"), new ItemStack(GTMachines.ITEM_EXPORT_BUS[GTValues.ULV].asItem()), " A ", "hBw", " C ", 'B', GTItems.STICKY_RESIN.asItem(), 'C', new ItemStack(Blocks.CHEST.asItem()), 'A', GTMachines.HULL[GTValues.ULV].asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("ulv_input_bus"), new ItemStack(GTMachines.ITEM_IMPORT_BUS[GTValues.ULV].asItem()), " A ", "hBw", " C ", 'B', GTItems.STICKY_RESIN.asItem(), 'C', GTMachines.HULL[GTValues.ULV].asItem(), 'A', new ItemStack(Blocks.CHEST.asItem()));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("wireless_energy_substation"), new ItemStack(MultiBlockG.WIRELESS_ENERGY_SUBSTATION.asItem()), "ABA", "CDC", "ABA", 'B', CustomTags.LV_CIRCUITS, 'D', GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.asItem(), 'C', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'A', new MaterialEntry(TagPrefix.plateDense, GTMaterials.Steel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("wireless_energy_tower_frame"), GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.asStack(2), "PhP", "EFE", "PwP", 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'E', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'F', new MaterialEntry(TagPrefix.frameGt, GTMaterials.Steel));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("three_dimensional_printer"), new ItemStack(MultiBlockC.THREE_DIMENSIONAL_PRINTER.asItem()), "ABA", "CDC", "EFE", 'B', GTItems.CONVEYOR_MODULE_HV.asItem(), 'F', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Titanium), 'D', GTMachines.HULL[GTValues.HV].asItem(), 'C', GTItems.FLUID_REGULATOR_HV.asItem(), 'E', GTItems.ROBOT_ARM_HV.asItem(), 'A', GTItems.SENSOR_HV.asItem());

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/opv_wireless_input_hatch_4a",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/opv/side"
+  }
+}

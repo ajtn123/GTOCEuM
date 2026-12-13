@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/luv_wireless_output_hatch_4194304a",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

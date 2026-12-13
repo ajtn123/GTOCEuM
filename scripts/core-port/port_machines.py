@@ -289,7 +289,9 @@ def droppable_call(source, span, pos):
         if close is not None and dot <= pos <= close:
             calls.append((close + 1 - dot, dot, close + 1, m.group(1)))
     for _, dot, end, name in sorted(calls):
-        if name in DROPPABLE or name.endswith('Tooltips'):
+        # The tower registers when GregTech forms it. The ME substation still needs its access hatch.
+        tower_priority = name == 'checkPriority' and 'WirelessEnergySubstationMachine::structure' in masked[span[0]:dot]
+        if name in DROPPABLE or name.endswith('Tooltips') or tower_priority:
             start = dot
             while start > span[0] and masked[start - 1].isspace():
                 start -= 1
@@ -313,10 +315,7 @@ def fix(text, offset, message):
 def compile_and_remove(ported):
     by_path = {p.path.resolve(): p for p in ported}
     for round_number in range(1, 200):
-        for p in ported:
-            p.path.parent.mkdir(parents=True, exist_ok=True)
-            p.path.write_text(p.text, encoding='utf-8', newline='\n')
-        errors = pr.compile_errors([p.path for p in ported])
+        errors = pr.compile_errors(ported)
         print(f'round {round_number}: {len(errors)} errors', flush=True)
         if not errors:
             return
@@ -411,13 +410,10 @@ def main():
         fqn = target_class(source)
         index[fqn.rsplit('.', 1)[1]].add(fqn)
     known = {fqn for names in index.values() for fqn in names}
-    for source in SOURCES:
-        old = OUT / source
-        if old.exists():
-            old.unlink()
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
     compile_and_remove(ported)
     for p in ported:
+        p.path.parent.mkdir(parents=True, exist_ok=True)
         finish(p)
     report(ported)
     counts = collections.Counter(k for p in ported for _, _, k in p.removed)
