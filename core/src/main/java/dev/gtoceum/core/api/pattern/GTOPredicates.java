@@ -9,18 +9,26 @@
 //   reported as an issue while the structure is checked.
 // - The mana amplifier hatches are left out of autoGCYMAbilities until the mana machines are ported.
 // - ABS casings and lamps are listed here: the core's BlockMap does not hold them.
-// - Left out until what they need is ported: the rotor, ME storage, crafting storage, wireless energy, fission,
-//   data block, position recording and DTPF coil predicates.
+// - The rotor holder predicates check the holder's tier and that the block in front of it is air, as GregTech's large
+//   turbines do. GregTech Modern 8's predicates set no facing, so the preview does not turn the holders, and the
+//   wider rotor clearance GTOCore checks is left to the rotor holder.
+// - Left out until what they need is ported: the ME storage, crafting storage, wireless energy, fission, data block,
+//   position recording and DTPF coil predicates.
 package dev.gtoceum.core.api.pattern;
 
+import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.multiblock.error.PartAbilityError;
+import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
@@ -188,5 +196,35 @@ public final class GTOPredicates {
     /** A frame of the material, or a pipe framed with it. */
     public static MultiPredicate frame(Material frameMaterial) {
         return Predicates.frames(frameMaterial);
+    }
+
+    /** A frame of the material an entry registers, read when the structure is built. */
+    public static MultiPredicate frame(Supplier<? extends Material> frameMaterial) {
+        return frame(frameMaterial.get());
+    }
+
+    /** A rotor holder of at least the tier, with air in front of it. */
+    public static MultiPredicate RotorBlock(int tier, RelativeDirection direction) {
+        return rotorHolder(tier);
+    }
+
+    /** A rotor holder of at least the tier, with air in front of it, facing away from the turbine's centre. */
+    public static MultiPredicate RotorBlockFacingOutwards(int tier) {
+        return rotorHolder(tier);
+    }
+
+    private static MultiPredicate rotorHolder(int tier) {
+        Block[] blocks = PartAbility.ROTOR_HOLDER.getAllBlocks().stream()
+                .filter(block -> block instanceof MetaMachineBlock machine && machine.getDefinition().getTier() >= tier)
+                .toArray(Block[]::new);
+        return Predicates.builder("RotorHolder")
+                .predicate(ctx -> MetaMachine.getMachine(ctx.level(), ctx.pos()) instanceof RotorHolderPartMachine holder &&
+                        holder.getTier() >= tier &&
+                        ctx.level().getBlockState(ctx.pos().relative(holder.getFrontFacing())).isAir())
+                .errorFunction(ctx -> new PartAbilityError(ctx.pos(), PartAbility.ROTOR_HOLDER))
+                .blocks(blocks)
+                .contents(builder -> builder.append(PartAbility.ROTOR_HOLDER.getName()))
+                .toMultiPredicate()
+                .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_3"));
     }
 }

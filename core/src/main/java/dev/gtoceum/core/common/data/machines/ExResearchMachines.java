@@ -60,6 +60,8 @@ import static dev.gtoceum.core.api.machine.part.GTOPartAbility.HEAT_CONDUCTION;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.machine;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
+import static dev.gtoceum.core.api.registry.GTORegistration.GTO;
+import static dev.gtoceum.core.api.registry.BlockRegisterUtils.addLang;
 
 public final class ExResearchMachines {
 

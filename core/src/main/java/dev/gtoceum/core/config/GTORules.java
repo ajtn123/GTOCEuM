@@ -26,6 +26,12 @@ public final class GTORules {
     public static final DoubleRule LARGE_STEAM_DURATION = new DoubleRule(1.2);
     /** Defaults 64, 32 and 32. */
     public static final IntRule LARGE_STEAM_PARALLELS = new IntRule(32);
+    /** Defaults 4.0, 3.0 and 2.5. */
+    public static final DoubleRule MEGA_TURBINE_OUTPUT = new DoubleRule(3.0);
+    /** Defaults 4, 10 and 12. */
+    public static final IntRule MEGA_TURBINE_ROTOR_DAMAGE = new IntRule(10);
+    /** Defaults 4, 8 and 10. */
+    public static final DoubleRule MEGA_TURBINE_FAULT = new DoubleRule(8.0);
 
     public enum Tier {
         EASY,

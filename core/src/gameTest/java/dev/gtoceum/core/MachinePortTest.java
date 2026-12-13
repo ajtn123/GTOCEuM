@@ -15,9 +15,12 @@ import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.LaserHatchPartMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
@@ -38,7 +41,10 @@ import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
+import dev.gtoceum.core.common.machine.multiblock.generator.CombustionEngineMachine;
+import dev.gtoceum.core.common.machine.multiblock.generator.TurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.InfiniteWaterHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.LargeSteamHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachine;
@@ -59,7 +65,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 100;
+    private static final int MIN_PORTED_MULTIBLOCKS = 110;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -80,6 +86,10 @@ public final class MachinePortTest {
                     MachinePortTest::checkMultiblockParts);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tier_casing_forms"),
                     MachinePortTest::checkTierCasingForms);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_turbines"),
+                    MachinePortTest::checkTurbines);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
+                    MachinePortTest::checkCombustionEngineIntake);
         });
     }
 
@@ -226,6 +236,69 @@ public final class MachinePortTest {
         helper.assertTrue(TierCasingCrossRecipeMultiblockMachine.glassParallel(tiered) == 1L << (2 * tier),
                 "The glass parallel must be 4 to the power of the glass tier");
         helper.succeed();
+    }
+
+    /**
+     * The Rocket Large Turbine forms with a rotor holder of its tier, makes 2.5 times its tier's voltage times the
+     * rotor's power, and three times that in high speed mode. The mega turbines use the mega turbine class.
+     */
+    private static void checkTurbines(GameTestHelper helper) {
+        var controller = form(helper, GeneratorMultiblock.ROCKET_LARGE_TURBINE.get());
+        if (!controller.isFormed()) faceRotorHoldersOutward(helper, controller);
+        helper.assertTrue(controller.isFormed(), "The Rocket Large Turbine must form with an outward rotor holder");
+        var turbine = (TurbineMachine) controller;
+        helper.assertFalse(turbine.isMega(), "The Rocket Large Turbine is not a mega turbine");
+        helper.assertTrue(turbine.getOverclockVoltage() == 0, "Without a rotor the turbine makes no power");
+
+        var holder = controller.getParts().stream().filter(RotorHolderPartMachine.class::isInstance)
+                .map(RotorHolderPartMachine.class::cast).findFirst().orElseThrow();
+        helper.assertTrue(holder.getTier() >= GTValues.EV, "The rotor holder must be of the turbine's tier");
+        var rotor = GTItems.TURBINE_ROTOR.asStack();
+        TurbineRotorBehaviour.getBehaviour(rotor).setPartMaterial(rotor, GTMaterials.Titanium.get());
+        holder.setRotorStack(rotor);
+        long expected = (long) (GTValues.V[GTValues.EV] * 2.5 * holder.getTotalPower() / 100.0);
+        helper.assertTrue(expected > 0 && turbine.getOverclockVoltage() == expected,
+                "Expected " + expected + " EU/t at most, got " + turbine.getOverclockVoltage());
+        turbine.setHighSpeedMode(true);
+        long highSpeed = (long) (GTValues.V[GTValues.EV] * 2.5 * holder.getTotalPower() / 100.0 *
+                TurbineMachine.highSpeedOutputMultiplier());
+        helper.assertTrue(turbine.getOverclockVoltage() == highSpeed,
+                "Expected " + highSpeed + " EU/t at most in high speed mode, got " + turbine.getOverclockVoltage());
+
+        BlockPos megaPos = new BlockPos(1, 2, 1);
+        helper.setBlock(megaPos, GeneratorMultiblock.STEAM_MEGA_TURBINE.get().getBlock());
+        helper.assertTrue(MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(megaPos)) instanceof
+                TurbineMachine.MegaTurbine mega && mega.isMega(), "The Steam Mega Turbine must be a mega turbine");
+        helper.succeed();
+    }
+
+    /**
+     * GregTech Modern 8's predicates cannot turn a previewed rotor holder, so the test turns each one until the
+     * structure forms.
+     */
+    private static void faceRotorHoldersOutward(GameTestHelper helper, MultiblockControllerMachine controller) {
+        BlockPos center = controller.getBlockPos();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-4, -4, -4), center.offset(4, 4, 4))) {
+            if (!(MetaMachine.getMachine(helper.getLevel(), pos) instanceof RotorHolderPartMachine holder)) continue;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                holder.setFrontFacing(direction);
+                controller.checkAndFormStructure();
+                if (controller.isFormed()) return;
+            }
+        }
+    }
+
+    /**
+     * The Large Semi-Fluid Generator's intakes fill its tank with the air the gas collector makes in its dimension.
+     */
+    private static void checkCombustionEngineIntake(GameTestHelper helper) {
+        var controller = form(helper, GeneratorMultiblock.LARGE_SEMI_FLUID_GENERATOR.get());
+        helper.assertTrue(controller.isFormed(), "The Large Semi-Fluid Generator must form from its previewed blocks");
+        var engine = (CombustionEngineMachine) controller;
+        helper.assertFalse(engine.isIntakeObstructed(), "Nothing stands in front of the intakes");
+        helper.succeedWhen(() -> helper.assertTrue(
+                engine.getAirTank().getFluidInTank(0).is(GTMaterials.Air.get().getFluid()),
+                "The intakes must take in the overworld's air"));
     }
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */

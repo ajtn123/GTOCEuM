@@ -38,6 +38,7 @@ src/main/resources/assets/gtoceum_core/blockstates/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_compressor.json
+src/main/resources/assets/gtoceum_core/blockstates/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_sintering_array.json
@@ -96,6 +97,7 @@ src/main/resources/assets/gtoceum_core/blockstates/large_crystallization_chamber
 src/main/resources/assets/gtoceum_core/blockstates/large_gas_collector.json
 src/main/resources/assets/gtoceum_core/blockstates/large_greenhouse.json
 src/main/resources/assets/gtoceum_core/blockstates/large_naquadah_reactor.json
+src/main/resources/assets/gtoceum_core/blockstates/large_semi_fluid_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_bath.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_centrifuge.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_crusher.json
@@ -224,6 +226,8 @@ src/main/resources/assets/gtoceum_core/blockstates/rarity_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/recycler.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_assembler.json
+src/main/resources/assets/gtoceum_core/blockstates/rocket_large_turbine.json
+src/main/resources/assets/gtoceum_core/blockstates/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/sps_crafting.json
@@ -233,6 +237,7 @@ src/main/resources/assets/gtoceum_core/blockstates/steam_crusher.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_fluid_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_fluid_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_foundry.json
+src/main/resources/assets/gtoceum_core/blockstates/steam_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_mixer.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_pressor.json
@@ -242,7 +247,9 @@ src/main/resources/assets/gtoceum_core/blockstates/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/blockstates/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/blockstates/superconducting_electromagnetism.json
 src/main/resources/assets/gtoceum_core/blockstates/superconducting_magnetic_presser.json
+src/main/resources/assets/gtoceum_core/blockstates/supercritical_mega_steam_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/supercritical_steam_input_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/supercritical_steam_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/swarm_core.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_hatch.json
@@ -430,6 +437,7 @@ src/main/resources/assets/gtoceum_core/items/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/gas_compressor.json
+src/main/resources/assets/gtoceum_core/items/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/items/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/items/giant_sintering_array.json
@@ -488,6 +496,7 @@ src/main/resources/assets/gtoceum_core/items/large_crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/items/large_gas_collector.json
 src/main/resources/assets/gtoceum_core/items/large_greenhouse.json
 src/main/resources/assets/gtoceum_core/items/large_naquadah_reactor.json
+src/main/resources/assets/gtoceum_core/items/large_semi_fluid_generator.json
 src/main/resources/assets/gtoceum_core/items/large_steam_bath.json
 src/main/resources/assets/gtoceum_core/items/large_steam_centrifuge.json
 src/main/resources/assets/gtoceum_core/items/large_steam_crusher.json
@@ -616,6 +625,8 @@ src/main/resources/assets/gtoceum_core/items/rarity_forge.json
 src/main/resources/assets/gtoceum_core/items/reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/recycler.json
 src/main/resources/assets/gtoceum_core/items/rocket_assembler.json
+src/main/resources/assets/gtoceum_core/items/rocket_large_turbine.json
+src/main/resources/assets/gtoceum_core/items/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/items/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/items/sps_crafting.json
@@ -625,6 +636,7 @@ src/main/resources/assets/gtoceum_core/items/steam_crusher.json
 src/main/resources/assets/gtoceum_core/items/steam_fluid_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/steam_fluid_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/steam_foundry.json
+src/main/resources/assets/gtoceum_core/items/steam_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/steam_mixer.json
 src/main/resources/assets/gtoceum_core/items/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/items/steam_pressor.json
@@ -634,7 +646,9 @@ src/main/resources/assets/gtoceum_core/items/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/items/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/items/superconducting_electromagnetism.json
 src/main/resources/assets/gtoceum_core/items/superconducting_magnetic_presser.json
+src/main/resources/assets/gtoceum_core/items/supercritical_mega_steam_turbine.json
 src/main/resources/assets/gtoceum_core/items/supercritical_steam_input_hatch.json
+src/main/resources/assets/gtoceum_core/items/supercritical_steam_turbine.json
 src/main/resources/assets/gtoceum_core/items/swarm_core.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_hatch.json
@@ -962,6 +976,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor/part_
 src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gas_mega_turbine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gas_mega_turbine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gas_mega_turbine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gas_mega_turbine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gas_mega_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_system/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_system/part_1.json
@@ -1198,6 +1217,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_react
 src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_reactor/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_reactor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_reactor/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_semi_fluid_generator.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_semi_fluid_generator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_semi_fluid_generator/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_semi_fluid_generator/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_semi_fluid_generator/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_steam_bath.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_steam_bath/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_steam_bath/part_1.json
@@ -1703,6 +1727,16 @@ src/main/resources/assets/gtoceum_core/models/block/machine/rocket_assembler/par
 src/main/resources/assets/gtoceum_core/models/block/machine/rocket_assembler/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rocket_assembler/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rocket_assembler/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_large_turbine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_large_turbine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_large_turbine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_large_turbine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_large_turbine/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_1.json
@@ -1742,6 +1776,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/steam_foundry/part_0
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_foundry/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_foundry/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_foundry/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_mega_turbine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_mega_turbine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_mega_turbine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_mega_turbine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_mega_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_mixer.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_mixer/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_mixer/part_1.json
@@ -1784,8 +1823,18 @@ src/main/resources/assets/gtoceum_core/models/block/machine/superconducting_magn
 src/main/resources/assets/gtoceum_core/models/block/machine/superconducting_magnetic_presser/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/superconducting_magnetic_presser/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/superconducting_magnetic_presser/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_mega_steam_turbine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_mega_steam_turbine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_mega_steam_turbine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_mega_steam_turbine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_mega_steam_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_input_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_turbine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_turbine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_turbine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_turbine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/supercritical_steam_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/swarm_core.json
 src/main/resources/assets/gtoceum_core/models/block/machine/swarm_core/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/swarm_core/part_1.json
@@ -2330,6 +2379,7 @@ src/main/resources/assets/gtoceum_core/models/item/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/gas_compressor.json
+src/main/resources/assets/gtoceum_core/models/item/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/models/item/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/models/item/giant_sintering_array.json
@@ -2388,6 +2438,7 @@ src/main/resources/assets/gtoceum_core/models/item/large_crystallization_chamber
 src/main/resources/assets/gtoceum_core/models/item/large_gas_collector.json
 src/main/resources/assets/gtoceum_core/models/item/large_greenhouse.json
 src/main/resources/assets/gtoceum_core/models/item/large_naquadah_reactor.json
+src/main/resources/assets/gtoceum_core/models/item/large_semi_fluid_generator.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_bath.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_centrifuge.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_crusher.json
@@ -2516,6 +2567,8 @@ src/main/resources/assets/gtoceum_core/models/item/rarity_forge.json
 src/main/resources/assets/gtoceum_core/models/item/reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/recycler.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_assembler.json
+src/main/resources/assets/gtoceum_core/models/item/rocket_large_turbine.json
+src/main/resources/assets/gtoceum_core/models/item/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/models/item/sps_crafting.json
@@ -2525,6 +2578,7 @@ src/main/resources/assets/gtoceum_core/models/item/steam_crusher.json
 src/main/resources/assets/gtoceum_core/models/item/steam_fluid_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/steam_fluid_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/steam_foundry.json
+src/main/resources/assets/gtoceum_core/models/item/steam_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/steam_mixer.json
 src/main/resources/assets/gtoceum_core/models/item/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/models/item/steam_pressor.json
@@ -2534,7 +2588,9 @@ src/main/resources/assets/gtoceum_core/models/item/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/models/item/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/models/item/superconducting_electromagnetism.json
 src/main/resources/assets/gtoceum_core/models/item/superconducting_magnetic_presser.json
+src/main/resources/assets/gtoceum_core/models/item/supercritical_mega_steam_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/supercritical_steam_input_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/supercritical_steam_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/swarm_core.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_hatch.json

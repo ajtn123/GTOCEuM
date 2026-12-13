@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/steam_mega_turbine",
+  "textures": {
+    "particle": "gtceu:block/casings/mechanic/machine_casing_turbine_steel"
+  }
+}

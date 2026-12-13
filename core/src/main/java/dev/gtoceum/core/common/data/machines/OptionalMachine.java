@@ -33,6 +33,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.*;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.DUMMY_RECIPES;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
+import static dev.gtoceum.core.api.registry.GTORegistration.GTO;
 
 public final class OptionalMachine {
 

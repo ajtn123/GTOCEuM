@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 128 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 123 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -465,6 +465,18 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("gas_mega_turbine"))
+                .inputItems(GTMultiMachines.LARGE_GAS_TURBINE.asItem(), 8)
+                .inputItems(CustomTags.LuV_CIRCUITS, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_EV, 8)
+                .inputItems(GTItems.ELECTRIC_PISTON_EV, 32)
+                .inputItems(TagPrefix.turbineBlade, GTMaterials.Neodymium, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.SterlingSilver, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.StainlessSteel, 32)
+                .outputItems(GeneratorMultiblock.GAS_MEGA_TURBINE.asItem())
+                .EUt(7680)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("atomic_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahAlloy)
@@ -812,6 +824,18 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("steam_mega_turbine"))
+                .inputItems(GTMultiMachines.LARGE_STEAM_TURBINE.asItem(), 8)
+                .inputItems(CustomTags.IV_CIRCUITS, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_EV, 4)
+                .inputItems(GTItems.ELECTRIC_PISTON_EV, 8)
+                .inputItems(TagPrefix.turbineBlade, GTMaterials.BlackBronze, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Molybdenum, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Steel, 32)
+                .outputItems(GeneratorMultiblock.STEAM_MEGA_TURBINE.asItem())
+                .EUt(1920)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("shielded_accelerator"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.BabbittAlloy)
@@ -1105,6 +1129,17 @@ final class Assembler {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("supercritical_steam_turbine"))
+                .inputItems(GTMachines.HULL[GTValues.LuV].asItem())
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_LuV, 2)
+                .inputItems(TagPrefix.gear, GTOMaterials.MarM200Steel, 2)
+                .inputItems(TagPrefix.pipeLargeFluid, GTMaterials.TungstenCarbide, 2)
+                .inputItems(TagPrefix.plate, GTOMaterials.MarM200Steel, 8)
+                .outputItems(GeneratorMultiblock.SUPERCRITICAL_STEAM_TURBINE.asItem())
+                .EUt(30720)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("oxidation_resistant_hastelloy_n_mechanical_casing"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.HastelloyN)
@@ -1830,6 +1865,18 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("rocket_mega_turbine"))
+                .inputItems(GeneratorMultiblock.ROCKET_LARGE_TURBINE.asItem(), 8)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 16)
+                .inputItems(GTItems.ELECTRIC_MOTOR_IV, 4)
+                .inputItems(GTItems.ELECTRIC_PISTON_IV, 8)
+                .inputItems(TagPrefix.turbineBlade, GTMaterials.Tungsten, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.VanadiumSteel, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Titanium, 32)
+                .outputItems(GeneratorMultiblock.ROCKET_MEGA_TURBINE.asItem())
+                .EUt(7680)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_capacitor_optical"))
                 .inputItems(TagPrefix.wireFine, GTMaterials.Dubnium, 8)
@@ -2243,6 +2290,18 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("supercritical_mega_steam_turbine"))
+                .inputItems(GeneratorMultiblock.SUPERCRITICAL_STEAM_TURBINE.asItem(), 8)
+                .inputItems(CustomTags.UV_CIRCUITS, 8)
+                .inputItems(GTItems.ELECTRIC_PISTON_LuV, 8)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV, 16)
+                .inputItems(TagPrefix.turbineBlade, GTMaterials.Naquadah, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSS, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.MarM200Steel, 32)
+                .outputItems(GeneratorMultiblock.SUPERCRITICAL_MEGA_STEAM_TURBINE.asItem())
+                .EUt(122880)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_capacitor_bioware"))
                 .inputItems(TagPrefix.wireFine, GTMaterials.NaquadahAlloy, 8)

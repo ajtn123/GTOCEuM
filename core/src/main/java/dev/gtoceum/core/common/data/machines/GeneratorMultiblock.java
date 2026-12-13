@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 22 machines, 12 builder calls and 4 other statements.
+// - Left out until what they use is ported: 15 machines, 12 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -21,6 +21,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.data.*;
 
+import dev.gtoceum.core.common.machine.multiblock.generator.*;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -60,6 +61,7 @@ import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 import static dev.gtoceum.core.common.data.machines.GeneratorMultiblockRegisters.*;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.*;
+import static dev.gtoceum.core.api.registry.GTORegistration.GTO;
 
 public final class GeneratorMultiblock {
 
@@ -70,6 +72,79 @@ public final class GeneratorMultiblock {
         if (basicRate < 16) return "PG-12";
         return "PG-13";
     }
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_SEMI_FLUID_GENERATOR = registerLargeCombustionEngine(GTO,
+            "large_semi_fluid_generator", "大型半流质发电机", EV, GTORecipeTypes.SEMI_FLUID_GENERATOR_FUELS,
+            GTBlocks.CASING_TITANIUM_STABLE, GTBlocks.CASING_STEEL_GEARBOX, GTBlocks.CASING_ENGINE_INTAKE,
+            GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
+            GTCEu.id("block/multiblock/generator/large_combustion_engine"), false);
+
+    public static final MachineEntry<MultiblockMachineDefinition> ROCKET_LARGE_TURBINE = registerLargeTurbine(GTO,
+            "rocket_large_turbine", "大型火箭引擎涡轮", EV, true,
+            ROCKET_ENGINE_FUELS,
+            GTBlocks.CASING_TITANIUM_TURBINE, GTBlocks.CASING_TITANIUM_GEARBOX,
+            GTCEu.id("block/casings/mechanic/machine_casing_turbine_titanium"),
+            GTCEu.id("block/multiblock/generator/large_gas_turbine"), false);
+
+    public static final MachineEntry<MultiblockMachineDefinition> SUPERCRITICAL_STEAM_TURBINE = registerLargeTurbine(GTO,
+            "supercritical_steam_turbine", "超临界蒸汽涡轮", IV, false,
+            GTORecipeTypes.SUPERCRITICAL_STEAM_TURBINE_FUELS,
+            GTOBlocks.SUPERCRITICAL_TURBINE_CASING, GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX,
+            GtoceumCore.id("block/casings/supercritical_turbine_casing"),
+            GTCEu.id("block/multiblock/generator/large_plasma_turbine"), false);
+
+    public static final MachineEntry<MultiblockMachineDefinition> STEAM_MEGA_TURBINE = registerMegaTurbine("steam_mega_turbine", "特大蒸汽涡轮", EV, false, GTRecipeTypes.STEAM_TURBINE_FUELS, GTBlocks.CASING_STEEL_TURBINE, GTBlocks.CASING_STEEL_GEARBOX,
+            GTCEu.id("block/casings/mechanic/machine_casing_turbine_steel"), GTCEu.id("block/multiblock/generator/large_steam_turbine"), s -> s
+                    .where('a', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                    .where('b', blocks(GTBlocks.CASING_STAINLESS_TURBINE.get()))
+                    .where('c', blocks(GTBlocks.CASING_STEEL_TURBINE.get())
+                            .or(abilities(PartAbility.OUTPUT_ENERGY).setMaxGlobalLimited(4)))
+                    .where('d', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                    .where('e', blocks(GTBlocks.CASING_ENGINE_INTAKE.get()))
+                    .where('f', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                    .where('g', GTOPredicates.frame(GTMaterials.BlackSteel))
+                    .where('h', blocks(GTBlocks.FILTER_CASING.get()))
+                    .where('i', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                    .where('j', blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get())));
+    public static final MachineEntry<MultiblockMachineDefinition> GAS_MEGA_TURBINE = registerMegaTurbine("gas_mega_turbine", "特大燃气涡轮", IV, false, GTRecipeTypes.GAS_TURBINE_FUELS, GTBlocks.CASING_STAINLESS_TURBINE, GTBlocks.CASING_STAINLESS_STEEL_GEARBOX,
+            GTCEu.id("block/casings/mechanic/machine_casing_turbine_stainless_steel"), GTCEu.id("block/multiblock/generator/large_gas_turbine"), s -> s
+                    .where('a', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()))
+                    .where('b', blocks(GTBlocks.CASING_TITANIUM_TURBINE.get()))
+                    .where('c', blocks(GTBlocks.CASING_STAINLESS_TURBINE.get())
+                            .or(abilities(PartAbility.OUTPUT_ENERGY).setMaxGlobalLimited(4)))
+                    .where('d', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                    .where('e', blocks(GTBlocks.CASING_ENGINE_INTAKE.get()))
+                    .where('f', GTOPredicates.frame(GTMaterials.Titanium))
+                    .where('g', GTOPredicates.frame(GTMaterials.BlackSteel))
+                    .where('h', blocks(GTBlocks.FILTER_CASING.get()))
+                    .where('i', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                    .where('j', blocks(GTBlocks.CASING_TITANIUM_GEARBOX.get())));
+    public static final MachineEntry<MultiblockMachineDefinition> ROCKET_MEGA_TURBINE = registerMegaTurbine("rocket_mega_turbine", "特大火箭引擎涡轮", IV, true, ROCKET_ENGINE_FUELS, GTBlocks.CASING_TITANIUM_TURBINE, GTBlocks.CASING_TITANIUM_GEARBOX,
+            GTCEu.id("block/casings/mechanic/machine_casing_turbine_titanium"), GTCEu.id("block/multiblock/generator/large_gas_turbine"), s -> s
+                    .where('a', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                    .where('b', blocks(GTBlocks.CASING_TUNGSTENSTEEL_TURBINE.get()))
+                    .where('c', blocks(GTBlocks.CASING_TITANIUM_TURBINE.get())
+                            .or(abilities(PartAbility.OUTPUT_ENERGY).setMaxGlobalLimited(4)))
+                    .where('d', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                    .where('e', blocks(GTBlocks.CASING_EXTREME_ENGINE_INTAKE.get()))
+                    .where('f', GTOPredicates.frame(GTMaterials.TungstenSteel))
+                    .where('g', GTOPredicates.frame(GTMaterials.BlackSteel))
+                    .where('h', blocks(GTBlocks.FILTER_CASING.get()))
+                    .where('i', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                    .where('j', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get())));
+    public static final MachineEntry<MultiblockMachineDefinition> SUPERCRITICAL_MEGA_STEAM_TURBINE = registerMegaTurbine("supercritical_mega_steam_turbine", "特大超临界蒸汽涡轮", LuV, false, GTORecipeTypes.SUPERCRITICAL_STEAM_TURBINE_FUELS, GTOBlocks.SUPERCRITICAL_TURBINE_CASING, GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX,
+            GtoceumCore.id("block/casings/supercritical_turbine_casing"), GTCEu.id("block/multiblock/generator/large_plasma_turbine"), s -> s
+                    .where('a', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
+                    .where('b', blocks(GTOBlocks.SUPERCRITICAL_TURBINE_CASING.get()))
+                    .where('c', blocks(GTOBlocks.SUPERCRITICAL_TURBINE_CASING.get())
+                            .or(abilities(PartAbility.OUTPUT_ENERGY).setMaxGlobalLimited(4)))
+                    .where('d', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                    .where('e', blocks(GTBlocks.CASING_EXTREME_ENGINE_INTAKE.get()))
+                    .where('f', GTOPredicates.frame(GTMaterials.Iridium))
+                    .where('g', GTOPredicates.frame(GTMaterials.BlackSteel))
+                    .where('h', blocks(GTBlocks.FILTER_CASING.get()))
+                    .where('i', blocks(GTOBlocks.HSSS_BOROSILICATE_GLASS.get()))
+                    .where('j', blocks(GTOBlocks.IRIDIUM_GEARBOX.get())));
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_NAQUADAH_REACTOR = multiblock("large_naquadah_reactor", "大型硅岩反应堆", ElectricMultiblockMachine::new)
             .allRotation()
@@ -94,9 +169,9 @@ public final class GeneratorMultiblock {
                             .where('B', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
                             .where('C', blocks(GTOBlocks.EXTREME_STRENGTH_TRITANIUM_CASING.get()))
                             .where('D', blocks(GTBlocks.HIGH_POWER_CASING.get()))
-                            .where('E', GTOPredicates.frame(GTMaterials.Naquadria.get()))
+                            .where('E', GTOPredicates.frame(GTMaterials.Naquadria))
                             .where('F', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
-                            .where('G', GTOPredicates.frame(GTMaterials.Trinium.get()))
+                            .where('G', GTOPredicates.frame(GTMaterials.Trinium))
                             .wherePart('a', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get())
                                     .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
@@ -116,7 +191,7 @@ public final class GeneratorMultiblock {
                             .where('~', controller(definition))
                             .where('A', blocks(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.get()))
                             .where('B', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get()))
-                            .where('C', GTOPredicates.frame(GTMaterials.Naquadria.get()))
+                            .where('C', GTOPredicates.frame(GTMaterials.Naquadria))
                             .where('D', blocks(GTOBlocks.ECHO_CASING.get()))
                             .where('E', blocks(GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get()))
                             .where('F', blocks(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.get()))

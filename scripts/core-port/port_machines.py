@@ -57,6 +57,8 @@ STAND_INS = {
     'com.gtolib.api.GTOValues': 'dev.gtoceum.core.api.GTOValues',
     'com.gtolib.api.machine.feature.multiblock.ITierCasingMachine':
         'dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine',
+    'com.gtolib.api.registries.GTORegistration': 'dev.gtoceum.core.api.registry.GTORegistration',
+    'com.gtolib.utils.register.BlockRegisterUtils': 'dev.gtoceum.core.api.registry.BlockRegisterUtils',
 }
 for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRenderer', 'MaintenanceHatchPartRenderer',
               'OverlaySteamMachineRenderer', 'SimpleGeneratorMachineRenderer', 'WorkableSteamMachineRenderer',
@@ -95,6 +97,8 @@ MEMBER = re.compile(r'^\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:public|private|protect
 FIELD_RETYPE = re.compile(r'\b((?:public |private )?static(?: final)?) (Multiblock)?MachineDefinition(\[\])? (\w+)'
                           r'(\s*=|\s*\()')
 PAIR_RETYPE = re.compile(r'\bPair<MachineDefinition, MachineDefinition>')
+CONDITIONAL_MATERIAL = re.compile(r'\bMaterial (\w+ = [^;]*\?\s*GTMaterials\.\w+ :[^;]*;)')
+MATERIAL_COMPONENT = re.compile(r'(\brecord \w+\([^)]*?)\bMaterial (\w+)')
 MACHINE_BLOCK = re.compile(r'\bblocks\(((?:GTOMachines|ExResearchMachines)\.[A-Z0-9_]+)\.get\(\)\)')
 
 HEADER = '''\
@@ -144,16 +148,47 @@ def port(source, index, known):
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
     text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
     text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
+    # A helper's recipe type parameter takes the type's entry, which registration resolves once types are registered;
+    # the helpers compare it with GTORecipeTypes' entries
+    retyped = re.sub(r'\bGTRecipeType(\s+\w+\s*[,)])', r'GTRecipeTypeEntry\1', text)
+    if retyped != text:
+        text = pr.add_import(retyped, 'com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry')
+    # A helper's local or record that picks one of GregTech's materials holds the material's entry, because materials
+    # register after the machines; GTOPredicates.frame reads it when the structure is built
+    retyped = CONDITIONAL_MATERIAL.sub(r'Supplier<? extends Material> \1', text)
+    retyped = MATERIAL_COMPONENT.sub(r'\1Supplier<? extends Material> \2', retyped)
+    if retyped != text:
+        text = pr.add_import(retyped, 'java.util.function.Supplier')
     text = text.replace('"gtocore:', '"gtoceum_core:').replace('"gtocore.', '"gtoceum_core.')
     text = FIELD_RETYPE.sub(lambda m: f'{m[1]} MachineEntry<{m[2] or ""}MachineDefinition>{m[3] or ""} {m[4]}{m[5]}',
                             text)
     text = PAIR_RETYPE.sub('Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>>', text)
     # A machine block in a structure: GregTech Modern 8's predicate takes the machine's entry
     text = MACHINE_BLOCK.sub(r'machines(\1)', text)
+    text = recursive_limits(text)
     if 'MachineEntry<' in text:
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
+    return text
+
+
+LIMIT_AFTER_CALL = re.compile(r'\)\s*\.(?:setExactLimit|setMinGlobalLimited|setMaxGlobalLimited|setMinLayerLimited|'
+                              r'setMaxLayerLimited)\(')
+
+
+def recursive_limits(text):
+    """A limit set on an `.or(...)` union applies to each of its predicates in the GregTech that GTOCore was written
+    for, and to the union as a whole in GregTech Modern 8, unless the union is marked recursive."""
+    for m in reversed(list(LIMIT_AFTER_CALL.finditer(text))):
+        depth, i = 0, m.start()
+        while i >= 0:
+            depth += {')': 1, '(': -1}.get(text[i], 0)
+            if depth == 0:
+                break
+            i -= 1
+        if i >= 3 and text[i - 3:i] == '.or':
+            text = text[:m.start() + 1] + '.recursive()' + text[m.start() + 1:]
     return text
 
 
@@ -242,9 +277,15 @@ def compile_and_remove(ported):
             if is_field:
                 edits[path][span] = ('', why, 'machine', describe(p.text[span[0]:span[1]]))
                 continue
-            # A method or initializer: the innermost statement, as for recipes
+            # A method or initializer: in a helper's returned builder, the call that only adds to the machine; else the
+            # innermost statement, as for recipes
             chain = source.chain(offset)
             inner = chain[-1][0]
+            if re.match(r'\s*return\b', source.masked[inner[0]:inner[1]]) and \
+                    (call := droppable_call(source, inner, offset)):
+                s, e, name = call
+                edits[path][(s, e)] = ('', why, 'call', f'{describe(p.text[span[0]:span[1]])}: .{name}(...)')
+                continue
             edits[path][inner] = ('', why, 'other', describe(p.text[inner[0]:inner[1]]))
         for path, found in edits.items():
             p = by_path[path]
