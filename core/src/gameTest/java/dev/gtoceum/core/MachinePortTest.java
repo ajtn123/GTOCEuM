@@ -127,7 +127,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 143;
+    private static final int MIN_PORTED_MULTIBLOCKS = 149;
     /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -186,6 +186,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkWaterPurification);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification_upper"),
                     MachinePortTest::checkUpperPurificationUnits);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_coil_temperature"),
+                    MachinePortTest::checkCoilTemperature);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -937,6 +939,32 @@ public final class MachinePortTest {
         helper.assertTrue(ResidualDecontaminantDegasserPurificationUnitMachine.requested(13).getAmount() == 2000 &&
                 ResidualDecontaminantDegasserPurificationUnitMachine.requested(13).getFluid() ==
                         GTMaterials.Neutronium.getFluid(), "Signal 13 asks for 2,000 mB of neutronium");
+        helper.succeed();
+    }
+
+    /**
+     * The Vacuum Drying Furnace's temperature is its coils', and its dehydrator parallel doubles every 900 K; the
+     * checked temperature machines refuse recipes hotter than they are.
+     */
+    private static void checkCoilTemperature(GameTestHelper helper) {
+        var furnace = (dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine) form(helper,
+                MultiBlockA.VACUUM_DRYING_FURNACE.get());
+        helper.assertTrue(furnace.isFormed(), "The Vacuum Drying Furnace must form from its previewed blocks");
+        int coil = furnace.getCoilType().getCoilTemperature();
+        helper.assertTrue(furnace.getTemperature() == coil, "Without the voltage bonus the temperature is the coils'");
+        helper.assertTrue(furnace.getCoilParallel() == 1L << (coil / 900), "The coil parallel doubles every 900 K");
+        GTRecipe hot = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
+                .blastFurnaceTemp(coil + 1).duration(20).build();
+        helper.assertTrue(furnace.rejectRecipe(hot) == null, "The Vacuum Drying Furnace does not check temperatures");
+        furnace.checkTemperature(false);
+        helper.assertTrue(furnace.rejectRecipe(hot) != null, "A checked machine refuses a recipe hotter than its coils");
+        GTRecipe warm = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
+                .blastFurnaceTemp(coil).duration(20).build();
+        helper.assertTrue(furnace.rejectRecipe(warm) == null, "A checked machine runs a recipe at its temperature");
+        furnace.checkTemperature(true);
+        int bonus = 100 * Math.max(0, furnace.getTier() - GTValues.MV);
+        helper.assertTrue(furnace.getTemperature() == coil + bonus,
+                "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
         helper.succeed();
     }
 

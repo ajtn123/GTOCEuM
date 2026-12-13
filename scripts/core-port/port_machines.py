@@ -199,6 +199,8 @@ def port(source, index, known):
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
     text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
     text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
+    # A machine's recipe type compared with one of the type fields: GregTech Modern 8's fields hold the type's entry
+    text = re.sub(r'(\.getRecipeType\(\)\s*[!=]=\s*GTO?RecipeTypes\.[A-Z0-9_]+)\b(?!\.get\()', r'\1.get()', text)
     # A helper's recipe type parameter takes the type's entry, which registration resolves once types are registered;
     # the helpers compare it with GTORecipeTypes' entries
     retyped = re.sub(r'\bGTRecipeType(\s+\w+\s*[,)])', r'GTRecipeTypeEntry\1', text)

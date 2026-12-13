@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.machine.multiblock;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.network.chat.Component;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -27,12 +29,23 @@ public interface IParallelMachine {
     /** How many times the machine may run a recipe at once. */
     long getParallelLimit();
 
+    /** Why the machine cannot run the recipe at all, or null when it can. */
+    default @Nullable Component rejectRecipe(GTRecipe recipe) {
+        return null;
+    }
+
     private static ModifierFunction parallel(MetaMachine machine, GTRecipe recipe) {
         if (!(machine instanceof IParallelMachine parallelMachine)) return ModifierFunction.IDENTITY;
+        var reason = parallelMachine.rejectRecipe(recipe);
+        if (reason != null) return ModifierFunction.cancel(reason);
         return parallel(machine, recipe, parallelMachine.getParallelLimit());
     }
 
     private static ModifierFunction parallelOrHatch(MetaMachine machine, GTRecipe recipe) {
+        if (machine instanceof IParallelMachine parallelMachine) {
+            var reason = parallelMachine.rejectRecipe(recipe);
+            if (reason != null) return ModifierFunction.cancel(reason);
+        }
         long limit = machine instanceof IParallelMachine parallelMachine ? parallelMachine.getParallelLimit() : 1;
         if (limit <= 1 && machine instanceof MultiblockControllerMachine controller && controller.isFormed()) {
             limit = controller.getParallelHatch().map(hatch -> (long) hatch.getCurrentParallel()).orElse(1L);

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 14 machines and 21 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 12 machines and 24 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -193,6 +193,43 @@ public final class MultiBlockH {
                             .where('T', blocks(GTOBlocks.AMPROSIUM_BOROSILICATE_GLASS.get()))
                             .where('U', blocks(GTOBlocks.PI_HIGH_TEMPERATURE_INSULATION_MECHANICAL_HOUSING.get()))
                             .where('V', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DISSOLUTION_CORE = multiblock("dissolution_core", "溶解核心", CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(true))
+            .nonYAxisRotation()
+            .coilParallelTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .recipeTypes(GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES, GTORecipeTypes.DIGESTION_TREATMENT_RECIPES)
+            .block(GTOBlocks.HYPER_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("dissolution_core").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get()))
+                            .where('B', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('C', blocks(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING.get()))
+                            .where('D', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('E', blocks(GTOBlocks.NEUTRONIUM_STABLE_CASING.get()))
+                            .where('F', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('G', GTOPredicates.frame(GTMaterials.BlackSteel))
+                            .where('H', blocks(GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get()))
+                            .where('I', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('J', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('K', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .where('L', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene))
+                            .where('M', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .wherePart('N', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('O', blocks(GTOBlocks.PPS_CORROSION_RESISTANT_MECHANICAL_HOUSING.get()))
+                            .where('P', blocks(GTOBlocks.CALCIUM_OXIDE_CERAMIC_ANTI_METAL_CORROSION_MECHANICAL_BLOCK.get()))
+                            .where('Q', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('R', heatingCoils())
+                            .where('S', blocks(GTOBlocks.PI_HIGH_TEMPERATURE_INSULATION_MECHANICAL_HOUSING.get()))
+                            .where('T', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .where('U', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
@@ -468,6 +505,28 @@ public final class MultiBlockH {
             .register();
 
     // 纺丝机
+    public static final MachineEntry<MultiblockMachineDefinition> FIBER_EXTRUDER = multiblock("fiber_extruder", "纺丝机", CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (long) (m.getTemperature() / 900.0D), true, true))
+            .nonYAxisRotation()
+            .coilParallelTooltips()
+            .recipeTypes(GTORecipeTypes.FIBER_EXTRUSION_RECIPES)
+            .parallelizableOverclock()
+            .block(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("fiber_extruder").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', GTOPredicates.frame(GTOMaterials.StainlessSteelGC4))
+                            .where('C', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get()))
+                            .where('D', blocks(GTBlocks.CASING_TITANIUM_GEARBOX.get()))
+                            .where('E', blocks(GTOBlocks.TITANIUM_ALLOY_FRAME_INTERNAL.get()))
+                            .where('F', heatingCoils())
+                            .where('G', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/stainless_steel_corrosion_resistant_casing"),
+                    GTCEu.id("block/multiblock/gcym/large_extruder"))
+            .register();
 
     // 砖窑
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/fiber_extruder",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/stainless_steel_corrosion_resistant_casing"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mega_vacuum_drying_furnace",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/high_power_casing"
+  }
+}

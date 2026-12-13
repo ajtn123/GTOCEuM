@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 14 machines, 82 builder calls and 2 other statements.
+// - Left out until what they use is ported: 12 machines, 92 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -1108,6 +1108,35 @@ public final class MultiBlockA {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/pyrolyse_oven"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> MEGA_WIREMILL = multiblock("mega_wiremill", "特大线材轧机", CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(false))
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.WIREMILL_RECIPES, FIBER_EXTRUSION_RECIPES)
+            .coilParallelTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .block(GTBlocks.CASING_INVAR_HEATPROOF)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("mega_wiremill").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_MECHANICAL_CASING.get()))
+                            .where('B', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
+                            .wherePart('C', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('D', frames(GTMaterials.TungstenSteel))
+                            .where('E', blocks(GTOBlocks.PIKYONIUM_MACHINE_CASING.get()))
+                            .where('F', blocks(GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.get()))
+                            .where('G', blocks(GTBlocks.CASING_ASSEMBLY_CONTROL.get()))
+                            .where('H', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('I', heatingCoils())
+                            .where('J', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get()))
+                            .where('K', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('L', blocks(GTOBlocks.HOLLOW_CASING.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_heatproof"), GTCEu.id("block/multiblock/gcym/large_wiremill"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> SUPERCONDUCTING_MAGNETIC_PRESSER = multiblock("superconducting_magnetic_presser", "超导磁驱冲击装置", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.FORMING_PRESS_RECIPES)
@@ -1374,6 +1403,35 @@ public final class MultiBlockA {
                             .where('@', any()))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> VACUUM_DRYING_FURNACE = multiblock("vacuum_drying_furnace", "真空干燥炉", CoilCustomParallelMultiblockMachine.createParallelCoil(m -> {
+        if (m.getRecipeType() == GTORecipeTypes.DEHYDRATOR_RECIPES.get()) {
+            return 1L << (long) (m.getTemperature() / 900.0D);
+        }
+        return 1;
+    }, false, false))
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.VACUUM_DRYING_RECIPES)
+            .recipeTypes(GTORecipeTypes.DEHYDRATOR_RECIPES)
+            .specialParallelizableTooltips()
+            .block(GTOBlocks.RED_STEEL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("vacuum_drying_furnace").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('C', abilities(MUFFLER).setExactLimit(1))
+                            .wherePart('A', blocks(GTOBlocks.RED_STEEL_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1)))
+                            .where('B', heatingCoils())
+                            .where(' ', air()))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/red_steel_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> MOLTEN_CORE = multiblock("molten_core", "熔火之心", MoltenCoreMachine::new)

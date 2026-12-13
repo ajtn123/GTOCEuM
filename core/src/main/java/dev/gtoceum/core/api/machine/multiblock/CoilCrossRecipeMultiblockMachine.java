@@ -22,6 +22,19 @@ public class CoilCrossRecipeMultiblockMachine extends CoilMultiblockMachine {
         return new CoilCrossRecipeMultiblockMachine(info, CoilMultiblockMachine::getCoilParallel);
     }
 
+    /**
+     * A machine whose parallel limit doubles for every 900 K of its temperature, refusing recipes hotter than it. With
+     * the voltage bonus, each voltage tier above MV adds 100 K.
+     */
+    public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createCheckedTemperatureParallel(
+            boolean voltageBonus) {
+        return info -> {
+            var machine = new CoilCrossRecipeMultiblockMachine(info, CoilMultiblockMachine::getCoilParallel);
+            machine.checkTemperature(voltageBonus);
+            return machine;
+        };
+    }
+
     /** A machine whose parallel limit is its Parallel Hatch's. GTOLib's flag is not known and is ignored. */
     public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createHatchParallel(boolean flag) {
         return info -> new CoilCrossRecipeMultiblockMachine(info, CoilMultiblockMachine::getHatchParallel);

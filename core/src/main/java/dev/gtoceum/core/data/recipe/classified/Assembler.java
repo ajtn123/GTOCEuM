@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 83 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 82 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -2128,6 +2128,20 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_drying_furnace"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.HSSE)
+                .inputItems(GTOMachines.DEHYDRATOR[GTValues.IV].asItem(), 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TitaniumTungstenCarbide, 2)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_PISTON_IV, 2)
+                .inputItems(TagPrefix.gear, GTMaterials.Iridium, 3)
+                .inputItems(TagPrefix.gearSmall, GTMaterials.Titanium, 6)
+                .inputItems(TagPrefix.screw, GTOMaterials.Tantalloy61, 24)
+                .inputFluids(GTMaterials.Platinum, 1152)
+                .outputItems(MultiBlockA.VACUUM_DRYING_FURNACE.asItem())
+                .EUt(480)
+                .duration(600)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("degenerate_rhenium_constrained_casing"))
                 .circuitMeta(6)

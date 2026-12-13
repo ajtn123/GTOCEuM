@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 132 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 131 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -177,6 +177,7 @@ final class Vanilla {
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("thermo_press"), MultiBlockH.THERMO_PRESS.asStack(), "ABA", "CDC", "EFE", 'A', GTItems.ELECTRIC_PISTON_IV.asStack(), 'B', CustomTags.IV_CIRCUITS, 'C', new MaterialEntry(TagPrefix.pipeLargeFluid, GTMaterials.Titanium), 'D', GTItems.ELECTRIC_MOTOR_IV.asStack(), 'E', new MaterialEntry(TagPrefix.ingot, GTOMaterials.StructuralSteelQ690), 'F', GTBlocks.HERMETIC_CASING_IV.asStack());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("fiber_extruder"), MultiBlockH.FIBER_EXTRUDER.asStack(), "ABA", "CDC", "EDE", 'A', new MaterialEntry(TagPrefix.plateDouble, GTOMaterials.StainlessSteel316), 'B', CustomTags.EV_CIRCUITS, 'C', GTItems.ELECTRIC_MOTOR_EV.asStack(), 'D', new MaterialEntry(TagPrefix.plateDouble, GTOMaterials.AluminumAlloy7050), 'E', GTOItems.SPOOLS_MICRO.asStack());
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("algae_access_hatch"), RegistriesUtils.getItemStack("gtoceum_core:algae_access_hatch"), "ABA", "CDC", "AEA", 'A', GTOBlocks.BIOACTIVE_MECHANICAL_CASING.asStack(), 'B', new MaterialEntry(TagPrefix.pipeNormalRestrictive, GTMaterials.Americium), 'C', GTItems.ROBOT_ARM_UHV.asStack(), 'D', RegistriesUtils.getItemStack("gtoceum_core:me_storage_access_hatch"), 'E', new MaterialEntry(TagPrefix.pipeLargeFluid, GTOMaterials.Amprosium));
 
