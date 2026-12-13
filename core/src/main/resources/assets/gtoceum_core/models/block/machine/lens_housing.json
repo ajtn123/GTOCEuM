@@ -1,0 +1,15 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:lens_housing",
+  "replaceable_textures": [
+    "bottom",
+    "top",
+    "side"
+  ],
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/lens_housing/part_0"
+    }
+  }
+}

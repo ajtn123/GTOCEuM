@@ -59,6 +59,7 @@ STAND_INS = {
         'dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine',
     'com.gtolib.api.registries.GTORegistration': 'dev.gtoceum.core.api.registry.GTORegistration',
     'com.gtolib.utils.register.BlockRegisterUtils': 'dev.gtoceum.core.api.registry.BlockRegisterUtils',
+    'com.gtolib.api.machine.part.ItemPartMachine': 'dev.gtoceum.core.api.machine.part.ItemPartMachine',
 }
 for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRenderer', 'MaintenanceHatchPartRenderer',
               'OverlaySteamMachineRenderer', 'SimpleGeneratorMachineRenderer', 'WorkableSteamMachineRenderer',
@@ -69,6 +70,9 @@ for _name in ['Structure', 'Symbols', 'Piece', 'Slot', 'PortKey', 'ParamKey']:
 for _path in (CORE_JAVA / 'dev/gtoceum/core/api/machine/multiblock').glob('*.java'):
     STAND_INS[f'com.gtolib.api.machine.multiblock.{_path.stem}'] = \
         f'dev.gtoceum.core.api.machine.multiblock.{_path.stem}'
+
+# GTOCore's Tags fields with the same tag ID in GregTech Modern 8's CustomTags (c:lenses)
+SAME_ID_TAGS = ('LENSES',)
 
 WILDCARDS = {
     'com.gtolib.api.machine.multiblock': 'dev.gtoceum.core.api.machine.multiblock',
@@ -184,6 +188,11 @@ def port(source, index, known):
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     for package, target in WILDCARDS.items():
         text = text.replace(f'import {package}.*;', f'import {target}.*;')
+    # GTOCore's tags that GregTech Modern 8 declares with the same IDs
+    for tag in SAME_ID_TAGS:
+        if re.search(rf'\bTags\.{tag}\b', text):
+            text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
+            text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
     text = re.sub(r'\n{3,}', '\n\n', text)
     text = re.sub(r'\bResourceLocation\b', 'Identifier', text)

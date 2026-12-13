@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/absolute_baryonic_perfection_purification_unit",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/quark_exclusion_casing"
+  }
+}

@@ -75,6 +75,9 @@ import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.FlocculationPurificationUnitMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.ExtremeTemperatureFluctuationPurificationUnitMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.HighEnergyLaserPurificationUnitMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.ResidualDecontaminantDegasserPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.OzonationPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
@@ -124,7 +127,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 139;
+    private static final int MIN_PORTED_MULTIBLOCKS = 143;
     /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -181,6 +184,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkAlgaeFarm);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification"),
                     MachinePortTest::checkWaterPurification);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification_upper"),
+                    MachinePortTest::checkUpperPurificationUnits);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -895,6 +900,43 @@ public final class MachinePortTest {
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(1020000) == 80,
                 "1,020,000 mB of ozone gives 80%");
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(0) == 0, "No ozone gives 0%");
+        helper.succeed();
+    }
+
+    /**
+     * The Extreme Temperature Fluctuation unit cools with liquid helium and gives back helium gas; the laser wants the
+     * glass lenses in rainbow order; the degasser's signal names its fluid.
+     */
+    private static void checkUpperPurificationUnits(GameTestHelper helper) {
+        var unit = (ExtremeTemperatureFluctuationPurificationUnitMachine) form(helper,
+                MultiBlockB.EXTREME_TEMPERATURE_FLUCTUATION_PURIFICATION_UNIT.get());
+        helper.assertTrue(unit.isFormed(), "The Extreme Temperature Fluctuation unit must form from its previewed blocks");
+        var input = unit.getParts().stream()
+                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
+                .filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        input.tank.fill(GTMaterials.Helium.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 1000),
+                IFluidHandler.FluidAction.EXECUTE);
+        unit.tickHeat();
+        helper.assertTrue(unit.getHeat() == 4, "100 mB of liquid helium cools 298 K to the 4 K floor, read " +
+                unit.getHeat());
+        helper.assertTrue(input.tank.getFluidInTank(0).getAmount() == 900, "A second takes 100 mB of liquid helium");
+        long helium = unit.getParts().stream()
+                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
+                .filter(part -> part.tank.getHandlerIO() == IO.OUT)
+                .mapToLong(part -> part.tank.getFluidInTank(0).is(GTMaterials.Helium.getFluid()) ?
+                        part.tank.getFluidInTank(0).getAmount() : 0)
+                .sum();
+        helper.assertTrue(helium == 100, "The helium comes back as 100 mB of gas, gave " + helium);
+
+        helper.assertTrue(HighEnergyLaserPurificationUnitMachine.lens(0) ==
+                com.gregtechceu.gtceu.common.data.GTItems.GLASS_LENSES.get(net.minecraft.world.item.DyeColor.RED).get(),
+                "The laser starts with the red lens");
+        helper.assertTrue(ResidualDecontaminantDegasserPurificationUnitMachine.requested(12).isEmpty(),
+                "Signal 12 asks for no fluid");
+        helper.assertTrue(ResidualDecontaminantDegasserPurificationUnitMachine.requested(13).getAmount() == 2000 &&
+                ResidualDecontaminantDegasserPurificationUnitMachine.requested(13).getFluid() ==
+                        GTMaterials.Neutronium.getFluid(), "Signal 13 asks for 2,000 mB of neutronium");
         helper.succeed();
     }
 

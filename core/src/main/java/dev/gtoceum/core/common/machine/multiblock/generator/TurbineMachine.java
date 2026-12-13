@@ -7,11 +7,14 @@
 //   turbines keep GregTech's class; this one serves GTOCore's large and mega turbines.
 // - The high speed mode is a toggle among the machine's buttons, and its output, rotor damage and fault multipliers
 //   are GTOCore's normal preset. Its rotor damage and faults apply each working tick.
-// - Left out until what they need is ported: the expert mode multiplier regulator and its glass tier, the rotor hatch
-//   that refills empty rotor holders, the turbine extension module, mending coated rotors with XP juice, and the
-//   readouts GTOCore adds to the display.
+// - Left out until what they need is ported: the expert mode multiplier regulator and its glass tier, the turbine
+//   extension module, mending coated rotors with XP juice, and the readouts GTOCore adds to the display.
+// - The rotor hatch's refill is checked every second while the turbine is formed with one, not on inventory changes.
 package dev.gtoceum.core.common.machine.multiblock.generator;
 
+import dev.gtoceum.core.api.machine.part.ItemPartMachine;
+import com.gregtechceu.gtceu.api.machine.TickableSubscription;
+import net.minecraft.world.item.ItemStack;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.pattern.ParamKey;
 import dev.gtoceum.core.config.GTORules;
@@ -66,6 +69,8 @@ public class TurbineMachine extends LargeTurbineMachine implements IOwnRecipeMod
     @SyncToClient
     private boolean highSpeedMode;
     private float accumulatedDamage;
+    private @Nullable ItemPartMachine rotorHatch;
+    private @Nullable TickableSubscription rotorSubs;
 
     public TurbineMachine(BlockEntityCreationInfo info, int tier, boolean special, boolean mega) {
         super(info, tier);
@@ -105,15 +110,44 @@ public class TurbineMachine extends LargeTurbineMachine implements IOwnRecipeMod
     public void formStructure(String substructureName) {
         super.formStructure(substructureName);
         rotorHolders.clear();
+        rotorHatch = null;
         for (MultiblockPartMachine part : getParts()) {
             if (part instanceof RotorHolderPartMachine holder) rotorHolders.add(holder);
+            else if (rotorHatch == null && part instanceof ItemPartMachine hatch) rotorHatch = hatch;
         }
+        if (mega && rotorHatch != null && rotorSubs == null) rotorSubs = subscribeServerTick(this::rotorUpdate);
     }
 
     @Override
     public void invalidateStructure(String name) {
         super.invalidateStructure(name);
         rotorHolders.clear();
+        rotorHatch = null;
+        if (rotorSubs != null) {
+            rotorSubs.unsubscribe();
+            rotorSubs = null;
+        }
+    }
+
+    /** While a mega turbine is idle, its rotor hatch refills the first empty rotor holder each second. */
+    private void rotorUpdate() {
+        if (getOffsetTimer() % 20 == 0 && !isActive()) refillRotor();
+    }
+
+    /** Moves the rotor hatch's rotor into the first empty rotor holder; whether it did. */
+    public boolean refillRotor() {
+        if (rotorHatch == null) return false;
+        var storage = rotorHatch.getInventory().storage;
+        ItemStack rotor = storage.getStackInSlot(0);
+        if (rotor.isEmpty()) return false;
+        for (var holder : rotorHolders) {
+            if (holder.getRotorStack().isEmpty()) {
+                holder.setRotorStack(rotor);
+                storage.setStackInSlot(0, ItemStack.EMPTY);
+                return true;
+            }
+        }
+        return false;
     }
 
     private @Nullable RotorHolderPartMachine firstHolder() {

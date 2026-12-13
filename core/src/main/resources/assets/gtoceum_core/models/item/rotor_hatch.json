@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/rotor_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ev/side"
+  }
+}

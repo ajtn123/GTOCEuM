@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 9 machines and 29 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 5 machines and 37 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -748,4 +748,91 @@ public final class MultiBlockB {
             .workableCasingRenderer(GtoceumCore.id("block/stabilized_naquadah_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> EXTREME_TEMPERATURE_FLUCTUATION_PURIFICATION_UNIT = multiblock("extreme_temperature_fluctuation_purification_unit", "极端温度波动净化装置", ExtremeTemperatureFluctuationPurificationUnitMachine::new)
+            .allRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.PLASMA_HEATER_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("extreme_temperature_fluctuation_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('H', blocks(GTOBlocks.SPEEDING_PIPE.get()))
+                            .where('I', machines(GTOMachines.HEAT_SENSOR.get()))
+                            .where('J', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()).or(machines(GTOMachines.HEAT_SENSOR.get())))
+                            .wherePart('B', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()).or(abilities(IMPORT_FLUIDS).setPreviewCount(2)))
+                            .where('E', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()).or(abilities(EXPORT_FLUIDS).setPreviewCount(2)))
+                            .where('F', blocks(GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.get()))
+                            .where('G', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('D', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .where('A', blocks(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING.get()))
+                            .where('C', frames(GTMaterials.Naquadria)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/plasma_heater_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> HIGH_ENERGY_LASER_PURIFICATION_UNIT = multiblock("high_energy_laser_purification_unit", "高能激光净化装置", HighEnergyLaserPurificationUnitMachine::new)
+            .allRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("high_energy_laser_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('E', blocks(GTOBlocks.HIGH_ENERGY_ULTRAVIOLET_EMITTER_CASING.get()))
+                            .where('F', machines(GTOMachines.LENS_HOUSING.get()))
+                            .where('D', blocks(GTOBlocks.ELECTRON_PERMEABLE_AMPROSIUM_COATED_GLASS.get()))
+                            .where('A', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .wherePart('B', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get())
+                                    .or(machines(GTOMachines.LENS_INDICATOR_HATCH.get()).setExactLimit(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1)))
+                            .where('C', frames(GTMaterials.Neutronium)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/naquadah_reinforced_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> RESIDUAL_DECONTAMINANT_DEGASSER_PURIFICATION_UNIT = multiblock("residual_decontaminant_degasser_purification_unit", "残余污染物脱气净化装置", ResidualDecontaminantDegasserPurificationUnitMachine::new)
+            .allRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.PLASMA_HEATER_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("residual_decontaminant_degasser_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('D', blocks(GTOBlocks.OMNI_PURPOSE_INFINITY_FUSED_GLASS.get()))
+                            .where('A', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .wherePart('C', blocks(GTOBlocks.PLASMA_HEATER_CASING.get())
+                                    .or(machines(GTOMachines.DEGASSING_CONTROL_HATCH.get()).setExactLimit(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1)))
+                            .where('B', frames(GTMaterials.Naquadria)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/plasma_heater_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ABSOLUTE_BARYONIC_PERFECTION_PURIFICATION_UNIT = multiblock("absolute_baryonic_perfection_purification_unit", "绝对重子完美净化装置", AbsoluteBaryonicPerfectionPurificationUnitMachine::new)
+            .allRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.QUARK_EXCLUSION_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("absolute_baryonic_perfection_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('C', frames(GTMaterials.NaquadahAlloy))
+                            .where('D', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('E', blocks(GTOBlocks.NON_PHOTONIC_MATTER_EXCLUSION_GLASS.get()))
+                            .where('F', blocks(GTOBlocks.QUARK_PIPE.get()))
+                            .where('A', blocks(GTOBlocks.QUARK_EXCLUSION_CASING.get()))
+                            .wherePart('B', blocks(GTOBlocks.QUARK_EXCLUSION_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(3).setPreviewCount(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/quark_exclusion_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/degassing_control_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

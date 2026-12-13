@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 90 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 83 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -153,6 +153,16 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("degassing_control_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.LuV].asItem())
+                .inputItems(GTItems.SENSOR_UV, 2)
+                .inputItems(GTItems.FLUID_REGULATOR_UV, 4)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .outputItems(GTOMachines.DEGASSING_CONTROL_HATCH.asItem())
+                .inputFluids(GTOMaterials.Polyimide, 576)
+                .EUt(122880)
+                .duration(400)
+                .save(CoreRecipes.output());
 
 
 
@@ -1616,6 +1626,16 @@ final class Assembler {
                 .duration(600)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("rotor_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.EV].asItem())
+                .inputItems(GTItems.COVER_ITEM_DETECTOR_ADVANCED)
+                .inputItems(TagPrefix.pipeLargeRestrictive, GTMaterials.SterlingSilver, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_EV, 16)
+                .inputFluids(GTMaterials.Tin, 2304)
+                .outputItems(GTOMachines.ROTOR_HATCH.asItem())
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("insulation_wire_assembly"))
                 .inputItems(TagPrefix.rod, GTMaterials.ReinforcedEpoxyResin)
@@ -2805,9 +2825,69 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("extreme_temperature_fluctuation_purification_unit"))
+                .inputItems(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.asItem(), 8)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Naquadah, 32)
+                .inputItems(GTItems.FLUID_REGULATOR_UV, 8)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.BoronCarbideCeramics, 64)
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(TagPrefix.rodLong, GTMaterials.RedSteel, 16)
+                .inputItems(TagPrefix.spring, GTMaterials.TungstenSteel, 32)
+                .inputItems(TagPrefix.plate, GTOMaterials.BabbittAlloy, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.Naquadah, 32)
+                .outputItems(MultiBlockB.EXTREME_TEMPERATURE_FLUCTUATION_PURIFICATION_UNIT.asItem())
+                .inputFluids(GTOMaterials.Indalloy140, 576)
+                .EUt(30720)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("high_energy_laser_purification_unit"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Duranium)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 4)
+                .inputItems(GTOItems.LASER_DIODE, 16)
+                .inputItems(GTOItems.LOW_FREQUENCY_LASER, 4)
+                .inputItems(GTOItems.MEDIUM_FREQUENCY_LASER, 4)
+                .inputItems(GTOItems.HIGH_FREQUENCY_LASER, 4)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Iridium, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.DepletedUraniumAlloy, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Trinaquadalloy, 32)
+                .outputItems(MultiBlockB.HIGH_ENERGY_LASER_PURIFICATION_UNIT.asItem())
+                .inputFluids(GTOMaterials.Indalloy140, 576)
+                .EUt(122880)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("residual_decontaminant_degasser_purification_unit"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Laurenium)
+                .inputItems(CustomTags.UEV_CIRCUITS)
+                .inputItems(GTItems.FLUID_REGULATOR_UHV, 16)
+                .inputItems(GTItems.SENSOR_UEV, 4)
+                .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Neutronium, 32)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV, 32)
+                .inputItems(TagPrefix.rotor, GTOMaterials.Quantanium, 16)
+                .inputItems(TagPrefix.rod, GTOMaterials.Quantanium, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Neutronium, 32)
+                .outputItems(MultiBlockB.RESIDUAL_DECONTAMINANT_DEGASSER_PURIFICATION_UNIT.asItem())
+                .inputFluids(GTOMaterials.Indalloy140, 576)
+                .EUt(524288)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("absolute_baryonic_perfection_purification_unit"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Adamantium)
+                .inputItems(GTOBlocks.QUARK_EXCLUSION_CASING.asItem(), 4)
+                .inputItems(CustomTags.UIV_CIRCUITS)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 4)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV, 16)
+                .inputItems(GTItems.SENSOR_UIV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV, 32)
+                .inputItems(TagPrefix.pipeSmallFluid, GTOMaterials.HeavyQuarkDegenerateMatter, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.HeavyQuarkDegenerateMatter, 32)
+                .outputItems(MultiBlockB.ABSOLUTE_BARYONIC_PERFECTION_PURIFICATION_UNIT.asItem())
+                .inputFluids(GTOMaterials.Indalloy140, 576)
+                .EUt(2097152)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("empty_quark_release_catalyst_housing"))
                 .inputItems(TagPrefix.plateDouble, GTOMaterials.HeavyQuarkDegenerateMatter, 2)
@@ -2822,6 +2902,15 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lens_indicator_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.HV].asItem())
+                .inputItems(GTItems.COVER_ITEM_DETECTOR_ADVANCED)
+                .inputItems(GTItems.SENSOR_IV, 4)
+                .outputItems(GTOMachines.LENS_INDICATOR_HATCH.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .duration(200)
+                .EUt(480)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ph_sensor"))

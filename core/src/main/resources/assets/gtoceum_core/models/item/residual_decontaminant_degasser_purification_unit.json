@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/residual_decontaminant_degasser_purification_unit",
+  "textures": {
+    "particle": "gtoceum_core:block/plasma_heater_casing"
+  }
+}

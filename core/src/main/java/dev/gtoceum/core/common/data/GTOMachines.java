@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 103 machines, 61 builder calls and 4 other statements.
+// - Left out until what they use is ported: 99 machines, 62 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -16,6 +16,8 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
+
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 
@@ -33,6 +35,8 @@ import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.GTOValues;
+
+import dev.gtoceum.core.api.machine.part.ItemPartMachine;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
@@ -391,6 +395,36 @@ public final class GTOMachines {
             .abilities(GTOPartAbility.RADIATION_HATCH)
             .overlayTieredHullRenderer("radiation_hatch")
             .allowCoverOnFront(false)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ROTOR_HATCH = machine("rotor_hatch", "转子仓", h -> new ItemPartMachine(h, 1, i -> TurbineRotorBehaviour.getBehaviour(i) != null))
+            .tier(EV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("rotor_hatch")
+            .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> LENS_HOUSING = machine("lens_housing", "透镜仓", h -> new ItemPartMachine(h, 1, i -> i.is(CustomTags.LENSES)))
+            .tier(EV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .renderer(() -> new OverlayTieredMachineRenderer(EV, GTCEu.id("block/machine/part/item_bus.import")))
+            .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> LENS_INDICATOR_HATCH = machine("lens_indicator_hatch", "透镜指示仓", IndicatorHatchPartMachine::new)
+            .tier(HV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> DEGASSING_CONTROL_HATCH = machine("degassing_control_hatch", "脱气控制仓", IndicatorHatchPartMachine::new)
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
             .register();
 
     public static final MachineEntry<MachineDefinition> CATALYST_HATCH = machine("catalyst_hatch", "催化剂仓", h -> new CatalystHatchPartMachine(h, 2))
