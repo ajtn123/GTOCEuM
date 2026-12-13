@@ -13,6 +13,8 @@ package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import net.minecraft.world.level.material.Fluid;
+
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;

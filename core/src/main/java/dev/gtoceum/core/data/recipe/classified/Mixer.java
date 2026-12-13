@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,6 +18,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
+
+import net.minecraft.world.level.material.Fluid;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
@@ -106,6 +108,14 @@ final class Mixer {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("sunnarium"))
+                .notConsumable(GTItems.FIELD_GENERATOR_UIV.asItem())
+                .inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(new FluidStack((Fluid) GTOFluids.LIQUID_SUNSHINE.getSource(), 1000))
+                .outputFluids(GTOMaterials.Sunnarium.getFluid(1000))
+                .EUt(125829120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("iridium_trichloride_solution"))
                 .inputItems(TagPrefix.dust, GTMaterials.IridiumChloride, 4)
@@ -653,6 +663,15 @@ final class Mixer {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("dew_of_the_void"))
+                .inputItems(GTOItems.PULSATING_CRYSTAL)
+                .inputItems(GTOItems.GREEN_ALGAE, 8)
+                .inputItems(GTOItems.BROWN_ALGAE, 8)
+                .inputFluids(new FluidStack((Fluid) GTOFluids.NUTRIENT_DISTILLATION.getSource(), 4000))
+                .outputFluids(new FluidStack((Fluid) GTOFluids.DEW_OF_THE_VOID.getSource(), 4000))
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("bacterial_growth_medium"))
                 .inputFluids(GTMaterials.DistilledWater, 1000)

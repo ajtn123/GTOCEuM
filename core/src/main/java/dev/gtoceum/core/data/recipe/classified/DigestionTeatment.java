@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -91,6 +90,23 @@ final class DigestionTeatment {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("rawradox"))
+                .inputFluids(GTOMaterials.RawRadox, 5000)
+                .outputItems(TagPrefix.dust, GTMaterials.Ash, 5)
+                .outputFluids(GTMaterials.HeavyOil.getFluid(600))
+                .outputFluids(GTMaterials.Oil.getFluid(300))
+                .outputFluids(GTMaterials.Creosote.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(1400))
+                .outputFluids(GTMaterials.Bacteria.getFluid(50))
+                .outputFluids(GTMaterials.FermentedBiomass.getFluid(50))
+                .outputFluids(GTOMaterials.SuperHeavyRadox.getFluid(100))
+                .outputFluids(GTOMaterials.HeavyRadox.getFluid(100))
+                .outputFluids(GTOMaterials.DilutedXenoxene.getFluid(100))
+                .outputFluids(GTOMaterials.LightRadox.getFluid(100))
+                .outputFluids(GTOMaterials.SuperLightRadox.getFluid(100))
+                .EUt(491520)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("dilutedxenoxene"))
                 .inputFluids(GTOMaterials.DilutedXenoxene, 1000)

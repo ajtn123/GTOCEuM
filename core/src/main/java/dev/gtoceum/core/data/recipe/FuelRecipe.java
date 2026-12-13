@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -99,6 +99,10 @@ public final class FuelRecipe {
                 .duration(40)
                 .save(CoreRecipes.output());
 
+        LARGE_BOILER_RECIPES.recipeBuilder(CoreRecipes.id("oil_heavy"))
+                .inputFluids(HeavyOil, 32)
+                .duration(40)
+                .save(CoreRecipes.output());
 
         LARGE_BOILER_RECIPES.recipeBuilder(CoreRecipes.id("sulfuric_heavy_fuel"))
                 .inputFluids(SulfuricHeavyFuel, 32)
@@ -525,6 +529,12 @@ public final class FuelRecipe {
                 .EUt(-V[ULV])
                 .save(CoreRecipes.output());
 
+        SEMI_FLUID_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("oil_light"))
+                .inputFluids(LightOil, 2)
+                .inputFluids(Air, 5)
+                .duration(12)
+                .EUt(-V[ULV])
+                .save(CoreRecipes.output());
 
         SEMI_FLUID_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("creosote"))
                 .inputFluids(Creosote, 2)
@@ -533,6 +543,12 @@ public final class FuelRecipe {
                 .EUt(-V[ULV])
                 .save(CoreRecipes.output());
 
+        SEMI_FLUID_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("oil_heavy"))
+                .inputFluids(HeavyOil, 2)
+                .inputFluids(Air, 8)
+                .duration(18)
+                .EUt(-V[ULV])
+                .save(CoreRecipes.output());
 
         SEMI_FLUID_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("oil_medium"))
                 .inputFluids(RawOil, 2)

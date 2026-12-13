@@ -280,6 +280,20 @@ def port(source, index, known):
     text = text.replace('"gtocore:', '"gtoceum_core:')
     text = port_chances(text)
     text = port_chanced_inputs(text)
+    # A fluid entry's source is generic, which matches both of FluidStack's fluid and holder constructors
+    if re.search(r'new FluidStack\(GTOFluids\.\w+\.getSource\(\),', text):
+        text = re.sub(r'new FluidStack\((GTOFluids\.\w+)\.getSource\(\),', r'new FluidStack((Fluid) \1.getSource(),',
+                      text)
+        text = add_import(text, 'net.minecraft.world.level.material.Fluid')
+    # A dimension condition on a vanilla dimension; GTOCore's own dimensions wait for step 7
+    vanilla = {'OVERWORLD': 'OVERWORLD', 'THE_NETHER': 'NETHER', 'THE_END': 'END'}
+    ported = re.sub(r'\.dimension\(GTODimensions\.(OVERWORLD|THE_NETHER|THE_END)\)',
+                    lambda m: f'.dimension(Level.{vanilla[m.group(1)]})', text)
+    if ported != text:
+        text = add_import(ported, 'net.minecraft.world.level.Level')
+    # GregTech's oils that GregTech Modern 8 renamed
+    text = re.sub(r'\bOilHeavy\b', 'HeavyOil', text)
+    text = re.sub(r'\bOilLight\b', 'LightOil', text)
     # Registrate's fluid entries hold the flowing fluid; GTOCore's recipes mean the source
     text = re.sub(r'\b(GTOFluids\.[A-Z_0-9]+)\.get\(\)(?!\.getSource)', r'\1.get().getSource()', text)
     # GregTech Modern 8 takes items, not blocks, as recipe items

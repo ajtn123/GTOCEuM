@@ -8,12 +8,16 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 10 recipes and 17 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 recipes and 17 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import net.minecraft.world.level.Level;
+
+import net.minecraft.world.level.material.Fluid;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -224,10 +228,34 @@ public final class MiscRecipe {
                 .outputItems(Blocks.WHITE_WOOL)
                 .duration(100).EUt(4).save(CoreRecipes.output());
 
+        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("overworld_scrubber"))
+                .circuitMeta(1)
+                .inputFluids(new FluidStack(Fluids.WATER, 1000))
+                .outputItems(dustTiny, Ash)
+                .duration(200)
+                .EUt(VHA[LV])
+                .dimension(Level.OVERWORLD)
+                .save(CoreRecipes.output());
 
 
 
+        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("end_scrubber"))
+                .circuitMeta(3)
+                .inputFluids(new FluidStack(Fluids.WATER, 1000))
+                .outputFluids(NitricAcid.getFluid(500))
+                .duration(200)
+                .EUt(VHA[HV])
+                .dimension(Level.END)
+                .save(CoreRecipes.output());
 
+        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("nether_scrubber"))
+                .circuitMeta(2)
+                .inputFluids(new FluidStack(Fluids.WATER, 1000))
+                .outputFluids(SulfuricAcid.getFluid(500))
+                .duration(200)
+                .EUt(VHA[MV])
+                .dimension(Level.NETHER)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hopper_iron")).EUt(2).inputItems(Tags.Items.CHESTS_WOODEN)

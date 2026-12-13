@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 24 recipes and 23 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 19 recipes and 23 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -53,12 +53,30 @@ public class ExpertFluidProcessing {
                 .EUt(30)
                 .duration(450)
                 .save(CoreRecipes.output());
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("sedimentary_sludge_dust1"))
+                .chancedOutput(TagPrefix.dust, GTMaterials.Barite, 400)
+                .chancedOutput(TagPrefix.dust, GTOMaterials.SedimentarySludge, 5000)
+                .chancedOutput(TagPrefix.dust, GTOMaterials.MetamorphicSludge, 5000)
+                .inputFluids(GTOMaterials.LightOilSuspension, 1000)
+                .outputFluids(GTMaterials.LightOil.getFluid(1000))
+                .EUt(120)
+                .duration(600)
+                .save(CoreRecipes.output());
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("sand2"))
                 .chancedOutput(new ItemStack(Items.SAND), 3090)
                 .inputFluids(HeavyOilWithSand, 1000)
                 .outputFluids(HeavyOilSuspension.getFluid(750))
                 .EUt(30)
                 .duration(450)
+                .save(CoreRecipes.output());
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("sedimentary_sludge_dust2"))
+                .chancedOutput(TagPrefix.dust, GTMaterials.Barite, 400)
+                .chancedOutput(TagPrefix.dust, GTOMaterials.SedimentarySludge, 5000)
+                .chancedOutput(TagPrefix.dust, GTOMaterials.MetamorphicSludge, 5000)
+                .inputFluids(GTOMaterials.HeavyOilSuspension, 1000)
+                .outputFluids(GTMaterials.HeavyOil.getFluid(1000))
+                .EUt(120)
+                .duration(600)
                 .save(CoreRecipes.output());
 
         PYROLYSE_RECIPES.recipeBuilder(CoreRecipes.id("coal_dust1"))
@@ -68,12 +86,32 @@ public class ExpertFluidProcessing {
                 .EUt(120)
                 .duration(700)
                 .save(CoreRecipes.output());
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("helium_31"))
+                .inputFluids(ShaleGas, 6000)
+                .outputFluids(Helium3.getFluid(7))
+                .outputFluids(Steam.getFluid(100))
+                .outputFluids(Helium.getFluid(80))
+                .outputFluids(NaturalGas.getFluid(5700))
+                .outputFluids(LightOil.getFluid(113))
+                .EUt(240)
+                .duration(900)
+                .save(CoreRecipes.output());
         PYROLYSE_RECIPES.recipeBuilder(CoreRecipes.id("coal_dust2"))
                 .outputItems(TagPrefix.dust, AsphaltOilSlag)
                 .inputFluids(TightOilCrudeOil, 1000)
                 .outputFluids(ProcessedTightOilCrudeOil.getFluid(1000))
                 .EUt(120)
                 .duration(700)
+                .save(CoreRecipes.output());
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("oil_light1"))
+                .inputFluids(ProcessedTightOilCrudeOil, 14000)
+                .outputFluids(ResidualOilMixture.getFluid(800))
+                .outputFluids(RawOil.getFluid(10700))
+                .outputFluids(LightOil.getFluid(750))
+                .outputFluids(Steam.getFluid(750))
+                .outputFluids(NaturalGas.getFluid(1000))
+                .EUt(240)
+                .duration(1600)
                 .save(CoreRecipes.output());
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("small_rock_salt_dust1"))
                 .outputItems(TagPrefix.dustSmall, RockSalt)
@@ -90,6 +128,18 @@ public class ExpertFluidProcessing {
                 .outputFluids(AsphaltResidualOil.getFluid(8000))
                 .EUt(30)
                 .duration(120)
+                .save(CoreRecipes.output());
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("ammonia3"))
+                .inputFluids(CrackedAsphaltResidualOil, 1000)
+                .outputFluids(Ammonia.getFluid(60))
+                .outputFluids(Octane.getFluid(100))
+                .outputFluids(Cetane.getFluid(140))
+                .outputFluids(Phenol.getFluid(160))
+                .outputFluids(HeavyOil.getFluid(300))
+                .outputFluids(Naphthalene.getFluid(140))
+                .outputFluids(Dimethylnaphthalene.getFluid(100))
+                .EUt(240)
+                .duration(1200)
                 .save(CoreRecipes.output());
         GAS_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("low_pressure_aromatic_hydrocarbon_mixture"))
                 .inputFluids(AromaticHydrocarbonMixture, 1000)

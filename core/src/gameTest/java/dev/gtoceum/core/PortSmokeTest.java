@@ -292,7 +292,7 @@ public final class PortSmokeTest {
         helper.succeed();
     }
 
-    // 3,627 in the pack run, with the AE2 loader's 75, with the tiered circuit sets ported
+    // 3,658 in the pack run, with the AE2 loader's 75, with the oil, fluid and dimension mappings
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",

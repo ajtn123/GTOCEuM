@@ -8,12 +8,13 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import net.minecraft.world.level.material.Fluid;
 
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -68,6 +69,20 @@ final class FluidHeater {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        FLUID_HEATER_RECIPES.recipeBuilder(CoreRecipes.id("fire_water"))
+                .inputItems(TagPrefix.dustTiny, GTMaterials.Blaze)
+                .inputFluids(new FluidStack((Fluid) GTOFluids.HOOTCH.getSource(), 1000))
+                .outputFluids(new FluidStack((Fluid) GTOFluids.FIRE_WATER.getSource(), 1000))
+                .EUt(120)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        FLUID_HEATER_RECIPES.recipeBuilder(CoreRecipes.id("cloud_seed"))
+                .inputItems(GTOItems.GOLD_ALGAE, 4)
+                .inputFluids(GTOMaterials.CoolantLiquid, 1000)
+                .outputFluids(new FluidStack((Fluid) GTOFluids.CLOUD_SEED.getSource(), 1000))
+                .EUt(30)
+                .duration(300)
+                .save(CoreRecipes.output());
     }
 }

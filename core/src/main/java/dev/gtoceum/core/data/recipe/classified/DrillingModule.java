@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -98,6 +98,8 @@ final class DrillingModule {
         // 复用电路时用不同燃料区分，保留原有配方。
         buildDrillingModule("space_fluid_oil", 13, 1, Oil.getFluid(1000000));
         buildDrillingModule("space_fluid_raw_oil", 14, 1, RawOil.getFluid(1000000));
+        buildDrillingModule("space_fluid_heavy_oil", 15, 1, HeavyOil.getFluid(1000000));
+        buildDrillingModule("space_fluid_light_oil", 16, 1, LightOil.getFluid(1000000));
         buildDrillingModule("space_fluid_natural_gas", 17, 1, NaturalGas.getFluid(1000000));
         buildDrillingModule("space_fluid_benzene", 18, 1, Benzene.getFluid(1000000));
         buildDrillingModule("space_fluid_charcoal_byproducts", 19, 1, CharcoalByproducts.getFluid(1000000));

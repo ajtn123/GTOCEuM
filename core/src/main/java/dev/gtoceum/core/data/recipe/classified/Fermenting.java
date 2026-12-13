@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -58,9 +58,37 @@ final class Fermenting {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        FERMENTING_RECIPES.recipeBuilder(CoreRecipes.id("nutrient_distillation"))
+                .inputItems(GTItems.DOUGH.get())
+                .inputFluids(GTMaterials.FermentedBiomass, 1000)
+                .outputFluids(new FluidStack((Fluid) GTOFluids.NUTRIENT_DISTILLATION.getSource(), 1000))
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        FERMENTING_RECIPES.recipeBuilder(CoreRecipes.id("cloud_seed_concentrated"))
+                .inputItems(GTOItems.ESSENCE)
+                .inputFluids(new FluidStack((Fluid) GTOFluids.CLOUD_SEED.getSource(), 1000))
+                .outputFluids(new FluidStack((Fluid) GTOFluids.CLOUD_SEED_CONCENTRATED.getSource(), 1000))
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        FERMENTING_RECIPES.recipeBuilder(CoreRecipes.id("hootch"))
+                .inputItems(GTOItems.RED_ALGAE, 4)
+                .inputFluids(GTMaterials.Biomass, 1000)
+                .outputFluids(new FluidStack((Fluid) GTOFluids.HOOTCH.getSource(), 1000))
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        FERMENTING_RECIPES.recipeBuilder(CoreRecipes.id("vapor_of_levity"))
+                .inputItems(GTOItems.BLUE_ALGAE, 4)
+                .inputFluids(new FluidStack((Fluid) GTOFluids.DEW_OF_THE_VOID.getSource(), 1000))
+                .outputFluids(new FluidStack((Fluid) GTOFluids.VAPOR_OF_LEVITY.getSource(), 1000))
+                .EUt(120)
+                .duration(40)
+                .save(CoreRecipes.output());
 
         FERMENTING_RECIPES.recipeBuilder(CoreRecipes.id("fermented_biomass"))
                 .circuitMeta(1)
