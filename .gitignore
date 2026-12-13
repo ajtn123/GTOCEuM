@@ -6,3 +6,4 @@ local/
 **/run/
 
 **/__pycache__/
+**/.cache/
