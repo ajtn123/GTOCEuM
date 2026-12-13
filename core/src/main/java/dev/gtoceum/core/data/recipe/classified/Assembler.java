@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 95 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 90 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -164,7 +164,31 @@ final class Assembler {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(100).EUt(7680).save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("water_purification_plant"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Tungsten)
+                .inputItems(GTOBlocks.STERILE_WATER_PLANT_CASING.asItem(), 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_EV, 2)
+                .inputItems(GTItems.ROBOT_ARM_EV)
+                .inputItems(GTItems.ELECTRIC_PUMP_EV, 4)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.RTMAlloy, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Titanium, 4)
+                .outputItems(MultiBlockB.WATER_PURIFICATION_PLANT.asItem())
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("clarifier_purification_unit"))
+                .inputItems(GTOItems.ACTIVATED_CARBON_FILTER_MESH, 8)
+                .inputItems(GTBlocks.FILTER_CASING.asItem(), 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_HV, 4)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(TagPrefix.pipeLargeFluid, GTMaterials.Gold, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenSteel, 4)
+                .outputItems(MultiBlockB.CLARIFIER_PURIFICATION_UNIT.asItem())
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_resistor_supracausal"))
                 .notConsumable(GTOItems.MICROWORMHOLE_GENERATOR.asItem())
@@ -403,6 +427,21 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ph_neutralization_purification_unit"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahAlloy)
+                .inputItems(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING.asItem(), 4)
+                .inputItems(GTOBlocks.INERT_NEUTRALIZATION_WATER_PLANT_CASING.asItem(), 4)
+                .inputItems(GTItems.FLUID_REGULATOR_ZPM, 8)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.Trinium, 8)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 8)
+                .inputItems(TagPrefix.rotor, GTMaterials.NaquadahAlloy, 4)
+                .inputItems(TagPrefix.rodLong, GTMaterials.RoseGold, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.NaquadahAlloy, 16)
+                .inputFluids(GTOMaterials.Indalloy140, 576)
+                .outputItems(MultiBlockB.PH_NEUTRALIZATION_PURIFICATION_UNIT.asItem())
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("stellar_containment_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Trinium)
@@ -1893,6 +1932,21 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ozonation_purification_unit"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.TungstenSteel)
+                .inputItems(GTOBlocks.OZONE_CASING.asItem(), 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_IV, 8)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.Graphene, 4)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.TungstenSteel, 16)
+                .inputItems(TagPrefix.rod, GTOMaterials.HastelloyN75, 16)
+                .inputItems(TagPrefix.screw, GTOMaterials.HastelloyN75, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.HastelloyX, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(MultiBlockB.OZONATION_PURIFICATION_UNIT.asItem())
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("reinforced_wood_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.TreatedWood)
@@ -1905,6 +1959,21 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("flocculation_purification_unit"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Ultimet)
+                .inputItems(GTOBlocks.HIGH_PRESSURE_RESISTANT_CASING.asItem(), 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV, 8)
+                .inputItems(TagPrefix.ring, GTMaterials.HastelloyC276, 32)
+                .inputItems(CustomTags.LuV_CIRCUITS, 8)
+                .inputItems(TagPrefix.rotor, GTMaterials.HastelloyC276, 4)
+                .inputItems(TagPrefix.cableGtOctal, GTMaterials.NiobiumNitride, 16)
+                .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Iridium, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Naquadah, 16)
+                .inputFluids(GTOMaterials.Indalloy140, 576)
+                .outputItems(MultiBlockB.FLOCCULATION_PURIFICATION_UNIT.asItem())
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("gravity_stabilization_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Neutronium)

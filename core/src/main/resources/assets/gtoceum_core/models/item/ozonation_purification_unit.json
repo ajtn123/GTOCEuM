@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ozonation_purification_unit",
+  "textures": {
+    "particle": "gtoceum_core:block/ozone_casing"
+  }
+}

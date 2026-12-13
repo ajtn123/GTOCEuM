@@ -16,6 +16,7 @@ src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/blockstates/clarifier_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/cold_ice_freezer.json
 src/main/resources/assets/gtoceum_core/blockstates/component_assembler.json
@@ -50,6 +51,7 @@ src/main/resources/assets/gtoceum_core/blockstates/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/flocculation_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/gemini_containment_system.json
@@ -257,8 +259,10 @@ src/main/resources/assets/gtoceum_core/blockstates/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/blockstates/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/blockstates/petrochemical_plant.json
+src/main/resources/assets/gtoceum_core/blockstates/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/ph_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/blockstates/physical_vapor_deposition.json
@@ -435,6 +439,7 @@ src/main/resources/assets/gtoceum_core/blockstates/vacuum_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/void_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/wood_distillation.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_1048576a_laser_target_hatch.json
@@ -477,6 +482,7 @@ src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
 src/main/resources/assets/gtoceum_core/items/chemical_plant.json
 src/main/resources/assets/gtoceum_core/items/chemical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/items/clarifier_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/cold_ice_freezer.json
 src/main/resources/assets/gtoceum_core/items/component_assembler.json
@@ -511,6 +517,7 @@ src/main/resources/assets/gtoceum_core/items/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/items/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/flocculation_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/gas_compressor.json
 src/main/resources/assets/gtoceum_core/items/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/gemini_containment_system.json
@@ -718,8 +725,10 @@ src/main/resources/assets/gtoceum_core/items/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/opv_rolling.json
 src/main/resources/assets/gtoceum_core/items/opv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/opv_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/items/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/items/petrochemical_plant.json
+src/main/resources/assets/gtoceum_core/items/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/ph_sensor.json
 src/main/resources/assets/gtoceum_core/items/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/items/physical_vapor_deposition.json
@@ -896,6 +905,7 @@ src/main/resources/assets/gtoceum_core/items/vacuum_hatch.json
 src/main/resources/assets/gtoceum_core/items/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/void_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/items/wood_distillation.json
 src/main/resources/assets/gtoceum_core/items/zpm_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_1048576a_laser_target_hatch.json
@@ -991,6 +1001,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_depos
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_deposition/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_deposition/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_deposition/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/clarifier_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cleaning_configuration_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cold_ice_freezer.json
@@ -1142,6 +1153,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_b
 src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_bus/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gas_compressor/part_1.json
@@ -1939,6 +1955,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/opv_world_data_scann
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_world_data_scanner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_world_data_scanner/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ozonation_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ozonation_purification_unit/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ozonation_purification_unit/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ozonation_purification_unit/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ozonation_purification_unit/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matrix_filling_machine/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matrix_filling_machine/part_1.json
@@ -1949,6 +1970,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ph_neutralization_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ph_neutralization_purification_unit/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ph_neutralization_purification_unit/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ph_neutralization_purification_unit/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ph_neutralization_purification_unit/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ph_sensor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ph_sensor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/phase_change_cube.json
@@ -2583,6 +2609,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_output_bus/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wood_distillation.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wood_distillation/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wood_distillation/part_1.json
@@ -2682,6 +2713,7 @@ src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_plant.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/models/item/clarifier_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/cold_ice_freezer.json
 src/main/resources/assets/gtoceum_core/models/item/component_assembler.json
@@ -2716,6 +2748,7 @@ src/main/resources/assets/gtoceum_core/models/item/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/flocculation_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/gas_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/gemini_containment_system.json
@@ -2923,8 +2956,10 @@ src/main/resources/assets/gtoceum_core/models/item/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/opv_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/opv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/opv_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/models/item/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/models/item/petrochemical_plant.json
+src/main/resources/assets/gtoceum_core/models/item/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/ph_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/models/item/physical_vapor_deposition.json
@@ -3101,6 +3136,7 @@ src/main/resources/assets/gtoceum_core/models/item/vacuum_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/void_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/models/item/wood_distillation.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_1048576a_laser_target_hatch.json

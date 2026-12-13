@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 4 machines and 1 other statement. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 4 machines. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -38,6 +38,7 @@ import net.minecraft.world.level.material.Fluids;
 import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.*;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static dev.gtoceum.core.api.pattern.GTOPredicates.glass;
+import static dev.gtoceum.core.api.pattern.GTOPredicates.recordPosition;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 
 public class MultiBlockI {

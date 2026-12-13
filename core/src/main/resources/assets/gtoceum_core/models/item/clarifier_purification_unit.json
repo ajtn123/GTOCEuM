@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/clarifier_purification_unit",
+  "textures": {
+    "particle": "gtoceum_core:block/reinforced_sterile_water_plant_casing"
+  }
+}

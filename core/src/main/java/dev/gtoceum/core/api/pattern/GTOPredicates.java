@@ -12,8 +12,10 @@
 // - The rotor holder predicates check the holder's tier and that the block in front of it is air, as GregTech's large
 //   turbines do. GregTech Modern 8's predicates set no facing, so the preview does not turn the holders, and the
 //   wider rotor clearance GTOCore checks is left to the rotor holder.
-// - Left out until what they need is ported: the ME storage, crafting storage, wireless energy, fission, data block,
-//   position recording and DTPF coil predicates.
+// - Left out until what they need is ported: the ME storage, crafting storage, wireless energy, fission, data block
+//   and DTPF coil predicates.
+// - Position recording passes its predicate through: GregTech Modern 8's predicates hold no match data, so the
+//   positions, which GTOCore's machines read for fluid renders and their own checks, are not recorded yet.
 package dev.gtoceum.core.api.pattern;
 
 import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
@@ -226,5 +228,28 @@ public final class GTOPredicates {
                 .contents(builder -> builder.append(PartAbility.ROTOR_HOLDER.getName()))
                 .toMultiPredicate()
                 .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_3"));
+    }
+
+    /** Matches what {@code original} matches. The positions are not recorded yet; see the notes above. */
+    public static MultiPredicate recordPosition(String key, MultiPredicate original) {
+        return original;
+    }
+
+    /** The names of GTOCore's recorded positions. */
+    public static final class DataKeys {
+
+        public static final String BLAST_FURNACE_HEAT = "blastFurnaceHeat";
+        public static final String CYAN = "cyan";
+        public static final String MAGENTA = "magenta";
+        public static final String YELLOW = "yellow";
+        public static final String BLACK = "black";
+        public static final String WHITE = "white";
+        public static final String A = "a";
+        public static final String B = "b";
+        public static final String C = "c";
+        public static final String HIGH_TEMP_INTERFACE = "highTempInterface";
+        public static final String LOW_TEMP_INTERFACE = "lowTempInterface";
+
+        private DataKeys() {}
     }
 }

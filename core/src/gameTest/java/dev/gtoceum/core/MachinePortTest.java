@@ -74,6 +74,9 @@ import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFur
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.FlocculationPurificationUnitMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.OzonationPurificationUnitMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
@@ -121,7 +124,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 134;
+    private static final int MIN_PORTED_MULTIBLOCKS = 139;
     /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -176,6 +179,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkThermalPowerPump);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_algae_farm"),
                     MachinePortTest::checkAlgaeFarm);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification"),
+                    MachinePortTest::checkWaterPurification);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -855,6 +860,44 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    /**
+     * The Water Purification Plant links a purification unit 16 blocks away; the unit prepares as much water as the
+     * plant's energy pays for; the flocculation and ozonation chances follow GTOCore's formulas.
+     */
+    private static void checkWaterPurification(GameTestHelper helper) {
+        var plant = (WaterPurificationPlantMachine) form(helper, MultiBlockB.WATER_PURIFICATION_PLANT.get());
+        helper.assertTrue(plant.isFormed(), "The Water Purification Plant must form from its previewed blocks");
+        var unit = (FlocculationPurificationUnitMachine) form(helper, MultiBlockB.FLOCCULATION_PURIFICATION_UNIT.get(),
+                new BlockPos(19, 2, 1));
+        helper.assertTrue(unit.isFormed(), "The Flocculation Purification Unit must form from its previewed blocks");
+        helper.assertTrue(plant.createCustomRecipe() == null, "Without an energy buffer the plant does not run");
+        plant.linkUnits();
+        helper.assertTrue(plant.getUnits().contains(unit), "The plant links the unit 16 blocks away");
+
+        helper.assertTrue(unit.prepare(128) == 0, "Without grade 2 water the unit does not run");
+        var hatch = unit.getParts().stream()
+                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
+                .filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        hatch.tank.fill(new FluidStack(WaterPurificationPlantMachine.grade(2), 10000),
+                IFluidHandler.FluidAction.EXECUTE);
+        long eut = unit.prepare(128);
+        helper.assertTrue(eut == 128, "128 EU/t pays for 64 mB at 4 EU/t per 2 mB, used " + eut);
+        var input = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(unit.getPreparedRecipe());
+        helper.assertTrue(input.size() == 1 && input.getFirst().getAmount() == 64,
+                "The unit takes 64 mB of grade 2 water, takes " + input);
+
+        unit.setChlorideTaken(300000);
+        helper.assertTrue(unit.getSuccessChance() == 30, "300,000 mB of chloride gives 30%");
+        unit.setChlorideTaken(250000);
+        helper.assertTrue(Math.abs(unit.getSuccessChance() - 0.625) < 1e-9,
+                "A half level of extra chloride halves 20% five times, gave " + unit.getSuccessChance());
+        helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(1020000) == 80,
+                "1,020,000 mB of ozone gives 80%");
+        helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(0) == 0, "No ozone gives 0%");
+        helper.succeed();
+    }
+
     /** The Large Coke Oven forms with its hatches and runs 8 parallels; the Large Steam Storage Tank holds steam. */
     private static void checkLargeCokeOvenAndSteamTank(GameTestHelper helper) {
         var oven = (LargeCokeOvenMachine) form(helper, MultiBlockG.LARGE_COKE_OVEN.get());
@@ -875,7 +918,12 @@ public final class MachinePortTest {
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */
     private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition) {
-        BlockPos controllerPos = new BlockPos(3, 2, 1);
+        return form(helper, definition, new BlockPos(3, 2, 1));
+    }
+
+    /** Places {@code definition}'s controller at {@code controllerPos} and the blocks its pattern previews. */
+    private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition,
+                                                    BlockPos controllerPos) {
         helper.setBlock(controllerPos, definition.getBlock());
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(helper.getLevel(),
                 helper.absolutePos(controllerPos));

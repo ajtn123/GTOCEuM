@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 14 machines and 18 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 9 machines and 29 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -24,6 +24,8 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosisPlantMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.water.*;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
@@ -632,6 +634,118 @@ public final class MultiBlockB {
                             .where('R', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GtoceumCore.id("block/multiblock/general1"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> WATER_PURIFICATION_PLANT = multiblock("water_purification_plant", "净化处理厂", WaterPurificationPlantMachine::new)
+            .nonYAxisRotation()
+            .laserTooltips()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.STERILE_WATER_PLANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("water_purification_plant").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('B', GTOPredicates.frame(GTMaterials.Tungsten))
+                            .where('C', blocks(GTOBlocks.STERILE_WATER_PLANT_CASING.get()))
+                            .wherePart('a', blocks(GTOBlocks.STERILE_WATER_PLANT_CASING.get())
+                                    .or(abilities(INPUT_LASER).setMaxGlobalLimited(1))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2)))
+                            .where('F', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('G', air())
+                            .where('A', blocks(GTOBlocks.HIGH_STRENGTH_CONCRETE.get()))
+                            .where('E', blocks(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> CLARIFIER_PURIFICATION_UNIT = multiblock("clarifier_purification_unit", "澄清器净化装置", ClarifierPurificationUnitMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("clarifier_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING.get()))
+                            .wherePart('B', blocks(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING.get())
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(3))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', controller(definition))
+                            .where('D', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('E', air())
+                            .where('r', GTOPredicates.recordPosition(GTOPredicates.DataKeys.A, air()))
+                            .where('F', blocks(GTOBlocks.STERILE_WATER_PLANT_CASING.get()))
+                            .where('G', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                            .where('H', blocks(GTBlocks.FILTER_CASING.get())))
+                    .build())
+            .hasTESR(true)
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> OZONATION_PURIFICATION_UNIT = multiblock("ozonation_purification_unit", "臭氧净化装置", OzonationPurificationUnitMachine::new)
+            .nonYAxisRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.OZONE_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("ozonation_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('E', blocks(GTOBlocks.HIGH_PRESSURE_RESISTANT_CASING.get()))
+                            .wherePart('A', blocks(GTOBlocks.OZONE_CASING.get())
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1)))
+                            .where('C', GTOPredicates.frame(GTMaterials.HSSE))
+                            .where('D', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('F', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/ozone_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> FLOCCULATION_PURIFICATION_UNIT = multiblock("flocculation_purification_unit", "絮凝净化装置", FlocculationPurificationUnitMachine::new)
+            .nonYAxisRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.FLOCCULATION_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("flocculation_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .wherePart('A', blocks(GTOBlocks.FLOCCULATION_CASING.get())
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(3).setPreviewCount(1)))
+                            .where('H', blocks(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING.get()))
+                            .where('F', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('D', air())
+                            .where('E', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('G', frames(GTMaterials.StainlessSteel))
+                            .where('C', blocks(GTOBlocks.FLOCCULATION_CASING.get()))
+                            .where('#', air()))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/flocculation_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PH_NEUTRALIZATION_PURIFICATION_UNIT = multiblock("ph_neutralization_purification_unit", "pH中和净化装置", PHNeutralizationPurificationUnitMachine::new)
+            .allRotation()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
+            .block(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("ph_neutralization_purification_unit").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', frames(GTMaterials.Naquadah))
+                            .where('F', abilities(IMPORT_ITEMS))
+                            .where('G', abilities(IMPORT_FLUIDS))
+                            .where('B', blocks(GTOBlocks.INERT_NEUTRALIZATION_WATER_PLANT_CASING.get()))
+                            .where('C', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .wherePart('D', blocks(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING.get())
+                                    .or(machines(GTOMachines.PH_SENSOR.get()).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/stabilized_naquadah_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
 
 }

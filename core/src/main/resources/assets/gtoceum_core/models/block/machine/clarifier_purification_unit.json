@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:clarifier_purification_unit",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/reinforced_sterile_water_plant_casing"
+    }
+  }
+}

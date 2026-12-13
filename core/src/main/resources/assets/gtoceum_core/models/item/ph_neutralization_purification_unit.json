@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ph_neutralization_purification_unit",
+  "textures": {
+    "particle": "gtoceum_core:block/stabilized_naquadah_water_plant_casing"
+  }
+}

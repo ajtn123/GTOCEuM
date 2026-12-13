@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/flocculation_purification_unit",
+  "textures": {
+    "particle": "gtoceum_core:block/flocculation_casing"
+  }
+}
