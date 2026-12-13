@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 26 machines, 7 builder calls and 1 other statement.
+// - Left out until what they use is ported: 24 machines, 11 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -25,6 +25,7 @@ import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.research.*;
 import dev.gtoceum.core.common.machine.multiblock.part.research.*;
+import dev.gtoceum.core.common.machine.multiblock.part.research.computer.*;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.registry.GTOMachineBuilder;
@@ -75,6 +76,14 @@ public final class ExResearchMachines {
     // *********** 算力机器 *********** //
     /////////////////////////////////////
 
+    public static final MachineEntry<MachineDefinition> COMPUTATIONAL_DATA_HOLDER = machine("computational_data_holder", "计算采样支架", ComputationalDataHolderMachine::new)
+            .langValue("Computational Sampling Holder")
+            .tier(LuV)
+            .abilities(HPCA_COMPONENT)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .register();
+
     /////////////////////////////////////
     // *********** 数据机器 *********** //
     /////////////////////////////////////
@@ -104,6 +113,57 @@ public final class ExResearchMachines {
             .notAllowSharedTooltips()
 
             .renderer(() -> new OverlayTieredMachineRenderer(OpV, GTCEu.id("block/machine/part/data_access_hatch")))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DATA_CENTER = multiblock("data_center", "科研数据中心", DataCenter::new)
+            .langValue("Research Data Center")
+            .nonYAxisRotation()
+            .recipeType(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.HIGH_POWER_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("AAAAAAAAAAA AAA", "ACCCCCCCCCA ADA", "ACCCCCCCCCA ADA", "AAAAAAAAAAA ADA", "ADA         ADA", "ADA AAAAAAAAAAA", "ADA ACCCCCCCCCA", "ADA ACCCCCCCCCA", "AAA AAAAAAAAAAA")
+                            .aisle("AEEEEEEEEEEEEEA", "DFFFFFFFFFEGEFC", "DFFFFFFFFFEGEFC", "DEEEEEEEEEEGEEA", "D EGGGGGGGGGE D", "AEEGEEEEEEEEEED", "CFEGEFFFFFFFF D", "CFEGEFFFFFFFF D", "AEEEEEEEEEEEEEA")
+                            .aisle("AEAAAAAAAAA AEA", "AEAHHHHHHHA AFC", "AEAHHHHHHHA AFC", "AEAAAAIAIAA AEA", "AEA  A A A  AEA", "AEA AAIAIAAAAEA", "CFA AHHHHHHHAEA", "CFA AHHHHHHHAEA", "AEA AAAAAAAAAAA")
+                            .aisle(" E          AEA", " G          HFC", " G          HFC", " G    I I   AEA", " G           G ", "AEA   I I    G ", "CFH          G ", "CFH          G ", "AEA          A ")
+                            .aisle("AEA J  J  J AEA", "AEA JJJJJJJ HFC", "AEA JKKJKKJ HFC", "AEA JKIJIKJ AEA", " G  JJJJJJJ  G ", "AEA JKIJIKJ AEA", "CFH JKKJKKJ AEA", "CFH JJJJJJJ AEA", "AEA JLLJLLJ AEA")
+                            .aisle("AEA         AEA", "CFH JKKJKKJ HFC", "CFH KMMMMMK HFC", "AEA KMMMNMK AEA", " GA JMMJMMJ AG ", "AEA KMMMNMK AEA", "CFH KMMMMMK HFC", "CFH JKKJKKJ HFC", "AEA LKKLKKL AEA")
+                            .aisle("AEA         AEA", "CFH JKKJKKJ HFC", "CFH KMMMMMK HFC", "AEIIINNMNMIIIEA", " G  JMMJMMJ  G ", "AEIIINNMNMIIIEA", "CFH KMMMMMK HFC", "CFH JKKJKKJ HFC", "AEA LKKLKKL AEA")
+                            .aisle("AEA J  J  J AEA", "CFH JJJJJJJ HFC", "CFH JMMJMMJ HFC", "AEA JMMJMMJ AEA", " GA JMMJJJJ AG ", "AEA JMMJMMJ AEA", "CFH JMMJMMJ HFC", "CFH JJJJJJJ HFC", "AEA JLLJLLJ AEA")
+                            .aisle("AEA         AEA", "CFH JKKJKKJ HFC", "CFH KMMMMMK HFC", "AEIIINNMNNIIIEA", " G  JMMJMMJ  G ", "AEIIINNMNNIIIEA", "CFH KMMMMMK HFC", "CFH JKKJKKJ HFC", "AEA LKKLKKL AEA")
+                            .aisle("AEA         AEA", "CFH JKKJKKJ HFC", "CFH KMMMMMK HFC", "AEA KMMMMMK AEA", " GA JMMJMMJ AG ", "AEA KMMMMMK AEA", "CFH KMMMMMK HFC", "CFH JKKJKKJ HFC", "AEA LKKLKKL AEA")
+                            .aisle("AEA J   J J AEA", "CFH JJJJJJJ AEA", "CFH JKKJKKJ AEA", "AEA JKIJIKJ AEA", " G  JJJJJJJ  G ", "AEA JKIJIKJ AEA", "AEA JKKJKKJ HFC", "AEA JJJJJJJ HFC", "AEA JLLJLLJ AEA")
+                            .aisle("AEA          E ", "CFH          G ", "CFH          G ", "AEA   I I    G ", " G           G ", " G    I I   AEA", " G          HFC", " G          HFC", " E          AEA")
+                            .aisle("AEA AAAAAAAAAEA", "CFA AHHHHHHHAEA", "CFA AHHHHHHHAEA", "AEA AAIAIAAAAEA", "AEA  A A A  AEA", "AEAAAAIAIAA AEA", "AEAHHHHHHHA AFC", "AEAHHHHHHHA AFC", "AEAAAAAAAAA AEA")
+                            .aisle("AEEEEEEEEEEEEEA", "CFEGEFFFFFFFFFD", "CFEGEFFFFFFFFFD", "AEEGEEEEEEEEEED", "D EGGGGGGGGGE D", "DEEEEEEEEEEGEEA", "DFFFFFFFFFEGEFC", "DFFFFFFFFFEGEFC", "AEEEEEEEEEEEEEA")
+                            .aisle("AAA AAAAAAAAAAA", "ABA ACCCCCCCCCA", "ADA ACCCCCCCCCA", "ADA AAAAAAAAAAA", "ADA         ADA", "AAAAAAAAAAA ADA", "ACCCCCCCCCA ADA", "ACCCCCCCCCA ADA", "AAAAAAAAAAA AAA")
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.COMPUTER_CASING.get()))
+                            .where('B', controller(definition))
+                            .where('C', abilities(PartAbility.DATA_ACCESS)
+                                    .or(blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                                    .or(abilities(IMPORT_FLUIDS))
+                                    .or(abilities(COMPUTATION_DATA_RECEPTION))
+                                    .or(abilities(PartAbility.OPTICAL_DATA_RECEPTION)))
+                            .wherePart('D', blocks(GTBlocks.HIGH_POWER_CASING.get())
+                                    .or(abilities(PartAbility.OPTICAL_DATA_TRANSMISSION).setMaxGlobalLimited(4, 1))
+                                    .or(abilities(PartAbility.OPTICAL_DATA_RECEPTION).setMaxGlobalLimited(4, 1))
+                                    .or(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(8, 2))
+                                    .or(abilities(COMPUTATION_DATA_RECEPTION, IMPORT_FLUIDS))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('E', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                            .where('F', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('G', GTOPredicates.glass())
+                            .where('H', blocks(COMPUTER_HEAT_VENT.get()))
+                            .where('I', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('J', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('K', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('L', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('M', GTOPredicates.frame(GTOMaterials.BerylliumAluminumZ))
+                            .where('N', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/research_station"))
             .register();
 
     /////////////////////////////////////

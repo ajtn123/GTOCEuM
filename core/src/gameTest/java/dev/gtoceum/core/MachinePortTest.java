@@ -16,15 +16,24 @@ import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
+import com.gregtechceu.gtceu.common.blockentity.OpticalPipeBlockEntity;
+import com.gregtechceu.gtceu.common.machine.multiblock.electric.research.HPCAMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableComputationContainer;
+import dev.gtoceum.core.common.block.BlockMap;
+import dev.gtoceum.core.common.machine.multiblock.part.research.computer.ComputationalDataHolderMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.ResearchPoints;
+import dev.gtoceum.core.api.research.ResearchQueue;
 import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.machine.multiblock.part.research.ResearchHolderMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.research.DataCenter;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.ScanningStationMachine;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -43,6 +52,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachi
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
@@ -51,6 +61,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -144,9 +155,9 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore c63ceb70; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 154;
+    private static final int MIN_PORTED_MULTIBLOCKS = 156;
     /** The single-block machines the converter keeps at GTOCore c63ceb70, one per tier. */
-    private static final int MIN_PORTED_SINGLE_BLOCKS = 617;
+    private static final int MIN_PORTED_SINGLE_BLOCKS = 619;
 
     private MachinePortTest() {}
 
@@ -209,6 +220,7 @@ public final class MachinePortTest {
                     MachinePortTest::checkBrickKiln);
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
+            tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -1039,6 +1051,15 @@ public final class MachinePortTest {
         var data = DataCrystal.read(filled);
         helper.assertTrue(data != null && data.points().get(ResearchTag.MECHANICS) == 1 &&
                 history.points(team).values().isEmpty(), "The scanner writes points to the crystal first");
+        scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
+        scanner.importItems.setStackInSlot(0, blank.copy());
+        scanner.importItems.setStackInSlot(1, new ItemStack(Items.COMPASS));
+        // A second scanner could have accepted this quote before the first finished.
+        logic.setupRecipe(quote);
+        logic.onRecipeFinish();
+        var repeat = DataCrystal.read(scanner.exportItems.getStackInSlot(0));
+        helper.assertTrue(repeat != null && repeat.points().values().isEmpty(),
+                "Concurrent compass scans must only award the first discovery once");
         helper.assertFalse(new DataCrystal(team, ResearchPoints.of(ResearchTag.MECHANICS, 5)).fits(blank),
                 "Five mechanics points overflow a 4096-byte crystal");
         var ingot = DataScanningManager.sample(ChemicalHelper.get(TagPrefix.ingot, GTMaterials.Copper).getItem());
@@ -1067,6 +1088,123 @@ public final class MachinePortTest {
         helper.assertTrue(restored.points(team).get(ResearchTag.MECHANICS) == 1 &&
                 ResearchNode.ScanStation.unlocked(restored, team), "Team points and discoveries survive serialization");
         helper.succeed();
+    }
+
+    private static void checkResearchQueue(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var owner = java.util.UUID.randomUUID();
+        var team = TeamResearch.team(owner);
+        var other = java.util.UUID.randomUUID();
+        var history = TeamResearch.get(level);
+        var queue = ResearchQueue.get(level);
+        var controllerPos = new BlockPos(16, 7, 16);
+        var center = (DataCenter) form(helper, ExResearchMachines.DATA_CENTER.get(), controllerPos);
+        helper.assertTrue(center.isFormed(), "A data center must form from its own pattern");
+        center.setOwnerUUID(owner);
+        var pos = GlobalPos.of(level.dimension(), center.getBlockPos());
+        var remote = GlobalPos.of(net.minecraft.world.level.Level.NETHER, center.getBlockPos());
+        var receiver = center.getParts().stream().filter(part -> part.getDefinition() ==
+                GTResearchMachines.COMPUTATION_HATCH_RECEIVER.get()).findFirst().orElseThrow();
+        var front = center.getFrontFacing();
+        var up = receiver.getBlockPos().getY() > center.getBlockPos().getY() ? Direction.UP : Direction.DOWN;
+        var array = (HPCAMachine) form(helper, GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get(),
+                controllerPos.relative(front, 2).relative(up, 4));
+        helper.assertTrue(array.isFormed(), "The sampling holder must fit a real HPCA");
+        array.setOwnerUUID(owner);
+        var holder = array.getParts().stream().filter(ComputationalDataHolderMachine.class::isInstance)
+                .map(ComputationalDataHolderMachine.class::cast).findFirst().orElseThrow();
+        holder.setOwnerUUID(owner);
+        holder.getInventory().setStackInSlot(0, GTOItems.DATA_CRYSTAL_MK1.asStack());
+        helper.runAfterDelay(2, () -> {
+            var power = array.getEnergyContainer();
+            helper.assertTrue(power.changeEnergy(power.getEnergyCapacity()) > 0, "The HPCA needs an energy input");
+        });
+        var transmitter = array.getParts().stream().filter(part -> part.getDefinition() ==
+                GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER.get()).findFirst().orElseThrow();
+        receiver.setFrontFacing(front);
+        transmitter.setFrontFacing(front.getOpposite());
+        var pipePos = receiver.getBlockPos().relative(front);
+        helper.assertTrue(pipePos.relative(front).equals(transmitter.getBlockPos()),
+                "The computation hatches should be aligned");
+        helper.assertTrue(level.isEmptyBlock(pipePos), "The optical route must be clear");
+        level.setBlockAndUpdate(pipePos, GTBlocks.OPTICAL_PIPES[0].get().defaultBlockState());
+        var pipe = (OpticalPipeBlockEntity) level.getBlockEntity(pipePos);
+        helper.runAfterDelay(3, () -> {
+            pipe.setConnection(front, true, false);
+            pipe.setConnection(front.getOpposite(), true, false);
+        });
+        helper.runAfterDelay(110, () -> {
+            helper.assertTrue(array.isFormed() && center.isFormed(), "Both structures must remain formed");
+            var sample = DataCrystal.read(holder.getInventory().getStackInSlot(0));
+            helper.assertTrue(sample != null && team.equals(sample.team()) && sample.points().get(ResearchTag.COMPUTATION) >= 2,
+                    "Missing HPCA sample, CWU/t " + array.getMaxCWUt() + ", energy " +
+                            array.getEnergyContainer().getEnergyStored() + ", status " + array.getRecipeLogic().getStatus());
+            helper.assertTrue(queue.slots(team).size() == 1 && queue.slots(team).getFirst().position().equals(pos),
+                    "A placed data center binds one team slot");
+            queue.bind(team, remote);
+            var node = ResearchNode.ScanStation;
+            helper.assertFalse(queue.start(team, pos, node, history), "The queue enforces prerequisites");
+            var hatch = DataScanningManager.sample(GTResearchMachines.DATA_ACCESS_HATCH.asItem());
+            history.recordScan(team, hatch.key(), hatch.group());
+            helper.assertFalse(queue.start(other, pos, node, history), "Other teams cannot schedule work");
+            helper.assertTrue(queue.start(team, pos, node, history) && !queue.start(team, pos, node, history),
+                    "Each center has one slot");
+            center.tick();
+            helper.assertTrue(history.work(team, node) == 0, "An unpowered center cannot produce work");
+            var energy = center.getEnergyContainer();
+            energy.changeEnergy(energy.getEnergyCapacity());
+            long before = energy.getEnergyStored();
+            center.tick();
+            helper.assertTrue(history.work(team, node) == 0 && energy.getEnergyStored() == before,
+                    "A dry center cannot consume power");
+            var tank = center.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast).findFirst().orElseThrow().tank;
+            helper.assertTrue(tank.fill(GTMaterials.PCBCoolant.getFluid(200), IFluidHandler.FluidAction.EXECUTE) == 200,
+                    "The data center must accept coolant");
+            var input = receiver.getTrait(NotifiableComputationContainer.class);
+            helper.assertTrue(input.requestCWUt(16, true) == 4,
+                    "The receiver must see the HPCA through the optical network, transmitter " +
+                            transmitter.getTrait(NotifiableComputationContainer.class)
+                                    .requestCWUt(16, true) + ", pipe " + pipe.getNumConnections() + ", net " +
+                            pipe.getOpticalPipeNet() + ", provider " + input.getComputationProvider());
+            center.tick();
+            helper.assertTrue(history.work(team, node) == 4 && tank.getFluidInTank(0).getAmount() == 100 &&
+                    before - energy.getEnergyStored() == 2L * Math.max(GTValues.VA[GTValues.EV], center.getEnergyUsage()),
+                    "The center must spend coolant and EU on optical work, got " + history.work(team, node) + " CWU, limit " +
+                            center.getInputLimit() + ", energy " + before + ", usage " + center.getEnergyUsage() +
+                            ", coolant " + tank.getFluidInTank(0).getAmount() + ", enabled " + center.isWorkingEnabled());
+            var ops = com.mojang.serialization.JsonOps.INSTANCE;
+            var copy = ResearchQueue.CODEC.parse(ops, ResearchQueue.CODEC.encodeStart(ops, queue).getOrThrow()).getOrThrow();
+            var restored = TeamResearch.CODEC.parse(ops, TeamResearch.CODEC.encodeStart(ops, history).getOrThrow()).getOrThrow();
+            helper.assertTrue(copy.slots(team).size() == 2 && copy.bind(team, pos).target().orElseThrow() == node &&
+                    restored.work(team, node) == 4, "Dimensions, assignments and work survive a reload");
+            helper.assertFalse(copy.cancel(other, pos), "Only the assigned team can cancel");
+            helper.assertTrue(copy.cancel(team, pos) && copy.start(team, pos, node, restored),
+                    "A canceled slot can resume work");
+            helper.assertTrue(copy.bind(other, pos).target().isEmpty() && copy.slots(team).size() == 1,
+                    "Transferring a center clears its previous team's assignment");
+            var bank = DataScanningManager.sample(GTResearchMachines.DATA_BANK.asItem());
+            history.recordScan(team, bank.key(), bank.group());
+            history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.DATA_STORAGE, 14, ResearchTag.COMPUTATION, 119)));
+            helper.assertFalse(ResearchNode.DataCenter.unlocked(history, team), "Both research thresholds are required");
+            history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.COMPUTATION, 1)));
+            helper.assertTrue(ResearchNode.DataCenter.unlocked(history, team), "The last point unlocks the data center");
+            // Let normal machine ticks run through both 100 mB batches and stall without a third.
+            helper.runAfterDelay(44, () -> {
+                helper.assertTrue(history.work(team, node) == 160 && tank.getFluidInTank(0).isEmpty() &&
+                        before - energy.getEnergyStored() == 40 * center.getResearchEUt(),
+                        "200 mB must pay for exactly 40 working ticks, got " + history.work(team, node) + " CWU");
+                history.contribute(team, node, Long.MAX_VALUE);
+                center.tick();
+                helper.assertTrue(node.unlocked(history, team) && history.work(team, node) == 38400 &&
+                        queue.slots(team).getFirst().target().isEmpty(), "Completed work caps and frees the slot");
+                helper.setBlock(controllerPos, Blocks.AIR);
+                helper.assertTrue(queue.slots(team).size() == 1 && queue.slots(team).getFirst().position().equals(remote),
+                        "Breaking a controller keeps its counterpart in another dimension");
+                queue.remove(remote);
+                helper.succeed();
+            });
+        });
     }
 
     private static GTRecipe recipe(GameTestHelper helper, String path) {
@@ -1204,6 +1342,9 @@ public final class MachinePortTest {
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(helper.getLevel(),
                 helper.absolutePos(controllerPos));
         helper.assertTrue(controller != null, "The controller must place");
+        if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
+            controller.setFrontFacing(controller.getFrontFacing().getOpposite());
+        }
 
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
         var slices = new Int2IntArrayMap();
@@ -1216,15 +1357,60 @@ public final class MachinePortTest {
                 .map(Map.Entry::getKey)
                 .findFirst().orElseThrow();
         BlockPos offset = controller.getBlockPos().subtract(schemaController);
-        blocks.forEach((pos, info) -> {
-            if (!info.getBlockState().is(definition.getBlock())) {
-                helper.getLevel().setBlockAndUpdate(pos.offset(offset), info.getBlockState());
-                if (MetaMachine.getMachine(helper.getLevel(), pos.offset(offset)) instanceof ResearchHolderMachine part) {
-                    part.setFrontFacing(controller.getFrontFacing());
-                }
+        for (var entry : blocks.entrySet()) {
+            var state = entry.getValue().getBlockState();
+            if (state.is(definition.getBlock())) continue;
+            var pos = entry.getKey().offset(offset);
+            if (definition == ExResearchMachines.DATA_CENTER.get()) {
+                state = dataCenterBlock(pos.subtract(controller.getBlockPos()), state);
+            } else if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
+                state = arrayBlock(pos.subtract(controller.getBlockPos()), state);
             }
-        });
+            helper.getLevel().setBlockAndUpdate(pos, state);
+            if (definition == ExResearchMachines.PRIMORDIAL_SCANNING_STATION.get() &&
+                    MetaMachine.getMachine(helper.getLevel(), pos) instanceof ResearchHolderMachine part) {
+                part.setFrontFacing(controller.getFrontFacing());
+            }
+        }
         controller.checkAndFormStructure();
         return controller;
+    }
+
+    /** Use LuV glass and two input hatches. The preview fills optional positions with expensive data hatches. */
+    private static BlockState dataCenterBlock(BlockPos delta, BlockState state) {
+        if (BlockMap.GLASSMAP.values().stream().anyMatch(glass -> glass.get() == state.getBlock())) {
+            return GTOBlocks.HSSS_BOROSILICATE_GLASS.get().defaultBlockState();
+        }
+        if (delta.getX() == 0 && delta.getZ() == 0) {
+            if (Math.abs(delta.getY()) == 5) return GTResearchMachines.COMPUTATION_HATCH_RECEIVER.get().getBlock().defaultBlockState();
+            if (Math.abs(delta.getY()) == 6) return GTMachines.FLUID_IMPORT_HATCH[GTValues.LuV].get().getBlock().defaultBlockState();
+        }
+        var block = state.getBlock();
+        if (PartAbility.INPUT_ENERGY.isApplicable(block)) {
+            return GTMachines.ENERGY_INPUT_HATCH[GTValues.ZPM].get().getBlock().defaultBlockState();
+        }
+        if (PartAbility.DATA_ACCESS.isApplicable(block) || PartAbility.OPTICAL_DATA_RECEPTION.isApplicable(block) ||
+                PartAbility.OPTICAL_DATA_TRANSMISSION.isApplicable(block)) {
+            return GTBlocks.HIGH_POWER_CASING.get().defaultBlockState();
+        }
+        return state;
+    }
+
+    /** Place the transmitter opposite the data center, with one 4 CWU/t component and seven heat sinks. */
+    private static BlockState arrayBlock(BlockPos delta, BlockState state) {
+        int height = Math.abs(delta.getY());
+        if (PartAbility.HPCA_COMPONENT.isApplicable(state.getBlock())) {
+            int distance = Math.abs(delta.getX()) + Math.abs(delta.getZ());
+            if (height == 1 && distance == 1) return ExResearchMachines.COMPUTATIONAL_DATA_HOLDER.get().getBlock().defaultBlockState();
+            if (height == 1 && distance == 2) return GTResearchMachines.HPCA_COMPUTATION_COMPONENT.get().getBlock().defaultBlockState();
+            return GTResearchMachines.HPCA_HEAT_SINK_COMPONENT.get().getBlock().defaultBlockState();
+        }
+        if (height < 1 || height > 3 || state.is(GTBlocks.COMPUTER_HEAT_VENT.get())) return state;
+        if (delta.getX() != 0 || delta.getZ() != 0) return GTBlocks.COMPUTER_CASING.get().defaultBlockState();
+        return (switch (height) {
+            case 1 -> GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER;
+            case 2 -> GTMachines.ENERGY_INPUT_HATCH[GTValues.ZPM];
+            default -> GTMachines.MAINTENANCE_HATCH;
+        }).get().getBlock().defaultBlockState();
     }
 }

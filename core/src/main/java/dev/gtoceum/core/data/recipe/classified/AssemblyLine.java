@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 194 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 190 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -79,6 +79,15 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("advanced_data_access_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.LuV])
+                .inputItems(GTItems.TOOL_DATA_ORB, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .outputItems(GTResearchMachines.ADVANCED_DATA_ACCESS_HATCH)
+                .inputFluids(GTMaterials.SolderingAlloy, L << 2)
+                .inputFluids(GTMaterials.Polybenzimidazole, L << 2)
+                .addCondition(new ResearchCondition(ResearchNode.DataCenter))
+                .duration(400).EUt(6000).save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("network_switch"))
                 .inputItems(GTBlocks.COMPUTER_CASING.asItem())
@@ -110,6 +119,25 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
                 .duration(1200).EUt(100000).save(CoreRecipes.output());
 
+        if (dev.gtoceum.core.GtoceumCore.hasAE2Fork()) ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_center"))
+                .inputItems(RegistriesUtils.getItem("gtceu:data_bank"), 2)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 8)
+                .inputItems(GTItems.TOOL_DATA_ORB, 32)
+                .inputItems(GTItems.COVER_SCREEN, 8)
+                .inputItems(RegistriesUtils.getItem("gtceu:normal_optical_pipe"), 32)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.StainlessSteel, 32)
+                .inputItems(GTItems.CRYSTAL_SYSTEM_ON_CHIP, 32)
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:cell_component_16m"), 8)
+                .inputItems(TagPrefix.foil, GTMaterials.Trinium, 32)
+                .outputItems(ExResearchMachines.DATA_CENTER)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.PCBCoolant, 10000)
+                .inputFluids(GTMaterials.BlueAlloy, 2304)
+                .EUt(32000)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.DataCenter))
+                .save(CoreRecipes.output());
 
 
 
@@ -134,7 +162,39 @@ final class AssemblyLine {
                 .duration(800).EUt(VA[LuV])
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("fusion_reactor_mk2"))
+                .inputItems(GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.asItem(), 4)
+                .inputItems(CustomTags.UV_CIRCUITS, 16)
+                .inputItems(GTOItems.COOLANT_CELL_60K, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Naquadria, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Europium, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 16)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.UraniumRhodiumDinaquadide, 64)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(L << 4))
+                .inputFluids(GTMaterials.VanadiumGallium.getFluid(L << 4))
+                .outputItems(GTMultiMachines.FUSION_REACTOR[ZPM].asItem())
+                .addCondition(new ResearchCondition(ResearchNode.TokamakFusionReactor2))
+                .duration(1000).EUt(61440)
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("fusion_reactor_mk3"))
+                .inputItems(GTBlocks.FUSION_COIL.asItem(), 4)
+                .inputItems(CustomTags.UHV_CIRCUITS, 16)
+                .inputItems(GTItems.QUANTUM_STAR, 8)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_10K, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Americium, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 16)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 64)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(L << 4))
+                .inputFluids(GTMaterials.YttriumBariumCuprate.getFluid(L << 4))
+                .outputItems(GTMultiMachines.FUSION_REACTOR[UV].asItem())
+                .addCondition(new ResearchCondition(ResearchNode.TokamakFusionReactor3))
+                .duration(1000).EUt(VA[ZPM])
+                .save(CoreRecipes.output());
 
 
 

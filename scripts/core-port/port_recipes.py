@@ -276,8 +276,14 @@ def port(source, index, known):
         text = text.replace('ScanningRecipes.init();', 'DataScanningManager.reload(ScanningRecipes::init);')
         text = add_import(text, 'dev.gtoceum.core.api.research.scanning.DataScanningManager')
         text = text.replace('.CWUt(4L << (i * 2))', '.CWUt(4 << (i * 2))')
+    if source == 'classified/AssemblyLine.java':
+        # The storage component is registered only with the AE2 fork. Never substitute a barrier in standalone.
+        text = text.replace('ASSEMBLY_LINE_RECIPES.builder("data_center")',
+                            'if (dev.gtoceum.core.GtoceumCore.hasAE2Fork()) ASSEMBLY_LINE_RECIPES.builder("data_center")')
+        text = text.replace('GTOItems.CELL_COMPONENT_16M, 8', 'RegistriesUtils.getItem("gtoceum_core:cell_component_16m"), 8')
     # Only translate nodes that have a working unlock path. Keep reporting the rest.
     gates = ('DataBase', 'ComputationArray', 'ScanStation', 'LaserFoundations', 'NuclearPhysics',
+             'DataCenter', 'TokamakFusionReactor2', 'TokamakFusionReactor3',
              'SuperConductingMaterialResearch', 'SupercriticalPhaseBasicResearch', 'TokamakFusionReactor')
     gated = re.sub(r'\.researchNode\((?:BaseNodes\.)?(' + '|'.join(gates) + r')\)',
                    r'.addCondition(new ResearchCondition(ResearchNode.\1))', text)

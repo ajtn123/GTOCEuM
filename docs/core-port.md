@@ -23,6 +23,8 @@ GTOCore-Main `c63ceb70` pins these updated dependencies. The checkouts under `or
 | ExtendedAE GTO | 1.2612.5 | `5077d3c` |
 | Ars Nouveau GTO | 4.12.30 | `afc394d` |
 
+The GTOCore checkout also records GTOLib at `18fb53ae` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
+
 ## Decisions
 
 - **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
@@ -242,7 +244,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,181 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,186 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -350,7 +352,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **773 machines** across 155 multiblocks and 618 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 219 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **775 machines** across 156 multiblocks and 619 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 217 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -386,9 +388,15 @@ GameTests:
 
 Put a Sample Crystal and one item or 1,000 mB of fluid into a GregTech scanner. Each scan takes 400 ticks at 8 EU/t plus 8 EU/t per byte before overclocking. The five crystal sizes range from 4 KiB to 4 GiB. Forms of the same material share their first scan. Repeats give one sixteenth of each domain's points, rounded down. The scanner records discoveries on successful output. The crystal carries the points until a Sample Analysis Station consumes it using EU and optical computation. Slots accept one crystal. The Sample Analysis Holder must face the same way as the controller.
 
-Scan the EV Data Access Hatch for the Data Bank, then the LuV Scanner for the Sample Analysis Station and its holder. Either scan order works. The assembly line checks its owner's team. Team history lives in the overworld's saved data and uses the effective FTB party when available. The port handles discoveries directly through recipe conditions. Writing Standard Template Constructs to data carriers, the visual research tree and power-loss refunds remain open.
+Scan the EV Data Access Hatch for the Data Bank, then the LuV Scanner for the Sample Analysis Station and its holder. Either scan order works. The assembly line checks its owner's team. Team history lives in the overworld's saved data and uses the effective FTB party when available.
 
-The `gto_research` GameTest uses actual scanner lookup and output, forms the station, checks team isolation and round-trips the saved data. It advances recipe completion directly, so it does not test a live optical cable network.
+Scan the Data Bank and accumulate 14 data storage points and 120 computation points to unlock the Research Data Center. The assembly line recipe uses the AE2 fork's 16M cell component. A Computational Sampling Holder in a powered High Performance Computation Array (HPCA) adds computation points to its team's crystal every five seconds. It samples the square root of active capacity and buffers up to 1,024 points. The cached load bonus is pending.
+
+Use `/gto_research` to see team points, progress and numbered data centers. Use `/gto_research start <slot> <node>` to assign a formed center and `/gto_research cancel <slot>` to release it. Unloading a center pauses its work. Breaking it removes its slot. Earned computation stays with the team. Each center needs a computation receiver, PCB coolant and power. LuV glass allows 16 CWU/t before the data slot bonus, doubling each glass tier. Every 20 working ticks use 100 mB of coolant. Scanning the previous fusion reactor discounts the work for tiers II and III by 92% under normal rules.
+
+The port covers eleven technology nodes. Nine gate recipes directly. The rest of the technology tree, its screen, Standard Template Construct export, data center overclocking, the stored recipe bonus and power-loss refunds remain open.
+
+The `gto_research` GameTest uses actual scanner lookup and output, checks concurrent discoveries and team isolation, and forms the station. It advances scanner and station completion directly. The `gto_research_queue` test powers an HPCA, samples a crystal and transfers computation through an optical cable to a formed center. It checks EU and coolant consumption, point thresholds, saved progress and slot ownership across dimensions.
 
 ### Wireless energy
 

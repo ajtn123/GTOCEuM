@@ -19,12 +19,16 @@ import java.util.UUID;
 
 /** One research history per effective team across all dimensions. No live machine or registry references are saved. */
 public final class TeamResearch extends SavedData {
-    private record Progress(Set<String> scans, ResearchPoints points) {
-        private static final Progress EMPTY = new Progress(Set.of(), ResearchPoints.EMPTY);
+    private record Progress(Set<String> scans, ResearchPoints points, Map<String, Long> work) {
+        private static final Progress EMPTY = new Progress(Set.of(), ResearchPoints.EMPTY, Map.of());
+        private static Progress create(UUID ignored) {
+            return new Progress(new HashSet<>(), ResearchPoints.EMPTY, new HashMap<>());
+        }
         private static final Codec<Progress> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.listOf().fieldOf("scans").forGetter(p -> p.scans.stream().sorted().toList()),
-                ResearchPoints.CODEC.fieldOf("points").forGetter(Progress::points))
-                .apply(i, (scans, points) -> new Progress(new HashSet<>(scans), points)));
+                ResearchPoints.CODEC.fieldOf("points").forGetter(Progress::points),
+                Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("work", Map.of()).forGetter(Progress::work))
+                .apply(i, (scans, points, work) -> new Progress(new HashSet<>(scans), points, new HashMap<>(work))));
     }
 
     public static final Codec<TeamResearch> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Progress.CODEC)
@@ -63,14 +67,26 @@ public final class TeamResearch extends SavedData {
     }
 
     public void recordScan(UUID team, String key, String group) {
-        var progress = teams.computeIfAbsent(team, id -> new Progress(new HashSet<>(), ResearchPoints.EMPTY));
-        if (progress.scans.add(key) | progress.scans.add(group)) setDirty();
+        var progress = teams.computeIfAbsent(team, Progress::create);
+        boolean added = progress.scans.add(key);
+        if (progress.scans.add(group) || added) setDirty();
     }
 
     public void credit(DataCrystal crystal) {
-        var old = teams.get(crystal.team());
-        var scans = old == null ? new HashSet<String>() : old.scans;
-        teams.put(crystal.team(), new Progress(scans, points(crystal.team()).plus(crystal.points())));
+        var old = teams.computeIfAbsent(crystal.team(), Progress::create);
+        teams.put(crystal.team(), new Progress(old.scans, old.points.plus(crystal.points()), old.work));
+        setDirty();
+    }
+
+    public long work(UUID team, ResearchNode node) {
+        return teams.getOrDefault(team, Progress.EMPTY).work.getOrDefault(node.getSerializedName(), 0L);
+    }
+
+    public void contribute(UUID team, ResearchNode node, long amount) {
+        long remaining = node.requiredWork(this, team) - work(team, node);
+        if (amount <= 0 || remaining <= 0 || !node.prerequisitesMet(this, team)) return;
+        teams.computeIfAbsent(team, Progress::create).work.merge(node.getSerializedName(),
+                Math.min(amount, remaining), Long::sum);
         setDirty();
     }
 }

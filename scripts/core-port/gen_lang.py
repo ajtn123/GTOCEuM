@@ -257,6 +257,7 @@ def main():
             zh[key], en[key] = cn, english_name
         elif source.startswith('gtocore.technode.') and source.split('.')[-1] in {
                 'data_base', 'computation_array', 'scan_station', 'laser_foundations', 'nuclear_physics',
+                'data_in_research', 'tokamak_fusion_reactor2', 'tokamak_fusion_reactor3',
                 'super_conducting_material_research', 'supercritical_phase_basic_research', 'tokamak_fusion_reactor'}:
             key = f"{NS}.research.{source.split('.')[-1]}"
             zh[key], en[key] = f'需要研究 {cn}', f'Requires research in {english_name}'

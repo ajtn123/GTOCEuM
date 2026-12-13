@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.common.command;
+
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.api.research.ResearchQueue;
+import dev.gtoceum.core.api.research.TeamResearch;
+import dev.gtoceum.core.common.machine.multiblock.electric.research.DataCenter;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+/** Server-side access to the team's research queue until the technology tree screen is available. */
+@EventBusSubscriber(modid = GtoceumCore.ID)
+public final class ResearchCommand {
+    @SubscribeEvent
+    public static void register(RegisterCommandsEvent event) {
+        var slot = Commands.argument("slot", IntegerArgumentType.integer(1));
+        for (var node : ResearchNode.values()) {
+            slot.then(Commands.literal(node.getSerializedName()).executes(ctx -> change(ctx, node)));
+        }
+        event.getDispatcher().register(Commands.literal("gto_research").executes(ResearchCommand::list)
+                .then(Commands.literal("start").then(slot))
+                .then(Commands.literal("cancel").then(Commands.argument("slot", IntegerArgumentType.integer(1))
+                        .executes(ctx -> change(ctx, null)))));
+    }
+
+    private static int list(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        var source = ctx.getSource();
+        var player = source.getPlayerOrException();
+        var team = TeamResearch.team(player.getUUID());
+        if (team == null) return 0;
+        var history = TeamResearch.get(source.getLevel());
+        var slots = ResearchQueue.get(source.getLevel()).slots(team);
+        player.sendSystemMessage(Component.literal("Team research points " + history.points(team).values()));
+        for (var node : ResearchNode.values()) {
+            String status = node.unlocked(history, team) ? "unlocked" :
+                    !node.prerequisitesMet(history, team) ? "missing prerequisites" :
+                    history.work(team, node) >= node.requiredWork(history, team) ? "needs research points" :
+                    history.work(team, node) + "/" + node.requiredWork(history, team) + " CWU";
+            player.sendSystemMessage(Component.literal(node.getSerializedName() + "  " + status));
+        }
+        player.sendSystemMessage(Component.literal("Team data centers (" + slots.size() + ")"));
+        int index = 0;
+        for (var slot : slots) {
+            var pos = slot.position();
+            player.sendSystemMessage(Component.literal("#" + (++index) + " " + pos.dimension().identifier() +
+                    " " + pos.pos().toShortString() + "  " + slot.target().map(ResearchNode::getSerializedName).orElse("idle")));
+        }
+        return 1;
+    }
+
+    private static int change(CommandContext<CommandSourceStack> ctx, ResearchNode target) throws CommandSyntaxException {
+        var source = ctx.getSource();
+        var team = TeamResearch.team(source.getPlayerOrException().getUUID());
+        var queue = ResearchQueue.get(source.getLevel());
+        var slots = queue.slots(team);
+        int index = IntegerArgumentType.getInteger(ctx, "slot") - 1;
+        if (index >= slots.size()) {
+            source.sendFailure(Component.literal("Unknown data center. Use /gto_research to list slots."));
+            return 0;
+        }
+        var pos = slots.get(index).position();
+        if (target == null) {
+            if (!queue.cancel(team, pos)) {
+                source.sendFailure(Component.literal("This slot is already idle."));
+                return 0;
+            }
+        } else {
+            var level = source.getLevel().getServer().getLevel(pos.dimension());
+            if (level == null || !level.hasChunkAt(pos.pos()) ||
+                    !(MetaMachine.getMachine(level, pos.pos()) instanceof DataCenter center) ||
+                    !team.equals(TeamResearch.team(center.getOwnerUUID())) || !center.isFormed()) {
+                source.sendFailure(Component.literal("The team's data center must be loaded and formed."));
+                return 0;
+            }
+            if (center.getInputLimit() == 0) {
+                source.sendFailure(Component.literal("Research requires LuV glass or higher throughout the data center."));
+                return 0;
+            }
+            if (center.getEnergyContainer().getEnergyCapacity() < center.getResearchEUt()) {
+                source.sendFailure(Component.literal("This center needs " + center.getResearchEUt() +
+                        " EU/t. Increase energy storage or replace optional data hatches with casings."));
+                return 0;
+            }
+            if (!queue.start(team, pos, target, TeamResearch.get(level))) {
+                source.sendFailure(Component.literal("Check slot availability, remaining work and prerequisites with /gto_research."));
+                return 0;
+            }
+        }
+        source.sendSuccess(() -> Component.literal(target == null ? "Research paused." :
+                "Research assigned to slot " + (index + 1) + "  " + target.getSerializedName()), false);
+        return 1;
+    }
+}

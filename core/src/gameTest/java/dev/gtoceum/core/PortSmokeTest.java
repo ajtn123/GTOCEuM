@@ -286,6 +286,8 @@ public final class PortSmokeTest {
             helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, core(id))).isPresent(),
                 "Missing ported recipe " + id);
         }
+        helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, core("assembly_line/data_center"))).isPresent()
+                == GtoceumCore.hasAE2Fork(), "The data center recipe requires the fork's 16M cell component");
         // GTOCore's recipe replaced GregTech's with the same name
         helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id(REPLACED_RECIPE))).isEmpty(),
             "GregTech's recipe " + REPLACED_RECIPE + " should be replaced by the ported one");
@@ -296,6 +298,11 @@ public final class PortSmokeTest {
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",
+        "assembler/assembler_data_crystal_mk1",
+        "assembly_line/scan__station",
+        "assembly_line/computational_data_holder",
+        "assembly_line/fusion_reactor_mk2",
+        "assembly_line/fusion_reactor_mk3",
         "shaped/wireless_energy_substation",
         "assembler/lv_wireless_energy_unit",
         "assembler/wireless_energy_receive_cover_lv",

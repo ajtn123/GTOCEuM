@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 48 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 47 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -81,5 +81,17 @@ final class AssemblyLineA {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("computational_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(RegistriesUtils.getItem("gtceu:hpca_empty_component"))
+                .inputItems(GTItems.NANO_CENTRAL_PROCESSING_UNIT, 4)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .outputItems(ExResearchMachines.COMPUTATIONAL_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
+                .duration(400)
+                .save(CoreRecipes.output());
     }
 }
