@@ -11,19 +11,16 @@ package dev.gtoceum.core.common.machine.multiblock.electric.smelter;
 import dev.gtoceum.core.api.machine.multiblock.CoilCustomParallelMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
+import dev.gtoceum.core.api.machine.trait.FluidUpkeepRecipeLogic;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
-import com.gregtechceu.gtceu.api.recipe.ActionResult;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
-import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -31,12 +28,13 @@ import org.jetbrains.annotations.Nullable;
  * The Blaze Blast Furnace: a blast furnace that runs 64 parallels at half the duration, and burns blaze, 10 mB a
  * second doubled for every voltage tier past MV, to start and keep running.
  */
-public final class BlazeBlastFurnaceMachine extends CoilCustomParallelMultiblockMachine implements IOwnRecipeModifier {
+public final class BlazeBlastFurnaceMachine extends CoilCustomParallelMultiblockMachine
+                                            implements IOwnRecipeModifier, FluidUpkeepRecipeLogic.Machine {
 
     public static final String BLAZE_SHORT = "gtoceum_core.issue.blaze_short";
 
     public BlazeBlastFurnaceMachine(BlockEntityCreationInfo info) {
-        super(info, new BlazeRecipeLogic(), m -> 64);
+        super(info, new FluidUpkeepRecipeLogic(), m -> 64);
     }
 
     /** The blaze a second of running burns, in mB. */
@@ -44,22 +42,19 @@ public final class BlazeBlastFurnaceMachine extends CoilCustomParallelMultiblock
         return (1L << Math.max(0, getTier() - 2)) * 10L;
     }
 
-    private GTRecipe blazeRecipe() {
-        return GTRecipeBuilder.ofRaw().inputFluids(GTMaterials.Blaze.getFluid((int) getBlazePerSecond())).build();
+    @Override
+    public FluidStack getUpkeep() {
+        return GTMaterials.Blaze.getFluid((int) getBlazePerSecond());
     }
 
-    /** Burns a second's blaze from the input hatches, if there is enough. */
-    public boolean burnBlaze() {
-        GTRecipe blaze = blazeRecipe();
-        return RecipeHelper.matchRecipe(this, blaze).isSuccess() &&
-                RecipeHelper.handleRecipeIO(this, blaze, IO.IN, getRecipeLogic().getChanceCaches()).isSuccess();
+    @Override
+    public Component getUpkeepShortReason() {
+        return Component.translatable(BLAZE_SHORT);
     }
 
     @Override
     public ModifierFunction getOwnModifier(GTRecipe recipe) {
-        if (!RecipeHelper.matchRecipe(this, blazeRecipe()).isSuccess()) {
-            return ModifierFunction.cancel(Component.translatable(BLAZE_SHORT));
-        }
+        if (!hasUpkeep()) return ModifierFunction.cancel(getUpkeepShortReason());
         return r -> {
             GTRecipe modified = ModifierFunction.builder().durationMultiplier(0.5).build().apply(r);
             if (modified == null) return null;
@@ -71,19 +66,6 @@ public final class BlazeBlastFurnaceMachine extends CoilCustomParallelMultiblock
 
     @Override
     public boolean beforeWorking(@Nullable GTRecipe recipe) {
-        return super.beforeWorking(recipe) && burnBlaze();
-    }
-
-    /** Burns blaze every second of a run, and waits while there is too little. */
-    private static final class BlazeRecipeLogic extends RecipeLogic {
-
-        @Override
-        public ActionResult handleTickRecipe(GTRecipe recipe) {
-            if (getMachine() instanceof BlazeBlastFurnaceMachine furnace && furnace.getOffsetTimer() % 20 == 0 &&
-                    !furnace.burnBlaze()) {
-                return ActionResult.fail(Component.translatable(BLAZE_SHORT), null, IO.IN);
-            }
-            return super.handleTickRecipe(recipe);
-        }
+        return super.beforeWorking(recipe) && burnUpkeep();
     }
 }

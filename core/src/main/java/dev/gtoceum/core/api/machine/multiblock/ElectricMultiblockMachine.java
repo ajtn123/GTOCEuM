@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.machine.multiblock;
 
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 
@@ -22,6 +23,12 @@ public class ElectricMultiblockMachine extends WorkableElectricMultiblockMachine
     public ElectricMultiblockMachine(BlockEntityCreationInfo info,
                                      ToLongFunction<? super ElectricMultiblockMachine> parallelLimit) {
         super(info);
+        this.parallelLimit = parallelLimit;
+    }
+
+    public ElectricMultiblockMachine(BlockEntityCreationInfo info, RecipeLogic recipeLogic,
+                                     ToLongFunction<? super ElectricMultiblockMachine> parallelLimit) {
+        super(info, recipeLogic);
         this.parallelLimit = parallelLimit;
     }
 

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines and 19 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 14 machines and 21 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -18,6 +18,8 @@ import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 
 import dev.gtoceum.core.common.data.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.KerrNewmanHomogenizer;
 
 import dev.gtoceum.core.config.GTORules;
 
@@ -269,6 +271,57 @@ public final class MultiBlockH {
                             .where('V', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> KERR_NEWMAN_HOMOGENIZER = multiblock("kerr_newman_homogenizer", "克尔-纽曼均质仪", KerrNewmanHomogenizer::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .laserTooltips()
+            // .multipleRecipesTooltips()
+            .recipeTypes(GTORecipeTypes.MIXER_RECIPES)
+            .block(GTOBlocks.DIMENSION_INJECTION_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("kerr_newman_homogenizer").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get()))
+                            .where('B', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('C', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('D', blocks(GTOBlocks.ZIRCONIA_CERAMIC_HIGH_STRENGTH_BENDING_RESISTANCE_MECHANICAL_BLOCK.get()))
+                            .where('E', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('F', GTOPredicates.frame(GTMaterials.NaquadahAlloy))
+                            .where('G', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('H', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('I', blocks(GTOBlocks.OIL_GAS_TRANSPORTATION_PIPE_CASING.get()))
+                            .where('J', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .wherePart('K', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('L', blocks(GTOBlocks.GRAVITY_STABILIZATION_CASING.get()))
+                            .where('M', blocks(GTOBlocks.INDUSTRIAL_FRAMELESS_GLASS.get()))
+                            .where('N', blocks(GTOBlocks.SHIELDED_ACCELERATOR.get()))
+                            .where('O', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('P', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('Q', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get()))
+                            .where('R', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .where('S', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get()))
+                            .where('T', blocks(GTOBlocks.ACCELERATOR_ELECTROMAGNETIC_COIL_CONSTRAINT_CASING_UHV.get()))
+                            .where('U', blocks(GTOBlocks.EXTREME_DENSITY_CASING.get()))
+                            .where('V', blocks(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.get()))
+                            .where('W', GTOPredicates.frame(GTMaterials.TungstenCarbide))
+                            .where('X', blocks(GTOBlocks.PPS_CORROSION_RESISTANT_MECHANICAL_HOUSING.get()))
+                            .where('Y', blocks(GTOBlocks.QUANTUM_GLASS.get()))
+                            .where('Z', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .where('[', blocks(GCYMBlocks.CASING_ATOMIC.get()))
+                            .where('\\', blocks(GTOBlocks.RADIATION_ABSORBENT_CASING.get()))
+                            .where(']', blocks(GTOBlocks.FUSION_CASING_MK4.get()))
+                            .where('^', blocks(GTOBlocks.ADVANCED_FUSION_COIL.get()))
+                            .where('_', blocks(GTOBlocks.HOLLOW_CASING.get()))
+                            .where('`', GTOPredicates.frame(GTMaterials.Trinium))
+                            .where('a', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('b', controller(definition)))
+                    .build())
+            .hasTESR(true)
             .register();
 
     // 地幔粉碎者

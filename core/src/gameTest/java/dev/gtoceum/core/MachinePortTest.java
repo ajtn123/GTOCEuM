@@ -69,6 +69,7 @@ import dev.gtoceum.core.common.machine.multiblock.part.NeutronAcceleratorPartMac
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.BallHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.IsaMillMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
@@ -118,7 +119,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 130;
+    private static final int MIN_PORTED_MULTIBLOCKS = 132;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -167,6 +168,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkBlazeBlastFurnace);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_large_coke_oven_and_steam_tank"),
                     MachinePortTest::checkLargeCokeOvenAndSteamTank);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_cold_ice_freezer"),
+                    MachinePortTest::checkColdIceFreezer);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -775,10 +778,40 @@ public final class MachinePortTest {
                 .filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow();
         hatch.tank.fill(GTMaterials.Blaze.getFluid(1000), IFluidHandler.FluidAction.EXECUTE);
-        helper.assertTrue(furnace.burnBlaze(), "With blaze the furnace burns a second's worth");
+        helper.assertTrue(furnace.burnUpkeep(), "With blaze the furnace burns a second's worth");
         int left = hatch.tank.getFluidInTank(0).getAmount();
         helper.assertTrue(left == 1000 - furnace.getBlazePerSecond(),
                 "A second burns " + furnace.getBlazePerSecond() + " mB of blaze, left " + left);
+        helper.succeed();
+    }
+
+    /**
+     * The Cold Ice Freezer runs 64 parallels, waits for ice, which it burns to start, and runs atomization condensation
+     * only with its module.
+     */
+    private static void checkColdIceFreezer(GameTestHelper helper) {
+        var freezer = (ColdIceFreezerMachine) form(helper, MultiBlockD.COLD_ICE_FREEZER.get());
+        helper.assertTrue(freezer.isFormed(), "The Cold Ice Freezer must form from its previewed blocks");
+        helper.assertTrue(freezer.getParallelLimit() == 64, "The Cold Ice Freezer runs 64 parallels");
+        helper.assertFalse(freezer.recipeTypeAvailable(GTORecipeTypes.ATOMIZATION_CONDENSATION_RECIPES.get()),
+                "Atomization condensation needs the atomization module");
+        helper.assertTrue(freezer.recipeTypeAvailable(
+                com.gregtechceu.gtceu.common.data.GTRecipeTypes.VACUUM_RECIPES.get()),
+                "Vacuum freezing needs no module");
+        var recipe = helper.getLevel().recipeAccess().recipeMap()
+                .byType(com.gregtechceu.gtceu.common.data.GTRecipeTypes.VACUUM_RECIPES.get())
+                .iterator().next().value();
+        helper.assertTrue(freezer.getOwnModifier(recipe).apply(recipe) == null, "Without ice the freezer waits");
+        var hatch = freezer.getParts().stream()
+                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
+                .filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        hatch.tank.fill(GTMaterials.Ice.getFluid(1000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(freezer.burnUpkeep(), "With ice the freezer burns a second's worth");
+        int left = hatch.tank.getFluidInTank(0).getAmount();
+        helper.assertTrue(left == 1000 - freezer.getIcePerSecond(),
+                "A second burns " + freezer.getIcePerSecond() + " mB of ice, left " + left);
+
         helper.succeed();
     }
 

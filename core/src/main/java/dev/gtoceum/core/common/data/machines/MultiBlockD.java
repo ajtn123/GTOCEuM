@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 24 machines, 14 builder calls and 3 other statements.
+// - Left out until what they use is ported: 23 machines, 20 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -24,6 +24,8 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
 
@@ -97,6 +99,62 @@ public final class MultiBlockD {
                             .where('H', abilities(MUFFLER)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/blaze_casing"), GTCEu.id("block/multiblock/blast_furnace"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> COLD_ICE_FREEZER = multiblock("cold_ice_freezer", "寒冰冷冻机", ColdIceFreezerMachine::new)
+            .allRotation()
+            .recipeTypes(GTRecipeTypes.VACUUM_RECIPES, ATOMIZATION_CONDENSATION_RECIPES)
+            .durationMultiplierTooltips(0.5)
+            .upgradable()
+            .block(GTOBlocks.COLD_ICE_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK)
+                            .aisle("AAAAA", " BBB ", " BGB ", " BBB ", "AAAAA")
+                            .aisle("AAAAA", "BE EB", "BE EB", "BE EB", "AAAAA")
+                            .aisle("AAAAA", " F F ", " F F ", " F F ", "ACHCA")
+                            .aisle("AAAAA", "BE EB", "BE EB", "BE EB", "ACCCA")
+                            .aisle("AAAAA", "D   D", "D   D", "D   D", "ACCCA")
+                            .aisle("AAAAA", "BE EB", "BE EB", "BE EB", "ACCCA")
+                            .aisle("AAAAA", " F F ", " F F ", " F F ", "ACHCA")
+                            .aisle("AAAAA", "BE EB", "BE EB", "BE EB", "AAAAA")
+                            .aisle("AAAAA", " BBB ", " BBB ", " BBB ", "AAAAA")
+                            .port('G', StructureModuleKeys.MODULE_OUT, RelativeDirection.BACK)
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_ALUMINIUM_FROSTPROOF.get()))
+                            .wherePart('B', blocks(GTOBlocks.COLD_ICE_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', blocks(GTOBlocks.COLD_ICE_CASING.get()))
+                            .where('D', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('E', GTOPredicates.frame(GTMaterials.Aluminium))
+                            .where('F', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('G', controller(definition))
+                            .where('H', abilities(MUFFLER))
+                            .where('a', blocks(GTBlocks.CASING_ALUMINIUM_FROSTPROOF.get()))
+                            .where('b', blocks(GTOBlocks.COLD_ICE_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(6))
+                                    .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1)))
+                            .where('d', blocks(GTOBlocks.COLD_ICE_CASING.get()))
+                            .where('e', GTOPredicates.frame(GTMaterials.Naquadah))
+                            .where('f', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('g', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('h', blocks(GCYMBlocks.HEAT_VENT.get()))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.MODULE_OUT, Slot.optional(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("    aaa", "    bbb", "    bbb", "    ddd", "    ddd", "    ddd", "    ddd")
+                            .aisle("   eaaa", "   edfb", "   edfb", "   edfd", "    dfd", "    dfd", "    ddd")
+                            .aisle("   faaa", "   fddb", "  ffddb", "   eddd", "    ddd", "    ddd", "    ddd")
+                            .aisle("   eggg", "   eg h", "   eg h", "   eggg", "       ", "       ", "       ")
+                            .aisle("    ggg", "    g h", "    g h", "    ggg", "       ", "       ", "       ")
+                            .aisle("   eggg", "   eg h", "   eg h", "   eggg", "       ", "       ", "       ")
+                            .aisle("   faaa", "   fddb", "  ffddb", "   eddd", "    ddd", "    ddd", "    ddd")
+                            .aisle("   eaaa", "   edfb", "@  edfb", "   edfd", "    dfd", "    dfd", "    ddd")
+                            .aisle("    aaa", "    bbb", "    bbb", "    ddd", "    ddd", "    ddd", "    ddd")
+                            .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.COLD_ICE_FREEZER_ATOMIZATION))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/cold_ice_casing"), GTCEu.id("block/multiblock/vacuum_freezer"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BEDROCK_DRILLING_RIG = multiblock("bedrock_drilling_rig", "基岩钻机", BedrockDrillingRigMachine::new)

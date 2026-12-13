@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:kerr_newman_homogenizer",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/dimension_injection_casing"
+    }
+  }
+}
