@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.machine.multiblock;
 
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
 
@@ -12,6 +13,11 @@ public class CoilCustomParallelMultiblockMachine extends CoilMultiblockMachine {
     public CoilCustomParallelMultiblockMachine(BlockEntityCreationInfo info,
                                                ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
         super(info, parallelLimit);
+    }
+
+    public CoilCustomParallelMultiblockMachine(BlockEntityCreationInfo info, RecipeLogic recipeLogic,
+                                               ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
+        super(info, recipeLogic, parallelLimit);
     }
 
     public static MachineInstanceFactory<CoilCustomParallelMultiblockMachine> createParallelCoil(

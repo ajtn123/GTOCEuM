@@ -4,6 +4,7 @@ package dev.gtoceum.core.api.machine.multiblock;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
 import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 
 import java.util.function.ToLongFunction;
 
@@ -22,6 +23,12 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
     public CoilMultiblockMachine(BlockEntityCreationInfo info,
                                  ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
         super(info);
+        this.parallelLimit = parallelLimit;
+    }
+
+    public CoilMultiblockMachine(BlockEntityCreationInfo info, RecipeLogic recipeLogic,
+                                 ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
+        super(info, recipeLogic);
         this.parallelLimit = parallelLimit;
     }
 

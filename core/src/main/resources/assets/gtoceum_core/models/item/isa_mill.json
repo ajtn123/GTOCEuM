@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/isa_mill",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/inconel_625_casing"
+  }
+}

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines and 19 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 13 machines and 22 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -25,7 +25,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.Bioche
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -422,6 +422,41 @@ public final class MultiBlockC {
             .workableCasingRenderer(GtoceumCore.id("block/casings/pressure_containment_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> CRACKER_HUB = multiblock("cracker_hub", "裂解反应枢纽", CoilCrossRecipeMultiblockMachine::createCoilParallel)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.CRACKING_RECIPES)
+            .recipeTypes(GTRecipeTypes.PYROLYSE_RECIPES)
+            .coilParallelTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("cracker_hub").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.STRENGTHEN_THE_BASE_BLOCK.get()))
+                            .where('B', GTOPredicates.frame(GTMaterials.Ultimet))
+                            .where('C', GTOPredicates.frame(GTMaterials.HastelloyC276))
+                            .where('D', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('E', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                            .where('F', GTOPredicates.absBlocks())
+                            .where('G', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('H', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('I', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('J', abilities(MUFFLER))
+                            .where('K', blocks(GTOBlocks.OIL_GAS_TRANSPORTATION_PIPE_CASING.get()))
+                            .where('L', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('M', blocks(GTOBlocks.CALCIUM_OXIDE_CERAMIC_ANTI_METAL_CORROSION_MECHANICAL_BLOCK.get()))
+                            .where('N', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('O', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('P', heatingCoils())
+                            .wherePart('Q', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('R', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/cracking_unit"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_VAPOR_DEPOSITION = multiblock("chemical_vapor_deposition", "化学气相沉积系统",
             CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (2 * (m.getTier() - 1)), false, false))
             .nonYAxisRotation()
@@ -659,4 +694,22 @@ public final class MultiBlockC {
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_STORAGE_TANK = multiblock("large_steam_storage_tank", "大型蒸汽储罐", LargeSteamStorageTank::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GCYMBlocks.CASING_INDUSTRIAL_STEAM)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_steam_storage_tank").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING.get()))
+                            .where('B', blocks(GCYMBlocks.CASING_INDUSTRIAL_STEAM.get())
+                                    .or(machines(GTMultiMachines.STEEL_TANK_VALVE.get()).setMaxGlobalLimited(2, 2)))
+                            .where('C', frames(GTMaterials.Bronze))
+                            .where('D', blocks(GCYMBlocks.CASING_INDUSTRIAL_STEAM.get()))
+                            .where('E', blocks(GTBlocks.CASING_BRONZE_PIPE.get()))
+                            .where('F', blocks(Blocks.GLASS))
+                            .where('G', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/gcym/industrial_steam_casing"), GTCEu.id("block/multiblock/multiblock_tank"))
+            .register();
 }

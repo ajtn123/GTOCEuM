@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 26 machines, 9 builder calls and 3 other statements.
+// - Left out until what they use is ported: 24 machines, 14 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -24,6 +24,8 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 
@@ -73,6 +75,29 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredM
 public final class MultiBlockD {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> BLAZE_BLAST_FURNACE = multiblock("blaze_blast_furnace", "烈焰高炉", BlazeBlastFurnaceMachine::new)
+            .allRotation()
+            .recipeTypes(GTRecipeTypes.BLAST_RECIPES)
+            .durationMultiplierTooltips(0.5)
+            .block(GTOBlocks.BLAZE_CASING)
+            .upgradable()
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("blaze_blast_furnace").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
+                            .where('B', blocks(GCYMBlocks.HEAT_VENT.get()))
+                            .where('C', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('D', blocks(GTOBlocks.BLAZE_CASING.get()))
+                            .wherePart('E', blocks(GTOBlocks.BLAZE_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('F', heatingCoils())
+                            .where('G', controller(definition))
+                            .where('H', abilities(MUFFLER)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/blaze_casing"), GTCEu.id("block/multiblock/blast_furnace"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BEDROCK_DRILLING_RIG = multiblock("bedrock_drilling_rig", "基岩钻机", BedrockDrillingRigMachine::new)
             .noneRotation()
@@ -145,6 +170,31 @@ public final class MultiBlockD {
                             .where('a', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/molecular_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ISA_MILL = multiblock("isa_mill", "艾萨研磨机", IsaMillMachine::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.ISA_MILL_RECIPES)
+            .perfectOCTooltips()
+            .perfectOverclock()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .block(GTOBlocks.INCONEL_625_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("isa_mill").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .wherePart('B', blocks(GTOBlocks.INCONEL_625_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(4).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(abilities(MUFFLER).setExactLimit(1)))
+                            .where('C', blocks(GTOBlocks.INCONEL_625_GEARBOX.get()))
+                            .where('A', blocks(GTOBlocks.INCONEL_625_PIPE.get()))
+                            .where('D', machines(GTOMachines.GRIND_BALL_HATCH.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/inconel_625_casing"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_ACTIVATOR = multiblock("neutron_activator", "中子活化器", NeutronActivatorMachine::new)

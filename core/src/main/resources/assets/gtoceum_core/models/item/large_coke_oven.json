@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_coke_oven",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_coke_bricks"
+  }
+}

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 96 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 95 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -2236,6 +2236,18 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("grind_ball_hatch"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.VanadiumSteel)
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.IV].asItem())
+                .inputItems(TagPrefix.gear, GTMaterials.Titanium, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenSteel)
+                .inputItems(TagPrefix.foil, GTMaterials.TungstenSteel, 32)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Tin, 16)
+                .inputFluids(GTMaterials.Tungsten, 1152)
+                .outputItems(GTOMachines.GRIND_BALL_HATCH.asItem())
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mc_nylon_tensile_mechanical_shell"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.BlueSteel)

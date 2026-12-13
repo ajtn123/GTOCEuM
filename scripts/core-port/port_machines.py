@@ -87,6 +87,7 @@ DROPPABLE = {
     'itemProp', 'editableUI', 'additionalDisplay',
     # Behaviour GTOLib adds
     'mountedOn', 'onWorking', 'beforeWorking', 'recipeModifier', 'recipeModifiers', 'slots', 'upgradable', 'maxTier',
+    'recoveryStacks',
     # Structure modules and part options
     'atPort', 'port', 'portBefore', 'portAfter', 'or', 'addTooltips', 'setPreviewCount',
 }
@@ -102,8 +103,8 @@ MATERIAL_COMPONENT = re.compile(r'(\brecord \w+\([^)]*?)\bMaterial (\w+)')
 # A machine in a structure: GTOCore's MachineDefinition.get() is its block, GregTech Modern 8's MachineEntry.get() is
 # its definition, which GregTech's machines predicate takes. A reference is a field of a machine class, possibly an
 # element of a tiered array, or an unqualified GTOCore machine field.
-MACHINE_CLASSES = ('GTOMachines', 'ExResearchMachines', 'GTMachines', 'GTAEMachines', 'SpaceMultiblock',
-                   'GeneratorMultiblock', 'MultiBlock[A-I]')
+MACHINE_CLASSES = ('GTOMachines', 'ExResearchMachines', 'GTMachines', 'GTMultiMachines', 'GTAEMachines',
+                   'SpaceMultiblock', 'GeneratorMultiblock', 'MultiBlock[A-I]')
 MACHINE_REF = (r'(?:(?:' + '|'.join(MACHINE_CLASSES) + r')\.)?[A-Z][A-Z0-9_]*(?:\[[^\[\]()]+\])?\.get\(\)')
 MACHINE_BLOCK = re.compile(r'\bblocks\((' + MACHINE_REF + r'(?:\s*,\s*' + MACHINE_REF + r')*)\)')
 MACHINE_REF_PARTS = re.compile(r'(?:(\w+)\.)?([A-Z][A-Z0-9_]*)(?:\[[^\[\]()]+\])?\.get\(\)')
@@ -114,6 +115,18 @@ def gto_machine_fields():
     names = set()
     for path in (GTO / 'common/data').rglob('*.java'):
         names |= set(re.findall(r'\b(?:Multiblock)?MachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*[=;]',
+                                path.read_text(encoding='utf-8')))
+    return names
+
+
+GT_DATA = CORE.parent / 'mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/common/data'
+
+
+def gt_machine_fields():
+    """The names of GregTech Modern 8's machine entry fields, which GTOCore's structures name unqualified."""
+    names = set()
+    for path in [GT_DATA / 'GTMachines.java', *(GT_DATA / 'machines').glob('*.java')]:
+        names |= set(re.findall(r'\bMachineEntry<(?:Multiblock)?MachineDefinition>(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=',
                                 path.read_text(encoding='utf-8')))
     return names
 
@@ -375,7 +388,7 @@ def report(ported):
 
 def main():
     global MACHINE_FIELDS
-    MACHINE_FIELDS = gto_machine_fields()
+    MACHINE_FIELDS = gto_machine_fields() | gt_machine_fields()
     pr.CLASSPATH = pr.classpath()
     pr.GTOLIB.update(STAND_INS)
     index = pr.class_index(pr.CLASSPATH)

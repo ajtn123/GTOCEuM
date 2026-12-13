@@ -67,6 +67,13 @@ import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartM
 import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.NeutronAcceleratorPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.BallHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.IsaMillMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
+import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
+import dev.gtoceum.core.common.data.machines.MultiBlockG;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.CreativeRadiationHatch;
 import dev.gtoceum.core.common.machine.multiblock.part.RadiationHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
@@ -111,7 +118,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 124;
+    private static final int MIN_PORTED_MULTIBLOCKS = 130;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -154,6 +161,12 @@ public final class MachinePortTest {
                     MachinePortTest::checkNeutronActivator);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_radiation"),
                     MachinePortTest::checkRadiation);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_isa_mill"),
+                    MachinePortTest::checkIsaMill);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_blaze_blast_furnace"),
+                    MachinePortTest::checkBlazeBlastFurnace);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_large_coke_oven_and_steam_tank"),
+                    MachinePortTest::checkLargeCokeOvenAndSteamTank);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -722,6 +735,69 @@ public final class MachinePortTest {
         helper.succeedWhen(() -> helper.assertTrue(radiation.getRadioactivity() == 50 &&
                 radiation.inventory.storage.getStackInSlot(0).getCount() == 1,
                 "A uranium rod gives 50 Sv, read " + radiation.getRadioactivity()));
+    }
+
+    /**
+     * The Isa Mill forms with its grind ball hatch, runs a recipe only with the grind ball it names, and wears the
+     * ball by one point plus the parallel.
+     */
+    private static void checkIsaMill(GameTestHelper helper) {
+        var mill = (IsaMillMachine) form(helper, MultiBlockD.ISA_MILL.get());
+        helper.assertTrue(mill.isFormed(), "The Isa Mill must form from its previewed blocks");
+        BallHatchPartMachine hatch = mill.getBallHatch();
+        helper.assertTrue(hatch != null, "The formed Isa Mill must have its grind ball hatch");
+        helper.assertFalse(hatch.inventory.storage.insertItem(0, new ItemStack(Items.IRON_INGOT), true).isEmpty(),
+                "The grind ball hatch takes only grind balls");
+        var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("isa_mill/milled_grossular_bgs"))).orElseThrow().value();
+        helper.assertFalse(mill.hasGrindBall(recipe), "Without a grind ball the recipe waits");
+        hatch.setBall(GTOItems.GRINDBALL_ALUMINIUM.get().getDefaultInstance());
+        helper.assertFalse(mill.hasGrindBall(recipe), "The soapstone recipe does not run with an aluminium ball");
+        hatch.setBall(GTOItems.GRINDBALL_SOAPSTONE.get().getDefaultInstance());
+        helper.assertTrue(mill.hasGrindBall(recipe), "The soapstone recipe runs with a soapstone ball");
+        mill.wearGrindBall(4);
+        helper.assertTrue(hatch.getBall().getDamageValue() == 5,
+                "Four parallels wear the ball by 5, read " + hatch.getBall().getDamageValue());
+        helper.succeed();
+    }
+
+    /** The Blaze Blast Furnace runs 64 parallels, and waits for blaze, which it burns to start. */
+    private static void checkBlazeBlastFurnace(GameTestHelper helper) {
+        var furnace = (BlazeBlastFurnaceMachine) form(helper, MultiBlockD.BLAZE_BLAST_FURNACE.get());
+        helper.assertTrue(furnace.isFormed(), "The Blaze Blast Furnace must form from its previewed blocks");
+        helper.assertTrue(furnace.getParallelLimit() == 64, "The Blaze Blast Furnace runs 64 parallels");
+        var recipe = helper.getLevel().recipeAccess().recipeMap()
+                .byType(com.gregtechceu.gtceu.common.data.GTRecipeTypes.BLAST_RECIPES.get())
+                .iterator().next().value();
+        helper.assertTrue(furnace.getOwnModifier(recipe).apply(recipe) == null, "Without blaze the furnace waits");
+        var hatch = furnace.getParts().stream()
+                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
+                .filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        hatch.tank.fill(GTMaterials.Blaze.getFluid(1000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(furnace.burnBlaze(), "With blaze the furnace burns a second's worth");
+        int left = hatch.tank.getFluidInTank(0).getAmount();
+        helper.assertTrue(left == 1000 - furnace.getBlazePerSecond(),
+                "A second burns " + furnace.getBlazePerSecond() + " mB of blaze, left " + left);
+        helper.succeed();
+    }
+
+    /** The Large Coke Oven forms with its hatches and runs 8 parallels; the Large Steam Storage Tank holds steam. */
+    private static void checkLargeCokeOvenAndSteamTank(GameTestHelper helper) {
+        var oven = (LargeCokeOvenMachine) form(helper, MultiBlockG.LARGE_COKE_OVEN.get());
+        helper.assertTrue(oven.isFormed(), "The Large Coke Oven must form from its previewed blocks");
+        helper.assertTrue(oven.getParallelLimit() == 8, "The Large Coke Oven runs 8 parallels");
+
+        BlockPos tankPos = new BlockPos(1, 2, 1);
+        helper.setBlock(tankPos, MultiBlockC.LARGE_STEAM_STORAGE_TANK.get().getBlock());
+        var tank = (LargeSteamStorageTank) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(tankPos));
+        helper.assertTrue(tank.getTank().getTankCapacity(0) == Integer.MAX_VALUE,
+                "The steam tank holds as much as a GregTech Modern 8 tank can");
+        helper.assertTrue(tank.getTank().fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.SIMULATE)
+                == 0, "The steam tank does not take water");
+        helper.assertTrue(tank.getTank().fill(GTMaterials.Steam.getFluid(1000), IFluidHandler.FluidAction.SIMULATE)
+                == 1000, "The steam tank takes steam");
+        helper.succeed();
     }
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/blaze_blast_furnace",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/blaze_casing"
+  }
+}

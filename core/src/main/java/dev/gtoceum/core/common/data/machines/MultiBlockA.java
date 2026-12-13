@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines, 78 builder calls and 2 other statements.
+// - Left out until what they use is ported: 14 machines, 81 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -1082,6 +1082,28 @@ public final class MultiBlockA {
                             .where('@', any()))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_PYROLYSE_OVEN = multiblock("large_pyrolyse_oven", "大型热解炉", CoilMultiblockMachine.createCoilMachine(false, false))
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.PYROLYSE_RECIPES)
+            .parallelizableTooltips()
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_pyrolyse_oven").build())
+                    .symbols(Symbols.create()
+                            .where('A', frames(GTMaterials.Ruridit))
+                            .where('B', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .wherePart('C', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(autoAbilities(true, false, true)))
+                            .where('D', heatingCoils())
+                            .where('E', abilities(MUFFLER))
+                            .where('F', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
+                            .where('G', frames(GTMaterials.StainlessSteel))
+                            .where('H', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/pyrolyse_oven"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> SUPERCONDUCTING_MAGNETIC_PRESSER = multiblock("superconducting_magnetic_presser", "超导磁驱冲击装置", CrossRecipeMultiblockMachine::createHatchParallel)

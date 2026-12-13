@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 104 machines, 60 builder calls and 4 other statements.
+// - Left out until what they use is ported: 103 machines, 61 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -363,6 +363,13 @@ public final class GTOMachines {
             .allRotation()
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> GRIND_BALL_HATCH = machine("grind_ball_hatch", "研磨球仓", BallHatchPartMachine::new)
+            .tier(IV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .allowCoverOnFront(true)
             .register();
 
     public static final MachineEntry<MachineDefinition> RADIATION_HATCH = machine("radiation_hatch", "放射仓", RadiationHatchPartMachine::new)

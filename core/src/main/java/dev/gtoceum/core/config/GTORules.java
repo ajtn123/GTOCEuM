@@ -36,6 +36,8 @@ public final class GTORules {
     public static final DoubleRule CONFIGURABLE_MAINTENANCE_MAX = new DoubleRule(1.2);
 
     public static final DoubleRule CONFIGURABLE_MAINTENANCE_MIN = new DoubleRule(0.8);
+    /** The Large Steam Storage Tank's capacity in mB. Defaults 12,960,000,000, 8,640,000,000 and 6,480,000,000. */
+    public static final LongRule STEAM_TANK_CAPACITY = new LongRule(8640000000L);
 
     public enum Tier {
         EASY,
@@ -66,6 +68,13 @@ public final class GTORules {
     public record IntRule(int value) {
 
         public int get() {
+            return value;
+        }
+    }
+
+    public record LongRule(long value) {
+
+        public long get() {
             return value;
         }
     }

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 25 machines and 15 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 24 machines and 17 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
 
+import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
+import dev.gtoceum.core.common.machine.multiblock.storage.*;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -70,6 +72,21 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredMultis;
 
 public final class MultiBlockG {
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_COKE_OVEN = multiblock("large_coke_oven", "大型焦炉", LargeCokeOvenMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.COKE_OVEN_RECIPES)
+            .block(GTBlocks.CASING_COKE_BRICKS)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_coke_oven").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(CASING_COKE_BRICKS.get()).or(machines(COKE_OVEN_HATCH.get()).setMaxGlobalLimited(5)))
+                            .where('B', controller(definition))
+                            .where(' ', air())
+                            .where('C', any()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_coke_bricks"), GTCEu.id("block/multiblock/coke_oven"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> CRYSTALLIZATION_CHAMBER = multiblock("crystallization_chamber", "结晶器", CoilMultiblockMachine.createCoilMachine(false, true))
             .nonYAxisRotation()

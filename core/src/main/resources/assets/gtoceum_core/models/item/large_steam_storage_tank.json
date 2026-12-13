@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_steam_storage_tank",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/industrial_steam_casing"
+  }
+}
