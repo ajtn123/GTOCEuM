@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/thermal_power_pump",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/brass_reinforced_wooden_casing"
+  }
+}

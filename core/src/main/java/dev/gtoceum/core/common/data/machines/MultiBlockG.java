@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 24 machines and 17 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 23 machines and 20 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -20,6 +20,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
 
+import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.*;
 import dev.gtoceum.core.config.GTORules;
@@ -168,6 +169,29 @@ public final class MultiBlockG {
                             .where('R', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ALGAE_FARM = multiblock("algae_farm", "藻类农场", AlgaeFarmMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.PLASTCRETE)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("algae_farm").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.PLASTCRETE.get()))
+                            .where('B', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
+                            .where('C', blocks(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.Aluminium))
+                            .where('E', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('F', blocks(Blocks.GLASS))
+                            .wherePart('G', blocks(GTBlocks.PLASTCRETE.get())
+                                    .or(machines(GTMachines.ITEM_IMPORT_BUS[ULV].get()).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_FLUIDS_1X, IMPORT_FLUIDS_4X, IMPORT_FLUIDS_9X).recursive().setMaxGlobalLimited(2))
+                                    .or(abilities(EXPORT_ITEMS).setExactLimit(1)))
+                            .where('H', controller(definition))
+                            .where('W', fluids(Fluids.WATER)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/cleanroom/plascrete"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> POLYMERIZATION_REACTOR = multiblock("polymerization_reactor", "聚合反应器", CoilMultiblockMachine.createCoilMachine(false, false))

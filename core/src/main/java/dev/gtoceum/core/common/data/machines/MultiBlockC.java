@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 13 machines and 22 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 12 machines and 23 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -22,6 +22,8 @@ import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiochemicalReactionRoomMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
@@ -692,6 +694,28 @@ public final class MultiBlockC {
                             .where('U', blocks(GTOBlocks.HOLLOW_CASING.get())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> THERMAL_POWER_PUMP = multiblock("thermal_power_pump", "热力泵", ThermalPowerPumpMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("thermal_power_pump").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING.get())
+                                    .or(abilities(IMPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(EXPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', controller(definition))
+                            .where('C', blocks(GTBlocks.CASING_BRONZE_BRICKS.get()))
+                            .where('D', blocks(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING.get()))
+                            .where('E', blocks(GTBlocks.CASING_BRONZE_PIPE.get()))
+                            .where('F', blocks(GTOBlocks.REINFORCED_WOOD_CASING.get()))
+                            .where('G', frames(GTMaterials.TreatedWood))
+                            .where('H', blocks(GTBlocks.CASING_BRONZE_GEARBOX.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/brass_reinforced_wooden_casing"), GTCEu.id("block/multiblock/multiblock_tank"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_STORAGE_TANK = multiblock("large_steam_storage_tank", "大型蒸汽储罐", LargeSteamStorageTank::new)

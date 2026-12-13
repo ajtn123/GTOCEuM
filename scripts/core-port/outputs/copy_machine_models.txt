@@ -3,6 +3,7 @@ src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_sps_crafting.json
+src/main/resources/assets/gtoceum_core/blockstates/algae_farm.json
 src/main/resources/assets/gtoceum_core/blockstates/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/atomizing_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/auto_configuration_maintenance_hatch.json
@@ -303,6 +304,7 @@ src/main/resources/assets/gtoceum_core/blockstates/supercritical_steam_turbine.j
 src/main/resources/assets/gtoceum_core/blockstates/swarm_core.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/thermo_press.json
 src/main/resources/assets/gtoceum_core/blockstates/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/blockstates/tissue_sensor.json
@@ -462,6 +464,7 @@ src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/items/advanced_sps_crafting.json
+src/main/resources/assets/gtoceum_core/items/algae_farm.json
 src/main/resources/assets/gtoceum_core/items/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/items/atomizing_condenser.json
 src/main/resources/assets/gtoceum_core/items/auto_configuration_maintenance_hatch.json
@@ -762,6 +765,7 @@ src/main/resources/assets/gtoceum_core/items/supercritical_steam_turbine.json
 src/main/resources/assets/gtoceum_core/items/swarm_core.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/items/thermo_press.json
 src/main/resources/assets/gtoceum_core/items/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/items/tissue_sensor.json
@@ -934,6 +938,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_craftin
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm.json
+src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/atomic_energy_excitation_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/atomic_energy_excitation_plant/part_1.json
@@ -2135,6 +2144,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_outp
 src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_output_bus/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press/part_1.json
@@ -2655,6 +2669,7 @@ src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_sps_crafting.json
+src/main/resources/assets/gtoceum_core/models/item/algae_farm.json
 src/main/resources/assets/gtoceum_core/models/item/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/models/item/atomizing_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/auto_configuration_maintenance_hatch.json
@@ -2955,6 +2970,7 @@ src/main/resources/assets/gtoceum_core/models/item/supercritical_steam_turbine.j
 src/main/resources/assets/gtoceum_core/models/item/swarm_core.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/models/item/thermo_press.json
 src/main/resources/assets/gtoceum_core/models/item/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/models/item/tissue_sensor.json

@@ -72,16 +72,18 @@ import dev.gtoceum.core.common.machine.multiblock.electric.IsaMillMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.CreativeRadiationHatch;
 import dev.gtoceum.core.common.machine.multiblock.part.RadiationHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CCMHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CGCHatchPartMachine;
@@ -119,7 +121,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 132;
+    private static final int MIN_PORTED_MULTIBLOCKS = 134;
     /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -170,6 +172,10 @@ public final class MachinePortTest {
                     MachinePortTest::checkLargeCokeOvenAndSteamTank);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_cold_ice_freezer"),
                     MachinePortTest::checkColdIceFreezer);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_thermal_power_pump"),
+                    MachinePortTest::checkThermalPowerPump);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_algae_farm"),
+                    MachinePortTest::checkAlgaeFarm);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -812,6 +818,40 @@ public final class MachinePortTest {
         helper.assertTrue(left == 1000 - freezer.getIcePerSecond(),
                 "A second burns " + freezer.getIcePerSecond() + " mB of ice, left " + left);
 
+        helper.succeed();
+    }
+
+    /** The Thermal Power Pump turns the steam in its input hatch into as much water, up to its biome's rate. */
+    private static void checkThermalPowerPump(GameTestHelper helper) {
+        var pump = (ThermalPowerPumpMachine) form(helper, MultiBlockC.THERMAL_POWER_PUMP.get());
+        helper.assertTrue(pump.isFormed(), "The Thermal Power Pump must form from its previewed blocks");
+        helper.assertTrue(pump.createCustomRecipe() == null, "Without steam the pump has no recipe");
+        var hatch = pump.getParts().stream()
+                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
+                .filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        hatch.tank.fill(GTMaterials.Steam.getFluid(100), IFluidHandler.FluidAction.EXECUTE);
+        var recipe = pump.createCustomRecipe();
+        int production = pump.getFluidProduction();
+        helper.assertTrue(production > 0, "The test biome lets the pump work");
+        int expected = Math.min(100, production);
+        helper.assertTrue(recipe != null && recipe.duration == 20, "With steam the pump runs a second");
+        var water = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(recipe).getFirst();
+        helper.assertTrue(water.is(net.minecraft.world.level.material.Fluids.WATER) && water.getAmount() == expected,
+                "The pump makes " + expected + " mB of water, made " + water.getAmount());
+        helper.succeed();
+    }
+
+    /** The Algae Farm grows 1 to 9 algae of a random kind a harvest without an alga in its bus. */
+    private static void checkAlgaeFarm(GameTestHelper helper) {
+        var farm = (AlgaeFarmMachine) form(helper, MultiBlockG.ALGAE_FARM.get());
+        helper.assertTrue(farm.isFormed(), "The Algae Farm must form from its previewed blocks");
+        var recipe = farm.createCustomRecipe();
+        var output = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(recipe).getFirst();
+        helper.assertTrue(AlgaeFarmMachine.algae().contains(output.getItem()), "Without an alga the kind is random");
+        helper.assertTrue(output.getCount() >= 1 && output.getCount() <= 9,
+                "A harvest grows 1 to 9 algae, grew " + output.getCount());
+        helper.assertTrue(recipe.duration == 200, "A harvest takes 10 seconds");
         helper.succeed();
     }
 
