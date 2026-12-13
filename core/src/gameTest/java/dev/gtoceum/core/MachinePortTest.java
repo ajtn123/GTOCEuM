@@ -57,7 +57,11 @@ import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CCMHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CGCHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CMHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CVCHatchPartMachine;
 import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.GravityHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.VacuumHatchPartMachine;
@@ -123,6 +127,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkVacuumAndGravity);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_law_cleanroom"),
                     MachinePortTest::checkLawCleanroom);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_configurable_maintenance"),
+                    MachinePortTest::checkConfigurableMaintenance);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -474,6 +480,48 @@ public final class MachinePortTest {
                 GTOBlocks.LAW_FILTER_CASING.get(), "The law filter casing is one of GregTech's cleanroom filters");
         helper.assertTrue(CleanroomFilterType.FILTER_CASING_LAW.getCleanroomType() == GTOCleanroomTypes.LAW_CLEANROOM,
                 "The law filter casing gives the law cleanroom");
+        helper.succeed();
+    }
+
+    /**
+     * GTOCore's load regulating auto maintenance hatches: the duration multiplier stays within the difficulty rules'
+     * limits and scales recipes, and the cleaning, vacuum and gravity ones give their conditions.
+     */
+    private static void checkConfigurableMaintenance(GameTestHelper helper) {
+        var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("assembler/insulation_wire_assembly"))).orElseThrow().value();
+
+        BlockPos acmPos = new BlockPos(1, 2, 1);
+        helper.setBlock(acmPos, GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.get().getBlock());
+        var acm = (ACMHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(acmPos));
+        helper.assertTrue(acm.isFullAuto() && !acm.hasMaintenanceProblems(), "The hatch is fully automatic");
+        acm.setDurationMultiplier(0.1f);
+        helper.assertTrue(acm.getDurationMultiplier() == 0.8f, "The multiplier stops at the normal minimum, 0.8");
+        acm.setDurationMultiplier(5f);
+        helper.assertTrue(acm.getDurationMultiplier() == 1.2f, "The multiplier stops at the normal maximum, 1.2");
+        var modified = acm.modifyRecipe(recipe);
+        helper.assertTrue(modified != null && modified.duration == Math.max(1, Math.round(recipe.duration * 1.2f)),
+                "A multiplier of 1.2 makes recipes take 1.2 times as long");
+
+        BlockPos ccmPos = new BlockPos(2, 2, 1);
+        helper.setBlock(ccmPos, GTOMachines.LAW_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.get().getBlock());
+        var ccm = MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(ccmPos));
+        var provider = ccm.getTrait(CleanroomProviderTrait.class);
+        helper.assertTrue(ccm instanceof CCMHatchPartMachine && provider != null &&
+                provider.provides(GTOCleanroomTypes.LAW_CLEANROOM) && provider.provides(CleanroomType.CLEANROOM),
+                "The law load regulating hatch gives the law cleanroom and those below it");
+
+        BlockPos cvcPos = new BlockPos(3, 2, 1);
+        helper.setBlock(cvcPos, GTOMachines.VACUUM_CONFIGURATION_HATCH.get().getBlock());
+        helper.assertTrue(MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(cvcPos))
+                instanceof CVCHatchPartMachine cvc && cvc.getVacuumTier() == 4, "The vacuum hatch gives vacuum tier 4");
+
+        BlockPos cgcPos = new BlockPos(1, 2, 2);
+        helper.setBlock(cgcPos, GTOMachines.GRAVITY_CONFIGURATION_HATCH.get().getBlock());
+        var cgc = (CGCHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(cgcPos));
+        helper.assertTrue(cgc.getCurrentGravity() == 0, "The gravity hatch starts at zero gravity");
+        cgc.setCurrentGravity(150);
+        helper.assertTrue(cgc.getCurrentGravity() == 100, "The gravity hatch stops at 100");
         helper.succeed();
     }
 

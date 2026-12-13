@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core.
-// - A stand-in until GTOCore's rule system (GTOLib's rules and presets) is ported: only the rules the ported recipes
+// - A stand-in until GTOCore's rule system (GTOLib's rules and presets) is ported: only the rules the ported recipes and machines
 //   read, fixed at the normal preset, GTOCore's default. Rules cannot be changed yet.
 package dev.gtoceum.core.config;
 
@@ -32,6 +32,10 @@ public final class GTORules {
     public static final IntRule MEGA_TURBINE_ROTOR_DAMAGE = new IntRule(10);
     /** Defaults 4, 8 and 10. */
     public static final DoubleRule MEGA_TURBINE_FAULT = new DoubleRule(8.0);
+
+    public static final DoubleRule CONFIGURABLE_MAINTENANCE_MAX = new DoubleRule(1.2);
+
+    public static final DoubleRule CONFIGURABLE_MAINTENANCE_MIN = new DoubleRule(0.8);
 
     public enum Tier {
         EASY,

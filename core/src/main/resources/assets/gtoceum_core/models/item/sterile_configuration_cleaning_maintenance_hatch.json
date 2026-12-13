@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/sterile_configuration_cleaning_maintenance_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

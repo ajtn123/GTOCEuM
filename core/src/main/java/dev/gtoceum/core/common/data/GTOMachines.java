@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 120 machines, 32 builder calls and 4 other statements.
+// - Left out until what they use is ported: 114 machines, 50 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -254,6 +254,38 @@ public final class GTOMachines {
             .renderer(() -> new MaintenanceHatchPartRenderer(10, GtoceumCore.id("block/machine/part/maintenance.law_cleaning")))
             .register();
 
+    public static final MachineEntry<MachineDefinition> AUTO_CONFIGURATION_MAINTENANCE_HATCH = machine("auto_configuration_maintenance_hatch", "负荷调节自动维护仓", ACMHatchPartMachine::new)
+            .langValue("Load Regulating Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(5, GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> CLEANING_CONFIGURATION_MAINTENANCE_HATCH = machine("cleaning_configuration_maintenance_hatch", "超净负荷调节自动维护仓", holder -> new CCMHatchPartMachine(holder, CMHatchPartMachine.DUMMY_CLEANROOM))
+            .langValue("Cleanroom Load Regulating Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(5, GTCEu.id("block/machine/part/maintenance.cleaning")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> STERILE_CONFIGURATION_CLEANING_MAINTENANCE_HATCH = machine("sterile_configuration_cleaning_maintenance_hatch", "无菌负荷调节自动维护仓", holder -> new CCMHatchPartMachine(holder, CMHatchPartMachine.STERILE_DUMMY_CLEANROOM))
+            .langValue("Sterile Load Regulating Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(9, GtoceumCore.id("block/machine/part/maintenance.sterile_cleaning")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> LAW_CONFIGURATION_CLEANING_MAINTENANCE_HATCH = machine("law_configuration_cleaning_maintenance_hatch", "绝对洁净负荷调节自动维护仓", holder -> new CCMHatchPartMachine(holder, CMHatchPartMachine.LAW_DUMMY_CLEANROOM))
+            .langValue("Absolute Clean Load Regulating Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(12, GtoceumCore.id("block/machine/part/maintenance.law_cleaning")))
+            .register();
+
     public static final MachineEntry<MachineDefinition> GRAVITY_HATCH = machine("gravity_hatch", "重力控制维护仓", GravityHatchPartMachine::new)
             .langValue("Gravity Maintenance Hatch")
             .allRotation()
@@ -262,12 +294,29 @@ public final class GTOMachines {
             .renderer(() -> new MaintenanceHatchPartRenderer(8, GTCEu.id("block/machine/part/maintenance.full_auto")))
             .register();
 
+    public static final MachineEntry<MachineDefinition> GRAVITY_CONFIGURATION_HATCH = machine("gravity_configuration_hatch", "重力负荷调节自动维护仓", CGCHatchPartMachine::new)
+            .langValue("Gravity Load Regulating Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(10, GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
     public static final MachineEntry<MachineDefinition> VACUUM_HATCH = machine("vacuum_hatch", "真空维护仓", VacuumHatchPartMachine::new)
             .langValue("Vacuum Maintenance Hatch")
             .allRotation()
             .abilities(PartAbility.MAINTENANCE)
             .notAllowSharedTooltips()
             .renderer(() -> new MaintenanceHatchPartRenderer(4, GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> VACUUM_CONFIGURATION_HATCH = machine("vacuum_configuration_hatch", "真空负荷调节自动维护仓", CVCHatchPartMachine::new)
+            .langValue("Vacuum Load Regulating Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(6,
+                    GTCEu.id("block/machine/part/maintenance.full_auto")))
             .register();
 
     public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)
