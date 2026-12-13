@@ -13,9 +13,11 @@ import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
+import appeng.helpers.IPatternTerminalLogicHost;
 import appeng.helpers.patternprovider.PatternContainer;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.MenuOpener;
+import appeng.menu.implementations.FacilityMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.me.crafting.CraftConfirmMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
@@ -50,6 +52,13 @@ public record TerminalAction(int menuId, int action) implements CustomPacketPayl
     private void apply(ServerPlayer player) {
         if (!(player.containerMenu instanceof AEBaseMenu menu) || menu.containerId != menuId
                 || !menu.stillValid(player) || !(menu.getTarget() instanceof IActionHost host)) return;
+        // Switching installed pages edits only this terminal. Keep it available out of range.
+        if (action == SWITCH && !(host instanceof DualTerminal) && CoreAE.hasWirelessPages()
+                && (menu instanceof FacilityMenu || menu instanceof PatternEncodingTermMenu
+                    || menu instanceof PatternAccessTermMenu)) {
+            WirelessPages.switchPage(player, host);
+            return;
+        }
         var node = host.getActionableNode();
         if (node == null || !node.isActive()) return;
         var grid = node.getGrid();
@@ -61,12 +70,12 @@ public record TerminalAction(int menuId, int action) implements CustomPacketPayl
             order(player, menu, host, grid, missing, false);
             return;
         }
-        if (!(host instanceof DualTerminal part)) return;
+        if (!(host instanceof DualTerminal) && !(CoreAE.hasWirelessPages() && WirelessPages.canSwitch(host))) return;
         if (menu instanceof PatternAccessTermMenu && action == SWITCH) {
             MenuOpener.open(PatternEncodingTermMenu.TYPE, player, menu.getLocator());
             return;
         }
-        if (!(menu instanceof PatternEncodingTermMenu encoder)) return;
+        if (!(menu instanceof PatternEncodingTermMenu encoder) || !(host instanceof IPatternTerminalLogicHost part)) return;
         if (action == SWITCH) {
             MenuOpener.open(PatternAccessTermMenu.TYPE, player, menu.getLocator());
         } else if (action == ORDER) {
@@ -115,7 +124,7 @@ public record TerminalAction(int menuId, int action) implements CustomPacketPayl
         return list;
     }
 
-    private static boolean deliver(PatternEncodingTermMenu menu, DualTerminal part, PatternContainer target) {
+    private static boolean deliver(PatternEncodingTermMenu menu, IPatternTerminalLogicHost part, PatternContainer target) {
         var output = part.getLogic().getEncodedPatternInv();
         if (output.getStackInSlot(0).isEmpty()) menu.encode();
         var pattern = output.getStackInSlot(0);

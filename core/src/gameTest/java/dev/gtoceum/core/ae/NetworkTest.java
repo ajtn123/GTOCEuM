@@ -70,6 +70,14 @@ public final class NetworkTest {
             tests.register(CoreAE.id("ae_archaeology"), ProgressionTest::archaeology);
             tests.register(CoreAE.id("ae_progression"), ProgressionTest::recipes);
             tests.register(CoreAE.id("ae_addons"), ProgressionTest::addons);
+            tests.register(CoreAE.id("ae_assembler"), helper -> {
+                if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) AssemblerTest.check(helper);
+                else helper.succeed();
+            });
+            tests.register(CoreAE.id("ae_quantum"), helper -> {
+                if (CoreAE.hasWirelessPages()) WirelessPageTest.quantum(helper);
+                else helper.succeed();
+            });
         });
     }
 
@@ -256,12 +264,13 @@ public final class NetworkTest {
         var wireless = CoreAE.WIRELESS.get();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(wireless));
         var locator = MenuLocators.forHand(player, InteractionHand.MAIN_HAND);
-        var host = wireless.getMenuHost(player, locator, null);
+        var host = (WirelessFacility.View) wireless.getMenuHost(player, locator, null);
         helper.assertTrue(host.getActionableNode() == null, "Unlinked wireless terminal granted access");
         var view = Set.of(new IFacility.Address(GlobalPos.of(level.dimension(), router.getBlockPos()),
                 Optional.of(Direction.NORTH)));
         host.saveView(view);
-        helper.assertTrue(wireless.getMenuHost(player, locator, null).getView().equals(view), "Lost wireless view");
+        var reopened = (WirelessFacility.View) wireless.getMenuHost(player, locator, null);
+        helper.assertTrue(reopened.getView().equals(view), "Lost wireless view");
         var terminal = CoreAE.DUAL.get().createPart();
         helper.assertTrue(terminal.getConfigManager().getSetting(Settings.TERMINAL_SHOW_PATTERN_PROVIDERS) != null,
                 "Dual terminal lacks provider settings");

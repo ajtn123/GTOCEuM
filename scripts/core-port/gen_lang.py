@@ -197,6 +197,8 @@ def ae_integration(en, zh):
         'gtoceum_core.ae.order': ("Order missing inputs from this pattern", "请求此样板缺少的输入材料"),
         'gtoceum_core.ae.encode': ("Switch to pattern encoding", "切换到样板编码"),
         'gtoceum_core.ae.manage': ("Manage patterns on this network", "管理网络中的样板"),
+        'gtoceum_core.ae.next_page': ("Next Universal Terminal page", "切换至万能终端的下一页"),
+        'key.ae2.wireless_gto_facility_terminal': ("Open Wireless ME Facility Management Terminal", "打开无线 ME 设施管理终端"),
         'gtoceum_core.ae.next': ("Select the next pattern provider", "选择下一个样板供应器"),
         'gtoceum_core.ae.send': ("Encode and send to the selected provider", "编码并发送至所选供应器"),
         'gtoceum_core.ae.batch': ("Encode one copy for each visible provider", "为每个可见供应器编码一份样板"),

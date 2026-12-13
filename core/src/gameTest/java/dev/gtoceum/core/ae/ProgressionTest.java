@@ -65,6 +65,7 @@ final class ProgressionTest {
             GtoceumCore.LOGGER.info("ExtendedAE provider ME storage block={} part={}, internal inventory block={} part={}",
                     blockStorage, partStorage, blockInv, partInv);
             helper.assertTrue(blockInv && partInv, "Missing pattern return inventory");
+            helper.assertTrue(blockStorage && partStorage, "Missing ME provider return capability");
         }
         if (mods.isLoaded("ae2wtlib") && mods.isLoaded("ae2importexportcard")) {
             for (var id : new String[]{"ae2:wireless_terminal", "ae2:wireless_crafting_terminal",
@@ -82,7 +83,10 @@ final class ProgressionTest {
                 }
             }
         }
-        helper.succeed();
+        if (mods.isLoaded("ae2importexportcard")) CardCraftingTest.check(helper);
+        if (CoreAE.hasWirelessPages()) WirelessPageTest.check(helper);
+        if (mods.isLoaded("extendedae")) ProviderReturnTest.check(helper, pos);
+        else helper.succeed();
     }
 
     static void archaeology(GameTestHelper helper) {

@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.149'
@@ -13,6 +15,10 @@ def gameRunRoot = providers.gradleProperty('game_run_root').orElse('run')
 def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
 
 repositories {
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
     mavenCentral()
     // The GregTech Modern GTO Edition fork and ModularUI: run publishToMavenLocal in mods/gregtech-modern and mods/modularui.
     mavenLocal()
@@ -27,8 +33,30 @@ repositories {
 }
 
 configurations {
+    wirelessTerminalMod { transitive = false }
     localRuntime
     runtimeClasspath.extendsFrom localRuntime
+}
+
+// Compile against the nested API from the exact pack pin. Staging already caches the parent JAR by SHA-1.
+def wirelessPin = file('../pack/mods/applied-energistics-2-wireless-terminals.pw.toml').text
+def wirelessHash = (wirelessPin =~ /hash = "([a-f0-9]+)"/)[0][1]
+def wirelessFile = (wirelessPin =~ /file-id = (\d+)/)[0][1]
+def cachedWireless = file("../local/pack-downloads/${wirelessHash}")
+def extractWirelessApi = tasks.register('extractWirelessApi') {
+    def parentJar = configurations.wirelessTerminalMod
+    def apiJar = layout.buildDirectory.file('wireless/ae2wtlib-api.jar')
+    inputs.files(parentJar)
+    inputs.property('sha1', wirelessHash)
+    outputs.file(apiJar)
+    doLast {
+        def jar = parentJar.singleFile
+        if (MessageDigest.getInstance('SHA-1').digest(jar.bytes).encodeHex().toString() != wirelessHash) {
+            throw new GradleException('AE2WTLib does not match the pack pin')
+        }
+        def api = zipTree(jar).matching { include 'META-INF/jarjar/*ae2wtlib_api-*.jar' }.singleFile
+        apiJar.get().asFile.bytes = api.bytes
+    }
 }
 
 sourceSets {
@@ -40,6 +68,9 @@ sourceSets {
 }
 
 dependencies {
+    wirelessTerminalMod(cachedWireless.exists() ? files(cachedWireless) : "curse.maven:ae2wtlib-459929:${wirelessFile}")
+    compileOnly files(extractWirelessApi)
+    gameTestCompileOnly files(extractWirelessApi)
     def ae2 = files('../mods/applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar')
     compileOnly ae2
     gameTestCompileOnly ae2

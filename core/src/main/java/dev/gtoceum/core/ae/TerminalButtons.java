@@ -25,7 +25,8 @@ final class TerminalButtons {
         int y = screen.getTopPos() - 18;
         if (menu instanceof CraftConfirmMenu) {
             add(event, menu, x, y, TerminalAction.ORDER, "+", "order_missing");
-        } else if (menu.getTarget() instanceof DualTerminal) {
+        } else if (menu.getTarget() instanceof DualTerminal
+                || CoreAE.hasWirelessPages() && WirelessPages.canSwitch(menu.getTarget())) {
             if (menu instanceof PatternEncodingTermMenu) {
                 add(event, menu, x, y, TerminalAction.SWITCH, "⇄", "manage");
                 add(event, menu, x - 19, y, TerminalAction.NEXT, "›", "next");
@@ -34,6 +35,8 @@ final class TerminalButtons {
                 add(event, menu, x - 76, y, TerminalAction.ORDER, "+", "order");
             } else if (menu instanceof PatternAccessTermMenu) {
                 add(event, menu, x, y, TerminalAction.SWITCH, "⇄", "encode");
+            } else if (menu instanceof appeng.menu.implementations.FacilityMenu) {
+                add(event, menu, x, y, TerminalAction.SWITCH, "⇄", "next_page");
             }
         }
     }

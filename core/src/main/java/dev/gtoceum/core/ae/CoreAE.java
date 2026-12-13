@@ -52,8 +52,9 @@ public final class CoreAE {
 
     public static final Supplier<PartItem<DualTerminal>> DUAL = ITEMS.registerItem("me_2in1_terminal",
             p -> new PartItem<>(p, DualTerminal.class, DualTerminal::new));
-    public static final Supplier<WirelessFacility> WIRELESS = ITEMS.registerItem("wireless_facility_terminal",
-            p -> new WirelessFacility(p.stacksTo(1)));
+    public static final Supplier<WirelessTerminalItem> WIRELESS = ITEMS.registerItem("wireless_facility_terminal",
+            p -> hasWirelessPages() ? WirelessPages.create(p) : new WirelessFacility(p.stacksTo(1)));
+
     public static final Supplier<Item> DRIVE = ITEMS.registerSimpleItem("me_disk", () -> new Item.Properties().stacksTo(1));
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
@@ -77,6 +78,10 @@ public final class CoreAE {
         }
         return type;
     });
+
+    static boolean hasWirelessPages() {
+        return net.neoforged.fml.ModList.get().isLoaded("ae2wtlib");
+    }
 
     private static Supplier<NetworkBlock> machine(String name) {
         var block = BLOCKS.registerBlock(name, NetworkBlock::new, () -> BlockBehaviour.Properties.of().strength(3));
@@ -113,8 +118,11 @@ public final class CoreAE {
         BLOCKS.register(bus);
         ENTITIES.register(bus);
         PatternHatches.register();
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2importexportcard")) CardJobs.register();
         bus.addListener(CoreAE::setup);
         bus.addListener(CoreAE::capabilities);
+        bus.addListener(ExtendedProviders::blocks);
+        bus.addListener(ExtendedProviders::parts);
         bus.addListener(CoreAE::creative);
         bus.addListener(TerminalAction::register);
         NeoForge.EVENT_BUS.addListener(CoreAE::wirelessAccess);
@@ -138,7 +146,9 @@ public final class CoreAE {
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             GridLinkables.register(WIRELESS.get(), WirelessTerminalItem.LINKABLE_HANDLER);
-            Upgrades.add(AEItems.ENERGY_CARD, WIRELESS.get(), 2);
+            if (Upgrades.getMaxInstallable(AEItems.ENERGY_CARD.asItem(), WIRELESS.get()) == 0) {
+                Upgrades.add(AEItems.ENERGY_CARD, WIRELESS.get(), 2);
+            }
         });
     }
 

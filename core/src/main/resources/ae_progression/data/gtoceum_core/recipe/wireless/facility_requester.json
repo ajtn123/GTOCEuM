@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2wtlib"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "merequester"
+    }
+  ],
+  "type": "ae2wtlib:combine",
+  "terminalA": "gtoceum_core:wireless_facility_terminal",
+  "terminalB": "merequester:wireless_requester_terminal",
+  "terminalAName": "gto_facility",
+  "terminalBName": "requester"
+}

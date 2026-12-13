@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2wtlib"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ],
+  "type": "ae2wtlib:combine",
+  "terminalA": "gtoceum_core:wireless_facility_terminal",
+  "terminalB": "extendedae:wireless_ex_pat",
+  "terminalAName": "gto_facility",
+  "terminalBName": "ex_pattern_access"
+}
