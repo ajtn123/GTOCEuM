@@ -166,11 +166,19 @@ def port(source, index, known):
     # A machine block in a structure: GregTech Modern 8's predicate takes the machine's entry
     text = MACHINE_BLOCK.sub(r'machines(\1)', text)
     text = recursive_limits(text)
+    # GTOCore's editable screen for a simple tiered machine: GregTech Modern 8's simple machine screen
+    ui = EDITABLE_TIERED_UI.sub('.ui(GTSingleblockMachinePanels.GENERAL_MACHINE)', text)
+    if ui != text:
+        text = pr.add_import(ui, 'com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels')
     if 'MachineEntry<' in text:
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
     return text
+
+
+EDITABLE_TIERED_UI = re.compile(r'\.editableUI\(SimpleTieredMachine\.EDITABLE_UI_CREATOR\.apply\('
+                                r'[^()]*(?:\([^()]*\)[^()]*)*\)\)')
 
 
 LIMIT_AFTER_CALL = re.compile(r'\)\s*\.(?:setExactLimit|setMinGlobalLimited|setMaxGlobalLimited|setMinLayerLimited|'

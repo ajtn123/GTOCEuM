@@ -6,6 +6,9 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
@@ -24,6 +27,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
@@ -46,6 +50,11 @@ import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockB;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.GravityHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.VacuumHatchPartMachine;
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.common.machine.multiblock.electric.BedrockDrillingRigMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
@@ -102,6 +111,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkComponentAssembler);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_module_locks"),
                     MachinePortTest::checkModuleLocks);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_vacuum_and_gravity"),
+                    MachinePortTest::checkVacuumAndGravity);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -381,6 +392,53 @@ public final class MachinePortTest {
         helper.assertTrue(rig.hasBedrock(), "The rig drills the bedrock nine blocks below its controller");
         level.setBlockAndUpdate(bedrock, previous);
         helper.setBlock(rigPos, Blocks.AIR);
+        helper.succeed();
+    }
+
+    /**
+     * GTOCore's vacuum and gravity recipes load with their conditions. A vacuum hatch beside a machine gives it vacuum
+     * tier 4, and the gravity hatch switches between zero and strong gravity.
+     */
+    private static void checkVacuumAndGravity(GameTestHelper helper) {
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        var vacuumRecipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("autoclave/ender_crystal"))).orElseThrow().value();
+        helper.assertTrue(vacuumRecipe.conditions.stream().anyMatch(c -> c instanceof VacuumCondition v &&
+                v.getTier() == 4), "The ender crystal recipe must need vacuum tier 4");
+        var gravityRecipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("autoclave/unstable_star"))).orElseThrow().value();
+        helper.assertTrue(gravityRecipe.conditions.stream().anyMatch(c -> c instanceof GravityCondition g &&
+                g.isZero()), "The unstable star recipe must need zero gravity");
+
+        BlockPos autoclavePos = new BlockPos(1, 2, 1);
+        helper.setBlock(autoclavePos, GTMachines.AUTOCLAVE[GTValues.LV].get().getBlock());
+        var autoclave = (SimpleTieredMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(autoclavePos));
+        helper.assertFalse(new VacuumCondition(1).check(vacuumRecipe, autoclave.getRecipeLogic()),
+                "Without a vacuum machine beside it, the autoclave has no vacuum");
+        helper.setBlock(autoclavePos.east(), GTOMachines.VACUUM_HATCH.get().getBlock());
+        var vacuumHatch = (VacuumHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(autoclavePos.east()));
+        helper.assertTrue(vacuumHatch.getVacuumTier() == 4, "The vacuum hatch gives vacuum tier 4");
+        helper.assertTrue(new VacuumCondition(4).check(vacuumRecipe, autoclave.getRecipeLogic()),
+                "A vacuum hatch beside the autoclave meets vacuum tier 4");
+        helper.assertFalse(new VacuumCondition(5).check(vacuumRecipe, autoclave.getRecipeLogic()),
+                "A vacuum hatch does not meet vacuum tier 5");
+        helper.assertFalse(new GravityCondition(true).check(gravityRecipe, autoclave.getRecipeLogic()),
+                "A single-block machine has no gravity part");
+
+        BlockPos gravityPos = new BlockPos(3, 2, 3);
+        helper.setBlock(gravityPos, GTOMachines.GRAVITY_HATCH.get().getBlock());
+        var gravityHatch = (GravityHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(gravityPos));
+        helper.assertTrue(gravityHatch.getCurrentGravity() == 0, "The gravity hatch starts at zero gravity");
+        gravityHatch.setStrongGravity(true);
+        helper.assertTrue(gravityHatch.getCurrentGravity() == 100, "Strong gravity is 100");
+
+        BlockPos pumpPos = new BlockPos(3, 2, 1);
+        helper.setBlock(pumpPos, GTOMachines.VACUUM_PUMP[GTValues.LV].get().getBlock());
+        helper.assertTrue(MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pumpPos)) instanceof
+                VacuumPumpMachine pump && pump.getVacuumTier() == 0, "An idle vacuum pump gives no vacuum");
         helper.succeed();
     }
 

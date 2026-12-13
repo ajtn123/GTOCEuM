@@ -221,13 +221,15 @@ def ae_integration(en, zh):
 
 def core_ui(en, zh):
     """Texts of core's own machine screens. The priority texts are GTO's GregTech fork's output priority texts; the
-    high speed mode texts join GTOCore's mode label and on and off texts; the module text names a structure module
-    that a recipe type needs."""
+    high speed mode texts join GTOCore's mode label and on and off texts; the gravity texts label the gravity hatch's
+    toggle; the module text names a structure module that a recipe type needs."""
     labels = {
         f'{NS}.gui.output_priority': ("Multiblock Output Priority", "多方块产出优先级"),
         f'{NS}.gui.output_priority.desc': ("Higher values receive multiblock outputs first", "数值越大，越先接收多方块的产出"),
         f'{NS}.gui.turbine.high_speed_mode.enabled': ("High Speed Mode: On", "高速模式: 打开"),
         f'{NS}.gui.turbine.high_speed_mode.disabled': ("High Speed Mode: Off", "高速模式: 关闭"),
+        f'{NS}.gui.gravity_hatch.strong_gravity.enabled': ("Gravity: Strong (100)", "重力: 强 (100)"),
+        f'{NS}.gui.gravity_hatch.strong_gravity.disabled': ("Gravity: Zero (0)", "重力: 无 (0)"),
         f'{NS}.issue.module_required.desc': ("This recipe needs the %s built.", "本配方需要搭建%s。"),
     }
     for key, (english_name, chinese_name) in labels.items():

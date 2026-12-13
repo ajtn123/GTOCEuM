@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 17 recipes and 17 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 10 recipes and 17 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -21,9 +21,9 @@ import dev.gtoceum.core.common.data.*;
 
 
 
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
 
-
-
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -315,12 +315,66 @@ public final class MiscRecipe {
                 .outputFluids(Methanol.getFluid(1000))
                 .duration(360).EUt(30).save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_tube_plain"))
+                .inputItems(GLASS_TUBE)
+                .inputItems(bolt, Steel)
+                .inputItems(wireGtSingle, Copper, 2)
+                .circuitMeta(1)
+                .outputItems(VACUUM_TUBE, 2)
+                .addCondition(new VacuumCondition(1))
+                .duration(120).EUt(VA[ULV]).save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_tube_red_alloy"))
+                .inputItems(GLASS_TUBE)
+                .inputItems(bolt, Steel)
+                .inputItems(wireGtSingle, Copper, 2)
+                .inputFluids(RedAlloy, 18)
+                .outputItems(VACUUM_TUBE, 4)
+                .addCondition(new VacuumCondition(2))
+                .duration(40).EUt(16).save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_tube_red_alloy_annealed"))
+                .inputItems(GLASS_TUBE)
+                .inputItems(bolt, Steel)
+                .inputItems(wireGtSingle, AnnealedCopper, 2)
+                .inputFluids(RedAlloy, 18)
+                .outputItems(VACUUM_TUBE, 6)
+                .addCondition(new VacuumCondition(3))
+                .duration(40).EUt(VA[LV]).save(CoreRecipes.output());
 
+        BLAST_RECIPES.recipeBuilder(CoreRecipes.id("engraved_crystal_chip_from_olivine"))
+                .inputItems(plate, Olivine)
+                .inputItems(RAW_CRYSTAL_CHIP)
+                .inputFluids(Helium, 1000)
+                .outputItems(ENGRAVED_CRYSTAL_CHIP)
+                .blastFurnaceTemp(5000)
+                .duration(900).EUt(VA[HV])
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("quantum_star"))
+                .inputItems(gem, NetherStar)
+                .inputFluids(Radon, 1250)
+                .outputItems(QUANTUM_STAR)
+                .duration(1920).EUt(VA[HV])
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("gravi_star"))
+                .inputItems(QUANTUM_STAR)
+                .inputFluids(Neutronium.getFluid(L << 1))
+                .outputItems(GRAVI_STAR)
+                .duration(480).EUt(VA[IV])
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("quantum_eye"))
+                .inputItems(gem, EnderEye)
+                .inputFluids(Radon, 250)
+                .outputItems(QUANTUM_EYE)
+                .duration(480).EUt(VA[HV])
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("formic_acid"))
                 .inputFluids(GTOMaterials.SodiumFormate, 2000)

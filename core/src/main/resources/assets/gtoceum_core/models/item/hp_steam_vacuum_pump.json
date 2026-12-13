@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hp_steam_vacuum_pump",
+  "textures": {
+    "particle": "gtceu:block/casings/steam/bricked_steel/side"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:lp_steam_vacuum_pump",
+  "multipart": [
+    {
+      "apply": {
+        "model": "gtoceum_core:block/machine/lp_steam_vacuum_pump/part_0"
+      },
+      "when": {
+        "recipe_logic_status": "idle"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/machine/lp_steam_vacuum_pump/part_1"
+      },
+      "when": {
+        "recipe_logic_status": "working"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/machine/lp_steam_vacuum_pump/part_2"
+      },
+      "when": {
+        "recipe_logic_status": "waiting"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/machine/lp_steam_vacuum_pump/part_3"
+      },
+      "when": {
+        "recipe_logic_status": "suspend"
+      }
+    }
+  ]
+}

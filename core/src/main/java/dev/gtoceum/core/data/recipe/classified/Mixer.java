@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -22,7 +22,7 @@ import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
@@ -114,6 +114,16 @@ final class Mixer {
                 .duration(360)
                 .save(CoreRecipes.output());
 
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.Prasiolite, 3)
+                .inputItems(TagPrefix.dust, GTOMaterials.BismuthTellurite, 6)
+                .inputItems(TagPrefix.dust, GTOMaterials.CubicZirconia)
+                .inputItems(TagPrefix.dust, GTMaterials.SteelMagnetic)
+                .outputItems(TagPrefix.dust, GTOMaterials.MagnetoResonatic, 9)
+                .EUt(30)
+                .duration(80)
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("mixed_astatide_salts_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Holmium)

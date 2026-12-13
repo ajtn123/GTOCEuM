@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 12 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -17,7 +17,7 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
-
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -31,12 +31,67 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.LASER_WELDER_RECIPES;
 final class LaserWelder {
 
     public static void init() {
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_thorium_dual"))
+                .inputItems(GTOItems.REACTOR_THORIUM_SIMPLE, 2)
+                .inputItems(rodLong, Steel, 4)
+                .outputItems(GTOItems.REACTOR_THORIUM_DUAL)
+                .EUt(VA[HV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_thorium_quad"))
+                .inputItems(GTOItems.REACTOR_THORIUM_DUAL, 2)
+                .inputItems(rodLong, Steel, 4)
+                .outputItems(GTOItems.REACTOR_THORIUM_QUAD)
+                .EUt(VA[HV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_uranium_dual"))
+                .inputItems(GTOItems.REACTOR_URANIUM_SIMPLE, 2)
+                .inputItems(rodLong, Steel, 4)
+                .outputItems(GTOItems.REACTOR_URANIUM_DUAL)
+                .EUt(VA[EV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_uranium_quad"))
+                .inputItems(GTOItems.REACTOR_URANIUM_DUAL, 2)
+                .inputItems(rodLong, Steel, 4)
+                .outputItems(GTOItems.REACTOR_URANIUM_QUAD)
+                .EUt(VA[EV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_mox_dual"))
+                .inputItems(GTOItems.REACTOR_MOX_SIMPLE, 2)
+                .inputItems(rodLong, Steel, 4)
+                .outputItems(GTOItems.REACTOR_MOX_DUAL)
+                .EUt(VA[IV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_mox_quad"))
+                .inputItems(GTOItems.REACTOR_MOX_DUAL, 2)
+                .inputItems(rodLong, Steel, 4)
+                .outputItems(GTOItems.REACTOR_MOX_QUAD)
+                .EUt(VA[IV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_naquadah_dual"))
+                .inputItems(GTOItems.REACTOR_NAQUADAH_SIMPLE, 2)
+                .outputItems(GTOItems.REACTOR_NAQUADAH_DUAL)
+                .EUt(VA[LuV])
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
 
     }

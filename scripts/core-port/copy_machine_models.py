@@ -34,20 +34,22 @@ def machine_names():
 def main():
     if not GENERATED.exists():
         sys.exit('No data run output: run ./gradlew runData in core/ first')
-    outputs = Outputs(CORE, 'copy_machine_models')
     names = machine_names()
     if not names:
         sys.exit('The data run wrote no machine models: check that ./gradlew runData succeeded')
+    files = []
     for name in names:
-        files = [f'{ASSETS}/blockstates/{name}.json', f'{ASSETS}/items/{name}.json',
-                 f'{ASSETS}/models/block/machine/{name}.json', f'{ASSETS}/models/item/{name}.json']
+        files += [f'{ASSETS}/blockstates/{name}.json', f'{ASSETS}/items/{name}.json',
+                  f'{ASSETS}/models/block/machine/{name}.json', f'{ASSETS}/models/item/{name}.json']
         parts = GENERATED / ASSETS / 'models/block/machine' / name
         files += [p.relative_to(GENERATED).as_posix() for p in sorted(parts.rglob('*.json'))] if parts.exists() else []
-        for file in files:
-            source = GENERATED / file
-            if not source.exists():
-                sys.exit(f'The data run wrote no {file}')
-            outputs.json(CORE / 'src/main/resources' / file, json.loads(source.read_text(encoding='utf-8')))
+    for file in files:
+        if not (GENERATED / file).exists():
+            sys.exit(f'The data run wrote no {file}')
+    # Only now, with the data run's output checked: Outputs removes the files the last run wrote
+    outputs = Outputs(CORE, 'copy_machine_models')
+    for file in files:
+        outputs.json(CORE / 'src/main/resources' / file, json.loads((GENERATED / file).read_text(encoding='utf-8')))
     outputs.close()
     shutil.rmtree(CORE / 'src/generated')
     print(f'{len(names)} machines; {len(outputs.written)} files')

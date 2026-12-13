@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.common.data;
+
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
+
+import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
+import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+
+import com.mojang.serialization.MapCodec;
+import com.tterrag.registrate.util.entry.RegistryEntry;
+
+import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
+
+/** GTOCore's recipe conditions, registered with GregTech Modern 8. */
+public final class GTORecipeConditions {
+
+    public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<VacuumCondition>> VACUUM = register(
+            "vacuum", VacuumCondition::new, VacuumCondition.CODEC);
+    public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<GravityCondition>> GRAVITY = register(
+            "gravity", GravityCondition::new, GravityCondition.CODEC);
+
+    private GTORecipeConditions() {}
+
+    public static void init() {}
+
+    private static <T extends RecipeCondition<T>> RegistryEntry<RecipeConditionType<?>, RecipeConditionType<T>> register(
+            String name, RecipeConditionType.ConditionFactory<T> factory, MapCodec<T> codec) {
+        return REGISTRATE.simple(name, GTRegistries.Keys.RECIPE_CONDITION,
+                () -> new RecipeConditionType<>(factory, codec));
+    }
+}

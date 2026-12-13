@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -22,8 +22,8 @@ import dev.gtoceum.core.utils.RegistriesUtils;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
-
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 
@@ -47,6 +47,15 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ARC_GENERATOR_RECIPES;
 final class ArcGenerator {
 
     public static void init() {
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("ender_pearl_dust"))
+                .duration(400).EUt(30)
+                .inputItems(TagPrefix.dust, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.dust, GTMaterials.Potassium, 4)
+                .inputFluids(GTMaterials.Nitrogen, 5000)
+                .circuitMeta(1)
+                .outputItems(TagPrefix.dust, GTMaterials.EnderPearl, 10)
+                .addCondition(new VacuumCondition(3))
+                .save(CoreRecipes.output());
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("fluix_pearl"))
                 .inputItems(TagPrefix.gem, GTMaterials.EnderPearl)
@@ -122,6 +131,19 @@ final class ArcGenerator {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("wither_skeleton_skull"))
+                .inputItems(Items.WITHER_SKELETON_SKULL.asItem())
+                .inputItems(TagPrefix.gemExquisite, GTMaterials.Coal)
+                .inputItems(TagPrefix.dust, GTMaterials.Iridium)
+                .inputItems(TagPrefix.dust, GTMaterials.Osmium)
+                .inputItems(TagPrefix.dust, GTMaterials.Rhodium)
+                .outputItems(TagPrefix.dust, GTMaterials.NetherStar, 4)
+                .inputFluids(GTMaterials.NetherAir, 8000)
+                .inputFluids(GTMaterials.RocketFuel, 1000)
+                .EUt(480)
+                .duration(200)
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("netherite_scrap"))
                 .inputItems(Blocks.ANCIENT_DEBRIS.asItem())

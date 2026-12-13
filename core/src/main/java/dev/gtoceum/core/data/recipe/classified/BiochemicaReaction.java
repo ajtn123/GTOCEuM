@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 8 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,7 +20,7 @@ import dev.gtoceum.core.utils.RegistriesUtils;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -277,6 +277,17 @@ final class BiochemicaReaction {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("biomediumraw"))
+                .inputItems(GTItems.STEM_CELLS, 64)
+                .inputItems(GTOItems.TCETIESEAWEEDEXTRACT, 16)
+                .inputItems(dust, GTMaterials.Tritanium)
+                .inputFluids(GTMaterials.RawGrowthMedium, 1000)
+                .outputFluids(GTOMaterials.BiomediumRaw.getFluid(1000))
+                .EUt(1920)
+                .duration(1200)
+                .addCondition(new GravityCondition(true))
+                .addData(GTORecipeDataKeys.RADIOACTIVITY, 120)
+                .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("stem_cells"))
                 .circuitMeta(1)

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 41 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 39 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -197,6 +197,8 @@ public final class MachineRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("quantum_chest_opv"), new ItemStack(GTMachines.QUANTUM_CHEST[OpV].asItem()), "CPC", "PHP", "CFC", 'C', CustomTags.OpV_CIRCUITS, 'P', new MaterialEntry(plate, GTOMaterials.Draconium), 'F', GTItems.FIELD_GENERATOR_UIV.asItem(), 'H', GTMachines.HULL[13].asItem());
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("hp_steam_vacuum_pump"), new ItemStack(GTOMachines.STEAM_VACUUM_PUMP.right().asItem()), "ABA", "CDC", "ECE", 'B', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.TinAlloy), 'D', GTOMachines.STEAM_VACUUM_PUMP.first().asItem(), 'C', new MaterialEntry(TagPrefix.pipeLargeFluid, GTMaterials.TinAlloy), 'E', new MaterialEntry(TagPrefix.plate, GTMaterials.WroughtIron), 'A', GTMachines.STEEL_DRUM.asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_vacuum_pump"), new ItemStack(GTOMachines.STEAM_VACUUM_PUMP.first().asItem()), "DSD", "SMS", "GSG", 'M', GTBlocks.BRONZE_BRICKS_HULL.asItem(), 'S', new MaterialEntry(pipeNormalFluid, Bronze), 'D', GTMachines.BRONZE_DRUM.asItem(), 'G', new MaterialEntry(gearSmall, Bronze));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_alloy_smelter_bronze"), new ItemStack(GTMachines.STEAM_ALLOY_SMELTER.left().asItem()), "XXX", "FMF", "XXX", 'M', GTBlocks.BRONZE_BRICKS_HULL.asItem(), 'X', new MaterialEntry(TagPrefix.pipeSmallFluid, GTMaterials.Bronze), 'F', Blocks.FURNACE.asItem());
 
 

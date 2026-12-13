@@ -100,15 +100,20 @@ public final class MachineRegisterUtils {
         return definitions;
     }
 
-    /** A low and a high pressure steam machine, {@code lp_<name>} and {@code hp_<name>}. */
+    /**
+     * A low and a high pressure steam machine, {@code lp_<name>} and {@code hp_<name>}, with GregTech Modern 8's simple
+     * machine screen, as GregTech's own steam machines have.
+     */
     public static <M extends MetaMachine> Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> registerSteamMachines(String name,
                                                                                                                                        String cn,
                                                                                                                                        MachineInstanceFactory.Steam<M> factory,
                                                                                                                                        BiFunction<Boolean, GTOMachineBuilder, MachineEntry<MachineDefinition>> builder) {
         var low = builder.apply(false, machine("lp_" + name, null, info -> factory.buildMachine(info, false))
-                .langValue("Low Pressure " + FormattingUtil.toEnglishName(name)).tier(0));
+                .langValue("Low Pressure " + FormattingUtil.toEnglishName(name))
+                .ui(GTSingleblockMachinePanels.GENERAL_MACHINE).tier(0));
         var high = builder.apply(true, machine("hp_" + name, null, info -> factory.buildMachine(info, true))
-                .langValue("High Pressure " + FormattingUtil.toEnglishName(name)).tier(1));
+                .langValue("High Pressure " + FormattingUtil.toEnglishName(name))
+                .ui(GTSingleblockMachinePanels.GENERAL_MACHINE).tier(1));
         return Pair.of(low, high);
     }
 

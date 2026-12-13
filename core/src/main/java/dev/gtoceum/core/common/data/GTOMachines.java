@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 126 machines, 22 builder calls and 4 other statements.
+// - Left out until what they use is ported: 122 machines, 28 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -15,13 +15,19 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
+import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
+
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 
 import dev.gtoceum.core.common.data.machines.*;
 
-import dev.gtoceum.core.common.machine.multiblock.part.*;
+import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.part.*;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.*;
 import dev.gtoceum.core.common.machine.multiblock.part.voiding.*;
+
+import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 
 import dev.gtoceum.core.config.GTORules;
 
@@ -84,6 +90,12 @@ public final class GTOMachines {
     //////////////////////////////////////
     // *** Simple Machine ***//
     /// ///////////////////////////////////
+    public static final Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> STEAM_VACUUM_PUMP = registerSteamMachines("steam_vacuum_pump", "真空泵", SteamVacuumPumpMachine::new, (pressure, builder) -> builder
+            .noneRotation()
+            .recipeType(GTORecipeTypes.VACUUM_PUMP_RECIPES)
+            .recipeModifier(SimpleSteamMachine::recipeModifier)
+            .renderer(() -> new WorkableSteamMachineRenderer(pressure, GtoceumCore.id("block/machines/vacuum_pump")))
+            .register());
 
     public static final MachineEntry<MachineDefinition>[] SEMI_FLUID_GENERATOR = registerSimpleGenerator("semi_fluid", "半流质发电机",
             GTORecipeTypes.SEMI_FLUID_GENERATOR_FUELS, t -> 6400, ULV, LV, MV, HV);
@@ -127,6 +139,16 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition>[] ULV_PACKER = registerSimpleMachines("packer", "打包机", GTORecipeTypes.PACKER_RECIPES, GTMachineUtils.defaultTankSizeFunction, GTCEu.id("block/machines/packer"), ULV);
     public static final MachineEntry<MachineDefinition>[] ULV_UNPACKER = registerSimpleMachines("unpacker", "解包机", GTORecipeTypes.UNPACKER_RECIPES, GTMachineUtils.defaultTankSizeFunction, ULV);
     public static final MachineEntry<MachineDefinition>[] ULV_LOOM = registerSimpleMachines("loom", "织布机", GTORecipeTypes.LOOM_RECIPES, GTMachineUtils.defaultTankSizeFunction, ULV);
+
+    public static final MachineEntry<MachineDefinition>[] VACUUM_PUMP = registerTieredMachines("vacuum_pump", tier -> "%s真空泵%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]), VacuumPumpMachine::new,
+            (tier, builder) -> builder
+                    .langValue("%s Vacuum Pump%s".formatted(VLVH[tier], VLVT[tier]))
+                    .nonYAxisRotation()
+                    .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
+                    .recipeType(GTORecipeTypes.VACUUM_PUMP_RECIPES)
+                    .workableTieredHullRenderer(GtoceumCore.id("block/machines/vacuum_pump"))
+                    .register(),
+            LV, MV, HV);
 
     //////////////////////////////////////
     // ********** Part **********//
@@ -216,6 +238,22 @@ public final class GTOMachines {
             .abilities(PartAbility.STEAM)
             .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/" + "steam_hatch")))
             .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> GRAVITY_HATCH = machine("gravity_hatch", "重力控制维护仓", GravityHatchPartMachine::new)
+            .langValue("Gravity Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(8, GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> VACUUM_HATCH = machine("vacuum_hatch", "真空维护仓", VacuumHatchPartMachine::new)
+            .langValue("Vacuum Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(4, GTCEu.id("block/machine/part/maintenance.full_auto")))
             .register();
 
     public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)

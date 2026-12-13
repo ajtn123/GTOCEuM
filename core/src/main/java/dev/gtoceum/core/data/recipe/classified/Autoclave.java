@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 10 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -19,8 +19,8 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
-
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -47,6 +47,14 @@ final class Autoclave {
                 .duration(260)
                 .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("ender_crystal"))
+                .inputItems(GTOItems.VIBRANT_CRYSTAL)
+                .inputFluids(GTOMaterials.Enderium, 8)
+                .outputItems(GTOItems.ENDER_CRYSTAL)
+                .EUt(30)
+                .duration(200)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("hassium_seed_crystal"))
                 .inputItems(TagPrefix.dustTiny, GTMaterials.Hassium)
@@ -57,7 +65,27 @@ final class Autoclave {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("unstable_star"))
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Orichalcum)
+                .inputItems(GTItems.GRAVI_STAR)
+                .inputFluids(GTOMaterials.Adamantine, 288)
+                .outputItems(GTOTagPrefix.CONTAMINABLE_NANITES, GTOMaterials.Orichalcum)
+                .outputItems(GTOItems.UNSTABLE_STAR)
+                .EUt(491520)
+                .duration(480)
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("nuclear_star"))
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.CosmicNeutronium)
+                .inputItems(GTOItems.UNSTABLE_STAR)
+                .inputFluids(GTOMaterials.Infinity, 288)
+                .outputItems(GTOTagPrefix.CONTAMINABLE_NANITES, GTOMaterials.CosmicNeutronium)
+                .outputItems(GTOItems.NUCLEAR_STAR)
+                .EUt(31457280)
+                .duration(480)
+                .addCondition(new GravityCondition(true))
+                .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("super_mutated_living_solder"))
                 .inputItems(GTOItems.SPACE_ESSENCE, 64)
@@ -80,7 +108,23 @@ final class Autoclave {
                 .save(CoreRecipes.output());
 
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("prescient_crystal"))
+                .inputItems(GTOItems.VIBRANT_CRYSTAL)
+                .inputFluids(GTOMaterials.Mithril, 8)
+                .outputItems(GTOItems.PRESCIENT_CRYSTAL)
+                .EUt(30)
+                .duration(200)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("vibrant_crystal"))
+                .inputItems(TagPrefix.gem, GTMaterials.Emerald)
+                .inputFluids(GTOMaterials.PulsatingAlloy, 72)
+                .outputItems(GTOItems.VIBRANT_CRYSTAL)
+                .EUt(30)
+                .duration(160)
+                .addCondition(new VacuumCondition(2))
+                .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("imprinted_resonatic_circuit_board"))
                 .inputItems(GTOItems.RAW_IMPRINTED_RESONATIC_CIRCUIT_BOARD)
@@ -91,6 +135,34 @@ final class Autoclave {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("pulsating_crystal"))
+                .inputItems(TagPrefix.gem, GTMaterials.Diamond)
+                .inputFluids(GTOMaterials.PulsatingAlloy, 72)
+                .outputItems(GTOItems.PULSATING_CRYSTAL)
+                .EUt(30)
+                .duration(100)
+                .addCondition(new VacuumCondition(2))
+                .save(CoreRecipes.output());
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("impregnated_alkane_filled_mfpc_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.BasicMFPC)
+                .inputItems(TagPrefix.dustSmall, GTOMaterials.Cetane)
+                .outputItems(TagPrefix.dust, GTOMaterials.ImpregnatedAlkaneFilledMFPC)
+                .inputFluids(GTOMaterials.LiquidNitrogen, 2000)
+                .outputFluids(GTMaterials.Nitrogen.getFluid(2000))
+                .EUt(9000)
+                .duration(1600)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("impregnated_alkane_filled_recycled_mfpc_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.RecycleBasicMFPC)
+                .inputItems(TagPrefix.dustSmall, GTOMaterials.Cetane)
+                .outputItems(TagPrefix.dust, GTOMaterials.ImpregnatedAlkaneFilledMFPC)
+                .inputFluids(GTOMaterials.LiquidNitrogen, 2000)
+                .outputFluids(GTMaterials.Nitrogen.getFluid(2000))
+                .EUt(9000)
+                .duration(160)
+                .addCondition(new VacuumCondition(4))
+                .save(CoreRecipes.output());
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("etched_carbon_nanotube_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.CarbonNanotubes)
                 .inputItems(TagPrefix.dustTiny, GTMaterials.RockSalt)
