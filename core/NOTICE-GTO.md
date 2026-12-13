@@ -8,12 +8,13 @@ Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey
 
 Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Noncommercial-1.0.0.txt`, <https://polyformproject.org/licenses/noncommercial/1.0.0>).
 
-- Source: <https://github.com/GregTech-Odyssey/GTOCore>, reference revision `4a309243`.
+- Source: <https://github.com/GregTech-Odyssey/GTOCore>, reference revision `c63ceb70`.
 - Ported so far:
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;
   - the plain items and blocks, the coil types and the block tier maps;
   - the wireless tower structure, its storage and transfer units, and the receiver cover;
+  - research domains, scan rewards, sample crystals, technology prerequisites, the sample analysis station and holder, and their recipes;
   - the fluids, effects and damage types;
   - the recipe types, recipe data keys and the slot limits GTOCore set on GregTech's recipe types;
   - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read;

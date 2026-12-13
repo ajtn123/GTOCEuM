@@ -15,6 +15,18 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
+import dev.gtoceum.core.api.research.DataCrystal;
+import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.api.research.ResearchPoints;
+import dev.gtoceum.core.api.research.ResearchTag;
+import dev.gtoceum.core.api.research.TeamResearch;
+import dev.gtoceum.core.api.research.scanning.CrystalScanner;
+import dev.gtoceum.core.api.research.scanning.DataScanningManager;
+import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import dev.gtoceum.core.common.machine.multiblock.part.research.ResearchHolderMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.research.ScanningStationMachine;
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
@@ -131,9 +143,9 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class MachinePortTest {
 
-    /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
+    /** The multiblocks the converter keeps at GTOCore c63ceb70; docs/core-port-machines.md lists the rest. */
     private static final int MIN_PORTED_MULTIBLOCKS = 154;
-    /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
+    /** The single-block machines the converter keeps at GTOCore c63ceb70, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 617;
 
     private MachinePortTest() {}
@@ -196,6 +208,7 @@ public final class MachinePortTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_brick_kiln"),
                     MachinePortTest::checkBrickKiln);
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
+            tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -976,6 +989,91 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static void checkResearch(GameTestHelper helper) {
+        var pos = new BlockPos(10, 2, 10);
+        helper.setBlock(pos, GTMachines.SCANNER[GTValues.LuV].get().getBlock());
+        // WorkableTieredMachine attaches the scanner's recipe handlers during onLoad.
+        helper.runAfterDelay(2, () -> checkResearch(helper, pos));
+    }
+
+    private static void checkResearch(GameTestHelper helper, BlockPos pos) {
+        var level = helper.getLevel();
+        var history = TeamResearch.get(level);
+        var owner = java.util.UUID.randomUUID();
+        var team = TeamResearch.team(owner);
+        var other = java.util.UUID.randomUUID();
+        var scanner = (SimpleTieredMachine) MetaMachine.getMachine(level, helper.absolutePos(pos));
+        scanner.setOwnerUUID(owner);
+        var blank = GTOItems.DATA_CRYSTAL_MK1.asStack();
+        var logic = scanner.getRecipeLogic();
+        var gate = recipe(helper, "assembly_line/scan__station");
+        var condition = gate.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
+        helper.assertFalse(condition.check(gate, logic), "A new team cannot craft the scanning station");
+        var scan = new CrystalScanner();
+        scanner.importItems.setStackInSlot(0, blank.copy());
+        scanner.importItems.setStackInSlot(1, GTMachines.SCANNER[GTValues.LuV].asStack());
+        scanner.energyContainer.changeEnergy(scanner.energyContainer.getEnergyCapacity());
+        helper.assertTrue(scan.createCustomRecipe(scanner) != null, "The scanner must recognize its own LuV sample");
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking(), "The normal GT scanner must find a crystal scan " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
+        helper.assertFalse(condition.check(gate, logic), "Scanning the LuV scanner still needs the data access hatch");
+        scanner.importItems.setStackInSlot(0, blank.copy());
+        scanner.importItems.setStackInSlot(1, GTResearchMachines.DATA_ACCESS_HATCH.asStack());
+        helper.assertTrue(scan.createCustomRecipe(scanner) != null && !condition.check(gate, logic),
+                "Looking up a scan must never unlock its discovery");
+        logic.findAndHandleRecipe();
+        logic.onRecipeFinish();
+        helper.assertTrue(condition.check(gate, logic) && !ResearchNode.ScanStation.unlocked(history, other),
+                "Completing the prerequisite unlocks the earlier discovery only for its owner");
+        scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
+        scanner.importItems.setStackInSlot(0, blank.copy());
+        scanner.importItems.setStackInSlot(1, new ItemStack(Items.COMPASS));
+        var quote = scan.createCustomRecipe(scanner);
+        helper.assertTrue(quote != null && quote.duration == 400 && quote.getInputEUt().getTotalEU() == 8200,
+                "A compass costs 400 ticks at 8200 EU/t");
+        logic.findAndHandleRecipe();
+        logic.onRecipeFinish();
+        var filled = scanner.exportItems.getStackInSlot(0).copy();
+        var data = DataCrystal.read(filled);
+        helper.assertTrue(data != null && data.points().get(ResearchTag.MECHANICS) == 1 &&
+                history.points(team).values().isEmpty(), "The scanner writes points to the crystal first");
+        helper.assertFalse(new DataCrystal(team, ResearchPoints.of(ResearchTag.MECHANICS, 5)).fits(blank),
+                "Five mechanics points overflow a 4096-byte crystal");
+        var ingot = DataScanningManager.sample(ChemicalHelper.get(TagPrefix.ingot, GTMaterials.Copper).getItem());
+        var dust = DataScanningManager.sample(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Copper).getItem());
+        helper.assertTrue(ingot.group().equals(dust.group()) && dust.reward().repeated().get(ResearchTag.MATERIAL) == 2,
+                "Copper forms share their discovery and repeat yield");
+
+        var station = (ScanningStationMachine) form(helper, ExResearchMachines.PRIMORDIAL_SCANNING_STATION.get());
+        helper.assertTrue(station.isFormed(), "The scanning station must form with its research holder");
+        var holder = station.getParts().stream().filter(ResearchHolderMachine.class::isInstance)
+                .map(ResearchHolderMachine.class::cast).findFirst().orElseThrow();
+        holder.getInventory().setStackInSlot(0, filled);
+        var upload = recipe(helper, "crystal_scan/crystal_1");
+        var stationLogic = station.getRecipeLogic();
+        station.setOwnerUUID(other);
+        stationLogic.setupRecipe(upload);
+        helper.assertFalse(holder.getInventory().getStackInSlot(0).isEmpty(), "Other teams cannot consume this crystal");
+        station.setOwnerUUID(owner);
+        stationLogic.setupRecipe(upload);
+        helper.assertTrue(stationLogic.isWorking() && holder.getInventory().getStackInSlot(0).isEmpty() &&
+                history.points(team).values().isEmpty(), "Starting the upload consumes a crystal without crediting it");
+        stationLogic.onRecipeFinish();
+        var ops = com.mojang.serialization.JsonOps.INSTANCE;
+        var saved = TeamResearch.CODEC.encodeStart(ops, history).getOrThrow();
+        var restored = TeamResearch.CODEC.parse(ops, saved).getOrThrow();
+        helper.assertTrue(restored.points(team).get(ResearchTag.MECHANICS) == 1 &&
+                ResearchNode.ScanStation.unlocked(restored, team), "Team points and discoveries survive serialization");
+        helper.succeed();
+    }
+
+    private static GTRecipe recipe(GameTestHelper helper, String path) {
+        return (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(
+                ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path))).orElseThrow().value();
+    }
+
     private static void checkWirelessEnergy(GameTestHelper helper) {
         var totals = new dev.gtoceum.core.common.block.WirelessTowerUnit.Totals();
         totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
@@ -1121,6 +1219,9 @@ public final class MachinePortTest {
         blocks.forEach((pos, info) -> {
             if (!info.getBlockState().is(definition.getBlock())) {
                 helper.getLevel().setBlockAndUpdate(pos.offset(offset), info.getBlockState());
+                if (MetaMachine.getMachine(helper.getLevel(), pos.offset(offset)) instanceof ResearchHolderMachine part) {
+                    part.setFrontFacing(controller.getFrontFacing());
+                }
             }
         });
         controller.checkAndFormStructure();

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblyLineA.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,12 +8,16 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 49 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 48 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import net.minecraft.world.level.material.Fluid;
+
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
+
+import dev.gtoceum.core.api.research.ResearchNode;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -58,6 +62,21 @@ final class AssemblyLineA {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("supercritical_steam_input_hatch"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.MarM200Steel, 4)
+                .inputItems(GTOMachines.HIGH_PRESSURE_STEAM_INPUT_HATCH.asItem())
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTOMaterials.CarbonFiberPolyetheretherketoneComposite, 32)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTOMaterials.SiliconCarbideFiberReinforcedNickelBasedComposite, 32)
+                .inputItems(TagPrefix.rotor, GTOMaterials.SiliconCarbideFiberReinforcedTitaniumMatrixComposite, 16)
+                .inputItems(TagPrefix.screw, GTOMaterials.DuraniumAlloy, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.MarM200Steel, 32)
+                .outputItems(GTOMachines.SUPERCRITICAL_STEAM_INPUT_HATCH.asItem())
+                .inputFluids(GTOMaterials.TitaniumTC11, 2304)
+                .inputFluids(GTOMaterials.TungstenAlloyYW3, 2304)
+                .EUt(30720)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.SupercriticalPhaseBasicResearch))
+                .save(CoreRecipes.output());
 
 
 

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblyLine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,10 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 202 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 194 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
+
+import dev.gtoceum.core.api.research.ResearchNode;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -76,6 +80,35 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("network_switch"))
+                .inputItems(GTBlocks.COMPUTER_CASING.asItem())
+                .inputItems(GTItems.EMITTER_ZPM, 4)
+                .inputItems(GTItems.SENSOR_ZPM, 4)
+                .inputItems(CustomTags.UV_CIRCUITS, 4)
+                .inputItems(TagPrefix.wireGtDouble, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Tritanium, 64)
+                .inputItems(TagPrefix.foil, GTMaterials.Tritanium, 64)
+                .inputItems(GTBlocks.OPTICAL_PIPES[0].asItem(), 8)
+                .inputFluids(GTMaterials.SolderingAlloy, L << 2)
+                .inputFluids(GTMaterials.Polybenzimidazole, L << 2)
+                .outputItems(GTResearchMachines.NETWORK_SWITCH)
+                .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
+                .duration(1200).EUt(100000).save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("high_performance_computing_array"))
+                .inputItems(GTResearchMachines.DATA_BANK)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 8)
+                .inputItems(GTItems.TOOL_DATA_ORB)
+                .inputItems(GTItems.COVER_SCREEN)
+                .inputItems(TagPrefix.wireGtDouble, GTMaterials.UraniumRhodiumDinaquadide, 64)
+                .inputItems(GTBlocks.OPTICAL_PIPES[0].asItem(), 16)
+                .inputFluids(GTMaterials.SolderingAlloy, L << 3)
+                .inputFluids(GTMaterials.VanadiumGallium, L << 3)
+                .inputFluids(GTMaterials.PCBCoolant, 4000)
+                .outputItems(GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY)
+                .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
+                .duration(1200).EUt(100000).save(CoreRecipes.output());
 
 
 
@@ -85,8 +118,21 @@ final class AssemblyLine {
 
 
 
-
-
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("fusion_reactor_mk1"))
+                .inputItems(GTBlocks.SUPERCONDUCTING_COIL.asItem(), 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 16)
+                .inputItems(GTOItems.COOLANT_CELL_30K, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Plutonium241, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Osmiridium, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 16)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.IndiumTinBariumTitaniumCuprate, 64)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(L << 4))
+                .inputFluids(GTMaterials.NiobiumTitanium.getFluid(L << 4))
+                .outputItems(GTMultiMachines.FUSION_REACTOR[LuV].asItem())
+                .addCondition(new ResearchCondition(ResearchNode.TokamakFusionReactor))
+                .duration(800).EUt(VA[LuV])
+                .save(CoreRecipes.output());
 
 
 
@@ -262,11 +308,65 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uranium_rhodium_dinaquadide_single_wire"))
+                .inputItems(GTOTagPrefix.SUPERCONDUCTOR_BASE, GTMaterials.UraniumRhodiumDinaquadide, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Polybenzimidazole)
+                .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Duranium)
+                .outputItems(TagPrefix.wireGtSingle, GTMaterials.UraniumRhodiumDinaquadide, 16)
+                .inputFluids(GTMaterials.Lubricant, 1000)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 1000)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(122880)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.SuperConductingMaterialResearch))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("enriched_naquadah_trinium_europium_duranide_single_wire"))
+                .inputItems(GTOTagPrefix.SUPERCONDUCTOR_BASE, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_UV)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Polybenzimidazole, 4)
+                .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Europium, 4)
+                .outputItems(TagPrefix.wireGtSingle, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 16)
+                .inputFluids(GTMaterials.Lubricant, 1000)
+                .inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000))
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(491520)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.SuperConductingMaterialResearch))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("ruthenium_trinium_americium_neutronate_single_wire"))
+                .inputItems(GTOTagPrefix.SUPERCONDUCTOR_BASE, GTMaterials.RutheniumTriniumAmericiumNeutronate, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Polybenzimidazole, 16)
+                .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Neutronium, 4)
+                .outputItems(TagPrefix.wireGtSingle, GTMaterials.RutheniumTriniumAmericiumNeutronate, 16)
+                .inputFluids(GTMaterials.Lubricant, 1000)
+                .inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000))
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(1966080)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.SuperConductingMaterialResearch))
+                .save(CoreRecipes.output());
 
 
 
 
-
-
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("research_holder"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.IV].asItem())
+                .inputItems(GTItems.EMITTER_LuV, 8)
+                .inputItems(CustomTags.LuV_CIRCUITS)
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 2)
+                .inputItems(GTItems.ELECTRIC_MOTOR_ZPM, 2)
+                .inputItems(TagPrefix.wireGtDouble, GTMaterials.UraniumRhodiumDinaquadide, 16)
+                .inputItems(RegistriesUtils.getItem("gtceu:normal_optical_pipe"), 2)
+                .outputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .inputFluids(GTMaterials.Polybenzimidazole, 288)
+                .EUt(122800)
+                .duration(200)
+                .addCondition(new ResearchCondition(ResearchNode.ScanStation))
+                .save(CoreRecipes.output());
     }
 }

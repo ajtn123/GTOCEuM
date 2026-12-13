@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/common/data/machines/ExResearchMachines.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 28 machines, 6 builder calls and 1 other statement.
+// - Left out until what they use is ported: 26 machines, 7 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -15,12 +15,16 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
+import dev.gtoceum.core.api.research.ResearchTag;
 
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.research.*;
+import dev.gtoceum.core.common.machine.multiblock.part.research.*;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.registry.GTOMachineBuilder;
@@ -105,6 +109,39 @@ public final class ExResearchMachines {
     /////////////////////////////////////
     // *********** 研究机器 *********** //
     /////////////////////////////////////
+
+    public static final MachineEntry<MachineDefinition> RESEARCH_HOLDER = machine("research_holder", "样本解析支架", ResearchHolderMachine::new)
+            .langValue("Sample Analysis Holder")
+            .tier(IV)
+            .allRotation()
+            .renderer(() -> new OverlayTieredActiveMachineRenderer(IV, GTCEu.id("block/machine/part/object_holder"),
+                    GTCEu.id("block/machine/part/object_holder_active")))
+            .notAllowSharedTooltips()
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PRIMORDIAL_SCANNING_STATION = multiblock("dataunit_scanning_station", "样本解析站", ScanningStationMachine::new)
+            .langValue("Sample Analysis Station")
+            .nonYAxisRotation()
+            .recipeTypes(CRYSTAL_SCAN_RECIPES)
+            .block(GTBlocks.HIGH_POWER_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("dataunit_scanning_station").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.COMPUTER_HEAT_VENT.get()))
+                            .where('B', blocks(GTBlocks.COMPUTER_CASING.get()))
+                            .wherePart('C', blocks(GTBlocks.COMPUTER_CASING.get())
+                                    .or(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2, 1))
+                                    .or(abilities(PartAbility.COMPUTATION_DATA_RECEPTION).setExactLimit(1))
+                                    .or(autoAbilities(true, false, false)))
+                            .where('D', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                            .where('E', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('F', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('G', GTOPredicates.frame(GTOMaterials.StainlessSteel420))
+                            .where('H', machines(RESEARCH_HOLDER))
+                            .where('I', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/research_station"))
+            .register();
 
     // 热力学分析平台
     // 激光计算测试平台

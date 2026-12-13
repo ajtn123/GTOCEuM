@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/data/recipe/research/ScanningRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,14 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 159 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.research;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
-
-
-
+import dev.gtoceum.core.api.research.ResearchPoints;
+import dev.gtoceum.core.api.research.ResearchTag;
+import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
 
@@ -27,13 +27,165 @@ public final class ScanningRecipes {
 
     public static void init() {
         /// 基元扫描
+        DataScanningManager.registerDataScanning(Items.COMPASS, ResearchPoints.of(ResearchTag.MECHANICS, 1));
+        DataScanningManager.registerDataScanning("gtoceum_core:catalyst_base", ResearchPoints.of(ResearchTag.CATALYSIS, 1L));
+        DataScanningManager.registerDataScanning("gtceu:stem_cells", ResearchPoints.of(ResearchTag.BIOLOGY, 2L));
+        DataScanningManager.registerDataScanning("gtoceum_core:biological_cells", ResearchPoints.of(ResearchTag.BIOLOGY, 6L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cell_component_1m", ResearchPoints.of(ResearchTag.DATA_STORAGE, 10L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cell_component_4m", ResearchPoints.of(ResearchTag.DATA_STORAGE, 15L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cell_component_16m", ResearchPoints.of(ResearchTag.DATA_STORAGE, 30L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cell_component_64m", ResearchPoints.of(ResearchTag.DATA_STORAGE, 40L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cell_component_256m", ResearchPoints.of(ResearchTag.DATA_STORAGE, 50L));
+        DataScanningManager.registerDataScanning("gtoceum_core:infinite_cell_component", ResearchPoints.of(ResearchTag.DATA_STORAGE, 120L));
 
+        DataScanningManager.registerDataScanning("gtoceum_core:bifidobacterium_breve_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cupriavidus_necator_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:hyperthermophilic_archaeon_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:eschericia_coli_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:clostridium_pasteurianum_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:shewanella_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:streptococcus_pyogenes_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:brevibacterium_flavium_dust", ResearchPoints.of(ResearchTag.BIOLOGY, 7L, ResearchTag.MATERIAL, 32L));
+        DataScanningManager.registerDataScanning("gtoceum_core:bio_cardiomyocyte_cluster", ResearchPoints.of(ResearchTag.BIOLOGY, 20L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mutant_cardiomyocyte_cluster", ResearchPoints.of(ResearchTag.BIOLOGY, 30L));
+        DataScanningManager.registerDataScanning("gtoceum_core:dragon_cardiomyocyte_cluster", ResearchPoints.of(ResearchTag.BIOLOGY, 48L, ResearchTag.EXOTIC, 3L));
+        DataScanningManager.registerDataScanning("gtoceum_core:modified_dragon_heart", ResearchPoints.of(ResearchTag.BIOLOGY, 60L, ResearchTag.EXOTIC, 3L));
+        DataScanningManager.registerDataScanning("gtoceum_core:awakened_dragon_heart", ResearchPoints.of(ResearchTag.BIOLOGY, 60L, ResearchTag.EXOTIC, 3L));
 
+        DataScanningManager.registerDataScanning("gtoceum_core:blaze_casing", ResearchPoints.of(ResearchTag.THERMODYNAMICS, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:rydberg_spinorial_assembly", ResearchPoints.of(ResearchTag.EXOTIC, 2L));
+        DataScanningManager.registerDataScanning("gtoceum_core:normal_heat_pipe", ResearchPoints.of(ResearchTag.THERMODYNAMICS, 1L));
+        DataScanningManager.registerDataScanning("gtceu:electric_blast_furnace", ResearchPoints.of(ResearchTag.THERMODYNAMICS, 1L, ResearchTag.MECHANICS, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:atomizing_condenser", ResearchPoints.of(ResearchTag.THERMODYNAMICS, 1L, ResearchTag.MECHANICS, 1L));
+        DataScanningManager.registerDataScanning("gtceu:vacuum_freezer", ResearchPoints.of(ResearchTag.THERMODYNAMICS, 1L, ResearchTag.MECHANICS, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cold_ice_casing", ResearchPoints.of(ResearchTag.THERMODYNAMICS, 1L));
 
+        DataScanningManager.registerDataScanning("gtceu:lapotronic_energy_orb", ResearchPoints.of(ResearchTag.ENERGY, 10L));
+        DataScanningManager.registerDataScanning("gtceu:lapotronic_energy_orb_cluster", ResearchPoints.of(ResearchTag.ENERGY, 15L));
+        DataScanningManager.registerDataScanning("gtceu:energy_module", ResearchPoints.of(ResearchTag.ENERGY, 20L));
+        DataScanningManager.registerDataScanning("gtceu:energy_cluster", ResearchPoints.of(ResearchTag.ENERGY, 30L));
+        DataScanningManager.registerDataScanning("gtceu:max_battery", ResearchPoints.of(ResearchTag.ENERGY, 50L));
+        DataScanningManager.registerDataScanning("gtoceum_core:really_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 60L));
+        DataScanningManager.registerDataScanning("gtoceum_core:transcendent_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 80L));
+        DataScanningManager.registerDataScanning("gtoceum_core:extremely_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 120L));
+        DataScanningManager.registerDataScanning("gtoceum_core:insanely_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 200L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mega_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 300L));
+        DataScanningManager.registerDataScanning("gtceu:engraved_lapotron_crystal_chip", ResearchPoints.of(ResearchTag.ENERGY, 1L));
+        DataScanningManager.registerDataScanning("gtceu:energy_crystal", ResearchPoints.of(ResearchTag.ENERGY, 2L));
+        DataScanningManager.registerDataScanning("gtceu:lapotron_crystal", ResearchPoints.of(ResearchTag.ENERGY, 2L, ResearchTag.ASSEMBLY, 1L));
+        DataScanningManager.registerDataScanning("gtceu:ev_lapotronic_battery", ResearchPoints.of(ResearchTag.ENERGY, 5L));
+        DataScanningManager.registerDataScanning("gtceu:iv_lapotronic_battery", ResearchPoints.of(ResearchTag.ENERGY, 7L));
+        DataScanningManager.registerDataScanning("gtceu:luv_lapotronic_battery", ResearchPoints.of(ResearchTag.ENERGY, 9L));
+        DataScanningManager.registerDataScanning("gtceu:zpm_lapotronic_battery", ResearchPoints.of(ResearchTag.ENERGY, 15L));
+        DataScanningManager.registerDataScanning("gtceu:uv_lapotronic_battery", ResearchPoints.of(ResearchTag.ENERGY, 20L));
+        DataScanningManager.registerDataScanning("gtceu:uhv_ultimate_battery", ResearchPoints.of(ResearchTag.ENERGY, 40L));
 
+        DataScanningManager.registerDataScanning("gtoceum_core:space_elevator", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 60L));
+        DataScanningManager.registerDataScanning("gtoceum_core:space_elevator_power_module_1", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 50L));
+        DataScanningManager.registerDataScanning("gtoceum_core:space_elevator_power_module_2", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 100L));
+        DataScanningManager.registerDataScanning("gtoceum_core:space_elevator_power_module_3", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 150L));
+        DataScanningManager.registerDataScanning("gtoceum_core:space_elevator_power_module_4", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 200L));
+        DataScanningManager.registerDataScanning("gtoceum_core:space_elevator_power_module_5", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 250L));
 
+        DataScanningManager.registerDataScanning("gtceu:data_stick", ResearchPoints.of(ResearchTag.DATA_STORAGE, 4L, ResearchTag.ASSEMBLY, 4L));
+        DataScanningManager.registerDataScanning("gtoceum_core:dimension_data", ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 4L, ResearchTag.DATA_STORAGE, 4L));
+        DataScanningManager.registerDataScanning("gtceu:data_orb", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.DATA_STORAGE, 8L));
+        DataScanningManager.registerDataScanning("gtceu:data_module", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.DATA_STORAGE, 8L));
+        DataScanningManager.registerDataScanning("gtoceum_core:neural_matrix", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.DATA_STORAGE, 8L, ResearchTag.BIOLOGY, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:atomic_archives", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.DATA_STORAGE, 8L, ResearchTag.OPTICS, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:obsidian_matrix", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.DATA_STORAGE, 8L, ResearchTag.EXOTIC, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:closed_timelike_curve_guidance_unit", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.DATA_STORAGE, 8L, ResearchTag.SUPRACAUSAL, 1L));
+        DataScanningManager.registerDataScanning("gtoceum_core:microcosm", ResearchPoints.of(ResearchTag.ASSEMBLY, 30L, ResearchTag.DATA_STORAGE, 60L, ResearchTag.SUPRACAUSAL, 1L));
 
+        DataScanningManager.registerDataScanning("gtoceum_core:highly_concurrent_intensive_optical_computing_channel", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.OPTICS, 6L));
+        DataScanningManager.registerDataScanning("gtoceum_core:non_linear_optical_lens", ResearchPoints.of(ResearchTag.OPTICS, 2L));
+        DataScanningManager.registerDataScanning("gtoceum_core:laser_diode", ResearchPoints.of(ResearchTag.OPTICS, 2L));
+        DataScanningManager.registerDataScanning("gtoceum_core:high_energy_laser_emitter", ResearchPoints.of(ResearchTag.OPTICS, 3L, ResearchTag.ASSEMBLY, 4L));
+        DataScanningManager.registerDataScanning("gtoceum_core:optical_wafer", ResearchPoints.of(ResearchTag.OPTICS, 2L));
+        DataScanningManager.registerDataScanning("gtoceum_core:optical_circuit_board", ResearchPoints.of(ResearchTag.OPTICS, 1L));
 
+        DataScanningManager.registerDataScanning("minecraft:bedrock", ResearchPoints.of(ResearchTag.MATERIAL, 60L));
 
+        DataScanningManager.registerDataScanning("gtoceum_core:advanced_sps_crafting", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:advanced_mass_fabricator", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:magnetic_confinement_dimensionality_shock_device", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:chemical_complex", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mega_wiremill", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:superconducting_magnetic_presser", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:heavy_rolling", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:phase_change_cube", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:particle_stream_matrix_filling_machine", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:element_copying", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:molten_core", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:component_assembly_line", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:advanced_integrated_ore_processor", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:integrated_assembler", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:desulfurizer", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mega_brewer", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:microorganism_master", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:lightning_rod", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:magnetic_energy_reaction_furnace", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:high_energy_laser_lathe", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:neutronium_wire_cutting", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:nano_phagocytosis_plant", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mega_bath_tank", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mega_vacuum_drying_furnace", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:molecular_oscillation_dehydrator", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:extreme_compressor", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:extreme_electric_furnace", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:high_temperature_reaction_hub", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:gravity_bending_device", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:hand_of_arachne", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:cracker_hub", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:biochemical_extraction", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:nanites_integrated_processing_center", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:nanites_circuit_assembly_factory", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:precision_assembly_center", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:hyperdimensional_plasma_fusion_core", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:nyarlathoteps_tentacle", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:dimensional_focus_engraving_array", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:star_ultimate_material_forge_factory", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:super_blast_smelter", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:compound_extreme_cooling_unit", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:compound_distillation_fractionator", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:superconducting_electromagnetism", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:crystal_builder", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:holy_separator", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:field_extruder_factory", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:rarity_forge", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:integrated_vapor_deposition_system", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:giant_flotation_tank", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:entropy_flux_engine", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:transliminal_oasis", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:neutron_forging_anvil", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:dissolution_core", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:life_forge", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:gemini_containment_system", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:mantle_crusher", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:smart_siftering_hub", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtoceum_core:giant_electrochemical_workstation", ResearchPoints.of(ResearchTag.MECHANICS, 16L));
+        DataScanningManager.registerDataScanning("gtceu:large_maceration_tower", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_chemical_bath", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_centrifuge", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_mixer", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_electrolyzer", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_electromagnet", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_packer", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_assembler", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_circuit_assembler", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_arc_smelter", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_engraving_laser", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_sifting_funnel", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_autoclave", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_material_press", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_brewer", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_cutter", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_distillery", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_extractor", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_extruder", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_solidifier", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:large_wiremill", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:mega_blast_furnace", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:mega_vacuum_freezer", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
     }
 }

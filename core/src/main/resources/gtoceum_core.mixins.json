@@ -6,6 +6,7 @@
   "mixins": [
     "BasicCellCapacityMixin",
     "HolderSetNamedMixin",
+    "ScannerCompletionMixin",
     "SimpleJsonResourceReloadListenerMixin",
     "TagLoaderMixin"
   ],

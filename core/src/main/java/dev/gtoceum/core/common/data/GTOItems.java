@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/common/data/GTOItems.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -11,7 +11,7 @@
 // - Tooltip lines use translatable components; GTOLib's StringUtils colours are TextStyles stand-ins.
 // - Item.Properties.defaultDurability is durability in 26.1.
 // - The Gelid Cryotheum and Blazing Pyrotheum buckets are declared with their fluids, in GTOFluids.
-// - Only the items without an item class or behaviour of their own are ported. Left out until their features:
+// - Research data is stored on the five data crystals by the scanner. Left out until their features:
 //   AffixCanvas: AFFIX_CANVAS.
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
@@ -30,7 +30,6 @@
 //     MAGNETIZED_GOLDEN_APPLE, MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_MANA_COOKIE, MAGNETIZED_ENCHANTED_GOLDEN_APPLE,
 //     MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
-//   DataCrystalItem: DATA_CRYSTAL_MK1, DATA_CRYSTAL_MK2, DATA_CRYSTAL_MK3, DATA_CRYSTAL_MK4, DATA_CRYSTAL_MK5.
 //   DimensionDataItem: DIMENSION_DATA.
 //   DiscItem: DATA_DISC.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
@@ -115,6 +114,11 @@ public final class GTOItems {
     public static final ItemEntry<Item> DATA_CRYSTAL_COMPONENT_MK3 = item("data_crystal_component_mk3");
     public static final ItemEntry<Item> DATA_CRYSTAL_COMPONENT_MK4 = item("data_crystal_component_mk4");
     public static final ItemEntry<Item> DATA_CRYSTAL_COMPONENT_MK5 = item("data_crystal_component_mk5");
+    public static final ItemEntry<Item> DATA_CRYSTAL_MK1 = builder("data_crystal_mk1").properties(p -> p.stacksTo(1)).register();
+    public static final ItemEntry<Item> DATA_CRYSTAL_MK2 = builder("data_crystal_mk2").properties(p -> p.stacksTo(1)).register();
+    public static final ItemEntry<Item> DATA_CRYSTAL_MK3 = builder("data_crystal_mk3").properties(p -> p.stacksTo(1)).register();
+    public static final ItemEntry<Item> DATA_CRYSTAL_MK4 = builder("data_crystal_mk4").properties(p -> p.stacksTo(1)).register();
+    public static final ItemEntry<Item> DATA_CRYSTAL_MK5 = builder("data_crystal_mk5").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> BIOWARE_PROCESSOR = item("bioware_processor", () -> TextStyles.darkGreen(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", "ZPM")));
     public static final ItemEntry<Item> BIOWARE_ASSEMBLY = item("bioware_assembly", () -> TextStyles.darkGreen(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", "UV")));
     public static final ItemEntry<Item> BIOWARE_COMPUTER = item("bioware_computer", () -> TextStyles.darkGreen(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", "UHV")));

@@ -28,7 +28,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import argument, split_args  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
 
-REVISION = '4a309243'
+REVISION = 'c63ceb70'
 GTO_ROOT = pathlib.Path(sys.argv[1])
 GTO = GTO_ROOT / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2]).resolve()
@@ -269,6 +269,21 @@ def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    if source == 'research/ScanningRecipes.java':
+        # Missing items must never turn into a scan for the common barrier fallback.
+        text = re.sub(r'RegistriesUtils\.getItem\(("[\w.:/-]+")\)', r'\1', text)
+    if source == 'research/ResearchRecipes.java':
+        text = text.replace('ScanningRecipes.init();', 'DataScanningManager.reload(ScanningRecipes::init);')
+        text = add_import(text, 'dev.gtoceum.core.api.research.scanning.DataScanningManager')
+        text = text.replace('.CWUt(4L << (i * 2))', '.CWUt(4 << (i * 2))')
+    # Only translate nodes that have a working unlock path. Keep reporting the rest.
+    gates = ('DataBase', 'ComputationArray', 'ScanStation', 'LaserFoundations', 'NuclearPhysics',
+             'SuperConductingMaterialResearch', 'SupercriticalPhaseBasicResearch', 'TokamakFusionReactor')
+    gated = re.sub(r'\.researchNode\((?:BaseNodes\.)?(' + '|'.join(gates) + r')\)',
+                   r'.addCondition(new ResearchCondition(ResearchNode.\1))', text)
+    if gated != text:
+        text = add_import(gated, 'dev.gtoceum.core.api.research.ResearchNode')
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
     # GTO splits the receiver covers between GTMThings and GTOItems. Core registers both series by tier.
     def receiver(match):
         tier = {'LUV': 'LuV', 'OPV': 'OpV'}.get(match[1], match[1])

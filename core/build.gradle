@@ -16,6 +16,10 @@ def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
 
 repositories {
     maven {
+        url = 'https://maven.ftb.dev/releases/'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+    maven {
         url = 'https://www.cursemaven.com'
         content { includeGroup 'curse.maven' }
     }
@@ -68,6 +72,8 @@ sourceSets {
 }
 
 dependencies {
+    // Team progress uses the effective party ID when FTB Teams is installed.
+    compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
     wirelessTerminalMod(cachedWireless.exists() ? files(cachedWireless) : "curse.maven:ae2wtlib-459929:${wirelessFile}")
     compileOnly files(extractWirelessApi)
     gameTestCompileOnly files(extractWirelessApi)

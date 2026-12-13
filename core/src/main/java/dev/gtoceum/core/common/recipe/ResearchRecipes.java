@@ -1,0 +1,55 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// src/main/java/com/gtocore/data/recipe/gtm/misc/ComputerRecipes.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: port the data bank and scanning station with team conditions and the modern recipe builder.
+package dev.gtoceum.core.common.recipe;
+
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
+
+import static dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLY_LINE_RECIPES;
+
+public final class ResearchRecipes {
+    private ResearchRecipes() {}
+
+    public static void init() {
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_bank"))
+                .inputItems(GTBlocks.COMPUTER_CASING.asItem())
+                .inputItems(CustomTags.LuV_CIRCUITS, 8)
+                .inputItems(GTItems.TOOL_DATA_ORB)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Cobalt, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Copper, 64)
+                .inputItems(GTBlocks.OPTICAL_PIPES[0].asItem(), 4)
+                .inputItems(TagPrefix.wireGtDouble, GTMaterials.IndiumTinBariumTitaniumCuprate, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .inputFluids(GTMaterials.Lubricant, 500)
+                .outputItems(GTResearchMachines.DATA_BANK)
+                .addCondition(new ResearchCondition(ResearchNode.DataBase))
+                .duration(1200).EUt(6000).save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("scan__station"))
+                .inputItems(GTResearchMachines.DATA_BANK)
+                .inputItems(GTItems.SENSOR_LuV, 8)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 2)
+                .inputItems(GTOItems.DATA_CRYSTAL_MK1)
+                .inputItems(TagPrefix.wireGtDouble, GTMaterials.UraniumRhodiumDinaquadide, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Trinium, 32)
+                .inputItems(GTBlocks.OPTICAL_PIPES[0].asItem(), 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.VanadiumGallium, 1152)
+                .outputItems(ExResearchMachines.PRIMORDIAL_SCANNING_STATION)
+                .addCondition(new ResearchCondition(ResearchNode.ScanStation))
+                .duration(1200).EUt(100000).save(CoreRecipes.output());
+    }
+}

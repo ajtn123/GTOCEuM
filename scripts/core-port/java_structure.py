@@ -72,6 +72,9 @@ class Source:
                     j = self.close[j] + 1
                 elif c == '{':
                     opening, j = j, self.close[j] + 1
+                    # A bare scope is a complete statement, even when followed by another scope or a while loop.
+                    if opening == s:
+                        break
                     if _BLOCK_AFTER.search(masked[max(s, opening - 40):opening]) and not _CONTINUES.match(masked, j):
                         break
                 elif c == ';':
@@ -93,7 +96,7 @@ class Source:
         while j < end:
             if self.masked[j] == '{':
                 close = self.close[j]
-                if _BLOCK_AFTER.search(self.masked[max(start, j - 40):j]):
+                if j == start or _BLOCK_AFTER.search(self.masked[max(start, j - 40):j]):
                     result.append((j + 1, close))
                 else:
                     result.extend(self.blocks(j + 1, close))

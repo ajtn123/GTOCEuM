@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/data/recipe/research/ResearchRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 10 recipes and 1 other statement. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.research;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 
+import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
@@ -37,7 +39,7 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 public final class ResearchRecipes {
 
     public static void init() {
-        ScanningRecipes.init();
+        DataScanningManager.reload(ScanningRecipes::init);
 
         DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier1")).inputItems(AEItems.CELL_COMPONENT_1K).EUt(VA[LuV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 10).save(CoreRecipes.output());
         DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier2")).inputItems(AEItems.CELL_COMPONENT_4K).EUt(2L * VA[LuV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 12).save(CoreRecipes.output());
@@ -47,8 +49,21 @@ public final class ResearchRecipes {
         DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier11")).inputItems(GTOItems.INFINITE_CELL_COMPONENT).EUt(2L * VA[UHV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 31 - 1).save(CoreRecipes.output());
 
 
+        var crystals = new ItemEntry[] {
+                GTOItems.DATA_CRYSTAL_MK1,
+                GTOItems.DATA_CRYSTAL_MK2,
+                GTOItems.DATA_CRYSTAL_MK3,
+                GTOItems.DATA_CRYSTAL_MK4,
+                GTOItems.DATA_CRYSTAL_MK5
+        };
 
         for (int i = 1; i <= 5; i++) {
+            CRYSTAL_SCAN_RECIPES.recipeBuilder(CoreRecipes.id("crystal_" + i))
+                    .inputItems(crystals[i - 1].get())
+                    .EUt(3L << (4 * i + 8))
+                    .CWUt(4 << (i * 2))
+                    .duration(200 * GTORules.RECIPE_TIER.level())
+                    .save(CoreRecipes.output());
         }
     }
 }

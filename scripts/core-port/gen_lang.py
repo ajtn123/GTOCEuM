@@ -251,6 +251,17 @@ def core_ui(en, zh):
 def main():
     en, zh = {}, {}
     generated = generated_lang()
+    for source, (cn, english_name) in generated.items():
+        if source.startswith('gtocore.research.tag.'):
+            key = source.replace('gtocore.', NS + '.', 1)
+            zh[key], en[key] = cn, english_name
+        elif source.startswith('gtocore.technode.') and source.split('.')[-1] in {
+                'data_base', 'computation_array', 'scan_station', 'laser_foundations', 'nuclear_physics',
+                'super_conducting_material_research', 'supercritical_phase_basic_research', 'tokamak_fusion_reactor'}:
+            key = f"{NS}.research.{source.split('.')[-1]}"
+            zh[key], en[key] = f'需要研究 {cn}', f'Requires research in {english_name}'
+    en[f'{NS}.research.capacity'] = 'Research data %s / %s bytes'
+    zh[f'{NS}.research.capacity'] = '研究数据 %s / %s 字节'
     texts = generated | gto_lang()
     materials(en, zh)
     tag_prefixes(en, zh, texts)

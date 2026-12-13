@@ -1,10 +1,10 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/common/recipe/RecipeTypeModify.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core.
-// - Only the slot limits are ported so far, set on GregTech Modern 8's recipe types after they register. The wiremill's
+// - Apply the slot limits and scanner logic on GregTech Modern 8's recipe types after they register. The wiremill's
 //   single item input waits for GTOCore's copy of GregTech's wiremill recipes, since GregTech's own take a circuit.
 //   GTOCore's recipe build hooks (cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat
 //   Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, disassembly), the Large Chemical Reactor
@@ -15,6 +15,7 @@ package dev.gtoceum.core.common.recipe;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
@@ -24,6 +25,7 @@ public final class RecipeTypeModify {
 
     /** Runs once the recipe types are registered and before any recipe is built. */
     public static void init() {
+        SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new CrystalScanner());
         setMaxIOSize(COMBUSTION_GENERATOR_FUELS, 0, 0, 2, 0);
         setMaxIOSize(GAS_TURBINE_FUELS, 0, 0, 2, 0);
         setMaxIOSize(DUMMY_RECIPES, 1, 1, 1, 1);

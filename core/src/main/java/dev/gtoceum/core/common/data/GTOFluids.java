@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
 // src/main/java/com/gtocore/common/data/GTOFluids.java
 // and the fluid, fluid type and bucket parts of src/main/java/com/gtocore/common/fluid/,
 // src/main/java/com/gtocore/common/data/GTOItems.java and GTOBlocks.java

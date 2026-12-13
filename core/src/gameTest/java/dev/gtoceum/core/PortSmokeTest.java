@@ -292,7 +292,7 @@ public final class PortSmokeTest {
         helper.succeed();
     }
 
-    // 3,754 in the pack run, with the AE2 loader's 75, at GTOCore 4a309243
+    // 3,754 in the pack run, with the AE2 loader's 75, at GTOCore c63ceb70
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",

@@ -28,6 +28,7 @@ src/main/resources/assets/gtoceum_core/blockstates/cracker_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/crystal_builder.json
 src/main/resources/assets/gtoceum_core/blockstates/crystallization_chamber.json
+src/main/resources/assets/gtoceum_core/blockstates/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/blockstates/decay_hastener.json
 src/main/resources/assets/gtoceum_core/blockstates/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/desulfurizer.json
@@ -423,6 +424,7 @@ src/main/resources/assets/gtoceum_core/blockstates/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/blockstates/rarity_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/recycler.json
+src/main/resources/assets/gtoceum_core/blockstates/research_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/residual_decontaminant_degasser_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_large_turbine.json
@@ -799,6 +801,7 @@ src/main/resources/assets/gtoceum_core/items/cracker_hub.json
 src/main/resources/assets/gtoceum_core/items/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/items/crystal_builder.json
 src/main/resources/assets/gtoceum_core/items/crystallization_chamber.json
+src/main/resources/assets/gtoceum_core/items/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/items/decay_hastener.json
 src/main/resources/assets/gtoceum_core/items/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/items/desulfurizer.json
@@ -1194,6 +1197,7 @@ src/main/resources/assets/gtoceum_core/items/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/items/rarity_forge.json
 src/main/resources/assets/gtoceum_core/items/reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/recycler.json
+src/main/resources/assets/gtoceum_core/items/research_holder.json
 src/main/resources/assets/gtoceum_core/items/residual_decontaminant_degasser_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/items/rocket_large_turbine.json
@@ -1661,6 +1665,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/crystallization_cham
 src/main/resources/assets/gtoceum_core/models/block/machine/crystallization_chamber/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/crystallization_chamber/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/crystallization_chamber/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/decay_hastener.json
 src/main/resources/assets/gtoceum_core/models/block/machine/decay_hastener/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/decay_hastener/part_1.json
@@ -2980,6 +2989,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/recycler/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/recycler/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/recycler/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/recycler/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/research_holder.json
+src/main/resources/assets/gtoceum_core/models/block/machine/research_holder/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontaminant_degasser_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontaminant_degasser_purification_unit/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontaminant_degasser_purification_unit/part_1.json
@@ -3990,6 +4001,7 @@ src/main/resources/assets/gtoceum_core/models/item/cracker_hub.json
 src/main/resources/assets/gtoceum_core/models/item/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/crystal_builder.json
 src/main/resources/assets/gtoceum_core/models/item/crystallization_chamber.json
+src/main/resources/assets/gtoceum_core/models/item/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/models/item/decay_hastener.json
 src/main/resources/assets/gtoceum_core/models/item/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/desulfurizer.json
@@ -4385,6 +4397,7 @@ src/main/resources/assets/gtoceum_core/models/item/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/models/item/rarity_forge.json
 src/main/resources/assets/gtoceum_core/models/item/reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/recycler.json
+src/main/resources/assets/gtoceum_core/models/item/research_holder.json
 src/main/resources/assets/gtoceum_core/models/item/residual_decontaminant_degasser_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_large_turbine.json

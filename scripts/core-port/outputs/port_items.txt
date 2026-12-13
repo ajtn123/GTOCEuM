@@ -89,6 +89,11 @@ src/main/resources/assets/gtoceum_core/items/data_crystal_component_mk2.json
 src/main/resources/assets/gtoceum_core/items/data_crystal_component_mk3.json
 src/main/resources/assets/gtoceum_core/items/data_crystal_component_mk4.json
 src/main/resources/assets/gtoceum_core/items/data_crystal_component_mk5.json
+src/main/resources/assets/gtoceum_core/items/data_crystal_mk1.json
+src/main/resources/assets/gtoceum_core/items/data_crystal_mk2.json
+src/main/resources/assets/gtoceum_core/items/data_crystal_mk3.json
+src/main/resources/assets/gtoceum_core/items/data_crystal_mk4.json
+src/main/resources/assets/gtoceum_core/items/data_crystal_mk5.json
 src/main/resources/assets/gtoceum_core/items/decontaminated_origin_core_crystal_ore.json
 src/main/resources/assets/gtoceum_core/items/decontaminated_remnant_spirit_stone_ore.json
 src/main/resources/assets/gtoceum_core/items/decontaminated_soul_jade_crystal_ore.json
@@ -631,6 +636,11 @@ src/main/resources/assets/gtoceum_core/models/item/data_crystal_component_mk2.js
 src/main/resources/assets/gtoceum_core/models/item/data_crystal_component_mk3.json
 src/main/resources/assets/gtoceum_core/models/item/data_crystal_component_mk4.json
 src/main/resources/assets/gtoceum_core/models/item/data_crystal_component_mk5.json
+src/main/resources/assets/gtoceum_core/models/item/data_crystal_mk1.json
+src/main/resources/assets/gtoceum_core/models/item/data_crystal_mk2.json
+src/main/resources/assets/gtoceum_core/models/item/data_crystal_mk3.json
+src/main/resources/assets/gtoceum_core/models/item/data_crystal_mk4.json
+src/main/resources/assets/gtoceum_core/models/item/data_crystal_mk5.json
 src/main/resources/assets/gtoceum_core/models/item/decontaminated_origin_core_crystal_ore.json
 src/main/resources/assets/gtoceum_core/models/item/decontaminated_remnant_spirit_stone_ore.json
 src/main/resources/assets/gtoceum_core/models/item/decontaminated_soul_jade_crystal_ore.json
