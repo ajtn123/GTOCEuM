@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 36 recipes and 23 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 24 recipes and 23 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -115,6 +117,92 @@ public class ExpertFluidProcessing {
                 .save(CoreRecipes.output());
 
 
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("neon1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureNeon, 1000)
+                .outputFluids(Neon.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("argon1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureArgon, 1000)
+                .outputFluids(Argon.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("krypton1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureKrypton, 1000)
+                .outputFluids(Krypton.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("xenon1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureXenon, 1000)
+                .outputFluids(Xenon.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("radon1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureRadon, 1000)
+                .outputFluids(Radon.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("chlorine1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureChlorine, 1000)
+                .outputFluids(Chlorine.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("sulfuric_acid1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureSulfuricAcid, 1000)
+                .outputFluids(SulfuricAcid.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("nitric_acid1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureNitricAcid, 1000)
+                .outputFluids(NitricAcid.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("hydrochloric_acid1"))
+                .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureHydrochloricAcid, 1000)
+                .outputFluids(HydrochloricAcid.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("fluorine1"))
+                .chance(200).inputItems(TagPrefix.dust, GoldTrifluoride).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureFluorine, 1000)
+                .outputFluids(Fluorine.getFluid(1000))
+                .EUt(120)
+                .duration(350)
+                .save(CoreRecipes.output());
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("helium1"))
+                .chance(400).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureHelium, 2000)
+                .outputFluids(Helium.getFluid(1998))
+                .outputFluids(Helium3.getFluid(2))
+                .EUt(120)
+                .duration(700)
+                .save(CoreRecipes.output());
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("helium3333"))
+                .chance(400).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureHelium3, 2000)
+                .outputFluids(Helium.getFluid(1250))
+                .outputFluids(Helium3.getFluid(750))
+                .EUt(120)
+                .duration(700)
+                .save(CoreRecipes.output());
         SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("stone_dust2"))
                 .inputItems(TagPrefix.dust, SedimentarySludge)
                 .outputItems(TagPrefix.dust, Clay)

@@ -196,6 +196,22 @@ def port_chances(text):
     return replace_calls(text, 'new Chance(', lambda arg, text, end: (split_args(arg)[0], end))
 
 
+def port_chanced_inputs(text):
+    """GTOLib's chancedInput(prefix, material, chance): GregTech Modern 8 has no such overload, so the chance is set
+    around a plain input, as its own chancedInput does."""
+    def chanced(arg, text, end):
+        args = split_args(arg)
+        if len(args) != 3:
+            return f'.chancedInput({arg})', end
+        return (f'.chance({args[2].strip()}).inputItems({args[0].strip()}, {args[1].strip()})'
+                f'.chance(ChanceLogic.getMaxChancedValue())'), end
+
+    ported = replace_calls(text, '.chancedInput(', chanced)
+    if ported != text:
+        ported = add_import(ported, 'com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic')
+    return ported
+
+
 def port_recipe_ids(text):
     text = re.sub(r'\b([A-Z][A-Z_0-9]*)\.builder\(', r'\1.recipeBuilder(', text)
 
@@ -263,6 +279,7 @@ def port(source, index, known):
         text = re.sub(r'(?<![\w.])RecipeType\b(?!<)', 'GTRecipeTypeEntry', text)
     text = text.replace('"gtocore:', '"gtoceum_core:')
     text = port_chances(text)
+    text = port_chanced_inputs(text)
     # Registrate's fluid entries hold the flowing fluid; GTOCore's recipes mean the source
     text = re.sub(r'\b(GTOFluids\.[A-Z_0-9]+)\.get\(\)(?!\.getSource)', r'\1.get().getSource()', text)
     # GregTech Modern 8 takes items, not blocks, as recipe items

@@ -1,6 +1,9 @@
 {
   "values": [
     "gtoceum_core:bioware_assembly",
-    "gtoceum_core:optical_processor"
+    "gtoceum_core:optical_processor",
+    "gtoceum_core:suprachronal_circuit_uv",
+    "gtoceum_core:magneto_resonatic_circuit_uv",
+    "gtoceum_core:universal_circuit_uv"
   ]
 }

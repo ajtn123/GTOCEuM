@@ -24,6 +24,7 @@ import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.LaserHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
@@ -59,6 +60,7 @@ import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
@@ -137,6 +139,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkConfigurableMaintenance);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_catalysts"),
                     MachinePortTest::checkCatalysts);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_circuits_and_chances"),
+                    MachinePortTest::checkCircuitsAndChances);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -572,6 +576,26 @@ public final class MachinePortTest {
         handler.handleRecipeInner(IO.IN, recipe, left, false);
         helper.assertTrue(left.isEmpty() && handler.getStackInSlot(0).getCount() == 1 &&
                 handler.getStackInSlot(0).getDamageValue() == 1, "A run costs the catalyst one durability point");
+        helper.succeed();
+    }
+
+    /**
+     * GTOCore's tiered circuit sets are in GregTech's circuit tags, the universal circuits' packing recipes load,
+     * and a chanced prefix input keeps its chance.
+     */
+    private static void checkCircuitsAndChances(GameTestHelper helper) {
+        helper.assertTrue(GTOItems.UNIVERSAL_CIRCUIT[GTValues.LV].get().getDefaultInstance().is(CustomTags.LV_CIRCUITS),
+                "The LV universal circuit is an LV circuit");
+        helper.assertTrue(GTOItems.SUPRACHRONAL_CIRCUIT[GTValues.MAX] != null &&
+                GTOItems.MAGNETO_RESONATIC_CIRCUIT[GTValues.UXV] == null,
+                "Each circuit set covers GTOCore's tiers");
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("packer/universal_circuit_lv"))).isPresent(), "The LV universal circuit packs");
+        var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("transcending_crafting/wyvern_infusion_solvent"))).orElseThrow().value();
+        helper.assertTrue(recipe.getInputContents(ItemRecipeCapability.CAP).stream().anyMatch(c -> c.chance() == 1000),
+                "The wyvern infusion solvent uses its draconium nanites at a 10% chance");
         helper.succeed();
     }
 

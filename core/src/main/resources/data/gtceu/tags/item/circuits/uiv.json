@@ -3,6 +3,9 @@
     "gtoceum_core:optical_mainframe",
     "gtoceum_core:exotic_computer",
     "gtoceum_core:cosmic_assembly",
-    "gtoceum_core:supracausal_processor"
+    "gtoceum_core:supracausal_processor",
+    "gtoceum_core:suprachronal_circuit_uiv",
+    "gtoceum_core:magneto_resonatic_circuit_uiv",
+    "gtoceum_core:universal_circuit_uiv"
   ]
 }

@@ -138,7 +138,7 @@ The item textures are GTO's and wait for GTO's answer, so these items show missi
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers the 569 items that need no item class or behaviour of their own: crafting components, circuits, vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers the 611 items that need no item class or behaviour of their own: crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -230,7 +230,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The general converter adds 3,536 recipes from GTOCore's 158 loader files. Its initial pass left out 975 recipes and 685 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 3,611.
+The general converter adds 3,552 recipes from GTOCore's 158 loader files at the normal preset. Its initial pass left out 947 recipes and 685 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 3,627.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -238,6 +238,7 @@ The general converter adds 3,536 recipes from GTOCore's 158 loader files. Its in
 - Chances keep their base chance. GregTech Modern 8 has no per-tier chance boost.
 - A recipe's catalyst (GTOLib's `catalyst(material)`) is an input of one catalyst item. A bus uses it up whole; the catalyst hatch (`CatalystHatchPartMachine`) holds only catalysts and takes one durability point per run, whatever the parallel, as GTOCore's did. Any recipe input a catalyst in the hatch meets is treated so, where GTOLib marked a recipe's catalysts. GTOCore's catalyst pattern buffer, which used no durability, waits for its ME parts.
 - GregTech's lens tag by colour (`CustomTags.lens(DyeColor)`) is GregTech Modern 8's field for that colour's tag.
+- GTOLib's `chancedInput(prefix, material, chance)` sets the builder's chance around a plain input, as GregTech Modern 8's own `chancedInput` does.
 - The core's fluids get `c:<name>` fluid tags, because GregTech Modern 8 matches a recipe's fluid stack by that tag.
 - `RecipeTypeModify` sets only GTOCore's slot limits on GregTech's recipe types: fuel and air for the combustion generator and gas turbine, fluids for the sifter and laser engraver, and the dummy type's sizes. The wiremill's single item input waits for GTOCore's copy of GregTech's wiremill recipes, because GregTech's own take a circuit. It sets them in common setup, before any recipe is built. Its recipe build hooks also change GregTech's own recipes, so they come as their own step: cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, and disassembly.
 
@@ -335,7 +336,8 @@ GameTests:
 - `gtoceum_core:gto_vacuum_and_gravity` checks that a vacuum and a gravity recipe load with their conditions, that a vacuum hatch beside an autoclave meets vacuum tier 4 but not 5, the gravity hatch's toggle, and an idle vacuum pump;
 - `gtoceum_core:gto_law_cleanroom` checks that a recipe loads with the law cleanroom, that the law cleaning hatch gives it and the levels below, and that the law filter casing is a GregTech cleanroom filter;
 - `gtoceum_core:gto_configurable_maintenance` checks the load regulating hatches: the multiplier's limits and its effect on a recipe, and the cleaning, vacuum and gravity ones' conditions;
-- `gtoceum_core:gto_catalysts` checks that every catalyst the recipes ask for exists, that a recipe takes its catalyst, and that the catalyst hatch holds only catalysts and spends one durability point per run.
+- `gtoceum_core:gto_catalysts` checks that every catalyst the recipes ask for exists, that a recipe takes its catalyst, and that the catalyst hatch holds only catalysts and spends one durability point per run;
+- `gtoceum_core:gto_circuits_and_chances` checks the tiered circuit sets and their tags, the universal circuits' packing, and a chanced prefix input's chance.
 
 ## Language files
 

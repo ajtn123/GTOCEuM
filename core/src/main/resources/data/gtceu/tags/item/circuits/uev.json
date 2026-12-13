@@ -3,6 +3,9 @@
     "gtoceum_core:bioware_mainframe",
     "gtoceum_core:optical_computer",
     "gtoceum_core:exotic_assembly",
-    "gtoceum_core:cosmic_processor"
+    "gtoceum_core:cosmic_processor",
+    "gtoceum_core:suprachronal_circuit_uev",
+    "gtoceum_core:magneto_resonatic_circuit_uev",
+    "gtoceum_core:universal_circuit_uev"
   ]
 }

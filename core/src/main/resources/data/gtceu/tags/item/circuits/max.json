@@ -1,5 +1,7 @@
 {
   "values": [
-    "gtoceum_core:supracausal_mainframe"
+    "gtoceum_core:supracausal_mainframe",
+    "gtoceum_core:suprachronal_circuit_max",
+    "gtoceum_core:universal_circuit_max"
   ]
 }

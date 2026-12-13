@@ -1,5 +1,8 @@
 {
   "values": [
-    "gtoceum_core:bioware_processor"
+    "gtoceum_core:bioware_processor",
+    "gtoceum_core:suprachronal_circuit_zpm",
+    "gtoceum_core:magneto_resonatic_circuit_zpm",
+    "gtoceum_core:universal_circuit_zpm"
   ]
 }

@@ -7,7 +7,7 @@ import re
 
 def statements(source, entry='ItemEntry'):
     """Yields (type, field, initializer) for each `public static final <entry><...> FIELD = ...;` declaration."""
-    start = re.compile(r'public static final ' + entry + r'<(.+?)> +(\w+) = ')
+    start = re.compile(r'public static final ' + entry + (r' +(\w+) = ' if '[' in entry else r'<(.+?)> +(\w+) = '))
     pos = 0
     while (m := start.search(source, pos)):
         i, depth, quote = m.end(), 0, None
@@ -27,7 +27,10 @@ def statements(source, entry='ItemEntry'):
             elif c == ';' and depth == 0:
                 break
             i += 1
-        yield m.group(1).strip(), m.group(2), source[m.end():i].strip()
+        if m.lastindex == 1:
+            yield m.group(0).split()[3], m.group(1), source[m.end():i].strip()
+        else:
+            yield m.group(1).strip(), m.group(2), source[m.end():i].strip()
         pos = i
 
 

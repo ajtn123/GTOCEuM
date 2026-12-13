@@ -2,6 +2,9 @@
   "values": [
     "gtoceum_core:bioware_computer",
     "gtoceum_core:optical_assembly",
-    "gtoceum_core:exotic_processor"
+    "gtoceum_core:exotic_processor",
+    "gtoceum_core:suprachronal_circuit_uhv",
+    "gtoceum_core:magneto_resonatic_circuit_uhv",
+    "gtoceum_core:universal_circuit_uhv"
   ]
 }

@@ -10,9 +10,9 @@
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
 package dev.gtoceum.core.data.recipe.classified;
 
-import net.minecraft.world.item.ItemStack;
-
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -27,7 +27,7 @@ final class BedrockDrillingRig {
     public static void init() {
         for (int i = 1; i < 17; i++) {
             BEDROCK_DRILLING_RIG_RECIPES.recipeBuilder(CoreRecipes.id("bedrock_dust_" + i))
-                    .chancedInput(new ItemStack(GTOItems.BEDROCK_DRILL.asItem(), 1 << i), 10)
+                    .chance(10).inputItems(GTOItems.BEDROCK_DRILL.asItem(), 1 << i).chance(ChanceLogic.getMaxChancedValue())
                     .circuitMeta(i)
                     .outputItems(TagPrefix.dust, GTOMaterials.Bedrockium, 2 << i)
                     .save(CoreRecipes.output());

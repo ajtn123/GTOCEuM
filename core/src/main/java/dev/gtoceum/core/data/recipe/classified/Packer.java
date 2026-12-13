@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 28 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 13 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -53,20 +53,110 @@ final class Packer {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_max"))
+                .inputItems(CustomTags.MAX_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.MAX].get())
+                .EUt(7)
+                .duration(32768)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_luv"))
+                .inputItems(CustomTags.LuV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.LuV].get())
+                .EUt(7)
+                .duration(128)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_opv"))
+                .inputItems(CustomTags.OpV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.OpV].get())
+                .EUt(7)
+                .duration(16384)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_uxv"))
+                .inputItems(CustomTags.UXV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.UXV].get())
+                .EUt(7)
+                .duration(8192)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_ulv"))
+                .inputItems(CustomTags.ULV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.ULV].get())
+                .EUt(7)
+                .duration(2)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_uev"))
+                .inputItems(CustomTags.UEV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.UEV].get())
+                .EUt(7)
+                .duration(2048)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_uhv"))
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.UHV].get())
+                .EUt(7)
+                .duration(1024)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_uiv"))
+                .inputItems(CustomTags.UIV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.UIV].get())
+                .EUt(7)
+                .duration(4096)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_mv"))
+                .inputItems(CustomTags.MV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.MV].get())
+                .EUt(7)
+                .duration(8)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_lv"))
+                .inputItems(CustomTags.LV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.LV].get())
+                .EUt(7)
+                .duration(4)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_uv"))
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.UV].get())
+                .EUt(7)
+                .duration(512)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_hv"))
+                .inputItems(CustomTags.HV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.HV].get())
+                .EUt(7)
+                .duration(16)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_iv"))
+                .inputItems(CustomTags.IV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.IV].get())
+                .EUt(7)
+                .duration(64)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_ev"))
+                .inputItems(CustomTags.EV_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.EV].get())
+                .EUt(7)
+                .duration(32)
+                .save(CoreRecipes.output());
 
+        PACKER_RECIPES.recipeBuilder(CoreRecipes.id("universal_circuit_zpm"))
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .outputItems(GTOItems.UNIVERSAL_CIRCUIT[GTValues.ZPM].get())
+                .EUt(7)
+                .duration(256)
+                .save(CoreRecipes.output());
 
         PACKER_RECIPES.recipeBuilder(CoreRecipes.id("magmatter_dust"))
                 .inputItems(GTOTagPrefix.NANITES, GTOMaterials.TranscendentMetal)

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.registry;
 
+import java.util.Locale;
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -30,6 +33,20 @@ public final class CoreItems {
     /** A plain item with a tooltip line, built each time the tooltip shows. */
     public static ItemEntry<Item> item(String id, Supplier<Component> tooltip) {
         return builder(id).onRegister(item -> ItemTooltips.add(item, tooltip)).register();
+    }
+
+    /**
+     * A circuit for each tier from {@code low} to {@code high}, {@code <name>_<tier>}, indexed by tier, as GTOLib's
+     * registerCircuits made them.
+     */
+    @SuppressWarnings("unchecked")
+    public static ItemEntry<Item>[] circuits(String name, int low, int high, IntFunction<Component> tooltip) {
+        ItemEntry<Item>[] entries = new ItemEntry[GTValues.VN.length];
+        for (int tier = low; tier <= high; tier++) {
+            int t = tier;
+            entries[tier] = item(name + "_" + GTValues.VN[tier].toLowerCase(Locale.ROOT), () -> tooltip.apply(t));
+        }
+        return entries;
     }
 
     /** A plain item's builder, for items that set properties. */

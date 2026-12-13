@@ -15,6 +15,8 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
 
+import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
+
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
@@ -722,7 +724,7 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
                 .save(CoreRecipes.output());
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("dopamine"))
-                .chancedInput(new ItemStack(GTOItems.CEREBRUM.asItem(), 32), 2000)
+                .chance(2000).inputItems(GTOItems.CEREBRUM.asItem(), 32).chance(ChanceLogic.getMaxChancedValue())
                 .inputItems(TagPrefix.dustTiny, GTMaterials.RockSalt)
                 .inputItems(TagPrefix.dustTiny, GTMaterials.Salt)
                 .chancedInput(GTOMaterials.Perfluorobenzene.getFluid(1000), 1000)

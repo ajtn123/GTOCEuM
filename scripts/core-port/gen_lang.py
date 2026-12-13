@@ -64,7 +64,12 @@ def generated_lang():
 def items(en, zh, generated):
     """Names and summary tooltips of the items in core's GTOItems."""
     source = (JAVA / 'common/data/GTOItems.java').read_text(encoding='utf-8')
-    for item_id in re.findall(r'\b(?:item|builder)\("([a-z0-9_]+)"', source):
+    item_ids = re.findall(r'\b(?:item|builder)\("([a-z0-9_]+)"', source)
+    # CoreItems.circuits: <name>_<tier> for each tier between two of GregTech's
+    tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
+    for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
+        item_ids += [f'{name}_{tier.lower()}' for tier in tiers[tiers.index(low):tiers.index(high) + 1]]
+    for item_id in item_ids:
         for suffix in ('', '.tooltip'):
             gto_key = f'item.gtocore.{item_id}{suffix}'
             if gto_key in generated:
