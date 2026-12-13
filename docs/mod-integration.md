@@ -123,7 +123,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Original project or feature | Adopted alternative | Verification and follow-up |
 | --- | --- | --- |
-| Ad Astra | Stellaris 2.0.11 | The antenna and its recipe registered. A dedicated server resolved a datapack-defined orbit and applied its vacuum. GTO's destinations and progression need a core addon and data conversion. [Coverage and fork assessment](forks/stellaris.md) |
+| Ad Astra | Stellaris 2.0.11 | The antenna and its recipe registered. GTO's destinations are in the Stellaris: Far Orbits add-on (`mods/far-orbits`), checked on a dedicated server. Tier rules, machines and recipes are left for core. [Coverage and plan](forks/stellaris.md) |
 | Advanced Backups | FTB Backups 3 26.1.2.3 | Loaded. Verify scheduled backups and a restore in a disposable world. [Pack pin](../pack/mods/ftb-backups-3.pw.toml) |
 | AdvancementNoMore | Advancement Disable 1.1.2 | Loaded. Verify namespace policy with the converted progression. [Pack pin](../pack/mods/advancementdisable.pw.toml) |
 | Armor Points ++ | Overflowing Bars 26.1.0 | The client initialized. Verify stacked health, armor, toughness, and absorption. [Pack pin](../pack/mods/overflowing-bars.pw.toml) |
@@ -172,7 +172,7 @@ The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and it
 | DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus, when needed, into `lib/` under the LGPL 3.0. [GTOCEuM Lib](../lib/README.md) |
 | GTOUtils | Restore the per-level indexes and queries used by the core, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
 | GTORenders | Restore halos, particles, effects, and related rendering hooks, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
-| Ad Astra: Rocketed | Recreate the tier 5–7 progression with Stellaris modules and GTOCEuM server-side travel rules. [Port assessment](forks/stellaris.md) |
+| Ad Astra: Rocketed | Recreate the tier 5–7 progression as Stellaris rocket modules and planet requirements (Stellaris 2.1). [Port assessment](forks/stellaris.md) |
 | Render Blender | LGPL 3.0 rendering library from Re:Avaritia. GTOCore's endgame items use its `renderblender:halo` and `renderblender:cosmic` model loaders (21 and 12 item models: singularities, cosmic and infinity materials, catalysts, the neutron coin) and its vertex helpers in `HaloItemRenderer` and `TranslucentRenderer`. Fork it into `mods/` and port the loaders to 26.1's item models when those items are ported. Until then they would render as flat textures. [Render Blender source](https://github.com/Nova-Committee/RenderBlender) |
 
 ## Rebased

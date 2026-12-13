@@ -27,5 +27,12 @@
         "task": "jar",
         "jar": "build/libs/gtoceum-lib-*.jar",
         "side": "both"
+    },
+    {
+        "name": "Stellaris: Far Orbits",
+        "project": "mods/far-orbits",
+        "task": "jar",
+        "jar": "build/libs/far-orbits-*.jar",
+        "side": "both"
     }
 ]
