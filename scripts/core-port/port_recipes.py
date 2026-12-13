@@ -280,6 +280,15 @@ def port(source, index, known):
     text = port_tag_prefixes(text)
     text = re.sub(r'\.cleanroom\(1\)', '.cleanroom(CleanroomType.CLEANROOM)', text)
     text = re.sub(r'\.cleanroom\(2\)', '.cleanroom(CleanroomType.STERILE_CLEANROOM)', text)
+    # The same levels given as a condition: GregTech Modern 8's takes the type
+    text = re.sub(r'new CleanroomCondition\((\w+), 1\)', r'new CleanroomCondition(\1, CleanroomType.CLEANROOM)',
+                  text)
+    text = re.sub(r'new CleanroomCondition\((\w+), 2\)',
+                  r'new CleanroomCondition(\1, CleanroomType.STERILE_CLEANROOM)', text)
+    # GTOCore's third level, the law cleanroom
+    if re.search(r'\.cleanroom\(3\)', text):
+        text = re.sub(r'\.cleanroom\(3\)', '.cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)', text)
+        text = add_import(text, 'dev.gtoceum.core.common.data.GTOCleanroomTypes')
     if 'CleanroomType.' in text:
         text = add_import(text, 'com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType')
     text = re.sub(r'^(package [^;]+;\n)', r'\1\nimport dev.gtoceum.core.api.recipe.CoreRecipes;\n', text, count=1,

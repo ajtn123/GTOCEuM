@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 23 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 22 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import net.minecraft.world.item.ItemStack;
@@ -190,6 +190,17 @@ public final class MembraneMaterialRecipes {
                 .outputFluids(AceticAcid.getFluid(1000))
                 .duration(400).EUt(VA[IV]).save(CoreRecipes.output());
 
+        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("sodium_fluoride_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.Difluorobenzophenone, 24)
+                .inputItems(TagPrefix.dust, GTMaterials.SodaAsh, 6)
+                .outputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride)
+                .inputFluids(GTOMaterials.SulfonatedHydroquinone, 1000)
+                .outputFluids(SulfonatedPolyetherEtherKetone.getFluid(2592))
+                .outputFluids(GTMaterials.CarbonDioxide.getFluid(1000))
+                .EUt(122880L)
+                .duration(250)
+                .addCondition(new CleanroomCondition(false, CleanroomType.CLEANROOM))
+                .save(CoreRecipes.output());
 
         POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polysulfone_dust"))
                 .outputItems(TagPrefix.dust, GTOMaterials.Polysulfone, 4)

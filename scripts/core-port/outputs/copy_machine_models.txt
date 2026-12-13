@@ -114,6 +114,7 @@ src/main/resources/assets/gtoceum_core/blockstates/large_steam_mixer.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/blockstates/large_void_miner.json
+src/main/resources/assets/gtoceum_core/blockstates/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/life_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/lightning_rod.json
 src/main/resources/assets/gtoceum_core/blockstates/liquefaction_furnace.json
@@ -177,6 +178,7 @@ src/main/resources/assets/gtoceum_core/blockstates/max_65536a_laser_target_hatch
 src/main/resources/assets/gtoceum_core/blockstates/max_neutron_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_brewer.json
+src/main/resources/assets/gtoceum_core/blockstates/microorganism_master.json
 src/main/resources/assets/gtoceum_core/blockstates/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/blockstates/molten_core.json
@@ -229,9 +231,11 @@ src/main/resources/assets/gtoceum_core/blockstates/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/blockstates/physical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/blockstates/plasma_centrifuge.json
 src/main/resources/assets/gtoceum_core/blockstates/plasma_condenser.json
+src/main/resources/assets/gtoceum_core/blockstates/plasma_extraction.json
 src/main/resources/assets/gtoceum_core/blockstates/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/blockstates/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/blockstates/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/blockstates/rarity_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/reaction_furnace.json
@@ -254,6 +258,7 @@ src/main/resources/assets/gtoceum_core/blockstates/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_pressor.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_separator.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_vent_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/blockstates/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/blockstates/superconducting_electromagnetism.json
@@ -525,6 +530,7 @@ src/main/resources/assets/gtoceum_core/items/large_steam_mixer.json
 src/main/resources/assets/gtoceum_core/items/large_steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/items/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/items/large_void_miner.json
+src/main/resources/assets/gtoceum_core/items/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/life_forge.json
 src/main/resources/assets/gtoceum_core/items/lightning_rod.json
 src/main/resources/assets/gtoceum_core/items/liquefaction_furnace.json
@@ -588,6 +594,7 @@ src/main/resources/assets/gtoceum_core/items/max_65536a_laser_target_hatch.json
 src/main/resources/assets/gtoceum_core/items/max_neutron_compressor.json
 src/main/resources/assets/gtoceum_core/items/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/items/mega_brewer.json
+src/main/resources/assets/gtoceum_core/items/microorganism_master.json
 src/main/resources/assets/gtoceum_core/items/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/items/molten_core.json
@@ -640,9 +647,11 @@ src/main/resources/assets/gtoceum_core/items/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/items/physical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/items/plasma_centrifuge.json
 src/main/resources/assets/gtoceum_core/items/plasma_condenser.json
+src/main/resources/assets/gtoceum_core/items/plasma_extraction.json
 src/main/resources/assets/gtoceum_core/items/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/items/precision_assembler.json
 src/main/resources/assets/gtoceum_core/items/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/items/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/items/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/items/rarity_forge.json
 src/main/resources/assets/gtoceum_core/items/reaction_furnace.json
@@ -665,6 +674,7 @@ src/main/resources/assets/gtoceum_core/items/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/items/steam_pressor.json
 src/main/resources/assets/gtoceum_core/items/steam_separator.json
 src/main/resources/assets/gtoceum_core/items/steam_vent_hatch.json
+src/main/resources/assets/gtoceum_core/items/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/items/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/items/superconducting_electromagnetism.json
@@ -1320,6 +1330,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/par
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/law_cleaning_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/law_cleaning_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/life_forge.json
 src/main/resources/assets/gtoceum_core/models/block/machine/life_forge/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/life_forge/part_1.json
@@ -1551,6 +1563,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mega_brewer/part_0.j
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_brewer/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_brewer/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_brewer/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/microorganism_master.json
+src/main/resources/assets/gtoceum_core/models/block/machine/microorganism_master/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/microorganism_master/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/microorganism_master/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/microorganism_master/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_oscillation_dehydrator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_oscillation_dehydrator/part_1.json
@@ -1763,6 +1780,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/plasma_condenser/par
 src/main/resources/assets/gtoceum_core/models/block/machine/plasma_condenser/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/plasma_condenser/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/plasma_condenser/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/plasma_extraction.json
+src/main/resources/assets/gtoceum_core/models/block/machine/plasma_extraction/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/plasma_extraction/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/plasma_extraction/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/plasma_extraction/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_reactor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_reactor/part_1.json
@@ -1778,6 +1800,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_c
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rare_earth_centrifugal/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rare_earth_centrifugal/part_1.json
@@ -1879,6 +1906,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/steam_separator/part
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_separator/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_vent_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_vent_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/sterile_cleaning_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/sterile_cleaning_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter/part_1.json
@@ -2533,6 +2562,7 @@ src/main/resources/assets/gtoceum_core/models/item/large_steam_mixer.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/models/item/large_void_miner.json
+src/main/resources/assets/gtoceum_core/models/item/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/life_forge.json
 src/main/resources/assets/gtoceum_core/models/item/lightning_rod.json
 src/main/resources/assets/gtoceum_core/models/item/liquefaction_furnace.json
@@ -2596,6 +2626,7 @@ src/main/resources/assets/gtoceum_core/models/item/max_65536a_laser_target_hatch
 src/main/resources/assets/gtoceum_core/models/item/max_neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/item/mega_brewer.json
+src/main/resources/assets/gtoceum_core/models/item/microorganism_master.json
 src/main/resources/assets/gtoceum_core/models/item/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/models/item/molten_core.json
@@ -2648,9 +2679,11 @@ src/main/resources/assets/gtoceum_core/models/item/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/models/item/physical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/models/item/plasma_centrifuge.json
 src/main/resources/assets/gtoceum_core/models/item/plasma_condenser.json
+src/main/resources/assets/gtoceum_core/models/item/plasma_extraction.json
 src/main/resources/assets/gtoceum_core/models/item/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/models/item/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/models/item/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/models/item/rarity_forge.json
 src/main/resources/assets/gtoceum_core/models/item/reaction_furnace.json
@@ -2673,6 +2706,7 @@ src/main/resources/assets/gtoceum_core/models/item/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/models/item/steam_pressor.json
 src/main/resources/assets/gtoceum_core/models/item/steam_separator.json
 src/main/resources/assets/gtoceum_core/models/item/steam_vent_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/super_blast_smelter.json
 src/main/resources/assets/gtoceum_core/models/item/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/models/item/superconducting_electromagnetism.json

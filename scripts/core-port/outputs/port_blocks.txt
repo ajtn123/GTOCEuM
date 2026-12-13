@@ -198,6 +198,7 @@ src/main/resources/assets/gtoceum_core/blockstates/lafium_mechanical_casing.json
 src/main/resources/assets/gtoceum_core/blockstates/laser_casing.json
 src/main/resources/assets/gtoceum_core/blockstates/laser_cooling_casing.json
 src/main/resources/assets/gtoceum_core/blockstates/laser_trap_casing.json
+src/main/resources/assets/gtoceum_core/blockstates/law_filter_casing.json
 src/main/resources/assets/gtoceum_core/blockstates/leptonic_charge.json
 src/main/resources/assets/gtoceum_core/blockstates/lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube.json
 src/main/resources/assets/gtoceum_core/blockstates/load_bearing_structural_steel_casing.json
@@ -535,6 +536,7 @@ src/main/resources/assets/gtoceum_core/items/lafium_mechanical_casing.json
 src/main/resources/assets/gtoceum_core/items/laser_casing.json
 src/main/resources/assets/gtoceum_core/items/laser_cooling_casing.json
 src/main/resources/assets/gtoceum_core/items/laser_trap_casing.json
+src/main/resources/assets/gtoceum_core/items/law_filter_casing.json
 src/main/resources/assets/gtoceum_core/items/leptonic_charge.json
 src/main/resources/assets/gtoceum_core/items/lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube.json
 src/main/resources/assets/gtoceum_core/items/load_bearing_structural_steel_casing.json
@@ -881,6 +883,7 @@ src/main/resources/assets/gtoceum_core/models/block/lafium_mechanical_casing.jso
 src/main/resources/assets/gtoceum_core/models/block/laser_casing.json
 src/main/resources/assets/gtoceum_core/models/block/laser_cooling_casing.json
 src/main/resources/assets/gtoceum_core/models/block/laser_trap_casing.json
+src/main/resources/assets/gtoceum_core/models/block/law_filter_casing.json
 src/main/resources/assets/gtoceum_core/models/block/leptonic_charge.json
 src/main/resources/assets/gtoceum_core/models/block/lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube.json
 src/main/resources/assets/gtoceum_core/models/block/load_bearing_structural_steel_casing.json
@@ -1563,6 +1566,7 @@ src/main/resources/data/gtoceum_core/loot_table/blocks/lafium_mechanical_casing.
 src/main/resources/data/gtoceum_core/loot_table/blocks/laser_casing.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/laser_cooling_casing.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/laser_trap_casing.json
+src/main/resources/data/gtoceum_core/loot_table/blocks/law_filter_casing.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/leptonic_charge.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/load_bearing_structural_steel_casing.json
@@ -1722,4 +1726,5 @@ src/main/resources/data/minecraft/tags/block/mineable/axe.json
 src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json
 src/main/resources/data/minecraft/tags/block/mineable/shovel.json
 src/main/resources/data/minecraft/tags/block/needs_diamond_tool.json
+src/main/resources/data/minecraft/tags/block/needs_stone_tool.json
 src/main/resources/data/minecraft/tags/block/wither_immune.json

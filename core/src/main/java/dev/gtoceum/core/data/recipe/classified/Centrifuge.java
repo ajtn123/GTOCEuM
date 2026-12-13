@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -80,6 +82,14 @@ final class Centrifuge {
                 .duration(160)
                 .save(CoreRecipes.output());
 
+        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("dragon_element"))
+                .inputFluids(GTOMaterials.TurbidDragonBlood, 1000)
+                .outputItems(dust, GTMaterials.Collagen)
+                .outputFluids(GTOMaterials.DragonElement.getFluid(500))
+                .EUt(7680)
+                .duration(200)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("depleted_reactor_uranium_quad"))
                 .inputItems(GTOItems.DEPLETED_REACTOR_URANIUM_QUAD)

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 17 machines and 19 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 16 machines and 19 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -495,6 +495,35 @@ public final class MultiBlockC {
                             .where('O', blocks(GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/molecular_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PLASMA_EXTRACTION = multiblock("plasma_extraction", "等离子体萃取罐", ElectricMultiblockMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.PLASMA_EXTRACTION_RECIPES)
+            .laserTooltips()
+            .block(GTOBlocks.DIMENSION_INJECTION_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("plasma_extraction").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('B', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('C', blocks(GTOBlocks.ADVANCED_FUSION_COIL.get()))
+                            .where('D', blocks(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.get()))
+                            .where('E', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('F', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('G', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .where('H', blocks(GTOBlocks.SHIELDED_ACCELERATOR.get()))
+                            .where('I', blocks(GTOBlocks.QUANTUM_GLASS.get()))
+                            .where('J', blocks(GTOBlocks.LAW_FILTER_CASING.get()))
+                            .where('K', blocks(GTOBlocks.QUARK_PIPE.get()))
+                            .where('L', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('M', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .wherePart('a', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/dimension_injection_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_COMPRESSOR = multiblock("neutron_compressor", "中子态素压缩机", ElectricMultiblockMachine::new)

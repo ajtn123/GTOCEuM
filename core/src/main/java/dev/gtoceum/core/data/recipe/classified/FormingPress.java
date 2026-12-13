@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -84,6 +86,18 @@ final class FormingPress {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("scintillator_crystal"))
+                .inputItems(TagPrefix.plate, GTOMaterials.Vibranium)
+                .inputItems(TagPrefix.dust, GTOMaterials.ThalliumThuliumDopedCaesiumIodide)
+                .inputItems(TagPrefix.dust, GTOMaterials.PolycyclicAromaticMixture)
+                .inputItems(TagPrefix.dust, GTOMaterials.CadmiumTungstate)
+                .inputItems(TagPrefix.dust, GTOMaterials.BismuthGermanate)
+                .inputItems(TagPrefix.plate, GTOMaterials.Mithril, 2)
+                .outputItems(GTOItems.SCINTILLATOR_CRYSTAL)
+                .EUt(1966080)
+                .duration(280)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("reactor_fuel_rod"))
                 .notConsumable(GTItems.SHAPE_EXTRUDER_CELL.asItem())
@@ -102,6 +116,15 @@ final class FormingPress {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_ram_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .inputItems(GTItems.RANDOM_ACCESS_MEMORY_WAFER)
+                .inputItems(GTOItems.PREPARED_COSMIC_SOC_WAFER)
+                .outputItems(GTOItems.COSMIC_RAM_WAFER)
+                .EUt(31457280)
+                .duration(550)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("wood_gear"))
                 .inputItems(TagPrefix.plate, GTMaterials.Wood, 4)
@@ -173,6 +196,17 @@ final class FormingPress {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("supracausal_ram_wafer"))
+                .inputItems(GTOItems.COSMIC_RAM_WAFER)
+                .inputItems(GTOItems.EXOTIC_RAM_WAFER)
+                .inputItems(GTOItems.PELLET_ANTIMATTER)
+                .inputItems(TagPrefix.foil, GTOMaterials.Legendarium)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Hikarium)
+                .outputItems(GTOItems.SUPRACAUSAL_RAM_WAFER)
+                .EUt(125829120)
+                .duration(750)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("crystal_central_processing_unit"))
                 .inputItems(GTItems.ENGRAVED_CRYSTAL_CHIP)

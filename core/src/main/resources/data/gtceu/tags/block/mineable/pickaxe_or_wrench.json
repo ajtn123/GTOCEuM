@@ -11,6 +11,7 @@
     "gtoceum_core:accelerator_rf_chamber_casing_zpm",
     "gtoceum_core:accelerator_rf_chamber_casing_uv",
     "gtoceum_core:accelerator_rf_chamber_casing_uhv",
+    "gtoceum_core:law_filter_casing",
     "gtoceum_core:speeding_pipe",
     "gtoceum_core:molecular_coil",
     "gtoceum_core:space_elevator_internal_support",

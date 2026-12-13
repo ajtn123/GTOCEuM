@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/quantum_force_transformer",
+  "textures": {
+    "particle": "gtoceum_core:block/manipulator"
+  }
+}

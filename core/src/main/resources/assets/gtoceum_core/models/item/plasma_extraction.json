@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/plasma_extraction",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/dimension_injection_casing"
+  }
+}

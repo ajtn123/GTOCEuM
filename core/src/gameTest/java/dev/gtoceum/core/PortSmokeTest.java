@@ -292,7 +292,7 @@ public final class PortSmokeTest {
         helper.succeed();
     }
 
-    // 3,487 in the pack run, with the AE2 loader's 75, with the vacuum and gravity conditions ported
+    // 3,510 in the pack run, with the AE2 loader's 75, with the law cleanroom ported
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",

@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 122 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 119 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
 
@@ -92,7 +94,29 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("sterile_cleaning_maintenance_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.ZPM].asItem())
+                .inputItems(RegistriesUtils.getItem("gtceu:cleaning_maintenance_hatch"))
+                .inputItems(GTBlocks.FILTER_CASING_STERILE.asItem(), 16)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 8)
+                .outputItems(GTOMachines.STERILE_CLEANING_MAINTENANCE_HATCH.asItem())
+                .inputFluids(GTMaterials.Polybenzimidazole, 1152)
+                .EUt(122880)
+                .duration(400)
+                .cleanroom(CleanroomType.STERILE_CLEANROOM)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("law_cleaning_maintenance_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
+                .inputItems(GTOMachines.STERILE_CLEANING_MAINTENANCE_HATCH.asItem())
+                .inputItems(GTOBlocks.LAW_FILTER_CASING.asItem(), 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 8)
+                .outputItems(GTOMachines.LAW_CLEANING_MAINTENANCE_HATCH.asItem())
+                .inputFluids(GTOMaterials.Polyimide, 1152)
+                .EUt(7864320)
+                .duration(400)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
 
 
@@ -1418,6 +1442,18 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("insulation_wire_assembly"))
+                .inputItems(TagPrefix.rod, GTMaterials.ReinforcedEpoxyResin)
+                .inputItems(GTOItems.AEROGRAPHENE)
+                .inputItems(GTOItems.HIGHLY_INSULATING_FOIL)
+                .inputItems(GTOItems.MEMORY_FOAM_BLOCK)
+                .inputItems(TagPrefix.foil, GTOMaterials.FullerenePolymerMatrixPulp)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .outputItems(GTOItems.INSULATION_WIRE_ASSEMBLY)
+                .EUt(480)
+                .duration(200)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uv_solar_panel"))

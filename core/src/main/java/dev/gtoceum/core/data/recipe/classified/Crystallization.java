@@ -15,6 +15,8 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+
 import dev.gtoceum.core.utils.RegistriesUtils;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;

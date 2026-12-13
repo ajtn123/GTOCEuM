@@ -45,7 +45,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
 5. **Recipe types and recipes.** The recipe types and GTOCore's own recipe loaders are done; see [Recipe types](#recipe-types) and [Recipes](#recipes). Next are GTOCore's copies of GregTech's loaders, recipe conditions and categories, and the recipe type hooks.
-6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, the void, infinite water and steam fluid parts, GTOLib's tier-casing multiblocks, GTOCore's large and mega turbines and large semi-fluid generator, the first small electric multiblocks, the vacuum and gravity recipe conditions with their pumps and hatches, and the 411 machines that need nothing more; see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
+6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, the void, infinite water and steam fluid parts, GTOLib's tier-casing multiblocks, GTOCore's large and mega turbines and large semi-fluid generator, the first small electric multiblocks, the vacuum and gravity recipe conditions with their pumps and hatches, GTOCore's third cleanroom level with its filter casing and cleaning hatches, and the 416 machines that need nothing more; see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
 7. **Worldgen and dimensions.**
 
 ## Materials
@@ -157,11 +157,12 @@ With the circuit tags filled, GregTech's UHV-and-above machine recipes no longer
 
 ## Blocks
 
-`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 372 blocks:
+`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 373 blocks:
 - machine casings in all of GTOCore's forms, glass casings and active casings;
 - the heating coils, which register with GregTech's coils after GregTech's eight;
 - the ULV and UEV to OpV hermetic casings, which complete GregTech Modern 8's LV to UHV set;
-- stone, sand, wood, leaves and reinforced obsidian.
+- stone, sand, wood, leaves and reinforced obsidian;
+- the law filter casing, a GregTech cleanroom filter that gives the law cleanroom, with a model made as GregTech Modern 8 makes its filters' and GregTech's pickaxe-or-wrench tag.
 
 They register through `CoreBlocks`, which replaces GTOLib's block helpers and follows GregTech Modern 8's casing, glass, coil and hermetic helpers. They appear in the core's block tab.
 
@@ -174,7 +175,7 @@ The script takes blockstates, models and tags from GTOCore's generated resources
 
 The 26.1 chunk render layer comes from the textures, so GTOCore's render layer settings are dropped. Glass casings are `TransparentBlock`s, as GregTech Modern 8's are.
 
-Left out until their features: wireless energy units, ME storage cores, the law filter casing (it needs GTOCore's cleanroom tiers), and blocks with their own classes. `GTOBlocks`' header lists them.
+Left out until their features: wireless energy units, ME storage cores, and blocks with their own classes. `GTOBlocks`' header lists them.
 
 Both port scripts record the resource files they write in `scripts/core-port/outputs/`. Each run removes only its own earlier files, because the item and block scripts share the `items/` and `models/item/` directories.
 
@@ -229,7 +230,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The general converter adds 3,412 recipes from GTOCore's 158 loader files. Its initial pass left out 1,075 recipes and 691 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 3,487.
+The general converter adds 3,435 recipes from GTOCore's 158 loader files. Its initial pass left out 1,053 recipes and 690 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 3,510.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -289,6 +290,8 @@ GTOCore's vacuum and gravity recipe conditions are registered with GregTech Mode
 - `GravityCondition` needs zero or strong gravity from the multiblock's Gravity Maintenance Hatch, which a toggle among its buttons sets to 0 or 100;
 - sneak-using a raw vacuum tube on a machine that gives a vacuum seals it into a vacuum tube (`RawVacuumTubeHandler`).
 
+GTOCore's recipes ask for cleanroom levels 1 to 3. Levels 1 and 2 are GregTech's cleanroom and sterile cleanroom; level 3, the law (absolute clean) cleanroom, is `GTOCleanroomTypes.LAW_CLEANROOM`, a GregTech cleanroom type above them. GregTech Modern 8 counts a cleanroom as every lower level, as GTOCore did. GregTech's Cleanroom built with law filter casings gives it, and so do the law cleaning maintenance hatch and, for the sterile level, the sterile one (`CMHatchPartMachine`, over GregTech's cleaning maintenance hatch).
+
 **Differences from GTOCore.**
 - The cross-recipe machines run one recipe at a time with their parallel limit, because GregTech Modern 8 runs one recipe per machine.
 - GTOLib's tooltip helpers do nothing. GTOCore's own tooltips and stories (`GTOMachineTooltips`, `GTOMachineStories`, the Tips API), renderers, attributes and recipe modifiers are left out. Machines without GTOCore's recipe modifiers use the default ones.
@@ -303,13 +306,14 @@ GTOCore's vacuum and gravity recipe conditions are registered with GregTech Mode
 - A limit set on an `.or(...)` of predicates applies to each predicate, as in the GregTech GTOCore was written for: the converter marks such unions `recursive()`, because GregTech Modern 8 limits the union as a whole.
 - GregTech Modern 8's predicates set no facing, so structure previews do not turn rotor holders outward.
 - Space is not a vacuum and planets set no gravity: the pack has no planets. Only the pumps and hatches meet the vacuum and gravity conditions. The gravity hatch's toggle takes the two values recipes ask for, in place of GTOCore's 0 to 100 field, and the vacuum pump's screen does not show its vacuum tier.
+- The cleaning maintenance hatches leave out GTOCore's tooltip that lists the cleanroom levels they give. The load-regulating cleaning hatches wait for GTOCore's configurable maintenance hatch.
 - GTOCore's editable screen for simple tiered machines, and its steam machines' screen, are GregTech Modern 8's simple machine screen.
 - `noneRotation()` also turns extended facing off: GregTech Modern 8's multiblocks allow it by default, and the structure check then reads an upwards facing that a block without rotation does not have.
 - The turbines leave out the expert preset's multiplier regulator, the rotor hatch that refills empty rotor holders, mending coated rotors with XP juice, and GTOCore's extra readouts. The turbine and combustion engine extensions are structure modules, which are not ported yet.
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-**Kept:** 411 machines: 117 multiblocks and 294 single-block machines, one per tier. **Left out** ([`core-port-machines.md`](core-port-machines.md)): 307 definitions. About 210 need GTOCore's own machine or part classes, 36 need the mana, wireless and no-energy machine helpers, and the rest need other GTOLib or GTOCore pieces, such as the space machine predicates and GTOCore's changes to GregTech's machines (`GTMachineModify`). The photovoltaic helpers wait on GTOCore's photovoltaic machines, which make mana as well as power (Botania is not in the pack) and read GTOCore's planet API: their return statements name them, so the converter leaves out the whole helper (reported as "missing return statement").
+**Kept:** 416 machines: 120 multiblocks and 296 single-block machines, one per tier. **Left out** ([`core-port-machines.md`](core-port-machines.md)): 302 definitions. About 210 need GTOCore's own machine or part classes, 36 need the mana, wireless and no-energy machine helpers, and the rest need other GTOLib or GTOCore pieces, such as the space machine predicates and GTOCore's changes to GregTech's machines (`GTMachineModify`). The photovoltaic helpers wait on GTOCore's photovoltaic machines, which make mana as well as power (Botania is not in the pack) and read GTOCore's planet API: their return statements name them, so the converter leaves out the whole helper (reported as "missing return statement").
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -323,7 +327,8 @@ GameTests:
 - `gtoceum_core:gto_precision_assembler` forms the Precision Assembler and checks its glass parallel and its casing-capped voltage tier;
 - `gtoceum_core:gto_component_assembler` forms the Component Assembler and checks its IV casing tier cap;
 - `gtoceum_core:gto_module_locks` checks the Molten Core's and the Nano Phagocytosis Plant's locked recipe types and the Bedrock Drilling Rig's bedrock check;
-- `gtoceum_core:gto_vacuum_and_gravity` checks that a vacuum and a gravity recipe load with their conditions, that a vacuum hatch beside an autoclave meets vacuum tier 4 but not 5, the gravity hatch's toggle, and an idle vacuum pump.
+- `gtoceum_core:gto_vacuum_and_gravity` checks that a vacuum and a gravity recipe load with their conditions, that a vacuum hatch beside an autoclave meets vacuum tier 4 but not 5, the gravity hatch's toggle, and an idle vacuum pump;
+- `gtoceum_core:gto_law_cleanroom` checks that a recipe loads with the law cleanroom, that the law cleaning hatch gives it and the levels below, and that the law filter casing is a GregTech cleanroom filter.
 
 ## Language files
 

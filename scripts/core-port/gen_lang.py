@@ -77,7 +77,7 @@ def items(en, zh, generated):
 def blocks(en, zh, generated):
     """Names and summary tooltips of the blocks in core's GTOBlocks."""
     source = (JAVA / 'common/data/GTOBlocks.java').read_text(encoding='utf-8')
-    block_ids = re.findall(r'\b(?:casing|glass|active|stone|sand|block)\("([a-z0-9_]+)"', source)
+    block_ids = re.findall(r'\b(?:casing|glass|active|stone|sand|block|cleanroomFilter)\("([a-z0-9_]+)"', source)
     block_ids += [t.lower() + '_hermetic_casing' for t in re.findall(r'\bhermetic\(GTValues\.(\w+)', source)]
     block_ids += [c.lower() + '_coil_block' for c in re.findall(r'\bcoil\(CoilType\.(\w+)', source)]
     for block_id in block_ids:
@@ -230,6 +230,8 @@ def core_ui(en, zh):
         f'{NS}.gui.turbine.high_speed_mode.disabled': ("High Speed Mode: Off", "高速模式: 关闭"),
         f'{NS}.gui.gravity_hatch.strong_gravity.enabled': ("Gravity: Strong (100)", "重力: 强 (100)"),
         f'{NS}.gui.gravity_hatch.strong_gravity.disabled': ("Gravity: Zero (0)", "重力: 无 (0)"),
+        # GTOCore's gtceu.recipe.cleanroom.3
+        f'{NS}.recipe.cleanroom_law.display_name': ("Absolute Clean", "绝对超净间"),
         f'{NS}.issue.module_required.desc': ("This recipe needs the %s built.", "本配方需要搭建%s。"),
     }
     for key, (english_name, chinese_name) in labels.items():

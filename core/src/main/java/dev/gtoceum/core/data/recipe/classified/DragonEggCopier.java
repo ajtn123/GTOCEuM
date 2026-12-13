@@ -8,10 +8,11 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -25,5 +26,14 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.DRAGON_EGG_COPIER_RECI
 final class DragonEggCopier {
 
     public static void init() {
+        DRAGON_EGG_COPIER_RECIPES.recipeBuilder(CoreRecipes.id("dragon_egg_copier"))
+                .inputItems(Blocks.DRAGON_EGG.asItem())
+                .inputFluids(GTOMaterials.BiohmediumSterilized, 100)
+                .outputItems(Blocks.DRAGON_EGG.asItem())
+                .chancedOutput(new ItemStack(Blocks.DRAGON_EGG.asItem()), 2000)
+                .EUt(122880)
+                .duration(200)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
     }
 }

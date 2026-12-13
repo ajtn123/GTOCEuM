@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+import com.gregtechceu.gtceu.common.machine.trait.CleanroomProviderTrait;
+import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -50,6 +54,10 @@ import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockB;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.block.CleanroomFilterType;
+import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CMHatchPartMachine;
 import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.GravityHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.VacuumHatchPartMachine;
@@ -82,7 +90,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 115;
+    private static final int MIN_PORTED_MULTIBLOCKS = 118;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -113,6 +121,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkModuleLocks);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_vacuum_and_gravity"),
                     MachinePortTest::checkVacuumAndGravity);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_law_cleanroom"),
+                    MachinePortTest::checkLawCleanroom);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -439,6 +449,31 @@ public final class MachinePortTest {
         helper.setBlock(pumpPos, GTOMachines.VACUUM_PUMP[GTValues.LV].get().getBlock());
         helper.assertTrue(MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pumpPos)) instanceof
                 VacuumPumpMachine pump && pump.getVacuumTier() == 0, "An idle vacuum pump gives no vacuum");
+        helper.succeed();
+    }
+
+    /**
+     * GTOCore's law cleanroom is a third cleanroom level: recipes load with it, the law cleaning maintenance hatch
+     * gives it and the two below it, and the law filter casing builds it in GregTech's cleanroom.
+     */
+    private static void checkLawCleanroom(GameTestHelper helper) {
+        var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("assembler/insulation_wire_assembly"))).orElseThrow().value();
+        helper.assertTrue(recipe.conditions.stream().anyMatch(c -> c instanceof CleanroomCondition cleanroom &&
+                cleanroom.getCleanroom() == GTOCleanroomTypes.LAW_CLEANROOM),
+                "The insulation wire assembly recipe must need the law cleanroom");
+
+        BlockPos hatchPos = new BlockPos(1, 2, 1);
+        helper.setBlock(hatchPos, GTOMachines.LAW_CLEANING_MAINTENANCE_HATCH.get().getBlock());
+        var hatch = (CMHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(hatchPos));
+        var provider = hatch.getTrait(CleanroomProviderTrait.class);
+        helper.assertTrue(provider != null && provider.provides(GTOCleanroomTypes.LAW_CLEANROOM) &&
+                provider.provides(CleanroomType.STERILE_CLEANROOM) && provider.provides(CleanroomType.CLEANROOM),
+                "The law cleaning hatch gives the law, sterile and plain cleanroom");
+        helper.assertTrue(GTCEuAPI.CLEANROOM_FILTERS.get(CleanroomFilterType.FILTER_CASING_LAW).get() ==
+                GTOBlocks.LAW_FILTER_CASING.get(), "The law filter casing is one of GregTech's cleanroom filters");
+        helper.assertTrue(CleanroomFilterType.FILTER_CASING_LAW.getCleanroomType() == GTOCleanroomTypes.LAW_CLEANROOM,
+                "The law filter casing gives the law cleanroom");
         helper.succeed();
     }
 

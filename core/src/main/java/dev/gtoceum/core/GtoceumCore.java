@@ -18,6 +18,7 @@ import dev.gtoceum.core.common.data.GTOCreativeModeTabs;
 import dev.gtoceum.core.common.data.GTOEffects;
 import dev.gtoceum.core.common.data.GTOElements;
 import dev.gtoceum.core.common.data.GTOFluids;
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -51,6 +52,7 @@ public final class GtoceumCore {
         GTOEffects.init(modBus);
         GTORecipeTypes.init();
         GTORecipeConditions.init();
+        GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
         if (hasAE2Fork()) {

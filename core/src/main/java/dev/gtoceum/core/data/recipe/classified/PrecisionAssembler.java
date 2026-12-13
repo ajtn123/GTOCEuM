@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 14 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
 
@@ -88,6 +90,20 @@ final class PrecisionAssembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("infinity_antimatter_fuel_rod"))
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.ANNIHILATION_CONSTRAINER)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 200000)
+                .inputFluids(GTOMaterials.HeavyQuarkDegenerateMatter.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.CosmicMesh.getFluid(FluidStorageKeys.LIQUID, 100))
+                .inputFluids(GTOMaterials.Infinity, 100)
+                .outputItems(GTOItems.INFINITY_ANTIMATTER_FUEL_ROD)
+                .EUt(2013265920)
+                .duration(2000)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         // PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uv_kuangbiao_one_giant_nuclear_fusion_reactor"))
         // .inputItems(GTMultiMachines.FUSION_REACTOR[GTValues.UV].asItem(), 16)
@@ -105,8 +121,35 @@ final class PrecisionAssembler {
         // .save(CoreRecipes.output());
 
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dyson_swarm_module"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahEnriched, 16)
+                .inputItems(GTOBlocks.VIBRANT_PHOTOVOLTAIC_BLOCK.asItem(), 64)
+                .inputItems(GTItems.SENSOR_UEV)
+                .inputItems(GTItems.EMITTER_UEV)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 20000)
+                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 20000))
+                .inputFluids(GTMaterials.Neutronium, 18432)
+                .inputFluids(GTOMaterials.Orichalcum, 18432)
+                .outputItems(GTOItems.DYSON_SWARM_MODULE, 64)
+                .EUt(31457280)
+                .duration(800)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_neutronium_antimatter_fuel_rod"))
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.ANNIHILATION_CONSTRAINER)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 200000)
+                .inputFluids(GTOMaterials.Radox, 100)
+                .inputFluids(GTOMaterials.CosmicNeutronium, 100)
+                .outputItems(GTOItems.COSMIC_NEUTRONIUM_ANTIMATTER_FUEL_ROD)
+                .EUt(503316480)
+                .duration(2000)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hui_circuit_3"))
                 .inputItems(GTOItems.HUI_CIRCUIT_2)
@@ -295,7 +338,32 @@ final class PrecisionAssembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_processing_unit_core"))
+                .inputItems(TagPrefix.wireFine, GTOMaterials.HeavyQuarkDegenerateMatter, 6)
+                .inputItems(GTOItems.SIMPLE_COSMIC_SOC, 4)
+                .inputItems(TagPrefix.plate, GTOMaterials.DegenerateRhenium, 3)
+                .inputItems(GTOItems.EMPTY_LASER_COOLING_CONTAINER)
+                .inputFluids(GTOMaterials.CosmicComputingMixture, 1000)
+                .inputFluids(GTOMaterials.CosmicSuperconductor, 1000)
+                .inputFluids(GTOMaterials.FullerenePolymerMatrixPulp, 288)
+                .inputFluids(GTOMaterials.QuantumDots, 100)
+                .outputItems(GTOItems.COSMIC_PROCESSING_UNIT_CORE)
+                .EUt(31457280)
+                .duration(3500)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("unaligned_quark_releasing_catalyst"))
+                .inputItems(GTOItems.EMPTY_QUARK_RELEASE_CATALYST_HOUSING)
+                .inputItems(TagPrefix.ingot, GTOMaterials.HeavyQuarkDegenerateMatter, 4)
+                .inputItems(GTOItems.UNSTABLE_STAR)
+                .inputFluids(GTOMaterials.QuarkGluon.getFluid(FluidStorageKeys.PLASMA, 4000))
+                .inputFluids(GTOMaterials.Gluons, 1000)
+                .outputItems(GTOItems.UNALIGNED_QUARK_RELEASING_CATALYST)
+                .EUt(31457280)
+                .duration(600)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("annihilation_constrainer"))
                 .inputItems(GTOItems.HYPERCUBE)
@@ -311,6 +379,18 @@ final class PrecisionAssembler {
                 .save(CoreRecipes.output());
 
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("draconium_antimatter_fuel_rod"))
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.ANNIHILATION_CONSTRAINER)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 200000)
+                .inputFluids(GTOMaterials.FullerenePolymerMatrixPulp, 100)
+                .inputFluids(GTOMaterials.Draconium, 100)
+                .outputItems(GTOItems.DRACONIUM_ANTIMATTER_FUEL_ROD)
+                .EUt(125829120)
+                .duration(2000)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         // PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("zpm_kuangbiao_one_giant_nuclear_fusion_reactor"))
         // .inputItems(GTMultiMachines.FUSION_REACTOR[GTValues.ZPM].asItem(), 16)
@@ -327,6 +407,17 @@ final class PrecisionAssembler {
         // .cleanroom(CleanroomType.CLEANROOM)
         // .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("neutronium_antimatter_fuel_rod"))
+                .inputItems(GTOItems.PELLET_ANTIMATTER, 64)
+                .inputItems(GTOItems.ANNIHILATION_CONSTRAINER)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 200000)
+                .inputFluids(GTOMaterials.Zylon, 100)
+                .inputFluids(GTOMaterials.Neutron, 100)
+                .outputItems(GTOItems.NEUTRONIUM_ANTIMATTER_FUEL_ROD)
+                .EUt(31457280)
+                .duration(2000)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lithography_mask"))
                 .inputItems(TagPrefix.wireFine, GTMaterials.BorosilicateGlass, 64)

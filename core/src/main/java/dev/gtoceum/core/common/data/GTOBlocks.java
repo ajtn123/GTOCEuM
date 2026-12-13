@@ -12,7 +12,6 @@
 // - Glass casings are TransparentBlocks, as GregTech Modern 8's are.
 // - Only the blocks without a block class or behaviour of their own are ported. Left out until their features:
 //   BlazingPyrotheumBlock: BLAZING_PYROTHEUM.
-//   Block (createCleanroomFilter): LAW_FILTER_CASING.
 //   CreateAggregationeCore: CREATE_AGGREGATIONE_CORE.
 //   GelidCryotheumBlock: GELID_CRYOTHEUM.
 //   HappyWaterGodStatue: HAPPY_WATER_GOD_STATUE.
@@ -57,6 +56,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
 import dev.gtoceum.core.common.block.BlockMap;
+import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.block.CoilType;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -91,6 +91,7 @@ public final class GTOBlocks {
     public static final BlockEntry<Block> ACCELERATOR_RF_CHAMBER_CASING_ZPM = casing("accelerator_rf_chamber_casing_zpm");
     public static final BlockEntry<Block> ACCELERATOR_RF_CHAMBER_CASING_UV = casing("accelerator_rf_chamber_casing_uv");
     public static final BlockEntry<Block> ACCELERATOR_RF_CHAMBER_CASING_UHV = casing("accelerator_rf_chamber_casing_uhv");
+    public static final BlockEntry<Block> LAW_FILTER_CASING = cleanroomFilter("law_filter_casing", CleanroomFilterType.FILTER_CASING_LAW);
     public static final BlockEntry<Block> TITAN_STONE = stone("titan_stone");
     public static final BlockEntry<Block> PLUTO_STONE = stone("pluto_stone");
     public static final BlockEntry<Block> IO_STONE = stone("io_stone");

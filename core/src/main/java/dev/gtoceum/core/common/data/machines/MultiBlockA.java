@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 16 machines, 78 builder calls and 2 other statements.
+// - Left out until what they use is ported: 15 machines, 78 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -597,6 +597,37 @@ public final class MultiBlockA {
                             .where('Q', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/molecular_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> QUANTUM_FORCE_TRANSFORMER = multiblock("quantum_force_transformer", "量子操纵者", ElectricMultiblockMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.QUANTUM_FORCE_TRANSFORMER_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .parallelizableOverclock()
+            .block(GTOBlocks.MANIPULATOR)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("quantum_force_transformer").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTOBlocks.SPS_CASING.get()))
+                            .where('B', blocks(GTOBlocks.FORCE_FIELD_GLASS.get()))
+                            .where('C', blocks(GTOBlocks.QUANTUM_FORCE_TRANSFORMER_COIL.get()))
+                            .where('D', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('E', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('F', blocks(GTOBlocks.QUANTUM_GLASS.get()))
+                            .where('G', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('H', blocks(GTOBlocks.SPACETIME_BENDING_CORE.get()))
+                            .where('I', blocks(GTOBlocks.SPACETIME_CONTINUUM_RIPPER.get()))
+                            .where('J', blocks(GTOBlocks.LAW_FILTER_CASING.get()))
+                            .where('K', blocks(GTOBlocks.MANIPULATOR.get()))
+                            .where('L', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .wherePart('N', blocks(GTOBlocks.MANIPULATOR.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/manipulator"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_COMPLEX = multiblock("chemical_complex", "化工复合体", CoilCrossRecipeMultiblockMachine::createCoilParallel)

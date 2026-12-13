@@ -8,10 +8,11 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -23,5 +24,13 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.BREWING_RECIPES;
 final class Brewing {
 
     public static void init() {
+        BREWING_RECIPES.recipeBuilder(CoreRecipes.id("dragon_blood"))
+                .inputItems(GTOItems.DRAGON_CELLS)
+                .inputFluids(GTMaterials.SterileGrowthMedium, 1000)
+                .outputFluids(GTOMaterials.DragonBlood.getFluid(1000))
+                .EUt(480)
+                .duration(6000)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
     }
 }

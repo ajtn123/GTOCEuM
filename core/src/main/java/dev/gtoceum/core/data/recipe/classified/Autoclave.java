@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -107,6 +109,15 @@ final class Autoclave {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("draconium_dust"))
+                .notConsumable(GTOTagPrefix.NANITES, GTOMaterials.Enderium, 64)
+                .inputItems(GTOItems.DRACONIUM_DIRT)
+                .inputFluids(GTOMaterials.DragonElement, 1000)
+                .outputItems(TagPrefix.dust, GTOMaterials.Draconium)
+                .EUt(125829120)
+                .duration(200)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("prescient_crystal"))
                 .inputItems(GTOItems.VIBRANT_CRYSTAL)

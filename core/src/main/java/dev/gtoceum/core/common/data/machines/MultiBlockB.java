@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines and 16 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 14 machines and 18 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -252,6 +252,42 @@ public final class MultiBlockB {
                             .where('M', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/corrosion_proof_casing"), GTCEu.id("block/multiblock/gcym/large_brewer"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> MICROORGANISM_MASTER = multiblock("microorganism_master", "微生物之主", CrossRecipeMultiblockMachine::createHatchParallel)
+            .nonYAxisRotation()
+            .recipeTypes(INCUBATOR_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .block(GTBlocks.CASING_PTFE_INERT)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("microorganism_master").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_PTFE_INERT.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', controller(definition))
+                            .where('C', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('D', blocks(GTOBlocks.LAW_FILTER_CASING.get()))
+                            .where('E', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('F', blocks(GTOBlocks.HIGH_ENERGY_ULTRAVIOLET_EMITTER_CASING.get()))
+                            .where('G', blocks(GTBlocks.CASING_HSSE_STURDY.get()))
+                            .where('H', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('I', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('J', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('K', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('L', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('M', blocks(GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get()))
+                            .where('N', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get()))
+                            .where('O', blocks(Blocks.SPONGE))
+                            .where('P', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('Q', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('R', GTOPredicates.frame(GTMaterials.Naquadria))
+                            .where('S', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LIGHTNING_ROD = multiblock("lightning_rod", "引雷针", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())

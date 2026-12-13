@@ -7,7 +7,7 @@ Writes:
   behaviour of their own. The others are listed in its header and wait for the features that use them.
 - Blockstates and models, copied from GTOCore's generated resources, with the 26.1 client item definitions. Blocks whose
   models GTOCore made by hand get none, until GTO answers about its assets; the hermetic casings and coils get models
-  made the way GregTech Modern 8 makes its own.
+  and the cleanroom filters get models made the way GregTech Modern 8 makes its own.
 - Loot tables that drop the block itself, as GTOCore's default block loot does.
 - Block tags, copied from GTOCore's generated data. GTOCore's pickaxe-and-wrench casings use GregTech Modern 8's
   gtceu:mineable/pickaxe_or_wrench, as GregTech's own casings do, and Forge tags become common (c) tags.
@@ -38,6 +38,8 @@ ACTIVE = {'createActiveCasing', 'createAcceleratorCoil'}
 # GTOCore block() chains that a plain block keeps: properties are kept, the rest is data or done by CoreBlocks.
 PLAIN_BLOCK_CALLS = {'properties', 'tag', 'blockstate', 'item', 'simpleItem', 'build', 'register', 'addLayer'}
 PLAIN_FACTORIES = {'Block::new', 'RotatedPillarBlock::new'}
+# GTOCore's cleanroom filter casings and their filter types in core's CleanroomFilterType
+FILTER_TYPES = {'LAW_FILTER_CASING': 'FILTER_CASING_LAW'}
 VOLTAGE_NAMES = ['ulv', 'lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv', 'uev', 'uiv', 'uxv', 'opv', 'max']
 
 HEADER = '''\
@@ -70,6 +72,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
 import dev.gtoceum.core.common.block.BlockMap;
+import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.block.CoilType;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -120,6 +123,11 @@ def port():
             declare('ActiveBlock', field, block_id, f'active("{block_id}")')
         elif helper == 'createActiveTierCasing':
             declare('ActiveBlock', field, block_id, f'active("{block_id}", {args[4]}, {args[5]})')
+        elif helper == 'createCleanroomFilter':
+            # GTOLib's filter helper takes no arguments: the field names the block and its filter type
+            block_id = field.lower()
+            declare('Block', field, block_id,
+                    f'cleanroomFilter("{block_id}", CleanroomFilterType.{FILTER_TYPES[field]})', 'filter')
         elif helper == 'createStoneBlock':
             declare('Block', field, block_id, f'stone("{block_id}")')
         elif helper == 'createSandBlock':
@@ -216,6 +224,12 @@ def resources(blocks, out):
             models[f'{NS}:block/{block_id}_active'] = {
                 'parent': 'gtceu:block/cube_2_layer/all',
                 'textures': {'bot_all': texture, 'top_all': texture + '_bloom'}}
+        elif kind == 'filter':
+            # GregTech Modern 8's createCleanroomFilterModel
+            blockstate = {'variants': {'': {'model': f'{NS}:block/{block_id}'}}}
+            models[f'{NS}:block/{block_id}'] = {
+                'parent': 'minecraft:block/cube_all',
+                'textures': {'all': f'{NS}:block/casings/cleanroom/{block_id}'}}
         elif kind != 'generated':
             # GregTech Modern 8's createHermeticCasingModel
             voltage = f'gtceu:block/casings/voltage/{kind[1]}/'
@@ -257,6 +271,10 @@ def tags(blocks, out):
                 tagged.setdefault(tag_id(f'{ns}:{name}'), []).append(value.split(':', 1)[1])
     pickaxe = set(tagged.pop('minecraft:mineable/pickaxe', []))
     wrench = set(tagged.pop('c:mineable/wrench', []))
+    # GregTech Modern 8's filter helper tags its filters pickaxe-or-wrench; GTOCore's data has only the wrench tag
+    filters = {i for i, kind in blocks.items() if kind == 'filter'}
+    pickaxe |= filters
+    wrench |= filters
     for tag, ids in (('gtceu:mineable/pickaxe_or_wrench', pickaxe & wrench),
                      ('minecraft:mineable/pickaxe', pickaxe - wrench), ('c:mineable/wrench', wrench - pickaxe)):
         if ids:

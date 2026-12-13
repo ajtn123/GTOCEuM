@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.block.ActiveBlock;
+import com.gregtechceu.gtceu.api.block.IFilterType;
 import com.gregtechceu.gtceu.api.block.ICoilType;
 import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -16,6 +17,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -72,6 +74,18 @@ public final class CoreBlocks {
     /** A hermetic casing of a voltage tier, named as GregTech names its own. */
     public static BlockEntry<Block> hermetic(int tier, Int2ObjectMap<Supplier<?>> tiers) {
         return tier(casing(GTValues.VNL[tier] + "_hermetic_casing"), tiers, tier);
+    }
+
+    /** A cleanroom filter casing, registered with GregTech's filters as GregTech registers its own. */
+    public static BlockEntry<Block> cleanroomFilter(String id, IFilterType type) {
+        var entry = REGISTRATE.block(id, Block::new)
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .properties(p -> p.strength(2.0f, 8.0f).sound(SoundType.METAL)
+                        .isValidSpawn((state, level, pos, entity) -> false))
+                .item(BlockItem::new).build()
+                .register();
+        GTCEuAPI.CLEANROOM_FILTERS.put(type, entry);
+        return entry;
     }
 
     /** A natural stone block. */

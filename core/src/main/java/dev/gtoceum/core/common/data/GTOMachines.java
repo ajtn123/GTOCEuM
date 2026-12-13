@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 122 machines, 28 builder calls and 4 other statements.
+// - Left out until what they use is ported: 120 machines, 32 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -238,6 +238,20 @@ public final class GTOMachines {
             .abilities(PartAbility.STEAM)
             .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/" + "steam_hatch")))
             .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> STERILE_CLEANING_MAINTENANCE_HATCH = machine("sterile_cleaning_maintenance_hatch", "无菌维护仓", holder -> new CMHatchPartMachine(holder, CMHatchPartMachine.STERILE_DUMMY_CLEANROOM))
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(7, GtoceumCore.id("block/machine/part/maintenance.sterile_cleaning")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> LAW_CLEANING_MAINTENANCE_HATCH = machine("law_cleaning_maintenance_hatch", "绝对洁净维护仓", holder -> new CMHatchPartMachine(holder, CMHatchPartMachine.LAW_DUMMY_CLEANROOM))
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(10, GtoceumCore.id("block/machine/part/maintenance.law_cleaning")))
             .register();
 
     public static final MachineEntry<MachineDefinition> GRAVITY_HATCH = machine("gravity_hatch", "重力控制维护仓", GravityHatchPartMachine::new)

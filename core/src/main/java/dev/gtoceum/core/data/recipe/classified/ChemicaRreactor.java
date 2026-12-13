@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 40 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 38 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
@@ -2513,6 +2515,17 @@ final class ChemicaRreactor {
                 .duration(780)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_superconductor"))
+                .inputItems(TagPrefix.dust, GTOMaterials.RheniumHassiumThalliumIsophtaloylbisdiethylthioureaHexaf, 125)
+                .inputItems(TagPrefix.dust, GTOMaterials.ActiniumSuperhydride, 39)
+                .inputItems(TagPrefix.dust, GTOMaterials.ChargedCaesiumCeriumCobaltIndium, 14)
+                .inputFluids(GTOMaterials.LightQuarks, 10000)
+                .inputFluids(GTOMaterials.FreeAlphaGas, 1000)
+                .outputFluids(GTOMaterials.CosmicSuperconductor.getFluid(10000))
+                .EUt(125829120)
+                .duration(600)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("stellar_energy_rocket_fuel"))
                 .inputItems(TagPrefix.dust, GTMaterials.NaquadahEnriched)
@@ -2529,6 +2542,17 @@ final class ChemicaRreactor {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("charged_lepton_trap_crystal"))
+                .notConsumable(GTOTagPrefix.NANITES, GTOMaterials.Starmetal)
+                .inputItems(GTOItems.LEPTON_TRAP_CRYSTAL)
+                .inputItems(TagPrefix.dustSmall, GTOMaterials.Vibranium, 2)
+                .inputFluids(GTOMaterials.FreeElectronGas, 1000)
+                .inputFluids(GTOMaterials.HeavyLeptonMixture, 1000)
+                .outputItems(GTOItems.CHARGED_LEPTON_TRAP_CRYSTAL)
+                .EUt(491520)
+                .duration(240)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("potassium_ethylate_dust"))
                 .circuitMeta(2)
