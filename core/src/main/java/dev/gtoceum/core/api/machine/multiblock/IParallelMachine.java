@@ -26,6 +26,14 @@ public interface IParallelMachine {
      */
     RecipeModifier PARALLEL_OR_HATCH = IParallelMachine::parallelOrHatch;
 
+    /**
+     * GregTech Odyssey's fork's accurate parallel: runs a recipe as many times as the limit, the inputs and the
+     * power allow, without overclocking.
+     */
+    static RecipeModifier accurateParallel(long limit) {
+        return (machine, recipe) -> parallel(machine, recipe, limit);
+    }
+
     /** How many times the machine may run a recipe at once. */
     long getParallelLimit();
 

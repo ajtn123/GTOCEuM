@@ -23,6 +23,14 @@ public class CoilCrossRecipeMultiblockMachine extends CoilMultiblockMachine {
     }
 
     /**
+     * GTOLib's coil parallel machine with unlimited recipe threads. This stand-in runs one recipe at a time, so it
+     * is the coil parallel machine.
+     */
+    public static CoilCrossRecipeMultiblockMachine createInfiniteCoilParallel(BlockEntityCreationInfo info) {
+        return createCoilParallel(info);
+    }
+
+    /**
      * A machine whose parallel limit doubles for every 900 K of its temperature, refusing recipes hotter than it. With
      * the voltage bonus, each voltage tier above MV adds 100 K.
      */

@@ -91,7 +91,7 @@ DROPPABLE = {
     'itemProp', 'editableUI', 'additionalDisplay',
     # Behaviour GTOLib adds
     'mountedOn', 'onWorking', 'beforeWorking', 'recipeModifier', 'recipeModifiers', 'slots', 'upgradable', 'maxTier',
-    'recoveryStacks',
+    'recoveryStacks', 'recoveryStaticItems',
     # Structure modules and part options
     'atPort', 'port', 'portBefore', 'portAfter', 'or', 'addTooltips', 'setPreviewCount',
 }
@@ -199,6 +199,10 @@ def port(source, index, known):
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
     text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
     text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
+    # GregTech Odyssey's fork's accurate parallel modifier: the core's, as GregTech Modern 8 has none
+    if re.search(r'\bRecipeModifier\.accurateParallel\(', text):
+        text = re.sub(r'\bRecipeModifier\.accurateParallel\(', 'IParallelMachine.accurateParallel(', text)
+        text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.IParallelMachine')
     # A machine's recipe type compared with one of the type fields: GregTech Modern 8's fields hold the type's entry
     text = re.sub(r'(\.getRecipeType\(\)\s*[!=]=\s*GTO?RecipeTypes\.[A-Z0-9_]+)\b(?!\.get\()', r'\1.get()', text)
     # A helper's recipe type parameter takes the type's entry, which registration resolves once types are registered;

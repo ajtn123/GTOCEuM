@@ -7,12 +7,14 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 12 machines and 24 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 11 machines and 26 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+
+import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
@@ -529,4 +531,22 @@ public final class MultiBlockH {
             .register();
 
     // 砖窑
+    public static final MachineEntry<MultiblockMachineDefinition> BRICK_KILN = multiblock("brick_kiln", "砖窑", NoEnergyMultiblockMachine::new)
+            .nonYAxisRotation()
+            .recipeModifiers(IParallelMachine.accurateParallel(8))
+            .recipeTypes(GTORecipeTypes.BRICK_FURNACE_RECIPES)
+            .block(GTBlocks.CASING_PRIMITIVE_BRICKS)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("brick_kiln").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get())
+                                    .or(abilities(IMPORT_FLUIDS, IMPORT_ITEMS, EXPORT_ITEMS, STEAM_IMPORT_ITEMS, STEAM_EXPORT_ITEMS)))
+                            .where('B', blocks(Blocks.BRICKS))
+                            .where('C', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get()))
+                            .where('D', blocks(Blocks.STONE_BRICKS))
+                            .where('E', controller(definition)))
+                    .build())
+            .workableCasingRenderer(
+                    GTCEu.id("block/casings/solid/machine_primitive_bricks"), GtoceumCore.id("block/machines/heater/basic"))
+            .register();
 }

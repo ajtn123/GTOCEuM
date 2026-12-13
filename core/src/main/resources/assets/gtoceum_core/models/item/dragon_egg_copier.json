@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/dragon_egg_copier",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/extreme_strength_tritanium_casing"
+  }
+}

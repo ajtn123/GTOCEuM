@@ -56,6 +56,7 @@ import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockB;
+import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
@@ -127,7 +128,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 149;
+    private static final int MIN_PORTED_MULTIBLOCKS = 153;
     /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -188,6 +189,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkUpperPurificationUnits);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_coil_temperature"),
                     MachinePortTest::checkCoilTemperature);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_brick_kiln"),
+                    MachinePortTest::checkBrickKiln);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -965,6 +968,18 @@ public final class MachinePortTest {
         int bonus = 100 * Math.max(0, furnace.getTier() - GTValues.MV);
         helper.assertTrue(furnace.getTemperature() == coil + bonus,
                 "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
+        helper.succeed();
+    }
+
+    /** The Brick Kiln forms from bricks and runs the brick furnace recipes without energy. */
+    private static void checkBrickKiln(GameTestHelper helper) {
+        var kiln = form(helper, MultiBlockH.BRICK_KILN.get());
+        helper.assertTrue(kiln.isFormed(), "The Brick Kiln must form from its previewed blocks");
+        helper.assertTrue(kiln instanceof dev.gtoceum.core.api.machine.multiblock.NoEnergyMultiblockMachine,
+                "The Brick Kiln is a multiblock without energy");
+        var workable = (com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine) kiln;
+        helper.assertTrue(workable.getRecipeType() == dev.gtoceum.core.common.data.GTORecipeTypes.BRICK_FURNACE_RECIPES.get(),
+                "The Brick Kiln runs the brick furnace recipes");
         helper.succeed();
     }
 

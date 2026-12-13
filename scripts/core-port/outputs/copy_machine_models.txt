@@ -13,6 +13,7 @@ src/main/resources/assets/gtoceum_core/blockstates/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/blockstates/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/blaze_blast_furnace.json
+src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_plant.json
@@ -29,9 +30,11 @@ src/main/resources/assets/gtoceum_core/blockstates/crystal_builder.json
 src/main/resources/assets/gtoceum_core/blockstates/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/blockstates/decay_hastener.json
 src/main/resources/assets/gtoceum_core/blockstates/degassing_control_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/desulfurizer.json
 src/main/resources/assets/gtoceum_core/blockstates/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/blockstates/disassembly.json
 src/main/resources/assets/gtoceum_core/blockstates/dissolution_core.json
+src/main/resources/assets/gtoceum_core/blockstates/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_cooking.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/element_copying.json
@@ -147,6 +150,7 @@ src/main/resources/assets/gtoceum_core/blockstates/large_steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_storage_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/blockstates/large_void_miner.json
+src/main/resources/assets/gtoceum_core/blockstates/lava_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/law_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lens_housing.json
@@ -493,6 +497,7 @@ src/main/resources/assets/gtoceum_core/items/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/items/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/blaze_blast_furnace.json
+src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
 src/main/resources/assets/gtoceum_core/items/chemical_plant.json
@@ -509,9 +514,11 @@ src/main/resources/assets/gtoceum_core/items/crystal_builder.json
 src/main/resources/assets/gtoceum_core/items/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/items/decay_hastener.json
 src/main/resources/assets/gtoceum_core/items/degassing_control_hatch.json
+src/main/resources/assets/gtoceum_core/items/desulfurizer.json
 src/main/resources/assets/gtoceum_core/items/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/items/disassembly.json
 src/main/resources/assets/gtoceum_core/items/dissolution_core.json
+src/main/resources/assets/gtoceum_core/items/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/items/electric_cooking.json
 src/main/resources/assets/gtoceum_core/items/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/items/element_copying.json
@@ -627,6 +634,7 @@ src/main/resources/assets/gtoceum_core/items/large_steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/items/large_steam_storage_tank.json
 src/main/resources/assets/gtoceum_core/items/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/items/large_void_miner.json
+src/main/resources/assets/gtoceum_core/items/lava_furnace.json
 src/main/resources/assets/gtoceum_core/items/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/law_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/lens_housing.json
@@ -1017,6 +1025,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/
 src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln.json
+src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex.json
@@ -1081,6 +1094,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/decay_hastener/part_
 src/main/resources/assets/gtoceum_core/models/block/machine/decay_hastener/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/degassing_control_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/models/block/machine/disassembly.json
 src/main/resources/assets/gtoceum_core/models/block/machine/disassembly/part_0.json
@@ -1092,6 +1110,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/par
 src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking/part_1.json
@@ -1576,6 +1599,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/par
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lava_furnace.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lava_furnace/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lava_furnace/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lava_furnace/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lava_furnace/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/law_cleaning_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/law_configuration_cleaning_maintenance_hatch.json
@@ -2796,6 +2824,7 @@ src/main/resources/assets/gtoceum_core/models/item/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/models/item/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/blaze_blast_furnace.json
+src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_plant.json
@@ -2812,9 +2841,11 @@ src/main/resources/assets/gtoceum_core/models/item/crystal_builder.json
 src/main/resources/assets/gtoceum_core/models/item/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/models/item/decay_hastener.json
 src/main/resources/assets/gtoceum_core/models/item/degassing_control_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/desulfurizer.json
 src/main/resources/assets/gtoceum_core/models/item/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/models/item/disassembly.json
 src/main/resources/assets/gtoceum_core/models/item/dissolution_core.json
+src/main/resources/assets/gtoceum_core/models/item/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/models/item/electric_cooking.json
 src/main/resources/assets/gtoceum_core/models/item/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/element_copying.json
@@ -2930,6 +2961,7 @@ src/main/resources/assets/gtoceum_core/models/item/large_steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_storage_tank.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/models/item/large_void_miner.json
+src/main/resources/assets/gtoceum_core/models/item/lava_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/law_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/law_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lens_housing.json

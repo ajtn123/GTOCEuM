@@ -7,13 +7,15 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 12 machines, 92 builder calls and 2 other statements.
+// - Left out until what they use is ported: 10 machines, 94 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+
+import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
@@ -511,6 +513,24 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/casings/oxidation_resistant_hastelloy_n_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> LAVA_FURNACE = multiblock("lava_furnace", "熔岩炉", ElectricMultiblockMachine::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.LAVA_FURNACE_RECIPES)
+            .overclock()
+            .block(GTBlocks.CASING_BRONZE_BRICKS)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("lava_furnace").build())
+                    .symbols(Symbols.create()
+                            .where('A', controller(definition))
+                            .wherePart('D', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                                    .or(autoAbilities(definition.getRecipeTypes())))
+                            .where('M', abilities(MUFFLER))
+                            .where('C', blocks(GTBlocks.FIREBOX_BRONZE.get()))
+                            .where(' ', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/multiblock/steam_oven"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_GAS_COLLECTOR = multiblock("large_gas_collector", "大型集气室", CustomParallelMultiblockMachine.createParallel(m -> 100000))
             .noneRotation()
             .recipeTypes(GTORecipeTypes.LARGE_GAS_COLLECTOR_RECIPES)
@@ -659,6 +679,28 @@ public final class MultiBlockA {
                             .where('L', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/machines/chemical_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DRAGON_EGG_COPIER = multiblock("dragon_egg_copier", "龙蛋复制机", ElectricMultiblockMachine::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.DRAGON_EGG_COPIER_RECIPES)
+            .parallelizableTooltips()
+            .perfectOCTooltips()
+            .parallelizablePerfectOverclock()
+            .block(GTOBlocks.DRAGON_STRENGTH_TRITANIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("dragon_egg_copier").build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTOBlocks.DRAGON_STRENGTH_TRITANIUM_CASING.get())
+                                    .setMinGlobalLimited(10)
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('c', blocks(GTOBlocks.MAGIC_CORE.get()))
+                            .where('d', abilities(MUFFLER)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/extreme_strength_tritanium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_CRACKER = multiblock("large_cracker", "大型裂化机", CoilMultiblockMachine.createCoilMachine(false, false))
