@@ -1,6 +1,24 @@
 # Applied Energistics in GTOCEuM Core
 
-Build the [AE2 fork](forks/applied-energistics-2.md) and the GregTech fork before building core. The integration uses the regular ExtendedAE JAR. Core registers the new machines, parts and items when the AE2 fork is present. They are available from the core machine creative tab. Survival recipes, quest mappings and Ancient World archaeology belong to the progression pass.
+Build the [AE2 fork](forks/applied-energistics-2.md) and the GregTech fork before building core. The integration uses the regular ExtendedAE JAR. Core registers the new machines, parts and items when the AE2 fork is present. They are available from the core machine creative tab. Core loads the Ancient World and the normal progression recipes alongside these blocks. Quest mappings remain open. See the [add-on comparison](ae-addons.md) for ExtendedAE, wireless terminal and card support.
+
+## Ancient World and meteorites
+
+Craft the Ancient Reactor Core with a Pulsating Alloy block in the center, steel plates in the corners and gold plates on the four sides. Place the core in the center of a horizontal 3×3 layer in the Overworld. Put diamond blocks in the corners and steel blocks on the four sides. Use the core with an empty hand. The Return Anchor at the destination takes you back to a clear space above the reactor in that column, or to a safe surface if the reactor is gone.
+
+Search for Certus Quartz between Y 20 and 120 in the Ancient World. Look between the quartzite and barite layers for suspicious Sky Stone. Brush it to get one of seven equally weighted rewards. The four presses are Logic, Calculation, Engineering and Silicon. The other rewards are the Fluix Upgrade Smithing Template, a Certus Quartz Crystal and a Fluix Crystal. Larger Sky Stone deposits form separately.
+
+The [built-in data pack](../core/src/main/resources/ae_progression) loads only with the AE2 fork. GTO sets ordinary meteorite structure frequency to zero. The [AE quest](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5edd56b539405cb840797ec9fd636bc71886342/src/main/java/com/gtocore/data/quest/chapter/AeChapter.java) directs players to the [Ancient World veins](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5edd56b539405cb840797ec9fd636bc71886342/src/main/java/com/gtocore/common/data/GTOOres.java). The Ars Meteorites summoning recipe is separate. Its Singularity and Fluix Pearl formula already matches GTO's model, cost and eleven layers.
+
+[AncientWorld](../core/src/main/java/dev/gtoceum/core/ae/AncientWorld.java) uses Overworld terrain with a single custom biome. It keeps the reactor's X and Z coordinates and places a return block above the terrain instead of building a bunker at a fixed destination. The original deposit generator wasn't available. Certus deposits attempt placement every two chunks on average, Sky Stone every four. One in twelve selected Certus vein blocks becomes brushable. These are tuning choices. Other Ancient World ores, ruins, quest triggers and later dimensions remain separate work.
+
+## Survival recipes
+
+The [generator](../scripts/core-port/port_ae.py) converts 60 normal-preset recipes plus 10 with ExtendedAE and one with ME Requester. [AEProgression](../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the wireless access controller, Pattern Wildcard and both specialized pattern buffers. The wired Facility terminal already comes from the general Vanilla loader. Including that recipe gives 65 in core alone and 76 in the staged pack. The cable gates also use three existing GregTech assembler and loom recipes. Replacements remove the corresponding shortcut only when core saved the new recipe. Block and part conversions and press duplication remain available.
+
+The progression covers processors, 1K–256M components, storage and crafting cores, both terminal workflows, the computer, disk systems and Tesseract. It uses the ordinary interface for the first tier, Quantum Rings in the advanced Tesseract and a Memory Card in place of the coordinate card. The two buffers upgrade a GregTech ME Pattern Buffer. The 2-in-1 part uses ExtendedAE's pattern access part when present and AE2's part otherwise.
+
+The scope excludes expert and mana variants, the quest detector, higher-tier interfaces and acceleration cards, Universal Terminal page combinations and custom infinity cells. Research gates still need a pack-wide implementation. Recipe registration tests do not prove that every ingredient is reachable in a survival playthrough.
 
 ## Player workflows
 
@@ -28,8 +46,10 @@ The computer uses a connected bank in place of the old fixed structure. T1 throu
 
 ## Verification and limits
 
-Run `runGameTestServer` in core, then repeat with `-Pgame_run_root=<staged root> -Ppack_smoke_reload=true`. The five `ae_*` tests in [NetworkTest](../core/src/gameTest/java/dev/gtoceum/core/ae/NetworkTest.java) exercise large item and fluid transfers, disk movement, array capacity loss, stock subtraction, CPU limits, wireless revocation and reconnection, saved views, template conversion, catalyst protection, target removal and transactional pipe extraction.
+Run `runGameTestServer` in core, then repeat with `-Pgame_run_root=<staged root> -Ppack_smoke_reload=true`. The original five `ae_*` tests in [NetworkTest](../core/src/gameTest/java/dev/gtoceum/core/ae/NetworkTest.java) exercise large item and fluid transfers, disk movement, array capacity loss, stock subtraction, CPU limits, wireless revocation and reconnection, saved views, template conversion, catalyst protection, target removal and transactional pipe extraction.
+
+Three additional [progression tests](../core/src/gameTest/java/dev/gtoceum/core/ae/ProgressionTest.java) check the seven rewards over 256 seeds, brush completion, disabled crater placement, recipe gates and ingredients, and installed add-on capabilities. In a separate fresh client world, a reactor round trip succeeded. An 81-chunk sample contained 40 suspicious blocks, 196 Certus ore and 2,270 Sky Stone. Brushing a generated block produced a Silicon Press.
 
 A disposable client with JEI 29.54.0.123 passed a synthetic processing layout through AE2's JEI transfer handler, delivered the encoded pattern to a provider and switched views both ways. The provider had 13 stone and 750 mB of water as inputs and two diamonds as output. This checks transfer quantities independently of GT's JEI recipe displays.
 
-The solar dimension is pending. AE2 tests simulate a policy change between two existing levels. Wireless add-ons with independent access logic still need separate checks. A live multiplayer factory, restart during a running machine job, and large wildcard recipe sets remain integration tests.
+The solar dimension is pending. AE2 tests simulate a policy change between two existing levels. Wireless add-ons with independent access logic still need separate permission checks. A live multiplayer factory, restart during a running machine job, and large wildcard recipe sets remain integration tests.

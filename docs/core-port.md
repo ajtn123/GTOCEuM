@@ -222,12 +222,14 @@ The names, which also name each type's default recipe category, come from GTOCor
 
 ## Recipes
 
+The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-preset recipes from the project root with `python -I scripts/core-port/port_ae.py original/GTOCore-Main core`. The script reuses the general converter and writes only `GeneratedAERecipes.java`. Handwritten machine recipes and the list of upstream shortcuts live in `AEProgression.java`.
+
 `scripts/core-port/port_recipes.py` ports GTOCore's own recipe loaders (`data/recipe/`) into `dev.gtoceum.core.data.recipe`. `CoreRecipeLoader` runs them in GTOCore's order from `CoreGTAddon.addRecipes`, after GregTech's loaders and before recycling. The script:
 - points imports to the classes on core's compile classpath, which `scripts/core-port/classpath.init.gradle` prints. GTOLib's helpers become the core's stand-ins: `RLUtils`, `RegistriesUtils` and `TagUtils` in `dev.gtoceum.core.utils`, and `GTORules` in `dev.gtoceum.core.config`. `GTORules` holds only the rules the recipes read, fixed at GTOCore's default normal preset. It also writes `GTORecipeDataKeys`;
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-From GTOCore's 158 loader files the core adds 3,379 recipes in the pack. 1,104 recipes and 695 other statements are left out, mostly for machines, research, mods the pack does not have, the AE2 integration, recipe conditions and GTOLib builder features such as catalysts, lenses and the law cleanroom.
+The general converter adds 3,379 recipes from GTOCore's 158 loader files. Its initial pass left out 1,104 recipes and 695 other statements. The separate AE2 loader adds 75 recipes in the staged pack, bringing the combined total to 3,454.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -244,7 +246,7 @@ From GTOCore's 158 loader files the core adds 3,379 recipes in the pack. 1,104 r
 
 **Not yet ported:**
 - GTOCore's copies of GregTech's loaders (`gtm/`, the `generated/` handlers, `ForEachMaterial`, `GenerateDisassembly`, `misc/ComponentRecipes`) and `RecipeFilter`. Each copy needs a check for deliberate gameplay changes against GregTech Modern 8's loaders;
-- other mods' recipes (`magic/`, `mod/`, `ae2/`, `builder/`);
+- other mods’ recipes (`magic/`, `mod/`, `builder/`) and the remaining [AE2 variants](core-ae.md#survival-recipes)
 - recipe conditions, recipe categories and research.
 
 GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few recipes the adaptations above recover, and that GregTech's `plasma_generator/tin` is replaced.
@@ -253,7 +255,7 @@ GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few r
 
 `scripts/core-port/port_machines.py` ports GTOCore's machine definitions (`common/data/GTOMachines.java` and `common/data/machines/`) into `dev.gtoceum.core.common.data`. `GtoceumCore` runs `GTOMachines.init()` after the recipe types, with the core's machine creative tab selected. The script reuses `port_recipes.py`'s import mapping and compile loop. At each compile error it leaves out the innermost builder call that only adds to a machine, such as a tooltip, a renderer, a part option or a structure module. Otherwise it leaves out the whole definition. [`core-port-machines.md`](core-port-machines.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those machines back.
 
-Not yet: the mana machines (Botania is not in the pack), the AE2 machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (`GCYMMachines`, `GTMachineModify`), and the space station protocols and modules (`StationModules`, `Towers`, `GTOMachineProtocols`).
+Remaining work includes the mana machines that depend on Botania, additional AE2 machines beyond the [core integration](core-ae.md), GTOCore's copies and changes of GregTech's machines (`GCYMMachines`, `GTMachineModify`), and the space station protocols and modules (`StationModules`, `Towers`, `GTOMachineProtocols`).
 
 **Stand-ins.** GTOLib is closed, and GTOCore's GregTech fork's structure API is not in GregTech Modern 8, so the core has stand-ins named as GTOCore uses them, written from that usage:
 - `api.pattern`: `Structure`, `Piece`, `Symbols`, `Slot`, `PortKey`, `ParamKey` and `MultiBlockFileReader` build GregTech Modern 8 patterns from GTOCore's structures. A piece's aisles become the pattern's slices. `MultiBlockFileReader` reads GTOCore's 234 `.mbs` structure files, which the core ships in `gtoceum_core/pattern/`. `GTOPredicates` and `StructureModuleKeys` are ported;
