@@ -328,6 +328,6 @@ Rerun it after porting anything with names. GTO's built language file names 76 m
 
 ## Verification
 
-Before building core, run `publishToMavenLocal` in `mods/modularui` and then in `mods/gregtech-modern`. Build the AE2 fork with `jar` in `mods/applied-energistics-2`. Staging skips sources and Javadoc JARs. See [AE2 gameplay and tests](core-ae.md).
+Before building core, run `publishToMavenLocal` in `mods/modularui` and then in `mods/gregtech-modern`. Build the AE2 fork with `jar` in `mods/applied-energistics-2`. Staging skips sources and Javadoc JARs. See [AE2 gameplay and tests](core-ae.md). Gradle extracts the compile-only AE2WTLib API from the staged download cache or fetches the pinned parent JAR from CurseMaven. It verifies the pack hash before extracting the API. Standalone runs retain the native AE2 terminal.
 
 The pack smoke test (`scripts/stage-pack.ps1 -BuildLocalMods` with `JAVA_HOME` set to JDK 25, then `dev.ps1 runGameTestServer "-Pgame_run_root=<runRoot>"` in `core/`) runs the core's GameTests in the full pack. Each step adds GameTests for what it ports. `gtoceum_core:gto_materials` checks that every declared material registers, and checks Desh's properties, element, ingot item and Chinese name. `gtoceum_core:gto_tag_prefixes` checks a catalyst's durability, component parts, copper's curved plate and both language files. `gtoceum_core:gto_material_edits` checks the edits to GregTech's materials.
