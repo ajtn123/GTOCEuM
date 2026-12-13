@@ -67,6 +67,9 @@ public final class NetworkTest {
             tests.register(CoreAE.id("ae_computer"), NetworkTest::computer);
             tests.register(CoreAE.id("ae_routing"), NetworkTest::routing);
             tests.register(CoreAE.id("ae_patterns"), NetworkTest::patterns);
+            tests.register(CoreAE.id("ae_archaeology"), ProgressionTest::archaeology);
+            tests.register(CoreAE.id("ae_progression"), ProgressionTest::recipes);
+            tests.register(CoreAE.id("ae_addons"), ProgressionTest::addons);
         });
     }
 

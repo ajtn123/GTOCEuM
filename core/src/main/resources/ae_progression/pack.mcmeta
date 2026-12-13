@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "GTOCEuM Ancient World and AE2 archaeology",
+    "min_format": [101, 1],
+    "max_format": [101, 1]
+  }
+}

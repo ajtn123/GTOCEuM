@@ -20,21 +20,33 @@ import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class CoreAE {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GtoceumCore.ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
+    private static final DeferredRegister<Feature<?>> FEATURES =
+            DeferredRegister.create(Registries.FEATURE, GtoceumCore.ID);
+    static final DeferredBlock<AncientWorld.Reactor> REACTOR = BLOCKS.registerBlock("ancient_reactor_core",
+            AncientWorld.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 10));
+    static final Supplier<AncientWorld.Reactor> RETURN = BLOCKS.registerBlock("ancient_return_anchor",
+            AncientWorld.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 1200).noLootTable());
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GtoceumCore.ID);
 
@@ -45,6 +57,7 @@ public final class CoreAE {
     public static final Supplier<Item> DRIVE = ITEMS.registerSimpleItem("me_disk", () -> new Item.Properties().stacksTo(1));
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
+    static final List<Supplier<? extends net.minecraft.world.level.block.Block>> STORAGE = new ArrayList<>();
     public static final Supplier<Item> MARKER = ITEMS.registerItem("tesseract_target_marker",
             p -> new TargetMarker(p.stacksTo(1)));
 
@@ -76,11 +89,22 @@ public final class CoreAE {
     }
 
     public static void register(IEventBus bus) {
+        // The upstream AE2 fallback does not register the brushable block or our two feature types.
+        bus.addListener((AddPackFindersEvent event) -> event.addPackFinders(id("ae_progression"),
+                PackType.SERVER_DATA, Component.literal("GTOCEuM AE2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
+        FEATURES.register("ancient_certus", () -> new AncientWorld(true));
+        FEATURES.register("ancient_sky_stone", () -> new AncientWorld(false));
+        FEATURES.register(bus);
+        ITEMS.registerSimpleBlockItem(REACTOR);
         for (int tier = 1; tier <= 5; tier++) {
             var block = BLOCKS.registerSimpleBlock("t" + tier + "_crafting_storage_core",
                     () -> BlockBehaviour.Properties.of().strength(3));
             ITEMS.registerSimpleBlockItem(block);
             CORES.add(block);
+            var storage = BLOCKS.registerSimpleBlock("t" + tier + "_me_storage_core",
+                    () -> BlockBehaviour.Properties.of().strength(3));
+            ITEMS.registerSimpleBlockItem(storage);
+            STORAGE.add(storage);
         }
         for (int size : new int[] {1, 4, 16, 64, 256}) {
             ITEMS.registerItem("cell_component_" + size + "m", p -> new StorageComponentItem(p, size * 1024));
@@ -98,6 +122,11 @@ public final class CoreAE {
             if (NetworkMachine.stormBetween(event.first(), event.second())) event.block();
         });
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) TerminalButtons.init();
+    }
+
+    public static void recipes() {
+        GeneratedAERecipes.init();
+        AEProgression.add();
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {

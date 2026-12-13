@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.ae;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
+import appeng.api.AECapabilities;
+import appeng.api.upgrades.Upgrades;
+import appeng.api.util.AEColor;
+import appeng.block.misc.SuspiciousSkyStoneBlock;
+import appeng.blockentity.networking.CableBusBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import appeng.core.definitions.AEParts;
+import appeng.items.parts.PartItem;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import dev.gtoceum.core.GtoceumCore;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+
+final class ProgressionTest {
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).orElseThrow();
+    }
+
+    static void addons(GameTestHelper helper) {
+        var mods = ModList.get();
+        var level = helper.getLevel();
+        var pos = new BlockPos(2, 2, 2);
+        if (mods.isLoaded("extendedae")) {
+            var provider = BuiltInRegistries.BLOCK.getOptional(Identifier.parse("extendedae:ex_pattern_provider"))
+                    .orElseThrow();
+            helper.setBlock(pos, provider);
+            var at = helper.absolutePos(pos);
+            boolean blockStorage = level.getCapability(AECapabilities.ME_STORAGE, at, Direction.UP) != null;
+            boolean blockInv = level.getCapability(AECapabilities.GENERIC_INTERNAL_INV, at, Direction.UP) != null;
+            var partPos = pos.east();
+            helper.setBlock(partPos, AEBlocks.CABLE_BUS.block());
+            var bus = (CableBusBlockEntity) level.getBlockEntity(helper.absolutePos(partPos));
+            bus.addPart(AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT), null, null);
+            var part = (PartItem<?>) item("extendedae:ex_pattern_provider_part");
+            helper.assertTrue(bus.addPart(part, Direction.UP, null) != null, "Extended pattern provider placement");
+            boolean partStorage = level.getCapability(AECapabilities.ME_STORAGE, bus.getBlockPos(), Direction.UP) != null;
+            boolean partInv = level.getCapability(AECapabilities.GENERIC_INTERNAL_INV, bus.getBlockPos(), Direction.UP) != null;
+            GtoceumCore.LOGGER.info("ExtendedAE provider ME storage block={} part={}, internal inventory block={} part={}",
+                    blockStorage, partStorage, blockInv, partInv);
+            helper.assertTrue(blockInv && partInv, "Missing pattern return inventory");
+        }
+        if (mods.isLoaded("ae2wtlib") && mods.isLoaded("ae2importexportcard")) {
+            for (var id : new String[]{"ae2:wireless_terminal", "ae2:wireless_crafting_terminal",
+                    "ae2wtlib:wireless_pattern_encoding_terminal", "ae2wtlib:wireless_pattern_access_terminal",
+                    "ae2wtlib:wireless_universal_terminal", "extendedae:wireless_ex_pat",
+                    "merequester:wireless_requester_terminal", "gtoceum_core:wireless_facility_terminal"}) {
+                if (!mods.isLoaded(Identifier.parse(id).getNamespace())) continue;
+                var terminal = item(id);
+                int in = Upgrades.getMaxInstallable(item("ae2importexportcard:import_card"), terminal);
+                int out = Upgrades.getMaxInstallable(item("ae2importexportcard:export_card"), terminal);
+                int quantum = Upgrades.getMaxInstallable(item("ae2wtlib:quantum_bridge_card"), terminal);
+                GtoceumCore.LOGGER.info("Wireless upgrades {} import={} export={} quantum={}", id, in, out, quantum);
+                if (id.equals("ae2wtlib:wireless_universal_terminal")) {
+                    helper.assertTrue(in > 0 && out > 0 && quantum > 0, "Universal terminal upgrade support");
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    static void archaeology(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = new BlockPos(2, 2, 2);
+        var absolute = helper.absolutePos(pos);
+        var player = FakePlayerFactory.getMinecraft(level);
+        var brush = new ItemStack(Items.BRUSH);
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, player)
+                .withParameter(LootContextParams.ORIGIN, absolute.getCenter())
+                .withParameter(LootContextParams.TOOL, brush).create(LootContextParamSets.ARCHAEOLOGY);
+        var table = level.getServer().reloadableRegistries().getLootTable(SuspiciousSkyStoneBlock.LOOT_TABLE);
+        var rewards = new HashSet<Item>();
+        for (int i = 1; i <= 256; i++) {
+            var loot = table.getRandomItems(params, i);
+            helper.assertTrue(loot.size() == 1 && loot.getFirst().getCount() == 1, "Expected one archaeology reward");
+            rewards.add(loot.getFirst().getItem());
+        }
+        helper.assertTrue(rewards.equals(Set.of(AEItems.LOGIC_PROCESSOR_PRESS.asItem(),
+                AEItems.ENGINEERING_PROCESSOR_PRESS.asItem(), AEItems.CALCULATION_PROCESSOR_PRESS.asItem(),
+                AEItems.SILICON_PRESS.asItem(), AEItems.FLUIX_UPGRADE_SMITHING_TEMPLATE.asItem(),
+                AEItems.CERTUS_QUARTZ_CRYSTAL.asItem(), AEItems.FLUIX_CRYSTAL.asItem())), "Unexpected loot " + rewards);
+        helper.setBlock(pos, AEBlocks.SUSPICIOUS_SKY_STONE.block());
+        var entity = (BrushableBlockEntity) level.getBlockEntity(absolute);
+        for (int i = 1; i <= 10; i++) entity.brush(level.getGameTime() + i * 20, level, player, Direction.UP, brush);
+        helper.assertTrue(level.getBlockState(absolute).is(AEBlocks.SKY_STONE_BLOCK.block()), "Brushing failed");
+        var structures = level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
+        var placement = (RandomSpreadStructurePlacement) structures.getValue(Identifier.parse("ae2:meteorite")).placement();
+        for (int i = 0; i < 32; ++i) {
+            var candidate = placement.getPotentialStructureChunk(level.getSeed(), i * 32, 0);
+            helper.assertFalse(placement.isStructureChunk(level.getChunkSource().getGeneratorState(),
+                    candidate.x(), candidate.z()), "Ordinary surface meteorites still generate");
+        }
+        helper.succeed();
+    }
+
+    static void recipes(GameTestHelper helper) {
+        var manager = helper.getLevel().getServer().getRecipeManager();
+        var checks = new HashSet<String>();
+        var failures = new ArrayList<String>();
+        AEProgression.replacements().forEach((original, replacement) -> {
+            var id = Identifier.parse(original);
+            if (!ModList.get().isLoaded(id.getNamespace())) return;
+            checks.add(replacement);
+            if (manager.byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent()) failures.add("bypass " + id);
+        });
+        for (var path : new String[] {"shaped/ancient_reactor_core", "shaped/me_disk_box", "shaped/me_disk_storage",
+                "shaped/me_2in1_terminal", "shaped/facility_terminal", "shaped/wireless_facility_management_terminal",
+                "shaped/me_wireless_access_control", "shaped/tesseract_target_marker", "shapeless/pattern_wildcard",
+                "assembler/annihilation_core_better", "assembler/formation_core_better", "assembler/pattern_provider_better",
+                "assembler/blank_pattern_less", "assembler/blank_pattern_better", "assembler/blank_pattern_best",
+                "assembler/advanced_tesseract_generator", "assembler/me_storage_access_hatch", "assembler/me_cpu",
+                "assembler/crafting_cpu_interface", "assembler/me_wildcard_pattern_buffer_v2",
+                "assembler/me_catalyst_pattern_buffer_v2"}) checks.add(path);
+        int tier = 0;
+        for (int size : new int[] {1, 4, 16, 64, 256}) {
+            checks.add("assembler/cell_component_" + size + "m");
+            checks.add("assembler/t" + ++tier + "_me_storage_core");
+            checks.add("assembler/t" + tier + "_crafting_storage_core");
+        }
+        for (var path : checks) {
+            var holder = manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path)));
+            if (holder.isEmpty()) {
+                failures.add("missing " + path);
+            } else if (holder.get().value() instanceof GTRecipe recipe) {
+                for (var content : recipe.getInputContents(ItemRecipeCapability.CAP)) {
+                    var ingredient = (SizedIngredient) content.content();
+                    var items = SizedIngredientExtensions.getItems(ingredient);
+                    if (items.length == 0 || items[0].is(Items.BARRIER)) failures.add(path + " " + ingredient);
+                }
+            } else if (holder.get().value() instanceof ShapedRecipe shaped) {
+                for (var ingredient : shaped.getIngredients()) {
+                    if (ingredient.isPresent() && (SizedIngredientExtensions.hasNoItems(ingredient.get())
+                            || ingredient.get().test(new ItemStack(Items.BARRIER)))) failures.add(path + " " + ingredient);
+                }
+            }
+        }
+        helper.assertTrue(failures.isEmpty(), "AE recipe failures " + failures);
+        helper.succeed();
+    }
+}

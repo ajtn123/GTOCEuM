@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.ae;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import appeng.core.definitions.AEParts;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
+import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.utils.RegistriesUtils;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+
+import static dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_RECIPES;
+
+/** Native recipes for the core machines whose old research and multiblock parts have no equivalent yet. */
+public final class AEProgression {
+    private AEProgression() {}
+
+    static void add() {
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), CoreAE.id("pattern_wildcard"),
+                new ItemStack(CoreAE.WILDCARD.get()), AEItems.FUZZY_CARD.asItem(), AEItems.BLANK_PATTERN.asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("me_wireless_access_control"),
+                new ItemStack(CoreAE.SECURITY.get()), "ACA", "BDB", "AEA",
+                'A', AEItems.LOGIC_PROCESSOR.asItem(), 'B', GTItems.SENSOR_HV.asItem(),
+                'C', AEBlocks.WIRELESS_ACCESS_POINT.asItem(), 'D', AEBlocks.INTERFACE.asItem(),
+                'E', CustomTags.HV_CIRCUITS);
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_wildcard_pattern_buffer_v2"))
+                .inputItems(GTAEMachines.ME_PATTERN_BUFFER.asItem())
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .inputItems(AEParts.PATTERN_ACCESS_TERMINAL.asItem(), 4)
+                .inputItems(CoreAE.WILDCARD.get(), 4)
+                .inputItems(GTItems.SMART_ITEM_FILTER, 4)
+                .inputItems(GTItems.FLUID_FILTER, 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .inputFluids(GTMaterials.Lubricant, 1000)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_wildcard_pattern_buffer_v2"))
+                .duration(600).EUt(67000).save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_catalyst_pattern_buffer_v2"))
+                .inputItems(GTAEMachines.ME_PATTERN_BUFFER.asItem())
+                .inputItems(CustomTags.UHV_CIRCUITS, 16)
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:cell_component_4m"))
+                .inputItems(AEBlocks.PATTERN_PROVIDER.asItem(), 3)
+                .inputItems(AEBlocks.INTERFACE.asItem(), 3)
+                .inputItems(AEItems.SPEED_CARD.asItem(), 4)
+                .inputItems(AEItems.CAPACITY_CARD.asItem(), 2)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_catalyst_pattern_buffer_v2"))
+                .duration(600).EUt(491520).save(CoreRecipes.output());
+    }
+
+    // Recipe paths differ from the old fork. Keep block/part conversions, press duplication, and
+    // specialized ExtendedAE circuits. Only replace a shortcut when the corresponding loader ran.
+    static Map<String, String> replacements() {
+        var result = new LinkedHashMap<String, String>();
+        result.put("ae2:network/blocks/io_condenser", "shaped/matter_condenser");
+        result.put("ae2:network/blocks/controller", "assembler/controller");
+        result.put("ae2:network/blocks/storage_drive", "assembler/drive");
+        result.put("ae2:network/blocks/energy_energy_acceptor", "assembler/energy_acceptor");
+        result.put("ae2:network/blocks/interfaces_interface", "assembler/interface_mv");
+        result.put("ae2:network/blocks/pattern_providers_interface", "assembler/pattern_provider");
+        result.put("ae2:network/cables/glass_fluix", "assembler/glass_fluix_cable");
+        result.put("ae2:network/cables/dense_covered_fluix", "loom/fluix_covered_dense_cable");
+        result.put("ae2:network/cables/dense_smart_from_smart", "loom/fluix_smart_dense_cable");
+        result.put("ae2:network/cables/dense_smart_fluix", "loom/fluix_smart_dense_cable");
+        result.put("ae2:network/crafting/cpu_crafting_unit", "assembler/crafting_unit");
+        result.put("ae2:network/crafting/molecular_assembler", "assembler/molecular_assembler");
+        result.put("ae2:network/crafting/patterns_blank", "assembler/blank_pattern");
+        result.put("ae2:network/parts/import_bus", "shaped/import_bus");
+        result.put("ae2:network/parts/export_bus", "shaped/export_bus");
+        result.put("ae2:network/wireless_part", "shaped/wireless_receiver");
+        result.put("ae2:materials/advancedcard", "shaped/advanced_card");
+        result.put("ae2:materials/basiccard", "shaped/basic_card");
+        result.put("ae2:materials/cardspeed", "shaped/speed_card");
+        result.put("ae2:materials/annihilationcore", "assembler/annihilation_core");
+        result.put("ae2:materials/formationcore", "assembler/formation_core");
+        for (int size : new int[] {1, 4, 16, 64, 256}) {
+            result.put("ae2:network/cells/item_storage_components_cell_" + size + "k_part",
+                    "assembler/cell_component_" + size + "k");
+        }
+        for (String name : new String[] {"logic_processor", "engineering_processor", "calculation_processor"}) {
+            result.put("ae2:inscriber/" + name, "circuit_assembler/" + name);
+            result.put("ae2:inscriber/" + name + "_print", "laser_engraver/printed_" + name);
+            result.put("extendedae:cutter/" + name, "laser_engraver/printed_" + name);
+            result.put("extendedae:assembler/" + name, "circuit_assembler/" + name);
+        }
+        result.put("ae2:inscriber/silicon_print", "laser_engraver/printed_silicon");
+        result.put("extendedae:cutter/silicon_print", "laser_engraver/printed_silicon");
+        result.put("extendedae:assembler/ex_pattern_provider", "shaped/ex_pattern_provider");
+        result.put("extendedae:pattern_provider_upgrade", "shapeless/ex_pattern_provider_up");
+        result.put("extendedae:me_packing_tape", "shaped/me_packing_tape");
+        result.put("extendedae:silicon_compress", "shapeless/aesilicon");
+        for (String part : new String[] {"frame", "glass", "wall", "crafter", "pattern", "speed"}) {
+            var folder = switch (part) {
+                case "frame", "glass", "wall" -> "";
+                default -> "assembler/";
+            };
+            result.put("extendedae:" + folder + "assembler_matrix_" + part, "assembler/assembler_matrix_" + part);
+        }
+        result.put("merequester:requester", "assembler/requester");
+        return result;
+    }
+
+    public static void removeReplaced(Consumer<Identifier> removal) {
+        replacements().forEach((original, replacement) -> {
+            if (CoreRecipes.wasAdded(replacement)) removal.accept(Identifier.parse(original));
+        });
+    }
+}

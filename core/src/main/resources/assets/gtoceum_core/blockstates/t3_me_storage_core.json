@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/t3_me_storage_core"
+    }
+  }
+}

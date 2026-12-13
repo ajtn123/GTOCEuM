@@ -1,5 +1,12 @@
 {
   "values": [
+    {"id": "gtoceum_core:t1_me_storage_core", "required": false},
+    {"id": "gtoceum_core:t2_me_storage_core", "required": false},
+    {"id": "gtoceum_core:t3_me_storage_core", "required": false},
+    {"id": "gtoceum_core:t4_me_storage_core", "required": false},
+    {"id": "gtoceum_core:t5_me_storage_core", "required": false},
+    {"id": "gtoceum_core:ancient_reactor_core", "required": false},
+    {"id": "gtoceum_core:ancient_return_anchor", "required": false},
     {"id": "gtoceum_core:advanced_tesseract", "required": false},
     {"id": "gtoceum_core:me_disk_box", "required": false},
     {"id": "gtoceum_core:me_disk_storage", "required": false},

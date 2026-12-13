@@ -84,6 +84,10 @@ public final class CoreRecipes {
         }
     }
 
+    public static boolean wasAdded(String path) {
+        return SAVED.contains(GtoceumCore.id(path));
+    }
+
     /** The recipe output of the run in progress. */
     public static RecipeOutput output() {
         if (output == null) {

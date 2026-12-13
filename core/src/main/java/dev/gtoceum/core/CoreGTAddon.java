@@ -23,7 +23,10 @@ public final class CoreGTAddon implements IGTAddon {
     /** GTOCore's recipes, after GregTech's own loaders. */
     @Override
     public void addRecipes(RecipeOutput provider) {
-        CoreRecipes.add(provider, CoreRecipeLoader::init);
+        CoreRecipes.add(provider, () -> {
+            CoreRecipeLoader.init();
+            if (GtoceumCore.hasAE2Fork()) dev.gtoceum.core.ae.CoreAE.recipes();
+        });
     }
 
     /**
@@ -33,5 +36,6 @@ public final class CoreGTAddon implements IGTAddon {
     @Override
     public void removeRecipes(Consumer<Identifier> consumer) {
         CoreRecipes.removeReplaced(consumer);
+        if (GtoceumCore.hasAE2Fork()) dev.gtoceum.core.ae.AEProgression.removeReplaced(consumer);
     }
 }
