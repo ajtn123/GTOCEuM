@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/tissue_sensor",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}

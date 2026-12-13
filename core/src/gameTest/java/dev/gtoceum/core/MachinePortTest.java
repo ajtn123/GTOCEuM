@@ -65,6 +65,11 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.NeutronAcceleratorPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CCMHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CGCHatchPartMachine;
@@ -102,7 +107,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 118;
+    private static final int MIN_PORTED_MULTIBLOCKS = 121;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -141,6 +146,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkCatalysts);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_circuits_and_chances"),
                     MachinePortTest::checkCircuitsAndChances);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_neutron_activator"),
+                    MachinePortTest::checkNeutronActivator);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -596,6 +603,65 @@ public final class MachinePortTest {
                 GtoceumCore.id("transcending_crafting/wyvern_infusion_solvent"))).orElseThrow().value();
         helper.assertTrue(recipe.getInputContents(ItemRecipeCapability.CAP).stream().anyMatch(c -> c.chance() == 1000),
                 "The wyvern infusion solvent uses its draconium nanites at a 10% chance");
+        helper.succeed();
+    }
+
+    /**
+     * The Neutron Activator forms with its tower of four layers, starts a recipe only inside the recipe's kinetic
+     * energy range and spends its per-tick energy, and moderator dust absorbs 10 MeV each. A neutron accelerator gives
+     * 10 to 20 eV per EU, and a sensor's signal follows the reading through its range.
+     */
+    private static void checkNeutronActivator(GameTestHelper helper) {
+        var activator = (NeutronActivatorMachine) form(helper, MultiBlockD.NEUTRON_ACTIVATOR.get());
+        helper.assertTrue(activator.isFormed(), "The Neutron Activator must form from its previewed blocks");
+        helper.assertTrue(activator.getHeight() == 4, "The previewed tower has 4 layers, read " + activator.getHeight());
+
+        var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("neutron_activator/oganesson"))).orElseThrow().value();
+        activator.setEV(0);
+        helper.assertTrue(activator.getOwnModifier(recipe).apply(recipe) == null, "Without kinetic energy the recipe must not start");
+        activator.setEV(750_000_000);
+        var modified = activator.getOwnModifier(recipe).apply(recipe);
+        helper.assertTrue(modified != null && modified.duration == recipe.duration,
+                "At 750 MeV the oganesson recipe (720 to 800 MeV) starts at its own duration with 4 layers, got " +
+                        (modified == null ? "no recipe" : modified.duration + " ticks"));
+        helper.assertTrue(activator.kineticEnergyPerTick(recipe) == 1_200_000,
+                "The oganesson recipe spends 1,200 keV a tick");
+
+        var bus = activator.getParts().stream()
+                .filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast)
+                .filter(part -> part.getInventory().getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        activator.setEV(25_000_000);
+        ItemStack graphite = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Graphite.get());
+        graphite.setCount(4);
+        bus.getInventory().storage.insertItem(0, graphite, false);
+        helper.assertTrue(activator.getEV() == 5_000_000 && bus.getInventory().storage.getStackInSlot(0).getCount() == 2,
+                "Two graphite dust absorb 20 of 25 MeV, read " + activator.getEV() + " eV");
+
+        BlockPos acceleratorPos = new BlockPos(0, 8, 0);
+        helper.setBlock(acceleratorPos, GTOMachines.NEUTRON_ACCELERATOR[GTValues.LV].get().getBlock());
+        var accelerator = (NeutronAcceleratorPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(acceleratorPos));
+        accelerator.energyContainer.setEnergyStored(64);
+        long gained = accelerator.consumeEnergy();
+        helper.assertTrue(accelerator.getMaxEUConsume() == 26 && gained >= 260 && gained <= 520 &&
+                accelerator.energyContainer.getEnergyStored() == 38,
+                "An LV accelerator uses 26 EU for 260 to 520 eV, gave " + gained);
+
+        BlockPos sensorPos = new BlockPos(2, 8, 0);
+        helper.setBlock(sensorPos, GTOMachines.NEUTRON_SENSOR.get().getBlock());
+        var sensor = (SensorPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(sensorPos));
+        sensor.setMin(0);
+        sensor.setMax(10);
+        sensor.update(2.5F);
+        helper.assertTrue(sensor.getRedstoneSignalOutput() == 4, "A quarter into the range gives a signal of 4");
+        sensor.update(11);
+        helper.assertTrue(sensor.getRedstoneSignalOutput() == 0, "Outside the range gives no signal");
+        sensor.setInverted(true);
+        sensor.update(2.5F);
+        helper.assertTrue(sensor.getRedstoneSignalOutput() == 12, "Inverted, a quarter into the range gives 12");
         helper.succeed();
     }
 

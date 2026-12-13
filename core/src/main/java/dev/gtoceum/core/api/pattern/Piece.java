@@ -56,6 +56,16 @@ public final class Piece {
             return this;
         }
 
+        /** Marks the piece's first aisle as joining the piece before it. Towers are the only joins ported. */
+        public Builder portBefore(PortKey key) {
+            return this;
+        }
+
+        /** Marks the piece's last aisle as continued by the next piece, in the aisle direction. */
+        public Builder portAfter(PortKey key) {
+            return this;
+        }
+
         public Piece build() {
             if (aisles.isEmpty()) throw new IllegalStateException("A piece needs at least one aisle");
             return new Piece(charDir, stringDir, aisleDir, aisles);

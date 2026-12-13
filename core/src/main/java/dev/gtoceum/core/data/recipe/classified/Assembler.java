@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 117 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 99 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -199,6 +199,17 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("max_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.MAX].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.MAX].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("extreme_density_casing"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.Trinaquadalloy)
@@ -231,6 +242,21 @@ final class Assembler {
                 .duration(480)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("neutron_activator"))
+                .inputItems(GTMachines.HULL[GTValues.IV].asItem())
+                .inputItems(GTOItems.HUI_CIRCUIT_1, 4)
+                .inputItems(CustomTags.IV_CIRCUITS)
+                .inputItems(GTItems.TOOL_DATA_STICK, 2)
+                .inputItems(GTItems.SENSOR_EV)
+                .inputItems(GTItems.EMITTER_EV, 2)
+                .inputItems(TagPrefix.block, GTMaterials.Uranium235)
+                .inputItems(TagPrefix.block, GTMaterials.Polonium)
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 2)
+                .inputFluids(GTMaterials.StainlessSteel, 1296)
+                .outputItems(MultiBlockD.NEUTRON_ACTIVATOR.asItem())
+                .EUt(7680)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lafium_mechanical_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahEnriched)
@@ -342,6 +368,17 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("zpm_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.ZPM].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_ZPM, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.ZPM].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_transistor_bioware"))
                 .inputItems(TagPrefix.wireFine, GTMaterials.NaquadahAlloy, 8)
@@ -426,6 +463,17 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.EV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_EV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.EV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("inconel_625_gearbox"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.HSSE)
@@ -680,6 +728,17 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("luv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.LuV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_LuV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.LuV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("laser_casing"))
@@ -893,6 +952,17 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uiv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.UIV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UIV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.UIV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("pvc_plastic_mechanical_housing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.StainlessSteel)
@@ -1093,6 +1163,17 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.IV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_IV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.IV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uhv_voltage_coil"))
                 .inputItems(TagPrefix.rod, GTOMaterials.EnergeticNetherite)
@@ -1185,6 +1266,17 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.UV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.UV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("neutronium_active_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Neutronium)
@@ -1209,6 +1301,17 @@ final class Assembler {
                 .duration(600)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ulv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.ULV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.ULV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("flotation_cell"))
                 .inputItems(TagPrefix.plate, GTOMaterials.HastelloyN75, 7)
@@ -1391,6 +1494,17 @@ final class Assembler {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uhv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.UHV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.UHV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("inert_neutralization_water_plant_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.HastelloyX)
@@ -1402,6 +1516,17 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uxv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.UXV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UXV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.UXV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("quantum_chromodynamic_charge"))
                 .notConsumable(GTOTagPrefix.NANITES, GTOMaterials.Eternity)
@@ -1466,6 +1591,17 @@ final class Assembler {
                 .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.MV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_MV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.MV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uv_solar_panel"))
                 .inputItems(GTOItems.FM_WAFER, 16)
@@ -1526,6 +1662,17 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.HV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_HV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.HV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_resistor_bioware"))
                 .inputItems(TagPrefix.wireFine, GTMaterials.NaquadahAlloy, 8)
@@ -1846,7 +1993,30 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("neutron_sensor"))
+                .inputItems(GTMachines.HULL[GTValues.IV].asItem())
+                .inputItems(GTItems.COVER_ACTIVITY_DETECTOR_ADVANCED)
+                .inputItems(GTItems.COVER_SCREEN)
+                .inputItems(TagPrefix.wireGtHex, GTOMaterials.VibrantAlloy)
+                .inputItems(CustomTags.EV_CIRCUITS)
+                .inputItems(GTItems.SENSOR_HV, 2)
+                .inputFluids(GTMaterials.Helium, 1000)
+                .outputItems(GTOMachines.NEUTRON_SENSOR.asItem())
+                .EUt(1920)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("uev_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UEV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.UEV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("chemical_grade_glass"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
@@ -2143,6 +2313,17 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("opv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.OpV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_OpV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.OpV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("enhance_hyper_mechanical_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Naquadria)
@@ -2189,6 +2370,17 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_neutron_accelerator"))
+                .inputItems(GTMachines.HULL[GTValues.LV].asItem())
+                .inputItems(GTOItems.INVERTER)
+                .inputItems(GTItems.ELECTRIC_MOTOR_LV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Beryllium)
+                .inputItems(TagPrefix.plate, GTMaterials.PolyvinylChloride, 2)
+                .inputFluids(GTMaterials.Polonium, 288)
+                .outputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.LV].asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_capacitor_cosmic"))
                 .inputItems(TagPrefix.wireFine, GTOMaterials.HastelloyX78, 8)
@@ -2529,6 +2721,15 @@ final class Assembler {
 
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ph_sensor"))
+                .inputItems(GTMachines.HULL[GTValues.EV].asItem())
+                .inputItems(GTItems.COVER_FLUID_DETECTOR_ADVANCED, 4)
+                .inputItems(GTItems.SENSOR_EV, 2)
+                .outputItems(GTOMachines.PH_SENSOR.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .duration(200)
+                .EUt(1920)
+                .save(CoreRecipes.output());
 
 
 

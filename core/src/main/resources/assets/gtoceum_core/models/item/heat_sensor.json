@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/heat_sensor",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uhv_neutron_accelerator",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uhv/side"
+  }
+}

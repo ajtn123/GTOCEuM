@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 29 machines, 3 builder calls and 3 other statements.
+// - Left out until what they use is ported: 28 machines, 5 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -22,6 +22,8 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
+
+import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 
 import dev.gtoceum.core.GtoceumCore;
 
@@ -141,6 +143,50 @@ public final class MultiBlockD {
                             .where('a', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/molecular_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_ACTIVATOR = multiblock("neutron_activator", "中子活化器", NeutronActivatorMachine::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .recipeTypes(GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES)
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> {
+                var symbols = Symbols.create()
+                        .where('G', controller(definition))
+                        .wherePart('A', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                .or(machines(GTOMachines.NEUTRON_SENSOR.get()).setMaxGlobalLimited(1).setPreviewCount(1))
+                                .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                .or(abilities(GTOPartAbility.NEUTRON_ACCELERATOR).setMaxGlobalLimited(2).setPreviewCount(1))
+                                .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                .or(abilities(MAINTENANCE).setExactLimit(1)))
+                        .where('B', GTOPredicates.frame(GTMaterials.Tungsten))
+                        .where('C', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(1)))
+                        .where('D', blocks(GTOBlocks.PROCESS_MACHINE_CASING.get()))
+                        .where('E', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                        .where('F', blocks(GTOBlocks.SPEEDING_PIPE.get()));
+                var base = Piece.start(RelativeDirection.RIGHT, RelativeDirection.BACK, RelativeDirection.UP)
+                        .aisle("AAGAA", "ADDDA", "ADDDA", "ADDDA", "AAAAA")
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var layer = Piece.start(RelativeDirection.RIGHT, RelativeDirection.BACK, RelativeDirection.UP)
+                        .aisle("B   B", " EEE ", " EFE ", " EEE ", "B   B")
+                        .portBefore(PortKey.IN)
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var top = Piece.start(RelativeDirection.RIGHT, RelativeDirection.BACK, RelativeDirection.UP)
+                        .aisle("CCCCC", "CDDDC", "CDDDC", "CDDDC", "CCCCC")
+                        .portBefore(PortKey.IN)
+                        .build();
+                return Structure.root(base)
+                        .symbols(symbols)
+                        .atPort(PortKey.OUT, Towers.layers(layer, top, NeutronActivatorMachine.LAYERS, 4, 100))
+                        .build();
+            })
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     private static final int KUANGBIAO_CROSS_RECIPE = 6;

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ion_activity_sensor",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

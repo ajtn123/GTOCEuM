@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 112 machines, 52 builder calls and 4 other statements.
+// - Left out until what they use is ported: 106 machines, 58 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -219,6 +219,17 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition>[] LASER_OUTPUT_HATCH_16777216 = registerLaserHatch(IO.OUT, 16777216,
             PartAbility.OUTPUT_LASER);
 
+    public static final MachineEntry<MachineDefinition>[] NEUTRON_ACCELERATOR = registerTieredMachines("neutron_accelerator", tier -> GTOValues.VNFR[tier] + "中子加速器",
+            NeutronAcceleratorPartMachine::new,
+            (tier, builder) -> builder
+                    .langValue(GTOValues.VNFR[tier] + " Neutron Accelerator")
+                    .allRotation()
+                    .abilities(GTOPartAbility.NEUTRON_ACCELERATOR)
+                    .notAllowSharedTooltips()
+                    .overlayTieredHullRenderer("neutron_accelerator")
+                    .register(),
+            GTMachineUtils.ALL_TIERS);
+
     public static final MachineEntry<MachineDefinition> LARGE_STEAM_HATCH = machine("large_steam_input_hatch", "大型蒸汽输入仓", h -> new LargeSteamHatchPartMachine(h, 2, 6, 2, GTMaterials.Steam.getFluid(1)))
             .allRotation()
             .abilities(PartAbility.STEAM)
@@ -317,6 +328,41 @@ public final class GTOMachines {
             .notAllowSharedTooltips()
             .renderer(() -> new MaintenanceHatchPartRenderer(6,
                     GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> NEUTRON_SENSOR = machine("neutron_sensor", "中子传感器", SensorPartMachine::new)
+            .tier(IV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> PH_SENSOR = machine("ph_sensor", "pH 传感器", SensorPartMachine::new)
+            .langValue("pH Sensor")
+            .tier(EV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> HEAT_SENSOR = machine("heat_sensor", "热传感器", SensorPartMachine::new)
+            .tier(LV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ION_ACTIVITY_SENSOR = machine("ion_activity_sensor", "离子活度传感器", SensorPartMachine::new)
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+    public static final MachineEntry<MachineDefinition> TISSUE_SENSOR = machine("tissue_sensor", "组织传感器", SensorPartMachine::new)
+            .tier(ZPM)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
             .register();
 
     public static final MachineEntry<MachineDefinition> CATALYST_HATCH = machine("catalyst_hatch", "催化剂仓", h -> new CatalystHatchPartMachine(h, 2))

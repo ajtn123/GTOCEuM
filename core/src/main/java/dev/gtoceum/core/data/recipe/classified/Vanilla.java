@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 138 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 137 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -100,6 +100,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_separator"), new ItemStack(MultiBlockA.STEAM_SEPARATOR.asItem()), "ABA", "CDC", "ABA", 'A', new MaterialEntry(TagPrefix.block, GTMaterials.Bronze), 'B', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Bronze), 'C', new MaterialEntry(TagPrefix.gear, GTMaterials.Rubber), 'D', GTBlocks.CASING_BRONZE_GEARBOX.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("gravity_configuration_hatch"), new ItemStack(GTOMachines.GRAVITY_CONFIGURATION_HATCH.asItem()), "ABA", "CDC", "ABA", 'A', GTOMachines.GRAVITY_HATCH.asItem(), 'B', CustomTags.UEV_CIRCUITS, 'C', GTItems.FIELD_GENERATOR_UEV.asItem(), 'D', GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_semi_fluid_generator"), new ItemStack(GeneratorMultiblock.LARGE_SEMI_FLUID_GENERATOR.asItem()), "ABA", "CDC", "EFE", 'A', GTItems.ELECTRIC_PISTON_EV.asItem(), 'B', CustomTags.EV_CIRCUITS, 'C', GTItems.ELECTRIC_MOTOR_EV.asItem(), 'D', GTMachines.HULL[GTValues.EV].asItem(), 'E', new MaterialEntry(TagPrefix.gear, GTOMaterials.Inconel792), 'F', new MaterialEntry(TagPrefix.cableGtDouble, GTMaterials.Nichrome));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("heat_sensor"), new ItemStack(GTOMachines.HEAT_SENSOR.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Steel), 'B', new ItemStack(Blocks.REPEATER.asItem()), 'C', GTBlocks.MACHINE_CASING_LV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("of_the_sea"), new ItemStack(Items.HEART_OF_THE_SEA.asItem()), "ABA", "BCB", "ABA", 'A', GTItems.QUANTUM_STAR.asItem(), 'B', GTOItems.GLACIO_SPIRIT.asItem(), 'C', GTOItems.PELLET_ANTIMATTER.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("sensor"), new ItemStack(Blocks.SCULK_SENSOR.asItem()), "ABA", "CDC", "ABA", 'A', new MaterialEntry(TagPrefix.gem, GTMaterials.EchoShard), 'B', new MaterialEntry(TagPrefix.dust, GTMaterials.EchoShard), 'C', new ItemStack(Blocks.NOTE_BLOCK.asItem()), 'D', new ItemStack(Blocks.COMPARATOR.asItem()));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("law_filter_casing"), new ItemStack(GTOBlocks.LAW_FILTER_CASING.asItem()), "ABA", "CDC", "ABA", 'A', GTItems.EMITTER_UEV.asItem(), 'B', GTBlocks.FILTER_CASING_STERILE.asItem(), 'C', GTMachines.MUFFLER_HATCH[GTValues.UEV].asItem(), 'D', new MaterialEntry(TagPrefix.frameGt, GTOMaterials.Mithril));
