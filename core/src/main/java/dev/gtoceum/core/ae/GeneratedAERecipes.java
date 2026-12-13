@@ -1,4 +1,4 @@
-// Ported from GTOCore-Main at a5edd56b. See scripts/core-port/port_ae.py for source files.
+// Ported from GTOCore-Main at 4a309243. See scripts/core-port/port_ae.py for source files.
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: normal preset, modern IDs and APIs, optional add-on guards, equivalent network parts.

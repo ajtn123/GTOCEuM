@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/data/recipe/classified/DigestionTeatment.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,17 +8,22 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
-import static dev.gtoceum.core.common.data.GTORecipeTypes.DIGESTION_TREATMENT_RECIPES;
-import static dev.gtoceum.core.common.data.GTORecipeTypes.DISTILLATION_RECIPES;
+import static com.gregtechceu.gtceu.api.GTValues.*;
+import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 final class DigestionTeatment {
 
@@ -124,6 +129,91 @@ final class DigestionTeatment {
                 .outputFluids(GTOMaterials.LightRadox.getFluid(200))
                 .EUt(491520)
                 .duration(600)
+                .save(CoreRecipes.output());
+
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("titanium_silicalite_1_dust"))
+                .outputItems(TagPrefix.dust, GTOMaterials.TS1, 12)
+                .outputItems(TagPrefix.dust, GTMaterials.Salt, 2)
+                .inputFluids(GTMaterials.TitaniumTetrachloride, 500)
+                .inputFluids(GTOMaterials.SilicaGelBase, 1000)
+                .EUt(30720L)
+                .duration(600)
+                .blastFurnaceTemp(5600)
+                .save(CoreRecipes.output());
+
+
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("oleflex_catalyst_dust"))
+                .inputItems(TagPrefix.dust, GTMaterials.Platinum)
+                .inputItems(TagPrefix.dust, GTMaterials.Tin)
+                .inputItems(TagPrefix.dust, GTOMaterials.Alumina, 7)
+                .outputItems(TagPrefix.dust, GTOMaterials.OleflexCatalyst, 9)
+                .EUt(1920L)
+                .duration(200)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
+
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("propylene_oxide"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.TS1)
+                .notConsumableFluid(GTMaterials.Methanol.getFluid(1000))
+                .inputFluids(GTMaterials.Propene, 1000)
+                .inputFluids(GTMaterials.HydrogenPeroxide, 1000)
+                .outputFluids(GTOMaterials.PropyleneOxide.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .EUt(VA[IV])
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("propylene_glycol"))
+                .inputFluids(GTOMaterials.PropyleneOxide, 1000)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputFluids(GTOMaterials.PropyleneGlycol.getFluid(1000))
+                .EUt(VA[EV])
+                .duration(120)
+                .save(CoreRecipes.output());
+
+        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polypropylene_glycol_425"))
+                .notConsumable(TagPrefix.dust, GTMaterials.PotassiumHydroxide)
+                .inputFluids(GTOMaterials.PropyleneGlycol, 1000)
+                .inputFluids(GTOMaterials.PropyleneOxide, 6000)
+                .outputFluids(GTOMaterials.PolypropyleneGlycol425.getFluid(7200))
+                .EUt(VA[IV])
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("phosphine"))
+                .inputItems(TagPrefix.dust, GTMaterials.Phosphorus, 4)
+                .inputItems(TagPrefix.dust, GTMaterials.SodiumHydroxide, 9)
+                .notConsumableFluid(GTMaterials.Ethanol.getFluid(1000))
+                .inputFluids(GTMaterials.Water, 3000)
+                .outputItems(TagPrefix.dust, GTOMaterials.SodiumHypophosphite, 18)
+                .outputFluids(GTOMaterials.Phosphine.getFluid(1000))
+                .EUt(VA[IV])
+                .duration(300)
+                .save(CoreRecipes.output());
+
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("crude_diisobutylphosphine"))
+                .inputFluids(GTOMaterials.Isobutylene, 2000)
+                .inputFluids(GTOMaterials.Phosphine, 1000)
+                .outputFluids(GTOMaterials.CrudeDiisobutylphosphine.getFluid(3000))
+                .EUt(VA[ZPM])
+                .duration(300)
+                .save(CoreRecipes.output());
+
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("diisobutylphosphine"))
+                .inputFluids(GTOMaterials.CrudeDiisobutylphosphine, 1250)
+                .outputFluids(GTOMaterials.Diisobutylphosphine.getFluid(1000))
+                .EUt(VA[LuV])
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sodium_diisobutyl_dithiophosphinate_solution"))
+                .inputItems(TagPrefix.dust, GTMaterials.Sulfur, 2)
+                .inputItems(TagPrefix.dust, GTMaterials.SodiumHydroxide, 3)
+                .inputFluids(GTOMaterials.Diisobutylphosphine, 1000)
+                .inputFluids(GTMaterials.Water, 12000)
+                .outputFluids(GTOMaterials.SodiumDiisobutylDithiophosphinateSolution.getFluid(18000))
+                .EUt(VA[LuV])
+                .duration(240)
                 .save(CoreRecipes.output());
     }
 }

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/common/block/BlockMap.java
 // and the machine casing hook of src/main/java/com/gtocore/mixin/gtm/registry/GTBlocksMixin.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)

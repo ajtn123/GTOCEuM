@@ -9,7 +9,7 @@ import pathlib
 import re
 import sys
 
-REVISION = 'a5edd56b'
+REVISION = '4a309243'
 GTO = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore'
 OUT = pathlib.Path(sys.argv[2]) / 'src/main/java/dev/gtoceum/core'
 

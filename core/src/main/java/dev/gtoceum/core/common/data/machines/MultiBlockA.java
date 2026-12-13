@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockA.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 14 machines, 81 builder calls and 2 other statements.
+// - Left out until what they use is ported: 14 machines, 82 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -24,6 +24,8 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
@@ -1330,30 +1332,46 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/casings/dimensionally_transcendent_casing"), GtoceumCore.id("block/multiblock/atomic_energy_excitation_plant"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> INDUSTRIAL_FLOTATION_CELL = multiblock("industrial_flotation_cell", "工业浮选机", ElectricMultiblockMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> INDUSTRIAL_FLOTATION_CELL = multiblock("industrial_flotation_cell", "工业浮选机", IndustrialFlotationCellMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.FLOTATING_BENEFICIATION_RECIPES)
             .parallelizableTooltips()
             .perfectOCTooltips()
+            .moduleTooltips(INPUT_LASER, ACCELERATE_HATCH)
             .fromSourceTooltips("GregTech: New Horizon")
-            .parallelizablePerfectOverclock()
             .block(GTOBlocks.HASTELLOY_N_75_CASING)
             .structure(definition -> Structure
-                    .root(MultiBlockFileReader.piece("industrial_flotation_cell").build())
+                    .root(MultiBlockFileReader.piece("industrial_flotation_cell")
+                            .port('~', StructureModuleKeys.EXT_OUT, BACK)
+                            .build())
                     .symbols(Symbols.create()
                             .where('~', controller(definition))
                             .where('D', blocks(GTOBlocks.HASTELLOY_N_75_GEARBOX.get()))
                             .where('B', blocks(GTOBlocks.FLOTATION_CELL.get()))
                             .wherePart('A', blocks(GTOBlocks.HASTELLOY_N_75_CASING.get())
                                     .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(1))
-                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(autoIOAbilities(definition.getRecipeTypes()))
                                     .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1)))
                             .where('C', blocks(GTOBlocks.HASTELLOY_N_75_PIPE.get()))
                             .where('E', blocks(GTOBlocks.HASTELLOY_N_75_CASING.get()))
-                            .where('#', air()))
+                            .where('#', air())
+                            .where('a', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('b', blocks(GTOBlocks.OPTICAL_DYNAMIC_COATING_INSTRUMENT_PROTECTIVE_SHIELD_GLASS.get()))
+                            .where('c', blocks(GTOBlocks.STABLE_BASE_CASING.get()))
+                            .where('d', GTOPredicates.frame(GTOMaterials.CarbonFiberEpoxyComposite))
+                            .where('e', blocks(GTOBlocks.FLOTATION_CELL.get()))
+                            .where('f', blocks(GTOBlocks.HASTELLOY_N_75_CASING.get()))
+                            .where('g', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('h', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('i', blocks(GTOBlocks.HASTELLOY_N_75_PIPE.get()))
+                            .where('j', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get()))
+                            .where('k', blocks(GTOBlocks.HASTELLOY_N_75_GEARBOX.get()))
+                            .where('m', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_MECHANICAL_CASING.get())
+                                    .or(abilities(INPUT_LASER).setMaxGlobalLimited(2))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1))
+                                    .or(autoIOAbilities(definition.getRecipeTypes())))
+                            .where('@', any()))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();

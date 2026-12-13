@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/data/recipe/processing/PlatGroupMetals.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -131,9 +131,9 @@ public final class PlatGroupMetals {
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("ruthenium_tetroxide"))
                 .inputItems(dust, SodiumRutheniate, 7)
-                .inputFluids(Chlorine, 3000)
+                .inputFluids(Chlorine, 2000)
                 .outputFluids(RutheniumTetroxide.getFluid(3000))
-                .outputItems(dust, Salt, 12)
+                .outputItems(dust, Salt, 2)
                 .duration(110).EUt(VA[LV]).save(CoreRecipes.output());
 
         CRACKING_RECIPES.recipeBuilder(CoreRecipes.id("hot_ruthenium_tetroxide"))
@@ -258,7 +258,7 @@ public final class PlatGroupMetals {
                 .inputItems(TagPrefix.dust, GTOMaterials.OsmiumOxideMetal, 7)
                 .outputItems(TagPrefix.dust, GTMaterials.OsmiumTetroxide, 4)
                 .inputFluids(GTMaterials.SulfuricAcid, 1000)
-                .outputFluids(GTMaterials.DilutedSulfuricAcid.getFluid(2000))
+                .outputFluids(GTMaterials.DilutedSulfuricAcid.getFluid(1500))
                 .EUt(30)
                 .duration(140)
                 .save(CoreRecipes.output());

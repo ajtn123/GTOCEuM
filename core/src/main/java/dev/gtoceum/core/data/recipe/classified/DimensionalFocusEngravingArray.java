@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/data/recipe/classified/DimensionalFocusEngravingArray.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -37,11 +36,59 @@ final class DimensionalFocusEngravingArray {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("pm_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.MAGENTA_LENS)
+                .inputFluids(GTOMaterials.EuvPhotoresist, 100)
+                .outputItems(GTOItems.PM_WAFER)
+                .EUt(1966080)
+                .duration(1800)
+                .save(CoreRecipes.output());
 
+        DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("raw_photon_carrying_wafer"))
+                .inputItems(GTOItems.RUTHERFORDIUM_AMPROSIUM_WAFER)
+                .notConsumable(CustomTags.YELLOW_LENS)
+                .inputFluids(GTOMaterials.Photoresist, 100)
+                .outputItems(GTOItems.RAW_PHOTON_CARRYING_WAFER)
+                .EUt(1966080)
+                .duration(600)
+                .save(CoreRecipes.output());
 
+        DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("high_precision_crystal_soc"))
+                .inputItems(GTItems.CRYSTAL_SYSTEM_ON_CHIP)
+                .notConsumable(CustomTags.LIME_LENS)
+                .inputFluids(GTOMaterials.EuvPhotoresist, 100)
+                .outputItems(GTOItems.HIGH_PRECISION_CRYSTAL_SOC)
+                .EUt(7864320)
+                .duration(2400)
+                .save(CoreRecipes.output());
 
+        DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("prepared_cosmic_soc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .inputFluids(GTOMaterials.GammaRaysPhotoresist, 100)
+                .outputItems(GTOItems.PREPARED_COSMIC_SOC_WAFER)
+                .EUt(31457280)
+                .duration(4800)
+                .save(CoreRecipes.output());
 
+        DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("nm_wafer"))
+                .inputItems(GTOItems.RUTHERFORDIUM_AMPROSIUM_WAFER)
+                .notConsumable(CustomTags.BLUE_LENS)
+                .inputFluids(GTOMaterials.Photoresist, 100)
+                .outputItems(GTOItems.NM_WAFER)
+                .EUt(491520)
+                .duration(900)
+                .save(CoreRecipes.output());
 
+        DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("fm_wafer"))
+                .inputItems(GTOItems.PM_WAFER)
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .inputFluids(GTOMaterials.GammaRaysPhotoresist, 100)
+                .outputItems(GTOItems.FM_WAFER)
+                .EUt(7864320)
+                .duration(2700)
+                .save(CoreRecipes.output());
 
         DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES.recipeBuilder(CoreRecipes.id("lanthanum_embedded_fullerene_dust"))
                 .notConsumable(TagPrefix.lens, GTMaterials.Sapphire)

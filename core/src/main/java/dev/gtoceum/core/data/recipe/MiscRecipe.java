@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/data/recipe/MiscRecipe.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -563,37 +563,78 @@ public final class MiscRecipe {
                 .save(CoreRecipes.output());
 
         if (GTORules.RECIPE_TIER.isExpert()) {
-
+            // 专家模式保持 2 耐火砖方块 >= 8 耐火黏土，避免提取器拆回 8 块耐火砖磨粉形成自循环
             BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("firebrick_exp"))
-                    .inputItems(Items.COAL)
-                    .inputItems(GTItems.FIRECLAY_BRICK, 12)
-                    .inputItems(TagPrefix.dust, GTMaterials.Gypsum, 4)
-                    .outputItems(GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 2)
+                    .inputItems(ItemTags.COALS)
+                    .inputItems(GTItems.COMPRESSED_FIRECLAY, 8)
+                    .inputItems(TagPrefix.dust, GTMaterials.Gypsum, 2)
                     .inputFluids(GTMaterials.Concrete, 1000)
-                    .duration(450)
+                    .outputItems(GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 2)
+                    .duration(240)
+                    .save(CoreRecipes.output());
+
+            BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("firebrick_exp_raw"))
+                    .inputItems(ItemTags.COALS)
+                    .inputItems(TagPrefix.dust, GTMaterials.Fireclay, 8)
+                    .inputItems(TagPrefix.dust, GTMaterials.Gypsum, 2)
+                    .inputFluids(GTMaterials.Concrete, 1000)
+                    .outputItems(GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 2)
+                    .duration(300)
                     .save(CoreRecipes.output());
         } else {
             BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("firebrick"))
-                    .inputItems(Items.COAL)
-                    .inputItems(GTItems.COMPRESSED_FIRECLAY, 8)
+                    .inputItems(ItemTags.COALS)
+                    .inputItems(TagPrefix.dust, GTMaterials.Fireclay, 8)
+                    .outputItems(GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 2)
+                    .duration(120)
+                    .save(CoreRecipes.output());
+
+            BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("firebrick_raw"))
+                    .inputItems(ItemTags.COALS)
+                    .inputItems(TagPrefix.dust, GTMaterials.Brick, 4)
+                    .inputItems(TagPrefix.dust, GTMaterials.Clay, 4)
                     .outputItems(GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 2)
                     .duration(150)
+                    .save(CoreRecipes.output());
+
+            BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("firebrick_compressed"))
+                    .inputItems(ItemTags.COALS)
+                    .inputItems(GTItems.COMPRESSED_FIRECLAY, 8)
+                    .outputItems(GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 2)
+                    .duration(80)
                     .save(CoreRecipes.output());
         }
 
         BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("coke_oven_brick"))
-                .inputItems(Items.COAL)
+                .circuitMeta(2)
+                .inputItems(ItemTags.COALS)
+                .inputItems(Items.CLAY_BALL, 4)
+                .inputItems(ItemTags.SAND, 4)
+                .outputItems(GTBlocks.CASING_COKE_BRICKS.asItem(), 2)
+                .duration(120)
+                .save(CoreRecipes.output());
+
+        BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("coke_oven_brick_compressed"))
+                .inputItems(ItemTags.COALS)
                 .inputItems(GTItems.COMPRESSED_COKE_CLAY, 8)
                 .outputItems(GTBlocks.CASING_COKE_BRICKS.asItem(), 2)
-                .duration(150)
+                .duration(80)
+                .save(CoreRecipes.output());
+
+        BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("brick"))
+                .circuitMeta(1)
+                .inputItems(ItemTags.COALS)
+                .inputItems(Items.CLAY_BALL, 8)
+                .outputItems(Blocks.BRICKS.asItem(), 2)
+                .duration(120)
                 .save(CoreRecipes.output());
 
         if (ConfigHolder.INSTANCE.recipes.harderBrickRecipes) {
-            BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("brick"))
-                    .inputItems(Items.COAL)
+            BRICK_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("brick_compressed"))
+                    .inputItems(ItemTags.COALS)
                     .inputItems(GTItems.COMPRESSED_CLAY, 8)
                     .outputItems(Blocks.BRICKS.asItem(), 2)
-                    .duration(150)
+                    .duration(80)
                     .save(CoreRecipes.output());
         }
 

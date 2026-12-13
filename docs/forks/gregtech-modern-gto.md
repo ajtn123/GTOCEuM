@@ -8,10 +8,19 @@ Use the latest revision of each source. Check for newer ones before each phase.
 
 | Reference | Use |
 | --- | --- |
-| GTO edition 26.11.29, `gto` head at `8b8b8acd` | Behavior reference. GTOCore-Main's `0.6.0` head (`a5edd56b`) pins this version. [Source](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/8b8b8acd0) |
+| GTO edition 26.12.4, `gto` head at `2db40f17` | Behavior reference. GTOCore-Main's `0.6.0` head (`4a309243`) pins this version. [Source](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/2db40f176) |
 | Upstream 1.7.0 at `5c18ed93` | GTO's branch point. The parity report uses it to tell GTO's changes from upstream's. |
 | Upstream `1.21` head at `7cc39c93` | The base's upstream. |
 | `26.1.2` at `91e8efce` | Base: upstream 8.0.0 and later fixes, ported to 26.1.2. |
+
+GTO's commits from 26.11.29 (`8b8b8acd`) to 26.12.4 (`2db40f17`) are not reviewed for the fork yet:
+
+- `eb71b727` makes furnaces stronger. The steam furnace's recipes take half the EU/t (LV/2), the electric furnace gets a 0.5× duration modifier, and the multi smelter's EU/t doubles.
+- `86f5dda8` adds crafting recipes for the ID, fluid ID, NBT and durability filters from an item or fluid filter, and an assembler recipe for the advanced machine controller cover.
+- `2db40f17` removes the world accelerator.
+- `21f8237f` lets right-click clear the ID, NBT and tag filters' text fields.
+- `9dfa935c` and `ec8b7c46` add ore vein search to Xaero's World Map. This is integration, not gameplay.
+- `0ad9231c`, `84cd03c2` and `899fd631` are CI, version and contributor guideline changes.
 
 ## Approach
 

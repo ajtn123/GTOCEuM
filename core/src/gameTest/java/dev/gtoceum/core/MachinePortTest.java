@@ -118,9 +118,9 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class MachinePortTest {
 
-    /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
+    /** The multiblocks the converter keeps at GTOCore 4a309243; docs/core-port-machines.md lists the rest. */
     private static final int MIN_PORTED_MULTIBLOCKS = 132;
-    /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
+    /** The single-block machines the converter keeps at GTOCore 4a309243, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
     private MachinePortTest() {}

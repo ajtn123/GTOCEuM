@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/common/data/GTORecipeTypes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -30,7 +30,7 @@
 //     COMPONENT_ASSEMBLY_RECIPES, ASSEMBLER_MODULE_RECIPES, MINER_MODULE_RECIPES, DRILLING_MODULE_RECIPES,
 //     INCUBATOR_RECIPES, PCB_FACTORY_RECIPES, NANO_FORGE_RECIPES, ISA_MILL_RECIPES,
 //     FAST_NEUTRON_BREEDER_REACTOR_RECIPES, BIOCHEMICAL_REACTION_RECIPES, BIO_RESEARCH_RECIPES,
-//     NEUTRON_IRRADIATION_RECIPES, ELEMENTAL_RESONANCE.
+//     NEUTRON_IRRADIATION_RECIPES.
 //   half reaction UI: ELECTROPLATING_RECIPES, FUEL_CELL_ENERGY_ABSORPTION_RECIPES.
 //   ingredientConverter: ELEMENT_COPYING_RECIPES, COSMOS_SIMULATION_RECIPES, LARGE_GAS_COLLECTOR_RECIPES,
 //     THREE_DIMENSIONAL_PRINTER_RECIPES.
@@ -122,7 +122,6 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry CIRCUIT_ASSEMBLER_RECIPES = GTRecipeTypes.CIRCUIT_ASSEMBLER_RECIPES;
     public static final GTRecipeTypeEntry GAS_COLLECTOR_RECIPES = GTRecipeTypes.GAS_COLLECTOR_RECIPES;
     public static final GTRecipeTypeEntry AIR_SCRUBBER_RECIPES = GTRecipeTypes.AIR_SCRUBBER_RECIPES;
-    public static final GTRecipeTypeEntry RESEARCH_STATION_RECIPES = GTRecipeTypes.RESEARCH_STATION_RECIPES;
     public static final GTRecipeTypeEntry ROCK_BREAKER_RECIPES = GTRecipeTypes.ROCK_BREAKER_RECIPES;
     public static final GTRecipeTypeEntry SCANNER_RECIPES = GTRecipeTypes.SCANNER_RECIPES;
     public static final GTRecipeTypeEntry COMBUSTION_GENERATOR_FUELS = GTRecipeTypes.COMBUSTION_GENERATOR_FUELS;
@@ -662,7 +661,7 @@ public final class GTORecipeTypes {
             .register();
 
     public static final GTRecipeTypeEntry FLOTATING_BENEFICIATION_RECIPES = register("flotating_beneficiation", MULTIBLOCK)
-            .setMaxIOSize(2, 0, 1, 1)
+            .setMaxIOSize(2, 0, 2, 1)
             .setEUIO(IO.IN)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/common/data/GTOMaterials.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -457,6 +457,26 @@ public final class GTOMaterials {
     public static MaterialRegistryEntry AcetyleneBlack;
     // S-O导电石墨
     public static MaterialRegistryEntry SOGraphite;
+    // 聚丙二醇425
+    public static MaterialRegistryEntry PolypropyleneGlycol425;
+    // 异丁烯
+    public static MaterialRegistryEntry Isobutylene;
+    // 二异丁基膦粗品
+    public static MaterialRegistryEntry CrudeDiisobutylphosphine;
+    // 二异丁基膦
+    public static MaterialRegistryEntry Diisobutylphosphine;
+    // 二异丁基二硫代次膦酸钠溶液
+    public static MaterialRegistryEntry SodiumDiisobutylDithiophosphinateSolution;
+    // 次磷酸钠
+    public static MaterialRegistryEntry SodiumHypophosphite;
+    // 环氧丙烷
+    public static MaterialRegistryEntry PropyleneOxide;
+    // 1,2-丙二醇
+    public static MaterialRegistryEntry PropyleneGlycol;
+    // TS-1
+    public static MaterialRegistryEntry TS1;
+    // Oleflex Catalyst
+    public static MaterialRegistryEntry OleflexCatalyst;
 
     // 小行星碎渣
     public static MaterialRegistryEntry AsteroidFragment;

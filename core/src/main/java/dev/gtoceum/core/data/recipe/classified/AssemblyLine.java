@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at a5edd56b:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 4a309243:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblyLine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 204 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 202 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,7 +20,6 @@ import dev.gtoceum.core.common.data.machines.*;
 import dev.gtoceum.core.utils.RegistriesUtils;
 
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.common.data.*;
@@ -29,7 +28,6 @@ import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.GTCraftingComponents;
 
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -109,7 +107,24 @@ final class AssemblyLine {
 
 
 
-
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("neutron_compressor"))
+                .inputItems(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asItem(), 16)
+                .inputItems(GTOBlocks.SPACETIME_COMPRESSION_FIELD_GENERATOR.asItem(), 4)
+                .inputItems(GTOBlocks.RESTRAINT_DEVICE.asItem(), 4)
+                .inputItems(GTItems.FIELD_GENERATOR_OpV, 8)
+                .inputItems(GTItems.ELECTRIC_PISTON_OpV, 16)
+                .inputItems(GTItems.ROBOT_ARM_OpV, 8)
+                .inputItems(CustomTags.OpV_CIRCUITS, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.CosmicNeutronium, 8)
+                .inputItems(TagPrefix.rod, GTOMaterials.Infinity, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CosmicNeutronium, 32)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 23040)
+                .inputFluids(GTOMaterials.CosmicNeutronium, 9216)
+                .inputFluids(GTOMaterials.Infinity, 4608)
+                .outputItems(MultiBlockC.NEUTRON_COMPRESSOR.asItem())
+                .EUt(503316480)
+                .duration(2400)
+                .save(CoreRecipes.output());
 
 
 

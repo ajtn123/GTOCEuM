@@ -28,7 +28,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import argument, split_args  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
 
-REVISION = 'a5edd56b'
+REVISION = '4a309243'
 GTO_ROOT = pathlib.Path(sys.argv[1])
 GTO = GTO_ROOT / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2]).resolve()
