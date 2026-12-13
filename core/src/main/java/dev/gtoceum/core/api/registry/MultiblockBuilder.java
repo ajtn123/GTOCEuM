@@ -217,8 +217,13 @@ public final class MultiblockBuilder {
         return this;
     }
 
+    /**
+     * A controller that does not turn. GregTech Modern 8's multiblocks allow extended facing, which reads a property
+     * a block without rotation does not have, so this also turns extended facing off.
+     */
     public MultiblockBuilder noneRotation() {
         builder.rotationState(RotationState.NONE);
+        builder.allowExtendedFacing(false);
         return this;
     }
 

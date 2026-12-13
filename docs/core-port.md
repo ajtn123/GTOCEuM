@@ -45,7 +45,7 @@ GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts 
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
 5. **Recipe types and recipes.** The recipe types and GTOCore's own recipe loaders are done; see [Recipe types](#recipe-types) and [Recipes](#recipes). Next are GTOCore's copies of GregTech's loaders, recipe conditions and categories, and the recipe type hooks.
-6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, the void, infinite water and steam fluid parts, GTOLib's tier-casing multiblocks, GTOCore's large and mega turbines and large semi-fluid generator, and the 399 machines that need nothing more; see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
+6. **Machines,** by area, each with GameTests. Done so far: the structure system, GTOLib's builders and generic machine classes as stand-ins, the registration helpers for single-block machines, the steam parts, the void, infinite water and steam fluid parts, GTOLib's tier-casing multiblocks, GTOCore's large and mega turbines and large semi-fluid generator, the first small electric multiblocks, and the 404 machines that need nothing more; see [Machines](#machines). Next are GTOCore's own machine and part classes, area by area.
 7. **Worldgen and dimensions.**
 
 ## Materials
@@ -227,7 +227,7 @@ The names, which also name each type's default recipe category, come from GTOCor
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-From GTOCore's 158 loader files the core adds 3,378 recipes in the pack. 1,105 recipes and 695 other statements are left out, mostly for machines, research, mods the pack does not have, the AE2 integration, recipe conditions and GTOLib builder features such as catalysts, lenses and the law cleanroom.
+From GTOCore's 158 loader files the core adds 3,379 recipes in the pack. 1,104 recipes and 695 other statements are left out, mostly for machines, research, mods the pack does not have, the AE2 integration, recipe conditions and GTOLib builder features such as catalysts, lenses and the law cleanroom.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -274,6 +274,14 @@ GTOCore's generators (`common.machine.multiblock.generator`) are ported over Gre
 - `CombustionEngineMachine` serves the Large Semi-Fluid Generator. It is GregTech's large combustion engine, with GTOCore's output of 2 times the tier's voltage (4 when boosted) and GTOCore's air intakes: while nothing stands in front of them, they take in 8 buckets a second of the air the gas collector makes in the dimension (`AirIntake`), into a 128 bucket tank its recipes draw from. GregTech's own combustion engines keep GregTech's class, so the air that GTOCore's combustion fuel recipes ask for has to be piped into them;
 - `GTOPredicates.RotorBlock` and `RotorBlockFacingOutwards` accept a rotor holder of the turbine's tier with air in front of it.
 
+GTOCore's small electric multiblocks (`common.machine.multiblock.electric`) are ported over the core's stand-ins:
+- `PrecisionAssemblerMachine`: its glass tier sets its parallel limit (4 to the power of the tier) and its machine casings cap its voltage tier;
+- `ComponentAssemblerMachine`: its component assembly casings set the highest casing tier its recipes may ask for, capped at IV (the assembly module raises the cap to UV);
+- `NanoPhagocytosisPlantMachine` and `MoltenCoreMachine` run their base recipe type (macerator, fluid heater); their grinding module and distillery chamber unlock the others. GregTech Modern 8 lets the player pick any of a machine's recipe types, so a locked type's recipes fail with the module they need;
+- `BedrockDrillingRigMachine` needs bedrock nine blocks below its controller and breaks it with a chance of 1 in 10 per finished recipe.
+
+`StructureModules` answers whether a machine has a structure module. None is ported yet, so the machines behave as GTOCore's do without their modules.
+
 **Differences from GTOCore.**
 - The cross-recipe machines run one recipe at a time with their parallel limit, because GregTech Modern 8 runs one recipe per machine.
 - GTOLib's tooltip helpers do nothing. GTOCore's own tooltips and stories (`GTOMachineTooltips`, `GTOMachineStories`, the Tips API), renderers, attributes and recipe modifiers are left out. Machines without GTOCore's recipe modifiers use the default ones.
@@ -287,11 +295,12 @@ GTOCore's generators (`common.machine.multiblock.generator`) are ported over Gre
 - The wireless energy hatches wait for GTMThings, which is not in the pack.
 - A limit set on an `.or(...)` of predicates applies to each predicate, as in the GregTech GTOCore was written for: the converter marks such unions `recursive()`, because GregTech Modern 8 limits the union as a whole.
 - GregTech Modern 8's predicates set no facing, so structure previews do not turn rotor holders outward.
+- `noneRotation()` also turns extended facing off: GregTech Modern 8's multiblocks allow it by default, and the structure check then reads an upwards facing that a block without rotation does not have.
 - The turbines leave out the expert preset's multiplier regulator, the rotor hatch that refills empty rotor holders, mending coated rotors with XP juice, and GTOCore's extra readouts. The turbine and combustion engine extensions are structure modules, which are not ported yet.
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-**Kept:** 399 machines: 112 multiblocks and 287 single-block machines, one per tier. **Left out** ([`core-port-machines.md`](core-port-machines.md)): 316 definitions. About 210 need GTOCore's own machine or part classes, 36 need the mana, wireless and no-energy machine helpers, and the rest need other GTOLib or GTOCore pieces, such as the space machine predicates and GTOCore's changes to GregTech's machines (`GTMachineModify`). The photovoltaic helpers wait on GTOCore's photovoltaic machines, which make mana as well as power (Botania is not in the pack) and read GTOCore's planet API: their return statements name them, so the converter leaves out the whole helper (reported as "missing return statement").
+**Kept:** 404 machines: 117 multiblocks and 287 single-block machines, one per tier. **Left out** ([`core-port-machines.md`](core-port-machines.md)): 311 definitions. About 210 need GTOCore's own machine or part classes, 36 need the mana, wireless and no-energy machine helpers, and the rest need other GTOLib or GTOCore pieces, such as the space machine predicates and GTOCore's changes to GregTech's machines (`GTMachineModify`). The photovoltaic helpers wait on GTOCore's photovoltaic machines, which make mana as well as power (Botania is not in the pack) and read GTOCore's planet API: their return statements name them, so the converter leaves out the whole helper (reported as "missing return statement").
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -301,7 +310,10 @@ GameTests:
 - `gtoceum_core:gto_multiblock_parts` checks that the Void Output Bus takes every output and passes on its priority, that the tag-filtered bus takes only a tag filter, that the Infinite Water Hatch never runs dry, and that a Steam Fluid Input Hatch swaps into the output hatch with its fluid;
 - `gtoceum_core:gto_tier_casing_forms` forms the Physical Vapor Deposition, checks that it read its glass tier, and checks the glass parallel formula;
 - `gtoceum_core:gto_turbines` forms the Rocket Large Turbine, checks its output with a titanium rotor and in high speed mode, and checks that the Steam Mega Turbine is a mega turbine;
-- `gtoceum_core:gto_combustion_engine_intake` forms the Large Semi-Fluid Generator and waits for its intakes to take in the overworld's air.
+- `gtoceum_core:gto_combustion_engine_intake` forms the Large Semi-Fluid Generator and waits for its intakes to take in the overworld's air;
+- `gtoceum_core:gto_precision_assembler` forms the Precision Assembler and checks its glass parallel and its casing-capped voltage tier;
+- `gtoceum_core:gto_component_assembler` forms the Component Assembler and checks its IV casing tier cap;
+- `gtoceum_core:gto_module_locks` checks the Molten Core's and the Nano Phagocytosis Plant's locked recipe types and the Bedrock Drilling Rig's bedrock check.
 
 ## Language files
 

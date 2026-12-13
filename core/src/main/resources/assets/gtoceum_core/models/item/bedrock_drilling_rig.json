@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/bedrock_drilling_rig",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/echo_casing"
+  }
+}

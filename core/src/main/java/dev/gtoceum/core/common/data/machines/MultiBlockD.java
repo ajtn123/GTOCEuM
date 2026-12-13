@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 30 machines, 1 builder call and 3 other statements.
+// - Left out until what they use is ported: 29 machines, 3 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -20,6 +20,8 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.*;
 
 import dev.gtoceum.core.GtoceumCore;
 
@@ -67,6 +69,30 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredM
 public final class MultiBlockD {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> BEDROCK_DRILLING_RIG = multiblock("bedrock_drilling_rig", "基岩钻机", BedrockDrillingRigMachine::new)
+            .noneRotation()
+            .recipeTypes(GTORecipeTypes.BEDROCK_DRILLING_RIG_RECIPES)
+            .overclock()
+            .block(GTOBlocks.ECHO_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("bedrock_drilling_rig").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .wherePart('c', blocks(GTOBlocks.ECHO_CASING.get())
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('a', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('b', GTOPredicates.frame(GTMaterials.HastelloyX))
+                            .where('d', blocks(GTBlocks.CASING_TITANIUM_PIPE.get()))
+                            .where('e', blocks(GCYMBlocks.MOLYBDENUM_DISILICIDE_COIL_BLOCK.get()))
+                            .where('f', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('g', blocks(GTOBlocks.MACHINE_CASING_GRINDING_HEAD.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/echo_casing"), GTCEu.id("block/multiblock/cleanroom"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NYARLATHOTEPS_TENTACLE = multiblock("nyarlathoteps_tentacle", "奈亚拉托提普之触", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .allRotation()

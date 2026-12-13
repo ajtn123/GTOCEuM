@@ -26,6 +26,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -42,7 +43,14 @@ import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
+import dev.gtoceum.core.common.data.machines.MultiBlockB;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
+import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.machine.multiblock.electric.BedrockDrillingRigMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosisPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.CombustionEngineMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.TurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.InfiniteWaterHatchPartMachine;
@@ -65,7 +73,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 110;
+    private static final int MIN_PORTED_MULTIBLOCKS = 115;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -88,6 +96,12 @@ public final class MachinePortTest {
                     MachinePortTest::checkTierCasingForms);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_turbines"),
                     MachinePortTest::checkTurbines);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_precision_assembler"),
+                    MachinePortTest::checkPrecisionAssembler);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_component_assembler"),
+                    MachinePortTest::checkComponentAssembler);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_module_locks"),
+                    MachinePortTest::checkModuleLocks);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -299,6 +313,75 @@ public final class MachinePortTest {
         helper.succeedWhen(() -> helper.assertTrue(
                 engine.getAirTank().getFluidInTank(0).is(GTMaterials.Air.get().getFluid()),
                 "The intakes must take in the overworld's air"));
+    }
+
+    /**
+     * The Precision Assembler's glass sets its parallel limit, 4 to the power of the glass tier, and its machine
+     * casings cap its voltage tier (ULV casings are tier 0).
+     */
+    private static void checkPrecisionAssembler(GameTestHelper helper) {
+        var controller = form(helper, MultiBlockA.PRECISION_ASSEMBLER.get());
+        helper.assertTrue(controller.isFormed(), "The Precision Assembler must form from its previewed blocks");
+        var assembler = (PrecisionAssemblerMachine) controller;
+        int glass = assembler.getCasingTier(GTORecipeDataKeys.GLASS_TIER);
+        int casing = assembler.getCasingTier(GTORecipeDataKeys.MACHINE_CASING_TIER);
+        // The preview places the lowest machine casing, ULV, which is tier 0
+        helper.assertTrue(glass >= 1, "The Precision Assembler must read its glass tier, read " + glass);
+        helper.assertTrue(assembler.getParallelLimit() == 1L << (2 * glass),
+                "Expected a parallel limit of " + (1L << (2 * glass)) + ", got " + assembler.getParallelLimit());
+        helper.assertTrue(assembler.getTier() <= casing,
+                "The voltage tier " + assembler.getTier() + " must not pass the casing tier " + casing);
+        helper.succeed();
+    }
+
+    /** Without the assembly module, the Component Assembler's casing tier is capped at IV. */
+    private static void checkComponentAssembler(GameTestHelper helper) {
+        var controller = form(helper, MultiBlockC.COMPONENT_ASSEMBLER.get());
+        helper.assertTrue(controller.isFormed(), "The Component Assembler must form from its previewed blocks");
+        var assembler = (ComponentAssemblerMachine) controller;
+        int read = assembler.getCasingTier(GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER);
+        helper.assertTrue(read >= 1, "The Component Assembler must read its casing tier");
+        helper.assertTrue(assembler.getEffectiveCasingTier() == Math.min(GTValues.IV, read),
+                "The casing tier must be capped at IV, got " + assembler.getEffectiveCasingTier());
+        helper.succeed();
+    }
+
+    /**
+     * The Molten Core and the Nano Phagocytosis Plant run only their base recipe type without their modules, and the
+     * Bedrock Drilling Rig needs bedrock nine blocks below its controller.
+     */
+    private static void checkModuleLocks(GameTestHelper helper) {
+        BlockPos corePos = new BlockPos(1, 2, 1);
+        helper.setBlock(corePos, MultiBlockA.MOLTEN_CORE.get().getBlock());
+        var core = (MoltenCoreMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(corePos));
+        helper.assertTrue(core.recipeTypeAvailable(GTORecipeTypes.FLUID_HEATER_RECIPES.get()),
+                "The Molten Core always runs fluid heater recipes");
+        helper.assertFalse(core.recipeTypeAvailable(GTORecipeTypes.DISTILLERY_RECIPES.get()),
+                "The Molten Core needs its distillery chamber for distillery recipes");
+
+        BlockPos plantPos = new BlockPos(3, 2, 1);
+        helper.setBlock(plantPos, MultiBlockB.NANO_PHAGOCYTOSIS_PLANT.get().getBlock());
+        var plant = (NanoPhagocytosisPlantMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(plantPos));
+        helper.assertTrue(plant.recipeTypeAvailable(GTORecipeTypes.MACERATOR_RECIPES.get()),
+                "The Nano Phagocytosis Plant always runs macerator recipes");
+        helper.assertFalse(plant.recipeTypeAvailable(GTORecipeTypes.ISA_MILL_RECIPES.get()),
+                "The Nano Phagocytosis Plant needs its grinding module for Isa mill recipes");
+
+        // High enough that the block nine below it is inside the test world
+        BlockPos rigPos = new BlockPos(1, 12, 3);
+        helper.setBlock(rigPos, MultiBlockD.BEDROCK_DRILLING_RIG.get().getBlock());
+        var rig = (BedrockDrillingRigMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(rigPos));
+        var level = helper.getLevel();
+        BlockPos bedrock = rig.bedrockPos();
+        var previous = level.getBlockState(bedrock);
+        level.setBlockAndUpdate(bedrock, Blocks.STONE.defaultBlockState());
+        helper.assertFalse(rig.hasBedrock(), "Without bedrock below, the rig cannot drill");
+        level.setBlockAndUpdate(bedrock, Blocks.BEDROCK.defaultBlockState());
+        helper.assertTrue(rig.hasBedrock(), "The rig drills the bedrock nine blocks below its controller");
+        level.setBlockAndUpdate(bedrock, previous);
+        helper.setBlock(rigPos, Blocks.AIR);
+        helper.succeed();
     }
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */

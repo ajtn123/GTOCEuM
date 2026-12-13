@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 18 machines and 16 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 17 machines and 19 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -19,6 +19,8 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
@@ -257,6 +259,85 @@ public final class MultiBlockC {
                             .where('U', blocks(GTBlocks.HERMETIC_CASING_ZPM.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> COMPONENT_ASSEMBLER = multiblock("component_assembler", "部件组装机", ComponentAssemblerMachine::new)
+            .allRotation()
+            .moduleTooltips(ACCELERATE_HATCH, INPUT_LASER, PARALLEL_HATCH)
+            .recipeTypes(GTORecipeTypes.COMPONENT_ASSEMBLY_RECIPES)
+            .parallelizableOverclock()
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .structure(definition -> Structure
+                    .root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("AaaaaaA", "ACDDDCA", "ACDDDCA", "ACDDDCA", "AAAAAAA")
+                            .aisle("aAEEEAa", "FG   GF", "FG   GF", "FG   GF", "AACACAA")
+                            .aisle("aAEEEAa", "FHI IHF", "FJI IJF", "FG   GF", "AACACAA")
+                            .aisle("aAEEEAa", "FG   GF", "FG   GF", "FG   GF", "AACACAA")
+                            .aisle("AaaBaaA", "ACDDDCA", "ACDDDCA", "ACDDDCA", "AAAAAAA")
+                            .port('B', StructureModuleKeys.MODULE_OUT, RelativeDirection.BACK)
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get()))
+                            .wherePart('a', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', controller(definition))
+                            .where('C', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('D', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('E', blocks(GTBlocks.STEEL_HULL.get()))
+                            .where('F', GTOPredicates.tierBlock(CALMAP, GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER))
+                            .where('G', blocks(GTOBlocks.MULTI_FUNCTIONAL_CASING.get()))
+                            .where('H', GTOPredicates.frame(GTMaterials.Steel))
+                            .where('I', blocks(Blocks.IRON_BARS))
+                            .where('J', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
+                            .where('q', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(GTOPredicates.autoIOAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1)))
+                            .where('b', GTOPredicates.tierBlock(CALMAP, GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER))
+                            .where('c', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('d', blocks(GTBlocks.CASING_STEEL_SOLID.get()))
+                            .where('e', blocks(GTBlocks.CASING_ASSEMBLY_CONTROL.get()))
+                            .where('f', blocks(GTBlocks.STEEL_HULL.get()))
+                            .where('g', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('h', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('i', GTOPredicates.frame(GTMaterials.Trinium))
+                            .where('j', blocks(GTOBlocks.PROCESS_MACHINE_CASING.get()))
+                            .where('k', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('l', blocks(GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get()))
+                            .where('m', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('n', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('o', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('p', blocks(Blocks.IRON_BARS))
+                            .where('K', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('L', blocks(GTOBlocks.THREE_PROOF_COMPUTER_CASING.get()))
+                            .where('M', GTOPredicates.frame(GTOMaterials.CarbonFiberPolyphenyleneSulfideComposite))
+                            .where('N', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(abilities(INPUT_LASER).setMaxGlobalLimited(2))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1)))
+                            .where('O', blocks(GTOBlocks.MACHINING_CONTROL_CASING_MK2.get()))
+                            .where('P', blocks(GTOBlocks.ELECTRIC_POWER_TRANSMISSION_CASING.get()))
+                            .where('Q', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('S', blocks(GTOBlocks.ENERGY_CONTROL_CASING_MK2.get()))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.MODULE_OUT, Slot.optional(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle(" ccccccccccccccccccccccccccc ", " c         c     c         c ", " c         c     c         c ", " c         c     c         c ", " c         c     c         c ", " ccccccccccccccccccccccccccc ")
+                            .aisle("qdddddddddddddddddddddddddddq", "qhmmmmmmmmhdhnnnhdhmmmmmmmmhq", "qhmmmmmmmmhdhnnnhdhmmmmmmmmhq", "qhmmmmmmmmhdhnnnhdhmmmmmmmmhq", "qdddddddddddddddddddddddddddq", " cffc  cffc cfffc cffc  cffc ")
+                            .aisle("qeeeeeeeeeedeeeeedeeeeeeeeeeq", "b                           b", "q          j     j          q", "b                           b", "qdhhddddhhdddhdhdddhhddddhhdq", " chhc  chhc chfhc chhc  chhc ")
+                            .aisle("qffffffffffdfffffdffffffffffq", "biiiiiiiiii  p p  iiiiiiiiiib", "q          j p p j          q", "bjjjjjjjjjj       jjjjjjjjjjb", "qdhhddddhhdddhdhdddhhddddhhdq", " chhc  chhc chfhc chhc  chhc ")
+                            .aisle("qggggggggggdgggggdggggggggggq", "b                           b", "qggggggggggjgggggjggggggggggq", "b                           b", "qdhhddddhhdddhdhdddhhddddhhdq", " chhc  chhc chfhc chhc  chhc ")
+                            .aisle("qffffffffffdfffffdffffffffffq", "biiiiiiiiii  p p  iiiiiiiiiib", "q          j p p j          q", "bjjjjjjjjjj       jjjjjjjjjjb", "qdhhddddhhdddhdhdddhhddddhhdq", " chhc  chhc chfhc chhc  chhc ")
+                            .aisle("qeeeeeeeeeedeeeeedeeeeeeeeeeq", "b                           b", "q          j     j          q", "b                           b", "qdhhddddhhdddhdhdddhhddddhhdq", " chhc  chhc chfhc chhc  chhc ")
+                            .aisle("qdddddddddd       ddddddddddq", "qhdo oo odh       hdo oo odhq", "qhdo oo odh       hdo oo odhq", "qhd      dh       hd      dhq", "qdddddddddd       ddddddddddq", " cffc  cffc cfffc cffc  cffc ")
+                            .aisle(" ckkkkkkkkc       ckkkkkkkkc ", " cko oo okc       cko oo okc ", " cko oo okc       cko oo okc ", " ckkkkkkkkc       ckkkkkkkkc ", " cc      cc       cc      cc ", " ccccccccccccccccccccccccccc ")
+                            .aisle(" ckffffffkc       ckffffffkc ", "  lo oo ol         lo oo ol  ", "  lo oo ol         lo oo ol  ", "  knnnnnnk         knnnnnnk  ", "  c      c         c      c  ", "                             ")
+                            .aisle(" ckffffffkc   @   ckffffffkc ", "  lo oo ol         lo oo ol  ", "  lo oo ol         lo oo ol  ", "  knnnnnnk         knnnnnnk  ", "  c      c         c      c  ", "                             ")
+                            .aisle(" ckffffffkc       ckffffffkc ", "  l      l         l      l  ", "  l      l         l      l  ", "  knnnnnnk         knnnnnnk  ", "  c      c         c      c  ", "                             ")
+                            .aisle(" ckkkkkkkkc       ckkkkkkkkc ", "  knnnnnnk         knnnnnnk  ", "  knnnnnnk         knnnnnnk  ", "  kkkkkkkk         kkkkkkkk  ", "                             ", "                             ")
+                            .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
+                            .port('@', StructureModuleKeys.SUB_MODULE_OUT, RelativeDirection.FRONT)
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.COMPONENT_ASSEMBLER_ASSEMBLY))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/gcym/large_assembler"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> THREE_DIMENSIONAL_PRINTER = multiblock("three_dimensional_printer", "3D打印机", ElectricMultiblockMachine::new)

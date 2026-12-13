@@ -292,7 +292,7 @@ public final class PortSmokeTest {
         helper.succeed();
     }
 
-    // 3,378 in the pack run with the turbines and the large semi-fluid generator ported
+    // 3,379 in the pack run with the component assembler ported
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",

@@ -4,11 +4,13 @@ src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/blockstates/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/atomizing_condenser.json
+src/main/resources/assets/gtoceum_core/blockstates/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/blockstates/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/blockstates/component_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/blockstates/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/blockstates/crystal_builder.json
@@ -172,6 +174,7 @@ src/main/resources/assets/gtoceum_core/blockstates/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_brewer.json
 src/main/resources/assets/gtoceum_core/blockstates/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/molecular_transformer.json
+src/main/resources/assets/gtoceum_core/blockstates/molten_core.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_arc_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_cluster.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_dehydrator.json
@@ -188,6 +191,7 @@ src/main/resources/assets/gtoceum_core/blockstates/mv_thermal_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/nanites_circuit_assembly_factory.json
+src/main/resources/assets/gtoceum_core/blockstates/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_forging_anvil.json
 src/main/resources/assets/gtoceum_core/blockstates/neutronium_wire_cutting.json
@@ -220,6 +224,7 @@ src/main/resources/assets/gtoceum_core/blockstates/physical_vapor_deposition.jso
 src/main/resources/assets/gtoceum_core/blockstates/plasma_centrifuge.json
 src/main/resources/assets/gtoceum_core/blockstates/plasma_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/polymerization_reactor.json
+src/main/resources/assets/gtoceum_core/blockstates/precision_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembly_center.json
 src/main/resources/assets/gtoceum_core/blockstates/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/blockstates/rarity_forge.json
@@ -403,11 +408,13 @@ src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/items/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/items/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/items/atomizing_condenser.json
+src/main/resources/assets/gtoceum_core/items/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/items/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
 src/main/resources/assets/gtoceum_core/items/chemical_plant.json
 src/main/resources/assets/gtoceum_core/items/chemical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/items/component_assembler.json
 src/main/resources/assets/gtoceum_core/items/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/items/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/items/crystal_builder.json
@@ -571,6 +578,7 @@ src/main/resources/assets/gtoceum_core/items/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/items/mega_brewer.json
 src/main/resources/assets/gtoceum_core/items/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/molecular_transformer.json
+src/main/resources/assets/gtoceum_core/items/molten_core.json
 src/main/resources/assets/gtoceum_core/items/mv_arc_generator.json
 src/main/resources/assets/gtoceum_core/items/mv_cluster.json
 src/main/resources/assets/gtoceum_core/items/mv_dehydrator.json
@@ -587,6 +595,7 @@ src/main/resources/assets/gtoceum_core/items/mv_thermal_generator.json
 src/main/resources/assets/gtoceum_core/items/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/mv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/nanites_circuit_assembly_factory.json
+src/main/resources/assets/gtoceum_core/items/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/items/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/items/neutron_forging_anvil.json
 src/main/resources/assets/gtoceum_core/items/neutronium_wire_cutting.json
@@ -619,6 +628,7 @@ src/main/resources/assets/gtoceum_core/items/physical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/items/plasma_centrifuge.json
 src/main/resources/assets/gtoceum_core/items/plasma_condenser.json
 src/main/resources/assets/gtoceum_core/items/polymerization_reactor.json
+src/main/resources/assets/gtoceum_core/items/precision_assembler.json
 src/main/resources/assets/gtoceum_core/items/precision_assembly_center.json
 src/main/resources/assets/gtoceum_core/items/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/items/rarity_forge.json
@@ -822,6 +832,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/atomizing_condenser/
 src/main/resources/assets/gtoceum_core/models/block/machine/atomizing_condenser/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/atomizing_condenser/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/atomizing_condenser/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/black_hole_data_access_hatch.json
@@ -841,6 +856,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_depos
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_deposition/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_deposition/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_vapor_deposition/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/compound_distillation_fractionator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/compound_distillation_fractionator/part_1.json
@@ -1505,6 +1525,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/molecular_transforme
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_transformer/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_transformer/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_transformer/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molten_core.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molten_core/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molten_core/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molten_core/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molten_core/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator/part_1.json
@@ -1573,6 +1598,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/nanites_circuit_asse
 src/main/resources/assets/gtoceum_core/models/block/machine/nanites_circuit_assembly_factory/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nanites_circuit_assembly_factory/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nanites_circuit_assembly_factory/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_compressor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_compressor/part_1.json
@@ -1697,6 +1727,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_react
 src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_reactor/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_reactor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/polymerization_reactor/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembler.json
+src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembler/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembler/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembler/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembler/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_1.json
@@ -2345,11 +2380,13 @@ src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/item/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/models/item/atomizing_condenser.json
+src/main/resources/assets/gtoceum_core/models/item/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/item/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_plant.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/models/item/component_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/models/item/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/models/item/crystal_builder.json
@@ -2513,6 +2550,7 @@ src/main/resources/assets/gtoceum_core/models/item/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/item/mega_brewer.json
 src/main/resources/assets/gtoceum_core/models/item/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/molecular_transformer.json
+src/main/resources/assets/gtoceum_core/models/item/molten_core.json
 src/main/resources/assets/gtoceum_core/models/item/mv_arc_generator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_cluster.json
 src/main/resources/assets/gtoceum_core/models/item/mv_dehydrator.json
@@ -2529,6 +2567,7 @@ src/main/resources/assets/gtoceum_core/models/item/mv_thermal_generator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/mv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/nanites_circuit_assembly_factory.json
+src/main/resources/assets/gtoceum_core/models/item/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_forging_anvil.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_wire_cutting.json
@@ -2561,6 +2600,7 @@ src/main/resources/assets/gtoceum_core/models/item/physical_vapor_deposition.jso
 src/main/resources/assets/gtoceum_core/models/item/plasma_centrifuge.json
 src/main/resources/assets/gtoceum_core/models/item/plasma_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/polymerization_reactor.json
+src/main/resources/assets/gtoceum_core/models/item/precision_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembly_center.json
 src/main/resources/assets/gtoceum_core/models/item/rare_earth_centrifugal.json
 src/main/resources/assets/gtoceum_core/models/item/rarity_forge.json

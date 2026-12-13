@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 18 machines, 71 builder calls and 2 other statements.
+// - Left out until what they use is ported: 16 machines, 78 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -20,6 +20,10 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
@@ -480,6 +484,29 @@ public final class MultiBlockA {
                             .where('G', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/voltage/uxv/side"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PRECISION_ASSEMBLER = multiblock("precision_assembler", "精密组装机", PrecisionAssemblerMachine::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.PRECISION_ASSEMBLER_RECIPES)
+            .recipeTypes(GTRecipeTypes.ASSEMBLER_RECIPES)
+            .laserTooltips()
+            .block(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("precision_assembler").build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get())
+                                    .setMinGlobalLimited(70)
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(OPTICAL_DATA_RECEPTION).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('c', GTOPredicates.glass())
+                            .where('d', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('A', GTOPredicates.machineCasing())
+                            .where('-', air()))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/oxidation_resistant_hastelloy_n_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_GAS_COLLECTOR = multiblock("large_gas_collector", "大型集气室", CustomParallelMultiblockMachine.createParallel(m -> 100000))
@@ -1276,6 +1303,86 @@ public final class MultiBlockA {
                             .where('#', air()))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> MOLTEN_CORE = multiblock("molten_core", "熔火之心", MoltenCoreMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.FLUID_HEATER_RECIPES, GTORecipeTypes.DISTILLERY_RECIPES)
+            .coilParallelTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("       AAA       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "                 ")
+                            .aisle("      AABAA      ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ")
+                            .aisle("    AACCCCCAA    ", "      CCCCC      ", "      CCCCC      ", "      DDDDD      ", "                 ", "      DDDDD      ", "      CCCCC      ", "      CCCCC      ", "       A A       ", "       ABA       ")
+                            .aisle("   ACCEEEEECCA   ", "    CCEEEEECC    ", "    CCEEEEECC    ", "    DDEEEEEDD    ", "      FFFFF      ", "    DDEEEEEDD    ", "    CCEEEEECC    ", "    CCEEEEECC    ", "      GGGGG      ", "       ABA       ")
+                            .aisle("  ACEEEEEEEEECA  ", "   CEEE   EEEC   ", "   CEEE   EEEC   ", "   DEEE   EEED   ", "    FFF   FFF    ", "   DEEE   EEED   ", "   CEEE   EEEC   ", "   CEEEEEEEEEC   ", "     GGGGGGG     ", "       BBB       ")
+                            .aisle("  ACEEEEEEEEECA  ", "   CE   H   EC   ", "   CE   H   EC   ", "   DE B H B ED   ", "    F   H   F    ", "   DE B H B ED   ", "   CE   H   EC   ", "   CEEEEEEEEEC   ", "    GGGGGGGGG    ", "      BGGGB      ")
+                            .aisle(" ACEEEEEEEEEEECA ", "  CEE       EEC  ", "  CEE       EEC  ", "  DEEBBBBBBBEED  ", "   FF       FF   ", "  DEEBBBBBBBEED  ", "  CEE       EEC  ", "  CEEEEEEEEEEEC  ", "   GGGGEEEGGGG   ", "     BGIIIGB     ")
+                            .aisle("AACEEEEEEEEEEECAA", "AACE    J    ECAA", "AACE    J    ECAA", "AADE  B J B  EDAA", "AA F    J    F AA", "AADE  B J B  EDAA", "AACE    J    ECAA", "AACEEEE J EEEECAA", "AAAGGGEEJEEGGGAAA", " AAABGIIIIIGBAAA ")
+                            .aisle("ABCEEEEEEEEEEECBA", " BCE H J J H ECB ", " BCE H J J H ECB ", " BDE HBJ JBH EDB ", " B F H J J H F B ", " BDE HBJ JBH EDB ", " BCE H J J H ECB ", " BCEEEEJ JEEEECB ", " B GGGEJ JEGGG B ", " BBBBGIIKIIGBBBB ")
+                            .aisle("AACEEEEEEEEEEECAA", "AACE    J    ECAA", "AACE    J    ECAA", "AADE  B J B  EDAA", "AA F    J    F AA", "AADE  B J B  EDAA", "AACE    J    ECAA", "AACEEEE J EEEECAA", "AAAGGGEEJEEGGGAAA", " AAABGIIIIIGBAAA ")
+                            .aisle(" ACEEEEEEEEEEECA ", "  CEE       EEC  ", "  CEE       EEC  ", "  DEEBBBBBBBEED  ", "   FF       FF   ", "  DEEBBBBBBBEED  ", "  CEE       EEC  ", "  CEEEEEEEEEEEC  ", "   GGGGEEEGGGG   ", "     BGIIIGB     ")
+                            .aisle("  ACEEEEEEEEECA  ", "   CE   H   EC   ", "   CE   H   EC   ", "   DE B H B ED   ", "    F   H   F    ", "   DE B H B ED   ", "   CE   H   EC   ", "   CEEEEEEEEEC   ", "    GGGGGGGGG    ", "      BGGGB      ")
+                            .aisle("  ACEEEEEEEEECA  ", "   CEEE   EEEC   ", "   CEEE   EEEC   ", "   DEEE   EEED   ", "    FFF   FFF    ", "   DEEE   EEED   ", "   CEEE   EEEC   ", "   CEEEEEEEEEC   ", "     GGGGGGG     ", "       BBB       ")
+                            .aisle("   ACCEEEEECCA   ", "    CCEEEEECC    ", "    CCEEEEECC    ", "    DDEEEEEDD    ", "      FFFFF      ", "    DDEEEEEDD    ", "    CCEEEEECC    ", "    CCEEEEECC    ", "      GGGGG      ", "       ABA       ")
+                            .aisle("    AACCCCCAA    ", "      CCCCC      ", "      CCCCC      ", "      DDDDD      ", "                 ", "      DDDDD      ", "      CCCCC      ", "      CCCCC      ", "       A A       ", "       ABA       ")
+                            .aisle("      AABAA      ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ", "       ABA       ")
+                            .aisle("       AAA       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "       A A       ", "                 ")
+                            .port('K', StructureModuleKeys.EXT_OUT, BACK)
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('B', frames(GTOMaterials.Inconel792))
+                            .where('C', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('D', blocks(GTOBlocks.PI_HIGH_TEMPERATURE_INSULATION_MECHANICAL_HOUSING.get()))
+                            .where('E', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('F', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('G', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('H', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .wherePart('I', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('J', heatingCoils())
+                            .where('K', controller(definition))
+                            .where('a', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('b', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('c', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('d', blocks(GTOBlocks.PI_HIGH_TEMPERATURE_INSULATION_MECHANICAL_HOUSING.get()))
+                            .where('e', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('f', GTOPredicates.frame(GTOMaterials.Inconel792))
+                            .where('g', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('h', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(autoIOAbilities(definition.getRecipeTypes())))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.EXT_OUT, Slot.optional(Piece.start(LEFT, UP, FRONT)
+                            .aisle("aaaaaahhhhhaaaaaa", "a  a  hhhhh  a  a", "a  a  hhhhh  a  a", "aaaa         aaaa", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .aisle("a  aaaaaaaaaaa  a", " bb   ddddd   bb ", " bb   aaaaa   bb ", "a  a         a  a", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "      aaaaa      ", "                 ")
+                            .aisle("a  aaaaaaaaaaa  a", " bb  daeeead  bb ", "abb  aaeeeaa  bba", "a  a  fegef  a  a", "      fegef      ", "      fegef      ", "      fegef      ", "      fegef      ", "      fegef      ", "      fegef      ", "     aaeeeaa     ", "                 ")
+                            .aisle("a  aaaaaaaaaaa  a", "abb  deeeeed  bba", " bb  ae   ea  bb ", "a  a  e   e  a  a", "      e   e      ", "      e   e      ", "      e   e      ", "      e   e      ", "      e   e      ", "      e   e      ", "     ae   ea     ", "       eee       ")
+                            .aisle("a  aaaaaaaaaaa  a", " bb  deeeeed  bb ", " bb  ae c ea  bb ", "a  a  g c g  a  a", "      g c g      ", "      g c g      ", "      g c g      ", "      g c g      ", "      g c g      ", "      g c g      ", "    aae c eaa    ", "       ece       ")
+                            .aisle("a  aaaaaaaaaaa  a", " bb adeeeeeda bb ", "abb aae   eaa bba", "a  aa e   e aa  a", "    aee   eea    ", "    a e   e a    ", "    aee   eea    ", "    a e   e a    ", "    aee   eea    ", "    a e   e a    ", "   aaae   eaaa   ", "    aaaeeeaaa    ")
+                            .aisle("a  aaaaaaaaaaa  a", "abbddeeeeeeeddbba", " bbaaeeeeeeeaabb ", "a  a eeeeeee a  a", "    eeeeeeeee    ", "     eeeeeee     ", "    eeeeeeeee    ", "     eeeeeee     ", "    eeeeeeeee    ", "     eeeeeee     ", "   a eeeeeee a   ", "      aaaaa      ")
+                            .aisle("a  aaaaaaaaaaa  a", " bbdeeeeeeeeedbb ", " bbae   e   eabb ", "a  ae   e   ea  a", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "   ae   e   ea   ", "     eeeaeee     ")
+                            .aisle("a  aaaaaaaaaaa  a", " bbdeeeeeeeeedbb ", "abbae c e c eabba", "a  ag c e c ga  a", "    g c e c g    ", "    g c e c g    ", "    g c e c g    ", "    g c e c g    ", "    g c e c g    ", "    g c e c g    ", "   ae c e c ea   ", "     eceaece     ")
+                            .aisle("a  aaaaaaaaaaa  a", "abbdeeeeeeeeedbba", " bbae   e   eabb ", "a  ae   e   ea  a", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "    e   e   e    ", "   ae   e   ea   ", "     eeeaeee     ")
+                            .aisle("a  aaaaaaaaaaa  a", " bbdaeeeaeeeadbb ", " bbaaeeeaeeeaabb ", "a  afeeeaeeefa  a", "    feeeaeeef    ", "    feeeaeeef    ", "    feeeaeeef    ", "    feeeaeeef    ", "    feeeaeeef    ", "    feeeaeeef    ", "   aaeeeaeeeaa   ", "        a        ")
+                            .aisle("a  aaaaaaaaaaa  a", " bb ddddadddd bb ", "abb aaaaaaaaa bba", "a  a         a  a", "                 ", "                 ", "                 ", "       aaa       ", "       aca       ", "       aaa       ", "    aaaaaaaaa    ", "                 ")
+                            .aisle("a  aaaa   aaaa  a", "abbc    c    cbba", " bbc    c    cbb ", "a  a    c    a  a", "        c        ", "        c        ", "        c        ", "        c        ", "        c        ", "       aaa       ", "       aaa       ", "                 ")
+                            .aisle("a  aaa     aaa  a", " bbc         cbb ", " bbc         cbb ", "a  a         a  a", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "       aaa       ", "                 ")
+                            .aisle("aaaa         aaaa", "a  a         a  a", "a  a         a  a", "aaaa         aaaa", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .aisle("aaa           aaa", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .aisle("aa             aa", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .aisle("aa             aa", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .aisle("a               a", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .aisle("                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "        @        ", "                 ", "                 ")
+                            .aisle("                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ", "                 ")
+                            .port('@', StructureModuleKeys.EXT_IN, FRONT)
+                            .build(), StructureModuleKeys.EXT_IN).count(MoltenCoreMachine.DISTILLERY))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GtoceumCore.id("block/machines/molten_core"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ELECTRIC_IMPLOSION_COMPRESSOR = multiblock("electric_implosion_compressor", "电力聚爆压缩机", CrossRecipeMultiblockMachine::createHatchParallel)
