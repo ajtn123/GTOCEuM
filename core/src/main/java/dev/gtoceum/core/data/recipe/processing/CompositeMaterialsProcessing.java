@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -110,7 +110,25 @@ public class CompositeMaterialsProcessing {
                 .EUt(240)
                 .duration(200)
                 .save(CoreRecipes.output());
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("preoxidized_nano_pan_fiber"))
+                .circuitMeta(1)
+                .inputItems(GTOItems.NANO_PAN_FIBER, 2)
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Rhenium)
+                .outputItems(GTOItems.PREOXIDIZED_NANO_PAN_FIBER, 2)
+                .inputFluids(GTMaterials.Oxygen, 3000)
+                .EUt(7680)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("graphitized_atomic_pan_fiber"))
+                .inputItems(GTOItems.PREOXIDIZED_ATOMIC_PAN_FIBER, 2)
+                .inputItems(dust, Carbon, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
+                .outputItems(GTOItems.GRAPHITIZED_ATOMIC_PAN_FIBER, 2)
+                .inputFluids(GTMaterials.Krypton, 3000)
+                .EUt(7680)
+                .duration(2000)
+                .save(CoreRecipes.output());
         REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("t300_carbon_fiber_tow_carbon_fibres"))
                 .inputItems(GTOItems.PREOXIDIZED_MICRON_PAN_FIBER)
                 .inputItems(dust, Carbon, 16)

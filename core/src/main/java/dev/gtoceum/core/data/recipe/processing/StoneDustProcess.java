@@ -8,10 +8,12 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -197,6 +199,13 @@ public final class StoneDustProcess {
                 .duration(800).EUt(200)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("tritium_hydride_output"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.PlatinumSDBResin)
+                .inputFluids(Hydrogen, 1000)
+                .inputFluids(Tritium, 1000)
+                .outputFluids(TritiumHydride.getFluid(1000))
+                .duration(160).EUt(VA[EV])
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("xenic_acid_output"))
                 .inputFluids(Xenon, 1000)

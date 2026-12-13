@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -26,10 +25,100 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.PRECISION_LASER_ENGRAV
 final class PrecisionLaserEngraver {
 
     public static void init() {
+        PRECISION_LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("high_precision_crystal_soc"))
+                .inputItems(GTItems.CRYSTAL_SYSTEM_ON_CHIP)
+                .notConsumable(GTOItems.LITHOGRAPHY_MASK.asItem())
+                .notConsumable(CustomTags.YELLOW_LENS)
+                .notConsumable(CustomTags.LIME_LENS)
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .notConsumable(CustomTags.CYAN_LENS)
+                .notConsumable(CustomTags.PURPLE_LENS)
+                .notConsumable(CustomTags.BLACK_LENS)
+                .notConsumable(CustomTags.BLUE_LENS)
+                .inputFluids(GTOMaterials.EuvPhotoresist, 1000)
+                .outputItems(GTOItems.HIGH_PRECISION_CRYSTAL_SOC)
+                .EUt(7864320)
+                .duration(2400)
+                .save(CoreRecipes.output());
 
+        PRECISION_LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("pm_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(GTOItems.LITHOGRAPHY_MASK.asItem())
+                .notConsumable(CustomTags.BLUE_LENS)
+                .notConsumable(CustomTags.BROWN_LENS)
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .notConsumable(CustomTags.RED_LENS)
+                .notConsumable(CustomTags.LIME_LENS)
+                .notConsumable(CustomTags.PINK_LENS)
+                .notConsumable(CustomTags.GRAY_LENS)
+                .inputFluids(GTOMaterials.EuvPhotoresist, 1000)
+                .outputItems(GTOItems.PM_WAFER)
+                .EUt(1966080)
+                .duration(1800)
+                .save(CoreRecipes.output());
 
+        PRECISION_LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("fm_wafer"))
+                .inputItems(GTOItems.PM_WAFER)
+                .notConsumable(GTOItems.GRATING_LITHOGRAPHY_MASK.asItem())
+                .notConsumable(CustomTags.BLUE_LENS)
+                .notConsumable(CustomTags.BROWN_LENS)
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .notConsumable(CustomTags.RED_LENS)
+                .notConsumable(CustomTags.LIME_LENS)
+                .notConsumable(CustomTags.PINK_LENS)
+                .notConsumable(CustomTags.GRAY_LENS)
+                .inputFluids(GTOMaterials.GammaRaysPhotoresist, 1000)
+                .outputItems(GTOItems.FM_WAFER)
+                .EUt(7864320)
+                .duration(2800)
+                .save(CoreRecipes.output());
 
+        PRECISION_LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("nm_wafer"))
+                .inputItems(GTOItems.RUTHERFORDIUM_AMPROSIUM_WAFER)
+                .notConsumable(GTOItems.LITHOGRAPHY_MASK.asItem())
+                .notConsumable(CustomTags.BLUE_LENS)
+                .notConsumable(CustomTags.BROWN_LENS)
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .notConsumable(CustomTags.RED_LENS)
+                .notConsumable(CustomTags.LIME_LENS)
+                .notConsumable(CustomTags.PINK_LENS)
+                .notConsumable(CustomTags.GRAY_LENS)
+                .inputFluids(GTOMaterials.Photoresist, 1000)
+                .outputItems(GTOItems.NM_WAFER)
+                .EUt(491520)
+                .duration(900)
+                .save(CoreRecipes.output());
 
+        PRECISION_LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("raw_photon_carrying_wafer"))
+                .inputItems(GTOItems.RUTHERFORDIUM_AMPROSIUM_WAFER)
+                .notConsumable(GTOItems.LITHOGRAPHY_MASK.asItem())
+                .notConsumable(CustomTags.LIGHT_GRAY_LENS)
+                .notConsumable(CustomTags.PURPLE_LENS)
+                .notConsumable(CustomTags.YELLOW_LENS)
+                .notConsumable(CustomTags.MAGENTA_LENS)
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .notConsumable(CustomTags.PINK_LENS)
+                .inputFluids(GTOMaterials.Photoresist, 1000)
+                .outputItems(GTOItems.RAW_PHOTON_CARRYING_WAFER)
+                .EUt(1966080)
+                .duration(600)
+                .save(CoreRecipes.output());
 
+        PRECISION_LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("prepared_cosmic_soc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(GTOItems.LITHOGRAPHY_MASK.asItem())
+                .notConsumable(CustomTags.YELLOW_LENS)
+                .notConsumable(CustomTags.LIME_LENS)
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .notConsumable(CustomTags.CYAN_LENS)
+                .notConsumable(CustomTags.PURPLE_LENS)
+                .notConsumable(CustomTags.BLACK_LENS)
+                .notConsumable(CustomTags.BLUE_LENS)
+                .inputFluids(GTOMaterials.GammaRaysPhotoresist, 1000)
+                .outputItems(GTOItems.PREPARED_COSMIC_SOC_WAFER)
+                .EUt(31457280)
+                .duration(4800)
+                .save(CoreRecipes.output());
     }
 }

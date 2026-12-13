@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 16 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -31,6 +30,18 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.NANO_FORGE_RECIPES;
 final class NanoForge {
 
     public static void init() {
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("gold_nanites"))
+                .notConsumable(CustomTags.YELLOW_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Gold, 8)
+                .inputItems(GTItems.SYSTEM_ON_CHIP, 16)
+                .inputFluids(GTMaterials.NaquadahEnriched, 2000)
+                .inputFluids(GTMaterials.SolderingAlloy, 20000)
+                .inputFluids(GTMaterials.Bismuth, 20000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Gold)
+                .EUt(491520)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
         NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("osmium_nanites"))
                 .notConsumable(TagPrefix.lens, GTMaterials.Diamond)
@@ -45,7 +56,35 @@ final class NanoForge {
                 .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
                 .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("infuscolium_nanites"))
+                .notConsumable(CustomTags.PINK_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Infuscolium, 8)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 32)
+                .inputFluids(GTMaterials.Neutronium, 8000)
+                .inputFluids(GTOMaterials.UuAmplifier, 4000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 40000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Infuscolium)
+                .EUt(7864320)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 2)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("draconium_nanites"))
+                .notConsumable(CustomTags.PURPLE_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Draconium, 8)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC_WAFER, 32)
+                .inputItems(GTOItems.OPTICAL_RAM_WAFER, 32)
+                .inputItems(GTOItems.SIMPLE_OPTICAL_SOC, 32)
+                .inputItems(GTOItems.EXOTIC_PROCESSING_CORE, 8)
+                .inputFluids(GTMaterials.UUMatter, 40000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 80000)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 80000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Draconium)
+                .EUt(7864320)
+                .duration(16000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 2)
+                .save(CoreRecipes.output());
 
         NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_nanites"))
                 .notConsumable(TagPrefix.lens, GTMaterials.Sapphire)
@@ -90,9 +129,60 @@ final class NanoForge {
                 .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
                 .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("carbon_nanites"))
+                .notConsumable(CustomTags.LIME_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Carbon, 64)
+                .inputItems(GTItems.SYSTEM_ON_CHIP, 64)
+                .inputFluids(GTMaterials.SolderingAlloy, 20000)
+                .inputFluids(GTMaterials.Lubricant, 20000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Carbon, 64)
+                .EUt(491520)
+                .duration(4000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("starmetal_nanites"))
+                .notConsumable(CustomTags.RED_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Starmetal, 8)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(TagPrefix.gemExquisite, GTMaterials.Glass, 64)
+                .inputItems(TagPrefix.gemExquisite, GTMaterials.Amethyst, 64)
+                .inputFluids(GTMaterials.UUMatter, 40000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 80000)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 80000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Starmetal)
+                .EUt(7864320)
+                .duration(8000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 2)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("silver_nanites"))
+                .notConsumable(CustomTags.LIGHT_GRAY_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Silver, 8)
+                .inputItems(GTItems.SYSTEM_ON_CHIP, 16)
+                .inputFluids(GTMaterials.NaquadahEnriched, 2000)
+                .inputFluids(GTMaterials.SolderingAlloy, 20000)
+                .inputFluids(GTMaterials.Bismuth, 20000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Silver)
+                .EUt(491520)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("orichalcum_nanites"))
+                .notConsumable(CustomTags.MAGENTA_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Orichalcum, 8)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputFluids(GTMaterials.Neutronium, 8000)
+                .inputFluids(GTOMaterials.UuAmplifier, 4000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 40000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Orichalcum)
+                .EUt(491520)
+                .duration(32000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
         NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("iridium_nanites"))
                 .notConsumable(TagPrefix.lens, GTMaterials.Glass)
@@ -120,9 +210,58 @@ final class NanoForge {
                 .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 3)
                 .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("copper_nanites"))
+                .notConsumable(CustomTags.BROWN_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Copper, 8)
+                .inputItems(GTItems.SYSTEM_ON_CHIP, 8)
+                .inputFluids(GTMaterials.Naquadah, 2000)
+                .inputFluids(GTMaterials.SolderingAlloy, 10000)
+                .inputFluids(GTMaterials.Bismuth, 10000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Copper)
+                .EUt(491520)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("rhenium_nanites"))
+                .notConsumable(CustomTags.CYAN_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Rhenium, 8)
+                .inputItems(GTItems.SYSTEM_ON_CHIP, 64)
+                .inputFluids(GTMaterials.Naquadria, 2000)
+                .inputFluids(GTOMaterials.UuAmplifier, 2000)
+                .inputFluids(GTMaterials.SolderingAlloy, 20000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Rhenium)
+                .EUt(491520)
+                .duration(8000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("iron_nanites"))
+                .notConsumable(CustomTags.GRAY_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Iron, 8)
+                .inputItems(GTItems.SYSTEM_ON_CHIP, 8)
+                .inputFluids(GTMaterials.Naquadah, 2000)
+                .inputFluids(GTMaterials.SolderingAlloy, 10000)
+                .inputFluids(GTMaterials.Bismuth, 10000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Iron)
+                .EUt(491520)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("enderium_nanites"))
+                .notConsumable(CustomTags.GREEN_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Enderium, 8)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputFluids(GTMaterials.Neutronium, 8000)
+                .inputFluids(GTOMaterials.UuAmplifier, 4000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 40000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Enderium)
+                .EUt(7864320)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 2)
+                .save(CoreRecipes.output());
 
         NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("transcendent_metal_nanites"))
                 .notConsumable(GTOItems.NON_LINEAR_OPTICAL_LENS.asItem())
@@ -140,8 +279,51 @@ final class NanoForge {
                 .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 3)
                 .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("eternity_nanites"))
+                .notConsumable(CustomTags.BLUE_LENS)
+                .notConsumable(GTOItems.QUANTUM_ANOMALY.asItem())
+                .notConsumable(GTOItems.ETERNITY_CATALYST.asItem())
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium)
+                .inputItems(TagPrefix.block, GTOMaterials.Eternity, 8)
+                .inputItems(GTOItems.CLOSED_TIMELIKE_CURVE_COMPUTATIONAL_UNIT, 8)
+                .inputFluids(GTOMaterials.SpatialFluid, 80000)
+                .inputFluids(GTOMaterials.ExcitedDtsc, 80000)
+                .inputFluids(GTOMaterials.PrimordialMatter, 80000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Eternity)
+                .EUt(125829120)
+                .duration(64000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 3)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_neutronium_nanites"))
+                .notConsumable(CustomTags.BLACK_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.CosmicNeutronium, 8)
+                .inputItems(GTOItems.SIMPLE_OPTICAL_SOC, 32)
+                .inputItems(GTOItems.EXOTIC_WAFER, 32)
+                .inputItems(GTOItems.COSMIC_RAM_WAFER, 16)
+                .inputItems(GTOItems.COSMIC_PROCESSING_UNIT_CORE, 8)
+                .inputFluids(GTMaterials.UUMatter, 40000)
+                .inputFluids(GTOMaterials.CrystalMatrix, 40000)
+                .inputFluids(GTOMaterials.CosmicMesh.getFluid(FluidStorageKeys.LIQUID, 40000))
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.CosmicNeutronium)
+                .EUt(125829120)
+                .duration(8000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 3)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("vibranium_nanites"))
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Vibranium, 8)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputFluids(GTMaterials.UUMatter, 20000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 40000)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 40000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Vibranium)
+                .EUt(7864320)
+                .duration(4000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 2)
+                .save(CoreRecipes.output());
 
         NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("white_dwarf_mtter_nanites"))
                 .notConsumable(TagPrefix.lens, GTMaterials.Ruby)
@@ -156,7 +338,32 @@ final class NanoForge {
                 .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 3)
                 .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("uruium_nanites"))
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .inputItems(TagPrefix.block, GTOMaterials.Uruium, 8)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputFluids(GTMaterials.UUMatter, 20000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 40000)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 40000)
+                .outputItems(GTOTagPrefix.NANITES, GTOMaterials.Uruium)
+                .EUt(7864320)
+                .duration(4000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 2)
+                .save(CoreRecipes.output());
 
+        NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("glowstone_nanites"))
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .inputItems(TagPrefix.block, GTMaterials.Glowstone, 64)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 64)
+                .inputFluids(GTOMaterials.UuAmplifier, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 20000)
+                .inputFluids(GTMaterials.Lubricant, 20000)
+                .outputItems(GTOTagPrefix.NANITES, GTMaterials.Glowstone, 64)
+                .EUt(491520)
+                .duration(16000)
+                .addData(GTORecipeDataKeys.NANO_FORGE_TIER, 1)
+                .save(CoreRecipes.output());
         NANO_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("photonic_kristallite_nanites"))
                 .notConsumable(GTOItems.NON_LINEAR_OPTICAL_LENS)
                 .inputItems(TagPrefix.block, GTOMaterials.PhotonicKristallite, 8)

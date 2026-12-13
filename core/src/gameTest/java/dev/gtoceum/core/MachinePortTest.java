@@ -7,6 +7,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.common.machine.trait.CleanroomProviderTrait;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -32,6 +34,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
@@ -56,8 +59,11 @@ import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CCMHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CGCHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.CMHatchPartMachine;
@@ -129,6 +135,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkLawCleanroom);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_configurable_maintenance"),
                     MachinePortTest::checkConfigurableMaintenance);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_catalysts"),
+                    MachinePortTest::checkCatalysts);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -522,6 +530,48 @@ public final class MachinePortTest {
         helper.assertTrue(cgc.getCurrentGravity() == 0, "The gravity hatch starts at zero gravity");
         cgc.setCurrentGravity(150);
         helper.assertTrue(cgc.getCurrentGravity() == 100, "The gravity hatch stops at 100");
+        helper.succeed();
+    }
+
+    /**
+     * GTOCore's catalysts: every catalyst the ported recipes ask for exists, and the catalyst hatch holds only
+     * catalysts and meets a recipe's catalyst for one durability point.
+     */
+    private static void checkCatalysts(GameTestHelper helper) {
+        for (MaterialRegistryEntry material : List.of(GTMaterials.Copper, GTMaterials.Bismuth, GTMaterials.Ferrosilite,
+                GTMaterials.Hafnium, GTMaterials.Iodine, GTMaterials.Magnesium, GTMaterials.Nickel,
+                GTMaterials.OsmiumTetroxide, GTMaterials.Palladium, GTMaterials.PhosphorusPentoxide,
+                GTMaterials.Platinum, GTMaterials.Rhenium, GTMaterials.Silver, GTMaterials.Tin, GTMaterials.Zinc,
+                GTOMaterials.CoAcAbCatalyst, GTOMaterials.DMAP, GTOMaterials.IronSulfate,
+                GTOMaterials.MolybdenumTrioxide, GTOMaterials.PlatinumSDBResin,
+                GTOMaterials.RhodiumRheniumNaquadahCatalyst, GTOMaterials.RhodiumTriphenylphosphineChloride,
+                GTOMaterials.TiAlChloride, GTOMaterials.ZnFeAlClCatalyst)) {
+            helper.assertFalse(ChemicalHelper.get(GTOTagPrefix.CATALYST.get(), material.get()).isEmpty(),
+                    "A recipe asks for a " + material.get().getName() + " catalyst, which must exist");
+        }
+        var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("chemical_reactor/propargyl_alcohol"))).orElseThrow().value();
+        ItemStack catalyst = ChemicalHelper.get(GTOTagPrefix.CATALYST.get(), GTMaterials.Copper.get());
+        var inputs = recipe.getInputContents(ItemRecipeCapability.CAP);
+        helper.assertTrue(inputs.stream().anyMatch(c -> ItemRecipeCapability.CAP.of(c.content()).ingredient()
+                .test(catalyst)), "The propargyl alcohol recipe takes a copper catalyst");
+
+        BlockPos pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos, GTOMachines.CATALYST_HATCH.get().getBlock());
+        var hatch = (CatalystHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var handler = hatch.getTrait(CatalystHatchPartMachine.CatalystHandler.class);
+        helper.assertTrue(handler.getSlots() == 4, "The catalyst hatch has GTOCore's 4 slots");
+        helper.assertFalse(handler.insertItem(0, new ItemStack(Items.IRON_INGOT), true).isEmpty(),
+                "The catalyst hatch takes only catalysts");
+        helper.assertTrue(handler.insertItem(0, catalyst.copy(), false).isEmpty(), "The catalyst hatch takes catalysts");
+        var left = new ArrayList<>(List.of(SizedIngredient.of(catalyst.getItem(), 16)));
+        handler.handleRecipeInner(IO.IN, recipe, left, true);
+        helper.assertTrue(left.isEmpty() && handler.getStackInSlot(0).getDamageValue() == 0,
+                "Simulating a recipe with 16 parallels leaves the catalyst as it is");
+        left = new ArrayList<>(List.of(SizedIngredient.of(catalyst.getItem(), 16)));
+        handler.handleRecipeInner(IO.IN, recipe, left, false);
+        helper.assertTrue(left.isEmpty() && handler.getStackInSlot(0).getCount() == 1 &&
+                handler.getStackInSlot(0).getDamageValue() == 1, "A run costs the catalyst one durability point");
         helper.succeed();
     }
 

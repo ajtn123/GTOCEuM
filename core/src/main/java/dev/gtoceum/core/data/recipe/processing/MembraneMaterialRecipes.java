@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 22 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 21 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +57,12 @@ public final class MembraneMaterialRecipes {
                 .outputFluids(Water.getFluid(1000))
                 .duration(240).EUt(VA[HV]).save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dioxane_14"))
+                .inputFluids(EthyleneGlycol, 2000)
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Magnesium)
+                .outputFluids(Dioxane14.getFluid(1000))
+                .outputFluids(Water.getFluid(1000))
+                .duration(200).EUt(VA[HV]).save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("tetraethylammonium_hexafluorophosphate"))
                 .inputItems(dust, Phosphorus)

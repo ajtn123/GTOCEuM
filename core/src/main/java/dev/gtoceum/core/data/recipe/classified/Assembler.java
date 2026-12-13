@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 119 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 117 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -141,6 +141,17 @@ final class Assembler {
 
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_catalyst_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.IV].asItem())
+                .inputItems(GTOMachines.CATALYST_HATCH.asItem())
+                .inputItems(GTOItems.CATALYST_BASE, 4)
+                .inputItems(GTItems.EMITTER_IV)
+                .inputItems(CustomTags.IV_CIRCUITS)
+                .outputItems(GTOMachines.ADVANCED_CATALYST_HATCH.asItem())
+                .inputFluids(GTMaterials.Polytetrafluoroethylene, 576)
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
 
 
 
@@ -2762,6 +2773,16 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("catalyst_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.MV].asItem())
+                .inputItems(GTOItems.CATALYST_BASE, 2)
+                .inputItems(GTItems.EMITTER_MV)
+                .inputItems(CustomTags.MV_CIRCUITS)
+                .outputItems(GTOMachines.CATALYST_HATCH.asItem())
+                .inputFluids(GTMaterials.PolyvinylChloride, 576)
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("abs_white_casing"))

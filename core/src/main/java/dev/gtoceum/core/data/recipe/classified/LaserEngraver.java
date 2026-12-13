@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 15 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -33,9 +32,41 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.LASER_ENGRAVER_RECIPES
 final class LaserEngraver {
 
     public static void init() {
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_soc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.PURPLE_LENS)
+                .outputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP_WAFER, 8)
+                .EUt(122880)
+                .duration(125)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("soc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.YELLOW_LENS)
+                .outputItems(GTItems.SYSTEM_ON_CHIP_WAFER, 32)
+                .EUt(122880)
+                .duration(50)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("ilc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.RED_LENS)
+                .outputItems(GTItems.INTEGRATED_LOGIC_CIRCUIT_WAFER, 64)
+                .EUt(122880)
+                .duration(13)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("ulpic_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.BLUE_LENS)
+                .outputItems(GTItems.ULTRA_LOW_POWER_INTEGRATED_CIRCUIT_WAFER, 64)
+                .EUt(122880)
+                .duration(13)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("lanthanum_embedded_fullerene_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.LanthanumFullereneMix, 2)
@@ -48,8 +79,32 @@ final class LaserEngraver {
                 .addData(GTORecipeDataKeys.SPECIAL, true)
                 .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("lpic_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.ORANGE_LENS)
+                .outputItems(GTItems.LOW_POWER_INTEGRATED_CIRCUIT_WAFER, 64)
+                .EUt(122880)
+                .duration(13)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("nor_memory_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.PINK_LENS)
+                .outputItems(GTItems.NOR_MEMORY_CHIP_WAFER, 32)
+                .EUt(122880)
+                .duration(50)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("cpu_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.LIGHT_BLUE_LENS)
+                .outputItems(GTItems.CENTRAL_PROCESSING_UNIT_WAFER, 64)
+                .EUt(122880)
+                .duration(13)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("fullerene_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.UnfoldedFullerene)
@@ -62,9 +117,41 @@ final class LaserEngraver {
                 .addData(GTORecipeDataKeys.SPECIAL, true)
                 .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("nand_memory_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.GRAY_LENS)
+                .outputItems(GTItems.NAND_MEMORY_CHIP_WAFER, 32)
+                .EUt(122880)
+                .duration(50)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("highly_advanced_soc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.BLACK_LENS)
+                .outputItems(GTItems.HIGHLY_ADVANCED_SOC_WAFER, 4)
+                .EUt(122880)
+                .duration(225)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("ram_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.GREEN_LENS)
+                .outputItems(GTItems.RANDOM_ACCESS_MEMORY_WAFER, 64)
+                .EUt(122880)
+                .duration(13)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("mpic_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.BROWN_LENS)
+                .outputItems(GTItems.POWER_INTEGRATED_CIRCUIT_WAFER, 32)
+                .EUt(122880)
+                .duration(50)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("diffractor_grating_mirror"))
                 .inputItems(GTOItems.PHOTOCOATED_HASSIUM_WAFER)
@@ -75,7 +162,23 @@ final class LaserEngraver {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("exotic_wafer"))
+                .notConsumable(CustomTags.MAGENTA_LENS)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC_WAFER)
+                .outputItems(GTOItems.EXOTIC_WAFER)
+                .EUt(1966080)
+                .duration(600)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("simple_soc_wafer"))
+                .inputItems(GTOItems.TARANIUM_WAFER)
+                .notConsumable(CustomTags.CYAN_LENS)
+                .outputItems(GTItems.SIMPLE_SYSTEM_ON_CHIP_WAFER, 64)
+                .EUt(122880)
+                .duration(13)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("diamond_crystal_circuit"))
                 .inputItems(GTOTagPrefix.ARTIFICIAL_GEM, GTMaterials.Diamond)
@@ -121,6 +224,22 @@ final class LaserEngraver {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("fpga_wafer"))
+                .inputItems(GTOItems.GERMANIUM_DOPED_SILICON_WAFER)
+                .notConsumable(CustomTags.GRAY_LENS)
+                .outputItems(GTOItems.FPGA_WAFER)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .EUt(131000)
+                .duration(500)
+                .save(CoreRecipes.output());
 
+        LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("igbt_wafer"))
+                .inputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_WAFER)
+                .notConsumable(CustomTags.CYAN_LENS)
+                .outputItems(GTOItems.IGBT_WAFER)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .EUt(131000)
+                .duration(500)
+                .save(CoreRecipes.output());
     }
 }

@@ -8,10 +8,12 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
@@ -552,6 +554,14 @@ public final class Lanthanidetreatment {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_p507_1"))
+                .inputItems(GTOTagPrefix.CATALYST, Copper)
+                .inputFluids(SeedOil, 3000)
+                .inputFluids(Hydrogen, 8000)
+                .outputFluids(EthylHexanol.getFluid(1000))
+                .duration(400)
+                .EUt(480)
+                .save(CoreRecipes.output());
 
         Material[] rareEarthElements = {
                 Lanthanum.get(),

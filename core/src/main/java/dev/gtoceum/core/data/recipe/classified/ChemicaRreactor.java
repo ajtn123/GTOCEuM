@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 38 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -98,6 +98,14 @@ final class ChemicaRreactor {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("propargyl_alcohol"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Copper)
+                .inputFluids(GTOMaterials.Acetylene, 1000)
+                .inputFluids(GTMaterials.Formaldehyde, 1000)
+                .outputFluids(GTOMaterials.PropargylAlcohol.getFluid(1000))
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("propadiene"))
                 .inputFluids(GTMaterials.Butene, 1000)
@@ -200,6 +208,14 @@ final class ChemicaRreactor {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("formaldehyde"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Silver)
+                .inputFluids(GTMaterials.Methanol, 1000)
+                .inputFluids(GTMaterials.Oxygen, 1000)
+                .outputFluids(GTMaterials.Formaldehyde.getFluid(1000))
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("formaldehyde_a"))
                 .notConsumable(TagPrefix.dust, GTMaterials.Silver)
@@ -273,6 +289,15 @@ final class ChemicaRreactor {
                 .duration(160)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("aniline"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Zinc)
+                .inputFluids(GTMaterials.Nitrobenzene, 1000)
+                .inputFluids(GTMaterials.Hydrogen, 3000)
+                .outputFluids(GTOMaterials.Aniline.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(2000))
+                .EUt(1920)
+                .duration(160)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sodium_perchlorate_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.SodiumChlorate, 5)
@@ -783,6 +808,15 @@ final class ChemicaRreactor {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("butane_1_4_diol"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.MolybdenumTrioxide)
+                .inputItems(TagPrefix.dust, GTOMaterials.TelluriumOxide, 3)
+                .inputFluids(GTMaterials.Butane, 1000)
+                .outputItems(TagPrefix.dust, GTMaterials.Tellurium)
+                .outputFluids(GTOMaterials.Butane14Diol.getFluid(1000))
+                .EUt(1920)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("thionyl_chloride"))
                 .inputItems(TagPrefix.dust, GTMaterials.Sulfur)
@@ -803,7 +837,27 @@ final class ChemicaRreactor {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("perfluorobenzene"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Rhenium)
+                .inputItems(TagPrefix.dust, GTOMaterials.PotassiumFluoride, 12)
+                .inputFluids(GTMaterials.Benzene, 1000)
+                .inputFluids(GTMaterials.Chlorine, 6000)
+                .outputItems(TagPrefix.dust, GTMaterials.RockSalt, 12)
+                .outputFluids(GTOMaterials.Perfluorobenzene.getFluid(1000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(6000))
+                .EUt(120)
+                .duration(185)
+                .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sodium_nitrite_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.CoAcAbCatalyst)
+                .inputFluids(GTOMaterials.SodiumNitrateSolution, 1000)
+                .outputItems(TagPrefix.dust, GTMaterials.SodiumNitrite, 4)
+                .outputFluids(GTMaterials.Oxygen.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .EUt(30)
+                .duration(300)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("antimony_pentafluoride"))
                 .inputItems(TagPrefix.dust, GTMaterials.AntimonyTrifluoride, 4)
@@ -897,6 +951,16 @@ final class ChemicaRreactor {
                 .duration(80)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("acrylonitrile"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Platinum)
+                .inputFluids(GTMaterials.Oxygen, 3000)
+                .inputFluids(GTMaterials.Ammonia, 1000)
+                .inputFluids(GTMaterials.Propene, 1000)
+                .outputFluids(GTOMaterials.Acrylonitrile.getFluid(2000))
+                .outputFluids(GTMaterials.Water.getFluid(3000))
+                .EUt(120)
+                .duration(100)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("tetraethylammonium_bromide"))
                 .inputFluids(GTMaterials.Ethylene, 4000)
@@ -915,6 +979,15 @@ final class ChemicaRreactor {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("n_difluorophenylpyrrole"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.PhosphorusPentoxide)
+                .inputFluids(GTOMaterials.Succinaldehyde, 1000)
+                .inputFluids(GTOMaterials.Difluoroaniline, 1000)
+                .outputFluids(GTOMaterials.NDifluorophenylpyrrole.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(2000))
+                .EUt(480)
+                .duration(180)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("aluminium_hydride_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Aluminium)
@@ -1101,6 +1174,15 @@ final class ChemicaRreactor {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("succinic_acid_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumTriphenylphosphineChloride)
+                .inputFluids(GTMaterials.Water, 1000)
+                .inputFluids(GTMaterials.Hydrogen, 1000)
+                .inputFluids(GTOMaterials.MaleicAnhydride, 2000)
+                .outputItems(TagPrefix.dust, GTOMaterials.SuccinicAcid, 14)
+                .EUt(1920)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("rhodium_triphenylphosphine_chloride"))
                 .inputItems(TagPrefix.dust, GTMaterials.Rhodium, 1)
@@ -1230,7 +1312,25 @@ final class ChemicaRreactor {
                 .duration(120)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("oxydianiline"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Tin)
+                .inputFluids(GTOMaterials.Aniline, 2000)
+                .inputFluids(GTMaterials.Phenol, 1000)
+                .outputFluids(GTOMaterials.Oxydianiline.getFluid(1000))
+                .outputFluids(GTMaterials.Methane.getFluid(2000))
+                .EUt(120)
+                .duration(150)
+                .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("maleic_anhydride"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Bismuth)
+                .inputFluids(GTMaterials.Oxygen, 7000)
+                .inputFluids(GTMaterials.Butane, 1000)
+                .outputFluids(GTMaterials.Water.getFluid(4000))
+                .outputFluids(GTOMaterials.MaleicAnhydride.getFluid(1000))
+                .EUt(480)
+                .duration(280)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("molybdenum_concentrate_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.GoldDepletedMolybdenite, 3)
@@ -1277,6 +1377,15 @@ final class ChemicaRreactor {
                 .duration(150)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("ethylenediamine"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Palladium)
+                .inputFluids(GTMaterials.Ammonia, 1000)
+                .inputFluids(GTOMaterials.Ethanolamine, 1000)
+                .outputFluids(Ethylenediamine.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .EUt(120)
+                .duration(180)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("boric_acide"))
                 .inputItems(TagPrefix.dust, GTMaterials.Borax, 23)
@@ -1362,6 +1471,13 @@ final class ChemicaRreactor {
                 .duration(110)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("cyclooctadiene"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Nickel)
+                .inputFluids(GTMaterials.Butadiene, 2000)
+                .outputFluids(GTOMaterials.Cyclooctadiene.getFluid(1000))
+                .EUt(30720)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("phosphorus_trichloride"))
                 .inputItems(TagPrefix.dust, GTMaterials.Phosphorus)
@@ -1687,10 +1803,54 @@ final class ChemicaRreactor {
                 .EUt(120)
                 .duration(120)
                 .save(CoreRecipes.output());
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("disulfonate_dichlorodiphenylsulfone"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Copper)
+                .inputFluids(GTOMaterials.BenzenesulfonicAcid, 2000)
+                .inputFluids(GTMaterials.Chlorine, 2000)
+                .inputFluids(GTOMaterials.ThionylChloride, 1000)
+                .outputFluids(GTOMaterials.DisulfonateDichlorodiphenylsulfone.getFluid(1000))
+                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(4000))
+                .EUt(1400)
+                .duration(1400)
+                .save(CoreRecipes.output());
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dichlorodiphenylsulfone"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Copper)
+                .inputFluids(GTMaterials.Chlorobenzene, 2000)
+                .inputFluids(GTOMaterials.ThionylChloride, 1000)
+                .outputFluids(GTOMaterials.Dichlorodiphenylsulfone.getFluid(1000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(1000))
+                .EUt(1400)
+                .duration(1400)
+                .save(CoreRecipes.output());
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("difluorodiphenylsulfone"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Copper)
+                .inputFluids(GTOMaterials.FluoroBenzene, 3000)
+                .inputFluids(GTOMaterials.ThionylChloride, 1000)
+                .outputFluids(GTOMaterials.Difluorodiphenylsulfone.getFluid(1000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(1000))
+                .EUt(1400)
+                .duration(1400)
+                .save(CoreRecipes.output());
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dimethylacetamide"))
                 .inputFluids(GTOMaterials.AcetylChloride, 1000)
                 .inputFluids(GTMaterials.Dimethylamine, 1000)
                 .outputFluids(GTOMaterials.Dimethylacetamide.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .EUt(140)
+                .duration(1400)
+                .save(CoreRecipes.output());
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("benzoic_acid"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Silver)
+                .inputFluids(GTOMaterials.Benzaldehyde, 4000)
+                .inputFluids(GTMaterials.Oxygen, 1000)
+                .outputFluids(GTOMaterials.BenzoicAcid.getFluid(4000))
+                .EUt(140)
+                .duration(1400)
+                .save(CoreRecipes.output());
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("benzoic_anhydride"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.PhosphorusPentoxide)
+                .inputFluids(GTOMaterials.BenzoicAcid, 4000)
+                .outputFluids(GTOMaterials.BenzoicAnhydride.getFluid(2000))
                 .outputFluids(GTMaterials.Water.getFluid(1000))
                 .EUt(140)
                 .duration(1400)
@@ -1811,7 +1971,24 @@ final class ChemicaRreactor {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("acetaldehyde"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.OsmiumTetroxide)
+                .inputFluids(GTMaterials.Acetone, 1000)
+                .inputFluids(GTMaterials.Oxygen, 1000)
+                .outputFluids(GTMaterials.Formaldehyde.getFluid(1000))
+                .outputFluids(GTOMaterials.Acetaldehyde.getFluid(1000))
+                .EUt(480)
+                .duration(320)
+                .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("gammabutyrolactone"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Copper)
+                .inputFluids(GTOMaterials.Butane14Diol, 1000)
+                .outputFluids(GTOMaterials.GammaButyrolactone.getFluid(1000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(4000))
+                .EUt(1920)
+                .duration(80)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sodium_borohydride_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.SodiumHydride, 8)
@@ -1923,6 +2100,15 @@ final class ChemicaRreactor {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("californium_trichloride_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Ferrosilite)
+                .inputItems(TagPrefix.dust, GTMaterials.Californium)
+                .inputFluids(GTMaterials.HydrochloricAcid, 6000)
+                .outputItems(TagPrefix.dust, GTOMaterials.CaliforniumTrichloride, 4)
+                .outputFluids(GTMaterials.Hydrogen.getFluid(3000))
+                .EUt(7680)
+                .duration(150)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("zirconium_oxide_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.AmmoniumChloride, 36)
@@ -2024,8 +2210,38 @@ final class ChemicaRreactor {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("lithium_niobate_nanoparticles_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Hafnium)
+                .inputItems(TagPrefix.dust, GTMaterials.Lithium, 2)
+                .inputItems(TagPrefix.dust, GTMaterials.Niobium)
+                .inputFluids(GTMaterials.Oxygen, 3000)
+                .outputItems(TagPrefix.dust, GTOMaterials.LithiumNiobateNanoparticles, 6)
+                .EUt(1966080)
+                .duration(1200)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("unfolded_fullerene_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.TiAlChloride)
+                .inputItems(TagPrefix.dust, GTOMaterials.BenzophenanthrenylAcetonitrile, 102)
+                .outputItems(TagPrefix.dust, GTOMaterials.UnfoldedFullerene)
+                .EUt(7680)
+                .duration(250)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("trimethyltin_chloride"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Magnesium)
+                .inputItems(TagPrefix.dust, GTMaterials.Tin)
+                .inputFluids(GTMaterials.Methane, 3000)
+                .inputFluids(GTMaterials.Oxygen, 1000)
+                .inputFluids(GTMaterials.Chlorine, 2000)
+                .outputFluids(GTOMaterials.TrimethylTinChloride.getFluid(1000))
+                .outputFluids(GTMaterials.DilutedHydrochloricAcid.getFluid(2000))
+                .EUt(30720)
+                .duration(320)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("liquidcrystalkevlar"))
                 .inputItems(TagPrefix.dust, GTMaterials.CalciumChloride)
@@ -2186,6 +2402,21 @@ final class ChemicaRreactor {
                 .duration(250)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dihydroiodotetracene"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
+                .inputItems(TagPrefix.dust, GTOMaterials.BromoSuccinamide, 12)
+                .inputFluids(GTOMaterials.IodineMonochloride, 1000)
+                .inputFluids(GTOMaterials.AcetylatingReagent, 1000)
+                .inputFluids(GTOMaterials.Dimethylnaphthalene, 1000)
+                .inputFluids(GTMaterials.Chlorine, 2000)
+                .outputItems(TagPrefix.dust, GTOMaterials.MagnesiumChlorideBromide, 6)
+                .outputItems(TagPrefix.dust, GTOMaterials.Succinimide, 12)
+                .outputFluids(GTOMaterials.Dihydroiodotetracene.getFluid(1000))
+                .outputFluids(GTOMaterials.Trimethylchlorosilane.getFluid(1000))
+                .outputFluids(GTOMaterials.HydrobromicAcid.getFluid(1000))
+                .EUt(122880)
+                .duration(350)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("phenylpentanoic_acid"))
                 .notConsumableFluid(GTOMaterials.TrimethylTinChloride.getFluid(1000))
@@ -2252,6 +2483,22 @@ final class ChemicaRreactor {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("pcbs"))
+                .inputItems(TagPrefix.dust, GTOMaterials.Fullerene, 8)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.DMAP)
+                .inputFluids(GTOMaterials.PhenylPentanoicAcid, 8000)
+                .inputFluids(GTOMaterials.Dichloromethane, 8000)
+                .inputFluids(GTMaterials.Styrene, 7000)
+                .inputFluids(GTMaterials.Chlorobenzene, 8000)
+                .inputFluids(GTOMaterials.DimethylSulfide, 8000)
+                .outputFluids(GTMaterials.Toluene.getFluid(8000))
+                .outputFluids(GTMaterials.HydrogenSulfide.getFluid(8000))
+                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(24000))
+                .outputFluids(GTOMaterials.PCBs.getFluid(8000))
+                .EUt(31457280)
+                .duration(80)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("benzylamine"))
                 .inputItems(TagPrefix.dust, GTOMaterials.Hexamethylenetetramine, 22)
@@ -2336,6 +2583,16 @@ final class ChemicaRreactor {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("p_phenylenediamine_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Palladium)
+                .inputFluids(GTMaterials.NitrogenDioxide, 100)
+                .inputFluids(GTMaterials.Hydrogen, 6000)
+                .inputFluids(GTOMaterials.PNitroaniline, 1000)
+                .outputItems(TagPrefix.dust, GTOMaterials.PPhenylenediamine, 16)
+                .outputFluids(GTMaterials.Water.getFluid(2000))
+                .EUt(122880)
+                .duration(60)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("acetonitrile_dust"))
                 .inputFluids(GTMaterials.Ammonia, 1000)
@@ -2469,6 +2726,16 @@ final class ChemicaRreactor {
                 .duration(350)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("methylbenzophenanthrene_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Iodine)
+                .inputFluids(GTMaterials.Naphthalene, 1000)
+                .inputFluids(GTMaterials.Formaldehyde, 1000)
+                .inputFluids(GTMaterials.Oxygen, 1000)
+                .inputFluids(GTMaterials.Ethylbenzene, 1000)
+                .outputItems(TagPrefix.dust, GTOMaterials.Methylbenzophenanthrene, 33)
+                .EUt(1920)
+                .duration(600)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hexafluorophosphoric_acid"))
                 .inputFluids(GTOMaterials.AntimonyPentafluoride, 1000)
@@ -2480,6 +2747,17 @@ final class ChemicaRreactor {
                 .duration(280)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("difluorobenzophenone_dust"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.ZnFeAlClCatalyst)
+                .inputFluids(GTOMaterials.Fluorotoluene, 1000)
+                .inputFluids(GTMaterials.Chlorine, 6000)
+                .inputFluids(GTMaterials.Water, 1000)
+                .inputFluids(GTOMaterials.FluoroBenzene, 1000)
+                .outputItems(TagPrefix.dust, GTOMaterials.Difluorobenzophenone, 24)
+                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(6000))
+                .EUt(1920)
+                .duration(100)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("palladium_fullerene_matrix_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.Sarcosine, 13)
@@ -2650,6 +2928,15 @@ final class ChemicaRreactor {
                 .duration(250)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("trichloroflerane"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Ferrosilite)
+                .inputItems(TagPrefix.dust, GTMaterials.Flerovium)
+                .inputFluids(GTMaterials.HydrochloricAcid, 3000)
+                .outputFluids(GTOMaterials.Trichloroflerane.getFluid(1000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(3000))
+                .EUt(7680)
+                .duration(150)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("photoresist"))
                 .inputFluids(GTOMaterials.EthylAcrylate, 1000)
@@ -2742,6 +3029,16 @@ final class ChemicaRreactor {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("strontium_carbonate_ceramic_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.StrontiumSulfate, 6)
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Hafnium)
+                .inputFluids(GTMaterials.CarbonDioxide, 1000)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputItems(TagPrefix.dust, GTOMaterials.StrontiumCarbonateCeramic)
+                .outputFluids(GTMaterials.DilutedSulfuricAcid.getFluid(1000))
+                .EUt(120)
+                .duration(260)
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("strontium_sulfate_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Strontium)
@@ -2905,7 +3202,31 @@ final class ChemicaRreactor {
                 .duration(150)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("pedot"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.IronSulfate)
+                .outputItems(TagPrefix.dust, GTOMaterials.Pedot)
+                .notConsumableFluid(GTMaterials.SodiumPersulfate.getFluid(1000))
+                .inputFluids(GTOMaterials.Ethylenedioxythiophene, 1000)
+                .inputFluids(GTMaterials.SulfuricAcid, 1000)
+                .inputFluids(GTMaterials.Styrene, 1000)
+                .outputFluids(GTMaterials.DilutedSulfuricAcid.getFluid(1000))
+                .EUt(1920)
+                .duration(320)
+                .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dietoxythiophene"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Zinc)
+                .inputItems(TagPrefix.dust, GTOMaterials.SodiumEthylate, 18)
+                .outputItems(TagPrefix.dust, GTOMaterials.SodiumBromide, 8)
+                .inputFluids(GTOMaterials.Perbromothiophene, 1000)
+                .inputFluids(GTMaterials.AceticAcid, 1000)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputFluids(GTOMaterials.Dietoxythiophene.getFluid(1000))
+                .outputFluids(GTOMaterials.HydrobromicAcid.getFluid(2000))
+                .outputFluids(GTMaterials.CarbonDioxide.getFluid(1000))
+                .EUt(480)
+                .duration(80)
+                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("perbromothiophene"))
                 .inputItems(TagPrefix.dust, GTOMaterials.SuccinicAcid, 14)
@@ -3139,6 +3460,15 @@ final class ChemicaRreactor {
                 .duration(120)
                 .save(CoreRecipes.output());
 
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("vinyl_2_bipyridine"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Palladium)
+                .inputFluids(GTOMaterials.Bipyridine, 1000)
+                .inputFluids(GTMaterials.VinylChloride, 1000)
+                .outputFluids(GTOMaterials.Vinyl2Bipyridine.getFluid(1000))
+                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(1000))
+                .EUt(6400)
+                .duration(250)
+                .save(CoreRecipes.output());
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("rhenium_pentacarbonyl_chloride_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Rhenium)
                 .outputItems(TagPrefix.dust, GTOMaterials.RheniumPentacarbonylChloride, 7)

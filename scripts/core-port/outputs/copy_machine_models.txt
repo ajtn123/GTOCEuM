@@ -1,3 +1,4 @@
+src/main/resources/assets/gtoceum_core/blockstates/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
@@ -8,6 +9,7 @@ src/main/resources/assets/gtoceum_core/blockstates/auto_configuration_maintenanc
 src/main/resources/assets/gtoceum_core/blockstates/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/blockstates/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/black_hole_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_vapor_deposition.json
@@ -420,6 +422,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/items/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
@@ -430,6 +433,7 @@ src/main/resources/assets/gtoceum_core/items/auto_configuration_maintenance_hatc
 src/main/resources/assets/gtoceum_core/items/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/items/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/black_hole_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
 src/main/resources/assets/gtoceum_core/items/chemical_plant.json
 src/main/resources/assets/gtoceum_core/items/chemical_vapor_deposition.json
@@ -842,6 +846,8 @@ src/main/resources/assets/gtoceum_core/items/zpm_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/items/zpm_rolling.json
 src/main/resources/assets/gtoceum_core/items/zpm_unpacker.json
 src/main/resources/assets/gtoceum_core/items/zpm_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor/part_0.json
@@ -879,6 +885,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatc
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/black_hole_data_access_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_1.json
@@ -2470,6 +2478,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scann
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_3.json
+src/main/resources/assets/gtoceum_core/models/item/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
@@ -2480,6 +2489,7 @@ src/main/resources/assets/gtoceum_core/models/item/auto_configuration_maintenanc
 src/main/resources/assets/gtoceum_core/models/item/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/item/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/black_hole_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_plant.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_vapor_deposition.json

@@ -277,7 +277,14 @@ def port(source, index, known):
     text = port_recipe_ids(text)
     text = re.sub(r'\.save\(\)', '.save(CoreRecipes.output())', text)
     text = port_crafting(text)
+    # GTOCore's catalyst: one catalyst item of the material, used up whole from a bus and by one durability point
+    # from a catalyst hatch (CatalystHatchPartMachine)
+    if re.search(r'\.catalyst\(', text):
+        text = re.sub(r'\.catalyst\(([\w.]+)\)', r'.inputItems(GTOTagPrefix.CATALYST, \1)', text)
+        text = add_import(text, 'dev.gtoceum.core.api.data.tag.GTOTagPrefix')
     text = port_tag_prefixes(text)
+    # GregTech's lens tag by colour: GregTech Modern 8 has a field for each colour's tag
+    text = re.sub(r'\bCustomTags\.lens\(DyeColor\.([A-Z_]+)\)', r'CustomTags.\1_LENS', text)
     text = re.sub(r'\.cleanroom\(1\)', '.cleanroom(CleanroomType.CLEANROOM)', text)
     text = re.sub(r'\.cleanroom\(2\)', '.cleanroom(CleanroomType.STERILE_CLEANROOM)', text)
     # The same levels given as a condition: GregTech Modern 8's takes the type
