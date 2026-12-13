@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 106 machines, 58 builder calls and 4 other statements.
+// - Left out until what they use is ported: 104 machines, 60 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -363,6 +363,27 @@ public final class GTOMachines {
             .allRotation()
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> RADIATION_HATCH = machine("radiation_hatch", "放射仓", RadiationHatchPartMachine::new)
+            .tier(ZPM)
+            .notAllowSharedTooltips()
+            .recipeType(GTORecipeTypes.RADIATION_HATCH_RECIPES)
+            .allRotation()
+            .abilities(GTOPartAbility.RADIATION_HATCH)
+            .overlayTieredHullRenderer("radiation_hatch")
+            .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> CREATIVE_RADIATION_HATCH = machine("creative_radiation_hatch", "创造放射仓", CreativeRadiationHatch::new)
+            .tier(MAX)
+            .tooltipBuilder(GTMachines.CREATIVE_TOOLTIPS)
+            .notAllowSharedTooltips()
+            .recipeType(GTORecipeTypes.RADIATION_HATCH_RECIPES)
+            .allRotation()
+            .abilities(GTOPartAbility.RADIATION_HATCH)
+            .overlayTieredHullRenderer("radiation_hatch")
+            .allowCoverOnFront(false)
             .register();
 
     public static final MachineEntry<MachineDefinition> CATALYST_HATCH = machine("catalyst_hatch", "催化剂仓", h -> new CatalystHatchPartMachine(h, 2))

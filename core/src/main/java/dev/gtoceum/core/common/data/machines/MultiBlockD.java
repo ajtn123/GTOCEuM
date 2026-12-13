@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 28 machines, 5 builder calls and 3 other statements.
+// - Left out until what they use is ported: 26 machines, 9 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -22,6 +22,8 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 
@@ -192,5 +194,51 @@ public final class MultiBlockD {
     private static final int KUANGBIAO_CROSS_RECIPE = 6;
     private static final int[][] KUANGBIAO_2_ERASED = { { 22, 0, 7 }, { 22, 0, 8 }, { 22, 0, 9 }, { 23, 0, 7 } };
     private static final int[][] KUANGBIAO_CROSS_RECIPE_ERASED = { { 3, 0, 21 } };
+
+    public static final MachineEntry<MultiblockMachineDefinition> INCUBATOR = multiblock("incubator", "培养缸", IncubatorMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.INCUBATOR_RECIPES)
+            .overclock()
+            .block(GTBlocks.PLASTCRETE)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("incubator").build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTBlocks.PLASTCRETE.get()).setMinGlobalLimited(40)
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(GTOPartAbility.RADIATION_HATCH).setMaxGlobalLimited(2))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('c', blocks(Blocks.SPONGE))
+                            .where('d', GTOPredicates.glass())
+                            .where('e', cleanroomFilters())
+                            .where(' ', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/cleanroom/plascrete"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_INCUBATOR = multiblock("large_incubator", "大型培养缸", IncubatorMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.INCUBATOR_RECIPES)
+            .parallelizableTooltips()
+            .parallelizableOverclock()
+            .block(GTBlocks.PLASTCRETE)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_incubator").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .wherePart('B', blocks(GTBlocks.PLASTCRETE.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(GTOPartAbility.RADIATION_HATCH).setMaxGlobalLimited(8))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', controller(definition))
+                            .where('D', GTOPredicates.glass())
+                            .where('E', cleanroomFilters())
+                            .where('F', blocks(Blocks.SPONGE))
+                            .where('G', blocks(GTBlocks.PLASTCRETE.get()))
+                            .where('H', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/cleanroom/plascrete"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .register();
 
 }

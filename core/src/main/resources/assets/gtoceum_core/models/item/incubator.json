@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/incubator",
+  "textures": {
+    "particle": "gtceu:block/casings/cleanroom/plascrete"
+  }
+}

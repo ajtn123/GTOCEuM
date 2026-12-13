@@ -67,6 +67,10 @@ import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartM
 import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.NeutronAcceleratorPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.CreativeRadiationHatch;
+import dev.gtoceum.core.common.machine.multiblock.part.RadiationHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
@@ -107,7 +111,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore a5edd56b; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 121;
+    private static final int MIN_PORTED_MULTIBLOCKS = 124;
     /** The single-block machines the converter keeps at GTOCore a5edd56b, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 280;
 
@@ -148,6 +152,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkCircuitsAndChances);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_neutron_activator"),
                     MachinePortTest::checkNeutronActivator);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_radiation"),
+                    MachinePortTest::checkRadiation);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -663,6 +669,59 @@ public final class MachinePortTest {
         sensor.update(2.5F);
         helper.assertTrue(sensor.getRedstoneSignalOutput() == 12, "Inverted, a quarter into the range gives 12");
         helper.succeed();
+    }
+
+    /**
+     * The Incubator forms with the standard cleanroom filter, which is filter tier 1, and a recipe that needs a
+     * radiation dose runs only within 5 Sv of it from the radiation hatches. A radiation hatch takes a uranium rod
+     * and gives its dose, more with more rods left.
+     */
+    private static void checkRadiation(GameTestHelper helper) {
+        var incubator = (IncubatorMachine) form(helper, MultiBlockD.INCUBATOR.get());
+        helper.assertTrue(incubator.isFormed(), "The Incubator must form from its previewed blocks");
+        helper.assertTrue(incubator.getCleanroomTier() == 1,
+                "The previewed standard filter is filter tier 1, read " + incubator.getCleanroomTier());
+        var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("incubator/variation_wood"))).orElseThrow().value();
+        var trait = incubator.getRadioactivityTrait();
+        helper.assertTrue(trait.modifyRecipe(recipe) == null, "Without radiation hatches the 440 Sv recipe waits");
+
+        CreativeRadiationHatch hatch = null;
+        BlockPos center = incubator.getBlockPos();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-4, -1, -6), center.offset(4, 8, 6))) {
+            if (!helper.getLevel().getBlockState(pos).is(GTBlocks.PLASTCRETE.get())) continue;
+            BlockPos at = pos.immutable();
+            helper.getLevel().setBlockAndUpdate(at, GTOMachines.CREATIVE_RADIATION_HATCH.get().getBlock()
+                    .defaultBlockState());
+            incubator.invalidateStructure();
+            incubator.checkAndFormStructure();
+            if (incubator.isFormed() && MetaMachine.getMachine(helper.getLevel(), at) instanceof
+                    CreativeRadiationHatch placed && incubator.getParts().contains(placed)) {
+                hatch = placed;
+                break;
+            }
+            helper.getLevel().setBlockAndUpdate(at, GTBlocks.PLASTCRETE.get().defaultBlockState());
+            incubator.invalidateStructure();
+            incubator.checkAndFormStructure();
+        }
+        helper.assertTrue(hatch != null, "A creative radiation hatch must fit in the Incubator's casing");
+        hatch.setRadioactivity(443);
+        helper.assertTrue(trait.getRadioactivity() == 443, "The Incubator reads its radiation hatch's dose");
+        helper.assertTrue(trait.modifyRecipe(recipe) != null, "At 443 Sv the 440 Sv recipe runs");
+        hatch.setRadioactivity(446);
+        helper.assertTrue(trait.modifyRecipe(recipe) == null, "At 446 Sv the 440 Sv recipe waits");
+
+        BlockPos hatchPos = new BlockPos(0, 9, 0);
+        helper.setBlock(hatchPos, GTOMachines.RADIATION_HATCH.get().getBlock());
+        var radiation = (RadiationHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
+                helper.absolutePos(hatchPos));
+        ItemStack rods = ChemicalHelper.get(TagPrefix.rod, GTMaterials.Uranium238.get());
+        rods.setCount(2);
+        radiation.inventory.storage.insertItem(0, rods, false);
+        // (50 - 0) * (1 + 1 / 64) with one rod left
+        helper.succeedWhen(() -> helper.assertTrue(radiation.getRadioactivity() == 50 &&
+                radiation.inventory.storage.getStackInSlot(0).getCount() == 1,
+                "A uranium rod gives 50 Sv, read " + radiation.getRadioactivity()));
     }
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */

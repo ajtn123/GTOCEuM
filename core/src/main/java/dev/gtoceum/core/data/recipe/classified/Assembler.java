@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 99 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 96 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1629,6 +1629,18 @@ final class Assembler {
                 .duration(280)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("large_incubator"))
+                .inputItems(MultiBlockD.INCUBATOR.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
+                .inputItems(GTItems.SENSOR_LuV, 4)
+                .inputItems(GTItems.FLUID_REGULATOR_LuV, 4)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.IndiumTinBariumTitaniumCuprate, 4)
+                .inputItems(GTBlocks.CASING_LAMINATED_GLASS.asItem(), 16)
+                .inputFluids(GTMaterials.Polytetrafluoroethylene, 1440)
+                .outputItems(MultiBlockD.LARGE_INCUBATOR.asItem())
+                .EUt(122880)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("peek_wear_resistant_mechanical_housing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
@@ -2502,6 +2514,16 @@ final class Assembler {
                 .duration(500)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("radiation_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.ZPM].asItem())
+                .inputItems(TagPrefix.block, GTMaterials.Graphite, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Lead, 16)
+                .inputItems(GTItems.COVER_SCREEN)
+                .inputFluids(GTMaterials.Tin, 2304)
+                .outputItems(GTOMachines.RADIATION_HATCH.asItem())
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ultrashort_pulse_laser"))
                 .inputItems(GTOItems.DIFFRACTOR_GRATING_MIRROR, 4)
@@ -2732,6 +2754,19 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("biochemical_reaction"))
+                .inputItems(GTMachines.CHEMICAL_REACTOR[GTValues.ZPM].asItem())
+                .inputItems(GTItems.EMITTER_ZPM, 4)
+                .inputItems(GTItems.SENSOR_ZPM, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM, 8)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTMaterials.NaquadahAlloy, 12)
+                .inputItems(TagPrefix.rod, GTMaterials.NaquadahEnriched, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.UraniumRhodiumDinaquadide, 16)
+                .outputItems(MultiBlockC.BIOCHEMICAL_REACTION.asItem())
+                .inputFluids(GTMaterials.Polybenzimidazole, 2304)
+                .EUt(122880)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("bucket"))
                 .inputItems(GTOTagPrefix.CURVED_PLATE, Iron, 2)

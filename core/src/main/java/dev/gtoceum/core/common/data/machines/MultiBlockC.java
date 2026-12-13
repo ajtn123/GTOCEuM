@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 16 machines and 19 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 15 machines and 19 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -21,6 +21,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiochemicalReactionRoomMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
@@ -524,6 +525,35 @@ public final class MultiBlockC {
                                     .or(abilities(MAINTENANCE).setExactLimit(1))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/dimension_injection_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> BIOCHEMICAL_REACTION = multiblock("biochemical_reaction", "生化反应室", BiochemicalReactionRoomMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES)
+            .parallelizableTooltips()
+            .parallelizableOverclock()
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("biochemical_reaction").build())
+                    .symbols(Symbols.create()
+                            .where('A', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('B', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('C', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('D', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('E', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('F', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .wherePart('G', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(abilities(GTOPartAbility.RADIATION_HATCH).setMaxGlobalLimited(2)))
+                            .where('H', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('I', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('J', blocks(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get()))
+                            .where('K', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('L', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GtoceumCore.id("block/multiblock/general0"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_COMPRESSOR = multiblock("neutron_compressor", "中子态素压缩机", ElectricMultiblockMachine::new)

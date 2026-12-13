@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/radiation_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}
