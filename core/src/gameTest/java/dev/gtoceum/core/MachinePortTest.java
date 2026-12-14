@@ -27,6 +27,7 @@ import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.electrochemistry.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
 import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
@@ -235,6 +236,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_electrochemistry"), MachinePortTest::checkElectrochemistry);
+            tests.register(GtoceumCore.id("gto_electrochemical_workstation"), MachinePortTest::checkWorkstation);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
             tests.register(GtoceumCore.id("gto_research_branches"), MachinePortTest::checkResearchBranches);
             tests.register(GtoceumCore.id("gto_research_export"), MachinePortTest::checkResearchExport);
@@ -1149,6 +1151,76 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static void checkWorkstation(GameTestHelper helper) {
+        var template = recipe(helper, "assembly_line/giant_electrochemical_workstation");
+        helper.assertTrue(ResearchTemplate.node(template) == ResearchNode.require("laser_reaction_adjuster"),
+                "The workstation must require Laser Reaction Condition Control");
+        var station = (ElectrochemicalWorkstation) form(helper, MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION.get(),
+                new BlockPos(23, 7, 15));
+        helper.assertTrue(station.isFormed(), "The giant workstation must form from its own pattern");
+        helper.runAfterDelay(3, () -> {
+            var hatch = station.getParts().stream().filter(SemipermeableMembraneHatch.class::isInstance)
+                    .map(SemipermeableMembraneHatch.class::cast).findFirst().orElseThrow();
+            var tanks = station.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast)
+                    .sorted(java.util.Comparator.comparingInt(part -> part.getBlockPos().getX())).toList();
+            helper.assertTrue(tanks.size() == 4 && station.getParallelLimit() == 4,
+                    "Cupronickel coils allow four batches with two imports and two exports");
+            var hydrogen = tanks.get(2).tank;
+            var oxygen = tanks.get(3).tank;
+            var power = station.getEnergyContainer();
+            power.changeEnergy(power.getEnergyCapacity());
+            var logic = station.getRecipeLogic();
+            var inventory = hatch.getInventory();
+            var proton = ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(), GTOMaterials.PolousPolyolefinSulfonate.get());
+            hydrogen.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(10000));
+            oxygen.setFluidInTank(0, GTMaterials.Oxygen.getFluid(5000));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle(), "Plating still needs a membrane");
+            inventory.setStackInSlot(0, proton.copy());
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && logic.getLastRecipe().parallels == 4 &&
+                    hydrogen.getFluidInTank(0).getAmount() == 2000 && oxygen.getFluidInTank(0).getAmount() == 1000 &&
+                    inventory.getStackInSlot(0).getDamageValue() == 2,
+                    "Shared inputs must be consumed once per pair with scaled wear. " + logic.getStatus() +
+                            " " + logic.getBestFailureReason() + " hydrogen " + hydrogen.getFluidInTank(0));
+            int duration = logic.getMaxProgress();
+            long spent = 0;
+            for (int tick = 0; tick < duration; tick++) {
+                long before = power.getEnergyStored();
+                logic.serverTick();
+                spent += before - power.getEnergyStored();
+                power.changeEnergy(power.getEnergyCapacity());
+            }
+            helper.assertTrue(logic.isIdle() && spent >= 120L * duration, "Parallel reactions must draw power for every batch");
+            var outputs = tanks.subList(0, 2);
+            helper.assertTrue(outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum() == 8000,
+                    "Four balanced batches produce eight buckets");
+            outputs.forEach(part -> part.tank.setFluidInTank(0, FluidStack.EMPTY));
+            proton.setDamageValue(proton.getMaxDamage() - 1);
+            inventory.setStackInSlot(0, proton);
+            hydrogen.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(8000));
+            oxygen.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && logic.getLastRecipe().parallels == 1 && inventory.getStackInSlot(0).isEmpty()
+                    && hydrogen.getFluidInTank(0).getAmount() == 6000, "The last membrane use allows one batch");
+            logic.onRecipeFinish();
+            outputs.forEach(part -> part.tank.setFluidInTank(0, FluidStack.EMPTY));
+            hydrogen.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+            oxygen.setFluidInTank(0, FluidStack.EMPTY);
+            station.cycleActiveRecipeType();
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && logic.getLastRecipe().recipeType == GTRecipeTypes.ELECTROLYZER_RECIPES.get(),
+                    "Ordinary electrolysis must work without a membrane");
+            logic.onRecipeFinish();
+            helper.assertTrue(outputs.stream().anyMatch(part -> part.tank.getFluidInTank(0).is(GTMaterials.Hydrogen.getFluid())
+                    && part.tank.getFluidInTank(0).getAmount() == 2000) &&
+                    outputs.stream().anyMatch(part -> part.tank.getFluidInTank(0).is(GTMaterials.Oxygen.getFluid())
+                    && part.tank.getFluidInTank(0).getAmount() == 1000), "Electrolysis must deliver both products");
+            helper.succeed();
+        });
+    }
+
     private static void checkElectrochemistry(GameTestHelper helper) {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
         helper.assertTrue(halves.stream().filter(holder -> holder.value().data.contains(HalfReaction.KEY)).count() == 21,
@@ -1166,6 +1238,8 @@ public final class MachinePortTest {
         helper.setBlock(partPos, GTOMachines.ADVANCED_SEMIPERMEABLE_MEMBRANE_HATCH.get().getBlock());
         var advanced = (SemipermeableMembraneHatch) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(partPos));
         var slots = advanced.getInventory();
+        helper.assertTrue(advanced.parallelLimit(2) == 16 && advanced.wear(16) == 2 && advanced.wear(17) == 3 &&
+                advanced.parallelLimit(10240000) == Integer.MAX_VALUE, "Advanced wear follows the rounded-up fourth root");
         slots.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(), GTMaterials.Graphene.get()));
         slots.setStackInSlot(8, ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(), GTMaterials.Polytetrafluoroethylene.get()));
         advanced.consumeUse(advanced.membrane(MembraneType.CATION));
@@ -1240,8 +1314,18 @@ public final class MachinePortTest {
                 spent += before - energy.getEnergyStored();
                 energy.changeEnergy(energy.getEnergyCapacity());
             }
-            helper.assertTrue(spent == 30L * duration && duration > 0 && output.getFluidInTank(0).is(GTMaterials.Water.getFluid()) &&
+            helper.assertTrue(spent >= 30L * duration && duration > 0 && output.getFluidInTank(0).is(GTMaterials.Water.getFluid()) &&
                     output.getFluidInTank(0).getAmount() == 2000 && logic.isIdle(), "Acidic oxygen reduction yields 2 B water");
+            output.setFluidInTank(0, FluidStack.EMPTY);
+            left.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
+            right.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(6000));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && logic.getLastRecipe().parallels == 3 &&
+                    left.getFluidInTank(0).getAmount() == 1000 && right.getFluidInTank(0).isEmpty() &&
+                    inventory.getStackInSlot(0).getDamageValue() == 3,
+                    "The limiting side allows three pairs and two additional points of wear");
+            logic.onRecipeFinish();
+            helper.assertTrue(output.getFluidInTank(0).getAmount() == 6000, "Three pairs must scale the output once");
             output.setFluidInTank(0, FluidStack.EMPTY);
             left.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(1000));
             right.setFluidInTank(0, GTMaterials.Chlorine.getFluid(1000));
@@ -1685,7 +1769,25 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
-            if (definition == MultiBlockH.ELECTROPLATING_BATH.get()) {
+            if (definition == MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION.get()) {
+                var delta = pos.subtract(controller.getBlockPos());
+                if (state.getBlock() instanceof com.gregtechceu.gtceu.common.block.CoilBlock) {
+                    state = GTBlocks.COIL_CUPRONICKEL.get().defaultBlockState();
+                } else if (state.getBlock() instanceof com.gregtechceu.gtceu.api.block.MetaMachineBlock) {
+                    state = GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get().defaultBlockState();
+                }
+                if (delta.getZ() == 0 && delta.getY() == 0) {
+                    state = switch (delta.getX()) {
+                        case -3 -> GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+                        case -2, -1 -> GTMachines.FLUID_EXPORT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
+                        case 1, 2 -> GTMachines.FLUID_IMPORT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
+                        case 3 -> GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
+                        default -> state;
+                    };
+                } else if (delta.equals(new BlockPos(0, 1, 0))) {
+                    state = GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get().getBlock().defaultBlockState();
+                }
+            } else if (definition == MultiBlockH.ELECTROPLATING_BATH.get()) {
                 var delta = pos.subtract(controller.getBlockPos());
                 if (Math.abs(delta.getY()) == 4) {
                     state = GTBlocks.CASING_PTFE_INERT.get().defaultBlockState();
@@ -1696,10 +1798,13 @@ public final class MachinePortTest {
                     } else if (delta.getX() == 0 && Math.abs(delta.getZ()) == 1) {
                         state = GTMachines.FLUID_EXPORT_HATCH[GTValues.LV].get().getBlock().defaultBlockState();
                     }
+                } else if (delta.getY() == 0 && delta.getZ() == 0 && delta.getX() == 1) {
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.MV].get().getBlock().defaultBlockState();
+                } else if (delta.getY() == 0 && delta.getZ() == 0 && delta.getX() == -1) {
+                    state = com.gregtechceu.gtceu.common.data.machines.GCYMMachines.PARALLEL_HATCH[GTValues.IV]
+                            .get().getBlock().defaultBlockState();
                 } else if (PartAbility.MAINTENANCE.isApplicable(state.getBlock())) {
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
-                } else if (delta.getY() == 0 && delta.getZ() == 0 && delta.getX() == 1) {
-                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.LV].get().getBlock().defaultBlockState();
                 }
             } else if (definition == GTMultiMachines.ASSEMBLY_LINE.get() &&
                     (PartAbility.DATA_ACCESS.isApplicable(state.getBlock()) ||

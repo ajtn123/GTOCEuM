@@ -2,7 +2,7 @@
 // src/main/java/com/gtocore/common/machine/multiblock/part/SemipermeableMembraneHatch.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Charge wear immediately when the bath takes inputs. Use the shared Modern item part.
+// Changes: Charge wear when the controller takes inputs. Use the shared Modern item part.
 package dev.gtoceum.core.common.machine.multiblock.part;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -43,10 +43,31 @@ public class SemipermeableMembraneHatch extends ItemPartMachine {
         return index < 0 ? null : IonMembrane.of(getInventory().getStackInSlot(index));
     }
 
+    public int remaining(IonMembrane membrane) {
+        int index = slot(membrane.type());
+        if (index < 0) return 0;
+        var stack = getInventory().getStackInSlot(index);
+        return IonMembrane.of(stack) == membrane ? stack.getMaxDamage() - stack.getDamageValue() : 0;
+    }
+
+    public int parallelLimit(int remaining) {
+        return (int) Math.min(Integer.MAX_VALUE, (long) remaining * remaining);
+    }
+
+    public int wear(int runs) {
+        return (int) Math.ceil(Math.sqrt(runs));
+    }
+
     public void consumeUse(IonMembrane membrane) {
+        consumeUses(membrane, 1);
+    }
+
+    public void consumeUses(IonMembrane membrane, int runs) {
+        int cost = wear(runs);
+        if (runs < 1 || cost > remaining(membrane)) throw new IllegalArgumentException("Invalid membrane wear");
         int index = slot(membrane.type());
         var stack = getInventory().getStackInSlot(index).copy();
-        stack.setDamageValue(stack.getDamageValue() + 1);
+        stack.setDamageValue(stack.getDamageValue() + cost);
         getInventory().setStackInSlot(index, stack.getDamageValue() >= stack.getMaxDamage() ? ItemStack.EMPTY : stack);
     }
 }

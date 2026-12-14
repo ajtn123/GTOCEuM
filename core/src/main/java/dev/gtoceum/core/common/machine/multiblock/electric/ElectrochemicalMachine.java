@@ -2,11 +2,12 @@
 // src/main/java/com/gtocore/common/machine/multiblock/electric/ElectrochemicalMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Separate Modern hatch capabilities by position. Run one balanced pair per batch.
+// Changes: Match the bath's separate inputs and the workstation's shared inputs with Modern recipe handlers.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeCapabilityHolder;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
@@ -16,9 +17,11 @@ import com.gregtechceu.gtceu.api.recipe.ActionResult;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
+import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import dev.gtoceum.core.api.electrochemistry.*;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
-import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.RecipeMap;
@@ -35,7 +38,18 @@ public final class ElectrochemicalMachine extends ElectricMultiblockMachine {
     private SemipermeableMembraneHatch hatch;
 
     public ElectrochemicalMachine(BlockEntityCreationInfo info) {
-        super(info, new BathLogic(), machine -> 1);
+        super(info, new ReactionLogic(), machine -> 1);
+    }
+
+    @Override
+    public long getParallelLimit() {
+        var logic = (ReactionLogic) getRecipeLogic();
+        int limit = (int) logic.parallelLimit(hatch, getHatchParallel());
+        if (limit <= 1 || logic.first == null || logic.second == null) return limit;
+        // The combined recipe accounts for EU and outputs. Each input bank has its own limiting reagent.
+        int leftLimit = ParallelLogic.getMaxByInput(left, logic.first, limit, List.of(EURecipeCapability.CAP));
+        return leftLimit < 2 ? leftLimit :
+                ParallelLogic.getMaxByInput(right, logic.second, leftLimit, List.of(EURecipeCapability.CAP));
     }
 
     @Override
@@ -94,20 +108,32 @@ public final class ElectrochemicalMachine extends ElectricMultiblockMachine {
             proxy.clear();
             flat.clear();
         }
-
-        boolean matches(GTRecipe recipe) {
-            return RecipeHelper.handleRecipe(this, recipe, IO.IN, recipe.inputs, Map.of(), false, true).isSuccess();
-        }
     }
 
     private record Half(GTRecipe recipe, HalfReaction reaction) {}
 
-    private static final class BathLogic extends CustomRecipeLogic {
+    static final class ReactionLogic extends RecipeLogic {
         private WeakReference<RecipeMap> source = new WeakReference<>(null);
         private List<Half> halves = List.of();
         private GTRecipe first;
         private GTRecipe second;
         private IonMembrane membrane;
+
+        long parallelLimit(SemipermeableMembraneHatch hatch, long coilLimit) {
+            if (membrane == null || hatch == null) return coilLimit;
+            return Math.min(coilLimit, hatch.parallelLimit(hatch.remaining(membrane)));
+        }
+
+        private static boolean matches(IRecipeCapabilityHolder inputs, GTRecipe recipe) {
+            return RecipeHelper.handleRecipe(inputs, recipe, IO.IN, recipe.inputs, Map.of(), false, true).isSuccess();
+        }
+
+        @Override
+        public void onRecipeFinish() {
+            // Re-evaluate the selected mode, available membrane and parallel count on every start.
+            markLastRecipeDirty();
+            super.onRecipeFinish();
+        }
 
         @Override
         public boolean supportsRecipeLock() {
@@ -117,14 +143,20 @@ public final class ElectrochemicalMachine extends ElectricMultiblockMachine {
         @Override
         public void findAndHandleRecipe() {
             lastRecipe = lastUnrolledRecipe = lastOriginRecipe = null;
+            lastFailedMatches = null;
+            if (getRLMachine().getRecipeType() != GTORecipeTypes.ELECTROPLATING_RECIPES.get()) {
+                super.findAndHandleRecipe();
+                return;
+            }
             clearFailureReason();
             recipeDirty = false;
-            var bath = (ElectrochemicalMachine) getMachine();
-            if (bath.hatch == null || !(bath.getLevel() instanceof ServerLevel level)) return;
+            var bath = getMachine() instanceof ElectrochemicalMachine machine ? machine : null;
+            var hatch = bath == null ? ((ElectrochemicalWorkstation) getMachine()).hatch() : bath.hatch;
+            if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel level)) return;
             var recipes = level.recipeAccess().recipeMap();
             if (!source.refersTo(recipes)) {
                 var updated = new ArrayList<Half>();
-                for (var holder : recipes.byType(bath.getRecipeType())) {
+                for (var holder : recipes.byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get())) {
                     var recipe = holder.value();
                     recipe.data.getCompound(HalfReaction.KEY).ifPresent(tag ->
                             updated.add(new Half(recipe, HalfReaction.decode(tag))));
@@ -132,17 +164,21 @@ public final class ElectrochemicalMachine extends ElectricMultiblockMachine {
                 halves = List.copyOf(updated);
                 source = new WeakReference<>(recipes);
             }
-            var seconds = halves.stream().filter(half -> bath.right.matches(half.recipe)).toList();
+            IRecipeCapabilityHolder right = bath == null ? getRLMachine() : bath.right;
+            var seconds = halves.stream().filter(half -> matches(right, half.recipe)).toList();
             if (seconds.isEmpty()) return;
-            for (var a : halves) {
-                if (!bath.left.matches(a.recipe)) continue;
-                for (var b : seconds) {
-                    if (tryPair(bath, a, b)) return;
+            var firsts = bath == null ? seconds : halves;
+            for (int i = 0; i < firsts.size(); i++) {
+                var a = firsts.get(i);
+                if (bath != null && !matches(bath.left, a.recipe)) continue;
+                // Shared inputs make (a,b) and (b,a) the same candidate.
+                for (int j = bath == null ? i + 1 : 0; j < seconds.size(); j++) {
+                    if (tryPair(bath, hatch, a, seconds.get(j))) return;
                 }
             }
         }
 
-        private boolean tryPair(ElectrochemicalMachine bath, Half a, Half b) {
+        private boolean tryPair(ElectrochemicalMachine bath, SemipermeableMembraneHatch hatch, Half a, Half b) {
             var balance = ReactionBalance.cross(a.reaction.charge(), b.reaction.charge());
             if (balance == null) return false;
             long x = balance.firstMultiplier();
@@ -150,13 +186,20 @@ public final class ElectrochemicalMachine extends ElectricMultiblockMachine {
             if (!a.reaction.canSupply(x, b.reaction, y) || !b.reaction.canSupply(y, a.reaction, x)) return false;
             for (var type : MembraneType.values()) {
                 if (!a.reaction.permits(b.reaction, type)) continue;
-                membrane = bath.hatch.membrane(type);
+                membrane = hatch.membrane(type);
                 if (membrane == null) continue;
-                first = a.recipe.copy(ContentModifier.multiplier(x), false);
-                second = b.recipe.copy(ContentModifier.multiplier(y), false);
-                if (!bath.left.matches(first) || !bath.right.matches(second)) return false;
-                var batch = PairedReaction.combine(first, second, a.reaction, b.reaction, balance, membrane);
                 try {
+                    first = a.recipe.copy(ContentModifier.multiplier(x), false);
+                    second = b.recipe.copy(ContentModifier.multiplier(y), false);
+                    if (bath != null && (!matches(bath.left, first) || !matches(bath.right, second))) return false;
+                    var batch = PairedReaction.combine(first, second, a.reaction, b.reaction, balance, membrane);
+                    if (bath == null) {
+                        // Let Modern match, scale and drain the combined demand exactly once.
+                        for (var half : List.of(first, second)) {
+                            half.inputs.forEach((cap, contents) ->
+                                    batch.inputs.computeIfAbsent(cap, key -> new ArrayList<>()).addAll(contents));
+                        }
+                    }
                     return checkMatchedRecipeAvailable(batch);
                 } finally {
                     // Only setup consumes the halves. The running recipe can finish independently after a save.
@@ -170,14 +213,29 @@ public final class ElectrochemicalMachine extends ElectricMultiblockMachine {
         @Override
         protected ActionResult handleRecipeIO(GTRecipe recipe, IO io) {
             if (io != IO.IN) return super.handleRecipeIO(recipe, io);
+            if (getMachine() instanceof ElectrochemicalWorkstation station) {
+                if (recipe.recipeType != GTORecipeTypes.ELECTROPLATING_RECIPES.get()) return super.handleRecipeIO(recipe, io);
+                var hatch = station.hatch();
+                int runs = recipe.getTotalRuns();
+                if (hatch == null || membrane == null || runs <= 0 || hatch.remaining(membrane) < hatch.wear(runs)) {
+                    return ActionResult.FAIL_NO_REASON;
+                }
+                var result = super.handleRecipeIO(recipe, io);
+                if (result.isSuccess()) hatch.consumeUses(membrane, runs);
+                return result;
+            }
             var bath = (ElectrochemicalMachine) getMachine();
             // Validate both sides before either is drained. The combined recipe owns only outputs and tick EU.
-            if (bath.hatch == null || membrane == null || bath.hatch.membrane(membrane.type()) != membrane ||
-                    !bath.left.matches(first) || !bath.right.matches(second)) return ActionResult.FAIL_NO_REASON;
-            var left = RecipeHelper.handleRecipeIO(bath.left, first, IO.IN, getChanceCaches());
+            int runs = recipe.getTotalRuns();
+            if (bath.hatch == null || membrane == null || runs <= 0 ||
+                    bath.hatch.remaining(membrane) < bath.hatch.wear(runs)) return ActionResult.FAIL_NO_REASON;
+            var leftInput = runs == 1 ? first : first.copy(ContentModifier.multiplier(runs), false);
+            var rightInput = runs == 1 ? second : second.copy(ContentModifier.multiplier(runs), false);
+            if (!matches(bath.left, leftInput) || !matches(bath.right, rightInput)) return ActionResult.FAIL_NO_REASON;
+            var left = RecipeHelper.handleRecipeIO(bath.left, leftInput, IO.IN, getChanceCaches());
             if (!left.isSuccess()) return left;
-            var right = RecipeHelper.handleRecipeIO(bath.right, second, IO.IN, getChanceCaches());
-            if (right.isSuccess()) bath.hatch.consumeUse(membrane);
+            var right = RecipeHelper.handleRecipeIO(bath.right, rightInput, IO.IN, getChanceCaches());
+            if (right.isSuccess()) bath.hatch.consumeUses(membrane, runs);
             return right;
         }
     }

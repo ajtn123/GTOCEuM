@@ -81,6 +81,7 @@ src/main/resources/assets/gtoceum_core/blockstates/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/gemini_containment_system.json
+src/main/resources/assets/gtoceum_core/blockstates/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_sintering_array.json
 src/main/resources/assets/gtoceum_core/blockstates/gravity_bending_device.json
@@ -867,6 +868,7 @@ src/main/resources/assets/gtoceum_core/items/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/items/gas_compressor.json
 src/main/resources/assets/gtoceum_core/items/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/gemini_containment_system.json
+src/main/resources/assets/gtoceum_core/items/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/items/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/items/giant_sintering_array.json
 src/main/resources/assets/gtoceum_core/items/gravity_bending_device.json
@@ -1901,6 +1903,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_s
 src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_system/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_system/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gemini_containment_system/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation.json
+src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/models/block/machine/giant_flotation_tank/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/giant_flotation_tank/part_1.json
@@ -4115,6 +4122,7 @@ src/main/resources/assets/gtoceum_core/models/item/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/models/item/gas_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/gemini_containment_system.json
+src/main/resources/assets/gtoceum_core/models/item/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/models/item/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/models/item/giant_sintering_array.json
 src/main/resources/assets/gtoceum_core/models/item/gravity_bending_device.json

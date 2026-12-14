@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/giant_electrochemical_workstation",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/space_elevator_mechanical_casing"
+  }
+}

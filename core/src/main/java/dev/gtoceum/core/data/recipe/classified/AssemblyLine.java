@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 125 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 117 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -56,6 +56,23 @@ final class AssemblyLine {
     public static void init() {
         AssemblyLineA.init();
         SuperWirelessEnergyUnitRecipes.init();
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("integrated_vapor_deposition_system"))
+                .inputItems(MultiBlockC.CHEMICAL_VAPOR_DEPOSITION.asItem(), 16)
+                .inputItems(MultiBlockC.PHYSICAL_VAPOR_DEPOSITION.asItem(), 16)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV, 32)
+                .inputItems(GTItems.ROBOT_ARM_UEV, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 8)
+                .inputItems(GTItems.SENSOR_UEV, 16)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.Enderium, 32)
+                .inputItems(CustomTags.UIV_CIRCUITS, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Ignatius, 32)
+                .outputItems(MultiBlockG.INTEGRATED_VAPOR_DEPOSITION_SYSTEM.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2304)
+                .inputFluids(GTOMaterials.Quantanium, 2304)
+                .EUt(2097152)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
 
 
@@ -66,6 +83,24 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("mega_bath_tank"))
+                .inputItems(GTMachines.CHEMICAL_BATH[GTValues.UHV].asItem(), 8)
+                .inputItems(GTMachines.ORE_WASHER[GTValues.UHV].asItem(), 8)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV, 16)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UEV, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 4)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(TagPrefix.pipeQuadrupleFluid, GTMaterials.Neutronium, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Quicksilver, 16)
+                .outputItems(MultiBlockB.MEGA_BATH_TANK.asItem())
+                .inputFluids(GTMaterials.Ytterbium, 2304)
+                .inputFluids(GTMaterials.Osmiridium, 2304)
+                .inputFluids(GTMaterials.UraniumRhodiumDinaquadide, 2304)
+                .inputFluids(GTOMaterials.Indalloy140, 5760)
+                .EUt(2097152)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
 
 
@@ -73,6 +108,25 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("high_temperature_reaction_hub"))
+                .inputItems(MultiBlockB.REACTION_FURNACE.asItem(), 64)
+                .inputItems(MultiBlockB.LIQUEFACTION_FURNACE.asItem(), 64)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV, 32)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 16)
+                .inputItems(GTItems.SENSOR_UHV, 16)
+                .inputItems(CustomTags.UIV_CIRCUITS, 4)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_30K, 16)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.MagnesiumOxideCeramic, 64)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.MagnesiumOxideCeramic, 64)
+                .outputItems(MultiBlockC.HIGH_TEMPERATURE_REACTION_HUB.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Polyimide, 1000)
+                .inputFluids(GTOMaterials.Ignatius, 1000)
+                .inputFluids(GTOMaterials.Tanmolyium, 1000)
+                .EUt(2097152)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
 
 
@@ -841,6 +895,24 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("compound_distillation_fractionator"))
+                .inputItems(GTMultiMachines.DISTILLATION_TOWER.asItem(), 16)
+                .inputItems(MultiBlockA.EVAPORATION_PLANT.asItem(), 16)
+                .inputItems(TagPrefix.pipeHugeFluid, GTMaterials.TungstenSteel, 8)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV, 16)
+                .inputItems(GTItems.SENSOR_UEV, 4)
+                .inputItems(CustomTags.UIV_CIRCUITS, 4)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.AnnealedCopper, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.WatertightSteel, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTOMaterials.Indalloy140, 1152)
+                .inputFluids(GTMaterials.StainlessSteel, 2304)
+                .inputFluids(GTMaterials.PolyvinylChloride, 2880)
+                .outputItems(MultiBlockF.COMPOUND_DISTILLATION_FRACTIONATOR.asItem())
+                .EUt(1966080)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_luv"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Europium)
@@ -868,6 +940,24 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("large_chemical_plant"))
+                .inputItems(GTMultiMachines.LARGE_CHEMICAL_REACTOR.asItem(), 16)
+                .inputItems(TagPrefix.spring, GTMaterials.Neutronium, 32)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 16)
+                .inputItems(CustomTags.UEV_CIRCUITS, 16)
+                .inputItems(TagPrefix.pipeNonupleFluid, GTMaterials.Polytetrafluoroethylene, 64)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV, 32)
+                .inputItems(TagPrefix.rod, GTMaterials.Polytetrafluoroethylene, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Polytetrafluoroethylene, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.WatertightSteel, 32)
+                .inputFluids(GTOMaterials.Indalloy140, 2880)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTMaterials.Polytetrafluoroethylene, 5760)
+                .outputItems(MultiBlockA.CHEMICAL_COMPLEX.asItem())
+                .EUt(1966080)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_deployment_casing"))
                 .inputItems(GTMachines.DIODE[GTValues.UIV].asItem())
@@ -997,6 +1087,24 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("mega_brewer"))
+                .inputItems(GTMachines.BREWERY[GTValues.UHV].asItem(), 16)
+                .inputItems(GTMachines.FERMENTER[GTValues.UHV].asItem(), 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV, 32)
+                .inputItems(TagPrefix.spring, GTOMaterials.Mithril, 16)
+                .inputItems(TagPrefix.pipeQuadrupleFluid, GTMaterials.VanadiumSteel, 32)
+                .inputItems(CustomTags.UEV_CIRCUITS, 32)
+                .inputItems(TagPrefix.wireGtQuadruple, GTMaterials.RutheniumTriniumAmericiumNeutronate, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Naquadah, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2304)
+                .inputFluids(GTMaterials.MolybdenumDisilicide, 2304)
+                .inputFluids(GTMaterials.CobaltBrass, 2304)
+                .outputItems(MultiBlockB.MEGA_BREWER.asItem())
+                .EUt(1966080)
+                .duration(1000)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("containment_field_generator"))
                 .inputItems(GTOBlocks.HOLLOW_CASING.asItem())
@@ -1111,6 +1219,24 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("phase_change_cube"))
+                .inputItems(GTMachines.EXTRACTOR[GTValues.UHV].asItem(), 16)
+                .inputItems(GTMachines.FLUID_SOLIDIFIER[GTValues.UHV].asItem(), 16)
+                .inputItems(GTItems.ELECTRIC_PISTON_UEV, 32)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV, 64)
+                .inputItems(CustomTags.UIV_CIRCUITS, 32)
+                .inputItems(TagPrefix.wireGtHex, GTOMaterials.TitanSteel, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.QuantumMetal, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HastelloyX, 32)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2304)
+                .inputFluids(GTMaterials.Naquadria, 4608)
+                .inputFluids(GTMaterials.Plutonium239, 4608)
+                .inputFluids(GTOMaterials.Mithril, 4608)
+                .outputItems(MultiBlockA.PHASE_CHANGE_CUBE.asItem())
+                .EUt(7864320)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_deployment_core"))
                 .inputItems(GTMachines.HULL[GTValues.UIV].asItem(), 4)
@@ -1134,6 +1260,26 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("crystal_builder"))
+                .inputItems(GTMachines.AUTOCLAVE[GTValues.UEV].asItem(), 16)
+                .inputItems(MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.asItem(), 4)
+                .inputItems(GTItems.EMITTER_UHV, 32)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV, 64)
+                .inputItems(TagPrefix.rotor, GTOMaterials.Adamantium, 32)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium, 16)
+                .inputItems(CustomTags.UEV_CIRCUITS, 32)
+                .inputItems(TagPrefix.cableGtOctal, GTOMaterials.TitanSteel, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.IndiumTinBariumTitaniumCuprate, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Tritanium, 32)
+                .inputFluids(GTMaterials.Lanthanum, 2304)
+                .inputFluids(GTMaterials.CobaltBrass, 5760)
+                .inputFluids(GTMaterials.BatteryAlloy, 5760)
+                .inputFluids(GTMaterials.MolybdenumDisilicide, 1296)
+                .outputItems(MultiBlockF.CRYSTAL_BUILDER.asItem())
+                .EUt(7864320)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
 
 

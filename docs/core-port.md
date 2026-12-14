@@ -243,7 +243,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,472 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,482 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -351,7 +351,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **786 machines** across 157 multiblocks and 629 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 206 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **787 machines** across 158 multiblocks and 629 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 205 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -391,9 +391,13 @@ For a first cycle, supply 2,000 mB of hydrogen on one side and 1,000 mB of oxyge
 
 The converter stores the electrolyte and produced and required ion amounts on each recipe. The bath reads the current recipe map and checks each side independently. Opposite charges determine the smallest whole batch counts. Repeated ion demands add up and the other side must supply them. After those demands are met, remaining ions can yield water, hydrochloric acid, salt or sodium hydroxide, in that order. At least one constituent must cross the membrane.
 
-The bath checks scaled inputs and output space before starting. It spends one durability point when it takes the inputs. Membrane material changes duration and EU/t. The `gto_electrochemistry` GameTest checks 20 materials, 21 half reactions, both hatch sizes, side isolation, blocked outputs, a full powered cycle and the product of combining excess ions.
+The bath checks scaled inputs and output space before starting. A Parallel Control Hatch allows multiple batches, limited by the supplies on each side. Membrane material changes duration and EU/t. The `gto_electrochemistry` GameTest checks 20 materials, 21 half reactions, side isolation, a limiting input, blocked outputs, a full powered cycle and the product of combining excess ions.
 
-Parallel hatch scaling, the giant workstation, flow fuel cells and the ion display in recipe viewers remain open. The ordinary bath uses the original structure and GregTech's standard machine UI.
+The giant electrochemical workstation requires Laser Reaction Condition Control research. In plating mode it pools input hatches, combines the demands of both halves and consumes them together. Its parallel limit doubles for each 900 K of coil temperature. Cupronickel coils permit four batches. Switch to electrolyzer mode for ordinary GregTech recipes without a membrane.
+
+Both machines charge membrane wear at the start. The basic hatch uses the square root of the batch count, rounded up. The advanced hatch uses the fourth root, rounded up. Remaining durability limits the number of batches. The `gto_electrochemical_workstation` GameTest checks four simultaneous batches, the last use of a worn membrane and a switch to water electrolysis.
+
+The workstation runs one selected recipe at a time. Independent recipe threads, per-input mode overrides, flow fuel cells and the ion display in recipe viewers remain open.
 
 ### Research
 
@@ -419,7 +423,7 @@ Scan the Data Bank and accumulate 14 data storage points and 120 computation poi
 
 Use `/gto_research` to see team points, progress and numbered data centers. Use `/gto_research start <slot> <node>` to assign a formed center and `/gto_research cancel <slot>` to release it. Unloading a center pauses its work. Breaking it removes its slot. Earned computation stays with the team. Each center needs a computation receiver, PCB coolant and power. LuV glass allows 16 CWU/t before the data slot bonus, doubling each glass tier. Every 20 working ticks use 100 mB of coolant. Scanning the previous fusion reactor discounts the work for tiers II and III by 92% under normal rules.
 
-Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 71 registered nodes. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost.
+Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 73 registered nodes. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost.
 
 Bio, black hole and virtual universe data hatches have 25, 36 and 49 slots respectively. Each distinct GregTech recipe on valid data carriers adds 1% to the data center's slot-adjusted limit. The center rounds down after both bonuses. Duplicate carriers count once. The next computation request reflects inventory changes and recipe reloads.
 

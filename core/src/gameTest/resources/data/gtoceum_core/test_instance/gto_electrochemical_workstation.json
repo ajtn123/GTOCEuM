@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "gtoceum_core:workstation_room",
+  "max_ticks": 120,
+  "function": "gtoceum_core:gto_electrochemical_workstation"
+}

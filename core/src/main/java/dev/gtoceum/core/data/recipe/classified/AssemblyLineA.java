@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 41 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 39 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -50,6 +50,26 @@ final class AssemblyLineA {
     public static void init() {
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("flotation_cell_regulator_mega"))
+                .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
+                .inputItems(MultiBlockA.INDUSTRIAL_FLOTATION_CELL.asItem(), 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.HastelloyX78, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.IncoloyMA956, 8)
+                .inputItems(CustomTags.UEV_CIRCUITS, 16)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV, 2)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Quantanium, 64)
+                .inputItems(TagPrefix.gear, GTOMaterials.HastelloyX78, 16)
+                .inputItems(TagPrefix.foil, GTMaterials.TungstenSteel, 32)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.VanadiumGallium, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 5760)
+                .inputFluids(GTMaterials.Lubricant, 6000)
+                .inputFluids(GTMaterials.WatertightSteel, 1152)
+                .outputItems(MultiBlockH.GIANT_FLOTATION_TANK.asItem())
+                .EUt(30720)
+                .duration(2400)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
 
 
@@ -61,6 +81,30 @@ final class AssemblyLineA {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("giant_electrochemical_workstation"))
+                .inputItems(CustomTags.UEV_CIRCUITS, 64)
+                .inputItems(GTItems.EMITTER_UHV, 16)
+                .inputItems(GTOItems.UHV_VOLTAGE_COIL, 16)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.CarbonNanotubes, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.TitaniumDioxideNanotubes, 64)
+                .inputItems(GTOItems.UEV_VOLTAGE_COIL, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.RhodiumPlatedPalladium, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSS, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.CobaltBrass, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Platinum, 64)
+                .inputItems(TagPrefix.wireGtDouble, GTOMaterials.Enderite, 64)
+                .inputItems(TagPrefix.wireGtDouble, GTOMaterials.Enderite, 64)
+                .inputItems(TagPrefix.wireGtDouble, GTOMaterials.Enderite, 64)
+                .inputItems(TagPrefix.wireGtDouble, GTOMaterials.Enderite, 64)
+                .outputItems(MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION.asItem())
+                .inputFluids(GTOMaterials.DepletedUraniumAlloy, 5576)
+                .inputFluids(GTOMaterials.Tanmolyium, 4000)
+                .inputFluids(GTOMaterials.Tantalloy61, 5000)
+                .inputFluids(GTOMaterials.TitaniumDioxideNanotubes, 5000)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("supercritical_steam_input_hatch"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.MarM200Steel, 4)

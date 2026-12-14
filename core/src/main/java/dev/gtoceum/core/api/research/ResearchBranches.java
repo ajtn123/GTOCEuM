@@ -51,6 +51,12 @@ final class ResearchBranches {
                 () -> itemKey(GTOBlocks.BIOCOMPUTER_CASING.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 384L, ResearchTag.COMPUTATION, 2048L), BiowareTech);
         var DataCenterOverclocking = ResearchNode.register("data_center_overclocking", 3, 512 * 20 * 14400L, 0.92f,
                 () -> itemKey(GTOItems.HIGHLY_CONCURRENT_INTENSIVE_OPTICAL_COMPUTING_CHANNEL.asItem()), ResearchPoints.of(ResearchTag.COMPUTATION, 2048L), BiowareSupercomputing);
+        var IridiumCasingProduction = ResearchNode.register("iridium_casing_production", 0, 15, 1.0f,
+                () -> materialKey(GTMaterials.Osmiridium.get()), ResearchPoints.EMPTY);
+        var LaserBatchProduction = ResearchNode.register("laser_batch_production_proto", 2, 256 * 20 * 2400L, 0.8f,
+                () -> itemKey(GTOItems.ENERGY_CONTROL_MODULE_MK2.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 32L, ResearchTag.ASSEMBLY, 192L), LaserFoundations, IridiumCasingProduction);
+        var LaserConditionControlling = ResearchNode.register("laser_reaction_adjuster", 2, 384 * 20 * 2400L, 0.8f,
+                () -> itemKey(GTMultiMachines.LARGE_CHEMICAL_REACTOR.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 108L, ResearchTag.CATALYSIS, 640L), LaserBatchProduction);
         var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 0, 32 * 20 * 20L, 1.0f,
                 () -> "item/gtceu:iv_field_generator", ResearchPoints.EMPTY);
         var ComponentInAssemblyLinezpm = ResearchNode.register("component_in_assembly_line1", 0, 32 * 20 * 240L, 1.0f,
@@ -107,8 +113,6 @@ final class ResearchBranches {
                 () -> itemKey(GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 512L), AtomicEnergyExciting, LargeNaquadahReactor);
         var AdvancedHyperReactor = ResearchNode.register("advanced_hyper_reactor", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> itemKey(GeneratorMultiblock.HYPER_REACTOR.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 4096L), HyperReactor);
-        var IridiumCasingProduction = ResearchNode.register("iridium_casing_production", 0, 15, 1.0f,
-                () -> materialKey(GTMaterials.Osmiridium.get()), ResearchPoints.EMPTY);
         var MolecularSeriesCasings = ResearchNode.register("molecular_series_casings", 2, 256 * 20 * 2400L, 0.8f,
                 () -> itemKey(GTOBlocks.MOLECULAR_CASING.asItem()), ResearchPoints.of(ResearchTag.THERMODYNAMICS, 256L, ResearchTag.MECHANICS, 32L, ResearchTag.ASSEMBLY, 192L), IridiumCasingProduction);
         var DimensionSeriesCasings = ResearchNode.register("dimension_series_casings", 3, 512 * 20 * 4800L, 0.92f,

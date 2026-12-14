@@ -9,7 +9,8 @@ from java_structure import mask
 
 TIERS = 'LuV ZPM UV UHV UEV UIV UXV OpV MAX'.split()
 ROOTS = """DataCenter ScanStation DataStorageIteration ChemicalPlantEnvironmentControl Thermodynamics
-           ExcitationCrystalLaser SpaceElevator SupercriticalPhaseBasicResearch DataCenterOverclocking""".split()
+           ExcitationCrystalLaser SpaceElevator SupercriticalPhaseBasicResearch DataCenterOverclocking
+           LaserConditionControlling""".split()
 
 
 def discovery(target):

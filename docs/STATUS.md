@@ -4,11 +4,11 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
-The [electroplating bath](core-port.md#electrochemistry) runs paired half reactions. Use `.\dev.ps1 verify-core gto_electrochemistry` to check both membrane hatches and the powered cycle.
+The [electroplating bath and giant workstation](core-port.md#electrochemistry) support parallel reactions and membrane wear. Run `.\dev.ps1 verify-core gto_electrochemistry` for separate inputs and `.\dev.ps1 verify-core gto_electrochemical_workstation` for shared inputs and mode switching.
 
 The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record assembly line templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Five sampling paths still need host machines or modules.
 
-At the electroplating bath checkpoint, all 55 GameTests passed in core and the staged pack. Core emitted 4,461 recipe IDs. The pack retained 4,472 across reload. Existing lookup conflicts are reported separately by `diagnose`.
+At the giant workstation checkpoint, all 56 GameTests passed in core and the staged pack. Core emitted 4,471 recipe IDs. The pack retained 4,482 across reload. Existing lookup conflicts are reported separately by `diagnose`.
 
 ## Next work
 

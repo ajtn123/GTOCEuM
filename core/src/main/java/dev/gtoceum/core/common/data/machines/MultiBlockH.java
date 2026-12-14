@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 10 machines and 29 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 9 machines and 31 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -22,6 +22,7 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.KerrNewmanHomogenizer;
 
@@ -491,6 +492,38 @@ public final class MultiBlockH {
                             .where('H', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> GIANT_ELECTROCHEMICAL_WORKSTATION = multiblock("giant_electrochemical_workstation", "巨型电化学工作站", ElectrochemicalWorkstation::new)
+            .allRotation()
+            .coilParallelTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .recipeTypes(GTORecipeTypes.ELECTROPLATING_RECIPES, GTORecipeTypes.ELECTROLYZER_RECIPES)
+            .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("giant_electrochemical_workstation").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .wherePart('B', blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(machines(GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get(), GTOMachines.ADVANCED_SEMIPERMEABLE_MEMBRANE_HATCH.get()).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('D', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('E', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('F', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('G', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('H', heatingCoils())
+                            .where('I', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene))
+                            .where('J', blocks(GTOBlocks.CALCIUM_OXIDE_CERAMIC_ANTI_METAL_CORROSION_MECHANICAL_BLOCK.get()))
+                            .where('K', blocks(GTOBlocks.NEUTRONIUM_STABLE_CASING.get()))
+                            .where('L', blocks(GTBlocks.HERMETIC_CASING_UHV.get()))
+                            .where('M', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('N', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get()))
+                            .where('O', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/space_elevator_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
     // 雾化冷凝器
