@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+import unittest
+from diagnose import analyze
+
+class DiagnoseTests(unittest.TestCase):
+    def test_known_pack_warnings_are_separate_and_pass(self):
+        warning = "Couldn't parse data file 'gtoceum_core:shaped/steam_bath': Missing tag: 'c:screws/rubber'\n"
+        r = analyze(warning * 2 + "INFO All 53 required tests passed :)")
+        self.assertEqual(r["status"], "passed")
+        self.assertEqual((len(r["known"]), r["known"][0]["count"], r["tests"]["passed"]), (1, 2, 53))
+        self.assertEqual(analyze(warning.replace('steam_bath', 'new_machine'))['status'], 'failed')
+
+    def test_empty_and_reloads(self):
+        self.assertEqual(analyze('')['status'], 'incomplete')
+        self.assertEqual(analyze("Added 11 recipes ported from GTOCore\n" * 2)['recipe_ids'], [11, 11])
+
+    def test_new_english_and_chinese_failures(self):
+        r = analyze("src/A.java: error: cannot find symbol\n编译失败: 找不到符号\nTests 2 failed")
+        self.assertEqual(r["status"], "failed")
+        self.assertEqual(len(r["problems"]), 3)
+        self.assertEqual(r["tests"]["failed"], 2)
+    def test_nonzero_exit_code_preserved(self):
+        self.assertEqual(analyze("BUILD SUCCESSFUL", 7)["exit_code"], 7)
+
+if __name__ == "__main__": unittest.main()

@@ -1,5 +1,39 @@
 $ErrorActionPreference = 'Stop'
 
+function Find-ProjectPython {
+    # App execution aliases can exist but fail to launch inside the Windows sandbox.
+    $roots = @("$HOME\AppData\Local\Python", "$HOME\AppData\Local\Programs\Python", "$env:ProgramFiles")
+    $candidates = @($env:GTO_PYTHON, "$env:VIRTUAL_ENV\Scripts\python.exe")
+    $candidates += Get-Command python, python3 -All -CommandType Application -ErrorAction SilentlyContinue |
+        Where-Object Source -NotLike '*\Microsoft\WindowsApps\*' | Select-Object -ExpandProperty Source
+    foreach ($root in $roots) {
+        $candidates += Get-ChildItem -LiteralPath $root -Directory -Filter 'python*' -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName 'python.exe' }
+    }
+    $candidates += Get-Command python, py -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -ExpandProperty Source
+    foreach ($candidate in ($candidates | Select-Object -Unique)) {
+        if (!$candidate -or !(Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+        try {
+            & $candidate -I -B -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>$null
+            if ($LASTEXITCODE -eq 0) { return $candidate }
+        } catch { continue }
+    }
+    throw 'Python 3.11+ is required for project helpers. Set GTO_PYTHON to python.exe.'
+}
+
+$quick = @('status', 'port-diff', 'refs', 'diagnose', 'check-tools')
+$workflows = @('verify-core', 'verify-pack', 'port-recipes', 'port-machines', 'port-all')
+$command = $args[0]
+if ($command -in ($quick + $workflows)) {
+    $python = Find-ProjectPython
+    $helper = Join-Path $PSScriptRoot 'scripts/dev/workflow.py'
+    if ($command -in $quick) {
+        & $python -B -X utf8 $helper @args
+        exit $LASTEXITCODE
+    }
+}
+
 $candidates = @($env:JAVA_HOME)
 $java = Get-Command java -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($java) {
@@ -30,6 +64,10 @@ if (-not $jdk) {
 $previousJavaHome = $env:JAVA_HOME
 try {
     $env:JAVA_HOME = $jdk
+    if ($command -in $workflows) {
+        & $python -B -X utf8 $helper @args
+        exit $LASTEXITCODE
+    }
     $tasks = @($args)
     if ($tasks.Count -eq 0) {
         $tasks = @('build')

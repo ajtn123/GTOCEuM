@@ -1,0 +1,10 @@
+# Framework priorities
+
+Use `.\dev.ps1 status --json` for current omission groups. One source entry may expose another dependency after its first error is fixed. Counts measure the current reports and cannot predict how many entries a fix will unlock.
+
+1. **Research export.** Trace Standard Template Construct export from the team unlock to the consuming recipe. Cover persistence, team isolation and reload before expanding the tree. Keep existing node IDs. The remaining sample producers depend on storage, thermal, biology, interstellar and optical machines.
+2. **Electrochemistry.** Resolve the shared ion amount representation and membrane registration together. Search [recipe omissions](core-port-recipes.md) for `IonAmount` and `ION_MEMBRANE`. Prove one complete processing cycle before widening conversion.
+3. **Space progression.** Map `GTODimensions` to available destinations and establish the station module and space predicate contracts. Keep destination data in [Far Orbits](forks/stellaris.md) and GregTech behavior in core. Exercise both standalone core and the staged pack.
+4. **AE2 storage.** Check [existing integration](core-ae.md) before porting multiblock storage. Use [machine omissions](core-port-machines.md) to find consumers and test network disconnect and recovery.
+
+GTOLib is private. Use observable GTOCore call sites and the pinned public APIs as references. Keep optional mod gaps separate from missing framework behavior. See [mod integration](mod-integration.md) before introducing dependencies.

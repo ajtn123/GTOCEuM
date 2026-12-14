@@ -25,7 +25,7 @@ import zipfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from java_source import argument, split_args  # noqa: E402
+from java_source import argument, split_args, write_changed  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
 import port_research  # noqa: E402
 
@@ -99,7 +99,7 @@ LEFT_OUT = '''\
 def classpath():
     out = subprocess.run([str(CORE / ('gradlew.bat' if os.name == 'nt' else 'gradlew')), '-q', '--init-script',
                           str(SCRIPT / 'classpath.init.gradle'), 'printCompileClasspath'],
-                         cwd=CORE, capture_output=True, text=True, check=True).stdout
+                         cwd=CORE, stdout=subprocess.PIPE, text=True, check=True).stdout
     return [line[3:].strip() for line in out.splitlines() if line.startswith('CP ')]
 
 
@@ -707,7 +707,7 @@ def write_data_keys():
     lines.append('    public static final String[] PARAM = { PARAM1, PARAM2, PARAM3 };')
     lines += [f'    public static final String {field} = "{(value or block).lower()}";' for field, value, block in tiers]
     body = '\n'.join(lines)
-    (CORE_JAVA / 'dev/gtoceum/core/common/data/GTORecipeDataKeys.java').write_text(f'''\
+    write_changed(CORE_JAVA / 'dev/gtoceum/core/common/data/GTORecipeDataKeys.java', f'''\
 // Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {REVISION}:
 // src/main/java/com/gtocore/common/data/GTORecipeDataKeys.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
@@ -727,7 +727,7 @@ public final class GTORecipeDataKeys {{
 
 {body}
 }}
-''', encoding='utf-8', newline='\n')
+''')
 
 
 # Output ------------------------------------------------------------------------------------------------------------
@@ -767,7 +767,7 @@ def finish(p):
                                                                                                   reverse=True))
         header += LEFT_OUT.format(what=what)
     p.text = header + p.text
-    p.path.write_text(p.text, encoding='utf-8', newline='\n')
+    write_changed(p.path, p.text)
 
 
 def report(ported):
@@ -790,7 +790,7 @@ def report(ported):
         for source, descriptions in sorted(files.items()):
             lines.append(f'- `{source}`: ' + '; '.join(f'`{d}`' for d in descriptions))
         lines.append('')
-    REPORT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    write_changed(REPORT, '\n'.join(lines))
 
 
 def main():
@@ -813,7 +813,7 @@ def main():
     for p in ported:
         p.path.parent.mkdir(parents=True, exist_ok=True)
     loader_port = ported.pop()
-    loader_path.write_text(loader_port.text, encoding='utf-8', newline='\n')
+    write_changed(loader_path, loader_port.text)
     for p in ported:
         finish(p)
     report(ported)

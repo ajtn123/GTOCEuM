@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: MIT
+"""Windows developer entry points. Commands other than these are passed straight to Gradle by dev.ps1."""
+import argparse
+import hashlib
+import re
+from pathlib import Path
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+import diagnose
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CORE = ROOT / "core"
+LOGS = ROOT / "local" / "dev"
+PORT = ROOT / "scripts/core-port"
+PYTHON = [sys.executable, "-u", "-B", "-X", "utf8"]
+GRADLE = [str(CORE / "gradlew.bat"), "-p", str(CORE), "--console=plain"]
+TESTS = CORE / "src/gameTest/resources/data/gtoceum_core/test_instance"
+
+
+def logged(command, name):
+    LOGS.mkdir(parents=True, exist_ok=True)
+    log = LOGS / (name + ".log")
+    print(f"{name}  {log.relative_to(ROOT)}", flush=True)
+    with log.open("wb") as out:
+        result = subprocess.run(command, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
+    text = log.read_text(encoding="utf-8-sig", errors="replace")
+    if result.returncode:
+        report = diagnose.analyze(text, result.returncode)
+        diagnose.display(report)
+        if not report["problems"] or not name.startswith('verify-'):
+            print('\n'.join(line[:240] for line in text.splitlines()[-6:]))
+        raise SystemExit(result.returncode)
+    return text
+
+
+def verify(args):
+    pack = args.command == 'verify-pack'
+    selected = args.test
+    if selected and (not selected.isidentifier() or not (TESTS / (selected + '.json')).is_file()):
+        raise ValueError("Use the name of a core test_instance JSON file without its suffix")
+    tasks = ['runGameTestServer']
+    run = CORE / "run"
+    if pack:
+        digest = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
+        run = ROOT / "local/pack-runs" / digest
+        if not args.reuse:
+            stage = ['pwsh', '-NoProfile', '-File', 'scripts/stage-pack.ps1']
+            if args.build_local:
+                stage.append('-BuildLocalMods')
+            logged(stage, 'stage-pack')
+        if not any((run / 'gameTestServer/mods').glob('*.jar')):
+            raise ValueError("No staged mods for the current pack index. Run verify-pack without --reuse.")
+        tasks.extend([f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true'])
+    elif not selected:
+        tasks.insert(0, 'build')
+    if selected:
+        tasks.append('-Pgame_tests=gtoceum_core:' + selected)
+    xml = run / 'gameTestServer/gametest-report.xml'
+    previous = xml.stat().st_mtime_ns if xml.exists() else None
+    text = logged(GRADLE + tasks, args.command + ('-focused' if selected else ''))
+    report = diagnose.analyze(text, 0)
+    if not xml.exists() or xml.stat().st_mtime_ns == previous:
+        raise ValueError("Missing fresh GameTest report")
+    if report['problems']:
+        diagnose.display(report)
+    check_verification(report, xml, selected, pack)
+    if not selected and not pack:
+        check_jar()
+    diagnose.display(report)
+
+
+def check_jar():
+    props = (CORE / 'gradle.properties').read_text(encoding='utf-8')
+    version = re.search(r'^mod_version\s*=\s*(\S+)', props, re.M)
+    if not version:
+        raise ValueError('Missing core mod_version')
+    jar = CORE / 'build/libs' / f'gtoceum-core-{version[1]}.jar'
+    with ZipFile(jar) as artifact:
+        required = {'META-INF/LICENSE', 'META-INF/NOTICE-GTO.md'}
+        required.update('META-INF/LICENSES/' + p.name for p in (CORE / 'LICENSES').glob('*.txt'))
+        missing = required.difference(artifact.namelist())
+        if missing:
+            raise ValueError(f'Missing license files in {jar.name}: {sorted(missing)}')
+
+
+def check_verification(report, xml, selected, pack):
+    cases = list(ET.parse(xml).iter('testcase'))
+    expected = {f'gtoceum_core:{selected}'} if selected else {
+        f'gtoceum_core:{p.stem}' for p in TESTS.glob('*.json')}
+    names = {case.get('name') for case in cases}
+    if names != expected or not cases or any(c.find('failure') is not None or c.find('error') is not None or
+                                             c.find('skipped') is not None for c in cases):
+        raise ValueError(f'Unexpected GameTest results. Missing {sorted(expected - names)[:5]}, see {xml}')
+    if report['status'] != 'passed':
+        raise ValueError('New diagnostics found. See the saved log.')
+    if pack and selected in (None, 'datapack_reload'):
+        counts = report['recipe_ids']
+        if len(counts) < 2 or len(set(counts)) != 1:
+            raise ValueError(f'Expected identical recipe counts across pack reload, got {counts}')
+
+
+def port(command):
+    if not (ROOT / 'original/GTOCore-Main/src/main/java/com/gtocore').is_dir():
+        raise ValueError("Missing original/GTOCore-Main checkout. See docs/core-port.md.")
+    def convert(script, *args):
+        output = logged(PYTHON + [str(PORT / (script + '.py')), *args], script)
+        for line in output.splitlines()[-2:]:
+            print(line[:200])
+
+    inputs = ('original/GTOCore-Main', 'core')
+    if command in ('port-machines', 'port-all'):
+        convert('port_machines', *inputs)
+        logged(GRADLE + ['runData'], 'port-data')
+        convert('copy_machine_models', 'core')
+    if command in ('port-recipes', 'port-all'):
+        convert('port_recipes', *inputs)
+    convert('gen_lang', *inputs)
+    return subprocess.call(PYTHON + [str(HERE / 'report.py'), 'port-diff'], cwd=ROOT)
+
+
+def main():
+    command, *args = sys.argv[1:]
+    if command in ('refs', 'diagnose'):
+        return subprocess.call(PYTHON + [str(HERE / (command + '.py')), *args])
+    if command in ('status', 'port-diff', 'check-tools'):
+        return subprocess.call(PYTHON + [str(HERE / 'report.py'), command, *args], cwd=ROOT)
+    parser = argparse.ArgumentParser(prog=f'dev.ps1 {command}')
+    parser.set_defaults(command=command)
+    if command.startswith('verify-'):
+        parser.add_argument('test', nargs='?', help='exact test ID without namespace')
+        if command == 'verify-pack':
+            mode = parser.add_mutually_exclusive_group()
+            mode.add_argument('--reuse', action='store_true', help='use an existing staged pack at the current index')
+            mode.add_argument('--build-local', action='store_true', help='build local mods before staging')
+        verify(parser.parse_args(args))
+    else:
+        parser.parse_args(args)
+        return port(command)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, ET.ParseError) as exc:
+        sys.exit(str(exc))

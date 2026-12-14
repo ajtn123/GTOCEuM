@@ -46,7 +46,7 @@ def main():
     for file in files:
         if not (GENERATED / file).exists():
             sys.exit(f'The data run wrote no {file}')
-    # Only now, with the data run's output checked: Outputs removes the files the last run wrote
+    # Publish changes only after checking all generated files.
     outputs = Outputs(CORE, 'copy_machine_models')
     for file in files:
         outputs.json(CORE / 'src/main/resources' / file, json.loads((GENERATED / file).read_text(encoding='utf-8')))

@@ -105,27 +105,42 @@ def string(arg):
     return json.loads(arg)
 
 
-def write_json(path, data):
+def write_changed(path, text):
+    """Leave unchanged files alone even on checkouts that use CRLF."""
+    if path.is_file() and path.read_text(encoding='utf-8') == text:
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
+    path.write_text(text, encoding='utf-8', newline='\n')
 
 
 class Outputs:
-    """The resource files a port script writes. Each run removes the files its last run wrote, so scripts that write
-    into the same directories leave each other's files alone. The list is kept in outputs/<script>.txt."""
+    """Incrementally update owned resource files; ownership is recorded in outputs/<script>.txt."""
 
-    def __init__(self, root, name):
-        self.root = root
-        self.record = pathlib.Path(__file__).parent / 'outputs' / f'{name}.txt'
-        if self.record.exists():
-            for line in self.record.read_text(encoding='utf-8').splitlines():
-                (root / line).unlink(missing_ok=True)
-        self.written = set()
+    def __init__(self, root, name, record=None):
+        self.root = pathlib.Path(root).resolve()
+        self.record = pathlib.Path(record) if record is not None else pathlib.Path(__file__).parent / 'outputs' / f'{name}.txt'
+        self.previous = set(self.record.read_text(encoding='utf-8').splitlines()) if self.record.exists() else set()
+        self.pending = {}
+        self.written = self.pending.keys()
+
+    def _relative(self, path):
+        path = pathlib.Path(path)
+        if path.is_symlink():
+            raise ValueError(f'Unexpected output symlink: {path}')
+        path = path.resolve()
+        try:
+            return path.relative_to(self.root).as_posix(), path
+        except ValueError:
+            raise ValueError(f'Output path is outside root: {path}') from None
 
     def json(self, path, data):
-        write_json(path, data)
-        self.written.add(path.relative_to(self.root).as_posix())
+        rel, _ = self._relative(path)
+        self.pending[rel] = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
 
     def close(self):
-        self.record.parent.mkdir(exist_ok=True)
-        self.record.write_text(''.join(f'{p}\n' for p in sorted(self.written)), encoding='utf-8', newline='\n')
+        stale = [self._relative(self.root / rel)[1] for rel in self.previous - self.written]
+        for rel, content in self.pending.items():
+            write_changed(self.root / rel, content)
+        for path in stale:
+            path.unlink(missing_ok=True)
+        write_changed(self.record, ''.join(f'{p}\n' for p in sorted(self.written)))

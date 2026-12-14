@@ -26,6 +26,7 @@ import textwrap
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import port_recipes as pr  # noqa: E402
+from java_source import write_changed  # noqa: E402
 from java_structure import Source  # noqa: E402
 
 GTO = pr.GTO
@@ -381,7 +382,7 @@ def finish(p):
         lines = textwrap.wrap(LEFT_OUT.format(what=what).strip()[3:], 117, break_on_hyphens=False)
         header += '// ' + lines[0] + '\n' + ''.join(f'//   {line}\n' for line in lines[1:])
     p.text = header + p.text
-    p.path.write_text(p.text, encoding='utf-8', newline='\n')
+    write_changed(p.path, p.text)
 
 
 def report(ported):
@@ -402,7 +403,7 @@ def report(ported):
             lines.append(f'- {why} ({len(entries)}): ' + '; '.join(
                 f'`{s}`: ' + ', '.join(f'`{d}`' for d in ds) for s, ds in sorted(files.items())))
         lines.append('')
-    REPORT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    write_changed(REPORT, '\n'.join(lines))
 
 
 def main():

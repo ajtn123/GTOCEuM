@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+from pathlib import Path
+import tempfile
+import unittest
+
+from workflow import check_verification
+
+
+class VerificationTests(unittest.TestCase):
+    def check(self, cases, counts=(), selected='example', pack=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            xml = Path(tmp) / 'report.xml'
+            xml.write_text(f'<testsuite>{cases}</testsuite>', encoding='utf-8')
+            check_verification({'status': 'passed', 'recipe_ids': counts}, xml, selected, pack)
+
+    def test_exact_selection(self):
+        self.check('<testcase name="gtoceum_core:example"/>')
+        for cases in ('', '<testcase name="gtoceum_core:other"/>'):
+            with self.subTest(cases=cases), self.assertRaises(ValueError):
+                self.check(cases)
+
+    def test_unsuccessful_cases(self):
+        for result in ('failure', 'error', 'skipped'):
+            with self.subTest(result=result), self.assertRaises(ValueError):
+                self.check(f'<testcase name="gtoceum_core:example"><{result}/></testcase>')
+
+    def test_pack_reload(self):
+        case = '<testcase name="gtoceum_core:datapack_reload"/>'
+        self.check(case, [100, 100], 'datapack_reload', True)
+        for counts in ([], [100], [100, 99]):
+            with self.subTest(counts=counts), self.assertRaises(ValueError):
+                self.check(case, counts, 'datapack_reload', True)

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Changes: generate normal-preset nodes from the source declarations and tier formulas.
 import re
-from java_source import split_args
+from java_source import split_args, write_changed
 from java_structure import mask
 
 TIERS = 'LuV ZPM UV UHV UEV UIV UXV OpV MAX'.split()
@@ -125,5 +125,5 @@ import static dev.gtoceum.core.api.research.scanning.DataScanningManager.*;
 final class ResearchBranches {{
     static void register() {{
 """
-    output.write_text(header + '\n'.join(lines) + '\n    }\n}\n', encoding='utf-8', newline='\n')
+    write_changed(output, header + '\n'.join(lines) + '\n    }\n}\n')
     return ids

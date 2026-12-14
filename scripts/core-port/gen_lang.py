@@ -16,6 +16,9 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from java_source import write_changed  # noqa: E402
+
 GTO = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2])
 JAVA = CORE / 'src/main/java/dev/gtoceum/core'
@@ -280,7 +283,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in (('en_us', en), ('zh_cn', zh)):
         text = json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n'
-        (OUT / f'{name}.json').write_text(text, encoding='utf-8', newline='\n')
+        write_changed(OUT / f'{name}.json', text)
     missing = [k for k in en if k.startswith(NS + '.') and k not in zh]
     print(f'{len(en)} keys; missing Chinese: {missing}')
 

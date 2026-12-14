@@ -9,6 +9,8 @@ The integration tables track upgrades, replacements, forks, and remaining gaps. 
 
 ## Development
 
+Start with [project status](docs/STATUS.md), [architecture](docs/ARCHITECTURE.md), [development commands](docs/DEVELOPMENT.md) and the [porting lookup](docs/PORTING.md). Run `.\dev.ps1 status` for current counts and `.\dev.ps1 check-tools` for offline checks.
+
 Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and common JDK installation directories. Gradle uses the shared `~/.gradle` cache by default.
 
 ```powershell
