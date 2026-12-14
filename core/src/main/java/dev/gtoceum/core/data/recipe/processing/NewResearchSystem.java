@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 17 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 15 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -70,6 +70,31 @@ public final class NewResearchSystem {
                 .circuitMeta(2)
                 .duration(480).EUt(96).save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("obsidian_matr1x"))
+                .inputItems(GTOItems.COSMIC_PRINTED_CIRCUIT_BOARD, 8)
+                .inputItems(GTOItems.COSMIC_PROCESSING_CORE, 32)
+                .inputItems(GTOItems.DARK_MATTER)
+                .inputItems(GTOItems.PROTO_MATTER)
+                .inputItems(GTOItems.HUI_CIRCUIT_5)
+                .inputItems(GTOItems.STABILIZED_WORMHOLE_GENERATOR)
+                .inputItems(GTOItems.RELATIVISTIC_SPINORIAL_MEMORY_SYSTEM)
+                .inputItems(GTOItems.NUCLEAR_CLOCK)
+                .inputItems(TagPrefix.plateDense, GTOMaterials.NaquadriaticTaranium, 32)
+                .inputItems(GTOItems.FULLERENE_POLYMER_MATRIX_FINE_TUBING, 64)
+                .inputItems(TagPrefix.rock, GTMaterials.Obsidian, 65536)
+                .inputItems(Items.CRYING_OBSIDIAN, 65536)
+                .inputItems(GTOBlocks.SHINING_OBSIDIAN.asItem(), 65536)
+                .inputItems(GTOBlocks.ENDER_OBSIDIAN.asItem(), 65536)
+                .inputItems(GTOBlocks.INFUSED_OBSIDIAN.asItem(), 65536)
+                .inputItems(GTOBlocks.REINFORCED_OBSIDIAN.asItem(), 65536)
+                .outputItems(GTOItems.OBSIDIAN_MATRIX)
+                .inputFluids(GTOMaterials.Haderoth, L * 8)
+                .inputFluids(GTOMaterials.CosmicComputingMixture, 16000)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 32000)
+                .EUt(62914560)
+                .duration(1600)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 4)
+                .save(CoreRecipes.output());
         // 低相关度配方
         {
             CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_carbon_tetrafluoride_1"))
@@ -585,6 +610,17 @@ public final class NewResearchSystem {
         }
 
         {
+            CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("make_neural_matrix"))
+                    .inputItems(BIOWARE_PRINTED_CIRCUIT_BOARD)
+                    .inputItems(CustomTags.UHV_CIRCUITS, 2)
+                    .inputItems(SUPER_CEREBRUM, 2)
+                    .inputItems(BIOWARE_CHIP, 32)
+                    .inputItems(NM_CHIP, 64)
+                    .inputItems(wireFine, RutheniumTriniumAmericiumNeutronate, 64)
+                    .outputItems(NEURAL_MATRIX)
+                    .duration(600)
+                    .EUt(VA[UV])
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("make_biocomputer_casing"))
                     .inputItems(ADVANCED_COMPUTER_CASING)

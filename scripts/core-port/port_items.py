@@ -35,6 +35,13 @@ SIMPLE_HELPERS = {'register', 'registerLang', 'registerCustomModel', 'registerTe
 # GTOCore item() builder calls that a plain item keeps: properties are kept, tags become data, models are data.
 PLAIN_BUILDER_CALLS = {'properties', 'tag', 'model', 'noop', 'register'}
 
+# These GTOCore data items use DataItemBehavior(true). Match GregTech's
+# TOOL_DATA_MODULE bank format and capacity so they can be used as data media.
+STC_BANK_ITEMS = {
+    'NEURAL_MATRIX', 'ATOMIC_ARCHIVES', 'OBSIDIAN_MATRIX',
+    'CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT', 'MICROCOSM',
+}
+
 TOOLTIP_COLOURS = {
     'dark_green': 'darkGreen', 'golden': 'golden', 'purplish_red': 'purplishRed',
     'dark_purplish_red': 'darkPurplishRed', 'full_color': 'fullColor', 'white_blue': 'whiteBlue',
@@ -60,6 +67,8 @@ HEADER = '''\
 package dev.gtoceum.core.common.data;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
+import com.gregtechceu.gtceu.common.item.datacomponents.DataItem;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.ChatFormatting;
@@ -136,6 +145,12 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field in STC_BANK_ITEMS:
+            item_id = string(args[0])
+            declare(field, item_id,
+                    f'builder("{item_id}").properties(p -> p.component(GTDataComponents.DATA_ITEM, '
+                    'new DataItem(true, 256))).register()')
+            continue
         if typ == 'DataCrystalItem' and helper == 'item':
             declare(field, string(args[0]), f'builder("{string(args[0])}").properties(p -> p.stacksTo(1)).register()')
         elif typ == 'Item' and helper in SIMPLE_HELPERS and not chain:

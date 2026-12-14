@@ -4,9 +4,9 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
-The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Generated nodes use stable save IDs. Data centers apply bonuses for slot capacity and distinct recipes stored in GregTech data hatches. Template export remains open. Assembly rewards, energy sampling and catalyst sampling have gameplay implementations. Five more sampling paths need host machines or modules. See [research details](core-port.md) for thresholds, scan targets and commands.
+The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record assembly line templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Five sampling paths still need host machines or modules.
 
-At the research checkpoint `77a55e7`, all 53 GameTests passed in core and the staged pack. Core loaded 4,396 recipe IDs. The pack retained 4,407 across reload. Existing lookup conflicts are reported separately by `diagnose`.
+At the template export checkpoint, all 54 GameTests passed in core and the staged pack. Core emitted 4,410 recipe IDs. The pack retained 4,421 across reload. Existing lookup conflicts are reported separately by `diagnose`.
 
 ## Next work
 

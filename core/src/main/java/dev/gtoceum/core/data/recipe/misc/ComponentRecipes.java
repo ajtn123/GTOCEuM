@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.misc;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -65,6 +65,7 @@ public final class ComponentRecipes {
         assembly_line(OpV, ChemicalHelper.getItem(pipeLargeFluid, HeavyQuarkDegenerateMatter), GTOItems.UNSTABLE_STAR.asItem(), ChemicalHelper.getItem(rodLong, AttunedTengam), Vibramantium, Starmetal, CrystalMatrix, SuperMutatedLivingSolder, Lubricant, CelestialTungsten, StyreneButadieneRubber, Draconium, Starmetal, Hikarium, AwakenedDraconium);
 
         integrated_control_core(UV, GTResearchMachines.HPCA_ADVANCED_COMPUTATION_COMPONENT.asItem(), TOOL_DATA_MODULE.asItem(), ChemicalHelper.getItem(pipeLargeFluid, Naquadah), Tritanium, Americium, YttriumBariumCuprate, SolderingAlloy, Lubricant, StyreneButadieneRubber, Naquadria);
+        integrated_control_core(UHV, GTResearchMachines.HPCA_ADVANCED_COMPUTATION_COMPONENT.asItem(), GTOItems.NEURAL_MATRIX.asItem(), ChemicalHelper.getItem(pipeNormalFluid, Neutronium), Orichalcum, AbyssalAlloy, Europium, RutheniumTriniumAmericiumNeutronate, MutatedLivingSolder, Lubricant, StyreneButadieneRubber, HighDurabilityCompoundSteel);
 
     }
 

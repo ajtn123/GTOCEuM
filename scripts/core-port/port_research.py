@@ -46,9 +46,9 @@ def generate(gto, output, revision):
     lines = []
     visiting = set()
 
-    def emit(name, key, work, discount, target, points, parents):
+    def emit(name, key, work, discount, target, points, parents, carrier):
         args = ''.join(', ' + parent for parent in parents)
-        lines.append(f'        var {name} = ResearchNode.register("{key}", {work}, {discount},')
+        lines.append(f'        var {name} = ResearchNode.register("{key}", {carrier}, {work}, {discount},')
         lines.append(f'                () -> {target}, {points}{args});')
         ids[name] = key
 
@@ -80,13 +80,18 @@ def generate(gto, output, revision):
         points = 'ResearchPoints.EMPTY'
         if entries:
             points = 'ResearchPoints.of(' + ', '.join(f'ResearchTag.{tag}, {count}L' for tag, count in entries) + ')'
-        emit(name, key, work, rate, discovery(target), points, parents)
+        tier = re.search(r'\.tier\((\d+)\)', body)
+        if '.tier(' in body and not tier:
+            raise ValueError(f'Unsupported carrier tier in {source}.{name}')
+        emit(name, key, work, rate, discovery(target), points, parents, int(tier[1]) if tier else 0)
         visiting.remove(name)
 
     for root in roots:
         visit(root)
 
     # ComponentNodes builds these two chains in loops. Preserve its normal-preset costs and discounts.
+    components = (gto / 'data/techtree/ComponentNodes.java').read_text(encoding='utf-8')
+    carriers = [int(n) for n in re.search(r'EnergyIOsTiers = \{([^}]+)}', components)[1].split(',')]
     for tier, label in enumerate(TIERS, 6):
         previous = 'iv' if tier == 6 else TIERS[tier - 7].lower()
         factor = tier << tier
@@ -96,9 +101,9 @@ def generate(gto, output, revision):
         energy = 'ResearchPoints.EMPTY' if tier < 8 else f'ResearchPoints.of(ResearchTag.ENERGY, {32 * (tier << (tier - 8))}L)'
         emit(f'casing{tier}', f'component_casing{tier}', f'{1800 * factor}L', rate + ' - 0.1f',
              f'"item/gtoceum_core:component_assembly_line_casing_{previous}"', assembly,
-             [component] + ([f'casing{tier - 1}'] if tier > 6 else []))
+             [component] + ([f'casing{tier - 1}'] if tier > 6 else []), carriers[tier])
         emit(f'energy{tier}', f'energy_io{tier}', f'{320 * factor}L', rate,
-             f'"item/gtceu:{previous}_energy_input_hatch"', energy, [f'energy{tier - 1}'] if tier > 6 else [])
+             f'"item/gtceu:{previous}_energy_input_hatch"', energy, [f'energy{tier - 1}'] if tier > 6 else [], carriers[tier])
         ids[f'ComponentCasingsNodes[{label}]'] = ids.pop(f'casing{tier}')
         ids[f'EnergyIOs[{label}]'] = ids.pop(f'energy{tier}')
         ids[f'ComponentInAssemblyLines[{label}]'] = ids[component]

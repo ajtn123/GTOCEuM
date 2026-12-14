@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -245,6 +245,23 @@ final class AssemblerModule {
                 .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 4)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("space_probe_mk3"))
+                .inputItems(GTItems.ULTIMATE_BATTERY)
+                .inputItems(GTOItems.ATOMIC_ARCHIVES, 64)
+                .inputItems(GTItems.EMITTER_OpV, 2)
+                .inputItems(GTItems.SENSOR_OpV, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_OpV)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.CosmicNeutronium)
+                .inputItems(TagPrefix.plate, GTOMaterials.Draconium, 4)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1296)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2880)
+                .inputFluids(GTMaterials.Lubricant, 5760)
+                .inputFluids(GTOMaterials.CosmicNeutronium, 1296)
+                .outputItems(GTOItems.SPACE_PROBE_MK3)
+                .EUt(503316480)
+                .duration(400)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 5)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("space_probe_mk1"))
                 .inputItems(GTItems.ENERGY_MODULE)
@@ -315,6 +332,32 @@ final class AssemblerModule {
                 .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 4)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("closed_timelike_curvecomputational_unit_container"))
+                .inputItems(TagPrefix.plate, GTMaterials.NaquadahEnriched, 36)
+                .inputItems(TagPrefix.plate, GTOMaterials.FullerenePolymerMatrixPulp, 36)
+                .inputItems(TagPrefix.plate, GTOMaterials.HeavyQuarkDegenerateMatter, 6)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 3)
+                .inputItems(TagPrefix.plate, GTOMaterials.Taranium, 2)
+                .inputItems(GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT)
+                .inputItems(GTOItems.MANIFOLD_OSCILLATORY_POWER_CELL)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Uranium238, 4)
+                .inputItems(TagPrefix.plateDense, GTMaterials.Darmstadtium)
+                .inputItems(TagPrefix.frameGt, GTMaterials.Neutronium)
+                .inputItems(GTOItems.TIME_DILATION_CONTAINMENT_UNIT)
+                .inputItems(GTOItems.STABILIZED_WORMHOLE_GENERATOR)
+                .inputItems(GTOItems.DARK_MATTER, 2)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Starmetal)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.BlackDwarfMatter, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Trinium, 8)
+                .inputFluids(GTOMaterials.SuperheavyLAlloy, 1296)
+                .inputFluids(GTOMaterials.SuperheavyHAlloy, 1296)
+                .inputFluids(GTOMaterials.TriniumTitanium, 1296)
+                .inputFluids(GTOMaterials.Adamantine, 1296)
+                .outputItems(GTOItems.CLOSED_TIMELIKE_CURVE_COMPUTATIONAL_UNIT_CONTAINER)
+                .EUt(125829120)
+                .duration(800)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 5)
+                .save(CoreRecipes.output());
 
 
 

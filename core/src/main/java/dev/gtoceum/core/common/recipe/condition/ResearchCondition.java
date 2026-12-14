@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.recipe.condition;
 
+import com.gregtechceu.gtceu.api.capability.IDataAccessHatch;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
@@ -19,6 +23,10 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
                     .forGetter((ResearchCondition c) -> c.node)).apply(i, ResearchCondition::new));
 
     private final ResearchNode node;
+
+    public ResearchNode node() {
+        return node;
+    }
 
     public ResearchCondition() {
         this(ResearchNode.require("data_base"));
@@ -46,6 +54,17 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
     @Override
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         var machine = logic.getMachine();
+        // GregTech removes the data hatch from the line when research is disabled.
+        if (recipe.recipeType == GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get() && ConfigHolder.INSTANCE.machines.enableResearch) {
+            if (machine instanceof MultiblockControllerMachine controller) {
+                for (var part : controller.getParts()) {
+                    if (part instanceof IDataAccessHatch hatch && (hatch.isCreative() || hatch.isRecipeAvailable(recipe))) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
         return machine.getLevel() instanceof ServerLevel level &&
                 node.unlocked(TeamResearch.get(level), TeamResearch.team(machine.getOwnerUUID()));
     }

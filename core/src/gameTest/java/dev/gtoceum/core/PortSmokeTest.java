@@ -24,6 +24,8 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import dev.gtoceum.core.api.research.ResearchTemplate;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -288,6 +290,8 @@ public final class PortSmokeTest {
         }
         helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, core("assembly_line/data_center"))).isPresent()
                 == GtoceumCore.hasAE2Fork(), "The data center recipe requires the fork's 16M cell component");
+        helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, core("assembler/data_export_machine"))).isPresent()
+                == ModList.get().isLoaded("ae2"), "The IV exporter needs the printed calculation circuit");
         // GTOCore's recipe replaced GregTech's with the same name
         helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id(REPLACED_RECIPE))).isEmpty(),
             "GregTech's recipe " + REPLACED_RECIPE + " should be replaced by the ported one");
@@ -339,7 +343,8 @@ public final class PortSmokeTest {
         long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()
             .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
             .count();
-        helper.assertTrue(registered == 149, "Expected 149 GTOCore recipe types, found " + registered);
+        helper.assertTrue(registered == 150 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export")),
+            "Expected 149 ported types and the IV exporter, found " + registered);
         var arcGenerator = GTORecipeTypes.ARC_GENERATOR_RECIPES.get();
         helper.assertTrue(arcGenerator.getId().equals(core("arc_generator")),
             "Unexpected arc generator ID " + arcGenerator.getId());
@@ -459,6 +464,8 @@ public final class PortSmokeTest {
             return;
         }
         var server = helper.getLevel().getServer();
+        var key = ResourceKey.create(Registries.RECIPE, core("assembly_line/electric_motor_luv"));
+        var oldMotor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
         helper.succeedWhen(() -> {
             helper.assertTrue(reload.isDone(), "The datapack reload is still running");
@@ -467,6 +474,10 @@ public final class PortSmokeTest {
                 LOGGER.error("Datapack reload failed", failure);
                 helper.fail("The datapack reload failed: " + failure);
             }
+            var motor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
+            var entries = motor.recipeType.getDataStickEntry(oldMotor.id.toString());
+            helper.assertTrue(ResearchTemplate.node(motor) != null && entries != null && entries.size() == 1 &&
+                    entries.iterator().next() == motor, "A saved motor template must resolve only the current recipe");
         });
     }
 

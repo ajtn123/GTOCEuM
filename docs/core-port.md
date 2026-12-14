@@ -244,7 +244,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,407 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,421 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -352,7 +352,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **782 machines** across 156 multiblocks and 626 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 210 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **783 machines** across 156 multiblocks and 627 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 209 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -388,7 +388,21 @@ GameTests:
 
 Put a Sample Crystal and one item or 1,000 mB of fluid into a GregTech scanner. Each scan takes 400 ticks at 8 EU/t plus 8 EU/t per byte before overclocking. The five crystal sizes range from 4 KiB to 4 GiB. Forms of the same material share their first scan. Repeats give one sixteenth of each domain's points, rounded down. The scanner records discoveries on successful output. The crystal carries the points until a Sample Analysis Station consumes it using EU and optical computation. Slots accept one crystal. The Sample Analysis Holder must face the same way as the controller.
 
-Scan the EV Data Access Hatch for the Data Bank, then the LuV Scanner for the Sample Analysis Station and its holder. Either scan order works. The assembly line checks its owner's team. Team history lives in the overworld's saved data and uses the effective FTB party when available.
+Scan the EV Data Access Hatch for the Data Bank, then the LuV Scanner for the Sample Analysis Station and its holder. Either scan order works. Team history lives in the overworld's saved data and uses the effective FTB party when available.
+
+#### Recording assembly line templates
+
+For a first Standard Template Construct (STC), scan an IV field generator to unlock basic assembly line components. Build the IV Recipe Exporter in an assembler using the AE2 printed calculation circuit. The exporter has its own `data_export` recipe type in addition to the 149 generated types.
+
+1. Put a blank data stick in the powered exporter. Look at the machine and run `/gto_research export electric_motor_luv`. Use Tab after `export` for recipe names.
+2. The exporter consumes one carrier and runs for 600 ticks at IV power. Once you have a formed research data center, you can instead hold a single blank carrier and run the same command while looking at its controller. The center writes the held item immediately.
+3. Put the recorded carrier in the assembly line's data access hatch. For bank-only media, use a data bank and an optical data connection. Templates can be shared across teams. Removing the last available copy revokes access. A motor template cannot unlock a pump from the same node.
+
+The writing machine and player must belong to the same team and that team must have unlocked the node. Carrier tiers follow GTOCore from data stick, orb and module through Neural Matrix, Atomic Archives, Obsidian Matrix, Closed Timelike Curve Guidance Unit and Microcosm. The port accepts blank media only. Microcosm production still awaits the quantum force transformer recipe. With GregTech research disabled the assembly line has no data hatch, so the owner's team unlock applies directly. Other machine types retain team checks.
+
+`gto_research_export` powers an exporter, advances 600 ticks, serializes its output and tests another team's formed assembly line with and without the carrier. The pack reload test checks the recipe index against the reloaded motor recipe.
+
+#### Research data centers
 
 Scan the Data Bank and accumulate 14 data storage points and 120 computation points to unlock the Research Data Center. The assembly line recipe uses the AE2 fork's 16M cell component. A Computational Sampling Holder in a powered High Performance Computation Array (HPCA) adds computation points to its team's crystal every five seconds. It samples the square root of active capacity and buffers up to 1,024 points. The cached load bonus is pending.
 
@@ -404,7 +418,7 @@ Research Data Center Overclocking requires Bioware Supercomputing. With the team
 
 Scan the IV field generator for LuV components and the IV energy input hatch for LuV energy input and output. The component casing chain requires its corresponding component technology and the previous casing from ZPM onward. Assembly points start at ZPM and energy points at UV in their respective casing and hatch chains. Assembler, circuit assembler, assembly line and assembler module outputs earn four assembly points when no explicit scan reward overrides them. The first scan after a recipe reload rebuilds this index.
 
-Seven additional sampling holders share a team-bound, capacity-limited buffer. Energy samplers fit dedicated positions on mega turbines and the large and hyper reactors. Each completed run above 4,194,304 EU/t earns points after 900 continuous ticks. A sampler needs a separate power output. Chemical plants and complexes support catalyst sampling. The catalysis and optical holder crafting recipes still need missing parts. Storage, thermal, biology, interstellar and optical sampling still need their host machines or modules. The remaining tree, its screen, Standard Template Construct export and power-loss refunds remain open.
+Seven additional sampling holders share a team-bound, capacity-limited buffer. Energy samplers fit dedicated positions on mega turbines and the large and hyper reactors. Each completed run above 4,194,304 EU/t earns points after 900 continuous ticks. A sampler needs a separate power output. Chemical plants and complexes support catalyst sampling. The catalysis and optical holder crafting recipes still need missing parts. Storage, thermal, biology, interstellar and optical sampling still need their host machines or modules. The remaining tree, its screen, batch export and power-loss refunds remain open.
 
 The `gto_research` GameTest uses actual scanner lookup and output, checks concurrent discoveries and team isolation, and forms the station. It advances scanner and station completion directly. The `gto_research_queue` test powers an HPCA, samples a crystal and transfers computation through an optical cable to a formed center. It checks EU and coolant consumption, point thresholds, saved progress and slot ownership across dimensions.
 

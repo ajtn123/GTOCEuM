@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.recipe;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -18,6 +19,7 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import org.jetbrains.annotations.Nullable;
 
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.research.ResearchTemplate;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -62,6 +64,7 @@ public final class CoreRecipes {
             public void accept(ResourceKey<Recipe<?>> id, Recipe<?> recipe, @Nullable AdvancementHolder advancement,
                                ICondition... conditions) {
                 SAVED.add(id.identifier());
+                if (recipe instanceof GTRecipe gt) ResearchTemplate.register(gt);
                 recipeOutput.accept(id, recipe, advancement, conditions);
             }
         };

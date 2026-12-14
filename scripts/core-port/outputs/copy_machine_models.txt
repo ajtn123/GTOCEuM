@@ -32,6 +32,7 @@ src/main/resources/assets/gtoceum_core/blockstates/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/crystal_builder.json
 src/main/resources/assets/gtoceum_core/blockstates/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/blockstates/data_center.json
+src/main/resources/assets/gtoceum_core/blockstates/data_export_machine.json
 src/main/resources/assets/gtoceum_core/blockstates/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/blockstates/decay_hastener.json
 src/main/resources/assets/gtoceum_core/blockstates/degassing_control_hatch.json
@@ -814,6 +815,7 @@ src/main/resources/assets/gtoceum_core/items/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/items/crystal_builder.json
 src/main/resources/assets/gtoceum_core/items/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/items/data_center.json
+src/main/resources/assets/gtoceum_core/items/data_export_machine.json
 src/main/resources/assets/gtoceum_core/items/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/items/decay_hastener.json
 src/main/resources/assets/gtoceum_core/items/degassing_control_hatch.json
@@ -1694,6 +1696,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/data_center/part_0.j
 src/main/resources/assets/gtoceum_core/models/block/machine/data_center/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/data_center/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/data_center/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_1.json
@@ -4044,6 +4051,7 @@ src/main/resources/assets/gtoceum_core/models/item/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/crystal_builder.json
 src/main/resources/assets/gtoceum_core/models/item/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/models/item/data_center.json
+src/main/resources/assets/gtoceum_core/models/item/data_export_machine.json
 src/main/resources/assets/gtoceum_core/models/item/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/models/item/decay_hastener.json
 src/main/resources/assets/gtoceum_core/models/item/degassing_control_hatch.json

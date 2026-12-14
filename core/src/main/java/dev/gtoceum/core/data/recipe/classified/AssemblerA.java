@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 41 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 40 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -713,6 +713,16 @@ final class AssemblerA {
 
 
 
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("data_export_machine"))
+                .inputItems(GTMachines.SCANNER[GTValues.IV].asItem())
+                .inputItems(TagPrefix.plate, GTMaterials.Polyethylene, 32)
+                .inputItems(RegistriesUtils.getItem("ae2:printed_calculation_processor"))
+                .inputItems(TagPrefix.rod, GTMaterials.Ruridit)
+                .outputItems(GTOMachines.DATA_EXPORT_MACHINE.asItem())
+                .EUt(300)
+                .inputFluids(GTMaterials.Lubricant, 1000)
+                .duration(300)
+                .save(CoreRecipes.output());
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("anti_entropy_computer_condensation_matrix"))
                 .inputItems(GTOBlocks.GRAVITON_COMPUTER_CASING.asItem())
                 .inputItems(GTOItems.GRAVITON_TRANSDUCER)

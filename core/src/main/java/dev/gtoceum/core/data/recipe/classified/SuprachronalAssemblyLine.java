@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 22 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 21 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -159,5 +159,25 @@ final class SuprachronalAssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
                 .save(CoreRecipes.output());
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_integrated_control_core"))
+                .inputItems(GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT)
+                .inputItems(TagPrefix.foil, GTOMaterials.Shirabon, 64)
+                .inputItems(GTOItems.OBSIDIAN_MATRIX, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.ChaosInfinityAlloy, 6)
+                .inputItems(CustomTags.MAX_CIRCUITS, 2)
+                .inputItems(GTOItems.MAX_EMITTER, 2)
+                .inputItems(GTOItems.NUCLEAR_STAR, 3)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity, 1)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.Cosmic, 3072 / 48)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 2)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 36864)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 73728)
+                .inputFluids(GTOMaterials.Shirabon, 110592 / 48)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.INTEGRATED_CONTROL_CORE_MAX)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
     }
 }

@@ -2,17 +2,25 @@
 package dev.gtoceum.core.common.command;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.ResearchQueue;
+import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.api.research.TeamResearch;
+import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.DataCenter;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -35,9 +43,60 @@ public final class ResearchCommand {
                 .then(Commands.argument("page", IntegerArgumentType.integer(1, pages))
                         .executes(ctx -> list(ctx, IntegerArgumentType.getInteger(ctx, "page"))))
                 .then(info)
+                .then(Commands.literal("export").then(Commands.argument("recipe", StringArgumentType.greedyString())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ctx.getSource().getLevel()
+                                .recipeAccess().recipeMap().byType(GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get()).stream()
+                                .filter(holder -> ResearchTemplate.node(holder.value()) != null)
+                                .map(holder -> holder.value().id.getPath().substring("assembly_line/".length())), builder))
+                        .executes(ResearchCommand::export)))
                 .then(Commands.literal("start").then(slot))
                 .then(Commands.literal("cancel").then(Commands.argument("slot", IntegerArgumentType.integer(1))
                         .executes(ctx -> change(ctx, null)))));
+    }
+
+    private static int export(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        var source = ctx.getSource();
+        var player = source.getPlayerOrException();
+        var level = player.level();
+        var team = TeamResearch.team(player.getUUID());
+        String path = "assembly_line/" + StringArgumentType.getString(ctx, "recipe");
+        var target = level.recipeAccess().recipeMap().byType(GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get()).stream()
+                .map(holder -> holder.value()).filter(recipe -> recipe.id.getPath().equals(path) &&
+                        ResearchTemplate.node(recipe) != null).findFirst().orElse(null);
+        if (target == null) {
+            source.sendFailure(Component.literal("Unknown assembly line template. Use Tab to list recipes."));
+            return 0;
+        }
+        var node = ResearchTemplate.node(target);
+        if (team == null || !node.unlocked(TeamResearch.get(level), team)) {
+            source.sendFailure(Component.literal("Research required. Use /gto_research info " + node.getSerializedName()));
+            return 0;
+        }
+        var hit = player.pick(player.blockInteractionRange(), 1, false);
+        var machine = hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
+                ? MetaMachine.getMachine(level, block.getBlockPos()) : null;
+        if (machine instanceof DataExportMachine exporter && team.equals(TeamResearch.team(exporter.getOwnerUUID()))) {
+            if (!exporter.export(team, target)) {
+                source.sendFailure(Component.literal("Check IV power, idle status, output space and blank input. Expected ")
+                        .append(ResearchTemplate.carrier(node).getHoverName()));
+                return 0;
+            }
+            source.sendSuccess(() -> Component.literal("Recording " + path), false);
+        } else if (machine instanceof DataCenter center && center.isFormed() &&
+                team.equals(TeamResearch.team(center.getOwnerUUID()))) {
+            var held = player.getMainHandItem();
+            var written = ResearchTemplate.write(level, team, target, held);
+            if (held.getCount() != 1 || written.isEmpty()) {
+                source.sendFailure(Component.literal("Hold one blank ").append(ResearchTemplate.carrier(node).getHoverName()));
+                return 0;
+            }
+            player.setItemInHand(InteractionHand.MAIN_HAND, written);
+            source.sendSuccess(() -> Component.literal("Recorded " + path), false);
+        } else {
+            source.sendFailure(Component.literal("Look at your team's Recipe Exporter or formed data center controller."));
+            return 0;
+        }
+        return 1;
     }
 
     private static int details(CommandContext<CommandSourceStack> ctx, ResearchNode node) throws CommandSyntaxException {

@@ -25,6 +25,11 @@ import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.machine.multiblock.part.research.computer.ComputationalDataHolderMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.common.machine.electric.DataExportMachine;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
+import com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.DataAccessHatchMachine;
 import dev.gtoceum.core.api.research.ResearchPoints;
 import dev.gtoceum.core.api.research.ResearchQueue;
 import dev.gtoceum.core.api.research.ResearchTag;
@@ -228,6 +233,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
             tests.register(GtoceumCore.id("gto_research_branches"), MachinePortTest::checkResearchBranches);
+            tests.register(GtoceumCore.id("gto_research_export"), MachinePortTest::checkResearchExport);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
@@ -1027,8 +1033,8 @@ public final class MachinePortTest {
         var blank = GTOItems.DATA_CRYSTAL_MK1.asStack();
         var logic = scanner.getRecipeLogic();
         var gate = recipe(helper, "assembly_line/scan__station");
-        var condition = gate.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
-        helper.assertFalse(condition.check(gate, logic), "A new team cannot craft the scanning station");
+        var condition = ResearchTemplate.node(gate);
+        helper.assertFalse(condition.unlocked(history, team), "A new team cannot export the scanning station");
         var scan = new CrystalScanner();
         scanner.importItems.setStackInSlot(0, blank.copy());
         scanner.importItems.setStackInSlot(1, GTMachines.SCANNER[GTValues.LuV].asStack());
@@ -1038,14 +1044,14 @@ public final class MachinePortTest {
         helper.assertTrue(logic.isWorking(), "The normal GT scanner must find a crystal scan " + logic.getBestFailureReason());
         logic.onRecipeFinish();
         scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
-        helper.assertFalse(condition.check(gate, logic), "Scanning the LuV scanner still needs the data access hatch");
+        helper.assertFalse(condition.unlocked(history, team), "Scanning the LuV scanner still needs the data access hatch");
         scanner.importItems.setStackInSlot(0, blank.copy());
         scanner.importItems.setStackInSlot(1, GTResearchMachines.DATA_ACCESS_HATCH.asStack());
-        helper.assertTrue(scan.createCustomRecipe(scanner) != null && !condition.check(gate, logic),
+        helper.assertTrue(scan.createCustomRecipe(scanner) != null && !condition.unlocked(history, team),
                 "Looking up a scan must never unlock its discovery");
         logic.findAndHandleRecipe();
         logic.onRecipeFinish();
-        helper.assertTrue(condition.check(gate, logic) && !ResearchNode.require("scan_station").unlocked(history, other),
+        helper.assertTrue(condition.unlocked(history, team) && !ResearchNode.require("scan_station").unlocked(history, other),
                 "Completing the prerequisite unlocks the earlier discovery only for its owner");
         scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
         scanner.importItems.setStackInSlot(0, blank.copy());
@@ -1152,17 +1158,12 @@ public final class MachinePortTest {
         }
         helper.assertTrue(ResearchNode.require("ultimate_battery6").requiredWork(history, team) == 4_718_592_000L,
                 "High tier work must not overflow 32 bits");
-        var pos = new BlockPos(1, 2, 1);
-        helper.setBlock(pos, GTMachines.SCANNER[GTValues.LuV].get().getBlock());
-        var machine = (SimpleTieredMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
-        machine.setOwnerUUID(owner);
-        var logic = machine.getRecipeLogic();
         var motor = recipe(helper, "assembly_line/electric_motor_luv");
-        var gate = motor.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
-        helper.assertFalse(gate.check(motor, logic), "A new team cannot make LuV components");
+        var gate = ResearchTemplate.node(motor);
+        helper.assertFalse(gate.unlocked(history, team), "A new team cannot export LuV components");
         var field = DataScanningManager.sample(GTItems.FIELD_GENERATOR_IV.asItem());
         history.recordScan(team, field.key(), field.group());
-        helper.assertTrue(gate.check(motor, logic), "Scanning the IV field generator unlocks LuV components");
+        helper.assertTrue(gate.unlocked(history, team), "Scanning the IV field generator unlocks LuV components");
         helper.assertTrue(DataScanningManager.sample(GTItems.ELECTRIC_MOTOR_LuV.asItem()).reward()
                 .get(ResearchTag.ASSEMBLY) == 4, "Assembly line outputs earn four assembly points");
         var casing = ResearchNode.require("component_casing7");
@@ -1176,14 +1177,69 @@ public final class MachinePortTest {
         history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.ASSEMBLY, 64)));
         helper.assertTrue(casing.unlocked(history, team), "64 assembly points unlock the ZPM casing");
         var hatch = recipe(helper, "assembly_line/energy_hatch_luv");
-        var hatchGate = hatch.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
-        helper.assertFalse(hatchGate.check(hatch, logic), "Components alone cannot unlock energy hatches");
+        var hatchGate = ResearchTemplate.node(hatch);
+        helper.assertFalse(hatchGate.unlocked(history, team), "Components alone cannot unlock energy hatches");
         var iv = DataScanningManager.sample(GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].asItem());
         history.recordScan(team, iv.key(), iv.group());
-        helper.assertTrue(hatchGate.check(hatch, logic), "The IV input hatch unlocks LuV energy IO");
-        machine.setOwnerUUID(java.util.UUID.randomUUID());
-        helper.assertFalse(hatchGate.check(hatch, logic), "Changing teams must recheck the recipe gate");
+        helper.assertTrue(hatchGate.unlocked(history, team), "The IV input hatch unlocks LuV energy IO");
+        helper.assertFalse(hatchGate.unlocked(history, java.util.UUID.randomUUID()), "Unlocks must stay with the team");
         helper.succeed();
+    }
+
+    private static void checkResearchExport(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var owner = java.util.UUID.randomUUID();
+        var team = TeamResearch.team(owner);
+        var other = java.util.UUID.randomUUID();
+        var pos = new BlockPos(2, 2, 2);
+        helper.setBlock(pos, GTOMachines.DATA_EXPORT_MACHINE.get().getBlock());
+        var writer = (DataExportMachine) MetaMachine.getMachine(level, helper.absolutePos(pos));
+        writer.setOwnerUUID(owner);
+        var line = (AssemblyLineMachine) form(helper, GTMultiMachines.ASSEMBLY_LINE.get(), new BlockPos(12, 5, 12));
+        line.setOwnerUUID(other);
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(line.isFormed(), "Assembly line must form with a data hatch");
+            var hatch = line.getParts().stream().filter(DataAccessHatchMachine.class::isInstance)
+                    .map(DataAccessHatchMachine.class::cast).findFirst().orElseThrow();
+            var motor = recipe(helper, "assembly_line/electric_motor_luv");
+            var pump = recipe(helper, "assembly_line/electric_pump_luv");
+            var gate = motor.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
+            var stick = GTItems.TOOL_DATA_STICK.asStack();
+            writer.importItems.setStackInSlot(0, stick.copyWithCount(2));
+            writer.energyContainer.changeEnergy(writer.energyContainer.getEnergyCapacity());
+            helper.assertFalse(writer.export(team, motor), "Locked research cannot be exported");
+            var field = DataScanningManager.sample(GTItems.FIELD_GENERATOR_IV.asItem());
+            TeamResearch.get(level).recordScan(team, field.key(), field.group());
+            helper.assertTrue(!writer.export(other, motor) && writer.importItems.getStackInSlot(0).getCount() == 2 &&
+                    ResearchTemplate.write(level, team, motor, GTItems.TOOL_DATA_ORB.asStack()).isEmpty(),
+                    "A different team or carrier cannot authorize an export");
+            helper.assertTrue(writer.export(team, motor), "An unlocked team can start an IV export");
+            var logic = writer.getRecipeLogic();
+            helper.assertTrue(logic.getMaxProgress() == 600 && !writer.export(team, pump) &&
+                    writer.importItems.getStackInSlot(0).getCount() == 1, "One job consumes one carrier");
+            long eu = writer.energyContainer.getEnergyStored();
+            logic.serverTick();
+            helper.assertTrue(eu - writer.energyContainer.getEnergyStored() == GTValues.VA[GTValues.IV],
+                    "Export must consume IV power");
+            for (int tick = 1; tick < 600; tick++) {
+                writer.energyContainer.changeEnergy(GTValues.VA[GTValues.IV]);
+                logic.serverTick();
+            }
+            logic.serverTick();
+            var result = writer.exportItems.getStackInSlot(0);
+            helper.assertTrue(logic.isIdle() && result.getCount() == 1 && writer.importItems.getStackInSlot(0).getCount() == 1 &&
+                    ResearchTemplate.write(level, team, pump, result).isEmpty(), "Do not repeat or overwrite a template");
+            var ops = level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+            var saved = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, result).getOrThrow()).getOrThrow();
+            helper.assertTrue(!gate.check(motor, line.getRecipeLogic()) && !hatch.isRecipeAvailable(motor),
+                    "A line without the template cannot run");
+            helper.assertTrue(hatch.importItems.insertItem(0, saved, false).isEmpty() && hatch.isRecipeAvailable(motor) &&
+                    gate.check(motor, line.getRecipeLogic()) && !hatch.isRecipeAvailable(pump),
+                    "A transferred template enables only its exact recipe, even on a different team's line");
+            hatch.importItems.extractItem(0, 1, false);
+            helper.assertFalse(gate.check(motor, line.getRecipeLogic()), "Removing the carrier revokes access");
+            helper.succeed();
+        });
     }
 
     private static void checkStoredResearch(GameTestHelper helper, DataCenter center) {
@@ -1518,7 +1574,11 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
-            if (definition == ExResearchMachines.DATA_CENTER.get()) {
+            if (definition == GTMultiMachines.ASSEMBLY_LINE.get() &&
+                    (PartAbility.DATA_ACCESS.isApplicable(state.getBlock()) ||
+                            PartAbility.OPTICAL_DATA_RECEPTION.isApplicable(state.getBlock()))) {
+                state = GTResearchMachines.DATA_ACCESS_HATCH.get().getBlock().defaultBlockState();
+            } else if (definition == ExResearchMachines.DATA_CENTER.get()) {
                 state = dataCenterBlock(pos.subtract(controller.getBlockPos()), state);
             } else if (definition == GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.get()) {
                 var side = controller.getFrontFacing().getClockWise();

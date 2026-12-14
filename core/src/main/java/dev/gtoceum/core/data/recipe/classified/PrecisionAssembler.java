@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -432,6 +432,20 @@ final class PrecisionAssembler {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("closed_timelike_curve_guidance_unit"))
+                .inputItems(GTOItems.COSMIC_RAM_CHIP, 64)
+                .inputItems(GTOItems.SUPRACAUSAL_PROCESSING_CORE)
+                .inputItems(GTOItems.OBSIDIAN_MATRIX)
+                .inputItems(GTOItems.NUCLEAR_CLOCK)
+                .inputFluids(GTOMaterials.ArceusAlloy2B, 1296)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1296)
+                .inputFluids(GTOMaterials.TriniumTitanium, 1296)
+                .inputFluids(GTOMaterials.Vibranium, 1296)
+                .outputItems(GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT)
+                .EUt(125829120)
+                .duration(1600)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("bioware_boule"))
                 .inputItems(GTItems.NEUTRONIUM_WAFER)

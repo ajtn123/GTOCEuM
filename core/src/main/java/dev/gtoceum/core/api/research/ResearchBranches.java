@@ -19,147 +19,147 @@ import static dev.gtoceum.core.api.research.scanning.DataScanningManager.*;
 
 final class ResearchBranches {
     static void register() {
-        var DataBase = ResearchNode.register("data_base", 32 * 20 * 20L, 1.0f,
+        var DataBase = ResearchNode.register("data_base", 0, 32 * 20 * 20L, 1.0f,
                 () -> itemKey(GTResearchMachines.DATA_ACCESS_HATCH.asItem()), ResearchPoints.EMPTY);
-        var DataCenter = ResearchNode.register("data_in_research", 20, 1.0f,
+        var DataCenter = ResearchNode.register("data_in_research", 0, 20, 1.0f,
                 () -> itemKey(GTResearchMachines.DATA_BANK.asItem()), ResearchPoints.of(ResearchTag.DATA_STORAGE, 14L, ResearchTag.COMPUTATION, 120L), DataBase);
-        var ScanStation = ResearchNode.register("scan_station", 32 * 20 * 60L, 1.0F,
+        var ScanStation = ResearchNode.register("scan_station", 0, 32 * 20 * 60L, 1.0F,
                 () -> itemKey(GTMachines.SCANNER[LuV].asItem()), ResearchPoints.EMPTY, DataBase);
-        var ComputationArray = ResearchNode.register("computation_array", 32 * 20 * 20L, 1.0f,
+        var ComputationArray = ResearchNode.register("computation_array", 0, 32 * 20 * 20L, 1.0f,
                 () -> itemKey(GTItems.COVER_SCREEN.asItem()), ResearchPoints.EMPTY, DataBase);
-        var DataStorageIteration = ResearchNode.register("data_storage_iteration", 128 * 20 * 600L, 0.92f,
+        var DataStorageIteration = ResearchNode.register("data_storage_iteration", 1, 128 * 20 * 600L, 0.92f,
                 () -> itemKey(GTItems.TOOL_DATA_MODULE.asItem()), ResearchPoints.EMPTY, ComputationArray);
-        var ChemicalPlantEnvironmentControl = ResearchNode.register("chemical_plant_environment_control", 32 * 20 * 40L, 1.0f,
+        var ChemicalPlantEnvironmentControl = ResearchNode.register("chemical_plant_environment_control", 0, 32 * 20 * 40L, 1.0f,
                 () -> itemKey(GTMultiMachines.LARGE_CHEMICAL_REACTOR.asItem()), ResearchPoints.EMPTY);
-        var Thermodynamics = ResearchNode.register("thermodynamics", 15, 1.0F,
+        var Thermodynamics = ResearchNode.register("thermodynamics", 0, 15, 1.0F,
                 () -> "item/gtoceum_core:electric_heater", ResearchPoints.EMPTY);
-        var LaserFoundations = ResearchNode.register("laser_foundations", 15, 1.0F,
+        var LaserFoundations = ResearchNode.register("laser_foundations", 0, 15, 1.0F,
                 () -> itemKey(GTBlocks.LASER_PIPES[0].asItem()), ResearchPoints.EMPTY);
-        var ExcitationCrystalLaser = ResearchNode.register("excitation_crystal_laser", 256 * 20 * 2400L, 0.92f,
+        var ExcitationCrystalLaser = ResearchNode.register("excitation_crystal_laser", 2, 256 * 20 * 2400L, 0.92f,
                 () -> itemKey(GTOItems.NON_LINEAR_OPTICAL_LENS.asItem()), ResearchPoints.of(ResearchTag.OPTICS, 2L), LaserFoundations);
-        var SuperRocketTech = ResearchNode.register("super_rocket_tech", 64 * 20 * 120L, 0.92f,
+        var SuperRocketTech = ResearchNode.register("super_rocket_tech", 2, 64 * 20 * 120L, 0.92f,
                 () -> materialKey(GTOMaterials.StellarEnergyRocketFuel.get()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 180L));
-        var SpaceElevator = ResearchNode.register("space_elevator", 64 * 20 * 1200L, 0.92f,
+        var SpaceElevator = ResearchNode.register("space_elevator", 2, 64 * 20 * 1200L, 0.92f,
                 () -> itemKey(GTItems.GRAVITATION_ENGINE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 400L), SuperRocketTech);
-        var SupercriticalPhaseBasicResearch = ResearchNode.register("supercritical_phase_basic_research", 32 * 20 * 300L, 1.0F,
+        var SupercriticalPhaseBasicResearch = ResearchNode.register("supercritical_phase_basic_research", 0, 32 * 20 * 300L, 1.0F,
                 () -> materialKey(GTOMaterials.SupercriticalSteam.get()), ResearchPoints.EMPTY);
-        var WetwareTech = ResearchNode.register("wetware_tech", 64 * 20 * 120L, 0.92f,
+        var WetwareTech = ResearchNode.register("wetware_tech", 1, 64 * 20 * 120L, 0.92f,
                 () -> itemKey(GTItems.WETWARE_PROCESSOR_ASSEMBLY_ZPM.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 25L));
-        var BiowareTech = ResearchNode.register("bioware_tech", 64 * 20 * 2400L, 0.92f,
+        var BiowareTech = ResearchNode.register("bioware_tech", 2, 64 * 20 * 2400L, 0.92f,
                 () -> itemKey(GTOItems.BIOWARE_CHIP.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L), WetwareTech);
-        var BiowareSupercomputing = ResearchNode.register("bioware_supercomputing", 512 * 20 * 14400L, 0.92f,
+        var BiowareSupercomputing = ResearchNode.register("bioware_supercomputing", 3, 512 * 20 * 14400L, 0.92f,
                 () -> itemKey(GTOBlocks.BIOCOMPUTER_CASING.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 384L, ResearchTag.COMPUTATION, 2048L), BiowareTech);
-        var DataCenterOverclocking = ResearchNode.register("data_center_overclocking", 512 * 20 * 14400L, 0.92f,
+        var DataCenterOverclocking = ResearchNode.register("data_center_overclocking", 3, 512 * 20 * 14400L, 0.92f,
                 () -> itemKey(GTOItems.HIGHLY_CONCURRENT_INTENSIVE_OPTICAL_COMPUTING_CHANNEL.asItem()), ResearchPoints.of(ResearchTag.COMPUTATION, 2048L), BiowareSupercomputing);
-        var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 32 * 20 * 20L, 1.0f,
+        var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 0, 32 * 20 * 20L, 1.0f,
                 () -> "item/gtceu:iv_field_generator", ResearchPoints.EMPTY);
-        var ComponentInAssemblyLinezpm = ResearchNode.register("component_in_assembly_line1", 32 * 20 * 240L, 1.0f,
+        var ComponentInAssemblyLinezpm = ResearchNode.register("component_in_assembly_line1", 0, 32 * 20 * 240L, 1.0f,
                 () -> "item/gtceu:luv_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineluv);
-        var ComponentInAssemblyLineuv = ResearchNode.register("component_in_assembly_line2", 64 * 20 * 1200L, 0.8f,
+        var ComponentInAssemblyLineuv = ResearchNode.register("component_in_assembly_line2", 1, 64 * 20 * 1200L, 0.8f,
                 () -> "item/gtceu:zpm_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLinezpm);
-        var ComponentInAssemblyLineuhv = ResearchNode.register("component_in_assembly_line3", 64 * 20 * 1800L, 0.8f,
+        var ComponentInAssemblyLineuhv = ResearchNode.register("component_in_assembly_line3", 2, 64 * 20 * 1800L, 0.8f,
                 () -> "item/gtceu:uv_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineuv);
-        var ComponentInAssemblyLineuev = ResearchNode.register("component_in_assembly_line4", 325 * 20 * 2400L, 0.8f,
+        var ComponentInAssemblyLineuev = ResearchNode.register("component_in_assembly_line4", 3, 325 * 20 * 2400L, 0.8f,
                 () -> "item/gtceu:uhv_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineuhv);
-        var ComponentInAssemblyLineuiv = ResearchNode.register("component_in_assembly_line5", 800 * 20 * 2400L, 0.8f,
+        var ComponentInAssemblyLineuiv = ResearchNode.register("component_in_assembly_line5", 3, 800 * 20 * 2400L, 0.8f,
                 () -> "item/gtceu:uev_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineuev);
-        var ComponentInAssemblyLineuxv = ResearchNode.register("component_in_assembly_line6", 2000 * 20 * 3600L, 0.8f,
+        var ComponentInAssemblyLineuxv = ResearchNode.register("component_in_assembly_line6", 4, 2000 * 20 * 3600L, 0.8f,
                 () -> "item/gtceu:uiv_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineuiv);
-        var ComponentInAssemblyLineopv = ResearchNode.register("component_in_assembly_line7", 16000 * 20 * 4000L, 0.8f,
+        var ComponentInAssemblyLineopv = ResearchNode.register("component_in_assembly_line7", 5, 16000 * 20 * 4000L, 0.8f,
                 () -> "item/gtceu:uxv_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineuxv);
-        var ComponentInAssemblyLinemax = ResearchNode.register("component_in_assembly_line8", 32000 * 20 * 4800L, 0.8f,
+        var ComponentInAssemblyLinemax = ResearchNode.register("component_in_assembly_line8", 6, 32000 * 20 * 4800L, 0.8f,
                 () -> "item/gtceu:opv_field_generator", ResearchPoints.EMPTY, ComponentInAssemblyLineopv);
-        var LapotronEnergeStorge = ResearchNode.register("high_density_energy_storage", 32 * 20 * 20L, 1.0f,
+        var LapotronEnergeStorge = ResearchNode.register("high_density_energy_storage", 0, 32 * 20 * 20L, 1.0f,
                 () -> itemKey(GTItems.ENERGY_LAPOTRONIC_ORB.asItem()), ResearchPoints.EMPTY);
-        var EnergyFluxAnalysis = ResearchNode.register("energy_flux_analysis", 48 * 20 * 300L, 0.92f,
+        var EnergyFluxAnalysis = ResearchNode.register("energy_flux_analysis", 1, 48 * 20 * 300L, 0.92f,
                 () -> itemKey(GTItems.ENGRAVED_LAPOTRON_CHIP.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 20L), LapotronEnergeStorge);
-        var UltimateEnergyStorage = ResearchNode.register("ultimate_energy_storage", 64 * 20 * 1200L, 0.92f,
+        var UltimateEnergyStorage = ResearchNode.register("ultimate_energy_storage", 2, 64 * 20 * 1200L, 0.92f,
                 () -> itemKey(GTItems.ENERGY_CLUSTER.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 128L), LapotronEnergeStorge);
-        var UltimateBattery2 = ResearchNode.register("ultimate_battery2", 512 * 20 * 4800L, 0.92f,
+        var UltimateBattery2 = ResearchNode.register("ultimate_battery2", 3, 512 * 20 * 4800L, 0.92f,
                 () -> itemKey(GTItems.ULTIMATE_BATTERY.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 512L), UltimateEnergyStorage);
-        var UltimateBattery3 = ResearchNode.register("ultimate_battery3", 1024 * 20 * 4800L, 0.92f,
+        var UltimateBattery3 = ResearchNode.register("ultimate_battery3", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> "item/gtoceum_core:really_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 1024L), UltimateBattery2);
-        var UltimateBattery4 = ResearchNode.register("ultimate_battery4", 4096 * 20 * 8000L, 0.92f,
+        var UltimateBattery4 = ResearchNode.register("ultimate_battery4", 4, 4096 * 20 * 8000L, 0.92f,
                 () -> "item/gtoceum_core:transcendent_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 4096L), UltimateBattery3);
-        var UltimateBattery5 = ResearchNode.register("ultimate_battery5", 8192 * 20 * 7200L, 0.92f,
+        var UltimateBattery5 = ResearchNode.register("ultimate_battery5", 6, 8192 * 20 * 7200L, 0.92f,
                 () -> "item/gtoceum_core:extremely_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 12288L), UltimateBattery4);
-        var UltimateBattery6 = ResearchNode.register("ultimate_battery6", 8192 * 20 * 28800L, 0.92f,
+        var UltimateBattery6 = ResearchNode.register("ultimate_battery6", 6, 8192 * 20 * 28800L, 0.92f,
                 () -> "item/gtoceum_core:insanely_max_battery", ResearchPoints.of(ResearchTag.ENERGY, 16384L), UltimateBattery5);
-        var LargeNaquadahReactor = ResearchNode.register("large_naquadah_reactor", 64 * 20 * 1500L, 0.92f,
+        var LargeNaquadahReactor = ResearchNode.register("large_naquadah_reactor", 2, 64 * 20 * 1500L, 0.92f,
                 () -> itemKey(GTOMachines.NAQUADAH_REACTOR_GENERATOR[ZPM].asItem()), ResearchPoints.of(ResearchTag.ENERGY, 128L));
-        var SuperConductingMaterialResearch = ResearchNode.register("super_conducting_material_research", 32 * 20 * 300L, 1.0F,
+        var SuperConductingMaterialResearch = ResearchNode.register("super_conducting_material_research", 0, 32 * 20 * 300L, 1.0F,
                 () -> materialKey(GTMaterials.IndiumTinBariumTitaniumCuprate.get()), ResearchPoints.EMPTY);
-        var NuclearPhysics = ResearchNode.register("nuclear_physics", 15, 1.0F,
+        var NuclearPhysics = ResearchNode.register("nuclear_physics", 0, 15, 1.0F,
                 () -> itemKey(ChemicalHelper.get(GTOTagPrefix.STAINLESS_STEEL_TARGET, GTMaterials.Uranium238).getItem()), ResearchPoints.EMPTY);
-        var TokamakFusionReactor = ResearchNode.register("tokamak_fusion_reactor", 32 * 20 * 20L, 1.0f,
+        var TokamakFusionReactor = ResearchNode.register("tokamak_fusion_reactor", 0, 32 * 20 * 20L, 1.0f,
                 () -> itemKey(GTBlocks.SUPERCONDUCTING_COIL.asItem()), ResearchPoints.EMPTY, SuperConductingMaterialResearch, NuclearPhysics);
-        var TokamakFusionReactor2 = ResearchNode.register("tokamak_fusion_reactor2", 64 * 20 * 240L, 0.92f,
+        var TokamakFusionReactor2 = ResearchNode.register("tokamak_fusion_reactor2", 1, 64 * 20 * 240L, 0.92f,
                 () -> itemKey(GTMultiMachines.FUSION_REACTOR[LuV].asItem()), ResearchPoints.EMPTY, TokamakFusionReactor);
-        var TokamakFusionReactor3 = ResearchNode.register("tokamak_fusion_reactor3", 128 * 20 * 1200L, 0.92f,
+        var TokamakFusionReactor3 = ResearchNode.register("tokamak_fusion_reactor3", 2, 128 * 20 * 1200L, 0.92f,
                 () -> itemKey(GTMultiMachines.FUSION_REACTOR[ZPM].asItem()), ResearchPoints.EMPTY, TokamakFusionReactor2);
-        var TokamakFusionReactor4 = ResearchNode.register("tokamak_fusion_reactor4", 256 * 20 * 2400L, 0.92f,
+        var TokamakFusionReactor4 = ResearchNode.register("tokamak_fusion_reactor4", 3, 256 * 20 * 2400L, 0.92f,
                 () -> itemKey(GTMultiMachines.FUSION_REACTOR[UV].asItem()), ResearchPoints.EMPTY, TokamakFusionReactor3);
-        var SPSTech = ResearchNode.register("sps_tech", 1024 * 20 * 4800L, 0.92f,
+        var SPSTech = ResearchNode.register("sps_tech", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> itemKey(GTOItems.PELLET_ANTIMATTER.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 2560L), TokamakFusionReactor4);
-        var AtomicEnergyExciting = ResearchNode.register("atomic_energy_exciting", 1024 * 20 * 7200L, 0.92f,
+        var AtomicEnergyExciting = ResearchNode.register("atomic_energy_exciting", 4, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 128L), SPSTech);
-        var HyperReactor = ResearchNode.register("hyper_reactor", 512 * 20 * 4800L, 0.92f,
+        var HyperReactor = ResearchNode.register("hyper_reactor", 4, 512 * 20 * 4800L, 0.92f,
                 () -> itemKey(GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 512L), AtomicEnergyExciting, LargeNaquadahReactor);
-        var AdvancedHyperReactor = ResearchNode.register("advanced_hyper_reactor", 1024 * 20 * 4800L, 0.92f,
+        var AdvancedHyperReactor = ResearchNode.register("advanced_hyper_reactor", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> itemKey(GeneratorMultiblock.HYPER_REACTOR.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 4096L), HyperReactor);
-        var IridiumCasingProduction = ResearchNode.register("iridium_casing_production", 15, 1.0f,
+        var IridiumCasingProduction = ResearchNode.register("iridium_casing_production", 0, 15, 1.0f,
                 () -> materialKey(GTMaterials.Osmiridium.get()), ResearchPoints.EMPTY);
-        var MolecularSeriesCasings = ResearchNode.register("molecular_series_casings", 256 * 20 * 2400L, 0.8f,
+        var MolecularSeriesCasings = ResearchNode.register("molecular_series_casings", 2, 256 * 20 * 2400L, 0.8f,
                 () -> itemKey(GTOBlocks.MOLECULAR_CASING.asItem()), ResearchPoints.of(ResearchTag.THERMODYNAMICS, 256L, ResearchTag.MECHANICS, 32L, ResearchTag.ASSEMBLY, 192L), IridiumCasingProduction);
-        var DimensionSeriesCasings = ResearchNode.register("dimension_series_casings", 512 * 20 * 4800L, 0.92f,
+        var DimensionSeriesCasings = ResearchNode.register("dimension_series_casings", 3, 512 * 20 * 4800L, 0.92f,
                 () -> itemKey(GTOBlocks.SPACETIME_ASSEMBLY_LINE_CASING.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 64L), MolecularSeriesCasings);
-        var DysonSphereSeriesCasing = ResearchNode.register("dyson_sphere_series_casing", 1024 * 20 * 7200L, 0.92f,
+        var DysonSphereSeriesCasing = ResearchNode.register("dyson_sphere_series_casing", 4, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GTOBlocks.DYSON_CONTROL_CASING.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 128L), DimensionSeriesCasings);
-        var DysonSphere = ResearchNode.register("dyson_sphere", 1024 * 20 * 7200L, 0.92f,
+        var DysonSphere = ResearchNode.register("dyson_sphere", 4, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GTOItems.DYSON_SWARM_MODULE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 256L), DysonSphereSeriesCasing);
-        var BioEnergyConversion = ResearchNode.register("bio_energy_conversion", 256 * 20 * 2400L, 0.8f,
+        var BioEnergyConversion = ResearchNode.register("bio_energy_conversion", 2, 256 * 20 * 2400L, 0.8f,
                 () -> itemKey(GTOItems.BIO_CARDIOMYOCYTE_CLUSTER.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L, ResearchTag.ENERGY, 300L), BiowareTech);
-        var MassEnergyConversionTech = ResearchNode.register("mass_energy_conversion_tech", 1024 * 20 * 4800L, 0.92f,
+        var MassEnergyConversionTech = ResearchNode.register("mass_energy_conversion_tech", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> itemKey(MultiBlockA.MATTER_FABRICATOR.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 3300L), SPSTech);
-        var AdvancedMassFabricationTech = ResearchNode.register("advanced_mass_fabrication_tech", 1024 * 20 * 7200L, 0.92f,
+        var AdvancedMassFabricationTech = ResearchNode.register("advanced_mass_fabrication_tech", 5, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(MultiBlockA.MASS_FABRICATOR.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 6400L), MassEnergyConversionTech);
-        var AnnihilationGenerator = ResearchNode.register("annihilation_generator", 8192 * 20 * 7200L, 0.8f,
+        var AnnihilationGenerator = ResearchNode.register("annihilation_generator", 5, 8192 * 20 * 7200L, 0.8f,
                 () -> itemKey(GTOItems.ANNIHILATION_CONSTRAINER.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 16384L), AdvancedMassFabricationTech);
-        var casing6 = ResearchNode.register("component_casing6", 691200L, 1f - 0.1f,
+        var casing6 = ResearchNode.register("component_casing6", 0, 691200L, 1f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_iv", ResearchPoints.EMPTY, ComponentInAssemblyLineluv);
-        var energy6 = ResearchNode.register("energy_io6", 122880L, 1f,
+        var energy6 = ResearchNode.register("energy_io6", 0, 122880L, 1f,
                 () -> "item/gtceu:iv_energy_input_hatch", ResearchPoints.EMPTY);
-        var casing7 = ResearchNode.register("component_casing7", 1612800L, 1f - 0.1f,
+        var casing7 = ResearchNode.register("component_casing7", 1, 1612800L, 1f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_luv", ResearchPoints.of(ResearchTag.ASSEMBLY, 64L), ComponentInAssemblyLinezpm, casing6);
-        var energy7 = ResearchNode.register("energy_io7", 286720L, 1f,
+        var energy7 = ResearchNode.register("energy_io7", 1, 286720L, 1f,
                 () -> "item/gtceu:luv_energy_input_hatch", ResearchPoints.EMPTY, energy6);
-        var casing8 = ResearchNode.register("component_casing8", 3686400L, 0.95f - 0.1f,
+        var casing8 = ResearchNode.register("component_casing8", 2, 3686400L, 0.95f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_zpm", ResearchPoints.of(ResearchTag.ASSEMBLY, 128L), ComponentInAssemblyLineuv, casing7);
-        var energy8 = ResearchNode.register("energy_io8", 655360L, 0.95f,
+        var energy8 = ResearchNode.register("energy_io8", 2, 655360L, 0.95f,
                 () -> "item/gtceu:zpm_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 256L), energy7);
-        var casing9 = ResearchNode.register("component_casing9", 8294400L, 0.92f - 0.1f,
+        var casing9 = ResearchNode.register("component_casing9", 2, 8294400L, 0.92f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_uv", ResearchPoints.of(ResearchTag.ASSEMBLY, 256L), ComponentInAssemblyLineuhv, casing8);
-        var energy9 = ResearchNode.register("energy_io9", 1474560L, 0.92f,
+        var energy9 = ResearchNode.register("energy_io9", 2, 1474560L, 0.92f,
                 () -> "item/gtceu:uv_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 576L), energy8);
-        var casing10 = ResearchNode.register("component_casing10", 18432000L, 0.92f - 0.1f,
+        var casing10 = ResearchNode.register("component_casing10", 3, 18432000L, 0.92f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_uhv", ResearchPoints.of(ResearchTag.ASSEMBLY, 512L), ComponentInAssemblyLineuev, casing9);
-        var energy10 = ResearchNode.register("energy_io10", 3276800L, 0.92f,
+        var energy10 = ResearchNode.register("energy_io10", 3, 3276800L, 0.92f,
                 () -> "item/gtceu:uhv_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 1280L), energy9);
-        var casing11 = ResearchNode.register("component_casing11", 40550400L, 0.92f - 0.1f,
+        var casing11 = ResearchNode.register("component_casing11", 3, 40550400L, 0.92f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_uev", ResearchPoints.of(ResearchTag.ASSEMBLY, 1024L), ComponentInAssemblyLineuiv, casing10);
-        var energy11 = ResearchNode.register("energy_io11", 7208960L, 0.92f,
+        var energy11 = ResearchNode.register("energy_io11", 3, 7208960L, 0.92f,
                 () -> "item/gtceu:uev_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 2816L), energy10);
-        var casing12 = ResearchNode.register("component_casing12", 88473600L, 0.92f - 0.1f,
+        var casing12 = ResearchNode.register("component_casing12", 4, 88473600L, 0.92f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_uiv", ResearchPoints.of(ResearchTag.ASSEMBLY, 2048L), ComponentInAssemblyLineuxv, casing11);
-        var energy12 = ResearchNode.register("energy_io12", 15728640L, 0.92f,
+        var energy12 = ResearchNode.register("energy_io12", 4, 15728640L, 0.92f,
                 () -> "item/gtceu:uiv_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 6144L), energy11);
-        var casing13 = ResearchNode.register("component_casing13", 191692800L, 0.8f - 0.1f,
+        var casing13 = ResearchNode.register("component_casing13", 5, 191692800L, 0.8f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_uxv", ResearchPoints.of(ResearchTag.ASSEMBLY, 4096L), ComponentInAssemblyLineopv, casing12);
-        var energy13 = ResearchNode.register("energy_io13", 34078720L, 0.8f,
+        var energy13 = ResearchNode.register("energy_io13", 5, 34078720L, 0.8f,
                 () -> "item/gtceu:uxv_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 13312L), energy12);
-        var casing14 = ResearchNode.register("component_casing14", 412876800L, 0.8f - 0.1f,
+        var casing14 = ResearchNode.register("component_casing14", 6, 412876800L, 0.8f - 0.1f,
                 () -> "item/gtoceum_core:component_assembly_line_casing_opv", ResearchPoints.of(ResearchTag.ASSEMBLY, 8192L), ComponentInAssemblyLinemax, casing13);
-        var energy14 = ResearchNode.register("energy_io14", 73400320L, 0.8f,
+        var energy14 = ResearchNode.register("energy_io14", 6, 73400320L, 0.8f,
                 () -> "item/gtceu:opv_energy_input_hatch", ResearchPoints.of(ResearchTag.ENERGY, 28672L), energy13);
     }
 }

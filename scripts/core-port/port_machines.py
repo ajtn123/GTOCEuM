@@ -195,6 +195,9 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    if source == 'GTOMachines.java':
+        text = re.sub(r'(machine\("data_export_machine".*?\.recipeType\()GTRecipeTypes.DUMMY_RECIPES\)',
+                      r'\1DataExportMachine.RECIPES)', text, flags=re.S)
     # The controller validates the research holder's facing when it forms.
     text = text.replace('blockDirection(RESEARCH_HOLDER.get(), RelativeDirection.FRONT)', 'machines(RESEARCH_HOLDER)')
     if source == 'machines/ExResearchMachines.java':

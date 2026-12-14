@@ -15,6 +15,7 @@ The behavior reference is `original/GTOCore-Main`. GTOLib is private. See [the p
 | Machine `getPos()` | `getBlockPos()` | [DiskBay.java](../core/src/main/java/dev/gtoceum/core/ae/DiskBay.java) |
 | Filtered part inventory | `ItemPartMachine` | [ItemPartMachine.java](../core/src/main/java/dev/gtoceum/core/api/machine/part/ItemPartMachine.java) |
 | Research dependency lookup | `ResearchNode.require("id")` | [AssemblyLine.java](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/AssemblyLine.java) |
+| Assembly line templates | Add the node condition and save through `CoreRecipes.output()`. GregTech indexes the full recipe ID on the tier's data carrier. | [ResearchTemplate.java](../core/src/main/java/dev/gtoceum/core/api/research/ResearchTemplate.java) |
 | Recipe input capability enumeration | `getCapabilitiesFlat(...)` | [CrystalScanner.java](../core/src/main/java/dev/gtoceum/core/api/research/scanning/CrystalScanner.java) |
 | Consume from import hatches | `RecipeHelper.matchContents` then `RecipeHelper.handleRecipeIO` with `IO.IN`. External drain fails on input-only tanks. | [DataCenter.refill](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
 

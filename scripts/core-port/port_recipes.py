@@ -317,6 +317,11 @@ def port(source, index, known):
         text = text.replace('ASSEMBLY_LINE_RECIPES.builder("data_center")',
                             'if (dev.gtoceum.core.GtoceumCore.hasAE2Fork()) ASSEMBLY_LINE_RECIPES.builder("data_center")')
         text = text.replace('GTOItems.CELL_COMPONENT_16M, 8', 'RegistriesUtils.getItem("gtoceum_core:cell_component_16m"), 8')
+    if source == 'classified/AssemblerA.java':
+        text = text.replace('ASSEMBLER_RECIPES.builder("data_export_machine")',
+                            'if (net.neoforged.fml.ModList.get().isLoaded("ae2")) ASSEMBLER_RECIPES.builder("data_export_machine")')
+        text = text.replace('AEItems.CALCULATION_PROCESSOR_PRINT.asItem()',
+                            'RegistriesUtils.getItem("ae2:printed_calculation_processor")')
     # Keep unknown nodes unconverted so the compiler reports their recipes as omitted.
     def gate(match):
         key = RESEARCH_IDS.get(match[1])

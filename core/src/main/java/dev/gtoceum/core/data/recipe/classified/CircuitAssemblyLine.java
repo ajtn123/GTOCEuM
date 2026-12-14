@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1077,8 +1077,80 @@ final class CircuitAssemblyLine {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("atomic_archives_2"))
+                .notConsumable(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK2.asItem())
+                .inputItems(GTOItems.OPTICAL_PRINTED_CIRCUIT_BOARD, 4)
+                .inputItems(GTOItems.OPTICAL_PROCESSING_CORE, 32)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Carbon, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium, 4)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.ENTANGLED_SINGULARITY, 3)
+                .inputFluids(GTMaterials.Naquadria, 1152)
+                .inputFluids(GTOMaterials.Gaia, 1152)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .outputItems(GTOItems.ATOMIC_ARCHIVES)
+                .EUt(7864320)
+                .duration(800)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("atomic_archives_3"))
+                .notConsumable(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK3.asItem())
+                .inputItems(GTOItems.OPTICAL_PRINTED_CIRCUIT_BOARD, 4)
+                .inputItems(GTOItems.OPTICAL_PROCESSING_CORE, 32)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Carbon, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium, 4)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.ENTANGLED_SINGULARITY, 3)
+                .inputFluids(GTMaterials.Naquadria, 1152)
+                .inputFluids(GTOMaterials.Gaia, 1152)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .outputItems(GTOItems.ATOMIC_ARCHIVES)
+                .EUt(31457280)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("atomic_archives_4"))
+                .notConsumable(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK4.asItem())
+                .inputItems(GTOItems.OPTICAL_PRINTED_CIRCUIT_BOARD, 4)
+                .inputItems(GTOItems.OPTICAL_PROCESSING_CORE, 32)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Carbon, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium, 4)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.ENTANGLED_SINGULARITY, 3)
+                .inputFluids(GTMaterials.Naquadria, 1152)
+                .inputFluids(GTOMaterials.Gaia, 1152)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .outputItems(GTOItems.ATOMIC_ARCHIVES)
+                .EUt(125829120)
+                .duration(50)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("atomic_archives_5"))
+                .notConsumable(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK5.asItem())
+                .inputItems(GTOItems.OPTICAL_PRINTED_CIRCUIT_BOARD, 4)
+                .inputItems(GTOItems.OPTICAL_PROCESSING_CORE, 32)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Carbon, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium, 4)
+                .inputItems(GTItems.HIGHLY_ADVANCED_SOC, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP, 64)
+                .inputItems(GTOItems.ENTANGLED_SINGULARITY, 3)
+                .inputFluids(GTMaterials.Naquadria, 1152)
+                .inputFluids(GTOMaterials.Gaia, 1152)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .outputItems(GTOItems.ATOMIC_ARCHIVES)
+                .EUt(503316480)
+                .duration(12)
+                .save(CoreRecipes.output());
     }
 }

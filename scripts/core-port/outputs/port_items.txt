@@ -5,6 +5,7 @@ src/main/resources/assets/gtoceum_core/items/amorphous_matter.json
 src/main/resources/assets/gtoceum_core/items/anchored_soul_core.json
 src/main/resources/assets/gtoceum_core/items/annihilation_constrainer.json
 src/main/resources/assets/gtoceum_core/items/apatite_vein_essence.json
+src/main/resources/assets/gtoceum_core/items/atomic_archives.json
 src/main/resources/assets/gtoceum_core/items/awakened_core.json
 src/main/resources/assets/gtoceum_core/items/awakened_draconium_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/items/awakened_dragon_heart.json
@@ -46,6 +47,7 @@ src/main/resources/assets/gtoceum_core/items/charm_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/chitin.json
 src/main/resources/assets/gtoceum_core/items/closed_timelike_curve_computational_unit.json
 src/main/resources/assets/gtoceum_core/items/closed_timelike_curve_computational_unit_container.json
+src/main/resources/assets/gtoceum_core/items/closed_timelike_curve_guidance_unit.json
 src/main/resources/assets/gtoceum_core/items/clostridium_pasteurianum_dish.json
 src/main/resources/assets/gtoceum_core/items/coal_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/colorful_mystical_flower.json
@@ -280,6 +282,7 @@ src/main/resources/assets/gtoceum_core/items/mica_based_sheet.json
 src/main/resources/assets/gtoceum_core/items/mica_insulator_foil.json
 src/main/resources/assets/gtoceum_core/items/mica_insulator_sheet.json
 src/main/resources/assets/gtoceum_core/items/mica_vein_essence.json
+src/main/resources/assets/gtoceum_core/items/microcosm.json
 src/main/resources/assets/gtoceum_core/items/microfocus_x_ray_tube.json
 src/main/resources/assets/gtoceum_core/items/microwormhole_generator.json
 src/main/resources/assets/gtoceum_core/items/mineral_sand_vein_essence.json
@@ -293,6 +296,7 @@ src/main/resources/assets/gtoceum_core/items/nafion.json
 src/main/resources/assets/gtoceum_core/items/nanotube_spool.json
 src/main/resources/assets/gtoceum_core/items/naquadah_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/nether_quartz_vein_essence.json
+src/main/resources/assets/gtoceum_core/items/neural_matrix.json
 src/main/resources/assets/gtoceum_core/items/neutron_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/items/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/neutronium_sphere.json
@@ -303,6 +307,7 @@ src/main/resources/assets/gtoceum_core/items/non_linear_optical_lens.json
 src/main/resources/assets/gtoceum_core/items/nuclear_clock.json
 src/main/resources/assets/gtoceum_core/items/nuclear_star.json
 src/main/resources/assets/gtoceum_core/items/nuclear_waste.json
+src/main/resources/assets/gtoceum_core/items/obsidian_matrix.json
 src/main/resources/assets/gtoceum_core/items/oilsands_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/olivine_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/omni_matter.json
@@ -552,6 +557,7 @@ src/main/resources/assets/gtoceum_core/models/item/amorphous_matter.json
 src/main/resources/assets/gtoceum_core/models/item/anchored_soul_core.json
 src/main/resources/assets/gtoceum_core/models/item/annihilation_constrainer.json
 src/main/resources/assets/gtoceum_core/models/item/apatite_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/atomic_archives.json
 src/main/resources/assets/gtoceum_core/models/item/awakened_core.json
 src/main/resources/assets/gtoceum_core/models/item/awakened_draconium_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/models/item/awakened_dragon_heart.json
@@ -593,6 +599,7 @@ src/main/resources/assets/gtoceum_core/models/item/charm_quark_releasing_catalys
 src/main/resources/assets/gtoceum_core/models/item/chitin.json
 src/main/resources/assets/gtoceum_core/models/item/closed_timelike_curve_computational_unit.json
 src/main/resources/assets/gtoceum_core/models/item/closed_timelike_curve_computational_unit_container.json
+src/main/resources/assets/gtoceum_core/models/item/closed_timelike_curve_guidance_unit.json
 src/main/resources/assets/gtoceum_core/models/item/clostridium_pasteurianum_dish.json
 src/main/resources/assets/gtoceum_core/models/item/coal_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/colorful_mystical_flower.json
@@ -815,6 +822,7 @@ src/main/resources/assets/gtoceum_core/models/item/mica_based_sheet.json
 src/main/resources/assets/gtoceum_core/models/item/mica_insulator_foil.json
 src/main/resources/assets/gtoceum_core/models/item/mica_insulator_sheet.json
 src/main/resources/assets/gtoceum_core/models/item/mica_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/microcosm.json
 src/main/resources/assets/gtoceum_core/models/item/microfocus_x_ray_tube.json
 src/main/resources/assets/gtoceum_core/models/item/microwormhole_generator.json
 src/main/resources/assets/gtoceum_core/models/item/mineral_sand_vein_essence.json
@@ -826,6 +834,7 @@ src/main/resources/assets/gtoceum_core/models/item/nafion.json
 src/main/resources/assets/gtoceum_core/models/item/nanotube_spool.json
 src/main/resources/assets/gtoceum_core/models/item/naquadah_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/nether_quartz_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/neural_matrix.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_sphere.json
@@ -836,6 +845,7 @@ src/main/resources/assets/gtoceum_core/models/item/non_linear_optical_lens.json
 src/main/resources/assets/gtoceum_core/models/item/nuclear_clock.json
 src/main/resources/assets/gtoceum_core/models/item/nuclear_star.json
 src/main/resources/assets/gtoceum_core/models/item/nuclear_waste.json
+src/main/resources/assets/gtoceum_core/models/item/obsidian_matrix.json
 src/main/resources/assets/gtoceum_core/models/item/oilsands_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/olivine_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/omni_matter.json

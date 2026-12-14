@@ -21,9 +21,8 @@
 //     ULV_FLUID_REGULATOR, ULV_ROBOT_ARM, LV_POWER_AMPLIFIERS, MV_POWER_AMPLIFIERS, HV_POWER_AMPLIFIERS,
 //     EV_POWER_AMPLIFIERS, IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, AIR_VENT,
 //     HEAT_INTERFACE, HEAT_DETECTOR_COVER, STEAM_PUMP, WIRELESS_CHARGER_COVER, TIME_TWISTER, PATTERN_MODIFIER_PRO,
-//     OPTICAL_DATA_STICK, NEURAL_MATRIX, ATOMIC_ARCHIVES, OBSIDIAN_MATRIX, MICROCOSM,
-//     CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT, COSMIC_SINGULARITY, GRASS_HARVESTER, COORDINATE_CARD, COVER_INSPECTOR,
-//     SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, DRONE_ULTIMATE_BATTERY, WREATH, PALM_SIZED_BANK, PATTERN_BUFFER_UPGRADER0,
+//     OPTICAL_DATA_STICK, COSMIC_SINGULARITY, GRASS_HARVESTER, COORDINATE_CARD, COVER_INSPECTOR, SMALL_SHUTTLE_MK1,
+//     SMALL_SHUTTLE_MK2, DRONE_ULTIMATE_BATTERY, WREATH, PALM_SIZED_BANK, PATTERN_BUFFER_UPGRADER0,
 //     PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0, STORAGE_ACCESSOR_REPLACER1,
 //     STORAGE_ACCESSOR_REPLACER2, TRAVEL_STAFF, DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR,
 //     DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER, STOPGAP_MEASURES, MAGNETIZED_GOLDEN_CARROT,
@@ -62,6 +61,8 @@
 package dev.gtoceum.core.common.data;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
+import com.gregtechceu.gtceu.common.item.datacomponents.DataItem;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.ChatFormatting;
@@ -109,6 +110,11 @@ public final class GTOItems {
             .properties(p -> p.stacksTo(1).durability(50)).register();
     public static final ItemEntry<Item> GRINDBALL_ALUMINIUM = builder("grindball_aluminium")
             .properties(p -> p.stacksTo(1).durability(100)).register();
+    public static final ItemEntry<Item> NEURAL_MATRIX = builder("neural_matrix").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
+    public static final ItemEntry<Item> ATOMIC_ARCHIVES = builder("atomic_archives").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
+    public static final ItemEntry<Item> OBSIDIAN_MATRIX = builder("obsidian_matrix").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
+    public static final ItemEntry<Item> MICROCOSM = builder("microcosm").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
+    public static final ItemEntry<Item> CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT = builder("closed_timelike_curve_guidance_unit").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
     public static final ItemEntry<Item> DATA_CRYSTAL_COMPONENT_MK1 = item("data_crystal_component_mk1");
     public static final ItemEntry<Item> DATA_CRYSTAL_COMPONENT_MK2 = item("data_crystal_component_mk2");
     public static final ItemEntry<Item> DATA_CRYSTAL_COMPONENT_MK3 = item("data_crystal_component_mk3");

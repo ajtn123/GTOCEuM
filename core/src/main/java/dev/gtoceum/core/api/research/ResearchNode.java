@@ -31,15 +31,17 @@ public final class ResearchNode implements StringRepresentable {
     }, ResearchNode::getSerializedName);
 
     private final String id;
+    private final int carrierTier;
     private final long computation;
     private final float discount;
     private final Supplier<String> discovery;
     private final ResearchPoints requirements;
     private final List<ResearchNode> prerequisites;
 
-    private ResearchNode(String id, long computation, float discount, Supplier<String> discovery,
+    private ResearchNode(String id, int carrierTier, long computation, float discount, Supplier<String> discovery,
                          ResearchPoints requirements, List<ResearchNode> prerequisites) {
         this.id = id;
+        this.carrierTier = carrierTier;
         this.computation = computation;
         this.discount = discount;
         this.discovery = discovery;
@@ -47,10 +49,11 @@ public final class ResearchNode implements StringRepresentable {
         this.prerequisites = prerequisites;
     }
 
-    static ResearchNode register(String id, long computation, float discount, Supplier<String> discovery,
+    static ResearchNode register(String id, int carrierTier, long computation, float discount, Supplier<String> discovery,
                                  ResearchPoints requirements, ResearchNode... prerequisites) {
         if (computation < 0 || !(discount >= 0 && discount <= 1)) throw new IllegalArgumentException(id);
-        var node = new ResearchNode(id, computation, discount, discovery, requirements, List.of(prerequisites));
+        if (carrierTier < 0 || carrierTier > 7) throw new IllegalArgumentException(id);
+        var node = new ResearchNode(id, carrierTier, computation, discount, discovery, requirements, List.of(prerequisites));
         if (NODES.putIfAbsent(id, node) != null) throw new IllegalArgumentException("Duplicate research node " + id);
         return node;
     }
@@ -77,6 +80,10 @@ public final class ResearchNode implements StringRepresentable {
 
     public ResearchPoints requirements() {
         return requirements;
+    }
+
+    public int carrierTier() {
+        return carrierTier;
     }
 
     public String discoveryKey() {
