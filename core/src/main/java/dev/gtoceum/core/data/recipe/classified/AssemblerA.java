@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 37 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 36 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -282,6 +282,21 @@ final class AssemblerA {
                 .circuitMeta(6)
                 .EUt(122800)
                 .duration(200)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fuel_cell_generator"))
+                .inputItems(GTOBlocks.IRIDIUM_CASING.asItem(), 4)
+                .inputItems(GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.asItem())
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Polytetrafluoroethylene, 16)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 8)
+                .inputItems(GTBlocks.HERMETIC_CASING_EV.asItem(), 4)
+                .inputItems(GTBlocks.HERMETIC_CASING_IV.asItem(), 4)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_IV, 8)
+                .inputItems(TagPrefix.wireGtQuadruple, GTMaterials.SamariumIronArsenicOxide, 4)
+                .outputItems(GeneratorMultiblock.FUEL_CELL_GENERATOR.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 4000)
+                .EUt(7680)
+                .duration(1200)
                 .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ALUMINUM_ALLOY_2090_LEATHER_COVERED_MECHANICAL_BLOCK".toLowerCase(Locale.ROOT)))

@@ -43,6 +43,15 @@ public class SemipermeableMembraneHatch extends ItemPartMachine {
         return index < 0 ? null : IonMembrane.of(getInventory().getStackInSlot(index));
     }
 
+    public IonMembrane firstAvailable() {
+        for (int i = 0; i < getInventory().getSlots(); i++) {
+            var stack = getInventory().getStackInSlot(i);
+            var membrane = IonMembrane.of(stack);
+            if (membrane != null && stack.getDamageValue() < stack.getMaxDamage()) return membrane;
+        }
+        return null;
+    }
+
     public int remaining(IonMembrane membrane) {
         int index = slot(membrane.type());
         if (index < 0) return 0;
@@ -63,8 +72,11 @@ public class SemipermeableMembraneHatch extends ItemPartMachine {
     }
 
     public void consumeUses(IonMembrane membrane, int runs) {
-        int cost = wear(runs);
-        if (runs < 1 || cost > remaining(membrane)) throw new IllegalArgumentException("Invalid membrane wear");
+        spend(membrane, wear(runs));
+    }
+
+    public void spend(IonMembrane membrane, int cost) {
+        if (cost < 1 || cost > remaining(membrane)) throw new IllegalArgumentException("Invalid membrane wear");
         int index = slot(membrane.type());
         var stack = getInventory().getStackInSlot(index).copy();
         stack.setDamageValue(stack.getDamageValue() + cost);

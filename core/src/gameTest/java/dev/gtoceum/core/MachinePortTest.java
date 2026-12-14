@@ -18,7 +18,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.common.blockentity.OpticalPipeBlockEntity;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.research.HPCAMachine;
-import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableComputationContainer;
 import dev.gtoceum.core.common.block.BlockMap;
@@ -28,6 +28,9 @@ import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.electrochemistry.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
+import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerator;
+import dev.gtoceum.core.common.machine.multiblock.generator.ChemicalEnergyDevourerMachine;
+import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
@@ -237,6 +240,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_electrochemistry"), MachinePortTest::checkElectrochemistry);
             tests.register(GtoceumCore.id("gto_electrochemical_workstation"), MachinePortTest::checkWorkstation);
+            tests.register(GtoceumCore.id("gto_flow_fuel_cell"), MachinePortTest::checkFlowFuelCell);
+            tests.register(GtoceumCore.id("gto_chemical_energy_devourer"), MachinePortTest::checkChemicalGenerator);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
             tests.register(GtoceumCore.id("gto_research_branches"), MachinePortTest::checkResearchBranches);
             tests.register(GtoceumCore.id("gto_research_export"), MachinePortTest::checkResearchExport);
@@ -1151,6 +1156,140 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static void checkChemicalGenerator(GameTestHelper helper) {
+        recipe(helper, "assembler/chemical_energy_devourer");
+        recipe(helper, "assembler/fuel_cell_generator");
+        var generator = (ChemicalEnergyDevourerMachine) form(helper, GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get(),
+                new BlockPos(23, 2, 3));
+        helper.assertTrue(generator.isFormed(), "The Chemical Energy Devourer must form with a dynamo and fluid hatches");
+        helper.runAfterDelay(25, () -> {
+            var tanks = generator.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast).toList();
+            var logic = generator.getRecipeLogic();
+            var fuel = tanks.get(0).tank;
+            var oil = tanks.get(1).tank;
+            fuel.setFluidInTank(0, GTMaterials.Ethanol.getFluid(3));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && fuel.getFluidInTank(0).getAmount() == 3,
+                    "No fuel can be consumed without lubricant");
+            oil.setFluidInTank(0, GTMaterials.Lubricant.getFluid(10));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && fuel.getFluidInTank(0).isEmpty(),
+                    "The intake should supply air for ethanol combustion. " + logic.getBestFailureReason());
+            var power = generator.getEnergyContainer();
+            long before = power.getEnergyStored();
+            var oxygen = tanks.get(2).tank;
+            var oxidizer = tanks.get(3).tank;
+            oxygen.setFluidInTank(0, GTMaterials.Oxygen.getFluid(FluidStorageKeys.LIQUID, 320));
+            oxidizer.setFluidInTank(0, GTMaterials.DinitrogenTetroxide.getFluid(480));
+            fuel.setFluidInTank(0, GTMaterials.Ethanol.getFluid(3));
+            for (int i = 0; i < 18; i++) logic.serverTick();
+            helper.assertTrue(oil.getFluidInTank(0).isEmpty() && power.getEnergyStored() - before == 576,
+                    "An unboosted ethanol batch must produce 576 EU with one lubricant payment");
+            helper.assertTrue(logic.isWorking() && fuel.getFluidInTank(0).isEmpty() &&
+                    oxygen.getFluidInTank(0).isEmpty() && oxidizer.getFluidInTank(0).isEmpty(),
+                    "Both oxidizers must boost the next batch without another lubricant payment");
+            for (int i = 0; i < 18; i++) logic.serverTick();
+            helper.assertTrue(logic.isIdle() && power.getEnergyStored() - before == 576 * 5,
+                    "Joint boost must quadruple the second batch, total EU " + (power.getEnergyStored() - before));
+            helper.succeed();
+        });
+    }
+
+    private static void checkFlowFuelCell(GameTestHelper helper) {
+        var small = ReactionBalance.fuel(-1, 1, false, 5, 12, 100);
+        helper.assertTrue(small.millibuckets() == 1 && small.balance().secondMultiplier() == 3 &&
+                ReactionBalance.fuel(1, -1, true, Long.MAX_VALUE, Long.MAX_VALUE, 100).millibuckets() == 1,
+                "Low energy fuels must scale to whole mB without overflowing");
+        var cell = (FlowFuelCellGenerator) form(helper, GeneratorMultiblock.FUEL_CELL_GENERATOR.get(), new BlockPos(16, 2, 2));
+        helper.assertTrue(cell.isFormed(), "The flow fuel cell must form from its pattern");
+        helper.runAfterDelay(3, () -> {
+            var level = helper.getLevel();
+            var recipes = level.recipeAccess().recipeMap();
+            var charging = recipes.byType(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES.get());
+            helper.assertTrue(charging.size() == 45, "Expected 38 fluid fuels, metallic hydrogen and six electrolytes, got " +
+                    charging.stream().map(holder -> holder.id().identifier().getPath()).sorted().toList());
+            helper.assertTrue(recipes.byType(GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES.get()).size() == 6,
+                    "All six electrolytes must have discharge recipes");
+            var hatch = cell.getParts().stream().filter(SemipermeableMembraneHatch.class::isInstance)
+                    .map(SemipermeableMembraneHatch.class::cast).findFirst().orElseThrow();
+            var tanks = cell.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast)
+                    .sorted(java.util.Comparator.comparingInt(part -> part.getBlockPos().getX())).toList();
+            helper.assertTrue(tanks.size() == 4, "The flow cell must expose three inputs and one quad output");
+            var fuel = tanks.get(0).tank;
+            var water = tanks.get(1).tank;
+            var output = tanks.get(2).tank;
+            var medium = tanks.get(3).tank;
+            var material = GTOMaterials.IronChromiumRedoxFlowBatteryElectrolyte;
+            var depleted = GTOFluidStorageKey.ENERGY_RELEASE;
+            var charged = GTOFluidStorageKey.ENERGY_STORAGE;
+            var membrane = ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
+                    GTOMaterials.PolysulfonePolyvinylpyrrolidoneBlend.get());
+            hatch.getInventory().setStackInSlot(0, membrane);
+            var logic = cell.getRecipeLogic();
+            var power = cell.getEnergyContainer();
+            power.changeEnergy(power.getEnergyCapacity());
+            // Ethanol gives 18 * 32 EU per 3 mB at the generator, multiplied by 3 under normal rules.
+            long density = GTValues.V[GTValues.UEV] / 50;
+            int amount = (int) (576000L * 25 * 343 / 100 / density);
+            fuel.setFluidInTank(0, GTMaterials.Ethanol.getFluid(25000));
+            water.setFluidInTank(0, GTMaterials.Water.getFluid(75000));
+            medium.setFluidInTank(0, material.getFluid(depleted, amount - 1));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && fuel.getFluidInTank(0).getAmount() == 25000 &&
+                    hatch.getInventory().getStackInSlot(0).getDamageValue() == 0, "Insufficient electrolyte must block absorption");
+            medium.setFluidInTank(0, material.getFluid(depleted, amount));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && logic.getMaxProgress() == 5 && fuel.getFluidInTank(0).isEmpty() &&
+                    water.getFluidInTank(0).isEmpty() && medium.getFluidInTank(0).isEmpty(),
+                    "Charge must use the balanced quantities. " + logic.getStatus() + " " + logic.getBestFailureReason() +
+                            " fuel " + fuel.getFluidInTank(0) + " medium " + medium.getFluidInTank(0));
+            cell.cycleActiveRecipeType();
+            helper.assertFalse(cell.isGenerator(), "Cannot change direction during a charge");
+            long before = power.getEnergyStored();
+            for (int i = 0; i < 5; i++) logic.serverTick();
+            helper.assertTrue(logic.isIdle() && before - power.getEnergyStored() == 5, "Charge must consume five EU");
+            int stored = 0;
+            int waterOut = 0;
+            int carbonOut = 0;
+            for (int i = 0; i < output.getTanks(); i++) {
+                var stack = output.getFluidInTank(i);
+                if (stack.is(material.getFluid(charged))) stored += stack.getAmount();
+                if (stack.is(GTMaterials.Water.getFluid())) waterOut += stack.getAmount();
+                if (stack.is(GTMaterials.CarbonDioxide.getFluid())) carbonOut += stack.getAmount();
+                output.setFluidInTank(i, FluidStack.EMPTY);
+            }
+            helper.assertTrue(waterOut == 300000 && carbonOut == 50000,
+                    "Unexpected ethanol products in mB, water " + waterOut + ", carbon dioxide " + carbonOut);
+            helper.assertTrue(stored == amount, "Expected " + amount + " mB charged electrolyte, got " + stored);
+            cell.cycleActiveRecipeType();
+            helper.assertTrue(cell.isGenerator(), "Discharge uses the output dynamo");
+            medium.setFluidInTank(0, material.getFluid(charged, stored));
+            var dynamo = cell.getEnergyContainer();
+            var usedMembrane = hatch.getInventory().getStackInSlot(0);
+            hatch.getInventory().setStackInSlot(0, ItemStack.EMPTY);
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && medium.getFluidInTank(0).getAmount() == stored,
+                    "Discharge without a membrane must leave the electrolyte intact");
+            hatch.getInventory().setStackInSlot(0, usedMembrane);
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && logic.getMaxProgress() == 200 &&
+                    medium.getFluidInTank(0).getAmount() == stored - 200, "Discharge consumes one 200 mB batch");
+            long generated = 0;
+            for (int i = 0; i < 200; i++) {
+                logic.serverTick();
+                generated += dynamo.getEnergyStored();
+                dynamo.changeEnergy(-dynamo.getEnergyStored());
+            }
+            helper.assertTrue(generated == 200 * density && logic.isIdle() &&
+                    output.getFluidInTank(0).is(material.getFluid(depleted)) && output.getFluidInTank(0).getAmount() == 190 &&
+                    hatch.getInventory().getStackInSlot(0).getDamageValue() == 2,
+                    "Discharge must return 190 mB and exactly 200 ticks of energy, got " + generated + " EU");
+            helper.succeed();
+        });
+    }
+
     private static void checkWorkstation(GameTestHelper helper) {
         var template = recipe(helper, "assembly_line/giant_electrochemical_workstation");
         helper.assertTrue(ResearchTemplate.node(template) == ResearchNode.require("laser_reaction_adjuster"),
@@ -1769,7 +1908,32 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
-            if (definition == MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION.get()) {
+            if (definition == GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get()) {
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock())) {
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+                } else if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock())) {
+                    state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                } else if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock())) {
+                    state = GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock().defaultBlockState();
+                }
+            } else if (definition == GeneratorMultiblock.FUEL_CELL_GENERATOR.get()) {
+                var delta = pos.subtract(controller.getBlockPos());
+                if (state.getBlock() instanceof com.gregtechceu.gtceu.api.block.MetaMachineBlock) {
+                    state = GTOBlocks.IRIDIUM_CASING.get().defaultBlockState();
+                }
+                if (delta.getY() == 0 && delta.getZ() == 0) {
+                    if (delta.getX() == 1) state = GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock().defaultBlockState();
+                    if (delta.getX() == -1) state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UHV].get().getBlock().defaultBlockState();
+                } else if (delta.getY() == 9 && Math.abs(delta.getZ()) == 14) {
+                    state = switch (delta.getX()) {
+                        case -2, -1, 1 -> GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock().defaultBlockState();
+                        case 0 -> GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.UHV].get().getBlock().defaultBlockState();
+                        default -> state;
+                    };
+                } else if (delta.getY() == 9 && Math.abs(delta.getZ()) == 13 && delta.getX() == 0) {
+                    state = GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get().getBlock().defaultBlockState();
+                }
+            } else if (definition == MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION.get()) {
                 var delta = pos.subtract(controller.getBlockPos());
                 if (state.getBlock() instanceof com.gregtechceu.gtceu.common.block.CoilBlock) {
                     state = GTBlocks.COIL_CUPRONICKEL.get().defaultBlockState();

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines, 9 builder calls and 4 other statements.
+// - Left out until what they use is ported: 13 machines, 12 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -78,6 +78,49 @@ public final class GeneratorMultiblock {
             GTBlocks.CASING_TITANIUM_STABLE, GTBlocks.CASING_STEEL_GEARBOX, GTBlocks.CASING_ENGINE_INTAKE,
             GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
             GTCEu.id("block/multiblock/generator/large_combustion_engine"), false);
+
+    public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_ENERGY_DEVOURER = multiblock("chemical_energy_devourer", "化学能吞噬者", ChemicalEnergyDevourerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(COMBUSTION_GENERATOR_FUELS, GAS_TURBINE_FUELS, ROCKET_ENGINE_FUELS)
+            .generator()
+            .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("chemical_energy_devourer").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .where('B', blocks(GTBlocks.CASING_TUNGSTENSTEEL_TURBINE.get()))
+                            .where('C', blocks(GTBlocks.MACHINE_CASING_LuV.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.TungstenSteel))
+                            .where('E', blocks(GTBlocks.CASING_STAINLESS_TURBINE.get()))
+                            .where('F', blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
+                            .where('G', blocks(GCYMBlocks.HEAT_VENT.get()))
+                            .where('H', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('I', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('J', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('K', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
+                            .where('L', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
+                            .where('M', blocks(GTBlocks.FIREBOX_TUNGSTENSTEEL.get()))
+                            .where('N', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
+                                    .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(4, 4)))
+                            .wherePart('n', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
+                                    .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(4, 4)))
+                            .where('O', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('P', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
+                            .where('Q', controller(definition))
+                            .where('R', blocks(GTBlocks.CASING_STEEL_TURBINE.get()))
+                            .where('r', blocks(GTBlocks.CASING_STEEL_TURBINE.get())
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(4, 4)))
+                            .where('S', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .where('T', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                            .where('U', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('V', blocks(GTOBlocks.MAGNESIUM_OXIDE_CERAMIC_HIGH_TEMPERATURE_INSULATION_MECHANICAL_BLOCK.get()))
+                            .where('W', abilities(MUFFLER)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
+                    GTCEu.id("block/multiblock/generator/extreme_combustion_engine"), false)
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ROCKET_LARGE_TURBINE = registerLargeTurbine(GTO,
             "rocket_large_turbine", "大型火箭引擎涡轮", EV, true,
@@ -256,6 +299,44 @@ public final class GeneratorMultiblock {
                                     .or(abilities(OUTPUT_LASER).setMaxGlobalLimited(1))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/enhance_hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> FUEL_CELL_GENERATOR = multiblock("fuel_cell_generator", "液流燃料电池", FlowFuelCellGenerator::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES, GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)
+            .generator()
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("fuel_cell_generator").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(abilities(OUTPUT_ENERGY).or(abilities(INPUT_ENERGY).or(abilities(OUTPUT_LASER))))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1)))
+                            .wherePart('S', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS))
+                                    .or(abilities(IMPORT_FLUIDS)))
+                            .wherePart('T', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(abilities(EXPORT_ITEMS))
+                                    .or(abilities(EXPORT_FLUIDS))
+                                    .or(machines(GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get(), GTOMachines.ADVANCED_SEMIPERMEABLE_MEMBRANE_HATCH.get()).setMaxGlobalLimited(1)))
+                            .where('B', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('C', controller(definition))
+                            .where('D', blocks(GTOBlocks.FLOCCULATION_CASING.get()))
+                            .where('E', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('F', blocks(GCYMBlocks.MOLYBDENUM_DISILICIDE_COIL_BLOCK.get()))
+                            .where('G', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('H', GTOPredicates.frame(GTMaterials.HSSG))
+                            .where('I', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get()))
+                            .where('J', blocks(GTOBlocks.CALCIUM_OXIDE_CERAMIC_ANTI_METAL_CORROSION_MECHANICAL_BLOCK.get()))
+                            .where('K', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('L', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('M', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('N', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('O', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('P', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('Q', blocks(GTBlocks.BATTERY_EMPTY_TIER_II.get()))
+                            .where('R', blocks(GTBlocks.FUSION_GLASS.get())))
+                    .build())
             .register();
 
 }

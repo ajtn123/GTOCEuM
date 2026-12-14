@@ -243,7 +243,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,482 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,536 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -351,7 +351,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **787 machines** across 158 multiblocks and 629 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 205 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **789 machines** across 160 multiblocks and 629 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 203 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -397,7 +397,17 @@ The giant electrochemical workstation requires Laser Reaction Condition Control 
 
 Both machines charge membrane wear at the start. The basic hatch uses the square root of the batch count, rounded up. The advanced hatch uses the fourth root, rounded up. Remaining durability limits the number of batches. The `gto_electrochemical_workstation` GameTest checks four simultaneous batches, the last use of a worn membrane and a switch to water electrolysis.
 
-The workstation runs one selected recipe at a time. Independent recipe threads, per-input mode overrides, flow fuel cells and the ion display in recipe viewers remain open.
+The workstation runs one selected recipe at a time. Independent recipe threads, per-input mode overrides and the ion display in recipe viewers remain open.
+
+#### Flow fuel cell
+
+In charge mode, put fuel and its reactants on one side and spent electrolyte on the other. Provide a compatible membrane, input power and room for charged electrolyte and reaction products. Membrane efficiency and electrolyte density determine the whole mB stored. The controller checks both input banks before draining either.
+
+The loader derives fluid fuel energy from combustion, gas turbine and rocket generator recipes on each reload. It searches each fuel tag for a fluid with a known composition. This keeps the diesel recipe available when another mod's diesel appears first. Both test environments check for 38 fluid fuels, metallic hydrogen and six electrolyte templates.
+
+Switch modes while idle and feed charged electrolyte back into the machine. Each discharge batch consumes 200 mB over 200 ticks, spends one membrane use and returns 190 mB of spent electrolyte. The dynamo, membrane and available fluids limit parallel batches. The `gto_flow_fuel_cell` GameTest charges iron-chromium electrolyte with ethanol and checks the energy and fluid balances.
+
+The assembler recipe requires the Chemical Energy Devourer. This generator draws air from the dimension through an unobstructed intake and uses 10 mB of lubricant every 72 running ticks. With UV or better output, 320 mB of liquid oxygen doubles generation. Adding 480 mB of dinitrogen tetroxide raises the multiplier to four. The generator checks boost fluids every 20 running ticks and applies the result to subsequent batches. Run `gto_chemical_energy_devourer` to check both assembler recipes and generator operation.
 
 ### Research
 

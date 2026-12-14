@@ -292,11 +292,61 @@ def component_recipes(text):
     return re.sub(r'[ \t]+$', '', text, flags=re.M)
 
 
+def fuel_cell(text):
+    """Use this reload's generator EU values. Modern's jetpack table only records durations."""
+    text = text.replace('        IonCombinations.init();\n', '')
+    text = text.replace('FlowFuelCellGenerator.Wrapper.ELECTROLYTES_PER_MATERIAL_PER_MILLIBUCKET.reference2LongEntrySet().fastForEach(entry -> {',
+                        'FlowFuelCellGenerator.electrolytes().forEach((material, density) -> {')
+    text = text.replace('            var material = entry.getKey();\n            long density = entry.getLongValue();\n', '')
+    text = text.replace('material.getName()', 'material.getId().getPath()')
+    text = text.replace('electrolyteType, false,', 'electrolyteType,')
+    # The amount of electrolyte is calculated from the selected fuel and membrane at run time.
+    for key in ('ENERGY_STORAGE', 'ENERGY_RELEASE'):
+        text = text.replace(f'material.getFluid(GTOFluidStorageKey.{key}), 1000',
+                            f'material.getFluid(GTOFluidStorageKey.{key}, 1)')
+        text = re.sub(rf'material.getFluid\(GTOFluidStorageKey.{key}\), (190|200)',
+                      rf'material.getFluid(GTOFluidStorageKey.{key}, \1)', text)
+    start = text.index('        PowerlessJetpack.FUELS.forEach')
+    end = text.index('            long energy =', start)
+    text = text[:start] + '''        var seen = new java.util.HashSet<Fluid>();
+        CoreRecipes.fuels().forEach(source -> {
+            // A shared tag can list another mod's fluid before the one with a known composition.
+            var cap = FluidRecipeCapability.CAP;
+            var input = cap.of(source.getInputContents(cap).getFirst().content());
+            var composition = input.ingredient().fluids().stream()
+                    .map(holder -> FuelCellFuel.find(BuiltInRegistries.FLUID.getKey(holder.value()).toString()))
+                    .filter(java.util.Objects::nonNull).findFirst().orElse(null);
+            if (composition == null) return;
+            var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(composition.fluidId()));
+            if (!seen.add(fluid)) return;
+            long generatorEnergy = Math.multiplyExact(source.getOutputEUt().getTotalEU(), source.duration);
+''' + text[end:]
+    text = text.replace('/ fuel.amount();', '/ input.amount();').replace('(long) duration, base', 'generatorEnergy, base')
+    text = text.replace('reaction.ions(new IonAmount(Ions.PROTON, fuel.protons()), new IonAmount(Ions.CHLORIDE,',
+                        'reaction.ions(new IonAmount(Ions.CHLORIDE,')
+    text = text.replace('.inputFluids(fluid, fuel.amount())', '.inputFluids(new FluidStack(fluid, Math.toIntExact(fuel.amount())))')
+    text = re.sub(r'Fluids\((\w+)\.getFluid\(\), ([^;]+)\);', r'Fluids(\1.getFluid(Math.toIntExact(\2)));', text)
+    text = text.replace(', "ad_astra:cryo_fuel"', '')
+    text = re.sub(r' +case "ad_astra:cryo_fuel" -> fuel.amount\(\);\n', '', text)
+    text = re.sub(r'if \(fuel.fluidId\(\).equals\("ad_astra:cryo_fuel"\)\) \{.*?} else if', 'if', text, flags=re.S)
+    text = text.replace('import appeng.api.stacks.AEFluidKey;', '').replace(
+        'import com.gregtechceu.gtceu.common.item.armor.PowerlessJetpack;', '')
+    text = add_import(text, 'net.minecraft.core.registries.BuiltInRegistries')
+    text = add_import(text, 'net.minecraft.resources.Identifier')
+    text = add_import(text, 'com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability')
+    return add_import(text, 'net.neoforged.neoforge.fluids.FluidStack')
+
+
 def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
-    if source == 'classified/ElectroPlating.java':
+    if source == 'classified/FuelCellFuel.java':
+        text = re.sub(r' +new FuelCellFuel\("ad_astra:cryo_fuel".*?\n', '', text)
+        text = text.replace('throw new IllegalArgumentException("Missing fuel composition: " + fluidId);', 'return null;')
+    if source == 'classified/FuelCell.java':
+        text = fuel_cell(text)
+    if source in ('classified/ElectroPlating.java', 'classified/FuelCell.java'):
         # Preserve the entire ion declaration, including chained builders and repeated ion entries.
         text = replace_calls(text, '.halfReaction(',
                              lambda args, _, end: (f'.addData(HalfReaction.KEY, HalfReaction.encode({args}))', end))

@@ -8,10 +8,20 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
+import net.minecraft.world.item.ItemStack;
+
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+
+import net.minecraft.resources.Identifier;
+
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import dev.gtoceum.core.api.electrochemistry.ElectrolyteType;
 import dev.gtoceum.core.api.electrochemistry.HalfReaction;
@@ -21,7 +31,7 @@ import dev.gtoceum.core.api.electrochemistry.Ions;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-
+import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerator;
 
 import dev.gtoceum.core.config.GTORules;
 
@@ -32,11 +42,11 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.item.armor.PowerlessJetpack;
+
 
 import net.minecraft.world.level.material.Fluid;
 
-import appeng.api.stacks.AEFluidKey;
+
 
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
@@ -45,6 +55,105 @@ public final class FuelCell {
 
     private static final int base = 5 - GTORules.RECIPE_TIER.level();
 
+    public static void init() {
+
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("nickel_tetracarbonyl"))
+                .inputItems(TagPrefix.dust, GTMaterials.Nickel)
+                .inputFluids(GTMaterials.CarbonMonoxide, 4000)
+                .outputFluids(GTOMaterials.NickelTetracarbonyl.getFluid(4000))
+                .EUt(542L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
+
+        FlowFuelCellGenerator.electrolytes().forEach((material, density) -> {
+            var electrolyteType = ElectrolyteType.WATER;
+            FUEL_CELL_ENERGY_ABSORPTION_RECIPES.recipeBuilder(CoreRecipes.id(material.getId().getPath() + "_charge"))
+                    .addData(HalfReaction.KEY, HalfReaction.encode(electrolyteType, new IonAmount(Ions.HYDROXIDE, 1)))
+                    .inputFluids(material.getFluid(GTOFluidStorageKey.ENERGY_RELEASE, 1))
+                    .outputFluids(material.getFluid(GTOFluidStorageKey.ENERGY_STORAGE, 1))
+                    .addData(GTORecipeDataKeys.CONVERTED_ENERGY, density)
+                    .EUt(1).duration(20).save(CoreRecipes.output());
+            FUEL_CELL_ENERGY_RELEASE_RECIPES.recipeBuilder(CoreRecipes.id(material.getId().getPath() + "_release"))
+                    .inputFluids(material.getFluid(GTOFluidStorageKey.ENERGY_STORAGE, 200))
+                    .outputFluids(material.getFluid(GTOFluidStorageKey.ENERGY_RELEASE, 190))
+                    .EUt(-density).duration(200).save(CoreRecipes.output());
+        });
+
+        FUEL_CELL_ENERGY_ABSORPTION_RECIPES.recipeBuilder(CoreRecipes.id("metallic_hydrogen_charge"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .ions(new IonAmount(Ions.PROTON, 8L))
+                                .fuel(true)
+                                .build()))
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.MetallicHydrogen)
+                .outputFluids(GTOMaterials.SupercriticalSteam.getFluid(4000))
+                .EUt(1L)
+                .duration(20)
+                .addData(GTORecipeDataKeys.CONVERTED_ENERGY, 1152 * 360000L)
+                .save(CoreRecipes.output());
+
+        var seen = new java.util.HashSet<Fluid>();
+        CoreRecipes.fuels().forEach(source -> {
+            // A shared tag can list another mod's fluid before the one with a known composition.
+            var cap = FluidRecipeCapability.CAP;
+            var input = cap.of(source.getInputContents(cap).getFirst().content());
+            var composition = input.ingredient().fluids().stream()
+                    .map(holder -> FuelCellFuel.find(BuiltInRegistries.FLUID.getKey(holder.value()).toString()))
+                    .filter(java.util.Objects::nonNull).findFirst().orElse(null);
+            if (composition == null) return;
+            var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(composition.fluidId()));
+            if (!seen.add(fluid)) return;
+            long generatorEnergy = Math.multiplyExact(source.getOutputEUt().getTotalEU(), source.duration);
+            long energy = Math.multiplyExact(Math.multiplyExact(generatorEnergy, base), composition.amount()) / input.amount();
+            var builder = oxidize(fluid, composition, energy);
+            addResidues(builder, composition);
+            builder.save(CoreRecipes.output());
+
+            // The mixer uses 1000 mB UDMH and 1000 mB O2 to make 3000 mB rocket fuel.
+            if (fluid == RocketFuel.getFluid()) {
+                var udmh = FuelCellFuel.find("gtceu:dimethylhydrazine");
+                long udmhEnergy = Math.multiplyExact(Math.multiplyExact(generatorEnergy, base), 3000) / input.amount();
+                oxidize(Dimethylhydrazine.getFluid(), udmh, udmhEnergy).save(CoreRecipes.output());
+            }
+        });
+    }
+
+    private static GTRecipeBuilder oxidize(Fluid fluid, FuelCellFuel fuel, long energy) {
+        var reaction = HalfReaction.builder(ElectrolyteType.WATER)
+                .ions(new IonAmount(Ions.PROTON, fuel.protons())).fuel(true);
+        if (fuel.chlorine() > 0) {
+            reaction.ions(new IonAmount(Ions.CHLORIDE, fuel.chlorine()));
+        }
+        var builder = FUEL_CELL_ENERGY_ABSORPTION_RECIPES.recipeBuilder(CoreRecipes.id(fuel.fluidId().replace(':', '_')))
+                .addData(HalfReaction.KEY, HalfReaction.encode(reaction.build()))
+                .inputFluids(new FluidStack(fluid, Math.toIntExact(fuel.amount()))).EUt(1).duration(20)
+                .addData(GTORecipeDataKeys.CONVERTED_ENERGY, energy);
+        if (fuel.water() > 0) builder.inputFluids(Water.getFluid(Math.toIntExact(fuel.water() * 100)));
+        else if (fuel.water() < 0) builder.outputFluids(Water.getFluid(Math.toIntExact(-fuel.water() * 100)));
+        if (fuel.carbon() > 0) builder.outputFluids(CarbonDioxide.getFluid(Math.toIntExact(fuel.carbon() * 100)));
+        if (fuel.sulfur() > 0) builder.outputFluids(SulfurDioxide.getFluid(Math.toIntExact(fuel.sulfur() * 100)));
+        if (fuel.nitrogen() > 0) builder.outputFluids(Nitrogen.getFluid(Math.toIntExact(fuel.nitrogen() * 50)));
+        if (fuel.helium() > 0) builder.outputFluids(Helium.getFluid(Math.toIntExact(fuel.helium() * 100)));
+        return builder;
+    }
+
+    private static void addResidues(GTRecipeBuilder builder, FuelCellFuel fuel) {
+        switch (fuel.fluidId()) {
+            case "gtceu:coal_gas" -> builder.outputFluids(Creosote.getFluid(Math.toIntExact(fuel.amount() / 25)));
+            case "gtoceum_core:explosivehydrazine", "gtoceum_core:stellar_energy_rocket_fuel" -> {
+                long explosiveAmount = switch (fuel.fluidId()) {
+                    case "gtoceum_core:stellar_energy_rocket_fuel" -> fuel.amount() * 3 / 5;
+                    default -> fuel.amount();
+                };
+                // Oxidizable fire-charge and gelled-toluene atoms are already in the explicit table.
+                builder.outputItems(TagPrefix.dustTiny, Saltpeter, Math.toIntExact(explosiveAmount * 2 / 1000));
+                if (fuel.fluidId().equals("gtoceum_core:stellar_energy_rocket_fuel")) {
+                    builder.outputItems(TagPrefix.dustTiny, GTOMaterials.HmxExplosive, Math.toIntExact(fuel.amount() * 18 / 5000))
+                            .outputItems(TagPrefix.dustTiny, Naquadah, Math.toIntExact(fuel.amount() * 9 / 5000));
+                }
+            }
+        }
+    }
 }

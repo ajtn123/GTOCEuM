@@ -195,6 +195,14 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    if source == 'machines/GeneratorMultiblock.java':
+        text = text.replace('.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES)\n'
+                            '            .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)',
+                            '.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES, '
+                            'GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)')
+        # The controller handles mode-dependent scaling through IOwnRecipeModifier.
+        text = re.sub(r'            \.recipeModifier\(\(m, u, r\) -> \{\s*if \(m instanceof FlowFuelCellGenerator .*?}\)\n',
+                      '', text, flags=re.S)
     if source == 'GTOMachines.java':
         text = re.sub(r'(machine\("data_export_machine".*?\.recipeType\()GTRecipeTypes.DUMMY_RECIPES\)',
                       r'\1DataExportMachine.RECIPES)', text, flags=re.S)

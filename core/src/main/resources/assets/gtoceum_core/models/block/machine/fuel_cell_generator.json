@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:fuel_cell_generator",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/iridium_casing"
+    }
+  }
+}

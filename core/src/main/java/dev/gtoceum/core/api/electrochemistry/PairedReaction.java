@@ -27,9 +27,11 @@ public final class PairedReaction {
         long left = first.getInputEUt().getTotalEU();
         long right = second.getInputEUt().getTotalEU();
         long energy = Math.addExact(Math.multiplyExact(left, first.duration), Math.multiplyExact(right, second.duration));
-        long ticks = energy / Math.max(1, Math.addExact(left, right) / 2);
-        long base = left / balance.firstMultiplier() + right / balance.secondMultiplier();
-        var builder = GTORecipeTypes.ELECTROPLATING_RECIPES.recipeBuilder(GtoceumCore.id("paired/" +
+        boolean charging = a.fuel() || b.fuel();
+        long ticks = charging ? 20 : energy / Math.max(1, Math.addExact(left, right) / 2);
+        long base = charging ? 2 : left / balance.firstMultiplier() + right / balance.secondMultiplier();
+        var typeEntry = charging ? GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES : GTORecipeTypes.ELECTROPLATING_RECIPES;
+        var builder = typeEntry.recipeBuilder(GtoceumCore.id("paired/" +
                 first.id.getPath() + "/" + second.id.getPath()))
                 .EUt(Math.max(1L, (long) (base / 2 * membrane.euMultiplier())))
                 .duration(Math.max(1, (int) (ticks * membrane.durationMultiplier())));

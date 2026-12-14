@@ -2,7 +2,7 @@
 // src/main/java/com/gtocore/api/electrochemistry/HalfReaction.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use a fixed ion set and Modern recipe data for the electroplating bath.
+// Changes: Store ions and the fuel role in Modern recipe data for plating and charging.
 package dev.gtoceum.core.api.electrochemistry;
 
 import net.minecraft.nbt.CompoundTag;
@@ -18,8 +18,10 @@ public final class HalfReaction {
     private final Map<Ions, Long> produced;
     private final Map<Ions, Long> required;
     private final long charge;
+    private final boolean fuel;
 
-    private HalfReaction(ElectrolyteType electrolyte, Map<Ions, Long> produced, Map<Ions, Long> required) {
+    private HalfReaction(ElectrolyteType electrolyte, Map<Ions, Long> produced, Map<Ions, Long> required, boolean fuel) {
+        this.fuel = fuel;
         this.electrolyte = Objects.requireNonNull(electrolyte);
         this.produced = Map.copyOf(produced);
         this.required = Map.copyOf(required);
@@ -38,6 +40,10 @@ public final class HalfReaction {
 
     public long charge() {
         return charge;
+    }
+
+    public boolean fuel() {
+        return fuel;
     }
 
     public boolean canSupply(long batches, HalfReaction other, long otherBatches) {
@@ -67,6 +73,7 @@ public final class HalfReaction {
     public static CompoundTag encode(HalfReaction half) {
         var tag = new CompoundTag();
         tag.putString("electrolyte", half.electrolyte.name());
+        if (half.fuel) tag.putBoolean("fuel", true);
         half.produced.forEach((ion, amount) -> tag.putLong("out_" + ion.name(), amount));
         half.required.forEach((ion, amount) -> tag.putLong("in_" + ion.name(), amount));
         return tag;
@@ -79,7 +86,8 @@ public final class HalfReaction {
             if (key.startsWith("out_")) produced.put(Ions.valueOf(key.substring(4)), tag.getLongOr(key, 0));
             else if (key.startsWith("in_")) required.put(Ions.valueOf(key.substring(3)), tag.getLongOr(key, 0));
         }
-        return new HalfReaction(ElectrolyteType.valueOf(tag.getStringOr("electrolyte", "")), produced, required);
+        return new HalfReaction(ElectrolyteType.valueOf(tag.getStringOr("electrolyte", "")), produced, required,
+                tag.getBooleanOr("fuel", false));
     }
 
     public static Builder builder(ElectrolyteType electrolyte) {
@@ -88,6 +96,7 @@ public final class HalfReaction {
 
     public static final class Builder {
         private final ElectrolyteType electrolyte;
+        private boolean fuel;
         private final Map<Ions, Long> produced = new EnumMap<>(Ions.class);
         private final Map<Ions, Long> required = new EnumMap<>(Ions.class);
 
@@ -105,8 +114,13 @@ public final class HalfReaction {
             return this;
         }
 
+        public Builder fuel(boolean fuel) {
+            this.fuel = fuel;
+            return this;
+        }
+
         public HalfReaction build() {
-            return new HalfReaction(electrolyte, produced, required);
+            return new HalfReaction(electrolyte, produced, required, fuel);
         }
     }
 }

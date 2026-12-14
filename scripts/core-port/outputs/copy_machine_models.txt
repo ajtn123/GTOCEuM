@@ -19,6 +19,7 @@ src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
+src/main/resources/assets/gtoceum_core/blockstates/chemical_energy_devourer.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/blockstates/clarifier_purification_unit.json
@@ -77,6 +78,7 @@ src/main/resources/assets/gtoceum_core/blockstates/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/flocculation_purification_unit.json
+src/main/resources/assets/gtoceum_core/blockstates/fuel_cell_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_mega_turbine.json
@@ -806,6 +808,7 @@ src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
+src/main/resources/assets/gtoceum_core/items/chemical_energy_devourer.json
 src/main/resources/assets/gtoceum_core/items/chemical_plant.json
 src/main/resources/assets/gtoceum_core/items/chemical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/items/clarifier_purification_unit.json
@@ -864,6 +867,7 @@ src/main/resources/assets/gtoceum_core/items/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/flocculation_purification_unit.json
+src/main/resources/assets/gtoceum_core/items/fuel_cell_generator.json
 src/main/resources/assets/gtoceum_core/items/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/items/gas_compressor.json
 src/main/resources/assets/gtoceum_core/items/gas_mega_turbine.json
@@ -1649,6 +1653,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/par
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/chemical_energy_devourer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/chemical_energy_devourer/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/chemical_energy_devourer/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/chemical_energy_devourer/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/chemical_energy_devourer/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_plant/part_1.json
@@ -1883,6 +1892,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purific
 src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/flocculation_purification_unit/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fuel_cell_generator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_refining_complex/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_refining_complex/part_1.json
@@ -4060,6 +4070,7 @@ src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
+src/main/resources/assets/gtoceum_core/models/item/chemical_energy_devourer.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_plant.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_vapor_deposition.json
 src/main/resources/assets/gtoceum_core/models/item/clarifier_purification_unit.json
@@ -4118,6 +4129,7 @@ src/main/resources/assets/gtoceum_core/models/item/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/flocculation_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/item/fuel_cell_generator.json
 src/main/resources/assets/gtoceum_core/models/item/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/models/item/gas_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/gas_mega_turbine.json

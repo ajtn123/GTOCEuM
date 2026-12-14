@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 72 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 71 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -2221,6 +2221,21 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("chemical_energy_devourer"))
+                .inputItems(GTMultiMachines.EXTREME_COMBUSTION_ENGINE.asItem(), 4)
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 4)
+                .inputItems(GTItems.EMITTER_IV, 8)
+                .inputItems(GTItems.ELECTRIC_PUMP_IV, 8)
+                .inputItems(GTItems.FLUID_REGULATOR_EV, 16)
+                .inputItems(TagPrefix.springSmall, GTMaterials.Tungsten, 8)
+                .inputItems(TagPrefix.springSmall, GTMaterials.VanadiumGallium, 8)
+                .inputItems(GTMachines.HI_AMP_TRANSFORMER_4A[GTValues.LuV].asItem(), 8)
+                .inputItems(TagPrefix.plateDense, GTMaterials.TungstenSteel, 4)
+                .inputFluids(GTMaterials.Lubricant, 10000)
+                .outputItems(GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.asItem())
+                .EUt(7680)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("flocculation_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.StainlessSteel)

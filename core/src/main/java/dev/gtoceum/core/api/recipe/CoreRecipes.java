@@ -20,8 +20,11 @@ import org.jetbrains.annotations.Nullable;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 
 import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -40,6 +43,12 @@ public final class CoreRecipes {
 
     /** The IDs of the recipes saved by the latest {@link #add}. */
     private static final Set<Identifier> SAVED = new HashSet<>();
+    private static final List<GTRecipe> FUELS = new ArrayList<>();
+
+    /** Source generator recipes collected during this reload, before the fuel cell loader runs. */
+    public static List<GTRecipe> fuels() {
+        return List.copyOf(FUELS);
+    }
 
     private static @Nullable RecipeOutput output;
 
@@ -64,13 +73,19 @@ public final class CoreRecipes {
             public void accept(ResourceKey<Recipe<?>> id, Recipe<?> recipe, @Nullable AdvancementHolder advancement,
                                ICondition... conditions) {
                 SAVED.add(id.identifier());
-                if (recipe instanceof GTRecipe gt) ResearchTemplate.register(gt);
+                if (recipe instanceof GTRecipe gt) {
+                    ResearchTemplate.register(gt);
+                    if (gt.recipeType == GTORecipeTypes.COMBUSTION_GENERATOR_FUELS.get() ||
+                            gt.recipeType == GTORecipeTypes.GAS_TURBINE_FUELS.get() ||
+                            gt.recipeType == GTORecipeTypes.ROCKET_ENGINE_FUELS.get()) FUELS.add(gt);
+                }
                 recipeOutput.accept(id, recipe, advancement, conditions);
             }
         };
         try {
             loaders.run();
         } finally {
+            FUELS.clear();
             output = null;
         }
         GtoceumCore.LOGGER.info("Added {} recipes ported from GTOCore", SAVED.size());
