@@ -29,9 +29,9 @@ Mars returns in 2.1 (a 2026-04-07 commit removed it "will be re-added in 2.1"; t
 ## Decisions
 
 - **Rocket tiers follow Stellaris** (user decision, 2026-12-13): GTO's tiers 1–7 become rocket modules on Stellaris's rocket, and each destination requires its tier through planet requirements. Wait for 2.1 for the requirement registry and the server-side check instead of adding mixins to 2.0.11. Check that the autopilot path (`SelectPlanetPacket`) is covered.
-- **Destinations go in an independent add-on, Stellaris: Far Orbits** (`mods/far-orbits`, mod ID `far_orbits`, [repository](https://github.com/ajtn123/Stellaris-Far-Orbits)). It depends on Stellaris only. It holds what is world content: dimensions, terrain, planet blocks, skies and Stellaris planet records. It may be released on its own later.
+- **Destinations go in an independent add-on, Stellaris: Far Orbits** (`mods/stellaris-far-orbits`, mod ID `stellaris_far_orbits`, [repository](https://github.com/ajtn123/Stellaris-Far-Orbits)). It depends on Stellaris only. It holds what is world content: dimensions, terrain, planet blocks, skies and Stellaris planet records. It may be released on its own later.
 - **Everything that needs GregTech stays in core**, with Stellaris as an optional integration: the tier modules and fuels, the requirement types for GTO's discovery and unlocks, ore veins and bedrock fluids on each planet, the space machines and space conditions, suits and oxygen, recipes, research and quests. Core refers to Far Orbits' dimensions by ID only.
-- **Far Orbits' own work is LGPL-3.0, and it may ship files under other licenses that allow redistribution** (user decision, 2026-12-13), such as GTO's CC BY-NC-SA 4.0 assets and GTOCore-Main's PolyForm Noncommercial data. Each such file keeps its license and is listed in its `NOTICE.md`. Noncommercial files make Far Orbits noncommercial in practice. Its current content comes from GTOCore `3121e23` (LGPL) and Stellaris (MIT). See [Licenses](#licenses).
+- **Far Orbits' own work is LGPL-3.0, and it may ship files under other licenses that allow redistribution** (user decision, 2026-12-13), such as GTO's CC BY-NC-SA 4.0 assets and GTOCore-Main's PolyForm Noncommercial data. Each such file keeps its license and is listed in its `NOTICE.md`. Noncommercial files make Far Orbits noncommercial in practice. Its content comes from GTOCore `3121e23` (LGPL), GTOCore-Main `c63ceb70` (noncommercial), Ad Astra 1.15.21's data (MIT) and Stellaris (MIT). See [Licenses](#licenses).
 - **Order:** GTO's destinations first, then Glacio, then Venus and Mercury if Stellaris has not added them by then. Use Stellaris's Mars.
 
 ## Far Orbits
@@ -39,20 +39,22 @@ Mars returns in 2.1 (a 2026-04-07 commit removed it "will be re-added in 2.1"; t
 Done:
 
 - Ceres, Ganymede, Io, Enceladus, Titan, Pluto and Barnarda C, each with an orbit, converted from GTOCore's 1.20.1 data by `scripts/port_gto_worlds.py`. GTO's terrain is vanilla's overworld router; 26.1.2's required `preliminary_surface_level` is rebuilt the way vanilla builds it. Dimension flags became environment attributes, so water still evaporates on every surface except Barnarda C.
-- Their 13 blocks: six stones, five regoliths and ash, and Barnarda C's log and leaves, with GTO's properties.
-- Stellaris planet records in the 2.0.11 format. Gravity and temperatures are published values; Barnarda C's are chosen for gameplay. Orbits copy Stellaris's Earth orbit. No destination has oxygen.
-- Sky Aesthetics configs with GTO's sky colours and the Sun scaled by distance.
-- Checks: the GameTest `far_orbits:data` checks the data and samples each surface's terrain noise. `./gradlew runServer -Pverify` generates every destination on a dedicated server and checks terrain, surface blocks, bedrock, water evaporation and the planet records.
+- The Saturn Ring (floating rock, no orbit) and the Solar Surface (a lava sea) with its orbit, from GTOCore-Main by the same script. Ad Astra's Sky Stone became Far Orbits' own block, and Blazing Pyrotheum became lava. The Saturn Ring's meteorites (Ars Meteorites types) and the Solar Surface's tartarite blobs (a GregTech ore) need other mods and are left for core.
+- Glacio, Venus and Mercury, each with an orbit, from Ad Astra 1.15.21's MIT data by `scripts/port_ad_astra_worlds.py`. Their ores drop vanilla minerals and smelt like vanilla's. Ad Astra's mobs, structures, and calorite and ice shard ores need its items and art and are left out; vanilla basalt columns replace the infernal spires. Glacio keeps Ad Astra's breathable air; water evaporates on Venus and Mercury.
+- 30 blocks: the planets' stones, regoliths, sands and ores, Barnarda C's log and leaves, and Sky Stone, with GTO's or Ad Astra's properties.
+- Stellaris planet records in the 2.0.11 format, with planet bars. Gravity and temperatures are published values, except Barnarda C, the Saturn Ring and the Solar Surface (chosen for gameplay) and Glacio (Ad Astra's). Orbits copy Stellaris's Earth orbit.
+- Sky Aesthetics configs with GTO's sky colours and the Sun scaled by distance. Jupiter, Saturn and Charon appear over their moons and the Saturn Ring, and each orbit shows the body below.
+- Textures recoloured from Stellaris's (MIT): blocks, ores, sky bodies and planet bars.
+- Checks: the GameTest `stellaris_far_orbits:data` checks the data and samples each destination's terrain noise. `./gradlew runServer -Pverify` generates every destination on a dedicated server and checks terrain shape, surface blocks, bedrock, ores, water evaporation and the planet records.
+- Renamed (user decision, 2026-12-13): folder and jar `stellaris-far-orbits`, mod ID `stellaris_far_orbits`, display name Stellaris: Far Orbits.
 
 Not done:
 
 - `travel` and `requirements` in the planet records, when the pack moves to Stellaris 2.1.
-- The Saturn Ring and the Solar Surface with its orbit, from GTOCore-Main (PolyForm Noncommercial).
-- Glacio, then Venus and Mercury, from Ad Astra's data (MIT), with new block art.
 - GTO's own textures for the planet blocks and skies, in place of the recoloured Stellaris ones, once their provenance is settled.
-- Sky objects (planets in the sky) and planet bar textures.
+- Core: the meteorites on the Saturn Ring, tartarite on the Solar Surface, and removing the vanilla ores on Glacio, Venus and Mercury if GT ore veins replace them.
 - Core still registers its own copies of the planet blocks (`GTOBlocks`). They move to Far Orbits' IDs when core's Stellaris integration starts.
-- Nothing has been flown to yet: rocket travel, landing and return in the pack are untested.
+- Not yet seen in a client: skies, sky bodies, planet bars and textures. Nothing has been flown to yet: rocket travel, landing and return in the pack are untested.
 
 ## Licenses
 

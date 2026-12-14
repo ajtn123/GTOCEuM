@@ -30,9 +30,9 @@
     },
     {
         "name": "Stellaris: Far Orbits",
-        "project": "mods/far-orbits",
+        "project": "mods/stellaris-far-orbits",
         "task": "jar",
-        "jar": "build/libs/far-orbits-*.jar",
+        "jar": "build/libs/stellaris-far-orbits-*.jar",
         "side": "both"
     }
 ]

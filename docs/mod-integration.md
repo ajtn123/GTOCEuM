@@ -123,7 +123,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 
 | Original project or feature | Adopted alternative | Verification and follow-up |
 | --- | --- | --- |
-| Ad Astra | Stellaris 2.0.11 | The antenna and its recipe registered. GTO's destinations are in the Stellaris: Far Orbits add-on (`mods/far-orbits`), checked on a dedicated server. Tier rules, machines and recipes are left for core. [Coverage and plan](forks/stellaris.md) |
+| Ad Astra | Stellaris 2.0.11 | The antenna and its recipe registered. GTO's destinations, with Glacio, Venus and Mercury, are in the Stellaris: Far Orbits add-on (`mods/stellaris-far-orbits`), checked on a dedicated server. Tier rules, machines and recipes are left for core. [Coverage and plan](forks/stellaris.md) |
 | Advanced Backups | FTB Backups 3 26.1.2.3 | Loaded. Verify scheduled backups and a restore in a disposable world. [Pack pin](../pack/mods/ftb-backups-3.pw.toml) |
 | AdvancementNoMore | Advancement Disable 1.1.2 | Loaded. Verify namespace policy with the converted progression. [Pack pin](../pack/mods/advancementdisable.pw.toml) |
 | Armor Points ++ | Overflowing Bars 26.1.0 | The client initialized. Verify stacked health, armor, toughness, and absorption. [Pack pin](../pack/mods/overflowing-bars.pw.toml) |
