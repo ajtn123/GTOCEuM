@@ -1,0 +1,112 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// src/main/java/com/gtocore/api/electrochemistry/HalfReaction.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: Use a fixed ion set and Modern recipe data for the electroplating bath.
+package dev.gtoceum.core.api.electrochemistry;
+
+import net.minecraft.nbt.CompoundTag;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
+
+/** Recipe metadata contains stable ion names. Only the bath combines halves into runnable batches. */
+public final class HalfReaction {
+    public static final String KEY = "gtoceum_core:half_reaction";
+    private final ElectrolyteType electrolyte;
+    private final Map<Ions, Long> produced;
+    private final Map<Ions, Long> required;
+    private final long charge;
+
+    private HalfReaction(ElectrolyteType electrolyte, Map<Ions, Long> produced, Map<Ions, Long> required) {
+        this.electrolyte = Objects.requireNonNull(electrolyte);
+        this.produced = Map.copyOf(produced);
+        this.required = Map.copyOf(required);
+        charge = Math.subtractExact(charge(produced), charge(required));
+        if (charge == 0) throw new IllegalArgumentException("Half reaction must transfer charge");
+    }
+
+    private static long charge(Map<Ions, Long> amounts) {
+        long sum = 0;
+        for (var entry : amounts.entrySet()) {
+            if (entry.getValue() <= 0) throw new IllegalArgumentException("Non-positive ion amount");
+            sum = Math.addExact(sum, Math.multiplyExact(entry.getValue(), entry.getKey().charge()));
+        }
+        return sum;
+    }
+
+    public long charge() {
+        return charge;
+    }
+
+    public boolean canSupply(long batches, HalfReaction other, long otherBatches) {
+        if (electrolyte != other.electrolyte) return false;
+        for (var entry : other.required.entrySet()) {
+            if (Math.multiplyExact(produced.getOrDefault(entry.getKey(), 0L), batches) <
+                    Math.multiplyExact(entry.getValue(), otherBatches)) return false;
+        }
+        return true;
+    }
+
+    public boolean permits(HalfReaction other, MembraneType type) {
+        return required.keySet().stream().allMatch(type::permits) &&
+                other.required.keySet().stream().allMatch(type::permits) &&
+                (produced.keySet().stream().anyMatch(type::permits) || other.produced.keySet().stream().anyMatch(type::permits));
+    }
+
+    public void contribute(Map<Ions, Long> net, long batches) {
+        produced.forEach((ion, amount) -> net.merge(ion, Math.multiplyExact(amount, batches), Math::addExact));
+        required.forEach((ion, amount) -> net.merge(ion, Math.multiplyExact(-amount, batches), Math::addExact));
+    }
+
+    public static CompoundTag encode(ElectrolyteType electrolyte, IonAmount... ions) {
+        return encode(builder(electrolyte).ions(ions).build());
+    }
+
+    public static CompoundTag encode(HalfReaction half) {
+        var tag = new CompoundTag();
+        tag.putString("electrolyte", half.electrolyte.name());
+        half.produced.forEach((ion, amount) -> tag.putLong("out_" + ion.name(), amount));
+        half.required.forEach((ion, amount) -> tag.putLong("in_" + ion.name(), amount));
+        return tag;
+    }
+
+    public static HalfReaction decode(CompoundTag tag) {
+        var produced = new EnumMap<Ions, Long>(Ions.class);
+        var required = new EnumMap<Ions, Long>(Ions.class);
+        for (var key : tag.keySet()) {
+            if (key.startsWith("out_")) produced.put(Ions.valueOf(key.substring(4)), tag.getLongOr(key, 0));
+            else if (key.startsWith("in_")) required.put(Ions.valueOf(key.substring(3)), tag.getLongOr(key, 0));
+        }
+        return new HalfReaction(ElectrolyteType.valueOf(tag.getStringOr("electrolyte", "")), produced, required);
+    }
+
+    public static Builder builder(ElectrolyteType electrolyte) {
+        return new Builder(electrolyte);
+    }
+
+    public static final class Builder {
+        private final ElectrolyteType electrolyte;
+        private final Map<Ions, Long> produced = new EnumMap<>(Ions.class);
+        private final Map<Ions, Long> required = new EnumMap<>(Ions.class);
+
+        private Builder(ElectrolyteType electrolyte) {
+            this.electrolyte = electrolyte;
+        }
+
+        public Builder ions(IonAmount... amounts) {
+            for (var amount : amounts) produced.merge(amount.ion(), amount.amount(), Math::addExact);
+            return this;
+        }
+
+        public Builder requiredIons(IonAmount... amounts) {
+            for (var amount : amounts) required.merge(amount.ion(), amount.amount(), Math::addExact);
+            return this;
+        }
+
+        public HalfReaction build() {
+            return new HalfReaction(electrolyte, produced, required);
+        }
+    }
+}

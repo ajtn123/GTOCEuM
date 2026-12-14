@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 127 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 126 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -177,6 +177,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_crystallization_chamber"), new ItemStack(MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.asItem()), "ABA", "CDC", "EBE", 'A', CustomTags.UV_CIRCUITS, 'B', new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah), 'C', GTItems.FIELD_GENERATOR_LuV.asItem(), 'D', MultiBlockG.CRYSTALLIZATION_CHAMBER.asItem(), 'E', GTItems.SENSOR_LuV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("solar_heat_collector"), new ItemStack(GTOBlocks.SOLAR_HEAT_COLLECTOR_PIPE_CASING.asItem()), "AAA", "BBB", "CCC", 'A', new ItemStack(Items.TINTED_GLASS.asItem()), 'B', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Steel), 'C', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Silver));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("electroplating_bath"), new ItemStack(MultiBlockH.ELECTROPLATING_BATH.asItem()), "ABA", "CDC", "EFE", 'A', GCYMBlocks.ELECTROLYTIC_CELL.asItem(), 'B', CustomTags.IV_CIRCUITS, 'C', GTOBlocks.CHEMICAL_GRADE_GLASS.asItem(), 'D', GTBlocks.HERMETIC_CASING_IV.asItem(), 'E', GTItems.ELECTRIC_PUMP_IV.asItem(), 'F', GTItems.ELECTRIC_MOTOR_IV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("atomizing_condenser"), new ItemStack(MultiBlockH.ATOMIZING_CONDENSER.asItem()), "ABA", "CDC", "EFE", 'A', CustomTags.IV_CIRCUITS, 'B', GTItems.ELECTRIC_PUMP_EV.asItem(), 'C', new MaterialEntry(TagPrefix.wireGtDouble, GTMaterials.TungstenSteel), 'D', GTItems.FLUID_REGULATOR_EV.asItem(), 'E', GTBlocks.CASING_ALUMINIUM_FROSTPROOF.asItem(), 'F', new MaterialEntry(TagPrefix.ring, GTMaterials.TungstenSteel));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("thermo_press"), MultiBlockH.THERMO_PRESS.asStack(), "ABA", "CDC", "EFE", 'A', GTItems.ELECTRIC_PISTON_IV.asStack(), 'B', CustomTags.IV_CIRCUITS, 'C', new MaterialEntry(TagPrefix.pipeLargeFluid, GTMaterials.Titanium), 'D', GTItems.ELECTRIC_MOTOR_IV.asStack(), 'E', new MaterialEntry(TagPrefix.ingot, GTOMaterials.StructuralSteelQ690), 'F', GTBlocks.HERMETIC_CASING_IV.asStack());

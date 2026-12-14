@@ -8,8 +8,8 @@
 //   Modern 8's tag prefix builder offers in their place.
 // - Tooltip lines use plain translatable components in place of GTOLib's Tips formatting; their colours are in the
 //   language files.
-// - Left out until their parts are ported: the ore prefixes for planet and modded stones (worldgen), ion membranes
-//   (electrochemistry), connecting rods (the bio-oscillation generator), the radioactive halo renderer of particle
+// - Left out until their parts are ported: the ore prefixes for planet and modded stones (worldgen),
+//   connecting rods (the bio-oscillation generator), the radioactive halo renderer of particle
 //   sources, excited targets and breeder rods.
 // - init()'s changes to GregTech's tiny dust, small dust and hot ingot conditions are in modifyGregTechPrefixes(),
 //   which runs in GregTech Modern's PostMaterialEvent, once GregTech's prefixes are registered. needSmall() counts
@@ -33,6 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
+import dev.gtoceum.core.api.electrochemistry.IonMembrane;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.NO_SMASHING;
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -45,6 +46,30 @@ public final class GTOTagPrefix {
     private static final MaterialIconType STAINLESS_STEEL_TARGET_ICON = new MaterialIconType("stainless_steel_target");
     private static final MaterialIconType ZIRCONIUM_CARBIDE_TARGET_ICON = new MaterialIconType("zirconium_carbide_target");
     private static final MaterialIconType BREEDER_ROD_ICON = new MaterialIconType("breeder_rod");
+    private static final MaterialIconType ION_MEMBRANE_ICON = new MaterialIconType("membrane_electrode");
+
+    public static final TagPrefixEntry ION_MEMBRANE = REGISTRATE.tagPrefix("ion_membrane")
+            .idPattern("%s_ion_membrane").defaultTagPath("ion_membranes/%s").unformattedTagPath("ion_membranes")
+            .materialAmount(GTValues.M).materialIconType(ION_MEMBRANE_ICON).unificationEnabled(true).generateItem(true)
+            .itemConstructor((properties, prefix, material) -> new TagPrefixItem(properties.durability(
+                    IonMembrane.maxDamage(material)), prefix, material) {
+                @Override
+                public Component getDescription() {
+                    String key = switch (IonMembrane.of(material).type()) {
+                        case PROTON -> "tag_prefix.gtoceum_core.proton_membrane";
+                        case CATION -> "tag_prefix.gtoceum_core.cation_membrane";
+                        case ANION -> "tag_prefix.gtoceum_core.anion_membrane";
+                    };
+                    return Component.translatable(key, material.getLocalizedName());
+                }
+            })
+            .tooltip((mat, list) -> {
+                var membrane = IonMembrane.of(mat);
+                list.add(Component.translatable("gtoceum_core.membrane.recipe.duration_multiplier", membrane.durationMultiplier()));
+                list.add(Component.translatable("gtoceum_core.membrane.recipe.energy_multiplier", membrane.euMultiplier()));
+            })
+            .generationCondition(mat -> mat.hasFlag(GTOMaterialFlags.GENERATE_ION_MEMBRANE))
+            .register();
 
     public static final TagPrefixEntry CATALYST = REGISTRATE.tagPrefix("catalyst")
             .tooltip((mat, list) -> {

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 129 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 125 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -76,8 +76,74 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("lapotronic_energy_orb_cluster"))
+                .inputItems(GTItems.EXTREME_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.plate, GTMaterials.Europium, 8)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTItems.ENERGY_LAPOTRONIC_ORB, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 2)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 16)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 8)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 8)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 8)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 8)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 8)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Platinum, 64)
+                .inputItems(TagPrefix.bolt, GTMaterials.Naquadah, 16)
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Polytetrafluoroethylene)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 5))
+                .outputItems(GTItems.ENERGY_LAPOTRONIC_ORB_CLUSTER)
+                .addCondition(new ResearchCondition(ResearchNode.require("high_density_energy_storage")))
+                .EUt(80000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_module"))
+                .inputItems(GTItems.ELITE_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Europium, 8)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .inputItems(GTItems.ENERGY_LAPOTRONIC_ORB_CLUSTER, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 2)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 12)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 12)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 12)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 12)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 12)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Ruridit, 64)
+                .inputItems(TagPrefix.bolt, GTMaterials.Trinium, 16)
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Graphene)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 10))
+                .outputItems(GTItems.ENERGY_MODULE)
+                .addCondition(new ResearchCondition(ResearchNode.require("high_density_energy_storage")))
+                .EUt(100000)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("ultimate_battery"))
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Darmstadtium, 16)
+                .inputItems(CustomTags.UHV_CIRCUITS, 16)
+                .inputItems(GTItems.ENERGY_CLUSTER, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 4)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT_WAFER, 64)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT_WAFER, 64)
+                .inputItems(GTOItems.COOLANT_CELL_60K, 16)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 64)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 64)
+                .inputItems(TagPrefix.bolt, GTMaterials.Neutronium, 64)
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 40))
+                .inputFluids(GTMaterials.Polybenzimidazole, 2304)
+                .inputFluids(GTMaterials.Naquadria.getFluid(L * 18))
+                .outputItems(GTItems.ULTIMATE_BATTERY)
+                .EUt(300000)
+                .addCondition(new ResearchCondition(ResearchNode.require("ultimate_energy_storage")))
+                .duration(2000)
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("advanced_data_access_hatch"))
                 .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.LuV])
@@ -1128,6 +1194,29 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_cluster"))
+                .inputItems(GTItems.WETWARE_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.plate, GTMaterials.Americium, 16)
+                .inputItems(CustomTags.UV_CIRCUITS, 4)
+                .inputItems(GTItems.ENERGY_MODULE, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 2)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 16)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 16)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Osmiridium, 64)
+                .inputItems(TagPrefix.bolt, GTMaterials.Naquadria, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTMaterials.Polybenzimidazole, 576)
+                .inputFluids(GTOMaterials.MarM200Steel, 288)
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolousPolyolefinSulfonate)
+                .outputItems(GTItems.ENERGY_CLUSTER)
+                .EUt(200000)
+                .duration(1400)
+                .addCondition(new ResearchCondition(ResearchNode.require("high_density_energy_storage")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("luv_wireless_energy_unit"))
                 .inputItems(GTOBlocks.IV_WIRELESS_ENERGY_UNIT.asItem())

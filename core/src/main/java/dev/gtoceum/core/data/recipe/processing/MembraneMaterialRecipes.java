@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 21 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import net.minecraft.world.item.ItemStack;
@@ -276,6 +275,14 @@ public final class MembraneMaterialRecipes {
                 .duration(1200)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("nafion"))
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer)
+                .inputItems(dustSmall, Amprosium)
+                .inputFluids(SulfuricAcid, 1000)
+                .inputFluids(DistilledWater, 1000)
+                .outputItems(GTOItems.NAFION)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .duration(1200).EUt(VA[UV]).save(CoreRecipes.output());
     }
 
     private static void biomaterials() {
@@ -335,8 +342,187 @@ public final class MembraneMaterialRecipes {
     }
 
     private static void membrane() {
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("sdbhic_resin_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.SDBHICResin, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
+                .inputItems(Items.SPONGE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.SDBHICResin)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polypyrrole_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.Polypyrrole, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.Polypyrrole)
+                .inputItems(Items.SPONGE)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyvinylidene_fluoride_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.PolyvinylideneFluoride, 16)
+                .inputItems(GTOTagPrefix.CATALYST, Silver)
+                .inputItems(Items.SPONGE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolyvinylideneFluoride)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polytetrafluoroethylene_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTMaterials.Polytetrafluoroethylene, 16)
+                .inputItems(GTOTagPrefix.CATALYST, Nickel)
+                .inputItems(Items.SPONGE.asItem())
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Polytetrafluoroethylene)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("graphene_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTMaterials.Graphene, 16)
+                .inputItems(GTOTagPrefix.CATALYST, Platinum)
+                .inputItems(Items.SPONGE.asItem())
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Graphene)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polous_polyolefin_sulfonate_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.PolousPolyolefinSulfonate, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.TitaniumDioxideNanotubes)
+                .inputItems(Items.SPONGE.asItem())
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolousPolyolefinSulfonate)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("perfluorosulfonic_acid_polytetrafluoroethylene_copolymer_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
+                .inputItems(Items.SPONGE.asItem())
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyvinyl_alcohol_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.PolyvinylAlcohol, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.NanoScaleTungsten)
+                .inputItems(Items.SPONGE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolyvinylAlcohol)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ce_ox_poly_dopamine_reinforced_polytetrafluoroethylene_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.CeOxPolyDopamineReinforcedPolytetrafluoroethylene, 16)
+                .inputItems(GTOTagPrefix.CATALYST, Hafnium)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.CeOxPolyDopamineReinforcedPolytetrafluoroethylene)
+                .inputItems(GTOItems.NAFION)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("nanocrack_regulated_self_humidifying_composite_material_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.NanocrackRegulatedSelfHumidifyingCompositeMaterial, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumTriphenylphosphineChloride)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.NanocrackRegulatedSelfHumidifyingCompositeMaterial)
+                .inputItems(GTOItems.NAFION)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("sulfonated_polyether_ether_ketone_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.SulfonatedPolyetherEtherKetone, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.BisCyclopentadienylHafniumOxide)
+                .inputItems(GTOItems.AEROGRAPHENE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.SulfonatedPolyetherEtherKetone)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyacrylamide_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.Polyacrylamide, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.BisCyclopentadienylHafniumOxide)
+                .inputItems(GTOItems.AEROGRAPHENE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.Polyacrylamide)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("boron_oxygen_framework_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.BoronOxygenFramework, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.NanoScaleRhenium)
+                .inputItems(GTOItems.NAFION)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.BoronOxygenFramework)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyimide_ion_membrane"))
+                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Copper)
+                .inputItems(GTOItems.AEROGRAPHENE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.Polyimide)
+                .inputFluids(GTOMaterials.Polyimide, 576)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polybenzimidazole_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTMaterials.Polybenzimidazole, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.CoAcAbCatalyst)
+                .inputItems(GTOItems.AEROGRAPHENE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Polybenzimidazole)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polysulfone_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.Polysulfone, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.AmberGoldNanoFusilli)
+                .inputItems(GTOItems.NAFION)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.Polysulfone)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polysulfone_polyvinylpyrrolidone_blend_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.PolysulfonePolyvinylpyrrolidoneBlend, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.DMAP)
+                .inputItems(GTOItems.NAFION)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolysulfonePolyvinylpyrrolidoneBlend)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("bpdc_ni_ppy_hydrogel_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.BPDCNiPPYHydrogel, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.DMAP)
+                .inputItems(GTOItems.NAFION)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.BPDCNiPPYHydrogel)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("metallochaperone_biomaterial_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.MetallochaperoneBiomaterial, 16)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.ProtonPumpATPSynthase)
+                .inputItems(GTOItems.NAFION)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.MetallochaperoneBiomaterial)
+                .inputFluids(GTOMaterials.Polyimide, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyacrylic_acid_ion_membrane"))
+                .inputItems(TagPrefix.foil, GTOMaterials.PolyacrylicAcid, 16)
+                .inputItems(GTOTagPrefix.CATALYST, Palladium)
+                .inputItems(Items.SPONGE)
+                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolyacrylicAcid)
+                .inputFluids(GTMaterials.Polycaprolactam, 144)
+                .EUt(8168L)
+                .duration(600)
+                .save(CoreRecipes.output());
     }
 }

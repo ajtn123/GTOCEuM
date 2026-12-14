@@ -124,7 +124,7 @@ Not ported yet:
 
 `GTOTagPrefix` registers 35 of GTOCore's item forms through the core's registrate. Most of GTOCore's builder calls carry over unchanged:
 - catalysts, which last 10,000 uses;
-- nanites and contaminable nanites, milled forms, curved plates;
+- ion exchange membranes for 20 materials, nanites and contaminable nanites, milled forms and curved plates
 - the six machine component parts;
 - rough blanks (a block), bricks, flakes, artificial gems, coins, crystal seeds, superconductor bases, particle sources;
 - the target bases, targets and excited targets, breeder rods and depleted breeder rods;
@@ -142,7 +142,6 @@ Not ported yet:
 | Part | When |
 | --- | --- |
 | The ore prefixes for planet and modded stones | Step 7, with the stones |
-| Ion membranes | With the electrochemistry machines |
 | Connecting rods | With the bio-oscillation generator |
 | The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
 
@@ -244,7 +243,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,421 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,472 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -352,7 +351,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **783 machines** across 156 multiblocks and 627 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 209 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **786 machines** across 157 multiblocks and 629 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 206 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -383,6 +382,18 @@ GameTests:
 - `gtoceum_core:gto_water_purification_upper` forms the extreme temperature fluctuation unit and checks a second of liquid helium cooling, the laser's first lens and the degasser's requested fluids;
 - `gtoceum_core:gto_coil_temperature` forms the vacuum drying furnace and checks its temperature, coil parallel, temperature check and voltage bonus;
 - `gtoceum_core:gto_brick_kiln` forms the brick kiln and checks it runs the brick furnace recipes without energy.
+
+### Electrochemistry
+
+The electroplating bath runs one balanced pair of half reactions per batch. Looking at the controller, place input hatches on opposite sides of the top layer. Its center strip accepts outputs and exactly one membrane hatch. The basic hatch holds one membrane. The advanced hatch holds nine and selects a compatible membrane automatically.
+
+For a first cycle, supply 2,000 mB of hydrogen on one side and 1,000 mB of oxygen on the other. Install a proton exchange membrane, provide power and maintenance, and leave room for 2,000 mB of water. A cation membrane cannot substitute for a proton membrane.
+
+The converter stores the electrolyte and produced and required ion amounts on each recipe. The bath reads the current recipe map and checks each side independently. Opposite charges determine the smallest whole batch counts. Repeated ion demands add up and the other side must supply them. After those demands are met, remaining ions can yield water, hydrochloric acid, salt or sodium hydroxide, in that order. At least one constituent must cross the membrane.
+
+The bath checks scaled inputs and output space before starting. It spends one durability point when it takes the inputs. Membrane material changes duration and EU/t. The `gto_electrochemistry` GameTest checks 20 materials, 21 half reactions, both hatch sizes, side isolation, blocked outputs, a full powered cycle and the product of combining excess ions.
+
+Parallel hatch scaling, the giant workstation, flow fuel cells and the ion display in recipe viewers remain open. The ordinary bath uses the original structure and GregTech's standard machine UI.
 
 ### Research
 

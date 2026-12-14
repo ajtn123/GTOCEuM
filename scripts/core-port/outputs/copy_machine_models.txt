@@ -3,6 +3,7 @@ src/main/resources/assets/gtoceum_core/blockstates/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
+src/main/resources/assets/gtoceum_core/blockstates/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/blockstates/algae_farm.json
 src/main/resources/assets/gtoceum_core/blockstates/atomic_energy_excitation_plant.json
@@ -43,6 +44,7 @@ src/main/resources/assets/gtoceum_core/blockstates/dissolution_core.json
 src/main/resources/assets/gtoceum_core/blockstates/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_cooking.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_implosion_compressor.json
+src/main/resources/assets/gtoceum_core/blockstates/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/blockstates/element_copying.json
 src/main/resources/assets/gtoceum_core/blockstates/energy_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/engraving_laser_plant.json
@@ -438,6 +440,7 @@ src/main/resources/assets/gtoceum_core/blockstates/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_large_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/rotor_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/sps_crafting.json
@@ -786,6 +789,7 @@ src/main/resources/assets/gtoceum_core/items/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
+src/main/resources/assets/gtoceum_core/items/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/items/algae_farm.json
 src/main/resources/assets/gtoceum_core/items/atomic_energy_excitation_plant.json
@@ -826,6 +830,7 @@ src/main/resources/assets/gtoceum_core/items/dissolution_core.json
 src/main/resources/assets/gtoceum_core/items/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/items/electric_cooking.json
 src/main/resources/assets/gtoceum_core/items/electric_implosion_compressor.json
+src/main/resources/assets/gtoceum_core/items/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/items/element_copying.json
 src/main/resources/assets/gtoceum_core/items/energy_data_holder.json
 src/main/resources/assets/gtoceum_core/items/engraving_laser_plant.json
@@ -1221,6 +1226,7 @@ src/main/resources/assets/gtoceum_core/items/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/items/rocket_large_turbine.json
 src/main/resources/assets/gtoceum_core/items/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/rotor_hatch.json
+src/main/resources/assets/gtoceum_core/items/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/items/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/items/sps_crafting.json
@@ -1582,6 +1588,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabric
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_semipermeable_membrane_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_semipermeable_membrane_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_1.json
@@ -1744,6 +1752,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_c
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_compressor/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_compressor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_compressor/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electroplating_bath.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electroplating_bath/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electroplating_bath/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electroplating_bath/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electroplating_bath/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_1.json
@@ -3055,6 +3068,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/
 src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rotor_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/semipermeable_membrane_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/semipermeable_membrane_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_1.json
@@ -4022,6 +4037,7 @@ src/main/resources/assets/gtoceum_core/models/item/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
+src/main/resources/assets/gtoceum_core/models/item/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/item/algae_farm.json
 src/main/resources/assets/gtoceum_core/models/item/atomic_energy_excitation_plant.json
@@ -4062,6 +4078,7 @@ src/main/resources/assets/gtoceum_core/models/item/dissolution_core.json
 src/main/resources/assets/gtoceum_core/models/item/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/models/item/electric_cooking.json
 src/main/resources/assets/gtoceum_core/models/item/electric_implosion_compressor.json
+src/main/resources/assets/gtoceum_core/models/item/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/models/item/element_copying.json
 src/main/resources/assets/gtoceum_core/models/item/energy_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/engraving_laser_plant.json
@@ -4457,6 +4474,7 @@ src/main/resources/assets/gtoceum_core/models/item/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_large_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/rotor_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/models/item/sps_crafting.json

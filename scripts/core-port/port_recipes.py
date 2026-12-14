@@ -296,6 +296,10 @@ def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    if source == 'classified/ElectroPlating.java':
+        # Preserve the entire ion declaration, including chained builders and repeated ion entries.
+        text = replace_calls(text, '.halfReaction(',
+                             lambda args, _, end: (f'.addData(HalfReaction.KEY, HalfReaction.encode({args}))', end))
     if source == 'misc/ComponentRecipes.java':
         text = component_recipes(text)
     if source == 'research/ScanningRecipes.java':

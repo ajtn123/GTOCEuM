@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 11 machines and 26 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 10 machines and 29 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 
 import dev.gtoceum.core.common.data.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.KerrNewmanHomogenizer;
 
@@ -459,6 +461,36 @@ public final class MultiBlockH {
                             .where('Q', GTOPredicates.frame(GTMaterials.Europium)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/cleanroom"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ELECTROPLATING_BATH = multiblock("electroplating_bath", "电镀池", ElectrochemicalMachine::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .recipeTypes(GTORecipeTypes.ELECTROPLATING_RECIPES)
+            .block(GTBlocks.CASING_PTFE_INERT)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("electroplating_bath").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_PTFE_INERT.get())
+                                    .or(abilities(INPUT_ENERGY))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(abilities(PARALLEL_HATCH)))
+                            .wherePart('I', blocks(GTBlocks.CASING_PTFE_INERT.get())
+                                    .or(abilities(IMPORT_ITEMS))
+                                    .or(abilities(IMPORT_FLUIDS)))
+                            .wherePart('J', blocks(GTBlocks.CASING_PTFE_INERT.get())
+                                    .or(abilities(EXPORT_ITEMS))
+                                    .or(abilities(EXPORT_FLUIDS))
+                                    .or(machines(GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get(), GTOMachines.ADVANCED_SEMIPERMEABLE_MEMBRANE_HATCH.get()).setExactLimit(1)))
+                            .where('B', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('C', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene))
+                            .where('D', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('E', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('F', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('G', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('H', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
     // 雾化冷凝器

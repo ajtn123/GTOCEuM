@@ -8,15 +8,15 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 22 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
-
-
-
-
+import dev.gtoceum.core.api.electrochemistry.ElectrolyteType;
+import dev.gtoceum.core.api.electrochemistry.HalfReaction;
+import dev.gtoceum.core.api.electrochemistry.IonAmount;
+import dev.gtoceum.core.api.electrochemistry.Ions;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -37,10 +37,207 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ELECTROPLATING_RECIPES
 public class ElectroPlating {
 
     public static void init() {
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_oxidation"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.PROTON, 2)))
+                .inputFluids(Hydrogen, 1000).duration(200).EUt(30).save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("oxygen_reduction"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.HYDROXIDE, 4)))
+                .inputFluids(Oxygen, 1000).inputFluids(Water, 2000).duration(200).EUt(30).save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("oxygen_reduction_acidic"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(HalfReaction.builder(ElectrolyteType.WATER).requiredIons(new IonAmount(Ions.PROTON, 4)).build()))
+                .inputFluids(Oxygen, 1000).outputFluids(Water.getFluid(2000)).duration(200).EUt(30).save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("sodium_oxidation"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.MOLTEN_SALT, new IonAmount(Ions.SODIUM, 1)))
+                .inputItems(dust, Sodium).duration(200).EUt(30).save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("chlorine_reduction"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.CHLORIDE, 2)))
+                .inputFluids(Chlorine, 1000).duration(200).EUt(30).save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("supercritical_carbon_dioxide"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.SUPERCRITICAL_FLUID)
+                                .requiredIons(new IonAmount(Ions.SUPERCRITICAL_OXYGEN, 2L))
+                                .build()))
+                .inputItems(TagPrefix.dust, GTMaterials.ActivatedCarbon)
+                .outputFluids(GTOMaterials.SupercriticalCarbonDioxide.getFluid(3000))
+                .EUt(400L)
+                .duration(100)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("aniline"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.ORGANIC)
+                                .requiredIons(new IonAmount(Ions.PROTON, 6L))
+                                .build()))
+                .notConsumable(GTItems.CARBON_FIBER_PLATE.asItem())
+                .inputFluids(GTMaterials.Nitrobenzene.getFluid(1000))
+                .outputFluids(GTOMaterials.Aniline.getFluid(1000))
+                .EUt(40L)
+                .duration(10)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("acetaldehyde"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.ORGANIC)
+                                .ions(new IonAmount(Ions.PROTON, 2L))
+                                .build()))
+                .notConsumable(ChemicalHelper.getItem(TagPrefix.plate, GTMaterials.Platinum))
+                .inputFluids(GTMaterials.Ethanol.getFluid(1000))
+                .outputFluids(GTOMaterials.Acetaldehyde.getFluid(1000))
+                .EUt(40L)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("titanium_nanotube_precursor"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.ORGANIC, new IonAmount(Ions.PROTON, 2)))
+                .inputItems(foil, Titanium, 16)
+                .notConsumable(foil, Platinum, 16)
+                .inputFluids(GTOMaterials.DiethyleneGlycol.getFluid(96 * 16))
+                .inputFluids(GTOMaterials.AmmoniumBifluorideSolution, 1600)
+                .inputFluids(GTMaterials.DistilledWater, 1600)
+                .outputItems(dust, GTOMaterials.TitaniumNanotubePrecursor)
+                .outputFluids(GTOMaterials.DiethyleneGlycol.getFluid(72 * 16))
+                .outputFluids(GTMaterials.HydrofluoricAcid.getFluid(72 * 16))
+                .EUt(60)
+                .duration(5400)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("chlorine"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .ions(new IonAmount(Ions.SODIUM, 4L))
+                                .build()))
+                .notConsumable(ChemicalHelper.getItem(TagPrefix.plate, GTMaterials.Platinum))
+                .inputFluids(GTMaterials.SaltWater.getFluid(1000))
+                .outputFluids(GTMaterials.Chlorine.getFluid(1000))
+                .outputFluids(RegistriesUtils.getFluidStack("minecraft:water", 1000))
+                .EUt(40L)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("rhodium_plated_palladium_ingot"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .requiredIons(new IonAmount(Ions.RHODIUM, 2L))
+                                .build()))
+                .inputItems(TagPrefix.plate, GTMaterials.Palladium, 6)
+                .inputItems(TagPrefix.dust, GTMaterials.AmmoniumChloride, 2)
+                .outputItems(TagPrefix.ingot, GTMaterials.RhodiumPlatedPalladium, 8)
+                .notConsumableFluid(RegistriesUtils.getFluidStack("minecraft:water", 1000))
+                .outputFluids(GTMaterials.Ammonia.getFluid(2000))
+                .EUt(7680L)
+                .duration(2400)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("rhodium_plating"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .ions(new IonAmount(Ions.RHODIUM, 1L))
+                                .build()))
+                .inputItems(TagPrefix.plate, GTMaterials.Rhodium)
+                .chancedInput(GTOMaterials.TrisHydrochlorideSolution.getFluid(1000), 20)
+                .EUt(7680L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("eutron_reflector"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.MOLTEN_SALT)
+                                .requiredIons(new IonAmount(Ions.BERYLLIUM, 4L))
+                                .build()))
+                .inputItems(TagPrefix.plate, GTMaterials.Ruridit)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenCarbide, 2)
+                .outputItems(GTItems.NEUTRON_REFLECTOR)
+                .inputFluids(GTMaterials.TinAlloy, 9216)
+                .outputFluids(GTMaterials.TinAlloy.getFluid(4608))
+                .EUt(7500L)
+                .duration(20)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("beryllium_plating"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.MOLTEN_SALT)
+                                .ions(new IonAmount(Ions.BERYLLIUM, 2L))
+                                .build()))
+                .inputItems(TagPrefix.plate, GTMaterials.Beryllium, 3)
+                .inputFluids(GTMaterials.Aluminium, 432)
+                .outputFluids(GTMaterials.Beryllium.getFluid(144))
+                .outputFluids(GTMaterials.Aluminium.getFluid(288))
+                .EUt(120L)
+                .duration(4000)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("emerald_plating"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.MOLTEN_SALT)
+                                .ions(new IonAmount(Ions.BERYLLIUM, 3L))
+                                .build()))
+                .notConsumable(TagPrefix.plate, GTMaterials.Platinum)
+                .inputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride, 6)
+                .inputItems(TagPrefix.gem, GTMaterials.Emerald)
+                .outputItems(TagPrefix.dust, GTMaterials.SiliconDioxide, 6)
+                .outputItems(TagPrefix.dust, GTOMaterials.Cryolite)
+                .EUt(120L)
+                .duration(4000)
+                .save(CoreRecipes.output());
 
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("nano_gold_deposited_carbon_nanotube_dust"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.PROTON, 1), new IonAmount(Ions.CHLORIDE, 4)))
+                .inputItems(TagPrefix.dust, GTOMaterials.EtchedCarbonNanotube)
+                .outputItems(TagPrefix.dust, GTOMaterials.NanoGoldDepositedCarbonNanotube)
+                .inputFluids(GTOMaterials.ChloroauricAcid, 1000)
+                .EUt(129600)
+                .duration(1296)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("bipyridine"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.ORGANIC, new IonAmount(Ions.PROTON, 2)))
+                .notConsumable(TagPrefix.foil, GTMaterials.Graphene, 16)
+                .inputFluids(GTOMaterials.Pyridine, 2000)
+                .outputFluids(GTOMaterials.Bipyridine.getFluid(2000))
+                .EUt(400)
+                .duration(150)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("hydroquinone"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.ORGANIC)
+                                .requiredIons(new IonAmount(Ions.PROTON, 2L))
+                                .build()))
+                .notConsumable(GTItems.CARBON_FIBER_PLATE.asItem())
+                .inputFluids(GTOMaterials.ParaBenzoquinone, 1000)
+                .outputFluids(GTOMaterials.Hydroquinone.getFluid(1000))
+                .EUt(120L)
+                .duration(4000)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("tetrahydrofuran"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.ORGANIC)
+                                .requiredIons(new IonAmount(Ions.PROTON, 4L))
+                                .build()))
+                .notConsumable(GTItems.CARBON_FIBER_PLATE.asItem())
+                .inputFluids(GTOMaterials.Acetylene, 1000)
+                .inputFluids(GTMaterials.Formaldehyde, 2000)
+                .outputFluids(GTOMaterials.Tetrahydrofuran.getFluid(1000))
+                .EUt(480L)
+                .duration(120)
+                .save(CoreRecipes.output());
 
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("prussian_blue_copper_i_nanotubes_dust"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .ions(new IonAmount(Ions.HYDROXIDE, 1L))
+                                .build()))
+                .inputItems(TagPrefix.dust, GTMaterials.PrussianBlue)
+                .inputItems(TagPrefix.dust, GTMaterials.CupricOxide)
+                .outputItems(TagPrefix.dust, GTOMaterials.PrussianBlueCopperINanotubes, 2)
+                .notConsumableFluid(GTMaterials.DistilledWater.getFluid(1000))
+                .EUt(400L)
+                .duration(150)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("cycle_of_blossoms_solvent"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .requiredIons(new IonAmount(Ions.ANIMIUM, 4L))
+                                .build()))
+                .inputItems(GTOItems.COLORFUL_MYSTICAL_FLOWER)
+                .inputFluids(GTMaterials.SulfuricAcid, 1000)
+                .inputFluids(GTOMaterials.FractalPetalSolvent, 250)
+                .outputFluids(GTOMaterials.CycleofBlossomsSolvent.getFluid(1000))
+                .chancedOutput(GTOMaterials.FractalPetalSolvent.getFluid(250), 9000)
+                .EUt(120)
+                .duration(3264)
+                .save(CoreRecipes.output());
     }
 }

@@ -16,9 +16,9 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
-
-
-
+import dev.gtoceum.core.api.electrochemistry.ElectrolyteType;
+import dev.gtoceum.core.api.electrochemistry.IonAmount;
+import dev.gtoceum.core.api.electrochemistry.Ions;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 42 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 41 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -91,6 +91,20 @@ final class AssemblyLineA {
                 .inputFluids(GTMaterials.PCBCoolant, 1000)
                 .EUt(420)
                 .addCondition(new ResearchCondition(ResearchNode.require("computation_array")))
+                .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("catalysis_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTOMachines.ADVANCED_CATALYST_HATCH.asItem())
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Graphene)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM)
+                .inputItems(GTItems.SENSOR_ZPM)
+                .outputItems(ExResearchMachines.CATALYSIS_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("chemical_plant_environment_control")))
                 .duration(400)
                 .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_data_holder"))

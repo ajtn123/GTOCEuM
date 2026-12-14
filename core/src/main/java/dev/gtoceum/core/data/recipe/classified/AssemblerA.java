@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 40 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 37 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -59,7 +59,27 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.CHEMICAL_BATH_RECIPES;
 final class AssemblerA {
 
     public static void init() {
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_semipermeabl42e_membrane_hatch"))
+                .inputItems(GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.asItem())
+                .inputItems(GTOBlocks.AMPROSIUM_PIPE_CASING.asItem())
+                .inputItems(TagPrefix.plate, GTOMaterials.Polysulfone, 4)
+                .inputItems(GTItems.SENSOR_UHV, 2)
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.UHV].asItem())
+                .outputItems(GTOMachines.ADVANCED_SEMIPERMEABLE_MEMBRANE_HATCH.asItem())
+                .EUt(7680L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_semipermeable_membrane_hatch"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Polytetrafluoroethylene)
+                .inputItems(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.asItem())
+                .inputItems(TagPrefix.plate, GTMaterials.Polybenzimidazole, 4)
+                .inputItems(GTItems.SENSOR_IV, 2)
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.IV].asItem())
+                .outputItems(GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.asItem())
+                .EUt(7680L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
 
@@ -680,6 +700,17 @@ final class AssemblerA {
                 .outputItems(GTItems.COVER_SOLAR_PANEL_IV)
                 .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:gelid_cryotheum"), (int) (3000)))
                 .EUt(30720)
+                .duration(200)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ion_activity_sensor"))
+                .inputItems(GTOMachines.PH_SENSOR.asItem())
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Platinum, 2)
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Polytetrafluoroethylene, 2)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.CalciumOxideCeramic, 4)
+                .inputItems(GTItems.SENSOR_EV, 2)
+                .outputItems(GTOMachines.ION_ACTIVITY_SENSOR.asItem())
+                .inputFluids(GTMaterials.DistilledWater, 1000)
+                .EUt(480)
                 .duration(200)
                 .save(CoreRecipes.output());
 

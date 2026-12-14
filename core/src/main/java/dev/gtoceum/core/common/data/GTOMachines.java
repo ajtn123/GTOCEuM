@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 72 machines, 63 builder calls and 4 other statements.
+// - Left out until what they use is ported: 70 machines, 64 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -424,6 +424,19 @@ public final class GTOMachines {
             .allRotation()
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+    public static final MachineEntry<MachineDefinition> SEMIPERMEABLE_MEMBRANE_HATCH = machine("semipermeable_membrane_hatch", "半透膜仓", SemipermeableMembraneHatch::new)
+            .tier(IV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("radiation_hatch")
+            .register();
+    public static final MachineEntry<MachineDefinition> ADVANCED_SEMIPERMEABLE_MEMBRANE_HATCH = machine("advanced_semipermeable_membrane_hatch", "高级半透膜仓", AdvancedSemipermeableMembraneHatch::new)
+            .langValue("Advanced Ion Membrane Hatch")
+            .tier(UHV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("radiation_hatch")
             .register();
     public static final MachineEntry<MachineDefinition> TISSUE_SENSOR = machine("tissue_sensor", "组织传感器", SensorPartMachine::new)
             .tier(ZPM)

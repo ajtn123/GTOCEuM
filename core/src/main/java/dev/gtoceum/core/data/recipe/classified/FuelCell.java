@@ -13,11 +13,11 @@ package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import dev.gtoceum.core.api.electrochemistry.ElectrolyteType;
+import dev.gtoceum.core.api.electrochemistry.HalfReaction;
+import dev.gtoceum.core.api.electrochemistry.IonAmount;
 
-
-
-
-
+import dev.gtoceum.core.api.electrochemistry.Ions;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
