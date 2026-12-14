@@ -20,19 +20,49 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 /** Server-side access to the team's research queue until the technology tree screen is available. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class ResearchCommand {
+    private static final int PAGE_SIZE = 10;
+
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         var slot = Commands.argument("slot", IntegerArgumentType.integer(1));
+        var info = Commands.literal("info");
         for (var node : ResearchNode.values()) {
             slot.then(Commands.literal(node.getSerializedName()).executes(ctx -> change(ctx, node)));
+            info.then(Commands.literal(node.getSerializedName()).executes(ctx -> details(ctx, node)));
         }
-        event.getDispatcher().register(Commands.literal("gto_research").executes(ResearchCommand::list)
+        int pages = Math.ceilDiv(ResearchNode.values().size(), PAGE_SIZE);
+        event.getDispatcher().register(Commands.literal("gto_research").executes(ctx -> list(ctx, 1))
+                .then(Commands.argument("page", IntegerArgumentType.integer(1, pages))
+                        .executes(ctx -> list(ctx, IntegerArgumentType.getInteger(ctx, "page"))))
+                .then(info)
                 .then(Commands.literal("start").then(slot))
                 .then(Commands.literal("cancel").then(Commands.argument("slot", IntegerArgumentType.integer(1))
                         .executes(ctx -> change(ctx, null)))));
     }
 
-    private static int list(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+    private static int details(CommandContext<CommandSourceStack> ctx, ResearchNode node) throws CommandSyntaxException {
+        var source = ctx.getSource();
+        var player = source.getPlayerOrException();
+        var team = TeamResearch.team(player.getUUID());
+        if (team == null) return 0;
+        var history = TeamResearch.get(source.getLevel());
+        player.sendSystemMessage(Component.literal(node.getSerializedName() +
+                (node.unlocked(history, team) ? " (unlocked)" : " (locked)")));
+        for (var parent : node.prerequisites()) {
+            player.sendSystemMessage(Component.literal((parent.unlocked(history, team) ? "Completed " : "Requires ") +
+                    parent.getSerializedName()));
+        }
+        for (var entry : node.requirements().values().entrySet()) {
+            player.sendSystemMessage(Component.literal(entry.getKey().getSerializedName() + " " +
+                    history.points(team).get(entry.getKey()) + "/" + entry.getValue()));
+        }
+        String key = node.discoveryKey();
+        player.sendSystemMessage(Component.literal((history.scanned(team, key) ? "Scanned " : "Scan for discount ") + key));
+        player.sendSystemMessage(Component.literal(history.work(team, node) + "/" + node.requiredWork(history, team) + " CWU"));
+        return 1;
+    }
+
+    private static int list(CommandContext<CommandSourceStack> ctx, int page) throws CommandSyntaxException {
         var source = ctx.getSource();
         var player = source.getPlayerOrException();
         var team = TeamResearch.team(player.getUUID());
@@ -40,7 +70,10 @@ public final class ResearchCommand {
         var history = TeamResearch.get(source.getLevel());
         var slots = ResearchQueue.get(source.getLevel()).slots(team);
         player.sendSystemMessage(Component.literal("Team research points " + history.points(team).values()));
-        for (var node : ResearchNode.values()) {
+        var nodes = ResearchNode.values();
+        player.sendSystemMessage(Component.literal("Research " + page + "/" + Math.ceilDiv(nodes.size(), PAGE_SIZE) +
+                "   /gto_research <page>   /gto_research info <node>"));
+        for (var node : nodes.stream().skip((long) (page - 1) * PAGE_SIZE).limit(PAGE_SIZE).toList()) {
             String status = node.unlocked(history, team) ? "unlocked" :
                     !node.prerequisitesMet(history, team) ? "missing prerequisites" :
                     history.work(team, node) >= node.requiredWork(history, team) ? "needs research points" :

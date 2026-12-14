@@ -27,6 +27,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import argument, split_args  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
+import port_research  # noqa: E402
 
 REVISION = 'c63ceb70'
 GTO_ROOT = pathlib.Path(sys.argv[1])
@@ -38,7 +39,7 @@ REPORT = CORE.parent / 'docs/core-port-recipes.md'
 SCRIPT = pathlib.Path(__file__).parent
 
 # GTOCore's own recipe loaders, under data/recipe/. Not yet: GTOCore's copies of GregTech's loaders (gtm/, the
-# generated/ handlers, misc/ComponentRecipes and RecipeFilter), which need each change checked against GregTech
+# generated/ handlers, low tier ComponentRecipes and RecipeFilter), which need each change checked against GregTech
 # Modern 8, and the loaders for other mods (magic/, mod/, ae2/, builder/).
 SOURCES = sorted(
     [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
@@ -46,11 +47,11 @@ SOURCES = sorted(
     + [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/research').glob('*.java')]
     + ['generated/DyeRecipes.java', 'generated/ElementCopying.java', 'generated/GlassRecipe.java',
        'generated/PetrochemRecipes.java', 'generated/RadiationHatchRecipes.java', 'generated/WoodRecipes.java',
-       'misc/SpaceStationRecipes.java', 'FuelRecipe.java', 'GCYRecipes.java', 'GTMTRecipe.java', 'HatchRecipe.java',
+       'misc/SpaceStationRecipes.java', 'misc/ComponentRecipes.java', 'FuelRecipe.java', 'GCYRecipes.java', 'GTMTRecipe.java', 'HatchRecipe.java',
        'MEHatchRecipes.java', 'MachineRecipe.java', 'MiscRecipe.java', 'OpticalRecipe.java', 'OrganRecipes.java',
        'Temporary.java'])
 # The GTOCore loaders Data.commonInit runs, in its order, that are ported here
-ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'GTMTRecipe', 'GCYRecipes', 'MachineRecipe', 'MiscRecipe',
+ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentRecipes', 'GTMTRecipe', 'GCYRecipes', 'MachineRecipe', 'MiscRecipe',
                 'misc.SpaceStationRecipes', 'OrganRecipes', 'FuelRecipe', 'processing.BrineRecipes',
                 'processing.MembraneMaterialRecipes', 'processing.NaquadahProcess', 'processing.PlatGroupMetals',
                 'processing.CompositeMaterialsProcessing', 'generated.ElementCopying', 'processing.StoneDustProcess',
@@ -265,10 +266,38 @@ def port_tag_prefixes(text):
     return text
 
 
+def component_recipes(text):
+    """Keep the research-dependent families. Lower tiers continue to use GregTech's own recipes."""
+    text = (text[:text.index('        componentULV();')] +
+            text[text.index('        assembly_line(LuV,'):text.index('        componentMAX();')] +
+            '    }\n\n' + text[text.index('    private static void assembly_line('):])
+    text = add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry')
+    text = add_import(text, 'dev.gtoceum.core.api.research.ResearchNode')
+    text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
+    text = text.replace('Material... material', 'MaterialRegistryEntry... material')
+    text = text.replace('VN[tier].toLowerCase()', 'VNL[tier]')
+    text = text.replace('CraftingComponents.FLUID_REGULATOR.get(tier)', 'FLUID_REGULATORS[tier]')
+    text = text.replace('CraftingComponents.INTEGRATED_CONTROL_CORE.get(tier)',
+                        'RegistriesUtils.getItem("gtoceum_core:" + VNL[tier] + "_integrated_control_core")')
+    entries = {'MOTOR': 'ELECTRIC_MOTORS', 'CONVEYOR': 'CONVEYOR_MODULES', 'PUMP': 'ELECTRIC_PUMPS',
+               'PISTON': 'ELECTRIC_PISTONS', 'ROBOT_ARM': 'ROBOT_ARMS', 'EMITTER': 'EMITTERS',
+               'SENSOR': 'SENSORS', 'FIELD_GENERATOR': 'FIELD_GENERATORS'}
+    for name, field in entries.items():
+        text = text.replace(f'(Item) {name}.get(tier)', f'{field}[tier].asItem()')
+        # Match Modern's recipe paths so CoreRecipes removes only the counterparts we actually emit.
+        path = 'arm' if name == 'ROBOT_ARM' else name.lower()
+        text = text.replace(f'String.format("{path}_%s"', f'String.format("{field[:-1].lower()}_%s"')
+    text = re.sub(r'if \(ComponentInAssemblyLines\[tier] != null\) (\w+)\.researchNode\(ComponentInAssemblyLines\[tier]\);',
+                  r'\1.addCondition(new ResearchCondition(ResearchNode.component(tier)));', text)
+    return re.sub(r'[ \t]+$', '', text, flags=re.M)
+
+
 def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    if source == 'misc/ComponentRecipes.java':
+        text = component_recipes(text)
     if source == 'research/ScanningRecipes.java':
         # Missing items must never turn into a scan for the common barrier fallback.
         text = re.sub(r'RegistriesUtils\.getItem\(("[\w.:/-]+")\)', r'\1', text)
@@ -277,16 +306,23 @@ def port(source, index, known):
         text = add_import(text, 'dev.gtoceum.core.api.research.scanning.DataScanningManager')
         text = text.replace('.CWUt(4L << (i * 2))', '.CWUt(4 << (i * 2))')
     if source == 'classified/AssemblyLine.java':
+        # GTOCore's data/CraftingComponents.java extends PIPE_NORMAL beyond Modern's normal tiers.
+        # Resolve these here to avoid the default bronze pipe above UHV.
+        for tier, material in zip(('UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX'),
+                                  ['GTMaterials.Neutronium'] * 2 + ['GTOMaterials.Enderium'] * 2 +
+                                  ['GTOMaterials.HeavyQuarkDegenerateMatter'] * 2):
+            text = text.replace(f'GTCraftingComponents.PIPE_NORMAL.get({tier})',
+                                f'TagPrefix.pipeNormalFluid, {material}')
         # The storage component is registered only with the AE2 fork. Never substitute a barrier in standalone.
         text = text.replace('ASSEMBLY_LINE_RECIPES.builder("data_center")',
                             'if (dev.gtoceum.core.GtoceumCore.hasAE2Fork()) ASSEMBLY_LINE_RECIPES.builder("data_center")')
         text = text.replace('GTOItems.CELL_COMPONENT_16M, 8', 'RegistriesUtils.getItem("gtoceum_core:cell_component_16m"), 8')
-    # Only translate nodes that have a working unlock path. Keep reporting the rest.
-    gates = ('DataBase', 'ComputationArray', 'ScanStation', 'LaserFoundations', 'NuclearPhysics',
-             'DataCenter', 'TokamakFusionReactor2', 'TokamakFusionReactor3',
-             'SuperConductingMaterialResearch', 'SupercriticalPhaseBasicResearch', 'TokamakFusionReactor')
-    gated = re.sub(r'\.researchNode\((?:BaseNodes\.)?(' + '|'.join(gates) + r')\)',
-                   r'.addCondition(new ResearchCondition(ResearchNode.\1))', text)
+    # Keep unknown nodes unconverted so the compiler reports their recipes as omitted.
+    def gate(match):
+        key = RESEARCH_IDS.get(match[1])
+        return f'.addCondition(new ResearchCondition(ResearchNode.require("{key}")))' if key else match[0]
+
+    gated = re.sub(r'\.researchNode\((?:\w+\.)?(\w+(?:\[\w+])?)\)', gate, text)
     if gated != text:
         text = add_import(gated, 'dev.gtoceum.core.api.research.ResearchNode')
         text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
@@ -758,7 +794,8 @@ def report(ported):
 
 
 def main():
-    global CLASSPATH
+    global CLASSPATH, RESEARCH_IDS
+    RESEARCH_IDS = port_research.generate(GTO, CORE_JAVA / 'dev/gtoceum/core/api/research/ResearchBranches.java', REVISION)
     CLASSPATH = classpath()
     write_data_keys()
     index = class_index(CLASSPATH)

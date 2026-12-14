@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 10 machines, 94 builder calls and 2 other statements.
+// - Left out until what they use is ported: 10 machines, 92 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -72,6 +72,7 @@ import static dev.gtoceum.core.api.pattern.GTOPredicates.autoIOAbilities;
 import static dev.gtoceum.core.common.block.BlockMap.CALMAP;
 import static dev.gtoceum.core.common.block.BlockMap.SCMAP;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
+import static dev.gtoceum.core.common.data.machines.ExResearchMachines.CATALYSIS_DATA_HOLDER;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 
 public final class MultiBlockA {
@@ -384,7 +385,8 @@ public final class MultiBlockA {
                             .where('a', controller(definition))
                             .wherePart('b', blocks(GTBlocks.CASING_PTFE_INERT.get())
                                     .setMinGlobalLimited(60)
-                                    .or(abilities(GTOPartAbility.CATALYST_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(GTOPartAbility.CATALYST_HATCH).setMaxGlobalLimited(1)
+                                            .or(machines(CATALYSIS_DATA_HOLDER.get()).setMaxGlobalLimited(1, 0)))
                                     .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
                                     .or(GTOPredicates.autoAccelerateAbilities(definition.getRecipeTypes()))
                                     .or(abilities(MAINTENANCE).setExactLimit(1)))
@@ -664,7 +666,8 @@ public final class MultiBlockA {
                     .symbols(Symbols.create()
                             .where('A', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
                             .wherePart('B', blocks(GTBlocks.CASING_PTFE_INERT.get())
-                                    .or(abilities(GTOPartAbility.CATALYST_HATCH).setMaxGlobalLimited(2))
+                                    .or(abilities(GTOPartAbility.CATALYST_HATCH).setMaxGlobalLimited(2)
+                                            .or(machines(CATALYSIS_DATA_HOLDER.get()).setMaxGlobalLimited(1, 0)))
                                     .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
                                     .or(abilities(MAINTENANCE).setExactLimit(1)))
                             .where('C', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))

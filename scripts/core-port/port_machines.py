@@ -196,6 +196,9 @@ def port(source, index, known):
     text = pr.port_imports(text, index, known)
     # The controller validates the research holder's facing when it forms.
     text = text.replace('blockDirection(RESEARCH_HOLDER.get(), RelativeDirection.FRONT)', 'machines(RESEARCH_HOLDER)')
+    if source == 'machines/ExResearchMachines.java':
+        # The sampler has its own predicate. Advertising it as a dynamo consumes Modern's one output slot.
+        text = text.replace('            .abilities(OUTPUT_ENERGY, OUTPUT_LASER)\n', '')
     text = re.sub(r'\n{3,}', '\n\n', text)
     text = re.sub(r'\bResourceLocation\b', 'Identifier', text)
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)

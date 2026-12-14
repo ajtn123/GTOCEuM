@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 24 machines, 11 builder calls and 1 other statement.
+// - Left out until what they use is ported: 17 machines, 26 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -169,6 +169,54 @@ public final class ExResearchMachines {
     /////////////////////////////////////
     // *********** 研究机器 *********** //
     /////////////////////////////////////
+
+    public static final MachineEntry<MachineDefinition> CATALYSIS_DATA_HOLDER = machine("catalysis_data_holder", "催化采样支架", SimpleResearchTagPartMachine.create(ResearchTag.CATALYSIS, 1024))
+            .langValue("Catalysis Sampling Holder")
+            .tier(LuV)
+            .allRotation()
+            .renderer(() -> new OverlayTieredActiveMachineRenderer(LuV, GTCEu.id("block/machine/part/object_holder"),
+                    GTCEu.id("block/machine/part/object_holder_active")))
+            .notAllowSharedTooltips()
+            .register();
+    public static final MachineEntry<MachineDefinition> THERMODYNAMIC_DATA_HOLDER = machine("thermodynamic_data_holder", "热力学采样支架", SimpleResearchTagPartMachine.create(ResearchTag.THERMODYNAMICS, 1024))
+            .langValue("Thermodynamic Sampling Holder")
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ENERGY_DATA_HOLDER = machine("energy_data_holder", "能源采样支架", SimpleResearchTagPartMachine.create(ResearchTag.ENERGY, 1024))
+            .langValue("Energy Sampling Holder")
+            .tier(LuV)
+            .allRotation()
+            .renderer(() -> new OverlayTieredActiveMachineRenderer(LuV, GTCEu.id("block/machine/part/object_holder"),
+                    GTCEu.id("block/machine/part/object_holder_active")))
+            .notAllowSharedTooltips()
+            .register();
+    public static final MachineEntry<MachineDefinition> INTERSTELLAR_ENGINEERING_DATA_HOLDER = machine("interstellar_engineering_data_holder", "星际工程采样支架", SimpleResearchTagPartMachine.create(ResearchTag.INTERSTELLAR_ENGINEERING, 256))
+            .langValue("Interstellar Engineering Sampling Holder")
+            .tier(UV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .register();
+    public static final MachineEntry<MachineDefinition> STORAGE_DATA_HOLDER = machine("storage_data_holder", "数据存储采样支架", SimpleResearchTagPartMachine.create(ResearchTag.DATA_STORAGE, 256))
+            .langValue("Data Storage Sampling Holder")
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .register();
+    public static final MachineEntry<MachineDefinition> BIOLOGY_DATA_HOLDER = machine("biology_data_holder", "生物采样支架", SimpleResearchTagPartMachine.create(ResearchTag.BIOLOGY, 256))
+            .langValue("Biology Sampling Holder")
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .register();
+    public static final MachineEntry<MachineDefinition> OPTICAL_DATA_HOLDER = machine("optical_data_holder", "光学采样支架", SimpleResearchTagPartMachine.create(ResearchTag.OPTICS, 256))
+            .langValue("Optical Sampling Holder")
+            .tier(UHV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .register();
 
     public static final MachineEntry<MachineDefinition> RESEARCH_HOLDER = machine("research_holder", "样本解析支架", ResearchHolderMachine::new)
             .langValue("Sample Analysis Holder")

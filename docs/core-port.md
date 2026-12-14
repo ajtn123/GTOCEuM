@@ -244,7 +244,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,186 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,407 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -265,7 +265,7 @@ The normal preset emits 4,186 recipe IDs in the staged pack including the separa
 - `TagUtils` maps the tags whose names changed: Forge's `cobblestone` and `stone` are the common `cobblestones` and `stones`, and GregTech Modern 8 names Plutonium `plutonium_239`.
 
 **Not yet ported:**
-- GTOCore's copies of GregTech's loaders (`gtm/`, the `generated/` handlers, `ForEachMaterial`, `GenerateDisassembly`, `misc/ComponentRecipes`) and `RecipeFilter`. Each copy needs a check for deliberate gameplay changes against GregTech Modern 8's loaders;
+- GTOCore's copies of GregTech's loaders (`gtm/`, the `generated/` handlers, `ForEachMaterial`, `GenerateDisassembly`, the lower tiers and MAX batch recipes in `misc/ComponentRecipes`) and `RecipeFilter`. Each copy needs a check for deliberate gameplay changes against GregTech Modern 8's loaders;
 - other mods’ recipes (`magic/`, `mod/`, `builder/`) and the remaining [AE2 variants](core-ae.md#survival-recipes)
 - recipe conditions, recipe categories and research.
 
@@ -352,7 +352,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **775 machines** across 156 multiblocks and 619 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 217 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **782 machines** across 156 multiblocks and 626 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 210 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -394,9 +394,15 @@ Scan the Data Bank and accumulate 14 data storage points and 120 computation poi
 
 Use `/gto_research` to see team points, progress and numbered data centers. Use `/gto_research start <slot> <node>` to assign a formed center and `/gto_research cancel <slot>` to release it. Unloading a center pauses its work. Breaking it removes its slot. Earned computation stays with the team. Each center needs a computation receiver, PCB coolant and power. LuV glass allows 16 CWU/t before the data slot bonus, doubling each glass tier. Every 20 working ticks use 100 mB of coolant. Scanning the previous fusion reactor discounts the work for tiers II and III by 92% under normal rules.
 
-The port covers eleven technology nodes. Nine gate recipes directly. The rest of the technology tree, its screen, Standard Template Construct export, data center overclocking, the stored recipe bonus and power-loss refunds remain open.
+Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 69 registered nodes. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost.
+
+Scan the IV field generator for LuV components and the IV energy input hatch for LuV energy input and output. The component casing chain requires its corresponding component technology and the previous casing from ZPM onward. Assembly points start at ZPM and energy points at UV in their respective casing and hatch chains. Assembler, circuit assembler, assembly line and assembler module outputs earn four assembly points when no explicit scan reward overrides them. The first scan after a recipe reload rebuilds this index.
+
+Seven additional sampling holders share a team-bound, capacity-limited buffer. Energy samplers fit dedicated positions on mega turbines and the large and hyper reactors. Each completed run above 4,194,304 EU/t earns points after 900 continuous ticks. A sampler needs a separate power output. Chemical plants and complexes support catalyst sampling. The catalysis and optical holder crafting recipes still need missing parts. Storage, thermal, biology, interstellar and optical sampling still need their host machines or modules. The remaining tree, its screen, Standard Template Construct export, data center overclocking, the stored recipe bonus and power-loss refunds remain open.
 
 The `gto_research` GameTest uses actual scanner lookup and output, checks concurrent discoveries and team isolation, and forms the station. It advances scanner and station completion directly. The `gto_research_queue` test powers an HPCA, samples a crystal and transfers computation through an optical cable to a formed center. It checks EU and coolant consumption, point thresholds, saved progress and slot ownership across dimensions.
+
+`gto_research_branches` checks saved names, 64-bit work totals, assembly rewards, component prerequisites and energy hatch unlocks. The recipe smoke test checks all 64 LuV through OpV assembly line component replacements. `gto_energy_sampling` forms a Large Naquadah Reactor with a dynamo and a sampling holder, advances a synthetic generator recipe through warm-up and checks the resulting crystal and fractional points.
 
 ### Wireless energy
 

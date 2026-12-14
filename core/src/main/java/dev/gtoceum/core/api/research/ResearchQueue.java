@@ -11,7 +11,6 @@ import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -27,7 +26,7 @@ public final class ResearchQueue extends SavedData {
         private static final Codec<Slot> CODEC = RecordCodecBuilder.create(i -> i.group(
                 UUIDUtil.CODEC.fieldOf("team").forGetter(Slot::team),
                 GlobalPos.CODEC.fieldOf("position").forGetter(Slot::position),
-                StringRepresentable.fromEnum(ResearchNode::values).optionalFieldOf("target").forGetter(Slot::target))
+                ResearchNode.CODEC.optionalFieldOf("target").forGetter(Slot::target))
                 .apply(i, Slot::new));
     }
 

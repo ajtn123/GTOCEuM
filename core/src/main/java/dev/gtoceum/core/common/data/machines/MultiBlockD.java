@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 23 machines, 20 builder calls and 3 other statements.
+// - Left out until what they use is ported: 23 machines, 20 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -71,6 +71,8 @@ import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static dev.gtoceum.core.api.machine.part.GTOPartAbility.*;
 import static dev.gtoceum.core.common.block.BlockMap.SEPMMAP;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
+import static dev.gtoceum.core.common.data.machines.ExResearchMachines.CATALYSIS_DATA_HOLDER;
+import static dev.gtoceum.core.common.data.machines.ExResearchMachines.INTERSTELLAR_ENGINEERING_DATA_HOLDER;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredMultis;
 

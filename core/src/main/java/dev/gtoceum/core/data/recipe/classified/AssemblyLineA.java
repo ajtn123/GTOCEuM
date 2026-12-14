@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 47 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 42 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -75,7 +75,7 @@ final class AssemblyLineA {
                 .inputFluids(GTOMaterials.TungstenAlloyYW3, 2304)
                 .EUt(30720)
                 .duration(400)
-                .addCondition(new ResearchCondition(ResearchNode.SupercriticalPhaseBasicResearch))
+                .addCondition(new ResearchCondition(ResearchNode.require("supercritical_phase_basic_research")))
                 .save(CoreRecipes.output());
 
 
@@ -90,7 +90,74 @@ final class AssemblyLineA {
                 .outputItems(ExResearchMachines.COMPUTATIONAL_DATA_HOLDER)
                 .inputFluids(GTMaterials.PCBCoolant, 1000)
                 .EUt(420)
-                .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
+                .addCondition(new ResearchCondition(ResearchNode.require("computation_array")))
+                .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTItems.VOLTAGE_COIL_ZPM, 4)
+                .inputItems(TagPrefix.plateDense, GTMaterials.SteelMagnetic, 4)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .inputItems(GTItems.COVER_ENERGY_DETECTOR_ADVANCED, 4)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 4)
+                .outputItems(ExResearchMachines.ENERGY_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_flux_analysis")))
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("thermodynamic_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTOMachines.HEAT_SENSOR.asItem())
+                .inputItems(GTItems.SENSOR_LuV, 4)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .outputItems(ExResearchMachines.THERMODYNAMIC_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("thermodynamics")))
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("storage_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTOItems.DATA_CRYSTAL_MK1)
+                .inputItems(GTItems.NAND_MEMORY_CHIP, 8)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .inputItems(GTItems.SENSOR_ZPM)
+                .outputItems(ExResearchMachines.STORAGE_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("data_storage_iteration")))
+                .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("interstellar_engineering_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_CORE.asItem())
+                .inputItems(GTItems.GRAVI_STAR, 4)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .inputItems(GTItems.SENSOR_UV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Pikyonium, 8)
+                .outputItems(ExResearchMachines.INTERSTELLAR_ENGINEERING_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
+                .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("biology_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.asItem(), 4)
+                .inputItems(GTItems.STEM_CELLS, 16)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .inputItems(GTItems.SENSOR_ZPM)
+                .outputItems(ExResearchMachines.BIOLOGY_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .inputFluids(GTMaterials.SterileGrowthMedium, 1000)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("wetware_tech")))
                 .duration(400)
                 .save(CoreRecipes.output());
     }

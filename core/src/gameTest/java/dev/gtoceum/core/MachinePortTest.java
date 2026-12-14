@@ -33,6 +33,8 @@ import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.machine.multiblock.part.research.ResearchHolderMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.research.SimpleResearchTagPartMachine;
+import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.DataCenter;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.ScanningStationMachine;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
@@ -157,7 +159,7 @@ public final class MachinePortTest {
     /** The multiblocks the converter keeps at GTOCore c63ceb70; docs/core-port-machines.md lists the rest. */
     private static final int MIN_PORTED_MULTIBLOCKS = 156;
     /** The single-block machines the converter keeps at GTOCore c63ceb70, one per tier. */
-    private static final int MIN_PORTED_SINGLE_BLOCKS = 619;
+    private static final int MIN_PORTED_SINGLE_BLOCKS = 626;
 
     private MachinePortTest() {}
 
@@ -221,6 +223,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
+            tests.register(GtoceumCore.id("gto_research_branches"), MachinePortTest::checkResearchBranches);
+            tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
         });
@@ -1037,7 +1041,7 @@ public final class MachinePortTest {
                 "Looking up a scan must never unlock its discovery");
         logic.findAndHandleRecipe();
         logic.onRecipeFinish();
-        helper.assertTrue(condition.check(gate, logic) && !ResearchNode.ScanStation.unlocked(history, other),
+        helper.assertTrue(condition.check(gate, logic) && !ResearchNode.require("scan_station").unlocked(history, other),
                 "Completing the prerequisite unlocks the earlier discovery only for its owner");
         scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
         scanner.importItems.setStackInSlot(0, blank.copy());
@@ -1086,7 +1090,95 @@ public final class MachinePortTest {
         var saved = TeamResearch.CODEC.encodeStart(ops, history).getOrThrow();
         var restored = TeamResearch.CODEC.parse(ops, saved).getOrThrow();
         helper.assertTrue(restored.points(team).get(ResearchTag.MECHANICS) == 1 &&
-                ResearchNode.ScanStation.unlocked(restored, team), "Team points and discoveries survive serialization");
+                ResearchNode.require("scan_station").unlocked(restored, team), "Team points and discoveries survive serialization");
+        helper.succeed();
+    }
+
+    private static void checkEnergySampling(GameTestHelper helper) {
+        var owner = java.util.UUID.randomUUID();
+        var team = TeamResearch.team(owner);
+        var generator = (ElectricMultiblockMachine) form(helper, GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.get(),
+                new BlockPos(16, 13, 16));
+        helper.assertTrue(generator.isFormed(), "The large reactor must accept an energy sampling holder " +
+                generator.getDefaultPatternState().getErrors().stream().map(error ->
+                        error instanceof com.gregtechceu.gtceu.api.multiblock.error.SinglePredicateError count ?
+                                count.debugName + " " + count.type + " " + count.actualCount :
+                                error.getClass().getSimpleName()).toList());
+        generator.setOwnerUUID(owner);
+        var sampler = generator.getParts().stream().filter(SimpleResearchTagPartMachine.class::isInstance)
+                .map(SimpleResearchTagPartMachine.class::cast).findFirst().orElseThrow();
+        sampler.setOwnerUUID(owner);
+        var inventory = sampler.getInventory();
+        var blank = GTOItems.DATA_CRYSTAL_MK1.asStack();
+        inventory.setStackInSlot(0, blank.copy());
+        SimpleResearchTagPartMachine.collect(generator, ResearchTag.CATALYSIS, 1);
+        helper.assertTrue(DataCrystal.read(inventory.getStackInSlot(0)) == null, "The holder must ignore other domains");
+        var logic = generator.getRecipeLogic();
+        var recipe = GTORecipeTypes.LARGE_NAQUADAH_REACTOR_RECIPES.recipeBuilder(GtoceumCore.id("sampling_test"))
+                .duration(901).EUt(-16_777_216L).build();
+        logic.setupRecipe(recipe);
+        for (int tick = 0; tick < 901; tick++) logic.handleRecipeWorking();
+        helper.assertTrue(logic.getTotalContinuousRunningTime() == 901, "The reactor must generate power through warm-up");
+        helper.assertTrue(DataCrystal.read(inventory.getStackInSlot(0)) == null, "Only completed runs give samples");
+        logic.onRecipeFinish();
+        var data = DataCrystal.read(inventory.getStackInSlot(0));
+        helper.assertTrue(data != null && team.equals(data.team()) && data.points().get(ResearchTag.ENERGY) == 4,
+                "A warmed reactor producing 4^12 EU/t must yield four energy points");
+        var foreign = new DataCrystal(java.util.UUID.randomUUID(), ResearchPoints.EMPTY);
+        inventory.setStackInSlot(0, foreign.write(blank));
+        SimpleResearchTagPartMachine.collect(generator, ResearchTag.ENERGY, 0.75);
+        helper.assertTrue(foreign.equals(DataCrystal.read(inventory.getStackInSlot(0))), "Never relabel a foreign crystal");
+        inventory.setStackInSlot(0, blank.copy());
+        SimpleResearchTagPartMachine.collect(generator, ResearchTag.ENERGY, 0.25);
+        helper.assertTrue(DataCrystal.read(inventory.getStackInSlot(0)).points().get(ResearchTag.ENERGY) == 1,
+                "Fractional data carries over between samples");
+        helper.succeed();
+    }
+
+    private static void checkResearchBranches(GameTestHelper helper) {
+        var history = TeamResearch.get(helper.getLevel());
+        var owner = java.util.UUID.randomUUID();
+        var team = TeamResearch.team(owner);
+        var ops = com.mojang.serialization.JsonOps.INSTANCE;
+        helper.assertTrue(ResearchNode.values().size() >= 69, "The component and energy trees must be registered");
+        for (var node : ResearchNode.values()) {
+            var saved = ResearchNode.CODEC.encodeStart(ops, node).getOrThrow();
+            helper.assertTrue(ResearchNode.CODEC.parse(ops, saved).getOrThrow() == node,
+                    "Every node must resolve by its saved name");
+        }
+        helper.assertTrue(ResearchNode.require("ultimate_battery6").requiredWork(history, team) == 4_718_592_000L,
+                "High tier work must not overflow 32 bits");
+        var pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos, GTMachines.SCANNER[GTValues.LuV].get().getBlock());
+        var machine = (SimpleTieredMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        machine.setOwnerUUID(owner);
+        var logic = machine.getRecipeLogic();
+        var motor = recipe(helper, "assembly_line/electric_motor_luv");
+        var gate = motor.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
+        helper.assertFalse(gate.check(motor, logic), "A new team cannot make LuV components");
+        var field = DataScanningManager.sample(GTItems.FIELD_GENERATOR_IV.asItem());
+        history.recordScan(team, field.key(), field.group());
+        helper.assertTrue(gate.check(motor, logic), "Scanning the IV field generator unlocks LuV components");
+        helper.assertTrue(DataScanningManager.sample(GTItems.ELECTRIC_MOTOR_LuV.asItem()).reward()
+                .get(ResearchTag.ASSEMBLY) == 4, "Assembly line outputs earn four assembly points");
+        var casing = ResearchNode.require("component_casing7");
+        history.contribute(team, casing, Long.MAX_VALUE);
+        helper.assertTrue(history.work(team, casing) == 0, "Cannot skip the previous casing or component tier");
+        var next = DataScanningManager.sample(GTItems.FIELD_GENERATOR_LuV.asItem());
+        history.recordScan(team, next.key(), next.group());
+        history.contribute(team, ResearchNode.require("component_casing6"), Long.MAX_VALUE);
+        history.contribute(team, casing, Long.MAX_VALUE);
+        helper.assertFalse(casing.unlocked(history, team), "The ZPM casing needs assembly points after computation");
+        history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.ASSEMBLY, 64)));
+        helper.assertTrue(casing.unlocked(history, team), "64 assembly points unlock the ZPM casing");
+        var hatch = recipe(helper, "assembly_line/energy_hatch_luv");
+        var hatchGate = hatch.conditions.stream().filter(ResearchCondition.class::isInstance).findFirst().orElseThrow();
+        helper.assertFalse(hatchGate.check(hatch, logic), "Components alone cannot unlock energy hatches");
+        var iv = DataScanningManager.sample(GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].asItem());
+        history.recordScan(team, iv.key(), iv.group());
+        helper.assertTrue(hatchGate.check(hatch, logic), "The IV input hatch unlocks LuV energy IO");
+        machine.setOwnerUUID(java.util.UUID.randomUUID());
+        helper.assertFalse(hatchGate.check(hatch, logic), "Changing teams must recheck the recipe gate");
         helper.succeed();
     }
 
@@ -1142,7 +1234,7 @@ public final class MachinePortTest {
             helper.assertTrue(queue.slots(team).size() == 1 && queue.slots(team).getFirst().position().equals(pos),
                     "A placed data center binds one team slot");
             queue.bind(team, remote);
-            var node = ResearchNode.ScanStation;
+            var node = ResearchNode.require("scan_station");
             helper.assertFalse(queue.start(team, pos, node, history), "The queue enforces prerequisites");
             var hatch = DataScanningManager.sample(GTResearchMachines.DATA_ACCESS_HATCH.asItem());
             history.recordScan(team, hatch.key(), hatch.group());
@@ -1186,9 +1278,9 @@ public final class MachinePortTest {
             var bank = DataScanningManager.sample(GTResearchMachines.DATA_BANK.asItem());
             history.recordScan(team, bank.key(), bank.group());
             history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.DATA_STORAGE, 14, ResearchTag.COMPUTATION, 119)));
-            helper.assertFalse(ResearchNode.DataCenter.unlocked(history, team), "Both research thresholds are required");
+            helper.assertFalse(ResearchNode.require("data_in_research").unlocked(history, team), "Both research thresholds are required");
             history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.COMPUTATION, 1)));
-            helper.assertTrue(ResearchNode.DataCenter.unlocked(history, team), "The last point unlocks the data center");
+            helper.assertTrue(ResearchNode.require("data_in_research").unlocked(history, team), "The last point unlocks the data center");
             // Let normal machine ticks run through both 100 mB batches and stall without a third.
             helper.runAfterDelay(44, () -> {
                 helper.assertTrue(history.work(team, node) == 160 && tank.getFluidInTank(0).isEmpty() &&
@@ -1363,6 +1455,16 @@ public final class MachinePortTest {
             var pos = entry.getKey().offset(offset);
             if (definition == ExResearchMachines.DATA_CENTER.get()) {
                 state = dataCenterBlock(pos.subtract(controller.getBlockPos()), state);
+            } else if (definition == GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.get()) {
+                var side = controller.getFrontFacing().getClockWise();
+                if (pos.equals(controller.getBlockPos().relative(side))) {
+                    state = ExResearchMachines.ENERGY_DATA_HOLDER.get().getBlock().defaultBlockState();
+                } else if (pos.equals(controller.getBlockPos().relative(side.getOpposite()))) {
+                    state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.OpV].get().getBlock().defaultBlockState();
+                } else if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()) ||
+                        PartAbility.OUTPUT_LASER.isApplicable(state.getBlock())) {
+                    state = GTOBlocks.HYPER_MECHANICAL_CASING.get().defaultBlockState();
+                }
             } else if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
                 state = arrayBlock(pos.subtract(controller.getBlockPos()), state);
             }

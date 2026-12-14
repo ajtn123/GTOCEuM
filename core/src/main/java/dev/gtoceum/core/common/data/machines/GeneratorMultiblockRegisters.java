@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine, 9 builder calls and 2 other statements.
+// - Left out until what they use is ported: 1 machine, 8 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -250,6 +250,7 @@ public final class GeneratorMultiblockRegisters {
                                         .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(8))
                                         .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2))
                                         .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(4))
+                                        .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
                                         .or(machines(GTOMachines.ROTOR_HATCH.get()).setMaxGlobalLimited(1)))
                                 .where('D', controller(definition))
                                 .where('E', blocks(gear.get()))

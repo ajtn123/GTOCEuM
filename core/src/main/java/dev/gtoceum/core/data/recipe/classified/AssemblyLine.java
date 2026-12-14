@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 190 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 129 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -86,7 +86,7 @@ final class AssemblyLine {
                 .outputItems(GTResearchMachines.ADVANCED_DATA_ACCESS_HATCH)
                 .inputFluids(GTMaterials.SolderingAlloy, L << 2)
                 .inputFluids(GTMaterials.Polybenzimidazole, L << 2)
-                .addCondition(new ResearchCondition(ResearchNode.DataCenter))
+                .addCondition(new ResearchCondition(ResearchNode.require("data_in_research")))
                 .duration(400).EUt(6000).save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("network_switch"))
@@ -101,7 +101,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy, L << 2)
                 .inputFluids(GTMaterials.Polybenzimidazole, L << 2)
                 .outputItems(GTResearchMachines.NETWORK_SWITCH)
-                .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
+                .addCondition(new ResearchCondition(ResearchNode.require("computation_array")))
                 .duration(1200).EUt(100000).save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("high_performance_computing_array"))
@@ -116,7 +116,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.VanadiumGallium, L << 3)
                 .inputFluids(GTMaterials.PCBCoolant, 4000)
                 .outputItems(GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY)
-                .addCondition(new ResearchCondition(ResearchNode.ComputationArray))
+                .addCondition(new ResearchCondition(ResearchNode.require("computation_array")))
                 .duration(1200).EUt(100000).save(CoreRecipes.output());
 
         if (dev.gtoceum.core.GtoceumCore.hasAE2Fork()) ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_center"))
@@ -136,15 +136,105 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.BlueAlloy, 2304)
                 .EUt(32000)
                 .duration(600)
-                .addCondition(new ResearchCondition(ResearchNode.DataCenter))
+                .addCondition(new ResearchCondition(ResearchNode.require("data_in_research")))
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dynamo_hatch_luv"))
+                .inputItems(GTMachines.HULL[LuV])
+                .inputItems(TagPrefix.spring, GTMaterials.NiobiumTitanium, 4)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV)
+                .inputItems(GTCraftingComponents.PIPE_NORMAL.get(LuV))
+                .inputItems(GTOItems.COOLANT_CELL_10K)
+                .inputItems(CustomTags.LuV_CIRCUITS)
+                .inputItems(GTItems.VOLTAGE_COIL_LuV, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 6000)
+                .inputFluids(GTMaterials.SolderingAlloy, 5 * L)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[LuV])
+                .duration(400).EUt(VA[LuV])
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io6")))
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dynamo_hatch_zpm"))
+                .inputItems(GTMachines.HULL[ZPM])
+                .inputItems(TagPrefix.spring, GTMaterials.VanadiumGallium, 4)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM)
+                .inputItems(GTCraftingComponents.PIPE_NORMAL.get(ZPM))
+                .inputItems(GTOItems.COOLANT_CELL_30K)
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(GTItems.VOLTAGE_COIL_ZPM, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 8000)
+                .inputFluids(GTMaterials.SolderingAlloy, 10 * L)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[ZPM])
+                .duration(600).EUt(VA[ZPM])
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io7")))
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dynamo_hatch_uv"))
+                .inputItems(GTMachines.HULL[UV])
+                .inputItems(TagPrefix.spring, GTMaterials.YttriumBariumCuprate, 4)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UV)
+                .inputItems(GTCraftingComponents.PIPE_NORMAL.get(UV))
+                .inputItems(GTOItems.COOLANT_CELL_60K)
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.VOLTAGE_COIL_UV, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 20 * L)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[UV])
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io8")))
+                .duration(800).EUt(VA[UV])
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_hatch_luv"))
+                .inputItems(GTMachines.HULL[LuV])
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.NiobiumTitanium, 4)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV)
+                .inputItems(GTCraftingComponents.PIPE_NORMAL.get(LuV))
+                .inputItems(GTOItems.COOLANT_CELL_10K)
+                .inputItems(CustomTags.LuV_CIRCUITS)
+                .inputItems(GTItems.VOLTAGE_COIL_LuV, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 6000)
+                .inputFluids(GTMaterials.SolderingAlloy, 5 * L)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[LuV])
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io6")))
+                .duration(400).EUt(VA[LuV])
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_hatch_zpm"))
+                .inputItems(GTMachines.HULL[ZPM])
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.VanadiumGallium, 4)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM)
+                .inputItems(GTCraftingComponents.PIPE_NORMAL.get(ZPM))
+                .inputItems(GTOItems.COOLANT_CELL_30K)
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(GTItems.VOLTAGE_COIL_ZPM, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 8000)
+                .inputFluids(GTMaterials.SolderingAlloy, 10 * L)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[ZPM])
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io7")))
+                .duration(600).EUt(VA[ZPM])
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("energy_hatch_uv"))
+                .inputItems(GTMachines.HULL[UV])
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.YttriumBariumCuprate, 4)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UV)
+                .inputItems(GTCraftingComponents.PIPE_NORMAL.get(UV))
+                .inputItems(GTOItems.COOLANT_CELL_60K)
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.VOLTAGE_COIL_UV, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 20 * L)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[UV])
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io8")))
+                .duration(800).EUt(VA[UV])
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("fusion_reactor_mk1"))
                 .inputItems(GTBlocks.SUPERCONDUCTING_COIL.asItem(), 4)
@@ -158,7 +248,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L << 4))
                 .inputFluids(GTMaterials.NiobiumTitanium.getFluid(L << 4))
                 .outputItems(GTMultiMachines.FUSION_REACTOR[LuV].asItem())
-                .addCondition(new ResearchCondition(ResearchNode.TokamakFusionReactor))
+                .addCondition(new ResearchCondition(ResearchNode.require("tokamak_fusion_reactor")))
                 .duration(800).EUt(VA[LuV])
                 .save(CoreRecipes.output());
 
@@ -175,7 +265,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L << 4))
                 .inputFluids(GTMaterials.VanadiumGallium.getFluid(L << 4))
                 .outputItems(GTMultiMachines.FUSION_REACTOR[ZPM].asItem())
-                .addCondition(new ResearchCondition(ResearchNode.TokamakFusionReactor2))
+                .addCondition(new ResearchCondition(ResearchNode.require("tokamak_fusion_reactor2")))
                 .duration(1000).EUt(61440)
                 .save(CoreRecipes.output());
 
@@ -192,7 +282,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L << 4))
                 .inputFluids(GTMaterials.YttriumBariumCuprate.getFluid(L << 4))
                 .outputItems(GTMultiMachines.FUSION_REACTOR[UV].asItem())
-                .addCondition(new ResearchCondition(ResearchNode.TokamakFusionReactor3))
+                .addCondition(new ResearchCondition(ResearchNode.require("tokamak_fusion_reactor3")))
                 .duration(1000).EUt(VA[ZPM])
                 .save(CoreRecipes.output());
 
@@ -202,14 +292,86 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("sps_crafting"))
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Americium, 8)
+                .inputItems(GTItems.ROBOT_ARM_UEV, 32)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV, 8)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Rhodium, 4)
+                .inputItems(CustomTags.UIV_CIRCUITS, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Naquadah, 4)
+                .inputItems(GTOItems.PELLET_ANTIMATTER)
+                .inputItems(GTOItems.RYDBERG_SPINORIAL_ASSEMBLY)
+                .inputItems(TagPrefix.plate, GTOMaterials.DegenerateRhenium, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Grisium, 16)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .inputFluids(GTOMaterials.ArtheriumTin, 2880)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.TranscendingMatter, 10000)
+                .outputItems(MultiBlockA.SPS_CRAFTING.asItem())
+                .EUt(31457280)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("sps_tech")))
+                .save(CoreRecipes.output());
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("power_module"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.HSSG)
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 2)
+                .inputItems(GTItems.CONVEYOR_MODULE_LuV, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UV)
+                .inputItems(TagPrefix.rod, GTMaterials.BatteryAlloy, 4)
+                .inputItems(TagPrefix.gearSmall, GTMaterials.Darmstadtium, 2)
+                .inputItems(GTItems.POWER_THRUSTER_ADVANCED, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.BlueSteel, 6)
+                .inputFluids(GTOMaterials.Indalloy140, 864)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Curium, 1152)
+                .inputFluids(GTMaterials.Lubricant, 2304)
+                .outputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_1.asItem())
+                .EUt(30720)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
+                .save(CoreRecipes.output());
 
 
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("chemical_plant"))
+                .inputItems(TagPrefix.foil, GTMaterials.Polybenzimidazole, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.WatertightSteel, 32)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Cupronickel, 32)
+                .inputItems(TagPrefix.pipeLargeFluid, GTMaterials.Polytetrafluoroethylene, 8)
+                .inputItems(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.asItem(), 4)
+                .inputItems(GTBlocks.CASING_PTFE_INERT.asItem(), 4)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_LuV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.WatertightSteel, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTMaterials.Polytetrafluoroethylene, 2304)
+                .outputItems(MultiBlockA.CHEMICAL_PLANT.asItem())
+                .EUt(30720)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("chemical_plant_environment_control")))
+                .save(CoreRecipes.output());
 
-
-
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uiv_energy_input_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UIV].asItem())
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Neutronium, 4)
+                .inputItems(GTOItems.PM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.Enderium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K)
+                .inputItems(CustomTags.UIV_CIRCUITS)
+                .inputItems(GTOItems.UIV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[GTValues.UIV].asItem())
+                .EUt(31457280)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io11")))
+                .save(CoreRecipes.output());
 
 
 
@@ -235,136 +397,1144 @@ final class AssemblyLine {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("opv_energy_output_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.OpV].asItem())
+                .inputItems(TagPrefix.spring, GTOMaterials.CrystalMatrix, 4)
+                .inputItems(GTOItems.FM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_OpV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.HeavyQuarkDegenerateMatter)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K)
+                .inputItems(CustomTags.OpV_CIRCUITS)
+                .inputItems(GTOItems.OPV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.OpV].asItem())
+                .EUt(503316480)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io13")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dimension_injection_casing"))
+                .inputItems(TagPrefix.plate, GTMaterials.Osmiridium, 6)
+                .inputItems(TagPrefix.plate, GTMaterials.Lead, 4)
+                .inputItems(TagPrefix.bolt, GTOMaterials.Adamantium, 12)
+                .inputItems(CustomTags.IV_CIRCUITS, 2)
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.Enderite, 2)
+                .inputItems(GTMachines.SUPER_TANK[GTValues.EV].asItem())
+                .inputItems(GTMachines.SUPER_CHEST[GTValues.EV].asItem())
+                .inputFluids(GTOMaterials.DegenerateRhenium.getFluid(FluidStorageKeys.LIQUID, 200))
+                .inputFluids(GTOMaterials.VibrantAlloy, 288)
+                .inputFluids(GTOMaterials.AstralSilver, 288)
+                .inputFluids(GTMaterials.NaquadahEnriched, 288)
+                .outputItems(GTOBlocks.DIMENSION_INJECTION_CASING.asItem(), 2)
+                .EUt(7864320)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("dimension_series_casings")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("mass_fabricator"))
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.BlackTitanium, 8)
+                .inputItems(TagPrefix.rodLong, GTMaterials.HSSE, 4)
+                .inputItems(TagPrefix.screw, GTOMaterials.Adamantium, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UIV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Rhodium, 4)
+                .inputItems(CustomTags.UXV_CIRCUITS, 4)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Enderium, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.BlueAlloy, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Grisium, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.Tairitsu, 2880)
+                .inputFluids(GTOMaterials.Indalloy140, 2592)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(MultiBlockA.MASS_FABRICATOR.asItem())
+                .EUt(125829120)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("mass_energy_conversion_tech")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("hyper_reactor"))
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTOItems.NM_CHIP, 64)
+                .inputItems(CustomTags.UEV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Orichalcum, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Enderite, 4)
+                .inputItems(TagPrefix.gear, GTMaterials.Naquadria, 8)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Naquadah, 16)
+                .inputItems(TagPrefix.screw, GTMaterials.Naquadria, 32)
+                .inputItems(GTItems.ULTIMATE_BATTERY)
+                .inputFluids(GTOMaterials.Indalloy140, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 864)
+                .inputFluids(GTOMaterials.ArtheriumTin, 864)
+                .outputItems(GeneratorMultiblock.HYPER_REACTOR.asItem())
+                .EUt(2000000)
+                .duration(500)
+                .addCondition(new ResearchCondition(ResearchNode.require("hyper_reactor")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("restraint_device"))
+                .inputItems(GTOBlocks.HOLLOW_CASING.asItem(), 2)
+                .inputItems(GTOBlocks.FORCE_FIELD_GLASS.asItem(), 2)
+                .inputItems(GTOItems.LASER_COOLING_UNIT, 6)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TitanSteel, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Plutonium241, 24)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Quantanium, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTMaterials.Lubricant, 2000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.HighDurabilityCompoundSteel, 576)
+                .outputItems(GTOBlocks.RESTRAINT_DEVICE.asItem())
+                .EUt(1966080)
+                .duration(1600)
+                .addCondition(new ResearchCondition(ResearchNode.require("dimension_series_casings")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uxv_energy_output_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UXV].asItem())
+                .inputItems(TagPrefix.spring, GTOMaterials.Taranium, 4)
+                .inputItems(GTOItems.PM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UXV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.Enderium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K)
+                .inputItems(CustomTags.UXV_CIRCUITS)
+                .inputItems(GTOItems.UXV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UXV].asItem())
+                .EUt(125829120)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io12")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uhv_energy_output_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UHV].asItem())
+                .inputItems(TagPrefix.spring, GTMaterials.Europium, 4)
+                .inputItems(GTOItems.NM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Neutronium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_10K)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(GTOItems.UHV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UHV].asItem())
+                .EUt(1966080)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io9")))
+                .save(CoreRecipes.output());
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uhv_energy_input_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UHV].asItem())
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Europium, 4)
+                .inputItems(GTOItems.NM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Neutronium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_10K)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(GTOItems.UHV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[GTValues.UHV].asItem())
+                .EUt(1966080)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io9")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_uxv"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Draconium)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.AwakenedDraconium, 24)
+                .inputItems(GTItems.FIELD_GENERATOR_UXV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UXV, 6)
+                .inputItems(GTItems.ROBOT_ARM_UXV, 8)
+                .inputItems(GTItems.SENSOR_UXV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_UXV, 16)
+                .inputItems(TagPrefix.gear, GTOMaterials.Vibramantium, 4)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Vibramantium, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTOMaterials.Legendarium, 4)
+                .inputItems(CustomTags.UXV_CIRCUITS, 8)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 6912)
+                .inputFluids(GTOMaterials.CrystalMatrix, 3456)
+                .inputFluids(GTOMaterials.QuantumChromoDynamicallyConfinedMatter, 1782)
+                .inputFluids(GTMaterials.Lubricant, 10000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_UXV.asItem())
+                .EUt(125829120)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing12")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_uiv"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Vibranium)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibranium, 24)
+                .inputItems(GTItems.FIELD_GENERATOR_UIV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV, 6)
+                .inputItems(GTItems.ROBOT_ARM_UIV, 8)
+                .inputItems(GTItems.SENSOR_UIV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_UIV, 16)
+                .inputItems(TagPrefix.gear, GTOMaterials.HastelloyX78, 4)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.HastelloyX78, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTOMaterials.Echoite, 4)
+                .inputItems(CustomTags.UIV_CIRCUITS, 8)
+                .inputItems(CustomTags.UEV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 6336)
+                .inputFluids(GTOMaterials.NaquadriaticTaranium, 3168)
+                .inputFluids(GTMaterials.Flerovium, 1584)
+                .inputFluids(GTMaterials.Lubricant, 9000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_UIV.asItem())
+                .EUt(31457280)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing11")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_uhv"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Mithril)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Mithril, 24)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UHV, 6)
+                .inputItems(GTItems.ROBOT_ARM_UHV, 8)
+                .inputItems(GTItems.SENSOR_UHV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_UHV, 16)
+                .inputItems(TagPrefix.gear, GTOMaterials.Orichalcum, 4)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Orichalcum, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.RutheniumTriniumAmericiumNeutronate, 4)
+                .inputItems(CustomTags.UHV_CIRCUITS, 8)
+                .inputItems(CustomTags.UV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.Indalloy140, 5184)
+                .inputFluids(GTOMaterials.Tairitsu, 2592)
+                .inputFluids(GTOMaterials.TitanSteel, 1296)
+                .inputFluids(GTMaterials.Lubricant, 7000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_UHV.asItem())
+                .EUt(1966080)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing9")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_uev"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Quantanium)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Echoite, 24)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV, 6)
+                .inputItems(GTItems.ROBOT_ARM_UEV, 8)
+                .inputItems(GTItems.SENSOR_UEV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_UEV, 16)
+                .inputItems(TagPrefix.gear, GTOMaterials.Infuscolium, 4)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Infuscolium, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTOMaterials.Enderite, 4)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(CustomTags.UHV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 5760)
+                .inputFluids(GTOMaterials.QuantumMetal, 2880)
+                .inputFluids(GTOMaterials.Adamantine, 1440)
+                .inputFluids(GTMaterials.Lubricant, 8000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_UEV.asItem())
+                .EUt(7864320)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing10")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uev_energy_input_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.Mithril, 4)
+                .inputItems(GTOItems.NM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Neutronium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_30K)
+                .inputItems(CustomTags.UEV_CIRCUITS)
+                .inputItems(GTOItems.UEV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[GTValues.UEV].asItem())
+                .EUt(7864320)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io10")))
+                .save(CoreRecipes.output());
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("iridium_casing"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Iridium, 2)
+                .inputItems(GTBlocks.CASING_TITANIUM_TURBINE.asItem())
+                .inputItems(GTBlocks.CASING_STAINLESS_TURBINE.asItem())
+                .inputItems(TagPrefix.foil, GTMaterials.Osmiridium, 4)
+                .inputItems(TagPrefix.foil, GTMaterials.Iridium, 4)
+                .inputItems(TagPrefix.plate, GTOMaterials.Tanmolyium)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Iridium)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Osmiridium)
+                .inputFluids(GTMaterials.SolderingAlloy, 1440)
+                .inputFluids(GTMaterials.Iridium, 576)
+                .outputItems(GTOBlocks.IRIDIUM_CASING.asItem(), 2)
+                .EUt(30720)
+                .duration(200)
+                .addCondition(new ResearchCondition(ResearchNode.require("iridium_casing_production")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_zpm"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahAlloy)
+                .inputItems(TagPrefix.plateDense, GTMaterials.NaquadahAlloy, 6)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM, 6)
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 8)
+                .inputItems(GTItems.SENSOR_ZPM, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_ZPM, 16)
+                .inputItems(TagPrefix.gear, GTMaterials.NaquadahAlloy, 4)
+                .inputItems(TagPrefix.gearSmall, GTMaterials.NaquadahAlloy, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.IndiumTinBariumTitaniumCuprate, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 8)
+                .inputItems(CustomTags.LuV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.Indalloy140, 4032)
+                .inputFluids(GTOMaterials.Pikyonium, 2016)
+                .inputFluids(GTMaterials.Neutronium, 1008)
+                .inputFluids(GTMaterials.Lubricant, 5000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_ZPM.asItem())
+                .EUt(122880)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing7")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_assembly_line_unit"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Adamantium)
+                .inputItems(GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.asItem(), 2)
+                .inputItems(GTOBlocks.MACHINE_CASING_CIRCUIT_ASSEMBLY_LINE.asItem(), 2)
+                .inputItems(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK2)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Osmium)
+                .inputItems(GTOItems.OPTICAL_PROCESSING_CORE, 6)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(TagPrefix.gear, GTMaterials.BlueSteel, 4)
+                .inputItems(TagPrefix.gear, GTMaterials.RedSteel, 4)
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Pikyonium, 6)
+                .inputFluids(GTOMaterials.LiquidCrystalKevlar, 5760)
+                .inputFluids(GTOMaterials.Enderite, 1296)
+                .inputFluids(GTOMaterials.HighDurabilityCompoundSteel, 1296)
+                .inputFluids(GTOMaterials.Pikyonium, 1296)
+                .outputItems(GTOBlocks.SPACETIME_ASSEMBLY_LINE_UNIT.asItem())
+                .EUt(1966080)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("dimension_series_casings")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uev_energy_output_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
+                .inputItems(TagPrefix.spring, GTOMaterials.Mithril, 4)
+                .inputItems(GTOItems.NM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UEV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Neutronium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_30K)
+                .inputItems(CustomTags.UEV_CIRCUITS)
+                .inputItems(GTOItems.UEV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UEV].asItem())
+                .EUt(7864320)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io10")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_luv"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Europium)
+                .inputItems(TagPrefix.plateDense, GTMaterials.RhodiumPlatedPalladium, 6)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV, 6)
+                .inputItems(GTItems.ROBOT_ARM_LuV, 8)
+                .inputItems(GTItems.SENSOR_LuV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_LuV, 16)
+                .inputItems(TagPrefix.gear, GTMaterials.Osmiridium, 4)
+                .inputItems(TagPrefix.gearSmall, GTMaterials.RhodiumPlatedPalladium, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.IndiumTinBariumTitaniumCuprate, 4)
+                .inputItems(CustomTags.LuV_CIRCUITS, 8)
+                .inputItems(CustomTags.IV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.Indalloy140, 3456)
+                .inputFluids(GTMaterials.Zeron100, 1728)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Lubricant, 4000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_LUV.asItem())
+                .EUt(30720)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing6")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_deployment_casing"))
+                .inputItems(GTMachines.DIODE[GTValues.UIV].asItem())
+                .inputItems(GTItems.SENSOR_UIV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV, 2)
+                .inputItems(GTMachines.QUANTUM_TANK[GTValues.UHV].asItem())
+                .inputItems(GTItems.CONVEYOR_MODULE_UIV)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Darmstadtium, 4)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(GTMaterials.Lubricant, 2000)
+                .inputFluids(GTMaterials.Copernicium, 1296)
+                .outputItems(GTOBlocks.DYSON_DEPLOYMENT_CASING.asItem())
+                .EUt(31457280)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("dyson_sphere_series_casing")))
+                .save(CoreRecipes.output());
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_opv"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Hypogen, 24)
+                .inputItems(GTItems.FIELD_GENERATOR_OpV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_OpV, 6)
+                .inputItems(GTItems.ROBOT_ARM_OpV, 8)
+                .inputItems(GTItems.SENSOR_OpV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_OpV, 16)
+                .inputItems(TagPrefix.gear, GTOMaterials.CelestialTungsten, 12)
+                .inputItems(TagPrefix.gear, GTOMaterials.AstralTitanium, 24)
+                .inputItems(TagPrefix.wireGtOctal, GTOMaterials.AwakenedDraconium, 4)
+                .inputItems(CustomTags.OpV_CIRCUITS, 8)
+                .inputItems(CustomTags.UXV_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 7488)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 3744)
+                .inputFluids(GTOMaterials.Chaos, 1872)
+                .inputFluids(GTMaterials.Lubricant, 20000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_OPV.asItem())
+                .EUt(503316480)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing13")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uiv_energy_output_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UIV].asItem())
+                .inputItems(TagPrefix.spring, GTMaterials.Neutronium, 4)
+                .inputItems(GTOItems.PM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.Enderium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K)
+                .inputItems(CustomTags.UIV_CIRCUITS)
+                .inputItems(GTOItems.UIV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UIV].asItem())
+                .EUt(31457280)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io11")))
+                .save(CoreRecipes.output());
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uxv_energy_input_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.UXV].asItem())
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.Taranium, 4)
+                .inputItems(GTOItems.PM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_UXV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.Enderium)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K)
+                .inputItems(CustomTags.UXV_CIRCUITS)
+                .inputItems(GTOItems.UXV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[GTValues.UXV].asItem())
+                .EUt(125829120)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io12")))
+                .save(CoreRecipes.output());
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("hollow_casing"))
+                .inputItems(GTOBlocks.MOLECULAR_CASING.asItem())
+                .inputItems(TagPrefix.screw, GTMaterials.Magnalium, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Europium, 4)
+                .inputItems(TagPrefix.rod, GTMaterials.Apatite, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Uranium238, 2)
+                .inputItems(TagPrefix.screw, GTMaterials.Molybdenum, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Duranium, 4)
+                .inputFluids(GTMaterials.StainlessSteel, 1296)
+                .inputFluids(GTMaterials.IndiumGalliumPhosphide, 1296)
+                .inputFluids(GTMaterials.WroughtIron, 1296)
+                .inputFluids(GTMaterials.IndiumTinBariumTitaniumCuprate, 1296)
+                .outputItems(GTOBlocks.HOLLOW_CASING.asItem(), 2)
+                .EUt(491520)
+                .duration(200)
+                .addCondition(new ResearchCondition(ResearchNode.require("molecular_series_casings")))
+                .save(CoreRecipes.output());
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("bioware_processing_core"))
+                .inputItems(GTOItems.BIOWARE_PRINTED_CIRCUIT_BOARD)
+                .inputItems(GTOItems.SMD_CAPACITOR_BIOWARE, 8)
+                .inputItems(GTOItems.SMD_DIODE_BIOWARE, 8)
+                .inputItems(GTOItems.SMD_RESISTOR_BIOWARE, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_BIOWARE, 8)
+                .inputItems(GTOItems.SMD_INDUCTOR_BIOWARE, 8)
+                .inputItems(GTOItems.BIOLOGICAL_CELLS, 8)
+                .inputItems(GTOItems.BIOWARE_CHIP, 8)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Naquadah, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Pedot, 2)
+                .inputItems(TagPrefix.plate, GTMaterials.NiobiumTitanium, 4)
+                .inputFluids(GTOMaterials.BiohmediumSterilized, 1000)
+                .inputFluids(GTMaterials.Polyethylene, 1296)
+                .inputFluids(GTMaterials.PolyvinylChloride, 864)
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .outputItems(GTOItems.BIOWARE_PROCESSING_CORE, 8)
+                .EUt(368640)
+                .duration(320)
+                .addCondition(new ResearchCondition(ResearchNode.require("bioware_tech")))
+                .save(CoreRecipes.output());
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("containment_field_generator"))
+                .inputItems(GTOBlocks.HOLLOW_CASING.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
+                .inputItems(TagPrefix.wireGtQuadruple, GTMaterials.IndiumTinBariumTitaniumCuprate, 6)
+                .inputItems(CustomTags.UV_CIRCUITS, 4)
+                .inputItems(GTMachines.POWER_TRANSFORMER[GTValues.UV].asItem())
+                .inputItems(TagPrefix.plateDouble, GTMaterials.VanadiumGallium, 6)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 4)
+                .inputFluids(GTMaterials.Lanthanum, 2304)
+                .inputFluids(GTMaterials.CobaltBrass, 5760)
+                .inputFluids(GTMaterials.BatteryAlloy, 5760)
+                .inputFluids(GTMaterials.MolybdenumDisilicide, 1296)
+                .outputItems(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.asItem())
+                .EUt(491520)
+                .duration(500)
+                .addCondition(new ResearchCondition(ResearchNode.require("molecular_series_casings")))
+                .save(CoreRecipes.output());
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dimensional_bridge_casing"))
+                .inputItems(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asItem())
+                .inputItems(GTMachines.QUANTUM_CHEST[GTValues.UV].asItem())
+                .inputItems(GTMachines.QUANTUM_TANK[GTValues.UV].asItem())
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.Enderite, 2)
+                .inputItems(CustomTags.UV_CIRCUITS, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 576)
+                .inputFluids(GTOMaterials.DegenerateRhenium.getFluid(FluidStorageKeys.LIQUID, 200))
+                .inputFluids(GTMaterials.Duranium, 288)
+                .inputFluids(GTMaterials.NaquadahEnriched, 288)
+                .outputItems(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.asItem())
+                .EUt(31457280)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("dimension_series_casings")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("quark_pipe"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Naquadah, 4)
+                .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahEnriched, 4)
+                .inputItems(TagPrefix.frameGt, GTMaterials.Naquadria, 4)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Vibranium, 4)
+                .inputItems(TagPrefix.pipeTinyFluid, GTOMaterials.HeavyQuarkDegenerateMatter, 16)
+                .inputItems(TagPrefix.pipeTinyFluid, GTOMaterials.FullerenePolymerMatrixPulp, 16)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Neutronium, 16)
+                .inputItems(TagPrefix.pipeTinyFluid, GTOMaterials.Enderium, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV, 2)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(CustomTags.UIV_CIRCUITS, 4)
+                .inputItems(TagPrefix.plate, GTOMaterials.ChromaticGlass, 8)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1152)
+                .inputFluids(GTOMaterials.Mithril, 2304)
+                .inputFluids(GTOMaterials.Uruium, 2304)
+                .outputItems(GTOBlocks.QUARK_PIPE.asItem())
+                .EUt(7864320)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("dimension_series_casings")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("molecular_coil"))
+                .inputItems(GTOBlocks.HOLLOW_CASING.asItem())
+                .inputItems(GTBlocks.COIL_NAQUADAH.asItem(), 2)
+                .inputItems(GTBlocks.FUSION_COIL.asItem(), 2)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .inputItems(TagPrefix.foil, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 32)
+                .inputFluids(GTMaterials.BorosilicateGlass, 2304)
+                .inputFluids(GTMaterials.SiliconeRubber, 5760)
+                .inputFluids(GTMaterials.UraniumTriplatinum, 1296)
+                .inputFluids(GTMaterials.Stellite100, 1296)
+                .outputItems(GTOBlocks.MOLECULAR_COIL.asItem(), 2)
+                .EUt(491520)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("molecular_series_casings")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_control_toroid"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.BlackTitanium)
+                .inputItems(GTItems.EMITTER_UIV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV, 2)
+                .inputItems(CustomTags.UIV_CIRCUITS, 2)
+                .inputItems(GTOItems.EXOTIC_PROCESSING_CORE)
+                .inputItems(TagPrefix.bolt, GTOMaterials.Infuscolium, 8)
+                .inputItems(TagPrefix.foil, GTMaterials.Neutronium, 24)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2000)
+                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(GTOMaterials.Zylon, 1296)
+                .inputFluids(GTOMaterials.Kevlar, 1296)
+                .outputItems(GTOBlocks.DYSON_CONTROL_TOROID.asItem())
+                .EUt(31457280)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("dyson_sphere_series_casing")))
+                .save(CoreRecipes.output());
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("opv_energy_input_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.OpV].asItem())
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CrystalMatrix, 4)
+                .inputItems(GTOItems.FM_CHIP, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_OpV)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.HeavyQuarkDegenerateMatter)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K)
+                .inputItems(CustomTags.OpV_CIRCUITS)
+                .inputItems(GTOItems.OPV_VOLTAGE_COIL, 2)
+                .inputFluids(GTMaterials.SodiumPotassium, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .outputItems(GTMachines.ENERGY_INPUT_HATCH[GTValues.OpV].asItem())
+                .EUt(503316480)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io13")))
+                .save(CoreRecipes.output());
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_deployment_core"))
+                .inputItems(GTMachines.HULL[GTValues.UIV].asItem(), 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_UIV, 32)
+                .inputItems(GTItems.ROBOT_ARM_UIV, 32)
+                .inputItems(GTItems.ELECTRIC_PISTON_UIV, 32)
+                .inputItems(Blocks.DISPENSER.asItem(), 64)
+                .inputItems(Blocks.DISPENSER.asItem(), 64)
+                .inputItems(Blocks.DISPENSER.asItem(), 64)
+                .inputItems(Blocks.DISPENSER.asItem(), 64)
+                .inputFluids(GTMaterials.Lubricant, 48000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 12800)
+                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 128000))
+                .inputFluids(GTMaterials.Copernicium, 256000)
+                .outputItems(GTOBlocks.DYSON_DEPLOYMENT_CORE.asItem())
+                .EUt(31457280)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("dyson_sphere_series_casing")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_uv"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Tritanium)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Tritanium, 24)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UV, 6)
+                .inputItems(GTItems.ROBOT_ARM_UV, 8)
+                .inputItems(GTItems.SENSOR_UV, 10)
+                .inputItems(GTItems.CONVEYOR_MODULE_UV, 16)
+                .inputItems(TagPrefix.gear, GTMaterials.Tritanium, 4)
+                .inputItems(TagPrefix.gearSmall, GTMaterials.Tritanium, 16)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.IndiumTinBariumTitaniumCuprate, 4)
+                .inputItems(CustomTags.UV_CIRCUITS, 8)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 16)
+                .inputFluids(GTOMaterials.Indalloy140, 4608)
+                .inputFluids(GTOMaterials.ArtheriumTin, 2304)
+                .inputFluids(GTOMaterials.AbyssalAlloy, 1152)
+                .inputFluids(GTMaterials.Lubricant, 6000)
+                .outputItems(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_UV.asItem())
+                .EUt(491520)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_casing8")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("large_naquadah_reactor"))
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.UraniumRhodiumDinaquadide, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.NaquadahEnriched, 24)
+                .inputItems(TagPrefix.gear, GTMaterials.Duranium, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Duranium, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Naquadria, 8)
+                .inputItems(GTItems.ELECTRIC_PISTON_UV, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_UV)
+                .inputItems(GTItems.ELECTRIC_PUMP_UV)
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 5760)
+                .inputFluids(GTOMaterials.Indalloy140, 2304)
+                .inputFluids(GTMaterials.Trinium, 2304)
+                .outputItems(GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.asItem())
+                .EUt(90000)
+                .duration(1000)
+                .addCondition(new ResearchCondition(ResearchNode.require("large_naquadah_reactor")))
+                .save(CoreRecipes.output());
+
+
+
+
+
+
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("luv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.IV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSS, 4)
+                .inputItems(CustomTags.LuV_CIRCUITS)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 16)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 16)
+                .inputItems(TagPrefix.foil, GTMaterials.Rhodium, 16)
+                .outputItems(GTOBlocks.LUV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Neon.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.Naquadah, 1296)
+                .EUt(30720)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io6")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("luv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.IV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_LuV, 2)
+                .inputItems(GTItems.SENSOR_LuV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSS, 4)
+                .inputItems(CustomTags.LuV_CIRCUITS)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 16)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 16)
+                .inputItems(TagPrefix.foil, GTMaterials.Rhodium, 16)
+                .outputItems(GTOBlocks.LUV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Neon.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.Naquadah, 1296)
+                .EUt(30720)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io6")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("zpm_wireless_energy_unit"))
+                .inputItems(GTOBlocks.LUV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Ruridit, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 8)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 32)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Trinium, 32)
+                .outputItems(GTOBlocks.ZPM_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Tin.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.NaquadahEnriched, 1296)
+                .EUt(122880)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io7")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("zpm_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.LUV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_ZPM, 2)
+                .inputItems(GTItems.SENSOR_ZPM, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Ruridit, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 8)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 32)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Trinium, 32)
+                .outputItems(GTOBlocks.ZPM_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Tin.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.NaquadahEnriched, 1296)
+                .EUt(122880)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io7")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.ZPM_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Darmstadtium, 8)
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 64)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 64)
+                .inputItems(TagPrefix.foil, GTMaterials.Tritanium, 32)
+                .outputItems(GTOBlocks.UV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Americium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.Naquadria, 1296)
+                .EUt(491520)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io8")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.ZPM_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_UV, 2)
+                .inputItems(GTItems.SENSOR_UV, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Darmstadtium, 8)
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 32)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 64)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 64)
+                .inputItems(TagPrefix.foil, GTMaterials.Tritanium, 32)
+                .outputItems(GTOBlocks.UV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Americium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.Naquadria, 1296)
+                .EUt(491520)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io8")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uhv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.UV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Orichalcum, 8)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 64)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 64)
+                .inputItems(TagPrefix.foil, GTMaterials.Neutronium, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.Mithril, 64)
+                .outputItems(GTOBlocks.UHV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Niobium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.Naquadria, 1296)
+                .EUt(1966080)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io9")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uhv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.UV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_UHV, 2)
+                .inputItems(GTItems.SENSOR_UHV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Orichalcum, 8)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 64)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 64)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 64)
+                .inputItems(TagPrefix.foil, GTMaterials.Neutronium, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.Mithril, 64)
+                .outputItems(GTOBlocks.UHV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Niobium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTMaterials.EnderPearl, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .inputFluids(GTMaterials.Naquadria, 1296)
+                .EUt(1966080)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io9")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uev_wireless_energy_unit"))
+                .inputItems(GTOBlocks.UHV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Enderite, 8)
+                .inputItems(CustomTags.UEV_CIRCUITS)
+                .inputItems(GTOItems.NM_CHIP, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_DIODE_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_BIOWARE, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Seaborgium, 16)
+                .outputItems(GTOBlocks.UEV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTMaterials.Lead.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.ChromaticGlass.getFluid(FluidStorageKeys.PLASMA, 288))
+                .EUt(7864320)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io10")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uev_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.UHV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_UEV, 2)
+                .inputItems(GTItems.SENSOR_UEV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Enderite, 8)
+                .inputItems(CustomTags.UEV_CIRCUITS)
+                .inputItems(GTOItems.NM_CHIP, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_DIODE_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_BIOWARE, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Seaborgium, 16)
+                .outputItems(GTOBlocks.UEV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTMaterials.Lead.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.ChromaticGlass.getFluid(FluidStorageKeys.PLASMA, 288))
+                .EUt(7864320)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io10")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uiv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.UEV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UIV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.HeavyQuarkDegenerateMatter, 8)
+                .inputItems(CustomTags.UIV_CIRCUITS)
+                .inputItems(GTOItems.NM_CHIP, 32)
+                .inputItems(GTOItems.SMD_TRANSISTOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_DIODE_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_OPTICAL, 16)
+                .inputItems(TagPrefix.foil, GTOMaterials.Adamantine, 32)
+                .outputItems(GTOBlocks.UIV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTOMaterials.ActiniumSuperhydride.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.Vibranium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .EUt(31457280)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io11")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uiv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.UEV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_UIV, 2)
+                .inputItems(GTItems.SENSOR_UIV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.HeavyQuarkDegenerateMatter, 8)
+                .inputItems(CustomTags.UIV_CIRCUITS)
+                .inputItems(GTOItems.NM_CHIP, 32)
+                .inputItems(GTOItems.SMD_TRANSISTOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_DIODE_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_OPTICAL, 16)
+                .inputItems(TagPrefix.foil, GTOMaterials.Adamantine, 32)
+                .outputItems(GTOBlocks.UIV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTOMaterials.ActiniumSuperhydride.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.Vibranium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .EUt(31457280)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io11")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uxv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.UIV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UXV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibranium, 8)
+                .inputItems(CustomTags.UXV_CIRCUITS)
+                .inputItems(GTOItems.PM_CHIP, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_DIODE_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_EXOTIC, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Draconium, 8)
+                .outputItems(GTOBlocks.UXV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTOMaterials.QuantumChromoDynamicallyConfinedMatter.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.CrystalMatrix.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .EUt(125829120)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io12")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uxv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.UIV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_UXV, 2)
+                .inputItems(GTItems.SENSOR_UXV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibranium, 8)
+                .inputItems(CustomTags.UXV_CIRCUITS)
+                .inputItems(GTOItems.PM_CHIP, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_DIODE_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_EXOTIC, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Draconium, 8)
+                .outputItems(GTOBlocks.UXV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTOMaterials.QuantumChromoDynamicallyConfinedMatter.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.CrystalMatrix.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .EUt(125829120)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io12")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("opv_wireless_energy_unit"))
+                .inputItems(GTOBlocks.UXV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_OpV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Draconium, 8)
+                .inputItems(CustomTags.OpV_CIRCUITS)
+                .inputItems(GTOItems.PM_CHIP, 32)
+                .inputItems(GTOItems.SMD_TRANSISTOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_DIODE_COSMIC, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_COSMIC, 16)
+                .inputItems(TagPrefix.foil, GTOMaterials.Starmetal, 32)
+                .outputItems(GTOBlocks.OPV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTOMaterials.HexaphaseCopper.getFluid(FluidStorageKeys.PLASMA, 1296))
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.CosmicNeutronium, 1000)
+                .EUt(503316480)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io13")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("opv_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.UXV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTItems.EMITTER_OpV, 2)
+                .inputItems(GTItems.SENSOR_OpV, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Draconium, 8)
+                .inputItems(CustomTags.OpV_CIRCUITS)
+                .inputItems(GTOItems.PM_CHIP, 32)
+                .inputItems(GTOItems.SMD_TRANSISTOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_DIODE_COSMIC, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_COSMIC, 16)
+                .inputItems(TagPrefix.foil, GTOMaterials.Starmetal, 32)
+                .outputItems(GTOBlocks.OPV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTOMaterials.HexaphaseCopper.getFluid(FluidStorageKeys.PLASMA, 1296))
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.CosmicNeutronium, 1000)
+                .EUt(503316480)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io13")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_wireless_energy_unit"))
+                .inputItems(GTOBlocks.OPV_WIRELESS_ENERGY_UNIT.asItem())
+                .inputItems(GTOItems.MAX_FIELD_GENERATOR, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(CustomTags.MAX_CIRCUITS)
+                .inputItems(GTOItems.FM_CHIP, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_DIODE_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_SUPRACAUSAL, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Hypogen, 8)
+                .outputItems(GTOBlocks.MAX_WIRELESS_ENERGY_UNIT.asItem())
+                .inputFluids(GTOMaterials.Chaos.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .EUt(2013265920)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io14")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_wireless_energy_transfer_unit"))
+                .inputItems(GTOBlocks.OPV_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputItems(GTOItems.MAX_EMITTER, 2)
+                .inputItems(GTOItems.MAX_SENSOR, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(CustomTags.MAX_CIRCUITS)
+                .inputItems(GTOItems.FM_CHIP, 8)
+                .inputItems(GTOItems.SMD_TRANSISTOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_DIODE_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_SUPRACAUSAL, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Hypogen, 8)
+                .outputItems(GTOBlocks.MAX_WIRELESS_ENERGY_TRANSFER_UNIT.asItem())
+                .inputFluids(GTOMaterials.Chaos.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1000)
+                .inputFluids(GTOMaterials.Enderium.getFluid(FluidStorageKeys.PLASMA, 2304))
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .EUt(2013265920)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("energy_io14")))
+                .save(CoreRecipes.output());
 
 
 
@@ -379,7 +1549,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy, 1152)
                 .EUt(122880)
                 .duration(400)
-                .addCondition(new ResearchCondition(ResearchNode.SuperConductingMaterialResearch))
+                .addCondition(new ResearchCondition(ResearchNode.require("super_conducting_material_research")))
                 .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("enriched_naquadah_trinium_europium_duranide_single_wire"))
@@ -393,7 +1563,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy, 1152)
                 .EUt(491520)
                 .duration(400)
-                .addCondition(new ResearchCondition(ResearchNode.SuperConductingMaterialResearch))
+                .addCondition(new ResearchCondition(ResearchNode.require("super_conducting_material_research")))
                 .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("ruthenium_trinium_americium_neutronate_single_wire"))
@@ -407,7 +1577,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.SolderingAlloy, 1152)
                 .EUt(1966080)
                 .duration(400)
-                .addCondition(new ResearchCondition(ResearchNode.SuperConductingMaterialResearch))
+                .addCondition(new ResearchCondition(ResearchNode.require("super_conducting_material_research")))
                 .save(CoreRecipes.output());
 
 
@@ -426,7 +1596,7 @@ final class AssemblyLine {
                 .inputFluids(GTMaterials.Polybenzimidazole, 288)
                 .EUt(122800)
                 .duration(200)
-                .addCondition(new ResearchCondition(ResearchNode.ScanStation))
+                .addCondition(new ResearchCondition(ResearchNode.require("scan_station")))
                 .save(CoreRecipes.output());
     }
 }

@@ -12,17 +12,16 @@ import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.StringRepresentable;
 
 public final class ResearchCondition extends RecipeCondition<ResearchCondition> {
     public static final MapCodec<ResearchCondition> CODEC = RecordCodecBuilder.mapCodec(i -> RecipeCondition
-            .isReverse(i).and(StringRepresentable.fromEnum(ResearchNode::values).fieldOf("node")
+            .isReverse(i).and(ResearchNode.CODEC.fieldOf("node")
                     .forGetter((ResearchCondition c) -> c.node)).apply(i, ResearchCondition::new));
 
     private final ResearchNode node;
 
     public ResearchCondition() {
-        this(ResearchNode.DataBase);
+        this(ResearchNode.require("data_base"));
     }
 
     public ResearchCondition(ResearchNode node) {

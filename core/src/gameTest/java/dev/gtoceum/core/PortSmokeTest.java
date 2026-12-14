@@ -291,16 +291,33 @@ public final class PortSmokeTest {
         // GTOCore's recipe replaced GregTech's with the same name
         helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id(REPLACED_RECIPE))).isEmpty(),
             "GregTech's recipe " + REPLACED_RECIPE + " should be replaced by the ported one");
+        for (String tier : List.of("luv", "zpm", "uv", "uhv", "uev", "uiv", "uxv", "opv")) {
+            for (String part : List.of("electric_motor", "electric_pump", "electric_piston", "robot_arm",
+                    "conveyor_module", "field_generator", "emitter", "sensor")) {
+                String path = "assembly_line/" + part + "_" + tier;
+                helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, core(path))).isPresent() &&
+                        recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id(path))).isEmpty(),
+                        "Only the research-gated component recipe should exist for " + path);
+            }
+        }
         helper.succeed();
     }
 
-    // 3,754 in the pack run, with the AE2 loader's 75, at GTOCore c63ceb70
+    // This lower bound is checked after Minecraft validates ingredient tags.
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
         "arc_generator/piglin_head",
         "assembler/assembler_data_crystal_mk1",
         "assembly_line/scan__station",
         "assembly_line/computational_data_holder",
+        "assembly_line/energy_data_holder",
+        "assembly_line/storage_data_holder",
+        "assembly_line/thermodynamic_data_holder",
+        "assembly_line/biology_data_holder",
+        "assembly_line/interstellar_engineering_data_holder",
+        "assembly_line/component_assembly_line_casing_luv",
+        "assembly_line/hollow_casing",
+        "assembly_line/opv_energy_input_hatch",
         "assembly_line/fusion_reactor_mk2",
         "assembly_line/fusion_reactor_mk3",
         "shaped/wireless_energy_substation",

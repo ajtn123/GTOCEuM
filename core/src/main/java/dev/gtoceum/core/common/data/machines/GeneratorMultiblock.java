@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines, 12 builder calls and 4 other statements.
+// - Left out until what they use is ported: 15 machines, 9 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -175,6 +175,7 @@ public final class GeneratorMultiblock {
                             .wherePart('a', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get())
                                     .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
                                     .or(abilities(OUTPUT_LASER).setMaxGlobalLimited(1))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
@@ -199,6 +200,7 @@ public final class GeneratorMultiblock {
                             .where('H', blocks(GTOBlocks.HYPER_CORE.get()))
                             .wherePart('a', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get())
                                     .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1))
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
                                     .or(abilities(OUTPUT_LASER).setMaxGlobalLimited(1))))
@@ -248,6 +250,7 @@ public final class GeneratorMultiblock {
                             .where('I', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
                             .wherePart('a', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get())
                                     .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1))
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
                                     .or(abilities(OUTPUT_LASER).setMaxGlobalLimited(1))))

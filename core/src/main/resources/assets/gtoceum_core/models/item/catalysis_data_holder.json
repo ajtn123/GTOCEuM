@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/catalysis_data_holder",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

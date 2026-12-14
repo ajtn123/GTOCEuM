@@ -293,6 +293,8 @@ public final class GTMaterialExtend {
             liquid(ingotAndLiquid);
         }
         flags(ReinforcedEpoxyResin, GENERATE_ROD);
+        // The molecular branch's hollow casing consumes four apatite rods.
+        flags(Apatite, GENERATE_ROD);
         liquid(Phosphorus);
         ore(Tellurium, new OreProperty());
         ore(Rubidium, new OreProperty());

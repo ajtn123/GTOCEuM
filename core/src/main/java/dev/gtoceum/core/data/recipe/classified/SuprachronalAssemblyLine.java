@@ -8,10 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 27 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 22 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
+
+import dev.gtoceum.core.api.research.ResearchNode;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -51,14 +55,109 @@ final class SuprachronalAssemblyLine {
 
 
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_field_generator"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity)
+                .inputItems(TagPrefix.plate, GTOMaterials.ChaosInfinityAlloy, 12)
+                .inputItems(GTOItems.NUCLEAR_STAR, 4)
+                .inputItems(GTOItems.MAX_EMITTER, 2)
+                .inputItems(CustomTags.MAX_CIRCUITS, 2)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.WhiteDwarfMatter, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.BlackDwarfMatter, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.Shirabon, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.Cosmic, 64)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CosmicNeutronium, 32)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 36864)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 73728)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.MAX_FIELD_GENERATOR)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
 
 
 
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_electric_piston"))
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR)
+                .inputItems(TagPrefix.plate, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(TagPrefix.ring, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(TagPrefix.round, GTOMaterials.TranscendentMetal, 32)
+                .inputItems(TagPrefix.rod, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(TagPrefix.gear, GTOMaterials.TranscendentMetal, 2)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.TranscendentMetal, 4)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CosmicNeutronium, 16)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 18432)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 36864)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 64000)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.MAX_ELECTRIC_PISTON)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
 
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_emitter"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(GTOItems.NUCLEAR_STAR, 4)
+                .inputItems(CustomTags.MAX_CIRCUITS, 2)
+                .inputItems(TagPrefix.foil, GTOMaterials.WhiteDwarfMatter, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.BlackDwarfMatter, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.Shirabon, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.Cosmic, 64)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CosmicNeutronium, 32)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 36864)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 73728)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.MAX_EMITTER)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_electric_motor"))
+                .inputItems(TagPrefix.rodLong, GTOMaterials.Magmatter)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(TagPrefix.ring, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(TagPrefix.round, GTOMaterials.TranscendentMetal, 16)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.BlackDwarfMatter, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.BlackDwarfMatter, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.WhiteDwarfMatter, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.WhiteDwarfMatter, 64)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CosmicNeutronium, 16)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTOMaterials.TranscendentMetal, 4)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 16000)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 32000)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 64000)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.MAX_ELECTRIC_MOTOR)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_sensor"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR)
+                .inputItems(TagPrefix.plate, GTOMaterials.TranscendentMetal, 8)
+                .inputItems(GTOItems.NUCLEAR_STAR, 4)
+                .inputItems(CustomTags.MAX_CIRCUITS, 2)
+                .inputItems(TagPrefix.foil, GTOMaterials.WhiteDwarfMatter, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.BlackDwarfMatter, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.Shirabon, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.Cosmic, 64)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CosmicNeutronium, 32)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 36864)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 73728)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.MAX_SENSOR)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
 
     }
 }

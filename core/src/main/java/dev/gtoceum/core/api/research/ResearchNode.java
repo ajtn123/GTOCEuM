@@ -2,67 +2,89 @@
 // src/main/java/com/gtocore/data/techtree/BaseNodes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: derive unlocks from saved scan keys, points and computation. No tree UI.
+// Changes: Resolve normal-preset prerequisites from a name-indexed registry and saved team history.
 package dev.gtoceum.core.api.research;
 
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
-import com.gregtechceu.gtceu.common.data.GTBlocks;
-import com.gregtechceu.gtceu.common.data.GTItems;
-import com.gregtechceu.gtceu.common.data.GTMachines;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
-import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
-import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
-import dev.gtoceum.core.common.data.GTOMaterials;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import net.minecraft.util.StringRepresentable;
 
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-import static dev.gtoceum.core.api.research.scanning.DataScanningManager.*;
+/** Nodes are registered in dependency order. Only stable upstream names go into recipes and world saves. */
+public final class ResearchNode implements StringRepresentable {
+    private static final Map<String, ResearchNode> NODES = new LinkedHashMap<>();
+    static {
+        ResearchBranches.register();
+    }
 
-/** Resolve prerequisites in either scan order. Research points are thresholds and remain available after an unlock. */
-public enum ResearchNode implements StringRepresentable {
-    DataBase("data_base", 12800, () -> itemKey(GTResearchMachines.DATA_ACCESS_HATCH.asItem())),
-    ComputationArray("computation_array", 12800, () -> itemKey(GTItems.COVER_SCREEN.asItem()), DataBase),
-    ScanStation("scan_station", 38400, () -> itemKey(GTMachines.SCANNER[GTValues.LuV].asItem()), DataBase),
-    DataCenter("data_in_research", 20, () -> itemKey(GTResearchMachines.DATA_BANK.asItem()), DataBase),
-    LaserFoundations("laser_foundations", 15, () -> itemKey(GTBlocks.LASER_PIPES[0].asItem())),
-    NuclearPhysics("nuclear_physics", 15, () -> itemKey(ChemicalHelper.get(
-            GTOTagPrefix.STAINLESS_STEEL_TARGET, GTMaterials.Uranium238).getItem())),
-    SuperConductingMaterialResearch("super_conducting_material_research", 192000,
-            () -> materialKey(GTMaterials.IndiumTinBariumTitaniumCuprate.get())),
-    SupercriticalPhaseBasicResearch("supercritical_phase_basic_research", 192000,
-            () -> materialKey(GTOMaterials.SupercriticalSteam.get())),
-    TokamakFusionReactor("tokamak_fusion_reactor", 12800, () -> itemKey(GTBlocks.SUPERCONDUCTING_COIL.asItem()),
-            SuperConductingMaterialResearch, NuclearPhysics),
-    TokamakFusionReactor2("tokamak_fusion_reactor2", 64 * 20 * 240, 0.92f,
-            () -> itemKey(GTMultiMachines.FUSION_REACTOR[GTValues.LuV].asItem()), TokamakFusionReactor),
-    TokamakFusionReactor3("tokamak_fusion_reactor3", 128 * 20 * 1200, 0.92f,
-            () -> itemKey(GTMultiMachines.FUSION_REACTOR[GTValues.ZPM].asItem()), TokamakFusionReactor2);
+    public static final Codec<ResearchNode> CODEC = Codec.STRING.comapFlatMap(id -> {
+        var node = NODES.get(id);
+        return node == null ? DataResult.error(() -> "Unknown research node " + id) : DataResult.success(node);
+    }, ResearchNode::getSerializedName);
 
     private final String id;
     private final long computation;
     private final float discount;
     private final Supplier<String> discovery;
-    private final ResearchNode[] prerequisites;
+    private final ResearchPoints requirements;
+    private final List<ResearchNode> prerequisites;
 
-    ResearchNode(String id, long computation, Supplier<String> discovery, ResearchNode... prerequisites) {
-        this(id, computation, 1f, discovery, prerequisites);
-    }
-
-    ResearchNode(String id, long computation, float discount, Supplier<String> discovery, ResearchNode... prerequisites) {
+    private ResearchNode(String id, long computation, float discount, Supplier<String> discovery,
+                         ResearchPoints requirements, List<ResearchNode> prerequisites) {
         this.id = id;
         this.computation = computation;
         this.discount = discount;
         this.discovery = discovery;
+        this.requirements = requirements;
         this.prerequisites = prerequisites;
+    }
+
+    static ResearchNode register(String id, long computation, float discount, Supplier<String> discovery,
+                                 ResearchPoints requirements, ResearchNode... prerequisites) {
+        if (computation < 0 || !(discount >= 0 && discount <= 1)) throw new IllegalArgumentException(id);
+        var node = new ResearchNode(id, computation, discount, discovery, requirements, List.of(prerequisites));
+        if (NODES.putIfAbsent(id, node) != null) throw new IllegalArgumentException("Duplicate research node " + id);
+        return node;
+    }
+
+    public static ResearchNode require(String id) {
+        var node = NODES.get(id);
+        if (node == null) throw new IllegalArgumentException("Unknown research node " + id);
+        return node;
+    }
+
+    public static Collection<ResearchNode> values() {
+        return Collections.unmodifiableCollection(NODES.values());
+    }
+
+    public static ResearchNode component(int tier) {
+        int index = tier - GTValues.LuV;
+        return require("component_in_assembly_line" + (index == 0 ? "" : index));
     }
 
     @Override
     public String getSerializedName() {
         return id;
+    }
+
+    public ResearchPoints requirements() {
+        return requirements;
+    }
+
+    public String discoveryKey() {
+        return discovery.get();
+    }
+
+    public List<ResearchNode> prerequisites() {
+        return prerequisites;
     }
 
     public long requiredWork(TeamResearch history, UUID team) {
@@ -77,12 +99,15 @@ public enum ResearchNode implements StringRepresentable {
 
     public boolean unlocked(TeamResearch history, UUID team) {
         if (!prerequisitesMet(history, team) || history.work(team, this) < requiredWork(history, team)) return false;
-        return this != DataCenter || (history.points(team).get(ResearchTag.DATA_STORAGE) >= 14 &&
-                history.points(team).get(ResearchTag.COMPUTATION) >= 120);
+        var points = history.points(team);
+        for (var entry : requirements.values().entrySet()) {
+            if (points.get(entry.getKey()) < entry.getValue()) return false;
+        }
+        return true;
     }
 
     public static boolean isDiscovery(String key, String group) {
-        for (var node : values()) {
+        for (var node : NODES.values()) {
             String target = node.discovery.get();
             if (target.equals(key) || target.equals(group)) return true;
         }

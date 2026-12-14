@@ -34,7 +34,7 @@ public final class ResearchRecipes {
                 .inputFluids(GTMaterials.SolderingAlloy, 288)
                 .inputFluids(GTMaterials.Lubricant, 500)
                 .outputItems(GTResearchMachines.DATA_BANK)
-                .addCondition(new ResearchCondition(ResearchNode.DataBase))
+                .addCondition(new ResearchCondition(ResearchNode.require("data_base")))
                 .duration(1200).EUt(6000).save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("scan__station"))
@@ -49,7 +49,7 @@ public final class ResearchRecipes {
                 .inputFluids(GTMaterials.SolderingAlloy, 1152)
                 .inputFluids(GTMaterials.VanadiumGallium, 1152)
                 .outputItems(ExResearchMachines.PRIMORDIAL_SCANNING_STATION)
-                .addCondition(new ResearchCondition(ResearchNode.ScanStation))
+                .addCondition(new ResearchCondition(ResearchNode.require("scan_station")))
                 .duration(1200).EUt(100000).save(CoreRecipes.output());
     }
 }

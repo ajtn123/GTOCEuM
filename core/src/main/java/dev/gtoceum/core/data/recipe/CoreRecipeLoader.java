@@ -8,6 +8,7 @@
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.data.recipe.research.ResearchRecipes;
+import dev.gtoceum.core.data.recipe.misc.ComponentRecipes;
 import dev.gtoceum.core.data.recipe.misc.SpaceStationRecipes;
 import dev.gtoceum.core.data.recipe.processing.BrineRecipes;
 import dev.gtoceum.core.data.recipe.processing.MembraneMaterialRecipes;
@@ -32,6 +33,7 @@ public final class CoreRecipeLoader {
     public static void init() {
         OpticalRecipe.init();
         ResearchRecipes.init();
+        ComponentRecipes.init();
         GTMTRecipe.init();
         GCYRecipes.init();
         MachineRecipe.init();
