@@ -47,7 +47,7 @@ import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import dev.gtoceum.core.api.registry.model.OverlayTieredActiveMachineRenderer;
 import dev.gtoceum.core.api.registry.model.OverlayTieredMachineRenderer;
 import com.gregtechceu.gtceu.common.data.*;
-import com.gregtechceu.gtceu.common.machine.multiblock.part.DataAccessHatchMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.research.AdvancedDataAccessHatch;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
@@ -88,7 +88,7 @@ public final class ExResearchMachines {
     // *********** 数据机器 *********** //
     /////////////////////////////////////
 
-    public static final MachineEntry<MachineDefinition> BIO_DATA_ACCESS_HATCH = machine("bio_data_access_hatch", "生物数据访问仓", (holder) -> new DataAccessHatchMachine(holder, UHV, false))
+    public static final MachineEntry<MachineDefinition> BIO_DATA_ACCESS_HATCH = machine("bio_data_access_hatch", "生物数据访问仓", (holder) -> new AdvancedDataAccessHatch(holder, UHV))
             .tier(UHV)
             .allRotation()
             .abilities(DATA_ACCESS)
@@ -97,7 +97,7 @@ public final class ExResearchMachines {
             .renderer(() -> new OverlayTieredMachineRenderer(UHV, GTCEu.id("block/machine/part/data_access_hatch")))
             .register();
 
-    public static final MachineEntry<MachineDefinition> BLACK_HOLE_DATA_ACCESS_HATCH = machine("black_hole_data_access_hatch", "黑洞数据访问仓", (holder) -> new DataAccessHatchMachine(holder, UIV, false))
+    public static final MachineEntry<MachineDefinition> BLACK_HOLE_DATA_ACCESS_HATCH = machine("black_hole_data_access_hatch", "黑洞数据访问仓", (holder) -> new AdvancedDataAccessHatch(holder, UIV))
             .tier(UIV)
             .allRotation()
             .abilities(DATA_ACCESS)
@@ -106,7 +106,7 @@ public final class ExResearchMachines {
             .renderer(() -> new OverlayTieredMachineRenderer(UIV, GTCEu.id("block/machine/part/data_access_hatch")))
             .register();
 
-    public static final MachineEntry<MachineDefinition> VIRTUAL_UNIVERSE_DATA_ACCESS_HATCH = machine("virtual_universe_data_access_hatch", "虚拟宇宙数据访问仓", (holder) -> new DataAccessHatchMachine(holder, OpV, false))
+    public static final MachineEntry<MachineDefinition> VIRTUAL_UNIVERSE_DATA_ACCESS_HATCH = machine("virtual_universe_data_access_hatch", "虚拟宇宙数据访问仓", (holder) -> new AdvancedDataAccessHatch(holder, OpV))
             .tier(OpV)
             .allRotation()
             .abilities(DATA_ACCESS)

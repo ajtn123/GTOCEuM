@@ -198,6 +198,10 @@ def port(source, index, known):
     # The controller validates the research holder's facing when it forms.
     text = text.replace('blockDirection(RESEARCH_HOLDER.get(), RelativeDirection.FRONT)', 'machines(RESEARCH_HOLDER)')
     if source == 'machines/ExResearchMachines.java':
+        text = text.replace('com.gregtechceu.gtceu.common.machine.multiblock.part.DataAccessHatchMachine',
+                            'dev.gtoceum.core.common.machine.multiblock.part.research.AdvancedDataAccessHatch')
+        text = re.sub(r'new DataAccessHatchMachine\(holder, (UHV|UIV|OpV), false\)',
+                      r'new AdvancedDataAccessHatch(holder, \1)', text)
         # The sampler has its own predicate. Advertising it as a dynamo consumes Modern's one output slot.
         text = text.replace('            .abilities(OUTPUT_ENERGY, OUTPUT_LASER)\n', '')
     text = re.sub(r'\n{3,}', '\n\n', text)

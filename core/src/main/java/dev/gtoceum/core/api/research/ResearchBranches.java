@@ -43,6 +43,14 @@ final class ResearchBranches {
                 () -> itemKey(GTItems.GRAVITATION_ENGINE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 400L), SuperRocketTech);
         var SupercriticalPhaseBasicResearch = ResearchNode.register("supercritical_phase_basic_research", 32 * 20 * 300L, 1.0F,
                 () -> materialKey(GTOMaterials.SupercriticalSteam.get()), ResearchPoints.EMPTY);
+        var WetwareTech = ResearchNode.register("wetware_tech", 64 * 20 * 120L, 0.92f,
+                () -> itemKey(GTItems.WETWARE_PROCESSOR_ASSEMBLY_ZPM.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 25L));
+        var BiowareTech = ResearchNode.register("bioware_tech", 64 * 20 * 2400L, 0.92f,
+                () -> itemKey(GTOItems.BIOWARE_CHIP.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L), WetwareTech);
+        var BiowareSupercomputing = ResearchNode.register("bioware_supercomputing", 512 * 20 * 14400L, 0.92f,
+                () -> itemKey(GTOBlocks.BIOCOMPUTER_CASING.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 384L, ResearchTag.COMPUTATION, 2048L), BiowareTech);
+        var DataCenterOverclocking = ResearchNode.register("data_center_overclocking", 512 * 20 * 14400L, 0.92f,
+                () -> itemKey(GTOItems.HIGHLY_CONCURRENT_INTENSIVE_OPTICAL_COMPUTING_CHANNEL.asItem()), ResearchPoints.of(ResearchTag.COMPUTATION, 2048L), BiowareSupercomputing);
         var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 32 * 20 * 20L, 1.0f,
                 () -> "item/gtceu:iv_field_generator", ResearchPoints.EMPTY);
         var ComponentInAssemblyLinezpm = ResearchNode.register("component_in_assembly_line1", 32 * 20 * 240L, 1.0f,
@@ -109,10 +117,6 @@ final class ResearchBranches {
                 () -> itemKey(GTOBlocks.DYSON_CONTROL_CASING.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 128L), DimensionSeriesCasings);
         var DysonSphere = ResearchNode.register("dyson_sphere", 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GTOItems.DYSON_SWARM_MODULE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 256L), DysonSphereSeriesCasing);
-        var WetwareTech = ResearchNode.register("wetware_tech", 64 * 20 * 120L, 0.92f,
-                () -> itemKey(GTItems.WETWARE_PROCESSOR_ASSEMBLY_ZPM.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 25L));
-        var BiowareTech = ResearchNode.register("bioware_tech", 64 * 20 * 2400L, 0.92f,
-                () -> itemKey(GTOItems.BIOWARE_CHIP.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L), WetwareTech);
         var BioEnergyConversion = ResearchNode.register("bio_energy_conversion", 256 * 20 * 2400L, 0.8f,
                 () -> itemKey(GTOItems.BIO_CARDIOMYOCYTE_CLUSTER.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L, ResearchTag.ENERGY, 300L), BiowareTech);
         var MassEnergyConversionTech = ResearchNode.register("mass_energy_conversion_tech", 1024 * 20 * 4800L, 0.92f,

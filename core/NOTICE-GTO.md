@@ -14,7 +14,7 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the edits to GregTech's materials;
   - the plain items and blocks, the coil types and the block tier maps;
   - the wireless tower structure, its storage and transfer units, and the receiver cover;
-  - research domains, scan rewards, sample crystals, component and energy technology trees and prerequisites, the team research queue, sample analysis station, sampling holders, research data center and their recipes;
+  - research domains, scan rewards, sample crystals, component and energy technology trees and prerequisites, the team research queue, sample analysis station, sampling holders, advanced data access hatch sizes, research data center and their recipes;
   - the fluids, effects and damage types;
   - the recipe types, recipe data keys and the slot limits GTOCore set on GregTech's recipe types;
   - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read;

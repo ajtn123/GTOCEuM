@@ -47,6 +47,10 @@ import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
+import com.gregtechceu.gtceu.utils.ResearchManager;
+import dev.gtoceum.core.common.machine.multiblock.part.research.AdvancedDataAccessHatch;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.LaserHatchPartMachine;
@@ -1182,6 +1186,65 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static void checkStoredResearch(GameTestHelper helper, DataCenter center) {
+        var hatches = center.getParts().stream().filter(AdvancedDataAccessHatch.class::isInstance)
+                .map(AdvancedDataAccessHatch.class::cast).toList();
+        helper.assertTrue(hatches.stream().map(h -> h.importItems.getSlots()).sorted().toList()
+                .equals(java.util.List.of(25, 36, 49)), "Advanced hatches must provide their full inventories");
+        var type = GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get();
+        var entries = helper.getLevel().recipeAccess().recipeMap().byType(type).stream()
+                .limit(10).map(holder -> holder.value()).toList();
+        String id = "gtoceum_core:test_stored_research";
+        var stick = GTItems.TOOL_DATA_STICK.asStack();
+        stick.set(GTDataComponents.RESEARCH_ITEM, new ResearchManager.ResearchItem(id, type));
+        int empty = center.getInputLimit();
+        try {
+            entries.forEach(recipe -> type.addDataStickEntry(id, recipe));
+            var first = hatches.getFirst().importItems;
+            var second = hatches.getLast().importItems;
+            helper.assertTrue(first.insertItem(0, stick.copy(), false).isEmpty(), "The data bank must accept a data stick");
+            int boosted = center.getInputLimit();
+            int glassLimit = Integer.highestOneBit(empty);
+            helper.assertTrue(entries.size() == 10 && boosted == (int) (glassLimit * (1 + 110 / 10000d) * 1.10),
+                    "Ten distinct recipes add 10% after the 110-slot bonus");
+            second.insertItem(0, stick.copy(), false);
+            helper.assertTrue(center.getInputLimit() == boosted, "The same recipes in two hatches count once");
+            first.extractItem(0, 1, false);
+            helper.assertTrue(center.getInputLimit() == boosted, "The remaining copy still supplies the bonus");
+            second.extractItem(0, 1, false);
+            helper.assertTrue(center.getInputLimit() == empty, "Removing the last stick clears the bonus");
+        } finally {
+            entries.forEach(recipe -> type.removeDataStickEntry(id, recipe));
+        }
+    }
+
+    private static void checkOverclocking(GameTestHelper helper, DataCenter center, TeamResearch history) {
+        var team = java.util.UUID.randomUUID();
+        var node = ResearchNode.require("data_center_overclocking");
+        int base = center.getInputLimit();
+        helper.assertTrue(base > 0 && center.researchRate(history, team, base * 9) == base,
+                "Spare capacity alone cannot overclock a data center");
+        history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.BIOLOGY, 384, ResearchTag.COMPUTATION, 2047)));
+        for (String id : java.util.List.of("wetware_tech", "bioware_tech", "bioware_supercomputing")) {
+            history.contribute(team, ResearchNode.require(id), Long.MAX_VALUE);
+        }
+        history.contribute(team, node, Long.MAX_VALUE);
+        helper.assertTrue(history.work(team, node) == 0, "Bioware supercomputing requires 2048 computation points");
+        history.credit(new DataCrystal(team, ResearchPoints.of(ResearchTag.COMPUTATION, 1)));
+        history.contribute(team, node, Long.MAX_VALUE);
+        var ops = com.mojang.serialization.JsonOps.INSTANCE;
+        var saved = TeamResearch.CODEC.parse(ops, TeamResearch.CODEC.encodeStart(ops, history).getOrThrow()).getOrThrow();
+        helper.assertTrue(node.unlocked(saved, team) && center.researchRate(saved, team, base - 1) == base - 1 &&
+                center.researchRate(saved, team, base * 3 - 1) == base &&
+                center.researchRate(saved, team, base * 3) == base * 2 &&
+                center.researchRate(saved, team, base * 9 - 1) == base * 2 &&
+                center.researchRate(saved, team, base * 9) == base * 4 &&
+                center.researchRate(saved, team, Integer.MAX_VALUE) > base * 4,
+                "After reload each complete tripling of available CWU/t must double the request");
+        helper.assertTrue(center.researchRate(saved, java.util.UUID.randomUUID(), base * 9) == base,
+                "An overclock unlock cannot carry over to a new team");
+    }
+
     private static void checkResearchQueue(GameTestHelper helper) {
         var level = helper.getLevel();
         var owner = java.util.UUID.randomUUID();
@@ -1271,6 +1334,8 @@ public final class MachinePortTest {
             helper.assertTrue(copy.slots(team).size() == 2 && copy.bind(team, pos).target().orElseThrow() == node &&
                     restored.work(team, node) == 4, "Dimensions, assignments and work survive a reload");
             helper.assertFalse(copy.cancel(other, pos), "Only the assigned team can cancel");
+            checkStoredResearch(helper, center);
+            checkOverclocking(helper, center, restored);
             helper.assertTrue(copy.cancel(team, pos) && copy.start(team, pos, node, restored),
                     "A canceled slot can resume work");
             helper.assertTrue(copy.bind(other, pos).target().isEmpty() && copy.slots(team).size() == 1,
@@ -1480,6 +1545,14 @@ public final class MachinePortTest {
 
     /** Use LuV glass and two input hatches. The preview fills optional positions with expensive data hatches. */
     private static BlockState dataCenterBlock(BlockPos delta, BlockState state) {
+        if (delta.getZ() == 0 && Math.abs(delta.getY()) == 5) {
+            if (PartAbility.DATA_ACCESS.isApplicable(state.getBlock()) || state.is(GTBlocks.HIGH_POWER_CASING.get())) {
+                int offset = Math.abs(delta.getX());
+                if (offset == 1) return ExResearchMachines.BIO_DATA_ACCESS_HATCH.get().getBlock().defaultBlockState();
+                if (offset == 2) return ExResearchMachines.BLACK_HOLE_DATA_ACCESS_HATCH.get().getBlock().defaultBlockState();
+                if (offset == 3) return ExResearchMachines.VIRTUAL_UNIVERSE_DATA_ACCESS_HATCH.get().getBlock().defaultBlockState();
+            }
+        }
         if (BlockMap.GLASSMAP.values().stream().anyMatch(glass -> glass.get() == state.getBlock())) {
             return GTOBlocks.HSSS_BOROSILICATE_GLASS.get().defaultBlockState();
         }
