@@ -1107,6 +1107,11 @@ public final class MachinePortTest {
      * checked temperature machines refuse recipes hotter than they are.
      */
     private static void checkCoilTemperature(GameTestHelper helper) {
+        for (int tier = 0; tier <= 15; tier++) {
+            double factor = dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine.crackerEnergyFactor(tier);
+            helper.assertTrue(Math.abs(factor - (10 - Math.min(tier, 8)) / 10.0) < 1e-9,
+                    "Large cracker energy multiplier at coil tier " + tier + " was " + factor);
+        }
         var furnace = (dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine) form(helper,
                 MultiBlockA.VACUUM_DRYING_FURNACE.get());
         helper.assertTrue(furnace.isFormed(), "The Vacuum Drying Furnace must form from its previewed blocks");

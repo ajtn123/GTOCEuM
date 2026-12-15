@@ -784,7 +784,7 @@ public final class MultiBlockA {
             .allRotation()
             .recipeTypes(GTRecipeTypes.CRACKING_RECIPES)
             .parallelizableTooltips()
-            .parallelizableOverclock().overclock(GTRecipeModifiers::crackerOverclock)
+            .parallelizableOverclock().overclock(CoilMultiblockMachine.CRACKER_OVERCLOCK)
             .block(GTBlocks.CASING_STAINLESS_CLEAN)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_cracker").build())
