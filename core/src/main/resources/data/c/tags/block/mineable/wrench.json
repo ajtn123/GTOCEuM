@@ -1,5 +1,6 @@
 {
   "values": [
+    "gtoceum_core:normal_heat_pipe",
     "gtoceum_core:lv_wireless_energy_unit",
     "gtoceum_core:mv_wireless_energy_unit",
     "gtoceum_core:hv_wireless_energy_unit",

@@ -483,11 +483,9 @@ def port(source, index, known):
                           r"\1net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, MultiBlockG."
                           + vault + ".asStack())", text)
     if source == 'classified/AssemblerA.java':
-        # Thermal contacts use the original plate inputs until heat pipe blocks are available.
+        # The contact cover still uses a steel plate substitute.
         text = text.replace('.inputItems(GTOItems.HEAT_INTERFACE)', '.inputItems(TagPrefix.plate, GTMaterials.Steel, 2)')
-        for count in (2, 4):
-            text = text.replace(f'.inputItems(GTOBlocks.HEAT_PIPES[0], {count})',
-                                f'.inputItems(TagPrefix.plate, GTMaterials.Copper, {2 * count})')
+        text = text.replace('GTOBlocks.HEAT_PIPES[0]', 'GTOBlocks.NORMAL_HEAT_PIPE')
     # Both source limits on the canner check the same thermal contact in Modern.
     text = text.replace('                .addCondition(HeatCondition.maximumMachineTemperature(10))\n', '')
     if re.search(r'\.(?:heat|maxHeat)\(\d+\)', text):

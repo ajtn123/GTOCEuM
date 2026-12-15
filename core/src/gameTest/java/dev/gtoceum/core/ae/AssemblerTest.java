@@ -25,6 +25,65 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public final class AssemblerTest {
+    private static final BlockPos SAVED = new BlockPos(568, 263, 568);
+
+    public static void load(net.minecraft.server.level.ServerLevel level) {
+        for (int x = 34; x <= 36; x++) for (int z = 34; z <= 36; z++) {
+            level.setChunkForced(x, z, true);
+            level.getChunk(x, z);
+        }
+    }
+
+    public static void place(net.minecraft.server.level.ServerLevel level) {
+        var definition = dev.gtoceum.core.common.data.machines.MultiBlockG.SUPER_MOLECULAR_ASSEMBLER.get();
+        level.setBlockAndUpdate(SAVED, definition.getBlock().defaultBlockState());
+        var machine = dev.gtoceum.core.MachinePortTest.formPlaced(level, definition, SAVED, false);
+        if (!machine.isFormed()) throw new IllegalStateException("Restart assembler structure");
+        install(level, part(machine));
+    }
+
+    private static CraftPatternHatch part(com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine machine) {
+        return machine.getParts().stream().filter(CraftPatternHatch.class::isInstance)
+                .map(CraftPatternHatch.class::cast).findFirst().orElseThrow();
+    }
+
+    public static void restart(net.minecraft.server.level.ServerLevel level, boolean restored) {
+        var machine = (dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine)
+                com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, SAVED);
+        if (machine == null || !machine.isFormed()) throw new IllegalStateException("Missing saved assembler");
+        var hatch = part(machine);
+        if (!hatch.getMainNode().isActive() || hatch.getAvailablePatterns().size() != 1)
+            throw new IllegalStateException("Missing powered pattern");
+        if (restored) {
+            if (!hatch.isBusy()) throw new IllegalStateException("Lost pending result on restart");
+            connectDrive(level, hatch);
+        } else {
+            var stock = new KeyCounter();
+            stock.add(AEItemKey.of(Items.OAK_PLANKS), 4);
+            var energy = machine.getEnergyContainer();
+            energy.changeEnergy(100);
+            long before = energy.getEnergyStored();
+            if (!hatch.pushPattern(hatch.getAvailablePatterns().getFirst(), new KeyCounter[]{stock}) ||
+                    !stock.isEmpty() || !hatch.isBusy() || energy.getEnergyStored() != before - 1)
+                throw new IllegalStateException("Expected one paid craft pending at shutdown");
+        }
+    }
+
+    public static void verifyDelivery(net.minecraft.server.level.ServerLevel level) {
+        var hatch = part((com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine)
+                com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, SAVED));
+        if (hatch.isBusy() || hatch.getMainNode().getGrid().getStorageService().getInventory().getAvailableStacks()
+                .get(AEItemKey.of(Items.CRAFTING_TABLE)) != 1)
+            throw new IllegalStateException("Expected exactly one craft after restart and storage reconnect");
+    }
+
+    private static void connectDrive(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
+        var pos = hatch.getBlockPos().relative(hatch.getFrontFacing(), 2);
+        level.setBlockAndUpdate(pos, appeng.core.definitions.AEBlocks.DRIVE.block().defaultBlockState());
+        var drive = (appeng.blockentity.storage.DriveBlockEntity) level.getBlockEntity(pos);
+        drive.getInternalInventory().setItemDirect(0, appeng.core.definitions.AEItems.ITEM_CELL_1K.stack());
+    }
+
     public static void hatch(GameTestHelper helper) {
         var level = helper.getLevel();
         var machine = (dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine)
@@ -32,8 +91,12 @@ public final class AssemblerTest {
                         dev.gtoceum.core.common.data.machines.MultiBlockG.SUPER_MOLECULAR_ASSEMBLER.get(),
                         new BlockPos(32, 12, 28));
         helper.assertTrue(machine.isFormed(), "Assembler structure " + machine.getDefaultPatternState().getErrors());
-        var hatch = machine.getParts().stream().filter(CraftPatternHatch.class::isInstance)
-                .map(CraftPatternHatch.class::cast).findFirst().orElseThrow();
+        var hatch = part(machine);
+        install(level, hatch);
+        helper.runAfterDelay(30, () -> checkSubmission(helper, machine, hatch));
+    }
+
+    private static void install(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
         var facing = Arrays.stream(net.minecraft.core.Direction.values())
                 .filter(d -> d.getAxis().isHorizontal() && level.isEmptyBlock(hatch.getBlockPos().relative(d))
                         && level.isEmptyBlock(hatch.getBlockPos().relative(d, 2))).findFirst().orElseThrow();
@@ -47,7 +110,11 @@ public final class AssemblerTest {
         var recipe = RecipeAccess.getRecipeFor(level, RecipeType.CRAFTING, input);
         var pattern = PatternDetailsHelper.encodeCraftingPattern(recipe, slots, recipe.value().assemble(input), false, false);
         hatch.getTerminalPatternInventory().setItemDirect(0, pattern);
-        helper.runAfterDelay(30, () -> {
+    }
+
+    private static void checkSubmission(GameTestHelper helper,
+            dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine machine,
+            CraftPatternHatch hatch) {
             helper.assertTrue(hatch.getMainNode().isActive() && hatch.getAvailablePatterns().size() == 1,
                     "Powered craft hatch exposes its installed pattern");
             var plan = hatch.getAvailablePatterns().getFirst();
@@ -63,16 +130,12 @@ public final class AssemblerTest {
                     && energy.getEnergyStored() == before - 1, "One paid craft waits for storage");
             stock.add(oak, 4);
             helper.assertTrue(!hatch.pushPattern(plan, inputs) && stock.get(oak) == 4, "Busy hatch refuses a second craft");
-            var pos = power.relative(facing);
-            level.setBlockAndUpdate(pos, appeng.core.definitions.AEBlocks.DRIVE.block().defaultBlockState());
-            var drive = (appeng.blockentity.storage.DriveBlockEntity) level.getBlockEntity(pos);
-            drive.getInternalInventory().setItemDirect(0, appeng.core.definitions.AEItems.ITEM_CELL_1K.stack());
+            connectDrive(helper.getLevel(), hatch);
             helper.succeedWhen(() -> {
                 helper.assertTrue(!hatch.isBusy(), "Pending craft drains after storage reconnects");
                 var stored = hatch.getMainNode().getGrid().getStorageService().getInventory().getAvailableStacks();
                 helper.assertTrue(stored.get(AEItemKey.of(Items.CRAFTING_TABLE)) == 1, "Exactly one result");
             });
-        });
     }
 
     static void check(GameTestHelper helper) {

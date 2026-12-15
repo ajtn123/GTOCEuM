@@ -1152,6 +1152,12 @@ public final class GTORecipeTypes {
             .register();
 
     // Per-job extraction plans never enter the recipe lookup index.
+    public static final GTRecipeTypeEntry ENCAPSULATED_JOB = register("encapsulated_job", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(81, 27, 81, 27)
+            .setXEIVisible(false)
+            .register();
+
     public static final GTRecipeTypeEntry EXTRACTION_JOB = register("extraction_job", MULTIBLOCK)
             .setEUIO(IO.IN)
             .setMaxIOSize(2, 4, 1, 25)

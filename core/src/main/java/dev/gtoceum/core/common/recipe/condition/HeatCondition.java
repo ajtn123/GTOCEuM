@@ -49,7 +49,12 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
         var level = machine.getLevel();
         if (level != null) for (var side : Direction.values()) {
             var pos = machine.getBlockPos().relative(side);
-            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof HeatHatchPartMachine port)
+            if (!level.hasChunkAt(pos)) continue;
+            var neighbor = MetaMachine.getMachine(level, pos);
+            if (neighbor instanceof dev.gtoceum.core.common.machine.ThermalMachine heat &&
+                    heat.contact(side.getOpposite()) && heat.temperature() > 293)
+                hottest = Math.max(hottest, heat.temperature());
+            if (neighbor instanceof HeatHatchPartMachine port)
                 hottest = Math.max(hottest, port.temperature());
         }
         return hottest < 0 ? isReverse : hottest >= threshold;

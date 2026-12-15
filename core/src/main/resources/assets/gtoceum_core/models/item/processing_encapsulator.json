@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/processing_encapsulator",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/atomic_casing"
+  }
+}

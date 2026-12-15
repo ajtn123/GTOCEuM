@@ -181,6 +181,7 @@ def recipe_types(en, zh, generated):
     """Names of the recipe types in core's GTORecipeTypes, which also name their default recipe categories.
     GTOCore's generated language files have them as gtceu.<name>; GregTech Modern 8 reads recipe_type.<ns>.<name>."""
     source = (JAVA / 'common/data/GTORecipeTypes.java').read_text(encoding='utf-8')
+    generated['gtceu.encapsulated_job'] = ('封装产线', 'Packaged production line')
     generated['gtceu.extraction_job'] = ('资源采集作业', 'Resource extraction')
     for name in re.findall(r'\bregister\("([a-z0-9_]+)"', source):
         zh[f'recipe_type.{NS}.{name}'], en[f'recipe_type.{NS}.{name}'] = generated[f'gtceu.{name}']
@@ -276,6 +277,12 @@ def core_ui(en, zh):
         f'{NS}.space.conversion': ("Requires a powered orbital energy conversion module", "需要已供电的空间站高能转换调配舱"),
         f'{NS}.multiblock.magnetic_fluid_generator.extension': ("Magnetohydrodynamic Accelerator Channel", "磁流体加速通道"),
         f'{NS}.multiblock.magnetic_fluid_generator.extension.desc': ("Raises base parallelism to 64 and doubles fuel duration", "基础并行提高到64，燃料持续时间翻倍"),
+        f'{NS}.line.recorded': ("Recorded %s", "已记录 %s"),
+        f'{NS}.line.center': ("Encapsulator address saved", "已保存产线封装者地址"),
+        f'{NS}.line.connected': ("Execution module connected", "执行模块已连接"),
+        f'{NS}.line.unavailable': ("Check the team, active recipe, structure and data stick", "请检查队伍、运行中的配方、结构和数据棒"),
+        f'{NS}.machine.sensor.invert.enabled': ("Inverted redstone control", "反转红石控制"),
+        f'{NS}.machine.sensor.invert.disabled': ("Normal redstone control", "正常红石控制"),
         f'{NS}.multiblock.compound_extreme_cooling_unit.wings': ("Plasma Condensing Wings", "等离子冷凝翼"),
         f'{NS}.multiblock.compound_extreme_cooling_unit.wings.desc': ("Required for plasma condensing mode", "等离子冷凝模式需要搭建冷凝翼"),
         f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),

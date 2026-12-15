@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/machine_access_link",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uiv/side"
+  }
+}

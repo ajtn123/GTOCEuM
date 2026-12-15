@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 32 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 30 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -81,6 +81,14 @@ final class AssemblerA {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heat_pipes"))
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Copper, 1)
+                .inputItems(TagPrefix.plate, GTMaterials.Copper, 2)
+                .circuitMeta(11)
+                .outputItems(GTOBlocks.NORMAL_HEAT_PIPE.asItem())
+                .duration(200)
+                .EUt(7)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_machine_controller_cover"))
@@ -107,7 +115,7 @@ final class AssemblerA {
                 .inputItems(GTMachines.HULL[ULV].asItem())
                 .inputItems(TagPrefix.plate, GTMaterials.Steel, 2)
                 .inputItems(TagPrefix.rotor, GTMaterials.Copper, 1)
-                .inputItems(TagPrefix.plate, GTMaterials.Copper, 4)
+                .inputItems(GTOBlocks.NORMAL_HEAT_PIPE.asItem(), 2)
                 .outputItems(GTOMachines.HEAT_HATCH)
                 .EUt(7)
                 .duration(200)
@@ -116,7 +124,7 @@ final class AssemblerA {
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_heat_hatch"))
                 .inputItems(GTMachines.HULL[IV].asItem())
                 .inputItems(GTOMachines.HEAT_HATCH)
-                .inputItems(TagPrefix.plate, GTMaterials.Copper, 8)
+                .inputItems(GTOBlocks.NORMAL_HEAT_PIPE.asItem(), 4)
                 .outputItems(GTOMachines.ADVANCED_HEAT_HATCH)
                 .EUt(1920)
                 .duration(200)
@@ -799,6 +807,17 @@ final class AssemblerA {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_cooler"))
+                .inputItems(GTOMachines.COOLER.asItem())
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.StainlessSteel, 8)
+                .inputItems(GTItems.FLUID_CELL_LARGE_ALUMINIUM, 4)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Aluminium, 8)
+                .inputItems(GTItems.ELECTRIC_PUMP_MV, 2)
+                .outputItems(GTOMachines.ADVANCED_COOLER.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .EUt(30)
+                .duration(250)
+                .save(CoreRecipes.output());
 
         if (net.neoforged.fml.ModList.get().isLoaded("ae2")) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("data_export_machine"))
                 .inputItems(GTMachines.SCANNER[GTValues.IV].asItem())

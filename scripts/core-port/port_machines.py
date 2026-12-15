@@ -60,6 +60,8 @@ STAND_INS = {
         'dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine',
     'com.gtolib.api.registries.GTORegistration': 'dev.gtoceum.core.api.registry.GTORegistration',
     'com.gtolib.utils.register.BlockRegisterUtils': 'dev.gtoceum.core.api.registry.BlockRegisterUtils',
+    'com.gtolib.api.machine.impl.ProcessingEncapsulatorMachine': 'dev.gtoceum.core.api.machine.multiblock.ProcessingEncapsulatorMachine',
+    'com.gtolib.api.machine.impl.EncapsulatorExecutionModuleMachine': 'dev.gtoceum.core.api.machine.multiblock.EncapsulatorExecutionModuleMachine',
     'com.gtolib.api.machine.impl.DrillingControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DrillingControlCenterMachine',
     'com.gtolib.api.machine.impl.DroneControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DroneControlCenterMachine',
     'com.gtolib.api.machine.part.ItemPartMachine': 'dev.gtoceum.core.api.machine.part.ItemPartMachine',
@@ -262,6 +264,8 @@ def port(source, index, known):
         # Keep the supported single-slot bus when the optional huge bus is unavailable.
         text = text.replace("blocks(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(blocks(GTMachines.ITEM_IMPORT_BUS[0].get()))",
                             "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
+    for access in ('MACHINE_ACCESS_TERMINAL', 'MACHINE_ACCESS_LINK'):
+        text = text.replace('blocks(GTOMachines.' + access + '.get())', 'machines(GTOMachines.' + access + ')')
     if source == 'machines/MultiBlockA.java':
         text = text.replace('.renderer(DigitalMinerRenderer::new)',
                             '.workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), '
@@ -334,6 +338,23 @@ def port(source, index, known):
         text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
         text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':
+        for part, terminal in [('Terminal', 'true'), ('Link', 'false')]:
+            text = text.replace(f'MachineAccess{part}PartMachine::new',
+                                'info -> new dev.gtoceum.core.api.machine.multiblock.MachineAccessPort(info, ' + terminal + ')')
+        # One heat network handles the six public heater, valve and coolant definitions.
+        thermal = 'dev.gtoceum.core.common.machine.ThermalMachine'
+        for field, tier, recipe, overlay in [
+                ('HEATER', 'ULV', 'GTRecipeTypes.STEAM_BOILER_RECIPES', 'electric_furnace'),
+                ('ELECTRIC_HEATER', 'LV', 'GTRecipeTypes.DUMMY_RECIPES', 'electric_furnace'),
+                ('COOLER', 'ULV', 'GTORecipeTypes.F1A1B', 'fluid_solidifier'),
+                ('ADVANCED_COOLER', 'MV', 'GTORecipeTypes.F1A1B', 'fluid_solidifier'),
+                ('BOILER', 'ULV', 'GTORecipeTypes.F1A1B', 'fluid_heater'),
+                ('HEAT_VALVE', 'LV', 'GTRecipeTypes.DUMMY_RECIPES', 'pump')]:
+            text = re.sub(r'(MachineDefinition ' + field + r' = machine\("[^"]+", "[^"]+", ).*?\.register\(\);',
+                          rf'\1info -> new {thermal}(info, GTValues.{tier}, {thermal}.Kind.{field}))'
+                          f'\n            .tier(GTValues.{tier}).nonYAxisRotation().recipeType({recipe})'
+                          f'\n            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/{overlay}"))'
+                          '\n            .register();', text, flags=re.S)
         text = text.replace('WirelessEnergyInterfacePartMachine::new',
                             'info -> new dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch('
                             'info, GTValues.MAX, IO.OUT, 1048576)')

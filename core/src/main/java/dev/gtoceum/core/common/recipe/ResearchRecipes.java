@@ -14,6 +14,10 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 
@@ -25,6 +29,26 @@ public final class ResearchRecipes {
     public static void init() {
         // The advanced center shares the sample upload protocol, so upgrade an existing station.
         var assembler = dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_RECIPES;
+        // GTOLib's production-line recipes are absent from the public loader. Upgrade the existing array interface.
+        assembler.recipeBuilder(CoreRecipes.id("machine_access_terminal"))
+                .inputItems(GTOMachines.MACHINE_ACCESS_INTERFACE.asItem()).inputItems(GTItems.TOOL_DATA_ORB, 4)
+                .inputItems(CustomTags.UEV_CIRCUITS, 2).inputItems(GTItems.SENSOR_UV, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152).outputItems(GTOMachines.MACHINE_ACCESS_TERMINAL.asItem())
+                .duration(400).EUt(1966080).save(CoreRecipes.output());
+        assembler.recipeBuilder(CoreRecipes.id("machine_access_link"))
+                .inputItems(GTOMachines.MACHINE_ACCESS_TERMINAL.asItem()).inputItems(GTItems.EMITTER_UV, 4)
+                .inputItems(CustomTags.UIV_CIRCUITS, 2).inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .outputItems(GTOMachines.MACHINE_ACCESS_LINK.asItem()).duration(400).EUt(7864320).save(CoreRecipes.output());
+        assembler.recipeBuilder(CoreRecipes.id("processing_encapsulator"))
+                .inputItems(MultiBlockD.PROCESSING_PLANT.asItem(), 4).inputItems(GTOMachines.MACHINE_ACCESS_TERMINAL.asItem(), 4)
+                .inputItems(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.asItem(), 4).inputItems(CustomTags.UIV_CIRCUITS, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 4608).outputItems(MultiBlockH.PROCESSING_ENCAPSULATOR.asItem())
+                .duration(1200).EUt(31457280).save(CoreRecipes.output());
+        assembler.recipeBuilder(CoreRecipes.id("encapsulator_execution_module"))
+                .inputItems(MultiBlockD.PROCESSING_PLANT.asItem()).inputItems(GTOMachines.MACHINE_ACCESS_LINK.asItem())
+                .inputItems(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.asItem(), 4).inputItems(CustomTags.UIV_CIRCUITS, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304).outputItems(MultiBlockH.ENCAPSULATOR_EXECUTION_MODULE.asItem())
+                .duration(600).EUt(7864320).save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_craft_pattern_part_machine"))
                 .inputItems(com.gregtechceu.gtceu.common.data.machines.GTAEMachines.ME_PATTERN_BUFFER.asItem())
                 .inputItems(appeng.core.definitions.AEBlocks.MOLECULAR_ASSEMBLER.block().asItem())

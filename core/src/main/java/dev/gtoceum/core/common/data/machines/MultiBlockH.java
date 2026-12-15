@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 6 machines and 32 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 4 machines and 32 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -31,7 +31,8 @@ import dev.gtoceum.core.config.GTORules;
 import dev.gtoceum.core.GtoceumCore;
 
 import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
-
+import dev.gtoceum.core.api.machine.multiblock.EncapsulatorExecutionModuleMachine;
+import dev.gtoceum.core.api.machine.multiblock.ProcessingEncapsulatorMachine;
 import dev.gtoceum.core.api.machine.multiblock.*;
 
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -61,6 +62,71 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 public final class MultiBlockH {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> ENCAPSULATOR_EXECUTION_MODULE = multiblock("encapsulator_execution_module", "产线封装者执行模块", EncapsulatorExecutionModuleMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .parallelizablePerfectOverclock()
+            .perfectOCTooltips()
+            .parallelizableTooltips()
+            .laserTooltips()
+            .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("encapsulator_execution_module").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.STRENGTHEN_THE_BASE_BLOCK.get()))
+                            .wherePart('B', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get())
+                                    .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_ITEMS))
+                                    .or(abilities(EXPORT_ITEMS))
+                                    .or(abilities(IMPORT_FLUIDS))
+                                    .or(abilities(EXPORT_FLUIDS))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(INPUT_LASER).setMaxGlobalLimited(2)))
+                            .where('C', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/naquadah_reinforced_plant_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PROCESSING_ENCAPSULATOR = multiblock("processing_encapsulator", "产线封装者", ProcessingEncapsulatorMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GCYMBlocks.CASING_ATOMIC)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("processing_encapsulator").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('B', blocks(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.get()))
+                            .where('C', blocks(GTOBlocks.GRAVITY_STABILIZATION_CASING.get()))
+                            .where('D', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('E', blocks(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.get()))
+                            .where('F', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('G', blocks(GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get()))
+                            .where('H', blocks(GTOBlocks.STRENGTHEN_THE_BASE_BLOCK.get()))
+                            .where('I', blocks(GTOBlocks.QUARK_PIPE.get()))
+                            .where('J', blocks(GTOBlocks.RHENIUM_REINFORCED_ENERGY_GLASS.get()))
+                            .where('K', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get()))
+                            .where('L', GTOPredicates.glass())
+                            .where('M', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .where('N', blocks(GTOBlocks.SPACETIME_ASSEMBLY_LINE_UNIT.get()))
+                            .where('O', blocks(GTOBlocks.HERMETIC_CASING_UXV.get()))
+                            .where('P', blocks(GCYMBlocks.CASING_ATOMIC.get()))
+                            .where('Q', blocks(GTOBlocks.MANIPULATOR.get()))
+                            .where('R', blocks(GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.get()))
+                            .where('S', blocks(GTOBlocks.SPACETIME_ASSEMBLY_LINE_CASING.get()))
+                            .wherePart('T', blocks(GCYMBlocks.CASING_ATOMIC.get())
+                                    .or(machines(GTOMachines.MACHINE_ACCESS_TERMINAL).setMaxGlobalLimited(4).setMinGlobalLimited(1))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('U', GTOPredicates.frame(GTMaterials.NaquadahAlloy))
+                            .where('V', blocks(GTOBlocks.QUARK_EXCLUSION_CASING.get()))
+                            .where('W', GTOPredicates.integralFramework())
+                            .where('X', blocks(GTOBlocks.HOLLOW_CASING.get()))
+                            .where('Y', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/gcym/atomic_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> GIANT_FLOTATION_TANK = multiblock("giant_flotation_tank", "巨型浮游选矿池", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()

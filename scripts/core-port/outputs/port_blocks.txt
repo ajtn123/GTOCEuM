@@ -240,6 +240,7 @@ src/main/resources/assets/gtoceum_core/blockstates/naquadria_charge.json
 src/main/resources/assets/gtoceum_core/blockstates/naquadriatictaranium_coil_block.json
 src/main/resources/assets/gtoceum_core/blockstates/neutronium_stable_casing.json
 src/main/resources/assets/gtoceum_core/blockstates/non_photonic_matter_exclusion_glass.json
+src/main/resources/assets/gtoceum_core/blockstates/normal_heat_pipe.json
 src/main/resources/assets/gtoceum_core/blockstates/oil_gas_transportation_pipe_casing.json
 src/main/resources/assets/gtoceum_core/blockstates/omni_purpose_infinity_fused_glass.json
 src/main/resources/assets/gtoceum_core/blockstates/optical_dynamic_coating_instrument_protective_shield_glass.json
@@ -618,6 +619,7 @@ src/main/resources/assets/gtoceum_core/items/naquadria_charge.json
 src/main/resources/assets/gtoceum_core/items/naquadriatictaranium_coil_block.json
 src/main/resources/assets/gtoceum_core/items/neutronium_stable_casing.json
 src/main/resources/assets/gtoceum_core/items/non_photonic_matter_exclusion_glass.json
+src/main/resources/assets/gtoceum_core/items/normal_heat_pipe.json
 src/main/resources/assets/gtoceum_core/items/oil_gas_transportation_pipe_casing.json
 src/main/resources/assets/gtoceum_core/items/omni_purpose_infinity_fused_glass.json
 src/main/resources/assets/gtoceum_core/items/optical_dynamic_coating_instrument_protective_shield_glass.json
@@ -1006,6 +1008,7 @@ src/main/resources/assets/gtoceum_core/models/block/naquadriatictaranium_coil_bl
 src/main/resources/assets/gtoceum_core/models/block/naquadriatictaranium_coil_block_active.json
 src/main/resources/assets/gtoceum_core/models/block/neutronium_stable_casing.json
 src/main/resources/assets/gtoceum_core/models/block/non_photonic_matter_exclusion_glass.json
+src/main/resources/assets/gtoceum_core/models/block/normal_heat_pipe.json
 src/main/resources/assets/gtoceum_core/models/block/oil_gas_transportation_pipe_casing.json
 src/main/resources/assets/gtoceum_core/models/block/omni_purpose_infinity_fused_glass.json
 src/main/resources/assets/gtoceum_core/models/block/optical_dynamic_coating_instrument_protective_shield_glass.json
@@ -1773,6 +1776,7 @@ src/main/resources/data/gtoceum_core/loot_table/blocks/naquadria_charge.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/naquadriatictaranium_coil_block.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/neutronium_stable_casing.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/non_photonic_matter_exclusion_glass.json
+src/main/resources/data/gtoceum_core/loot_table/blocks/normal_heat_pipe.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/oil_gas_transportation_pipe_casing.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/omni_purpose_infinity_fused_glass.json
 src/main/resources/data/gtoceum_core/loot_table/blocks/optical_dynamic_coating_instrument_protective_shield_glass.json

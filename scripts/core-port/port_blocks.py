@@ -107,6 +107,8 @@ def port():
         blocks[block_id] = kind
         declarations.append(f'    public static final BlockEntry<{typ}> {field} = {expr};')
 
+    # Copper pipes are passive conductors. Thermal endpoints traverse loaded neighbors on demand.
+    declare('Block', 'NORMAL_HEAT_PIPE', 'normal_heat_pipe', 'casing("normal_heat_pipe")', 'heat_pipe')
     for typ, field, init in statements(source, 'BlockEntry'):
         if not re.match(r'\w+\(', init):
             left_out.setdefault(f'{typ} (custom)', []).append(field)
@@ -237,7 +239,12 @@ def resources(blocks, out):
         })
         models = {}
         item_model = f'{NS}:block/{block_id}'
-        if kind == 'coil':
+        if kind == 'heat_pipe':
+            blockstate = {'variants': {'': {'model': item_model}}}
+            models[item_model] = {'parent': 'minecraft:block/cube_bottom_top', 'textures': {
+                'side': 'minecraft:block/copper_block', 'top': 'minecraft:block/chiseled_copper',
+                'bottom': 'minecraft:block/chiseled_copper'}}
+        elif kind == 'coil':
             # GregTech Modern 8's createCoilModel
             texture = f'{NS}:block/coil/{block_id}'
             blockstate = {'variants': {'active=false': {'model': f'{NS}:block/{block_id}'},

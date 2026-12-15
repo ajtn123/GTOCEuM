@@ -27,12 +27,14 @@ final class FactoryRestart {
     private static final BlockPos VAULT = new BlockPos(524, 260, 518);
 
     static void load(ServerLevel level) {
+        dev.gtoceum.core.ae.AssemblerTest.load(level);
         level.setChunkForced(32, 32, true);
         level.getChunk(32, 32);
     }
 
     static void place(ServerLevel level) {
         load(level);
+        dev.gtoceum.core.ae.AssemblerTest.place(level);
         if (!MachinePortTest.buildTower(level, TOWER, OWNER).isFormed() ||
                 !VaultTest.build(level, VAULT, MultiBlockG.GENERAL_VAULT.get()).isFormed())
             throw new IllegalStateException("Restart fixtures did not form");
@@ -40,6 +42,7 @@ final class FactoryRestart {
     }
 
     static void verify(ServerLevel level, boolean restart) {
+        dev.gtoceum.core.ae.AssemblerTest.restart(level, restart);
         dev.gtoceum.core.ArrayTest.restart(level, restart);
         var sphere = DysonSphere.get(level);
         var expectedSphere = new DysonSphere.State(257, 72);

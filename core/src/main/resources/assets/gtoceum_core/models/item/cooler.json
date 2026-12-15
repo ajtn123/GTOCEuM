@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/cooler",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ulv/side"
+  }
+}

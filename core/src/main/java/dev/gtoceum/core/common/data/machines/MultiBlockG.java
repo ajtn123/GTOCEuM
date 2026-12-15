@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 12 machines and 40 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 12 machines and 39 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -220,6 +220,7 @@ public final class MultiBlockG {
                             .where('B', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
                             .wherePart('C', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
                                     .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(machines(GTOMachines.MACHINE_ACCESS_LINK).setMaxGlobalLimited(1, 0))
                                     .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1)))
                             .where('D', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))

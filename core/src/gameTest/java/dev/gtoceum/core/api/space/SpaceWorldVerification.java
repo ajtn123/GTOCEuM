@@ -35,6 +35,8 @@ public final class SpaceWorldVerification {
                     server.submit(() -> FactoryRestart.load(server.overworld())).join();
                     waitForGrid(server);
                     server.submit(() -> FactoryRestart.verify(server.overworld(), true)).join();
+                    waitForGrid(server);
+                    server.submit(() -> dev.gtoceum.core.ae.AssemblerTest.verifyDelivery(server.overworld())).join();
                     GtoceumCore.LOGGER.info("Factory restart passed");
                     return;
                 }

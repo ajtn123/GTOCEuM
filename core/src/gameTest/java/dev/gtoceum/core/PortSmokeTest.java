@@ -355,9 +355,10 @@ public final class PortSmokeTest {
         long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()
             .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
             .count();
-        helper.assertTrue(registered == 151 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
+        helper.assertTrue(registered == 152 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
+                && BuiltInRegistries.RECIPE_TYPE.containsKey(core("encapsulated_job"))
                 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("extraction_job")),
-            "Expected 149 ported types, the IV exporter and extraction jobs, found " + registered);
+            "Expected 149 ported types and three internal job types, found " + registered);
         helper.assertTrue(GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.get().getMaxInputs(ItemRecipeCapability.CAP) == 3
                 && GTORecipeTypes.EXTRACTION_JOB.get().getMaxOutputs(ItemRecipeCapability.CAP) == 4,
             "Allow the survey selector and four ore rolls");

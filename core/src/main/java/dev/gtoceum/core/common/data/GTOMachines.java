@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 49 machines, 90 builder calls and 4 other statements.
+// - Left out until what they use is ported: 41 machines, 90 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -176,6 +176,35 @@ public final class GTOMachines {
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
             .register();
 
+    public static final MachineEntry<MachineDefinition> HEATER = machine("heater", "加热器", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.ULV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.HEATER))
+            .tier(GTValues.ULV).nonYAxisRotation().recipeType(GTRecipeTypes.STEAM_BOILER_RECIPES)
+            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/electric_furnace"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> COOLER = machine("cooler", "水冷降温器", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.ULV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.COOLER))
+            .tier(GTValues.ULV).nonYAxisRotation().recipeType(GTORecipeTypes.F1A1B)
+            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/fluid_solidifier"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ADVANCED_COOLER = machine("advanced_cooler", "高级冷却器", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.MV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.ADVANCED_COOLER))
+            .tier(GTValues.MV).nonYAxisRotation().recipeType(GTORecipeTypes.F1A1B)
+            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/fluid_solidifier"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> HEAT_VALVE = machine("heat_valve", "热阀", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.LV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.HEAT_VALVE))
+            .tier(GTValues.LV).nonYAxisRotation().recipeType(GTRecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/pump"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> BOILER = machine("boiler", "外置热源锅炉", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.ULV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.BOILER))
+            .tier(GTValues.ULV).nonYAxisRotation().recipeType(GTORecipeTypes.F1A1B)
+            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/fluid_heater"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ELECTRIC_HEATER = machine("electric_heater", "电力加热器", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.LV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.ELECTRIC_HEATER))
+            .tier(GTValues.LV).nonYAxisRotation().recipeType(GTRecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/electric_furnace"))
+            .register();
     public static final MachineEntry<MachineDefinition> DATA_EXPORT_MACHINE = machine("data_export_machine", "配方刻录机", DataExportMachine::new)
             .langValue("Recipe Exporter")
             .tier(IV)
@@ -632,6 +661,20 @@ public final class GTOMachines {
             .allRotation()
             .notAllowSharedTooltips()
             .workableTieredHullRenderer(GTCEu.id("block/machine/part/data_access_hatch"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> MACHINE_ACCESS_TERMINAL = machine("machine_access_terminal", "机器访问终端", info -> new dev.gtoceum.core.api.machine.multiblock.MachineAccessPort(info, true))
+            .tier(UEV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .renderer(() -> new OverlayTieredMachineRenderer(UEV, GTCEu.id("block/machine/part/data_access_hatch")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> MACHINE_ACCESS_LINK = machine("machine_access_link", "机器访问链接仓", info -> new dev.gtoceum.core.api.machine.multiblock.MachineAccessPort(info, false))
+            .tier(UIV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .renderer(() -> new OverlayTieredMachineRenderer(UIV, GTCEu.id("block/machine/part/data_access_hatch")))
             .register();
 
     public static final MachineEntry<MachineDefinition> THERMAL_CONDUCTOR_HATCH = machine("thermal_conductor_hatch", "导热剂仓", ThermalConductorHatchPartMachine::new)

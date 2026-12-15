@@ -1,6 +1,7 @@
 src/main/resources/assets/gtoceum_core/blockstates/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_infinite_driller.json
@@ -26,6 +27,7 @@ src/main/resources/assets/gtoceum_core/blockstates/black_hole_data_access_hatch.
 src/main/resources/assets/gtoceum_core/blockstates/blaze_blast_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/block_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/block_conversion_room.json
+src/main/resources/assets/gtoceum_core/blockstates/boiler.json
 src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
@@ -43,6 +45,7 @@ src/main/resources/assets/gtoceum_core/blockstates/compound_distillation_fractio
 src/main/resources/assets/gtoceum_core/blockstates/compound_extreme_cooling_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/blockstates/computational_data_holder.json
+src/main/resources/assets/gtoceum_core/blockstates/cooler.json
 src/main/resources/assets/gtoceum_core/blockstates/cracker_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/crystal_builder.json
@@ -67,9 +70,11 @@ src/main/resources/assets/gtoceum_core/blockstates/drone_control_center.json
 src/main/resources/assets/gtoceum_core/blockstates/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/blockstates/dyson_sphere_receiving_station.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_cooking.json
+src/main/resources/assets/gtoceum_core/blockstates/electric_heater.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/blockstates/element_copying.json
+src/main/resources/assets/gtoceum_core/blockstates/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/blockstates/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/energetic_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/blockstates/energy_data_holder.json
@@ -132,6 +137,8 @@ src/main/resources/assets/gtoceum_core/blockstates/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/blockstates/heat_exchanger.json
 src/main/resources/assets/gtoceum_core/blockstates/heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/heat_sensor.json
+src/main/resources/assets/gtoceum_core/blockstates/heat_valve.json
+src/main/resources/assets/gtoceum_core/blockstates/heater.json
 src/main/resources/assets/gtoceum_core/blockstates/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/high_energy_laser_lathe.json
 src/main/resources/assets/gtoceum_core/blockstates/high_energy_laser_purification_unit.json
@@ -348,6 +355,8 @@ src/main/resources/assets/gtoceum_core/blockstates/lv_wireless_output_hatch_16a.
 src/main/resources/assets/gtoceum_core/blockstates/lv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/machine_access_interface.json
+src/main/resources/assets/gtoceum_core/blockstates/machine_access_link.json
+src/main/resources/assets/gtoceum_core/blockstates/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_fluid_generator.json
@@ -526,6 +535,7 @@ src/main/resources/assets/gtoceum_core/blockstates/polymer_twisting_module.json
 src/main/resources/assets/gtoceum_core/blockstates/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/blockstates/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/blockstates/processing_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_sail_controller.json
@@ -954,6 +964,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/items/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/items/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/items/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/advanced_infinite_driller.json
@@ -979,6 +990,7 @@ src/main/resources/assets/gtoceum_core/items/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/blaze_blast_furnace.json
 src/main/resources/assets/gtoceum_core/items/block_bus.json
 src/main/resources/assets/gtoceum_core/items/block_conversion_room.json
+src/main/resources/assets/gtoceum_core/items/boiler.json
 src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
@@ -996,6 +1008,7 @@ src/main/resources/assets/gtoceum_core/items/compound_distillation_fractionator.
 src/main/resources/assets/gtoceum_core/items/compound_extreme_cooling_unit.json
 src/main/resources/assets/gtoceum_core/items/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/items/computational_data_holder.json
+src/main/resources/assets/gtoceum_core/items/cooler.json
 src/main/resources/assets/gtoceum_core/items/cracker_hub.json
 src/main/resources/assets/gtoceum_core/items/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/items/crystal_builder.json
@@ -1020,9 +1033,11 @@ src/main/resources/assets/gtoceum_core/items/drone_control_center.json
 src/main/resources/assets/gtoceum_core/items/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/items/dyson_sphere_receiving_station.json
 src/main/resources/assets/gtoceum_core/items/electric_cooking.json
+src/main/resources/assets/gtoceum_core/items/electric_heater.json
 src/main/resources/assets/gtoceum_core/items/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/items/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/items/element_copying.json
+src/main/resources/assets/gtoceum_core/items/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/items/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/energetic_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/items/energy_data_holder.json
@@ -1085,6 +1100,8 @@ src/main/resources/assets/gtoceum_core/items/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/items/heat_exchanger.json
 src/main/resources/assets/gtoceum_core/items/heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/heat_sensor.json
+src/main/resources/assets/gtoceum_core/items/heat_valve.json
+src/main/resources/assets/gtoceum_core/items/heater.json
 src/main/resources/assets/gtoceum_core/items/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/items/high_energy_laser_lathe.json
 src/main/resources/assets/gtoceum_core/items/high_energy_laser_purification_unit.json
@@ -1301,6 +1318,8 @@ src/main/resources/assets/gtoceum_core/items/lv_wireless_output_hatch_16a.json
 src/main/resources/assets/gtoceum_core/items/lv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/lv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/machine_access_interface.json
+src/main/resources/assets/gtoceum_core/items/machine_access_link.json
+src/main/resources/assets/gtoceum_core/items/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/magnetic_fluid_generator.json
@@ -1479,6 +1498,7 @@ src/main/resources/assets/gtoceum_core/items/polymer_twisting_module.json
 src/main/resources/assets/gtoceum_core/items/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/items/precision_assembler.json
 src/main/resources/assets/gtoceum_core/items/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/items/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/items/processing_plant.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_sail_controller.json
@@ -1912,6 +1932,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_pe
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_heat_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_hyper_reactor.json
@@ -2006,6 +2031,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_roo
 src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boiler.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_1.json
@@ -2075,6 +2105,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/comprehensive_tombar
 src/main/resources/assets/gtoceum_core/models/block/machine/comprehensive_tombarthite_processing_facility/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/computational_data_holder.json
 src/main/resources/assets/gtoceum_core/models/block/machine/computational_data_holder/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cooler.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cracker_hub.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cracker_hub/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cracker_hub/part_1.json
@@ -2179,6 +2214,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking/par
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_cooking/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electric_heater.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electric_heater/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electric_heater/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electric_heater/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/electric_heater/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_compressor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/electric_implosion_compressor/part_1.json
@@ -2194,6 +2234,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module.json
+src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/block/machine/energetic_photovoltaic_power_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/energetic_photovoltaic_power_station/part_1.json
@@ -2435,6 +2480,16 @@ src/main/resources/assets/gtoceum_core/models/block/machine/heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heat_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heat_sensor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heat_sensor/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_valve.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_valve/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_valve/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_valve/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_valve/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heater.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heater/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heater/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heater/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heater/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heavy_rolling/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heavy_rolling/part_1.json
@@ -3159,6 +3214,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_inter
 src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_link.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_link/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_terminal.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_terminal/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device/part_1.json
@@ -3749,6 +3808,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_c
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator.json
+src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/processing_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/processing_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/processing_plant/part_1.json
@@ -5057,6 +5121,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scann
 src/main/resources/assets/gtoceum_core/models/item/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_infinite_driller.json
@@ -5082,6 +5147,7 @@ src/main/resources/assets/gtoceum_core/models/item/black_hole_data_access_hatch.
 src/main/resources/assets/gtoceum_core/models/item/blaze_blast_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/block_bus.json
 src/main/resources/assets/gtoceum_core/models/item/block_conversion_room.json
+src/main/resources/assets/gtoceum_core/models/item/boiler.json
 src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
@@ -5099,6 +5165,7 @@ src/main/resources/assets/gtoceum_core/models/item/compound_distillation_fractio
 src/main/resources/assets/gtoceum_core/models/item/compound_extreme_cooling_unit.json
 src/main/resources/assets/gtoceum_core/models/item/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/models/item/computational_data_holder.json
+src/main/resources/assets/gtoceum_core/models/item/cooler.json
 src/main/resources/assets/gtoceum_core/models/item/cracker_hub.json
 src/main/resources/assets/gtoceum_core/models/item/creative_radiation_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/crystal_builder.json
@@ -5123,9 +5190,11 @@ src/main/resources/assets/gtoceum_core/models/item/drone_control_center.json
 src/main/resources/assets/gtoceum_core/models/item/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/models/item/dyson_sphere_receiving_station.json
 src/main/resources/assets/gtoceum_core/models/item/electric_cooking.json
+src/main/resources/assets/gtoceum_core/models/item/electric_heater.json
 src/main/resources/assets/gtoceum_core/models/item/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/models/item/element_copying.json
+src/main/resources/assets/gtoceum_core/models/item/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/models/item/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/energetic_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/models/item/energy_data_holder.json
@@ -5188,6 +5257,8 @@ src/main/resources/assets/gtoceum_core/models/item/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/models/item/heat_exchanger.json
 src/main/resources/assets/gtoceum_core/models/item/heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/heat_sensor.json
+src/main/resources/assets/gtoceum_core/models/item/heat_valve.json
+src/main/resources/assets/gtoceum_core/models/item/heater.json
 src/main/resources/assets/gtoceum_core/models/item/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/high_energy_laser_lathe.json
 src/main/resources/assets/gtoceum_core/models/item/high_energy_laser_purification_unit.json
@@ -5404,6 +5475,8 @@ src/main/resources/assets/gtoceum_core/models/item/lv_wireless_output_hatch_16a.
 src/main/resources/assets/gtoceum_core/models/item/lv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/models/item/lv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/machine_access_interface.json
+src/main/resources/assets/gtoceum_core/models/item/machine_access_link.json
+src/main/resources/assets/gtoceum_core/models/item/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_fluid_generator.json
@@ -5582,6 +5655,7 @@ src/main/resources/assets/gtoceum_core/models/item/polymer_twisting_module.json
 src/main/resources/assets/gtoceum_core/models/item/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/models/item/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/models/item/processing_plant.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_sail_controller.json

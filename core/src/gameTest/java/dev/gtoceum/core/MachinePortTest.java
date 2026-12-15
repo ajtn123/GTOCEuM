@@ -1199,8 +1199,14 @@ public final class MachinePortTest {
                     && hot.getOutputContents(cap).getLast() == original.get(2),
                     "Select one steam grade without changing shared recipes " + id);
         }
-        var magnetic = form(helper, GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get(), new BlockPos(48, 14, 38));
+        var magnetic = (dev.gtoceum.core.common.machine.multiblock.generator.MagneticFluidGeneratorMachine)
+                form(helper, GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get(), new BlockPos(48, 14, 38));
         helper.assertTrue(magnetic.isFormed(), "Plasma generator " + magnetic.getDefaultPatternState().getErrors());
+        helper.assertTrue(magnetic.getParallelLimit() == 64L * 81,
+                "IV accelerator parallel " + magnetic.getParallelLimit());
+        var plasma = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw().duration(40).EUt(-32).build();
+        var extended = magnetic.getOwnModifier(plasma).apply(plasma);
+        helper.assertTrue(extended != null && extended.duration == 80, "Accelerator doubles fuel duration");
         var pos = new BlockPos(3, 6, 5);
         helper.setBlock(pos, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock());
         var hatch = (dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch)
@@ -2644,7 +2650,8 @@ public final class MachinePortTest {
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
         if ((definition == MultiBlockA.MOLTEN_CORE.get() || definition == MultiBlockD.PCB_FACTORY.get() ||
                 definition == MultiBlockD.NANO_FORGE.get() || definition == MultiBlockD.PROCESSING_PLANT.get() ||
-                definition == MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get()) &&
+                definition == MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get() ||
+                definition == GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get()) &&
                 pattern instanceof dev.gtoceum.core.api.pattern.OptionalPattern optional)
             pattern = optional.expanded();
         var slices = new Int2IntArrayMap();
@@ -2663,6 +2670,15 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get()) {
+                var block = state.getBlock();
+                if (PartAbility.OUTPUT_LASER.isApplicable(block))
+                    state = GTOMachines.LASER_OUTPUT_HATCH_16384[GTValues.IV].get().getBlock().defaultBlockState();
+                if (dev.gtoceum.core.common.block.BlockMap.GLASSMAP.values().stream().anyMatch(b -> b.get() == block))
+                    state = GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get().defaultBlockState();
+                if (dev.gtoceum.core.common.block.BlockMap.HERMETIC_CASING.values().stream().anyMatch(b -> b.get() == block))
+                    state = GTBlocks.HERMETIC_CASING_IV.get().defaultBlockState();
+            }
             if (definition == MultiBlockD.FISSION_REACTOR.get() &&
                     (state.is(GTOBlocks.FISSION_FUEL_COMPONENT.get()) || state.is(GTOBlocks.FISSION_COOLER_COMPONENT.get())))
                 state = Blocks.AIR.defaultBlockState();
