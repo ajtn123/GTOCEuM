@@ -12,8 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.ToLongFunction;
 
 /**
- * GTOLib's cross-recipe multiblock with tiered blocks. Like {@link CrossRecipeMultiblockMachine}, this stand-in runs
- * one recipe at a time with GTOLib's parallel limit.
+ * GTOLib's cross-recipe multiblock with tiered blocks. Each job uses the casing parallel limit.
  */
 public class TierCasingCrossRecipeMultiblockMachine extends CrossRecipeMultiblockMachine implements ITierCasingMachine {
 

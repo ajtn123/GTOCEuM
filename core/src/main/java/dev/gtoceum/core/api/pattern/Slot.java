@@ -3,12 +3,11 @@ package dev.gtoceum.core.api.pattern;
 
 import org.jetbrains.annotations.Nullable;
 
-/**
- * A module of a structure, attached at a port, as in GTOCore's GregTech fork. GTOCEuM ports towers: a layer repeated
- * a number of times on top of the structure, then a top. {@link Structure} builds the structure without the other
- * modules, which are optional.
- */
+/** A tower or an optional extension attached at a named port. */
 public final class Slot {
+    Piece extension;
+    PortKey input;
+    ParamKey key;
 
     @Nullable
     final Piece layer;
@@ -25,11 +24,14 @@ public final class Slot {
     }
 
     public static Slot optional(Piece piece, PortKey in) {
-        return new Slot(null, null, 0, 0);
+        var slot = new Slot(null, null, 0, 1);
+        slot.extension = piece;
+        slot.input = in;
+        return slot;
     }
 
     public static Slot optional(Piece piece) {
-        return new Slot(null, null, 0, 0);
+        return optional(piece, PortKey.IN);
     }
 
     /** A tower: {@code layer}, of one aisle, from {@code min} to {@code max} times, then {@code top}. */
@@ -44,6 +46,7 @@ public final class Slot {
 
     /** How many of the module a player may add. */
     public Slot count(ParamKey count) {
+        key = count;
         return this;
     }
 

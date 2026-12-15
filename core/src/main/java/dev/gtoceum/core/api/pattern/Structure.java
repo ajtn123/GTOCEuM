@@ -25,8 +25,7 @@ import java.util.WeakHashMap;
  * builds a GregTech Modern 8 pattern from the root piece: a piece's aisles become the pattern's slices.
  * <p>
  * A tower ({@link Slot#tower}) at the root's {@link PortKey#OUT} port becomes a repeatable slice and the slices of its
- * top. Other modules attached at ports ({@link Builder#atPort}) are not ported yet: the structure is built without
- * them, and a GTOCore machine whose structure needs a module to work keeps working without it.
+ * top. Named optional extensions are checked before falling back to the base structure.
  */
 public final class Structure {
 
@@ -56,6 +55,8 @@ public final class Structure {
         private Symbols symbols = Symbols.create();
         @Nullable
         private Slot tower;
+        private Slot extension;
+        private PortKey output;
 
         private Builder(Piece root) {
             this.root = root;
@@ -66,7 +67,7 @@ public final class Structure {
             return this;
         }
 
-        /** A module: a tower continues the structure past its last aisle; other modules are not ported yet. */
+        /** A controller can have a repeatable tower or a named optional extension. */
         public Builder atPort(PortKey port, Slot slot) {
             if (slot.isTower() && port.equals(PortKey.OUT)) {
                 for (Piece piece : List.of(slot.layer, slot.top)) {
@@ -76,6 +77,9 @@ public final class Structure {
                     }
                 }
                 tower = slot;
+            } else if (slot.extension != null && slot.key != null) {
+                extension = slot;
+                output = port;
             }
             return this;
         }
@@ -112,6 +116,11 @@ public final class Structure {
             }
             IBlockPattern pattern = builder.build();
             if (tower != null) TOWERS.put(pattern, root.aisles.size());
+            if (extension != null && tower == null && pattern instanceof BlockPattern base) {
+                var joined = OptionalPattern.join(root, output, extension);
+                if (joined != null && Structure.root(joined).symbols(symbols).build() instanceof BlockPattern expanded)
+                    return new OptionalPattern(base, expanded, extension.key.nameKey());
+            }
             return pattern;
         }
     }

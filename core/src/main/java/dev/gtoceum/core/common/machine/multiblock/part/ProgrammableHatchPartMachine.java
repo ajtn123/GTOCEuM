@@ -11,7 +11,8 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DualHatchPartMachine;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
-import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
+import dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 
@@ -23,7 +24,7 @@ public final class ProgrammableHatchPartMachine extends DualHatchPartMachine {
         super(info, tier, io);
     }
 
-    public GTRecipeType effectiveType(ElectrochemicalWorkstation station) {
+    public GTRecipeType effectiveType(WorkableMultiblockMachine station) {
         var types = station.getRecipeTypes();
         if (program > 0 && program <= types.length) return types[program - 1];
         int active = station.getActiveRecipeType();
@@ -32,12 +33,12 @@ public final class ProgrammableHatchPartMachine extends DualHatchPartMachine {
 
     public Component selectProgram(boolean advance) {
         for (var controller : getControllers()) {
-            if (controller instanceof ElectrochemicalWorkstation station) {
+            if (controller instanceof WorkableMultiblockMachine station && station.getRecipeLogic() instanceof ThreadedRecipeLogic jobs && jobs.threaded()) {
                 if (advance && !isRemote()) {
                     program = (program + 1) % (station.getRecipeTypes().length + 1);
                     setChanged();
                     for (var owner : getControllers()) {
-                        if (owner instanceof ElectrochemicalWorkstation other) other.getRecipeLogic().updateTickSubscription();
+                        if (owner instanceof WorkableMultiblockMachine other) other.getRecipeLogic().updateTickSubscription();
                     }
                 }
                 return program == 0 ? Component.translatable("gtoceum_core.gui.program.follow") : effectiveType(station).getName();

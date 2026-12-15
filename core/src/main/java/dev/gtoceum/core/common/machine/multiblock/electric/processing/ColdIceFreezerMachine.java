@@ -7,8 +7,7 @@
 //   8, with its definition's modifiers (64 parallels at half the duration, GregTech's overclock) in the machine and
 //   a recipe logic that waits while there is too little ice. GTOLib's upgrade and power amplifier modifiers are not
 //   ported.
-// - The atomization module is a structure module, which is not ported yet, so the atomization condensation recipes
-//   do not run.
+// - Atomization condensation requires a formed extension.
 package dev.gtoceum.core.common.machine.multiblock.electric.processing;
 
 import dev.gtoceum.core.api.machine.multiblock.CustomParallelMultiblockMachine;

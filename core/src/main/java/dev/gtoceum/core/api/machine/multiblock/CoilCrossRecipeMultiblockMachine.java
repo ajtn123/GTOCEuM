@@ -4,18 +4,74 @@ package dev.gtoceum.core.api.machine.multiblock;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
 
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
+import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import java.util.Map;
+import java.util.List;
 import java.util.function.ToLongFunction;
 
-/**
- * GTOLib's cross-recipe multiblock with heating coils. Like {@link CrossRecipeMultiblockMachine}, this stand-in runs
- * one recipe at a time with GTOLib's parallel limit.
- */
+/** Runs independent recipe jobs over programmable inputs and shared outputs. */
 public class CoilCrossRecipeMultiblockMachine extends CoilMultiblockMachine {
 
     public CoilCrossRecipeMultiblockMachine(BlockEntityCreationInfo info,
                                             ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
-        super(info, parallelLimit);
+        super(info, new ThreadedRecipeLogic(), parallelLimit);
     }
+
+    protected CoilCrossRecipeMultiblockMachine(BlockEntityCreationInfo info, ThreadedRecipeLogic logic,
+                                              ToLongFunction<? super CoilMultiblockMachine> limit) {
+        super(info, logic, limit);
+    }
+
+    public int threadLimit() {
+        return ((ThreadedRecipeLogic) getRecipeLogic()).threadLimit();
+    }
+
+    public int runningRecipes() {
+        return ((ThreadedRecipeLogic) getRecipeLogic()).runningRecipes();
+    }
+
+    private GroupedInputs groups() { return ((ThreadedRecipeLogic) getRecipeLogic()).groups; }
+
+    @Override
+    public void formStructure(String name) {
+        super.formStructure(name);
+        ((ThreadedRecipeLogic) getRecipeLogic()).afterFormation(this);
+    }
+
+    @Override
+    public void invalidateStructure(String name) {
+        ((ThreadedRecipeLogic) getRecipeLogic()).beforeInvalidation();
+        super.invalidateStructure(name);
+    }
+
+    @Override
+    public void onPartUnload() {
+        groups().clear();
+        super.onPartUnload();
+    }
+
+    @Override
+    public GTRecipeType getRecipeType() {
+        var hatch = getRecipeLogic() == null ? null : groups().program();
+        return hatch == null ? super.getRecipeType() : hatch.effectiveType(this);
+    }
+
+    @Override
+    public Map<IO, List<RecipeHandlerList>> getCapabilitiesProxy() {
+        var view = getRecipeLogic() == null ? null : groups().view();
+        return view == null ? super.getCapabilitiesProxy() : view.getCapabilitiesProxy();
+    }
+
+    @Override
+    public Map<IO, Map<RecipeCapability<?>, List<IRecipeHandler<?>>>> getCapabilitiesFlat() {
+        var view = getRecipeLogic() == null ? null : groups().view();
+        return view == null ? super.getCapabilitiesFlat() : view.getCapabilitiesFlat();
+    }
+
 
     /** A machine whose parallel limit doubles for every 900 K of coil temperature. */
     public static CoilCrossRecipeMultiblockMachine createCoilParallel(BlockEntityCreationInfo info) {
@@ -23,8 +79,7 @@ public class CoilCrossRecipeMultiblockMachine extends CoilMultiblockMachine {
     }
 
     /**
-     * GTOLib's coil parallel machine with unlimited recipe threads. This stand-in runs one recipe at a time, so it
-     * is the coil parallel machine.
+     * Recipe threads are bounded by the installed hatch.
      */
     public static CoilCrossRecipeMultiblockMachine createInfiniteCoilParallel(BlockEntityCreationInfo info) {
         return createCoilParallel(info);

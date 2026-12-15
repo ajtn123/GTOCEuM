@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's tier-casing multiblock for GregTech Modern 8.
-// - Structure modules are not ported yet, so the casing tier cap stays at IV (the assembly module raises it to UV).
+// - The assembly module raises the casing tier cap from IV to UV.
 package dev.gtoceum.core.common.machine.multiblock.electric.assembly;
 
 import dev.gtoceum.core.api.machine.multiblock.TierCasingMultiblockMachine;

@@ -329,6 +329,8 @@ def main():
             key = f"{NS}.research.{source.split('.')[-1]}"
             zh[key], en[key] = f'需要研究 {cn}', f'Requires research in {english_name}'
     en[f'{NS}.research.capacity'] = 'Research data %s / %s bytes'
+    en[f'{NS}.flotation.repeat'] = 'Repeat recipes across threads %s'
+    zh[f'{NS}.flotation.repeat'] = '多线程重复配方 %s'
     for key, ion_en, ion_zh in (
             ('electrolyte', 'Electrolyte %s', '电解质 %s'), ('required', 'Requires %s × %s', '消耗 %s × %s'),
             ('produced', 'Produces %s × %s', '生成 %s × %s'), ('WATER', 'Water', '水系'),

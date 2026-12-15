@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 11 machines and 23 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 7 machines and 34 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -22,6 +22,9 @@ import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiochemicalReactionRoomMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegratedMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesModuleMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 
@@ -591,6 +594,135 @@ public final class MultiBlockC {
                             .where('L', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GtoceumCore.id("block/multiblock/general0"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ORE_EXTRACTION_MODULE = multiblock("ore_extraction_module", "矿石萃取模块", h -> new NanitesModuleMachine(h, 1))
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .parallelizableOverclock()
+            .block(GTBlocks.CASING_HSSE_STURDY)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("ore_extraction_module").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('B', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('C', frames(GTMaterials.Polytetrafluoroethylene))
+                            .where('D', blocks(GCYMBlocks.MOLYBDENUM_DISILICIDE_COIL_BLOCK.get()))
+                            .where('E', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('F', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('G', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('H', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('I', blocks(GTBlocks.CASING_HSSE_STURDY.get()))
+                            .where('J', frames(GTMaterials.Invar))
+                            .where('K', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .where('L', blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                            .where('M', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('N', blocks(GTOBlocks.NAQUADAH_BOROSILICATE_GLASS.get()))
+                            .where('O', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .wherePart('a', blocks(GTBlocks.CASING_HSSE_STURDY.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> POLYMER_TWISTING_MODULE = multiblock("polymer_twisting_module", "聚合物扭曲模块", h -> new NanitesModuleMachine(h, 3))
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .parallelizableOverclock()
+            .block(GTBlocks.CASING_PTFE_INERT)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("polymer_twisting_module").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('B', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('C', frames(GTMaterials.Polytetrafluoroethylene))
+                            .where('D', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('E', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('F', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('G', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('H', blocks(GTOBlocks.CHEMICAL_GRADE_GLASS.get()))
+                            .where('I', blocks(GTBlocks.HERMETIC_CASING_ZPM.get()))
+                            .wherePart('a', blocks(GTBlocks.CASING_PTFE_INERT.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> BIOENGINEERING_MODULE = multiblock("bioengineering_module", "生物工程模块", h -> new NanitesModuleMachine(h, 2))
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .parallelizableOverclock()
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("bioengineering_module").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('B', frames(GTMaterials.Iridium))
+                            .where('C', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get()))
+                            .where('D', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('E', blocks(GTOBlocks.HIGH_ENERGY_ULTRAVIOLET_EMITTER_CASING.get()))
+                            .where('F', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('G', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('H', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('I', blocks(GTOBlocks.STERILE_WATER_PLANT_CASING.get()))
+                            .where('J', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('K', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('L', frames(GTMaterials.Polytetrafluoroethylene))
+                            .wherePart('a', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> NANITES_INTEGRATED_PROCESSING_CENTER = multiblock("nanites_integrated_processing_center", "纳米集成加工中心", NanitesIntegratedMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .parallelizableTooltips()
+            .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("nanites_integrated_processing_center").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.HIGH_STRENGTH_CONCRETE.get()))
+                            .where('B', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('C', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.Polytetrafluoroethylene))
+                            .where('E', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('F', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('G', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('H', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .wherePart('I', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get())
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('J', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTMaterials.NeodymiumMagnetic)))
+                            .where('K', heatingCoils())
+                            .where('L', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('M', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('O', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('P', blocks(GTOBlocks.PPS_CORROSION_RESISTANT_MECHANICAL_HOUSING.get()))
+                            .where('Q', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('R', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('S', controller(definition))
+                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_COMPRESSOR = multiblock("neutron_compressor", "中子态素压缩机", ElectricMultiblockMachine::new)

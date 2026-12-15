@@ -22,13 +22,13 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | --- | --- |
 | [Space and world generation](forks/stellaris.md) | Connect physical power distribution and coolant ingredient supply. Scale computation to Saturn and Pluto. |
 | Space travel and survival | Check [planet selection, satellite and elevator controls](core-port.md#space-progression) by hand. Check suit warnings and shelter behavior in the client. Extend the survey map with research and quest guidance. |
-| [Research](core-port.md#research) | Verify a complete MAX production cycle. Connect storage, thermal, biology and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
-| [Machine framework](core-port-machines.md) | Extend threaded scheduling and grouped inputs to other controllers. Implement optional structure modules, heat and overclocking rules, nanite modules, missing hatches and recovery of interrupted inputs. |
+| [Research](core-port.md#research) | Verify a complete MAX production cycle. Connect biology and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
+| [Machine framework](core-port-machines.md) | Verify more extension layouts, overclocking rules, nanite production and remaining custom hatches. |
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |
-| [AE2 and automation](core-ae.md) | Complete multiblock ME storage, pattern and catalyst handling, machine integration and remaining add-on recipes. Check disconnects, restarts and item accounting. |
-| [Wireless systems](core-port.md#wireless-energy) | Add cross-dimensional relays, losses, throughput scaling, priorities, the grid map and wireless computation and optical data links. |
+| [AE2 and automation](core-ae.md) | Extend mixed vault, pattern and catalyst coverage, machine integration and remaining add-on recipes. Check disconnects, restarts and item accounting. |
+| [Wireless systems](core-port.md#wireless-energy) | Check interface losses and add the grid map and wireless computation and optical data links. |
 | [Pack integrations](mod-integration.md) | Finish cross-mod recipes, replacement behavior and optional integration checks. |
-| Player experience | Write original quests and rewards, connect progression to JEI and Jade, show ions and running jobs, and finish localization, models and effects. Port shared library features under their original licenses as needed. |
+| Player experience | Write original quests and rewards, connect progression to JEI and Jade, show running jobs, and finish localization, models and effects. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
 | Magic (last) | Reconcile Botania progression, mana and Ars Source transfers with GT and AE2. |
 

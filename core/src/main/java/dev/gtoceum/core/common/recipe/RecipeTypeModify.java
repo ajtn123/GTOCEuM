@@ -45,6 +45,7 @@ public final class RecipeTypeModify {
         setMaxIOSize(DUMMY_RECIPES, 1, 1, 1, 1);
         setMaxIOSize(SIFTER_RECIPES, 1, 6, 1, 0);
         setMaxIOSize(CANNER_RECIPES, 2, 2, 2, 2);
+        setMaxIOSize(ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES, 2, 2, 0, 0);
         setMaxIOSize(LASER_ENGRAVER_RECIPES, 2, 1, 2, 1);
     }
 

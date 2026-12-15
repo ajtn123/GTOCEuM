@@ -5,7 +5,7 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's cross-recipe stand-in for GregTech Modern 8.
 // - GregTech Modern 8 lets the player pick any of the machine's recipe types, so the recipes of a locked type fail
-//   with the module they need. Structure modules are not ported yet, so only macerator recipes run.
+//   with the module they need.
 package dev.gtoceum.core.common.machine.multiblock.electric.nano;
 
 import dev.gtoceum.core.api.machine.multiblock.CrossRecipeMultiblockMachine;

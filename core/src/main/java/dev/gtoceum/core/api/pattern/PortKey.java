@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.pattern;
 
-/**
- * Names where a structure module attaches, as in GTOCore's GregTech fork. GTOCEuM ports only towers, which continue a
- * piece from its last aisle ({@link #OUT}) with pieces that start at their first ({@link #IN}); other keys only name
- * their port.
- */
+/** Identifies an attachment point for a tower or optional piece. */
 public record PortKey(String name) {
 
     public static final PortKey IN = of("in");

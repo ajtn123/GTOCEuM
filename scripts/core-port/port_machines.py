@@ -237,6 +237,12 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    if source == 'machines/MultiBlockC.java':
+        text = text.replace(".port('N', GTOMachineProtocols.MODULE_PORT)", "")
+        text = text.replace(".where('S', controller(definition)))\n"
+                            "                    .atPort(GTOMachineProtocols.MODULE_PORT, Slot.machines(GTOMachineProtocols.NANITES_MODULE))",
+                            ".where('S', controller(definition))\n"
+                            "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))")
     if source == 'machines/GeneratorMultiblock.java':
         text = text.replace('.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES)\n'
                             '            .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)',

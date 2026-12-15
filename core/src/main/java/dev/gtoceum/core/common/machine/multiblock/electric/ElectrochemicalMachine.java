@@ -114,7 +114,8 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
 
     private record Half(GTRecipe recipe, HalfReaction reaction) {}
 
-    static class ReactionLogic extends RecipeLogic {
+    static class ReactionLogic extends dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic {
+        @Override public boolean threaded() { return false; }
         private WeakReference<RecipeMap> source = new WeakReference<>(null);
         private List<Half> halves = List.of();
         private GTRecipe first;
@@ -144,6 +145,10 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
 
         @Override
         public void findAndHandleRecipe() {
+            if (threaded()) {
+                super.findAndHandleRecipe();
+                return;
+            }
             lastRecipe = lastUnrolledRecipe = lastOriginRecipe = null;
             lastFailedMatches = null;
             var active = getRLMachine().getRecipeType();

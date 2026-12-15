@@ -153,6 +153,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosisPlantMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegratedMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.CombustionEngineMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.TurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.InfiniteWaterHatchPartMachine;
@@ -256,6 +257,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_storage_research"), StorageResearchTest::check);
             tests.register(GtoceumCore.id("gto_thermal_research"), ThermalResearchTest::check);
             tests.register(GtoceumCore.id("gto_me_vault"), VaultTest::check);
+            tests.register(GtoceumCore.id("gto_threaded_wiremill"), WiremillTest::check);
+            tests.register(GtoceumCore.id("gto_optional_structure"), MachinePortTest::checkOptionalStructure);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
@@ -506,6 +509,34 @@ public final class MachinePortTest {
      * Bedrock Drilling Rig needs bedrock nine blocks below its controller.
      */
     private static void checkModuleLocks(GameTestHelper helper) {
+        var booster = ChemicalHelper.get(GTOTagPrefix.NANITES.get(), GTMaterials.Iron.get(), 64);
+        helper.assertTrue(NanitesIntegratedMachine.preservationChance(booster, GTValues.LuV) == 0 &&
+                NanitesIntegratedMachine.preservationChance(booster, GTValues.ZPM) == 64, "Iron requires ZPM");
+        var recipes = helper.getLevel().recipeAccess().recipeMap().byType(
+                GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.get());
+        var sample = recipes.stream().map(holder -> (GTRecipe) holder.value())
+                .filter(r -> r.data.getIntOr("module", 0) == 3 && r.getOutputContents(ItemRecipeCapability.CAP).size() > 1)
+                .findFirst().orElseThrow();
+        var saved = NanitesIntegratedMachine.preserveNanites(sample);
+        var cap = ItemRecipeCapability.CAP;
+        helper.assertTrue(saved != sample && saved.getInputContents(cap).getFirst().chance() == 0 &&
+                sample.getInputContents(cap).getFirst().chance() != 0 &&
+                saved.getOutputContents(cap).size() + 1 == sample.getOutputContents(cap).size(),
+                "Preservation requires the nanites and removes only waste from a private copy");
+        for (var def : List.of(MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get(),
+                MultiBlockC.POLYMER_TWISTING_MODULE.get(), MultiBlockC.BIOENGINEERING_MODULE.get(),
+                MultiBlockC.ORE_EXTRACTION_MODULE.get())) {
+            var pos = new BlockPos(5, 2, 5);
+            helper.setBlock(pos, def.getBlock());
+            var machine = (com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine)
+                    MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+            helper.assertTrue(machine.doModifyRecipe(sample) == null, "Disconnected controller " + def.getId());
+        }
+        for (var def : List.of(MultiBlockA.MOLTEN_CORE.get(), MultiBlockC.COMPONENT_ASSEMBLER.get(),
+                MultiBlockA.INDUSTRIAL_FLOTATION_CELL.get(),
+                MultiBlockD.COLD_ICE_FREEZER.get(), MultiBlockB.NANO_PHAGOCYTOSIS_PLANT.get()))
+            helper.assertTrue(def.getStructurePatterns().get(DEFAULT_STRUCTURE).get() instanceof
+                    dev.gtoceum.core.api.pattern.OptionalPattern, "Missing optional shape for " + def.getId());
         BlockPos corePos = new BlockPos(1, 2, 1);
         helper.setBlock(corePos, MultiBlockA.MOLTEN_CORE.get().getBlock());
         var core = (MoltenCoreMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(corePos));
@@ -2009,6 +2040,22 @@ public final class MachinePortTest {
     }
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */
+    private static void checkOptionalStructure(GameTestHelper helper) {
+        var machine = (MoltenCoreMachine) form(helper, MultiBlockA.MOLTEN_CORE.get(), new BlockPos(16, 12, 10));
+        helper.assertTrue(machine.isFormed() && machine.recipeTypeAvailable(GTORecipeTypes.DISTILLERY_RECIPES.get()),
+                "A complete chamber must unlock distillery recipes");
+        var outer = machine.getBlockPos().relative(machine.getFrontFacing().getOpposite(), 20).below(9);
+        helper.assertFalse(helper.getLevel().isEmptyBlock(outer), "The outer chamber wall must be present");
+        helper.getLevel().removeBlock(outer, false);
+        helper.runAfterDelay(6, () -> {
+            machine.checkAndFormStructure();
+            helper.assertTrue(machine.isFormed() && !machine.recipeTypeAvailable(GTORecipeTypes.DISTILLERY_RECIPES.get())
+                    && machine.recipeTypeAvailable(GTORecipeTypes.FLUID_HEATER_RECIPES.get()),
+                    "Breaking the extension must preserve the base machine and revoke its extra mode");
+            helper.succeed();
+        });
+    }
+
     private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition) {
         return form(helper, definition, new BlockPos(3, 2, 1));
     }
@@ -2046,6 +2093,8 @@ public final class MachinePortTest {
         }
 
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
+        if (definition == MultiBlockA.MOLTEN_CORE.get() && pattern instanceof dev.gtoceum.core.api.pattern.OptionalPattern optional)
+            pattern = optional.expanded();
         var slices = new Int2IntArrayMap();
         for (int i = 0; i < pattern.getSlices().length; i++) slices.put(i, pattern.getSlices()[i].getMinRepeats());
         Map<BlockPos, BlockInfo> blocks = new HashMap<>();
@@ -2175,6 +2224,19 @@ public final class MachinePortTest {
                     (PartAbility.DATA_ACCESS.isApplicable(state.getBlock()) ||
                             PartAbility.OPTICAL_DATA_RECEPTION.isApplicable(state.getBlock()))) {
                 state = GTResearchMachines.DATA_ACCESS_HATCH.get().getBlock().defaultBlockState();
+            } else if (definition == MultiBlockA.MEGA_WIREMILL.get()) {
+                var delta = pos.subtract(controller.getBlockPos());
+                if (Math.abs(delta.getX()) <= 1 && delta.getZ() == 0 && delta.getY() == -1)
+                    state = (delta.getX() == 0 ? GTOMachines.THREAD_HATCH[GTValues.UV] :
+                            GTOMachines.PROGRAMMABLEC_HATCH[GTValues.HV]).get().getBlock().defaultBlockState();
+                else if (PartAbility.INPUT_LASER.isApplicable(state.getBlock()) || delta.equals(new BlockPos(0, 1, 0)))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
+                else if (delta.equals(new BlockPos(-1, 0, 0)))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+                else if (delta.equals(new BlockPos(1, 0, 0)))
+                    state = GTMachines.ITEM_EXPORT_BUS[GTValues.HV].get().getBlock().defaultBlockState();
+                else if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTBlocks.CASING_INVAR_HEATPROOF.get().defaultBlockState();
             } else if (definition == ExResearchMachines.THERMODYNAMIC_ANALYSIS_PLATFORM.get()) {
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                     state = GTMachines.ENERGY_INPUT_HATCH[GTValues.ZPM].get().getBlock().defaultBlockState();

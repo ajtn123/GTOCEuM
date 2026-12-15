@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 10 machines, 92 builder calls and 1 other statement.
+// - Left out until what they use is ported: 10 machines, 91 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -1446,6 +1446,18 @@ public final class MultiBlockA {
                                     .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1))
                                     .or(autoIOAbilities(definition.getRecipeTypes())))
                             .where('@', any()))
+                    .atPort(StructureModuleKeys.EXT_OUT, Slot.optional(Piece.start(LEFT, UP, FRONT)
+                            .aisle("aaa         ", " b          ", " b          ", " b          ", " b          ", " b          ", "aaa         ", "            ")
+                            .aisle("aaa  cc   cc", "beb  d     d", "b b  d     d", "b b  d     d", "b b  d     d", "b b  d     d", "aaa  d     d", " ggggfffffff")
+                            .aisle("aaa  c     c", "hih         ", " b          ", " b          ", " b          ", "hi          ", "aaa         ", "     f     f")
+                            .aisle("            ", "hihff       ", " j          ", "            ", " j          ", "hifffff     ", " h          ", "     f     f")
+                            .aisle(" hhhh       ", "hikkk       ", " jeeee      ", "            ", " jeeee      ", "hikkkk      ", " hhhhh      ", "     f     f")
+                            .aisle("            ", "hihff       ", " j  g g     ", "            ", " j          ", "hifffff     ", " h          ", "     f     f")
+                            .aisle("aaa  c     c", "hih     @   ", " b  g g     ", " b          ", " b          ", "hi          ", "aaa         ", "     f     f")
+                            .aisle("aaa  cc   cc", "beb  d     d", "b b gdg    d", "b b  d     d", "b b  d     d", "b b  d     d", "aaa  d     d", " ggggfffffff")
+                            .aisle("aaa mmm     ", " b  mmm     ", " b  mmm     ", " b          ", " b          ", " b          ", "aaa         ", "            ")
+                            .port('@', StructureModuleKeys.EXT_IN, FRONT)
+                            .build(), StructureModuleKeys.EXT_IN).count(IndustrialFlotationCellMachine.EXTENSION))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();

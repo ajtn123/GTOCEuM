@@ -6,7 +6,7 @@
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's coil cross-recipe stand-in for GregTech
 //   Modern 8.
 // - GregTech Modern 8 lets the player pick any of the machine's recipe types, so distillery recipes fail with the
-//   module they need. Structure modules are not ported yet, so only fluid heater recipes run.
+//   module they need.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;

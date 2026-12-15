@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 
 /**
  * GTOCore's optional structure modules: parts a player may build onto a multiblock to unlock recipe types, raise caps
- * or add hatches. They are not ported yet, so no machine has one; the machines behave as GTOCore's do without them.
+ * or add hatches. Each controller retains its own latest successful match.
  */
 public final class StructureModules {
 
@@ -17,9 +17,8 @@ public final class StructureModules {
 
     private StructureModules() {}
 
-    /** Whether the machine's formed structure has the module. No module is ported yet, so this is always false. */
     public static boolean has(MultiblockControllerMachine machine, String moduleNameKey) {
-        return false;
+        return machine.isFormed() && moduleNameKey.equals(OptionalPattern.active(machine.getDefaultPatternState()));
     }
 
     /** Records that the recipe needs the module, named by its language key, as the machine's recipe failure. */

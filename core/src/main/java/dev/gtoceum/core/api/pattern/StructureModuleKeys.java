@@ -3,8 +3,7 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
-// - Moved from com.gtocore to dev.gtoceum.core. The keys use the core's PortKey and ParamKey stand-ins; optional
-//   modules are not ported yet. The English texts are in ENGLISH for the language generator.
+// - Moved from com.gtocore to dev.gtoceum.core. Optional modules use named ports. English texts are in ENGLISH for the language generator.
 package dev.gtoceum.core.api.pattern;
 
 import java.util.Map;

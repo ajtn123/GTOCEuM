@@ -1,0 +1,206 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.api.machine.multiblock;
+
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
+import net.minecraft.network.chat.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The first job owns Modern's status, subscription and progress display. Additional jobs run on the
+ * same server tick. Each is a private, pre-rolled recipe whose duration counts down to completion.
+ */
+public class ThreadedRecipeLogic extends RecipeLogic {
+    public interface ThreadPolicy {
+        int threadLimit();
+        boolean allowRepeatedRecipes();
+    }
+    final GroupedInputs groups = new GroupedInputs();
+
+    public boolean threaded() { return true; }
+
+    public int threadLimit() {
+        if (getMachine() instanceof ThreadPolicy policy) return policy.threadLimit();
+        if (getMachine() instanceof WorkableMultiblockMachine machine) {
+            for (var part : machine.getParts()) if (part instanceof ThreadPartMachine hatch) return hatch.threads();
+        }
+        return 1;
+    }
+
+    @SaveField
+    private final List<GTRecipe> additional = new ArrayList<>();
+    @SaveField
+    private final List<GTRecipe> interrupted = new ArrayList<>();
+    @SaveField
+    private int interruptedProgress;
+    private boolean adding;
+    private boolean searchPending = true;
+
+    public int runningRecipes() {
+        return additional.size() + (isActive() ? 1 : 0);
+    }
+
+    // Modern clears recipe state on a broken structure. Keep the paid, pre-rolled work on
+    // the same controller so rebuilding never consumes a second batch or rerolls outputs.
+    void beforeInvalidation() {
+        groups.clear();
+        if (isRemote() || lastRecipe == null || !isActive() || !interrupted.isEmpty()) return;
+        interruptedProgress = progress;
+        interrupted.add(lastRecipe);
+        interrupted.addAll(additional);
+    }
+
+    void afterFormation(WorkableMultiblockMachine machine) {
+        groups.form(machine);
+        if (!machine.isFormed() || machine.isRemote() || interrupted.isEmpty()) return;
+        lastRecipe = interrupted.removeFirst();
+        lastUnrolledRecipe = lastRecipe.copy();
+        duration = lastRecipe.duration;
+        progress = interruptedProgress;
+        isActive = true;
+        additional.addAll(interrupted);
+        interrupted.clear();
+        if (!isSuspend()) setStatus(Status.WORKING);
+        getSyncDataHolder().resyncAllFields();
+        updateTickSubscription();
+    }
+
+    @Override
+    public void findAndHandleRecipe() {
+        if (!threaded()) {
+            super.findAndHandleRecipe();
+            return;
+        }
+        // Never retry an old candidate outside its input group.
+        lastRecipe = lastUnrolledRecipe = lastOriginRecipe = null;
+        lastFailedMatches = null;
+        clearFailureReason();
+        recipeDirty = false;
+        if (groups.searchGroups(this::searchSelected) && recipeLocked && lockedRecipe == null)
+            lockedRecipe = lastOriginRecipe;
+    }
+
+    protected boolean searchSelected() {
+        if (recipeLocked && lockedRecipe != null)
+            return lockedRecipe.recipeType == getRLMachine().getRecipeType() && checkMatchedRecipeAvailable(lockedRecipe);
+        var candidates = searchRecipe();
+        while (candidates.hasNext()) {
+            if (checkMatchedRecipeAvailable(candidates.next())) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void updateTickSubscription() {
+        searchPending = true;
+        super.updateTickSubscription();
+    }
+
+    @Override
+    public void resetRecipeLogic() {
+        additional.clear();
+        super.resetRecipeLogic();
+    }
+
+    @Override
+    public void interruptRecipe() {
+        additional.clear();
+        super.interruptRecipe();
+    }
+
+    @Override
+    public void serverTick() {
+        if (!threaded()) {
+            super.serverTick();
+            return;
+        }
+        if (isSuspend()) return;
+        // Tick these first so a job promoted when the main recipe finishes never gets a second tick.
+        int limit = threadLimit();
+        int active = 1;
+        for (var jobs = additional.iterator(); jobs.hasNext() && active++ < limit;) {
+            var job = jobs.next();
+            if (!RecipeHelper.checkConditions(job, this).isSuccess()) continue;
+            if (job.duration == 1 && !fits(job)) continue;
+            if (!RecipeHelper.matchTickRecipe(getRLMachine(), job).isSuccess()) continue;
+            // Most recipes have fixed EU costs. Avoid copying their full inputs every tick.
+            boolean onlyEnergy = job.tickInputs.size() == 1 && job.tickInputs.containsKey(EURecipeCapability.CAP)
+                    && job.tickOutputs.isEmpty();
+            var tick = onlyEnergy ? job : RecipeHelper.doTickPrerolls(job, chanceCaches, job);
+            if (!handleTickRecipeIO(tick, IO.IN).isSuccess() || !handleTickRecipeIO(tick, IO.OUT).isSuccess()) continue;
+            if (--job.duration == 0) {
+                handleRecipeIO(job, IO.OUT);
+                getRLMachine().afterWorking();
+                jobs.remove();
+                searchPending = true;
+            }
+        }
+        super.serverTick();
+        if (!isWorking() || !isWorkingEnabled() || !searchPending) return;
+        adding = true;
+        try {
+            while (runningRecipes() < limit && groups.searchGroups(this::searchSelected)) {
+                // Each successful start changes available inputs.
+            }
+        } finally {
+            adding = false;
+            searchPending = false;
+        }
+    }
+
+    @Override
+    public boolean checkMatchedRecipeAvailable(GTRecipe candidate) {
+        if (!adding) return super.checkMatchedRecipeAvailable(candidate);
+        if (!(getMachine() instanceof ThreadPolicy policy && policy.allowRepeatedRecipes()) &&
+                (candidate.id.equals(lastRecipe.id) || additional.stream().anyMatch(job -> candidate.id.equals(job.id)))) {
+            return false;
+        }
+        var modified = getRLMachine().fullModifyRecipe(candidate);
+        if (modified == null || !checkRecipe(modified).isSuccess() || !getRLMachine().beforeWorking(modified)) return false;
+        var job = RecipeHelper.doPrerolls(modified, chanceCaches);
+        if (!handleRecipeIO(job, IO.IN).isSuccess()) return false;
+        additional.add(job);
+        return true;
+    }
+
+    // Two jobs can initially see the same empty output hatch. Recheck before committing either output.
+    private boolean fits(GTRecipe recipe) {
+        return RecipeHelper.handleRecipe(getRLMachine(), recipe, IO.OUT, recipe.outputs, Map.of(), false, true).isSuccess();
+    }
+
+    @Override
+    public void onRecipeFinish() {
+        if (!threaded()) {
+            super.onRecipeFinish();
+            return;
+        }
+        if (lastRecipe != null && !fits(lastRecipe)) {
+            setWaiting(Component.translatable("gtceu.recipe_logic.insufficient_out"));
+            return;
+        }
+        if (additional.isEmpty()) {
+            markLastRecipeDirty();
+            super.onRecipeFinish();
+            return;
+        }
+        handleRecipeIO(lastRecipe, IO.OUT);
+        getRLMachine().afterWorking();
+        lastRecipe = additional.removeFirst();
+        lastUnrolledRecipe = lastRecipe.copy();
+        lastOriginRecipe = null;
+        progress = 0;
+        duration = lastRecipe.duration;
+        setStatus(Status.WORKING);
+        searchPending = true;
+        getSyncDataHolder().resyncAllFields();
+    }
+}

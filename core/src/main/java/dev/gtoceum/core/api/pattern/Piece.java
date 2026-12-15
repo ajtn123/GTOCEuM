@@ -17,13 +17,16 @@ public final class Piece {
     final RelativeDirection stringDir;
     final RelativeDirection aisleDir;
     final List<String[]> aisles;
+    final java.util.Map<PortKey, Port> ports;
+    record Port(char symbol, RelativeDirection facing) {}
 
     private Piece(RelativeDirection charDir, RelativeDirection stringDir, RelativeDirection aisleDir,
-                  List<String[]> aisles) {
+                  List<String[]> aisles, java.util.Map<PortKey, Port> ports) {
         this.charDir = charDir;
         this.stringDir = stringDir;
         this.aisleDir = aisleDir;
         this.aisles = List.copyOf(aisles);
+        this.ports = java.util.Map.copyOf(ports);
     }
 
     public static Builder start(RelativeDirection charDir, RelativeDirection stringDir, RelativeDirection aisleDir) {
@@ -36,6 +39,7 @@ public final class Piece {
         private final RelativeDirection stringDir;
         private final RelativeDirection aisleDir;
         private final List<String[]> aisles = new ArrayList<>();
+        private final java.util.Map<PortKey, Port> ports = new java.util.HashMap<>();
 
         private Builder(RelativeDirection charDir, RelativeDirection stringDir, RelativeDirection aisleDir) {
             this.charDir = charDir;
@@ -48,11 +52,9 @@ public final class Piece {
             return this;
         }
 
-        /**
-         * Marks where an optional module attaches. Modules are not ported, so the cell keeps its own symbol and the
-         * port is ignored.
-         */
+        /** The attachment point retains its original block in the root pattern. */
         public Builder port(char symbol, PortKey key, RelativeDirection facing) {
+            ports.put(key, new Port(symbol, facing));
             return this;
         }
 
@@ -68,7 +70,7 @@ public final class Piece {
 
         public Piece build() {
             if (aisles.isEmpty()) throw new IllegalStateException("A piece needs at least one aisle");
-            return new Piece(charDir, stringDir, aisleDir, aisles);
+            return new Piece(charDir, stringDir, aisleDir, aisles, ports);
         }
     }
 }
