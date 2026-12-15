@@ -113,6 +113,9 @@ def class_index(jars):
             continue
         with zipfile.ZipFile(jar) as z:
             for name in z.namelist():
+                # The optional adapter is not a source of automatic Ad Astra or GTOLib class replacements.
+                if name.startswith('org/exodusstudio/stellaris/'):
+                    continue
                 if name.endswith('.class') and 'module-info' not in name and 'package-info' not in name:
                     fqn = name[:-6].replace('/', '.').replace('$', '.')
                     if not re.search(r'\.\d', fqn) and not name.startswith('META-INF'):
@@ -339,10 +342,52 @@ def fuel_cell(text):
     return add_import(text, 'net.neoforged.neoforge.fluids.FluidStack')
 
 
+def space_recipes(source, text):
+    """Bind each gas output to its real dimension and keep drone tier indices from GTO."""
+    if source == 'classified/SpaceDebrisCollection.java':
+        text = add_import(text, 'dev.gtoceum.core.api.space.SpaceBody.Galaxy')
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.GalaxyCondition')
+        text = add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry')
+        text = add_import(text, 'net.minecraft.world.item.ItemStack')
+        # The two rechargeable shuttles have no port yet. The six drones occupy indices 2 through 7.
+        text = re.sub(r' +GTOItems.SMALL_SHUTTLE_MK[12].asItem\(\),', '                    null,', text)
+        text = text.replace('int i = 0; i < drones.length', 'int i = 2; i < drones.length')
+        text = re.sub(r' +case 8 -> GTOItems.REALLY_MAX_BATTERY;\n', '', text)
+        text = re.sub(r'        for \(CosmicPileOutput output : outputs\) \{\s*SpaceResourceIndex.addDebris.*?\n        }\n', '', text)
+        text = text.replace('galaxy.getName().toLowerCase()', 'galaxy.name().toLowerCase(java.util.Locale.ROOT)')
+        text = text.replace('output(Material material,', 'output(MaterialRegistryEntry material,')
+        text = text.replace('builder.inputItems(Ingredient.of((TagKey<Item>) tag))',
+                            'builder.inputItems((TagKey<Item>) tag, 1)')
+        text = text.replace('builder.inputItems(Ingredient.of(item))', 'builder.inputItems(item.asItem())')
+        text = text.replace('builder.chancedOutput(output.item.asItem(), output.baseMultiplier * (1 << i), '
+                            'new Chance(output.chancePer100Milli, output.chanceBoostPer100Milli))',
+                            'builder.chancedOutput(new ItemStack(output.item, output.baseMultiplier * (1 << i)), '
+                            'output.chancePer100Milli)')
+        return text
+    if source not in ('classified/GasCollector.java', 'classified/PlanetaryGasCollector.java'):
+        return text
+    text = add_import(text, 'dev.gtoceum.core.api.space.SpaceBody')
+    text = re.sub(r'    private static void index\(.*?\n    }\n', '', text, flags=re.S)
+    text = re.sub(r'^        index\(.*\n', '', text, flags=re.M)
+    text = text.replace('Dimension.OVERWORLD.getOrbit()', 'SpaceBody.EARTH.orbit()')
+    text = re.sub(r'Dimension\.(\w+)\.getOrbit\(\)', r'SpaceBody.\1.orbit()', text)
+    text = re.sub(r'GTODimensions\.(BARNARDA_C|IO|GANYMEDE|GLACIO)\b', r'SpaceBody.\1.surface()', text)
+
+    def bind(match):
+        recipe = match[0]
+        body = re.search(r'\.dimension\(SpaceBody\.(\w+)\.', recipe)
+        if not body:
+            return recipe
+        return f'        if (SpaceBody.{body[1]}.installed()) ' + recipe.lstrip()
+
+    return re.sub(r'        (?:SPACE_)?GAS_COLLECTOR_RECIPES\..*?\.save\(\);', bind, text, flags=re.S)
+
+
 def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    text = space_recipes(source, text)
     if source == 'HatchRecipe.java':
         # Modern's arms and conveyors end at OpV. Inline the unavailable GTMThings provider's ingredients.
         text = text.replace('ASSEMBLER_RECIPES.recipeBuilder("programmablec_hatch_"',

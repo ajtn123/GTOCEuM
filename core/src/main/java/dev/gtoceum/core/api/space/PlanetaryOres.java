@@ -1,0 +1,85 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
+// src/main/java/com/gtocore/api/data/tag/GTOTagPrefix.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: Resolve host stone lazily by ID and restrict Modern's ore blocks to actual vein materials.
+package dev.gtoceum.core.api.space;
+
+import com.gregtechceu.gtceu.api.block.OreBlock;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.utils.TagUtil;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import dev.gtoceum.core.GtoceumCore;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
+
+public final class PlanetaryOres {
+    private static final Map<SpaceBody, TagPrefixEntry> PREFIXES = new EnumMap<>(SpaceBody.class);
+
+    private PlanetaryOres() {}
+
+    public static void addPacks(AddPackFindersEvent event) {
+        if (SpaceBody.MOON.installed()) addPack(event, "stellaris");
+        if (SpaceBody.MARS.installed()) addPack(event, "mars");
+        if (SpaceBody.IO.installed()) addPack(event, "stellaris_far_orbits");
+    }
+
+    private static void addPack(AddPackFindersEvent event, String profile) {
+        event.addPackFinders(GtoceumCore.id("space/" + profile), PackType.SERVER_DATA,
+                Component.literal("GTOCEuM planetary deposits (" + profile + ")"),
+                PackSource.BUILT_IN, true, Pack.Position.TOP);
+    }
+
+    public static void init() {
+        for (var body : SpaceBody.values()) {
+            if (!body.installed() || PlanetaryMaterials.forBody(body).isEmpty()) continue;
+            var stone = body.surface().identifier().withSuffix("_stone");
+            // The standard ore prefix resolves c:ores/<material> even for ignored pairs. That would
+            // trigger hammer and macerator recipes for a stone with no matching block.
+            PREFIXES.put(body, REGISTRATE.tagPrefix(stone.getPath())
+                    .customTagPath("ores/%s", (prefix, material) -> TagUtil.createItemTag(
+                            (prefix.isIgnored(material) ? "ores_in_ground/" + stone.getPath() + "/" : "ores/") +
+                                    material.getName()))
+                    .prefixOnlyTagPath("ores_in_ground/%s").unformattedTagPath("ores")
+                    .materialIconType(MaterialIconType.ore).miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .unificationEnabled(true).blockConstructor(OreBlock::new)
+                    .generationCondition(TagPrefix.Conditions.hasOreProperty)
+                    .lang(Character.toUpperCase(body.path().charAt(0)) + body.path().substring(1) + " %s Ore")
+                    .registerOre(() -> BuiltInRegistries.BLOCK.getValue(stone).defaultBlockState(), null,
+                            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
+                                    .strength(3.0F, 3.0F), stone.withPrefix("block/"))
+                    .register());
+        }
+    }
+
+    /** Modern's ore block registration uses the ignore list, independent of the prefix generation predicate. */
+    public static void restrictMaterials() {
+        PREFIXES.forEach((body, entry) -> {
+            var allowed = PlanetaryMaterials.forBody(body).stream().map(holder -> holder.get()).collect(Collectors.toSet());
+            for (var material : GTRegistries.MATERIALS) {
+                if (!allowed.contains(material)) entry.value().setIgnored(material);
+            }
+        });
+    }
+
+    public static @Nullable TagPrefix prefix(SpaceBody body) {
+        var entry = PREFIXES.get(body);
+        return entry == null ? null : entry.value();
+    }
+}

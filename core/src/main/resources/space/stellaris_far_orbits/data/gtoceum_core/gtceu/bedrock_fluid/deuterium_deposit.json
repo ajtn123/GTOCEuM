@@ -1,0 +1,14 @@
+{
+  "dimension_filter": [
+    "stellaris_far_orbits:mercury"
+  ],
+  "fluid": "gtceu:deuterium",
+  "weight": 15,
+  "yield": {
+    "min": 80,
+    "max": 300
+  },
+  "depletion_amount": 1,
+  "depletion_chance": 100,
+  "depleted_yield": 40
+}

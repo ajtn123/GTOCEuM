@@ -8,10 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
+import net.neoforged.neoforge.fluids.FluidStack;
+
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.api.space.SpaceBody;
 
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -25,8 +29,36 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.GAS_COLLECTOR_RECIPES;
 final class GasCollector {
 
     public static void init() {
+        if (SpaceBody.BARNARDA_C.installed()) GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("barnarda_c"))
+                .circuitMeta(6)
+                .outputFluids(GTOMaterials.BarnardaAir.getFluid(10000))
+                .EUt(1024)
+                .duration(20)
+                .dimension(SpaceBody.BARNARDA_C.surface())
+                .save(CoreRecipes.output());
 
 
 
+        if (SpaceBody.IO.installed()) GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("jupiter_air"))
+                .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(GAS), (int) (1000)))
+                .circuitMeta(7)
+                .EUt(16)
+                .duration(20)
+                .dimension(SpaceBody.IO.surface())
+                .save(CoreRecipes.output());
+        if (SpaceBody.GANYMEDE.installed()) GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("jupiter_air2"))
+                .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(GAS), (int) (1000)))
+                .circuitMeta(8)
+                .EUt(16)
+                .duration(20)
+                .dimension(SpaceBody.GANYMEDE.surface())
+                .save(CoreRecipes.output());
+        if (SpaceBody.GLACIO.installed()) GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("glacial_air"))
+                .outputFluids(new FluidStack(GTOMaterials.GlacioAir.getFluid(GAS), (int) (1000)))
+                .circuitMeta(9)
+                .EUt(16)
+                .duration(20)
+                .dimension(SpaceBody.GLACIO.surface())
+                .save(CoreRecipes.output());
     }
 }

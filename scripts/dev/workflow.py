@@ -116,6 +116,9 @@ def port(command):
             print(line[:200])
 
     inputs = ('original/GTOCore-Main', 'core')
+    if command == 'port-all':
+        convert('port_space_ores', *inputs)
+        convert('port_space_fluids', *inputs)
     if command in ('port-machines', 'port-all'):
         convert('port_machines', *inputs)
         logged(GRADLE + ['runData'], 'port-data')

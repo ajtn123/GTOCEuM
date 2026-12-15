@@ -4,12 +4,13 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and written for GregTech Modern 8's recipe conditions, with a codec.
-// - Space without oxygen does not count as a vacuum: the pack has no planets.
+// - Query Stellaris for local oxygen in orbit, including active oxygen distributors.
 package dev.gtoceum.core.common.recipe.condition;
 
 import dev.gtoceum.core.api.machine.feature.IVacuumMachine;
 import dev.gtoceum.core.api.machine.part.IVacuumPartMachine;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
+import dev.gtoceum.core.api.space.SpaceEnvironment;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
@@ -81,7 +82,7 @@ public final class VacuumCondition extends RecipeCondition<VacuumCondition> {
                 return true;
             }
         }
-        return false;
+        return SpaceEnvironment.vacuum(level, machine.getBlockPos());
     }
 
     @Override

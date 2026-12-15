@@ -4,10 +4,11 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and written for GregTech Modern 8's recipe conditions, with a codec.
-// - Only a gravity part sets the gravity: the pack has no planets, space or solar surface, and no space challenge.
+// - A configured gravity part overrides the natural orbit and solar surface rules.
 package dev.gtoceum.core.common.recipe.condition;
 
 import dev.gtoceum.core.api.machine.feature.IGravityPartMachine;
+import dev.gtoceum.core.api.space.SpaceEnvironment;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
@@ -72,7 +73,8 @@ public final class GravityCondition extends RecipeCondition<GravityCondition> {
                 }
             }
         }
-        return false;
+        var level = recipeLogic.getMachine().getLevel();
+        return level != null && SpaceEnvironment.satisfiesGravity(level.dimension(), zero);
     }
 
     @Override

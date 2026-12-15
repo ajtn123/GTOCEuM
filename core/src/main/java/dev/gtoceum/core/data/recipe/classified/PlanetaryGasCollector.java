@@ -8,10 +8,13 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 13 recipes and 14 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
+import net.neoforged.neoforge.fluids.FluidStack;
+
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.api.space.SpaceBody;
 
 
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -32,25 +35,117 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.SPACE_GAS_COLLECTOR_RE
 
 final class PlanetaryGasCollector {
 
-    private static void index(int circuit, ResourceKey<Level> dimension, Material material) {
-        index(circuit, dimension, material.getFluid());
-    }
 
-    private static void index(int circuit, ResourceKey<Level> dimension, Fluid fluid) {
-    }
 
     public static void init() {
+        if (SpaceBody.EARTH.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("1"))
+                .dimension(SpaceBody.EARTH.orbit())
+                .circuitMeta(1)
+                .outputFluids(GTMaterials.Air.getFluid(256000))
+                .EUt(120 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.EARTH.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("2"))
+                .dimension(SpaceBody.EARTH.orbit())
+                .circuitMeta(2)
+                .outputFluids(GTMaterials.EnderAir.getFluid(256000))
+                .EUt(1920 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.EARTH.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("3"))
+                .dimension(SpaceBody.EARTH.orbit())
+                .circuitMeta(3)
+                .outputFluids(GTMaterials.NetherAir.getFluid(256000))
+                .EUt(480 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.EARTH.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("4"))
+                .dimension(SpaceBody.EARTH.orbit())
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .circuitMeta(4)
+                .outputFluids(GTMaterials.LiquidNetherAir.getFluid(256000))
+                .EUt(7680 * 16)
+                .duration(160)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.EARTH.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("5"))
+                .dimension(SpaceBody.EARTH.orbit())
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .circuitMeta(5)
+                .outputFluids(GTMaterials.LiquidAir.getFluid(256000))
+                .EUt(1920 * 16)
+                .duration(160)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.EARTH.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("6"))
+                .dimension(SpaceBody.EARTH.orbit())
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .circuitMeta(6)
+                .outputFluids(GTMaterials.LiquidEnderAir.getFluid(256000))
+                .EUt(30720 * 16)
+                .duration(160)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.BARNARDA_C.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("bnd"))
+                .dimension(SpaceBody.BARNARDA_C.orbit())
+                .circuitMeta(7)
+                .outputFluids(GTOMaterials.BarnardaAir.getFluid(256000))
+                .EUt(122880 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.IO.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("8"))
+                .dimension(SpaceBody.IO.orbit())
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .circuitMeta(8)
+                .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(LIQUID), (int) (256000)))
+                .EUt(30720 * 16)
+                .duration(160)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.IO.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("9"))
+                .dimension(SpaceBody.IO.orbit())
+                .circuitMeta(9)
+                .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(GAS), (int) (256000)))
+                .EUt(7680 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.GANYMEDE.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("10"))
+                .dimension(SpaceBody.GANYMEDE.orbit())
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .circuitMeta(10)
+                .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(LIQUID), (int) (256000)))
+                .EUt(30720 * 16)
+                .duration(160)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.GANYMEDE.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("11"))
+                .dimension(SpaceBody.GANYMEDE.orbit())
+                .circuitMeta(11)
+                .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(GAS), (int) (256000)))
+                .EUt(7680 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.GLACIO.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("12"))
+                .dimension(SpaceBody.GLACIO.orbit())
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .circuitMeta(12)
+                .outputFluids(new FluidStack(GTOMaterials.GlacioAir.getFluid(LIQUID), (int) (256000)))
+                .EUt(30720 * 16)
+                .duration(160)
+                .save(CoreRecipes.output());
 
+        if (SpaceBody.GLACIO.installed()) SPACE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("13"))
+                .dimension(SpaceBody.GLACIO.orbit())
+                .circuitMeta(13)
+                .outputFluids(new FluidStack(GTOMaterials.GlacioAir.getFluid(GAS), (int) (256000)))
+                .EUt(7680 * 16)
+                .duration(40)
+                .save(CoreRecipes.output());
     }
 }

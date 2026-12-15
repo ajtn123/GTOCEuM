@@ -82,9 +82,9 @@ Image comparisons against Ad Astra, Stellaris and vanilla textures (2026-12-13):
 
 In order:
 
-1. Rebuild GTOLib's `Dimension` and `PlanetManagement` in core: tiers, unlocks and their client sync.
+1. Place veins using the [planetary ore variants](../core-port.md#space-progression) and verify bedrock fluid yields on a dedicated server. Map the Ad Astra cheese blocks before enabling the Moon Cheese Vein at Y 84–94.
 2. Tier rocket modules and GTO's seven fuels, and requirement types for tiers and unlocks, against Stellaris 2.1.
-3. Ore veins and bedrock fluids on the new planets. GTOCore-Main `d34d1408` adds a Moon Cheese Vein at Y 84–94 using Ad Astra cheese blocks and ore. Map those blocks before enabling the vein.
+3. Connect team discoveries to survival scanning and travel. Add distances and the remaining solar output values when source data is available.
 4. The space environment check (`ISpacePredicateMachine`) and the 16 station machines, the Space Elevator family, probes, satellites and Dyson machines. The vacuum and gravity conditions read Stellaris's planet records.
 5. Suits, oxygen and temperature on Stellaris's suit modules and oxygen system.
 6. Recipes that use Ad Astra and Rocketed items (about 24 files), research scanning, the star map, the tech tree's space nodes, and later the quests.
@@ -93,7 +93,7 @@ Rebuild GTOLib's planet rules from public call sites. The local Stellaris 2.1 al
 
 ## Verification
 
-The [development profile](../DEVELOPMENT.md#stellaris-development-profile) loaded Stellaris 2.1.0-alpha-1 from commit `99a574b4` with Far Orbits `29ed443`. Far Orbits' data and terrain noise GameTest passed. The staged pack passed all 59 tests on both 2.0.11 and the alpha, retaining 4,555 recipe IDs through reload on each. Dedicated world generation and player travel on the alpha remain unverified.
+The [development profile](../DEVELOPMENT.md#stellaris-development-profile) loaded Stellaris 2.1.0-alpha-1 from commit `99a574b4` with Far Orbits `29ed443`. Far Orbits' data and terrain noise GameTest passed. The staged pack passed all 60 tests on both 2.0.11 and the alpha, retaining 4,595 recipe IDs through reload on each. Dedicated world generation and player travel on the alpha remain unverified.
 
 The pinned JAR loaded the existing staged pack's antenna and recipe. A separate dedicated server with the exact Stellaris JAR and its staged dependencies loaded a synthetic orbit from a GTOCEuM datapack. The fixture resolved the external dimension through Stellaris and checked its configured gravity, vacuum, station setting, and oxygen behavior. Far Orbits' destinations pass its own checks on a dedicated server with Stellaris 2.0.11.
 

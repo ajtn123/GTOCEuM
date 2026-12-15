@@ -8,7 +8,7 @@
 //   Modern 8's tag prefix builder offers in their place.
 // - Tooltip lines use plain translatable components in place of GTOLib's Tips formatting; their colours are in the
 //   language files.
-// - Left out until their parts are ported: the ore prefixes for planet and modded stones (worldgen),
+// - Planetary stone prefixes live in PlanetaryOres. Still deferred are other modded stones,
 //   connecting rods (the bio-oscillation generator), the radioactive halo renderer of particle
 //   sources, excited targets and breeder rods.
 // - init()'s changes to GregTech's tiny dust, small dust and hot ingot conditions are in modifyGregTechPrefixes(),
@@ -34,6 +34,7 @@ import net.minecraft.tags.BlockTags;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.electrochemistry.IonMembrane;
+import dev.gtoceum.core.api.space.PlanetaryOres;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.NO_SMASHING;
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -240,7 +241,9 @@ public final class GTOTagPrefix {
 
     private GTOTagPrefix() {}
 
-    public static void init() {}
+    public static void init() {
+        PlanetaryOres.init();
+    }
 
     /**
      * A material gets tiny and small dust only if it has another property besides dust, or GTOCore's flag for it.
@@ -259,6 +262,7 @@ public final class GTOTagPrefix {
             PropertyKey.ROTOR, PropertyKey.WIRE, PropertyKey.WOOD };
 
     public static void modifyGregTechPrefixes(PostMaterialEvent event) {
+        PlanetaryOres.restrictMaterials();
         TagPrefix.dustTiny.value().generationCondition(TagPrefix.Conditions.hasDustProperty
                 .and(mat -> needSmall(mat) || mat.hasFlag(GTOMaterialFlags.GENERATE_TINY_DUST)));
         TagPrefix.dustSmall.value().generationCondition(TagPrefix.Conditions.hasDustProperty

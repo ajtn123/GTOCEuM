@@ -143,7 +143,7 @@ Not ported yet:
 
 | Part | When |
 | --- | --- |
-| The ore prefixes for planet and modded stones | Step 7, with the stones |
+| Remaining nonplanetary modded stone prefixes | Step 7, with the stones |
 | Connecting rods | With the bio-oscillation generator |
 | The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
 
@@ -151,7 +151,7 @@ The item textures are GTO's and wait for GTO's answer, so these items show missi
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers the 611 items that need no item class or behaviour of their own: crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers the 622 items that need no item class or behaviour of their own: crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,555 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,595 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -255,7 +255,7 @@ The normal preset emits 4,555 recipe IDs in the staged pack including the separa
 - GregTech's lens tag by colour (`CustomTags.lens(DyeColor)`) is GregTech Modern 8's field for that colour's tag.
 - GTOLib's `chancedInput(prefix, material, chance)` sets the builder's chance around a plain input, as GregTech Modern 8's own `chancedInput` does.
 - GregTech's `OilHeavy` and `OilLight` are GregTech Modern 8's `HeavyOil` and `LightOil`. A fluid entry's source is cast to `Fluid` in `new FluidStack(...)`, which GregTech Modern 8's overloads otherwise find ambiguous.
-- A dimension condition on the overworld, nether or end uses vanilla's dimension key. GTOCore's own dimensions, and the recipes that use its dimension data item, wait for step 7.
+- Vanilla dimensions use the vanilla key. Planetary gas recipes use the installed Stellaris and Far Orbits dimensions. Recipes that require the dimension data item remain pending.
 - The core's fluids get `c:<name>` fluid tags, because GregTech Modern 8 matches a recipe's fluid stack by that tag.
 - `RecipeTypeModify` sets only GTOCore's slot limits on GregTech's recipe types: fuel and air for the combustion generator and gas turbine, fluids for the sifter and laser engraver, and the dummy type's sizes. The wiremill's single item input waits for GTOCore's copy of GregTech's wiremill recipes, because GregTech's own take a circuit. It sets them in common setup, before any recipe is built. Its recipe build hooks also change GregTech's own recipes, so they come as their own step: cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, and disassembly.
 
@@ -344,7 +344,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 - The wireless grid currently links machines within one dimension. See [Wireless energy](#wireless-energy) for the supported parts and limits.
 - A limit set on an `.or(...)` of predicates applies to each predicate, as in the GregTech GTOCore was written for: the converter marks such unions `recursive()`, because GregTech Modern 8 limits the union as a whole.
 - GregTech Modern 8's predicates set no facing, so structure previews do not turn rotor holders outward.
-- Space is not a vacuum and planets set no gravity: the pack has no planets. Only the pumps and hatches meet the vacuum and gravity conditions. The gravity hatch's toggle takes the two values recipes ask for, in place of GTOCore's 0 to 100 field, and the vacuum pump's screen does not show its vacuum tier.
+- [Space conditions](#space-progression) can also satisfy vacuum and gravity requirements. The gravity hatch still selects between two recipe settings and the vacuum pump screen omits its tier.
 - The cleaning maintenance hatches leave out GTOCore's tooltip that lists the cleanroom levels they give.
 - The load regulating hatches apply their multiplier after the recipe modifiers, as GregTech Modern 8's configurable hatch does, where GTOCore applied it before overclocking; their tooltips are left out. The environment control (modular) hatch waits for GTOCore's heat containers and module items.
 - GTOCore's editable screen for simple tiered machines, and its steam machines' screen, are GregTech Modern 8's simple machine screen.
@@ -384,6 +384,16 @@ GameTests:
 - `gtoceum_core:gto_water_purification_upper` forms the extreme temperature fluctuation unit and checks a second of liquid helium cooling, the laser's first lens and the degasser's requested fluids;
 - `gtoceum_core:gto_coil_temperature` forms the vacuum drying furnace and checks its temperature, coil parallel, temperature check and voltage bonus;
 - `gtoceum_core:gto_brick_kiln` forms the brick kiln and checks it runs the brick furnace recipes without energy.
+
+### Space progression
+
+`SpaceBody` maps 15 destinations and 12 orbits to tiers, galaxies and available solar output values. Mars requires Stellaris 2.1. Solar Surface uses tier 7 provisionally. Solar Surface and Saturn Ring have no assigned power output. Orbit counts as zero gravity for recipes, and natural vacuum requires an orbit without local oxygen. Pumps and maintenance hatches still work.
+
+Use `/gto_space` to inspect tiers and team discoveries, and `/gto_space gas io` to inspect the current orbital recipe map. Earth starts unlocked. Operators can use `/gto_space unlock <player> <body>`. Team research saves discoveries and sends each player their own team's current flags. Survival discovery and flight requirements still need integration.
+
+The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The collector and station machine ports remain separate work.
+
+With Stellaris 2.1, core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits. The stable profile omits the Mars stone and its deposit. Actual ore vein placement is pending. Run `gto_space_progression` to check the registry and team data. Dedicated worlds are needed to verify drilling, atmospheric effects and travel.
 
 ### Electrochemistry
 

@@ -1,0 +1,14 @@
+{
+  "dimension_filter": [
+    "stellaris_far_orbits:ceres"
+  ],
+  "fluid": "gtceu:krypton",
+  "weight": 20,
+  "yield": {
+    "min": 100,
+    "max": 250
+  },
+  "depletion_amount": 1,
+  "depletion_chance": 100,
+  "depleted_yield": 40
+}

@@ -1,0 +1,14 @@
+{
+  "dimension_filter": [
+    "stellaris:moon"
+  ],
+  "fluid": "gtceu:helium_3",
+  "weight": 10,
+  "yield": {
+    "min": 50,
+    "max": 180
+  },
+  "depletion_amount": 1,
+  "depletion_chance": 100,
+  "depleted_yield": 40
+}

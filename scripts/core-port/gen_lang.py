@@ -128,6 +128,8 @@ def tag_prefixes(en, zh, texts):
     source = (JAVA / 'api/data/tag/GTOTagPrefix.java').read_text(encoding='utf-8')
     names = set(re.findall(r'(?:tagPrefix|component|target)\("([a-z_]+)"', source))
     names |= set(re.findall(r'"tag_prefix\.gtoceum_core\.([a-z_]+)"', source))
+    hosts = (JAVA / 'api/space/PlanetaryMaterials.java').read_text(encoding='utf-8')
+    names.update(body.lower() + '_stone' for body in re.findall(r'case (\w+) -> Set.of', hosts))
     for name in sorted(names):
         cn, english_name = texts[f'tagprefix.{name}']
         key = f'tag_prefix.{NS}.{name}'
@@ -239,6 +241,15 @@ def core_ui(en, zh):
     labels = {
         f'{NS}.gui.output_priority': ("Multiblock Output Priority", "多方块产出优先级"),
         f'{NS}.gui.program.follow': ("Follow controller mode", "跟随控制器模式"),
+        f'{NS}.galaxy.solar': ("Solar System", "太阳系"),
+        f'{NS}.galaxy.proxima_centauri': ("Proxima Centauri", "比邻星系"),
+        f'{NS}.galaxy.barnarda': ("Barnard’s Star", "巴纳德星系"),
+        f'{NS}.galaxy.none': ("Outside known star systems", "未知星系"),
+        f'{NS}.condition.galaxy': ("Requires %s", "需要位于%s"),
+        f'{NS}.space.discovered': ("%s (tier %s) — discovered", "%s（等级 %s）已发现"),
+        f'{NS}.space.unknown': ("%s (tier %s) — undiscovered", "%s（等级 %s）未发现"),
+        f'{NS}.space.gas': ("Circuit %s — %s mB of %s", "电路 %s — %s mB %s"),
+        f'{NS}.space.no_gas': ("No orbital gas recipes", "没有轨道气体采集配方"),
         f'{NS}.gui.program.unformed': ("Connect to a giant electrochemical workstation to select a mode", "连接巨型电化学工作站后可选择模式"),
         f'{NS}.gui.output_priority.desc': ("Higher values receive multiblock outputs first", "数值越大，越先接收多方块的产出"),
         f'{NS}.gui.turbine.high_speed_mode.enabled': ("High Speed Mode: On", "高速模式: 打开"),

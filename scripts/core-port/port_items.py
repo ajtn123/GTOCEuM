@@ -129,6 +129,9 @@ def custom_tags():
 
 def port():
     source = GTO_ITEMS.read_text(encoding='utf-8')
+    # This debris drop is a plain item declared without the usual final modifier.
+    source = source.replace('public static ItemEntry<Item> NEUTRON_PILE =',
+                            'public static final ItemEntry<Item> NEUTRON_PILE =')
     gt_tags = custom_tags()
     declarations, left_out, ids, tags = [], {}, [], {}
 

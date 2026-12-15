@@ -2,6 +2,7 @@
 package dev.gtoceum.core.common.data;
 
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.GalaxyCondition;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
@@ -24,6 +25,8 @@ public final class GTORecipeConditions {
             "vacuum", VacuumCondition::new, VacuumCondition.CODEC);
     public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<GravityCondition>> GRAVITY = register(
             "gravity", GravityCondition::new, GravityCondition.CODEC);
+    public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<GalaxyCondition>> GALAXY = register(
+            "galaxy", GalaxyCondition::new, GalaxyCondition.CODEC);
 
     private GTORecipeConditions() {}
 

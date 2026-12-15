@@ -1,0 +1,14 @@
+{
+  "dimension_filter": [
+    "stellaris_far_orbits:barnarda_c"
+  ],
+  "fluid": "gtoceum_core:unknowwater",
+  "weight": 20,
+  "yield": {
+    "min": 40,
+    "max": 60
+  },
+  "depletion_amount": 1,
+  "depletion_chance": 100,
+  "depleted_yield": 40
+}

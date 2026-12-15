@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
 // src/main/java/com/gtocore/common/data/GTOItems.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -202,6 +202,7 @@ public final class GTOItems {
     public static final ItemEntry<Item> SPACE_DRONE_MK4 = item("space_drone_mk4");
     public static final ItemEntry<Item> SPACE_DRONE_MK5 = item("space_drone_mk5");
     public static final ItemEntry<Item> SPACE_DRONE_MK6 = item("space_drone_mk6");
+    public static final ItemEntry<Item> NEUTRON_PILE = item("neutron_pile");
     public static final ItemEntry<Item> ENTANGLED_SINGULARITY = item("entangled_singularity");
     public static final ItemEntry<Item> SPACETIME_CATALYST = item("spacetime_catalyst");
     public static final ItemEntry<Item> ETERNITY_CATALYST = item("eternity_catalyst");

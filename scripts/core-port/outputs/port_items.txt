@@ -297,6 +297,7 @@ src/main/resources/assets/gtoceum_core/items/nanotube_spool.json
 src/main/resources/assets/gtoceum_core/items/naquadah_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/nether_quartz_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/neural_matrix.json
+src/main/resources/assets/gtoceum_core/items/neutron_pile.json
 src/main/resources/assets/gtoceum_core/items/neutron_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/items/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/neutronium_sphere.json
@@ -835,6 +836,7 @@ src/main/resources/assets/gtoceum_core/models/item/nanotube_spool.json
 src/main/resources/assets/gtoceum_core/models/item/naquadah_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/nether_quartz_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/neural_matrix.json
+src/main/resources/assets/gtoceum_core/models/item/neutron_pile.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_sphere.json

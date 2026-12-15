@@ -1,0 +1,14 @@
+{
+  "dimension_filter": [
+    "stellaris_far_orbits:solar_surface"
+  ],
+  "fluid": "gtoceum_core:primordial_paleozoic_iron_plasma",
+  "weight": 1,
+  "yield": {
+    "min": 1,
+    "max": 4
+  },
+  "depletion_amount": 1,
+  "depletion_chance": 100,
+  "depleted_yield": 0
+}

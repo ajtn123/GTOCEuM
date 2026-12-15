@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -46,6 +46,14 @@ final class ImplosionCompressor {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("neutron_nugget_tnt"))
+                .inputItems(GTOItems.NEUTRON_PILE.get(), 1024)
+                .inputItems(Blocks.TNT.asItem(), 4)
+                .outputItems(neutron_nugget)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("heavy_duty_plate_1_dynamite"))
                 .inputItems(TagPrefix.plateDouble, GTMaterials.StainlessSteel, 4)
@@ -157,7 +165,23 @@ final class ImplosionCompressor {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("neutron_nugget_powderbarrel"))
+                .inputItems(GTOItems.NEUTRON_PILE.get(), 1024)
+                .inputItems(GTBlocks.POWDERBARREL.asItem(), 8)
+                .outputItems(neutron_nugget)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("neutron_nugget_itnt"))
+                .inputItems(GTOItems.NEUTRON_PILE.get(), 1024)
+                .inputItems(GTBlocks.INDUSTRIAL_TNT.asItem())
+                .outputItems(neutron_nugget)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity_dynamite"))
                 .inputItems(AEItems.SINGULARITY.asItem())
@@ -169,6 +193,14 @@ final class ImplosionCompressor {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("neutron_nugget_dynamite"))
+                .inputItems(GTOItems.NEUTRON_PILE.get(), 1024)
+                .inputItems(GTItems.DYNAMITE, 2)
+                .outputItems(neutron_nugget)
+                .chancedOutput(TagPrefix.dust, GTMaterials.DarkAsh, 2500)
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
         IMPLOSION_RECIPES.recipeBuilder(CoreRecipes.id("entangled_singularity_tnt"))
                 .inputItems(AEItems.SINGULARITY.asItem())
@@ -207,6 +239,10 @@ final class ImplosionCompressor {
                 .outputItems(GTOItems.COMMAND_BLOCK_CORE)
                 .save(CoreRecipes.output());
 
+        ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("neutron_nugget"))
+                .inputItems(GTOItems.NEUTRON_PILE.get(), 1024)
+                .outputItems(neutron_nugget)
+                .save(CoreRecipes.output());
 
         ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("heavy_duty_plate_3"))
                 .inputItems(GTOItems.HEAVY_DUTY_PLATE_2, 4)

@@ -1,0 +1,14 @@
+{
+  "dimension_filter": [
+    "stellaris_far_orbits:enceladus"
+  ],
+  "fluid": "gtceu:fluorine",
+  "weight": 10,
+  "yield": {
+    "min": 180,
+    "max": 320
+  },
+  "depletion_amount": 1,
+  "depletion_chance": 100,
+  "depleted_yield": 40
+}

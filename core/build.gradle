@@ -72,6 +72,10 @@ sourceSets {
 }
 
 dependencies {
+    // Optional planet and local oxygen queries, shared by the release and development profiles.
+    def stellarisPin = file('../pack/mods/stellaris.pw.toml').text
+    def stellarisVersion = (stellarisPin =~ /versions\/([^\/]+)\//)[0][1]
+    compileOnly("maven.modrinth:stellaris:${stellarisVersion}") { transitive = false }
     // Team progress uses the effective party ID when FTB Teams is installed.
     compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
     wirelessTerminalMod(cachedWireless.exists() ? files(cachedWireless) : "curse.maven:ae2wtlib-459929:${wirelessFile}")

@@ -8,15 +8,20 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import net.minecraft.world.item.ItemStack;
+
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
+
+import dev.gtoceum.core.api.space.SpaceBody.Galaxy;
+
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
+import dev.gtoceum.core.common.recipe.condition.GalaxyCondition;
 
 
 
@@ -40,6 +45,26 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.SPACE_DEBRIS_COLLECTIO
 final class SpaceDebrisCollection {
 
     public static void init() {
+        cosmicPile(Galaxy.SOLAR, 1, 120,
+                output(GTOMaterials.CosmicDust, 2500, 500),
+                output(GTOMaterials.FrozenVolatileIce, 2500, 500),
+                output(GTOMaterials.AerogelPorousParticles, 2500, 500),
+                output(GTOMaterials.MetalCompoundParticles, 2500, 500));
+        cosmicPile(Galaxy.PROXIMA_CENTAURI, 2, 300,
+                output(GTOMaterials.CosmicDust, 2300, 600),
+                output(GTOMaterials.FrozenVolatileIce, 2100, 400),
+                output(GTOMaterials.AerogelPorousParticles, 2800, 100),
+                output(GTOMaterials.PlasmaQuenchedBeads, 1500, 300),
+                output(GTOMaterials.DarkMatterBoundNodes, 1300, 200));
+        cosmicPile(Galaxy.BARNARDA, 3, 500,
+                output(GTOMaterials.CosmicDust, 1700, 300),
+                output(GTOMaterials.FrozenVolatileIce, 2100, 700),
+                output(GTOMaterials.AerogelPorousParticles, 1200, 100),
+                output(GTOMaterials.PlasmaQuenchedBeads, 2500, 300),
+                output(GTOMaterials.AlienAlgae, 1240, 600),
+                output(GTOItems.NEUTRON_PILE.asItem(), 60, 10),
+                output(GTOMaterials.DarkMatterBoundNodes, 800, 200),
+                output(GTOMaterials.StellarMatterRemnantDust, 400, 100));
     }
 
     private static Item[] drones = null;
@@ -53,6 +78,46 @@ final class SpaceDebrisCollection {
         default -> null;
     };
 
+    private static void cosmicPile(
+                                   Galaxy galaxy,
+                                   int circuitMeta,
+                                   int time,
+                                   CosmicPileOutput... outputs) {
+        if (drones == null) {
+            drones = new Item[] {
+                    null,
+                    null,
+                    GTOItems.SPACE_DRONE_MK1.asItem(),
+                    GTOItems.SPACE_DRONE_MK2.asItem(),
+                    GTOItems.SPACE_DRONE_MK3.asItem(),
+                    GTOItems.SPACE_DRONE_MK4.asItem(),
+                    GTOItems.SPACE_DRONE_MK5.asItem(),
+                    GTOItems.SPACE_DRONE_MK6.asItem()
+            };
+        }
+        for (int i = 2; i < drones.length; i++) {
+            var builder = SPACE_DEBRIS_COLLECTION_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_pile_" + galaxy.name().toLowerCase(java.util.Locale.ROOT) + "_drone_mk" + i))
+                    .EUt(VA[ZPM] / 2)
+                    .duration(time * ((int) Math.pow(1.5, i)))
+                    .addCondition(new GalaxyCondition(galaxy));
+            if (i >= 2) {
+                Object battery = chargeable.apply(i);
+                if (battery instanceof TagKey<?> tag) {
+                    builder.inputItems((TagKey<Item>) tag, 1);
+                } else if (battery instanceof ItemLike item) {
+                    builder.inputItems(item.asItem());
+                }
+                builder.notConsumable(drones[i]);
+            } else {
+                builder.inputItems(drones[i]);
+            }
+            for (CosmicPileOutput output : outputs) {
+                builder.chancedOutput(new ItemStack(output.item, output.baseMultiplier * (1 << i)), output.chancePer100Milli);
+            }
+            builder.circuitMeta(circuitMeta)
+                    .save(CoreRecipes.output());
+        }
+    }
 
     private record CosmicPileOutput(
                                     ItemLike item,
@@ -64,7 +129,7 @@ final class SpaceDebrisCollection {
         return new CosmicPileOutput(item, 1, chancePer100Milli, chanceBoostPer100Milli);
     }
 
-    private static CosmicPileOutput output(Material material, int chancePer100Milli, int chanceBoostPer100Milli) {
+    private static CosmicPileOutput output(MaterialRegistryEntry material, int chancePer100Milli, int chanceBoostPer100Milli) {
         return new CosmicPileOutput(ChemicalHelper.get(TagPrefix.dust, material).getItem(), 1, chancePer100Milli, chanceBoostPer100Milli);
     }
 }
