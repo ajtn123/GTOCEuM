@@ -115,7 +115,13 @@ public final class WirelessEnergySubstationMachine extends MultiblockControllerM
     }
 
     @Override public BlockPos position() { return getBlockPos(); }
-    @Override public MachineOwner owner() { return getOwner(); }
+    @Override public MachineOwner owner() {
+        // A chunk can leave the live chunk map before the block entity receives onUnload.
+        // Deny grid access in that interval without loading the chunk again.
+        if (!(getLevel() instanceof ServerLevel level) || !isFormed() || isRemoved()) return null;
+        var pos = getBlockPos();
+        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null ? null : getOwner();
+    }
     @Override public int tier() { return supplyTier; }
     @Override public long throughput() { return throughput; }
     @Override public BigInteger capacity() { return capacity; }
