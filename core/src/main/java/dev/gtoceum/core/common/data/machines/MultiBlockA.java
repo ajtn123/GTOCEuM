@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 6 machines, 97 builder calls and 1 other statement.
+// - Left out until what they use is ported: 6 machines, 95 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -784,6 +784,7 @@ public final class MultiBlockA {
             .allRotation()
             .recipeTypes(GTRecipeTypes.CRACKING_RECIPES)
             .parallelizableTooltips()
+            .parallelizableOverclock().overclock(GTRecipeModifiers::crackerOverclock)
             .block(GTBlocks.CASING_STAINLESS_CLEAN)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_cracker").build())
@@ -1209,6 +1210,7 @@ public final class MultiBlockA {
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.PYROLYSE_RECIPES)
             .parallelizableTooltips()
+            .parallelizableOverclock().overclock(GTRecipeModifiers::pyrolyseOvenOverclock)
             .block(GTBlocks.CASING_STAINLESS_CLEAN)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_pyrolyse_oven").build())

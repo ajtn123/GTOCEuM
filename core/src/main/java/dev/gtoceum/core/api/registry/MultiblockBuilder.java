@@ -40,7 +40,7 @@ import java.util.function.Supplier;
  * methods GregTech Modern 8's models;</li>
  * <li>{@code overclock}, {@code perfectOverclock} and the parallelizable variants choose the recipe modifiers. Every
  * machine applies its own parallel limit ({@link IParallelMachine}); the parallelizable variants also take a
- * Parallel Hatch's;</li>
+ * Parallel Hatch's. {@code overclock(modifier)} replaces the overclock with a machine-specific one;</li>
  * <li>GTOLib's tooltip helpers (laser, module, parallel and multiplier tooltips) are not ported and do nothing.
  * Tooltips given as components are kept.</li>
  * </ul>
@@ -278,6 +278,15 @@ public final class MultiblockBuilder {
 
     public MultiblockBuilder perfectOverclock() {
         overclock = GTRecipeModifiers.OC_PERFECT_SUBTICK;
+        return this;
+    }
+
+    /**
+     * Overclocks with the given modifier in place of GregTech's non-perfect overclock, for a modifier that applies a
+     * machine's own bonus together with the overclock, as GregTech's cracker and pyrolyse oven modifiers do.
+     */
+    public MultiblockBuilder overclock(RecipeModifier modifier) {
+        overclock = modifier;
         return this;
     }
 

@@ -417,6 +417,13 @@ def port(source, index, known):
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
     text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
     text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
+    # GTOLib's parallel with GregTech Odyssey's fork's coil overclocks: the Parallel Hatch's parallel and GregTech
+    # Modern 8's cracker and pyrolyse oven modifiers, which apply the coil bonus and the non-perfect overclock together
+    ported = COIL_OVERCLOCK.sub(
+        lambda m: f'.parallelizableOverclock().overclock(GTRecipeModifiers::{COIL_OVERCLOCKS[m[1]]})', text)
+    if ported != text and 'import com.gregtechceu.gtceu.common.data.*;' not in ported:
+        ported = pr.add_import(ported, 'com.gregtechceu.gtceu.common.data.GTRecipeModifiers')
+    text = ported
     # GregTech Odyssey's fork's accurate parallel modifier: the core's, as GregTech Modern 8 has none
     if re.search(r'\bRecipeModifier\.accurateParallel\(', text):
         text = re.sub(r'\bRecipeModifier\.accurateParallel\(', 'IParallelMachine.accurateParallel(', text)
@@ -450,6 +457,11 @@ def port(source, index, known):
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
     return text
+
+
+COIL_OVERCLOCKS = {'CRACKER_OVERCLOCK': 'crackerOverclock', 'PYROLYSE_OVEN_OVERCLOCK': 'pyrolyseOvenOverclock'}
+COIL_OVERCLOCK = re.compile(r'\.recipeModifiers\(GTORecipeModifiers\.PARALLEL, RecipeModifier\.('
+                            + '|'.join(COIL_OVERCLOCKS) + r')\)')
 
 
 EDITABLE_TIERED_UI = re.compile(r'\.editableUI\(SimpleTieredMachine\.EDITABLE_UI_CREATOR\.apply\('
