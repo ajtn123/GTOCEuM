@@ -397,7 +397,7 @@ With Stellaris 2.1, core registers 305 ore variants across 11 host stones and lo
 
 `port_space_ores.py` expands 44 GTOCore vein definitions into 104 entries for 12 destinations, or 92 entries without Mars. Each worldgen layer targets one dimension. Barnarda C uses ordinary stone and Glacio also accepts deepslate. The Far Orbits integration removes 12 standalone ore features from five biomes on Glacio, Mercury and Venus. Only newly generated chunks pick up these changes.
 
-Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. Dedicated worlds are needed to verify natural distribution, drilling, atmospheric effects and travel.
+Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. This samples one seed and does not run a drilling machine.
 
 ### Electrochemistry
 

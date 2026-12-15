@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import re
+import shutil
+import tempfile
 from pathlib import Path
 import subprocess
 import sys
@@ -37,9 +39,30 @@ def logged(command, name):
     return text
 
 
+def verify_space(run, dev):
+    name = 'verify-space' + ('-dev' if dev else '')
+    eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
+    if not eula.exists() or 'eula=true' not in eula.read_text().splitlines():
+        raise ValueError(f'No accepted development server EULA at {eula}')
+    with tempfile.TemporaryDirectory(dir=run, prefix='world-check-') as tmp:
+        server = Path(tmp) / 'server'
+        for folder in ('mods', 'config'):
+            shutil.copytree(run / 'server' / folder, server / folder)
+        shutil.copyfile(eula, server / 'eula.txt')
+        (server / 'server.properties').write_text(
+            'server-ip=127.0.0.1\nserver-port=0\nlevel-seed=271828\nview-distance=3\nsimulation-distance=3\n')
+        text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true'], name)
+        for line in text.splitlines():
+            if 'Space sample ' in line or 'Space worlds failed' in line:
+                print(line.split(']: ')[-1])
+        if 'Space worlds passed' not in text:
+            raise ValueError(f"World verification did not pass. See local/dev/{name}.log")
+        print('Space worlds passed')
+
+
 def verify(args):
-    pack = args.command == 'verify-pack'
-    selected = args.test
+    pack = args.command in ('verify-pack', 'verify-space')
+    selected = getattr(args, 'test', None)
     if selected and (not selected.isidentifier() or not (TESTS / (selected + '.json')).is_file()):
         raise ValueError("Use the name of a core test_instance JSON file without its suffix")
     tasks = ['runGameTestServer']
@@ -56,6 +79,8 @@ def verify(args):
             if args.build_local:
                 stage.append('-BuildLocalMods')
             logged(stage, 'stage-pack')
+        if args.command == 'verify-space':
+            return verify_space(run, args.stellaris_dev)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
             raise ValueError("No staged mods for the current pack index. Run verify-pack without --reuse.")
         tasks.extend([f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true'])
@@ -138,8 +163,9 @@ def main():
     parser = argparse.ArgumentParser(prog=f'dev.ps1 {command}')
     parser.set_defaults(command=command)
     if command.startswith('verify-'):
-        parser.add_argument('test', nargs='?', help='exact test ID without namespace')
-        if command == 'verify-pack':
+        if command != 'verify-space':
+            parser.add_argument('test', nargs='?', help='exact test ID without namespace')
+        if command in ('verify-pack', 'verify-space'):
             parser.add_argument('--stellaris-dev', action='store_true',
                                 help='stage the local Stellaris 2.1 NeoForge JAR in a separate pack profile')
             mode = parser.add_mutually_exclusive_group()
