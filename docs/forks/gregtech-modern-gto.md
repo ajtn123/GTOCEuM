@@ -193,6 +193,8 @@ Visuals:
 
 ## Verification
 
+Core's `gto_optical_grid` test exercises the fork's Network Switch with six bridged Stellar arrays and four switches. Each HPCA renews its computation budget on its own block tick. A switch must query its providers again after an empty request because another consumer can see fresh allocations later in the same server tick. The test also disconnects and restores power to one upstream switch.
+
 - **GameTests:** `runGameTestServer` keeps passing (249 at `00991412`). Add a test for each mechanic in step 2.
 - **Parity:** every remaining GTO-class difference in the report is listed here with its reason.
 - **Pack:** `scripts/stage-pack.ps1 -BuildLocalMods` builds the branch, then the pack smoke test runs. [Pack smoke test](../../README.md#pack-smoke-test) It passed after step 2, with the GregTech jar from `8fe08a68`, and again with the jar from `fa8ab8ef`, including a datapack reload (`-Ppack_smoke_reload=true`).

@@ -14,12 +14,14 @@ At the [space progression](core-port.md#space-progression) checkpoint, all 64 Ga
 
 ## Remaining work across the project
 
-Component printers use scanner-programmed discs. The dedicated tests run MV drilling rigs and transfer a full lunar Starcore cycle into a 256k ME cell. Two Stellar arrays and two chained switches sustained 98,304 CWU/t of capacity for 400 server ticks. A two-launch Dyson receiver fed the grid and four mixers produced PCB coolant. The test meters distribution and supplies raw ingredients.
+Component printers use scanner-programmed discs. Dedicated tests cover bedrock fluid depletion, Starcore mining under ME storage pressure and optional photovoltaic mana generation. Six Stellar arrays and four switches sustained 294,912 CWU/t capacity for 400 ticks. A six-launch Earth receiver fed the grid and twelve UIV mixers produced PCB coolant. The test meters distribution and supplies raw ingredients.
+
+Use `/gto_starmap` or the Star map button during flight to see installed destinations, team surveys, drive and suit requirements and full-sphere computation demand. Stellaris handles destination selection.
 
 | Area | Remaining work |
 | --- | --- |
-| [Space and world generation](forks/stellaris.md) | Add optional photovoltaic mana output. Check full-cell recovery during sustained Starcore mining and bedrock vein depletion. |
-| Space travel and survival | Check [planet selection, satellite and elevator controls](core-port.md#space-progression) by hand. Check suit warnings and shelter behavior in the client. Complete the star map, research and quests. |
+| [Space and world generation](forks/stellaris.md) | Connect physical power distribution and coolant ingredient supply. Scale computation to Saturn and Pluto. |
+| Space travel and survival | Check [planet selection, satellite and elevator controls](core-port.md#space-progression) by hand. Check suit warnings and shelter behavior in the client. Extend the survey map with research and quest guidance. |
 | [Research](core-port.md#research) | Exercise template export through optical data banks. Connect storage, thermal, biology and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
 | [Machine framework](core-port-machines.md) | Extend threaded scheduling and grouped inputs to other controllers. Implement optional structure modules, heat and overclocking rules, nanite modules, missing hatches and recovery of interrupted inputs. |
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |
