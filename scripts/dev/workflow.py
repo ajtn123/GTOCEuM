@@ -65,7 +65,7 @@ def verify_flight(run, dev):
             'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\n')
         text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', '-Pverify_flight=true'], name)
         check_flight(text, name)
-        for shot_name in ('earth-research', 'earth-grid', 'earth-ascent', 'earth-map', 'earth-ring',
+        for shot_name in ('earth-research', 'earth-grid', 'earth-stock', 'earth-warning', 'orbit-elevator', 'earth-ascent', 'earth-map', 'earth-ring',
                           'moon-descent', 'moon-ascent', 'earth-descent'):
             shot = client / 'screenshots' / f'{shot_name}.png'
             if not shot.exists():
@@ -213,6 +213,8 @@ def port(command):
 
 def main():
     command, *args = sys.argv[1:]
+    if command == 'verify-logins':
+        return subprocess.call(PYTHON + [str(HERE / 'verify_logins.py')], cwd=ROOT)
     if command in ('refs', 'diagnose'):
         return subprocess.call(PYTHON + [str(HERE / (command + '.py')), *args])
     if command in ('status', 'port-diff', 'check-tools'):

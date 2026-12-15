@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MIT
+"""Start a private disposable server and two real development clients on loopback."""
+import hashlib
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from workflow import GRADLE, LOGS, ROOT
+
+
+def wait_for(process, log, marker, timeout):
+    end = time.monotonic() + timeout
+    while marker not in log.read_text(encoding='utf-8', errors='replace'):
+        if process.poll() is not None or time.monotonic() > end:
+            raise RuntimeError(f'Missing {marker} in {log}')
+        time.sleep(1)
+
+
+def main():
+    profile = ROOT / 'local/pack-runs' / hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
+    eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
+    if 'eula=true' not in eula.read_text().splitlines():
+        raise ValueError('Missing development server EULA')
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', 0))
+        port = sock.getsockname()[1]
+    with tempfile.TemporaryDirectory(dir=profile, prefix='logins-') as tmp:
+        root = Path(tmp)
+        jobs = []
+
+        def start(name, kind, args):
+            work = root / name / kind
+            for folder in ('mods', 'config'):
+                shutil.copytree(profile / kind / folder, work / folder)
+            if kind == 'server':
+                shutil.copyfile(eula, work / 'eula.txt')
+                (work / 'server.properties').write_text(
+                    f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nenforce-secure-profile=false\n'
+                    'level-seed=271828\nview-distance=3\nsimulation-distance=3\npause-when-empty-seconds=-1\n')
+            else:
+                (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
+                (work / 'options.txt').write_text(
+                    'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
+            log = LOGS / f'login-{name}.log'
+            with log.open('wb') as out:
+                jobs.append(subprocess.Popen(GRADLE + ['run' + kind.capitalize(), f'-Pgame_run_root={work.parent}', *args],
+                                             cwd=ROOT, stdout=out, stderr=subprocess.STDOUT))
+            return jobs[-1], log
+
+        try:
+            server, log = start('server', 'server', ['-Pverify_logins=true'])
+            wait_for(server, log, 'Dedicated server took', 210)
+            for name in ('GridEast', 'GridWest'):
+                client, output = start(name, 'client', [f'-Plogin_port={port}', f'-Plogin_name={name}'])
+                wait_for(client, output, 'ModernFix reached bootstrap stage', 150)
+            wait_for(server, log, 'Multiplayer grid reconnect passed', 230)
+            print('Multiplayer grid reconnect passed')
+        finally:
+            for process in jobs:
+                process.wait(timeout=420)
+
+
+if __name__ == '__main__':
+    main()

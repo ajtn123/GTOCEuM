@@ -105,7 +105,7 @@ final class SpaceTravelTest {
     }
 
     /** Exercise the real oxygen distributor in a disposable chunk of the ring. */
-    static void checkShelter(ServerLevel level) {
+    static net.minecraft.network.chat.Component checkShelter(ServerLevel level) {
         var pos = new net.minecraft.core.BlockPos(8, level.getMaxY() - 12, 8);
         // Floating terrain can otherwise shelter the test room even when its own ceiling is removed.
         for (int y = pos.getY() + 4; y <= level.getMaxY(); y++)
@@ -156,6 +156,7 @@ final class SpaceTravelTest {
         for (int i = 0; i < 200 && distributor.isOxygenated(pos); i++) distributor.tick(level, state);
         if (distributor.isOxygenated(pos)) throw new IllegalStateException("Oxygen survived a sky leak");
         GtoceumCore.LOGGER.info("Saturn Ring shelter and roof breach verified");
+        return occupant.warning;
     }
 
     private static void verifySuit(ServerLevel level) {

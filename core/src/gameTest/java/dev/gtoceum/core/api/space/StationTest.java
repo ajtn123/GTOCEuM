@@ -8,6 +8,14 @@ import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.DataAccessHatchMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.api.research.scanning.DataScanningManager;
+import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.api.research.TeamResearch;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEOutputBusPartMachine;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -34,6 +42,58 @@ import java.util.UUID;
 /** Disposable dedicated worlds exercise the real orbit, cross-level travel and ownership checks. */
 final class StationTest {
     private static final BlockPos LUNAR_DRILL = new BlockPos(8, 192, 8);
+
+    static void ride(net.minecraft.server.level.ServerPlayer pilot, boolean up) {
+        var earth = pilot.level().getServer().overworld();
+        var orbit = earth.getServer().getLevel(SpaceBody.EARTH.orbit());
+        var owner = pilot.getUUID();
+        var top = new BlockPos(40, 160, 40);
+        var foot = top.atY(240);
+        if (up) {
+            earth.setChunkForced(2, 2, true);
+            orbit.setChunkForced(2, 2, true);
+        }
+        var core = up ? place(orbit, top.east(), SpaceInfrastructure.CORE.get(), owner) :
+                (StationNode) MetaMachine.getMachine(orbit, top.east());
+        if (up) {
+            place(orbit, top.east(2), SpaceInfrastructure.DOCK.get(), owner);
+            place(orbit, top.east().north(), SpaceInfrastructure.ENVIRONMENT.get(), owner);
+            place(orbit, top, SpaceInfrastructure.CONNECTOR.get(), owner);
+        }
+        core.energyContainer.changeEnergy(core.energyContainer.getEnergyCapacity());
+        core.supply();
+        var lift = up ? (SpaceElevatorMachine) form(earth, foot, ElevatorMachines.ELEVATOR.get(), owner) :
+                (SpaceElevatorMachine) MetaMachine.getMachine(earth, foot);
+        if (up) {
+            var inventory = SatelliteCenterTest.bus(lift, IO.IN).getInventory().storage;
+            for (int i = 0; i < 4; i++) inventory.insertItem(i, GTOItems.NANOTUBE_SPOOL.asStack(64), false);
+            earth.setBlockAndUpdate(foot.relative(lift.getFrontFacing()).below(), Blocks.STONE.defaultBlockState());
+        }
+        lift.getEnergyContainer().changeEnergy(lift.getEnergyContainer().getEnergyCapacity());
+        if (!lift.running()) lift.getRecipeLogic().findAndHandleRecipe();
+        var source = up ? lift : MetaMachine.getMachine(orbit, top);
+        var pos = source.getBlockPos();
+        var hit = new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), net.minecraft.core.Direction.UP, pos, false);
+        pilot.setShiftKeyDown(true);
+        try {
+            source.onUse(new com.gregtechceu.gtceu.utils.ExtendedUseOnContext(pilot,
+                    net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+        } finally {
+            pilot.setShiftKeyDown(false);
+        }
+        if (pilot.level() != (up ? orbit : earth)) throw new IllegalStateException("Elevator interaction " + up +
+                " lift=" + lift.getRecipeLogic().getStatus() + " equipped=" + lift.equipped() + " net=" + core.network() +
+                " floor=" + earth.getBlockState(foot.relative(lift.getFrontFacing()).below()));
+        if (!up) {
+            earth.setChunkForced(2, 2, false);
+            orbit.setChunkForced(2, 2, false);
+        }
+    }
+
+    static void maintainLift(ServerLevel earth) {
+        if (MetaMachine.getMachine(earth, new BlockPos(40, 240, 40)) instanceof SpaceElevatorMachine lift &&
+                lift.isFormed()) lift.getEnergyContainer().changeEnergy(lift.getEnergyContainer().getEnergyCapacity());
+    }
 
     private static StationNode place(ServerLevel level, BlockPos pos, MachineDefinition machine, UUID owner) {
         level.setBlockAndUpdate(pos, machine.getBlock().defaultBlockState());
@@ -144,6 +204,7 @@ final class StationTest {
                 line.getParts().stream().noneMatch(part -> com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.DATA_ACCESS
                         .isApplicable(part.getBlockState().getBlock())))
             throw new IllegalStateException("Mega assembly line attachment or data hatch");
+        verifyMotor(earth, line, owner);
     }
 
     private static void verifyData(ServerLevel earth, SpaceElevatorMachine lift, UUID owner) {
@@ -172,6 +233,52 @@ final class StationTest {
         var crystal = DataCrystal.read(sampler.getInventory().getStackInSlot(0));
         if (crystal == null || crystal.points().get(ResearchTag.INTERSTELLAR_ENGINEERING) != 2)
             throw new IllegalStateException("Missing linked engineering data " + crystal);
+    }
+
+    private static void verifyMotor(ServerLevel level, ElevatorModuleMachine line, UUID owner) {
+        var motor = ResearchTemplate.templates(level.recipeAccess().recipeMap())
+                .filter(r -> ResearchTemplate.exportName(r).equals("electric_motor_luv")).findFirst().orElseThrow();
+        var team = TeamResearch.team(owner);
+        var field = DataScanningManager.sample(com.gregtechceu.gtceu.common.data.GTItems.FIELD_GENERATOR_IV.asItem());
+        TeamResearch.get(level).recordScan(team, field.key(), field.group());
+        var template = ResearchTemplate.write(level, team, motor, ResearchTemplate.carrier(ResearchTemplate.node(motor)));
+        var data = line.getParts().stream().filter(DataAccessHatchMachine.class::isInstance)
+                .map(DataAccessHatchMachine.class::cast).findFirst().orElseThrow();
+        var input = SatelliteCenterTest.bus(line, IO.IN).getInventory().storage;
+        var output = SatelliteCenterTest.bus(line, IO.OUT).getInventory().storage;
+        int i = 0;
+        for (var entry : motor.getInputContents(ItemRecipeCapability.CAP)) {
+            var stack = SizedIngredientExtensions.getItems(ItemRecipeCapability.CAP.of(entry.content()))[0];
+            if (!input.insertItem(i++, stack, false).isEmpty()) throw new IllegalStateException("Motor input " + stack);
+        }
+        var tanks = line.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).toList();
+        i = 0;
+        for (var entry : motor.getInputContents(FluidRecipeCapability.CAP)) {
+            var stack = SizedIngredientExtensions.getFluids(FluidRecipeCapability.CAP.of(entry.content()))[0];
+            tanks.get(i++).tank.setFluidInTank(0, stack);
+        }
+        var energy = line.getEnergyContainer();
+        energy.changeEnergy(energy.getEnergyCapacity());
+        var logic = line.getRecipeLogic();
+        logic.findAndHandleRecipe();
+        if (logic.isWorking() || input.getStackInSlot(0).isEmpty()) throw new IllegalStateException("Missing template bypass");
+        if (template.isEmpty() || !data.importItems.insertItem(0, template, false).isEmpty())
+            throw new IllegalStateException("Install LuV motor template");
+        logic.findAndHandleRecipe();
+        if (!logic.isWorking()) throw new IllegalStateException("Motor start " + line.getMaxVoltage() +
+                " data=" + data.isRecipeAvailable(motor) + " lift=" + line.parent().running());
+        long spent = 0;
+        for (int tick = 0; tick <= motor.duration + 2 && output.getStackInSlot(0).isEmpty(); tick++) {
+            energy.changeEnergy(energy.getEnergyCapacity());
+            long before = energy.getEnergyStored();
+            logic.serverTick();
+            spent += before - energy.getEnergyStored();
+        }
+        var result = output.getStackInSlot(0);
+        if (spent <= 0 || !result.is(com.gregtechceu.gtceu.common.data.GTItems.ELECTRIC_MOTOR_LuV.asItem()) ||
+                result.getCount() != 1) throw new IllegalStateException("Elevator motor " + result + " EU " + spent);
+        GtoceumCore.LOGGER.info("Researched elevator motor passed at {} EU", spent);
     }
 
     private static void verifySolar(ServerLevel earth, ServerLevel orbit, UUID owner) {

@@ -41,6 +41,7 @@ public final class SpaceWorldVerification {
                     return;
                 }
                 server.submit(() -> FactoryRestart.place(server.overworld())).join();
+                server.submit(() -> new dev.gtoceum.core.api.pattern.FactoryLines(server.overworld()).check()).join();
                 int checked = 0;
                 for (var body : SpaceBody.values()) {
                     if (body == SpaceBody.EARTH || body == SpaceBody.SATURN_RING || !body.installed()) continue;
@@ -78,6 +79,7 @@ public final class SpaceWorldVerification {
                 } finally {
                     server.submit(() -> moon.setChunkForced(0, 0, false)).join();
                 }
+                verifyChunkCycles(server);
                 server.submit(() -> FactoryRestart.verify(server.overworld(), false)).join();
                 if (failures.isEmpty()) GtoceumCore.LOGGER.info("Space worlds passed");
                 else GtoceumCore.LOGGER.error("Space worlds failed {}", failures);
@@ -87,6 +89,62 @@ public final class SpaceWorldVerification {
                 server.halt(false);
             }
         });
+    }
+
+    private static void verifyChunkCycles(net.minecraft.server.MinecraftServer server) {
+        var level = server.overworld();
+        var pos = new BlockPos(1608, 244, 1608);
+        var owner = java.util.UUID.randomUUID();
+        var other = java.util.UUID.randomUUID();
+        var grid = server.submit(() -> dev.gtoceum.core.common.wireless.energy.WirelessGrid.get(level)).join();
+        var original = server.submit(() -> DysonSphere.get(level).state(level)).join();
+        try {
+            for (int cycle = 0; cycle < 3; cycle++) {
+                int round = cycle;
+                server.submit(() -> {
+                    level.setChunkForced(100, 100, true);
+                    level.getChunk(100, 100);
+                    if (round == 0 && !MachinePortTest.buildTower(level, pos, owner).isFormed())
+                        throw new IllegalStateException("Chunk test tower");
+                }).join();
+                waitForGrid(server);
+                server.submit(() -> {
+                    long now = level.getGameTime();
+                    if (round > 0 && grid.transfer(owner, GTValues.LV, 1024, false, now) != 1024 ||
+                            grid.transfer(other, GTValues.LV, 1, false, now) != 0 ||
+                            grid.transfer(owner, GTValues.LV, 1024, true, now) != 1024)
+                        throw new IllegalStateException("Tower reconnect " + round);
+                    var data = DysonSphere.get(level);
+                    var state = round == 0 ? new DysonSphere.State(DysonSphere.LIMIT, 0) : data.state(level);
+                    if (state.launches() != DysonSphere.LIMIT || state.damage() != 0)
+                        throw new IllegalStateException("Sphere changed while unloaded");
+                    for (int i = 0; i < 10000; i++) {
+                        state = state.wear(0.5f);
+                        if (state.acceptsLaunch()) state = state.launch(1);
+                        if (state.launches() != DysonSphere.LIMIT || state.power() <= 0)
+                            throw new IllegalStateException("Repair failed at " + i);
+                    }
+                    while (!state.acceptsLaunch()) state = state.wear(0.5f);
+                    data.update(level, state.launch(1));
+                    level.setChunkForced(100, 100, false);
+                }).join();
+                long until = System.nanoTime() + 30_000_000_000L;
+                while (server.submit(() -> level.getChunkSource().getChunkNow(100, 100) != null).join()) {
+                    if (System.nanoTime() > until) throw new IllegalStateException("Tower chunk stayed loaded");
+                    java.util.concurrent.locks.LockSupport.parkNanos(100_000_000);
+                }
+                server.submit(() -> {
+                    if (grid.transfer(owner, GTValues.LV, 1, false, level.getGameTime()) != 0)
+                        throw new IllegalStateException("Unloaded tower still available");
+                }).join();
+            }
+            GtoceumCore.LOGGER.info("Three tower unload cycles and 30000 sphere maintenance cycles passed");
+        } finally {
+            server.submit(() -> {
+                level.setChunkForced(100, 100, false);
+                DysonSphere.get(level).update(level, original);
+            }).join();
+        }
     }
 
     private static void waitForGrid(net.minecraft.server.MinecraftServer server) {

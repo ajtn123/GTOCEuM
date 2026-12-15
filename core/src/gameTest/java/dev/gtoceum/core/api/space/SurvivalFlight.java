@@ -5,7 +5,6 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.networking.NetworkManager;
 import dev.gtoceum.core.GtoceumCore;
-import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.client.StarMapScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -59,7 +58,7 @@ public final class SurvivalFlight {
                 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SurvivalFlight.class);
         }
     }
-    private enum Phase { TITLE, JOIN, RESEARCH, GRID, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
+    private enum Phase { TITLE, JOIN, RESEARCH, GRID, STOCK, SAVED, WARNING, ORBIT, HOME, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
     private static int overviewTicks;
     private static final int FUEL = 2000;
     private static final int AIR = 5000;
@@ -70,7 +69,12 @@ public final class SurvivalFlight {
     private static double altitude;
     private static long remaining;
     private static float health;
-    private static Phase phase = Phase.TITLE;
+    private static volatile Phase phase = Phase.TITLE;
+
+    @SubscribeEvent
+    public static void powerLift(net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event) {
+        if (phase == Phase.ORBIT || phase == Phase.HOME) StationTest.maintainLift(event.getServer().overworld());
+    }
     private static long start;
     private static Object lastScreen;
     private static CompletableFuture<Void> setup;
@@ -138,9 +142,37 @@ public final class SurvivalFlight {
                     mc.player.connection.sendCommand("gto_grid map");
                     advance(Phase.GRID);
                 } else {
-                    prepare(mc, true);
-                    advance(Phase.DISCOVERY);
+                    var server = mc.getSingleplayerServer();
+                    var id = mc.player.getUUID();
+                    setup = server.submit(() -> dev.gtoceum.core.ae.NetworkTest.stockScreen(server.getPlayerList().getPlayer(id), true));
+                    advance(Phase.STOCK);
                 }
+                return;
+            }
+            if (phase == Phase.STOCK) {
+                if (!(mc.screen instanceof appeng.client.gui.me.crafting.SetStockAmountScreen) ||
+                        !(mc.player.containerMenu instanceof appeng.menu.implementations.SetStockAmountMenu editor) ||
+                        editor.getMaxAmountLong() == 0 || ++overviewTicks < 10) return;
+                if (editor.getInitialAmountLong() != 3_000_000_000L || editor.getMaxAmountLong() < 5_000_000_000L)
+                    throw new IllegalStateException("Tier V amount sync");
+                capture(mc, "stock");
+                editor.confirmLong(5_000_000_000L);
+                overviewTicks = 0;
+                advance(Phase.SAVED);
+                return;
+            }
+            if (phase == Phase.SAVED) {
+                if (mc.player.containerMenu instanceof appeng.menu.implementations.SetStockAmountMenu) return;
+                var server = mc.getSingleplayerServer();
+                var id = mc.player.getUUID();
+                setup = server.submit(() -> {
+                    var player = server.getPlayerList().getPlayer(id);
+                    dev.gtoceum.core.ae.NetworkTest.stockScreen(player, false);
+                    SatelliteCenterTest.survey(player);
+                    equip(player);
+                    player.sendOverlayMessage(SpaceTravelTest.checkShelter(server.getLevel(SpaceBody.SATURN_RING.surface())));
+                });
+                advance(Phase.WARNING);
                 return;
             }
             if (mc.screen != null && !(mc.player.containerMenu instanceof PlanetSelectionMenu)) return;
@@ -149,12 +181,35 @@ public final class SurvivalFlight {
             var pilot = mc.player;
             var moon = SpaceBody.MOON.surface();
             switch (phase) {
+                case WARNING, ORBIT -> {
+                    boolean up = phase == Phase.WARNING;
+                    if (!up && mc.level.dimension() != SpaceBody.EARTH.orbit()) return;
+                    if (++overviewTicks == 6) capture(mc, up ? "warning" : "elevator");
+                    if (overviewTicks < 10) return;
+                    overviewTicks = 0;
+                    var server = mc.getSingleplayerServer();
+                    var id = pilot.getUUID();
+                    setup = server.submit(() -> StationTest.ride(server.getPlayerList().getPlayer(id), up));
+                    advance(up ? Phase.ORBIT : Phase.HOME);
+                }
+                case HOME -> {
+                    if (mc.level.dimension() != Level.OVERWORLD) return;
+                    prepare(mc);
+                    advance(Phase.DISCOVERY);
+                }
                 case JOIN -> {
+                    if (pilot.tickCount < 240) return; // Let the pack's welcome chat fade before capturing overlays.
                     if (mc.level.dimension() != Level.OVERWORLD || PlanetsData.getPlanet(moon) == null) return;
                     if (PlanetDiscovery.unlocked(pilot, SpaceBody.MOON) ||
                             SpaceTravel.failure(pilot, List.of(SpaceTravel.drive(1)), moon) == null)
                         throw new IllegalStateException("Fresh pilot already has Moon access");
                     pilot.connection.sendCommand("gto_research tree");
+                    var server = mc.getSingleplayerServer();
+                    var id = pilot.getUUID();
+                    setup = server.submit(() -> {
+                        SatelliteCenterTest.prepareScanner(server.overworld());
+                        dev.gtoceum.core.ae.NetworkTest.prepareStock(server.getPlayerList().getPlayer(id));
+                    });
                     advance(Phase.RESEARCH);
                 }
                 case DISCOVERY, RETURN -> {
@@ -242,7 +297,7 @@ public final class SurvivalFlight {
                     if (!Utils.isLivingInSpaceSuit(pilot) || oxygen(pilot) <= 0 || pilot.getHealth() < health)
                         throw new IllegalStateException("Lunar life support failed");
                     GtoceumCore.LOGGER.info("Lunar oxygen remaining {}", oxygen(pilot));
-                    prepare(mc, false);
+                    prepare(mc);
                     advance(Phase.RETURN);
                 }
             }
@@ -267,7 +322,8 @@ public final class SurvivalFlight {
     }
 
     private static void capture(Minecraft mc, String leg) {
-        String name = mc.level.dimension() == Level.OVERWORLD ? "earth" : "moon";
+        String name = mc.level.dimension() == SpaceBody.EARTH.orbit() ? "orbit" :
+                mc.level.dimension() == Level.OVERWORLD ? "earth" : "moon";
         net.minecraft.client.Screenshot.grab(mc.gameDirectory, name + "-" + leg + ".png",
                 mc.getMainRenderTarget(), 1, message -> GtoceumCore.LOGGER.info("Flight HUD {}", message.getString()));
     }
@@ -289,17 +345,12 @@ public final class SurvivalFlight {
         player.setItemSlot(EquipmentSlot.FEET, GTItems.QUANTUM_BOOTS.asStack());
     }
 
-    private static void prepare(Minecraft mc, boolean unlock) {
+    private static void prepare(Minecraft mc) {
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         setup = server.submit(() -> {
             var player = server.getPlayerList().getPlayer(id);
             var level = player.level();
-            if (unlock) {
-                SpaceTravelTest.checkShelter(server.getLevel(SpaceBody.SATURN_RING.surface()));
-                PlanetDiscovery.unlock(TeamResearch.get(level), TeamResearch.team(id), SpaceBody.MOON);
-                equip(player);
-            }
             player.stopRiding();
             var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), level);
             var base = player.blockPosition();
