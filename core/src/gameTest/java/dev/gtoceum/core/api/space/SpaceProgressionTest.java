@@ -2,23 +2,54 @@
 package dev.gtoceum.core.api.space;
 
 import com.google.gson.JsonObject;
-import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
+import com.gregtechceu.gtceu.api.block.OreBlock;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import com.mojang.serialization.JsonOps;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.BulkSectionAccess;
 import net.neoforged.fml.ModList;
 
 import java.util.UUID;
 
 public final class SpaceProgressionTest {
+    // The test preset lacks lunar terrain. Run actual placement callbacks against temporary lunar stone.
+    private static void placeLunarOre(GameTestHelper helper, GTOreDefinition vein) {
+        var level = helper.getLevel();
+        var origin = helper.absolutePos(BlockPos.ZERO).above(32);
+        var placements = vein.veinGenerator().generate(level, RandomSource.create(42L), vein, origin);
+        var stone = TagPrefix.ORES.get(PlanetaryOres.prefix(SpaceBody.MOON)).stoneType().get();
+        try (var access = new BulkSectionAccess(level)) {
+            for (var pos : BlockPos.betweenClosed(origin.offset(-2, -2, -2), origin.offset(2, 2, 2))) {
+                var placer = placements.get(pos);
+                if (placer == null || !access.getBlockState(pos).isAir()) continue;
+                var section = access.getSection(pos);
+                int x = pos.getX() & 15, y = pos.getY() & 15, z = pos.getZ() & 15;
+                var old = section.setBlockState(x, y, z, stone, false);
+                try {
+                    placer.placeBlock(access, section);
+                    if (access.getBlockState(pos).getBlock() instanceof OreBlock) return;
+                } finally {
+                    section.setBlockState(x, y, z, old, false);
+                }
+            }
+        }
+        helper.fail("Lunar bauxite generator placed no ore in the sample");
+    }
+
     public static void check(GameTestHelper helper) {
         var recipes = helper.getLevel().recipeAccess().recipeMap();
         var mods = ModList.get();
@@ -56,6 +87,32 @@ public final class SpaceProgressionTest {
                         "Missing " + body + " " + ore.getId());
             }
             helper.assertTrue(prefix.isIgnored(GTMaterials.Neutronium.get()), "Foreign ores must be excluded from " + body);
+        }
+        var veins = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
+                .filter(entry -> entry.key().identifier().getNamespace().equals("gtoceum_core")).toList();
+        int expectedVeins = (stellaris ? 7 : 0) + (SpaceBody.MARS.installed() ? 12 : 0) + (far ? 85 : 0);
+        helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
+        for (var entry : veins) {
+            var vein = entry.value();
+            if (entry.key().identifier().getPath().equals("moon/bauxite_vein")) placeLunarOre(helper, vein);
+            var dimension = vein.dimensionFilter().iterator().next();
+            var body = SpaceBody.of(dimension);
+            helper.assertTrue(body != null && body.installed() && dimension == body.surface() &&
+                    vein.layer().getLevels().equals(java.util.Set.of(dimension)) &&
+                    entry.key().identifier().getPath().startsWith(body.path() + "/"), "Wrong layer for " + entry.key());
+            var host = body == SpaceBody.BARNARDA_C ? Blocks.STONE.defaultBlockState() :
+                    TagPrefix.ORES.get(PlanetaryOres.prefix(body)).stoneType().get();
+            var target = vein.layer().getTarget();
+            helper.assertTrue(target.test(host, helper.getLevel().getRandom()) &&
+                    !target.test(Blocks.AIR.defaultBlockState(), helper.getLevel().getRandom()), "Wrong host " + entry.key());
+            var prefix = ChemicalHelper.getOrePrefix(host).orElseThrow();
+            var blocks = vein.veinGenerator().getAllEntries();
+            helper.assertTrue(!blocks.isEmpty(), "Empty vein " + entry.key());
+            for (var block : blocks) {
+                var material = block.vein().right().orElseThrow();
+                var ore = ChemicalHelper.getBlock(prefix, material);
+                helper.assertTrue(ore != null && ore != Blocks.AIR, "Missing " + material + " in " + entry.key());
+            }
         }
         var deposits = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID);
         var planetary = deposits.listElements().filter(entry ->

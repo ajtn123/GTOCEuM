@@ -1,0 +1,59 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 50,
+    "max_inclusive": 64
+  },
+  "density": 0.7,
+  "weight": 20,
+  "discard_chance_on_air_exposure": 0.0,
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": [
+    "stellaris_far_orbits:glacio"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 20
+      },
+      "max_inclusive": {
+        "absolute": 60
+      }
+    }
+  },
+  "generator": {
+    "type": "gtceu:dike",
+    "min_y": 20,
+    "max_y": 60,
+    "blocks": [
+      {
+        "block": "gtceu:scheelite",
+        "weight": 3,
+        "min_y": 20,
+        "max_y": 60
+      },
+      {
+        "block": "gtceu:tungstate",
+        "weight": 2,
+        "min_y": 35,
+        "max_y": 55
+      },
+      {
+        "block": "gtceu:lithium",
+        "weight": 1,
+        "min_y": 20,
+        "max_y": 40
+      }
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:scheelite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

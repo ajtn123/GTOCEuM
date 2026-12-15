@@ -48,6 +48,6 @@ Check `.\dev.ps1 refs` and the [source revision](core-port.md) first. The conver
 
 - `port-machines` regenerates machines, runs data generation and copies owned models. The copy step clears the scratch directory `core/src/generated`.
 - `port-recipes` regenerates recipes and research branches.
-- `port-all` first regenerates planetary material lists and bedrock fluid packs with `port_space_ores.py` and `port_space_fluids.py`, then runs both workflows in that order. Run one converter workflow at a time because they share outputs.
+- `port-all` first regenerates planetary material lists, ore veins and bedrock fluid packs with `port_space_ores.py` and `port_space_fluids.py`, then runs both workflows in that order. Run one converter workflow at a time because they share outputs.
 
 Each workflow refreshes localization and reports changes against HEAD. Inspect `git diff --stat` and the changed omission groups. Edit the responsible converter and regenerate to correct generated output. Run `check-tools` and the relevant GameTests before committing.

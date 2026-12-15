@@ -1,0 +1,73 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 25,
+    "max_inclusive": 30
+  },
+  "density": 0.25,
+  "weight": 60,
+  "discard_chance_on_air_exposure": 0.0,
+  "layer": "gtoceum_core:titan",
+  "dimension_filter": [
+    "stellaris_far_orbits:titan"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": -40
+      },
+      "max_inclusive": {
+        "absolute": 0
+      }
+    }
+  },
+  "generator": {
+    "type": "gtceu:layer",
+    "layer_patterns": [
+      [
+        {
+          "weight": 3,
+          "targets": [
+            "gtceu:almandine"
+          ],
+          "min_size": 2,
+          "max_size": 4
+        },
+        {
+          "weight": 2,
+          "targets": [
+            "gtceu:pyrope"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        },
+        {
+          "weight": 1,
+          "targets": [
+            "gtceu:sapphire"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        },
+        {
+          "weight": 1,
+          "targets": [
+            "gtceu:green_sapphire"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        }
+      ]
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:sapphire",
+      "density": 0.15,
+      "radius": 3,
+      "placement": "above"
+    }
+  ]
+}

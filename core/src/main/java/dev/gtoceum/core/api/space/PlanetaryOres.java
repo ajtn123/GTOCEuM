@@ -8,23 +8,30 @@ package dev.gtoceum.core.api.space;
 import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.utils.TagUtil;
+import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
+import com.gregtechceu.gtceu.utils.TagUtil;
+import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -48,8 +55,15 @@ public final class PlanetaryOres {
 
     public static void init() {
         for (var body : SpaceBody.values()) {
-            if (!body.installed() || PlanetaryMaterials.forBody(body).isEmpty()) continue;
+            if (!body.installed() || (body != SpaceBody.BARNARDA_C && PlanetaryMaterials.forBody(body).isEmpty())) continue;
             var stone = body.surface().identifier().withSuffix("_stone");
+            REGISTRATE.simple(body.path(), GTRegistries.Keys.WORLD_GEN_LAYER,
+                    () -> new SimpleWorldGenLayer(GtoceumCore.id(body.path()),
+                            () -> body == SpaceBody.GLACIO ? new TagMatchTest(TagKey.create(Registries.BLOCK,
+                                    GtoceumCore.id("glacio_ore_replaceables"))) :
+                                    new BlockMatchTest(body == SpaceBody.BARNARDA_C ? Blocks.STONE :
+                                    BuiltInRegistries.BLOCK.getValue(stone)), Set.of(body.surface())));
+            if (body == SpaceBody.BARNARDA_C) continue;
             // The standard ore prefix resolves c:ores/<material> even for ignored pairs. That would
             // trigger hammer and macerator recipes for a stone with no matching block.
             PREFIXES.put(body, REGISTRATE.tagPrefix(stone.getPath())

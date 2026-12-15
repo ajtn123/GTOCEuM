@@ -52,7 +52,7 @@ Not done:
 
 - `travel` and `requirements` in the planet records, when the pack moves to Stellaris 2.1.
 - GTO's own textures for the planet blocks and skies, in place of the recoloured Stellaris ones, once their provenance is settled.
-- Core: the meteorites on the Saturn Ring, tartarite on the Solar Surface, and removing the vanilla ores on Glacio, Venus and Mercury if GT ore veins replace them.
+- Core still needs meteorites on the Saturn Ring and tartarite on the Solar Surface. The core integration replaces standalone ore features on Glacio, Venus and Mercury with GregTech veins.
 - Core still registers its own copies of the planet blocks (`GTOBlocks`). They move to Far Orbits' IDs when core's Stellaris integration starts.
 - Not yet seen in a client: skies, sky bodies, planet bars and textures. Nothing has been flown to yet: rocket travel, landing and return in the pack are untested.
 
@@ -82,7 +82,7 @@ Image comparisons against Ad Astra, Stellaris and vanilla textures (2026-12-13):
 
 In order:
 
-1. Place veins using the [planetary ore variants](../core-port.md#space-progression) and verify bedrock fluid yields on a dedicated server. Map the Ad Astra cheese blocks before enabling the Moon Cheese Vein at Y 84–94.
+1. Verify [natural planetary vein distribution](../core-port.md#space-progression) and bedrock fluid yields on a dedicated server. Map the Ad Astra cheese blocks before enabling the Moon Cheese Vein at Y 84–94.
 2. Tier rocket modules and GTO's seven fuels, and requirement types for tiers and unlocks, against Stellaris 2.1.
 3. Connect team discoveries to survival scanning and travel. Add distances and the remaining solar output values when source data is available.
 4. The space environment check (`ISpacePredicateMachine`) and the 16 station machines, the Space Elevator family, probes, satellites and Dyson machines. The vacuum and gravity conditions read Stellaris's planet records.

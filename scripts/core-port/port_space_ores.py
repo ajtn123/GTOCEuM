@@ -6,6 +6,8 @@ import re
 import sys
 
 from upstream import revision
+from java_source import Outputs
+from space_veins import emit
 
 
 def main(source, core):
@@ -14,12 +16,15 @@ def main(source, core):
     prefix = (source / 'src/main/java/com/gtocore/api/data/tag/GTOTagPrefix.java').read_text(encoding='utf-8')
     hosts = set(re.findall(r'TagPrefix (\w+)_STONE = ore\(', prefix)) - {'SCULK', 'LIVING'}
     ores = defaultdict(set)
+    out = Outputs(core, 'port_space_ores')
     for vein in text.split('private static final GTOreDefinition ')[1:]:
         dimensions = re.search(r'dimensionFilter\(dimensions\((.*?)\)\)', vein)
         bodies = set(dimensions[1].split(', ')) & hosts
         # The cheese vein uses Ad Astra blocks directly and has no material ore variants.
-        if not bodies or vein.startswith('MOON_CHEESE_VEIN '):
+        targets = bodies | (set(dimensions[1].split(', ')) & {'BARNARDA_C'})
+        if not targets or vein.startswith('MOON_CHEESE_VEIN '):
             continue
+        emit(out, core / 'src/main/resources/space', vein.split(';')[0], targets)
         materials = re.findall(r'(?:\.mat|DikeBlockDefinition|VeinBlockDefinition)\(((?:GTOMaterials\.)?\w+)[,)]', vein)
         if not materials:
             raise ValueError(f'Unrecognized vein {vein.split()[0]}')
@@ -28,6 +33,8 @@ def main(source, core):
     if hosts != set(ores):
         raise ValueError(f'Missing planetary ore sets: {hosts - set(ores)}')
 
+    out.close()
+    print(f'{len(out.written)} planetary vein entries')
     cases = []
     for body, values in sorted(ores.items()):
         names = sorted(values)

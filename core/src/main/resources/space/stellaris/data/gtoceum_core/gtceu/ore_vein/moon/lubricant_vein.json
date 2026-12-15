@@ -1,0 +1,73 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 25,
+    "max_inclusive": 29
+  },
+  "density": 0.25,
+  "weight": 40,
+  "discard_chance_on_air_exposure": 0.0,
+  "layer": "gtoceum_core:moon",
+  "dimension_filter": [
+    "stellaris:moon"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 0
+      },
+      "max_inclusive": {
+        "absolute": 50
+      }
+    }
+  },
+  "generator": {
+    "type": "gtceu:layer",
+    "layer_patterns": [
+      [
+        {
+          "weight": 3,
+          "targets": [
+            "gtceu:soapstone"
+          ],
+          "min_size": 2,
+          "max_size": 4
+        },
+        {
+          "weight": 2,
+          "targets": [
+            "gtceu:talc"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        },
+        {
+          "weight": 2,
+          "targets": [
+            "gtceu:glauconite_sand"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        },
+        {
+          "weight": 1,
+          "targets": [
+            "gtceu:pentlandite"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        }
+      ]
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:talc",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

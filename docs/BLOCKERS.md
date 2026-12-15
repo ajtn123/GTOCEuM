@@ -4,7 +4,7 @@ Use `.\dev.ps1 status --json` for current omission groups. One source entry may 
 
 1. **Research integration.** Single-recipe export and assembly line consumption are covered by `gto_research_export`. Extend the test to optical data banks before enabling templates on additional machine types. The remaining sample producers depend on storage, thermal, biology, interstellar and optical machines.
 2. **Electrochemistry.** The [giant workstation](core-port.md#programmable-inputs) supports independent modes per programmable input. Heat conditions block two fuel preparation recipes. Recipe viewers lack ion details. Other controllers need their own input grouping support before they can use hatch overrides.
-3. **Space progression.** Place GT veins using the [registered planetary ore variants](core-port.md#space-progression) and verify deposits in dedicated worlds. Define station module and environment checks, then connect team discovery to probes and Stellaris travel requirements.
+3. **Space progression.** Verify [planetary ore distribution](core-port.md#space-progression) and bedrock fluid yields in dedicated worlds. Define station module and environment checks, then connect team discovery to probes and Stellaris travel requirements.
 4. **AE2 storage.** Check [existing integration](core-ae.md) before porting multiblock storage. Use [machine omissions](core-port-machines.md) to find consumers and test network disconnect and recovery.
 
 GTOLib is private. Use observable GTOCore call sites and the pinned public APIs as references. Keep optional mod gaps separate from missing framework behavior. See [mod integration](mod-integration.md) before introducing dependencies.

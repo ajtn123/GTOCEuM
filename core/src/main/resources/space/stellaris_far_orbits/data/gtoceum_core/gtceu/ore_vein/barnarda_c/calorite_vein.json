@@ -1,0 +1,65 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 20,
+    "max_inclusive": 24
+  },
+  "density": 0.15,
+  "weight": 40,
+  "discard_chance_on_air_exposure": 0.0,
+  "layer": "gtoceum_core:barnarda_c",
+  "dimension_filter": [
+    "stellaris_far_orbits:barnarda_c"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": -40
+      },
+      "max_inclusive": {
+        "absolute": -10
+      }
+    }
+  },
+  "generator": {
+    "type": "gtceu:layer",
+    "layer_patterns": [
+      [
+        {
+          "weight": 1,
+          "targets": [
+            "gtoceum_core:calorite"
+          ],
+          "min_size": 2,
+          "max_size": 4
+        },
+        {
+          "weight": 2,
+          "targets": [
+            "gtceu:cobalt"
+          ],
+          "min_size": 1,
+          "max_size": 4
+        },
+        {
+          "weight": 1,
+          "targets": [
+            "gtceu:pyrochlore"
+          ],
+          "min_size": 1,
+          "max_size": 1
+        }
+      ]
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:cobalt",
+      "density": 0.15,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

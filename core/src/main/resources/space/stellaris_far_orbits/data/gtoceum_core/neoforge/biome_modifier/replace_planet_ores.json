@@ -1,0 +1,24 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "stellaris_far_orbits:glacio_ice_peaks",
+    "stellaris_far_orbits:glacio_snowy_barrens",
+    "stellaris_far_orbits:mercury_deltas",
+    "stellaris_far_orbits:infernal_venus_barrens",
+    "stellaris_far_orbits:venus_wastelands"
+  ],
+  "features": [
+    "stellaris_far_orbits:glacio_coal_ore",
+    "stellaris_far_orbits:glacio_copper_ore",
+    "stellaris_far_orbits:glacio_iron_ore",
+    "stellaris_far_orbits:glacio_lapis_ore",
+    "stellaris_far_orbits:glacio_deepslate_coal_ore",
+    "stellaris_far_orbits:glacio_deepslate_copper_ore",
+    "stellaris_far_orbits:glacio_deepslate_iron_ore",
+    "stellaris_far_orbits:glacio_deepslate_lapis_ore",
+    "stellaris_far_orbits:mercury_iron_ore",
+    "stellaris_far_orbits:venus_coal_ore",
+    "stellaris_far_orbits:venus_diamond_ore",
+    "stellaris_far_orbits:venus_gold_ore"
+  ]
+}

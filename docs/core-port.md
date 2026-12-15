@@ -393,7 +393,11 @@ Use `/gto_space` to inspect tiers and team discoveries, and `/gto_space gas io` 
 
 The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The collector and station machine ports remain separate work.
 
-With Stellaris 2.1, core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits. The stable profile omits the Mars stone and its deposit. Actual ore vein placement is pending. Run `gto_space_progression` to check the registry and team data. Dedicated worlds are needed to verify drilling, atmospheric effects and travel.
+With Stellaris 2.1, core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits. The stable profile omits the Mars stone and its deposit.
+
+`port_space_ores.py` expands 44 GTOCore vein definitions into 104 entries for 12 destinations, or 92 entries without Mars. Each worldgen layer targets one dimension. Barnarda C uses ordinary stone and Glacio also accepts deepslate. The Far Orbits integration removes 12 standalone ore features from five biomes on Glacio, Mercury and Venus. Only newly generated chunks pick up these changes.
+
+Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. Dedicated worlds are needed to verify natural distribution, drilling, atmospheric effects and travel.
 
 ### Electrochemistry
 
