@@ -52,6 +52,22 @@ public final class SpaceProgressionTest {
 
     public static void check(GameTestHelper helper) {
         var recipes = helper.getLevel().recipeAccess().recipeMap();
+        var components = new java.util.HashSet<net.minecraft.world.item.Item>();
+        for (var tier : java.util.List.of(OrbitalComputing.NICH, OrbitalComputing.GWCA, OrbitalComputing.STELLAR)) {
+            components.add(tier.processor().asItem());
+            components.add(tier.cooler().asItem());
+        }
+        for (var holder : recipes.byType(GTORecipeTypes.ASSEMBLER_RECIPES.get())) {
+            var recipe = holder.value();
+            if (!recipe.id.getPath().endsWith("_components")) continue;
+            for (var output : RecipeHelper.getOutputItems(recipe)) {
+                if (!components.remove(output.getItem())) continue;
+                helper.assertTrue(RecipeHelper.getInputItems(recipe).stream().noneMatch(stack ->
+                        stack.isEmpty() || stack.is(net.minecraft.world.item.Items.BARRIER)),
+                        "Missing HPCA upgrade ingredient " + recipe.id);
+            }
+        }
+        helper.assertTrue(components.isEmpty(), "Missing HPCA upgrade recipes " + components);
         for (var mode : SpaceResources.CollectionMode.values()) {
             var first = SpaceResources.collection(recipes, mode, 1, 1);
             helper.assertTrue(first.size() == 2 && first.stream().allMatch(r -> r.duration == 400 || r.duration == 600),

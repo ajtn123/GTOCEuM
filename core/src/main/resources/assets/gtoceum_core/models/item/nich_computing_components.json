@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/nich_computing_components",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

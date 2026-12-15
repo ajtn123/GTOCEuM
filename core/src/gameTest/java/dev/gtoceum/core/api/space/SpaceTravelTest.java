@@ -3,6 +3,8 @@ package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTItemModules;
+import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import org.exodusstudio.stellaris.common.utils.Utils;
@@ -100,6 +102,20 @@ final class SpaceTravelTest {
 
     private static void verifySuit(ServerLevel level) {
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Suit-Test"));
+        var solar = level.getServer().getLevel(SpaceBody.SOLAR_SURFACE.surface());
+        // Use a survival player with the fixture's packet sink for the health check.
+        var exposed = new ServerPlayer(solar.getServer(), solar, new GameProfile(UUID.randomUUID(), "Exposure-Test"),
+                net.minecraft.server.level.ClientInformation.createDefault());
+        exposed.connection = player.connection;
+        // Vanilla protects a survival player until the connection acknowledges level loading.
+        exposed.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+        if (!exposed.connection.hasClientLoaded()) throw new IllegalStateException("Exposure fixture is still loading");
+        exposed.setPos(8.5, 200, 8.5);
+        float start = exposed.getHealth();
+        SpaceHazards.apply(exposed);
+        if (exposed.getHealth() >= start) throw new IllegalStateException("Unprotected solar exposure caused no damage " +
+                SpaceHazards.exposure(solar, exposed.blockPosition()) + " invulnerable=" + exposed.isInvulnerable() +
+                " mode=" + exposed.gameMode.getGameModeForPlayer());
         player.setItemSlot(EquipmentSlot.HEAD, BuiltInRegistries.ITEM.getValue(
                 Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance());
         player.setItemSlot(EquipmentSlot.CHEST, GTItems.NANO_CHESTPLATE.asStack());
@@ -107,6 +123,28 @@ final class SpaceTravelTest {
         if (Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Missing boots sealed the suit");
         player.setItemSlot(EquipmentSlot.FEET, GTItems.QUANTUM_BOOTS.asStack());
         if (!Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("GT suit seal");
+        if (!SpaceHazards.protect(player, SpaceHazards.Exposure.COLD) ||
+                !SpaceHazards.protect(player, SpaceHazards.Exposure.HEAT) ||
+                SpaceHazards.protect(player, SpaceHazards.Exposure.SOLAR))
+            throw new IllegalStateException("Thermal seal or solar protection");
+        for (var body : List.of(SpaceBody.SATURN_RING, SpaceBody.SOLAR_SURFACE)) {
+            var destination = level.getServer().getLevel(body.surface());
+            var risk = SpaceHazards.exposure(destination, new BlockPos(8, 200, 8));
+            boolean solarBody = body == SpaceBody.SOLAR_SURFACE;
+            if (risk != (solarBody ? SpaceHazards.Exposure.SOLAR : SpaceHazards.Exposure.RING))
+                throw new IllegalStateException("Wrong exposure on " + body);
+            var chest = solarBody ? GTItems.QUANTUM_CHESTPLATE.asStack() : GTItems.NANO_CHESTPLATE.asStack();
+            var modular = GTCapabilityHelper.getModularItem(chest);
+            if (modular.attach(GTItemModules.BATTERY.get(), GTItems.BATTERY_HV_LITHIUM.asStack(), false) == null)
+                throw new IllegalStateException("Cannot install suit battery");
+            player.setItemSlot(EquipmentSlot.CHEST, chest);
+            var battery = GTCapabilityHelper.getElectricItem(player.getItemBySlot(EquipmentSlot.CHEST));
+            battery.charge(risk.cost, battery.getTier(), true, false);
+            if (!SpaceHazards.protect(player, risk) || battery.getCharge() != 0 || SpaceHazards.protect(player, risk))
+                throw new IllegalStateException("Invalid hazard charge debit " + risk);
+            if (solarBody && SpaceHazards.exposure(level.getServer().getLevel(body.orbit()), new BlockPos(8, 180, 8)) != risk)
+                throw new IllegalStateException("Solar orbit hazard");
+        }
         player.setItemSlot(EquipmentSlot.HEAD, GTItems.QUANTUM_HELMET.asStack());
         if (Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Missing oxygen helmet");
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
@@ -125,12 +163,27 @@ final class SpaceTravelTest {
             var method = Class.forName("org.exodusstudio.stellaris.common.travel.PlanetAccess")
                     .getMethod("getFuelCost", Modules.class, Planet.class, Planet.class);
             var origin = PlanetsData.getPlanet(SpaceBody.EARTH.surface());
+            var orbit = Planet.class.getMethod("orbit");
+            var distance = method.getDeclaringClass().getMethod("getDistance", Planet.class, Planet.class);
             var destinations = new java.util.ArrayList<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>>();
             for (var body : SpaceBody.values()) {
                 if (!body.installed()) continue;
                 destinations.add(body.surface());
                 if (body.orbit() != null) destinations.add(body.orbit());
             }
+            for (var key : destinations) {
+                if (!key.identifier().getNamespace().equals("stellaris_far_orbits")) continue;
+                var planet = PlanetsData.getPlanet(key);
+                var record = ((java.util.Optional<?>) orbit.invoke(planet)).orElseThrow();
+                var parent = record.getClass().getMethod("around").invoke(record);
+                var body = SpaceBody.of(key);
+                var expected = key == body.surface() ? Identifier.parse("stellaris:sun") : body.surface().identifier();
+                if (!expected.equals(parent)) throw new IllegalStateException("Wrong orbit parent " + key);
+                if (key == body.orbit() && (double) distance.invoke(null, PlanetsData.getPlanet(body.surface()), planet) != 1)
+                    throw new IllegalStateException("Wrong orbit distance " + key);
+            }
+            if ((double) distance.invoke(null, origin, PlanetsData.getPlanet(SpaceBody.PLUTO.surface())) != 3850)
+                throw new IllegalStateException("Missing native Pluto route");
             for (var from : destinations) for (var to : destinations) {
                 int tier = Math.max(1, Math.max(SpaceBody.of(from).tier(), SpaceBody.of(to).tier()));
                 rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(tier))));

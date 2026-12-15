@@ -97,6 +97,8 @@ src/main/resources/assets/gtoceum_core/blockstates/gravity_bending_device.json
 src/main/resources/assets/gtoceum_core/blockstates/gravity_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/gravity_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/grind_ball_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/gwca_computing_components.json
+src/main/resources/assets/gtoceum_core/blockstates/gwca_cooling_components.json
 src/main/resources/assets/gtoceum_core/blockstates/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/blockstates/heat_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/heavy_rolling.json
@@ -382,6 +384,8 @@ src/main/resources/assets/gtoceum_core/blockstates/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_forging_anvil.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/neutronium_wire_cutting.json
+src/main/resources/assets/gtoceum_core/blockstates/nich_computing_components.json
+src/main/resources/assets/gtoceum_core/blockstates/nich_cooling_components.json
 src/main/resources/assets/gtoceum_core/blockstates/nyarlathoteps_tentacle.json
 src/main/resources/assets/gtoceum_core/blockstates/optical_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_1048576a_laser_source_hatch.json
@@ -494,6 +498,8 @@ src/main/resources/assets/gtoceum_core/blockstates/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_pressor.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_separator.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_vent_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/stellar_computing_components.json
+src/main/resources/assets/gtoceum_core/blockstates/stellar_cooling_components.json
 src/main/resources/assets/gtoceum_core/blockstates/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/storage_data_holder.json
@@ -934,6 +940,8 @@ src/main/resources/assets/gtoceum_core/items/gravity_bending_device.json
 src/main/resources/assets/gtoceum_core/items/gravity_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/items/gravity_hatch.json
 src/main/resources/assets/gtoceum_core/items/grind_ball_hatch.json
+src/main/resources/assets/gtoceum_core/items/gwca_computing_components.json
+src/main/resources/assets/gtoceum_core/items/gwca_cooling_components.json
 src/main/resources/assets/gtoceum_core/items/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/items/heat_sensor.json
 src/main/resources/assets/gtoceum_core/items/heavy_rolling.json
@@ -1219,6 +1227,8 @@ src/main/resources/assets/gtoceum_core/items/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/items/neutron_forging_anvil.json
 src/main/resources/assets/gtoceum_core/items/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/items/neutronium_wire_cutting.json
+src/main/resources/assets/gtoceum_core/items/nich_computing_components.json
+src/main/resources/assets/gtoceum_core/items/nich_cooling_components.json
 src/main/resources/assets/gtoceum_core/items/nyarlathoteps_tentacle.json
 src/main/resources/assets/gtoceum_core/items/optical_data_holder.json
 src/main/resources/assets/gtoceum_core/items/opv_1048576a_laser_source_hatch.json
@@ -1331,6 +1341,8 @@ src/main/resources/assets/gtoceum_core/items/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/items/steam_pressor.json
 src/main/resources/assets/gtoceum_core/items/steam_separator.json
 src/main/resources/assets/gtoceum_core/items/steam_vent_hatch.json
+src/main/resources/assets/gtoceum_core/items/stellar_computing_components.json
+src/main/resources/assets/gtoceum_core/items/stellar_cooling_components.json
 src/main/resources/assets/gtoceum_core/items/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/storage_data_holder.json
@@ -2067,6 +2079,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/gravity_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gravity_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/grind_ball_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gwca_computing_components.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gwca_computing_components/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gwca_cooling_components.json
+src/main/resources/assets/gtoceum_core/models/block/machine/gwca_cooling_components/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne/part_1.json
@@ -2987,6 +3003,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/neutronium_wire_cutt
 src/main/resources/assets/gtoceum_core/models/block/machine/neutronium_wire_cutting/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutronium_wire_cutting/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutronium_wire_cutting/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nich_computing_components.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nich_computing_components/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nich_cooling_components.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nich_cooling_components/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nyarlathoteps_tentacle.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nyarlathoteps_tentacle/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nyarlathoteps_tentacle/part_1.json
@@ -3400,6 +3420,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/steam_separator/part
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_separator/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_vent_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_vent_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/stellar_computing_components.json
+src/main/resources/assets/gtoceum_core/models/block/machine/stellar_computing_components/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/stellar_cooling_components.json
+src/main/resources/assets/gtoceum_core/models/block/machine/stellar_cooling_components/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sterile_cleaning_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sterile_configuration_cleaning_maintenance_hatch.json
@@ -4442,6 +4466,8 @@ src/main/resources/assets/gtoceum_core/models/item/gravity_bending_device.json
 src/main/resources/assets/gtoceum_core/models/item/gravity_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/gravity_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/grind_ball_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/gwca_computing_components.json
+src/main/resources/assets/gtoceum_core/models/item/gwca_cooling_components.json
 src/main/resources/assets/gtoceum_core/models/item/hand_of_arachne.json
 src/main/resources/assets/gtoceum_core/models/item/heat_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/heavy_rolling.json
@@ -4727,6 +4753,8 @@ src/main/resources/assets/gtoceum_core/models/item/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_forging_anvil.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_wire_cutting.json
+src/main/resources/assets/gtoceum_core/models/item/nich_computing_components.json
+src/main/resources/assets/gtoceum_core/models/item/nich_cooling_components.json
 src/main/resources/assets/gtoceum_core/models/item/nyarlathoteps_tentacle.json
 src/main/resources/assets/gtoceum_core/models/item/optical_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/opv_1048576a_laser_source_hatch.json
@@ -4839,6 +4867,8 @@ src/main/resources/assets/gtoceum_core/models/item/steam_ore_washer.json
 src/main/resources/assets/gtoceum_core/models/item/steam_pressor.json
 src/main/resources/assets/gtoceum_core/models/item/steam_separator.json
 src/main/resources/assets/gtoceum_core/models/item/steam_vent_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/stellar_computing_components.json
+src/main/resources/assets/gtoceum_core/models/item/stellar_cooling_components.json
 src/main/resources/assets/gtoceum_core/models/item/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/storage_data_holder.json

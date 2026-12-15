@@ -38,6 +38,7 @@ public final class SpaceTravel {
     private SpaceTravel() {}
 
     public static void register(IEventBus bus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(SpaceHazards::tick);
         for (int tier = 1; tier <= 8; tier++) DRIVES.add(module("rocket_drive_" + tier, tier));
         for (var body : SpaceBody.values()) {
             if (body != SpaceBody.EARTH) CHIPS.put(body, ITEMS.registerSimpleItem(body.path() + "_data_chip"));

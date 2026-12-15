@@ -84,12 +84,13 @@ public enum SpaceBody {
             case SOLAR_SURFACE -> 0;
             case MERCURY -> 39;
             case VENUS -> 72;
-            case EARTH, MOON, GLACIO, BARNARDA_C -> 100;
+            case EARTH, MOON, GLACIO -> 100;
+            case BARNARDA_C -> 30;
             case MARS -> 152;
-            case CERES -> 280;
+            case CERES -> 277;
             case IO, GANYMEDE -> 520;
             case ENCELADUS, TITAN, SATURN_RING -> 954;
-            case PLUTO -> 3948;
+            case PLUTO -> 3950;
         };
     }
 
@@ -104,7 +105,7 @@ public enum SpaceBody {
         return (int) Math.clamp((long) base * dysonDistance() / 4, 1, Integer.MAX_VALUE);
     }
 
-    /** Effective route length for disconnected 2.1 planets. Keep short trips linear and compress long legs. */
+    /** Missing-link fallback for older Far Orbits packs. Fuel scaling happens separately. */
     public static double routeDistance(ResourceKey<Level> from, ResourceKey<Level> to) {
         var a = of(from);
         var b = of(to);
@@ -114,8 +115,7 @@ public enum SpaceBody {
         if (a.galaxy != b.galaxy) return 110 + 3 * (a.tier + b.tier) + ascent;
         int gap = Math.abs(a.stellarDistance() - b.stellarDistance());
         int local = (a == MOON || b == MOON) ? 3 : 0;
-        int distance = Math.max(3, gap + local) + ascent;
-        return distance <= 60 ? distance : 60 + 12 * Math.log(distance / 60.0);
+        return Math.max(3, gap + local) + ascent;
     }
     public ResourceKey<Level> surface() { return surface; }
     public @Nullable ResourceKey<Level> orbit() { return orbit; }

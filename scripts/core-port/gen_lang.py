@@ -109,6 +109,7 @@ def machines(en, zh, generated):
     copy_machine_models.py copied models for."""
     call = re.compile(r'\b(?:multiblock|machine)\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"')
     chinese = {}
+    chinese.update(stellar_computing_components='星际计算组件', stellar_cooling_components='星际冷却组件')
     for path in sorted((JAVA / 'common/data').rglob('*.java')):
         chinese.update(call.findall(path.read_text(encoding='utf-8')))
     outputs = CORE.parent / 'scripts/core-port/outputs/copy_machine_models.txt'
@@ -261,6 +262,12 @@ def core_ui(en, zh):
         f'{NS}.space.foreign': ("This station belongs to another team", "该空间站属于其他团队"),
         f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),
         f'{NS}.space.no_link': ("Check team ownership, power, matching X/Z coordinates and landing clearance", "请检查团队归属、供电、上下端的 X/Z 坐标和着陆空间"),
+        f'{NS}.space.processor': ("%s CWU/t   %s to %s EU/t   %s cooling required", "%s CWU/t   %s 到 %s EU/t   需要 %s 冷却"),
+        f'{NS}.space.cooler': ("%s cooling   up to %s mB/t of HPCA coolant   %s EU/t", "%s 冷却   最多 %s mB/t 高性能计算阵列冷却液   %s EU/t"),
+        f'{NS}.space.hazard_solar': ("Solar exposure! Seal your suit and power a QuarkTech chestplate (2,048 EU/s).", "太阳辐射！请穿戴密封太空服和已充电的夸克胸甲（每秒 2,048 EU）。"),
+        f'{NS}.space.hazard_ring': ("Ring radiation! Seal your suit and power a NanoMuscle or QuarkTech chestplate (512 EU/s).", "土星环辐射！请穿戴密封太空服和已充电的纳米或夸克胸甲（每秒 512 EU）。"),
+        f'{NS}.space.hazard_help': ("Wear a sealed suit. Saturn Ring needs powered NanoMuscle or QuarkTech chest armor. The Solar Surface and its orbit require powered QuarkTech.", "请穿戴密封太空服。土星环需要已充电的纳米或夸克胸甲。太阳表面及其轨道需要已充电的夸克胸甲。"),
+        f'{NS}.space.hazard_temperature': ("Extreme temperature! Seal your suit or enter a pressurized room.", "极端温度！请穿戴密封太空服或进入供氧舱。"),
         f'{NS}.space.no_collection': ("No collection recipe for this drone and circuit", "此无人机和电路组合没有采集配方"),
         f'{NS}.space.dyson_distance': ("   Distance %s   %s ticks per launch   %s CWU/t", "   距离 %s   每次发射 %s 刻   %s CWU/t"),
         f'{NS}.space.dyson_status': ("%s   %s/%s launches   %s%% damage   %s EU/t", "%s   已发射 %s/%s   损坏 %s%%   %s EU/t"),

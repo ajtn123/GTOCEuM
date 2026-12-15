@@ -187,6 +187,8 @@ def target_class(source):
 # These controllers have handwritten definitions under api/space. Remove their source declarations
 # before resolving imports so a newly ported helper cannot register a duplicate controller.
 SPACE_CONTROLLERS = {
+    'machines/ExResearchMachines.java': {'NICH_COMPUTING_COMPONENTS', 'NICH_COOLING_COMPONENTS',
+                                        'GWCA_COMPUTING_COMPONENTS', 'GWCA_COOLING_COMPONENTS'},
     'machines/GeneratorMultiblock.java': {
         'DYSON_SPHERE_LAUNCH_SILO', 'DYSON_SPHERE_RECEIVING_STATION',
         *('PHOTOVOLTAIC_' + kind + '_' + tier for kind in ('POWER_STATION', 'SAIL_CONTROLLER')

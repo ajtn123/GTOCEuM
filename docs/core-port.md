@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 5,558 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,559 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 5,572 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,573 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -353,7 +353,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **837 machines** across 182 multiblocks and 655 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 174 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **843 machines** across 182 multiblocks and 661 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 170 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -412,11 +412,15 @@ The engineering station installs one motor. Fitting a drive selects its fluid. T
 | 6 | Cryogenic Rocket Fuel | 9,000 mB |
 | 7–8 | Stellar Energy Rocket Fuel | 10,000–11,000 mB |
 
-The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. Stable Stellaris charges 1,000 mB for a tier 1 launch and another 250 mB per higher drive tier. Stellaris 2.1 keeps positive distances from its planet records. For missing links, core supplies an effective distance to the map and fuel calculator. Local trips use the radial gap with a minimum of three units between bodies, one per orbit leg and three for the Moon. Above 60 units the game uses 60 + 12 × ln(distance / 60) to fit outer planets into existing tanks. Interstellar trips use 110 + 3 × the sum of the two tiers, plus orbit legs. The special destination rules apply to both the surface and its orbit.
+The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. Stable Stellaris charges 1,000 mB for a tier 1 launch and another 250 mB per higher drive tier. Stellaris 2.1 reads the travel graph from the planet records. The map shows native distances. When billing fuel between known destinations, core converts distances above 60 to 60 + 12 × ln(distance / 60), then Stellaris applies its fuel multiplier. This keeps outer planets reachable with the matching drive's tank. Earlier add-on records without a connected route use a core fallback. The special destination rules apply to both the surface and its orbit.
 
 #### Life support
 
-A Stellaris helmet with a filled oxygen module works with NanoMuscle or QuarkTech chestplates, leggings and boots. Mix compatible pieces by slot. The helmet and oxygen drain remain under Stellaris control. Mixer circuit 1 converts 1,000 mB of GregTech oxygen into 1,000 mB of Stellaris oxygen at 30 EU/t for 100 ticks. The seal grants no extra temperature or radiation protection.
+A Stellaris helmet with a filled oxygen module works with NanoMuscle or QuarkTech chestplates, leggings and boots. Mix compatible pieces by slot. The helmet and oxygen drain remain under Stellaris control. Mixer circuit 1 converts 1,000 mB of GregTech oxygen into 1,000 mB of Stellaris oxygen at 30 EU/t for 100 ticks. Stellaris continues to drain the helmet independently of the environmental checks below.
+
+Every second, an unsealed player outside a pressurized area takes 2 points of heat or cold damage above 60 °C or below −50 °C. The check uses the local Stellaris temperature timeline where available, otherwise the midpoint of the recorded extremes. A sealed suit protects against these temperature extremes.
+
+The Saturn Ring and Solar Surface require additional protection on arrival. Fit a battery to the chestplate in the Equipment Foundry and charge it before departure. The Saturn Ring accepts NanoMuscle or QuarkTech and drains 512 EU/s. The Solar Surface and its orbit require QuarkTech and drain 2,048 EU/s. Without protection the radiation damage is 2 or 4 points per second respectively before mitigation. A pressurized area with a solid roof provides shelter. Rocket passengers, creative players and spectators are exempt. Rocket shields and deflectors cover travel only.
 
 #### Station assembly
 
@@ -446,15 +450,27 @@ The resource collection module switches between mining and fluid drilling. An or
 
 Mount an Interstellar Engineering Module opposite a working assembler or resource collection module. Put a data crystal in the same team's Interstellar Engineering Data Holder. This passive module needs no energy hatch. Successful output contributes batch work. At UV, 18 units of work yield one engineering point. The module saves the remainder and doubles the award when a powered station connector is loaded at the lift's X and Z in orbit.
 
+#### High-performance computing arrays
+
+Use the standard GregTech HPCA and an optical computation transmitter. Upgrade four advanced computation components or four active coolers in the assembler to make one NICH part. Repeat with four parts of the preceding grade for GWCA and Stellar. Processors also need two field generators, four data modules and solder. Coolers need four pumps and PCB coolant. The assembly voltage and field generator or pump tier progress together.
+
+| Grade | Assembler | CWU/t per processor | CPU standby / peak EU/t | Cooling per matched pair | Peak PCB coolant per cooler |
+| --- | --- | ---: | ---: | ---: | ---: |
+| NICH | UV | 64 | 30,720 / 491,520 | 16 | 16 mB/t |
+| GWCA | UHV | 1,024 | 491,520 / 7,864,320 | 256 | 64 mB/t |
+| Stellar | UIV | 16,384 | 7,864,320 / 503,316,480 | 4,096 | 512 mB/t |
+
+Each active cooler draws the matching processor's standby power. Install one matching cooler per processor and supply PCB coolant through an input hatch. Three Stellar processors and three coolers leave three positions for heat sinks or a bridge. They provide 49,152 CWU/t with a peak draw of 1,533,542,400 EU/t and at most 1,536 mB/t of coolant. Use a MAX energy hatch or two OpV energy hatches at full load. Larger networks need bridges and optical network switches. NICH and GWCA also supply the UEV through OpV integrated control core recipes.
+
 #### Dyson spheres
 
 Use the assembly line after Dyson Sphere research to build a Launch Silo and Receiving Station. The silo recipe substitutes GregTech energy clusters for the unavailable Extremely Max Battery. Place the silo on a planetary surface. Each launch takes 64 Dyson Swarm Modules, 512 CWU/t and 31,457,280 EU/t for 50 ticks per distance unit. Earth takes 200 ticks and Pluto takes 7,900. All teams in the galaxy share the resulting sphere. Run `/gto_space dyson` for the current galaxy's launches, damage and power.
 
-The receiving station accepts one optical computation hatch above its controller, one fluid input and up to eight dynamo, substation or laser outputs. For N launches it uses floor(√N) mB of Gelid Cryotheum per second and max(1, floor(N × distance / 10)) CWU/t. Each launch adds one MAX voltage unit of output before damage. The distance factor is the rounded number of quarter AU from the local star, with a minimum of one. Moons and rings use their parent planet's stellar distance. Glacio and Barnarda C provisionally use one AU around their respective stars. The solar system values use rounded [JPL orbital elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html) and [NASA's Ceres distance](https://science.nasa.gov/dwarf-planets/ceres/facts/).
+The receiving station accepts one optical computation hatch above its controller, one fluid input and up to eight dynamo, substation or laser outputs. For N launches it uses floor(√N) mB of Gelid Cryotheum per second and max(1, floor(N × distance / 10)) CWU/t. Each launch adds one MAX voltage unit of output before damage. The distance factor is the rounded number of quarter AU from the local star, with a minimum of one. Moons and rings use their parent planet's stellar distance. Glacio uses one AU and Barnarda C uses 0.3 AU around its own star, independent of the travel distances. The solar system values use rounded [JPL orbital elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html) and [NASA's Ceres distance](https://science.nasa.gov/dwarf-planets/ceres/facts/).
 
 The sphere can hold 100,000 launches. Completed generation cycles can increase damage. Above 60% damage, power falls and the receiver emits a redstone warning. The next launch repairs damage instead of adding capacity. A damage event at 100% removes one launch. Only one receiving station or boosted probe can use a galaxy's sphere at once.
 
-The `gto_dyson` GameTest runs a powered computing array through an optical pipe. It raises the test component's CWU capacity for the last launch and for a full sphere, checks that 39,999 CWU/t cannot power an Earth receiver, then supplies 40,000 CWU/t. At 100,000 launches it verifies all 20 ticks through adjacent 1,048,576 A OpV laser hatches, totaling 4,294,967,296,000,000 EU. The test accelerates ticks and supplies power directly. It does not build a survival-scale computing network.
+The `gto_dyson` GameTest connects two stocked HPCAs to a silo and receiver using optical pipes. It completes the final 200-tick launch with a GWCA array. A competing load on the Stellar array leaves 39,999 CWU/t and the Earth receiver waits. Once 40,000 CWU/t are available it transmits 4,294,967,296,000,000 EU over 20 ticks through adjacent 1,048,576 A OpV laser hatches. The test advances machine ticks directly, checks energy and coolant draw and uses the registered components' actual capacities. It does not simulate a factory replenishing those stores.
 
 #### Probe reception and planetary drilling
 

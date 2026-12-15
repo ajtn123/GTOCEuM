@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/stellar_cooling_components",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uev/side"
+  }
+}

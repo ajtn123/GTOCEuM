@@ -273,6 +273,10 @@ def port_tag_prefixes(text):
 
 def component_recipes(text):
     """Keep the research-dependent families. Lower tiers continue to use GregTech's own recipes."""
+    text = add_import(text, 'dev.gtoceum.core.api.space.OrbitalComputing')
+    for series in ('NICH', 'GWCA'):
+        text = text.replace(f'ExResearchMachines.{series}_COMPUTING_COMPONENTS',
+                            f'OrbitalComputing.{series}.processor()')
     text = (text[:text.index('        componentULV();')] +
             text[text.index('        assembly_line(LuV,'):text.index('        componentMAX();')] +
             '    }\n\n' + text[text.index('    private static void assembly_line('):])

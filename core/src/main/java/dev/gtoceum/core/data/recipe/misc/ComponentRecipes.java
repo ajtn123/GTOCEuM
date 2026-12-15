@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.misc;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,6 +19,8 @@ import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.api.research.ResearchNode;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
+
+import dev.gtoceum.core.api.space.OrbitalComputing;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -66,6 +67,10 @@ public final class ComponentRecipes {
 
         integrated_control_core(UV, GTResearchMachines.HPCA_ADVANCED_COMPUTATION_COMPONENT.asItem(), TOOL_DATA_MODULE.asItem(), ChemicalHelper.getItem(pipeLargeFluid, Naquadah), Tritanium, Americium, YttriumBariumCuprate, SolderingAlloy, Lubricant, StyreneButadieneRubber, Naquadria);
         integrated_control_core(UHV, GTResearchMachines.HPCA_ADVANCED_COMPUTATION_COMPONENT.asItem(), GTOItems.NEURAL_MATRIX.asItem(), ChemicalHelper.getItem(pipeNormalFluid, Neutronium), Orichalcum, AbyssalAlloy, Europium, RutheniumTriniumAmericiumNeutronate, MutatedLivingSolder, Lubricant, StyreneButadieneRubber, HighDurabilityCompoundSteel);
+        integrated_control_core(UEV, OrbitalComputing.NICH.processor().asItem(), GTOItems.NEURAL_MATRIX.asItem(), ChemicalHelper.getItem(pipeNormalFluid, Enderium), HastelloyX78, TitanSteel, Mithril, Dalisenite, MutatedLivingSolder, Lubricant, StyreneButadieneRubber, Bohrium);
+        integrated_control_core(UIV, OrbitalComputing.NICH.processor().asItem(), GTOItems.ATOMIC_ARCHIVES.asItem(), ChemicalHelper.getItem(pipeNormalFluid, FullerenePolymerMatrixPulp), Infuscolium, Adamantine, Neutronium, Echoite, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, Taranium);
+        integrated_control_core(UXV, OrbitalComputing.GWCA.processor().asItem(), GTOItems.ATOMIC_ARCHIVES.asItem(), ChemicalHelper.getItem(pipeNormalFluid, HeavyQuarkDegenerateMatter), HastelloyK243, NaquadriaticTaranium, Taranium, Legendarium, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, AstralTitanium);
+        integrated_control_core(OpV, OrbitalComputing.GWCA.processor().asItem(), GTOItems.OBSIDIAN_MATRIX.asItem(), ChemicalHelper.getItem(pipeLargeFluid, HeavyQuarkDegenerateMatter), Vibramantium, Starmetal, CrystalMatrix, AwakenedDraconium, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, CelestialTungsten);
 
     }
 

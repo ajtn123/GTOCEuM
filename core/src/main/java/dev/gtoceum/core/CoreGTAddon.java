@@ -28,6 +28,7 @@ public final class CoreGTAddon implements IGTAddon {
             dev.gtoceum.core.api.space.SatelliteCenter.recipes();
             dev.gtoceum.core.api.space.SpaceInfrastructure.recipes();
             dev.gtoceum.core.api.space.Photovoltaics.recipes();
+            dev.gtoceum.core.api.space.OrbitalComputing.recipes();
             if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) dev.gtoceum.core.api.space.SpaceRecipes.init();
             dev.gtoceum.core.common.recipe.ResearchRecipes.init();
             if (GtoceumCore.hasAE2Fork()) dev.gtoceum.core.ae.CoreAE.recipes();

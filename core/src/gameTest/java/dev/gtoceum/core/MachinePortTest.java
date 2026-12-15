@@ -93,6 +93,7 @@ import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
 import dev.gtoceum.core.api.machine.multiblock.TierCasingCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.api.space.OrbitalComputing;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
@@ -2013,6 +2014,18 @@ public final class MachinePortTest {
 
     public static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
             MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs) {
+        return formPlaced(level, definition, posController, programmableInputs, null);
+    }
+
+    public static HPCAMachine formArray(GameTestHelper helper, BlockPos pos, OrbitalComputing.Pair components) {
+        var definition = GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get();
+        helper.setBlock(pos, definition.getBlock());
+        return (HPCAMachine) formPlaced(helper.getLevel(), definition, helper.absolutePos(pos), false, components);
+    }
+
+    private static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
+            MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs,
+            OrbitalComputing.Pair components) {
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(level, posController);
         if (controller == null) throw new IllegalStateException("The controller must place at " + posController);
         if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
@@ -2051,8 +2064,8 @@ public final class MachinePortTest {
                 if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
                     state = GTMachines.FLUID_EXPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
-                    state = GTMachines.ENERGY_INPUT_HATCH[controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||
-                            controller instanceof dev.gtoceum.core.api.space.DysonSilo ?
+                    state = GTMachines.ENERGY_INPUT_HATCH[controller instanceof dev.gtoceum.core.api.space.DysonSilo ?
+                            GTValues.OpV : controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ?
                             GTValues.UIV : GTValues.UV].get().getBlock().defaultBlockState();
                 if (controller instanceof dev.gtoceum.core.api.space.DysonReceiver &&
                         (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()) ||
@@ -2147,7 +2160,7 @@ public final class MachinePortTest {
                     state = GTOBlocks.HYPER_MECHANICAL_CASING.get().defaultBlockState();
                 }
             } else if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
-                state = arrayBlock(pos.subtract(controller.getBlockPos()), state);
+                state = arrayBlock(pos.subtract(controller.getBlockPos()), state, components);
             }
             level.setBlockAndUpdate(pos, state);
             if (definition == ExResearchMachines.PRIMORDIAL_SCANNING_STATION.get() &&
@@ -2188,19 +2201,26 @@ public final class MachinePortTest {
     }
 
     /** Place the transmitter opposite the data center, with one 4 CWU/t component and seven heat sinks. */
-    private static BlockState arrayBlock(BlockPos delta, BlockState state) {
+    private static BlockState arrayBlock(BlockPos delta, BlockState state, OrbitalComputing.Pair components) {
         int height = Math.abs(delta.getY());
         if (PartAbility.HPCA_COMPONENT.isApplicable(state.getBlock())) {
+            if (components != null) return (switch (height) {
+                case 1 -> components.processor();
+                case 2 -> components.cooler();
+                default -> GTResearchMachines.HPCA_HEAT_SINK_COMPONENT;
+            }).get().getBlock().defaultBlockState();
             int distance = Math.abs(delta.getX()) + Math.abs(delta.getZ());
             if (height == 1 && distance == 1) return ExResearchMachines.COMPUTATIONAL_DATA_HOLDER.get().getBlock().defaultBlockState();
             if (height == 1 && distance == 2) return GTResearchMachines.HPCA_COMPUTATION_COMPONENT.get().getBlock().defaultBlockState();
             return GTResearchMachines.HPCA_HEAT_SINK_COMPONENT.get().getBlock().defaultBlockState();
         }
         if (height < 1 || height > 3 || state.is(GTBlocks.COMPUTER_HEAT_VENT.get())) return state;
+        if (components != null && height == 1 && Math.abs(delta.getX()) + Math.abs(delta.getZ()) == 4)
+            return GTMachines.FLUID_IMPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
         if (delta.getX() != 0 || delta.getZ() != 0) return GTBlocks.COMPUTER_CASING.get().defaultBlockState();
         return (switch (height) {
             case 1 -> GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER;
-            case 2 -> GTMachines.ENERGY_INPUT_HATCH[GTValues.ZPM];
+            case 2 -> GTMachines.ENERGY_INPUT_HATCH[components == null ? GTValues.ZPM : GTValues.MAX];
             default -> GTMachines.MAINTENANCE_HATCH;
         }).get().getBlock().defaultBlockState();
     }
