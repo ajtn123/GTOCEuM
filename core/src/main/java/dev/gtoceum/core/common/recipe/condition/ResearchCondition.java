@@ -4,14 +4,13 @@ package dev.gtoceum.core.common.recipe.condition;
 import com.gregtechceu.gtceu.api.capability.IDataAccessHatch;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
-import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
-import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
@@ -55,7 +54,7 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         var machine = logic.getMachine();
         // GregTech removes the data hatch from the line when research is disabled.
-        if (recipe.recipeType == GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get() && ConfigHolder.INSTANCE.machines.enableResearch) {
+        if (ResearchTemplate.requiresTemplate(recipe)) {
             if (machine instanceof MultiblockControllerMachine controller) {
                 for (var part : controller.getParts()) {
                     if (part instanceof IDataAccessHatch hatch && (hatch.isCreative() || hatch.isRecipeAvailable(recipe))) {

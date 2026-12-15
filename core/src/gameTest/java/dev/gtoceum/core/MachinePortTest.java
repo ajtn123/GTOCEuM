@@ -1691,7 +1691,8 @@ public final class MachinePortTest {
                     "A transferred template enables only its exact recipe, even on a different team's line");
             hatch.importItems.extractItem(0, 1, false);
             helper.assertFalse(gate.check(motor, line.getRecipeLogic()), "Removing the carrier revokes access");
-            helper.succeed();
+            OpticalTemplateTest.check(helper, line, hatch, team, saved, motor, pump,
+                    recipe(helper, "assembly_line/electric_motor_uhv"));
         });
     }
 

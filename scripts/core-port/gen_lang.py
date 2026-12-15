@@ -330,6 +330,10 @@ def main():
             zh[key], en[key] = f'需要研究 {cn}', f'Requires research in {english_name}'
     en[f'{NS}.research.capacity'] = 'Research data %s / %s bytes'
     zh[f'{NS}.research.capacity'] = '研究数据 %s / %s 字节'
+    en[f'{NS}.research.local_template'] = 'Record on %s. Use a data access hatch or a powered data bank.'
+    zh[f'{NS}.research.local_template'] = '使用%s记录模板。放入数据访问仓或供电的数据银行。'
+    en[f'{NS}.research.bank_template'] = 'Record on %s. Connect a powered data bank with an optical cable.'
+    zh[f'{NS}.research.bank_template'] = '使用%s记录模板。用光缆连接供电的数据银行。'
     texts = generated | gto_lang()
     materials(en, zh)
     tag_prefixes(en, zh, texts)

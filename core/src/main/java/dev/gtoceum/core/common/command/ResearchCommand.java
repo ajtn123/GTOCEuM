@@ -2,7 +2,7 @@
 package dev.gtoceum.core.common.command;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.utils.ResearchManager;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -17,6 +17,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.research.DataCenter;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
@@ -44,10 +45,8 @@ public final class ResearchCommand {
                         .executes(ctx -> list(ctx, IntegerArgumentType.getInteger(ctx, "page"))))
                 .then(info)
                 .then(Commands.literal("export").then(Commands.argument("recipe", StringArgumentType.greedyString())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ctx.getSource().getLevel()
-                                .recipeAccess().recipeMap().byType(GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get()).stream()
-                                .filter(holder -> ResearchTemplate.node(holder.value()) != null)
-                                .map(holder -> holder.value().id.getPath().substring("assembly_line/".length())), builder))
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ResearchTemplate.templates(
+                                ctx.getSource().getLevel().recipeAccess().recipeMap()).map(ResearchTemplate::exportName), builder))
                         .executes(ResearchCommand::export)))
                 .then(Commands.literal("start").then(slot))
                 .then(Commands.literal("cancel").then(Commands.argument("slot", IntegerArgumentType.integer(1))
@@ -59,10 +58,9 @@ public final class ResearchCommand {
         var player = source.getPlayerOrException();
         var level = player.level();
         var team = TeamResearch.team(player.getUUID());
-        String path = "assembly_line/" + StringArgumentType.getString(ctx, "recipe");
-        var target = level.recipeAccess().recipeMap().byType(GTRecipeTypes.ASSEMBLY_LINE_RECIPES.get()).stream()
-                .map(holder -> holder.value()).filter(recipe -> recipe.id.getPath().equals(path) &&
-                        ResearchTemplate.node(recipe) != null).findFirst().orElse(null);
+        String path = StringArgumentType.getString(ctx, "recipe");
+        var target = ResearchTemplate.templates(level.recipeAccess().recipeMap())
+                .filter(recipe -> ResearchTemplate.exportName(recipe).equals(path)).findFirst().orElse(null);
         if (target == null) {
             source.sendFailure(Component.literal("Unknown assembly line template. Use Tab to list recipes."));
             return 0;
@@ -118,6 +116,20 @@ public final class ResearchCommand {
         String key = node.discoveryKey();
         player.sendSystemMessage(Component.literal((history.scanned(team, key) ? "Scanned " : "Scan for discount ") + key));
         player.sendSystemMessage(Component.literal(history.work(team, node) + "/" + node.requiredWork(history, team) + " CWU"));
+        var names = ResearchTemplate.templates(source.getLevel().recipeAccess().recipeMap())
+                .filter(recipe -> ResearchTemplate.node(recipe) == node).map(ResearchTemplate::exportName).sorted().toList();
+        if (!names.isEmpty()) {
+            var carrier = ResearchTemplate.carrier(node);
+            player.sendSystemMessage(Component.translatable(ResearchManager.isStackDataItem(carrier, false)
+                    ? "gtoceum_core.research.local_template" : "gtoceum_core.research.bank_template", carrier.getHoverName()));
+            var options = Component.literal("/gto_research export ");
+            for (var name : names) {
+                if (!options.getSiblings().isEmpty()) options.append(", ");
+                options.append(Component.literal(name).withStyle(style -> style.withUnderlined(true)
+                        .withClickEvent(new ClickEvent.SuggestCommand("/gto_research export " + name))));
+            }
+            player.sendSystemMessage(options);
+        }
         return 1;
     }
 

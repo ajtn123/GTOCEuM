@@ -2,7 +2,7 @@
 // src/main/java/com/gtocore/common/machine/multiblock/electric/research/DataCenter.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Apply team overclocking to live optical supply each tick. Omit template export.
+// Changes: Apply team overclocking to live optical supply each tick. ResearchCommand handles template export.
 package dev.gtoceum.core.common.machine.multiblock.electric.research;
 
 import com.gregtechceu.gtceu.api.GTValues;

@@ -478,6 +478,12 @@ public final class PortSmokeTest {
             var entries = motor.recipeType.getDataStickEntry(oldMotor.id.toString());
             helper.assertTrue(ResearchTemplate.node(motor) != null && entries != null && entries.size() == 1 &&
                     entries.iterator().next() == motor, "A saved motor template must resolve only the current recipe");
+            var supra = ResearchTemplate.templates(server.getRecipeManager().recipeMap())
+                    .filter(recipe -> recipe.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get()).toList();
+            helper.assertTrue(supra.size() == 6 && supra.stream().allMatch(recipe -> {
+                var matches = recipe.recipeType.getDataStickEntry(recipe.id.toString());
+                return matches != null && matches.size() == 1 && matches.iterator().next() == recipe;
+            }), "All suprachronal templates must resolve to reloaded recipes");
         });
     }
 
