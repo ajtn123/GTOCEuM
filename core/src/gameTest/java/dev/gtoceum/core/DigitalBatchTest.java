@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import dev.gtoceum.core.common.data.GTOMachines;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.cover.filter.SimpleItemFilter;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
+import dev.gtoceum.core.common.machine.multiblock.electric.miner.SingleDigitalMiner;
+
+@EventBusSubscriber(modid = GtoceumCore.ID)
+public final class DigitalBatchTest {
+    @SubscribeEvent public static void register(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, tests ->
+                tests.register(GtoceumCore.id("gto_digital_batch"), DigitalBatchTest::check));
+    }
+
+    private static void check(GameTestHelper helper) {
+        var pos = new BlockPos(8, 8, 8);
+        helper.setBlock(pos, GTOMachines.DIGITAL_MINER[GTValues.HV].get().getBlock());
+        var miner = (SingleDigitalMiner) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var first = pos.offset(-3, -1, -3);
+        helper.setBlock(first, Blocks.IRON_ORE);
+        for (int i = 1; i < 7; i++) helper.setBlock(first.east(i), Blocks.COAL_ORE);
+        var filter = GTItems.ITEM_FILTER.asStack();
+        filter.set(GTDataComponents.SIMPLE_ITEM_FILTER.value(), SimpleItemFilter.forItems(true,
+                Blocks.COAL_ORE.asItem().getDefaultInstance()));
+        var logic = miner.getRecipeLogic();
+        logic.setCurrentRadius(3);
+        miner.miningFilter(filter);
+        helper.assertTrue(!miner.acceptsOre(Blocks.IRON_ORE.asItem().getDefaultInstance()) &&
+                miner.acceptsOre(Blocks.COAL_ORE.asItem().getDefaultInstance()), "Configured ore filter");
+        helper.assertTrue(miner.batchSize() == 4 && logic.getActiveSpeed() == 20, "HV rate");
+        miner.energyContainer.changeEnergy(8192);
+        logic.resetArea(true);
+        miner.setWorkingEnabled(true);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(helper.getBlockState(first).is(Blocks.IRON_ORE), "Filtered ore untouched");
+            helper.assertTrue(!helper.getBlockState(first.east(3)).is(Blocks.COAL_ORE) &&
+                    helper.getBlockState(first.east(4)).is(Blocks.COAL_ORE), "Four queued positions per batch");
+        });
+    }
+}

@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -170,6 +169,17 @@ public final class Temporary {
                 .outputItems(GTOBlocks.ACCELERATOR_ELECTROMAGNETIC_COIL_CONSTRAINT_CASING_UHV.asItem())
                 .inputFluids(GTMaterials.NiobiumTitanium, 3456 * 4)
                 .EUt(960)
+                .duration(200)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_shield_hatch"))
+                .inputItems(CustomTags.UEV_CIRCUITS, 4)
+                .inputItems(dev.gtoceum.core.api.space.SpaceInfrastructure.ENVIRONMENT.asItem(), 4)
+                .inputItems(GTOBlocks.LAW_FILTER_CASING.asItem(), 4)
+                .inputItems(GTOItems.HIGH_FREQUENCY_LASER, 2)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UEV, 4)
+                .inputFluids(GTOMaterials.UltraLightweightCompositeSteel, 1152)
+                .outputItems(GTOMachines.SPACE_SHIELD_HATCH.asItem())
+                .EUt(16777216)
                 .duration(200)
                 .save(CoreRecipes.output());
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("accelerator_observation_glass"))

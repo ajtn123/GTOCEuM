@@ -200,7 +200,7 @@ SPACE_CONTROLLERS = {
     },
     'machines/MultiBlockG.java': {'SATELLITE_CONTROL_CENTER'},
     'machines/MultiBlockB.java': {'ROAD_OF_HEAVEN'},
-    'machines/MultiBlockH.java': {'MEGA_RESOURCE_MINING', 'MEGA_ASSEMBLER'},
+    'machines/MultiBlockH.java': {'MEGA_RESOURCE_MINING', 'MEGA_ASSEMBLER', 'MEGA_ASSEMBLY_LINE'},
     'machines/MultiBlockC.java': {'PLANET_CORE_DRILLING'},
     'machines/MultiBlockD.java': {'SPACE_ELEVATOR', 'ASSEMBLER_MODULE', 'RESOURCE_COLLECTION_MODULE',
                                  'SPACE_PROBE_SURFACE_RECEPTION', 'ENGINEERED_DATA_MODULE'},
@@ -364,6 +364,9 @@ def port(source, index, known):
         text = text.replace('.noneRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)',
                             '.allRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)')
         text = text.replace('PartAbility.UTILITY, HEAT_CONDUCTION', 'HEAT_CONDUCTION')
+        # The two orbital utility ports are matched by machine definition in SpaceInfrastructure.
+        text = text.replace('SpaceShieldHatch::new)', 'SpaceShieldHatch::new).tier(GTValues.UEV)')
+        text = text.replace('            .abilities(PartAbility.UTILITY)\n', '')
         text = text.replace('HeatHatchPartMachine(h, 850, 1, 1)', 'HeatHatchPartMachine(h, 850)')
         text = text.replace('HeatHatchPartMachine(h, 3600, 2, 4, false)', 'HeatHatchPartMachine(h, 3600)')
         # Modern's dual hatches advertise both input abilities.

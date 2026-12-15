@@ -412,6 +412,7 @@ src/main/resources/assets/gtoceum_core/blockstates/me_craft_pattern_part_machine
 src/main/resources/assets/gtoceum_core/blockstates/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_brewer.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_se_assembler.json
+src/main/resources/assets/gtoceum_core/blockstates/mega_se_assembly_line.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_se_mining.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_vacuum_drying_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_wiremill.json
@@ -563,6 +564,7 @@ src/main/resources/assets/gtoceum_core/blockstates/space_drone_dock.json
 src/main/resources/assets/gtoceum_core/blockstates/space_elevator.json
 src/main/resources/assets/gtoceum_core/blockstates/space_elevator_connector_module.json
 src/main/resources/assets/gtoceum_core/blockstates/space_probe_surface_reception.json
+src/main/resources/assets/gtoceum_core/blockstates/space_shield_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/space_station.json
 src/main/resources/assets/gtoceum_core/blockstates/space_station_docking_module.json
 src/main/resources/assets/gtoceum_core/blockstates/space_station_energy_conversion_module.json
@@ -892,6 +894,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uxv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/vacuum_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/vacuum_drying_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/vacuum_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/vacuum_interface.json
 src/main/resources/assets/gtoceum_core/blockstates/vault_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/vibrant_photovoltaic_sail_controller.json
@@ -1375,6 +1378,7 @@ src/main/resources/assets/gtoceum_core/items/me_craft_pattern_part_machine.json
 src/main/resources/assets/gtoceum_core/items/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/items/mega_brewer.json
 src/main/resources/assets/gtoceum_core/items/mega_se_assembler.json
+src/main/resources/assets/gtoceum_core/items/mega_se_assembly_line.json
 src/main/resources/assets/gtoceum_core/items/mega_se_mining.json
 src/main/resources/assets/gtoceum_core/items/mega_vacuum_drying_furnace.json
 src/main/resources/assets/gtoceum_core/items/mega_wiremill.json
@@ -1526,6 +1530,7 @@ src/main/resources/assets/gtoceum_core/items/space_drone_dock.json
 src/main/resources/assets/gtoceum_core/items/space_elevator.json
 src/main/resources/assets/gtoceum_core/items/space_elevator_connector_module.json
 src/main/resources/assets/gtoceum_core/items/space_probe_surface_reception.json
+src/main/resources/assets/gtoceum_core/items/space_shield_hatch.json
 src/main/resources/assets/gtoceum_core/items/space_station.json
 src/main/resources/assets/gtoceum_core/items/space_station_docking_module.json
 src/main/resources/assets/gtoceum_core/items/space_station_energy_conversion_module.json
@@ -1855,6 +1860,7 @@ src/main/resources/assets/gtoceum_core/items/uxv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/vacuum_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/items/vacuum_drying_furnace.json
 src/main/resources/assets/gtoceum_core/items/vacuum_hatch.json
+src/main/resources/assets/gtoceum_core/items/vacuum_interface.json
 src/main/resources/assets/gtoceum_core/items/vault_hatch.json
 src/main/resources/assets/gtoceum_core/items/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/vibrant_photovoltaic_sail_controller.json
@@ -3370,6 +3376,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembler/pa
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembler/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembler/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembler/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembly_line.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembly_line/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembly_line/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembly_line/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_assembly_line/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_mining.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_mining/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_se_mining/part_1.json
@@ -3936,6 +3947,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/space_probe_surface_
 src/main/resources/assets/gtoceum_core/models/block/machine/space_probe_surface_reception/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_probe_surface_reception/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_probe_surface_reception/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/space_shield_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/space_shield_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_station.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_station/part_1.json
@@ -4923,6 +4936,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/vacuum_drying_furnac
 src/main/resources/assets/gtoceum_core/models/block/machine/vacuum_drying_furnace/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vacuum_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vacuum_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/vacuum_interface.json
+src/main/resources/assets/gtoceum_core/models/block/machine/vacuum_interface/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vault_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vault_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic_power_station.json
@@ -5532,6 +5547,7 @@ src/main/resources/assets/gtoceum_core/models/item/me_craft_pattern_part_machine
 src/main/resources/assets/gtoceum_core/models/item/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/item/mega_brewer.json
 src/main/resources/assets/gtoceum_core/models/item/mega_se_assembler.json
+src/main/resources/assets/gtoceum_core/models/item/mega_se_assembly_line.json
 src/main/resources/assets/gtoceum_core/models/item/mega_se_mining.json
 src/main/resources/assets/gtoceum_core/models/item/mega_vacuum_drying_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/mega_wiremill.json
@@ -5683,6 +5699,7 @@ src/main/resources/assets/gtoceum_core/models/item/space_drone_dock.json
 src/main/resources/assets/gtoceum_core/models/item/space_elevator.json
 src/main/resources/assets/gtoceum_core/models/item/space_elevator_connector_module.json
 src/main/resources/assets/gtoceum_core/models/item/space_probe_surface_reception.json
+src/main/resources/assets/gtoceum_core/models/item/space_shield_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/space_station.json
 src/main/resources/assets/gtoceum_core/models/item/space_station_docking_module.json
 src/main/resources/assets/gtoceum_core/models/item/space_station_energy_conversion_module.json
@@ -6012,6 +6029,7 @@ src/main/resources/assets/gtoceum_core/models/item/uxv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/vacuum_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/vacuum_drying_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/vacuum_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/vacuum_interface.json
 src/main/resources/assets/gtoceum_core/models/item/vault_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/vibrant_photovoltaic_sail_controller.json

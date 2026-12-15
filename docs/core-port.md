@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,315 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,317 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,333 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,335 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -354,7 +354,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The current inventory counts 953 machines. The machine converter retained 199 multiblock definitions. The [machine report](core-port-machines.md) lists 97 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 966 machines. The machine converter retained 201 multiblock definitions. The [machine report](core-port-machines.md) lists 84 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -455,7 +455,7 @@ The resource collection module switches between mining and fluid drilling. An or
 
 Mount an Interstellar Engineering Module opposite a working assembler or resource collection module. Put a data crystal in the same team's Interstellar Engineering Data Holder. This passive module needs no energy hatch. Successful output contributes batch work. At UV, 18 units of work yield one engineering point. The module saves the remainder and doubles the award when a powered station connector is loaded at the lift's X and Z in orbit.
 
-Road of Heaven uses the same placement rules and requires 1,024 spools. The mega assembler and mega resource miner require this upgraded elevator. Their parallel limit grows by a factor of eight per tier. The base modules use a factor of four.
+Road of Heaven uses the same placement rules and requires 1,024 spools. The mega assembler and mega resource miner require this upgraded elevator. Their parallel limit grows by a factor of eight per tier. The base modules use a factor of four. The mega assembly line needs Road of Heaven and a data access hatch. It uses GregTech assembly line recipes and doubles parallelism per upgrade. In orbit a shield hatch and laser input together provide workspace on compatible machines. Work requiring station conversion still needs a dock.
 
 #### High-performance computing arrays
 
@@ -507,12 +507,20 @@ Run the world data scanner at the destination. Vanilla dimensions use their loca
 
 - Void mining uses a dimension record in an item bus and drilling fluid. The rig also needs a numbered circuit to select a registered deposit. The infinite rig draws from the local bedrock deposit without depleting it. It produces 256 times the normal yield at ZPM and 384 times at UV.
 - The advanced infinite drill surveys a five-by-five chunk area. Insert a drill head in its input bus and supply blaze or blaze cube fluid to reach 2,000 K. A neutron drill head increases yield with heat. Distilled water, liquid oxygen and liquid helium cool a running drill. A powered drilling control center within 16 blocks boosts same-team infinite drills by 50% per tier above IV. Only the strongest center applies.
-- Digital miners use GregTech's native ore mining, enchantments and protection checks. The multiblock limits range by power and framework tier. Upstream fluid selection and high-speed batch mining remain open.
+- Digital miners use GregTech's native ore mining, enchantments and protection checks. The multiblock limits range by power and framework tier. Use one configured GregTech item filter on the controller. Sneak with an empty hand to retrieve it. A paid cycle mines a batch on the same layer, up to four blocks at HV on the single machine and four times two to the power of the energy tier on the multiblock. Fluid selection remains open.
 - Install a matching-tier electric machine in the processing plant. The optional extension raises the parallel limit from four to eight times the supply tier. The compound extreme cooling unit needs its wings for plasma condensation.
 - The heat exchanger returns cooled alloy and one steam grade. After 800 continuous ticks it upgrades steam to high-pressure steam or high-pressure steam to supercritical steam. A missing water supply stalls the recipe.
 - The magnetic fluid generator limits plasma parallelism by laser and glass tier. Its accelerator increases parallelism and fuel duration. The Artificial Star accepts a laser output or a wireless interface with a finite local buffer. The wireless grid still applies throughput and storage limits.
 - Both reactor controllers use GregTech fluid transfers. Blocked cooling outputs preserve the input. Excess damage shuts down the controller. This port omits destructive meltdowns.
-- A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. Dispatch is simulated on the server. Drone items use temporary vanilla icons.
+- A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. For portable maintenance, use a charged drone in hand to deploy it and use it again to recall it. The carried drone scans one loaded chunk per tick within 32, 96 or 288 blocks. Both modes charge for completed service only. Dispatch is simulated on the server. Drone items use temporary vanilla icons.
+
+### Heat transport and processing encapsulation
+
+Connect the heater and consumer with copper heat pipes. A valve gates the path with redstone. Use a screwdriver to invert its signal. The server searches up to 256 nodes in loaded chunks. The boiler checks room for steam before spending water. Run `gto_heat_network` to check the valve, cooler and boiler.
+
+Use a GregTech tool data stick on the access port of a running chemical plant, reaction furnace or polymerization reactor. Use the stick on a terminal of the powered encapsulation center. Repeat in production order, placing the terminals from bottom to top, then north to south, then west to east. Link the center to the execution module with the stick. Keep the linked machines loaded and on the same team.
+
+The module consumes external inputs and carries matching intermediate outputs between steps. A blank AE2 pattern requests encoding. The implementation accepts deterministic item and fluid steps and rejects unsupported capabilities and arithmetic overflow. The public source exposes the structures. The interaction and accounting rules here are local replacements for private GTOLib code.
 
 ### Electrochemistry
 

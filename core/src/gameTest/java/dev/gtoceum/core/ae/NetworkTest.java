@@ -70,6 +70,7 @@ public final class NetworkTest {
             tests.register(CoreAE.id("ae_computer"), NetworkTest::computer);
             tests.register(CoreAE.id("ae_routing"), NetworkTest::routing);
             tests.register(CoreAE.id("ae_patterns"), NetworkTest::patterns);
+            tests.register(CoreAE.id("ae_interfaces"), NetworkTest::interfaces);
             tests.register(CoreAE.id("ae_archaeology"), ProgressionTest::archaeology);
             tests.register(CoreAE.id("ae_progression"), ProgressionTest::recipes);
             tests.register(CoreAE.id("ae_addons"), ProgressionTest::addons);
@@ -88,6 +89,51 @@ public final class NetworkTest {
         helper.setBlock(pos.below(), AEBlocks.CREATIVE_ENERGY_CELL.block());
         helper.setBlock(pos, block);
         return (NetworkMachine) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+    }
+
+    private static void interfaces(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = FakePlayerFactory.getMinecraft(level);
+        var oak = AEItemKey.of(Items.OAK_PLANKS);
+        var water = AEFluidKey.of(Fluids.WATER);
+        long[] scale = {4096L, 262144L, 16777216L, 1073741824L};
+        for (int i = 0; i < scale.length; i++) {
+            var pos = new BlockPos(3 + i * 3, 4, 5);
+            var block = CoreAE.INTERFACES.get(i).get();
+            helper.setBlock(pos, block.defaultBlockState().setValue(TieredInterface.PAGE, i));
+            var tile = (TieredInterface.Entity) level.getBlockEntity(helper.absolutePos(pos));
+            helper.assertTrue(tile.getConfig().size() == 36 && tile.getStorage().size() == 36 &&
+                    tile.getConfig().getMaxAmount(oak) == 64 * scale[i] &&
+                    tile.getStorage().getMaxAmount(water) == 4000 * scale[i], "Interface scale " + i);
+            var menu = new appeng.menu.implementations.InterfaceMenu(appeng.menu.implementations.InterfaceMenu.TYPE,
+                    1, player.getInventory(), tile);
+            var slots = menu.getSlots(appeng.menu.SlotSemantics.CONFIG);
+            helper.assertTrue(slots.size() == 9 && slots.getFirst().getSlotIndex() == 9 * i &&
+                    menu.getSlots(appeng.menu.SlotSemantics.STORAGE).getLast().getSlotIndex() == 9 * i + 8,
+                    "Menu maps the selected page " + i);
+            var inventory = tile.getInterfaceLogic().getStorage();
+            long count = 64 * scale[i];
+            inventory.setStack(35, new appeng.api.stacks.GenericStack(oak, count));
+            helper.assertTrue(inventory.getStack(35).amount() == count, "Long stock count " + i);
+            if (i == 3) {
+                inventory.setStack(20, new appeng.api.stacks.GenericStack(water, 4000 * scale[i]));
+                var drops = new java.util.ArrayList<ItemStack>();
+                tile.addAdditionalDrops(level, tile.getBlockPos(), drops);
+                tile.clearContent();
+                helper.assertTrue(drops.size() == 1 && drops.getFirst().is(CoreAE.DRIVE.get()), "One recovery disk");
+                var bay = place(helper, new BlockPos(16, 4, 5), CoreAE.DISK.get());
+                bay.interact(player, drops.getFirst());
+                helper.assertTrue(bay.disk.extract(oak, Long.MAX_VALUE, Actionable.MODULATE, IActionSource.empty()) == count &&
+                        bay.disk.extract(water, Long.MAX_VALUE, Actionable.MODULATE, IActionSource.empty()) == 4000 * scale[i] &&
+                        bay.disk.extract(oak, 1, Actionable.MODULATE, IActionSource.empty()) == 0, "Exact mixed recovery");
+            }
+            helper.setBlock(pos.below(), appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block());
+        }
+        helper.runAfterDelay(30, () -> {
+            var tile = (TieredInterface.Entity) level.getBlockEntity(helper.absolutePos(new BlockPos(3, 4, 5)));
+            helper.assertTrue(tile.getMainNode().isActive(), "Interface joins an AE grid");
+            helper.succeed();
+        });
     }
 
     private static void disk(GameTestHelper helper) {

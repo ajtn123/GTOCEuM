@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 30 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 29 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -130,6 +130,16 @@ final class AssemblerA {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_interface"))
+                .inputItems(GTMachines.HULL[GTValues.LV].asItem())
+                .inputItems(TagPrefix.rod, GTMaterials.Steel, 8)
+                .inputItems(TagPrefix.rotor, GTMaterials.Iron)
+                .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Steel, 2)
+                .outputItems(GTOMachines.VACUUM_INTERFACE.asItem())
+                .inputFluids(GTMaterials.TinAlloy, 288)
+                .EUt(7)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("thermal_conductor_hatch"))

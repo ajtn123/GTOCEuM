@@ -15,17 +15,17 @@ Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack`
 | P1 | Advanced machines | `gto_processing_array` runs macerators and steam turbines. `gto_drawing_tower` checks intermediate stages and spool selection. `gto_plasma_forge` checks coil substitution and five battery tiers. `gto_swarm_tiers` forms both assembly lines, the PCB Factory and Nano Forge. `gto_nanite_module` runs a mounted polymer module. `gto_block_conversion` checks blocked inventory and partial stacks. |
 | P1 | Electrochemistry | `gto_electrochemistry`, `gto_electrochemical_workstation` and `gto_flow_fuel_cell` cover ion metadata, independent modes, membrane wear and charge cycles. |
 | P1 | Recipe rules | `gto_research_yield` checks team-specific circuit yield and controller restrictions. `gto_thermal_research`, `gto_optical_samples` and `gto_vacuum_and_gravity` check environmental conditions. |
-| P1 | Research and computation | `gto_automated_scanning` and `gto_supercomputing` cover sample credit, array formation and spent conductor storage. The 36-array grid runs for 400 ticks. |
+| P1 | Research and computation | `gto_automated_scanning` and `gto_supercomputing` cover sample credit, array formation and spent conductor storage. The 36-array grid runs for 400 ticks alongside two cross-dimensional wireless teams with 20 relay and tower reconnects. |
 | P1 | Extraction and processing | `gto_plant_extensions` and `gto_reactors` cover optional structures and blocked coolant outputs. `gto_infinite_drilling` and `gto_void_extraction` check cold startup, bedrock deposits and dimension records. |
-| P1 | Energy and automation | `gto_heat_exchange` checks steam grades, plasma generator formation and disconnected wireless charge retention. `gto_drones` checks owner isolation. `gto_craft_hatch` reconnects storage after a paid request. |
+| P1 | Energy and automation | `gto_heat_exchange` checks steam grades, accelerator formation and a peak Artificial Star pulse against a disconnected port, a full tower and a partial refill. `gto_drones` checks owner isolation, deployment and recall. `gto_craft_hatch` reconnects storage after a paid request. |
 | P1 | Space | `verify-space` reopens the same world in a second process. `verify-flight` checks an oxygen distributor, a roof breach and the Earth–Moon round trip. |
 
-## Open P1 work
+## P1 coverage and remaining verification
 
-- Establish how a processing encapsulator records a production line and delegates work to execution modules. The pinned public code provides the structure definitions. The controller, access terminal and execution logic live in GTOLib.
-- Complete thermal transfer between individual heaters, coolers and valves. Exercise the Artificial Star against a full wireless tower and the magnetic generator with the optional accelerator. Finish digital miner filters and batch rates.
-- Test in-flight AE crafting requests across a server restart, finish specialized storage and interface upgrades, and run the mixed optical grid alongside active wireless teams through reconnects.
-- Check the remaining orbital modules, satellite and elevator controls and occupied shelter warnings. The flight fixture supplies rockets, fuel cells, a team survey and a suit. It cannot establish survival access to those items or verify every transition frame.
+- [Processing encapsulation](core-port.md#heat-transport-and-processing-encapsulation) uses tool data sticks, ordered terminals and execution modules. `gto_encapsulation` checks module formation, net inputs, repeated catalysts and AE2 encoding. Verify a complete powered center with running source machines. The public source omits GTOLib controller logic.
+- `gto_heat_network` checks heaters, valves, cooling and blocked steam output. `gto_digital_batch` checks filters and energy accounting. The generator test injects the peak recipe output into a real hatch. A complete Artificial Star running under prolonged backpressure remains unverified.
+- `ae_interfaces` checks four upgraded interface blocks and recovery disks. The factory restart test delivers a paid AE2 craft once after reconnecting storage. Test stock entry above the native integer limit and compare remaining specialized add-on storage against the [existing replacements](core-ae.md).
+- The dedicated worlds check the elevator assembly line, orbital shield and occupied shelter. The breach check captures the overlay message before rendering. Check satellite and elevator controls by hand. Flight fixtures supply rockets, fuel cells, a team survey and a suit, so survival acquisition and individual transition frames still need review.
 
 ## Remaining integration work
 

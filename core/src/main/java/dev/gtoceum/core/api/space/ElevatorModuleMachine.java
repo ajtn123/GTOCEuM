@@ -12,10 +12,16 @@ import net.minecraft.server.level.ServerLevel;
 
 public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
     private final boolean mega;
+    private final boolean assemblyLine;
 
     public ElevatorModuleMachine(BlockEntityCreationInfo info, boolean mega) {
+        this(info, mega, false);
+    }
+
+    public ElevatorModuleMachine(BlockEntityCreationInfo info, boolean mega, boolean assemblyLine) {
         super(info, new ModuleLogic(), machine -> 1);
         this.mega = mega;
+        this.assemblyLine = assemblyLine;
     }
 
     private static final class ModuleLogic extends com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic {
@@ -40,7 +46,7 @@ public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
     @Override
     public long getParallelLimit() {
         var lift = parent();
-        return lift == null ? 1 : 1L << ((mega ? 3 : 2) * Math.max(0, lift.moduleTier() - 1));
+        return lift == null ? 1 : 1L << ((assemblyLine ? 1 : mega ? 3 : 2) * Math.max(0, lift.moduleTier() - 1));
     }
 
     /** The two 3-wide structures meet side to side, with their controllers facing the same way. */

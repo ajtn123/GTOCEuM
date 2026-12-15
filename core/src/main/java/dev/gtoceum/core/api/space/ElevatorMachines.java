@@ -63,19 +63,23 @@ public final class ElevatorMachines {
 
     public static final MachineEntry<MultiblockMachineDefinition> ASSEMBLER = assembler("assembler_module", "Space Elevator Assembler", false);
     public static final MachineEntry<MultiblockMachineDefinition> MEGA_ASSEMBLER = assembler("mega_se_assembler", "Mega Space Elevator Assembler", true);
+    public static final MachineEntry<MultiblockMachineDefinition> MEGA_LINE =
+            assembler("mega_se_assembly_line", "Mega Space Elevator Assembly Line", true);
 
     private static MachineEntry<MultiblockMachineDefinition> assembler(String id, String title, boolean mega) {
-        return multiblock(id, title, info -> new ElevatorModuleMachine(info, mega))
+        boolean line = id.equals("mega_se_assembly_line");
+        return multiblock(id, title, info -> new ElevatorModuleMachine(info, mega, line))
             .nonYAxisRotation()
-            .recipeTypes(GTORecipeTypes.ASSEMBLER_MODULE_RECIPES)
+            .recipeTypes(line ? GTORecipeTypes.ASSEMBLY_LINE_RECIPES : GTORecipeTypes.ASSEMBLER_MODULE_RECIPES)
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
                             RelativeDirection.BACK)
                     .aisle("CCC", "C~C", "CCC")
                     .aisle("CIC", "IFI", "CIC")
-                    .aisle("CCC", "COC", "CCC").build())
+                    .aisle(line ? "CDC" : "CCC", "COC", "CCC").build())
                     .symbols(Symbols.create()
                             .where('~', controller(definition))
+                            .where('D', abilities(com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.DATA_ACCESS))
                             .where('C', blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get())
                                     .or(abilities(IMPORT_ITEMS).setExactLimit(1))
                                     .or(abilities(INPUT_ENERGY).setExactLimit(1)))

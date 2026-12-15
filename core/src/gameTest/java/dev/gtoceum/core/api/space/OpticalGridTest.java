@@ -97,6 +97,7 @@ public final class OpticalGridTest {
         var hubs = networks.stream().map(OpticalGridTest::switchPower).toList();
         var loop = new Runnable() {
             int index = 130;
+            dev.gtoceum.core.WirelessRoutingTest.LiveTeams teams;
 
             @Override
             public void run() {
@@ -120,6 +121,7 @@ public final class OpticalGridTest {
                     throw failure;
                 } finally {
                     if (finished) {
+                        if (teams != null) teams.close();
                         station.getRecipeLogic().interruptRecipe();
                         spheres.update(helper.getLevel(), saved);
                     }
@@ -129,7 +131,9 @@ public final class OpticalGridTest {
             private void work() {
                 if (index == START) {
                     feeds.forEach(Feed::startLoad);
+                    teams = new dev.gtoceum.core.WirelessRoutingTest.LiveTeams(helper);
                 }
+                if (teams != null) teams.tick(helper, index - START);
                 var power = distribution;
                 Feed.transfer(helper, power, relayPower, GTValues.V[GTValues.UV]);
                 hubs.forEach(h -> Feed.transfer(helper, power, h, GTValues.V[GTValues.UV]));

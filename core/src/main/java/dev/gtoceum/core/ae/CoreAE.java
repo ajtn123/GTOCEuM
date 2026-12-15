@@ -57,6 +57,8 @@ public final class CoreAE {
 
     public static final Supplier<Item> DRIVE = ITEMS.registerSimpleItem("me_disk", () -> new Item.Properties().stacksTo(1));
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
+    static final List<DeferredBlock<TieredInterface>> INTERFACES = new ArrayList<>();
+    private static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> STORAGE = new ArrayList<>();
     public static final Supplier<Item> MARKER = ITEMS.registerItem("tesseract_target_marker",
@@ -101,6 +103,20 @@ public final class CoreAE {
         FEATURES.register("ancient_sky_stone", () -> new AncientWorld(false));
         FEATURES.register(bus);
         ITEMS.registerSimpleBlockItem(REACTOR);
+        for (String suffix : List.of("ii", "iii", "iv", "v")) {
+            int index = INTERFACES.size();
+            String name = "me_interface_" + suffix;
+            var block = BLOCKS.registerBlock(name, p -> new TieredInterface(p, index), BlockBehaviour.Properties::of);
+            ITEMS.registerSimpleBlockItem(block);
+            INTERFACES.add(block);
+            INTERFACE_TYPES.add(ENTITIES.register(name, () -> {
+                var type = new BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>(
+                        (pos, state) -> new TieredInterface.Entity(INTERFACE_TYPES.get(index).get(), pos, state), block.get());
+                block.get().setBlockEntity(appeng.blockentity.misc.InterfaceBlockEntity.class, type, null, null);
+                appeng.blockentity.AEBaseBlockEntity.registerBlockEntityItem(type, block.get().asItem());
+                return type;
+            }));
+        }
         for (int tier = 1; tier <= 5; tier++) {
             var block = BLOCKS.registerSimpleBlock("t" + tier + "_crafting_storage_core",
                     () -> BlockBehaviour.Properties.of().strength(3));
@@ -146,6 +162,10 @@ public final class CoreAE {
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             GridLinkables.register(WIRELESS.get(), WirelessTerminalItem.LINKABLE_HANDLER);
+            for (var block : INTERFACES) {
+                Upgrades.add(AEItems.CRAFTING_CARD, block.get(), 1);
+                Upgrades.add(AEItems.FUZZY_CARD, block.get(), 1);
+            }
             if (Upgrades.getMaxInstallable(AEItems.ENERGY_CARD.asItem(), WIRELESS.get()) == 0) {
                 Upgrades.add(AEItems.ENERGY_CARD, WIRELESS.get(), 2);
             }
@@ -153,6 +173,13 @@ public final class CoreAE {
     }
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
+        for (var entry : INTERFACE_TYPES) {
+            var type = entry.get();
+            event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, type, (tile, side) -> tile);
+            event.registerBlockEntity(AECapabilities.GENERIC_INTERNAL_INV, type, (tile, side) -> tile.getStorage());
+            event.registerBlockEntity(AECapabilities.ME_STORAGE, type, (tile, side) -> tile.getInterfaceLogic().getInventory());
+            event.registerBlockEntity(AECapabilities.ME_STORAGE_INSERT, type, (tile, side) -> tile.getInterfaceLogic().getInsertInventory());
+        }
         event.registerItem(Capabilities.Energy.ITEM,
                 (stack, access) -> new PoweredItemCapabilities(access, WIRELESS.get(), WIRELESS.get()), WIRELESS.get());
         event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, MACHINE.get(),

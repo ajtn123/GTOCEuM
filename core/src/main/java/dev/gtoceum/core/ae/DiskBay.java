@@ -63,12 +63,28 @@ public final class DiskBay implements IStorageProvider, MEStorage {
     }
 
     private Contents data() {
-        if (cached == null) {
-            var type = new SavedDataType<Contents>(CoreAE.id("disks/" + id), level -> new Contents(List.of()),
-                    level -> GenericStack.CODEC.listOf().xmap(Contents::new, Contents::entries));
-            cached = ((ServerLevel) host.getLevel()).getServer().overworld().getDataStorage().computeIfAbsent(type);
-        }
+        if (cached == null) cached = contents((ServerLevel) host.getLevel(), id);
         return cached;
+    }
+
+    private static Contents contents(ServerLevel world, UUID id) {
+        var type = new SavedDataType<Contents>(CoreAE.id("disks/" + id), level -> new Contents(List.of()),
+                level -> GenericStack.CODEC.listOf().xmap(Contents::new, Contents::entries));
+        return world.getServer().overworld().getDataStorage().computeIfAbsent(type);
+    }
+
+    static ItemStack recoveryDisk(ServerLevel world, KeyCounter stock) {
+        var id = UUID.randomUUID();
+        var data = contents(world, id);
+        for (var entry : stock) data.change(entry.getKey(), entry.getLongValue());
+        data.setDirty();
+        return drive(id);
+    }
+
+    private static ItemStack drive(UUID id) {
+        var drive = new ItemStack(CoreAE.DRIVE.get());
+        CustomData.update(DataComponents.CUSTOM_DATA, drive, tag -> tag.store("disk", UUIDUtil.CODEC, id));
+        return drive;
     }
 
     long capacity() {
@@ -160,9 +176,7 @@ public final class DiskBay implements IStorageProvider, MEStorage {
 
     void drop(List<ItemStack> drops) {
         if (id != null && data().bytes > 0) {
-            var drive = new ItemStack(CoreAE.DRIVE.get());
-            CustomData.update(DataComponents.CUSTOM_DATA, drive, tag -> tag.store("disk", UUIDUtil.CODEC, id));
-            drops.add(drive);
+            drops.add(drive(id));
         }
         if (!components.isEmpty()) drops.add(components);
         id = null;

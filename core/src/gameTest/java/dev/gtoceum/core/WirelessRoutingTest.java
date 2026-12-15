@@ -10,7 +10,51 @@ import net.minecraft.world.level.Level;
 
 import java.util.UUID;
 
-final class WirelessRoutingTest {
+public final class WirelessRoutingTest {
+    /** Run on the same server ticks as the optical grid, with independent tower and relay outages. */
+    public static final class LiveTeams implements AutoCloseable {
+        private final UUID first = UUID.randomUUID(), second = UUID.randomUUID();
+        private final WirelessGrid local, remote;
+        private final WirelessGrid.Provider a, b;
+        private final Link left, right;
+
+        public LiveTeams(GameTestHelper helper) {
+            var level = helper.getLevel();
+            local = WirelessGrid.get(level);
+            remote = WirelessGrid.get(level.getServer().getLevel(Level.END));
+            a = MachinePortTest.buildTower(level, helper.absolutePos(new net.minecraft.core.BlockPos(8, 4, 8)), first);
+            b = MachinePortTest.buildTower(level, helper.absolutePos(new net.minecraft.core.BlockPos(20, 4, 8)), second);
+            left = new Link(a.owner(), GTValues.MV, level.dimension());
+            right = new Link(b.owner(), GTValues.MV, level.dimension());
+            remote.link(left);
+            remote.link(right);
+        }
+
+        public void tick(GameTestHelper helper, int elapsed) {
+            long now = helper.getLevel().getGameTime();
+            helper.assertTrue(remote.transfer(first, GTValues.LV, 512, true, now) == 512 &&
+                    remote.transfer(second, GTValues.LV, 768, true, now) == 768, "Concurrent wireless inputs");
+            if (elapsed % 20 == 0) {
+                remote.unlink(left);
+                local.disconnect(b);
+                helper.assertTrue(remote.transfer(first, GTValues.LV, 1, false, now) == 0 &&
+                        remote.transfer(second, GTValues.LV, 1, false, now) == 0, "Isolate disconnected routes");
+                remote.link(left);
+                local.connect(b);
+            }
+            helper.assertTrue(remote.transfer(first, GTValues.LV, 768, false, now) == 512 &&
+                    remote.transfer(second, GTValues.LV, 768, false, now) == 768 &&
+                    a.stored().signum() == 0 && b.stored().signum() == 0, "Separate wireless balances after reconnect");
+        }
+
+        @Override public void close() {
+            remote.unlink(left);
+            remote.unlink(right);
+            local.disconnect(a);
+            local.disconnect(b);
+        }
+    }
+
     private record Link(MachineOwner owner, int tier, ResourceKey<Level> target,
                         WirelessGrid.Budget budget) implements WirelessGrid.Relay {
         Link(MachineOwner owner, int tier, ResourceKey<Level> target) {

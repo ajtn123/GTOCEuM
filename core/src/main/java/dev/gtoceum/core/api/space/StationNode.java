@@ -113,6 +113,10 @@ public final class StationNode extends TieredEnergyMachine {
 
     public static boolean workspace(MetaMachine machine, boolean requireConversion) {
         if (!(machine.getLevel() instanceof ServerLevel level) || !SpaceBody.isOrbit(level.dimension())) return false;
+        if (!requireConversion && machine instanceof com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine host &&
+                host.getParts().stream().anyMatch(part ->
+                        part instanceof dev.gtoceum.core.common.machine.multiblock.part.SpaceShieldHatch shield && shield.ready(host)))
+            return true;
         var team = TeamResearch.team(machine.getOwnerUUID());
         for (var direction : Direction.values()) {
             var pos = machine.getBlockPos().relative(direction);

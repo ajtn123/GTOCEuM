@@ -10,11 +10,11 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal preset includes 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` for loaded towers and links. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-All 87 GameTests passed in standalone core and both staged profiles. Core emitted 6,246 recipe IDs. Stellaris 2.0.11 retained 6,315 IDs across reload and 2.1.0-alpha-1 retained 6,317. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. Both packs retain three known diagnostics. See [framework checks](BLOCKERS.md).
+All 91 GameTests passed in standalone core and both staged profiles. Core emitted 6,263 recipe IDs. Stellaris 2.0.11 retained 6,333 IDs across reload and 2.1.0-alpha-1 retained 6,335. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. Both packs retain three known diagnostics. See [framework checks](BLOCKERS.md).
 
 ## Remaining work across the project
 
-The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switches and on-site coolant processing. The dedicated server reopens the same world in a second process and checks wireless tower ownership and charge, mixed vault contents and Dyson launch count and damage. It also repairs a processing array interrupted after seven ticks and checks that four paid macerations return exactly 32 seeds.
+The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switches, on-site coolant processing and two wireless teams reconnecting across dimensions. The dedicated server reopens the same world in a second process and checks wireless tower ownership and charge, mixed vault contents and Dyson launch count and damage. It restores a paid AE2 craft with storage disconnected, checks delivery after reconnection and repairs a processing array interrupted after seven ticks and checks that four paid macerations return exactly 32 seeds.
 
 The supply audit checks machine, shaped, shapeless and single-input recipes. It includes GregTech producers of core materials, random algae farm outputs and installed planetary veins and deposits. It assumes non-core inputs are available and ignores machine access, energy, research gates, quantity and most custom drops. In the stable pack it found 310 farm and planetary resources and 232 assembly recipes without a demonstrated supply path. Granting every input without a known producer in a separate diagnostic pass left 136 unresolved. These counts flag candidates for investigation. They do not prove a recipe is impossible.
 
@@ -22,13 +22,13 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 
 | Area | Remaining work |
 | --- | --- |
-| [Space and world generation](forks/stellaris.md) | Run sustained extraction and sphere repair through repeated unloads under multiplayer load. Verify the remaining station and elevator modules. |
-| Space travel and survival | Check [planet selection, satellite and elevator controls](core-port.md#space-progression) by hand. Check suit warnings inside occupied shelters. The automatic flight checks a sealed room, its exterior and a roof breach. Connect the research hints to quest guidance once quests are available. |
+| [Space and world generation](forks/stellaris.md) | Run sustained extraction and sphere repair through repeated unloads under multiplayer load. Exercise the elevator assembly line with a complete researched production run. |
+| Space travel and survival | Check [planet selection, satellite and elevator controls](core-port.md#space-progression) by hand. Review the rendered suit warning. The shelter test checks health and the warning sent to a survival occupant after a roof breach. Connect the research hints to quest guidance once quests are available. |
 | [Research](core-port.md#research) | Trace high-tier ingredient supply and add scan targets as the corresponding equipment becomes available. |
-| [Machine framework](core-port-machines.md) | Finish processing encapsulation and machine access parts, heat transport, special generators and remaining hatches. Check digital miner filters and batching, drone deployment, and full-load generator output. |
+| [Machine framework](core-port-machines.md) | Verify [encapsulation](core-port.md#heat-transport-and-processing-encapsulation) in a full production center and sustained Artificial Star generation. Review specialized hatches and digital miner fluid selection. |
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |
-| [AE2 and automation](core-ae.md) | Verify busy crafting hatches across restarts and finish advanced interfaces, specialized storage and add-on replacements. |
-| [Wireless systems](core-port.md#wireless-energy) | Repeat the two-team routing check with multiplayer reconnects, loaded machines and sustained cross-dimension traffic. |
+| [AE2 and automation](core-ae.md) | Check large stock entry in the tiered interfaces and review remaining specialized storage and add-on recipes. |
+| [Wireless systems](core-port.md#wireless-energy) | Extend the two-team cross-dimension load test to real player logins and chunk unloading. |
 | [Pack integrations](mod-integration.md) | Finish cross-mod recipes, replacement behavior and optional integration checks. |
 | Player experience | Write original quests and rewards, connect progression to JEI and Jade, show running jobs, and finish localization, models and effects. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |

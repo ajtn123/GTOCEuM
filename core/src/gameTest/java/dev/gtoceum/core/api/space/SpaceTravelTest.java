@@ -17,6 +17,9 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.JsonOps;
 import dev.gtoceum.core.GtoceumCore;
+import dev.architectury.fluid.FluidStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.core.BlockPos;
@@ -41,6 +44,7 @@ import java.util.UUID;
 final class SpaceTravelTest {
     static void flight(ServerLevel earth, ServerLevel moon) {
         verifySuit(earth);
+        checkShelter(earth.getServer().getLevel(SpaceBody.SATURN_RING.surface()));
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Space-Pilot"));
         var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), earth);
         verifyCost(rocket);
@@ -98,6 +102,60 @@ final class SpaceTravelTest {
         var pos = new BlockPos(10, 2, 10);
         helper.setBlock(pos, GTMachines.SCANNER[GTValues.HV].get().getBlock());
         helper.runAfterDelay(2, () -> checkScanner(helper, pos));
+    }
+
+    /** Exercise the real oxygen distributor in a disposable chunk of the ring. */
+    static void checkShelter(ServerLevel level) {
+        var pos = new net.minecraft.core.BlockPos(8, level.getMaxY() - 12, 8);
+        // Floating terrain can otherwise shelter the test room even when its own ceiling is removed.
+        for (int y = pos.getY() + 4; y <= level.getMaxY(); y++)
+            level.setBlockAndUpdate(pos.atY(y), Blocks.AIR.defaultBlockState());
+        var ring = SpaceHazards.Exposure.RING;
+        if (SpaceHazards.exposure(level, pos) != ring) throw new IllegalStateException("Unprotected ring");
+        for (var p : net.minecraft.core.BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, 3, 2))) {
+            boolean wall = Math.abs(p.getX() - pos.getX()) == 2 || Math.abs(p.getZ() - pos.getZ()) == 2
+                    || p.getY() == pos.getY() - 1 || p.getY() == pos.getY() + 3;
+            level.setBlockAndUpdate(p, (wall ? Blocks.IRON_BLOCK : Blocks.AIR).defaultBlockState());
+        }
+        if (SpaceHazards.exposure(level, pos) != ring) throw new IllegalStateException("Unpressurized roof");
+        var supply = pos.east();
+        var state = BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris:oxygen_distributor")).defaultBlockState();
+        level.setBlockAndUpdate(supply, state);
+        var distributor = (org.exodusstudio.stellaris.common.blocks.entities.machines.OxygenDistributorBlockEntity)
+                level.getBlockEntity(supply);
+        distributor.getEnergy(null).setEnergyStored(10000);
+        var oxygen = BuiltInRegistries.FLUID.getValue(Identifier.parse("stellaris:oxygen"));
+        distributor.getOxygenTank().fillWithoutLimits(FluidStack.create(oxygen, 1000), false);
+        for (int i = 0; i < 100 && !distributor.isOxygenated(pos); i++) distributor.tick(level, state);
+        if (SpaceHazards.exposure(level, pos) != SpaceHazards.Exposure.NONE ||
+                SpaceHazards.exposure(level, pos.west(3)) != ring)
+            throw new IllegalStateException("Pressurized shelter boundary");
+        var occupant = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "Shelter-Test"),
+                net.minecraft.server.level.ClientInformation.createDefault()) {
+            net.minecraft.network.chat.Component warning;
+            @Override public void sendOverlayMessage(net.minecraft.network.chat.Component message) {
+                warning = message;
+            }
+        };
+        occupant.connection = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Shelter-Sink")).connection;
+        occupant.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+        occupant.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        float healthy = occupant.getHealth();
+        SpaceHazards.apply(occupant);
+        if (occupant.warning != null || occupant.getHealth() != healthy)
+            throw new IllegalStateException("Sealed shelter harmed its occupant");
+        level.setBlockAndUpdate(pos.above(3), Blocks.AIR.defaultBlockState());
+        if (SpaceHazards.exposure(level, pos) != ring)
+            throw new IllegalStateException("Breached roof at " + pos + " height " +
+                    level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()));
+        SpaceHazards.apply(occupant);
+        if (occupant.getHealth() >= healthy || !net.minecraft.network.chat.Component.translatable(
+                "gtoceum_core.space.hazard_ring").equals(occupant.warning))
+            throw new IllegalStateException("Expected ring damage and warning after roof breach " + occupant.warning);
+        // The hazard returns immediately. The distributor drops the room at its next update.
+        for (int i = 0; i < 200 && distributor.isOxygenated(pos); i++) distributor.tick(level, state);
+        if (distributor.isOxygenated(pos)) throw new IllegalStateException("Oxygen survived a sky leak");
+        GtoceumCore.LOGGER.info("Saturn Ring shelter and roof breach verified");
     }
 
     private static void verifySuit(ServerLevel level) {

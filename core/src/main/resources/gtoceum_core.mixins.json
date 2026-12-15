@@ -5,7 +5,10 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "BasicCellCapacityMixin",
+    "DigitalMiningMixin",
     "HolderSetNamedMixin",
+    "InterfaceCapacityMixin",
+    "InterfacePageMixin",
     "ResearchYieldMixin",
     "ScannerCompletionMixin",
     "TemplateCopyMixin",

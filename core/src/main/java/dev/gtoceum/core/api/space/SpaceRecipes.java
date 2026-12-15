@@ -69,6 +69,13 @@ public final class SpaceRecipes {
                 .inputFluids(GTMaterials.PCBCoolant, 4000)
                 .inputFluids(GTMaterials.IndiumTinBariumTitaniumCuprate, 1296)
                 .outputItems(SpaceTravel.drive(7)).EUt(122880).duration(2400).save(CoreRecipes.output());
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("mega_se_assembly_line"))
+                .inputItems(ElevatorMachines.MEGA_ASSEMBLER.asItem())
+                .inputItems(GTItems.ROBOT_ARM_UV, 8).inputItems(GTItems.SENSOR_UV, 8)
+                .inputItems(GTItems.WETWARE_MAINFRAME_UHV, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 4608)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 5)
+                .outputItems(ElevatorMachines.MEGA_LINE.asItem()).EUt(1966080).duration(2400).save(CoreRecipes.output());
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("rocket_drive_8"))
                 .inputItems(SpaceTravel.drive(7)).inputItems(GTItems.FIELD_GENERATOR_UV, 4)
                 .inputItems(GTItems.WETWARE_MAINFRAME_UHV)

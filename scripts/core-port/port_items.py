@@ -155,8 +155,7 @@ def port():
             tier = field.split('_')[0]
             ids.append(item_id)
             declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
-                                f'dev.gtoceum.core.api.registry.CoreItems.battery("{item_id}", GTValues.{tier}, '
-                                f'100000L << (GTValues.{tier} * 2));')
+                                f'dev.gtoceum.core.api.registry.CoreItems.drone("{item_id}", GTValues.{tier});')
             continue
         if field == 'DRONE_ULTIMATE_BATTERY':
             item_id = string(args[0])

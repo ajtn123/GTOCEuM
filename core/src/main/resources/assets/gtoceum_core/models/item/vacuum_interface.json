@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/vacuum_interface",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

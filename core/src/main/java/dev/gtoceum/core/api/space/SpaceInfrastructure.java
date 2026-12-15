@@ -100,7 +100,10 @@ public final class SpaceInfrastructure {
                     var shell = blocks(GTOBlocks.SPACE_STATION_CONTROL_CASING.get())
                             .or(abilities(IMPORT_ITEMS).setExactLimit(1))
                             .or(abilities(EXPORT_ITEMS).setExactLimit(1))
-                            .or(abilities(INPUT_ENERGY).setExactLimit(1));
+                            .or(abilities(INPUT_ENERGY).setExactLimit(1))
+                            .or(abilities(INPUT_LASER).setMaxGlobalLimited(1, 0))
+                            .or(machines(dev.gtoceum.core.common.data.GTOMachines.SPACE_SHIELD_HATCH).setMaxGlobalLimited(1, 0))
+                            .or(machines(dev.gtoceum.core.common.data.GTOMachines.VACUUM_INTERFACE).setMaxGlobalLimited(1, 0));
                     if (types[0] == GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES) {
                         shell = shell.or(machines(dev.gtoceum.core.common.data.machines.ExResearchMachines
                                 .BIOLOGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))

@@ -147,6 +147,7 @@ final class ProgressionTest {
             checks.add("assembler/t" + ++tier + "_me_storage_core");
             checks.add("assembler/t" + tier + "_crafting_storage_core");
         }
+        for (var block : CoreAE.INTERFACES) checks.add("shaped/" + block.getId().getPath());
         for (var path : checks) {
             var holder = manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path)));
             if (holder.isEmpty()) {

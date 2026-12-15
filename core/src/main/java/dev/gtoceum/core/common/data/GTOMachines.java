@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 41 machines, 90 builder calls and 4 other statements.
+// - Left out until what they use is ported: 39 machines, 92 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -451,6 +451,18 @@ public final class GTOMachines {
             .abilities(HEAT_CONDUCTION)
             .tier(IV)
             .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> VACUUM_INTERFACE = machine("vacuum_interface", "真空接口", VacuumInterfacePartMachine::new)
+            .allRotation()
+            .tier(LV)
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> SPACE_SHIELD_HATCH = machine("space_shield_hatch", "太空屏障仓", SpaceShieldHatch::new).tier(GTValues.UEV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .renderer(() -> new OverlayTieredMachineRenderer(UEV, GTCEu.id("block/machine/part/optical_data_hatch")))
             .register();
 
     public static final MachineEntry<MachineDefinition> CLEANING_CONFIGURATION_MAINTENANCE_HATCH = machine("cleaning_configuration_maintenance_hatch", "超净负荷调节自动维护仓", holder -> new CCMHatchPartMachine(holder, CMHatchPartMachine.DUMMY_CLEANROOM))

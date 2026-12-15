@@ -18,9 +18,11 @@ The [generator](../scripts/core-port/port_ae.py) converts 60 normal-preset recip
 
 The progression covers processors, 1K–256M components, storage and crafting cores, both terminal workflows, the computer, disk systems and Tesseract. It uses the ordinary interface for the first tier, Quantum Rings in the advanced Tesseract and a Memory Card in place of the coordinate card. The two buffers upgrade a GregTech ME Pattern Buffer. The 2-in-1 part uses ExtendedAE's pattern access part when present and AE2's part otherwise.
 
-The scope excludes expert and mana variants, the quest detector, higher-tier interfaces and acceleration cards, and custom infinity cells. The [wireless integration](ae-addons.md#wireless-terminal-integration) adds six conditional recipes outside the GT recipe count. Converted research gates use the machine owner's team or an assembly template. Recipe registration tests do not prove that every ingredient is reachable in a survival playthrough.
+The scope excludes expert and mana variants, the quest detector, higher-tier cable interfaces and acceleration cards, and custom infinity cells. The [wireless integration](ae-addons.md#wireless-terminal-integration) adds six conditional recipes outside the GT recipe count. Converted research gates use the machine owner's team or an assembly template. Recipe registration tests do not prove that every ingredient is reachable in a survival playthrough.
 
 ## Player workflows
+
+Upgrade an ME interface block through tiers II to V. Each has 36 slots in four pages. Sneak with an empty hand and use the block to cycle pages. The slot capacities multiply the ordinary item and fluid limits by 4,096, 262,144, 16,777,216 and 1,073,741,824 respectively. The native amount editor still uses 32-bit quantities. Dismantling a stocked interface returns its contents in a recovery disk. `ae_interfaces` checks all pages and recovers tier V stock.
 
 | Feature | How to use it |
 | --- | --- |
@@ -59,4 +61,4 @@ Three additional [progression tests](../core/src/gameTest/java/dev/gtoceum/core/
 
 A disposable client with JEI 29.54.0.123 passed a synthetic processing layout through AE2's JEI transfer handler, delivered the encoded pattern to a provider and switched views both ways. The provider had 13 stone and 750 mB of water as inputs and two diamonds as output. This checks transfer quantities independently of GT's JEI recipe displays. A second client run repeated the transfer through the Universal Terminal and switched between both pattern pages and Facility Management.
 
-The solar dimension is pending. AE2 tests simulate a policy change between two existing levels. The staged pack also runs `ae_quantum` and `ae_assembler` and exercises wireless recipes, provider returns and overlapping export requests in `ae_addons`. A live multiplayer factory, restart during a running machine job, and large wildcard recipe sets remain integration tests.
+AE2 tests simulate a policy change between two existing levels. The staged pack also runs `ae_quantum` and `ae_assembler` and exercises wireless recipes, provider returns and overlapping export requests in `ae_addons`. The dedicated world check restarts a paid crafting hatch while storage is unavailable, reconnects it and checks delivery. Live multiplayer factories and large wildcard sets still need coverage.

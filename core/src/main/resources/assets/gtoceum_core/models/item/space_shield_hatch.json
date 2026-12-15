@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/space_shield_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uev/side"
+  }
+}

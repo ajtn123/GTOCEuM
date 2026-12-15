@@ -54,6 +54,7 @@ public final class PackagedLine {
 
     private boolean collect(GTRecipe step, boolean input) {
         var contents = input ? step.inputs : step.outputs;
+        var required = new LinkedHashMap<AEKey, Long>();
         for (var entry : contents.entrySet()) {
             if (entry.getKey() != ItemRecipeCapability.CAP && entry.getKey() != FluidRecipeCapability.CAP) return false;
             for (var content : entry.getValue()) {
@@ -73,7 +74,7 @@ public final class PackagedLine {
                 } else return false;
                 if (amount <= 0) return false;
                 if (content.chance() == 0) {
-                    tools.merge(key, amount, Math::max);
+                    if (required.merge(key, amount, Math::addExact) > Integer.MAX_VALUE) return false;
                     continue;
                 }
                 if (input) {
@@ -86,6 +87,8 @@ public final class PackagedLine {
                     return false;
             }
         }
+        // A step needs all its catalysts at once. Later steps can reuse the same stock.
+        required.forEach((key, count) -> tools.merge(key, count, Math::max));
         return true;
     }
 

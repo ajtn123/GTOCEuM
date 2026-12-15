@@ -289,42 +289,6 @@ public final class SurvivalFlight {
         player.setItemSlot(EquipmentSlot.FEET, GTItems.QUANTUM_BOOTS.asStack());
     }
 
-    /** Exercise the real oxygen distributor in a disposable, uninhabited chunk of the ring. */
-    private static void checkShelter(net.minecraft.server.level.ServerLevel level) {
-        var pos = new net.minecraft.core.BlockPos(8, level.getMaxY() - 12, 8);
-        // Floating terrain can otherwise shelter the test room even when its own ceiling is removed.
-        for (int y = pos.getY() + 4; y <= level.getMaxY(); y++)
-            level.setBlockAndUpdate(pos.atY(y), Blocks.AIR.defaultBlockState());
-        var ring = SpaceHazards.Exposure.RING;
-        if (SpaceHazards.exposure(level, pos) != ring) throw new IllegalStateException("Unprotected ring");
-        for (var p : net.minecraft.core.BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, 3, 2))) {
-            boolean wall = Math.abs(p.getX() - pos.getX()) == 2 || Math.abs(p.getZ() - pos.getZ()) == 2
-                    || p.getY() == pos.getY() - 1 || p.getY() == pos.getY() + 3;
-            level.setBlockAndUpdate(p, (wall ? Blocks.IRON_BLOCK : Blocks.AIR).defaultBlockState());
-        }
-        if (SpaceHazards.exposure(level, pos) != ring) throw new IllegalStateException("Unpressurized roof");
-        var supply = pos.east();
-        var state = BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris:oxygen_distributor")).defaultBlockState();
-        level.setBlockAndUpdate(supply, state);
-        var distributor = (org.exodusstudio.stellaris.common.blocks.entities.machines.OxygenDistributorBlockEntity)
-                level.getBlockEntity(supply);
-        distributor.getEnergy(null).setEnergyStored(10000);
-        var oxygen = BuiltInRegistries.FLUID.getValue(Identifier.parse("stellaris:oxygen"));
-        distributor.getOxygenTank().fillWithoutLimits(FluidStack.create(oxygen, 1000), false);
-        for (int i = 0; i < 100 && !distributor.isOxygenated(pos); i++) distributor.tick(level, state);
-        if (SpaceHazards.exposure(level, pos) != SpaceHazards.Exposure.NONE ||
-                SpaceHazards.exposure(level, pos.west(3)) != ring)
-            throw new IllegalStateException("Pressurized shelter boundary");
-        level.setBlockAndUpdate(pos.above(3), Blocks.AIR.defaultBlockState());
-        if (SpaceHazards.exposure(level, pos) != ring)
-            throw new IllegalStateException("Breached roof at " + pos + " height " +
-                    level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()));
-        // The hazard returns immediately. The distributor drops the room at its next update.
-        for (int i = 0; i < 200 && distributor.isOxygenated(pos); i++) distributor.tick(level, state);
-        if (distributor.isOxygenated(pos)) throw new IllegalStateException("Oxygen survived a sky leak");
-        GtoceumCore.LOGGER.info("Saturn Ring shelter and roof breach verified");
-    }
-
     private static void prepare(Minecraft mc, boolean unlock) {
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
@@ -332,7 +296,7 @@ public final class SurvivalFlight {
             var player = server.getPlayerList().getPlayer(id);
             var level = player.level();
             if (unlock) {
-                checkShelter(server.getLevel(SpaceBody.SATURN_RING.surface()));
+                SpaceTravelTest.checkShelter(server.getLevel(SpaceBody.SATURN_RING.surface()));
                 PlanetDiscovery.unlock(TeamResearch.get(level), TeamResearch.team(id), SpaceBody.MOON);
                 equip(player);
             }

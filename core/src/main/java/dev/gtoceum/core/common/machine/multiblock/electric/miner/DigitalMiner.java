@@ -14,12 +14,34 @@ import dev.gtoceum.core.api.machine.multiblock.TierCasings;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import net.minecraft.world.InteractionResult;
 
-public final class DigitalMiner extends LargeMinerMachine {
+public final class DigitalMiner extends LargeMinerMachine implements DigitalMining {
+    @com.gregtechceu.gtceu.api.sync_system.annotations.SaveField
+    @com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient
+    private net.minecraft.world.item.ItemStack filter = net.minecraft.world.item.ItemStack.EMPTY;
+
+    @Override public int batchSize() { return 4 << getEnergyTier(); }
+    @Override public net.minecraft.world.item.ItemStack miningFilter() { return filter; }
+    @Override public void miningFilter(net.minecraft.world.item.ItemStack stack) {
+        filter = stack;
+        getSyncDataHolder().markClientSyncFieldDirty("filter");
+        getRecipeLogic().resetArea(false);
+        setChanged();
+    }
+
+    @Override public net.minecraft.world.InteractionResult onUse(com.gregtechceu.gtceu.utils.ExtendedUseOnContext context) {
+        var result = exchangeFilter(context);
+        return result == net.minecraft.world.InteractionResult.PASS ? super.onUse(context) : result;
+    }
+
+    @Override public void modifyDrops(java.util.List<net.minecraft.world.item.ItemStack> drops) {
+        super.modifyDrops(drops);
+        if (!filter.isEmpty()) drops.add(filter.copy());
+    }
     private final TierCasings framework = new TierCasings(GTORecipeDataKeys.INTEGRAL_FRAMEWORK_TIER);
     private int radius = 8;
 
     public DigitalMiner(BlockEntityCreationInfo info) {
-        super(info, GTValues.LV, 1, 16, 0, 0);
+        super(info, GTValues.LV, 40, 16, 0, 0);
     }
 
     @Override public void formStructure(String name) {

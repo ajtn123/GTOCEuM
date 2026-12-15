@@ -138,6 +138,12 @@ final class StationTest {
             throw new IllegalStateException("Mega module attachment");
         miner.setOwnerUUID(UUID.randomUUID());
         if (miner.parent() != null) throw new IllegalStateException("Foreign mega module attachment");
+        miner.invalidateStructure();
+        var line = (ElevatorModuleMachine) form(earth, base.relative(side, -3), ElevatorMachines.MEGA_LINE.get(), owner);
+        if (line.parent() != lift || line.getParallelLimit() != 1L << (lift.moduleTier() - 1) ||
+                line.getParts().stream().noneMatch(part -> com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.DATA_ACCESS
+                        .isApplicable(part.getBlockState().getBlock())))
+            throw new IllegalStateException("Mega assembly line attachment or data hatch");
     }
 
     private static void verifyData(ServerLevel earth, SpaceElevatorMachine lift, UUID owner) {
@@ -315,6 +321,7 @@ final class StationTest {
                 SpaceInfrastructure.NANO, SpaceInfrastructure.DRONES, SpaceInfrastructure.BIO, SpaceInfrastructure.PRINTER)) {
             pos = pos.above(7);
             var host = form(orbit, pos, machine.get(), owner);
+            if (machine == SpaceInfrastructure.NANO) verifyShield(orbit, (OrbitalMachine) host);
             if (machine == SpaceInfrastructure.BIO) {
                 var front = host.getFrontFacing();
                 place(orbit, pos.relative(front), SpaceInfrastructure.DOCK.get(), owner);
@@ -325,6 +332,27 @@ final class StationTest {
                 OrbitalResearchTest.biology(orbit, (OrbitalMachine) host, owner);
             }
         }
+    }
+
+    private static void verifyShield(ServerLevel level, OrbitalMachine host) {
+        var shell = host.getDefaultPatternState().getCache().long2ObjectEntrySet().stream()
+                .filter(entry -> entry.getValue().getBlockState().is(
+                        dev.gtoceum.core.common.data.GTOBlocks.SPACE_STATION_CONTROL_CASING.get()))
+                .map(entry -> BlockPos.of(entry.getLongKey())).limit(3).toList();
+        host.invalidateStructure();
+        level.setBlockAndUpdate(shell.get(0), dev.gtoceum.core.common.data.GTOMachines.SPACE_SHIELD_HATCH
+                .get().getBlock().defaultBlockState());
+        level.setBlockAndUpdate(shell.get(1), dev.gtoceum.core.common.data.GTOMachines.VACUUM_INTERFACE
+                .get().getBlock().defaultBlockState());
+        host.checkAndFormStructure();
+        if (!host.isFormed() || StationNode.workspace(host))
+            throw new IllegalStateException("A shield alone cannot support an orbital workspace");
+        host.invalidateStructure();
+        level.setBlockAndUpdate(shell.get(2), dev.gtoceum.core.common.data.GTOMachines.LASER_INPUT_HATCH_16384[GTValues.IV]
+                .get().getBlock().defaultBlockState());
+        host.checkAndFormStructure();
+        if (!host.isFormed() || !StationNode.workspace(host) || StationNode.workspace(host, true))
+            throw new IllegalStateException("Laser shield should provide workspace without station conversion");
     }
 
     /** Connect the loaded output bus only after checking its offline buffer. */

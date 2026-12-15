@@ -90,9 +90,9 @@ public final class GTOItems {
     public static final ItemEntry<ComponentItem> EXTREMELY_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("extremely_max_battery", GTValues.UXV);
     public static final ItemEntry<ComponentItem> INSANELY_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("insanely_max_battery", GTValues.OpV);
     public static final ItemEntry<ComponentItem> MEGA_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("mega_max_battery", GTValues.MAX);
-    public static final ItemEntry<ComponentItem> HV_DRONE = dev.gtoceum.core.api.registry.CoreItems.battery("hv_drone", GTValues.HV, 100000L << (GTValues.HV * 2));
-    public static final ItemEntry<ComponentItem> EV_DRONE = dev.gtoceum.core.api.registry.CoreItems.battery("ev_drone", GTValues.EV, 100000L << (GTValues.EV * 2));
-    public static final ItemEntry<ComponentItem> IV_DRONE = dev.gtoceum.core.api.registry.CoreItems.battery("iv_drone", GTValues.IV, 100000L << (GTValues.IV * 2));
+    public static final ItemEntry<ComponentItem> HV_DRONE = dev.gtoceum.core.api.registry.CoreItems.drone("hv_drone", GTValues.HV);
+    public static final ItemEntry<ComponentItem> EV_DRONE = dev.gtoceum.core.api.registry.CoreItems.drone("ev_drone", GTValues.EV);
+    public static final ItemEntry<ComponentItem> IV_DRONE = dev.gtoceum.core.api.registry.CoreItems.drone("iv_drone", GTValues.IV);
     public static final ItemEntry<Item> HYPERDIMENSIONAL_DRONE = builder("hyperdimensional_drone").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> MAX_ELECTRIC_PUMP = item("max_electric_pump");
     public static final ItemEntry<Item> MAX_CONVEYOR_MODULE = item("max_conveyor_module");

@@ -32,6 +32,12 @@ public final class CoreItems {
         return battery(id, tier, Long.MAX_VALUE);
     }
 
+    public static ItemEntry<ComponentItem> drone(String id, int tier) {
+        return REGISTRATE.item(id, ComponentItem::new)
+                .onRegister(GTItems.attach(new dev.gtoceum.core.common.item.MaintenanceDrone(tier)))
+                .register();
+    }
+
     public static ItemEntry<ComponentItem> battery(String id, int tier, long capacity) {
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(GTItems.attach(ElectricStats.createRechargeableBattery(capacity, tier)))

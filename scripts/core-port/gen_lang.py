@@ -67,7 +67,7 @@ def generated_lang():
 def items(en, zh, generated):
     """Names and summary tooltips of the items in core's GTOItems."""
     source = (JAVA / 'common/data/GTOItems.java').read_text(encoding='utf-8')
-    item_ids = re.findall(r'\b(?:item|builder|battery)\("([a-z0-9_]+)"', source)
+    item_ids = re.findall(r'\b(?:item|builder|battery|drone)\("([a-z0-9_]+)"', source)
     # CoreItems.circuits: <name>_<tier> for each tier between two of GregTech's
     tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
@@ -113,7 +113,7 @@ def machines(en, zh, generated):
     chinese.update(wireless_energy_interface='无线能源接口')
     chinese.update(me_craft_pattern_part_machine='ME 合成样板仓')
     chinese.update(road_of_heaven='通天之路', mega_se_mining='巨型太空电梯资源采集模块',
-                   mega_se_assembler='巨型太空电梯组装模块')
+                   mega_se_assembler='巨型太空电梯组装模块', mega_se_assembly_line='太空电梯装配线')
     for tier in ('hv', 'ev', 'iv'):
         chinese[tier + '_drone_hatch'] = tier.upper() + ' 无人机仓'
     for path in sorted((JAVA / 'common/data').rglob('*.java')):
@@ -245,6 +245,11 @@ def ae_integration(en, zh):
         'gtoceum_core.ae.included': ("Allowed %s in wildcard patterns", "已在通配符样板中允许 %s"),
         'gtoceum_core.ae.catalyst': ("Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.", "将可重复使用的催化剂放入共享槽，不要将其编码为样板输入。"),
     }
+    labels[f'{NS}.ae.interface_page'] = ("ME Interface page %s/4", "ME 接口第 %s/4 页")
+    labels[f'{NS}.drone.launch'] = ("Maintenance drone deployed within %s blocks", "维护无人机已部署，范围 %s 格")
+    labels[f'{NS}.drone.recall'] = ("Maintenance drone recalled", "维护无人机已召回")
+    for suffix in ('ii', 'iii', 'iv', 'v'):
+        labels[f'block.{NS}.me_interface_{suffix}'] = (f'ME Interface {suffix.upper()}', f'ME 接口 {suffix.upper()}')
     for tier, size in enumerate((1, 4, 16, 64, 256), 1):
         labels[f'block.{NS}.t{tier}_me_storage_core'] = (f'T{tier} ME Storage Core', f'T{tier} ME 存储核心')
         labels[f'block.{NS}.t{tier}_crafting_storage_core'] = (

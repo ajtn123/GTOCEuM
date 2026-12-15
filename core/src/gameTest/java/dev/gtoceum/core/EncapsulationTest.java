@@ -4,10 +4,8 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -64,6 +62,13 @@ public final class EncapsulationTest {
         var reverse = PackagedLine.build(List.of(second, first), 128).job(false);
         helper.assertTrue(reverse.getInputContents(items).size() == 2 && reverse.getOutputContents(items).size() == 2,
                 "A future output cannot pay an earlier cost");
+        var tools = type.recipeBuilder("tools").inputItems(Items.IRON_INGOT)
+                .notConsumable(Items.STICK).notConsumable(Items.STICK)
+                .outputItems(Items.IRON_NUGGET).duration(1).EUt(30).build();
+        var sequence = PackagedLine.build(List.of(tools, tools), 32);
+        helper.assertTrue(sequence != null && sequence.job(false).getInputContents(items).stream()
+                .anyMatch(content -> content.chance() == 0 && ((SizedIngredient) content.content()).count() == 2),
+                "Reserve both catalysts and reuse them across steps");
         helper.succeed();
     }
 }

@@ -482,10 +482,18 @@ def port(source, index, known):
             text = re.sub(r"('[ABV]', )MultiBlockG\." + vault + r"\.asItem\(\)",
                           r"\1net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, MultiBlockG."
                           + vault + ".asStack())", text)
+    text = text.replace('SpaceMultiblock.SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE.asItem()',
+                        'dev.gtoceum.core.api.space.SpaceInfrastructure.ENVIRONMENT.asItem()')
     if source == 'classified/AssemblerA.java':
         # The contact cover still uses a steel plate substitute.
         text = text.replace('.inputItems(GTOItems.HEAT_INTERFACE)', '.inputItems(TagPrefix.plate, GTMaterials.Steel, 2)')
         text = text.replace('GTOBlocks.HEAT_PIPES[0]', 'GTOBlocks.NORMAL_HEAT_PIPE')
+        # Inline the single vent's shaped ingredients until the placeable cover is available.
+        text = text.replace('.inputItems(GTOItems.AIR_VENT)',
+                            '.inputItems(TagPrefix.rod, GTMaterials.Steel, 8)\n'
+                            '                .inputItems(TagPrefix.rotor, GTMaterials.Iron)')
+        text = text.replace('.outputItems(GTOMachines.VACUUM_INTERFACE)',
+                            '.outputItems(GTOMachines.VACUUM_INTERFACE.asItem())')
     # Both source limits on the canner check the same thermal contact in Modern.
     text = text.replace('                .addCondition(HeatCondition.maximumMachineTemperature(10))\n', '')
     if re.search(r'\.(?:heat|maxHeat)\(\d+\)', text):

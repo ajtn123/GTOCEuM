@@ -1215,6 +1215,27 @@ public final class MachinePortTest {
         helper.assertTrue(peak > 0 && hatch.energyContainer.changeEnergy(peak) == peak, "Peak generator buffer");
         hatch.transfer();
         helper.assertTrue(hatch.energyContainer.getEnergyStored() == peak, "Disconnected port preserves charge");
+        var owner = java.util.UUID.randomUUID();
+        var level = helper.getLevel();
+        var tower = buildTower(level, helper.absolutePos(new BlockPos(10, 6, 5)), owner);
+        helper.assertTrue(tower.isFormed(), "Generator test tower");
+        tower.store(tower.capacity());
+        hatch.setOwnerUUID(owner);
+        // Exercise the generator output port without building the entire Artificial Star.
+        hatch.addedToController(magnetic, DEFAULT_STRUCTURE);
+        try {
+            hatch.transfer();
+            helper.assertTrue(hatch.energyContainer.getEnergyStored() == peak && tower.stored().equals(tower.capacity()),
+                    "Full tower rejects the peak pulse without loss");
+            long released = tower.throughput() / 2;
+            helper.assertTrue(WirelessGrid.get(level).transfer(owner, GTValues.LV, released, false,
+                    level.getGameTime()) == released, "Make space in the tower");
+            hatch.transfer();
+            helper.assertTrue(hatch.energyContainer.getEnergyStored() == peak - released &&
+                    tower.stored().equals(tower.capacity()), "Deposit only the freed capacity");
+        } finally {
+            hatch.removedFromController(magnetic);
+        }
         helper.succeed();
     }
 
@@ -1243,7 +1264,34 @@ public final class MachinePortTest {
         for (int i = 0; i < 81; i++) center.dispatch();
         helper.assertTrue(charge.getCharge() == 10000 - GTValues.VA[GTValues.HV] && hatch.getMaintenanceProblems() == 63,
                 "One service flight " + charge.getCharge() + " maintenance " + hatch.getMaintenanceProblems());
-        helper.succeed();
+        hangar.getInventory().storage.setStackInSlot(0, ItemStack.EMPTY);
+        var level = helper.getLevel();
+        var carrier = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level,
+                new com.mojang.authlib.GameProfile(owner, "Drone-Test"));
+        carrier.setPos(hatch.getBlockPos().getCenter());
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        carrier.setItemInHand(hand, drone);
+        hatch.setMaintenanceProblems((byte) 0);
+        drone.getItem().use(level, carrier, hand);
+        long before = charge.getCharge();
+        // A handheld HV drone covers a 5x5 chunk square in 25 ticks.
+        for (int i = 1; i <= 50; i++) {
+            int tick = i;
+            helper.runAfterDelay(i, () -> {
+                drone.getItem().inventoryTick(drone, level, carrier, null);
+                if (tick == 25) {
+                    helper.assertTrue(hatch.getMaintenanceProblems() == 63 &&
+                            charge.getCharge() == before - GTValues.VA[GTValues.HV], "Handheld maintenance");
+                    drone.getItem().use(level, carrier, hand);
+                    hatch.setMaintenanceProblems((byte) 0);
+                } else if (tick == 50) {
+                    helper.assertTrue(hatch.getMaintenanceProblems() == 0 &&
+                            charge.getCharge() == before - GTValues.VA[GTValues.HV], "Recall stops maintenance");
+                    carrier.setItemInHand(hand, ItemStack.EMPTY);
+                    helper.succeed();
+                }
+            });
+        }
     }
 
     private static void checkDrilling(GameTestHelper helper) {

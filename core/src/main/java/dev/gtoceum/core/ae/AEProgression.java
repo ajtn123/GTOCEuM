@@ -26,6 +26,13 @@ public final class AEProgression {
     private AEProgression() {}
 
     static void add() {
+        var circuits = java.util.List.of(CustomTags.EV_CIRCUITS, CustomTags.LuV_CIRCUITS, CustomTags.UV_CIRCUITS, CustomTags.UEV_CIRCUITS);
+        for (int tier = 0; tier < CoreAE.INTERFACES.size(); tier++) {
+            var block = CoreAE.INTERFACES.get(tier);
+            var previous = tier == 0 ? AEBlocks.INTERFACE.asItem() : CoreAE.INTERFACES.get(tier - 1).get().asItem();
+            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), block.getId(),
+                    new ItemStack(block.get()), " A ", "ACA", " A ", 'A', previous, 'C', circuits.get(tier));
+        }
         VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), CoreAE.id("pattern_wildcard"),
                 new ItemStack(CoreAE.WILDCARD.get()), AEItems.FUZZY_CARD.asItem(), AEItems.BLANK_PATTERN.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("me_wireless_access_control"),
