@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -93,13 +92,67 @@ final class Compressor {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("blasting_industrial_components_0"))
+                .inputItems(AEItems.MATTER_BALL.asItem(), 64)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[0][0])
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("blasting_industrial_components_1"))
+                .inputItems(GTOItems.INDUSTRIAL_COMPONENTS[0][0], 5)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[0][1])
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("blasting_industrial_components_2"))
+                .inputItems(GTOItems.INDUSTRIAL_COMPONENTS[0][1], 5)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[0][2])
+                .EUt(30)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("extended_industrial_components_0"))
+                .inputItems(AEItems.SINGULARITY.asItem(), 64)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[1][0])
+                .EUt(480)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("extended_industrial_components_1"))
+                .inputItems(GTOItems.INDUSTRIAL_COMPONENTS[1][0], 5)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[1][1])
+                .EUt(480)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("extended_industrial_components_2"))
+                .inputItems(GTOItems.INDUSTRIAL_COMPONENTS[1][1], 5)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[1][2])
+                .EUt(480)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("special_industrial_components_0"))
+                .inputItems(GTOItems.NEUTRON_PILE, 64)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[2][0])
+                .EUt(7680)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("special_industrial_components_1"))
+                .inputItems(GTOItems.INDUSTRIAL_COMPONENTS[2][0], 5)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[2][1])
+                .EUt(7680)
+                .duration(20)
+                .save(CoreRecipes.output());
 
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("special_industrial_components_2"))
+                .inputItems(GTOItems.INDUSTRIAL_COMPONENTS[2][1], 5)
+                .outputItems(GTOItems.INDUSTRIAL_COMPONENTS[2][2])
+                .EUt(7680)
+                .duration(20)
+                .save(CoreRecipes.output());
     }
 }

@@ -18,7 +18,7 @@ Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack`
 
 ## Remaining integration work
 
-- Trace the survival supply of high-tier ingredients and add missing scan targets. The MAX and orbital fixtures supply ingredients and advance machine ticks directly.
+- Trace the survival supply of high-tier ingredients and add missing scan targets. In the staged pack, start with the exotic mainframe, spacetime, infinity and the hyperdimensional drone. Run `.\dev.ps1 verify-pack --reuse` and search `local/dev/verify-pack.log` for `Supply audit`, `Assembly still blocked` and `Most frequent remaining assembly inputs`. Each alternative in an unsatisfied tag is counted once per assembly. The MAX and orbital fixtures supply ingredients and advance machine ticks directly.
 - The two-process dedicated server check verifies a mixed ME vault, a wireless tower and a paid processing job interrupted by structural damage. Extend it to busy multiplayer grids and concurrent jobs. The 36-array test covers Pluto-scale demand. Test long-term sphere maintenance across chunk unloads.
 - Review the [machine](core-port-machines.md) and [recipe](core-port-recipes.md) inventories for unported controllers, hatches and content. The tests above cover representative implementations of the shared rules. They do not cover every upstream machine or every ingredient chain.
 

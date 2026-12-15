@@ -131,11 +131,8 @@ def custom_tags():
 
 def port():
     source = GTO_ITEMS.read_text(encoding='utf-8')
-    # This debris drop is a plain item declared without the usual final modifier.
-    source = source.replace('public static ItemEntry<Item> NEUTRON_PILE =',
-                            'public static final ItemEntry<Item> NEUTRON_PILE =')
-    source = source.replace('public static ItemEntry<Item> INFINITY_SINGULARITY =',
-                            'public static final ItemEntry<Item> INFINITY_SINGULARITY =')
+    # Some plain items are declared without the usual final modifier.
+    source = source.replace('public static ItemEntry<Item> ', 'public static final ItemEntry<Item> ')
     gt_tags = custom_tags()
     declarations, left_out, ids, tags = [], {}, [], {}
 
@@ -207,6 +204,16 @@ def port():
     gt_tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
     for typ, field, init in statements(source, r'ItemEntry<(?:.+?)>(?:\[\])+'):
         helper, args, chain = call(init) if re.match(r'\w+\(', init) else (None, [], '')
+        if helper == 'registerIndustrialComponents':
+            rows = []
+            for kind in re.findall(r'"(\w+)"', re.search(r'IndustrialComponents = \{([^}]+)', source)[1]):
+                row = [f'{kind}_industrial_components_{size}' for size in ('small', 'medium', 'large')]
+                ids.extend(row)
+                rows.append('            { ' + ', '.join(f'item("{name}")' for name in row) + ' }')
+            declarations.append('    @SuppressWarnings("unchecked")\n'
+                                f'    public static final ItemEntry<Item>[][] {field} = (ItemEntry<Item>[][]) new ItemEntry<?>[][] {{\n'
+                                + ',\n'.join(rows) + '\n    };')
+            continue
         tiers = re.fullmatch(r'GTValues\.tiersBetween\(GTValues\.(\w+), GTValues\.(\w+)\)', args[2].strip()) \
             if helper == 'registerCircuits' and len(args) == 4 and not chain else None
         if not tiers:
@@ -244,6 +251,23 @@ def resources(ids, tags):
     out = Outputs(CORE, 'port_items')
     ported = set(ids)
     for item_id in ids:
+        # Reuse vanilla models until the upstream hand-made textures are cleared for distribution.
+        if item_id in ('infinity_catalyst', 'infinity_singularity'):
+            icon = 'nether_star' if item_id == 'infinity_catalyst' else 'ender_eye'
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'minecraft:item/{icon}'}})
+            continue
+        if '_industrial_components_' in item_id:
+            kind, size = item_id.split('_industrial_components_')
+            tint = {'standard': 0x66fd3c, 'extended': 0x3844f4, 'special': 0xe700ef, 'blasting': 0xf54314}[kind]
+            icon = {'small': 'iron_nugget', 'medium': 'iron_ingot', 'large': 'iron_block'}[size]
+            texture = 'block' if size == 'large' else 'item'
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
+                     'textures': {'layer0': f'minecraft:{texture}/{icon}'}})
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
+                                'tints': [{'type': 'minecraft:constant', 'value': tint}]}})
+            continue
         model = GTO_GENERATED / 'assets/gtocore/models/item' / f'{item_id}.json'
         if not model.exists():
             continue  # a hand-made GTOCore model, which waits for GTO's answer about its assets

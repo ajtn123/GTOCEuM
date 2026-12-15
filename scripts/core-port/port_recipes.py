@@ -199,6 +199,8 @@ def port_chances(text):
         return arg, end
 
     text = replace_calls(text, 'Chance.of(', chance_of)
+    # The explicit one-step probabilities are already the combined base yields.
+    text = re.sub(r'\s*\.chanceFunction\(ExpertFluidProcessing::oneStepChance\)', '', text)
     return replace_calls(text, 'new Chance(', lambda arg, text, end: (split_args(arg)[0], end))
 
 
@@ -248,6 +250,12 @@ def port_crafting(text):
             i += 1
         if i < len(args) and args[i].startswith('"'):
             args[i] = f'GtoceumCore.id({args[i]})'
+        # The native tag overload emits smelting, which collides with the wrought iron furnace recipe.
+        if m.group(1) == 'addBlastingRecipe' and len(args) == 4 and 'hot_iron_ingot' in args[0]:
+            out.append(text[pos:m.start()] + 'com.gregtechceu.gtceu.data.recipe.builder.SimpleCookingRecipeBuilder'
+                       + f'.blasting({args[0]}).input({args[1]}).output({args[2]}).cookingTime(100).save(CoreRecipes.output())')
+            pos = end
+            continue
         out.append(text[pos:m.start()] + f'VanillaRecipeHelper.{m.group(1)}(CoreRecipes.output(), ' + ', '.join(args)
                    + ')')
         pos = end
@@ -427,9 +435,6 @@ def port(source, index, known):
         text = add_import(text, 'com.gregtechceu.gtceu.common.data.machines.GCYMMachines')
     if 'MultiStepItemHelper.' in text:
         text = add_import(text, 'dev.gtoceum.core.api.recipe.MultiStepItemHelper')
-        # The tag overload of GT's blasting helper emits a smelting recipe.
-        text = text.replace('VanillaRecipeHelper.addBlastingRecipe(CoreRecipes.output(), GtoceumCore.id("hot_iron_ingot"), ChemicalHelper.getTag(ingot, Iron), MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 1, 2), 0);',
-                            'com.gregtechceu.gtceu.data.recipe.builder.SimpleCookingRecipeBuilder.blasting(GtoceumCore.id("hot_iron_ingot")).input(ChemicalHelper.getTag(ingot, Iron)).output(MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 1, 2)).cookingTime(100).save(CoreRecipes.output());')
         text = re.sub(r'\.inputItems\((MultiStepItemHelper\.locateStep\(\w+, \d+\))\)',
                       r'.inputItems(MultiStepItemHelper.exact(\1))', text)
         text = re.sub(r"('H', )(MultiStepItemHelper\.toMultiStepItem\(GTOItems\.HOT_IRON_INGOT\.asStack\(\), \d+, 2\))",

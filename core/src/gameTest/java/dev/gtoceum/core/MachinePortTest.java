@@ -2240,6 +2240,29 @@ public final class MachinePortTest {
                 GtoceumCore.id("stellar_forge/compressed_stone"))).orElseThrow().value();
         var hot = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
                 GtoceumCore.id("dimensionally_transcendent_plasma_forge/spacetime_continuum"))).orElseThrow().value();
+        var catalyst = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("dimensionally_transcendent_plasma_forge/infinity_catalyst"))).orElseThrow().value();
+        var autoclave = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("autoclave/spacetime_catalyst"))).orElseThrow().value();
+        helper.assertTrue(catalyst.getOutputContents(ItemRecipeCapability.CAP).stream().anyMatch(entry ->
+                ItemRecipeCapability.CAP.of(entry.content()).test(GTOItems.INFINITY_CATALYST.asStack()))
+                && ItemRecipeCapability.CAP.of(autoclave.getInputContents(ItemRecipeCapability.CAP).getFirst().content())
+                        .test(GTOItems.INFINITY_CATALYST.asStack())
+                && ItemRecipeCapability.CAP.of(hot.getInputContents(ItemRecipeCapability.CAP).getFirst().content())
+                        .test(GTOItems.SPACETIME_CATALYST.asStack()), "Forge and autoclave catalyst chain");
+        var families = List.of("blasting", "extended", "special");
+        for (int family = 0; family < families.size(); family++) {
+            var components = GTOItems.INDUSTRIAL_COMPONENTS[family];
+            for (int size = 0; size < components.length; size++) {
+                var id = "compressor/" + families.get(family) + "_industrial_components_" + size;
+                var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(id)))
+                        .orElseThrow().value();
+                var ingredient = ItemRecipeCapability.CAP.of(recipe.getInputContents(ItemRecipeCapability.CAP).getFirst().content());
+                var product = ItemRecipeCapability.CAP.of(recipe.getOutputContents(ItemRecipeCapability.CAP).getFirst().content());
+                helper.assertTrue(product.test(components[size].asStack()) && (size == 0 ? ingredient.count() == 64 :
+                        ingredient.test(components[size - 1].asStack(5)) && ingredient.count() == 5), id);
+            }
+        }
         forge.invalidateStructure();
         // Batch the 551 test substitutions. Per-block notifications rescan the entire 47-slice forge.
         for (var pos : coils) helper.getLevel().getChunkAt(pos).setBlockState(pos,

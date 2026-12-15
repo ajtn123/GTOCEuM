@@ -3,6 +3,12 @@ package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import dev.gtoceum.core.api.space.PlanetaryOres;
+import dev.gtoceum.core.api.space.SpaceBody;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
+import net.minecraft.world.level.block.Blocks;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.core.mixins.ShapedRecipeAccessor;
@@ -16,7 +22,7 @@ import net.minecraft.world.item.crafting.SingleItemRecipe;
 
 import java.util.*;
 
-/** Conservative recipe-only audit. World drops, dynamic recipes and other mods are separate supply checks. */
+/** Material reachability. This does not prove that the required machines or destinations are unlocked. */
 final class SupplyAudit {
     private record Edge(String path, List<Set<String>> inputs, Set<String> outputs) {}
 
@@ -38,9 +44,53 @@ final class SupplyAudit {
         return result;
     }
 
+    private static void sources(GameTestHelper helper, Set<String> supplied) {
+        var registry = helper.getLevel().registryAccess();
+        // Without any starter the farm rolls an alga from water alone.
+        for (var alga : AlgaeFarmMachine.algae()) supplied.add(item(alga.getDefaultInstance()));
+        for (var entry : registry.lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements().toList()) {
+            var deposit = entry.value();
+            if (!entry.key().identifier().getNamespace().equals(GtoceumCore.ID) || deposit.getWeight() <= 0 ||
+                    deposit.getMinimumYield() <= 0 || deposit.dimensionFilter.stream().map(SpaceBody::of)
+                    .noneMatch(body -> body != null && body.installed())) continue;
+            supplied.add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
+        }
+        for (var entry : registry.lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements().toList()) {
+            if (!entry.key().identifier().getNamespace().equals(GtoceumCore.ID)) continue;
+            var vein = entry.value();
+            for (var dimension : vein.dimensionFilter()) {
+                var body = SpaceBody.of(dimension);
+                if (body == null || !body.installed()) continue;
+                var prefix = body == SpaceBody.BARNARDA_C ? ChemicalHelper.getOrePrefix(Blocks.STONE.defaultBlockState())
+                        .orElseThrow() : PlanetaryOres.prefix(body);
+                if (prefix == null) continue;
+                for (var block : vein.veinGenerator().getAllEntries()) block.vein().right().ifPresent(material -> {
+                    var ore = ChemicalHelper.getBlock(prefix, material);
+                    if (ore != null && ore != Blocks.AIR) supplied.add(item(new ItemStack(ore)));
+                });
+            }
+        }
+        supplied.remove("");
+        GtoceumCore.LOGGER.info("Supply audit farm and planetary sources: {}", supplied.size());
+    }
+
+    private static void resolve(List<Edge> pending, Set<String> supplied) {
+        // A cycle cannot bootstrap itself. Every ingredient needs at least one available alternative.
+        while (pending.removeIf(edge -> {
+            for (var choices : edge.inputs) if (Collections.disjoint(supplied, choices)) return false;
+            supplied.addAll(edge.outputs);
+            return true;
+        })) {}
+    }
+
+    private static boolean assembly(Edge edge) {
+        return edge.path.startsWith("assembly_line/") || edge.path.startsWith("suprachronal_assembly_line/");
+    }
+
     static void check(GameTestHelper helper) {
         var edges = new ArrayList<Edge>();
         var supplied = new HashSet<String>();
+        sources(helper, supplied);
         var missing = new TreeSet<String>();
         for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
             var id = holder.id().identifier();
@@ -79,12 +129,7 @@ final class SupplyAudit {
             edges.add(new Edge(core ? id.getPath() : id.toString(), inputs, outputs));
         }
         var pending = new ArrayList<>(edges);
-        // A cycle cannot bootstrap itself. Every ingredient needs at least one available alternative.
-        while (pending.removeIf(edge -> {
-            for (var choices : edge.inputs) if (choices.stream().noneMatch(supplied::contains)) return false;
-            supplied.addAll(edge.outputs);
-            return true;
-        })) {}
+        resolve(pending, supplied);
         var produced = new HashSet<String>();
         edges.forEach(e -> produced.addAll(e.outputs));
         var gaps = new TreeSet<String>();
@@ -93,15 +138,28 @@ final class SupplyAudit {
             var blockers = new ArrayList<Set<String>>();
             for (var choices : edge.inputs) if (choices.stream().noneMatch(supplied::contains)) {
                 blockers.add(choices);
-                if (choices.stream().noneMatch(produced::contains)) roots.addAll(choices);
+                for (var choice : choices) if (!produced.contains(choice)) roots.add(choice);
             }
-            if (edge.path.startsWith("assembly_line/") || edge.path.startsWith("suprachronal_assembly_line/"))
+            if (assembly(edge))
                 gaps.add(edge.path + " " + blockers);
         }
         GtoceumCore.LOGGER.info("Supply audit: {} recipes, {} unresolved, {} assembly, {} external sources, {} empty ingredients",
                 edges.size(), pending.size(), gaps.size(), roots.size(), missing.size());
         gaps.stream().filter(g -> g.startsWith("suprachronal_assembly_line/max_"))
                 .forEach(g -> GtoceumCore.LOGGER.info("Assembly supply: {}", g));
+        // Counterfactual only. Grant every unproduced resource to isolate cycles from unmodelled world sources.
+        supplied.addAll(roots);
+        resolve(pending, supplied);
+        var bootstrap = pending.stream().filter(SupplyAudit::assembly).sorted(Comparator.comparing(Edge::path)).toList();
+        GtoceumCore.LOGGER.info("Assembly still blocked with all external sources supplied: {}", bootstrap.size());
+        var frequency = new TreeMap<String, Integer>();
+        for (var edge : bootstrap) {
+            var blockers = new TreeSet<String>();
+            for (var choices : edge.inputs) if (Collections.disjoint(supplied, choices)) blockers.addAll(choices);
+            blockers.forEach(key -> frequency.merge(key, 1, Integer::sum));
+        }
+        GtoceumCore.LOGGER.info("Most frequent remaining assembly inputs: {}", frequency.entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(12).toList());
         if (Boolean.getBoolean("gtoceum.audit.verbose")) {
             gaps.forEach(g -> GtoceumCore.LOGGER.info("Unresolved assembly: {}", g));
             GtoceumCore.LOGGER.info("Supply sources: {}", roots);

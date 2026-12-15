@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -66,8 +65,41 @@ final class DimensionallytranscendentPlasmaForge {
                 .blastFurnaceTemp(30000)
                 .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("rhugnor"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputItems(GTItems.ENERGIUM_CRYSTAL, 64)
+                .inputFluids(GTOMaterials.Infinity, 10000)
+                .inputFluids(GTOMaterials.QuantumMetal, 10000)
+                .outputFluids(GTOMaterials.Rhugnor.getFluid(10000))
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(8053063680L)
+                .duration(3600)
+                .blastFurnaceTemp(36000)
+                .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("crystal_matrix_plasma"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputFluids(GTMaterials.UUMatter, 1000000)
+                .inputFluids(GTOMaterials.FreeProtonGas, 20000)
+                .outputFluids(GTOMaterials.CrystalMatrix.getFluid(FluidStorageKeys.PLASMA, 10000))
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(2013265920)
+                .duration(800)
+                .blastFurnaceTemp(28000)
+                .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("dense_neutron_plasma"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputItems(GTOItems.NEUTRON_PLASMA_CONTAINMENT_CELL)
+                .inputFluids(GTOMaterials.HeavyQuarkDegenerateMatter.getFluid(FluidStorageKeys.PLASMA, 10000))
+                .inputFluids(GTOMaterials.Periodicium, 1000)
+                .outputItems(GTOItems.PLASMA_CONTAINMENT_CELL)
+                .outputFluids(GTOMaterials.DenseNeutron.getFluid(FluidStorageKeys.PLASMA, 10000))
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(2013265920)
+                .duration(800)
+                .blastFurnaceTemp(26000)
+                .save(CoreRecipes.output());
 
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("create_casing"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.Eternity)
@@ -80,6 +112,18 @@ final class DimensionallytranscendentPlasmaForge {
                 .blastFurnaceTemp(96000)
                 .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("infinity_catalyst"))
+                .inputItems(GTOItems.CONTAINED_EXOTIC_MATTER, 64)
+                .inputItems(GTOItems.ESSENTIA_MATTER, 64)
+                .inputFluids(GTOMaterials.Infinity, 1000)
+                .inputFluids(GTOMaterials.HighEnergyQuarkGluon.getFluid(FluidStorageKeys.PLASMA, 100000))
+                .outputItems(GTOItems.INFINITY_CATALYST.get())
+                .outputItems(GTOItems.TIME_DILATION_CONTAINMENT_UNIT, 64)
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(2013265920)
+                .duration(4800)
+                .blastFurnaceTemp(32000)
+                .save(CoreRecipes.output());
 
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("chaos_plasma"))
                 .inputItems(GTOItems.CHAOS_SHARD)
@@ -103,6 +147,17 @@ final class DimensionallytranscendentPlasmaForge {
                 .blastFurnaceTemp(36000)
                 .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_neutron_plasma_cell"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputItems(GTOItems.EXTREMELY_DURABLE_PLASMA_CELL, 5)
+                .inputFluids(GTMaterials.UUMatter, 1000000)
+                .inputFluids(GTOMaterials.DenseNeutron.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .outputItems(GTOItems.COSMIC_NEUTRON_PLASMA_CELL, 5)
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(2013265920)
+                .duration(800)
+                .blastFurnaceTemp(28000)
+                .save(CoreRecipes.output());
 
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("magnetohydrodynamically_constrained_star_matter"))
                 .notConsumable(GTOItems.ETERNITY_CATALYST.asItem())
@@ -137,6 +192,17 @@ final class DimensionallytranscendentPlasmaForge {
                 .blastFurnaceTemp(36000)
                 .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("hypogen"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputItems(TagPrefix.block, GTOMaterials.QuantumChromoDynamicallyConfinedMatter)
+                .inputFluids(GTOMaterials.Rhugnor, 10000)
+                .inputFluids(GTOMaterials.DragonBlood, 10000)
+                .outputFluids(GTOMaterials.Hypogen.getFluid(10000))
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(2013265920)
+                .duration(1200)
+                .blastFurnaceTemp(26000)
+                .save(CoreRecipes.output());
 
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_continuum"))
                 .notConsumable(GTOItems.SPACETIME_CATALYST.asItem())

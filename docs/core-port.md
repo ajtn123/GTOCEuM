@@ -151,7 +151,7 @@ The optical data stick uses GregTech's data stick texture. Items that still refe
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 636 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 649 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,12 +245,12 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,238 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,239 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,256 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,257 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
 **Differences from GTOCore.**
-- Chances keep their base chance. GregTech Modern 8 has no per-tier chance boost.
+- Chances keep their base chance. The expert one-step fluid recipes retain their combined base probabilities. GregTech Modern 8 has no per-tier chance boost. The normal preset does not load these expert recipes.
 - A recipe's catalyst (GTOLib's `catalyst(material)`) is an input of one catalyst item. A bus uses it up whole; the catalyst hatch (`CatalystHatchPartMachine`) holds only catalysts and takes one durability point per run, whatever the parallel, as GTOCore's did. Any recipe input a catalyst in the hatch meets is treated so, where GTOLib marked a recipe's catalysts. The ME catalyst pattern buffer supplies shared non-consumable inputs.
 - GregTech's lens tag by colour (`CustomTags.lens(DyeColor)`) is GregTech Modern 8's field for that colour's tag.
 - GTOLib's `chancedInput(prefix, material, chance)` sets the builder's chance around a plain input, as GregTech Modern 8's own `chancedInput` does.
@@ -605,7 +605,13 @@ IV and LuV Processing Arrays accept up to 16 and 64 single-block electric machin
 
 The drawing tower accepts 16 to 96 drawing layers. A hotter coil and taller drawing section change the cycle time. Above 10,000 K the coils can also increase parallelism. Install the matching spool in the spool hatch. Each start consumes one spool. Circuits 1, 2, 3, 14 and 15 select micro through jumbo spools. The two largest sizes require tier 4 vacuum. The silica tube and optical preform each carry their current processing step. Each subsequent recipe checks the exact stage.
 
+### Industrial components
+
+The compressor takes 64 AE2 matter balls, 64 AE2 singularities or 64 neutron piles to make one small standard, extended or special component respectively. Five small components make one medium component. Five medium components make one large component. Upstream calls the standard recipe IDs `blasting_industrial_components_*` despite their standard output. The separate blasting family has no compressor chain in the reference. The four families use tinted vanilla icons pending asset clearance.
+
 ### Plasma forging and batteries
+
+The forge produces the Infinity Catalyst from contained exotic matter, essentia matter, infinity and high-energy quark-gluon plasma. An autoclave consumes the catalyst with 1,000 mB of spacetime to make the Spacetime Catalyst. The forge reuses that catalyst to produce Spacetime Continuum. The Infinity Catalyst and Infinity Singularity use temporary vanilla icons.
 
 The Hyperdimensional Plasma Fusion Core runs plasma and stellar recipes. Use a uniform set of Uruium coils for stellar forging or plasma recipes up to 32,000 K. Infinity coils support 36,000 K plasma recipes. Mixing coil types invalidates the structure. The five rechargeable MAX batteries run from UEV through MAX, with a capacity of 9,223,372,036,854,775,807 EU each.
 

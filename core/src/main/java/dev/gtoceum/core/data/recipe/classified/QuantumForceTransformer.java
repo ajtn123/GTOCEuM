@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -227,7 +226,45 @@ final class QuantumForceTransformer {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("taranium_dust"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputItems(TagPrefix.dust, GTOMaterials.Bedrockium, 176)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 64)
+                .inputItems(TagPrefix.dust, GTMaterials.Deepslate, 640)
+                .inputFluids(GTMaterials.Helium, 37000)
+                .inputFluids(GTMaterials.Hydrogen, 73000)
+                .inputFluids(GTMaterials.Xenon, 3000)
+                .outputItems(TagPrefix.dust, GTOMaterials.Taranium, 64)
+                .EUt(2013265920)
+                .duration(1600)
+                .save(CoreRecipes.output());
 
+        QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("eternal_singularity"))
+                .notConsumable(GTOItems.INFINITY_CATALYST.get())
+                .inputItems(TagPrefix.block, GTOMaterials.Neutron, 64)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_0)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_1)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_2)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_3)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_4)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_5)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_6)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_7)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_8)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_9)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_10)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_11)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_12)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_13)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_14)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_15)
+                .inputFluids(GTOMaterials.AwakenedDraconium, 1000)
+                .inputFluids(GTOMaterials.CosmicNeutronium, 1000)
+                .inputFluids(GTOMaterials.DimensionallyTranscendentStellarCatalyst, 1000)
+                .outputItems(GTOItems.INFINITY_SINGULARITY.get())
+                .EUt(32212254720L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("timepiece"))
                 .notConsumable(GTOTagPrefix.NANITES, GTOMaterials.WhiteDwarfMatter)

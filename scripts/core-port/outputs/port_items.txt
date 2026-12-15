@@ -26,6 +26,9 @@ src/main/resources/assets/gtoceum_core/items/bioware_printed_circuit_board.json
 src/main/resources/assets/gtoceum_core/items/bioware_processing_core.json
 src/main/resources/assets/gtoceum_core/items/black_body_naquadria_supersolid.json
 src/main/resources/assets/gtoceum_core/items/black_dye_masterbatch.json
+src/main/resources/assets/gtoceum_core/items/blasting_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/items/blasting_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/items/blasting_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/items/blue_algae.json
 src/main/resources/assets/gtoceum_core/items/blue_halide_lamp.json
 src/main/resources/assets/gtoceum_core/items/bone_ash_granule.json
@@ -171,6 +174,9 @@ src/main/resources/assets/gtoceum_core/items/exotic_processing_core.json
 src/main/resources/assets/gtoceum_core/items/exotic_ram_chip.json
 src/main/resources/assets/gtoceum_core/items/exotic_ram_wafer.json
 src/main/resources/assets/gtoceum_core/items/exotic_wafer.json
+src/main/resources/assets/gtoceum_core/items/extended_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/items/extended_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/items/extended_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/items/extremely_durable_plasma_cell.json
 src/main/resources/assets/gtoceum_core/items/extremely_max_battery.json
 src/main/resources/assets/gtoceum_core/items/floating_zone_purification_silicon_boule.json
@@ -237,6 +243,8 @@ src/main/resources/assets/gtoceum_core/items/infiltrated_soul_jade_crystal.json
 src/main/resources/assets/gtoceum_core/items/infiltrated_star_blood_crystal.json
 src/main/resources/assets/gtoceum_core/items/infinite_cell_component.json
 src/main/resources/assets/gtoceum_core/items/infinity_antimatter_fuel_rod.json
+src/main/resources/assets/gtoceum_core/items/infinity_catalyst.json
+src/main/resources/assets/gtoceum_core/items/infinity_singularity.json
 src/main/resources/assets/gtoceum_core/items/ingot_field_shape.json
 src/main/resources/assets/gtoceum_core/items/insanely_max_battery.json
 src/main/resources/assets/gtoceum_core/items/insulation_wire_assembly.json
@@ -480,6 +488,9 @@ src/main/resources/assets/gtoceum_core/items/space_probe_mk1.json
 src/main/resources/assets/gtoceum_core/items/space_probe_mk2.json
 src/main/resources/assets/gtoceum_core/items/space_probe_mk3.json
 src/main/resources/assets/gtoceum_core/items/special_ceramics.json
+src/main/resources/assets/gtoceum_core/items/special_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/items/special_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/items/special_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/items/spirit_bone.json
 src/main/resources/assets/gtoceum_core/items/spirit_bone_fragment.json
 src/main/resources/assets/gtoceum_core/items/spools_jumbo.json
@@ -489,6 +500,9 @@ src/main/resources/assets/gtoceum_core/items/spools_micro.json
 src/main/resources/assets/gtoceum_core/items/spools_small.json
 src/main/resources/assets/gtoceum_core/items/stabilized_wormhole_generator.json
 src/main/resources/assets/gtoceum_core/items/stabilizer_core.json
+src/main/resources/assets/gtoceum_core/items/standard_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/items/standard_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/items/standard_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/items/star_blood_crystal_etched_crystal_plate.json
 src/main/resources/assets/gtoceum_core/items/star_blood_crystal_giant_polycrystal.json
 src/main/resources/assets/gtoceum_core/items/star_debris_sand.json
@@ -591,6 +605,9 @@ src/main/resources/assets/gtoceum_core/models/item/bioware_printed_circuit_board
 src/main/resources/assets/gtoceum_core/models/item/bioware_processing_core.json
 src/main/resources/assets/gtoceum_core/models/item/black_body_naquadria_supersolid.json
 src/main/resources/assets/gtoceum_core/models/item/black_dye_masterbatch.json
+src/main/resources/assets/gtoceum_core/models/item/blasting_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/models/item/blasting_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/models/item/blasting_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/models/item/blue_algae.json
 src/main/resources/assets/gtoceum_core/models/item/blue_halide_lamp.json
 src/main/resources/assets/gtoceum_core/models/item/bone_ash_granule.json
@@ -734,6 +751,9 @@ src/main/resources/assets/gtoceum_core/models/item/exotic_processing_core.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_ram_chip.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_ram_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_wafer.json
+src/main/resources/assets/gtoceum_core/models/item/extended_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/models/item/extended_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/models/item/extended_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/models/item/extremely_durable_plasma_cell.json
 src/main/resources/assets/gtoceum_core/models/item/extremely_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/floating_zone_purification_silicon_boule.json
@@ -1029,6 +1049,9 @@ src/main/resources/assets/gtoceum_core/models/item/space_probe_mk1.json
 src/main/resources/assets/gtoceum_core/models/item/space_probe_mk2.json
 src/main/resources/assets/gtoceum_core/models/item/space_probe_mk3.json
 src/main/resources/assets/gtoceum_core/models/item/special_ceramics.json
+src/main/resources/assets/gtoceum_core/models/item/special_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/models/item/special_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/models/item/special_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/models/item/spirit_bone.json
 src/main/resources/assets/gtoceum_core/models/item/spirit_bone_fragment.json
 src/main/resources/assets/gtoceum_core/models/item/spools_jumbo.json
@@ -1038,6 +1061,9 @@ src/main/resources/assets/gtoceum_core/models/item/spools_micro.json
 src/main/resources/assets/gtoceum_core/models/item/spools_small.json
 src/main/resources/assets/gtoceum_core/models/item/stabilized_wormhole_generator.json
 src/main/resources/assets/gtoceum_core/models/item/stabilizer_core.json
+src/main/resources/assets/gtoceum_core/models/item/standard_industrial_components_large.json
+src/main/resources/assets/gtoceum_core/models/item/standard_industrial_components_medium.json
+src/main/resources/assets/gtoceum_core/models/item/standard_industrial_components_small.json
 src/main/resources/assets/gtoceum_core/models/item/star_blood_crystal_etched_crystal_plate.json
 src/main/resources/assets/gtoceum_core/models/item/star_blood_crystal_giant_polycrystal.json
 src/main/resources/assets/gtoceum_core/models/item/star_debris_sand.json

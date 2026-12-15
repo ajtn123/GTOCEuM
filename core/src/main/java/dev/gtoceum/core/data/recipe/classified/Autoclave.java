@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -40,6 +39,13 @@ final class Autoclave {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(25).EUt(7680).save(CoreRecipes.output());
 
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_catalyst"))
+                .inputItems(GTOItems.INFINITY_CATALYST.get())
+                .inputFluids(GTOMaterials.SpaceTime, 1000)
+                .outputItems(GTOItems.SPACETIME_CATALYST)
+                .EUt(8053063680L)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("dry_graphene_gel_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.GrapheneGelSuspension)

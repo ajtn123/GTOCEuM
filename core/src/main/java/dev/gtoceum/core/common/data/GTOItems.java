@@ -31,7 +31,6 @@
 //   HeatInsulationArmorItem: HEAT_INSULATION_HELMET, HEAT_INSULATION_CHESTPLATE, HEAT_INSULATION_LEGGINGS,
 //     HEAT_INSULATION_BOOTS.
 //   Item (custom): SHAPE_EXTRUDER_ROD_LONG, PHILOSOPHERS_STONE.
-//   ItemEntry<ColoringItems>[][] (registerIndustrialComponents): INDUSTRIAL_COMPONENTS.
 //   ItemEntry<ComponentItem>[] (custom): MYSTERIOUS_BOOST_DRINK, LARGE_MYSTERIOUS_BOOST_DRINK.
 //   ItemEntry<TarotArcanum>[] (registerTarotArcanum): TAROT_ARCANUM.
 //   KineticRotorItem (registerRotor): WOOD_ROTOR, IRON_ROTOR, STEEL_ROTOR, CARBON_ROTOR.
@@ -212,6 +211,7 @@ public final class GTOItems {
     public static final ItemEntry<Item> SPACE_DRONE_MK5 = item("space_drone_mk5");
     public static final ItemEntry<Item> SPACE_DRONE_MK6 = item("space_drone_mk6");
     public static final ItemEntry<Item> NEUTRON_PILE = item("neutron_pile");
+    public static final ItemEntry<Item> INFINITY_CATALYST = item("infinity_catalyst");
     public static final ItemEntry<Item> INFINITY_SINGULARITY = item("infinity_singularity");
     public static final ItemEntry<Item> COSMIC_SINGULARITY = item("cosmic_singularity");
     public static final ItemEntry<Item> ENTANGLED_SINGULARITY = item("entangled_singularity");
@@ -691,4 +691,11 @@ public final class GTOItems {
             tier -> Component.translatable("gtoceum_core.tooltip.item.tier_circuit", GTValues.VN[tier]).withStyle(ChatFormatting.LIGHT_PURPLE));
     public static final ItemEntry<Item>[] UNIVERSAL_CIRCUIT = circuits("universal_circuit", GTValues.ULV, GTValues.MAX,
             tier -> Component.translatable("gtoceum_core.tooltip.item.tier_circuit", GTValues.VN[tier]).withStyle(ChatFormatting.AQUA));
+    @SuppressWarnings("unchecked")
+    public static final ItemEntry<Item>[][] INDUSTRIAL_COMPONENTS = (ItemEntry<Item>[][]) new ItemEntry<?>[][] {
+            { item("standard_industrial_components_small"), item("standard_industrial_components_medium"), item("standard_industrial_components_large") },
+            { item("extended_industrial_components_small"), item("extended_industrial_components_medium"), item("extended_industrial_components_large") },
+            { item("special_industrial_components_small"), item("special_industrial_components_medium"), item("special_industrial_components_large") },
+            { item("blasting_industrial_components_small"), item("blasting_industrial_components_medium"), item("blasting_industrial_components_large") }
+    };
 }

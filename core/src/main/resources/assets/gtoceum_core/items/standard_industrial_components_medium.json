@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/standard_industrial_components_medium",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 6749500
+      }
+    ]
+  }
+}
