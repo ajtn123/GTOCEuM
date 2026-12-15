@@ -238,6 +238,8 @@ def core_ui(en, zh):
     toggle; the module text names a structure module that a recipe type needs."""
     labels = {
         f'{NS}.gui.output_priority': ("Multiblock Output Priority", "多方块产出优先级"),
+        f'{NS}.gui.program.follow': ("Follow controller mode", "跟随控制器模式"),
+        f'{NS}.gui.program.unformed': ("Connect to a giant electrochemical workstation to select a mode", "连接巨型电化学工作站后可选择模式"),
         f'{NS}.gui.output_priority.desc': ("Higher values receive multiblock outputs first", "数值越大，越先接收多方块的产出"),
         f'{NS}.gui.turbine.high_speed_mode.enabled': ("High Speed Mode: On", "高速模式: 打开"),
         f'{NS}.gui.turbine.high_speed_mode.disabled': ("High Speed Mode: Off", "高速模式: 关闭"),

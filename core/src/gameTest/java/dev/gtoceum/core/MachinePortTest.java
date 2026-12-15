@@ -32,6 +32,7 @@ import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerato
 import dev.gtoceum.core.common.machine.multiblock.generator.ChemicalEnergyDevourerMachine;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
+import dev.gtoceum.core.common.machine.multiblock.part.ProgrammableHatchPartMachine;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
@@ -240,6 +241,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_electrochemistry"), MachinePortTest::checkElectrochemistry);
             tests.register(GtoceumCore.id("gto_electrochemical_workstation"), MachinePortTest::checkWorkstation);
+            tests.register(GtoceumCore.id("gto_programmable_inputs"), MachinePortTest::checkProgrammableInputs);
             tests.register(GtoceumCore.id("gto_flow_fuel_cell"), MachinePortTest::checkFlowFuelCell);
             tests.register(GtoceumCore.id("gto_chemical_energy_devourer"), MachinePortTest::checkChemicalGenerator);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
@@ -1290,6 +1292,67 @@ public final class MachinePortTest {
         });
     }
 
+    private static void checkProgrammableInputs(GameTestHelper helper) {
+        for (int tier = GTValues.LV; tier <= GTValues.OpV; tier++) {
+            recipe(helper, "assembler/programmablec_hatch_" + GTValues.VN[tier].toLowerCase(java.util.Locale.ROOT) + "_4a");
+        }
+        var station = (ElectrochemicalWorkstation) form(helper, MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION.get(),
+                new BlockPos(23, 7, 15), true);
+        helper.assertTrue(station.isFormed(), "Workstation must accept programmable dual hatches");
+        helper.runAfterDelay(3, () -> {
+            var hatches = station.getParts().stream().filter(ProgrammableHatchPartMachine.class::isInstance)
+                    .map(ProgrammableHatchPartMachine.class::cast).toList();
+            helper.assertTrue(hatches.size() == 2, "Expected two programmable groups");
+            var plate = hatches.getFirst();
+            var split = hatches.getLast();
+            var ordinary = station.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast)
+                    .max(java.util.Comparator.comparingInt(part -> part.getBlockPos().getX())).orElseThrow().tank;
+            var membrane = station.getParts().stream().filter(SemipermeableMembraneHatch.class::isInstance)
+                    .map(SemipermeableMembraneHatch.class::cast).findFirst().orElseThrow().getInventory();
+            membrane.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
+                    GTOMaterials.PolousPolyolefinSulfonate.get()));
+            var power = station.getEnergyContainer();
+            power.changeEnergy(power.getEnergyCapacity());
+            var logic = station.getRecipeLogic();
+            plate.selectProgram(true);
+            split.selectProgram(true);
+            split.selectProgram(true);
+            var lookup = helper.getLevel().registryAccess();
+            var saved = split.getSyncDataHolder().serializeNBT(lookup);
+            split.selectProgram(true);
+            helper.assertTrue(split.effectiveType(station) == station.getRecipeType(), "Third click must follow the controller");
+            split.getSyncDataHolder().deserializeNBT(lookup, saved);
+            split.selectProgram(false);
+            helper.assertTrue(split.effectiveType(station) == GTRecipeTypes.ELECTROLYZER_RECIPES.get(),
+                    "Electrolysis override must survive a save and load");
+            plate.tank.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(8000));
+            split.tank.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
+            ordinary.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && plate.tank.getFluidInTank(0).getAmount() == 8000 &&
+                    membrane.getStackInSlot(0).getDamageValue() == 0, "A pair cannot span input groups");
+            station.cycleActiveRecipeType();
+            plate.tank.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && plate.tank.getFluidInTank(0).getAmount() == 1000,
+                    "A pinned plating hatch must not fall back to the controller's electrolysis mode");
+            plate.tank.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(8000));
+            plate.tank.setFluidInTank(1, GTMaterials.Oxygen.getFluid(1000));
+            split.tank.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+            station.cycleActiveRecipeType();
+            logic.findAndHandleRecipe();
+            logic.serverTick();
+            helper.assertTrue(station.runningRecipes() == 2 && plate.tank.getFluidInTank(0).getAmount() == 6000 &&
+                    plate.tank.getFluidInTank(1).isEmpty() && split.tank.getFluidInTank(0).isEmpty() &&
+                    ordinary.getFluidInTank(0).getAmount() == 4000 && membrane.getStackInSlot(0).getDamageValue() == 1,
+                    "Each group must run its own mode and scale only to its own inputs");
+            helper.assertTrue(station.getRecipeType() == GTORecipeTypes.ELECTROPLATING_RECIPES.get(),
+                    "A hatch override cannot change the controller mode");
+            helper.succeed();
+        });
+    }
+
     private static void checkWorkstation(GameTestHelper helper) {
         var template = recipe(helper, "assembly_line/giant_electrochemical_workstation");
         helper.assertTrue(ResearchTemplate.node(template) == ResearchNode.require("laser_reaction_adjuster"),
@@ -1935,6 +1998,11 @@ public final class MachinePortTest {
     /** Places {@code definition}'s controller at {@code controllerPos} and the blocks its pattern previews. */
     private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition,
                                                     BlockPos controllerPos) {
+        return form(helper, definition, controllerPos, false);
+    }
+
+    private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition,
+                                                    BlockPos controllerPos, boolean programmableInputs) {
         helper.setBlock(controllerPos, definition.getBlock());
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(helper.getLevel(),
                 helper.absolutePos(controllerPos));
@@ -2002,6 +2070,9 @@ public final class MachinePortTest {
                     state = GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get().getBlock().defaultBlockState();
                 } else if (delta.equals(new BlockPos(1, 1, 0))) {
                     state = GTOMachines.THREAD_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                } else if (programmableInputs && delta.getY() == 1 && delta.getZ() == 0 &&
+                        (delta.getX() == -1 || delta.getX() == -2)) {
+                    state = GTOMachines.PROGRAMMABLEC_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
                 }
             } else if (definition == MultiBlockH.ELECTROPLATING_BATH.get()) {
                 var delta = pos.subtract(controller.getBlockPos());

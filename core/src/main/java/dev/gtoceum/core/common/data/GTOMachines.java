@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 69 machines, 65 builder calls and 4 other statements.
+// - Left out until what they use is ported: 68 machines, 66 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -175,6 +175,17 @@ public final class GTOMachines {
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/thread_hatch/thread_hatch_mk" + (tier - 7)))
                     .notAllowSharedTooltips().register(),
             UV, UHV, UEV, UIV, UXV, OpV, MAX);
+
+    public static final MachineEntry<MachineDefinition>[] PROGRAMMABLEC_HATCH = registerTieredMachines("programmablec_hatch", tier -> GTOValues.VNFR[tier] + "可编程仓",
+            (holder, tier) -> new ProgrammableHatchPartMachine(holder, tier, IN),
+            (tier, builder) -> builder
+                    .langValue("%s Programmable Hatch".formatted(GTOValues.VNFR[tier]))
+                    .allRotation()
+                    .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS)
+                    .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/dual_hatch.import")))
+                    .allowCoverOnFront(true)
+                    .register(),
+            tiersBetween(LV, MAX));
 
     public static final MachineEntry<MachineDefinition>[] ENERGY_INPUT_HATCH_4A = registerTieredMachines("energy_input_hatch_4a", tier -> 4 + "安" + GTOValues.VNFR[tier] + "能源仓",
             (holder, tier) -> new EnergyHatchPartMachine(holder, tier, IO.IN, 4),

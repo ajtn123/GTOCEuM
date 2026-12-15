@@ -243,7 +243,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,542 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,555 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -351,7 +351,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **796 machines** across 160 multiblocks and 636 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 202 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **810 machines** across 160 multiblocks and 650 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 201 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -401,7 +401,15 @@ Install one Thread Hatch to run several distinct recipes together. UV provides f
 
 Switching the workstation mode changes which recipes can start. Running jobs continue to draw power and keep their remaining work through a save and load. They share the output hatches and wait if another job fills the available space. The controller shows the first job's progress. The workstation test runs electrolysis alongside plating and checks both outputs after a save and load.
 
-Modern's highest Parallel Control Hatch is UV, so UV through OpV Thread Hatch recipes use that part alongside their tier-specific components. The MAX recipe still needs the MAX robot arm and conveyor. Per-input mode overrides and the ion display in recipe viewers remain open.
+Modern's highest Parallel Control Hatch is UV, so UV through OpV Thread Hatch recipes use that part alongside their tier-specific components. The MAX recipe still needs the MAX robot arm and conveyor.
+
+#### Programmable inputs
+
+Each Programmable Hatch on the giant workstation forms a separate group of item slots and fluid tanks. Put both halves of a plating reaction in the same hatch. Ordinary input buses and hatches still form a shared group. Power, membrane durability and outputs are common to all groups.
+
+Use a screwdriver on a connected hatch to cycle through plating, electrolysis and following the controller. Sneak and use the screwdriver to read the current selection. New hatches follow the controller. A pinned mode stays selected when the controller switches and survives a world reload. A Thread Hatch lets different groups run different recipes concurrently.
+
+With AE2 installed, assembler recipes cover LV through OpV. They take the LV circuit, vibrant quartz glass and eight PVC foils used to make the upstream virtual item provider directly. The MAX parts and virtual provider configuration are unavailable. Other controllers see an ordinary dual input hatch. The `gto_programmable_inputs` test checks the 13 recipes, mode persistence, input isolation and parallel limits.
 
 #### Flow fuel cell
 

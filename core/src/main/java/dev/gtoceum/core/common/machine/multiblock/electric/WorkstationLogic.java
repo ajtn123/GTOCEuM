@@ -28,6 +28,25 @@ final class WorkstationLogic extends ElectrochemicalMachine.ReactionLogic {
     }
 
     @Override
+    public void findAndHandleRecipe() {
+        // Never retry an old candidate outside its input group.
+        lastRecipe = lastUnrolledRecipe = lastOriginRecipe = null;
+        lastFailedMatches = null;
+        clearFailureReason();
+        recipeDirty = false;
+        ((ElectrochemicalWorkstation) getMachine()).searchGroups(this::searchSelected);
+    }
+
+    private boolean searchSelected() {
+        if (getRLMachine().getRecipeType() == GTORecipeTypes.ELECTROPLATING_RECIPES.get()) return searchPairs();
+        var candidates = searchRecipe();
+        while (candidates.hasNext()) {
+            if (checkMatchedRecipeAvailable(candidates.next())) return true;
+        }
+        return false;
+    }
+
+    @Override
     public void updateTickSubscription() {
         searchPending = true;
         super.updateTickSubscription();
@@ -68,20 +87,12 @@ final class WorkstationLogic extends ElectrochemicalMachine.ReactionLogic {
         }
         super.serverTick();
         if (!isWorking() || !isWorkingEnabled() || !searchPending) return;
-        int limit = ((ElectrochemicalWorkstation) getMachine()).threadLimit();
+        var station = (ElectrochemicalWorkstation) getMachine();
+        int limit = station.threadLimit();
         adding = true;
         try {
-            while (runningRecipes() < limit) {
-                int before = additional.size();
-                if (getRLMachine().getRecipeType() == GTORecipeTypes.ELECTROPLATING_RECIPES.get()) {
-                    searchPairs();
-                } else {
-                    var candidates = searchRecipe();
-                    while (candidates.hasNext()) {
-                        if (checkMatchedRecipeAvailable(candidates.next())) break;
-                    }
-                }
-                if (before == additional.size()) break;
+            while (runningRecipes() < limit && station.searchGroups(this::searchSelected)) {
+                // Each successful start changes available inputs and membrane durability.
             }
         } finally {
             adding = false;

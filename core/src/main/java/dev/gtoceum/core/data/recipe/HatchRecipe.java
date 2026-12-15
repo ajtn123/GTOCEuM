@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 11 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 11 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -233,6 +233,19 @@ final class HatchRecipe {
 
         for (int tier : tiersBetween(LV, MAX)) {
             String tierName = VN[tier].toLowerCase();
+            if (tier < GTValues.MAX && net.neoforged.fml.ModList.get().isLoaded("ae2")) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("programmablec_hatch_" + tierName + "_4a"))
+                    .inputItems(GTMachines.DUAL_IMPORT_HATCH[tier].asItem())
+                    .inputItems(CustomTags.LV_CIRCUITS)
+                    .inputItems(RegistriesUtils.getItem("ae2:quartz_vibrant_glass"))
+                    .inputItems(TagPrefix.foil, GTMaterials.PolyvinylChloride, 8)
+                    .inputItems(GTItems.ROBOT_ARMS[tier])
+                    .inputItems(GTItems.CONVEYOR_MODULES[tier])
+                    .inputItems(CustomTags.CIRCUITS_ARRAY[tier], 4)
+                    .inputFluids(GTMaterials.SolderingAlloy, 144)
+                    .outputItems(GTOMachines.PROGRAMMABLEC_HATCH[tier].asItem())
+                    .duration(400)
+                    .EUt(GTValues.VA[tier])
+                    .save(CoreRecipes.output());
 
             LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_input_hatch_" + tierName))
                     .inputItems(GTMachines.ENERGY_INPUT_HATCH[tier].asItem())

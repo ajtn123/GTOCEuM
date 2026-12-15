@@ -204,6 +204,9 @@ def port(source, index, known):
         text = re.sub(r'            \.recipeModifier\(\(m, u, r\) -> \{\s*if \(m instanceof FlowFuelCellGenerator .*?}\)\n',
                       '', text, flags=re.S)
     if source == 'GTOMachines.java':
+        # Modern's dual hatches advertise both input abilities.
+        text = text.replace('PartAbility.IMPORT_ITEMS, PartAbility.DUAL_INPUT',
+                            'PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS')
         text = re.sub(r'(machine\("data_export_machine".*?\.recipeType\()GTRecipeTypes.DUMMY_RECIPES\)',
                       r'\1DataExportMachine.RECIPES)', text, flags=re.S)
     # The controller validates the research holder's facing when it forms.

@@ -341,6 +341,17 @@ def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    if source == 'HatchRecipe.java':
+        # Modern's arms and conveyors end at OpV. Inline the unavailable GTMThings provider's ingredients.
+        text = text.replace('ASSEMBLER_RECIPES.recipeBuilder("programmablec_hatch_"',
+                            'if (tier < GTValues.MAX && net.neoforged.fml.ModList.get().isLoaded("ae2")) '
+                            'ASSEMBLER_RECIPES.recipeBuilder("programmablec_hatch_"')
+        text = text.replace('.inputItems(CustomItems.VIRTUAL_ITEM_PROVIDER.asItem())',
+                            '.inputItems(CustomTags.LV_CIRCUITS)\n'
+                            '                    .inputItems(RegistriesUtils.getItem("ae2:quartz_vibrant_glass"))\n'
+                            '                    .inputItems(TagPrefix.foil, GTMaterials.PolyvinylChloride, 8)')
+        text = text.replace('.inputItems(ROBOT_ARM.get(tier))', '.inputItems(GTItems.ROBOT_ARMS[tier])')
+        text = text.replace('.inputItems(CONVEYOR.get(tier))', '.inputItems(GTItems.CONVEYOR_MODULES[tier])')
     if source == 'classified/Vanilla.java':
         # Modern's highest Parallel Control Hatch is UV. Keep each thread hatch's tiered components.
         text = re.sub(r'gtceu:(?:uhv|uev|uiv|uxv|opv|max)_parallel_hatch', 'gtceu:uv_parallel_hatch', text)

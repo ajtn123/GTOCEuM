@@ -92,7 +92,7 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
         super.onPartUnload();
     }
 
-    private static final class Side implements IRecipeCapabilityHolder {
+    static final class Side implements IRecipeCapabilityHolder {
         private final Map<IO, List<RecipeHandlerList>> proxy = new EnumMap<>(IO.class);
         private final Map<IO, Map<RecipeCapability<?>, List<IRecipeHandler<?>>>> flat = new EnumMap<>(IO.class);
 
@@ -157,11 +157,11 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
             searchPairs();
         }
 
-        protected void searchPairs() {
+        protected boolean searchPairs() {
             var active = getRLMachine().getRecipeType();
             var bath = getMachine() instanceof ElectrochemicalMachine machine ? machine : null;
             var hatch = bath == null ? ((ElectrochemicalWorkstation) getMachine()).hatch() : bath.hatch;
-            if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel level)) return;
+            if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel level)) return false;
             var recipes = level.recipeAccess().recipeMap();
             if (!source.refersTo(recipes)) {
                 var updated = new ArrayList<Half>();
@@ -177,16 +177,17 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
             }
             IRecipeCapabilityHolder right = bath == null ? getRLMachine() : bath.right;
             var seconds = halves.stream().filter(half -> matches(right, half.recipe)).toList();
-            if (seconds.isEmpty()) return;
+            if (seconds.isEmpty()) return false;
             var firsts = bath == null ? seconds : halves;
             for (int i = 0; i < firsts.size(); i++) {
                 var a = firsts.get(i);
                 if (bath != null && !matches(bath.left, a.recipe)) continue;
                 // Shared inputs make (a,b) and (b,a) the same candidate.
                 for (int j = bath == null ? i + 1 : 0; j < seconds.size(); j++) {
-                    if (tryPair(bath, hatch, a, seconds.get(j))) return;
+                    if (tryPair(bath, hatch, a, seconds.get(j))) return true;
                 }
             }
+            return false;
         }
 
         private boolean tryPair(ElectrochemicalMachine bath, SemipermeableMembraneHatch hatch, Half a, Half b) {
