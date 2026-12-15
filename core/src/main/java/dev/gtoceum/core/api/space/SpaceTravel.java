@@ -129,12 +129,16 @@ public final class SpaceTravel {
         return equipment(body, modules);
     }
 
-    public static @Nullable Component equipment(SpaceBody body, Iterable<RocketModule> modules) {
-        var special = switch (body) {
+    public static @Nullable RocketModule requiredModule(SpaceBody body) {
+        return switch (body) {
             case SATURN_RING -> DEFLECTOR.get();
             case SOLAR_SURFACE -> SHIELD.get();
             default -> null;
         };
+    }
+
+    public static @Nullable Component equipment(SpaceBody body, Iterable<RocketModule> modules) {
+        var special = requiredModule(body);
         if (driveTier(modules) < body.tier()) return Component.translatable("gtoceum_core.space.drive", body.tier());
         if (special == null) return null;
         for (var module : modules) if (module == special) return null;

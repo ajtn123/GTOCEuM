@@ -6,7 +6,11 @@ import dev.architectury.fluid.FluidStack;
 import dev.architectury.networking.NetworkManager;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.TeamResearch;
+import dev.gtoceum.core.client.StarMapScreen;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -53,6 +57,7 @@ public final class SurvivalFlight {
     private static boolean braking;
     private static boolean thrust;
     private static boolean captured;
+    private static int mapTicks;
     private static double altitude;
     private static long remaining;
     private static float health;
@@ -67,6 +72,14 @@ public final class SurvivalFlight {
         if (!Boolean.getBoolean("gtoceum.verify.flight")) return;
         var server = event.getServer();
         for (var level : server.getAllLevels()) level.getGameRules().set(GameRules.SPAWN_MONSTERS, false, server);
+    }
+
+    @SubscribeEvent
+    public static void excludeArrows(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        // Structure mobs can fire flaming arrows even with natural monster spawning disabled.
+        if (Boolean.getBoolean("gtoceum.verify.flight") && !event.getLevel().isClientSide() &&
+                event.getEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow)
+            event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -142,6 +155,20 @@ public final class SurvivalFlight {
                         captured = true;
                     }
                     if (!(pilot.containerMenu instanceof PlanetSelectionMenu) || mc.screen == null) return;
+                    if (phase == Phase.ASCENT && mapTicks < 100) {
+                        if (mapTicks++ == 0) {
+                            press(mc, "gtoceum_core.space.map");
+                            return;
+                        }
+                        if (!(mc.screen instanceof StarMapScreen map)) throw new AssertionError("Missing star map");
+                        if (mapTicks == 40) capture(mc, "map");
+                        if (mapTicks == 50) press(mc, SpaceBody.SATURN_RING.translationKey());
+                        if (mapTicks == 75) capture(mc, "ring");
+                        if (mapTicks == 80) press(mc, "gtoceum_core.space.map_barnarda");
+                        if (mapTicks == 90) press(mc, SpaceBody.BARNARDA_C.translationKey());
+                        if (mapTicks == 100) map.onClose();
+                        return;
+                    }
                     if (!(pilot.getVehicle() instanceof RocketEntity rocket) || !rocket.isTimerOver() ||
                             rocket.getY() < altitude + 100)
                         throw new IllegalStateException("Planet menu opened before ascent");
@@ -204,6 +231,13 @@ public final class SurvivalFlight {
         phase = next;
         start = System.nanoTime();
         GtoceumCore.LOGGER.info("Survival flight phase {}", phase);
+    }
+
+    private static void press(Minecraft mc, String key) {
+        mc.screen.children().stream().filter(AbstractButton.class::isInstance).map(AbstractButton.class::cast)
+                .filter(b -> b.active && b.getMessage().equals(Component.translatable(key)))
+                .findFirst().orElseThrow(() -> new AssertionError("Missing map control " + key))
+                .onPress(new KeyEvent(257, 0, 0));
     }
 
     private static void capture(Minecraft mc, String leg) {

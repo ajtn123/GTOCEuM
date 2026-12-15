@@ -50,11 +50,11 @@ def verify_flight(run, dev):
         (client / 'options.txt').write_text(
             'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\n')
         text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', '-Pverify_flight=true'], name)
-        for body in ('earth', 'moon'):
-            for leg in ('ascent', 'descent'):
-                shot = client / 'screenshots' / f'{body}-{leg}.png'
-                if shot.exists():
-                    shutil.copyfile(shot, LOGS / f'{name}-{shot.name}')
+        for shot_name in ('earth-ascent', 'earth-map', 'earth-ring', 'moon-descent', 'moon-ascent', 'earth-descent'):
+            shot = client / 'screenshots' / f'{shot_name}.png'
+            if not shot.exists():
+                raise ValueError(f'Missing {shot.name}. See local/dev/{name}.log')
+            shutil.copyfile(shot, LOGS / f'{name}-{shot.name}')
         if ('Survival flight passed' not in text or 'Caught error loading resourcepacks' in text
                 or 'Received passengers for unknown entity' in text):
             raise ValueError(f'Client verification did not pass. See local/dev/{name}.log')

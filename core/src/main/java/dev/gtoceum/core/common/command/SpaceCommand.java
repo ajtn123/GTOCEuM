@@ -15,7 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** Server-side destination and resource lookup until the star map is available. */
+/** Server-side destination and resource lookup. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class SpaceCommand {
     private SpaceCommand() {}

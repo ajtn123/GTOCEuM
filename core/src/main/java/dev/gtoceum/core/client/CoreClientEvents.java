@@ -21,6 +21,21 @@ public final class CoreClientEvents {
 
     private CoreClientEvents() {}
 
+    @SubscribeEvent
+    public static void mapButton(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) StarMapScreen.addButton(event);
+    }
+
+    @SubscribeEvent
+    public static void mapCommand(net.neoforged.neoforge.client.event.RegisterClientCommandsEvent event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("stellaris"))
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("gto_starmap").executes(ctx -> {
+                var client = net.minecraft.client.Minecraft.getInstance();
+                client.schedule(() -> client.setScreen(new StarMapScreen()));
+                return 1;
+            }));
+    }
+
     // Stellaris 2.1 alpha registers the blender renderer but omits its layer on NeoForge.
     // The model class is absent from the stable compile dependency.
     @SubscribeEvent
