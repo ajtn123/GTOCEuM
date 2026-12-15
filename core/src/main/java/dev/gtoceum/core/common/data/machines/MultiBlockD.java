@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines, 26 builder calls and 1 other statement.
+// - Left out until what they use is ported: 12 machines, 35 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -25,7 +25,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.CircuitAssemblyLineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
@@ -155,6 +155,16 @@ public final class MultiBlockD {
                                     .or(blocks(Blocks.IRON_DOOR).setMaxGlobalLimited(4).setPreviewCount(1))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/aluminium_bronze_casing"), GTCEu.id("block/multiblock/cleanroom"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PCB_FACTORY = multiblock("pcb_factory", "PCB工厂", PCBFactoryMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.PCB_FACTORY_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(PCBFactoryMachine::structure)
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BLAZE_BLAST_FURNACE = multiblock("blaze_blast_furnace", "烈焰高炉", BlazeBlastFurnaceMachine::new)
@@ -309,6 +319,17 @@ public final class MultiBlockD {
             .workableCasingRenderer(GtoceumCore.id("block/casings/molecular_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> NANO_FORGE = multiblock("nano_forge", "纳米锻炉", NanoForgeMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.NANO_FORGE_RECIPES)
+            .specialParallelizableTooltips()
+            .laserTooltips()
+            .fromSourceTooltips("GregTech: New Horizon")
+            .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
+            .structure(NanoForgeMachine::structure)
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> ISA_MILL = multiblock("isa_mill", "艾萨研磨机", IsaMillMachine::new)
             .allRotation()
             .recipeTypes(GTORecipeTypes.ISA_MILL_RECIPES)
@@ -376,6 +397,52 @@ public final class MultiBlockD {
                         .build();
             })
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_ASSEMBLY_LINE = multiblock("advanced_assembly_line", "进阶装配线", com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::new)
+            .allRotation()
+            .recipeTypes(GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .assemblyLine()
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .structure(definition -> {
+                var symbols = Symbols.create()
+                        .where('S', controller(definition))
+                        .wherePart('F', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(4).setPreviewCount(1))
+                                .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1)))
+                        .where('O', abilities(EXPORT_ITEMS))
+                        .where('Y', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                .or(abilities(INPUT_LASER).setMaxGlobalLimited(2)))
+                        .where('I', abilities(IMPORT_ITEMS))
+                        .where('G', blocks(GTBlocks.CASING_GRATE.get()))
+                        .where('D', blocks(GTBlocks.CASING_GRATE.get())
+                                .or(abilities(OPTICAL_DATA_RECEPTION).setExactLimit(1)))
+                        .where('A', blocks(GTBlocks.CASING_ASSEMBLY_CONTROL.get()))
+                        .where('R', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                        .where('T', blocks(GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.get()))
+                        .where('#', any());
+                var base = Piece.start(RelativeDirection.BACK, RelativeDirection.UP, RelativeDirection.RIGHT)
+                        .aisle("FIF", "RTR", "SAG", "#Y#")
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var layer = Piece.start(RelativeDirection.BACK, RelativeDirection.UP, RelativeDirection.RIGHT)
+                        .aisle("FIF", "RTR", "DAG", "#Y#")
+                        .portBefore(PortKey.IN)
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var top = Piece.start(RelativeDirection.BACK, RelativeDirection.UP, RelativeDirection.RIGHT)
+                        .aisle("FOF", "RTR", "DAG", "#Y#")
+                        .portBefore(PortKey.IN)
+                        .build();
+                return Structure.root(base)
+                        .symbols(symbols)
+                        .atPort(PortKey.OUT, Towers.layers(layer, top, StructureModuleKeys.ADVANCED_ASSEMBLY_LINE_LAYERS, 3, 15))
+                        .build();
+            })
+            .hasTESR(true)
             .register();
 
     private static final int KUANGBIAO_CROSS_RECIPE = 6;

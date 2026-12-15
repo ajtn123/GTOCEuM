@@ -11,34 +11,76 @@ import net.minecraft.world.level.Level;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.WeakHashMap;
 
 /** Check the whole joined structure in one pass so GT handles hatches and invalidation normally. */
 public final class OptionalPattern extends BlockPattern {
-    private static final Map<PatternState, String> ACTIVE = Collections.synchronizedMap(new WeakHashMap<>());
-    private final BlockPattern expanded;
-    private final String key;
+    private record Variant(BlockPattern pattern, Set<String> keys) {}
+    private record Layout(Piece piece, Set<String> keys) {}
+    private static final Map<PatternState, Set<String>> ACTIVE = Collections.synchronizedMap(new WeakHashMap<>());
+    private final List<Variant> variants;
 
-    OptionalPattern(BlockPattern base, BlockPattern expanded, String key) {
+    private OptionalPattern(BlockPattern base, List<Variant> variants) {
         super(base.getSlices(), base.getSliceStrategy(), base.getDimensions(), base.getDirections(),
                 base.getOffset(), null, base.getPredicates(), (char) 0);
-        this.expanded = expanded;
-        this.key = key.replace("gtocore.", "gtoceum_core.");
+        this.variants = List.copyOf(variants);
     }
 
-    public BlockPattern expanded() { return expanded; }
-    static String active(PatternState state) { return ACTIVE.get(state); }
+    public BlockPattern expanded() { return variants.getFirst().pattern; }
+    public int variantCount() { return variants.size(); }
+    static Set<String> active(PatternState state) { return ACTIVE.getOrDefault(state, Set.of()); }
+
+    static BlockPattern compile(BlockPattern base, Piece root, Map<PortKey, Slot> extensions, Symbols symbols) {
+        var layouts = List.of(new Layout(root, Set.of()));
+        for (var entry : extensions.entrySet()) {
+            var next = new ArrayList<Layout>();
+            for (var layout : layouts) append(next, layout, entry.getKey(), entry.getValue());
+            next.addAll(layouts);
+            layouts = next;
+        }
+        var variants = new ArrayList<Variant>();
+        for (var layout : layouts) if (!layout.keys.isEmpty()) {
+            var expanded = (BlockPattern) Structure.root(layout.piece).symbols(symbols).build();
+            variants.add(new Variant(expanded, layout.keys));
+        }
+        return variants.isEmpty() ? base : new OptionalPattern(base, variants);
+    }
+
+    private static void append(List<Layout> result, Layout root, PortKey output, Slot slot) {
+        var keys = new HashSet<>(root.keys);
+        keys.add(slot.key.nameKey().replace("gtocore.", "gtoceum_core."));
+        if (slot.alternatives != null) {
+            for (var option : slot.alternatives) append(result, new Layout(root.piece, keys), output, option);
+            return;
+        }
+        if (slot.child != null) {
+            var children = new ArrayList<Layout>();
+            append(children, new Layout(slot.extension, keys), slot.childPort, slot.child);
+            for (var child : children) {
+                var joined = join(root.piece, output, Slot.optional(child.piece, slot.input));
+                if (joined != null) result.add(new Layout(joined, child.keys));
+            }
+        }
+        var joined = join(root.piece, output, slot);
+        if (joined != null) result.add(new Layout(joined, Set.copyOf(keys)));
+    }
 
     @Override
     public boolean checkPatternAt(Level level, PatternState state, BlockPos center, Direction front,
                                   Direction upwards, boolean flipped) {
         ACTIVE.remove(state);
-        if (expanded.checkPatternAt(level, state, center, front, upwards, flipped)) {
-            ACTIVE.put(state, key);
-            return true;
+        for (var variant : variants) {
+            if (variant.pattern.checkPatternAt(level, state, center, front, upwards, flipped)) {
+                ACTIVE.put(state, variant.keys);
+                return true;
+            }
+            state.getCache().clear();
+            state.clearErrors();
         }
-        state.getCache().clear();
-        state.clearErrors();
         return super.checkPatternAt(level, state, center, front, upwards, flipped);
     }
 
@@ -88,6 +130,7 @@ public final class OptionalPattern extends BlockPattern {
             }
             joined.aisle(rows);
         }
+        root.ports.forEach((key, port) -> joined.port(port.symbol(), key, port.facing()));
         return joined.build();
     }
 }

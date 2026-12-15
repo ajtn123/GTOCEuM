@@ -22,6 +22,15 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
+import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionResult;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -81,6 +90,34 @@ final class PatternHatches {
         private GTRecipeType lastType;
         private Object lastRecipes;
         private boolean modified = true;
+        @SaveField private CompoundTag excluded = new CompoundTag();
+
+        @Override
+        public InteractionResult onUse(ExtendedUseOnContext context) {
+            var player = context.getPlayer();
+            if (!wildcard || player == null || !player.isShiftKeyDown()) return super.onUse(context);
+            var stack = context.getItemInHand();
+            var sample = FluidUtil.getFluidContained(stack);
+            var entry = ChemicalHelper.getMaterialEntry(stack.getItem());
+            Material material = sample.isPresent() ? ChemicalHelper.getMaterial(sample.get().getFluid()) :
+                    entry == null ? null : entry.material();
+            if (material == null && !stack.isEmpty()) return super.onUse(context);
+            if (!isRemote() && WirelessGrid.belongsTo(getOwner(), player.getUUID())) {
+                if (material == null) player.sendOverlayMessage(Component.translatable("gtoceum_core.ae.exclusions",
+                        String.join(", ", excluded.keySet())));
+                else {
+                    String key = material.getResourceLocation().toString();
+                    if (excluded.contains(key)) excluded.remove(key);
+                    else excluded.putBoolean(key, true);
+                    setChanged();
+                    modified = true;
+                    ICraftingProvider.requestUpdate(getMainNode());
+                    player.sendOverlayMessage(Component.translatable(excluded.contains(key) ?
+                            "gtoceum_core.ae.excluded" : "gtoceum_core.ae.included", key));
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
 
         public Buffer(BlockEntityCreationInfo info, boolean wildcard) {
             super(info, wildcard ? new NotifiableItemStackHandler(9, IO.IN, IO.NONE) : new Catalysts());
@@ -123,10 +160,10 @@ final class PatternHatches {
                     if (!(pattern instanceof AEProcessingPattern processing)) continue;
                     var inputs = compact(processing.getSparseInputs());
                     var outputs = compact(processing.getSparseOutputs());
-                    if (wildcard && (isWildcard(inputs) || isWildcard(outputs))) {
+                    if (wildcard && (startsWildcard(inputs) || isWildcard(outputs))) {
                         if (type == null) continue;
                         for (var holder : recipes.byType(type)) {
-                            var expanded = expand(holder.value(), inputs, outputs);
+                            var expanded = expand(holder.value(), inputs, outputs, excluded);
                             if (expanded == null) continue;
                             var details = PatternDetailsHelper.decodePattern(expanded, level);
                             if (details != null) sources.putIfAbsent(details, pattern);
@@ -156,18 +193,68 @@ final class PatternHatches {
     }
 
     private static boolean isWildcard(List<GenericStack> stacks) {
-        return stacks.size() == 1 && stacks.getFirst().what().equals(AEItemKey.of(CoreAE.WILDCARD.get()));
+        return stacks.size() == 1 && startsWildcard(stacks);
+    }
+
+    private static boolean startsWildcard(List<GenericStack> stacks) {
+        return !stacks.isEmpty() && stacks.getFirst().what().equals(AEItemKey.of(CoreAE.WILDCARD.get()));
     }
 
     static net.minecraft.world.item.ItemStack expand(GTRecipe recipe, List<GenericStack> input,
             List<GenericStack> output) {
-        var inputs = convert(recipe, true, isWildcard(input) ? List.of() : input);
+        return expand(recipe, input, output, new CompoundTag());
+    }
+
+    static net.minecraft.world.item.ItemStack expand(GTRecipe recipe, List<GenericStack> input,
+            List<GenericStack> output, CompoundTag excluded) {
+        boolean family = input.size() > 1 && startsWildcard(input);
+        var inputs = convert(recipe, true, family || isWildcard(input) ? List.of() : input);
         var outputs = convert(recipe, false, List.of());
         if (inputs.isEmpty() || outputs.isEmpty() || inputs.size() > AEProcessingPattern.MAX_INPUT_SLOTS
                 || outputs.size() > AEProcessingPattern.MAX_OUTPUT_SLOTS) return null;
+        if (family) {
+            // The first stack after the wildcard selects the variable material. Every other
+            // occurrence must make the same substitution, including liquid forms.
+            var model = input.subList(1, input.size());
+            var from = material(model.getFirst());
+            var to = material(inputs.getFirst());
+            if (from == null || to == null || excluded.contains(to.getResourceLocation().toString()) ||
+                    !matches(model, inputs, from, to) || !matches(output, outputs, from, to)) return null;
+            return PatternDetailsHelper.encodeProcessingPattern(inputs, outputs);
+        }
+        if (!excluded.isEmpty() && java.util.stream.Stream.concat(inputs.stream(), outputs.stream())
+                .map(PatternHatches::material).anyMatch(m -> m != null && excluded.contains(m.getResourceLocation().toString())))
+            return null;
         if (!isWildcard(input) && !input.equals(inputs)) return null;
         if (!isWildcard(output) && !output.equals(outputs)) return null;
         return PatternDetailsHelper.encodeProcessingPattern(inputs, outputs);
+    }
+
+    private static Material material(GenericStack stack) {
+        if (stack.what() instanceof AEFluidKey key) return ChemicalHelper.getMaterial(key.getFluid());
+        if (!(stack.what() instanceof AEItemKey key)) return null;
+        var entry = ChemicalHelper.getMaterialEntry(key.getItem());
+        return entry == null ? null : entry.material();
+    }
+
+    private static boolean matches(List<GenericStack> model, List<GenericStack> actual, Material from, Material to) {
+        if (model.size() != actual.size()) return false;
+        for (int i = 0; i < model.size(); i++) {
+            var a = model.get(i);
+            var b = actual.get(i);
+            if (material(a) != from || from == to) {
+                if (!a.equals(b)) return false;
+            } else if (a.amount() != b.amount() || material(b) != to) return false;
+            else if (a.what() instanceof AEItemKey item && b.what() instanceof AEItemKey replacement) {
+                if (ChemicalHelper.getMaterialEntry(item.getItem()).tagPrefix() !=
+                        ChemicalHelper.getMaterialEntry(replacement.getItem()).tagPrefix() ||
+                        !item.toStack().getComponentsPatch().isEmpty() ||
+                        !replacement.toStack().getComponentsPatch().isEmpty()) return false;
+            } else if (!(a.what() instanceof AEFluidKey fluid && b.what() instanceof AEFluidKey replacement &&
+                    from.hasProperty(PropertyKey.FLUID) && to.hasProperty(PropertyKey.FLUID) &&
+                    fluid.getFluid() == from.getFluid() && replacement.getFluid() == to.getFluid())) return false;
+        }
+        return true;
     }
 
     private static List<GenericStack> convert(GTRecipe recipe, boolean input, List<GenericStack> requested) {

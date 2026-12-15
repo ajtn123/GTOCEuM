@@ -238,9 +238,20 @@ def port(source, index, known):
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
     if source == 'machines/MultiBlockD.java':
+        text = text.replace('AdvancedAssemblyLineMachine::new',
+                            'com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::new')
+        text = text.replace('.recipeModifiers(GTORecipeModifiers.POWER_AMPLIFIER, AdvancedAssemblyLineMachine::orderedParallel, RecipeModifier::laserLossOverclocking)',
+                            '.assemblyLine()')
+        text = text.replace('abilities(GTOPartAbility.ITEMS_INPUT_BUS)', 'abilities(IMPORT_ITEMS)')
+        text = text.replace('abilities(IMPORT_FLUIDS).excluding(DUAL_INPUT)', 'abilities(IMPORT_FLUIDS)')
+        text = text.replace('abilities(EXPORT_ITEMS).addTooltips(Component.translatable("gtceu.multiblock.pattern.location_end"))',
+                            'abilities(EXPORT_ITEMS)')
         # Keep the supported single-slot bus when the optional huge bus is unavailable.
         text = text.replace("blocks(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(blocks(GTMachines.ITEM_IMPORT_BUS[0].get()))",
                             "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
+    if source == 'machines/MultiBlockA.java':
+        text = text.replace('TierCasingCrossRecipeMultiblockMachine.createParallel(MachineUtils::getHatchParallel,',
+                            'TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(),')
     if source == 'machines/MultiBlockC.java':
         text = text.replace(".port('N', GTOMachineProtocols.MODULE_PORT)", "")
         text = text.replace(".where('S', controller(definition)))\n"

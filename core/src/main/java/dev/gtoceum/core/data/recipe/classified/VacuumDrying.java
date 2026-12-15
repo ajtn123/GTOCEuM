@@ -8,10 +8,11 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -223,5 +224,20 @@ final class VacuumDrying {
                 .blastFurnaceTemp(9500)
                 .save(CoreRecipes.output());
 
+        VACUUM_DRYING_RECIPES.recipeBuilder(CoreRecipes.id("trinium_compound"))
+                .outputItems(TagPrefix.dust, GTMaterials.Thorium, 64)
+                .outputItems(TagPrefix.dust, GTMaterials.Actinium, 64)
+                .outputItems(TagPrefix.dust, GTMaterials.Protactinium, 64)
+                .outputItems(TagPrefix.dust, GTMaterials.Francium, 64)
+                .outputItems(TagPrefix.dust, GTMaterials.Neptunium, 64)
+                .outputItems(TagPrefix.dust, GTMaterials.Radium, 32)
+                .inputFluids(GTOMaterials.TriniumCompoundFront, 1000)
+                .outputFluids(GTOMaterials.ResidualTriniiteSolution.getFluid(200))
+                .outputFluids(GTMaterials.Water.getFluid(2000))
+                .EUt(7864320)
+                .duration(2400)
+                .blastFurnaceTemp(14900)
+                .addCondition(new RestrictedMachineCondition(GtoceumCore.id("mega_vacuum_drying_furnace")))
+                .save(CoreRecipes.output());
     }
 }

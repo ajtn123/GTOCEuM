@@ -308,7 +308,6 @@ def fuel_cell(text):
                         'FlowFuelCellGenerator.electrolytes().forEach((material, density) -> {')
     text = text.replace('            var material = entry.getKey();\n            long density = entry.getLongValue();\n', '')
     text = text.replace('material.getName()', 'material.getId().getPath()')
-    text = text.replace('electrolyteType, false,', 'electrolyteType,')
     # The amount of electrolyte is calculated from the selected fuel and membrane at run time.
     for key in ('ENERGY_STORAGE', 'ENERGY_RELEASE'):
         text = text.replace(f'material.getFluid(GTOFluidStorageKey.{key}), 1000',
@@ -480,7 +479,12 @@ def port(source, index, known):
         text = text.replace('throw new IllegalArgumentException("Missing fuel composition: " + fluidId);', 'return null;')
     if source == 'classified/FuelCell.java':
         text = fuel_cell(text)
-    if source in ('classified/ElectroPlating.java', 'classified/FuelCell.java'):
+    if '.restrictedMachine(' in text:
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition')
+        text = replace_calls(text, '.restrictedMachine(',
+                             lambda args, _, end: (f'.addCondition(new RestrictedMachineCondition({args}))', end))
+    if '.halfReaction(' in text:
+        text = add_import(text, 'dev.gtoceum.core.api.electrochemistry.HalfReaction')
         # Preserve the entire ion declaration, including chained builders and repeated ion entries.
         text = replace_calls(text, '.halfReaction(',
                              lambda args, _, end: (f'.addData(HalfReaction.KEY, HalfReaction.encode({args}))', end))
@@ -514,6 +518,9 @@ def port(source, index, known):
                             'if (net.neoforged.fml.ModList.get().isLoaded("ae2")) ASSEMBLER_RECIPES.builder("data_export_machine")')
         text = text.replace('AEItems.CALCULATION_PROCESSOR_PRINT.asItem()',
                             'RegistriesUtils.getItem("ae2:printed_calculation_processor")')
+    # MachinesNode awards one extra circuit per craft before parallel scaling.
+    text = text.replace('.addModifier(GTORecipeModifiers.MAGNETO_RESONANCE_BOOST_MODIFIER)',
+                        '.addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")')
     # Keep unknown nodes unconverted so the compiler reports their recipes as omitted.
     def gate(match):
         key = RESEARCH_IDS.get(match[1])
@@ -552,7 +559,8 @@ def port(source, index, known):
         text = re.sub(r'new FluidStack\((GTOFluids\.\w+)\.getSource\(\),', r'new FluidStack((Fluid) \1.getSource(),',
                       text)
         text = add_import(text, 'net.minecraft.world.level.material.Fluid')
-    # A dimension condition on a vanilla dimension; GTOCore's own dimensions wait for step 7
+    text = text.replace('.dimension(GTODimensions.ANCIENT_WORLD)',
+                        '.dimension(dev.gtoceum.core.ae.AncientWorld.DIMENSION)')
     vanilla = {'OVERWORLD': 'OVERWORLD', 'THE_NETHER': 'NETHER', 'THE_END': 'END'}
     # A dimension record must compare all stack components. A plain item ingredient aliases all three records.
     marker = r'GTOItems\.DIMENSION_DATA\.get\(\)\.getDimensionData\(GTODimensions\.(OVERWORLD|THE_NETHER|THE_END)\)'

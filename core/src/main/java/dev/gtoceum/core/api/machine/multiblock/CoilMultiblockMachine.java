@@ -31,7 +31,7 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
 
     public CoilMultiblockMachine(BlockEntityCreationInfo info,
                                  ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
-        super(info);
+        super(info, new RecoverableRecipeLogic());
         this.parallelLimit = parallelLimit;
     }
 
@@ -39,6 +39,18 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
                                  ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
         super(info, recipeLogic);
         this.parallelLimit = parallelLimit;
+    }
+
+    @Override
+    public void formStructure(String name) {
+        super.formStructure(name);
+        if (getRecipeLogic() instanceof RecoverableRecipeLogic jobs) jobs.afterFormation(this);
+    }
+
+    @Override
+    public void invalidateStructure(String name) {
+        if (getRecipeLogic() instanceof RecoverableRecipeLogic jobs) jobs.beforeInvalidation();
+        super.invalidateStructure(name);
     }
 
     @Override

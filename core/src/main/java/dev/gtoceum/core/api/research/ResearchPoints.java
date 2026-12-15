@@ -35,6 +35,11 @@ public record ResearchPoints(Map<ResearchTag, Long> values) {
         return new ResearchPoints(Map.of(a, x, b, y, c, z));
     }
 
+    public static ResearchPoints of(ResearchTag a, long x, ResearchTag b, long y, ResearchTag c, long z,
+                                    ResearchTag d, long w) {
+        return new ResearchPoints(Map.of(a, x, b, y, c, z, d, w));
+    }
+
     public long get(ResearchTag tag) {
         return values.getOrDefault(tag, 0L);
     }

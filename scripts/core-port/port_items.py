@@ -152,7 +152,8 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
-        if field in ('MAX_ROBOT_ARM', 'MAX_CONVEYOR_MODULE', 'INFINITY_SINGULARITY', 'COSMIC_SINGULARITY'):
+        if field in ('MAX_ROBOT_ARM', 'MAX_CONVEYOR_MODULE', 'MAX_ELECTRIC_PUMP',
+                     'INFINITY_SINGULARITY', 'COSMIC_SINGULARITY'):
             declare(field, string(args[0]), f'item("{string(args[0])}")')
             continue
         if field in STC_BANK_ITEMS:

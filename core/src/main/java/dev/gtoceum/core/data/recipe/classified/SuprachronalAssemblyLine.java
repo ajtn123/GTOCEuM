@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -351,6 +351,24 @@ final class SuprachronalAssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
                 .save(CoreRecipes.output());
 
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_electric_pump"))
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR)
+                .inputItems(TagPrefix.pipeSmallFluid, GTOMaterials.Neutron, 64)
+                .inputItems(TagPrefix.plate, GTOMaterials.TranscendentMetal, 4)
+                .inputItems(TagPrefix.screw, GTOMaterials.TranscendentMetal, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.BlackDwarfMatter, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.WhiteDwarfMatter, 4)
+                .inputItems(TagPrefix.rotor, GTOMaterials.TranscendentMetal)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.CosmicNeutronium, 16)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 18432)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 36864)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 64000)
+                .inputFluids(GTOMaterials.Infinity, 576)
+                .outputItems(GTOItems.MAX_ELECTRIC_PUMP)
+                .EUt(2013265920)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("component_in_assembly_line8")))
+                .save(CoreRecipes.output());
 
         SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("max_emitter"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity)

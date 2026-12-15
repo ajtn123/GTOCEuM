@@ -14,7 +14,13 @@ import java.util.List;
 import java.util.UUID;
 
 /** Only the requesting team's visible progress travels to the client. Queue edits use the existing commands. */
-public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<String> slots) implements CustomPacketPayload {
+public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<Slot> slots) implements CustomPacketPayload {
+    public record Slot(String location, java.util.Optional<ResearchNode> target) {
+        static final Codec<Slot> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("location").forGetter(Slot::location),
+                ResearchNode.CODEC.optionalFieldOf("target").forGetter(Slot::target)).apply(i, Slot::new));
+    }
+
     public record Entry(ResearchNode node, long work, long required, boolean scanned, boolean unlocked) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResearchNode.CODEC.fieldOf("node").forGetter(Entry::node),
@@ -28,7 +34,7 @@ public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<St
     public static final Codec<ResearchOverview> CODEC = RecordCodecBuilder.create(i -> i.group(
             Entry.CODEC.listOf().fieldOf("nodes").forGetter(ResearchOverview::nodes),
             ResearchPoints.CODEC.fieldOf("points").forGetter(ResearchOverview::points),
-            Codec.STRING.listOf().fieldOf("slots").forGetter(ResearchOverview::slots)).apply(i, ResearchOverview::new));
+            Slot.CODEC.listOf().fieldOf("slots").forGetter(ResearchOverview::slots)).apply(i, ResearchOverview::new));
 
     @Override public Type<ResearchOverview> type() { return TYPE; }
 
@@ -40,8 +46,8 @@ public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<St
     public static ResearchOverview snapshot(TeamResearch history, ResearchQueue queue, UUID team) {
         var entries = ResearchNode.values().stream().map(n -> new Entry(n, history.work(team, n),
                 n.requiredWork(history, team), history.scanned(team, n.discoveryKey()), n.unlocked(history, team))).toList();
-        var slots = queue.slots(team).stream().map(s -> s.position().dimension().identifier().getPath() + " " +
-                s.position().pos().toShortString() + "  " + s.target().map(ResearchNode::getSerializedName).orElse("—")).toList();
+        var slots = queue.slots(team).stream().map(s -> new Slot(s.position().dimension().identifier() + " " +
+                s.position().pos().toShortString(), s.target())).toList();
         return new ResearchOverview(entries, history.points(team), slots);
     }
 

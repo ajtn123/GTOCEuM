@@ -139,6 +139,8 @@ public final class GTMaterialExtend {
         flags(YttriumBariumCuprate, DISABLE_ALLOY_PROPERTY);
         flags(Polybenzimidazole, GENERATE_ION_MEMBRANE);
         flags(IncoloyMA956, GENERATE_GEAR);
+        // Steam bath, ore washer and separator recipes use these rubber forms.
+        flags(Rubber, GENERATE_BOLT_SCREW, GENERATE_GEAR);
         Kanthal.getPropertyOrThrow(BLAST).setEUtOverride(GTValues.VA[GTValues.MV]);
         replace(Netherite, BLAST, new BlastProperty(1748, BlastProperty.GasTier.MID, 480, 1340, 120, 120));
         liquid(Strontium);

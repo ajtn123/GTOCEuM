@@ -73,6 +73,26 @@ public final class WirelessGrid {
         providers.remove(tower.position(), tower);
     }
 
+    public GridOverview overview(UUID player) {
+        var towers = new ArrayList<GridOverview.Tower>();
+        var edges = new ArrayList<GridOverview.Link>();
+        for (var world : level.getServer().getAllLevels()) {
+            for (var tower : get(world).providers.values()) {
+                if (!belongsTo(tower.owner(), player)) continue;
+                towers.add(new GridOverview.Tower(world.dimension().identifier().toString(),
+                        tower.position().toShortString(), tower.tier(), tower.throughput(),
+                        tower.stored().toString(), tower.capacity().toString()));
+            }
+        }
+        get(level.getServer().overworld()).links.forEach((relay, origin) -> {
+            if (!belongsTo(relay.owner(), player)) return;
+            var target = relay.target();
+            edges.add(new GridOverview.Link(origin.dimension().identifier().toString(),
+                    target == null ? "" : target.identifier().toString(), relay.tier()));
+        });
+        return new GridOverview(level.dimension().identifier().toString(), towers, edges);
+    }
+
     public List<Component> describe(UUID player) {
         var result = new ArrayList<Component>();
         for (var world : level.getServer().getAllLevels()) {

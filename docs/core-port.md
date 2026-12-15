@@ -151,7 +151,7 @@ The optical data stick uses GregTech's data stick texture. Items that still refe
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 630 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 631 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,30 +245,30 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 5,831 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,832 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,169 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,170 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
 **Differences from GTOCore.**
 - Chances keep their base chance. GregTech Modern 8 has no per-tier chance boost.
-- A recipe's catalyst (GTOLib's `catalyst(material)`) is an input of one catalyst item. A bus uses it up whole; the catalyst hatch (`CatalystHatchPartMachine`) holds only catalysts and takes one durability point per run, whatever the parallel, as GTOCore's did. Any recipe input a catalyst in the hatch meets is treated so, where GTOLib marked a recipe's catalysts. GTOCore's catalyst pattern buffer, which used no durability, waits for its ME parts.
+- A recipe's catalyst (GTOLib's `catalyst(material)`) is an input of one catalyst item. A bus uses it up whole; the catalyst hatch (`CatalystHatchPartMachine`) holds only catalysts and takes one durability point per run, whatever the parallel, as GTOCore's did. Any recipe input a catalyst in the hatch meets is treated so, where GTOLib marked a recipe's catalysts. The ME catalyst pattern buffer supplies shared non-consumable inputs.
 - GregTech's lens tag by colour (`CustomTags.lens(DyeColor)`) is GregTech Modern 8's field for that colour's tag.
 - GTOLib's `chancedInput(prefix, material, chance)` sets the builder's chance around a plain input, as GregTech Modern 8's own `chancedInput` does.
 - GregTech's `OilHeavy` and `OilLight` are GregTech Modern 8's `HeavyOil` and `LightOil`. A fluid entry's source is cast to `Fluid` in `new FluidStack(...)`, which GregTech Modern 8's overloads otherwise find ambiguous.
-- Vanilla dimensions use the vanilla key. Planetary gas recipes use the installed Stellaris and Far Orbits dimensions. Recipes that require the dimension data item remain pending.
+- The World Data Scanner can record each vanilla dimension locally. Large gas collectors require the exact dimension record, including stack components. Damascus steel uses the Ancient World. Planetary gas recipes use Stellaris and Far Orbits keys. The original Void, Flat and Otherside worlds are unavailable.
 - The core's fluids get `c:<name>` fluid tags, because GregTech Modern 8 matches a recipe's fluid stack by that tag.
 - `RecipeTypeModify` sets only GTOCore's slot limits on GregTech's recipe types: fuel and air for the combustion generator and gas turbine, fluids for the sifter and laser engraver, and the dummy type's sizes. The wiremill's single item input waits for GTOCore's copy of GregTech's wiremill recipes, because GregTech's own take a circuit. It sets them in common setup, before any recipe is built. Its recipe build hooks also change GregTech's own recipes, so they come as their own step: cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, and disassembly.
 
 **Known issues in the pack run.**
-- 17 GregTech recipes clash with ported recipes under other names, such as GregTech's `steam_boiler/minecraft_lava` and the core's `steam_boiler/lava`. GTOCore's copies of GregTech's loaders change or drop these, so they are resolved with the review of those copies. Until then, GregTech's recipe lookup keeps whichever comes first.
-- 13 recipes overflow their type's slots. GTOCore's slot limits are the same, so GTOCore logged them too.
-- 3 recipes name machines that are not ported yet.
+- The standalone run reports 10 lookup conflicts and the staged profiles report 11. GregTech keeps the first matching entry. Review these alongside the upstream loader changes.
+- Fourteen recipes exceed their type's declared slot counts. The builder retains the entries and logs a warning. Check their machine and viewer layouts.
+- The algae access hatch and pigment mixer are still missing, alongside four optional block references.
 - `TagUtils` maps the tags whose names changed: Forge's `cobblestone` and `stone` are the common `cobblestones` and `stones`, and GregTech Modern 8 names Plutonium `plutonium_239`.
 
 **Not yet ported:**
 - GTOCore's copies of GregTech's loaders (`gtm/`, the `generated/` handlers, `ForEachMaterial`, `GenerateDisassembly`, the lower tiers and MAX batch recipes in `misc/ComponentRecipes`) and `RecipeFilter`. Each copy needs a check for deliberate gameplay changes against GregTech Modern 8's loaders;
 - other mods’ recipes (`magic/`, `mod/`, `builder/`) and the remaining [AE2 variants](core-ae.md#survival-recipes)
-- recipe conditions, recipe categories and research.
+- custom recipe categories and remaining research rewards tied to missing equipment.
 
 GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few recipes the adaptations above recover, and that GregTech's `plasma_generator/tin` is replaced.
 
@@ -306,6 +306,7 @@ GTOCore's small electric multiblocks (`common.machine.multiblock.electric`) are 
 `StructureModules` answers whether a machine has a structure module. None is ported yet, so the machines behave as GTOCore's do without their modules.
 
 GTOCore's vacuum and gravity recipe conditions are registered with GregTech Modern 8 (`GTORecipeConditions`, `common.recipe.condition`):
+- `RestrictedMachineCondition` requires a multiblock for tempered glass and an exact controller for cosmic singularity or trinium compound.
 - `VacuumCondition` needs a vacuum of at least a tier, from a vacuum part of the multiblock or from a vacuum machine beside the machine (`IVacuumMachine`, standing in for GTOLib's). The vacuum pumps give it: the electric ones (LV to HV) pump down while they work, up to their tier plus one, and lose it when idle; the steam ones give tier 1 after a minute of running (30 seconds at high pressure) and a high pressure one tier 2 after a minute. The Vacuum Maintenance Hatch gives its multiblock tier 4;
 - `GravityCondition` needs zero or strong gravity from the multiblock's Gravity Maintenance Hatch, which a toggle among its buttons sets to 0 or 100;
 - sneak-using a raw vacuum tube on a machine that gives a vacuum seals it into a vacuum tube (`RawVacuumTubeHandler`).
@@ -325,14 +326,14 @@ Machines that make their own recipe each run, as GTOLib's custom recipe logic ho
 The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cycles that power the purification units within 32 blocks whose owner is the plant's or in its team. Each cycle every idle unit, the most demanding first, prepares a recipe from its hatches with as much water as the plant's remaining voltage pays for (a unit's multiple in EU/t for each 2 mB), and the plant draws their energy together and finishes them with its cycle. It needs 1,000 EU stored to start. Units 1 to 4 are ported: the clarifier (water to grade 1 at 70%, more for spending higher grades; its filter clogs and is washed with air and water into scrap), ozonation (grade 2; the ozone held sets the chance, and above 1,024,000 mB it explodes), flocculation (grade 3; the polyaluminium chloride taken over the cycle sets the chance) and pH neutralization (grade 4; sodium hydroxide and hydrochloric acid must bring a random pH to 7 ± 0.05), extreme temperature fluctuation (grade 5; liquid helium and helium plasma must swing the water above 10,000 K and back below 10 K, each swing adding 33%), high energy laser (grade 6; the lens indicator hatch signals when the laser wants the next glass lens colour in the lens housing), residual decontaminant degasser (grade 7; the degassing control hatch's signal names the one fluid to feed) and absolute baryonic perfection (grade 8; the controller's signal names a pair of quark releasing catalysts to feed one after the other). GTOLib's item part (`ItemPartMachine`), a filtered slot its multiblock reads, has a core stand-in; it serves the lens housing and the rotor hatch, which refills an idle mega turbine's empty rotor holders every second.
 
 **Differences from GTOCore.**
-- The cross-recipe machines run one recipe at a time with their parallel limit, because GregTech Modern 8 runs one recipe per machine.
-- GTOLib's tooltip helpers do nothing. GTOCore's own tooltips and stories (`GTOMachineTooltips`, `GTOMachineStories`, the Tips API), renderers, attributes and recipe modifiers are left out. Machines without GTOCore's recipe modifiers use the default ones.
+- Cross-recipe electric and coil machines accept Thread Hatches. Each job selects a compatible input group, mode and recipe. The giant workstation uses its own scheduler for paired half-reactions.
+- Some GTOCore tooltips, stories, renderers and attributes remain unavailable. Controllers use GregTech's default modifiers unless a ported rule overrides them.
 - Structure options that name parts not ported yet are left out (11), so those structures form without them for now. They are optional data holders and hatches.
 - A named optional piece joins matching opposite ports. The base pattern remains valid when the extension is absent. Re-form the controller after installing an extension. The preview shows the base shape.
 - The neutron activator shows status lines in place of GTOCore's flow page, and uses a moderator dust only while there is kinetic energy to absorb, where GTOCore used one on every change to its input buses. The accelerators take no wireless energy covers. The sensors' screen has GTOCore's controls; the heat, pH, ion activity and tissue sensors register but no ported machine reads them yet.
 - The radiation hatch's slot is not an input of its multiblock's recipes, and its screen is a ModularUI one with GTOCore's slot, field and lines. The radiation dose and filter tier show as status lines.
 - The large steam storage tank holds Integer.MAX_VALUE mB, GregTech Modern 8's most, where the capacity rule's normal preset is 8,640,000,000 mB. The large coke oven's output tank keeps the coke oven's 32,000 mB, where GTOCore's held 512,000 mB. The grind ball hatch leaves out GTOCore's spinning ball renderer.
-- GTOLib's `recoveryStacks` and `recoveryStaticItems` (what a machine gives back for an unfinished recipe) are left out, so the Isa mill, the large pyrolyse oven, the cracker hub, the cold ice freezer, the vacuum drying furnaces, the lava furnace and the dragon egg copier give back nothing extra.
+- Electric and coil controllers using `RecoverableRecipeLogic` retain paid work during structural repairs. The same controller resumes at the saved progress with the original output roll. An explicit stop or controller removal cancels work. Custom recipe logic can have different behavior.
 - The cold ice freezer checks the atomization module before condensation. GTOLib's upgrade and power amplifier modifiers are left out. The Kerr-Newman homogenizer leaves out GTOCore's black hole effect. The vacuum interface stays out: GTOLib's `UTILITY` part ability is closed and no GTOCore structure names it.
 - A formed flotation extension enables eight threads. Use a screwdriver on the controller to toggle duplicate recipes.
 - A purification unit takes as much water as the plant's energy pays for: GTOCore's configurable unit parallel is not ported, nor the plant's bound unit lines and link range button or the units' success chance readouts. A unit's recipe uses all its hatches, where GTOLib's took one group of hatches at a time. The clarifier checks for both its wash fluids before it takes either. Position recording (`GTOPredicates.recordPosition`) passes its predicate through, so the clarifier's fluid render is left out.
@@ -506,7 +507,7 @@ For a first cycle, supply 2,000 mB of hydrogen on one side and 1,000 mB of oxyge
 
 The converter stores the electrolyte and produced and required ion amounts on each recipe. The bath reads the current recipe map and checks each side independently. Opposite charges determine the smallest whole batch counts. Repeated ion demands add up and the other side must supply them. After those demands are met, remaining ions can yield water, hydrochloric acid, salt or sodium hydroxide, in that order. At least one constituent must cross the membrane.
 
-The bath checks scaled inputs and output space before starting. A Parallel Control Hatch allows multiple batches, limited by the supplies on each side. Membrane material changes duration and EU/t. The `gto_electrochemistry` GameTest checks 20 materials, 21 half reactions, side isolation, a limiting input, blocked outputs, a full powered cycle and the product of combining excess ions.
+The bath checks scaled inputs and output space before starting. A Parallel Control Hatch allows multiple batches, limited by the supplies on each side. Membrane material changes duration and EU/t. The `gto_electrochemistry` GameTest checks 20 materials, 25 half reactions, side isolation, a limiting input, blocked outputs, a full powered cycle and the product of combining excess ions.
 
 The giant electrochemical workstation requires Laser Reaction Condition Control research. In plating mode it pools input hatches, combines the demands of both halves and consumes them together. Its parallel limit doubles for each 900 K of coil temperature. Cupronickel coils permit four batches. Switch to electrolyzer mode for ordinary GregTech recipes without a membrane.
 
@@ -516,7 +517,7 @@ Install one Thread Hatch to run several distinct recipes together. UV provides f
 
 Switching the workstation mode changes which recipes can start. Running jobs continue to draw power and keep their remaining work through a save and load. They share the output hatches and wait if another job fills the available space. The controller shows the first job's progress. The workstation test runs electrolysis alongside plating and checks both outputs after a save and load.
 
-Modern's highest Parallel Control Hatch is UV, so UV through OpV Thread Hatch recipes use that part alongside their tier-specific components. The MAX recipe still needs the MAX robot arm and conveyor.
+Modern's highest Parallel Control Hatch is UV, so UV through OpV Thread Hatch recipes use that part alongside their tier-specific components. The MAX recipe uses a MAX robot arm and conveyor. The arm, conveyor and pump are crafting components. They do not install covers.
 
 #### Programmable inputs
 
@@ -552,11 +553,11 @@ For a first Standard Template Construct (STC), scan an IV field generator to unl
 
 The writing machine and player must belong to the same team and that team must have unlocked the node. Carrier tiers follow GTOCore from data stick, orb and module through Neural Matrix, Atomic Archives, Obsidian Matrix, Closed Timelike Curve Guidance Unit and Microcosm. The port accepts blank media only. The Quantum Force Transformer produces Microcosms. With GregTech research disabled the assembly line has no data hatch, so the owner's team unlock applies directly. Recipe types outside the regular and suprachronal assembly lines retain team checks.
 
-Open `/gto_research tree` to filter available technologies, follow prerequisites and assign a team center. Refresh to read current progress. Run `/gto_research info <node>` to see the required carrier and available templates. Click a recipe name to fill in the export command. The eight MAX component recipes use qualified names such as `/gto_research export suprachronal_assembly_line/max_electric_motor`. Record each on a blank Closed Timelike Curve Guidance Unit. A scanner can back up a template onto another blank carrier of the same kind. It rejects attempts to overwrite a recorded template or downgrade a bank-only carrier.
+Open `/gto_research tree` to filter available technologies, follow prerequisites and assign a team center. Refresh to read current progress. Run `/gto_research info <node>` to see the required carrier and available templates. Click a recipe name to fill in the export command. The nine MAX component recipes use qualified names such as `/gto_research export suprachronal_assembly_line/max_electric_motor`. Record each on a blank Closed Timelike Curve Guidance Unit. A scanner can back up a template onto another blank carrier of the same kind. It rejects attempts to overwrite a recorded template or downgrade a bank-only carrier.
 
 For remote access, put the carrier in a formed data bank's data access hatch. Supply power and connect the bank's optical data transmission hatch to an optical data reception hatch on the consuming machine. A data module or higher carrier requires the bank. Power loss or a broken optical route prevents new recipe starts.
 
-`gto_research_export` powers an exporter for 600 ticks, serializes the result and checks a different team's formed assembly line. It replaces the local hatch with an optical receiver and checks a powered bank, duplicate carriers, scanner copies, cable removal and power recovery. It checks MAX authorization through the receiver without crafting MAX components. The pack reload test checks both template indexes against current recipes.
+`gto_research_export` powers an exporter for 600 ticks, serializes the result and checks a different team's formed assembly line. It replaces the local hatch with an optical receiver and checks a powered bank, duplicate carriers, scanner copies, cable removal and power recovery. It checks MAX authorization through the receiver without crafting MAX components. The pack reload test checks both template indexes against current recipes. The separate `gto_max_production` test supplies the full suprachronal structure with a powered bank, a wireless template and the ingredients for one MAX motor. The dedicated-world tests complete biology and optical sampling in orbit with changes to radiation and a powered beam under vacuum.
 
 #### Research data centers
 
@@ -564,7 +565,7 @@ Scan the Data Bank and accumulate 14 data storage points and 120 computation poi
 
 Use `/gto_research` to see team points, progress and numbered data centers. Use `/gto_research start <slot> <node>` to assign a formed center and `/gto_research cancel <slot>` to release it. Unloading a center pauses its work. Breaking it removes its slot. Earned computation stays with the team. Each center needs a computation receiver, PCB coolant and power. LuV glass allows 16 CWU/t before the data slot bonus, doubling each glass tier. Every 20 working ticks use 100 mB of coolant. Scanning the previous fusion reactor discounts the work for tiers II and III by 92% under normal rules.
 
-Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 77 registered nodes. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost.
+Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 153 registered nodes. The converter treats the normal tech tree as level 1 for ME Smart Gating Clustering. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost. Magneto Resonatic Circuit Upgrade adds one circuit per operation before parallel scaling. The discount for Cybernetic Exoskeleton reserves the inferred prototype heart ID pending the organ port.
 
 Bio, black hole and virtual universe data hatches have 25, 36 and 49 slots respectively. Each distinct GregTech recipe on valid data carriers adds 1% to the data center's slot-adjusted limit. The center rounds down after both bonuses. Duplicate carriers count once. The next computation request reflects inventory changes and recipe reloads.
 
@@ -598,7 +599,13 @@ The conversion room works on blocks below its controller once per second. Instal
 
 The processing center checks mounted ore extraction, bioengineering and polymer twisting controllers against the recipe family. Both sides must be formed and share a team. Use a stack of booster nanites on the center to exchange the booster. Sneak with an empty hand to remove it. Iron starts at ZPM with one percentage point per nanite. Eternity reaches 1.6 points per nanite at OpV. A successful roll keeps the required nanites and suppresses their contaminated output.
 
+Use gold, orichalcum or enderium nanites on the PCB Factory for tiers one through three. Higher tiers need the corresponding nested extension. Tier two starts at 30,720 EU/t and tier three at 491,520 EU/t. The Nano Forge uses carbon, amprosium and draconium. The lower of structure and nanite tier controls parallel processing. Each tier above the recipe requirement doubles the swarm's parallel limit and enables perfect overclocking.
+
+The Component Assembly Line checks casing tier and uses the installed parallel hatch. The Advanced Assembly Line accepts three to fifteen intermediate layers, a terminal output bus and one optical receiver. GregTech's ordered input settings apply. The port uses GregTech item buses, standard parallel and overclock rules.
+
 ### Wireless energy
+
+Open `/gto_grid map` to inspect loaded towers and links for your team. Refresh after changing routes.
 
 Build a rectangular tower with an odd width of 3–11 blocks, a depth of 3–11 and a height of 3–20. Put the controller at the centre of the bottom front edge, use tower frames for all other edges and tiered glass for the faces. Fill the interior with storage units, transfer units or air. The lowest glass tier limits which units contribute. Each ordinary storage unit adds capacity and 4 A of throughput at its voltage. Transfer units add throughput. Super units multiply storage or transfer. A tower supplies one tier above its highest effective ordinary unit, up to MAX.
 

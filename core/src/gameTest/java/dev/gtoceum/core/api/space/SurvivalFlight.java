@@ -59,7 +59,8 @@ public final class SurvivalFlight {
                 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SurvivalFlight.class);
         }
     }
-    private enum Phase { TITLE, JOIN, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
+    private enum Phase { TITLE, JOIN, RESEARCH, GRID, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
+    private static int overviewTicks;
     private static final int FUEL = 2000;
     private static final int AIR = 5000;
     private static boolean braking;
@@ -125,6 +126,23 @@ public final class SurvivalFlight {
                 setup = null;
             }
             if (mc.player == null || mc.level == null || mc.gameMode == null) return;
+            if (phase == Phase.RESEARCH || phase == Phase.GRID) {
+                boolean research = phase == Phase.RESEARCH;
+                if (research ? !(mc.screen instanceof dev.gtoceum.core.client.ResearchScreen) :
+                        !(mc.screen instanceof dev.gtoceum.core.client.GridScreen)) return;
+                if (++overviewTicks == 8) capture(mc, research ? "research" : "grid");
+                if (overviewTicks < 12) return;
+                overviewTicks = 0;
+                mc.screen.onClose();
+                if (research) {
+                    mc.player.connection.sendCommand("gto_grid map");
+                    advance(Phase.GRID);
+                } else {
+                    prepare(mc, true);
+                    advance(Phase.DISCOVERY);
+                }
+                return;
+            }
             if (mc.screen != null && !(mc.player.containerMenu instanceof PlanetSelectionMenu)) return;
             if (mc.gameMode.getPlayerMode() != GameType.SURVIVAL || !mc.player.isAlive())
                 throw new IllegalStateException("Expected live survival pilot");
@@ -136,8 +154,8 @@ public final class SurvivalFlight {
                     if (PlanetDiscovery.unlocked(pilot, SpaceBody.MOON) ||
                             SpaceTravel.failure(pilot, List.of(SpaceTravel.drive(1)), moon) == null)
                         throw new IllegalStateException("Fresh pilot already has Moon access");
-                    prepare(mc, true);
-                    advance(Phase.DISCOVERY);
+                    pilot.connection.sendCommand("gto_research tree");
+                    advance(Phase.RESEARCH);
                 }
                 case DISCOVERY, RETURN -> {
                     if (!(pilot.getVehicle() instanceof RocketEntity rocket) ||

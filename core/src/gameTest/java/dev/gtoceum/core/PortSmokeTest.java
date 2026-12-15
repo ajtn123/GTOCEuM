@@ -310,6 +310,11 @@ public final class PortSmokeTest {
     // This lower bound is checked after Minecraft validates ingredient tags.
     private static final long MIN_PORTED_RECIPES = 3_100;
     private static final List<String> PORTED_RECIPES = List.of(
+        "shaped/steam_bath",
+        "shaped/steam_separator",
+        "shaped/steam_ore_washer",
+        "suprachronal_assembly_line/max_electric_pump",
+        "arc_furnace/cosmic_singularity",
         "arc_generator/piglin_head",
         "assembler/assembler_data_crystal_mk1",
         "assembly_line/scan__station",
@@ -466,6 +471,9 @@ public final class PortSmokeTest {
         var server = helper.getLevel().getServer();
         var key = ResourceKey.create(Registries.RECIPE, core("assembly_line/electric_motor_luv"));
         var oldMotor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
+        var previous = ResearchTemplate.templates(server.getRecipeManager().recipeMap())
+                .filter(r -> r.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get())
+                .map(r -> r.id).collect(java.util.stream.Collectors.toSet());
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
         helper.succeedWhen(() -> {
             helper.assertTrue(reload.isDone(), "The datapack reload is still running");
@@ -480,9 +488,10 @@ public final class PortSmokeTest {
                     entries.iterator().next() == motor, "A saved motor template must resolve only the current recipe");
             var supra = ResearchTemplate.templates(server.getRecipeManager().recipeMap())
                     .filter(recipe -> recipe.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get()).toList();
-            helper.assertTrue(supra.size() == 6 && supra.stream().allMatch(recipe -> {
+            helper.assertTrue(!previous.isEmpty() && supra.size() == previous.size() && supra.stream().allMatch(recipe -> {
                 var matches = recipe.recipeType.getDataStickEntry(recipe.id.toString());
-                return matches != null && matches.size() == 1 && matches.iterator().next() == recipe;
+                return previous.contains(recipe.id) && matches != null && matches.size() == 1 &&
+                        matches.iterator().next() == recipe;
             }), "All suprachronal templates must resolve to reloaded recipes");
         });
     }

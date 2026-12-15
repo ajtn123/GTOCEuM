@@ -261,6 +261,10 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_optional_structure"), MachinePortTest::checkOptionalStructure);
             tests.register(GtoceumCore.id("gto_block_conversion"), MachinePortTest::checkConversion);
             tests.register(GtoceumCore.id("gto_optical_samples"), OpticalSamplingTest::check);
+            tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
+            tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
+            tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_research_yield"), MachinePortTest::checkResearchYield);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
@@ -1517,8 +1521,8 @@ public final class MachinePortTest {
 
     private static void checkElectrochemistry(GameTestHelper helper) {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
-        helper.assertTrue(halves.stream().filter(holder -> holder.value().data.contains(HalfReaction.KEY)).count() == 21,
-                "The normal preset must load all 21 supported electroplating halves");
+        helper.assertTrue(halves.stream().filter(holder -> holder.value().data.contains(HalfReaction.KEY)).count() == 25,
+                "The normal preset must load all 25 electroplating halves including carbon fiber processing");
         for (var holder : halves) {
             if (holder.value().data.get(HalfReaction.KEY) instanceof net.minecraft.nbt.CompoundTag tag) {
                 var lines = HalfReaction.decode(tag).displayLines();
@@ -2089,7 +2093,80 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
-    /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */
+    private static void completeBranch(TeamResearch history, java.util.UUID team, ResearchNode node) {
+        if (node.unlocked(history, team)) return;
+        for (var parent : node.prerequisites()) completeBranch(history, team, parent);
+        history.credit(new DataCrystal(team, node.requirements()));
+        history.contribute(team, node, Long.MAX_VALUE);
+    }
+
+    private static int itemYield(GTRecipe recipe) {
+        return ItemRecipeCapability.CAP.of(recipe.getOutputContents(ItemRecipeCapability.CAP).getFirst().content()).count();
+    }
+
+    private static void checkResearchYield(GameTestHelper helper) {
+        var pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos, GTMachines.CIRCUIT_ASSEMBLER[GTValues.LV].get().getBlock());
+        var machine = (SimpleTieredMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var base = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("circuit_assembler/magneto_resonatic_circuit_ulv"))).orElseThrow().value();
+        checkMachineRestrictions(helper, machine);
+        var owner = java.util.UUID.randomUUID();
+        machine.setOwnerUUID(owner);
+        int initial = itemYield(base);
+        helper.assertTrue(itemYield(machine.fullModifyRecipe(base)) == initial, "Standard circuit yield before research");
+        completeBranch(TeamResearch.get(helper.getLevel()), TeamResearch.team(owner),
+                ResearchNode.require("magneto_resonatic_circuit_upgrade"));
+        helper.assertTrue(itemYield(machine.fullModifyRecipe(base)) == initial + 1 && itemYield(base) == initial,
+                "Research adds one circuit per operation without changing the registered recipe");
+        machine.setOwnerUUID(java.util.UUID.randomUUID());
+        helper.assertTrue(itemYield(machine.fullModifyRecipe(base)) == initial, "Another team keeps its original yield");
+        helper.succeed();
+    }
+
+    private static void checkMachineRestrictions(GameTestHelper helper, SimpleTieredMachine single) {
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        var glass = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("arc_furnace/tempered_glass"))).orElseThrow().value();
+        var cosmic = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("arc_furnace/cosmic_singularity"))).orElseThrow().value();
+        var glassGate = glass.conditions.stream().filter(c -> c instanceof
+                dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition).findFirst().orElseThrow();
+        var cosmicGate = cosmic.conditions.stream().filter(c -> c instanceof
+                dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition).findFirst().orElseThrow();
+        var pos = new BlockPos(3, 2, 3);
+        helper.setBlock(pos, MultiBlockB.MAGNETIC_ENERGY_REACTION_FURNACE.get().getBlock());
+        var furnace = (dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        helper.assertTrue(!glassGate.check(glass, single.getRecipeLogic()) && glassGate.check(glass, furnace.getRecipeLogic()),
+                "Tempered glass needs a multiblock");
+        helper.assertTrue(!cosmicGate.check(cosmic, single.getRecipeLogic()) && cosmicGate.check(cosmic, furnace.getRecipeLogic()),
+                "Cosmic singularity needs the magnetic energy reaction furnace");
+    }
+
+    private static void checkSwarmTiers(GameTestHelper helper) {
+        var line = form(helper, MultiBlockD.ADVANCED_ASSEMBLY_LINE.get(), new BlockPos(130, 5, 9));
+        helper.assertTrue(line instanceof com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine &&
+                line.isFormed() && dev.gtoceum.core.api.pattern.Structure.towerLayers(line) == 3,
+                "The minimum advanced line uses GregTech ordered inputs and three repeatable layers");
+        var components = form(helper, MultiBlockA.COMPONENT_ASSEMBLY_LINE.get(), new BlockPos(120, 8, 30));
+        helper.assertTrue(components.isFormed(), "Component assembly line forms with a consistent casing tier");
+        var pcb = (dev.gtoceum.core.common.machine.multiblock.electric.PCBFactoryMachine)
+                form(helper, MultiBlockD.PCB_FACTORY.get(), new BlockPos(32, 6, 7));
+        var forge = (dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoForgeMachine)
+                form(helper, MultiBlockD.NANO_FORGE.get(), new BlockPos(82, 5, 9));
+        helper.assertTrue(pcb.isFormed() && pcb.structureTier() == 3, "Nested extensions form a tier 3 PCB factory");
+        helper.assertTrue(forge.isFormed() && forge.structureTier() == 3,
+                "Both sides and advanced right section form a tier 3 nano forge");
+        var pcbPattern = (dev.gtoceum.core.api.pattern.OptionalPattern) pcb.getDefaultStructurePattern();
+        var nanoPattern = (dev.gtoceum.core.api.pattern.OptionalPattern) forge.getDefaultStructurePattern();
+        helper.assertTrue(pcbPattern.variantCount() == 2 && nanoPattern.variantCount() == 5,
+                "Two nested PCB extensions and five nonempty forge configurations");
+        var recipe = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw().EUt(30720).duration(10).build();
+        helper.assertTrue(pcb.doModifyRecipe(recipe) == null, "A bare PCB factory cannot use tier 2 voltage");
+        helper.assertTrue(forge.doModifyRecipe(recipe) == null, "The nano forge requires installed nanites");
+        helper.succeed();
+    }
+
     private static void checkConversion(GameTestHelper helper) {
         var pos = new BlockPos(1, 2, 1);
         helper.setBlock(pos, GTOMachines.BLOCK_BUS.get().getBlock());
@@ -2160,12 +2237,17 @@ public final class MachinePortTest {
             OrbitalComputing.Pair components) {
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(level, posController);
         if (controller == null) throw new IllegalStateException("The controller must place at " + posController);
+        if (definition == MultiBlockD.NYARLATHOTEPS_TENTACLE.get() ||
+                definition == MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get() ||
+                definition == MultiBlockC.POLYMER_TWISTING_MODULE.get()) controller.setFrontFacing(Direction.NORTH);
         if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
             controller.setFrontFacing(controller.getFrontFacing().getOpposite());
         }
 
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
-        if (definition == MultiBlockA.MOLTEN_CORE.get() && pattern instanceof dev.gtoceum.core.api.pattern.OptionalPattern optional)
+        if ((definition == MultiBlockA.MOLTEN_CORE.get() || definition == MultiBlockD.PCB_FACTORY.get() ||
+                definition == MultiBlockD.NANO_FORGE.get()) &&
+                pattern instanceof dev.gtoceum.core.api.pattern.OptionalPattern optional)
             pattern = optional.expanded();
         var slices = new Int2IntArrayMap();
         for (int i = 0; i < pattern.getSlices().length; i++) slices.put(i, pattern.getSlices()[i].getMinRepeats());
@@ -2177,10 +2259,23 @@ public final class MachinePortTest {
                 .map(Map.Entry::getKey)
                 .findFirst().orElseThrow();
         BlockPos offset = controller.getBlockPos().subtract(schemaController);
+        int maxPort = 0;
+        int samplePorts = 0;
         for (var entry : blocks.entrySet()) {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == MultiBlockD.NYARLATHOTEPS_TENTACLE.get()) {
+                if (state.isAir()) continue;
+                var d = pos.subtract(posController);
+                int x = Math.abs(d.getX());
+                int y = Math.abs(d.getY());
+                int z = Math.abs(d.getZ());
+                if (x <= 2 && ((z == 0 || z == 48) && y <= 2 && x + y <= 3 ||
+                        y == 24 && Math.abs(z - 24) <= 2 && x + Math.abs(z - 24) <= 3)) {
+                    state = MaxProductionTest.port(maxPort++).defaultBlockState();
+                }
+            }
             if (controller instanceof com.gregtechceu.gtceu.common.machine.multiblock.electric.FluidDrillMachine rig &&
                     pos.getY() == posController.getY()) {
                 var side = controller.getFrontFacing().getClockWise();
@@ -2196,6 +2291,29 @@ public final class MachinePortTest {
                             .getBlock().defaultBlockState();
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                     state = GTMachines.ENERGY_INPUT_HATCH[GTValues.MAX].get().getBlock().defaultBlockState();
+            } else if (definition == MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get() ||
+                    definition == MultiBlockC.POLYMER_TWISTING_MODULE.get()) {
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()) || PartAbility.INPUT_LASER.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.LuV].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+            } else if (definition == ExResearchMachines.LASER_COMPUTATION_TESTING_PLATFORM.get()) {
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_IMPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UHV].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
             } else if (definition == dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.get() ||
                     controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
                     controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||
@@ -2204,6 +2322,12 @@ public final class MachinePortTest {
                     controller instanceof dev.gtoceum.core.api.space.DysonReceiver ||
                     definition.getId().getPath().contains("_photovoltaic_") ||
                     definition == dev.gtoceum.core.api.space.SatelliteCenter.CONTROLLER.get()) {
+                if (definition == dev.gtoceum.core.api.space.SpaceInfrastructure.BIO.get() &&
+                        state.is(GTOBlocks.SPACE_STATION_CONTROL_CASING.get())) {
+                    if (samplePorts == 0) state = ExResearchMachines.BIOLOGY_DATA_HOLDER.get().getBlock().defaultBlockState();
+                    if (samplePorts == 1) state = GTOMachines.CREATIVE_RADIATION_HATCH.get().getBlock().defaultBlockState();
+                    samplePorts++;
+                }
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.EXPORT_ITEMS.isApplicable(state.getBlock()))

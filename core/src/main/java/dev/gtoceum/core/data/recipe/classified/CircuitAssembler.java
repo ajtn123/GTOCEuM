@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 13 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -37,10 +37,75 @@ final class CircuitAssembler {
 
     public static void init() {
         int outputAmount = ConfigHolder.INSTANCE.recipes.harderCircuitRecipes ? 1 : 2;
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_uiv"))
+                .inputItems(GTOItems.SMD_DIODE_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.SMD_TRANSISTOR_SUPRACAUSAL, 16)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 8)
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UEV].get())
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 432)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UIV].asStack(outputAmount << 1))
+                .EUt(125829120)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(790)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_uhv"))
+                .inputItems(GTOItems.SMD_DIODE_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_TRANSISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 8)
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UV].get())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 432)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UHV].asStack(outputAmount << 1))
+                .EUt(7864320)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(750)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_ulv"))
+                .inputItems(GTItems.BATTERY_ULV_TANTALUM, 4)
+                .inputItems(GTItems.RESISTOR, 4)
+                .inputItems(GTItems.INDUCTOR, 4)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.gem, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTItems.VACUUM_TUBE)
+                .inputFluids(GTMaterials.Tin, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[ULV].asStack(outputAmount << 1))
+                .EUt(30)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(50)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_uev"))
+                .inputItems(GTOItems.SMD_DIODE_COSMIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_COSMIC, 16)
+                .inputItems(GTOItems.SMD_TRANSISTOR_COSMIC, 16)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 8)
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UHV].get())
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 288)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UEV].asStack(outputAmount << 1))
+                .EUt(31457280)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(770)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_zpm"))
+                .inputItems(GTOItems.SMD_DIODE_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_BIOWARE, 16)
+                .inputItems(GTOItems.SMD_TRANSISTOR_BIOWARE, 16)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 8)
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[LuV].get())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[ZPM].asStack(outputAmount << 1))
+                .EUt(491520)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(710)
+                .save(CoreRecipes.output());
 
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("exotic_processor"))
                 .inputItems(GTOItems.EXOTIC_PROCESSING_CORE)
@@ -70,6 +135,19 @@ final class CircuitAssembler {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_luv"))
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 8)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 8)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 8)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 4)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[IV].get())
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[LuV].asStack(outputAmount << 1))
+                .EUt(122880)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(570)
+                .save(CoreRecipes.output());
 
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("supracausal_processor"))
                 .inputItems(GTOItems.SUPRACAUSAL_PROCESSING_CORE)
@@ -85,11 +163,89 @@ final class CircuitAssembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_mv"))
+                .inputItems(GTItems.DIODE, 8)
+                .inputItems(GTItems.CAPACITOR, 8)
+                .inputItems(GTItems.TRANSISTOR, 8)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.gem, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[LV].get())
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[MV].asStack(outputAmount << 1))
+                .EUt(480)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(150)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_lv"))
+                .inputItems(GTItems.DIODE, 4)
+                .inputItems(GTItems.CAPACITOR, 4)
+                .inputItems(GTItems.TRANSISTOR, 4)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.gem, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[ULV].get())
+                .inputFluids(GTMaterials.Tin, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[LV].asStack(outputAmount << 1))
+                .EUt(120)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(90)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_uv"))
+                .inputItems(GTOItems.SMD_DIODE_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_OPTICAL, 16)
+                .inputItems(GTOItems.SMD_TRANSISTOR_OPTICAL, 16)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 8)
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[ZPM].get())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 288)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[UV].asStack(outputAmount << 1))
+                .EUt(1966080)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .duration(730)
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_ev"))
+                .inputItems(GTItems.SMD_DIODE, 8)
+                .inputItems(GTItems.SMD_CAPACITOR, 8)
+                .inputItems(GTItems.SMD_TRANSISTOR, 8)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 4)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[HV].get())
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[EV].asStack(outputAmount << 1))
+                .EUt(7680)
+                .duration(330)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_iv"))
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 4)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 4)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 4)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 4)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[EV].get())
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[IV].asStack(outputAmount << 1))
+                .EUt(30720)
+                .duration(450)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magneto_resonatic_circuit_hv"))
+                .inputItems(GTItems.SMD_DIODE, 4)
+                .inputItems(GTItems.SMD_CAPACITOR, 4)
+                .inputItems(GTItems.SMD_TRANSISTOR, 4)
+                .inputItems(GTOItems.IMPRINTED_RESONATIC_CIRCUIT_BOARD, 2)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.MagnetoResonatic)
+                .inputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[MV].get())
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(GTOItems.MAGNETO_RESONATIC_CIRCUIT[HV].asStack(outputAmount << 1))
+                .EUt(1920)
+                .duration(230)
+                .addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")
+                .save(CoreRecipes.output());
 
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hui_circuit_1"))
                 .inputItems(GTItems.EXTREME_CIRCUIT_BOARD)

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 7 machines and 34 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 7 machines and 33 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -341,7 +341,30 @@ public final class MultiBlockC {
                             .aisle(" ckkkkkkkkc       ckkkkkkkkc ", "  knnnnnnk         knnnnnnk  ", "  knnnnnnk         knnnnnnk  ", "  kkkkkkkk         kkkkkkkk  ", "                             ", "                             ")
                             .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
                             .port('@', StructureModuleKeys.SUB_MODULE_OUT, RelativeDirection.FRONT)
-                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.COMPONENT_ASSEMBLER_ASSEMBLY))
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.COMPONENT_ASSEMBLER_ASSEMBLY)
+                            .atPort(StructureModuleKeys.SUB_MODULE_OUT, Slot.optional(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                                    .aisle("KKKNNNKKK KKKQQQKKK KKKNNNKKK", "LLMLLLMLLKK KQPQK KKLLMLLLMLL", "LLMLSLMLL KKKQQQKKK LLMLOLMLL", "LLMLSLMLL    QQQ    LLMLOLMLL", "LLMLSLMLL    QPQ    LLMLOLMLL", "  MLLLM      QQQ      MLLLM  ")
+                                    .aisle("KKKKKKKKKKK K   K KKKKKKKKKKK", "LL LSL LLPPPPPPPPPPPLL LOL LL", "LL LSL LLKK KQPQK KKLL LOL LL", "LL LSL LL    QPQ    LL LOL LL", "LL LSL LL    PPP    LL LOL LL", "  MLLLM      QPQ      MLLLM  ")
+                                    .aisle("KKKKKKKKK KKKQQQKKK KKKKKKKKK", "LL LLL LLKKPKQPQKPKKLL LLL LL", "LL LSL LL KKKQQQKKK LL LOL LL", "LL LSL LL    QQQ    LL LOL LL", "LL LSL LL    Q Q    LL LOL LL", "  MLLLM      QQQ      MLLLM  ")
+                                    .aisle("KKKKKKKKK    Q Q    KKKKKKKKK", "M  SSS  M  P  P  P  M  OOO  M", "M  SSS  M    QPQ    M  OOO  M", "M  SSS  M    QPQ    M  OOO  M", "M  SSS  M    PPP    M  OOO  M", "MMMMMMMMM    QPQ    MMMMMMMMM")
+                                    .aisle("KKKKKKKKK KKKQQQKKK KKKKKKKKK", "LL LLL LL KPKQPQKPK LL LLL LL", "LL LSL LL KKKQQQKKK LL LOL LL", "LL LSL LL    QQQ    LL LOL LL", "LL LSL LL    Q Q    LL LOL LL", "  MLLLM      QQQ      MLLLM  ")
+                                    .aisle("KKKKKKKKK    Q Q    KKKKKKKKK", "LL LSL LL  P  P  P  LL LOL LL", "LL LSL LL    QPQ    LL LOL LL", "LL LSL LL    QPQ    LL LOL LL", "LL LSL LL    PPP    LL LOL LL", "  MLLLM      QPQ      MLLLM  ")
+                                    .aisle("KKKKKKKKK KKKQQQKKK KKKKKKKKK", "LLMLLLMLL KPKQ QKPK LLMLLLMLL", "LLMLSLMLL KKKQQQKKK LLMLOLMLL", "LLMLSLMLL    QQQ    LLMLOLMLL", "LLMLSLMLL    Q Q    LLMLOLMLL", "  MLLLM      QQQ      MLLLM  ")
+                                    .aisle("           K     K           ", "          KPK   KPK          ", "           K     K           ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "          K K   K K          ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("                             ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .aisle("              @              ", "                             ", "                             ", "                             ", "                             ", "                             ")
+                                    .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.BACK)
+                                    .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.COMPONENT_ASSEMBLER_POWER)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/gcym/large_assembler"))
             .register();

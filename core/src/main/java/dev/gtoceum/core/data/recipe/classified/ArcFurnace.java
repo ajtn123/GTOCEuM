@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,7 +18,7 @@ import dev.gtoceum.core.utils.RegistriesUtils;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-
+import dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition;
 
 import dev.gtoceum.core.GtoceumCore;
 
@@ -54,6 +54,16 @@ final class ArcFurnace {
                 .duration(120)
                 .save(CoreRecipes.output());
 
+        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_singularity"))
+                .inputItems(GTOItems.INFINITY_SINGULARITY.get())
+                .inputFluids(GTOMaterials.MagnetohydrodynamicallyConstrainedStarMatter, 9216)
+                .outputItems(GTOItems.COSMIC_SINGULARITY)
+                .outputItems(TagPrefix.dust, GTOMaterials.Shirabon, 64)
+                .outputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .EUt(2013265920)
+                .duration(800)
+                .addCondition(new RestrictedMachineCondition(GtoceumCore.id("magnetic_energy_reaction_furnace")))
+                .save(CoreRecipes.output());
 
         ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("yttrium_barium_cuprate"))
                 .inputItems(TagPrefix.dust, GTOMaterials.WellMixedYbcOxides, 12)

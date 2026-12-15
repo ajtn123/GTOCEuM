@@ -28,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** Ancient World deposits. Keep the placement frequency and height in the placed features. */
 public final class AncientWorld extends Feature<NoneFeatureConfiguration> {
-    static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("ancient_world"));
+    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("ancient_world"));
     private final boolean certus;
 
     public AncientWorld(boolean certus) {

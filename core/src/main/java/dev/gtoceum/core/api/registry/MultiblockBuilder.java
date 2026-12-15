@@ -279,6 +279,13 @@ public final class MultiblockBuilder {
         return this;
     }
 
+    /** Keep ordered input consumption aligned with the line, including rotated and flipped structures. */
+    public MultiblockBuilder assemblyLine() {
+        builder.partSorter(com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::partSorter);
+        builder.alwaysTryModifyRecipe(true);
+        return parallelizableOverclock();
+    }
+
     public MultiblockBuilder parallelizableOverclock() {
         parallel = IParallelMachine.PARALLEL_OR_HATCH;
         return overclock();

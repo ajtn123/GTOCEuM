@@ -22,6 +22,9 @@ import appeng.api.crafting.PatternDetailsHelper;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
@@ -223,6 +226,21 @@ public final class NetworkTest {
         helper.assertTrue(PatternHatches.expand(alternatives,
                 List.of(new GenericStack(AEItemKey.of(Items.GRANITE), 2)), wildcard) == null,
                 "Ingredient alternatives cannot change the input amount");
+        var models = List.of(wildcard.getFirst(), new GenericStack(AEItemKey.of(Items.COPPER_INGOT), 1));
+        var plate = List.of(new GenericStack(AEItemKey.of(ChemicalHelper.get(TagPrefix.plate, GTMaterials.Copper)), 1));
+        var iron = GTRecipeTypes.ASSEMBLER_RECIPES.get().recipeBuilder(CoreAE.id("ae_pattern_family"))
+                .inputItems(Items.IRON_INGOT).outputItems(TagPrefix.plate, GTMaterials.Iron).duration(8).EUt(8).build();
+        var family = PatternHatches.expand(iron, models, plate);
+        helper.assertTrue(family != null && PatternDetailsHelper.decodePattern(family, helper.getLevel())
+                .getOutputs().getFirst().what().equals(AEItemKey.of(ChemicalHelper.get(TagPrefix.plate, GTMaterials.Iron))),
+                "An ingot-to-plate template can substitute another material consistently");
+        var excluded = new net.minecraft.nbt.CompoundTag();
+        excluded.putBoolean(GTMaterials.Iron.get().getResourceLocation().toString(), true);
+        helper.assertTrue(PatternHatches.expand(iron, models, plate, excluded) == null, "Exclude iron from the family");
+        var mismatch = GTRecipeTypes.ASSEMBLER_RECIPES.get().recipeBuilder(CoreAE.id("ae_pattern_mismatch"))
+                .inputItems(Items.IRON_INGOT).outputItems(TagPrefix.plate, GTMaterials.Copper).duration(8).EUt(8).build();
+        helper.assertTrue(PatternHatches.expand(mismatch, models, plate) == null,
+                "An unrelated material conversion cannot match the same template");
         var pos = new BlockPos(2, 2, 2);
         helper.setBlock(pos, BuiltInRegistries.BLOCK.getValue(CoreAE.id("me_catalyst_pattern_buffer_v2")));
         var hatch = (PatternHatches.Buffer) helper.getLevel().getBlockEntity(helper.absolutePos(pos));

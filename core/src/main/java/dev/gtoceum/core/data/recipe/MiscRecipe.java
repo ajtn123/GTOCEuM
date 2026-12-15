@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes and 16 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes and 16 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -28,7 +28,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.BlockConversionRoomMa
 
 
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
-
+import dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.config.GTORules;
 
@@ -458,6 +458,11 @@ public final class MiscRecipe {
         PRIMITIVE_BLAST_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("steel_from_coke_block_wrought")).inputItems(block, WroughtIron)
                 .inputItems(block, Coke).outputItems(ingot, Steel, 9).outputItems(dust, Ash).duration(4050).save(CoreRecipes.output());
 
+        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("tempered_glass")).duration(60).EUt(VA[LV])
+                .inputItems(block, Glass)
+                .outputItems(GTBlocks.CASING_TEMPERED_GLASS.asItem())
+                .addCondition(RestrictedMachineCondition.multiblock())
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("pcb_coolant")).duration(200).EUt(VA[HV])
                 .inputFluids(PolychlorinatedBiphenyl, 750)

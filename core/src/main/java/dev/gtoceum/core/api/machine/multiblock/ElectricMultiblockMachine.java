@@ -22,7 +22,7 @@ public class ElectricMultiblockMachine extends WorkableElectricMultiblockMachine
 
     public ElectricMultiblockMachine(BlockEntityCreationInfo info,
                                      ToLongFunction<? super ElectricMultiblockMachine> parallelLimit) {
-        super(info);
+        super(info, new RecoverableRecipeLogic());
         this.parallelLimit = parallelLimit;
     }
 
@@ -30,6 +30,18 @@ public class ElectricMultiblockMachine extends WorkableElectricMultiblockMachine
                                      ToLongFunction<? super ElectricMultiblockMachine> parallelLimit) {
         super(info, recipeLogic);
         this.parallelLimit = parallelLimit;
+    }
+
+    @Override
+    public void formStructure(String name) {
+        super.formStructure(name);
+        if (getRecipeLogic() instanceof RecoverableRecipeLogic jobs) jobs.afterFormation(this);
+    }
+
+    @Override
+    public void invalidateStructure(String name) {
+        if (getRecipeLogic() instanceof RecoverableRecipeLogic jobs) jobs.beforeInvalidation();
+        super.invalidateStructure(name);
     }
 
     @Override

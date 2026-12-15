@@ -2,9 +2,24 @@
 
 Use `.\dev.ps1 status --json` for current omission groups. One source entry may expose another dependency after its first error is fixed. Counts measure the current reports and cannot predict how many entries a fix will unlock.
 
-1. **Research integration.** The optical bank test covers powered distribution and revocation for both assembly recipe types. Storage and thermal sampling use dedicated plants. Biology needs a full orbital run with changing radiation. The optical platform test covers a powered beam and obstruction. Test a full optical cycle under vacuum. Verify a complete MAX production cycle on the suprachronal controller.
-2. **Electrochemistry.** The [giant workstation](core-port.md#programmable-inputs) supports independent modes per programmable input. Heat conditions gate fuel preparation and recipe viewers display half-reaction ions. The Mega Wiremill test covers grouped input selection and job recovery on the shared scheduler.
-3. **Space progression.** Verify [space infrastructure](core-port.md#space-progression) in the interactive client. Test physical power distribution and coolant ingredient supply. Test receiver loads above six arrays, starting with Saturn. Exercise long-term sphere maintenance and storage recovery across chunk unloads.
-4. **AE2 storage.** Check [vault integration](core-ae.md) on large storage networks and verify upgrades across saves.
+## Framework checks
+
+Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack` for the staged integrations and reload checks. See [development commands](DEVELOPMENT.md) for profile selection.
+
+| Priority | Area | Checks |
+| --- | --- | --- |
+| P0 | Research | `gto_research_branches`, `gto_research_queue` and `gto_research_export` exercise prerequisites, carriers, powered banks and access revocation. `gto_max_production` crafts a MAX motor. Storage, thermal and optical hosts have standalone tests. Dedicated worlds run biology and optical cycles in orbit. |
+| P0 | AE2 | `gto_me_vault` exercises mixed storage and reformation. `ae_patterns` covers material families, exclusions and catalysts. `ae_addons` exercises interrupted returns. |
+| P0 | Machine jobs | `gto_threaded_wiremill`, `gto_programmable_inputs`, `gto_module_locks` and `gto_optional_structure` exercise input isolation, concurrent work, repairs and extension matching. |
+| P0 | Wireless | `gto_wireless_energy` exercises tower limits, losses, priorities and relay routing. Queue and export tests exercise team and channel changes on live optical endpoints. |
+| P1 | Advanced machines | `gto_swarm_tiers` forms both assembly lines, the PCB Factory and Nano Forge. `gto_nanite_module` runs a mounted polymer module. `gto_block_conversion` checks blocked inventory and partial stacks. |
+| P1 | Electrochemistry | `gto_electrochemistry`, `gto_electrochemical_workstation` and `gto_flow_fuel_cell` cover ion metadata, independent modes, membrane wear and charge cycles. |
+| P1 | Recipe rules | `gto_research_yield` checks team-specific circuit yield and controller restrictions. `gto_thermal_research`, `gto_optical_samples` and `gto_vacuum_and_gravity` check environmental conditions. |
+
+## Remaining integration work
+
+- Trace the survival supply of high-tier ingredients and add missing scan targets. The MAX and orbital fixtures supply ingredients and advance machine ticks directly.
+- Check [vault integration](core-ae.md) and wireless routing across a server restart with a large active network. Check physical power and coolant supply, receiver loads beyond six arrays and long-term sphere maintenance across chunk unloads.
+- Review the [machine](core-port-machines.md) and [recipe](core-port-recipes.md) inventories for unported controllers, hatches and content. The tests above cover representative implementations of the shared rules. They do not cover every upstream machine or every ingredient chain.
 
 GTOLib is private. Use observable GTOCore call sites and the pinned public APIs as references. Keep optional mod gaps separate from missing framework behavior. See [mod integration](mod-integration.md) before introducing dependencies. Schedule magic integration last.

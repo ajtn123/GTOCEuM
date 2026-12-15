@@ -35,6 +35,12 @@ public final class WirelessCommand {
             lines.forEach(player::sendSystemMessage);
             return lines.size();
         });
+        command.then(Commands.literal("map").executes(ctx -> {
+            var player = ctx.getSource().getPlayerOrException();
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                    WirelessGrid.get(player.level()).overview(player.getUUID()));
+            return 1;
+        }));
         command.then(Commands.literal("link").then(Commands.argument("target", DimensionArgument.dimension())
                 .executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();

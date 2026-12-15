@@ -87,7 +87,7 @@ public final class FuelCell {
         FlowFuelCellGenerator.electrolytes().forEach((material, density) -> {
             var electrolyteType = ElectrolyteType.WATER;
             FUEL_CELL_ENERGY_ABSORPTION_RECIPES.recipeBuilder(CoreRecipes.id(material.getId().getPath() + "_charge"))
-                    .addData(HalfReaction.KEY, HalfReaction.encode(electrolyteType, new IonAmount(Ions.HYDROXIDE, 1)))
+                    .addData(HalfReaction.KEY, HalfReaction.encode(electrolyteType, false, new IonAmount(Ions.HYDROXIDE, 1)))
                     .inputFluids(material.getFluid(GTOFluidStorageKey.ENERGY_RELEASE, 1))
                     .outputFluids(material.getFluid(GTOFluidStorageKey.ENERGY_STORAGE, 1))
                     .addData(GTORecipeDataKeys.CONVERTED_ENERGY, density)

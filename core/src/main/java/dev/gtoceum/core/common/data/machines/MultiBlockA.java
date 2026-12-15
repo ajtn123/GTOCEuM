@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 10 machines, 91 builder calls and 1 other statement.
+// - Left out until what they use is ported: 9 machines, 92 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -1617,6 +1617,52 @@ public final class MultiBlockA {
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
                     GTCEu.id("block/multiblock/implosion_compressor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> COMPONENT_ASSEMBLY_LINE = multiblock("component_assembly_line", "部件装配车间", TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(), GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER))
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.COMPONENT_ASSEMBLY_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .parallelizableOverclock()
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("component_assembly_line").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('B', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('C', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('D', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('E', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('F', blocks(GTOBlocks.MOLECULAR_CASING.get()))
+                            .where('G', blocks(GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get()))
+                            .where('H', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get()))
+                            .where('I', blocks(GTOBlocks.PRECISION_PROCESSING_MECHANICAL_CASING.get()))
+                            .where('J', GTOPredicates.frame(GTMaterials.HSLASteel))
+                            .wherePart('K', blocks(GTOBlocks.IRIDIUM_CASING.get())
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes())))
+                            .where('L', GTOPredicates.frame(GTMaterials.Naquadria))
+                            .where('M', blocks(GTBlocks.CASING_EXTREME_ENGINE_INTAKE.get()))
+                            .where('N', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('O', blocks(GTBlocks.HERMETIC_CASING_LuV.get()))
+                            .where('P', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('Q', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('R', blocks(GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.get()))
+                            .where('S', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('T', blocks(GTOBlocks.ZIRCONIA_CERAMIC_HIGH_STRENGTH_BENDING_RESISTANCE_MECHANICAL_BLOCK.get()))
+                            .where('U', GTOPredicates.light())
+                            .where('V', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('W', blocks(GTOBlocks.MACHINE_CASING_CIRCUIT_ASSEMBLY_LINE.get()))
+                            .where('X', blocks(GTOBlocks.SPACETIME_ASSEMBLY_LINE_UNIT.get()))
+                            .where('Y', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('Z', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('[', GTOPredicates.tierBlock(CALMAP, GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER))
+                            .where('\\', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/assembly_line"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_INTEGRATED_ORE_PROCESSOR = multiblock("advanced_integrated_ore_processor", "进阶集成矿石处理厂", CrossRecipeMultiblockMachine.createParallel(false, false, m -> Long.MAX_VALUE))

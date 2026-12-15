@@ -29,6 +29,9 @@ final class WirelessRoutingTest {
         nether.link(low);
         end.link(high);
         try {
+            var overview = end.overview(owner);
+            helper.assertTrue(overview.towers().size() == 1 && overview.links().size() == 2 &&
+                    end.overview(UUID.randomUUID()).links().isEmpty(), "Only show the team's live grid");
             helper.assertTrue(end.transfer(owner, GTValues.HV, 1024, true, tick) == 1024 &&
                     tower.stored().intValueExact() == 1024, "A two-hop deposit ignores line voltage");
             helper.assertTrue(end.transfer(owner, GTValues.MV, 1, false, tick) == 0 &&

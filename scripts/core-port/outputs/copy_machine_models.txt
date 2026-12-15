@@ -1,4 +1,5 @@
 src/main/resources/assets/gtoceum_core/blockstates/absolute_baryonic_perfection_purification_unit.json
+src/main/resources/assets/gtoceum_core/blockstates/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
@@ -33,6 +34,7 @@ src/main/resources/assets/gtoceum_core/blockstates/clarifier_purification_unit.j
 src/main/resources/assets/gtoceum_core/blockstates/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/cold_ice_freezer.json
 src/main/resources/assets/gtoceum_core/blockstates/component_assembler.json
+src/main/resources/assets/gtoceum_core/blockstates/component_assembly_line.json
 src/main/resources/assets/gtoceum_core/blockstates/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/blockstates/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/blockstates/computational_data_holder.json
@@ -402,6 +404,7 @@ src/main/resources/assets/gtoceum_core/blockstates/mv_wireless_output_hatch_4a.j
 src/main/resources/assets/gtoceum_core/blockstates/mv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/nanites_circuit_assembly_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/nanites_integrated_processing_center.json
+src/main/resources/assets/gtoceum_core/blockstates/nano_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_activator.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_compressor.json
@@ -471,6 +474,7 @@ src/main/resources/assets/gtoceum_core/blockstates/orbital_smelting_facility.jso
 src/main/resources/assets/gtoceum_core/blockstates/ore_extraction_module.json
 src/main/resources/assets/gtoceum_core/blockstates/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/particle_stream_matrix_filling_machine.json
+src/main/resources/assets/gtoceum_core/blockstates/pcb_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/ph_sensor.json
@@ -895,6 +899,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_wireless_output_hatch_64a
 src/main/resources/assets/gtoceum_core/blockstates/zpm_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/absolute_baryonic_perfection_purification_unit.json
+src/main/resources/assets/gtoceum_core/items/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/items/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
@@ -929,6 +934,7 @@ src/main/resources/assets/gtoceum_core/items/clarifier_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/cold_ice_freezer.json
 src/main/resources/assets/gtoceum_core/items/component_assembler.json
+src/main/resources/assets/gtoceum_core/items/component_assembly_line.json
 src/main/resources/assets/gtoceum_core/items/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/items/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/items/computational_data_holder.json
@@ -1298,6 +1304,7 @@ src/main/resources/assets/gtoceum_core/items/mv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/mv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/nanites_circuit_assembly_factory.json
 src/main/resources/assets/gtoceum_core/items/nanites_integrated_processing_center.json
+src/main/resources/assets/gtoceum_core/items/nano_forge.json
 src/main/resources/assets/gtoceum_core/items/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/items/neutron_activator.json
 src/main/resources/assets/gtoceum_core/items/neutron_compressor.json
@@ -1367,6 +1374,7 @@ src/main/resources/assets/gtoceum_core/items/orbital_smelting_facility.json
 src/main/resources/assets/gtoceum_core/items/ore_extraction_module.json
 src/main/resources/assets/gtoceum_core/items/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/particle_stream_matrix_filling_machine.json
+src/main/resources/assets/gtoceum_core/items/pcb_factory.json
 src/main/resources/assets/gtoceum_core/items/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/items/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/ph_sensor.json
@@ -1795,6 +1803,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_pe
 src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_perfection_purification_unit/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_perfection_purification_unit/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_perfection_purification_unit/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_heat_hatch.json
@@ -1921,6 +1930,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/
 src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/component_assembler/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembly_line.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembly_line/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembly_line/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembly_line/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/component_assembly_line/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/compound_distillation_fractionator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/compound_distillation_fractionator/part_1.json
@@ -3184,6 +3198,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/nanites_integrated_p
 src/main/resources/assets/gtoceum_core/models/block/machine/nanites_integrated_processing_center/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nanites_integrated_processing_center/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nanites_integrated_processing_center/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_forge.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_forge/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_forge/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_forge/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/nano_forge/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_1.json
@@ -3397,6 +3416,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matr
 src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matrix_filling_machine/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matrix_filling_machine/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/particle_stream_matrix_filling_machine/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_1.json
@@ -4703,6 +4727,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scann
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_3.json
 src/main/resources/assets/gtoceum_core/models/item/absolute_baryonic_perfection_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/item/advanced_assembly_line.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
@@ -4737,6 +4762,7 @@ src/main/resources/assets/gtoceum_core/models/item/clarifier_purification_unit.j
 src/main/resources/assets/gtoceum_core/models/item/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/cold_ice_freezer.json
 src/main/resources/assets/gtoceum_core/models/item/component_assembler.json
+src/main/resources/assets/gtoceum_core/models/item/component_assembly_line.json
 src/main/resources/assets/gtoceum_core/models/item/compound_distillation_fractionator.json
 src/main/resources/assets/gtoceum_core/models/item/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/models/item/computational_data_holder.json
@@ -5106,6 +5132,7 @@ src/main/resources/assets/gtoceum_core/models/item/mv_wireless_output_hatch_4a.j
 src/main/resources/assets/gtoceum_core/models/item/mv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/nanites_circuit_assembly_factory.json
 src/main/resources/assets/gtoceum_core/models/item/nanites_integrated_processing_center.json
+src/main/resources/assets/gtoceum_core/models/item/nano_forge.json
 src/main/resources/assets/gtoceum_core/models/item/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_activator.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_compressor.json
@@ -5175,6 +5202,7 @@ src/main/resources/assets/gtoceum_core/models/item/orbital_smelting_facility.jso
 src/main/resources/assets/gtoceum_core/models/item/ore_extraction_module.json
 src/main/resources/assets/gtoceum_core/models/item/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/particle_stream_matrix_filling_machine.json
+src/main/resources/assets/gtoceum_core/models/item/pcb_factory.json
 src/main/resources/assets/gtoceum_core/models/item/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/models/item/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/ph_sensor.json

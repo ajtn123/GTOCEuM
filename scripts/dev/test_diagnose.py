@@ -4,11 +4,15 @@ from diagnose import analyze
 
 class DiagnoseTests(unittest.TestCase):
     def test_known_pack_warnings_are_separate_and_pass(self):
-        warning = "Couldn't parse data file 'gtoceum_core:shaped/steam_bath': Missing tag: 'c:screws/rubber'\n"
+        warning = "GTOCEuM Core names a missing block farmersdelight:rich_soil\n"
         r = analyze(warning * 2 + "INFO All 53 required tests passed :)")
         self.assertEqual(r["status"], "passed")
         self.assertEqual((len(r["known"]), r["known"][0]["count"], r["tests"]["passed"]), (1, 2, 53))
-        self.assertEqual(analyze(warning.replace('steam_bath', 'new_machine'))['status'], 'failed')
+        self.assertEqual(analyze(warning.replace('rich_soil', 'new_block'))['status'], 'failed')
+
+    def test_missing_steam_machine_ingredients_are_regressions(self):
+        warning = "Couldn't parse data file 'gtoceum_core:shaped/steam_bath': Missing tag: 'c:screws/rubber'\n"
+        self.assertEqual(analyze(warning)['status'], 'failed')
 
     def test_empty_and_reloads(self):
         self.assertEqual(analyze('')['status'], 'incomplete')

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "gtoceum_core:nanite_room",
+  "max_ticks": 100,
+  "function": "gtoceum_core:gto_nanite_module"
+}

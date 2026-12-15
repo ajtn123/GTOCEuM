@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:advanced_assembly_line",
+  "variants": {
+    "": {
+      "model": "gtceu:block/solid_machine_casing"
+    }
+  }
+}

@@ -48,11 +48,11 @@ final class OpticalTemplateTest {
         var templates = ResearchTemplate.templates(level.recipeAccess().recipeMap())
                 .filter(r -> ResearchTemplate.exportName(r).startsWith("suprachronal_assembly_line/")).toList();
         helper.assertTrue(templates.stream().filter(r -> ResearchTemplate.exportName(r).startsWith(
-                        "suprachronal_assembly_line/max_")).count() == 8 &&
+                        "suprachronal_assembly_line/max_")).count() == 9 &&
                         templates.stream().filter(r -> ResearchTemplate.exportName(r).startsWith(
                                 "suprachronal_assembly_line/suprachronal_circuit_")).count() == 15 &&
                         ResearchTemplate.exportName(motor).equals("electric_motor_luv"),
-                "List eight MAX components and fifteen suprachronal circuit templates alongside the original short names");
+                "List nine MAX components and fifteen suprachronal circuit templates alongside the original short names");
         var max = templates.stream().filter(r -> ResearchTemplate.exportName(r).equals(
                 "suprachronal_assembly_line/max_electric_motor")).findFirst().orElseThrow();
         var blank = GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT.asStack();
@@ -162,7 +162,11 @@ final class OpticalTemplateTest {
         return gate.check(recipe, line.getRecipeLogic());
     }
 
-    private static DataBankMachine buildBank(GameTestHelper helper, BlockPos center) {
+    static DataBankMachine buildBank(GameTestHelper helper, BlockPos center) {
+        return buildBank(helper, center, false);
+    }
+
+    static DataBankMachine buildBank(GameTestHelper helper, BlockPos center, boolean wireless) {
         var level = helper.getLevel();
         for (int x = -2; x <= 2; x++) for (int y = -1; y <= 1; y++) for (int z = 0; z <= 2; z++) {
             var pos = center.offset(x, y, z);
@@ -174,7 +178,8 @@ final class OpticalTemplateTest {
                 if (x == -1) block = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock();
             }
             if (x == 0 && z == 2) {
-                if (y == -1) block = GTResearchMachines.DATA_HATCH_TRANSMITTER.get().getBlock();
+                if (y == -1) block = wireless ? GTOMachines.WIRELESS_DATA_HATCH_TRANSMITTER.get().getBlock() :
+                        GTResearchMachines.DATA_HATCH_TRANSMITTER.get().getBlock();
                 if (y == 0) block = GTResearchMachines.DATA_ACCESS_HATCH.get().getBlock();
             }
             level.setBlockAndUpdate(pos, block.defaultBlockState());

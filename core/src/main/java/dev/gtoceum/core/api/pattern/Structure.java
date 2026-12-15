@@ -55,8 +55,7 @@ public final class Structure {
         private Symbols symbols = Symbols.create();
         @Nullable
         private Slot tower;
-        private Slot extension;
-        private PortKey output;
+        private final Map<PortKey, Slot> extensions = new java.util.LinkedHashMap<>();
 
         private Builder(Piece root) {
             this.root = root;
@@ -77,9 +76,8 @@ public final class Structure {
                     }
                 }
                 tower = slot;
-            } else if (slot.extension != null && slot.key != null) {
-                extension = slot;
-                output = port;
+            } else if ((slot.extension != null || slot.alternatives != null) && slot.key != null) {
+                extensions.put(port, slot);
             }
             return this;
         }
@@ -116,10 +114,8 @@ public final class Structure {
             }
             IBlockPattern pattern = builder.build();
             if (tower != null) TOWERS.put(pattern, root.aisles.size());
-            if (extension != null && tower == null && pattern instanceof BlockPattern base) {
-                var joined = OptionalPattern.join(root, output, extension);
-                if (joined != null && Structure.root(joined).symbols(symbols).build() instanceof BlockPattern expanded)
-                    return new OptionalPattern(base, expanded, extension.key.nameKey());
+            if (!extensions.isEmpty() && tower == null && pattern instanceof BlockPattern base) {
+                return OptionalPattern.compile(base, root, extensions, symbols);
             }
             return pattern;
         }

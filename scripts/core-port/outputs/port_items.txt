@@ -272,6 +272,7 @@ src/main/resources/assets/gtoceum_core/items/max_4a_wireless_energy_receive_cove
 src/main/resources/assets/gtoceum_core/items/max_conveyor_module.json
 src/main/resources/assets/gtoceum_core/items/max_electric_motor.json
 src/main/resources/assets/gtoceum_core/items/max_electric_piston.json
+src/main/resources/assets/gtoceum_core/items/max_electric_pump.json
 src/main/resources/assets/gtoceum_core/items/max_emitter.json
 src/main/resources/assets/gtoceum_core/items/max_field_generator.json
 src/main/resources/assets/gtoceum_core/items/max_integrated_control_core.json
@@ -820,6 +821,7 @@ src/main/resources/assets/gtoceum_core/models/item/martian_raptor_liver.json
 src/main/resources/assets/gtoceum_core/models/item/max_conveyor_module.json
 src/main/resources/assets/gtoceum_core/models/item/max_electric_motor.json
 src/main/resources/assets/gtoceum_core/models/item/max_electric_piston.json
+src/main/resources/assets/gtoceum_core/models/item/max_electric_pump.json
 src/main/resources/assets/gtoceum_core/models/item/max_emitter.json
 src/main/resources/assets/gtoceum_core/models/item/max_field_generator.json
 src/main/resources/assets/gtoceum_core/models/item/max_integrated_control_core.json

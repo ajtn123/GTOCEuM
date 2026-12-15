@@ -7,11 +7,6 @@ import sys
 from pathlib import Path
 
 # Keep the allowlist narrow. A missing tag on a different recipe is a new problem.
-BASELINE = {
-    "steam_bath": "c:screws/rubber",
-    "steam_separator": "c:gears/rubber",
-    "steam_ore_washer": "c:screws/rubber",
-}
 FAILURE = re.compile(r"(?i)BUILD FAILED|Execution failed for task|Compilation failed|FAILURE:|"
                      r"^\S.*\.java:(?:\d+:)? (?:error|错误)|^error:|^e: |^错误|编译失败|测试失败|"
                      r"^\w+Error:|^Caused by: .*Exception:|^Traceback \(most recent call last\):|"
@@ -22,9 +17,6 @@ RECIPE = re.compile(r'Added (\d+) recipes ported from GTOCore')
 
 
 def baseline(line):
-    for name, tag in BASELINE.items():
-        if f"gtoceum_core:shaped/{name}'" in line and f"Missing tag: '{tag}'" in line:
-            return f"{name} missing {tag}"
     if m := re.search(r'names a missing item gtoceum_core:(algae_access_hatch|pigment_mixer)\s*$', line):
         return 'Missing item ' + m[1]
     if m := re.search(r'names a missing block (ad_astra:steel_block|farmersdelight:rich_soil|'

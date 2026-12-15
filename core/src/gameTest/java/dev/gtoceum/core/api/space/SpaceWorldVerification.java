@@ -53,6 +53,10 @@ public final class SpaceWorldVerification {
                 if (checked != (SpaceBody.MARS.installed() ? 13 : 12)) failures.add("Checked " + checked + " worlds");
                 server.submit(() -> SpaceTravelTest.flight(server.overworld(), server.getLevel(SpaceBody.MOON.surface()))).join();
                 server.submit(() -> StationTest.verify(server.overworld(), server.getLevel(SpaceBody.EARTH.orbit()))).join();
+                var orbit = server.submit(() -> server.getLevel(SpaceBody.EARTH.orbit())).join();
+                var optics = server.submit(() -> OrbitalResearchTest.optics(orbit, java.util.UUID.randomUUID())).join();
+                waitForGrid(server);
+                server.submit(optics).join();
                 var moon = server.submit(() -> server.getLevel(SpaceBody.MOON.surface())).join();
                 // Allow AE2 to discover the drive, power its grid and tick the bus.
                 try {

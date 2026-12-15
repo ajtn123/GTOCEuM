@@ -272,7 +272,16 @@ final class StationTest {
         for (var machine : java.util.List.of(SpaceInfrastructure.SMELTER, SpaceInfrastructure.FORGE,
                 SpaceInfrastructure.NANO, SpaceInfrastructure.DRONES, SpaceInfrastructure.BIO, SpaceInfrastructure.PRINTER)) {
             pos = pos.above(7);
-            form(orbit, pos, machine.get(), owner);
+            var host = form(orbit, pos, machine.get(), owner);
+            if (machine == SpaceInfrastructure.BIO) {
+                var front = host.getFrontFacing();
+                place(orbit, pos.relative(front), SpaceInfrastructure.DOCK.get(), owner);
+                var station = place(orbit, pos.relative(front, 2), SpaceInfrastructure.CORE.get(), owner);
+                place(orbit, pos.relative(front, 3), SpaceInfrastructure.ENVIRONMENT.get(), owner);
+                station.energyContainer.changeEnergy(30000);
+                station.supply();
+                OrbitalResearchTest.biology(orbit, (OrbitalMachine) host, owner);
+            }
         }
     }
 

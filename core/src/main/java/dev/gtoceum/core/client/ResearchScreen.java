@@ -119,11 +119,13 @@ public final class ResearchScreen extends Screen {
             onClose();
         });
         if (!view.slots().isEmpty()) {
-            button(x, bottom - 24, w - 135, Component.literal("#" + (slot + 1) + "  " + view.slots().get(slot)), () -> {
+            var center = view.slots().get(slot);
+            var target = center.target().map(n -> n.getSerializedName()).orElse("—");
+            button(x, bottom - 24, w - 135, Component.literal("#" + (slot + 1) + "  " + center.location() + "  " + target), () -> {
                 slot = (slot + 1) % view.slots().size();
                 rebuildWidgets();
             });
-            boolean idle = view.slots().get(slot).endsWith("—");
+            boolean idle = center.target().isEmpty();
             if (!idle || available(selected)) button(end - 120, bottom - 24, 120, label(idle ? "start" : "cancel"), () -> {
                 command(idle ? "start " + (slot + 1) + " " + selected.node().getSerializedName() : "cancel " + (slot + 1));
                 command("tree");

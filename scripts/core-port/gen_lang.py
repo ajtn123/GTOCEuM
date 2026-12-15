@@ -230,6 +230,9 @@ def ae_integration(en, zh):
         'gtoceum_core.ae.no_orders': ("No additional craftable materials needed", "无需再合成材料"),
         'gtoceum_core.ae.unavailable': ("%s × %s cannot be ordered automatically", "无法自动请求 %s × %s"),
         'gtoceum_core.ae.wildcard': ("Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes.", "将通配符单独设为处理样板的输入或输出。连接的机器提供匹配配方。"),
+        'gtoceum_core.ae.exclusions': ("Excluded materials %s", "已排除材料 %s"),
+        'gtoceum_core.ae.excluded': ("Excluded %s from wildcard patterns", "已从通配符样板中排除 %s"),
+        'gtoceum_core.ae.included': ("Allowed %s in wildcard patterns", "已在通配符样板中允许 %s"),
         'gtoceum_core.ae.catalyst': ("Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.", "将可重复使用的催化剂放入共享槽，不要将其编码为样板输入。"),
     }
     for tier, size in enumerate((1, 4, 16, 64, 256), 1):
@@ -344,8 +347,14 @@ def main():
     en[f'{NS}.hatch.duration'] = 'Recipe duration %s%%'
     zh[f'{NS}.hatch.duration'] = '配方耗时 %s%%'
     en[f'{NS}.beam.required'] = 'Beam %s–%s nm at intensity %s or higher'
+    en[f'{NS}.restricted_machine'] = 'Requires %s'
+    zh[f'{NS}.restricted_machine'] = '需要%s'
     zh[f'{NS}.beam.required'] = '光束 %s–%s nm，强度至少 %s'
     en[f'{NS}.wireless.channel'] = 'Wireless channel %s'
+    en[f'{NS}.grid.empty'] = 'No loaded towers or repeaters. Form a wireless energy substation to supply this dimension.'
+    zh[f'{NS}.grid.empty'] = '没有已加载的能源塔或中继器。组装无线能源变电站以向此维度供电。'
+    en[f'{NS}.grid.count'] = '%s links    %s towers    %s / %s'
+    zh[f'{NS}.grid.count'] = '%s 条连接    %s 座能源塔    %s / %s'
     zh[f'{NS}.wireless.channel'] = '无线频道 %s'
     en[f'{NS}.flotation.repeat'] = 'Repeat recipes across threads %s'
     zh[f'{NS}.flotation.repeat'] = '多线程重复配方 %s'

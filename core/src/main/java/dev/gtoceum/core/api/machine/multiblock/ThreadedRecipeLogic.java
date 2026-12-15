@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import net.minecraft.network.chat.Component;
@@ -19,7 +18,7 @@ import java.util.Map;
  * The first job owns Modern's status, subscription and progress display. Additional jobs run on the
  * same server tick. Each is a private, pre-rolled recipe whose duration counts down to completion.
  */
-public class ThreadedRecipeLogic extends RecipeLogic {
+public class ThreadedRecipeLogic extends RecoverableRecipeLogic {
     public interface ThreadPolicy {
         int threadLimit();
         boolean allowRepeatedRecipes();
@@ -38,10 +37,6 @@ public class ThreadedRecipeLogic extends RecipeLogic {
 
     @SaveField
     private final List<GTRecipe> additional = new ArrayList<>();
-    @SaveField
-    private final List<GTRecipe> interrupted = new ArrayList<>();
-    @SaveField
-    private int interruptedProgress;
     private boolean adding;
     private boolean searchPending = true;
 
@@ -49,30 +44,20 @@ public class ThreadedRecipeLogic extends RecipeLogic {
         return additional.size() + (isActive() ? 1 : 0);
     }
 
-    // Modern clears recipe state on a broken structure. Keep the paid, pre-rolled work on
-    // the same controller so rebuilding never consumes a second batch or rerolls outputs.
+    @Override
     void beforeInvalidation() {
         groups.clear();
-        if (isRemote() || lastRecipe == null || !isActive() || !interrupted.isEmpty()) return;
-        interruptedProgress = progress;
-        interrupted.add(lastRecipe);
-        interrupted.addAll(additional);
+        super.beforeInvalidation();
     }
 
+    @Override
     void afterFormation(WorkableMultiblockMachine machine) {
         groups.form(machine);
-        if (!machine.isFormed() || machine.isRemote() || interrupted.isEmpty()) return;
-        lastRecipe = interrupted.removeFirst();
-        lastUnrolledRecipe = lastRecipe.copy();
-        duration = lastRecipe.duration;
-        progress = interruptedProgress;
-        isActive = true;
-        additional.addAll(interrupted);
-        interrupted.clear();
-        if (!isSuspend()) setStatus(Status.WORKING);
-        getSyncDataHolder().resyncAllFields();
-        updateTickSubscription();
+        super.afterFormation(machine);
     }
+
+    @Override protected void saveOtherJobs(List<GTRecipe> jobs) { jobs.addAll(additional); }
+    @Override protected void restoreOtherJobs(List<GTRecipe> jobs) { additional.addAll(jobs); }
 
     @Override
     public void findAndHandleRecipe() {

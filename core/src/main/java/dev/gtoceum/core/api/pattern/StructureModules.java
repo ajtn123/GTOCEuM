@@ -18,7 +18,7 @@ public final class StructureModules {
     private StructureModules() {}
 
     public static boolean has(MultiblockControllerMachine machine, String moduleNameKey) {
-        return machine.isFormed() && moduleNameKey.equals(OptionalPattern.active(machine.getDefaultPatternState()));
+        return machine.isFormed() && OptionalPattern.active(machine.getDefaultPatternState()).contains(moduleNameKey);
     }
 
     /** Records that the recipe needs the module, named by its language key, as the machine's recipe failure. */

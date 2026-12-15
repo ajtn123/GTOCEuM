@@ -8,12 +8,13 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+
+import dev.gtoceum.core.api.electrochemistry.HalfReaction;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.electrochemistry.ElectrolyteType;
@@ -120,6 +121,16 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("preoxidized_atomic_pan_fiber"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.SUPERCRITICAL_FLUID, false, new IonAmount(Ions.SUPERCRITICAL_OXYGEN, 1)))
+                .inputItems(GTOItems.ATOMIC_PAN_FIBER, 2)
+                .notConsumable(TagPrefix.plateDouble, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 8)
+                .outputItems(GTOItems.PREOXIDIZED_ATOMIC_PAN_FIBER, 2)
+                .inputFluids(GTMaterials.Oxygen.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SupercriticalCarbonDioxide, 100)
+                .EUt(500000)
+                .duration(200)
+                .save(CoreRecipes.output());
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("graphitized_atomic_pan_fiber"))
                 .inputItems(GTOItems.PREOXIDIZED_ATOMIC_PAN_FIBER, 2)
                 .inputItems(dust, Carbon, 16)
@@ -185,6 +196,36 @@ public class CompositeMaterialsProcessing {
                 .outputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T600CarbonFiber)
                 .inputFluids(GTMaterials.ReinforcedEpoxyResin, 1000)
                 .EUt(1900)
+                .duration(200)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("t900_carbon_fiber_tow_carbon_fibres"))
+                .inputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T800CarbonFiber, 4)
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.SUPERCRITICAL_FLUID, false, new IonAmount(Ions.SUPERCRITICAL_OXYGEN, 1)))
+                .notConsumable(TagPrefix.plateDouble, GTMaterials.YttriumBariumCuprate, 8)
+                .outputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T900CarbonFiber, 4)
+                .inputFluids(GTMaterials.Neon.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SupercriticalCarbonDioxide, 20)
+                .EUt(5000)
+                .duration(200)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("t1000_carbon_fiber_tow_carbon_fibres"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.SUPERCRITICAL_FLUID, false, new IonAmount(Ions.SUPERCRITICAL_OXYGEN, 1)))
+                .inputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T800CarbonFiber, 2)
+                .notConsumable(TagPrefix.plateDouble, GTMaterials.IndiumTinBariumTitaniumCuprate, 8)
+                .outputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T1000CarbonFiber, 2)
+                .inputFluids(GTMaterials.Argon.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SupercriticalCarbonDioxide, 100)
+                .EUt(5000)
+                .duration(200)
+                .save(CoreRecipes.output());
+        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("t1500_carbon_fiber_tow_carbon_fibres"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.SUPERCRITICAL_FLUID, false, new IonAmount(Ions.SUPERCRITICAL_OXYGEN, 1)))
+                .inputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T1200CarbonFiber, 2)
+                .notConsumable(TagPrefix.plateDouble, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 8)
+                .outputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T1500CarbonFiber, 2)
+                .inputFluids(GTOMaterials.Orichalcum.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .inputFluids(GTOMaterials.SupercriticalCarbonDioxide, 400)
+                .EUt(500000)
                 .duration(200)
                 .save(CoreRecipes.output());
 

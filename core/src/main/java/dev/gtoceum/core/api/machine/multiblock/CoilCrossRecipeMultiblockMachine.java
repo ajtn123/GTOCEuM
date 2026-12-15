@@ -37,18 +37,6 @@ public class CoilCrossRecipeMultiblockMachine extends CoilMultiblockMachine {
     private GroupedInputs groups() { return ((ThreadedRecipeLogic) getRecipeLogic()).groups; }
 
     @Override
-    public void formStructure(String name) {
-        super.formStructure(name);
-        ((ThreadedRecipeLogic) getRecipeLogic()).afterFormation(this);
-    }
-
-    @Override
-    public void invalidateStructure(String name) {
-        ((ThreadedRecipeLogic) getRecipeLogic()).beforeInvalidation();
-        super.invalidateStructure(name);
-    }
-
-    @Override
     public void onPartUnload() {
         groups().clear();
         super.onPartUnload();

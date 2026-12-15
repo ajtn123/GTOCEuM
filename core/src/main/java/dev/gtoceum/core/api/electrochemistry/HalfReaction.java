@@ -67,7 +67,11 @@ public final class HalfReaction {
     }
 
     public static CompoundTag encode(ElectrolyteType electrolyte, IonAmount... ions) {
-        return encode(builder(electrolyte).ions(ions).build());
+        return encode(electrolyte, false, ions);
+    }
+
+    public static CompoundTag encode(ElectrolyteType electrolyte, boolean fuel, IonAmount... ions) {
+        return encode(builder(electrolyte).fuel(fuel).ions(ions).build());
     }
 
     public static CompoundTag encode(HalfReaction half) {

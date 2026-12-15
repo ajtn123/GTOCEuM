@@ -4,7 +4,7 @@ package dev.gtoceum.core.api.machine.trait;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeCapabilityHolder;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
-import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import dev.gtoceum.core.api.machine.multiblock.RecoverableRecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.ActionResult;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * A recipe logic for GTOCore's machines that burn a fluid every second they run, such as the Blaze Blast Furnace's
  * blaze: it waits, as GTOLib's machines did, while there is too little.
  */
-public class FluidUpkeepRecipeLogic extends RecipeLogic {
+public class FluidUpkeepRecipeLogic extends RecoverableRecipeLogic {
 
     /** A machine that burns a fluid every second it runs. */
     public interface Machine extends IRecipeCapabilityHolder, IRecipeLogicMachine {
