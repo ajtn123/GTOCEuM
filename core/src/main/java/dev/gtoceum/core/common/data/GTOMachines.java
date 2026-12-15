@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 55 machines, 86 builder calls and 4 other statements.
+// - Left out until what they use is ported: 53 machines, 86 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -545,6 +545,14 @@ public final class GTOMachines {
             .allowCoverOnFront(false)
             .register();
 
+    public static final MachineEntry<MachineDefinition> SPOOL_HATCH = machine("spool_hatch", "线轴仓", SpoolHatchPartMachine::new)
+            .tier(IV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("radiation_hatch")
+            .allowCoverOnFront(true)
+            .register();
+
     public static final MachineEntry<MachineDefinition> ROTOR_HATCH = machine("rotor_hatch", "转子仓", h -> new ItemPartMachine(h, 1, i -> TurbineRotorBehaviour.getBehaviour(i) != null))
             .tier(EV)
             .allRotation()
@@ -605,6 +613,13 @@ public final class GTOMachines {
             .overlayTieredHullRenderer("catalyst_hatch")
             .abilities(GTOPartAbility.CATALYST_HATCH)
             .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> MACHINE_ACCESS_INTERFACE = machine("machine_access_interface", "机器访问接口", MachineAccessInterfacePartMachine::new)
+            .tier(IV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .workableTieredHullRenderer(GTCEu.id("block/machine/part/data_access_hatch"))
             .register();
 
     public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)

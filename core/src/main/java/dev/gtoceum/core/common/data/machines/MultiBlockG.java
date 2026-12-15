@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 17 machines and 26 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 15 machines and 34 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -21,6 +21,10 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
@@ -294,6 +298,36 @@ public final class MultiBlockG {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_palladium_substation"), GTCEu.id("block/multiblock/power_substation"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition>[] PROCESSING_ARRAY = registerTieredMultis("processing_array", t -> GTOValues.VNFR[t] + "处理阵列",
+            ProcessingArrayMachine::new, (tier, builder) -> builder
+                    .langValue(VN[tier] + " Processing Array")
+                    .nonYAxisRotation()
+                    .recipeTypes(DUMMY_RECIPES)
+                    .specialParallelizableTooltips()
+                    .laserTooltips()
+                    .upgradable()
+                    .block(() -> ProcessingArrayMachine.getCasingState(tier))
+                    .shape(Shapes.box(0.001, 0.001, 0.001, 0.999, 0.999, 0.999))
+                    .structure(definition -> Structure
+                            .root(MultiBlockFileReader.piece(definition.getName()).build())
+                            .symbols(Symbols.create()
+                                    .where('S', controller(definition))
+                                    .wherePart('X', blocks(ProcessingArrayMachine.getCasingState(tier))
+                                            .setMinGlobalLimited(6)
+                                            .or(abilities(IMPORT_ITEMS))
+                                            .or(abilities(EXPORT_ITEMS))
+                                            .or(abilities(IMPORT_FLUIDS))
+                                            .or(abilities(EXPORT_FLUIDS))
+                                            .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(1))
+                                            .or(abilities(INPUT_LASER).setMaxGlobalLimited(1))
+                                            .or(machines(GTOMachines.MACHINE_ACCESS_INTERFACE.get()).setExactLimit(1))
+                                            .or(abilities(MAINTENANCE).setExactLimit(1)))
+                                    .where('C', GTOPredicates.glass())
+                                    .where('#', air()))
+                            .build())
+                    .workableCasingRenderer(tier == IV ? GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel") : GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), GTCEu.id("block/multiblock/gcym/large_assembler"))
+                    .register(),
+            IV, LuV);
     public static final MachineEntry<MultiblockMachineDefinition> SINTERING_FURNACE = multiblock("sintering_furnace", "烧结炉", CoilMultiblockMachine.createCoilMachine(false, true))
             .nonYAxisRotation()
             .parallelizableTooltips()
@@ -338,6 +372,60 @@ public final class MultiBlockG {
                             .where('F', blocks(GTOBlocks.COMPRESSOR_PIPE_CASING.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"), GTCEu.id("block/multiblock/gcym/large_material_press"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DRAWING_TOWER = multiblock("drawing_tower", "拉丝塔", DrawingTowerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DRAWING_RECIPES)
+            .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
+            .structure(definition -> {
+                var symbols = Symbols.create()
+                        .where('A', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                        .where('M', abilities(IMPORT_ITEMS).setExactLimit(1))
+                        .wherePart('N', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
+                                .or(abilities(EXPORT_ITEMS))
+                                .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                .or(abilities(MAINTENANCE).setExactLimit(1)))
+                        .where('B', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                        .where('C', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                        .where('c', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                        .where('D', blocks(GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get()))
+                        .where('E', GTOPredicates.frame(GTMaterials.TungstenSteel))
+                        .where('F', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                        .where('G', heatingCoils())
+                        .where('H', controller(definition))
+                        .where('I', machines(GTOMachines.SPOOL_HATCH.get()));
+                var base = Piece.start(BACK, RIGHT, UP)
+                        .aisle("NNNNNNNN", "NAAAAAAN", "NAAAAAAN", "NAAAAAAN", "NNNNNNNN")
+                        .aisle("NNNNNNNN", "NAFA   N", "HCC    N", "NAFA   N", "NNNNNNNN")
+                        .aisle(" AAAAAAA", " AFA   A", " CC B  A", " AFA   A", " AAAAAAA")
+                        .aisle(" AAAAAAA", " AFFF  A", " CCBBB A", " AFFF  A", " AAAIAAA")
+                        .aisle("  AAAAAA", "  AAA  A", "  C B  A", "  AAA  A", "  AAAAAA")
+                        .aisle("   AABAA", "   A   A", "   B   A", "   A   A", "   AABAA")
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var layer = Piece.start(BACK, RIGHT, UP)
+                        .aisle("   CCBCC", "   C   C", "   B   B", "   C   C", "   CCBcC")
+                        .portBefore(PortKey.IN)
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var top = Piece.start(BACK, RIGHT, UP)
+                        .aisle("   AAAAA", "   A   A", "   A   A", "   A   A", "   AAAAA")
+                        .aisle("   DDADD", "   DGGGD", "   AG GA", "   DGGGD", "   DDADD")
+                        .aisle("   DDADD", "   DGGGD", "   AG GA", "   DGGGD", "   DDADD")
+                        .aisle("   AAAAA", "   A   A", "   A   A", "   A   A", "   AAAAA")
+                        .aisle("   DDEDD", "   D   D", "   E   E", "   D   D", "   DDEDD")
+                        .aisle("   DDEDD", "   D   D", "   E   E", "   D   D", "   DDEDD")
+                        .aisle("   DDEDD", "   DDEDD", "   EEEEE", "   DDEDD", "   DDEDD")
+                        .aisle("   AAAAA", "   AAAAA", "   AAMAA", "   AAAAA", "   AAAAA")
+                        .portBefore(PortKey.IN)
+                        .build();
+                return Structure.root(base)
+                        .symbols(symbols)
+                        .atPort(PortKey.OUT, Towers.layers(layer, top, DrawingTowerMachine.LAYERS, 16, 96))
+                        .build();
+            })
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/large_miner"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ROCKET_ASSEMBLER = multiblock("rocket_assembler", "火箭装配机", ElectricMultiblockMachine::new)

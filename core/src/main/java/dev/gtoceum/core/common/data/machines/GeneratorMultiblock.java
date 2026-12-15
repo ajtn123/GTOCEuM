@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines, 12 builder calls and 4 other statements.
+// - Left out until what they use is ported: 4 machines, 14 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -301,6 +301,31 @@ public final class GeneratorMultiblock {
             .workableCasingRenderer(GtoceumCore.id("block/casings/enhance_hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> GENERATOR_ARRAY = multiblock("generator_array", "发电阵列", GeneratorArrayMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .generator()
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .shape(Shapes.box(0.001, 0.001, 0.001, 0.999, 0.999, 0.999))
+            .structure(definition -> Structure
+                    .root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("XXX", "CCC", "XXX")
+                            .aisle("XXX", "C#C", "XXX")
+                            .aisle("XSX", "CCC", "XXX")
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .wherePart('X', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(4))
+                                    .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('#', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/processing_array"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> FUEL_CELL_GENERATOR = multiblock("fuel_cell_generator", "液流燃料电池", FlowFuelCellGenerator::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES, GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)
@@ -337,6 +362,7 @@ public final class GeneratorMultiblock {
                             .where('Q', blocks(GTBlocks.BATTERY_EMPTY_TIER_II.get()))
                             .where('R', blocks(GTBlocks.FUSION_GLASS.get())))
                     .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/processing_array"))
             .register();
 
 }

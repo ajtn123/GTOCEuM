@@ -110,6 +110,7 @@ public final class CoreRecipes {
             removal.accept(GTCEu.id(id.getPath()));
         }
         // Different native names for the same operation. Only remove them when the replacement loaded.
+        replace(removal, "blasting/hot_iron_ingot", "smelting/wrought_iron_ingot");
         replace(removal, "macerator/wheat_seeds", "macerator/macerate_wheat");
         replace(removal, "macerator/treated_wood_dust", "macerator/macerate_treated_wood_planks");
         replace(removal, "compressor/netherite_block", "compressor/compress_netherite_to_block");

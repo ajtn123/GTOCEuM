@@ -40,6 +40,7 @@ final class FactoryRestart {
     }
 
     static void verify(ServerLevel level, boolean restart) {
+        dev.gtoceum.core.ArrayTest.restart(level, restart);
         var grid = WirelessGrid.get(level);
         long tick = level.getGameTime();
         if (grid.transfer(OWNER, GTValues.LV, 2176, !restart, tick) != 2176 ||

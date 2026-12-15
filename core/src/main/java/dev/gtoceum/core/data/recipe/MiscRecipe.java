@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes and 16 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes and 13 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,6 +20,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
+
+import dev.gtoceum.core.api.recipe.MultiStepItemHelper;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -93,7 +95,10 @@ public final class MiscRecipe {
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("iron_bucket"), new ItemStack(Items.BUCKET), "ChC", " X ", 'X', new MaterialEntry(plate, Iron), 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, Iron));
 
+        com.gregtechceu.gtceu.data.recipe.builder.SimpleCookingRecipeBuilder.blasting(GtoceumCore.id("hot_iron_ingot")).input(ChemicalHelper.getTag(ingot, Iron)).output(MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 1, 2)).cookingTime(100).save(CoreRecipes.output());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("hot_iron_ingot"), MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 2, 2), "h", "H", 'H', MultiStepItemHelper.exact(MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 1, 2)));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("wrought_iron_ingot"), ChemicalHelper.get(ingot, WroughtIron), "h", "H", 'H', MultiStepItemHelper.exact(MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 2, 2)));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("raw_vacuum_tube"), new ItemStack(GTOItems.RAW_VACUUM_TUBE.asItem()), "PTP", "WWW", 'P', new MaterialEntry(bolt, Steel), 'T', GLASS_TUBE.asItem(), 'W', new MaterialEntry(wireGtSingle, Copper));
 

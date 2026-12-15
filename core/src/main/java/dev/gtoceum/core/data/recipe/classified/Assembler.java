@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 66 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 65 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.utils.RegistriesUtils;
 
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
+
+import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -1945,6 +1947,21 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("petrochemical_plant"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.WatertightSteel, 16)
+                .inputItems(GCYMMachines.LARGE_DISTILLERY.asItem(), 8)
+                .inputItems(MultiBlockA.LARGE_CRACKER.asItem(), 4)
+                .inputItems(MultiBlockA.CHEMICAL_PLANT.asItem())
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputItems(GTItems.EMITTER_ZPM, 4)
+                .inputItems(GTItems.FLUID_REGULATOR_ZPM, 16)
+                .inputItems(TagPrefix.pipeNonupleFluid, GTMaterials.StainlessSteel, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.StainlessSteel, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .outputItems(MultiBlockA.PETROCHEMICAL_PLANT.asItem())
+                .EUt(122880)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_transistor_supracausal"))
                 .notConsumable(GTOItems.MICROWORMHOLE_GENERATOR.asItem())

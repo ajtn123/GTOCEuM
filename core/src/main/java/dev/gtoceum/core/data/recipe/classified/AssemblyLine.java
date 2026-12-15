@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 25 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 23 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,6 +18,8 @@ import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.api.research.ResearchNode;
 
 import dev.gtoceum.core.api.space.DysonMachines;
+
+import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -2932,6 +2934,31 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("ultimate_battery4")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("mage_assembler"))
+                .inputItems(GCYMMachines.LARGE_ASSEMBLER.asItem(), 32)
+                .inputItems(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK1, 16)
+                .inputItems(GTItems.FLUID_REGULATOR_UHV, 32)
+                .inputItems(GTItems.ROBOT_ARM_UHV, 64)
+                .inputItems(CustomTags.UIV_CIRCUITS, 32)
+                .inputItems(TagPrefix.screw, GTMaterials.TungstenCarbide, 64)
+                .inputItems(TagPrefix.screw, GTMaterials.YttriumBariumCuprate, 64)
+                .inputItems(TagPrefix.screw, GTMaterials.RhodiumPlatedPalladium, 64)
+                .inputItems(TagPrefix.screw, GTMaterials.NaquadahAlloy, 64)
+                .inputItems(TagPrefix.rodLong, GTMaterials.RTMAlloy, 32)
+                .inputItems(TagPrefix.rodLong, GTMaterials.TungstenCarbide, 32)
+                .inputItems(TagPrefix.rodLong, GTMaterials.HSLASteel, 32)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Ultimet, 32)
+                .inputItems(TagPrefix.plate, GTOMaterials.Lafium, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Iridium, 8)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 5760)
+                .inputFluids(GTMaterials.Kanthal, 5760)
+                .inputFluids(GTMaterials.Nobelium, 2880)
+                .inputFluids(GTMaterials.Lawrencium, 2880)
+                .outputItems(MultiBlockA.INTEGRATED_ASSEMBLER.asItem())
+                .EUt(1966080)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_assembly_processing")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("large_naquadah_reactor"))
                 .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 64)
@@ -2972,6 +2999,28 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("energy_io14")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("superconducting_electromagnetism"))
+                .inputItems(GCYMMachines.LARGE_ELECTROLYZER.asItem(), 16)
+                .inputItems(GCYMMachines.LARGE_ELECTROMAGNET.asItem(), 16)
+                .inputItems(GTItems.EMITTER_UV, 32)
+                .inputItems(CustomTags.UEV_CIRCUITS, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Tantalum, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Silver, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Silicon, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Ruthenium, 8)
+                .inputFluids(GTOMaterials.Indalloy140, 2880)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2880)
+                .inputFluids(GTMaterials.SolderingAlloy, 5760)
+                .inputFluids(GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 5760)
+                .outputItems(MultiBlockF.SUPERCONDUCTING_ELECTROMAGNETISM.asItem())
+                .EUt(7864320)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_electromagnetic_processing")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("extremely_durable_plasma_cell"))
                 .inputItems(TagPrefix.plate, GTOMaterials.Neutron, 48)

@@ -237,6 +237,8 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    text = re.sub(r'\.renderer\(\(\) -> new ArrayMachineRenderer\(([^\n]+)\)\)',
+                  r'.workableCasingRenderer(\1)', text)
     if source == 'machines/MultiBlockD.java':
         text = text.replace('GTOPredicates.dtpfCoils()', 'heatingCoils().or(blocks(GTOBlocks.URUIUM_COIL_BLOCK.get()))')
         text = text.replace('.recipeTypes(GTORecipeTypes.DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES)\n'
@@ -266,6 +268,13 @@ def port(source, index, known):
                             ".where('S', controller(definition))\n"
                             "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))")
     if source == 'machines/MultiBlockG.java':
+        text = text.replace('blocks(GTOMachines.SPOOL_HATCH.get())', 'machines(GTOMachines.SPOOL_HATCH.get())')
+        # The machine interface forwards to the controller. Only the optional amplifier is absent.
+        text = text.replace('blocks(GTOMachines.MACHINE_ACCESS_INTERFACE.get())',
+                            'machines(GTOMachines.MACHINE_ACCESS_INTERFACE.get())')
+        text = re.sub(r'(?m)^ +\.or\(blocks\(ManaMachine\.MANA_AMPLIFIER_HATCH[^\n]+\n',
+                      '', text)
+        text = text.replace('VNF[tier] + " Processing Array"', 'VN[tier] + " Processing Array"')
         for block, fallback in [('farmersdelight:rich_soil', 'FARMLAND'),
                                 ('ars_nouveau:smooth_sourcestone', 'BARRIER'),
                                 ('botania:mana_glass', 'BARRIER')]:
@@ -286,6 +295,8 @@ def port(source, index, known):
         text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
         text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':
+        text = text.replace('.renderer(() -> new OverlayTieredMachineRenderer(IV, GTCEu.id("block/machine/part/data_access_hatch")))',
+                            '.workableTieredHullRenderer(GTCEu.id("block/machine/part/data_access_hatch"))')
         text = text.replace('.noneRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)',
                             '.allRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)')
         text = text.replace('PartAbility.UTILITY, HEAT_CONDUCTION', 'HEAT_CONDUCTION')

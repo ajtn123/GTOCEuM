@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,188 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,189 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,238 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,239 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -594,6 +594,16 @@ Install a transmitter in a data bank or computation array and a receiver on the 
 ### Block conversion rooms
 
 The conversion room works on blocks below its controller once per second. Install a block bus and use a Conversion Simulation Card on the controller to convert inventory instead. Sneak with an empty hand to retrieve the card. The small room converts up to four times the voltage tier minus seven blocks per second. The large room starts at 64 blocks per second at MV and doubles per tier above UHV. A full bus can replace a whole stack in place. Partial conversions wait for output space.
+
+### Processing and generator arrays
+
+Use a stack of identical machines on a formed controller to install or exchange it. The Machine Access Interface gives players and pipes access to the same stack. Disconnecting the structure locks the interface until repair. Sneak with an empty hand to retrieve it. A running array locks its stack. Breaking the controller drops the installed machines.
+
+IV and LuV Processing Arrays accept up to 16 and 64 single-block electric machines respectively. The lowest glass tier limits the machine tier. Installed machines select the recipe type, cap the voltage and set the parallel limit. The Generator Array accepts up to four generators of one kind. Its normal preset multiplies their combined voltage by 1.3, capped by the output hatch. Whole batches consume fuel and supply energy. The array discards secondary products. Use a wireless dynamo for wireless output.
+
+### Drawing optical fiber
+
+The drawing tower accepts 16 to 96 drawing layers. A hotter coil and taller drawing section change the cycle time. Above 10,000 K the coils can also increase parallelism. Install the matching spool in the spool hatch. Each start consumes one spool. Circuits 1, 2, 3, 14 and 15 select micro through jumbo spools. The two largest sizes require tier 4 vacuum. The silica tube and optical preform each carry their current processing step. Each subsequent recipe checks the exact stage.
 
 ### Plasma forging and batteries
 

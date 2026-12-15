@@ -8,12 +8,14 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 22 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 21 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -209,6 +211,7 @@ public final class MachineRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_chemical_reactor"), new ItemStack(GTOMachines.ULV_CHEMICAL_REACTOR[0].asItem()), "GRG", "WEW", "CMC", 'M', GTMachines.HULL[0].asItem(), 'R', new MaterialEntry(rotor, Tin), 'E', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy), 'G', Blocks.GLASS.asItem());
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("generator_array"), new ItemStack(GeneratorMultiblock.GENERATOR_ARRAY.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(plate, Steel), 'B', CustomTags.LV_CIRCUITS, 'C', GTItems.EMITTER_LV.asItem());
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("hermetic_casing_ulv"), new ItemStack(GTOBlocks.HERMETIC_CASING_ULV.asItem()), "PPP", "PFP", "PPP", 'P', new MaterialEntry(plate, WroughtIron), 'F', new MaterialEntry(pipeLargeFluid, Lead));
 
@@ -244,6 +247,19 @@ public final class MachineRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_alloy_smelter_bronze"), new ItemStack(GTMachines.STEAM_ALLOY_SMELTER.left().asItem()), "XXX", "FMF", "XXX", 'M', GTBlocks.BRONZE_BRICKS_HULL.asItem(), 'X', new MaterialEntry(TagPrefix.pipeSmallFluid, GTMaterials.Bronze), 'F', Blocks.FURNACE.asItem());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wood_distillation"))
+                .inputItems(MultiBlockA.LARGE_PYROLYSE_OVEN.asItem(), 16)
+                .inputItems(GCYMMachines.LARGE_DISTILLERY.asItem(), 16)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 64)
+                .inputItems(GTItems.EMITTER_LuV, 32)
+                .inputItems(pipeHugeFluid, StainlessSteel, 64)
+                .inputItems(GTItems.ELECTRIC_PUMP_IV, 32)
+                .inputItems(plate, WatertightSteel, 64)
+                .inputItems(plateDouble, StainlessSteel, 64)
+                .inputFluids(SolderingAlloy, 5184)
+                .outputItems(MultiBlockB.WOOD_DISTILLATION)
+                .duration(800).EUt(VA[ZPM])
+                .save(CoreRecipes.output());
 
     }
 }

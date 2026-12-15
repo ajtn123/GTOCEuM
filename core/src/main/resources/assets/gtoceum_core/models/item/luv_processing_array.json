@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/luv_processing_array",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_sturdy_hsse"
+  }
+}

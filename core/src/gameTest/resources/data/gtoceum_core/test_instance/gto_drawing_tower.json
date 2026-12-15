@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "gtoceum_core:stellar_grid_room",
+  "max_ticks": 80,
+  "function": "gtoceum_core:gto_drawing_tower"
+}

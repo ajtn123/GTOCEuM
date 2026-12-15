@@ -423,6 +423,17 @@ def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    if 'GCYMMachines.' in text:
+        text = add_import(text, 'com.gregtechceu.gtceu.common.data.machines.GCYMMachines')
+    if 'MultiStepItemHelper.' in text:
+        text = add_import(text, 'dev.gtoceum.core.api.recipe.MultiStepItemHelper')
+        # The tag overload of GT's blasting helper emits a smelting recipe.
+        text = text.replace('VanillaRecipeHelper.addBlastingRecipe(CoreRecipes.output(), GtoceumCore.id("hot_iron_ingot"), ChemicalHelper.getTag(ingot, Iron), MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 1, 2), 0);',
+                            'com.gregtechceu.gtceu.data.recipe.builder.SimpleCookingRecipeBuilder.blasting(GtoceumCore.id("hot_iron_ingot")).input(ChemicalHelper.getTag(ingot, Iron)).output(MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 1, 2)).cookingTime(100).save(CoreRecipes.output());')
+        text = re.sub(r'\.inputItems\((MultiStepItemHelper\.locateStep\(\w+, \d+\))\)',
+                      r'.inputItems(MultiStepItemHelper.exact(\1))', text)
+        text = re.sub(r"('H', )(MultiStepItemHelper\.toMultiStepItem\(GTOItems\.HOT_IRON_INGOT\.asStack\(\), \d+, 2\))",
+                      r'\1MultiStepItemHelper.exact(\2)', text)
     text = space_recipes(source, text)
     if source == 'MachineRecipe.java':
         # Modern's voltage coils stop at UV and MAX sensor defaults to LV. Resolve GTO's high tiers explicitly.
@@ -478,6 +489,7 @@ def port(source, index, known):
                           f'new ItemStack(dev.gtoceum.core.common.data.machines.{owner}.{name.upper()}.asItem())', text)
         text = re.sub(r'gtceu:((?:uhv|uev|uiv|uxv|opv|max)_parallel_hatch)', r'gtoceum_core:\1', text)
     if source == 'GCYRecipes.java':
+        text = add_import(text, 'com.gregtechceu.gtceu.common.data.machines.GCYMMachines.*', static=True)
         # Modern supplies IV through UV. Only the higher tiers need additional definitions.
         text = re.sub(r'(?m)^ +VanillaRecipeHelper\.addShapedRecipe\(true, "parallel_hatch_mk[1-4]"[^;]+;\n', '', text)
         text = text.replace('PARALLEL[', 'dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[')

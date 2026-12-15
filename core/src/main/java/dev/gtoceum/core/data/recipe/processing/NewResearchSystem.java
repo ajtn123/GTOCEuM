@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 15 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 
 import dev.gtoceum.core.api.research.ResearchNode;
+
+import dev.gtoceum.core.api.recipe.MultiStepItemHelper;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -425,15 +427,81 @@ public final class NewResearchSystem {
                     .EUt(VA[HV])
                     .save(CoreRecipes.output());
 
+            ItemStack stack0 = MultiStepItemHelper.toMultiStepItem(HIGH_PURITY_SILICA_TUBE.asStack(), 1, 4);
 
+            FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("extruder_high_purity_silica_tube"))
+                    .inputItems(HIGH_PURITY_SILICA_COLUMN, 1)
+                    .inputItems(toolHeadDrill, VanadiumSteel)
+                    .outputItems(stack0)
+                    .duration(300)
+                    .EUt(VA[EV])
+                    .save(CoreRecipes.output());
 
+            ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_tube1"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 1)))
+                    .outputItems(MultiStepItemHelper.locateStep(stack0, 2))
+                    .duration(30000)
+                    .EUt(VA[MV])
+                    .save(CoreRecipes.output());
 
+            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_tube2"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 2)))
+                    .inputFluids(HydrochloricAcid, 1000)
+                    .outputItems(MultiStepItemHelper.locateStep(stack0, 3))
+                    .duration(100)
+                    .EUt(VA[LV])
+                    .save(CoreRecipes.output());
 
+            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_tube4"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 3)))
+                    .inputFluids(SodiumHydroxideSolution, 1000)
+                    .outputItems(MultiStepItemHelper.locateStep(stack0, 4))
+                    .duration(100)
+                    .EUt(VA[LV])
+                    .save(CoreRecipes.output());
 
+            ItemStack stack1 = MultiStepItemHelper.toMultiStepItem(SIMPLE_OPTICAL_FIBER_PREFORM.asStack(), 1, 4);
 
+            CHEMICAL_VAPOR_DEPOSITION_RECIPES.recipeBuilder(CoreRecipes.id("vapro_simple_optical_fiber_preform_0"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 4)))
+                    .inputFluids(Tetrachlorosilane, 200)
+                    .inputFluids(GermaniumTetrachlorideSolution.getFluid(FluidStorageKeys.GAS, 10))
+                    .inputFluids(Oxygen, 1000)
+                    .outputItems(stack1)
+                    .duration(100)
+                    .EUt(VA[MV])
+                    .blastFurnaceTemp(1800)
+                    .save(CoreRecipes.output());
 
+            CHEMICAL_VAPOR_DEPOSITION_RECIPES.recipeBuilder(CoreRecipes.id("vapro_simple_optical_fiber_preform_" + 1))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 1)))
+                    .inputFluids(Tetrachlorosilane, 2000)
+                    .inputFluids(GermaniumTetrachlorideSolution.getFluid(FluidStorageKeys.GAS, 100))
+                    .inputFluids(Oxygen, 10000)
+                    .outputItems(MultiStepItemHelper.locateStep(stack1, 2))
+                    .duration(6000)
+                    .EUt(VA[HV])
+                    .blastFurnaceTemp(3200)
+                    .save(CoreRecipes.output());
 
+            CHEMICAL_VAPOR_DEPOSITION_RECIPES.recipeBuilder(CoreRecipes.id("vapro_simple_optical_fiber_preform_2"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 2)))
+                    .inputFluids(Tetrachlorosilane, 1000)
+                    .inputFluids(CarbonTetrafluoride, 100)
+                    .inputFluids(Oxygen, 1000)
+                    .outputItems(MultiStepItemHelper.locateStep(stack1, 3))
+                    .duration(400)
+                    .EUt(VA[MV])
+                    .blastFurnaceTemp(2500)
+                    .save(CoreRecipes.output());
 
+            BLAST_RECIPES.recipeBuilder(CoreRecipes.id("vapro_simple_optical_fiber_preform_4"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 3)))
+                    .outputItems(MultiStepItemHelper.locateStep(stack1, 4))
+                    .duration(12000)
+                    .EUt(VA[EV])
+                    .blastFurnaceTemp(4200)
+                    .save(CoreRecipes.output());
 
             Material[] forSpools = { Iron.get(), Steel.get(), StainlessSteel.get(), TungstenSteel.get(), Osmiridium.get() };
             Item[] Spools = { SPOOLS_MICRO.asItem(), SPOOLS_SMALL.asItem(), SPOOLS_MEDIUM.asItem(), SPOOLS_LARGE.asItem(), SPOOLS_JUMBO.asItem() };
@@ -453,11 +521,37 @@ public final class NewResearchSystem {
 
             for (int n = 1; n <= 3; n++) {
                 int m = (int) Math.pow(4, n - 1);
+                DRAWING_RECIPES.recipeBuilder(CoreRecipes.id("drawing_simple_fiber_optic_" + n))
+                        .circuitMeta(n)
+                        .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 4)))
+                        .outputItems(SIMPLE_FIBER_OPTIC_ROUGH, m << 6)
+                        .addData(GTORecipeDataKeys.SPOOL, n)
+                        .duration((60000 * m) + 12000)
+                        .EUt(VA[3 + n])
+                        .blastFurnaceTemp(3300 + 1000 * n)
+                        .save(CoreRecipes.output());
             }
             for (int n = 4; n <= 5; n++) {
                 int m = (int) Math.pow(4, n - 1);
+                DRAWING_RECIPES.recipeBuilder(CoreRecipes.id("drawing_simple_fiber_optic_" + n))
+                        .circuitMeta(10 + n)
+                        .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 4)))
+                        .outputItems(SIMPLE_FIBER_OPTIC_ROUGH, m << 6)
+                        .addData(GTORecipeDataKeys.SPOOL, n)
+                        .duration((60000 * m) + 12000)
+                        .EUt(VA[3 + n])
+                        .blastFurnaceTemp(3300 + 1200 * n)
+                        .addCondition(new VacuumCondition(4))
+                        .save(CoreRecipes.output());
             }
 
+            LOOM_RECIPES.recipeBuilder(CoreRecipes.id("drawing_simple_fiber_optic"))
+                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 4)))
+                    .inputItems(SPOOLS_JUMBO)
+                    .outputItems(SIMPLE_FIBER_OPTIC_ROUGH, 16384)
+                    .duration(1200)
+                    .EUt(VA[UIV])
+                    .save(CoreRecipes.output());
 
             LAMINATOR_RECIPES.recipeBuilder(CoreRecipes.id("make_simple_fiber_optic"))
                     .inputItems(SIMPLE_FIBER_OPTIC_ROUGH)

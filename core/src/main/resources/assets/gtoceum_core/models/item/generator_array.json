@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/generator_array",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_solid_steel"
+  }
+}

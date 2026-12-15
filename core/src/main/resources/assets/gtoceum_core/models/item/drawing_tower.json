@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/drawing_tower",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_robust_tungstensteel"
+  }
+}

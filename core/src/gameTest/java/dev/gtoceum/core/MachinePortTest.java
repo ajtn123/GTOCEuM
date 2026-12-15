@@ -265,6 +265,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
             tests.register(GtoceumCore.id("gto_plasma_forge"), MachinePortTest::checkPlasmaForge);
+            tests.register(GtoceumCore.id("gto_processing_array"), ArrayTest::check);
+            tests.register(GtoceumCore.id("gto_drawing_tower"), MachinePortTest::checkDrawingTower);
             tests.register(GtoceumCore.id("gto_research_yield"), MachinePortTest::checkResearchYield);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
@@ -2171,6 +2173,47 @@ public final class MachinePortTest {
                 "Tempered glass needs a multiblock");
         helper.assertTrue(!cosmicGate.check(cosmic, single.getRecipeLogic()) && cosmicGate.check(cosmic, furnace.getRecipeLogic()),
                 "Cosmic singularity needs the magnetic energy reaction furnace");
+    }
+
+    private static void checkDrawingTower(GameTestHelper helper) {
+        var tower = (dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine)
+                form(helper, MultiBlockG.DRAWING_TOWER.get(), new BlockPos(12, 4, 12));
+        helper.assertTrue(tower.isFormed() && dev.gtoceum.core.api.pattern.Structure.towerLayers(tower) == 16,
+                "Form a sixteen-layer drawing tower");
+        var spool = tower.getParts().stream().filter(p -> p instanceof
+                dev.gtoceum.core.common.machine.multiblock.part.SpoolHatchPartMachine).findFirst().orElseThrow();
+        var slot = ((dev.gtoceum.core.common.machine.multiblock.part.SpoolHatchPartMachine) spool).getInventory().storage;
+        var manager = helper.getLevel().getServer().getRecipeManager();
+        var start = (GTRecipe) manager.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("forming_press/extruder_high_purity_silica_tube"))).orElseThrow().value();
+        var first = com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions.getItems(
+                ItemRecipeCapability.CAP.of(start.getOutputContents(ItemRecipeCapability.CAP).getFirst().content()))[0];
+        var second = dev.gtoceum.core.api.recipe.MultiStepItemHelper.locateStep(first, 2);
+        var bath = (GTRecipe) manager.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("chemical_bath/make_high_purity_silica_tube2"))).orElseThrow().value();
+        var input = ItemRecipeCapability.CAP.of(bath.getInputContents(ItemRecipeCapability.CAP).getFirst().content());
+        var arc = (GTRecipe) manager.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("arc_furnace/make_high_purity_silica_tube1"))).orElseThrow().value();
+        var actual = com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions.getItems(
+                ItemRecipeCapability.CAP.of(arc.getOutputContents(ItemRecipeCapability.CAP).getFirst().content()))[0];
+        helper.assertTrue(ItemRecipeCapability.CAP.of(arc.getInputContents(ItemRecipeCapability.CAP).getFirst().content()).test(first)
+                && input.test(actual), "The press, arc furnace and acid bath share compatible stages");
+        helper.assertTrue(input.test(second) && !input.test(first) && !input.test(GTOItems.HIGH_PURITY_SILICA_TUBE.asStack()),
+                "The acid bath accepts only stage two");
+        var types = List.of(GTOItems.SPOOLS_MICRO, GTOItems.SPOOLS_SMALL, GTOItems.SPOOLS_MEDIUM,
+                GTOItems.SPOOLS_LARGE, GTOItems.SPOOLS_JUMBO);
+        for (int i = 0; i < types.size(); i++) {
+            var recipe = (GTRecipe) manager.byKey(ResourceKey.create(Registries.RECIPE,
+                    GtoceumCore.id("drawing/drawing_simple_fiber_optic_" + (i + 1)))).orElseThrow().value();
+            slot.setStackInSlot(0, types.get((i + 1) % types.size()).asStack(2));
+            helper.assertTrue(!tower.beforeWorking(recipe) && slot.getStackInSlot(0).getCount() == 2,
+                    "A mismatched spool is preserved");
+            slot.setStackInSlot(0, types.get(i).asStack(2));
+            helper.assertTrue(tower.beforeWorking(recipe) && slot.getStackInSlot(0).getCount() == 1,
+                    "A started job consumes one matching spool");
+            tower.afterWorking();
+        }
+        helper.succeed();
     }
 
     private static void checkPlasmaForge(GameTestHelper helper) {

@@ -21,6 +21,8 @@ import dev.gtoceum.core.api.research.ResearchNode;
 
 import dev.gtoceum.core.api.space.DysonMachines;
 
+import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
+
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;

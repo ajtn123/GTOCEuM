@@ -54,6 +54,7 @@ src/main/resources/assets/gtoceum_core/blockstates/dimensional_focus_engraving_a
 src/main/resources/assets/gtoceum_core/blockstates/disassembly.json
 src/main/resources/assets/gtoceum_core/blockstates/dissolution_core.json
 src/main/resources/assets/gtoceum_core/blockstates/dragon_egg_copier.json
+src/main/resources/assets/gtoceum_core/blockstates/drawing_tower.json
 src/main/resources/assets/gtoceum_core/blockstates/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/blockstates/dyson_sphere_receiving_station.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_cooking.json
@@ -104,6 +105,7 @@ src/main/resources/assets/gtoceum_core/blockstates/gas_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/blockstates/general_vault.json
+src/main/resources/assets/gtoceum_core/blockstates/generator_array.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/giant_sintering_array.json
@@ -180,6 +182,7 @@ src/main/resources/assets/gtoceum_core/blockstates/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_loom.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_neutron_accelerator.json
+src/main/resources/assets/gtoceum_core/blockstates/iv_processing_array.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_rolling.json
@@ -265,6 +268,7 @@ src/main/resources/assets/gtoceum_core/blockstates/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_loom.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_neutron_accelerator.json
+src/main/resources/assets/gtoceum_core/blockstates/luv_processing_array.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_rolling.json
@@ -321,6 +325,7 @@ src/main/resources/assets/gtoceum_core/blockstates/lv_wireless_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_wireless_output_hatch_16a.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/blockstates/machine_access_interface.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/mantle_crusher.json
@@ -521,6 +526,7 @@ src/main/resources/assets/gtoceum_core/blockstates/space_station.json
 src/main/resources/assets/gtoceum_core/blockstates/space_station_docking_module.json
 src/main/resources/assets/gtoceum_core/blockstates/space_station_environmental_maintenance_module.json
 src/main/resources/assets/gtoceum_core/blockstates/space_station_extension_module.json
+src/main/resources/assets/gtoceum_core/blockstates/spool_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sps_crafting.json
 src/main/resources/assets/gtoceum_core/blockstates/star_ultimate_material_forge_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_bath.json
@@ -961,6 +967,7 @@ src/main/resources/assets/gtoceum_core/items/dimensional_focus_engraving_array.j
 src/main/resources/assets/gtoceum_core/items/disassembly.json
 src/main/resources/assets/gtoceum_core/items/dissolution_core.json
 src/main/resources/assets/gtoceum_core/items/dragon_egg_copier.json
+src/main/resources/assets/gtoceum_core/items/drawing_tower.json
 src/main/resources/assets/gtoceum_core/items/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/items/dyson_sphere_receiving_station.json
 src/main/resources/assets/gtoceum_core/items/electric_cooking.json
@@ -1011,6 +1018,7 @@ src/main/resources/assets/gtoceum_core/items/gas_compressor.json
 src/main/resources/assets/gtoceum_core/items/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/items/general_vault.json
+src/main/resources/assets/gtoceum_core/items/generator_array.json
 src/main/resources/assets/gtoceum_core/items/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/items/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/items/giant_sintering_array.json
@@ -1087,6 +1095,7 @@ src/main/resources/assets/gtoceum_core/items/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/iv_loom.json
 src/main/resources/assets/gtoceum_core/items/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/items/iv_neutron_accelerator.json
+src/main/resources/assets/gtoceum_core/items/iv_processing_array.json
 src/main/resources/assets/gtoceum_core/items/iv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/iv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/items/iv_rolling.json
@@ -1172,6 +1181,7 @@ src/main/resources/assets/gtoceum_core/items/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/luv_loom.json
 src/main/resources/assets/gtoceum_core/items/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/items/luv_neutron_accelerator.json
+src/main/resources/assets/gtoceum_core/items/luv_processing_array.json
 src/main/resources/assets/gtoceum_core/items/luv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/luv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/items/luv_rolling.json
@@ -1228,6 +1238,7 @@ src/main/resources/assets/gtoceum_core/items/lv_wireless_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/lv_wireless_output_hatch_16a.json
 src/main/resources/assets/gtoceum_core/items/lv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/lv_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/items/machine_access_interface.json
 src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/mantle_crusher.json
@@ -1428,6 +1439,7 @@ src/main/resources/assets/gtoceum_core/items/space_station.json
 src/main/resources/assets/gtoceum_core/items/space_station_docking_module.json
 src/main/resources/assets/gtoceum_core/items/space_station_environmental_maintenance_module.json
 src/main/resources/assets/gtoceum_core/items/space_station_extension_module.json
+src/main/resources/assets/gtoceum_core/items/spool_hatch.json
 src/main/resources/assets/gtoceum_core/items/sps_crafting.json
 src/main/resources/assets/gtoceum_core/items/star_ultimate_material_forge_factory.json
 src/main/resources/assets/gtoceum_core/items/steam_bath.json
@@ -2028,6 +2040,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/pa
 src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/drawing_tower.json
+src/main/resources/assets/gtoceum_core/models/block/machine/drawing_tower/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/drawing_tower/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/drawing_tower/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/drawing_tower/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dyson_sphere_launch_silo/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dyson_sphere_launch_silo/part_1.json
@@ -2207,6 +2224,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/fluid_vault/part_1.j
 src/main/resources/assets/gtoceum_core/models/block/machine/fluid_vault/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fluid_vault/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_cell_generator.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fuel_cell_generator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fuel_cell_generator/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fuel_cell_generator/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fuel_cell_generator/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_refining_complex.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_refining_complex/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fuel_refining_complex/part_1.json
@@ -2232,6 +2253,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/general_vault/part_0
 src/main/resources/assets/gtoceum_core/models/block/machine/general_vault/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/general_vault/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/general_vault/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/generator_array.json
+src/main/resources/assets/gtoceum_core/models/block/machine/generator_array/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/generator_array/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/generator_array/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/generator_array/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/giant_electrochemical_workstation/part_1.json
@@ -2500,6 +2526,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/iv_naquadah_reactor/
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_naquadah_reactor/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_neutron_accelerator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_processing_array.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_processing_array/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_processing_array/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_processing_array/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_processing_array/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_programmablec_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_rocket_engine.json
@@ -2786,6 +2817,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/luv_naquadah_reactor
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_naquadah_reactor/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_neutron_accelerator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_processing_array.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_processing_array/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_processing_array/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_processing_array/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_processing_array/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_programmablec_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_rocket_engine.json
@@ -2949,6 +2985,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/lv_world_data_scanne
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_world_data_scanner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_world_data_scanner/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_interface/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device/part_1.json
@@ -3646,6 +3687,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/space_station_extens
 src/main/resources/assets/gtoceum_core/models/block/machine/space_station_extension_module/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_station_extension_module/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/space_station_extension_module/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/spool_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/spool_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sps_crafting/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sps_crafting/part_1.json
@@ -4827,6 +4870,7 @@ src/main/resources/assets/gtoceum_core/models/item/dimensional_focus_engraving_a
 src/main/resources/assets/gtoceum_core/models/item/disassembly.json
 src/main/resources/assets/gtoceum_core/models/item/dissolution_core.json
 src/main/resources/assets/gtoceum_core/models/item/dragon_egg_copier.json
+src/main/resources/assets/gtoceum_core/models/item/drawing_tower.json
 src/main/resources/assets/gtoceum_core/models/item/dyson_sphere_launch_silo.json
 src/main/resources/assets/gtoceum_core/models/item/dyson_sphere_receiving_station.json
 src/main/resources/assets/gtoceum_core/models/item/electric_cooking.json
@@ -4877,6 +4921,7 @@ src/main/resources/assets/gtoceum_core/models/item/gas_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/gas_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/gemini_containment_system.json
 src/main/resources/assets/gtoceum_core/models/item/general_vault.json
+src/main/resources/assets/gtoceum_core/models/item/generator_array.json
 src/main/resources/assets/gtoceum_core/models/item/giant_electrochemical_workstation.json
 src/main/resources/assets/gtoceum_core/models/item/giant_flotation_tank.json
 src/main/resources/assets/gtoceum_core/models/item/giant_sintering_array.json
@@ -4953,6 +4998,7 @@ src/main/resources/assets/gtoceum_core/models/item/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/iv_loom.json
 src/main/resources/assets/gtoceum_core/models/item/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/iv_neutron_accelerator.json
+src/main/resources/assets/gtoceum_core/models/item/iv_processing_array.json
 src/main/resources/assets/gtoceum_core/models/item/iv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/iv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/models/item/iv_rolling.json
@@ -5038,6 +5084,7 @@ src/main/resources/assets/gtoceum_core/models/item/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/luv_loom.json
 src/main/resources/assets/gtoceum_core/models/item/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/luv_neutron_accelerator.json
+src/main/resources/assets/gtoceum_core/models/item/luv_processing_array.json
 src/main/resources/assets/gtoceum_core/models/item/luv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/luv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/models/item/luv_rolling.json
@@ -5094,6 +5141,7 @@ src/main/resources/assets/gtoceum_core/models/item/lv_wireless_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lv_wireless_output_hatch_16a.json
 src/main/resources/assets/gtoceum_core/models/item/lv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/models/item/lv_world_data_scanner.json
+src/main/resources/assets/gtoceum_core/models/item/machine_access_interface.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/mantle_crusher.json
@@ -5294,6 +5342,7 @@ src/main/resources/assets/gtoceum_core/models/item/space_station.json
 src/main/resources/assets/gtoceum_core/models/item/space_station_docking_module.json
 src/main/resources/assets/gtoceum_core/models/item/space_station_environmental_maintenance_module.json
 src/main/resources/assets/gtoceum_core/models/item/space_station_extension_module.json
+src/main/resources/assets/gtoceum_core/models/item/spool_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/item/star_ultimate_material_forge_factory.json
 src/main/resources/assets/gtoceum_core/models/item/steam_bath.json

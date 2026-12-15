@@ -12,6 +12,8 @@ import com.gregtechceu.gtceu.api.registry.registrate.builder.MultiblockMachineBu
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
+import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -362,6 +364,8 @@ public final class MultiblockBuilder {
 
     public MachineEntry<MultiblockMachineDefinition> register() {
         if (!hasModel && appearance != null) {
+            // RecipeLogic writes this property on every status change even for a static fallback model.
+            builder.modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE);
             // GTOCore drew these with renderers of their own, which are not ported: the controller looks like its
             // casing
             var casing = appearance;

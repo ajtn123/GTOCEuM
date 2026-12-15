@@ -11,6 +11,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.SingleItemRecipe;
 
 import java.util.*;
 
@@ -56,6 +58,16 @@ final class SupplyAudit {
             } else if (holder.value() instanceof ShapedRecipe shaped) {
                 for (var cell : shaped.getIngredients()) cell.ifPresent(i -> inputs.add(items(SizedIngredientExtensions.getItems(i))));
                 outputs.add(item(((ShapedRecipeAccessor) shaped).getResult().create()));
+            } else if (holder.value() instanceof ShapelessRecipe shapeless) {
+                var placement = shapeless.placementInfo();
+                if (placement.isImpossibleToPlace() || shapeless.result() == null) continue;
+                for (var ingredient : placement.ingredients()) inputs.add(items(SizedIngredientExtensions.getItems(ingredient)));
+                outputs.add(item(shapeless.result().create()));
+            } else if (holder.value() instanceof SingleItemRecipe single) {
+                inputs.add(items(SizedIngredientExtensions.getItems(single.input())));
+                for (var display : single.display())
+                    for (var result : display.result().resolveForStacks(SizedIngredientExtensions.displayContext()))
+                        outputs.add(item(result));
             } else continue;
             outputs.remove("");
             if (!core && outputs.stream().noneMatch(k -> k.contains("gtoceum_core:"))) continue;

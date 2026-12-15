@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:block/machine/template/cube_all/sided",
+  "textures": {
+    "all": "gtoceum_core:block/casings/iridium_casing"
+  }
+}

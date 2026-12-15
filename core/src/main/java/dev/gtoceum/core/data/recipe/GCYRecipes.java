@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 24 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 other statement. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +18,8 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 
 import dev.gtoceum.core.GtoceumCore;
+
+import static com.gregtechceu.gtceu.common.data.machines.GCYMMachines.*;
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -45,6 +47,29 @@ public final class GCYRecipes {
     }
 
     private static void registerMultiblockControllerRecipes() {
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_macerator"), new ItemStack(LARGE_MACERATION_TOWER.asItem()), "PCP", "BXB", "MKM", 'C', IV_CIRCUITS, 'P', new MaterialEntry(plate, TungstenCarbide), 'B', ELECTRIC_PISTON_IV.asItem(), 'M', ELECTRIC_MOTOR_IV.asItem(), 'X', MACERATOR[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_arc_smelter"), new ItemStack(LARGE_ARC_SMELTER.asItem()), "KDK", "CXC", "PPP", 'C', IV_CIRCUITS, 'P', new MaterialEntry(plate, TantalumCarbide), 'X', ARC_FURNACE[IV].asItem(), 'D', new MaterialEntry(dust, Graphite), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_ore_washer"), new ItemStack(LARGE_CHEMICAL_BATH.asItem()), "PGP", "CXC", "MKM", 'C', IV_CIRCUITS, 'G', CASING_TEMPERED_GLASS.asItem(), 'P', ELECTRIC_PUMP_IV.asItem(), 'M', CONVEYOR_MODULE_IV.asItem(), 'X', ORE_WASHER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_sifter"), new ItemStack(LARGE_SIFTING_FUNNEL.asItem()), "PCP", "EXE", "PKP", 'C', IV_CIRCUITS, 'P', new MaterialEntry(plate, HSLASteel), 'E', ELECTRIC_PISTON_IV.asItem(), 'X', SIFTER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_engraver"), new ItemStack(LARGE_ENGRAVING_LASER.asItem()), "ICI", "EXE", "PKP", 'C', IV_CIRCUITS, 'P', new MaterialEntry(plateDouble, TantalumCarbide), 'I', EMITTER_IV.asItem(), 'E', ELECTRIC_PISTON_IV.asItem(), 'X', LASER_ENGRAVER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_packer"), new ItemStack(LARGE_PACKER.asItem()), "RCR", "PXP", "KPK", 'C', EV_CIRCUITS, 'P', new MaterialEntry(plate, HSLASteel), 'R', ROBOT_ARM_HV.asItem(), 'K', CONVEYOR_MODULE_HV.asItem(), 'X', PACKER[HV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_mixer"), new ItemStack(LARGE_MIXER.asItem()), "FCF", "RXR", "MKM", 'C', IV_CIRCUITS, 'F', ChemicalHelper.get(pipeNormalFluid, Polybenzimidazole), 'R', ChemicalHelper.get(rotor, Osmiridium), 'M', ELECTRIC_MOTOR_IV.asItem(), 'X', MIXER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_centrifuge"), new ItemStack(LARGE_CENTRIFUGE.asItem()), "SFS", "CXC", "MKM", 'C', IV_CIRCUITS, 'F', ChemicalHelper.get(pipeHugeFluid, StainlessSteel), 'S', ChemicalHelper.get(spring, MolybdenumDisilicide), 'M', ELECTRIC_MOTOR_IV.asItem(), 'X', CENTRIFUGE[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_assembler"), new ItemStack(LARGE_ASSEMBLER.asItem()), "RKR", "CXC", "MKM", 'C', IV_CIRCUITS, 'R', ROBOT_ARM_IV.asItem(), 'M', CONVEYOR_MODULE_IV.asItem(), 'X', ASSEMBLER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_circuit_assembler"), new ItemStack(LARGE_CIRCUIT_ASSEMBLER.asItem()), "RKR", "CXC", "MKM", 'C', IV_CIRCUITS, 'R', ROBOT_ARM_IV.asItem(), 'M', CONVEYOR_MODULE_IV.asItem(), 'X', CIRCUIT_ASSEMBLER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_electrolyzer"), new ItemStack(LARGE_ELECTROLYZER.asItem()), "PCP", "WXW", "PKP", 'C', IV_CIRCUITS, 'P', new MaterialEntry(plate, BlackSteel), 'W', new MaterialEntry(cableGtSingle, Platinum), 'X', ELECTROLYZER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_electromagnet"), new ItemStack(LARGE_ELECTROMAGNET.asItem()), "PWP", "CXC", "PKP", 'C', IV_CIRCUITS, 'P', new MaterialEntry(plate, BlueSteel), 'W', new MaterialEntry(wireGtQuadruple, Osmium), 'X', ELECTROMAGNETIC_SEPARATOR[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("blast_alloy_smelter"), new ItemStack(BLAST_ALLOY_SMELTER.asItem()), "TCT", "WXW", "TCT", 'C', EV_CIRCUITS, 'T', new MaterialEntry(plate, TantalumCarbide), 'W', new MaterialEntry(cableGtSingle, Aluminium), 'X', ALLOY_SMELTER[EV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("mega_vacuum_freezer"), new ItemStack(MEGA_VACUUM_FREEZER.asItem()), "PCP", "FSF", "DWD", 'C', ZPM_CIRCUITS, 'S', GTMultiMachines.VACUUM_FREEZER.asItem(), 'F', FIELD_GENERATOR_ZPM.asItem(), 'P', new MaterialEntry(pipeNormalFluid, NiobiumTitanium), 'D', new MaterialEntry(plateDense, RhodiumPlatedPalladium), 'W', new MaterialEntry(wireGtQuadruple, EnrichedNaquadahTriniumEuropiumDuranide));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_autoclave"), new ItemStack(LARGE_AUTOCLAVE.asItem()), "PCP", "PAP", "BKB", 'C', IV_CIRCUITS, 'A', AUTOCLAVE[IV].asItem(), 'P', new MaterialEntry(plateDouble, HSLASteel), 'B', ELECTRIC_PUMP_IV.asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_material_press"), new ItemStack(LARGE_MATERIAL_PRESS.asItem()), "PKP", "GZG", "FKF", 'Z', IV_CIRCUITS, 'P', ELECTRIC_PISTON_IV.asItem(), 'G', COMPRESSOR[IV].asItem(), 'F', ELECTRIC_MOTOR_IV.asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_brewer"), new ItemStack(LARGE_BREWER.asItem()), "SZS", "FBH", "EKE", 'Z', IV_CIRCUITS, 'S', new MaterialEntry(spring, MolybdenumDisilicide), 'F', FERMENTER[IV].asItem(), 'E', ELECTRIC_PUMP_IV.asItem(), 'B', BREWERY[IV].asItem(), 'H', FLUID_HEATER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_cutter"), new ItemStack(LARGE_CUTTER.asItem()), "SMS", "CZL", "EKE", 'Z', IV_CIRCUITS, 'L', LATHE[IV].asItem(), 'E', ELECTRIC_MOTOR_IV.asItem(), 'C', CUTTER[IV].asItem(), 'M', CONVEYOR_MODULE_IV.asItem(), 'S', new MaterialEntry(toolHeadBuzzSaw, HSSE), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_distillery"), new ItemStack(LARGE_DISTILLERY.asItem()), "PZP", "EDE", "PZP", 'Z', IV_CIRCUITS, 'D', GTMultiMachines.DISTILLATION_TOWER.asItem(), 'E', ELECTRIC_PUMP_IV.asItem(), 'P', ChemicalHelper.get(pipeLargeFluid, Iridium));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_extractor"), new ItemStack(LARGE_EXTRACTOR.asItem()), "PTP", "EZC", "BKB", 'Z', IV_CIRCUITS, 'B', ELECTRIC_PISTON_IV.asItem(), 'P', ELECTRIC_PUMP_IV.asItem(), 'E', EXTRACTOR[IV].asItem(), 'C', CANNER[IV].asItem(), 'T', CASING_TEMPERED_GLASS.asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_extruder"), new ItemStack(LARGE_EXTRUDER.asItem()), "PZP", "SES", "PKP", 'Z', IV_CIRCUITS, 'E', EXTRUDER[IV].asItem(), 'P', ELECTRIC_PISTON_IV.asItem(), 'S', new MaterialEntry(spring, MolybdenumDisilicide), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_solidifier"), new ItemStack(LARGE_SOLIDIFIER.asItem()), "PZP", "ESE", "PKP", 'Z', IV_CIRCUITS, 'S', FLUID_SOLIDIFIER[IV].asItem(), 'E', ELECTRIC_PUMP_IV.asItem(), 'P', ChemicalHelper.get(pipeNormalFluid, Polyethylene), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_wiremill"), new ItemStack(LARGE_WIREMILL.asItem()), "PZP", "SWS", "MKM", 'Z', IV_CIRCUITS, 'W', WIREMILL[IV].asItem(), 'P', new MaterialEntry(plate, HSLASteel), 'S', new MaterialEntry(spring, HSLASteel), 'M', ELECTRIC_MOTOR_IV.asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
     }
 
     private static void registerPartsRecipes() {
