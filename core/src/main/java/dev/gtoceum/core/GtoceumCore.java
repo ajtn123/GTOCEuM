@@ -45,6 +45,7 @@ public final class GtoceumCore {
         modBus.addListener(dev.gtoceum.core.api.research.ResearchOverview::register);
         modBus.addListener(dev.gtoceum.core.api.research.SpaceProgressOverview::register);
         dev.gtoceum.core.api.space.PlanetDiscovery.register(modBus);
+        dev.gtoceum.core.api.space.SolarSurfaceBlob.register(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {
             dev.gtoceum.core.api.space.SpaceTravel.register(modBus);
         }

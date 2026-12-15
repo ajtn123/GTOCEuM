@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 57 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 56 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1932,6 +1932,18 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("speeding_pipe"))
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.TungstenSteel)
+                .inputItems(TagPrefix.pipeHugeFluid, GTMaterials.StainlessSteel)
+                .inputItems(TagPrefix.rod, GTMaterials.BlueAlloy, 16)
+                .inputItems(CustomTags.EV_CIRCUITS)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.MercuryBariumCalciumCuprate, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.Beryllium, 32)
+                .inputFluids(GTOMaterials.MarM200Steel, 576)
+                .outputItems(GTOBlocks.SPEEDING_PIPE.asItem())
+                .EUt(1920)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("echo_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Europium)

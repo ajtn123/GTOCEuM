@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 other statement. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -47,6 +46,8 @@ final class CosmosSimulation {
         COSMOS_SIMULATION_RECIPES.recipeBuilder(CoreRecipes.id("cosmos_simulation1"))
                 .inputItems(GTOBlocks.QUANTUM_CHROMODYNAMIC_CHARGE.asItem(), 64)
                 .inputFluids(GTOMaterials.CosmicElement, 1024000)
+                .inputFluids(GTMaterials.Hydrogen, 1024000000)
+                .inputFluids(GTMaterials.Helium, 1024000000)
                 .outputItems(TagPrefix.dust, GTMaterials.Carbon, 2147483)
                 .outputItems(TagPrefix.dust, GTMaterials.Phosphorus, 2147483)
                 .outputItems(TagPrefix.dust, GTMaterials.Sulfur, 2147483)
@@ -195,35 +196,5 @@ final class CosmosSimulation {
                 .addData(GTORecipeDataKeys.TIER, 10)
                 .save(CoreRecipes.output());
 
-        Int2ObjectOpenHashMap<Reference2IntOpenHashMap<Material>> dustContent = new Int2ObjectOpenHashMap<>();
-        Int2ObjectOpenHashMap<Reference2IntOpenHashMap<Fluid>> fluidContent = new Int2ObjectOpenHashMap<>();
-
-    }
-
-    private static Reference2IntOpenHashMap<Material> getOreMaterial(Reference2IntOpenHashMap<Material> ore) {
-        Reference2IntOpenHashMap<Material> map = new Reference2IntOpenHashMap<>();
-        for (var entry : ore.reference2IntEntrySet()) {
-            List<MaterialStack> components = entry.getKey().getMaterialComponents();
-            if (components.isEmpty()) {
-                map.mergeInt(entry.getKey(), entry.getIntValue(), Integer::sum);
-            } else {
-                for (MaterialStack component : components) {
-                    map.mergeInt(component.material(), (int) ((double) components.size() / component.amount() * entry.getIntValue()), Integer::sum);
-                }
-            }
-        }
-        return map;
-    }
-
-    private static Reference2IntOpenHashMap<Material> getOreMaterial(Material material, int multiplier) {
-        OreProperty property = material.getProperty(PropertyKey.ORE);
-        if (property == null) return null;
-        Reference2IntOpenHashMap<Material> ore = new Reference2IntOpenHashMap<>();
-        ore.put(material, multiplier);
-        ore.merge(property.getOreByProduct(0, material), property.getByProductMultiplier() * multiplier / 3, Integer::sum);
-        ore.merge(property.getOreByProduct(1, material), property.getByProductMultiplier() * multiplier / 4, Integer::sum);
-        ore.merge(property.getOreByProduct(2, material), property.getByProductMultiplier() * multiplier / 5, Integer::sum);
-        ore.merge(property.getOreByProduct(3, material), property.getByProductMultiplier() * multiplier / 6, Integer::sum);
-        return ore;
     }
 }

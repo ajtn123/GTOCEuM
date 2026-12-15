@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "stellaris_far_orbits:solar_surface_tartarite_biome",
+  "features": "gtoceum_core:solar_surface_tartarite_blob",
+  "step": "top_layer_modification"
+}

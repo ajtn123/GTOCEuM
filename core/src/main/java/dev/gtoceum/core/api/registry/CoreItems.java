@@ -70,6 +70,9 @@ public final class CoreItems {
                 .register();
     }
 
+    /** Vacuum-frozen Ender Pearl for packs without Torchmaster. */
+    public static final ItemEntry<Item> FROZEN_PEARL = item("frozen_pearl");
+
     /** A plain item. */
     public static ItemEntry<Item> item(String id) {
         return builder(id).register();

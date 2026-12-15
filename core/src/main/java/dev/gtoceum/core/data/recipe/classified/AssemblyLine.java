@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 16 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 13 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1068,6 +1068,32 @@ final class AssemblyLine {
                 .duration(2400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("eye_of_harmony"))
+                .inputItems(GTOBlocks.DIMENSION_INJECTION_CASING.asItem(), 16)
+                .inputItems(GTOBlocks.SPACETIME_COMPRESSION_FIELD_GENERATOR.asItem(), 16)
+                .inputItems(GTOBlocks.DIMENSIONAL_STABILITY_CASING.asItem(), 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 64)
+                .inputItems(dev.gtoceum.core.api.space.ElevatorMachines.RESOURCES.asItem(), 64)
+                .inputItems(RegistriesUtils.getItem("gtceu:high_performance_computation_array"), 64)
+                .inputItems(GTOItems.CLOSED_TIMELIKE_CURVE_COMPUTATIONAL_UNIT, 32)
+                .inputItems(GTOItems.STABILIZED_WORMHOLE_GENERATOR, 32)
+                .inputItems(CustomTags.MAX_CIRCUITS, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.CosmicNeutronium, 16)
+                .inputItems(GTItems.EMITTER_OpV, 64)
+                .inputItems(GTItems.SENSOR_OpV, 64)
+                .inputItems(GTItems.ROBOT_ARM_OpV, 64)
+                .inputItems(GTOItems.TIME_DILATION_CONTAINMENT_UNIT, 64)
+                .inputItems(GTOItems.INSANELY_MAX_BATTERY, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Chaos, 32)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 480000)
+                .inputFluids(GTOMaterials.DegenerateRhenium.getFluid(FluidStorageKeys.LIQUID, 100000))
+                .inputFluids(GTMaterials.Neutronium, 57600)
+                .inputFluids(GTOMaterials.Infinity, 16000)
+                .outputItems(MultiBlockD.EYE_OF_HARMONY.asItem())
+                .EUt(2013265920)
+                .duration(2400)
+                .addCondition(new ResearchCondition(ResearchNode.require("universe_simulation")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("precision_assembler"))
                 .inputItems(GTItems.ROBOT_ARM_ZPM, 4)
@@ -1464,6 +1490,32 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("manifold_oscillatory")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("super_blast_smelter"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.TungstenCarbide, 64)
+                .inputItems(GCYMMachines.ROTARY_HEARTH_FURNACE.asItem(), 64)
+                .inputItems(GCYMMachines.BLAST_ALLOY_SMELTER.asItem(), 64)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 64)
+                .inputItems(GTItems.FLUID_REGULATOR_IV, 64)
+                .inputItems(CustomTags.UEV_CIRCUITS, 64)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Copper, 64)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.RutheniumTriniumAmericiumNeutronate, 64)
+                .inputItems(TagPrefix.plateDense, GTMaterials.TungstenSteel, 14)
+                .inputItems(TagPrefix.plateDense, GTMaterials.RhodiumPlatedPalladium, 14)
+                .inputItems(TagPrefix.plateDense, GTMaterials.NaquadahAlloy, 14)
+                .inputItems(TagPrefix.plateDense, GTMaterials.Darmstadtium, 14)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Gallium, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Chromium, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Cobalt, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.RutheniumTriniumAmericiumNeutronate, 64)
+                .inputFluids(GTMaterials.Cobalt, 5760)
+                .inputFluids(GTMaterials.Niobium, 5760)
+                .inputFluids(GTMaterials.Astatine, 5760)
+                .inputFluids(GTMaterials.Actinium, 5760)
+                .outputItems(MultiBlockF.SUPER_BLAST_SMELTER.asItem())
+                .EUt(1966080)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_high_temp_thermal_processing")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("exotic_processing_core"))
                 .inputItems(GTOItems.EXOTIC_PRINTED_CIRCUIT_BOARD)
@@ -2601,6 +2653,21 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("molecular_series_casings")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("infinite_cell_component"))
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:cell_component_256m"), 64)
+                .inputItems(GTResearchMachines.DATA_BANK.asItem(), 16)
+                .inputItems(GTOItems.NEURAL_MATRIX, 16)
+                .inputItems(AEBlocks.CREATIVE_ENERGY_CELL.block().asItem(), 64)
+                .inputItems(CustomTags.UEV_CIRCUITS, 64)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.RutheniumTriniumAmericiumNeutronate, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Neutronium, 4)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 20000)
+                .inputFluids(GTOMaterials.Tairitsu, 20000)
+                .inputFluids(GTMaterials.PCBCoolant, 100000)
+                .outputItems(GTOItems.INFINITE_CELL_COMPONENT)
+                .EUt(1966080)
+                .duration(2400)
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dimensional_bridge_casing"))
                 .inputItems(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asItem())

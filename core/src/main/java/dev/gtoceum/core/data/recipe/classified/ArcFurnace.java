@@ -8,12 +8,9 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
-
-import dev.gtoceum.core.utils.RegistriesUtils;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -37,6 +34,14 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ARC_FURNACE_RECIPES;
 final class ArcFurnace {
 
     public static void init() {
+        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("warped_ender_pearl"))
+                .inputItems(dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.asItem())
+                .inputFluids(GTMaterials.Blaze, 576)
+                .outputItems(GTOItems.WARPED_ENDER_PEARL)
+                .outputFluids(new FluidStack(Fluids.WATER, 500))
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("anthracene"))
                 .inputItems(TagPrefix.gem, GTMaterials.Coke)

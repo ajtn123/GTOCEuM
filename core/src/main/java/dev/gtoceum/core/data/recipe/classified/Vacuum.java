@@ -8,12 +8,9 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
-
-import dev.gtoceum.core.utils.RegistriesUtils;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOFluids;
@@ -35,6 +32,12 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.VACUUM_RECIPES;
 final class Vacuum {
 
     public static void init() {
+        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("frozen_pearl"))
+                .inputItems(TagPrefix.gem, GTMaterials.EnderPearl)
+                .outputItems(dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.asItem())
+                .EUt(120)
+                .duration(600)
+                .save(CoreRecipes.output());
 
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("metastable_oganesson"))
                 .inputFluids(GTOMaterials.HotOganesson, 1000)

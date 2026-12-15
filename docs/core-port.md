@@ -246,7 +246,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,749 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,751 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,793 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 6,796 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -355,7 +355,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The current inventory counts 967 machines. The machine converter retained 201 multiblock definitions. The [machine report](core-port-machines.md) lists 83 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 969 machines. The machine converter retained 203 multiblock definitions. The [machine report](core-port-machines.md) lists 81 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -517,6 +517,20 @@ Hand-form curved copper plates with hammers for the first ULV motors. The pump, 
 The hydrogen recipes use GregTech hydrogen. The precision assembler uses sculk catalysts in place of Deeper and Darker sculk bones to make reinforced echo shards for the bedrock drill and grinding head. Soul crystals take World of Silence echo grass, a silicon seed, liquid echo shards and helium with a reusable Apothic Enchanting soul-touched sculkshelf. The extraction recipe for cerebrum accepts the upstream villager or witch spawn egg catalyst. Optional organ byproducts remain unavailable.
 
 ### High-tier supply routes
+
+The super blast smelter uses 64 rotary hearth furnaces and 64 blast alloy smelters in place of the old GCYM mega controllers. Its assembly requires laser high-temperature processing research. The infinite cell component consumes 64 of the fork's 256M components. Cut silicon carbide and germanium-doped crystals into 64 wafers each in an EV cleanroom, then engrave and cut the patterned wafers into six IGBT or FPGA chips at IV. Ultra-fine grinding in the Nano Phagocytosis Plant supplies nanoscale niobium and zirconium.
+
+Vacuum-freeze an ender pearl at 120 EU/t for 600 ticks, then arc-smelt it with 576 mB of blaze at 480 EU/t for 200 ticks to get a warped ender pearl. Core supplies the frozen intermediate in place of Torchmaster. The speeding pipe uses a normal tungsten steel fluid pipe inside the huge stainless steel pipe in place of Ad Astra's duct.
+
+The greenhouse samples the weakest skylight across its nine planting positions. Darkness blocks new work and resets progress at the next one-second check. Light levels 1 through 12 subtract ten ticks per second. The greenhouse is also a crafting ingredient for the incubator and large greenhouse.
+
+#### Eye of Harmony
+
+Research Universe Simulation, assemble the controller, and provide an exact World Data Scanner record and a programmed circuit from 1 to 4. Each simulation consumes 1,024,000 mB of cosmic element and 1,024,000,000 mB each of hydrogen and helium. The team grid prepays startup EU over successive transfers. Each circuit step doubles speed and multiplies energy cost by eight. The machine advances after starting 17 plus four times its current tier in matching runs. Lower-tier repeats do not advance it.
+
+Start with the Overworld, then the Moon, then the End or Mars. The End supplies tier 3 on stable Stellaris. Planetary deposits determine simulation products on reload. Tier 3 and above yield 65,536 mB of raw star matter plasma per tier. Tier 6 and above also yield 16 mB of spacetime per tier. Barnarda C is tier 9. The final tier uses 64 quantum chromodynamic charges instead of a record.
+
+The Solar Surface has Tartarite deposits beneath lava in its Tartarite biome. Elevator mining circuit 31 also yields Tartarite with MK5 or MK6 drones. Circuit 32 requires MK6 drones for Starmetal. Starmetal plasma from the stellar forge is an earlier source because MK6 drones themselves need Starmetal wire.
 
 Distill 121,000 mB of liquefied Glacio air for 2,000 mB of aether. The cracking route returns 999 mB per bucket and needs a starting supply. Distill the same volume of liquefied Jupiter air for 3,000 mB of salamander. The arc generator uses Botania Revived’s blaze quartz with salamander for sanguinite. Both superheavy alloys use the orbital smelter with their registered component ratios.
 

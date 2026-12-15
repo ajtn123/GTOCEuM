@@ -415,7 +415,7 @@ public final class GTORecipeTypes {
             .register();
 
     public static final GTRecipeTypeEntry COSMOS_SIMULATION_RECIPES = register("cosmos_simulation", MULTIBLOCK)
-            .setMaxIOSize(1, 120, 1, 24)
+            .setMaxIOSize(1, 120, 3, 24)
             .setSound(GTSoundEntries.ARC)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .register();

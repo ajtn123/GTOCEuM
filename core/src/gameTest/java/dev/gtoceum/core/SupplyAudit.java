@@ -4,6 +4,19 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import dev.gtoceum.core.api.recipe.DimensionRecords;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.HarmonyMachine;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.api.space.PlanetaryOres;
 import dev.gtoceum.core.api.space.SpaceBody;
@@ -91,10 +104,54 @@ final class SupplyAudit {
         return edge.path.startsWith("assembly_line/") || edge.path.startsWith("suprachronal_assembly_line/");
     }
 
+    private static void checkEndgame(GameTestHelper helper, Set<String> supplied) {
+        var recipes = helper.getLevel().getServer().getRecipeManager().recipeMap();
+        var tiers = new TreeSet<Integer>();
+        for (var holder : recipes.byType(GTORecipeTypes.COSMOS_SIMULATION_RECIPES.get())) {
+            var recipe = holder.value();
+            int tier = recipe.data.getIntOr(GTORecipeDataKeys.TIER, 0);
+            tiers.add(tier);
+            var feeds = recipe.getInputContents(FluidRecipeCapability.CAP).stream()
+                    .map(c -> FluidRecipeCapability.CAP.of(c.content())).toList();
+            for (var gas : List.of(GTMaterials.Hydrogen, GTMaterials.Helium)) {
+                helper.assertTrue(feeds.stream().anyMatch(f -> f.test(gas.getFluid(HarmonyMachine.GAS)) &&
+                        f.amount() == HarmonyMachine.GAS), "Incorrect " + gas + " cost " + recipe.id + " " + feeds);
+            }
+            if (tier == 10) continue;
+            var input = recipe.getInputContents(ItemRecipeCapability.CAP).getFirst();
+            var selector = ItemRecipeCapability.CAP.of(input.content());
+            helper.assertTrue(input.chance() == 0 && !selector.test(DimensionRecords.stack(Level.NETHER)),
+                    "Survey must be exact and reusable " + recipe.id);
+            var plasma = GTOMaterials.RawStarMatter.getFluid(FluidStorageKeys.PLASMA, 1).getFluid();
+            int amount = RecipeHelper.getOutputFluids(recipe).stream().filter(f -> f.getFluid() == plasma)
+                    .mapToInt(f -> f.getAmount()).sum();
+            helper.assertTrue(amount == (tier > 2 ? tier << 16 : 0), "Incorrect raw star yield " + recipe.id);
+        }
+        helper.assertTrue(tiers.contains(1) && tiers.contains(10) && HarmonyMachine.cost(10, 4).bitLength() > 63 &&
+                HarmonyMachine.runsToAdvance(1) == 21, "Missing first or final simulation");
+        for (int circuit : List.of(31, 32)) {
+            var ore = ChemicalHelper.get(TagPrefix.ore, circuit == 31 ? GTOMaterials.Tartarite : GTOMaterials.Starmetal);
+            helper.assertTrue(!ore.isEmpty() && recipes.byType(GTORecipeTypes.MINER_MODULE_RECIPES.get()).stream()
+                    .map(holder -> holder.value()).anyMatch(recipe -> recipe.id.getPath().contains("space_ore_" + circuit + "_") &&
+                            RecipeHelper.getOutputItems(recipe).stream().anyMatch(s -> s.is(ore.getItem()) && s.getCount() == 60)),
+                    "Missing elevator ore route on circuit " + circuit);
+        }
+        if (!SpaceBody.SOLAR_SURFACE.installed()) return;
+        for (int tier = 1; tier <= 10; tier++) helper.assertTrue(tiers.contains(tier), "Unreachable simulation tier " + tier);
+        var registry = helper.getLevel().registryAccess();
+        var biome = registry.lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME,
+                Identifier.fromNamespaceAndPath("stellaris_far_orbits", "solar_surface_tartarite_biome"))).value();
+        var blob = registry.lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(
+                Registries.PLACED_FEATURE, GtoceumCore.id("solar_surface_tartarite_blob"))).value();
+        helper.assertTrue(biome.getGenerationSettings().hasFeature(blob), "Missing Solar Surface Tartarite deposits");
+        supplied.add(item(ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Tartarite)));
+    }
+
     static void check(GameTestHelper helper) {
         var edges = new ArrayList<Edge>();
         var supplied = new HashSet<String>();
         sources(helper, supplied);
+        checkEndgame(helper, supplied);
         var missing = new TreeSet<String>();
         for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
             var id = holder.id().identifier();
@@ -141,13 +198,17 @@ final class SupplyAudit {
         for (String key : List.of("woven_kevlar", "cerebrum", "reinforced_echo_shard", "bedrock_drill",
                 "uhv_loom", "uhv_cluster", "uhv_rolling", "uhv_unpacker", "uhv_arc_generator",
                 "amprosium_borosilicate_glass", "highly_concurrent_intensive_optical_computing_channel",
-                "sealed_exotic_singularity_platform", "platinum_sdb_resin_dust")) {
+                "sealed_exotic_singularity_platform", "platinum_sdb_resin_dust", "super_blast_smelter",
+                "infinite_cell_component", "eye_of_harmony")) {
             helper.assertTrue(produced.contains(GtoceumCore.ID + ":" + key), "Missing component recipe for " + key);
         }
         var required = new ArrayList<>(List.of("ulv_electric_motor", "ulv_electric_piston", "ulv_conveyor_module",
                 "ulv_robot_arm", "ulv_electric_pump", "ulv_fluid_regulator", "precision_steam_mechanism"));
         if (Boolean.getBoolean("gtoceum.smoke.reload")) required.addAll(List.of("planet_scan_satellite",
-                "planet_data_chip", "satellite_control_center", "rocket_drive_1", "barnarda_c_log"));
+                "planet_data_chip", "satellite_control_center", "rocket_drive_1", "barnarda_c_log",
+                "greenhouse", "incubator", "speeding_pipe", "warped_ender_pearl", "super_blast_smelter",
+                "infinite_cell_component", "nano_scale_niobium_dust", "nano_scale_zirconium_dust",
+                "igbt_chip", "fpga_chip", "uhv_super_wireless_energy_transfer_unit", "uhv_super_wireless_energy_unit"));
         for (String key : required) {
             String id = GtoceumCore.ID + ":" + key;
             helper.assertTrue(produced.contains(id) && supplied.contains(id), "No baseline production route for " + id);
@@ -168,6 +229,19 @@ final class SupplyAudit {
         gaps.stream().filter(g -> g.startsWith("suprachronal_assembly_line/max_"))
                 .forEach(g -> GtoceumCore.LOGGER.info("Assembly supply: {}", g));
         if (Boolean.getBoolean("gtoceum.smoke.reload")) writePending("supply-unresolved.json", pending, supplied);
+        // Isolate the deferred magic gate without granting ore variants or other missing inputs.
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            var withGaia = new HashSet<>(supplied);
+            withGaia.add("gtoceum_core:unstable_gaia_soul");
+            var remaining = new ArrayList<>(pending);
+            resolve(remaining, withGaia);
+            for (String key : List.of("gtoceum_core:eye_of_harmony", "fluid/gtoceum_core:raw_star_matter_plasma",
+                    "gtoceum_core:space_probe_mk3", "gtoceum_core:starmetal_ore")) {
+                helper.assertTrue(withGaia.contains(key), "Missing endgame route after supplying the Gaia soul: " + key);
+            }
+            GtoceumCore.LOGGER.info("Assembly gaps with only the Gaia soul supplied: {}",
+                    remaining.stream().filter(SupplyAudit::assembly).map(Edge::path).sorted().toList());
+        }
         // Counterfactual only. Grant every unproduced resource to isolate cycles from unmodelled world sources.
         supplied.addAll(roots);
         resolve(pending, supplied);

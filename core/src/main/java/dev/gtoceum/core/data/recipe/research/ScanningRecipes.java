@@ -185,7 +185,7 @@ public final class ScanningRecipes {
         DataScanningManager.registerDataScanning("gtceu:large_extruder", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
         DataScanningManager.registerDataScanning("gtceu:large_solidifier", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
         DataScanningManager.registerDataScanning("gtceu:large_wiremill", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
-        DataScanningManager.registerDataScanning("gtceu:mega_blast_furnace", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
+        DataScanningManager.registerDataScanning("gtceu:rotary_hearth_furnace", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
         DataScanningManager.registerDataScanning("gtceu:mega_vacuum_freezer", ResearchPoints.of(ResearchTag.MECHANICS, 4L));
     }
 }

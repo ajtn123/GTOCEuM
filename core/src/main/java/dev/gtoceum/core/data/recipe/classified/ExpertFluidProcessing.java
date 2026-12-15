@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes and 23 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes and 9 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -190,6 +190,20 @@ public class ExpertFluidProcessing {
                 .duration(600)
                 .save(CoreRecipes.output());
 
+        impureToPure(EasyToEscapeMixedGas.get(), PureHelium.get(), SedimentarySludge, FineDustSoil);
+        impureToPure(EasyToEscapeMixedIsotopeGas.get(), PureHelium3.get(), SedimentarySludge, FineDustSoil);
+        impureToPure(MixedNeon.get(), PureNeon.get(), FineDustSoil, MixedMetalDustSoil, IgneousSludge);
+        impureToPure(MixedArgon.get(), PureArgon.get(), FineDustSoil, MixedMetalDustSoil, MetamorphicSludge);
+        impureToPure(MixedKrypton.get(), PureKrypton.get(), FineDustSoil, GlassySludge, IgneousSludge);
+        impureToPure(MixedXenon.get(), PureXenon.get(), FineDustSoil, GlassySludge, MetamorphicSludge);
+        impureToPure(HighRadiationGas.get(), PureRadon.get(), RadioactiveWasteMud, CalcareousSludge);
+        impureToPure(BleachingGas.get(), PureChlorine.get(), BleachingStone, CalcareousSludge);
+        impureToPure(FlashExplosionGas.get(), PureHydrogen.get(), MixedMetalDustSoil);
+        impureToPure(HeavyFlashExplosionGas.get(), PureDeuterium.get(), MixedMetalDustSoil);
+        impureToPure(MixedFluorine.get(), PureFluorine.get(), FluorideContainingSlagMud);
+        impureToPure(ImpureSulfuricAcid.get(), PureSulfuricAcid.get(), CalciumSulfateStone);
+        impureToPure(ImpureNitricAcid.get(), PureNitricAcid.get(), AcidicOxidizedMudSlag);
+        impureToPure(MixedHydrochloricAcid.get(), PureHydrochloricAcid.get(), AcidicOxidizedMudSlag);
 
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("neon1"))
                 .chance(200).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
@@ -414,7 +428,7 @@ public class ExpertFluidProcessing {
                 .save(CoreRecipes.output());
     }
 
-    private static void impureToPure(Material impure, Material pure, Material... extra) {
+    private static void impureToPure(Material impure, Material pure, com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... extra) {
         var c = CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("pure_" + pure.getName()))
                 .inputFluids(impure, 1000)
                 .outputFluids(pure.getFluid(650))
@@ -422,8 +436,8 @@ public class ExpertFluidProcessing {
                 .chancedOutput(pure.getFluid(250), 3000)
                 .EUt(120)
                 .duration(400);
-        for (Material m : extra) {
-            c.chancedOutput(TagPrefix.dust, m, 1500);
+        for (var m : extra) {
+            c.chancedOutput(TagPrefix.dust, m.get(), 1500);
         }
         c.save(CoreRecipes.output());
     }

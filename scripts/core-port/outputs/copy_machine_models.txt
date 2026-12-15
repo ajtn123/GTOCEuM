@@ -108,6 +108,7 @@ src/main/resources/assets/gtoceum_core/blockstates/excitation_crystal.json
 src/main/resources/assets/gtoceum_core/blockstates/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/extreme_temperature_fluctuation_purification_unit.json
+src/main/resources/assets/gtoceum_core/blockstates/eye_of_harmony.json
 src/main/resources/assets/gtoceum_core/blockstates/fast_neutron_breeder_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/fiber_extruder.json
 src/main/resources/assets/gtoceum_core/blockstates/field_extruder_factory.json
@@ -129,6 +130,7 @@ src/main/resources/assets/gtoceum_core/blockstates/giant_sintering_array.json
 src/main/resources/assets/gtoceum_core/blockstates/gravity_bending_device.json
 src/main/resources/assets/gtoceum_core/blockstates/gravity_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/gravity_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/greenhouse.json
 src/main/resources/assets/gtoceum_core/blockstates/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/gwca_computing_components.json
 src/main/resources/assets/gtoceum_core/blockstates/gwca_cooling_components.json
@@ -1075,6 +1077,7 @@ src/main/resources/assets/gtoceum_core/items/excitation_crystal.json
 src/main/resources/assets/gtoceum_core/items/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/items/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/items/extreme_temperature_fluctuation_purification_unit.json
+src/main/resources/assets/gtoceum_core/items/eye_of_harmony.json
 src/main/resources/assets/gtoceum_core/items/fast_neutron_breeder_reactor.json
 src/main/resources/assets/gtoceum_core/items/fiber_extruder.json
 src/main/resources/assets/gtoceum_core/items/field_extruder_factory.json
@@ -1096,6 +1099,7 @@ src/main/resources/assets/gtoceum_core/items/giant_sintering_array.json
 src/main/resources/assets/gtoceum_core/items/gravity_bending_device.json
 src/main/resources/assets/gtoceum_core/items/gravity_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/items/gravity_hatch.json
+src/main/resources/assets/gtoceum_core/items/greenhouse.json
 src/main/resources/assets/gtoceum_core/items/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/items/gwca_computing_components.json
 src/main/resources/assets/gtoceum_core/items/gwca_cooling_components.json
@@ -2373,6 +2377,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/extreme_temperature_
 src/main/resources/assets/gtoceum_core/models/block/machine/extreme_temperature_fluctuation_purification_unit/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/extreme_temperature_fluctuation_purification_unit/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/extreme_temperature_fluctuation_purification_unit/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/eye_of_harmony.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fast_neutron_breeder_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fast_neutron_breeder_reactor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fast_neutron_breeder_reactor/part_1.json
@@ -2466,6 +2471,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/gravity_configuratio
 src/main/resources/assets/gtoceum_core/models/block/machine/gravity_configuration_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gravity_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gravity_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/greenhouse.json
+src/main/resources/assets/gtoceum_core/models/block/machine/greenhouse/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/greenhouse/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/greenhouse/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/greenhouse/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/grind_ball_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/gwca_computing_components.json
@@ -5247,6 +5257,7 @@ src/main/resources/assets/gtoceum_core/models/item/excitation_crystal.json
 src/main/resources/assets/gtoceum_core/models/item/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/extreme_temperature_fluctuation_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/item/eye_of_harmony.json
 src/main/resources/assets/gtoceum_core/models/item/fast_neutron_breeder_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/fiber_extruder.json
 src/main/resources/assets/gtoceum_core/models/item/field_extruder_factory.json
@@ -5268,6 +5279,7 @@ src/main/resources/assets/gtoceum_core/models/item/giant_sintering_array.json
 src/main/resources/assets/gtoceum_core/models/item/gravity_bending_device.json
 src/main/resources/assets/gtoceum_core/models/item/gravity_configuration_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/gravity_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/greenhouse.json
 src/main/resources/assets/gtoceum_core/models/item/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/gwca_computing_components.json
 src/main/resources/assets/gtoceum_core/models/item/gwca_cooling_components.json

@@ -23,10 +23,16 @@ public final class CoreGTAddon implements IGTAddon {
     /** GTOCore's recipes, after GregTech's own loaders. */
     @Override
     public void addRecipes(RecipeOutput provider) {
+        addRecipes(provider, null);
+    }
+
+    @Override
+    public void addRecipes(RecipeOutput provider, net.minecraft.core.RegistryAccess.Frozen registries) {
         CoreRecipes.add(provider, () -> {
             CoreRecipeLoader.init();
             dev.gtoceum.core.common.recipe.MaterialParts.register();
             dev.gtoceum.core.api.recipe.DimensionRecords.recipes();
+            if (registries != null) dev.gtoceum.core.api.space.CosmicSurveys.recipes(registries);
             dev.gtoceum.core.api.space.SatelliteCenter.recipes();
             dev.gtoceum.core.api.space.SpaceInfrastructure.recipes();
             dev.gtoceum.core.api.space.Photovoltaics.recipes();

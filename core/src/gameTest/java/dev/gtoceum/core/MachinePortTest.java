@@ -105,6 +105,7 @@ import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.data.machines.MultiBlockF;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.machine.multiblock.electric.GreenhouseMachine;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
@@ -232,6 +233,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkThermalPowerPump);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_algae_farm"),
                     MachinePortTest::checkAlgaeFarm);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_greenhouse"),
+                    MachinePortTest::checkGreenhouse);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification"),
                     MachinePortTest::checkWaterPurification);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification_upper"),
@@ -993,6 +996,21 @@ public final class MachinePortTest {
         var water = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(recipe).getFirst();
         helper.assertTrue(water.is(net.minecraft.world.level.material.Fluids.WATER) && water.getAmount() == expected,
                 "The pump makes " + expected + " mB of water, made " + water.getAmount());
+        helper.succeed();
+    }
+
+    private static void checkGreenhouse(GameTestHelper helper) {
+        var greenhouse = (GreenhouseMachine) form(helper, MultiBlockD.GREENHOUSE.get());
+        helper.assertTrue(greenhouse.isFormed(), "Greenhouse must form with the installed soil");
+        var center = greenhouse.getBlockPos().relative(greenhouse.getFrontFacing().getOpposite(), 2);
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+            helper.assertTrue(helper.getLevel().getBlockState(center.offset(x, 3, z))
+                    .is(GTBlocks.CASING_TEMPERED_GLASS.get()), "Skylight check must cover the greenhouse roof");
+        }
+        helper.assertTrue(GreenhouseMachine.adjustedProgress(30, 0) == 0 &&
+                GreenhouseMachine.adjustedProgress(30, 12) == 20 &&
+                GreenhouseMachine.adjustedProgress(3, 12) == 0 &&
+                GreenhouseMachine.adjustedProgress(30, 13) == 30, "Greenhouse light thresholds");
         helper.succeed();
     }
 

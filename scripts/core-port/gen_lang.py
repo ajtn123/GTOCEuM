@@ -203,6 +203,7 @@ def ae_integration(en, zh):
         'block.gtoceum_core.ancient_return_anchor': ("Return to the Overworld", "返回主世界"),
         'gtoceum_core.ae.reactor': ("In the Overworld, surround the core with four steel blocks and place diamond blocks at the four corners.", "在主世界中，将钢块放在核心四周，在四角摆放钻石块。"),
         'gtoceum_core.ae.no_landing': ("The destination needs solid ground and two clear blocks above it.", "目的地需要坚实的地面及其上方两格空位。"),
+        'item.gtoceum_core.frozen_pearl': ("Frozen Pearl", "冰冻珍珠"),
         'item.gtoceum_core.me_2in1_terminal': ("ME 2-in-1 Terminal", "ME 2合1终端"),
         'item.gtoceum_core.wireless_facility_terminal': ("Wireless ME Facility Management Terminal", "无线 ME 设施管理终端"),
         'item.gtoceum_core.tesseract_target_marker': ("Tesseract Target Marker", "超立方体目标标记器"),

@@ -2,6 +2,7 @@
 // Source: src/main/java/com/gtocore/data/recipe/generated/GTOPartsRecipeHandler.java
 // Source: src/main/java/com/gtocore/data/recipe/generated/GTOWireRecipeHandler.java
 // Source: src/main/java/com/gtocore/data/recipe/generated/GTOMaterialRecipeHandler.java
+// Source: src/main/java/com/gtocore/data/recipe/gtm/misc/CircuitRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Resolve registered parts on reload. Reserve circuit 5 for bases alongside Modern's wire recipes.
@@ -31,8 +32,31 @@ public final class MaterialParts {
     private MaterialParts() {}
 
     public static void register() {
+        CUTTER_RECIPES.recipeBuilder(CoreRecipes.id("cut_sic_boule"))
+                .inputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_SINGLE_CRYSTAL)
+                .outputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_WAFER, 64)
+                .duration(1600).EUt(GTValues.VA[GTValues.EV]).cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
+        CUTTER_RECIPES.recipeBuilder(CoreRecipes.id("cut_ge_boule"))
+                .inputItems(GTOItems.GERMANIUM_DOPED_SINGLE_CRYSTAL_SILICON)
+                .outputItems(GTOItems.GERMANIUM_DOPED_SILICON_WAFER, 64)
+                .duration(1600).EUt(GTValues.VA[GTValues.EV]).cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
+        CUTTER_RECIPES.recipeBuilder(CoreRecipes.id("cut_igbt"))
+                .inputItems(GTOItems.IGBT_WAFER).outputItems(GTOItems.IGBT_CHIP, 6)
+                .duration(900).EUt(GTValues.VA[GTValues.IV]).cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
+        CUTTER_RECIPES.recipeBuilder(CoreRecipes.id("cut_fpga"))
+                .inputItems(GTOItems.FPGA_WAFER).outputItems(GTOItems.FPGA_CHIP, 6)
+                .duration(900).EUt(GTValues.VA[GTValues.IV]).cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
         for (var material : GTRegistries.MATERIALS) {
             String name = material.getName();
+            if (material.hasFlag(GTOMaterialFlags.HAS_NANOSCALE_FORM)) {
+                ULTRA_FINE_GRINDING_RECIPES.recipeBuilder(CoreRecipes.id("ultra_fine_grind_" + name))
+                        .inputItems(TagPrefix.dust, material).outputItems(NANO, material)
+                        .duration(100).EUt(GTValues.VA[GTValues.UIV]).save(CoreRecipes.output());
+            }
             int mass = Math.max(1, (int) material.getMass());
             var curved = ChemicalHelper.get(CURVED_PLATE, material);
             if (!curved.isEmpty() && mass < 240 && material.getBlastTemperature() < 3600) {

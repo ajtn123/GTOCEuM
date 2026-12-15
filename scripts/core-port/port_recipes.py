@@ -459,6 +459,31 @@ def port(source, index, known):
         text = re.sub(r"('H', )(MultiStepItemHelper\.toMultiStepItem\(GTOItems\.HOT_IRON_INGOT\.asStack\(\), \d+, 2\))",
                       r'\1MultiStepItemHelper.exact(\2)', text)
     text = space_recipes(source, text)
+    # The retired Ad Astra duct supplied the pressure line inside the larger stainless pipe.
+    text = text.replace('.inputItems("ad_astra:fluid_pipe_duct")',
+                        '.inputItems(TagPrefix.pipeNormalFluid, GTMaterials.TungstenSteel)')
+    if source == 'classified/ExpertFluidProcessing.java':
+        # The compiler can infer the two fixed Material arguments, but the tail holds registry entries.
+        text = text.replace('Material... extra', 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... extra')
+        text = text.replace('for (Material m : extra)', 'for (var m : extra)')
+        text = text.replace('c.chancedOutput(TagPrefix.dust, m,', 'c.chancedOutput(TagPrefix.dust, m.get(),')
+    text = text.replace('"torchmaster:frozen_pearl"', 'dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.asItem()')
+    if source == 'classified/CosmosSimulation.java':
+        # Planetary simulations use the local survey registry and are built in CosmicSurveys.
+        text = text[:text.index('        Int2ObjectOpenHashMap<')] + '    }\n}\n'
+        text = text.replace('.inputFluids(GTOMaterials.CosmicElement, 1024000)',
+                            '.inputFluids(GTOMaterials.CosmicElement, 1024000)\n'
+                            '                .inputFluids(GTMaterials.Hydrogen, 1024000000)\n'
+                            '                .inputFluids(GTMaterials.Helium, 1024000000)')
+    # Modern's large furnace and alloy controllers replace the old GCYM mega variants.
+    text = text.replace('"gtceu:mega_blast_furnace"', '"gtceu:rotary_hearth_furnace"')
+    if source == 'classified/AssemblyLine.java':
+        # Only map consumed controllers. Mapping the old upgrade output would craft a smelter from itself.
+        text = text.replace('GCYMMachines.MEGA_BLAST_FURNACE', 'GCYMMachines.ROTARY_HEARTH_FURNACE')
+        text = text.replace('GCYMMachines.MEGA_ALLOY_BLAST_SMELTER', 'GCYMMachines.BLAST_ALLOY_SMELTER')
+        text = text.replace('GTOItems.CELL_COMPONENT_256M', 'RegistriesUtils.getItem("gtoceum_core:cell_component_256m")')
+        text = text.replace('MultiBlockD.RESOURCE_COLLECTION_MODULE.asItem(), 64',
+                            'dev.gtoceum.core.api.space.ElevatorMachines.RESOURCES.asItem(), 64')
     text = text.replace('GTOTagPrefix.MXene', 'GTOTagPrefix.MXENE')
     text = text.replace('DDItems.REINFORCED_ECHO_SHARD.get()', 'dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD')
     text = text.replace('DDItems.SCULK_BONE.get()', 'net.minecraft.world.item.Items.SCULK_CATALYST')

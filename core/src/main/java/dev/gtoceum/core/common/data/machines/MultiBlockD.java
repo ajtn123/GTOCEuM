@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 7 machines, 50 builder calls and 1 other statement.
+// - Left out until what they use is ported: 5 machines, 53 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -33,6 +33,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.smelter.Dimensionally
 
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.INFFluidDrillMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.noenergy.HarmonyMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.HeatExchangerMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 
@@ -84,6 +85,50 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredM
 public final class MultiBlockD {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> GREENHOUSE = multiblock("greenhouse", "温室", GreenhouseMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.GREENHOUSE_RECIPES)
+            .overclock()
+            .block(GTBlocks.MACHINE_CASING_ULV)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("greenhouse").build())
+                    .symbols(Symbols.create()
+                            .where('E', controller(definition))
+                            .where('G', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .wherePart('B', blocks(GTBlocks.MACHINE_CASING_ULV.get())
+                                    .setMinGlobalLimited(40)
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('d', blocks(RegistriesUtils.optionalBlock("farmersdelight:rich_soil", net.minecraft.world.level.block.Blocks.FARMLAND)))
+                            .where('#', air())
+                            .where('0', any()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/voltage/ulv/side"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> EYE_OF_HARMONY = multiblock("eye_of_harmony", "鸿蒙之眼", HarmonyMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.COSMOS_SIMULATION_RECIPES)
+            .fromSourceTooltips("GregTech: New Horizon")
+            .block(GTBlocks.HIGH_POWER_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("eye_of_harmony").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.get()))
+                            .wherePart('B', blocks(GTBlocks.HIGH_POWER_CASING.get())
+                                    .or(abilities(EXPORT_ITEMS).setPreviewCount(1))
+                                    .or(abilities(IMPORT_ITEMS).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setPreviewCount(1)))
+                            .where('D', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('E', blocks(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.get()))
+                            .where('F', blocks(GTOBlocks.SPACETIME_COMPRESSION_FIELD_GENERATOR.get()))
+                            .where('G', blocks(GTOBlocks.DIMENSIONAL_STABILITY_CASING.get())))
+                    .build())
+            .hasTESR(true)
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HYPERDIMENSIONAL_PLASMA_FUSION_CORE = multiblock("hyperdimensional_plasma_fusion_core", "高维等离子聚变核心", DimensionallyTranscendentPlasmaForgeMachine::new)
             .nonYAxisRotation()

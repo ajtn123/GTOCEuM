@@ -248,6 +248,8 @@ def port(source, index, known):
     text = re.sub(r'\.renderer\(\(\) -> new ArrayMachineRenderer\(([^\n]+)\)\)',
                   r'.workableCasingRenderer(\1)', text)
     if source == 'machines/MultiBlockD.java':
+        text = text.replace('RegistriesUtils.getBlock("farmersdelight:rich_soil")',
+                            'RegistriesUtils.optionalBlock("farmersdelight:rich_soil", net.minecraft.world.level.block.Blocks.FARMLAND)')
         text = text.replace('GTOPredicates.dtpfCoils()', 'heatingCoils().or(blocks(GTOBlocks.URUIUM_COIL_BLOCK.get()))')
         text = text.replace('.recipeTypes(GTORecipeTypes.DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES)\n'
                             '            .recipeTypes(GTORecipeTypes.STELLAR_FORGE_RECIPES)',
