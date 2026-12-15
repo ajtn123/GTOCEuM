@@ -44,7 +44,7 @@ SIMPLE_PREPARE = re.compile(r'^\w+ -> \w+(\.(EUt|duration)\([\w.\[\] ]+\))+$')
 SINGLE_ARG_CALLS = {'setMaxIOSize', 'setEUIO', 'setXEIVisible', 'setHasResearchSlot'}
 
 HEADER = '''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {revision}:
 // src/main/java/com/gtocore/common/data/GTORecipeTypes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0

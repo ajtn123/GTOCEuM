@@ -41,7 +41,7 @@ def main(source, core):
         lines = [', '.join(names[i:i+5]) for i in range(0, len(names), 5)]
         cases.append('            case ' + body + ' -> Set.of(\n                    ' +
                      ',\n                    '.join(lines) + ');')
-    output = f"""// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision(source)}:
+    output = f"""// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {revision(source)}:
 // {path}
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0

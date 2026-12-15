@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at d34d1408:
 // src/main/java/com/gtocore/data/recipe/classified/{RocketAssembler,AssemblyLine,CircuitAssembler,Mixer,FuelRefining}.java
 // src/main/java/com/gtocore/common/machine/multiblock/electric/space/SatelliteControlCenterMachine.java
 // Planetary air distillation: src/main/java/com/gtocore/data/recipe/gtm/chemistry/DistillationRecipes.java at 66e57625.

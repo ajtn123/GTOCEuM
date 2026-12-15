@@ -80,7 +80,7 @@ GTOLIB = {
 }
 
 HEADER = '''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {revision}:
 // src/main/java/com/gtocore/data/recipe/{source}
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -1055,7 +1055,7 @@ def write_data_keys():
     lines += [f'    public static final String {field} = "{(value or block).lower()}";' for field, value, block in tiers]
     body = '\n'.join(lines)
     write_changed(CORE_JAVA / 'dev/gtoceum/core/common/data/GTORecipeDataKeys.java', f'''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {REVISION}:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {REVISION}:
 // src/main/java/com/gtocore/common/data/GTORecipeDataKeys.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -1083,7 +1083,7 @@ def loader(known):
     calls = '\n'.join(f'        {target_class(e.replace(".", "/") + ".java").rsplit(".", 1)[1]}.init();'
                       for e in ENTRY_POINTS)
     imports = '\n'.join(f'import {target_class(e.replace(".", "/") + ".java")};' for e in ENTRY_POINTS if '.' in e)
-    return f'''// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {REVISION}:
+    return f'''// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {REVISION}:
 // the GTOCore recipe loaders in src/main/java/com/gtocore/data/Data.java (commonInit)
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0

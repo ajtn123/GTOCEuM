@@ -1,4 +1,4 @@
-// Adapted from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625.
+// Adapted from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625.
 // Source: src/main/java/com/gtocore/integration/ae/TieredInterfaces.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0

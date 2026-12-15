@@ -50,7 +50,7 @@ TOOLTIP_COLOURS = {
 }
 
 HEADER = '''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {revision}:
 // src/main/java/com/gtocore/common/data/GTOItems.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
