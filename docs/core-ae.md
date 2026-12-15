@@ -22,7 +22,7 @@ The scope excludes expert and mana variants, the quest detector, higher-tier cab
 
 ## Player workflows
 
-Upgrade an ME interface block through tiers II to V. Each has 36 slots in four pages. Sneak with an empty hand and use the block to cycle pages. The slot capacities multiply the ordinary item and fluid limits by 4,096, 262,144, 16,777,216 and 1,073,741,824 respectively. The native amount editor still uses 32-bit quantities. Dismantling a stocked interface returns its contents in a recovery disk. `ae_interfaces` checks all pages and recovers tier V stock.
+Upgrade an ME interface block through tiers II to V. Each has 36 slots in four pages. Sneak with an empty hand and use the block to cycle pages. The slot capacities multiply the ordinary item and fluid limits by 4,096, 262,144, 16,777,216 and 1,073,741,824 respectively. The native amount editor still uses 32-bit quantities. Dismantling an interface with fluids or more than one stack in any slot packages all its stock in a recovery disk. Ordinary item stacks still drop loose. `ae_interfaces` checks all pages and recovers tier V stock.
 
 | Feature | How to use it |
 | --- | --- |
