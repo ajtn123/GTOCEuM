@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.block.OreBlock;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.bedrockfluid.BedrockFluidVeinSavedData;
 import com.gregtechceu.gtceu.config.ConfigHolder;
@@ -12,6 +13,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachi
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -51,7 +53,7 @@ public final class SpaceWorldVerification {
                         continue;
                     }
                     String fluid = server.submit(() -> fluid(level)).join();
-                    String ore = body == SpaceBody.SOLAR_SURFACE ? "n/a" : null;
+                    String ore = null;
                     int grid = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
                     for (int i = 0; i < 16 && ore == null; i++) {
                         int x = (i % 4) * grid, z = (i / 4) * grid;
@@ -208,12 +210,15 @@ public final class SpaceWorldVerification {
 
     private static String ore(ServerLevel level, SpaceBody body, int x, int z) {
         var chunk = level.getChunk(x, z);
+        var solarOre = body == SpaceBody.SOLAR_SURFACE ?
+                ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTOMaterials.Tartarite) : null;
         for (var section : chunk.getSections()) {
             if (!section.maybeHas(state -> state.getBlock() instanceof OreBlock)) continue;
             for (int i = 0; i < 4096; i++) {
                 var block = section.getBlockState(i & 15, i >> 8, (i >> 4) & 15).getBlock();
                 if (!(block instanceof OreBlock ore)) continue;
-                boolean matches = body == SpaceBody.BARNARDA_C ? ore.tagPrefix == TagPrefix.ore.get() :
+                boolean matches = solarOre != null ? block == solarOre :
+                        body == SpaceBody.BARNARDA_C ? ore.tagPrefix == TagPrefix.ore.get() :
                         ore.tagPrefix == PlanetaryOres.prefix(body) ||
                         body == SpaceBody.GLACIO && ore.tagPrefix == TagPrefix.oreDeepslate.get();
                 if (matches) return BuiltInRegistries.BLOCK.getKey(block) + "@" + x + "," + z;
