@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: MIT
+// Run Far Orbits' own checks against the development JAR without changing its published dependencies.
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('net.neoforged.moddev') {
+        def folder = new File(project.rootDir, '../../local/stellaris-reference/neoforge/build/libs')
+        def jar = project.fileTree(folder) {
+            include 'stellaris-26.1.2-neoforge-2.1*.jar'
+            exclude '*-raw.jar', '*-sources.jar', '*-javadoc.jar'
+        }.singleFile
+        project.configurations.configureEach { configuration ->
+            if (configuration.name in ['gameTestCompileOnly', 'localRuntime']) {
+                configuration.withDependencies { dependencies ->
+                    dependencies.removeAll { it.group == 'maven.modrinth' && it.name == 'stellaris' }
+                    dependencies.add(project.dependencies.create(project.files(jar)))
+                }
+            }
+        }
+        project.afterEvaluate {
+            project.neoForge.runs.configureEach { run ->
+                run.gameDirectory = project.file("run/stellaris-dev/${run.name}")
+            }
+        }
+    }
+}

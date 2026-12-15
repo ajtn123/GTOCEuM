@@ -2,15 +2,15 @@
 
 ## What GTO uses
 
-GTO `0.6.0` pins Ad Astra `1.15.21` and Ad Astra: Rocketed `1.0.5`. Ad Astra supplies rockets 1–4, launch and return, the planet menu, orbital travel, oxygen and temperature systems, and space items and blocks. Rocketed supplies rockets 5–7. GTO's “T8 rocket” is the Space Elevator, which unlocks Barnarda C. The Rocket Assembler and Assembly Line replace standard rocket recipes. GTO provides tier-specific fuels, Heavy Duty Plates, and progression quests. [GTO pack pins](https://github.com/GregTech-Odyssey/GregTech-Odyssey/tree/45d94545865a7fe2582ccefbc0e9e3758ffde6bd/mods) · [Rocket Assembler](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/d46c29b4537aaae066daf43c05eec164ba43d5f6/src/main/java/com/gtocore/data/recipe/classified/RocketAssembler.java) · [Beyond the Stars](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/d46c29b4537aaae066daf43c05eec164ba43d5f6/src/main/java/com/gtocore/data/quest/chapter/BeyondTheStarsChapter.java)
+GTO `0.6.0` pins Ad Astra `1.15.21` and Ad Astra: Rocketed `1.0.5`. Ad Astra supplies rockets 1–4, launch and return, the planet menu, orbital travel, oxygen and temperature systems, and space items and blocks. Rocketed supplies rockets 5–7. GTO's “T8 rocket” is the Space Elevator, which unlocks Barnarda C. The Rocket Assembler and Assembly Line replace standard rocket recipes. GTO provides tier-specific fuels, Heavy Duty Plates, and progression quests. [GTO pack pins](https://github.com/GregTech-Odyssey/GregTech-Odyssey/tree/e54e06998e0960118800df6c1741a5f2fb7e067e/mods) · [Rocket Assembler](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/d34d140894a8a2defa3e64317cc43a0f89cb8eeb/src/main/java/com/gtocore/data/recipe/classified/RocketAssembler.java) · [Beyond the Stars](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/d34d140894a8a2defa3e64317cc43a0f89cb8eeb/src/main/java/com/gtocore/data/quest/chapter/BeyondTheStarsChapter.java)
 
-The core also owns the satellite and probe progression, planet discovery, custom star map, GregTech space suits and oxygen distribution integration, expandable station multiblocks, station access, Space Elevator, and Dyson machinery. Ad Astra supplies the travel and environmental APIs under those features. GTO adds destination worldgen, ores and planet-specific resources, custom orbits, the Saturn Ring, and the Solar Surface. [Core space machines](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/d46c29b4537aaae066daf43c05eec164ba43d5f6/src/main/java/com/gtocore/common/machine/multiblock/electric/space) · [Core dimensions](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/d46c29b4537aaae066daf43c05eec164ba43d5f6/src/main/resources/data/gtocore/dimension)
+The core also owns the satellite and probe progression, planet discovery, custom star map, GregTech space suits and oxygen distribution integration, expandable station multiblocks, station access, Space Elevator, and Dyson machinery. Ad Astra supplies the travel and environmental APIs under those features. GTO adds destination worldgen, ores and planet-specific resources, custom orbits, the Saturn Ring, and the Solar Surface. [Core space machines](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/d34d140894a8a2defa3e64317cc43a0f89cb8eeb/src/main/java/com/gtocore/common/machine/multiblock/electric/space) · [Core dimensions](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/d34d140894a8a2defa3e64317cc43a0f89cb8eeb/src/main/resources/data/gtocore/dimension)
 
 GTO's planet tiers and unlocks live in GTOLib's `Dimension` and `PlanetManagement` (`unlock`, `isUnlocked`, `requiredTier`), which are private. The only references are how GTOCore calls them and GTOLib's compiled Ad Astra mixins in the GTOCore jar (`com/gtolib/mixin/adastra/`).
 
 ## Stellaris
 
-The pack pins Stellaris `2.0.11` (2026-11-16), still the latest release on 2026-12-13, with Architectury, ExoConfig, Potentials and Sky Aesthetics `2.2.0`. [Pinned release](https://modrinth.com/project/ItTQpuBn/version/BoKAkIHJ)
+The pack pins Stellaris `2.0.11` (2026-11-16), still the latest release on 2026-12-14, with Architectury, ExoConfig, Potentials and Sky Aesthetics `2.2.0`. [Pinned release](https://modrinth.com/project/ItTQpuBn/version/BoKAkIHJ)
 
 What 2.0.11 has:
 
@@ -18,7 +18,7 @@ What 2.0.11 has:
 - Earth, Earth orbit and the Moon. Planet records are data: dimension, gravity, oxygen, temperature, parent planet and station eligibility.
 - No server-side travel rules. `TeleportToPlanetPacket` and `SelectPlanetPacket` accept any planet, and launches cost a flat amount of fuel.
 
-The development branch `26.1-dev` is at `2.1.0-alpha-1` (last commit 2026-12-02). Commit `b214a38` ("add planet reaching condition") adds what GTO's progression needs:
+The development branch `26.1-dev` is at [`2.1.0-alpha-1` at `99a574b4`](https://github.com/st0x0ef/stellaris-2.0/tree/99a574b40a6ff1a66804af37c896bb4645298f4c) (2026-12-02). Commit `b214a38` ("add planet reaching condition") adds what GTO's progression needs:
 
 - planet records with a `requirements` list, whose types come from a registry that other mods can extend;
 - a server-side check in `TeleportToPlanetPacket` that refuses a flight the rocket cannot make and says why;
@@ -28,7 +28,7 @@ Mars returns in 2.1 (a 2026-04-07 commit removed it "will be re-added in 2.1"; t
 
 ## Decisions
 
-- **Rocket tiers follow Stellaris** (user decision, 2026-12-13): GTO's tiers 1–7 become rocket modules on Stellaris's rocket, and each destination requires its tier through planet requirements. Wait for 2.1 for the requirement registry and the server-side check instead of adding mixins to 2.0.11. Check that the autopilot path (`SelectPlanetPacket`) is covered.
+- **Rocket tiers follow Stellaris** (user decision, 2026-12-13): GTO's tiers 1–7 become rocket modules on Stellaris's rocket, and each destination requires its tier through planet requirements. Develop against the [local 2.1 build](../DEVELOPMENT.md#stellaris-development-profile) for the requirement registry and server-side checks. Check that the autopilot path (`SelectPlanetPacket`) is covered.
 - **Destinations go in an independent add-on, Stellaris: Far Orbits** (`mods/stellaris-far-orbits`, mod ID `stellaris_far_orbits`, [repository](https://github.com/ajtn123/Stellaris-Far-Orbits)). It depends on Stellaris only. It holds what is world content: dimensions, terrain, planet blocks, skies and Stellaris planet records. It may be released on its own later.
 - **Everything that needs GregTech stays in core**, with Stellaris as an optional integration: the tier modules and fuels, the requirement types for GTO's discovery and unlocks, ore veins and bedrock fluids on each planet, the space machines and space conditions, suits and oxygen, recipes, research and quests. Core refers to Far Orbits' dimensions by ID only.
 - **Far Orbits' own work is LGPL-3.0, and it may ship files under other licenses that allow redistribution** (user decision, 2026-12-13), such as GTO's CC BY-NC-SA 4.0 assets and GTOCore-Main's PolyForm Noncommercial data. Each such file keeps its license and is listed in its `NOTICE.md`. Noncommercial files make Far Orbits noncommercial in practice. Its content comes from GTOCore `3121e23` (LGPL), GTOCore-Main `c63ceb70` (noncommercial), Ad Astra 1.15.21's data (MIT) and Stellaris (MIT). See [Licenses](#licenses).
@@ -84,14 +84,16 @@ In order:
 
 1. Rebuild GTOLib's `Dimension` and `PlanetManagement` in core: tiers, unlocks and their client sync.
 2. Tier rocket modules and GTO's seven fuels, and requirement types for tiers and unlocks, against Stellaris 2.1.
-3. Ore veins and bedrock fluids on the new planets.
+3. Ore veins and bedrock fluids on the new planets. GTOCore-Main `d34d1408` adds a Moon Cheese Vein at Y 84–94 using Ad Astra cheese blocks and ore. Map those blocks before enabling the vein.
 4. The space environment check (`ISpacePredicateMachine`) and the 16 station machines, the Space Elevator family, probes, satellites and Dyson machines. The vacuum and gravity conditions read Stellaris's planet records.
 5. Suits, oxygen and temperature on Stellaris's suit modules and oxygen system.
 6. Recipes that use Ad Astra and Rocketed items (about 24 files), research scanning, the star map, the tech tree's space nodes, and later the quests.
 
-Blockers: GTOLib's planet rules must be reverse-engineered; Stellaris 2.1 is unreleased; the provenance of GTO's textures is unconfirmed. The GameTest server only creates its preset's dimensions, so world checks need a dedicated server.
+Rebuild GTOLib's planet rules from public call sites. The local Stellaris 2.1 alpha allows development ahead of release. GTO texture provenance remains unconfirmed. The GameTest server only creates its preset's dimensions, so full world checks need a dedicated server.
 
 ## Verification
+
+The [development profile](../DEVELOPMENT.md#stellaris-development-profile) loaded Stellaris 2.1.0-alpha-1 from commit `99a574b4` with Far Orbits `29ed443`. Far Orbits' data and terrain noise GameTest passed. The staged pack passed all 59 tests on both 2.0.11 and the alpha, retaining 4,555 recipe IDs through reload on each. Dedicated world generation and player travel on the alpha remain unverified.
 
 The pinned JAR loaded the existing staged pack's antenna and recipe. A separate dedicated server with the exact Stellaris JAR and its staged dependencies loaded a synthetic orbit from a GTOCEuM datapack. The fixture resolved the external dimension through Stellaris and checked its configured gravity, vacuum, station setting, and oxygen behavior. Far Orbits' destinations pass its own checks on a dedicated server with Stellaris 2.0.11.
 

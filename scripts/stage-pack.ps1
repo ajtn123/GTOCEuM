@@ -2,6 +2,8 @@ param(
     [string] $PackDirectory = (Join-Path $PSScriptRoot '../pack'),
     # Build the local fork mods listed in local-mods.json before staging them.
     [switch] $BuildLocalMods,
+    # Use the 26.1-dev NeoForge build in an isolated run directory.
+    [switch] $StellarisDev,
     # Stage only the pinned mods.
     [switch] $SkipLocalMods
 )
@@ -16,6 +18,10 @@ if ($manifest -cnotmatch ('(?m)^hash = "' + $indexHash + '"\r?$')) {
 }
 
 $runRoot = Join-Path $workspace "local/pack-runs/$indexHash"
+if ($StellarisDev) {
+    if ($SkipLocalMods) { throw 'StellarisDev requires local mods.' }
+    $runRoot += '-stellaris-dev'
+}
 $cache = (New-Item -ItemType Directory -Force (Join-Path $workspace 'local/pack-downloads')).FullName
 $index = Get-Content -LiteralPath (Join-Path $pack 'index.toml') -Raw
 $loaderConfig = Join-Path $pack 'config/fml.toml'
@@ -62,6 +68,16 @@ if ($duplicates) { throw "Duplicate mod filenames: $($duplicates.Name -join ', '
 # Fork mods built from the submodules under mods/. packwiz cannot pin a local file, so they are listed in
 # local-mods.json and copied from their build output. A fork may replace an indexed mod on the same sides.
 $localSpecs = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'local-mods.json') -Raw | ConvertFrom-Json
+if ($StellarisDev) {
+    $localSpecs += [pscustomobject]@{
+        name = 'Stellaris 2.1 development build'
+        project = 'local/stellaris-reference'
+        task = ':neoforge:shadowJar'
+        jar = 'neoforge/build/libs/stellaris-26.1.2-neoforge-2.1*.jar'
+        side = 'both'
+        replaces = 'stellaris.pw.toml'
+    }
+}
 $localMods = @()
 $replacedPins = @{}
 if (-not $SkipLocalMods) {
@@ -85,7 +101,7 @@ if (-not $SkipLocalMods) {
         }
         $pattern = Join-Path $project $localMod.jar
         $jars = @(Get-ChildItem -Path $pattern -File -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' })
+            Where-Object { $_.Name -notmatch '-(sources|javadoc|raw)\.jar$' })
         if ($jars.Count -ne 1) {
             throw "$($localMod.name): expected one JAR at $pattern, found $($jars.Count). Build it, or pass -BuildLocalMods."
         }

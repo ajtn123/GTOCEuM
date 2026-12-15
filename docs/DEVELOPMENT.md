@@ -28,6 +28,20 @@ Use `verify-pack --build-local` after changing local mods. Use `verify-pack --re
 
 Each step overwrites its own log in `local/dev/`. Focused tests use separate logs. Read the summary first, then inspect the indicated lines. Other arguments go straight to Gradle, for example `.\dev.ps1 runClient`.
 
+### Stellaris development profile
+
+The published pack stays on Stellaris 2.0.11. To exercise the 2.1 travel APIs locally, use JDK 25 and the upstream `26.1-dev` checkout. Clone only if the directory is absent. The tested commit is `99a574b40a6ff1a66804af37c896bb4645298f4c` (2.1.0-alpha-1).
+
+```powershell
+git clone --branch 26.1-dev https://github.com/st0x0ef/stellaris-2.0.git local/stellaris-reference
+git -C local/stellaris-reference switch --detach 99a574b40a6ff1a66804af37c896bb4645298f4c
+.\local\stellaris-reference\gradlew.bat -p local/stellaris-reference :neoforge:build
+.\dev.ps1 verify-pack --stellaris-dev
+.\mods\stellaris-far-orbits\gradlew.bat -p mods/stellaris-far-orbits -I ../../scripts/dev/stellaris-dev.init.gradle runGameTestServer
+```
+
+The pack workflow replaces the Stellaris pin only in `local/pack-runs/<index hash>-stellaris-dev`. To stage without running tests, use `.\scripts\stage-pack.ps1 -StellarisDev`. Keep one assembled 2.1 JAR in `local/stellaris-reference/neoforge/build/libs`. Both workflows exclude the raw and source JARs. The Gradle init script switches Far Orbits' test and runtime dependencies and uses separate game directories. Its GameTest checks destination data and terrain noise. Flight, landing and return still need client checks.
+
 ## Regenerate
 
 Check `.\dev.ps1 refs` and the [source revision](core-port.md) first. The converters read `original/GTOCore-Main`. Save any manual work in generated directories first.

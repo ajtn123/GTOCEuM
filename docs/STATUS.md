@@ -14,12 +14,12 @@ At the [programmable input](core-port.md#programmable-inputs) checkpoint, all 59
 
 ## Remaining work across the project
 
-**Recommended next step** is the core destination registry and planetary stone ore prefixes. Far Orbits already supplies 12 destinations and their orbits. World generation, recipe conditions and machine placement can proceed before the Stellaris travel upgrade.
+**The recommended next step** is the core destination registry and planetary stone ore prefixes. Far Orbits already supplies 12 destinations and their orbits. World generation, recipe conditions and machine placement can proceed before the Stellaris travel upgrade.
 
 | Area | Remaining work |
 | --- | --- |
 | [Space and world generation](forks/stellaris.md) | Map planets, orbits, galaxies, discovery, distances and solar power. Add GT veins, bedrock fluids, gas collection and dimension conditions. Follow with photovoltaics, satellites, probes, the elevator, stations, Dyson machines and planet drilling. Keep world content in Far Orbits and GT rules in core. |
-| Space travel and survival | After the Stellaris 2.1 upgrade, implement tier modules, destination requirements, fuel costs and orbit checks. The elevator assembler builds the tier 8 interstellar drive. Add special protection for the Saturn Ring and Solar Surface, suits, research, the star map and quests. Check texture provenance and test flight and return in a client. |
+| Space travel and survival | Use the [local Stellaris 2.1 profile](DEVELOPMENT.md#stellaris-development-profile) to develop tier modules, destination requirements, fuel costs and orbit checks. The elevator assembler builds the tier 8 interstellar drive. Add special protection for the Saturn Ring and Solar Surface, suits, research, the star map and quests. Check texture provenance and test flight and return in a client. |
 | [Research](core-port.md#research) | Exercise template export through optical data banks. Connect storage, thermal, biology, interstellar and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
 | [Machine framework](core-port-machines.md) | Extend threaded scheduling and grouped inputs to other controllers. Implement optional structure modules, heat and overclocking rules, nanite modules, missing hatches and recovery of interrupted inputs. |
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |

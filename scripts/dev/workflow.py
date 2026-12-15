@@ -47,8 +47,12 @@ def verify(args):
     if pack:
         digest = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
         run = ROOT / "local/pack-runs" / digest
+        if args.stellaris_dev:
+            run = run.with_name(digest + '-stellaris-dev')
         if not args.reuse:
             stage = ['pwsh', '-NoProfile', '-File', 'scripts/stage-pack.ps1']
+            if args.stellaris_dev:
+                stage.append('-StellarisDev')
             if args.build_local:
                 stage.append('-BuildLocalMods')
             logged(stage, 'stage-pack')
@@ -133,6 +137,8 @@ def main():
     if command.startswith('verify-'):
         parser.add_argument('test', nargs='?', help='exact test ID without namespace')
         if command == 'verify-pack':
+            parser.add_argument('--stellaris-dev', action='store_true',
+                                help='stage the local Stellaris 2.1 NeoForge JAR in a separate pack profile')
             mode = parser.add_mutually_exclusive_group()
             mode.add_argument('--reuse', action='store_true', help='use an existing staged pack at the current index')
             mode.add_argument('--build-local', action='store_true', help='build local mods before staging')
