@@ -1,8 +1,6 @@
-import java.security.MessageDigest
-
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.149'
+    id 'net.neoforged.moddev' version "${moddev_version}"
 }
 
 group = 'dev.gtoceum'
@@ -11,58 +9,6 @@ base.archivesName = 'gtoceum-core'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 def gameRunRoot = providers.gradleProperty('game_run_root').orElse('run')
-// Pack profiles stage GregTech in their mods folder; standalone runs take it from Maven Local.
-def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
-
-repositories {
-    maven {
-        url = 'https://maven.ftb.dev/releases/'
-        content { includeGroup 'dev.ftb.mods' }
-    }
-    maven {
-        url = 'https://www.cursemaven.com'
-        content { includeGroup 'curse.maven' }
-    }
-    mavenCentral()
-    // The GregTech Modern GTO Edition fork and ModularUI: run publishToMavenLocal in mods/gregtech-modern and mods/modularui.
-    mavenLocal()
-    maven {
-        url = 'https://maven.gegy.dev/releases'
-        content { includeGroup 'com.tterrag.registrate' }
-    }
-    maven {
-        url = 'https://api.modrinth.com/maven'
-        content { includeGroup 'maven.modrinth' }
-    }
-}
-
-configurations {
-    wirelessTerminalMod { transitive = false }
-    localRuntime
-    runtimeClasspath.extendsFrom localRuntime
-}
-
-// Compile against the nested API from the exact pack pin. Staging already caches the parent JAR by SHA-1.
-def wirelessPin = file('../pack/mods/applied-energistics-2-wireless-terminals.pw.toml').text
-def wirelessHash = (wirelessPin =~ /hash = "([a-f0-9]+)"/)[0][1]
-def wirelessFile = (wirelessPin =~ /file-id = (\d+)/)[0][1]
-def cachedWireless = file("../local/pack-downloads/${wirelessHash}")
-def extractWirelessApi = tasks.register('extractWirelessApi') {
-    def parentJar = configurations.wirelessTerminalMod
-    def apiJar = layout.buildDirectory.file('wireless/ae2wtlib-api.jar')
-    inputs.files(parentJar)
-    inputs.property('sha1', wirelessHash)
-    outputs.file(apiJar)
-    doLast {
-        def jar = parentJar.singleFile
-        if (MessageDigest.getInstance('SHA-1').digest(jar.bytes).encodeHex().toString() != wirelessHash) {
-            throw new GradleException('AE2WTLib does not match the pack pin')
-        }
-        def api = zipTree(jar).matching { include 'META-INF/jarjar/*ae2wtlib_api-*.jar' }.singleFile
-        apiJar.get().asFile.bytes = api.bytes
-    }
-}
-
 sourceSets {
     main.resources.srcDir('src/generated/resources')
     gameTest {
@@ -71,57 +17,7 @@ sourceSets {
     }
 }
 
-dependencies {
-    // Mana pools are an optional output. Compile against the exact Botania Revived pack pin.
-    def botaniaPin = file('../pack/mods/botania-revived.pw.toml').text
-    def botaniaHash = (botaniaPin =~ /hash = "([a-f0-9]+)"/)[0][1]
-    def botaniaFile = (botaniaPin =~ /file-id = (\d+)/)[0][1]
-    def cachedBotania = file("../local/pack-downloads/${botaniaHash}")
-    def botania = cachedBotania.exists() ? files(cachedBotania) : "curse.maven:botania-revived-1725641:${botaniaFile}"
-    compileOnly botania
-    gameTestCompileOnly botania
-    // The optional flight HUD integration reads Xaero's current minimap anchor.
-    def minimapPin = file('../pack/mods/xaeros-minimap.pw.toml').text
-    def minimapHash = (minimapPin =~ /hash = "([a-f0-9]+)"/)[0][1]
-    def minimapFile = (minimapPin =~ /file-id = (\d+)/)[0][1]
-    def cachedMinimap = file("../local/pack-downloads/${minimapHash}")
-    if (cachedMinimap.exists()) compileOnly files(cachedMinimap)
-    else compileOnly("curse.maven:xaeros-minimap-263420:${minimapFile}") { transitive = false }
-    // Flight verification sends the same Architectury payload as Stellaris' planet screen.
-    def architecturyPin = file('../pack/mods/architectury-api.pw.toml').text
-    def architecturyHash = (architecturyPin =~ /hash = "([a-f0-9]+)"/)[0][1]
-    def architecturyFile = (architecturyPin =~ /file-id = (\d+)/)[0][1]
-    def cachedArchitectury = file("../local/pack-downloads/${architecturyHash}")
-    if (cachedArchitectury.exists()) gameTestCompileOnly files(cachedArchitectury)
-    else gameTestCompileOnly("curse.maven:architectury-api-419699:${architecturyFile}") { transitive = false }
-    // RocketEntity implements Potentials' FluidProvider. Keep both optional outside the pack.
-    ['stellaris', 'potentials'].each { slug ->
-        def pin = file("../pack/mods/${slug}.pw.toml").text
-        def versionId = (pin =~ /versions\/([^\/]+)\//)[0][1]
-        compileOnly("maven.modrinth:${slug}:${versionId}") { transitive = false }
-        gameTestCompileOnly("maven.modrinth:${slug}:${versionId}") { transitive = false }
-    }
-    // Team progress uses the effective party ID when FTB Teams is installed.
-    compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
-    wirelessTerminalMod(cachedWireless.exists() ? files(cachedWireless) : "curse.maven:ae2wtlib-459929:${wirelessFile}")
-    compileOnly files(extractWirelessApi)
-    gameTestCompileOnly files(extractWirelessApi)
-    def ae2 = files('../mods/applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar')
-    compileOnly ae2
-    gameTestCompileOnly ae2
-    if (standaloneRuns) {
-        localRuntime ae2
-        localRuntime 'org.appliedenergistics:guideme:26.1.17-beta'
-    }
-    compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
-    gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
-    // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling
-    compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
-    gameTestCompileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
-    if (standaloneRuns) {
-        localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
-    }
-}
+apply from: 'gradle/dependencies.gradle'
 
 neoForge {
     version = neo_version

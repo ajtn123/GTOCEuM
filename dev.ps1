@@ -23,7 +23,7 @@ function Find-ProjectPython {
 }
 
 $quick = @('status', 'port-diff', 'refs', 'diagnose', 'check-tools')
-$workflows = @('verify-core', 'verify-pack', 'verify-space', 'verify-flight', 'verify-logins', 'port-recipes', 'port-machines', 'port-all')
+$workflows = @('build-all', 'verify-core', 'verify-pack', 'verify-space', 'verify-flight', 'verify-logins', 'port-recipes', 'port-machines', 'port-all')
 $command = $args[0]
 if ($command -in ($quick + $workflows)) {
     $python = Find-ProjectPython

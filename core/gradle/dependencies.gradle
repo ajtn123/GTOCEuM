@@ -1,0 +1,95 @@
+import java.security.MessageDigest
+
+repositories {
+    maven {
+        url = 'https://maven.ftb.dev/releases/'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+    mavenCentral()
+    // The GregTech Modern GTO Edition fork and ModularUI: run publishToMavenLocal in mods/gregtech-modern and mods/modularui.
+    mavenLocal()
+    maven {
+        url = 'https://maven.gegy.dev/releases'
+        content { includeGroup 'com.tterrag.registrate' }
+    }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    wirelessTerminalMod { transitive = false }
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+// Read CurseForge coordinates from packwiz so a file update also updates compilation.
+def cursePin = { String slug, String artifact = slug ->
+    def pin = file("../pack/mods/${slug}.pw.toml").text
+    def hash = (pin =~ /hash = "([a-f0-9]{40})"/)[0][1]
+    def projectId = (pin =~ /project-id = (\d+)/)[0][1]
+    def fileId = (pin =~ /file-id = (\d+)/)[0][1]
+    def cached = file("../local/pack-downloads/${hash}")
+    def coordinate = "curse.maven:${artifact}-${projectId}:${fileId}"
+    [sha1: hash, dependency: cached.isFile() ? files(cached) : dependencies.create(coordinate) { transitive = false }]
+}
+
+// Compile against the nested API from the exact pack pin.
+def wireless = cursePin('applied-energistics-2-wireless-terminals', 'ae2wtlib')
+def wirelessHash = wireless.sha1
+def extractWirelessApi = tasks.register('extractWirelessApi') {
+    def parentJar = configurations.wirelessTerminalMod
+    def apiJar = layout.buildDirectory.file('wireless/ae2wtlib-api.jar')
+    inputs.files(parentJar)
+    inputs.property('sha1', wirelessHash)
+    outputs.file(apiJar)
+    doLast {
+        def jar = parentJar.singleFile
+        if (MessageDigest.getInstance('SHA-1').digest(jar.bytes).encodeHex().toString() != wirelessHash) {
+            throw new GradleException('AE2WTLib does not match the pack pin')
+        }
+        def api = zipTree(jar).matching { include 'META-INF/jarjar/*ae2wtlib_api-*.jar' }.singleFile
+        apiJar.get().asFile.bytes = api.bytes
+    }
+}
+
+def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
+dependencies {
+    def botania = cursePin('botania-revived').dependency
+    compileOnly botania
+    gameTestCompileOnly botania
+    compileOnly cursePin('xaeros-minimap').dependency
+    gameTestCompileOnly cursePin('architectury-api').dependency
+    // RocketEntity implements Potentials' FluidProvider. Keep both optional outside the pack.
+    ['stellaris', 'potentials'].each { slug ->
+        def pin = file("../pack/mods/${slug}.pw.toml").text
+        def versionId = (pin =~ /versions\/([^\/]+)\//)[0][1]
+        compileOnly("maven.modrinth:${slug}:${versionId}") { transitive = false }
+        gameTestCompileOnly("maven.modrinth:${slug}:${versionId}") { transitive = false }
+    }
+    // Team progress uses the effective party ID when FTB Teams is installed.
+    compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
+    wirelessTerminalMod wireless.dependency
+    compileOnly files(extractWirelessApi)
+    gameTestCompileOnly files(extractWirelessApi)
+    def ae2 = files('../mods/applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar')
+    compileOnly ae2
+    gameTestCompileOnly ae2
+    if (standaloneRuns) {
+        localRuntime ae2
+        localRuntime 'org.appliedenergistics:guideme:26.1.17-beta'
+    }
+    compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling
+    compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
+    gameTestCompileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
+    if (standaloneRuns) {
+        localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    }
+}

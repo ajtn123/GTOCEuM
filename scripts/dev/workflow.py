@@ -2,6 +2,7 @@
 """Windows developer entry points. Commands other than these are passed straight to Gradle by dev.ps1."""
 import argparse
 import hashlib
+import os
 import re
 import shutil
 import tempfile
@@ -19,7 +20,8 @@ CORE = ROOT / "core"
 LOGS = ROOT / "local" / "dev"
 PORT = ROOT / "scripts/core-port"
 PYTHON = [sys.executable, "-u", "-B", "-X", "utf8"]
-GRADLE = [str(CORE / "gradlew.bat"), "-p", str(CORE), "--console=plain"]
+WRAPPER = "gradlew.bat" if os.name == "nt" else "gradlew"
+GRADLE = [str(CORE / WRAPPER), "-p", str(CORE), "--console=plain"]
 TESTS = CORE / "src/gameTest/resources/data/gtoceum_core/test_instance"
 
 
@@ -37,6 +39,29 @@ def logged(command, name):
             print('\n'.join(line[:240] for line in text.splitlines()[-6:]))
         raise SystemExit(result.returncode)
     return text
+
+
+def build_all():
+    # Local Maven publications feed core. Ars Meteorites reads Ars Nouveau's shaded JAR.
+    projects = (
+        ("mods/modularui", "publishToMavenLocal"),
+        ("mods/gregtech-modern", "publishToMavenLocal"),
+        ("mods/applied-energistics-2", "jar"),
+        ("mods/betterp2p", "jar"),
+        ("mods/ars-nouveau", "shadowJar"),
+        ("mods/ars-meteorites", "jar"),
+        ("mods/stellaris-far-orbits", "jar"),
+        ("lib", "build"),
+        ("core", "build", "gameTestClasses"),
+    )
+    missing = [path for path, *_ in projects if not (ROOT / path / WRAPPER).is_file()]
+    if missing:
+        raise ValueError("Missing wrappers in " + ", ".join(missing) + ". Initialize the submodules first.")
+    for path, *tasks in projects:
+        project = ROOT / path
+        logged([str(project / WRAPPER), "-p", str(project), "--console=plain", *tasks],
+               "build-" + project.name)
+    print(f"Built {len(projects)} projects.")
 
 
 def check_flight(text, name):
@@ -221,6 +246,9 @@ def main():
         return subprocess.call(PYTHON + [str(HERE / 'report.py'), command, *args], cwd=ROOT)
     parser = argparse.ArgumentParser(prog=f'dev.ps1 {command}')
     parser.set_defaults(command=command)
+    if command == 'build-all':
+        parser.parse_args(args)
+        return build_all()
     if command.startswith('verify-'):
         if command == 'verify-space':
             parser.add_argument('--seed', type=int, default=271828, help='dedicated world seed (default 271828)')

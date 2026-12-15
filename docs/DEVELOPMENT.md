@@ -2,6 +2,12 @@
 
 Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+ with the standard library. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
 
+## Build the workspace
+
+Run `.\dev.ps1 build-all` or `python3 -B scripts/dev/workflow.py build-all` with JDK 25 and the submodules initialized. Each build uses its own Gradle 9.9.4 wrapper with a pinned distribution checksum. ModDevGradle 2.0.150 and NeoForge 26.1.2.130 are set in each project's `gradle.properties` or in `gradle/libs.versions.toml` for ModularUI and GregTech.
+
+The command publishes ModularUI and GregTech to Maven Local, builds AE2, Better P2P, Ars Nouveau, Ars Meteorites and Far Orbits, then builds lib and core including core GameTest classes. Better P2P uses its standalone AE2 dependency. Logs go to `local/dev/build-*.log`. Run `.\dev.ps1 verify-pack` separately to stage and test the pack. The staging list in `scripts/local-mods.json` covers only the mods bundled from local builds.
+
 ## Inspect without starting Java
 
 | Command after `.\dev.ps1` | Result |

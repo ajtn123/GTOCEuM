@@ -1,2 +1,3 @@
 /core/gradlew text eol=lf
+/lib/gradlew text eol=lf
 /pack/** -text

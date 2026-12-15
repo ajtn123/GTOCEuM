@@ -20,6 +20,8 @@ Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and c
 .\dev.ps1 runClient
 ```
 
+After initializing the submodules, use `.\dev.ps1 build-all` for the first build of all nine projects. Subsequent core-only builds can use `.\dev.ps1 build`.
+
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 
 Before building core, run `gradlew publishToMavenLocal` in `mods/modularui` and then in `mods/gregtech-modern`. Run `gradlew jar` in `mods/applied-energistics-2`. Core compiles against those local builds. Pack runs load the staged mods. Staging skips sources and Javadoc JARs. See [AE2 gameplay and controls](docs/core-ae.md).
