@@ -13,7 +13,7 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
 
-GTOCore-Main `66e57625` pins these updated dependencies. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
+GTOCore-Main `66e57625` pins the following dependencies. The [upstream sync record](UPSTREAM.md) also tracks newer fork revisions. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
 
 The converters read the source checkout's Git revision for generated headers. Older handwritten ports retain their original revision. This refresh adds three material definitions. The four new cola recipes remain in the omission report until their ingredients and output items are available.
 
@@ -21,11 +21,12 @@ The converters read the source checkout's Git revision for generated headers. Ol
 | --- | --- | --- |
 | GregTech Modern GTO | 26.12.5 | `a3953069d` |
 | GTOUtils | 26.12.1 | `cac009b` |
-| Applied Energistics 2 GTO | 15.2612.6 | `45a771cd0` |
+| GTORenders | 26.12.1 | `dd110d8` |
+| Applied Energistics 2 GTO | 15.2612.7 | `477e6ca8e` |
 | ExtendedAE GTO | 1.2612.5 | `f8da417` |
 | Ars Nouveau GTO | 4.12.30 | `afc394d` |
 
-The GTOCore checkout also records GTOLib at `eb6f79da` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
+The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
 
 ## Decisions
 

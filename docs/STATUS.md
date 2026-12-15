@@ -4,6 +4,8 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+See [upstream sync](UPSTREAM.md) for source revisions, port decisions and outstanding conflicts.
+
 The [electroplating bath and giant workstation](core-port.md#electrochemistry) support parallel reactions and membrane wear. Run `.\dev.ps1 verify-core gto_electrochemistry` for separate inputs and `.\dev.ps1 verify-core gto_electrochemical_workstation` for shared inputs and mode switching.
 
 The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six electrolytes. Run `.\dev.ps1 verify-core gto_flow_fuel_cell` for the iron-chromium cycle and `.\dev.ps1 verify-core gto_chemical_energy_devourer` for its crafting dependency, air intake, lubricant and boosted generation.

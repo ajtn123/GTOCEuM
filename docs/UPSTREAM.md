@@ -1,0 +1,30 @@
+# Upstream sync · 2026-12-15
+
+The projects target Minecraft 26.1.2 and NeoForge. The table records the source tips reviewed in this pass. The forks contain adapted changes, so a reviewed revision does not imply merge ancestry or full feature parity.
+
+| Project | Mod source | GTO source | Local result |
+| --- | --- | --- | --- |
+| Core | [GTOCore-Main 0.6.0](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/66e57625) | Same | Already at `66e57625`. The older [GTOCore main](https://github.com/GregTech-Odyssey/GTOCore/tree/3121e232) is historical. |
+| GregTech | [1.21](https://github.com/GregTechCEu/GregTech-Modern/tree/0eb58d28e) | [gto](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/024293f73) | `a458175f1` clears all three ore caches on level unload, fixes dimension marker lookup and fallback names, updates JourneyMap, spooler assets, crushed ore tags, tool tags, cleanroom doors and circuit ordering. The port already had the long gem rod and Jade tank fixes. |
+| ModularUI | [1.21.1](https://github.com/brachy84/ModularUI-Modern/tree/5b2a6c8) | No separate fork | `fe161cc` updates text cursors, list separators, server theme access, closed panel exclusions and schema picking. GregTech now uses the text mutators and supplies schema membership. |
+| Applied Energistics 2 | [26.1](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/7760419d) | [gto](https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/tree/477e6ca8e) | `118c512a4` propagates infinite storage status, guards IO port transfers and tracks multiple P2P inputs. The singular input API remains available. |
+| Better P2P | [1.21](https://github.com/LasmGratel/BetterP2P/tree/c19a420) | No separate fork | `34ec1f5` supports additional inputs, role changes, frequency-wide names and type changes, and recovery after unlink. The existing lazy search box already addresses early font access. |
+| Ars Nouveau | [5.4.1](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918) | [1.20](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/tree/afc394de5) | `5aaa921eb` keeps the Ars identity, creates the player and connection together on dimension changes and releases them on unload and shutdown. |
+| Ars Meteorites | [1.21.1](https://github.com/wanggugu197/Ars-Meteorites/tree/9e8daee4) | No separate fork | `435acc79` already uses this source. Upstream master targets Minecraft 1.20.1. |
+| Far Orbits | [Stellaris stable](https://github.com/st0x0ef/stellaris-2.0/tree/5e24ac5d) and [development](https://github.com/st0x0ef/stellaris-2.0/tree/99a574b4) | Pack-specific addon | `9c1bf53` targets both profiles. Neither reference moved. |
+
+## Differences to preserve
+
+- GTOCore-Main pins GregTech 26.12.5. This pass also includes the ore cache fix from 26.12.6. The GTO coil-label removal targets EMI's duplicate parameter rows. The local recipe viewer does not register those rows. The provider search change updates private GTOLib to `81f4034a`, whose implementation was unavailable.
+- GregTech 1.21 moved dynamic data injection into new handlers. The 26.1.2 port retains its registry and reload hooks. Its generated tags and circuit ordering incorporate the compatible behavior changes. ModularUI keeps its render-state pipeline and compatibility callbacks.
+- The pack uses separate ME Requester, wireless terminal and import/export card mods. GTO AE2 bundles these features. Importing them wholesale would introduce competing implementations. The fork retains its NeoForge player factory, resource handler tunnels and native screens. The GTO terminal artwork and complete 1.20 container audit have not been replayed.
+- Ars Nouveau stays on the [licensed base](forks/ars-nouveau.md#asset-terms). Later upstream code and art have different terms. Ars and AE2 keep their own game profiles instead of sharing one cross-mod identity.
+- Better P2P retains the port's card modes and permission checks. The newer upstream collapsible screen, bulk selection and network merge controls remain outside this sync. Protocol 3 requires the same Better P2P build on both sides. The optional JAR remains separate from default staging.
+
+## Verification
+
+All 250 GregTech GameTests, 7 ModularUI tests, 32 focused AE2 tests and 17 tooling tests passed. Core and both pack profiles passed 91 GameTests each. The stable and development reloads retained 6,749 and 6,751 recipe IDs respectively, with three known diagnostics per profile. GregTech's coverage agent still warns about the size of Minecraft's Blocks initializer. This run did not exercise the client screens.
+
+Run `runGameTestServer` in Better P2P for stock AE2. To use the built GTO fork, add `"-PgtoAe2Jar=../applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar"`. Both runs exercise the three-tunnel test. The earlier client check predates the protocol change.
+
+Use [development commands](DEVELOPMENT.md) for the standalone and two staged pack reload checks. Publish ModularUI locally before rebuilding GregTech. Verify the fork hashes in the superproject before distributing a build.
