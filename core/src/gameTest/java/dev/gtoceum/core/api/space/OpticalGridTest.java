@@ -27,13 +27,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Exercise the live tick scheduler, including hatch auto-IO and optical allocation reset. */
 public final class OpticalGridTest {
     private static final int LOAD_TICKS = 400;
-    private static final int CAPACITY = 2 * 49152;
+    private static final int CAPACITY = 6 * 49152;
+    private static final int LAUNCHES = 6;
     private static final long STARTER = 32L * GTValues.V[GTValues.MAX];
     private static final int START = 200;
     private static final IFluidHandler.FluidAction EXECUTE = IFluidHandler.FluidAction.EXECUTE;
 
     public static void check(GameTestHelper helper) {
-        var pos = new BlockPos(16, 7, 16);
+        var pos = new BlockPos(16, 6, 16);
         var station = (DysonReceiver) MachinePortTest.form(helper, DysonMachines.RECEIVER.get(), pos);
         var front = station.getFrontFacing();
         var input = station.getParts().stream().filter(p -> p.getDefinition() ==
@@ -43,25 +44,45 @@ public final class OpticalGridTest {
         var relay = pos.relative(front, 4);
         var hub = relay.relative(front, 4);
         var downstream = buildSwitch(helper, relay, front, height, false);
-        var network = buildSwitch(helper, hub, front, height, true);
+        var networks = new java.util.ArrayList<NetworkSwitchMachine>();
+        var feeds = new java.util.ArrayList<Feed>();
         pipe(helper, input.getBlockPos().relative(front), front.getOpposite(), front);
-        pipe(helper, helper.absolutePos(relay).above(height).relative(front), front.getOpposite(), front);
-        var left = branch(helper, hub, front, front.getClockWise(), height);
-        var right = branch(helper, hub, front, front.getCounterClockWise(), height);
+        var link = helper.absolutePos(relay).above(height).relative(front);
+        pipe(helper, link, front.getOpposite(), front);
+        for (int floor = -1; floor <= 1; floor++) {
+            var center = hub.above(floor * 5);
+            networks.add(buildSwitch(helper, center, front, height, true));
+            feeds.add(branch(helper, center, front, front.getClockWise(), height));
+            feeds.add(branch(helper, center, front, front.getCounterClockWise(), height));
+            if (floor == 0) continue;
+            var side = floor > 0 ? front.getClockWise() : front.getCounterClockWise();
+            var vertical = floor > 0 ? Direction.UP : Direction.DOWN;
+            for (int i = 0; i <= 5; i++) {
+                pipe(helper, link.relative(side).relative(vertical, i),
+                        i == 0 ? front.getOpposite() : vertical.getOpposite(), i == 5 ? side.getOpposite() : vertical);
+            }
+            pipe(helper, link.relative(vertical, 5), side, front);
+        }
         var port = input.getTrait(NotifiableComputationContainer.class);
-        int demand = SpaceBody.MARS.receiverCWU(100000);
-        helper.assertTrue(demand > CAPACITY / 2 && demand <= CAPACITY, "Mars must require both arrays");
-        helper.runAfterDelay(70, () -> left.array.setWorkingEnabled(false));
+        int demand = SpaceBody.IO.receiverCWU(100000);
+        int reserve = SpaceBody.EARTH.receiverCWU(LAUNCHES);
+        helper.assertTrue(demand > CAPACITY * 2 / 3 && demand <= CAPACITY, "Io must require all three hubs");
+        var outage = switchPower(networks.getFirst());
+        helper.runAfterDelay(70, () -> outage.changeEnergy(-outage.getEnergyStored()));
         helper.runAfterDelay(75, () -> {
-            helper.assertTrue(port.requestCWUt(demand, true) == CAPACITY / 2,
-                    "A disabled branch must take its capacity offline");
-            left.array.setWorkingEnabled(true);
+            int available = port.requestCWUt(demand, true);
+            helper.assertTrue(available == CAPACITY * 2 / 3,
+                    "Unpowered switch must take both arrays offline, available " + available +
+                            ", relay " + downstream.getMaxCWUt() + "/" + downstream.requestCWUt(demand, true) +
+                            " " + downstream.getRecipeLogic().getStatus() + " port " + port.getComputationProvider() +
+                            ", hubs " + networks.stream().map(n -> n.requestCWUt(demand, true)).toList());
+            outage.changeEnergy(outage.getEnergyCapacity() / 8);
         });
         // A separate GameTest environment keeps this long-lived galaxy claim out of other test batches.
         var spheres = DysonSphere.get(helper.getLevel());
         var saved = spheres.state(helper.getLevel());
         var relayPower = switchPower(downstream);
-        var hubPower = switchPower(network);
+        var hubs = networks.stream().map(OpticalGridTest::switchPower).toList();
         var loop = new Runnable() {
             int index = 130;
 
@@ -70,16 +91,15 @@ public final class OpticalGridTest {
                 boolean finished = index == START + LOAD_TICKS;
                 try {
                     if (finished) {
-                        left.verify(helper);
-                        right.verify(helper);
+                        feeds.forEach(feed -> feed.verify(helper));
                         helper.assertTrue(relayPower.getEnergyStored() > relayPower.getEnergyCapacity() / 2 &&
-                                hubPower.getEnergyStored() > hubPower.getEnergyCapacity() / 2, "Switch recharge failed");
+                                hubs.stream().allMatch(h -> h.getEnergyStored() > h.getEnergyCapacity() / 2), "Switch recharge failed");
                         helper.succeed();
                         return;
                     }
                     if (index == 130) {
-                        spheres.update(helper.getLevel(), new DysonSphere.State(2, 0));
-                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 40));
+                        spheres.update(helper.getLevel(), new DysonSphere.State(LAUNCHES, 0));
+                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 80));
                     }
                     work();
                     index++;
@@ -96,24 +116,25 @@ public final class OpticalGridTest {
 
             private void work() {
                 if (index == START) {
-                    left.startLoad();
-                    right.startLoad();
+                    feeds.forEach(Feed::startLoad);
                 }
                 var power = station.getEnergyContainer();
                 Feed.transfer(helper, power, relayPower, GTValues.V[GTValues.UV]);
-                Feed.transfer(helper, power, hubPower, GTValues.V[GTValues.UV]);
-                left.produce(helper, power);
-                right.produce(helper, power);
+                hubs.forEach(h -> Feed.transfer(helper, power, h, GTValues.V[GTValues.UV]));
+                feeds.forEach(feed -> feed.produce(helper, power));
                 if (index < START) return;
                 int available = port.requestCWUt(Integer.MAX_VALUE, true);
-                // Depending on block tick order the receiver may already have taken its one CWU.
-                helper.assertTrue(available >= CAPACITY - 1 && available <= CAPACITY && downstream.isActive(),
-                        "Tick " + index + " available " + available +
-                        ", switch " + network.isActive() + " capacity " + network.getMaxCWUt() +
-                        ", arrays " + left.array.getMaxCWUt() + "/" + right.array.getMaxCWUt());
-                helper.assertTrue(port.requestCWUt(demand, false) == demand, "Mars workload");
-                helper.assertTrue(port.requestCWUt(CAPACITY - demand - 1, false) == CAPACITY - demand - 1 &&
-                        port.requestCWUt(2, true) <= 1, "Reserve one CWU for the generating receiver");
+                // Depending on block tick order the receiver may already have taken its share.
+                if (available < CAPACITY - reserve || available > CAPACITY || !downstream.isActive())
+                    helper.fail("Tick " + index + " available " + available +
+                            ", hubs " + networks.stream().map(n -> n.getRecipeLogic().getStatus() + "/" +
+                                    n.requestCWUt(CAPACITY, true)).toList() +
+                            ", arrays " + feeds.stream().map(f -> f.array.requestCWUt(CAPACITY, true) +
+                                    "/" + f.array.getTemperature() + "/" + f.energyStock()).toList());
+                helper.assertTrue(port.requestCWUt(demand, false) == demand, "Io workload");
+                int extra = CAPACITY - demand - reserve;
+                helper.assertTrue(port.requestCWUt(extra, false) == extra &&
+                        port.requestCWUt(reserve + 1, true) <= reserve, "Reserve the generating receiver's CWU");
             }
         };
         // GameTest keys scheduled work by Runnable identity. Give each tick its own callback.
@@ -137,7 +158,7 @@ public final class OpticalGridTest {
             if (x == 0 && y == 0 && z == 1) block = GTBlocks.ADVANCED_COMPUTER_CASING.get().defaultBlockState();
             if (x == 0 && y == height && z == 2)
                 block = GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER.get().getBlock().defaultBlockState();
-            if ((split ? x != 0 : x == 0) && y == height && z == 0)
+            if ((!split || x != 0) && y == height && z == 0)
                 block = GTResearchMachines.COMPUTATION_HATCH_RECEIVER.get().getBlock().defaultBlockState();
             if (x == 1 && y == 0 && z == 0) block = GTMachines.ENERGY_INPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
             if (x == -1 && y == 0 && z == 0) block = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
@@ -147,10 +168,10 @@ public final class OpticalGridTest {
         }
         var network = (NetworkSwitchMachine) MetaMachine.getMachine(level, center);
         network.checkAndFormStructure();
-        helper.assertTrue(network.isFormed() && network.getEnergyUsage() == (split ? 3 : 2) * NetworkSwitchMachine.EUT_PER_HATCH,
+        helper.assertTrue(network.isFormed() && network.getEnergyUsage() == (split ? 3 : 4) * NetworkSwitchMachine.EUT_PER_HATCH,
                 "Switch must form with the expected optical hatches");
         var power = switchPower(network);
-        power.changeEnergy(power.getEnergyCapacity() / 8);
+        power.changeEnergy(power.getEnergyCapacity() / 3);
         return network;
     }
 
