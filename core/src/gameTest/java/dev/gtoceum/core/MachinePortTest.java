@@ -243,6 +243,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_electrochemical_workstation"), MachinePortTest::checkWorkstation);
             tests.register(GtoceumCore.id("gto_programmable_inputs"), MachinePortTest::checkProgrammableInputs);
             tests.register(GtoceumCore.id("gto_space_progression"), dev.gtoceum.core.api.space.SpaceProgressionTest::check);
+            tests.register(GtoceumCore.id("gto_satellite_center"), dev.gtoceum.core.api.space.SatelliteCenterTest::check);
+            tests.register(GtoceumCore.id("gto_elevator"), dev.gtoceum.core.api.space.ElevatorTest::check);
             tests.register(GtoceumCore.id("gto_flow_fuel_cell"), MachinePortTest::checkFlowFuelCell);
             tests.register(GtoceumCore.id("gto_chemical_energy_devourer"), MachinePortTest::checkChemicalGenerator);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
@@ -1997,7 +1999,7 @@ public final class MachinePortTest {
     }
 
     /** Places {@code definition}'s controller at {@code controllerPos} and the blocks its pattern previews. */
-    private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition,
+    public static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition,
                                                     BlockPos controllerPos) {
         return form(helper, definition, controllerPos, false);
     }
@@ -2005,9 +2007,13 @@ public final class MachinePortTest {
     private static MultiblockControllerMachine form(GameTestHelper helper, MultiblockMachineDefinition definition,
                                                     BlockPos controllerPos, boolean programmableInputs) {
         helper.setBlock(controllerPos, definition.getBlock());
-        var controller = (MultiblockControllerMachine) MetaMachine.getMachine(helper.getLevel(),
-                helper.absolutePos(controllerPos));
-        helper.assertTrue(controller != null, "The controller must place");
+        return formPlaced(helper.getLevel(), definition, helper.absolutePos(controllerPos), programmableInputs);
+    }
+
+    public static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
+            MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs) {
+        var controller = (MultiblockControllerMachine) MetaMachine.getMachine(level, posController);
+        if (controller == null) throw new IllegalStateException("The controller must place at " + posController);
         if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
             controller.setFrontFacing(controller.getFrontFacing().getOpposite());
         }
@@ -2027,7 +2033,23 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
-            if (definition == GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get()) {
+            if (definition == dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.get() ||
+                    definition == dev.gtoceum.core.api.space.ElevatorMachines.ASSEMBLER.get() ||
+                    definition == dev.gtoceum.core.api.space.SpaceInfrastructure.COLLECTOR.get() ||
+                    definition == dev.gtoceum.core.api.space.SatelliteCenter.CONTROLLER.get()) {
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_EXPORT_BUS[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_IMPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_EXPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+            } else if (definition == GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get()) {
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock())) {
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
                 } else if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock())) {
@@ -2113,9 +2135,9 @@ public final class MachinePortTest {
             } else if (definition == GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get()) {
                 state = arrayBlock(pos.subtract(controller.getBlockPos()), state);
             }
-            helper.getLevel().setBlockAndUpdate(pos, state);
+            level.setBlockAndUpdate(pos, state);
             if (definition == ExResearchMachines.PRIMORDIAL_SCANNING_STATION.get() &&
-                    MetaMachine.getMachine(helper.getLevel(), pos) instanceof ResearchHolderMachine part) {
+                    MetaMachine.getMachine(level, pos) instanceof ResearchHolderMachine part) {
                 part.setFrontFacing(controller.getFrontFacing());
             }
         }

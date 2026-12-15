@@ -1,0 +1,83 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625.
+// Source: src/main/java/com/gtocore/common/data/machines/MultiBlockD.java and the Space Elevator pattern.
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: compact NeoForge structures with side-mounted modules and GregTech Modern hatches.
+package dev.gtoceum.core.api.space;
+
+import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
+
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import dev.gtoceum.core.api.pattern.Piece;
+import dev.gtoceum.core.api.pattern.GTOPredicates;
+import dev.gtoceum.core.common.block.BlockMap;
+import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import dev.gtoceum.core.api.pattern.Structure;
+import dev.gtoceum.core.api.pattern.Symbols;
+
+import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
+
+import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.INPUT_ENERGY;
+import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.IMPORT_ITEMS;
+import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.IMPORT_FLUIDS;
+import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.EXPORT_ITEMS;
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.abilities;
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.blocks;
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.controller;
+import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
+
+/** Space elevator controller and its tier-8 drive assembler module. */
+public final class ElevatorMachines {
+    private ElevatorMachines() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> ELEVATOR = multiblock(
+            "space_elevator", "Space Elevator", SpaceElevatorMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
+            .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
+                            RelativeDirection.BACK)
+                    .aisle("CCC", "C~C", "CCC")
+                    .aisle("CBC", "BDB", "CBC")
+                    .aisle("CCC", "CFC", "CCC").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('B', blocks(GTOBlocks.SPACE_ELEVATOR_INTERNAL_SUPPORT.get()))
+                            .where('C', blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(INPUT_ENERGY).setExactLimit(1)))
+                            .where('D', GTOPredicates.tierBlock(BlockMap.SEPMMAP, GTORecipeDataKeys.POWER_MODULE_TIER))
+                            .where('F', blocks(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
+                    GTCEu.id("block/multiblock/assembly_line"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ASSEMBLER = multiblock(
+            "assembler_module", "Space Elevator Assembler", ElevatorAssemblerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.ASSEMBLER_MODULE_RECIPES)
+            .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
+            .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
+                            RelativeDirection.BACK)
+                    .aisle("CCC", "C~C", "CCC")
+                    .aisle("CIC", "CFC", "CIC")
+                    .aisle("CCC", "CCC", "CCC").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('C', blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(INPUT_ENERGY).setExactLimit(1)))
+                            .where('I', abilities(IMPORT_FLUIDS).setExactLimit(1).or(abilities(EXPORT_ITEMS).setExactLimit(1)))
+                            .where('F', blocks(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
+                    GTCEu.id("block/multiblock/gcym/large_assembler"))
+            .register();
+
+    public static void init() {}
+}

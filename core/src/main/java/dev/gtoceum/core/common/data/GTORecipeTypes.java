@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625:
 // src/main/java/com/gtocore/common/data/GTORecipeTypes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -195,9 +195,8 @@ public final class GTORecipeTypes {
             .register();
 
     public static final GTRecipeTypeEntry SATELLITE_LAUNCH_RECIPES = register("satellite_launch", ELECTRIC)
-            .setMaxIOSize(3, 1, 1, 0)
+            .setMaxIOSize(4, 1, 1, 0)
             .setEUIO(IO.IN)
-            .setXEIVisible(false)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .register();
 

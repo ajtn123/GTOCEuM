@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.api.space;
+
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
+import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.gtoceum.core.common.data.GTORecipeConditions;
+import net.minecraft.network.chat.Component;
+
+/** Zero requests a station workspace. Positive tiers request an active elevator power module. */
+public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspaceCondition> {
+    public static final MapCodec<SpaceWorkspaceCondition> CODEC = RecordCodecBuilder.mapCodec(i ->
+            RecipeCondition.isReverse(i).and(Codec.INT.fieldOf("tier").forGetter(SpaceWorkspaceCondition::tier))
+                    .apply(i, SpaceWorkspaceCondition::new));
+    private final int tier;
+
+    public SpaceWorkspaceCondition() { this(false, 0); }
+    private SpaceWorkspaceCondition(boolean reverse, int tier) { super(reverse); this.tier = tier; }
+    public int tier() { return tier; }
+
+    static GTRecipe require(GTRecipe modified, int tier) {
+        if (modified == null) return null;
+        var copy = modified.copy();
+        copy.conditions.add(new SpaceWorkspaceCondition(false, tier));
+        return copy;
+    }
+
+    @Override
+    public RecipeConditionType<SpaceWorkspaceCondition> getType() { return GTORecipeConditions.WORKSPACE.value(); }
+
+    @Override
+    public Component getTooltips() {
+        return Component.translatable(tier == 0 ? "gtoceum_core.space.workspace" : "gtoceum_core.space.lift", tier);
+    }
+
+    @Override
+    protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
+        if (tier == 0) return StationNode.workspace(logic.getMachine());
+        if (!(logic.getMachine() instanceof ElevatorAssemblerMachine assembler)) return false;
+        var lift = assembler.parent();
+        return lift != null && lift.moduleTier() >= tier && lift.running();
+    }
+
+    @Override
+    public SpaceWorkspaceCondition createTemplate() { return new SpaceWorkspaceCondition(); }
+}

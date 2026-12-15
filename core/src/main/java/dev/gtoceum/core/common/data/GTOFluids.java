@@ -97,6 +97,11 @@ public final class GTOFluids {
             .properties(p -> p.density(1000).viscosity(1200))
             .register();
 
+    public static final FluidEntry<BaseFlowingFluid.Flowing> CRYO_FUEL = REGISTRATE
+            .fluid("cryo_fuel", Identifier.parse("minecraft:block/water_still"), Identifier.parse("minecraft:block/water_flow"))
+            .properties(p -> p.temperature(90).density(800).viscosity(500))
+            .source(BaseFlowingFluid.Source::new).block().build().bucket().build().register();
+
     public static void init() {}
 
     /** A fluid with a source, a block and a bucket. Gases are told apart by their bucket model. */

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/planetary_gas_collector",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_clean_stainless_steel"
+  }
+}

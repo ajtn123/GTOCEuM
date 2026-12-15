@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import org.exodusstudio.stellaris.common.data.Planet;
@@ -35,6 +36,39 @@ final class SpaceTravelTest {
     static void flight(ServerLevel earth, ServerLevel moon) {
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Space-Pilot"));
         var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), earth);
+        verifyCost(rocket);
+        if (!SpaceTravel.HAS_STATS) {
+            var launch = new RocketEntity(rocket.getType(), earth);
+            launch.setPos(8.5, earth.getMaxY() - 4, 8.5);
+            launch.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(4))));
+            // NeoForge fake players cannot mount. Use a server player with the test connection for launch.
+            var pilot = new ServerPlayer(earth.getServer(), earth, new GameProfile(UUID.randomUUID(), "Fuel-Test"),
+                    net.minecraft.server.level.ClientInformation.createDefault());
+            pilot.connection = player.connection;
+            pilot.setPos(launch.position());
+            if (!pilot.startRiding(launch, true, false)) throw new IllegalStateException("Test pilot could not mount");
+            int cost = SpaceTravel.launchCost(4);
+            launch.getFuelTank().setFuelAmount(cost - 1);
+            launch.startRocket();
+            if (launch.getFuel() != cost - 1) throw new IllegalStateException("Underfunded launch");
+            launch.getFuelTank().setFuelAmount(cost + 10);
+            launch.startRocket();
+            if (launch.getFuel() != 10) throw new IllegalStateException("Wrong launch debit " + launch.getFuel());
+            pilot.stopRiding();
+            launch.discard();
+        }
+        var fuels = new java.util.HashSet<net.minecraft.world.level.material.Fluid>();
+        for (int tier = 1; tier <= 8; tier++) {
+            rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(tier))));
+            var tank = rocket.getFuelTank();
+            if (tank.getCapacity() != 3000 + 1000 * tier || tank.getFuelFluid() != SpaceTravel.fuelFluid(tier))
+                throw new IllegalStateException("Wrong fuel or capacity at " + tier + " " + tank.getCapacity());
+            fuels.add(tank.getFuelFluid());
+        }
+        if (fuels.size() != 7) throw new IllegalStateException("Expected seven distinct rocket fuels");
+        rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(2), SpaceTravel.drive(5), SpaceTravel.SHIELD.get())));
+        if (rocket.getFuelTank().getFuelFluid() != SpaceTravel.fuelFluid(5) || rocket.getTankCapacity() != 8000)
+            throw new IllegalStateException("Highest drive must set fuel and capacity exactly once");
         rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(1))));
         TeleportUtil.teleportRocketToPlanet(player, moon, rocket, BlockPos.ZERO, false);
         if (rocket.isRemoved()) throw new IllegalStateException("Undiscovered Moon accepted");
@@ -59,6 +93,29 @@ final class SpaceTravelTest {
         helper.runAfterDelay(2, () -> checkScanner(helper, pos));
     }
 
+    private static void verifyCost(RocketEntity rocket) {
+        if (SpaceBody.MARS.installed() && !SpaceTravel.HAS_STATS)
+            throw new IllegalStateException("Missing 2.1 rocket stats");
+        if (!SpaceTravel.HAS_STATS) return;
+        try {
+            var method = Class.forName("org.exodusstudio.stellaris.common.travel.PlanetAccess")
+                    .getMethod("getFuelCost", Modules.class, Planet.class, Planet.class);
+            var origin = PlanetsData.getPlanet(SpaceBody.EARTH.surface());
+            for (var body : SpaceBody.values()) {
+                if (!body.installed() || body == SpaceBody.EARTH) continue;
+                rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(body.tier()))));
+                int cost = (int) method.invoke(null, rocket.getRocketModules(), origin, PlanetsData.getPlanet(body.surface()));
+                if (cost <= 0 || cost > rocket.getTankCapacity())
+                    throw new IllegalStateException("Fuel cost for " + body + " is " + cost);
+                rocket.getFuelTank().setFuelAmount(cost + 1);
+                RocketEntity.class.getMethod("useFuel", int.class).invoke(rocket, cost);
+                if (rocket.getFuel() != 1) throw new IllegalStateException("Wrong debit for " + body);
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     private static void checkScanner(GameTestHelper helper, BlockPos pos) {
         var level = helper.getLevel();
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Space-Test"));
@@ -68,7 +125,7 @@ final class SpaceTravelTest {
         var json = RocketModules.CODEC.encodeStart(JsonOps.INSTANCE, modules).getOrThrow();
         var restored = RocketModules.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
         helper.assertTrue(restored.contains(SpaceTravel.drive(1)), "Rocket drive must survive a save");
-        var recipes = level.recipeAccess().recipeMap().byType(GTORecipeTypes.ASSEMBLER_RECIPES.get());
+        var recipes = level.recipeAccess().recipeMap().byType(GTORecipeTypes.SATELLITE_LAUNCH_RECIPES.get());
         for (var body : SpaceBody.values()) {
             if (!body.installed() || body == SpaceBody.EARTH) continue;
             var survey = recipes.stream().map(h -> h.value()).filter(r -> r.id.getPath().endsWith("survey_" + body.path()))
@@ -118,7 +175,7 @@ final class SpaceTravelTest {
 
     // Compile against the release, exercise the actual 2.1 entry point when available.
     private static void checkAccess(GameTestHelper helper, Player player, Modules<RocketModule> modules, boolean allowed) {
-        if (!SpaceBody.MARS.installed()) return;
+        if (!SpaceTravel.HAS_STATS) return;
         try {
             var method = Class.forName("org.exodusstudio.stellaris.common.travel.PlanetAccess")
                     .getMethod("checkRequirements", Player.class, Modules.class, Planet.class);

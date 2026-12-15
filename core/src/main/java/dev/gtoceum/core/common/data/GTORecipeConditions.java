@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 
 import com.mojang.serialization.MapCodec;
+import dev.gtoceum.core.api.space.SpaceWorkspaceCondition;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -29,6 +30,9 @@ public final class GTORecipeConditions {
             "galaxy", GalaxyCondition::new, GalaxyCondition.CODEC);
 
     private GTORecipeConditions() {}
+
+    public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<SpaceWorkspaceCondition>> WORKSPACE =
+            register("space_workspace", SpaceWorkspaceCondition::new, SpaceWorkspaceCondition.CODEC);
 
     public static void init() {}
 

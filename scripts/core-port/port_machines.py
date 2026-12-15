@@ -184,8 +184,39 @@ def target_class(source):
     return 'dev.gtoceum.core.common.data.' + source[:-5].replace('/', '.')
 
 
+# These controllers have handwritten definitions under api/space. Remove their source declarations
+# before resolving imports so a newly ported helper cannot register a duplicate controller.
+SPACE_CONTROLLERS = {
+    'machines/MultiBlockG.java': {'SATELLITE_CONTROL_CENTER'},
+    'machines/MultiBlockD.java': {'SPACE_ELEVATOR', 'ASSEMBLER_MODULE'},
+    'machines/SpaceMultiblock.java': {
+        'SPACE_STATION', 'SPACE_STATION_EXTENSION_MODULE', 'SPACE_STATION_DOCKING_MODULE',
+        'SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE', 'SPACE_ELEVATOR_CONNECTOR_MODULE',
+        'PLANETARY_GAS_COLLECTOR',
+    },
+}
+
+
+def without_space_controllers(text, fields):
+    source = Source(text)
+    spans = []
+    for field in fields:
+        match = re.search(r'\b' + field + r'\s*=', source.masked)
+        if not match:
+            raise ValueError(f'Upstream space controller missing: {field}')
+        span, is_field = member_span(source, match.start())
+        if not is_field:
+            raise ValueError(f'Not a controller declaration: {field}')
+        spans.append(span)
+    for start, end in sorted(spans, reverse=True):
+        text = text[:start].rstrip(' \t') + text[end:]
+    return text
+
+
 def port(source, index, known):
     text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
+    if source in SPACE_CONTROLLERS:
+        text = without_space_controllers(text, SPACE_CONTROLLERS[source])
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     for package, target in WILDCARDS.items():
         text = text.replace(f'import {package}.*;', f'import {target}.*;')

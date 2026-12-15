@@ -6,14 +6,14 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 | Source | Revision | License | Use |
 | --- | --- | --- | --- |
-| GTOCore-Main | `d34d1408` (2026-12-14) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `original/GTOCore-Main` |
+| GTOCore-Main | `66e57625` (2026-12-15) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `original/GTOCore-Main` |
 | GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `original/GTOCore` |
 | GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
 | GregTech Odyssey pack | `e54e069` (2026-12-14) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
 GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
 
-GTOCore-Main `d34d1408` pins these updated dependencies. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
+GTOCore-Main `66e57625` pins these updated dependencies. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
 
 The converters read the source checkout's Git revision for generated headers. Older handwritten ports retain their original revision. This refresh adds three material definitions. The four new cola recipes remain in the omission report until their ingredients and output items are available.
 
@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,619 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 4,620 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,634 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 4,635 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -353,7 +353,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **810 machines** across 160 multiblocks and 650 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 201 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **819 machines** across 164 multiblocks and 655 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 192 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -391,14 +391,46 @@ GameTests:
 
 Run `/gto_space` for tiers, survey circuit numbers and team discoveries. `/gto_space gas io` reads the current orbital gas recipes. Earth starts unlocked. Operators can use `/gto_space unlock <player> <body>`.
 
-1. Make a blank planet data chip in a circuit assembler. Build a planet scan satellite and the target tier's drive. Tiers 1–6 use the assembler, tier 7 the assembly line and tier 8 the Space Elevator assembler module. Tier 8 remains unavailable in normal survival until that machine is ported.
-2. In an HV or higher assembler, select the destination's circuit and supply the satellite, chip, matching loose drive and 16,000 mB of fuel. For the Moon use circuit 1, a tier 1 drive and Rocket Fuel. The 6,000-tick survey consumes the satellite and fuel and returns data on the chip. Keep the drive for the rocket.
+1. Make a blank planet data chip in a circuit assembler. Build a planet scan satellite and the target tier's drive. Tiers 1–6 use the assembler, tier 7 the assembly line and tier 8 the Space Elevator assembler module.
+2. In the Satellite Control Center, select the destination's circuit and supply the satellite, chip, matching loose drive and 16,000 mB of fuel. For the Moon use circuit 1, a tier 1 drive and Rocket Fuel. The 6,000-tick survey consumes the satellite and fuel and returns data on the chip. Keep the drive for the rocket.
 3. Process the recorded chip in a team member's GregTech scanner. The 600-tick scan costs 120 EU/t before overclocking. Successful output returns a blank chip and unlocks the destination and its orbit for the scanner owner's team. The server syncs each player’s own team flags.
 4. Install the drive on a Stellaris rocket at the engineering station. Higher drives cover lower destinations. Saturn Ring also requires a debris deflector. Solar Surface and its orbit require a thermal and radiation shield. Returning to Earth or Earth orbit needs no GTO drive. Creative players bypass the flight gates.
 
-The assembler substitutes for the satellite control center. Tier 6 surveys use the tier 5 mixture until cryofuel is available. Tier 8 uses Stellar Energy Rocket Fuel. Passenger flights still use Stellaris fuel mechanics. Stable Stellaris checks the server destination. The 2.1 profile also reports failures through `PlanetAccess` in the menu and at autopilot launch. An uncrewed rocket has no team and cannot enter a gated destination.
+The Satellite Control Center uses GregTech's satellite launch recipes. Its shape follows GTOCore's original pattern. The controller recipe uses an HV field generator in the booster slot. Supply an item input bus, a fluid input hatch, an output bus, energy and maintenance. The circuit and drive stay in the machine.
 
-The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The collector and station machine ports remain separate work.
+#### Rocket fuel
+
+The engineering station installs one motor. Fitting a drive selects its fluid. The highest drive wins on older rockets carrying multiple drives. Each drive tier adds 1,000 mB of capacity to the base 3,000 mB. The deflector and thermal shield are separate modules.
+
+| Tier | Fuel | Tank without extra modules |
+| --- | --- | ---: |
+| 1 | Rocket Fuel | 4,000 mB |
+| 2 | RP-1 | 5,000 mB |
+| 3 | Dense Hydrazine Fuel Mixture | 6,000 mB |
+| 4 | Rocket Fuel CN3H7O3 | 7,000 mB |
+| 5 | Rocket Fuel H8N4C2O4 | 8,000 mB |
+| 6 | Cryogenic Rocket Fuel | 9,000 mB |
+| 7–8 | Stellar Energy Rocket Fuel | 10,000–11,000 mB |
+
+The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. Stable Stellaris charges 1,000 mB for a tier 1 launch and another 250 mB per higher drive tier. Stellaris 2.1 keeps its own distance calculation. When two distinct known destinations have no positive route cost, core applies the same scale to the higher of the two destination tiers. This covers missing travel data in Far Orbits. The special destination rules apply to both the surface and its orbit.
+
+#### Station assembly
+
+Build the station in a mapped orbit. Place a Space Station controller, a docking module and an environmental maintenance module face-to-face in a connected chain. Supply the controller with HV power. Right-click any module to inspect the connected station. Team membership follows machine ownership. Unloaded chunks and other teams' blocks never bridge two stations.
+
+One core supports four blocks, including itself. Each extension adds four slots, up to 32. Multiple connected cores disable the workspace. The core pays 32 EU/t plus 12 EU/t per linked block in one-second intervals. Environmental maintenance enables the industrial workspace. Players still need Stellaris life support.
+
+Place a docking module directly beside the Planetary Gas Collector controller. Its circuit selects an orbital gas recipe. Workspace checks run before inputs are consumed and during processing. Losing power, ownership or a required module pauses work. Reconnecting the station lets it resume.
+
+#### Space Elevator
+
+The elevator and assembler each use a 3×3×3 structure. Use the in-game preview for the casing layout. Place the assembler controller three blocks to either side of the elevator controller at the same height and facing the same direction. Both machines must belong to the same team. Each needs its own energy input.
+
+The elevator runs 400-tick cycles at UV on a surface with an orbit. Keep 256 nanotube spools in its item bus. They represent the installed cable and are recoverable. The power module inside the elevator sets the maximum allowed recipe tier. Research upgrades II–V in sequence to build higher modules. The interstellar drive uses the working assembler, a tier 7 drive, a wetware mainframe, Glacio air and UV components. It opens the tier 8 Barnarda C route after the team completes its survey.
+
+For passenger travel, place an elevator connector in a powered orbital station at the same X and Z as the elevator controller. Keep two blocks clear above the connector and provide a clear landing with solid footing in front of the elevator. Sneak and right-click an endpoint with an empty hand. The link rejects duplicate endpoints, blocked landings, foreign teams and inactive machinery. The transfer uses the running elevator and consumes no rocket fuel. Keep the other end loaded so its energy and structure state are current.
+
+The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The Planetary Gas Collector uses the station workspace. The drone dock remains pending.
 
 With Stellaris 2.1, core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits. The stable profile omits the Mars stone and its deposit.
 
@@ -468,7 +500,7 @@ Scan the Data Bank and accumulate 14 data storage points and 120 computation poi
 
 Use `/gto_research` to see team points, progress and numbered data centers. Use `/gto_research start <slot> <node>` to assign a formed center and `/gto_research cancel <slot>` to release it. Unloading a center pauses its work. Breaking it removes its slot. Earned computation stays with the team. Each center needs a computation receiver, PCB coolant and power. LuV glass allows 16 CWU/t before the data slot bonus, doubling each glass tier. Every 20 working ticks use 100 mB of coolant. Scanning the previous fusion reactor discounts the work for tiers II and III by 92% under normal rules.
 
-Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 73 registered nodes. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost.
+Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 77 registered nodes. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost.
 
 Bio, black hole and virtual universe data hatches have 25, 36 and 49 slots respectively. Each distinct GregTech recipe on valid data carriers adds 1% to the data center's slot-adjusted limit. The center rounds down after both bonuses. Duplicate carriers count once. The next computation request reflects inventory changes and recipe reloads.
 

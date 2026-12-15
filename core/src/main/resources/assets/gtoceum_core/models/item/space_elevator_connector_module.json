@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/space_elevator_connector_module",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

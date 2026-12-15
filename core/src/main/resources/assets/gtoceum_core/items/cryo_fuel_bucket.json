@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "neoforge:fluid_container",
+    "fluid": "gtoceum_core:cryo_fuel",
+    "textures": {"base": "minecraft:item/bucket", "fluid": "neoforge:item/mask/bucket_fluid"}
+  }
+}

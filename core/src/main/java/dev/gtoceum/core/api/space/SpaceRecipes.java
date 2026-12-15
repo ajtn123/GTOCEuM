@@ -1,9 +1,9 @@
 // Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
-// src/main/java/com/gtocore/data/recipe/classified/{RocketAssembler,AssemblyLine,CircuitAssembler}.java
+// src/main/java/com/gtocore/data/recipe/classified/{RocketAssembler,AssemblyLine,CircuitAssembler,Mixer,FuelRefining}.java
 // src/main/java/com/gtocore/common/machine/multiblock/electric/space/SatelliteControlCenterMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Fit the drives and satellite launches into Modern assemblers. Return data to a separate scanner.
+// Changes: Use drives for launches, blue ice for ice shards and return data to a separate scanner.
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -12,6 +12,11 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.GTOFluids;
+import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.world.level.ItemLike;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
@@ -20,6 +25,19 @@ public final class SpaceRecipes {
     private SpaceRecipes() {}
 
     public static void init() {
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("cryo_fuel"))
+                .inputItems(Items.BLUE_ICE, 16)
+                .inputFluids(GTMaterials.CetaneBoostedDiesel, 1000)
+                .inputFluids(GTOMaterials.ExplosiveHydrazine, 1000)
+                .outputFluids(new FluidStack((Fluid) GTOFluids.CRYO_FUEL.getSource(), 1000))
+                .EUt(7680).duration(320).save(CoreRecipes.output());
+        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("cryo_fuel"))
+                .inputItems(Items.BLUE_ICE, 8).inputItems(TagPrefix.dust, GTMaterials.Carbon, 60)
+                .inputFluids(GTMaterials.Hydrogen, 42000).inputFluids(GTMaterials.Oxygen, 20000)
+                .inputFluids(GTMaterials.Nitrogen, 8000).inputFluids(GTMaterials.HeavyFuel, 1000)
+                .inputFluids(GTMaterials.LightFuel, 4000)
+                .outputFluids(new FluidStack((Fluid) GTOFluids.CRYO_FUEL.getSource(), 8000))
+                .EUt(30720).duration(6400).blastFurnaceTemp(11800).save(CoreRecipes.output());
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planet_data_chip"))
                 .inputItems(GTItems.TOOL_DATA_STICK, 2)
                 .inputItems(GTItems.NOR_MEMORY_CHIP, 16)
@@ -48,9 +66,12 @@ public final class SpaceRecipes {
                 .outputItems(SpaceTravel.drive(7)).EUt(122880).duration(2400).save(CoreRecipes.output());
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("rocket_drive_8"))
                 .inputItems(SpaceTravel.drive(7)).inputItems(GTItems.FIELD_GENERATOR_UV, 4)
+                .inputItems(GTItems.WETWARE_MAINFRAME_UHV)
                 .inputItems(GTItems.SENSOR_UV, 4).inputItems(GTItems.ROBOT_ARM_UV, 4)
                 .inputItems(TagPrefix.plateDense, GTMaterials.NaquadahAlloy, 16)
-                .inputFluids(GTMaterials.SolderingAlloy, 5760)
+                .inputFluids(new FluidStack(GTOMaterials.GlacioAir.getFluid(
+                        com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.GAS), 16000))
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 1)
                 .outputItems(SpaceTravel.drive(8)).EUt(491520).duration(2400).save(CoreRecipes.output());
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("debris_deflector"))
                 .inputItems(GTItems.FIELD_GENERATOR_LuV, 2).inputItems(GTItems.SENSOR_LuV, 2)
@@ -65,18 +86,10 @@ public final class SpaceRecipes {
 
         for (var body : SpaceBody.values()) {
             if (body.tier() == 0 || !body.installed()) continue;
-            var fuel = switch (body.tier()) {
-                case 1 -> GTMaterials.RocketFuel;
-                case 2 -> GTOMaterials.RocketFuelRp1;
-                case 3 -> GTOMaterials.DenseHydrazineFuelMixture;
-                case 4 -> GTOMaterials.RocketFuelCn3h7o3;
-                case 5, 6 -> GTOMaterials.RocketFuelH8n4c2o4;
-                default -> GTOMaterials.StellarEnergyRocketFuel;
-            };
-            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("survey_" + body.path()))
+            SATELLITE_LAUNCH_RECIPES.recipeBuilder(CoreRecipes.id("survey_" + body.path()))
                     .inputItems(GTOItems.PLANET_SCAN_SATELLITE)
                     .inputItems(SpaceTravel.BLANK.get()).notConsumable(SpaceTravel.drive(body.tier()))
-                    .circuitMeta(body.ordinal()).inputFluids(fuel, 16000)
+                    .circuitMeta(body.ordinal()).inputFluids(new FluidStack(SpaceTravel.fuelFluid(body.tier()), 16000))
                     .outputItems(SpaceTravel.chip(body)).EUt(480).duration(6000).save(CoreRecipes.output());
         }
     }

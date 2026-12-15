@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625:
 // src/main/java/com/gtocore/common/data/machines/SpaceMultiblock.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 16 machines and 2 other statements. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 10 machines and 2 other statements. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -56,10 +56,13 @@ public class SpaceMultiblock {
 
     // 大型可扩展空间站核心舱
     // 工业空间站拓展舱
+
     // 工业空间站六向衔接舱
+
     // 工业空间站玻璃衔接舱
     // 工业空间站玻璃观景台
     // 工业空间站环境维护舱
+
     // 轨道冶炼所
     // 轨道精细材料工厂
     // 轨道纳米精密加工舱

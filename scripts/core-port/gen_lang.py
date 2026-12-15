@@ -155,6 +155,11 @@ def fluids(en, zh, generated):
     """Names of the fluids in core's GTOFluids, with their blocks and buckets, and of the effects in GTOEffects."""
     source = (JAVA / 'common/data/GTOFluids.java').read_text(encoding='utf-8')
     for name in re.findall(r'\bfluid\("([a-z0-9_]+)"', source):
+        if name == 'cryo_fuel':
+            for kind in ('block', 'fluid'):
+                en[f'{kind}.{NS}.{name}'], zh[f'{kind}.{NS}.{name}'] = 'Cryogenic Rocket Fuel', '低温火箭燃料'
+            en[f'item.{NS}.cryo_fuel_bucket'], zh[f'item.{NS}.cryo_fuel_bucket'] = 'Cryogenic Rocket Fuel Bucket', '低温火箭燃料桶'
+            continue
         for kind, key_id in (('block', name), ('fluid', name), ('item', name + '_bucket')):
             zh[f'{kind}.{NS}.{key_id}'], en[f'{kind}.{NS}.{key_id}'] = generated[f'{kind}.gtocore.{key_id}']
     source = (JAVA / 'common/data/GTOEffects.java').read_text(encoding='utf-8')
@@ -251,8 +256,14 @@ def core_ui(en, zh):
         f'{NS}.space.drive': ("Requires a tier %s or higher rocket drive", "需要 %s 级或更高级的火箭引擎"),
         f'{NS}.space.survey': ("%s (tier %s) — survey circuit %s", "%s（等级 %s）— 探测电路 %s"),
         f'{NS}.space.survey_help': (
-            "Use a scan satellite, blank chip, matching drive and fuel in an assembler. Scan the resulting chip in your team's scanner, then install the drive on your rocket.",
-            "在组装机中放入行星扫描卫星、空白芯片、对应等级的引擎和燃料。用团队的扫描仪读取产出的芯片，再将引擎装到火箭上。"),
+            "Use a scan satellite, blank chip, matching drive and fuel in the Satellite Control Center. Scan the chip in your team's scanner, then fit the drive to your rocket.",
+            "在卫星控制中心放入行星扫描卫星、空白芯片、对应等级的引擎和燃料。用团队的扫描仪读取产出的芯片，再将引擎装到火箭上。"),
+        f'{NS}.space.foreign': ("This station belongs to another team", "该空间站属于其他团队"),
+        f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),
+        f'{NS}.space.no_link': ("Check team ownership, power, matching X/Z coordinates and landing clearance", "请检查团队归属、供电、上下端的 X/Z 坐标和着陆空间"),
+        f'{NS}.space.workspace': ("Requires an adjacent docking module on a powered orbital station", "需要相邻的已供电轨道空间站对接舱"),
+        f'{NS}.space.cable': ("Requires UV power, 256 nanotube spools and a surface with an orbit", "需要 UV 供电、256 个纳米管线轴和有轨道的星球表面"),
+        f'{NS}.space.lift': ("Requires a running elevator with a tier %s power module or better", "需要连接运行中的太空电梯及至少 %s 级动力模块"),
         f'{NS}.space.module': ("Requires %s", "需要%s"),
         f'item.{NS}.planet_data_chip': ("Blank Planet Data Chip", "空白星球数据芯片"),
         f'item.{NS}.debris_deflector': ("Debris Deflector", "碎片偏转器"),

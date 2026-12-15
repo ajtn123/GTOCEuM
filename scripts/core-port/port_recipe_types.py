@@ -185,6 +185,10 @@ def port():
         if helper == 'halfReactionType':
             left_out.setdefault('half reaction UI', []).append(field)
         calls = method_calls(chain)
+        if field == 'SATELLITE_LAUNCH_RECIPES':
+            # The target circuit is a fourth item input. Surveys are visible in the recipe viewer.
+            calls = [(key, '4, 1, 1, 0' if key == 'setMaxIOSize' else val)
+                     for key, val in calls if key != 'setXEIVisible']
         sizes = [0, 0, 0, 0]
         for method, arg in calls:
             if method == 'setMaxIOSize':
