@@ -72,6 +72,13 @@ sourceSets {
 }
 
 dependencies {
+    // The optional flight HUD integration reads Xaero's current minimap anchor.
+    def minimapPin = file('../pack/mods/xaeros-minimap.pw.toml').text
+    def minimapHash = (minimapPin =~ /hash = "([a-f0-9]+)"/)[0][1]
+    def minimapFile = (minimapPin =~ /file-id = (\d+)/)[0][1]
+    def cachedMinimap = file("../local/pack-downloads/${minimapHash}")
+    if (cachedMinimap.exists()) compileOnly files(cachedMinimap)
+    else compileOnly("curse.maven:xaeros-minimap-263420:${minimapFile}") { transitive = false }
     // Flight verification sends the same Architectury payload as Stellaris' planet screen.
     def architecturyPin = file('../pack/mods/architectury-api.pw.toml').text
     def architecturyHash = (architecturyPin =~ /hash = "([a-f0-9]+)"/)[0][1]
