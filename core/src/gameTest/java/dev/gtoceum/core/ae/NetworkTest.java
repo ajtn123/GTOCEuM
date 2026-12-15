@@ -212,6 +212,17 @@ public final class NetworkTest {
                 && pattern.getOutputs().equals(output), "Catalyst leaked into encoded inputs");
         helper.assertTrue(PatternHatches.expand(recipe, wildcard,
                 List.of(new GenericStack(AEItemKey.of(Items.LEVER), 3))) == null, "Wrong output quantity matched");
+        var alternatives = GTRecipeTypes.ASSEMBLER_RECIPES.get().recipeBuilder(CoreAE.id("ae_pattern_variants"))
+                .inputItems(net.minecraft.world.item.crafting.Ingredient.of(Items.STONE, Items.GRANITE), 3)
+                .notConsumable(Items.STICK).outputItems(Items.LEVER, 2).duration(20).EUt(8).build();
+        var granite = List.of(new GenericStack(AEItemKey.of(Items.GRANITE), 3));
+        var expanded = PatternHatches.expand(alternatives, granite, wildcard);
+        helper.assertTrue(expanded != null && PatternDetailsHelper.decodePattern(expanded, helper.getLevel())
+                .getInputs()[0].getPossibleInputs()[0].what().equals(granite.getFirst().what()),
+                "Keep an explicit alternative instead of substituting the first ingredient");
+        helper.assertTrue(PatternHatches.expand(alternatives,
+                List.of(new GenericStack(AEItemKey.of(Items.GRANITE), 2)), wildcard) == null,
+                "Ingredient alternatives cannot change the input amount");
         var pos = new BlockPos(2, 2, 2);
         helper.setBlock(pos, BuiltInRegistries.BLOCK.getValue(CoreAE.id("me_catalyst_pattern_buffer_v2")));
         var hatch = (PatternHatches.Buffer) helper.getLevel().getBlockEntity(helper.absolutePos(pos));

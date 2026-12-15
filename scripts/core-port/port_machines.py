@@ -245,6 +245,12 @@ def port(source, index, known):
         # The controller handles mode-dependent scaling through IOwnRecipeModifier.
         text = re.sub(r'            \.recipeModifier\(\(m, u, r\) -> \{\s*if \(m instanceof FlowFuelCellGenerator .*?}\)\n',
                       '', text, flags=re.S)
+    if source == 'machines/MultiBlockG.java':
+        text = text.replace('.structure(MultiblockMEStorageMachine::structure)\n'
+                            '            .blockBuilder(b -> b.properties(p -> p.explosionResistance(100)))',
+                            '.structure(MultiblockMEStorageMachine::structure)')
+        text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
+        text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':
         text = text.replace('PartAbility.UTILITY, HEAT_CONDUCTION', 'HEAT_CONDUCTION')
         text = text.replace('HeatHatchPartMachine(h, 850, 1, 1)', 'HeatHatchPartMachine(h, 850)')

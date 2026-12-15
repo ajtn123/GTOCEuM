@@ -255,6 +255,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_research_export"), MachinePortTest::checkResearchExport);
             tests.register(GtoceumCore.id("gto_storage_research"), StorageResearchTest::check);
             tests.register(GtoceumCore.id("gto_thermal_research"), ThermalResearchTest::check);
+            tests.register(GtoceumCore.id("gto_me_vault"), VaultTest::check);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);

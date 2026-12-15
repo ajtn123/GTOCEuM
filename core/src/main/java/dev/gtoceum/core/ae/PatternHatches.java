@@ -161,8 +161,8 @@ final class PatternHatches {
 
     static net.minecraft.world.item.ItemStack expand(GTRecipe recipe, List<GenericStack> input,
             List<GenericStack> output) {
-        var inputs = convert(recipe, true);
-        var outputs = convert(recipe, false);
+        var inputs = convert(recipe, true, isWildcard(input) ? List.of() : input);
+        var outputs = convert(recipe, false, List.of());
         if (inputs.isEmpty() || outputs.isEmpty() || inputs.size() > AEProcessingPattern.MAX_INPUT_SLOTS
                 || outputs.size() > AEProcessingPattern.MAX_OUTPUT_SLOTS) return null;
         if (!isWildcard(input) && !input.equals(inputs)) return null;
@@ -170,13 +170,27 @@ final class PatternHatches {
         return PatternDetailsHelper.encodeProcessingPattern(inputs, outputs);
     }
 
-    private static List<GenericStack> convert(GTRecipe recipe, boolean input) {
+    private static List<GenericStack> convert(GTRecipe recipe, boolean input, List<GenericStack> requested) {
         var stacks = new ArrayList<GenericStack>();
         for (var cap : List.of(ItemRecipeCapability.CAP, FluidRecipeCapability.CAP)) {
             for (Content content : input ? recipe.getInputContents(cap) : recipe.getOutputContents(cap)) {
                 // Non-consumable catalysts are supplied by the shared handler. Never promise random outputs to AE.
                 if (content.chance() == 0 || !input && content.isChanced()) continue;
                 if (input && content.isChanced()) return List.of();
+                // A concrete input in an output-wildcard pattern can select any valid ingredient variant.
+                if (!requested.isEmpty()) {
+                    if (stacks.size() >= requested.size()) return List.of();
+                    var choice = requested.get(stacks.size());
+                    if (content.content() instanceof SizedIngredient item && choice.what() instanceof AEItemKey key &&
+                            choice.amount() == item.count() && item.ingredient().test(key.toStack())) {
+                        stacks.add(choice);
+                    } else if (content.content() instanceof SizedFluidIngredient fluid &&
+                            choice.what() instanceof AEFluidKey key && choice.amount() == fluid.amount() &&
+                            fluid.ingredient().test(key.toStack(1))) {
+                        stacks.add(choice);
+                    } else return List.of();
+                    continue;
+                }
                 if (content.content() instanceof SizedIngredient ingredient) {
                     var items = SizedIngredientExtensions.getItems(ingredient);
                     if (items.length == 0 || items[0].isEmpty()) return List.of();

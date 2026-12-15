@@ -425,6 +425,12 @@ def port(source, index, known):
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
     text = space_recipes(source, text)
+    if source == 'MachineRecipe.java':
+        # Upgrading a stocked vault with a plain shaped recipe would discard its contents.
+        for vault in ('ITEM_VAULT', 'FLUID_VAULT', 'GENERAL_VAULT'):
+            text = re.sub(r"('[ABV]', )MultiBlockG\." + vault + r"\.asItem\(\)",
+                          r"\1net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, MultiBlockG."
+                          + vault + ".asStack())", text)
     if source == 'classified/AssemblerA.java':
         # Thermal contacts use the original plate inputs until heat pipe blocks are available.
         text = text.replace('.inputItems(GTOItems.HEAT_INTERFACE)', '.inputItems(TagPrefix.plate, GTMaterials.Steel, 2)')

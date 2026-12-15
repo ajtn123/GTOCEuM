@@ -67,9 +67,16 @@ final class ProviderReturnTest {
         helper.runAfterDelay(50, () -> {
             helper.assertTrue(logic.getCraftingLockedReason() == LockCraftingMode.LOCK_UNTIL_RESULT,
                     "Buffered items unlocked a craft before storage accepted them");
-            disk.interact(FakePlayerFactory.getMinecraft(level), AEItems.CELL_COMPONENT_1K.stack());
+            level.removeBlock(block.below(), false);
         });
-        helper.runAfterDelay(95, () -> {
+        helper.runAfterDelay(85, () -> {
+            helper.assertFalse(disk.getMainNode().isPowered(), "Return buffer must survive an unpowered grid");
+            helper.assertTrue(logic.getCraftingLockedReason() == LockCraftingMode.LOCK_UNTIL_RESULT,
+                    "Disconnecting cannot release an outstanding craft");
+            disk.interact(FakePlayerFactory.getMinecraft(level), AEItems.CELL_COMPONENT_1K.stack());
+            helper.setBlock(pos.below(), AEBlocks.CREATIVE_ENERGY_CELL.block());
+        });
+        helper.runAfterDelay(155, () -> {
             var storage = disk.getMainNode().getGrid().getStorageService().getInventory();
             helper.assertTrue(storage.extract(result, 100, Actionable.MODULATE, source) == 8, "Wrong returned item amount");
             helper.assertTrue(storage.extract(water, 2000, Actionable.MODULATE, source) == 1000, "Wrong returned fluid amount");

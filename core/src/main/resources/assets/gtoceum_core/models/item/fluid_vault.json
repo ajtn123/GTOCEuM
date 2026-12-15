@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/fluid_vault",
+  "textures": {
+    "particle": "gtceu:block/casings/steam/steel/side"
+  }
+}
