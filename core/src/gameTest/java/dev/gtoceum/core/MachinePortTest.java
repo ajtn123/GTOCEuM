@@ -247,6 +247,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_satellite_center"), dev.gtoceum.core.api.space.SatelliteCenterTest::check);
             tests.register(GtoceumCore.id("gto_elevator"), dev.gtoceum.core.api.space.ElevatorTest::check);
             tests.register(GtoceumCore.id("gto_dyson"), dev.gtoceum.core.api.space.DysonTest::check);
+            tests.register(GtoceumCore.id("gto_optical_grid"), dev.gtoceum.core.api.space.OpticalGridTest::check);
             tests.register(GtoceumCore.id("gto_flow_fuel_cell"), MachinePortTest::checkFlowFuelCell);
             tests.register(GtoceumCore.id("gto_chemical_energy_devourer"), MachinePortTest::checkChemicalGenerator);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
@@ -2204,6 +2205,9 @@ public final class MachinePortTest {
     private static BlockState arrayBlock(BlockPos delta, BlockState state, OrbitalComputing.Pair components) {
         int height = Math.abs(delta.getY());
         if (PartAbility.HPCA_COMPONENT.isApplicable(state.getBlock())) {
+            if (components == OrbitalComputing.STELLAR && height == 3 &&
+                    Math.abs(delta.getX()) + Math.abs(delta.getZ()) == 2)
+                return GTResearchMachines.HPCA_BRIDGE_COMPONENT.get().getBlock().defaultBlockState();
             if (components != null) return (switch (height) {
                 case 1 -> components.processor();
                 case 2 -> components.cooler();
@@ -2216,7 +2220,8 @@ public final class MachinePortTest {
         }
         if (height < 1 || height > 3 || state.is(GTBlocks.COMPUTER_HEAT_VENT.get())) return state;
         if (components != null && height == 1 && Math.abs(delta.getX()) + Math.abs(delta.getZ()) == 4)
-            return GTMachines.FLUID_IMPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+            return GTMachines.FLUID_IMPORT_HATCH[components == OrbitalComputing.STELLAR ? GTValues.IV : GTValues.UV]
+                    .get().getBlock().defaultBlockState();
         if (delta.getX() != 0 || delta.getZ() != 0) return GTBlocks.COMPUTER_CASING.get().defaultBlockState();
         return (switch (height) {
             case 1 -> GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER;

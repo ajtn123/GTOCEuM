@@ -470,7 +470,11 @@ The receiving station accepts one optical computation hatch above its controller
 
 The sphere can hold 100,000 launches. Completed generation cycles can increase damage. Above 60% damage, power falls and the receiver emits a redstone warning. The next launch repairs damage instead of adding capacity. A damage event at 100% removes one launch. Only one receiving station or boosted probe can use a galaxy's sphere at once.
 
-The `gto_dyson` GameTest connects two stocked HPCAs to a silo and receiver using optical pipes. It completes the final 200-tick launch with a GWCA array. A competing load on the Stellar array leaves 39,999 CWU/t and the Earth receiver waits. Once 40,000 CWU/t are available it transmits 4,294,967,296,000,000 EU over 20 ticks through adjacent 1,048,576 A OpV laser hatches. The test advances machine ticks directly, checks energy and coolant draw and uses the registered components' actual capacities. It does not simulate a factory replenishing those stores.
+The `gto_dyson` GameTest connects two stocked HPCAs to a silo and receiver using optical pipes. It completes the final 200-tick launch with a GWCA array. A competing load on the Stellar array leaves 39,999 CWU/t and the Earth receiver waits. Once 40,000 CWU/t are available it transmits 4,294,967,296,000,000 EU over 20 ticks through adjacent 1,048,576 A OpV laser hatches. The test advances machine ticks directly, checks energy and coolant draw and uses the registered components' actual capacities.
+
+The `gto_optical_grid` GameTest runs two Stellar arrays through a powered GregTech Network Switch. Replace one passive sink in each array with an HPCA Bridge Component. Connect the transmitters to separate switch inputs and the switch output to the receiver. Each array has a MAX energy input facing a stocked 16 A MAX dynamo and an IV fluid input facing a stocked UV export hatch. These external supplies transfer EU and PCB coolant automatically.
+
+The test disables one branch, checks the remaining 49,152 CWU/t, then restores it. Over 400 server ticks the receiver hatch requests the full Mars workload of 60,000 CWU/t and a second request uses the remaining 38,304 CWU/t. It checks that no spare computation remains, both arrays stay cool and each consumes more than eight input buffers of energy and two tanks of coolant. This covers replenishment from finite reserves. Generating the supplies and running an entire Mars factory remain separate checks.
 
 #### Probe reception and planetary drilling
 
