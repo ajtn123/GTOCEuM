@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockG.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -189,7 +189,8 @@ public final class MultiBlockG {
                             .where('F', blocks(Blocks.GLASS))
                             .wherePart('G', blocks(GTBlocks.PLASTCRETE.get())
                                     .or(machines(GTMachines.ITEM_IMPORT_BUS[ULV].get()).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_FLUIDS_1X, IMPORT_FLUIDS_4X, IMPORT_FLUIDS_9X).recursive().setMaxGlobalLimited(2))
+                                    .or(abilities(IMPORT_FLUIDS_1X, IMPORT_FLUIDS_4X, IMPORT_FLUIDS_9X).recursive()
+                                            .setMaxGlobalLimited(2))
                                     .or(abilities(EXPORT_ITEMS).setExactLimit(1)))
                             .where('H', controller(definition))
                             .where('W', fluids(Fluids.WATER)))

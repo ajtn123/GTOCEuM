@@ -1,6 +1,6 @@
 # NeoForge 26.1.2 mod integration
 
-The reference is GregTech Odyssey at `45d9454`. GTOCEuM targets fresh worlds on Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The default pack stages 133 client JARs and 109 server JARs, GregTech Modern included. The Better P2P source build is staged separately for local testing. [Pack lock](../pack/index.toml)
+The reference is GregTech Odyssey at `e54e069`. GTOCEuM targets fresh worlds on Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The default pack stages 133 client JARs and 109 server JARs, GregTech Modern included. The Better P2P source build is staged separately for local testing. [Pack lock](../pack/index.toml)
 
 ## Upgraded
 
@@ -168,7 +168,7 @@ The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and it
 
 | Project | Remaining work |
 | --- | --- |
-| GTOCore and GTOLib | GTOCEuM Core ports GTOCore's gameplay as a GregTech addon. GTOLib's source is unavailable, so its behavior is rebuilt. The elements, flags, icon sets, 1,418 materials, 35 item forms and their English and Chinese names are ported. Items, recipes, machines, worldgen, integrations and quests remain. [GTOCore port](core-port.md) |
+| GTOCore and GTOLib | GTOCEuM Core ports GTOCore's gameplay as a GregTech addon. GTOLib's source is unavailable, so its behavior is rebuilt. The elements, flags, icon sets, 1,421 materials, 35 item forms and their English and Chinese names are ported. Items, recipes, machines, worldgen, integrations and quests remain. [GTOCore port](core-port.md) |
 | DataSyncLib | Port the state codecs, synchronization, and persistence used by machines and menus, when needed, into `lib/` under the LGPL 3.0. [GTOCEuM Lib](../lib/README.md) |
 | GTOUtils | Restore the per-level indexes and queries used by the core, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |
 | GTORenders | Restore halos, particles, effects, and related rendering hooks, when needed, in `lib/` under PolyForm Noncommercial 1.0.0. |

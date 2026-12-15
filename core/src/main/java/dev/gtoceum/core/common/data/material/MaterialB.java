@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
 // src/main/java/com/gtocore/common/data/material/MaterialB.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -5272,5 +5272,22 @@ public final class MaterialB {
                 .iconSet(DULL)
                 .flags(GENERATE_CATALYST)
                 .formula("Pt-Sn/Al2O3"));
+
+        GTOExclusiveColaLacticAcid = material("gto_exclusive_cola_lactic_acid", "GTO独家秘方可乐乳酸", b -> b
+                .liquid()
+                .color(0xeceae4)
+                .iconSet(DULL)
+                .formula("C3H6O3"));
+
+        LacticAcid = material("lactic_acid", "乳酸", b -> b
+                .liquid()
+                .color(0xfcfae4)
+                .iconSet(DULL)
+                .formula("C3H6O3"));
+
+        GoldenAppleFlavoring = material("golden_apple_flavoring", "金苹果香精", b -> b
+                .liquid()
+                .color(0xfce4b0)
+                .iconSet(DULL));
     }
 }

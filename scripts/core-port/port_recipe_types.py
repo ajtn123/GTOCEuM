@@ -17,6 +17,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import call, split_args, statements, string  # noqa: E402
+from upstream import revision  # noqa: E402
 
 GTO_TYPES = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore/common/data/GTORecipeTypes.java'
 GTM = pathlib.Path(sys.argv[2])
@@ -43,7 +44,7 @@ SIMPLE_PREPARE = re.compile(r'^\w+ -> \w+(\.(EUt|duration)\([\w.\[\] ]+\))+$')
 SINGLE_ARG_CALLS = {'setMaxIOSize', 'setEUIO', 'setXEIVisible', 'setHasResearchSlot'}
 
 HEADER = '''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
 // src/main/java/com/gtocore/common/data/GTORecipeTypes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -212,7 +213,8 @@ def port():
     edit_lines = wrap('GregTech recipe types', gt_edits)
     arrow_text = '\n'.join(line for t, f in sorted(arrows.items())
                            for line in wrap(t.removeprefix('PROGRESS_BAR_').lower(), f))
-    OUT_JAVA.write_text(HEADER.format(left_out='\n'.join(lines), gt_edits='\n'.join(edit_lines), arrows=arrow_text,
+    OUT_JAVA.write_text(HEADER.format(revision=revision(sys.argv[1]), left_out='\n'.join(lines),
+                                     gt_edits='\n'.join(edit_lines), arrows=arrow_text,
                                       aliases='\n'.join(aliases), declarations='\n\n'.join(declarations)),
                         encoding='utf-8', newline='\n')
     return names

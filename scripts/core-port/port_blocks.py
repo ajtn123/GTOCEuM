@@ -23,6 +23,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import Outputs, call, chained_calls, statements, string  # noqa: E402
+from upstream import revision  # noqa: E402
 
 GTO_ROOT = pathlib.Path(sys.argv[1])
 CORE = pathlib.Path(sys.argv[2])
@@ -43,7 +44,7 @@ FILTER_TYPES = {'LAW_FILTER_CASING': 'FILTER_CASING_LAW'}
 VOLTAGE_NAMES = ['ulv', 'lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv', 'uev', 'uiv', 'uxv', 'opv', 'max']
 
 HEADER = '''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
 // src/main/java/com/gtocore/common/data/GTOBlocks.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -164,7 +165,8 @@ def port():
             lines.append(text[:cut])
             text = '//     ' + text[cut + 1:]
         lines.append(text)
-    OUT_JAVA.write_text(HEADER.format(left_out='\n'.join(lines), declarations='\n'.join(declarations)),
+    OUT_JAVA.write_text(HEADER.format(revision=revision(sys.argv[1]), left_out='\n'.join(lines),
+                                     declarations='\n'.join(declarations)),
                         encoding='utf-8', newline='\n')
     return blocks
 

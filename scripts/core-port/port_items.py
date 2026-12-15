@@ -20,6 +20,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import Outputs, argument, call, statements, string  # noqa: E402
+from upstream import revision  # noqa: E402
 
 GTO_ROOT = pathlib.Path(sys.argv[1])
 GTM_ROOT = pathlib.Path(sys.argv[2])
@@ -48,7 +49,7 @@ TOOLTIP_COLOURS = {
 }
 
 HEADER = '''\
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
 // src/main/java/com/gtocore/common/data/GTOItems.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -212,7 +213,8 @@ def port():
             lines.append(text[:cut])
             text = '//     ' + text[cut + 1:]
         lines.append(text)
-    OUT_JAVA.write_text(HEADER.format(left_out='\n'.join(lines), declarations='\n'.join(declarations)),
+    OUT_JAVA.write_text(HEADER.format(revision=revision(sys.argv[1]), left_out='\n'.join(lines),
+                                     declarations='\n'.join(declarations)),
                         encoding='utf-8', newline='\n')
     return ids, tags
 

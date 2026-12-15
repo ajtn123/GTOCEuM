@@ -29,7 +29,9 @@ from java_source import argument, split_args, write_changed  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
 import port_research  # noqa: E402
 
-REVISION = 'c63ceb70'
+from upstream import revision
+
+REVISION = revision(sys.argv[1])
 GTO_ROOT = pathlib.Path(sys.argv[1])
 GTO = GTO_ROOT / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2]).resolve()

@@ -8,7 +8,7 @@ Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey
 
 Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Noncommercial-1.0.0.txt`, <https://polyformproject.org/licenses/noncommercial/1.0.0>).
 
-- Source: <https://github.com/GregTech-Odyssey/GTOCore>, reference revision `c63ceb70`.
+- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, current reference revision `d34d1408`.
 - Ported so far:
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;

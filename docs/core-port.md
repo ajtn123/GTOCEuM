@@ -6,24 +6,26 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 | Source | Revision | License | Use |
 | --- | --- | --- | --- |
-| GTOCore-Main | `c63ceb70` (2026-12-14) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `original/GTOCore-Main` |
+| GTOCore-Main | `d34d1408` (2026-12-14) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `original/GTOCore-Main` |
 | GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `original/GTOCore` |
-| GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 979 of GTOCore-Main's 1,819 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
-| GregTech Odyssey pack | `45d9454` (2026-11-17) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
+| GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
+| GregTech Odyssey pack | `e54e069` (2026-12-14) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
 GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
 
-GTOCore-Main `c63ceb70` pins these updated dependencies. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
+GTOCore-Main `d34d1408` pins these updated dependencies. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
+
+The converters read the source checkout's Git revision for generated headers. Older handwritten ports retain their original revision. This refresh adds three material definitions. The four new cola recipes remain in the omission report until their ingredients and output items are available.
 
 | Reference | Version | Revision |
 | --- | --- | --- |
 | GregTech Modern GTO | 26.12.5 | `a3953069d` |
 | GTOUtils | 26.12.1 | `cac009b` |
-| Applied Energistics 2 GTO | 15.2612.5 | `348e692cb` |
-| ExtendedAE GTO | 1.2612.5 | `5077d3c` |
+| Applied Energistics 2 GTO | 15.2612.6 | `45a771cd0` |
+| ExtendedAE GTO | 1.2612.5 | `f8da417` |
 | Ars Nouveau GTO | 4.12.30 | `afc394d` |
 
-The GTOCore checkout also records GTOLib at `18fb53ae` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
+The GTOCore checkout also records GTOLib at `eb6f79da` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
 
 ## Decisions
 
@@ -71,7 +73,7 @@ Ported:
 - The 25 icon sets, without their custom renderers.
 - The `LEGEND` and `COSMIC` rarities, as NeoForge enum extensions.
 - The three extra fluid storage keys.
-- 1,418 materials from `MagicMaterial`, `MaterialA`, `MaterialB`, `MaterialC`, `MaterialSpaceEra` and `MaterialComposite`, under `gtoceum_core`. None share a name with GregTech Modern 8's 657 materials.
+- 1,421 materials from `MagicMaterial`, `MaterialA`, `MaterialB`, `MaterialC`, `MaterialSpaceEra` and `MaterialComposite`, under `gtoceum_core`. None share a name with GregTech Modern 8's 657 materials.
 - `GTMaterialExtend`: GTOCore's four new materials (Amprosium, Platinum Metal, Palladium Metal, Naquadah Oxide Mixture) and its edits to GregTech's materials. These edits are flags, properties, components, ore byproducts, plasmas, high-pressure gases and carcinogen hazards.
 - `MaterialIgnored`: item forms that GTOCore leaves out, and the other mods' items that GregTech uses in their place.
 

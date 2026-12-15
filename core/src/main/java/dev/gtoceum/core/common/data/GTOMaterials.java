@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
 // src/main/java/com/gtocore/common/data/GTOMaterials.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -477,6 +477,12 @@ public final class GTOMaterials {
     public static MaterialRegistryEntry TS1;
     // Oleflex Catalyst
     public static MaterialRegistryEntry OleflexCatalyst;
+    // GTO独家秘方可乐乳酸
+    public static MaterialRegistryEntry GTOExclusiveColaLacticAcid;
+    // 乳酸
+    public static MaterialRegistryEntry LacticAcid;
+    // 金苹果香精
+    public static MaterialRegistryEntry GoldenAppleFlavoring;
 
     // 小行星碎渣
     public static MaterialRegistryEntry AsteroidFragment;
