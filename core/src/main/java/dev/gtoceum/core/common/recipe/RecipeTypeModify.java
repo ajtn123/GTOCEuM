@@ -26,6 +26,9 @@ public final class RecipeTypeModify {
     /** Runs once the recipe types are registered and before any recipe is built. */
     public static void init() {
         SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new CrystalScanner());
+        if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {
+            SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new dev.gtoceum.core.api.space.PlanetScanner());
+        }
         setMaxIOSize(COMBUSTION_GENERATOR_FUELS, 0, 0, 2, 0);
         setMaxIOSize(GAS_TURBINE_FUELS, 0, 0, 2, 0);
         setMaxIOSize(DUMMY_RECIPES, 1, 1, 1, 1);

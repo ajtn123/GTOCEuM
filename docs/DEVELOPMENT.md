@@ -26,7 +26,7 @@ Use a test filename without the extension from [test instances](../core/src/game
 
 Use `verify-pack --build-local` after changing local mods. Use `verify-pack --reuse` only when the current index has already been staged and the jars and configuration are unchanged. The index hash alone cannot detect a rebuilt jar.
 
-Run `./dev.ps1 verify-space` or `./dev.ps1 verify-space --stellaris-dev` to check natural ore generation and bedrock fluid yields. Both accept `--reuse` after staging. Each run copies the staged server mods, configuration and existing Far Orbits development server EULA into a temporary directory. The server binds to loopback, generates seed 271828, checks up to 16 GregTech grid centers per destination, then shuts down. Logs remain under `local/dev/verify-space*.log`.
+Run `./dev.ps1 verify-space` or `./dev.ps1 verify-space --stellaris-dev` to check natural ore generation and bedrock fluid yields. Both accept `--reuse` after staging. Each run copies the staged server mods, configuration and existing Far Orbits development server EULA into a temporary directory. The server binds to loopback, generates seed 271828, checks up to 16 GregTech grid centers per destination, tests lunar transfer with a simulated player, then shuts down. Logs remain under `local/dev/verify-space*.log`.
 
 Each step overwrites its own log in `local/dev/`. Focused tests use separate logs. Read the summary first, then inspect the indicated lines. Other arguments go straight to Gradle, for example `.\dev.ps1 runClient`.
 

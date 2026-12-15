@@ -160,6 +160,7 @@ public final class SpaceProgressionTest {
         var restored = TeamResearch.CODEC.parse(JsonOps.INSTANCE, saved).getOrThrow();
         helper.assertTrue(PlanetDiscovery.unlocked(restored, team, SpaceBody.of(SpaceBody.IO.orbit())) &&
                 !PlanetDiscovery.unlocked(restored, UUID.randomUUID(), SpaceBody.IO), "Discovery must stay with the team");
-        helper.succeed();
+        if (stellaris) SpaceTravelTest.check(helper);
+        else helper.succeed();
     }
 }

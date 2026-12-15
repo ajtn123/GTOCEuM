@@ -25,6 +25,7 @@ public final class CoreGTAddon implements IGTAddon {
     public void addRecipes(RecipeOutput provider) {
         CoreRecipes.add(provider, () -> {
             CoreRecipeLoader.init();
+            if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) dev.gtoceum.core.api.space.SpaceRecipes.init();
             dev.gtoceum.core.common.recipe.ResearchRecipes.init();
             if (GtoceumCore.hasAE2Fork()) dev.gtoceum.core.ae.CoreAE.recipes();
         });

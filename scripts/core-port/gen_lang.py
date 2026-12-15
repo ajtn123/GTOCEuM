@@ -248,6 +248,16 @@ def core_ui(en, zh):
         f'{NS}.condition.galaxy': ("Requires %s", "需要位于%s"),
         f'{NS}.space.discovered': ("%s (tier %s) — discovered", "%s（等级 %s）已发现"),
         f'{NS}.space.unknown': ("%s (tier %s) — undiscovered", "%s（等级 %s）未发现"),
+        f'{NS}.space.drive': ("Requires a tier %s or higher rocket drive", "需要 %s 级或更高级的火箭引擎"),
+        f'{NS}.space.survey': ("%s (tier %s) — survey circuit %s", "%s（等级 %s）— 探测电路 %s"),
+        f'{NS}.space.survey_help': (
+            "Use a scan satellite, blank chip, matching drive and fuel in an assembler. Scan the resulting chip in your team's scanner, then install the drive on your rocket.",
+            "在组装机中放入行星扫描卫星、空白芯片、对应等级的引擎和燃料。用团队的扫描仪读取产出的芯片，再将引擎装到火箭上。"),
+        f'{NS}.space.module': ("Requires %s", "需要%s"),
+        f'item.{NS}.planet_data_chip': ("Blank Planet Data Chip", "空白星球数据芯片"),
+        f'item.{NS}.debris_deflector': ("Debris Deflector", "碎片偏转器"),
+        f'item.{NS}.thermal_radiation_shield': ("Thermal and Radiation Shield", "隔热防辐射护盾"),
+        f'item.{NS}.rocket_drive_8': ("Interstellar Drive (Tier 8)", "星际引擎（8 级）"),
         f'{NS}.space.gas': ("Circuit %s — %s mB of %s", "电路 %s — %s mB %s"),
         f'{NS}.space.no_gas': ("No orbital gas recipes", "没有轨道气体采集配方"),
         f'{NS}.gui.program.unformed': ("Connect to a giant electrochemical workstation to select a mode", "连接巨型电化学工作站后可选择模式"),
@@ -290,6 +300,16 @@ def main():
     recipe_types(en, zh, generated)
     ae_integration(en, zh)
     core_ui(en, zh)
+    for tier in range(1, 8):
+        key = f'item.{NS}.rocket_drive_{tier}'
+        en[key], zh[key] = f'Rocket Drive (Tier {tier})', f'火箭引擎（{tier} 级）'
+    for body, cn in {
+        'moon': '月球', 'mars': '火星', 'venus': '金星', 'mercury': '水星', 'ceres': '谷神星',
+        'io': '木卫一', 'ganymede': '木卫三', 'enceladus': '土卫二', 'titan': '土卫六', 'pluto': '冥王星',
+        'saturn_ring': '土星环', 'glacio': '霜原星', 'solar_surface': '太阳表面', 'barnarda_c': '巴纳德C',
+    }.items():
+        key = f'item.{NS}.{body}_data_chip'
+        en[key], zh[key] = english(body) + ' Data Chip', cn + '数据芯片'
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     en[f'itemGroup.{NS}.machine'], zh[f'itemGroup.{NS}.machine'] = 'GTOCEuM Core | Machines', 'GTOCEuM 核心 | 机器'

@@ -1,0 +1,106 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
+// src/main/java/com/gtocore/data/recipe/classified/{RocketAssembler,AssemblyLine,CircuitAssembler}.java
+// src/main/java/com/gtocore/common/machine/multiblock/electric/space/SatelliteControlCenterMachine.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: Fit the drives and satellite launches into Modern assemblers. Return data to a separate scanner.
+package dev.gtoceum.core.api.space;
+
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import net.minecraft.world.level.ItemLike;
+
+import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
+
+public final class SpaceRecipes {
+    private SpaceRecipes() {}
+
+    public static void init() {
+        CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planet_data_chip"))
+                .inputItems(GTItems.TOOL_DATA_STICK, 2)
+                .inputItems(GTItems.NOR_MEMORY_CHIP, 16)
+                .inputItems(GTItems.SIMPLE_SYSTEM_ON_CHIP, 12)
+                .inputItems(TagPrefix.screw, GTMaterials.BlueAlloy, 32)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Cupronickel, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.StainlessSteel, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(SpaceTravel.BLANK.get()).EUt(120).duration(400).save(CoreRecipes.output());
+
+        drive(1, GTItems.SENSOR_HV.asItem(), GTItems.EMITTER_HV.asItem(), GTOItems.HEAVY_DUTY_PLATE_1.asItem(), 1, 480);
+        drive(2, GTItems.SENSOR_HV.asItem(), GTItems.EMITTER_HV.asItem(), GTOItems.HEAVY_DUTY_PLATE_2.asItem(), 2, 1920);
+        drive(3, GTItems.SENSOR_EV.asItem(), GTItems.EMITTER_EV.asItem(), GTOItems.HEAVY_DUTY_PLATE_3.asItem(), 2, 1920);
+        drive(4, GTItems.SENSOR_EV.asItem(), GTItems.FIELD_GENERATOR_EV.asItem(), null, 4, 7680);
+        drive(5, GTItems.SENSOR_IV.asItem(), GTItems.FIELD_GENERATOR_IV.asItem(), null, 4, 30720);
+        drive(6, GTItems.SENSOR_LuV.asItem(), GTItems.FIELD_GENERATOR_LuV.asItem(), null, 4, 122880);
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("rocket_drive_7"))
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 4).inputItems(GTItems.SENSOR_ZPM, 4)
+                .inputItems(GTItems.FLUID_REGULATOR_ZPM, 4)
+                .inputItems(TagPrefix.plate, GTMaterials.NaquadahAlloy, 64)
+                .inputItems(TagPrefix.block, GTOMaterials.Ostrum, 8)
+                .inputItems(TagPrefix.plateDense, GTOMaterials.Calorite, 64)
+                .inputFluids(GTMaterials.SolderingAlloy, 5760).inputFluids(GTMaterials.Lubricant, 4000)
+                .inputFluids(GTMaterials.PCBCoolant, 4000)
+                .inputFluids(GTMaterials.IndiumTinBariumTitaniumCuprate, 1296)
+                .outputItems(SpaceTravel.drive(7)).EUt(122880).duration(2400).save(CoreRecipes.output());
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("rocket_drive_8"))
+                .inputItems(SpaceTravel.drive(7)).inputItems(GTItems.FIELD_GENERATOR_UV, 4)
+                .inputItems(GTItems.SENSOR_UV, 4).inputItems(GTItems.ROBOT_ARM_UV, 4)
+                .inputItems(TagPrefix.plateDense, GTMaterials.NaquadahAlloy, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 5760)
+                .outputItems(SpaceTravel.drive(8)).EUt(491520).duration(2400).save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("debris_deflector"))
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 2).inputItems(GTItems.SENSOR_LuV, 2)
+                .inputItems(TagPrefix.plate, GTMaterials.TungstenSteel, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .outputItems(SpaceTravel.DEFLECTOR.get()).EUt(122880).duration(600).save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("thermal_radiation_shield"))
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 2).inputItems(GTItems.SENSOR_ZPM, 2)
+                .inputItems(TagPrefix.plate, GTMaterials.NaquadahAlloy, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .outputItems(SpaceTravel.SHIELD.get()).EUt(491520).duration(600).save(CoreRecipes.output());
+
+        for (var body : SpaceBody.values()) {
+            if (body.tier() == 0 || !body.installed()) continue;
+            var fuel = switch (body.tier()) {
+                case 1 -> GTMaterials.RocketFuel;
+                case 2 -> GTOMaterials.RocketFuelRp1;
+                case 3 -> GTOMaterials.DenseHydrazineFuelMixture;
+                case 4 -> GTOMaterials.RocketFuelCn3h7o3;
+                case 5, 6 -> GTOMaterials.RocketFuelH8n4c2o4;
+                default -> GTOMaterials.StellarEnergyRocketFuel;
+            };
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("survey_" + body.path()))
+                    .inputItems(GTOItems.PLANET_SCAN_SATELLITE)
+                    .inputItems(SpaceTravel.BLANK.get()).notConsumable(SpaceTravel.drive(body.tier()))
+                    .circuitMeta(body.ordinal()).inputFluids(fuel, 16000)
+                    .outputItems(SpaceTravel.chip(body)).EUt(480).duration(6000).save(CoreRecipes.output());
+        }
+    }
+
+    private static void drive(int tier, ItemLike sensor, ItemLike emitter, ItemLike plate, int count, int power) {
+        var builder = ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("rocket_drive_" + tier))
+                .inputItems(sensor, count).inputItems(emitter, count)
+                .inputItems(GTItems.POWER_THRUSTER_ADVANCED, 4)
+                .inputItems(TagPrefix.pipeSmallFluid, switch (tier) {
+                    case 1 -> GTMaterials.Steel;
+                    case 2 -> GTMaterials.StainlessSteel;
+                    case 3 -> GTMaterials.Titanium;
+                    case 4 -> GTMaterials.TungstenSteel;
+                    case 5 -> GTMaterials.TungstenCarbide;
+                    default -> GTMaterials.Tungsten;
+                }, 8);
+        if (plate != null) builder.inputItems(plate, 12);
+        else builder.inputItems(TagPrefix.plateDense, switch (tier) {
+            case 4 -> GTOMaterials.Desh;
+            case 5 -> GTOMaterials.Ostrum;
+            default -> GTOMaterials.Calorite;
+        }, 16);
+        builder.inputFluids(tier <= 4 ? GTMaterials.Aluminium : GTMaterials.Titanium, 2304)
+                .outputItems(SpaceTravel.drive(tier)).EUt(power).duration(tier <= 2 ? 600 : 1200)
+                .save(CoreRecipes.output());
+    }
+}

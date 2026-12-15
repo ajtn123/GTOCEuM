@@ -11,6 +11,7 @@ import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 import dev.gtoceum.core.api.research.scanning.ProductionSamples;
+import dev.gtoceum.core.api.space.PlanetScanner;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +23,13 @@ abstract class ScannerCompletionMixin {
     @WrapOperation(method = "onRecipeFinish", at = @At(value = "INVOKE",
             target = "Lcom/gregtechceu/gtceu/api/machine/trait/recipe/RecipeLogic;handleRecipeIO(Lcom/gregtechceu/gtceu/api/recipe/GTRecipe;Lcom/gregtechceu/gtceu/api/capability/recipe/IO;)Lcom/gregtechceu/gtceu/api/recipe/ActionResult;"))
     private ActionResult gtoceum$finishScan(RecipeLogic logic, GTRecipe recipe, IO io, Operation<ActionResult> original) {
+        if (recipe.data != null && recipe.data.get(PlanetScanner.SCAN) instanceof CompoundTag planet &&
+                logic.getMachine().getLevel() instanceof ServerLevel server) {
+            logic.markLastRecipeDirty();
+            var result = original.call(logic, recipe, io);
+            if (result.isSuccess()) PlanetScanner.finish(TeamResearch.get(server), planet);
+            return result;
+        }
         if (recipe.data == null || !(recipe.data.get(CrystalScanner.SCAN) instanceof CompoundTag scan) ||
                 !(logic.getMachine().getLevel() instanceof ServerLevel level)) {
             var result = original.call(logic, recipe, io);

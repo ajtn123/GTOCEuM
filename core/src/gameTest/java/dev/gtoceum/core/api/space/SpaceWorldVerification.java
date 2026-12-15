@@ -44,6 +44,7 @@ public final class SpaceWorldVerification {
                     checked++;
                 }
                 if (checked != (SpaceBody.MARS.installed() ? 13 : 12)) failures.add("Checked " + checked + " worlds");
+                server.submit(() -> SpaceTravelTest.flight(server.overworld(), server.getLevel(SpaceBody.MOON.surface()))).join();
                 if (failures.isEmpty()) GtoceumCore.LOGGER.info("Space worlds passed");
                 else GtoceumCore.LOGGER.error("Space worlds failed {}", failures);
             } catch (RuntimeException ex) {

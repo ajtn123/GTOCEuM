@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,595 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 4,619 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 4,620 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -389,7 +389,14 @@ GameTests:
 
 `SpaceBody` maps 15 destinations and 12 orbits to tiers, galaxies and available solar output values. Mars requires Stellaris 2.1. Solar Surface uses tier 7 provisionally. Solar Surface and Saturn Ring have no assigned power output. Orbit counts as zero gravity for recipes, and natural vacuum requires an orbit without local oxygen. Pumps and maintenance hatches still work.
 
-Use `/gto_space` to inspect tiers and team discoveries, and `/gto_space gas io` to inspect the current orbital recipe map. Earth starts unlocked. Operators can use `/gto_space unlock <player> <body>`. Team research saves discoveries and sends each player their own team's current flags. Survival discovery and flight requirements still need integration.
+Run `/gto_space` for tiers, survey circuit numbers and team discoveries. `/gto_space gas io` reads the current orbital gas recipes. Earth starts unlocked. Operators can use `/gto_space unlock <player> <body>`.
+
+1. Make a blank planet data chip in a circuit assembler. Build a planet scan satellite and the target tier's drive. Tiers 1–6 use the assembler, tier 7 the assembly line and tier 8 the Space Elevator assembler module. Tier 8 remains unavailable in normal survival until that machine is ported.
+2. In an HV or higher assembler, select the destination's circuit and supply the satellite, chip, matching loose drive and 16,000 mB of fuel. For the Moon use circuit 1, a tier 1 drive and Rocket Fuel. The 6,000-tick survey consumes the satellite and fuel and returns data on the chip. Keep the drive for the rocket.
+3. Process the recorded chip in a team member's GregTech scanner. The 600-tick scan costs 120 EU/t before overclocking. Successful output returns a blank chip and unlocks the destination and its orbit for the scanner owner's team. The server syncs each player’s own team flags.
+4. Install the drive on a Stellaris rocket at the engineering station. Higher drives cover lower destinations. Saturn Ring also requires a debris deflector. Solar Surface and its orbit require a thermal and radiation shield. Returning to Earth or Earth orbit needs no GTO drive. Creative players bypass the flight gates.
+
+The assembler substitutes for the satellite control center. Tier 6 surveys use the tier 5 mixture until cryofuel is available. Tier 8 uses Stellar Energy Rocket Fuel. Passenger flights still use Stellaris fuel mechanics. Stable Stellaris checks the server destination. The 2.1 profile also reports failures through `PlanetAccess` in the menu and at autopilot launch. An uncrewed rocket has no team and cannot enter a gated destination.
 
 The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The collector and station machine ports remain separate work.
 

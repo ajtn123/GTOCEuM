@@ -23,11 +23,14 @@ public final class SpaceCommand {
     public static void register(RegisterCommandsEvent event) {
         var command = Commands.literal("gto_space").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
+            if (SpaceBody.MOON.installed()) {
+                player.sendSystemMessage(Component.translatable("gtoceum_core.space.survey_help"));
+            }
             for (var body : SpaceBody.values()) {
                 if (!body.installed()) continue;
-                var status = PlanetDiscovery.unlocked(player, body) ? "discovered" : "unknown";
+                var status = PlanetDiscovery.unlocked(player, body) ? "discovered" : "survey";
                 player.sendSystemMessage(Component.translatable("gtoceum_core.space." + status,
-                        Component.translatable(body.translationKey()), body.tier()));
+                        Component.translatable(body.translationKey()), body.tier(), body.ordinal()));
             }
             return 1;
         });

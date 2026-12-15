@@ -83,8 +83,8 @@ Image comparisons against Ad Astra, Stellaris and vanilla textures (2026-12-13):
 In order:
 
 1. Expand [planetary verification](../core-port.md#space-progression) to additional seeds and actual drilling. Map the Ad Astra cheese blocks before enabling the Moon Cheese Vein at Y 84–94.
-2. Tier rocket modules and GTO's seven fuels, and requirement types for tiers and unlocks, against Stellaris 2.1.
-3. Connect team discoveries to survival scanning and travel. Add distances and the remaining solar output values when source data is available.
+2. Add tier-specific rocket fuels. [Team scanning and drive requirements](../core-port.md#space-progression) use shared checks in core. The 2.1 integration adds failures to `PlanetAccess.checkRequirements` and preserves existing planet data. Standalone data-defined requirement types remain future work.
+3. Move satellite launches out of the assembler into the satellite control center. Add distances and the remaining solar output values when source data is available.
 4. The space environment check (`ISpacePredicateMachine`) and the 16 station machines, the Space Elevator family, probes, satellites and Dyson machines. The vacuum and gravity conditions read Stellaris's planet records.
 5. Suits, oxygen and temperature on Stellaris's suit modules and oxygen system.
 6. Recipes that use Ad Astra and Rocketed items (about 24 files), research scanning, the star map, the tech tree's space nodes, and later the quests.
@@ -93,7 +93,7 @@ Rebuild GTOLib's planet rules from public call sites. The local Stellaris 2.1 al
 
 ## Verification
 
-The [development profile](../DEVELOPMENT.md#stellaris-development-profile) loaded Stellaris 2.1.0-alpha-1 from commit `99a574b4` with Far Orbits `29ed443`. Far Orbits' data and terrain noise GameTest passed. The staged pack passed all 60 tests on both 2.0.11 and the alpha, retaining 4,595 recipe IDs through reload on each. The dedicated pack server found natural GregTech ore and valid deposit yields on both profiles. Player flight remains unverified.
+The [development profile](../DEVELOPMENT.md#stellaris-development-profile) loaded Stellaris 2.1.0-alpha-1 from commit `99a574b4` with Far Orbits `29ed443`. Far Orbits' data and terrain noise GameTest passed. The staged pack passed all 60 tests on both 2.0.11 and the alpha, retaining 4,619 and 4,620 recipe IDs respectively through reload. The dedicated pack server found natural GregTech ore and valid deposit yields on both profiles. A simulated player exercised the server transfer to the Moon. The interactive client, flight controls and full launch sequence remain unverified.
 
 The pinned JAR loaded the existing staged pack's antenna and recipe. A separate dedicated server with the exact Stellaris JAR and its staged dependencies loaded a synthetic orbit from a GTOCEuM datapack. The fixture resolved the external dimension through Stellaris and checked its configured gravity, vacuum, station setting, and oxygen behavior. Far Orbits' destinations pass its own checks on a dedicated server with Stellaris 2.0.11.
 

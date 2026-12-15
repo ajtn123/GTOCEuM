@@ -42,6 +42,9 @@ public final class GtoceumCore {
     public GtoceumCore(IEventBus modBus) {
         WirelessGrid.register(modBus);
         dev.gtoceum.core.api.space.PlanetDiscovery.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {
+            dev.gtoceum.core.api.space.SpaceTravel.register(modBus);
+        }
         modBus.addListener(dev.gtoceum.core.api.space.PlanetaryOres::addPacks);
         // Registrate entries must be declared before the registry events fire.
         GTOElements.init();

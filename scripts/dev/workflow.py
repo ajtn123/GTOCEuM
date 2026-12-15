@@ -53,7 +53,7 @@ def verify_space(run, dev):
             'server-ip=127.0.0.1\nserver-port=0\nlevel-seed=271828\nview-distance=3\nsimulation-distance=3\n')
         text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true'], name)
         for line in text.splitlines():
-            if 'Space sample ' in line or 'Space worlds failed' in line:
+            if 'Space sample ' in line or 'Space worlds failed' in line or 'Space flight passed' in line:
                 print(line.split(']: ')[-1])
         if 'Space worlds passed' not in text:
             raise ValueError(f"World verification did not pass. See local/dev/{name}.log")
