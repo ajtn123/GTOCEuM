@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import com.gregtechceu.gtceu.common.data.GTItems;
+import dev.architectury.fluid.FluidStack;
 import dev.architectury.networking.NetworkManager;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.TeamResearch;
@@ -8,10 +10,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.api.distmarker.Dist;
@@ -22,6 +29,14 @@ import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.entities.vehicles.LanderEntity;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
 import org.exodusstudio.stellaris.common.modules.rocket.RocketModules;
+import org.exodusstudio.stellaris.common.fluid.FluidUtil;
+import org.exodusstudio.stellaris.common.menus.PlanetSelectionMenu;
+import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModules;
+import org.exodusstudio.stellaris.common.network.packets.KeyHandlerPacket;
+import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
+import org.exodusstudio.stellaris.common.registries.ItemsRegistry;
+import org.exodusstudio.stellaris.common.registries.ModulesRegistry;
+import org.exodusstudio.stellaris.common.utils.Utils;
 import org.exodusstudio.stellaris.common.network.packets.TeleportToPlanetPacket;
 
 import java.util.List;
@@ -32,11 +47,33 @@ import java.util.concurrent.TimeUnit;
 /** Opt-in integrated server check in a disposable staged client profile. */
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class SurvivalFlight {
-    private enum Phase { TITLE, JOIN, DISCOVERY, MOON, RETURN, EARTH, DONE }
+    private enum Phase { TITLE, JOIN, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
+    private static final int FUEL = 2000;
+    private static final int AIR = 5000;
+    private static boolean braking;
+    private static boolean thrust;
+    private static boolean captured;
+    private static double altitude;
+    private static long remaining;
+    private static float health;
     private static Phase phase = Phase.TITLE;
     private static long start;
     private static Object lastScreen;
     private static CompletableFuture<Void> setup;
+
+    // Keep flight and exposure damage observable without random attacks during descent.
+    @SubscribeEvent
+    public static void prepareWorld(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        if (!Boolean.getBoolean("gtoceum.verify.flight")) return;
+        var server = event.getServer();
+        for (var level : server.getAllLevels()) level.getGameRules().set(GameRules.SPAWN_MONSTERS, false, server);
+    }
+
+    @SubscribeEvent
+    public static void damage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        if (Boolean.getBoolean("gtoceum.verify.flight") && event.getEntity() instanceof Player)
+            GtoceumCore.LOGGER.info("Flight damage from {} health {}", event.getSource(), event.getEntity().getHealth());
+    }
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
@@ -51,7 +88,7 @@ public final class SurvivalFlight {
                 lastScreen = mc.screen;
                 GtoceumCore.LOGGER.info("Survival flight screen {}", mc.screen);
             }
-            if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(4))
+            if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(3))
                 throw new IllegalStateException("Timed out in " + phase + " screen=" + mc.screen);
             if (phase == Phase.TITLE) {
                 if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null) return;
@@ -66,7 +103,8 @@ public final class SurvivalFlight {
                 setup.join();
                 setup = null;
             }
-            if (mc.player == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
+            if (mc.player == null || mc.level == null || mc.gameMode == null) return;
+            if (mc.screen != null && !(mc.player.containerMenu instanceof PlanetSelectionMenu)) return;
             if (mc.gameMode.getPlayerMode() != GameType.SURVIVAL || !mc.player.isAlive())
                 throw new IllegalStateException("Expected live survival pilot");
             var pilot = mc.player;
@@ -89,20 +127,70 @@ public final class SurvivalFlight {
                     if (SpaceTravel.failure(pilot, rocket.getRocketModules(), to) != null ||
                             SpaceTravel.failure(pilot, List.of(), moon) == null)
                         throw new IllegalStateException("Incorrect synchronized drive access");
+                    if (rocket.getFuel() != FUEL || oxygen(pilot) <= 0) return;
+                    if (!Utils.isLivingInSpaceSuit(pilot)) throw new IllegalStateException("Unsealed flight suit");
+                    altitude = rocket.getY();
+                    captured = false;
+                    health = pilot.getHealth();
+                    GtoceumCore.LOGGER.info("Launching at {} with {} health and {} oxygen", altitude, health, oxygen(pilot));
+                    NetworkManager.sendToServer(new KeyHandlerPacket("start_rocket", true));
+                    advance(outbound ? Phase.ASCENT : Phase.HOMEWARD);
+                }
+                case ASCENT, HOMEWARD -> {
+                    if (!captured && pilot.getVehicle() instanceof RocketEntity rocket && rocket.getY() > altitude + 60) {
+                        capture(mc, "ascent");
+                        captured = true;
+                    }
+                    if (!(pilot.containerMenu instanceof PlanetSelectionMenu) || mc.screen == null) return;
+                    if (!(pilot.getVehicle() instanceof RocketEntity rocket) || !rocket.isTimerOver() ||
+                            rocket.getY() < altitude + 100)
+                        throw new IllegalStateException("Planet menu opened before ascent");
+                    boolean outbound = phase == Phase.ASCENT;
+                    var to = outbound ? moon : Level.OVERWORLD;
                     NetworkManager.sendToServer(new TeleportToPlanetPacket(PlanetsData.getPlanet(to), Optional.empty(), false));
+                    braking = thrust = false;
+                    captured = false;
                     advance(outbound ? Phase.MOON : Phase.EARTH);
                 }
                 case MOON, EARTH -> {
                     if (mc.level.dimension() != (phase == Phase.MOON ? moon : Level.OVERWORLD) ||
-                            !(pilot.getVehicle() instanceof LanderEntity)) return;
+                            !(pilot.getVehicle() instanceof LanderEntity lander)) return;
+                    if (!braking) {
+                        altitude = lander.getY();
+                        NetworkManager.sendToServer(new KeyHandlerPacket("key_jump", true));
+                        braking = true;
+                    }
+                    thrust |= lander.isThrusting();
+                    if (!captured && thrust && lander.getY() < altitude - 60) {
+                        capture(mc, "descent");
+                        captured = true;
+                    }
+                    if (!lander.hasLanded()) return;
+                    NetworkManager.sendToServer(new KeyHandlerPacket("key_jump", false));
+                    GtoceumCore.LOGGER.info("Touchdown {} to {} health {}/{} oxygen {} thrust {}", altitude,
+                            lander.getY(), pilot.getHealth(), pilot.getMaxHealth(), oxygen(pilot), thrust);
+                    if (!thrust || altitude - lander.getY() < 100 || pilot.getHealth() < health)
+                        throw new IllegalStateException("Unsafe touchdown");
                     if (phase == Phase.MOON) {
-                        prepare(mc, false);
-                        advance(Phase.RETURN);
+                        remaining = oxygen(pilot);
+                        if (remaining <= 0 || remaining >= AIR) throw new IllegalStateException("Lunar oxygen " + remaining);
+                        var server = mc.getSingleplayerServer();
+                        var id = pilot.getUUID();
+                        setup = server.submit(() -> server.getPlayerList().getPlayer(id).stopRiding());
+                        advance(Phase.WALK);
                     } else {
                         advance(Phase.DONE);
                         GtoceumCore.LOGGER.info("Survival flight passed");
                         mc.stop();
                     }
+                }
+                case WALK -> {
+                    if (pilot.isPassenger() || oxygen(pilot) >= remaining) return;
+                    if (!Utils.isLivingInSpaceSuit(pilot) || oxygen(pilot) <= 0 || pilot.getHealth() < health)
+                        throw new IllegalStateException("Lunar life support failed");
+                    GtoceumCore.LOGGER.info("Lunar oxygen remaining {}", oxygen(pilot));
+                    prepare(mc, false);
+                    advance(Phase.RETURN);
                 }
             }
         } catch (Throwable failure) {
@@ -114,7 +202,31 @@ public final class SurvivalFlight {
 
     private static void advance(Phase next) {
         phase = next;
+        start = System.nanoTime();
         GtoceumCore.LOGGER.info("Survival flight phase {}", phase);
+    }
+
+    private static void capture(Minecraft mc, String leg) {
+        String name = mc.level.dimension() == Level.OVERWORLD ? "earth" : "moon";
+        net.minecraft.client.Screenshot.grab(mc.gameDirectory, name + "-" + leg + ".png",
+                mc.getMainRenderTarget(), 1, message -> GtoceumCore.LOGGER.info("Flight HUD {}", message.getString()));
+    }
+
+    private static long oxygen(Player player) {
+        var tank = FluidUtil.getItemFluidStorage(player.getItemBySlot(EquipmentSlot.HEAD));
+        return tank == null ? 0 : tank.getFluidInTank(0).getAmount();
+    }
+
+    private static void equip(Player player) {
+        var helmet = BuiltInRegistries.ITEM.getValue(Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance();
+        helmet.set(DataComponentsRegistry.SPACE_SUIT_MODULES.get(), new SpaceSuitModules(List.of(ModulesRegistry.OXYGEN_MODULE_T3.get())));
+        var oxygen = BuiltInRegistries.FLUID.getValue(Identifier.parse("stellaris:oxygen"));
+        if (FluidUtil.getItemFluidStorage(helmet).fill(FluidStack.create(oxygen, AIR), false) != AIR)
+            throw new IllegalStateException("Could not fill oxygen module");
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        player.setItemSlot(EquipmentSlot.CHEST, GTItems.NANO_CHESTPLATE.asStack());
+        player.setItemSlot(EquipmentSlot.LEGS, GTItems.QUANTUM_LEGGINGS.asStack());
+        player.setItemSlot(EquipmentSlot.FEET, GTItems.QUANTUM_BOOTS.asStack());
     }
 
     private static void prepare(Minecraft mc, boolean unlock) {
@@ -123,12 +235,30 @@ public final class SurvivalFlight {
         setup = server.submit(() -> {
             var player = server.getPlayerList().getPlayer(id);
             var level = player.level();
-            if (unlock) PlanetDiscovery.unlock(TeamResearch.get(level), TeamResearch.team(id), SpaceBody.MOON);
+            if (unlock) {
+                PlanetDiscovery.unlock(TeamResearch.get(level), TeamResearch.team(id), SpaceBody.MOON);
+                equip(player);
+            }
             player.stopRiding();
             var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), level);
-            rocket.setPos(player.position());
+            var base = player.blockPosition();
+            int top = base.getY();
+            for (var pos : net.minecraft.core.BlockPos.betweenClosed(base.offset(-1, 0, -1), base.offset(1, 0, 1)))
+                top = Math.max(top, level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()));
+            var pad = base.atY(top);
+            for (var pos : net.minecraft.core.BlockPos.betweenClosed(pad.offset(-1, 0, -1), pad.offset(1, 0, 1)))
+                level.setBlockAndUpdate(pos, Blocks.SMOOTH_STONE.defaultBlockState());
+            rocket.setPos(pad.getX() + 0.5, top + 1, pad.getZ() + 0.5);
             rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(1))));
-            rocket.getFuelTank().setFuelAmount(rocket.getTankCapacity());
+            var cell = ItemsRegistry.FLUID_CELL.get().getDefaultInstance();
+            if (FluidUtil.getItemFluidStorage(cell).fill(FluidStack.create(SpaceTravel.fuelFluid(1), FUEL), false) != FUEL)
+                throw new IllegalStateException("Could not fill fuel cell");
+            rocket.getInventory().setItem(0, cell);
+            rocket.tryFillUpRocket();
+            var empty = rocket.getInventory().getItem(1);
+            if (rocket.getFuel() != FUEL || !rocket.getInventory().getItem(0).isEmpty() ||
+                    !empty.is(ItemsRegistry.FLUID_CELL.get()) || !FluidUtil.isItemFluidEmpty(empty))
+                throw new IllegalStateException("Rocket refueling failed " + rocket.getFuel());
             if (!level.addFreshEntity(rocket) || !player.startRiding(rocket, true, false))
                 throw new IllegalStateException("Cannot board rocket");
         });
