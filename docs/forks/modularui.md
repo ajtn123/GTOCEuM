@@ -1,6 +1,6 @@
 # ModularUI source port
 
-ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The submodule in `mods/modularui` targets Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. GTOCEuM pins the fork's `26.1.2` branch at `2a5faed`, which starts from upstream `1.21.1` at `7ea7292` (ModularUI 3.3.1). [Fork commit](https://github.com/ajtn123/ModularUI-Modern/commit/2a5faed58bbafa05bfe129c3e8847191dad511ed) · [Upstream base](https://github.com/brachy84/ModularUI-Modern/tree/7ea7292ffca915bb2f52a39fb0d3f71bb6ab10be)
+ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The submodule in `mods/modularui` targets Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. GTOCEuM pins the fork's `26.1.2` branch at `dc7472d`, which starts from upstream `1.21.1` at `7ea7292` (ModularUI 3.3.1). [Fork commit](https://github.com/ajtn123/ModularUI-Modern/commit/dc7472d48c7f6376172d5b3c91c1d2bca8bf7083) · [Upstream base](https://github.com/brachy84/ModularUI-Modern/tree/7ea7292ffca915bb2f52a39fb0d3f71bb6ab10be)
 
 ## Verification
 
@@ -8,7 +8,7 @@ ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The sub
 | --- | --- |
 | Compilation and unit tests | Compiles. The 7 unit tests pass. |
 | GameTest server | Boots, and GregTech Modern's 178 GameTests pass with it. |
-| Dedicated server | Loads with GregTech Modern. Client-only code stays out of common classes. |
+| Dedicated server | Loads with GregTech Modern. The client packet handler is initialized on the physical client only. Two clients passed the logout and rejoin check. |
 | Client GUIs | GregTech Modern's machine screens, buttons, slots, and schema page work. |
 
 ## Port changes
@@ -41,4 +41,4 @@ With JDK 25, run `gradlew.bat publishToMavenLocal` from the submodule. It publis
 
 ## License
 
-ModularUI uses LGPLv3. The fork keeps the upstream `LICENSE` and notices. [Pinned license](https://github.com/ajtn123/ModularUI-Modern/blob/2a5faed58bbafa05bfe129c3e8847191dad511ed/LICENSE)
+ModularUI uses LGPLv3. The fork keeps the upstream `LICENSE` and notices. [Pinned license](https://github.com/ajtn123/ModularUI-Modern/blob/dc7472d48c7f6376172d5b3c91c1d2bca8bf7083/LICENSE)

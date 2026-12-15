@@ -49,18 +49,17 @@ public final class TieredInterface extends InterfaceBlock {
         return InteractionResult.SUCCESS;
     }
 
-    public interface Capacity {
-        void gtoceum$setMultiplier(long multiplier);
-    }
-
     public static final class Entity extends InterfaceBlockEntity {
         Entity(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
+
+        @Override public int getInterfaceSlotOffset() { return 9 * getBlockState().getValue(PAGE); }
+        @Override public int getInterfaceSlotCount() { return 9; }
 
         @Override protected InterfaceLogic createLogic() {
             var block = (TieredInterface) getBlockState().getBlock();
             var logic = new InterfaceLogic(getMainNode(), this, block.asItem(), 36);
             for (var inv : java.util.List.of(logic.getConfig(), logic.getStorage())) {
-                ((Capacity) inv).gtoceum$setMultiplier(block.scale);
+                inv.setItemStackMultiplier(block.scale);
                 GenericSlotCapacities.getMap().forEach((type, base) ->
                         inv.setCapacity(type, base > Long.MAX_VALUE / block.scale ? Long.MAX_VALUE : base * block.scale));
             }

@@ -43,10 +43,29 @@ public final class DigitalBatchTest {
         miner.energyContainer.changeEnergy(8192);
         logic.resetArea(true);
         miner.setWorkingEnabled(true);
+        var pumpPos = pos.east(6);
+        helper.setBlock(pumpPos, GTOMachines.DIGITAL_MINER[GTValues.HV].get().getBlock());
+        var pump = (SingleDigitalMiner) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pumpPos));
+        var source = pumpPos.offset(-1, -1, -1);
+        helper.setBlock(source, Blocks.WATER);
+        helper.assertTrue(!pump.acceptsFluid(Blocks.WATER.defaultBlockState()), "Ignore sources by default");
+        var water = new com.gregtechceu.gtceu.api.cover.filter.SimpleFluidFilter();
+        water.getMatches()[0] = new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000);
+        var fluidFilter = GTItems.FLUID_FILTER.asStack();
+        fluidFilter.set(GTDataComponents.SIMPLE_FLUID_FILTER.value(), water);
+        pump.configureFluid(SingleDigitalMiner.HARVEST, fluidFilter);
+        helper.assertTrue(pump.acceptsFluid(Blocks.WATER.defaultBlockState()) &&
+                !pump.acceptsFluid(Blocks.LAVA.defaultBlockState()), "Select water without draining lava");
+        pump.getRecipeLogic().setCurrentRadius(1);
+        pump.getRecipeLogic().resetArea(true);
+        pump.energyContainer.changeEnergy(8192);
+        pump.setWorkingEnabled(true);
         helper.succeedWhen(() -> {
+            helper.assertTrue(pump.harvested().getFluidInTank(0).getAmount() == 1000 &&
+                    !helper.getBlockState(source).getFluidState().isSource(), "Collect exactly one fluid source");
             helper.assertTrue(helper.getBlockState(first).is(Blocks.IRON_ORE), "Filtered ore untouched");
-            helper.assertTrue(!helper.getBlockState(first.east(3)).is(Blocks.COAL_ORE) &&
-                    helper.getBlockState(first.east(4)).is(Blocks.COAL_ORE), "Four queued positions per batch");
+            helper.assertTrue(!helper.getBlockState(first.east(4)).is(Blocks.COAL_ORE) &&
+                    helper.getBlockState(first.east(5)).is(Blocks.COAL_ORE), "Four accepted positions per batch");
         });
     }
 }

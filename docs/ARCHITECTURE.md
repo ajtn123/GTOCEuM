@@ -11,7 +11,7 @@ This is a navigation aid. See the linked plans for design decisions and implemen
 
 ## Where work belongs
 
-- Put gameplay using public APIs in core. [GtoceumCore](../core/src/main/java/dev/gtoceum/core/GtoceumCore.java) initializes registries. [CoreGTAddon](../core/src/main/java/dev/gtoceum/core/CoreGTAddon.java) hooks into GregTech recipe loading and replacement. Changes requiring internal access belong in the relevant fork. See the [GregTech fork plan](forks/gregtech-modern-gto.md).
+- Put gameplay using public APIs in core. [GtoceumCore](../core/src/main/java/dev/gtoceum/core/GtoceumCore.java) initializes registries. [CoreGTAddon](../core/src/main/java/dev/gtoceum/core/CoreGTAddon.java) hooks into GregTech recipe loading and replacement. Put internal changes in the corresponding GTO branch. GregTech owns the miner queue and AE2 owns interface paging, stock validation and standard cell capacities. The core miners and interface blocks supply the gameplay choices. Ars Meteorites and Far Orbits are pack-specific without separate GTO branches. See the [GregTech fork plan](forks/gregtech-modern-gto.md).
 - Use an independent addon when content can stand alone. [Stellaris integration](forks/stellaris.md) places destinations in `mods/stellaris-far-orbits`. GregTech-dependent space gameplay belongs in core.
 - Forks and addon checkouts are under `mods/`. [Mod integration](mod-integration.md) records selected dependencies and compatibility work. Fork-specific plans are under [docs/forks](forks/).
 - `lib/` is reserved for licensed ports from GTOUtils, GTORenders and DataSyncLib. See [lib README](../lib/README.md).

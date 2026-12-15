@@ -62,6 +62,29 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class NetworkTest {
+    public static void prepareStock(net.minecraft.server.level.ServerPlayer player) {
+        player.level().setBlockAndUpdate(player.blockPosition().above(3),
+                CoreAE.INTERFACES.get(3).get().defaultBlockState().setValue(TieredInterface.PAGE, 3));
+    }
+
+    public static void stockScreen(net.minecraft.server.level.ServerPlayer player, boolean open) {
+        var level = player.level();
+        var pos = player.blockPosition().above(3);
+        var oak = AEItemKey.of(Items.OAK_PLANKS);
+        if (open) {
+            var tile = (TieredInterface.Entity) level.getBlockEntity(pos);
+            tile.getConfig().setStack(35, new appeng.api.stacks.GenericStack(oak, 3_000_000_000L));
+            appeng.menu.implementations.SetStockAmountMenu.open(player, appeng.menu.locator.MenuLocators.forBlockEntity(tile),
+                    35, oak, 3_000_000_000L);
+        } else {
+            var tile = (TieredInterface.Entity) level.getBlockEntity(pos);
+            if (tile.getConfig().getStack(35).amount() != 5_000_000_000L || tile.getStorage().getStack(35) != null)
+                throw new IllegalStateException("Long stock request was lost or created inventory");
+            player.closeContainer();
+            level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            GtoceumCore.LOGGER.info("Tier V interface stock menu passed");
+        }
+    }
     @SubscribeEvent
     public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, tests -> {
@@ -113,6 +136,15 @@ public final class NetworkTest {
                     "Menu maps the selected page " + i);
             var inventory = tile.getInterfaceLogic().getStorage();
             long count = 64 * scale[i];
+            if (i == 3) {
+                tile.getConfig().setStack(35, new appeng.api.stacks.GenericStack(oak, 1));
+                helper.assertTrue(appeng.menu.implementations.SetStockAmountMenu.setStock(tile, 35, oak, count) && tile.getConfig().getStack(35).amount() == count &&
+                        inventory.getStack(35) == null, "Editing stock must not create items");
+                helper.assertTrue(!appeng.menu.implementations.SetStockAmountMenu.setStock(tile, 35, oak, Long.MAX_VALUE) &&
+                        !appeng.menu.implementations.SetStockAmountMenu.setStock(tile, 35, water, 500) && !appeng.menu.implementations.SetStockAmountMenu.setStock(tile, 35, oak, -1),
+                        "Reject excess quantities and stale stock edits");
+                helper.assertTrue(appeng.menu.implementations.SetStockAmountMenu.setStock(tile, 35, oak, 0) && tile.getConfig().getStack(35) == null, "Clear stock");
+            }
             inventory.setStack(35, new appeng.api.stacks.GenericStack(oak, count));
             helper.assertTrue(inventory.getStack(35).amount() == count, "Long stock count " + i);
             if (i == 3) {
