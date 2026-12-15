@@ -372,7 +372,9 @@ public final class WoodRecipes {
                 .duration(400).EUt(60)
                 .save(CoreRecipes.output());
 
-        EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"))
+        var extraction = EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"));
+        if ("rubber".equals(mane)) extraction.circuitMeta(1);
+        extraction
                 .inputItems(leaves)
                 .chancedOutput(sapling, 1000)
                 .EUt(30)
@@ -424,7 +426,9 @@ public final class WoodRecipes {
                 .duration(400).EUt(60)
                 .save(CoreRecipes.output());
 
-        EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"))
+        var extraction = EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"));
+        if ("rubber".equals(mane)) extraction.circuitMeta(1);
+        extraction
                 .inputItems(leaves)
                 .chancedOutput(sapling, 1000)
                 .EUt(30)

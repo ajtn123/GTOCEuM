@@ -4,11 +4,16 @@ from diagnose import analyze
 
 class DiagnoseTests(unittest.TestCase):
     def test_known_pack_warnings_are_separate_and_pass(self):
-        warning = "GTOCEuM Core names a missing block farmersdelight:rich_soil\n"
+        warning = "[main/ERROR] Invalid REFMAP JSON in : Expected BEGIN_OBJECT but was STRING\n"
         r = analyze(warning * 2 + "INFO All 53 required tests passed :)")
         self.assertEqual(r["status"], "passed")
         self.assertEqual((len(r["known"]), r["known"][0]["count"], r["tests"]["passed"]), (1, 2, 53))
-        self.assertEqual(analyze(warning.replace('rich_soil', 'new_block'))['status'], 'failed')
+        self.assertEqual(analyze("GTOCEuM Core names a missing block farmersdelight:rich_soil")['status'], 'failed')
+
+    def test_recipe_lookup_and_capacity_failures(self):
+        for problem in ("failed to add recipe from staging into lookup DB: gtceu:extractor/example",
+                        "Recipe gtoceum_core:example is trying to add more inputs than its recipe type can support"):
+            self.assertEqual(analyze(problem + "\nBUILD SUCCESSFUL")['status'], 'failed')
 
     def test_missing_steam_machine_ingredients_are_regressions(self):
         warning = "Couldn't parse data file 'gtoceum_core:shaped/steam_bath': Missing tag: 'c:screws/rubber'\n"

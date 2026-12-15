@@ -161,7 +161,7 @@ final class Mixer {
                 .duration(320)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_h8n4c2o4"))
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_h8n4c2o4")).circuitMeta(1)
                 .inputFluids(GTMaterials.Dimethylhydrazine, 1000)
                 .inputFluids(GTMaterials.DinitrogenTetroxide, 1000)
                 .outputFluids(GTOMaterials.RocketFuelH8n4c2o4.getFluid(1000))

@@ -46,6 +46,10 @@ public final class RegistriesUtils {
         return new ItemStack(getItem(id), count);
     }
 
+    public static Block optionalBlock(String id, Block fallback) {
+        return BuiltInRegistries.BLOCK.getOptional(RLUtils.parse(id)).orElse(fallback);
+    }
+
     public static Block getBlock(String id) {
         Identifier key = RLUtils.parse(id);
         return BuiltInRegistries.BLOCK.getOptional(key).orElseGet(() -> {

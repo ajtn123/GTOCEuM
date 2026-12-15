@@ -109,7 +109,7 @@ final class Extractor {
                 .EUt(30)
                 .save(CoreRecipes.output());
 
-        EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("liquid_sunshine"))
+        EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("liquid_sunshine")).circuitMeta(1)
                 .inputItems(TagPrefix.dust, GTMaterials.Glowstone)
                 .outputFluids(new FluidStack((Fluid) GTOFluids.LIQUID_SUNSHINE.getSource(), 100))
                 .EUt(120)

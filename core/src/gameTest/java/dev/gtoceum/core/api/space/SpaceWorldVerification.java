@@ -31,6 +31,14 @@ public final class SpaceWorldVerification {
         Thread.ofPlatform().daemon().name("Space world checks").start(() -> {
             var failures = new ArrayList<String>();
             try {
+                if (Boolean.getBoolean("gtoceum.verify.restart")) {
+                    server.submit(() -> FactoryRestart.load(server.overworld())).join();
+                    waitForGrid(server);
+                    server.submit(() -> FactoryRestart.verify(server.overworld(), true)).join();
+                    GtoceumCore.LOGGER.info("Factory restart passed");
+                    return;
+                }
+                server.submit(() -> FactoryRestart.place(server.overworld())).join();
                 int checked = 0;
                 for (var body : SpaceBody.values()) {
                     if (body == SpaceBody.EARTH || body == SpaceBody.SATURN_RING || !body.installed()) continue;
@@ -68,6 +76,7 @@ public final class SpaceWorldVerification {
                 } finally {
                     server.submit(() -> moon.setChunkForced(0, 0, false)).join();
                 }
+                server.submit(() -> FactoryRestart.verify(server.overworld(), false)).join();
                 if (failures.isEmpty()) GtoceumCore.LOGGER.info("Space worlds passed");
                 else GtoceumCore.LOGGER.error("Space worlds failed {}", failures);
             } catch (RuntimeException ex) {

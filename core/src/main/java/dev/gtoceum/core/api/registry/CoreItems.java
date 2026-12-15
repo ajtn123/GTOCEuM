@@ -7,6 +7,9 @@ import java.util.function.Supplier;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+import com.gregtechceu.gtceu.api.item.component.ElectricStats;
+import com.gregtechceu.gtceu.common.data.GTItems;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.network.chat.Component;
@@ -24,6 +27,12 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
  */
 public final class CoreItems {
     private CoreItems() {}
+
+    public static ItemEntry<ComponentItem> battery(String id, int tier) {
+        return REGISTRATE.item(id, ComponentItem::new)
+                .onRegister(GTItems.attach(ElectricStats.createRechargeableBattery(Long.MAX_VALUE, tier)))
+                .register();
+    }
 
     /** A plain item. */
     public static ItemEntry<Item> item(String id) {

@@ -472,8 +472,15 @@ def port(source, index, known):
         text = text.replace('.inputItems(ROBOT_ARM.get(tier))', '.inputItems(GTItems.ROBOT_ARMS[tier])')
         text = text.replace('.inputItems(CONVEYOR.get(tier))', '.inputItems(GTItems.CONVEYOR_MODULES[tier])')
     if source == 'classified/Vanilla.java':
-        # Modern's highest Parallel Control Hatch is UV. Keep each thread hatch's tiered components.
-        text = re.sub(r'gtceu:(?:uhv|uev|uiv|uxv|opv|max)_parallel_hatch', 'gtceu:uv_parallel_hatch', text)
+        # Resolve machine outputs at conversion time so absent controllers enter the omission report.
+        for owner, name in [('GTAEMachines', 'algae_access_hatch'), ('MultiBlockI', 'pigment_mixer')]:
+            text = re.sub(r'RegistriesUtils\.getItemStack\("(?:gtocore|gtoceum_core):' + name + r'"\)',
+                          f'new ItemStack(dev.gtoceum.core.common.data.machines.{owner}.{name.upper()}.asItem())', text)
+        text = re.sub(r'gtceu:((?:uhv|uev|uiv|uxv|opv|max)_parallel_hatch)', r'gtoceum_core:\1', text)
+    if source == 'GCYRecipes.java':
+        # Modern supplies IV through UV. Only the higher tiers need additional definitions.
+        text = re.sub(r'(?m)^ +VanillaRecipeHelper\.addShapedRecipe\(true, "parallel_hatch_mk[1-4]"[^;]+;\n', '', text)
+        text = text.replace('PARALLEL[', 'dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[')
     if source == 'classified/FuelCellFuel.java':
         text = re.sub(r' +new FuelCellFuel\("ad_astra:cryo_fuel".*?\n', '', text)
         text = text.replace('throw new IllegalArgumentException("Missing fuel composition: " + fluidId);', 'return null;')
@@ -590,6 +597,23 @@ def port(source, index, known):
     if 'RegistriesUtils.' in text:
         text = add_import(text, 'dev.gtoceum.core.utils.RegistriesUtils')
     text = port_recipe_ids(text)
+    if source == 'MiscRecipe.java':
+        # Native carbon monoxide already owns circuit 1. Leave 2–6 for the other dimensions.
+        text = re.sub(r'(AIR_SCRUBBER_RECIPES\.recipeBuilder\(CoreRecipes\.id\("overworld_scrubber"\)\)\s*\.circuitMeta\()1\)',
+                      r'\g<1>7)', text)
+        # A bare concrete fluid input masks GregTech's block mold in its lookup tree.
+        builder = 'FLUID_SOLIDFICATION_RECIPES.recipeBuilder(CoreRecipes.id("light_concrete_cobblestone"))'
+        text = text.replace(builder, builder + '.circuitMeta(1)')
+    # Shared inputs also have native recipes. Give the GTO product a selector.
+    for key in ('liquid_sunshine', 'rocket_fuel_h8n4c2o4'):
+        if source in ('classified/Extractor.java', 'classified/Mixer.java'):
+            builder = f'.recipeBuilder(CoreRecipes.id("{key}"))'
+            text = text.replace(builder, builder + '.circuitMeta(1)')
+    if source == 'generated/WoodRecipes.java':
+        builder = 'EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"))'
+        text = text.replace(builder, 'var extraction = ' + builder + ';\n'
+                            '        if ("rubber".equals(mane)) extraction.circuitMeta(1);\n'
+                            '        extraction')
     text = re.sub(r'\.save\(\)', '.save(CoreRecipes.output())', text)
     text = port_crafting(text)
     # GTOCore's catalyst: one catalyst item of the material, used up whole from a bus and by one durability point

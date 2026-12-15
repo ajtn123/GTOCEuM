@@ -238,6 +238,11 @@ def port(source, index, known):
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
     if source == 'machines/MultiBlockD.java':
+        text = text.replace('GTOPredicates.dtpfCoils()', 'heatingCoils().or(blocks(GTOBlocks.URUIUM_COIL_BLOCK.get()))')
+        text = text.replace('.recipeTypes(GTORecipeTypes.DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES)\n'
+                            '            .recipeTypes(GTORecipeTypes.STELLAR_FORGE_RECIPES)',
+                            '.recipeTypes(GTORecipeTypes.DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, '
+                            'GTORecipeTypes.STELLAR_FORGE_RECIPES)')
         text = text.replace('AdvancedAssemblyLineMachine::new',
                             'com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::new')
         text = text.replace('.recipeModifiers(GTORecipeModifiers.POWER_AMPLIFIER, AdvancedAssemblyLineMachine::orderedParallel, RecipeModifier::laserLossOverclocking)',
@@ -250,6 +255,8 @@ def port(source, index, known):
         text = text.replace("blocks(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(blocks(GTMachines.ITEM_IMPORT_BUS[0].get()))",
                             "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
     if source == 'machines/MultiBlockA.java':
+        text = text.replace('RegistriesUtils.getBlock("ad_astra:steel_block")',
+                            'ChemicalHelper.getBlock(TagPrefix.block, GTMaterials.Steel)')
         text = text.replace('TierCasingCrossRecipeMultiblockMachine.createParallel(MachineUtils::getHatchParallel,',
                             'TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(),')
     if source == 'machines/MultiBlockC.java':
@@ -258,6 +265,12 @@ def port(source, index, known):
                             "                    .atPort(GTOMachineProtocols.MODULE_PORT, Slot.machines(GTOMachineProtocols.NANITES_MODULE))",
                             ".where('S', controller(definition))\n"
                             "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))")
+    if source == 'machines/MultiBlockG.java':
+        for block, fallback in [('farmersdelight:rich_soil', 'FARMLAND'),
+                                ('ars_nouveau:smooth_sourcestone', 'BARRIER'),
+                                ('botania:mana_glass', 'BARRIER')]:
+            text = text.replace(f'RegistriesUtils.getBlock("{block}")',
+                                f'RegistriesUtils.optionalBlock("{block}", net.minecraft.world.level.block.Blocks.{fallback})')
     if source == 'machines/GeneratorMultiblock.java':
         text = text.replace('.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES)\n'
                             '            .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)',

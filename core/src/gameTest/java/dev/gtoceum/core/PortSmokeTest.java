@@ -278,6 +278,7 @@ public final class PortSmokeTest {
     // GTOCore's fluids, buckets, effects and damage types, and what Gelid Cryotheum and Blazing Pyrotheum do to mobs.
     // GTOCore's own recipes, ported by scripts/core-port/port_recipes.py and added through GregTech's addon hook.
     private static void checkRecipes(GameTestHelper helper) {
+        SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
         long ported = recipes.getRecipes().stream()
             .filter(holder -> holder.id().identifier().getNamespace().equals(GtoceumCore.ID))
@@ -315,6 +316,12 @@ public final class PortSmokeTest {
         "shaped/steam_ore_washer",
         "suprachronal_assembly_line/max_electric_pump",
         "arc_furnace/cosmic_singularity",
+        "assembly_line/dimensionally_transcendent_plasma_forge",
+        "assembly_line/really_max_battery",
+        "assembly_line/transcendent_max_battery",
+        "assembly_line/extremely_max_battery",
+        "assembly_line/insanely_max_battery",
+        "assembly_line/mega_max_battery",
         "arc_generator/piglin_head",
         "assembler/assembler_data_crystal_mk1",
         "assembly_line/scan__station",
@@ -354,8 +361,8 @@ public final class PortSmokeTest {
         helper.assertTrue(arcGenerator.getId().equals(core("arc_generator")),
             "Unexpected arc generator ID " + arcGenerator.getId());
         helper.assertTrue(arcGenerator.getMaxInputs(ItemRecipeCapability.CAP) == 6
-                && arcGenerator.getMaxOutputs(FluidRecipeCapability.CAP) == 1,
-            "Arc generator must keep GTOCore's IO sizes");
+                && arcGenerator.getMaxOutputs(FluidRecipeCapability.CAP) == 2,
+            "Arc generator must fit both nitric oxide fluid outputs");
         helper.assertTrue(arcGenerator.group.equals(GTRecipeTypes.ELECTRIC), "Arc generator must be electric");
         helper.assertTrue(GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get().group.equals(GTORecipeTypes.MAGIC),
             "Alchemy cauldron must be in the magic group");

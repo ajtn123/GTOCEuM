@@ -264,6 +264,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_plasma_forge"), MachinePortTest::checkPlasmaForge);
             tests.register(GtoceumCore.id("gto_research_yield"), MachinePortTest::checkResearchYield);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
@@ -353,6 +354,29 @@ public final class MachinePortTest {
      */
     @SuppressWarnings("unchecked")
     private static void checkMultiblockParts(GameTestHelper helper) {
+        for (int tier = GTValues.UHV; tier <= GTValues.MAX; tier++) {
+            var definition = dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[tier].get();
+            var position = new BlockPos(1, 2, 1);
+            helper.setBlock(position, definition.getBlock());
+            var hatch = (com.gregtechceu.gtceu.common.machine.multiblock.part.ParallelHatchPartMachine)
+                    MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(position));
+            int limit = 1 << (2 * (tier - GTValues.EV));
+            helper.assertTrue(hatch.getCurrentParallel() == limit, "Native parallel capacity at tier " + tier);
+            hatch.setCurrentParallel(Integer.MAX_VALUE);
+            helper.assertTrue(hatch.getCurrentParallel() == limit, "Clamp upper parallel bound");
+            hatch.setCurrentParallel(0);
+            helper.assertTrue(hatch.getCurrentParallel() == 1, "Clamp lower parallel bound");
+            var recipes = helper.getLevel().getServer().getRecipeManager();
+            var crafting = recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    GtoceumCore.id("shaped/parallel_hatch_mk" + (tier - GTValues.EV)))).orElseThrow();
+            var thread = recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    GtoceumCore.id("shaped/" + GTValues.VNL[tier] + "_thread_hatch"))).orElseThrow();
+            helper.assertTrue(((com.gregtechceu.gtceu.core.mixins.ShapedRecipeAccessor) crafting.value())
+                    .getResult().create().is(definition.asItem()) &&
+                    ((net.minecraft.world.item.crafting.ShapedRecipe) thread.value()).getIngredients().stream()
+                            .anyMatch(i -> i.isPresent() && i.get().test(definition.asStack())),
+                    "Matching parallel and thread hatch tiers");
+        }
         BlockPos busPos = new BlockPos(1, 2, 1);
         helper.setBlock(busPos, GTOMachines.VOID_OUTPUT_BUS.get().getBlock());
         var bus = (VoidOutputBusPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(busPos));
@@ -1959,19 +1983,10 @@ public final class MachinePortTest {
                 ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path))).orElseThrow().value();
     }
 
-    private static void checkWirelessEnergy(GameTestHelper helper) {
-        var totals = new dev.gtoceum.core.common.block.WirelessTowerUnit.Totals();
-        totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
-        totals.add(GTOBlocks.MAX_SUPER_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
-        totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_TRANSFER_UNIT.get(), GTValues.MAX);
-        for (int i = 0; i < 10; i++) totals.add(GTOBlocks.MAX_SUPER_WIRELESS_ENERGY_TRANSFER_UNIT.get(), GTValues.MAX);
-        helper.assertTrue(totals.capacity().bitLength() > 63 && totals.throughput() == Long.MAX_VALUE &&
-                totals.tier() == GTValues.MAX, "MAX towers keep exact EU capacity and cap their rate without wrapping");
-        var level = helper.getLevel();
-        var pos = new BlockPos(5, 2, 5);
-        helper.setBlock(pos, MultiBlockG.WIRELESS_ENERGY_SUBSTATION.get().getBlock());
-        var tower = (WirelessEnergySubstationMachine) MetaMachine.getMachine(level, helper.absolutePos(pos));
-        var owner = java.util.UUID.randomUUID();
+    public static WirelessEnergySubstationMachine buildTower(net.minecraft.server.level.ServerLevel level,
+                                                              BlockPos pos, java.util.UUID owner) {
+        level.setBlockAndUpdate(pos, MultiBlockG.WIRELESS_ENERGY_SUBSTATION.get().getBlock().defaultBlockState());
+        var tower = (WirelessEnergySubstationMachine) MetaMachine.getMachine(level, pos);
         tower.setOwnerUUID(owner);
         Direction back = tower.getFrontFacing().getOpposite();
         Direction right = back.getCounterClockWise();
@@ -1992,6 +2007,21 @@ public final class MachinePortTest {
             }
         }
         tower.checkAndFormStructure();
+        return tower;
+    }
+
+    private static void checkWirelessEnergy(GameTestHelper helper) {
+        var totals = new dev.gtoceum.core.common.block.WirelessTowerUnit.Totals();
+        totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
+        totals.add(GTOBlocks.MAX_SUPER_WIRELESS_ENERGY_UNIT.get(), GTValues.MAX);
+        totals.add(GTOBlocks.MAX_WIRELESS_ENERGY_TRANSFER_UNIT.get(), GTValues.MAX);
+        for (int i = 0; i < 10; i++) totals.add(GTOBlocks.MAX_SUPER_WIRELESS_ENERGY_TRANSFER_UNIT.get(), GTValues.MAX);
+        helper.assertTrue(totals.capacity().bitLength() > 63 && totals.throughput() == Long.MAX_VALUE &&
+                totals.tier() == GTValues.MAX, "MAX towers keep exact EU capacity and cap their rate without wrapping");
+        var level = helper.getLevel();
+        var pos = new BlockPos(5, 2, 5);
+        var owner = java.util.UUID.randomUUID();
+        var tower = buildTower(level, helper.absolutePos(pos), owner);
         helper.assertTrue(tower.isFormed() && tower.tier() == GTValues.MV, "The 3x3x5 tower supplies MV");
         helper.assertTrue(tower.throughput() == 68 * 32 && tower.capacity().longValueExact() == 4 * 32 * 72000,
                 "Only LV storage and LV transfer should contribute");
@@ -2143,6 +2173,51 @@ public final class MachinePortTest {
                 "Cosmic singularity needs the magnetic energy reaction furnace");
     }
 
+    private static void checkPlasmaForge(GameTestHelper helper) {
+        int tier = GTValues.UEV;
+        for (var battery : List.of(GTOItems.REALLY_MAX_BATTERY, GTOItems.TRANSCENDENT_MAX_BATTERY,
+                GTOItems.EXTREMELY_MAX_BATTERY, GTOItems.INSANELY_MAX_BATTERY, GTOItems.MEGA_MAX_BATTERY)) {
+            var cell = com.gregtechceu.gtceu.api.capability.GTCapabilityHelper.getElectricItem(battery.asStack());
+            helper.assertTrue(cell != null && cell.getTier() == tier && cell.getMaxCharge() == Long.MAX_VALUE &&
+                    cell.charge(1L << 36, tier, true, false) == 1L << 36 &&
+                    cell.discharge(1L << 35, tier, true, true, false) == 1L << 35 &&
+                    cell.getCharge() == 1L << 35, "Rechargeable MAX series battery at " + tier);
+            tier++;
+        }
+        var forge = (dev.gtoceum.core.common.machine.multiblock.electric.smelter.DimensionallyTranscendentPlasmaForgeMachine)
+                form(helper, MultiBlockD.HYPERDIMENSIONAL_PLASMA_FUSION_CORE.get(), new BlockPos(35, 5, 35));
+        helper.assertTrue(forge.isFormed(), "Full hyperdimensional forge must form");
+        var coils = forge.getDefaultPatternState().getCache().long2ObjectEntrySet().stream()
+                .filter(e -> e.getValue().getBlockState().getBlock() instanceof com.gregtechceu.gtceu.common.block.CoilBlock ||
+                        e.getValue().getBlockState().is(GTOBlocks.URUIUM_COIL_BLOCK.get()))
+                .map(e -> BlockPos.of(e.getLongKey())).toList();
+        helper.assertTrue(coils.size() > 1, "Find the matched forge coils");
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        var stellar = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("stellar_forge/compressed_stone"))).orElseThrow().value();
+        var hot = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                GtoceumCore.id("dimensionally_transcendent_plasma_forge/spacetime_continuum"))).orElseThrow().value();
+        forge.invalidateStructure();
+        // Batch the 551 test substitutions. Per-block notifications rescan the entire 47-slice forge.
+        for (var pos : coils) helper.getLevel().getChunkAt(pos).setBlockState(pos,
+                GTOBlocks.URUIUM_COIL_BLOCK.get().defaultBlockState(), 0);
+        forge.checkStructurePattern(DEFAULT_STRUCTURE);
+        forge.checkAndFormStructure();
+        helper.assertTrue(forge.isFormed() && forge.getTemperature() == 32000 &&
+                forge.rejectRecipe(stellar) == null && forge.rejectRecipe(hot) != null, "Uruium stellar mode and heat limit");
+        forge.invalidateStructure();
+        helper.getLevel().setBlockAndUpdate(coils.getFirst(), GTOBlocks.INFINITY_COIL_BLOCK.get().defaultBlockState());
+        forge.checkAndFormStructure();
+        helper.assertFalse(forge.isFormed(), "Mixing Uruium and ordinary coils must fail");
+        for (var pos : coils) helper.getLevel().getChunkAt(pos).setBlockState(pos,
+                GTOBlocks.INFINITY_COIL_BLOCK.get().defaultBlockState(), 0);
+        forge.checkStructurePattern(DEFAULT_STRUCTURE);
+        forge.checkAndFormStructure();
+        helper.assertTrue(forge.isFormed() && forge.rejectRecipe(stellar) != null && forge.rejectRecipe(hot) == null,
+                "Infinity coils support 36,000 K plasma processing only");
+        helper.succeed();
+    }
+
     private static void checkSwarmTiers(GameTestHelper helper) {
         var line = form(helper, MultiBlockD.ADVANCED_ASSEMBLY_LINE.get(), new BlockPos(130, 5, 9));
         helper.assertTrue(line instanceof com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine &&
@@ -2265,6 +2340,7 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == MultiBlockD.HYPERDIMENSIONAL_PLASMA_FUSION_CORE.get() && state.isAir()) continue;
             if (definition == MultiBlockD.NYARLATHOTEPS_TENTACLE.get()) {
                 if (state.isAir()) continue;
                 var d = pos.subtract(posController);

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -38,6 +38,32 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_
 final class SuprachronalAssemblyLine {
 
     public static void init() {
+        SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("create_ultimate_battery"))
+                .inputItems(TagPrefix.frameGt, GTOMaterials.MagnetohydrodynamicallyConstrainedStarMatter)
+                .inputItems(GTOItems.SUPRACHRONAL_MAINFRAME_COMPLEX, 4)
+                .inputItems(GTOItems.MEGA_MAX_BATTERY, 16)
+                .inputItems(GTOItems.MAX_FIELD_GENERATOR, 16)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(GTOItems.FM_WAFER, 64)
+                .inputItems(TagPrefix.wireGtHex, GTOMaterials.Infinity, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Infinity, 64)
+                .inputItems(TagPrefix.plate, GTOMaterials.MagnetohydrodynamicallyConstrainedStarMatter, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Cosmic, 32)
+                .inputFluids(GTOMaterials.Infinity, 1000)
+                .inputFluids(GTOMaterials.SpaceTime, 1000)
+                .inputFluids(GTOMaterials.Eternity, 1000)
+                .inputFluids(GTOMaterials.MagnetohydrodynamicallyConstrainedStarMatter, 1000)
+                .outputItems(GTOItems.CREATE_ULTIMATE_BATTERY)
+                .EUt(32212254720L)
+                .duration(8000)
+                .addCondition(new ResearchCondition(ResearchNode.require("create")))
+                .save(CoreRecipes.output());
 
         SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("happy_water_god_core"))
                 .inputItems(GTOItems.MAX_ROBOT_ARM, 32)

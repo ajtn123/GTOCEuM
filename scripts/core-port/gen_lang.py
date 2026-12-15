@@ -118,7 +118,10 @@ def machines(en, zh, generated):
     names = [m[1] for m in map(model.match, outputs.read_text(encoding='utf-8').splitlines()) if m]
     for name in names:
         key, gto_key = f'block.{NS}.{name}', f'block.gtocore.{name}'
-        if gto_key in generated:
+        if name.endswith('_parallel_hatch'):
+            tier = name.split('_')[0].upper().replace('OPV', 'OpV')
+            zh[key], en[key] = tier + '并行控制仓', tier + ' Parallel Control Hatch'
+        elif gto_key in generated:
             zh[key], en[key] = generated[gto_key]
         elif name in chinese:
             zh[key], en[key] = java_string(chinese[name]), english(name)
@@ -348,6 +351,8 @@ def main():
     zh[f'{NS}.hatch.duration'] = '配方耗时 %s%%'
     en[f'{NS}.beam.required'] = 'Beam %s–%s nm at intensity %s or higher'
     en[f'{NS}.restricted_machine'] = 'Requires %s'
+    en[f'{NS}.forge.uruium'] = 'Stellar forging requires Uruium coils'
+    zh[f'{NS}.forge.uruium'] = '恒星锻造需要超级热熔线圈'
     zh[f'{NS}.restricted_machine'] = '需要%s'
     zh[f'{NS}.beam.required'] = '光束 %s–%s nm，强度至少 %s'
     en[f'{NS}.wireless.channel'] = 'Wireless channel %s'

@@ -20,10 +20,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluids;
 
-final class VaultTest {
+public final class VaultTest {
     private static MultiblockMEStorageMachine build(GameTestHelper helper, int offset, MultiblockMachineDefinition def) {
-        var level = helper.getLevel();
-        var base = helper.absolutePos(new BlockPos(offset, 4, 6));
+        var vault = build(helper.getLevel(), helper.absolutePos(new BlockPos(offset, 4, 6)), def);
+        helper.assertTrue(vault.isFormed(), "Form an LV vault at " + offset);
+        return vault;
+    }
+
+    public static MultiblockMEStorageMachine build(net.minecraft.server.level.ServerLevel level, BlockPos base,
+                                                   MultiblockMachineDefinition def) {
         for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = 0; z <= 2; z++) {
             var block = GTBlocks.STEEL_HULL.get();
             if (x == 0 && y == 0) block = switch (z) {
@@ -38,7 +43,6 @@ final class VaultTest {
         var hatch = (MEStorageHatch) MetaMachine.getMachine(level, base.south(2));
         hatch.setFrontFacing(Direction.SOUTH);
         vault.checkAndFormStructure();
-        helper.assertTrue(vault.isFormed(), "Form an LV vault at " + offset);
         return vault;
     }
 

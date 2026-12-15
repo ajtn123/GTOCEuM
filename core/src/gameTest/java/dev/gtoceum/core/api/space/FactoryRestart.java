@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.api.space;
+
+import appeng.api.config.Actionable;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
+import appeng.core.definitions.AEBlocks;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.VaultTest;
+import dev.gtoceum.core.common.data.machines.MultiBlockG;
+import dev.gtoceum.core.common.machine.multiblock.part.MEStorageHatch;
+import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
+
+import java.util.UUID;
+
+/** Open the same disposable save in a second JVM. Never replace the saved machines during verification. */
+final class FactoryRestart {
+    private static final UUID OWNER = UUID.fromString("f2151889-3ff4-4f66-b008-811c45f86ddb");
+    private static final BlockPos TOWER = new BlockPos(517, 260, 518);
+    private static final BlockPos VAULT = new BlockPos(524, 260, 518);
+
+    static void load(ServerLevel level) {
+        level.setChunkForced(32, 32, true);
+        level.getChunk(32, 32);
+    }
+
+    static void place(ServerLevel level) {
+        load(level);
+        if (!MachinePortTest.buildTower(level, TOWER, OWNER).isFormed() ||
+                !VaultTest.build(level, VAULT, MultiBlockG.GENERAL_VAULT.get()).isFormed())
+            throw new IllegalStateException("Restart fixtures did not form");
+        level.setBlockAndUpdate(VAULT.south(3), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+    }
+
+    static void verify(ServerLevel level, boolean restart) {
+        var grid = WirelessGrid.get(level);
+        long tick = level.getGameTime();
+        if (grid.transfer(OWNER, GTValues.LV, 2176, !restart, tick) != 2176 ||
+                restart && grid.transfer(OWNER, GTValues.LV, 1, false, tick + 1) != 0)
+            throw new IllegalStateException("Tower ownership, charge or reconnection failed");
+        var hatch = (MEStorageHatch) MetaMachine.getMachine(level, VAULT.south(2));
+        if (hatch == null || !hatch.isOnline()) throw new IllegalStateException("Vault is offline");
+        var store = hatch.getMainNode().getGrid().getStorageService().getInventory();
+        var key = AEItemKey.of(Items.COPPER_INGOT);
+        var water = AEFluidKey.of(Fluids.WATER);
+        var mode = Actionable.MODULATE;
+        var source = IActionSource.empty();
+        if (restart) {
+            if (store.extract(key, Long.MAX_VALUE, mode, source) != 19200 ||
+                    store.extract(water, Long.MAX_VALUE, mode, source) != 800000)
+                throw new IllegalStateException("Vault changed contents across restart");
+            level.setChunkForced(32, 32, false);
+        } else if (store.insert(key, 19200, mode, source) != 19200 ||
+                store.insert(water, Long.MAX_VALUE, mode, source) != 800000)
+            throw new IllegalStateException("Vault refused mixed payload");
+    }
+}

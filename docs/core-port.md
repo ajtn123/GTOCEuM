@@ -151,7 +151,7 @@ The optical data stick uses GregTech's data stick texture. Items that still refe
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 631 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 636 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,169 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,170 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,188 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,189 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -260,9 +260,9 @@ The normal preset emits 6,169 recipe IDs in the stable staged pack including the
 - `RecipeTypeModify` sets only GTOCore's slot limits on GregTech's recipe types: fuel and air for the combustion generator and gas turbine, fluids for the sifter and laser engraver, and the dummy type's sizes. The wiremill's single item input waits for GTOCore's copy of GregTech's wiremill recipes, because GregTech's own take a circuit. It sets them in common setup, before any recipe is built. Its recipe build hooks also change GregTech's own recipes, so they come as their own step: cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, and disassembly.
 
 **Known issues in the pack run.**
-- The standalone run reports 10 lookup conflicts and the staged profiles report 11. GregTech keeps the first matching entry. Review these alongside the upstream loader changes.
-- Fourteen recipes exceed their type's declared slot counts. The builder retains the entries and logs a warning. Check their machine and viewer layouts.
-- The algae access hatch and pigment mixer are still missing, alongside four optional block references.
+- The converter gives the Overworld scrubber circuit 7. In the extractor, circuit 1 selects liquid sunshine from glowstone or a sapling from rubber leaves. Circuit 2 extracts raw rubber from 16 leaves. Use circuit 1 for light concrete cobblestone and the H8N4C2O4 rocket fuel mixture.
+- Verification flags rejected GregTech lookup entries and over-capacity core recipe declarations. The brick furnace includes its selector slot, and the centrifuge allows a seventh output for depleted breeder rods.
+- The algae access hatch and pigment mixer have no registered outputs yet. The converter lists their recipes as omissions. The port uses GregTech steel blocks and falls back to farmland without rich soil. The rarity forge requires both optional magic blocks and cannot form in survival without them.
 - `TagUtils` maps the tags whose names changed: Forge's `cobblestone` and `stone` are the common `cobblestones` and `stones`, and GregTech Modern 8 names Plutonium `plutonium_239`.
 
 **Not yet ported:**
@@ -477,11 +477,11 @@ The sphere can hold 100,000 launches. Completed generation cycles can increase d
 
 The `gto_dyson` GameTest connects two stocked HPCAs to a silo and receiver using optical pipes. It completes the final 200-tick launch with a GWCA array. A competing load on the Stellar array leaves 39,999 CWU/t and the Earth receiver waits. Once 40,000 CWU/t are available it transmits 4,294,967,296,000,000 EU over 20 ticks through adjacent 1,048,576 A OpV laser hatches. The test advances machine ticks directly, checks energy and coolant draw and uses the registered components' actual capacities.
 
-The `gto_optical_grid` GameTest pairs six Stellar arrays behind three powered Network Switches. Install an HPCA Bridge Component in place of one passive sink on each array. Route the three switch outputs to a fourth switch feeding the receiver. Cutting power to one upstream switch reduces capacity from 294,912 to 196,608 CWU/t, below the 210,000 needed for a full sphere at Io. Restoring power brings all six arrays back online.
+The `gto_optical_grid` GameTest runs 36 Stellar arrays with HPCA bridges behind 27 Network Switches. Cutting power to a trunk reduces capacity from 1,769,472 to 884,736 CWU/t. Restoring power brings back all 36 arrays.
 
-A six-launch Earth receiver generates 12,884,901,888 EU/t. The test reserves 2 CWU/t for it, requests the Io workload and draws another 84,910 CWU/t for 400 server ticks. The receiver powers four switches, six MAX dynamos and two UIV mixers per array. Each mixer combines 750 mB polychlorinated biphenyl and 250 mB liquid coolant into 1,000 mB PCB coolant. Each branch must finish with at least its starting energy and coolant reserves and produce at least 614,400 mB of coolant.
+A 40-launch Earth receiver feeds a laser input hatch. The test reserves computation for the receiver, requests the Saturn system load, increases it to Pluto’s 1,580,000 CWU/t and allocates the remaining capacity for 400 ticks. Each branch uses two UIV chemical reactors, one base coolant mixer and two PCB coolant mixers. It must finish with at least its starting reserves and make at least 614,400 mB of PCB coolant.
 
-The fixture provides startup energy, six launches, Gelid Cryotheum and mixer ingredients. It meters transfers out of the receiver and mixers into the supply hatches. The adjacent dynamo and fluid hatch feed the arrays through GregTech's automatic transfers. Cabling, raw material production and long-term sphere maintenance remain separate checks.
+The fixture supplies startup energy, launches, Gelid Cryotheum, biphenyl dust, chlorine, lazurite dust and distilled water. It meters transfers between machines and drains hydrochloric acid. The laser link and the adjacent dynamo and fluid hatches use native automatic transfers. Long-distance factory cabling, raw material sourcing and long-term sphere maintenance remain separate checks.
 
 #### Probe reception and planetary drilling
 
@@ -517,7 +517,7 @@ Install one Thread Hatch to run several distinct recipes together. UV provides f
 
 Switching the workstation mode changes which recipes can start. Running jobs continue to draw power and keep their remaining work through a save and load. They share the output hatches and wait if another job fills the available space. The controller shows the first job's progress. The workstation test runs electrolysis alongside plating and checks both outputs after a save and load.
 
-Modern's highest Parallel Control Hatch is UV, so UV through OpV Thread Hatch recipes use that part alongside their tier-specific components. The MAX recipe uses a MAX robot arm and conveyor. The arm, conveyor and pump are crafting components. They do not install covers.
+GregTech provides Parallel Control Hatches from IV to UV. Core extends the series from UHV through MAX, using the native adjustable parallel limit from 1,024 through 1,048,576. Each Thread Hatch requires its own tier of Parallel Control Hatch. The MAX arm, conveyor and pump serve as crafting components and cannot install covers.
 
 #### Programmable inputs
 
@@ -565,7 +565,7 @@ Scan the Data Bank and accumulate 14 data storage points and 120 computation poi
 
 Use `/gto_research` to see team points, progress and numbered data centers. Use `/gto_research start <slot> <node>` to assign a formed center and `/gto_research cancel <slot>` to release it. Unloading a center pauses its work. Breaking it removes its slot. Earned computation stays with the team. Each center needs a computation receiver, PCB coolant and power. LuV glass allows 16 CWU/t before the data slot bonus, doubling each glass tier. Every 20 working ticks use 100 mB of coolant. Scanning the previous fusion reactor discounts the work for tiers II and III by 92% under normal rules.
 
-Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 153 registered nodes. The converter treats the normal tech tree as level 1 for ME Smart Gating Clustering. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater and later batteries, still await their item or machine ports. Those nodes can use the full computation cost. Magneto Resonatic Circuit Upgrade adds one circuit per operation before parallel scaling. The discount for Cybernetic Exoskeleton reserves the inferred prototype heart ID pending the organ port.
+Use `/gto_research <page>` to browse ten nodes at a time and `/gto_research info <node>` for prerequisites, thresholds, scan targets and work. The normal preset has 153 registered nodes. The converter treats the normal tech tree as level 1 for ME Smart Gating Clustering. The recipe converter runs `port_research.py` to follow prerequisites, generate `ResearchBranches.java` and map source names and tiered arrays to stable IDs. Existing team progress and queue entries use the same IDs. A few scan targets, including the electric heater, still await their item or machine ports. Those nodes can use the full computation cost. Magneto Resonatic Circuit Upgrade adds one circuit per operation before parallel scaling. The discount for Cybernetic Exoskeleton reserves the inferred prototype heart ID pending the organ port.
 
 Bio, black hole and virtual universe data hatches have 25, 36 and 49 slots respectively. Each distinct GregTech recipe on valid data carriers adds 1% to the data center's slot-adjusted limit. The center rounds down after both bonuses. Duplicate carriers count once. The next computation request reflects inventory changes and recipe reloads.
 
@@ -594,6 +594,10 @@ Install a transmitter in a data bank or computation array and a receiver on the 
 ### Block conversion rooms
 
 The conversion room works on blocks below its controller once per second. Install a block bus and use a Conversion Simulation Card on the controller to convert inventory instead. Sneak with an empty hand to retrieve the card. The small room converts up to four times the voltage tier minus seven blocks per second. The large room starts at 64 blocks per second at MV and doubles per tier above UHV. A full bus can replace a whole stack in place. Partial conversions wait for output space.
+
+### Plasma forging and batteries
+
+The Hyperdimensional Plasma Fusion Core runs plasma and stellar recipes. Use a uniform set of Uruium coils for stellar forging or plasma recipes up to 32,000 K. Infinity coils support 36,000 K plasma recipes. Mixing coil types invalidates the structure. The five rechargeable MAX batteries run from UEV through MAX, with a capacity of 9,223,372,036,854,775,807 EU each.
 
 ### Nanite modules
 

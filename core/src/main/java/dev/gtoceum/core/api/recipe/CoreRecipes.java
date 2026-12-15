@@ -84,6 +84,15 @@ public final class CoreRecipes {
         };
         try {
             loaders.run();
+            // The native one-ingredient leaf recipe would shadow the sapling branch in GregTech's lookup.
+            if (wasAdded("extractor/rubber_sapling")) {
+                GTORecipeTypes.EXTRACTOR_RECIPES.recipeBuilder(id("raw_rubber_from_leaves"))
+                        .circuitMeta(2).duration(300).EUt(2)
+                        .inputItems(com.gregtechceu.gtceu.common.data.GTBlocks.RUBBER_LEAVES.asStack(16))
+                        .outputItems(com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust,
+                                com.gregtechceu.gtceu.common.data.GTMaterials.RawRubber)
+                        .save(output());
+            }
         } finally {
             FUELS.clear();
             output = null;
@@ -100,6 +109,24 @@ public final class CoreRecipes {
         for (Identifier id : SAVED) {
             removal.accept(GTCEu.id(id.getPath()));
         }
+        // Different native names for the same operation. Only remove them when the replacement loaded.
+        replace(removal, "macerator/wheat_seeds", "macerator/macerate_wheat");
+        replace(removal, "macerator/treated_wood_dust", "macerator/macerate_treated_wood_planks");
+        replace(removal, "compressor/netherite_block", "compressor/compress_netherite_to_block");
+        replace(removal, "extractor/tin", "extractor/extract_tin_dust");
+        // The ported tower separates two solutions. The old third distillery cut reuses circuit one.
+        replace(removal, "distillation_tower/naquadria_waste_separation",
+                "distillery/naquadria_waste_separation_to_sulfuric_acid");
+        for (String boiler : List.of("large_boiler/", "steam_boiler/")) {
+            replace(removal, boiler + "lava", boiler + "minecraft_lava");
+            replace(removal, boiler + "oil_heavy", boiler + "gtceu_heavy_oil");
+            for (String fuel : List.of("creosote", "biomass", "oil", "sulfuric_heavy_fuel", "heavy_fuel", "fish_oil"))
+                replace(removal, boiler + fuel, boiler + "gtceu_" + fuel);
+        }
+    }
+
+    private static void replace(Consumer<Identifier> removal, String replacement, String original) {
+        if (wasAdded(replacement)) removal.accept(GTCEu.id(original));
     }
 
     public static boolean wasAdded(String path) {

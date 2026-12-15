@@ -15,8 +15,7 @@
 //   AffixCanvas: AFFIX_CANVAS.
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
-//   ComponentItem: ORDER, TEMP_ORDER, REALLY_MAX_BATTERY, TRANSCENDENT_MAX_BATTERY, EXTREMELY_MAX_BATTERY,
-//     INSANELY_MAX_BATTERY, MEGA_MAX_BATTERY, SUPER_CAPACITOR, HV_DRONE, EV_DRONE, IV_DRONE, ULV_ELECTRIC_PUMP,
+//   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, HV_DRONE, EV_DRONE, IV_DRONE, ULV_ELECTRIC_PUMP,
 //     ULV_CONVEYOR_MODULE, ULV_FLUID_REGULATOR, ULV_ROBOT_ARM, LV_POWER_AMPLIFIERS, MV_POWER_AMPLIFIERS,
 //     HV_POWER_AMPLIFIERS, EV_POWER_AMPLIFIERS, IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS, CREATIVE_POWER_AMPLIFIER,
 //     RAIN_FILM, AIR_VENT, HEAT_INTERFACE, HEAT_DETECTOR_COVER, STEAM_PUMP, WIRELESS_CHARGER_COVER, TIME_TWISTER,
@@ -58,6 +57,7 @@
 package dev.gtoceum.core.common.data;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
 import com.gregtechceu.gtceu.common.item.datacomponents.DataItem;
 
@@ -87,6 +87,11 @@ public final class GTOItems {
     public static final ItemEntry<Item> VIBRANT_CRYSTAL = item("vibrant_crystal");
     public static final ItemEntry<Item> ENDER_CRYSTAL = item("ender_crystal");
     public static final ItemEntry<Item> PRESCIENT_CRYSTAL = item("prescient_crystal");
+    public static final ItemEntry<ComponentItem> REALLY_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("really_max_battery", GTValues.UEV);
+    public static final ItemEntry<ComponentItem> TRANSCENDENT_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("transcendent_max_battery", GTValues.UIV);
+    public static final ItemEntry<ComponentItem> EXTREMELY_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("extremely_max_battery", GTValues.UXV);
+    public static final ItemEntry<ComponentItem> INSANELY_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("insanely_max_battery", GTValues.OpV);
+    public static final ItemEntry<ComponentItem> MEGA_MAX_BATTERY = dev.gtoceum.core.api.registry.CoreItems.battery("mega_max_battery", GTValues.MAX);
     public static final ItemEntry<Item> HYPERDIMENSIONAL_DRONE = builder("hyperdimensional_drone").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> MAX_ELECTRIC_PUMP = item("max_electric_pump");
     public static final ItemEntry<Item> MAX_CONVEYOR_MODULE = item("max_conveyor_module");

@@ -66,6 +66,7 @@ public final class GtoceumCore {
         GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
+        dev.gtoceum.core.common.data.AdvancedParallelHatches.init();
         dev.gtoceum.core.api.space.SatelliteCenter.init();
         dev.gtoceum.core.api.space.ElevatorMachines.init();
         dev.gtoceum.core.api.space.SpaceInfrastructure.init();

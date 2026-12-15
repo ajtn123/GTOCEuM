@@ -172,6 +172,7 @@ src/main/resources/assets/gtoceum_core/items/exotic_ram_chip.json
 src/main/resources/assets/gtoceum_core/items/exotic_ram_wafer.json
 src/main/resources/assets/gtoceum_core/items/exotic_wafer.json
 src/main/resources/assets/gtoceum_core/items/extremely_durable_plasma_cell.json
+src/main/resources/assets/gtoceum_core/items/extremely_max_battery.json
 src/main/resources/assets/gtoceum_core/items/floating_zone_purification_silicon_boule.json
 src/main/resources/assets/gtoceum_core/items/fm_chip.json
 src/main/resources/assets/gtoceum_core/items/fm_wafer.json
@@ -237,6 +238,7 @@ src/main/resources/assets/gtoceum_core/items/infiltrated_star_blood_crystal.json
 src/main/resources/assets/gtoceum_core/items/infinite_cell_component.json
 src/main/resources/assets/gtoceum_core/items/infinity_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/ingot_field_shape.json
+src/main/resources/assets/gtoceum_core/items/insanely_max_battery.json
 src/main/resources/assets/gtoceum_core/items/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/items/inverter.json
 src/main/resources/assets/gtoceum_core/items/iron_vein_essence.json
@@ -281,6 +283,7 @@ src/main/resources/assets/gtoceum_core/items/max_sensor.json
 src/main/resources/assets/gtoceum_core/items/max_voltage_coil.json
 src/main/resources/assets/gtoceum_core/items/max_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/medium_frequency_laser.json
+src/main/resources/assets/gtoceum_core/items/mega_max_battery.json
 src/main/resources/assets/gtoceum_core/items/memory_foam_block.json
 src/main/resources/assets/gtoceum_core/items/mercury_magma_monster_excitation_gland.json
 src/main/resources/assets/gtoceum_core/items/mica_based_pulp.json
@@ -380,6 +383,7 @@ src/main/resources/assets/gtoceum_core/items/reactor_thorium_simple.json
 src/main/resources/assets/gtoceum_core/items/reactor_uranium_dual.json
 src/main/resources/assets/gtoceum_core/items/reactor_uranium_quad.json
 src/main/resources/assets/gtoceum_core/items/reactor_uranium_simple.json
+src/main/resources/assets/gtoceum_core/items/really_max_battery.json
 src/main/resources/assets/gtoceum_core/items/recursively_folded_negative_space.json
 src/main/resources/assets/gtoceum_core/items/red_algae.json
 src/main/resources/assets/gtoceum_core/items/red_algae_fiber.json
@@ -511,6 +515,7 @@ src/main/resources/assets/gtoceum_core/items/timepiece.json
 src/main/resources/assets/gtoceum_core/items/top_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/topaz_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/topological_manipulator_unit.json
+src/main/resources/assets/gtoceum_core/items/transcendent_max_battery.json
 src/main/resources/assets/gtoceum_core/items/triplet_neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/items/tungsten_carbide_reactor_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/two_way_foil.json
@@ -730,6 +735,7 @@ src/main/resources/assets/gtoceum_core/models/item/exotic_ram_chip.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_ram_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/extremely_durable_plasma_cell.json
+src/main/resources/assets/gtoceum_core/models/item/extremely_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/floating_zone_purification_silicon_boule.json
 src/main/resources/assets/gtoceum_core/models/item/fm_chip.json
 src/main/resources/assets/gtoceum_core/models/item/fm_wafer.json
@@ -793,6 +799,7 @@ src/main/resources/assets/gtoceum_core/models/item/infiltrated_star_blood_crysta
 src/main/resources/assets/gtoceum_core/models/item/infinite_cell_component.json
 src/main/resources/assets/gtoceum_core/models/item/infinity_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/models/item/ingot_field_shape.json
+src/main/resources/assets/gtoceum_core/models/item/insanely_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/models/item/inverter.json
 src/main/resources/assets/gtoceum_core/models/item/iron_vein_essence.json
@@ -829,6 +836,7 @@ src/main/resources/assets/gtoceum_core/models/item/max_robot_arm.json
 src/main/resources/assets/gtoceum_core/models/item/max_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/max_voltage_coil.json
 src/main/resources/assets/gtoceum_core/models/item/medium_frequency_laser.json
+src/main/resources/assets/gtoceum_core/models/item/mega_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/memory_foam_block.json
 src/main/resources/assets/gtoceum_core/models/item/mercury_magma_monster_excitation_gland.json
 src/main/resources/assets/gtoceum_core/models/item/mica_based_pulp.json
@@ -924,6 +932,7 @@ src/main/resources/assets/gtoceum_core/models/item/reactor_thorium_simple.json
 src/main/resources/assets/gtoceum_core/models/item/reactor_uranium_dual.json
 src/main/resources/assets/gtoceum_core/models/item/reactor_uranium_quad.json
 src/main/resources/assets/gtoceum_core/models/item/reactor_uranium_simple.json
+src/main/resources/assets/gtoceum_core/models/item/really_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/recursively_folded_negative_space.json
 src/main/resources/assets/gtoceum_core/models/item/red_algae.json
 src/main/resources/assets/gtoceum_core/models/item/red_algae_fiber.json
@@ -1055,6 +1064,7 @@ src/main/resources/assets/gtoceum_core/models/item/timepiece.json
 src/main/resources/assets/gtoceum_core/models/item/top_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/topaz_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/topological_manipulator_unit.json
+src/main/resources/assets/gtoceum_core/models/item/transcendent_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/triplet_neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/models/item/tungsten_carbide_reactor_fuel_rod.json
 src/main/resources/assets/gtoceum_core/models/item/two_way_foil.json

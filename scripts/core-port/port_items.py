@@ -69,6 +69,7 @@ HEADER = '''\
 package dev.gtoceum.core.common.data;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
 import com.gregtechceu.gtceu.common.item.datacomponents.DataItem;
 
@@ -152,6 +153,13 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field.endswith('_MAX_BATTERY') and 'createRechargeableBattery(Long.MAX_VALUE,' in init:
+            tier = re.search(r'createRechargeableBattery\(Long.MAX_VALUE, (?:GTValues\.)?(\w+)\)', init)[1]
+            item_id = string(args[0])
+            ids.append(item_id)
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'dev.gtoceum.core.api.registry.CoreItems.battery("{item_id}", GTValues.{tier});')
+            continue
         if field in ('MAX_ROBOT_ARM', 'MAX_CONVEYOR_MODULE', 'MAX_ELECTRIC_PUMP',
                      'INFINITY_SINGULARITY', 'COSMIC_SINGULARITY'):
             declare(field, string(args[0]), f'item("{string(args[0])}")')

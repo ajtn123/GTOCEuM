@@ -17,11 +17,6 @@ RECIPE = re.compile(r'Added (\d+) recipes ported from GTOCore')
 
 
 def baseline(line):
-    if m := re.search(r'names a missing item gtoceum_core:(algae_access_hatch|pigment_mixer)\s*$', line):
-        return 'Missing item ' + m[1]
-    if m := re.search(r'names a missing block (ad_astra:steel_block|farmersdelight:rich_soil|'
-                      r'ars_nouveau:smooth_sourcestone|botania:mana_glass)\s*$', line):
-        return 'Missing optional block ' + m[1]
     if "Couldn't load advancements: [dungeons_arise:find_thornborn_towers, dungeons_arise:find_fishing_hut]" in line:
         return 'Dungeons Arise advancement links'
     if 'Invalid REFMAP JSON in :' in line and 'Expected BEGIN_OBJECT but was STRING' in line:
@@ -44,12 +39,13 @@ def analyze(text, exit_code=None):
             complete = True
         if 'BUILD SUCCESSFUL' in line:
             complete = True
-        if m := re.search(r'failed to add recipe from staging into lookup DB: (gtoceum_core:\S+)', line):
+        if m := re.search(r'failed to add recipe from staging into lookup DB: (\S+)', line):
             conflicts.add(m[1])
         failed = FAIL.search(line)
         if failed:
             tests["failed"] = int(next(x for x in failed.groups() if x))
-        if (failed and tests["failed"]) or FAILURE.search(line):
+        if (failed and tests["failed"]) or FAILURE.search(line) or re.search(
+                r'Recipe gtoceum_core:\S+ is trying to add more (inputs|outputs)', line):
             message = line.split(']: ', 1)[-1].strip()
             label = baseline(line)
             # Third-party network update checks have their own caught exceptions.
@@ -63,7 +59,7 @@ def analyze(text, exit_code=None):
             previous = 'update-check'
         elif line.startswith('['):
             previous = ''
-    status = 'failed' if exit_code or problems else 'passed' if complete else 'incomplete'
+    status = 'failed' if exit_code or problems or conflicts else 'passed' if complete else 'incomplete'
     return dict(status=status, exit_code=exit_code, tests=tests, recipe_ids=recipes,
                 known=list(known.values()), problems=list(problems.values()), conflicts=sorted(conflicts))
 

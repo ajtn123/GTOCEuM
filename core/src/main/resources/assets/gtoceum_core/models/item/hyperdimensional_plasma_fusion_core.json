@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hyperdimensional_plasma_fusion_core",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/dimensionally_transcendent_casing"
+  }
+}

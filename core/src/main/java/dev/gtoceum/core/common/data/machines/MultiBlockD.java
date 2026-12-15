@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 12 machines, 35 builder calls and 1 other statement.
+// - Left out until what they use is ported: 11 machines, 36 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -29,6 +29,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoForgeMachine
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.smelter.DimensionallyTranscendentPlasmaForgeMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 
@@ -80,6 +81,44 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredM
 public final class MultiBlockD {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> HYPERDIMENSIONAL_PLASMA_FUSION_CORE = multiblock("hyperdimensional_plasma_fusion_core", "高维等离子聚变核心", DimensionallyTranscendentPlasmaForgeMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, GTORecipeTypes.STELLAR_FORGE_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .parallelizableOverclock()
+            .multipleRecipesTooltips()
+            .block(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("hyperdimensional_plasma_fusion_core").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.STRENGTHEN_THE_BASE_BLOCK.get()))
+                            .wherePart('B', blocks(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.get())
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(GTOPredicates.autoThreadLaserAbilities(definition.getRecipeTypes())))
+                            .where('C', GTOPredicates.frame(GTOMaterials.Amprosium))
+                            .where('D', blocks(GTOBlocks.SPS_CASING.get()))
+                            .where('E', GTOPredicates.absBlocks())
+                            .where('F', blocks(GTOBlocks.STRONTIUM_CARBONATE_CERAMIC_RAY_ABSORBING_MECHANICAL_CUBE.get()))
+                            .where('G', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('H', blocks(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.get()))
+                            .where('I', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('J', blocks(GTOBlocks.MOLECULAR_COIL.get()))
+                            .where('K', GTOPredicates.frame(GTMaterials.Naquadria))
+                            .where('L', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .where('M', blocks(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.get()))
+                            .where('N', blocks(GTOBlocks.ABS_ORANGE_CASING.get()))
+                            .where('O', blocks(GTOBlocks.HIGH_STRENGTH_CONCRETE.get()))
+                            .where('P', heatingCoils().or(blocks(GTOBlocks.URUIUM_COIL_BLOCK.get())))
+                            .where('Q', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('R', blocks(GTOBlocks.RHENIUM_REINFORCED_ENERGY_GLASS.get()))
+                            .where('S', blocks(GTOBlocks.HOLLOW_CASING.get()))
+                            .where('T', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
+                            .where('U', controller(definition)))
+                    .build())
+            .hasTESR(true)
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> CIRCUIT_ASSEMBLY_LINE = multiblock("circuit_assembly_line", "电路装配线", CircuitAssemblyLineMachine::new)
             .allRotation()

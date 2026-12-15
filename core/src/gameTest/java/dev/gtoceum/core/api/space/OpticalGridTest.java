@@ -2,6 +2,9 @@
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.machine.trait.ProgrammableCircuitSlotTrait;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
 import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
@@ -27,14 +30,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Exercise the live tick scheduler, including hatch auto-IO and optical allocation reset. */
 public final class OpticalGridTest {
     private static final int LOAD_TICKS = 400;
-    private static final int CAPACITY = 6 * 49152;
-    private static final int LAUNCHES = 6;
+    private static final int CAPACITY = 36 * 49152;
+    private static final int LAUNCHES = 40;
     private static final long STARTER = 32L * GTValues.V[GTValues.MAX];
     private static final int START = 200;
     private static final IFluidHandler.FluidAction EXECUTE = IFluidHandler.FluidAction.EXECUTE;
 
     public static void check(GameTestHelper helper) {
-        var pos = new BlockPos(16, 6, 16);
+        var pos = new BlockPos(26, 50, 26);
         var station = (DysonReceiver) MachinePortTest.form(helper, DysonMachines.RECEIVER.get(), pos);
         var front = station.getFrontFacing();
         var input = station.getParts().stream().filter(p -> p.getDefinition() ==
@@ -42,37 +45,46 @@ public final class OpticalGridTest {
         input.setFrontFacing(front);
         int height = input.getBlockPos().getY() - station.getBlockPos().getY();
         var relay = pos.relative(front, 4);
-        var hub = relay.relative(front, 4);
+        var laser = station.getParts().stream().filter(p -> p.getDefinition() ==
+                dev.gtoceum.core.common.data.GTOMachines.LASER_OUTPUT_HATCH_1048576[GTValues.OpV].get()).findFirst().orElseThrow();
+        var face = java.util.Arrays.stream(Direction.values()).filter(d ->
+                helper.getLevel().isEmptyBlock(laser.getBlockPos().relative(d)) && d != front).findFirst().orElseThrow();
+        laser.setFrontFacing(face);
+        var sink = laser.getBlockPos().relative(face);
+        helper.getLevel().setBlockAndUpdate(sink, dev.gtoceum.core.common.data.GTOMachines
+                .LASER_INPUT_HATCH_1048576[GTValues.OpV].get().getBlock().defaultBlockState());
+        var intake = MetaMachine.getMachine(helper.getLevel(), sink);
+        intake.setFrontFacing(face.getOpposite());
+        var distribution = intake.getTrait(com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableLaserContainer.class);
         var downstream = buildSwitch(helper, relay, front, height, false);
         var networks = new java.util.ArrayList<NetworkSwitchMachine>();
         var feeds = new java.util.ArrayList<Feed>();
         pipe(helper, input.getBlockPos().relative(front), front.getOpposite(), front);
-        var link = helper.absolutePos(relay).above(height).relative(front);
-        pipe(helper, link, front.getOpposite(), front);
-        for (int floor = -1; floor <= 1; floor++) {
-            var center = hub.above(floor * 5);
-            networks.add(buildSwitch(helper, center, front, height, true));
-            feeds.add(branch(helper, center, front, front.getClockWise(), height));
-            feeds.add(branch(helper, center, front, front.getCounterClockWise(), height));
-            if (floor == 0) continue;
-            var side = floor > 0 ? front.getClockWise() : front.getCounterClockWise();
-            var vertical = floor > 0 ? Direction.UP : Direction.DOWN;
-            for (int i = 0; i <= 5; i++) {
-                pipe(helper, link.relative(side).relative(vertical, i),
-                        i == 0 ? front.getOpposite() : vertical.getOpposite(), i == 5 ? side.getOpposite() : vertical);
+        // Two trunks, each splitting three ways twice. Separate vertical runs use separate pipe columns.
+        for (int trunk : new int[]{-25, 25}) {
+            var first = connect(helper, relay, front, height, trunk);
+            networks.add(buildSwitch(helper, first, front, height, false));
+            for (int fork : new int[]{-15, 0, 15}) {
+                var second = connect(helper, first, front, height, fork);
+                networks.add(buildSwitch(helper, second, front, height, false));
+                for (int floor : new int[]{-5, 0, 5}) {
+                    var center = connect(helper, second, front, height, floor);
+                    networks.add(buildSwitch(helper, center, front, height, true));
+                    feeds.add(branch(helper, center, front, front.getClockWise(), height));
+                    feeds.add(branch(helper, center, front, front.getCounterClockWise(), height));
+                }
             }
-            pipe(helper, link.relative(vertical, 5), side, front);
         }
         var port = input.getTrait(NotifiableComputationContainer.class);
-        int demand = SpaceBody.IO.receiverCWU(100000);
+        int demand = SpaceBody.PLUTO.receiverCWU(100000);
         int reserve = SpaceBody.EARTH.receiverCWU(LAUNCHES);
-        helper.assertTrue(demand > CAPACITY * 2 / 3 && demand <= CAPACITY, "Io must require all three hubs");
+        helper.assertTrue(demand > CAPACITY * 2 / 3 && demand <= CAPACITY, "Pluto must require both trunks");
         var outage = switchPower(networks.getFirst());
         helper.runAfterDelay(70, () -> outage.changeEnergy(-outage.getEnergyStored()));
         helper.runAfterDelay(75, () -> {
             int available = port.requestCWUt(demand, true);
-            helper.assertTrue(available == CAPACITY * 2 / 3,
-                    "Unpowered switch must take both arrays offline, available " + available +
+            helper.assertTrue(available == CAPACITY / 2,
+                    "Unpowered switch must disconnect one trunk, available " + available +
                             ", relay " + downstream.getMaxCWUt() + "/" + downstream.requestCWUt(demand, true) +
                             " " + downstream.getRecipeLogic().getStatus() + " port " + port.getComputationProvider() +
                             ", hubs " + networks.stream().map(n -> n.requestCWUt(demand, true)).toList());
@@ -99,7 +111,7 @@ public final class OpticalGridTest {
                     }
                     if (index == 130) {
                         spheres.update(helper.getLevel(), new DysonSphere.State(LAUNCHES, 0));
-                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 80));
+                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 240));
                     }
                     work();
                     index++;
@@ -118,7 +130,7 @@ public final class OpticalGridTest {
                 if (index == START) {
                     feeds.forEach(Feed::startLoad);
                 }
-                var power = station.getEnergyContainer();
+                var power = distribution;
                 Feed.transfer(helper, power, relayPower, GTValues.V[GTValues.UV]);
                 hubs.forEach(h -> Feed.transfer(helper, power, h, GTValues.V[GTValues.UV]));
                 feeds.forEach(feed -> feed.produce(helper, power));
@@ -131,7 +143,9 @@ public final class OpticalGridTest {
                                     n.requestCWUt(CAPACITY, true)).toList() +
                             ", arrays " + feeds.stream().map(f -> f.array.requestCWUt(CAPACITY, true) +
                                     "/" + f.array.getTemperature() + "/" + f.energyStock()).toList());
-                helper.assertTrue(port.requestCWUt(demand, false) == demand, "Io workload");
+                int saturn = SpaceBody.TITAN.receiverCWU(100000);
+                helper.assertTrue(port.requestCWUt(saturn, false) == saturn &&
+                        port.requestCWUt(demand - saturn, false) == demand - saturn, "Saturn then Pluto workload");
                 int extra = CAPACITY - demand - reserve;
                 helper.assertTrue(port.requestCWUt(extra, false) == extra &&
                         port.requestCWUt(reserve + 1, true) <= reserve, "Reserve the generating receiver's CWU");
@@ -139,6 +153,21 @@ public final class OpticalGridTest {
         };
         // GameTest keys scheduled work by Runnable identity. Give each tick its own callback.
         for (int tick = 130; tick <= START + LOAD_TICKS; tick++) helper.runAfterDelay(tick, loop::run);
+    }
+
+    private static BlockPos connect(GameTestHelper helper, BlockPos parent, Direction front, int height, int rise) {
+        var link = helper.absolutePos(parent).above(height).relative(front);
+        if (rise == 0) pipe(helper, link, front.getOpposite(), front);
+        else {
+            var side = rise > 0 ? front.getClockWise() : front.getCounterClockWise();
+            var vertical = rise > 0 ? Direction.UP : Direction.DOWN;
+            for (int i = 0; i <= Math.abs(rise); i++)
+                pipe(helper, link.relative(side).relative(vertical, i),
+                        i == 0 ? front.getOpposite() : vertical.getOpposite(),
+                        i == Math.abs(rise) ? side.getOpposite() : vertical);
+            pipe(helper, link.above(rise), side, front);
+        }
+        return parent.relative(front, 4).above(rise);
     }
 
     private static IEnergyContainer switchPower(NetworkSwitchMachine network) {
@@ -203,32 +232,44 @@ public final class OpticalGridTest {
         var tank = (FluidHatchPartMachine) MetaMachine.getMachine(level, tankPos);
         tank.setFrontFacing(front.getOpposite());
         var mixers = new WorkableTieredMachine[2];
+        var reactors = new WorkableTieredMachine[2];
         for (int i = 0; i < mixers.length; i++) {
             var mixer = hub.relative(side, 8).relative(front, i);
             helper.setBlock(mixer, GTMachines.MIXER[GTValues.UIV].get().getBlock());
             mixers[i] = (WorkableTieredMachine) MetaMachine.getMachine(level, helper.absolutePos(mixer));
+            var reactor = mixer.relative(side);
+            helper.setBlock(reactor, GTMachines.CHEMICAL_REACTOR[GTValues.UIV].get().getBlock());
+            reactors[i] = (WorkableTieredMachine) MetaMachine.getMachine(level, helper.absolutePos(reactor));
+            reactors[i].getTrait(ProgrammableCircuitSlotTrait.class).setCurrentCircuit(2);
         }
+        var base = hub.relative(side, 10);
+        helper.setBlock(base, GTMachines.MIXER[GTValues.UIV].get().getBlock());
+        var blender = (WorkableTieredMachine) MetaMachine.getMachine(level, helper.absolutePos(base));
         helper.runAfterDelay(4, () -> dynamo.energyContainer.changeEnergy(STARTER));
-        return new Feed(array, dynamo, coolant, tank, mixers);
+        return new Feed(array, dynamo, coolant, tank, mixers, reactors, blender);
     }
 
     private static final class Feed {
         final HPCAMachine array;
         final EnergyHatchPartMachine dynamo;
         final FluidHatchPartMachine coolant, tank;
-        final WorkableTieredMachine[] mixers;
+        final WorkableTieredMachine[] mixers, reactors;
+        final WorkableTieredMachine blender;
         long supplied, mixerPower;
         int produced;
         long initialEnergy;
         int initialCoolant;
 
         Feed(HPCAMachine array, EnergyHatchPartMachine dynamo, FluidHatchPartMachine coolant,
-             FluidHatchPartMachine tank, WorkableTieredMachine[] mixers) {
+             FluidHatchPartMachine tank, WorkableTieredMachine[] mixers, WorkableTieredMachine[] reactors,
+             WorkableTieredMachine blender) {
             this.array = array;
             this.dynamo = dynamo;
             this.coolant = coolant;
             this.tank = tank;
             this.mixers = mixers;
+            this.reactors = reactors;
+            this.blender = blender;
         }
 
         // Model distribution only. Every EU and mB reaching the external hatches must leave a real machine.
@@ -238,11 +279,29 @@ public final class OpticalGridTest {
             return moved;
         }
 
+        private static void pump(GameTestHelper helper, WorkableTieredMachine from, WorkableTieredMachine to,
+                                 FluidStack request) {
+            var stock = from.exportFluids.drain(request, IFluidHandler.FluidAction.SIMULATE);
+            if (stock.isEmpty()) return;
+            int accepted = to.importFluids.fill(stock, EXECUTE);
+            if (accepted > 0) helper.assertTrue(from.exportFluids.drain(stock.copyWithAmount(accepted), EXECUTE)
+                    .getAmount() == accepted, "Precursor transfer mismatch");
+        }
+
         void produce(GameTestHelper helper, IEnergyContainer source) {
-            for (var mixer : mixers) {
+            mixerPower += transfer(helper, source, blender.energyContainer, GTValues.V[GTValues.UIV]);
+            blender.importItems.storage.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Lazurite, 8), false);
+            blender.importFluids.fill(GTMaterials.DistilledWater.getFluid(4000), EXECUTE);
+            for (int i = 0; i < mixers.length; i++) {
+                var mixer = mixers[i];
+                var reactor = reactors[i];
+                mixerPower += transfer(helper, source, reactor.energyContainer, GTValues.V[GTValues.UIV]);
+                reactor.importItems.storage.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Biphenyl, 8), false);
+                reactor.importFluids.fill(GTMaterials.Chlorine.getFluid(8000), EXECUTE);
+                reactor.exportFluids.drain(GTMaterials.HydrochloricAcid.getFluid(8000), EXECUTE);
                 mixerPower += transfer(helper, source, mixer.energyContainer, GTValues.V[GTValues.UIV]);
-                mixer.importFluids.fill(GTMaterials.PolychlorinatedBiphenyl.getFluid(750), EXECUTE);
-                mixer.importFluids.fill(GTOMaterials.CoolantLiquid.getFluid(250), EXECUTE);
+                pump(helper, reactor, mixer, GTMaterials.PolychlorinatedBiphenyl.getFluid(1000));
+                pump(helper, blender, mixer, GTOMaterials.CoolantLiquid.getFluid(250));
                 var batch = mixer.exportFluids.drain(GTMaterials.PCBCoolant.getFluid(1000), EXECUTE);
                 if (!batch.isEmpty()) {
                     helper.assertTrue(tank.tank.fillInternal(batch, EXECUTE) == batch.getAmount(), "Coolant transfer mismatch");

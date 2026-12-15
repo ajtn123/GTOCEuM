@@ -86,6 +86,11 @@ def verify_space(run, dev, seed):
         if 'Space worlds passed' not in text:
             raise ValueError(f"World verification did not pass. See local/dev/{name}.log")
         print('Space worlds passed')
+        restart = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true',
+                                   '-Pverify_restart=true'], name + '-restart')
+        if 'Factory restart passed' not in restart:
+            raise ValueError(f"Factory restart failed. See local/dev/{name}-restart.log")
+        print('Factory restart passed')
 
 
 def verify(args):

@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:hyperdimensional_plasma_fusion_core",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/dimensionally_transcendent_casing"
+    }
+  }
+}

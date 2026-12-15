@@ -47,6 +47,14 @@ public final class RecipeTypeModify {
         setMaxIOSize(CANNER_RECIPES, 2, 2, 2, 2);
         setMaxIOSize(ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES, 2, 2, 0, 0);
         setMaxIOSize(LASER_ENGRAVER_RECIPES, 2, 1, 2, 1);
+        // Preserve native slots on shared types. The coke brick recipe includes a selector circuit.
+        BRICK_FURNACE_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 4, Math::max);
+        EXTRACTOR_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
+        CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
+        CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
+        CENTRIFUGE_RECIPES.get().maxOutputs.mergeInt(ItemRecipeCapability.CAP, 7, Math::max);
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 3, Math::max);
+        ARC_GENERATOR_RECIPES.get().maxOutputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
     }
 
     /** GTOLib's setMaxIOSize: item inputs, item outputs, fluid inputs, fluid outputs. */

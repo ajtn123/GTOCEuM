@@ -146,6 +146,7 @@ neoForge {
             server()
             programArgument '--nogui'
             systemProperty 'gtoceum.verify.space', providers.gradleProperty('verify_space').getOrElse('false')
+            systemProperty 'gtoceum.verify.restart', providers.gradleProperty('verify_restart').getOrElse('false')
         }
         gameTestServer {
             type = 'gameTestServer'

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -376,6 +376,32 @@ final class AssemblerModule {
                 .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 5)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("really_max_battery"))
+                .inputItems(GTOItems.EXOTIC_PRINTED_CIRCUIT_BOARD)
+                .inputItems(TagPrefix.foil, GTOMaterials.Enderite, 64)
+                .inputItems(CustomTags.UEV_CIRCUITS, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 4)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 64)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 64)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 64)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 64)
+                .inputItems(GTOItems.PM_CHIP, 64)
+                .inputItems(GTOItems.SMD_DIODE_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_CAPACITOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_TRANSISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_RESISTOR_EXOTIC, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_EXOTIC, 16)
+                .inputItems(TagPrefix.bolt, GTOMaterials.HighDurabilityCompoundSteel, 64)
+                .inputItems(TagPrefix.bolt, GTOMaterials.Quantanium, 32)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1440)
+                .inputFluids(GTOMaterials.TitanPrecisionSteel, 1440)
+                .inputFluids(GTOMaterials.TriniumTitanium, 1440)
+                .inputFluids(GTOMaterials.CelestialTungsten, 576)
+                .outputItems(GTOItems.REALLY_MAX_BATTERY)
+                .EUt(8388608)
+                .duration(1200)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 3)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("optical_data_stick"))
                 .inputItems(GTOItems.OPTICAL_PRINTED_CIRCUIT_BOARD)

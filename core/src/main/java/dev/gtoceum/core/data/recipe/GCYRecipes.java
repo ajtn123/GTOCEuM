@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 34 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 24 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -52,5 +52,11 @@ public final class GCYRecipes {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("slicing_blades"), new ItemStack(SLICING_BLADES.asItem()), "PPP", "UCU", "UMU", 'P', new MaterialEntry(plate, TungstenCarbide), 'U', ChemicalHelper.get(gear, Ultimet), 'C', CASING_SHOCK_PROOF.asItem(), 'M', ELECTRIC_MOTOR_IV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("electrolytic_cell"), new ItemStack(ELECTROLYTIC_CELL.asItem()), "WWW", "WCW", "ZKZ", 'W', new MaterialEntry(wireGtDouble, Platinum), 'Z', IV_CIRCUITS, 'C', CASING_NONCONDUCTING.asItem(), 'K', ChemicalHelper.get(cableGtSingle, Tungsten));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("heat_vent"), new ItemStack(HEAT_VENT.asItem()), "PDP", "RLR", "PDP", 'P', new MaterialEntry(plate, TantalumCarbide), 'D', ChemicalHelper.get(plateDouble, MolybdenumDisilicide), 'R', ChemicalHelper.get(rotor, Titanium), 'L', ChemicalHelper.get(rodLong, MolybdenumDisilicide));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("parallel_hatch_mk5"), new ItemStack(dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[UHV].asItem()), "SZE", "ZHZ", "CZC", 'S', SENSOR_UHV.asItem(), 'E', EMITTER_UHV.asItem(), 'Z', UEV_CIRCUITS, 'H', HULL[UHV].asItem(), 'C', new MaterialEntry(cableGtDouble, Europium));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("parallel_hatch_mk6"), new ItemStack(dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[UEV].asItem()), "SZE", "ZHZ", "CZC", 'S', SENSOR_UEV.asItem(), 'E', EMITTER_UEV.asItem(), 'Z', UIV_CIRCUITS, 'H', HULL[UEV].asItem(), 'C', new MaterialEntry(cableGtDouble, GTOMaterials.Mithril));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("parallel_hatch_mk7"), new ItemStack(dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[UIV].asItem()), "SZE", "ZHZ", "CZC", 'S', SENSOR_UIV.asItem(), 'E', EMITTER_UIV.asItem(), 'Z', UXV_CIRCUITS, 'H', HULL[UIV].asItem(), 'C', new MaterialEntry(cableGtDouble, Neutronium));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("parallel_hatch_mk8"), new ItemStack(dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[UXV].asItem()), "SZE", "ZHZ", "CZC", 'S', SENSOR_UXV.asItem(), 'E', EMITTER_UXV.asItem(), 'Z', OpV_CIRCUITS, 'H', HULL[UXV].asItem(), 'C', new MaterialEntry(cableGtDouble, GTOMaterials.Taranium));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("parallel_hatch_mk9"), new ItemStack(dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[OpV].asItem()), "SZE", "ZHZ", "CZC", 'S', SENSOR_OpV.asItem(), 'E', EMITTER_OpV.asItem(), 'Z', MAX_CIRCUITS, 'H', HULL[OpV].asItem(), 'C', new MaterialEntry(cableGtDouble, GTOMaterials.CrystalMatrix));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("parallel_hatch_mk10"), new ItemStack(dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH[MAX].asItem()), "SZE", "ZHZ", "CZC", 'S', GTOItems.MAX_SENSOR.asItem(), 'E', GTOItems.MAX_EMITTER.asItem(), 'Z', GTOItems.SUPRACHRONAL_CIRCUIT[MAX].asItem(), 'H', HULL[MAX].asItem(), 'C', new MaterialEntry(cableGtDouble, GTOMaterials.CosmicNeutronium));
     }
 }
