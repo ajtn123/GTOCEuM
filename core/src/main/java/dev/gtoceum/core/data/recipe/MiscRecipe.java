@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes and 17 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes and 17 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,6 +18,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.material.Fluid;
+
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -333,8 +335,29 @@ public final class MiscRecipe {
                 .outputItems(PLASTIC_CIRCUIT_BOARD)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polyethylene_from_oxygen"))
+                .circuitMeta(4)
+                .inputFluids(Oxygen, 1000)
+                .inputFluids(Ethylene.getFluid(L))
+                .outputFluids(Polyethylene.getFluid(144))
+                .addCondition(new HeatCondition(false, 600))
+                .duration(160).EUt(VA[LV]).save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polyethylene_from_air"))
+                .notConsumable(TagPrefix.rod, GTMaterials.Ruby)
+                .inputFluids(Air, 1000)
+                .inputFluids(Ethylene.getFluid(L))
+                .outputFluids(Polyethylene.getFluid(126))
+                .addCondition(new HeatCondition(false, 600))
+                .duration(300).EUt(VA[ULV]).save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polyvinyl_chloride_from_oxygen"))
+                .notConsumable(TagPrefix.rod, GTMaterials.Ruby)
+                .inputFluids(Oxygen, 1000)
+                .inputFluids(VinylChloride.getFluid(L))
+                .outputFluids(PolyvinylChloride.getFluid(144))
+                .addCondition(new HeatCondition(false, 700))
+                .duration(180).EUt(VA[LV]).save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("methanol_from_monoxide"))
                 .circuitMeta(1)

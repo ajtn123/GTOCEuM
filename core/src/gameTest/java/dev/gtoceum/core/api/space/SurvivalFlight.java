@@ -49,8 +49,16 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 /** Opt-in integrated server check in a disposable staged client profile. */
-@EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class SurvivalFlight {
+    // Client data generation also scans GameTest subscribers but has no Stellaris classes.
+    @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
+    public static final class Bootstrap {
+        @SubscribeEvent
+        public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+            if (Boolean.getBoolean("gtoceum.verify.flight"))
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SurvivalFlight.class);
+        }
+    }
     private enum Phase { TITLE, JOIN, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
     private static final int FUEL = 2000;
     private static final int AIR = 5000;

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,6 +18,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import net.minecraft.world.level.material.Fluid;
+
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -92,6 +94,13 @@ final class Extractor {
                 .save(CoreRecipes.output());
 
 
+        EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("tin"))
+                .inputItems(TagPrefix.dust, GTMaterials.Tin)
+                .outputFluids(GTMaterials.Tin.getFluid(144))
+                .duration(240)
+                .EUt(30)
+                .addCondition(new HeatCondition(false, 600))
+                .save(CoreRecipes.output());
 
         EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("algae"))
                 .inputItems(TagUtils.createItemTag(GtoceumCore.id("algae")))

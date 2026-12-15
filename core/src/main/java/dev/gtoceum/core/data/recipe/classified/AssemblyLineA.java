@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 37 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 34 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -166,7 +166,37 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
                 .duration(400)
                 .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_form_testing_plant"))
+                .inputItems(AEBlocks.CONTROLLER.asItem(), 4)
+                .inputItems(RegistriesUtils.getItem("gtceu:advanced_data_access_hatch"), 4)
+                .inputItems(AEBlocks.INTERFACE.asItem(), 8)
+                .inputItems(AEItems.FUZZY_CARD.asItem(), 4)
+                .inputItems(GTItems.COVER_FLUID_DETECTOR_ADVANCED, 8)
+                .inputItems(GTItems.COVER_ITEM_DETECTOR_ADVANCED, 8)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 32)
+                .outputItems(ExResearchMachines.DATA_FORM_TESTING_PLANT)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .addCondition(new ResearchCondition(ResearchNode.require("data_storage_iteration")))
+                .EUt(420000)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("thermodynamic_analysis_platform"))
+                .inputItems(RegistriesUtils.getItem("gtceu:data_bank"))
+                .inputItems(GTOMachines.HEAT_SENSOR.asItem(), 2)
+                .inputItems(GTItems.SENSOR_LuV, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 2)
+                .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Iridium, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.HSLASteel, 8)
+                .inputItems(TagPrefix.plate, GTMaterials.Aluminium, 8)
+                .inputItems(TagPrefix.plate, GTMaterials.RedSteel, 8)
+                .outputItems(ExResearchMachines.THERMODYNAMIC_ANALYSIS_PLATFORM)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .inputFluids(GTMaterials.SolderingAlloy, 9216)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("thermodynamics")))
+                .duration(400)
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("computational_data_holder"))
                 .inputItems(ExResearchMachines.RESEARCH_HOLDER)
                 .inputItems(RegistriesUtils.getItem("gtceu:hpca_empty_component"))
@@ -259,6 +289,17 @@ final class AssemblyLineA {
                 .EUt(420)
                 .addCondition(new ResearchCondition(ResearchNode.require("wetware_tech")))
                 .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_form_testing_me_interface"))
+                .inputItems(AEBlocks.INTERFACE.asItem())
+                .inputItems(AEItems.CELL_COMPONENT_64K.asItem(), 4)
+                .inputItems(GTItems.EMITTER_ZPM)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.Europium, 4)
+                .outputItems(ExResearchMachines.DATA_FORM_TESTING_ME_INTERFACE)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("data_storage_iteration")))
+                .duration(300)
                 .save(CoreRecipes.output());
     }
 }

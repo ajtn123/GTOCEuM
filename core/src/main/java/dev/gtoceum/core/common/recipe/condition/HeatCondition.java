@@ -1,0 +1,57 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70.
+// Source: src/main/java/com/gtocore/common/recipe/condition/HeatCondition.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: Use Modern coil temperatures and fluid-conditioned thermal contacts.
+package dev.gtoceum.core.common.recipe.condition;
+
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
+import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
+import dev.gtoceum.core.common.data.GTORecipeConditions;
+import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+
+public final class HeatCondition extends RecipeCondition<HeatCondition> {
+    public static final MapCodec<HeatCondition> CODEC = RecordCodecBuilder.mapCodec(i -> RecipeCondition.isReverse(i)
+            .and(Codec.intRange(1, Integer.MAX_VALUE).fieldOf("kelvin").forGetter((HeatCondition c) -> c.threshold))
+            .apply(i, HeatCondition::new));
+    private final int threshold;
+
+    public HeatCondition() { this(false, 1); }
+    public HeatCondition(boolean reverse, int threshold) {
+        super(reverse);
+        this.threshold = threshold;
+    }
+
+    @Override public RecipeConditionType<HeatCondition> getType() { return GTORecipeConditions.HEAT.value(); }
+    @Override public HeatCondition createTemplate() { return new HeatCondition(); }
+    @Override public Component getTooltips() {
+        return Component.translatable(isReverse ? "gtoceum_core.heat.below" : "gtoceum_core.heat.minimum", threshold);
+    }
+
+    @Override
+    protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
+        var machine = logic.getMachine();
+        int hottest = machine instanceof CoilMultiblockMachine coil ? coil.getTemperature() : -1;
+        if (machine instanceof MultiblockControllerMachine controller) {
+            for (var part : controller.getParts())
+                if (part instanceof HeatHatchPartMachine port) hottest = Math.max(hottest, port.temperature());
+        }
+        var level = machine.getLevel();
+        if (level != null) for (var side : Direction.values()) {
+            var pos = machine.getBlockPos().relative(side);
+            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof HeatHatchPartMachine port)
+                hottest = Math.max(hottest, port.temperature());
+        }
+        return hottest < 0 ? isReverse : hottest >= threshold;
+    }
+}

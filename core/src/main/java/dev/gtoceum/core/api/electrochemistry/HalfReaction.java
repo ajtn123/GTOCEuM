@@ -90,6 +90,21 @@ public final class HalfReaction {
                 tag.getBooleanOr("fuel", false));
     }
 
+    /** Keep amounts on each side separate, even for an ion present in both lists. */
+    public java.util.List<net.minecraft.network.chat.Component> displayLines() {
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        lines.add(net.minecraft.network.chat.Component.translatable("gtoceum_core.ions.electrolyte",
+                net.minecraft.network.chat.Component.translatable("gtoceum_core.ions." + electrolyte.name())));
+        for (var ion : Ions.values()) {
+            var name = net.minecraft.network.chat.Component.translatable("gtoceum_core.ions." + ion.name());
+            if (required.containsKey(ion)) lines.add(net.minecraft.network.chat.Component.translatable(
+                    "gtoceum_core.ions.required", required.get(ion), name));
+            if (produced.containsKey(ion)) lines.add(net.minecraft.network.chat.Component.translatable(
+                    "gtoceum_core.ions.produced", produced.get(ion), name));
+        }
+        return lines;
+    }
+
     public static Builder builder(ElectrolyteType electrolyte) {
         return new Builder(electrolyte);
     }

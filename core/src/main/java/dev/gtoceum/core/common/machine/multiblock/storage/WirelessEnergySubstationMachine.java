@@ -2,8 +2,8 @@
 // src/main/java/com/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: use GregTech Modern's expandable pattern and a level-local grid. Save EU on the controller instead of
-// releasing it into individual blocks. Omit the grid map, upgrade controls, relays and custom display.
+// Changes: use Modern's expandable pattern and level-local providers linked by dimension repeaters.
+// Save EU on the controller and expose the live tower summary through the grid command.
 package dev.gtoceum.core.common.machine.multiblock.storage;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;

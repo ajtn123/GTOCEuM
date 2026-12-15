@@ -16,6 +16,8 @@ import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import dev.gtoceum.core.api.research.scanning.CrystalScanner;
+import dev.gtoceum.core.api.electrochemistry.HalfReaction;
+import brachy.modularui.api.drawable.Text;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
@@ -25,6 +27,15 @@ public final class RecipeTypeModify {
 
     /** Runs once the recipe types are registered and before any recipe is built. */
     public static void init() {
+        for (var type : java.util.List.of(ELECTROPLATING_RECIPES, FUEL_CELL_ENERGY_ABSORPTION_RECIPES,
+                FUEL_CELL_ENERGY_RELEASE_RECIPES)) {
+            type.get().getUiLayout().getRecipeUIModifiers().add((recipe, widget) -> {
+                if (recipe.data.get(HalfReaction.KEY) instanceof net.minecraft.nbt.CompoundTag tag) {
+                    for (var line : HalfReaction.decode(tag).displayLines())
+                        widget.textComponents.child(Text.dynamic(() -> line).asWidget());
+                }
+            });
+        }
         SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new CrystalScanner());
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {
             SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new dev.gtoceum.core.api.space.PlanetScanner());
@@ -33,6 +44,7 @@ public final class RecipeTypeModify {
         setMaxIOSize(GAS_TURBINE_FUELS, 0, 0, 2, 0);
         setMaxIOSize(DUMMY_RECIPES, 1, 1, 1, 1);
         setMaxIOSize(SIFTER_RECIPES, 1, 6, 1, 0);
+        setMaxIOSize(CANNER_RECIPES, 2, 2, 2, 2);
         setMaxIOSize(LASER_ENGRAVER_RECIPES, 2, 1, 2, 1);
     }
 

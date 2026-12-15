@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +31,7 @@ import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerator;
-
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.config.GTORules;
 
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
@@ -65,7 +64,25 @@ public final class FuelCell {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        CANNER_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_saturated_nickel_tetracarbonyl"))
+                .inputFluids(GTOMaterials.NickelTetracarbonyl, 100)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 10)
+                .outputFluids(GTOMaterials.HydrogenSaturatedNickelTetracarbonyl.getFluid(10))
+                .outputFluids(GTOMaterials.NickelTetracarbonyl.getFluid(90))
+                .EUt(122000L)
+                .duration(200)
+                .addCondition(new HeatCondition(true, 10))
+                .save(CoreRecipes.output());
 
+        ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("metallic_hydrogen_gem_hmx"))
+                .inputItems(TagPrefix.dust, GTOMaterials.HmxExplosive)
+                .inputItems(TagPrefix.dust, GTOMaterials.HydrogenSaturatedNickelTetracarbonyl)
+                .chancedOutput(new ItemStack(ChemicalHelper.getItem(TagPrefix.dustTiny, GTOMaterials.MetallicHydrogen)), 7500)
+                .chancedOutput(new ItemStack(ChemicalHelper.getItem(TagPrefix.dustTiny, GTOMaterials.MetallicHydrogen)), 7500)
+                .EUt(400000L)
+                .duration(20)
+                .addCondition(new HeatCondition(true, 10))
+                .save(CoreRecipes.output());
 
         FlowFuelCellGenerator.electrolytes().forEach((material, density) -> {
             var electrolyteType = ElectrolyteType.WATER;

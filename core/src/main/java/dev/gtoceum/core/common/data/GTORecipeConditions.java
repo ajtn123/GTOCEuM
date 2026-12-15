@@ -2,6 +2,7 @@
 package dev.gtoceum.core.common.data;
 
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.common.recipe.condition.GalaxyCondition;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
@@ -18,6 +19,8 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
 /** GTOCore's recipe conditions, registered with GregTech Modern 8. */
 public final class GTORecipeConditions {
+    public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<HeatCondition>> HEAT = register(
+            "heat", HeatCondition::new, HeatCondition.CODEC);
 
     public static final RegistryEntry<RecipeConditionType<?>, RecipeConditionType<ResearchCondition>> RESEARCH = register(
             "research", ResearchCondition::new, ResearchCondition.CODEC);

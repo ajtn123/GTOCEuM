@@ -1,5 +1,6 @@
 src/main/resources/assets/gtoceum_core/blockstates/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
@@ -36,6 +37,8 @@ src/main/resources/assets/gtoceum_core/blockstates/crystal_builder.json
 src/main/resources/assets/gtoceum_core/blockstates/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/blockstates/data_center.json
 src/main/resources/assets/gtoceum_core/blockstates/data_export_machine.json
+src/main/resources/assets/gtoceum_core/blockstates/data_form_testing_me_interface.json
+src/main/resources/assets/gtoceum_core/blockstates/data_form_testing_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/blockstates/decay_hastener.json
 src/main/resources/assets/gtoceum_core/blockstates/degassing_control_hatch.json
@@ -100,6 +103,7 @@ src/main/resources/assets/gtoceum_core/blockstates/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/gwca_computing_components.json
 src/main/resources/assets/gtoceum_core/blockstates/gwca_cooling_components.json
 src/main/resources/assets/gtoceum_core/blockstates/hand_of_arachne.json
+src/main/resources/assets/gtoceum_core/blockstates/heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/heat_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/high_energy_laser_lathe.json
@@ -515,6 +519,7 @@ src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_bus.js
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/thermo_press.json
+src/main/resources/assets/gtoceum_core/blockstates/thermodynamic_analysis_platform.json
 src/main/resources/assets/gtoceum_core/blockstates/thermodynamic_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/blockstates/tissue_sensor.json
@@ -789,6 +794,7 @@ src/main/resources/assets/gtoceum_core/blockstates/virtual_universe_data_access_
 src/main/resources/assets/gtoceum_core/blockstates/void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/blockstates/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/blockstates/wireless_energy_substation.json
 src/main/resources/assets/gtoceum_core/blockstates/wood_distillation.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_1048576a_laser_source_hatch.json
@@ -843,6 +849,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_wireless_output_hatch_655
 src/main/resources/assets/gtoceum_core/blockstates/zpm_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/items/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
@@ -879,6 +886,8 @@ src/main/resources/assets/gtoceum_core/items/crystal_builder.json
 src/main/resources/assets/gtoceum_core/items/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/items/data_center.json
 src/main/resources/assets/gtoceum_core/items/data_export_machine.json
+src/main/resources/assets/gtoceum_core/items/data_form_testing_me_interface.json
+src/main/resources/assets/gtoceum_core/items/data_form_testing_plant.json
 src/main/resources/assets/gtoceum_core/items/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/items/decay_hastener.json
 src/main/resources/assets/gtoceum_core/items/degassing_control_hatch.json
@@ -943,6 +952,7 @@ src/main/resources/assets/gtoceum_core/items/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/items/gwca_computing_components.json
 src/main/resources/assets/gtoceum_core/items/gwca_cooling_components.json
 src/main/resources/assets/gtoceum_core/items/hand_of_arachne.json
+src/main/resources/assets/gtoceum_core/items/heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/heat_sensor.json
 src/main/resources/assets/gtoceum_core/items/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/items/high_energy_laser_lathe.json
@@ -1358,6 +1368,7 @@ src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/items/thermo_press.json
+src/main/resources/assets/gtoceum_core/items/thermodynamic_analysis_platform.json
 src/main/resources/assets/gtoceum_core/items/thermodynamic_data_holder.json
 src/main/resources/assets/gtoceum_core/items/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/items/tissue_sensor.json
@@ -1632,6 +1643,7 @@ src/main/resources/assets/gtoceum_core/items/virtual_universe_data_access_hatch.
 src/main/resources/assets/gtoceum_core/items/void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/items/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/items/wireless_energy_substation.json
 src/main/resources/assets/gtoceum_core/items/wood_distillation.json
 src/main/resources/assets/gtoceum_core/items/zpm_1048576a_laser_source_hatch.json
@@ -1691,6 +1703,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_pe
 src/main/resources/assets/gtoceum_core/models/block/machine/absolute_baryonic_perfection_purification_unit/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_heat_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_heat_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor/part_0.json
@@ -1833,6 +1847,13 @@ src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/
 src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/data_export_machine/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_me_interface.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_me_interface/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_plant.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_plant/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_plant/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_plant/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/data_form_testing_plant/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dataunit_scanning_station/part_1.json
@@ -2088,6 +2109,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne/part
 src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hand_of_arachne/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/heat_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heat_sensor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heat_sensor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/heavy_rolling.json
@@ -3481,6 +3504,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press/part_0.
 src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermo_press/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_analysis_platform.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_analysis_platform/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_analysis_platform/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_analysis_platform/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_analysis_platform/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_data_holder.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermodynamic_data_holder/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/three_dimensional_printer.json
@@ -4227,6 +4255,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_p
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_substation.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_substation/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_substation/part_1.json
@@ -4369,6 +4402,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scann
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_3.json
 src/main/resources/assets/gtoceum_core/models/item/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
@@ -4405,6 +4439,8 @@ src/main/resources/assets/gtoceum_core/models/item/crystal_builder.json
 src/main/resources/assets/gtoceum_core/models/item/crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/models/item/data_center.json
 src/main/resources/assets/gtoceum_core/models/item/data_export_machine.json
+src/main/resources/assets/gtoceum_core/models/item/data_form_testing_me_interface.json
+src/main/resources/assets/gtoceum_core/models/item/data_form_testing_plant.json
 src/main/resources/assets/gtoceum_core/models/item/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/models/item/decay_hastener.json
 src/main/resources/assets/gtoceum_core/models/item/degassing_control_hatch.json
@@ -4469,6 +4505,7 @@ src/main/resources/assets/gtoceum_core/models/item/grind_ball_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/gwca_computing_components.json
 src/main/resources/assets/gtoceum_core/models/item/gwca_cooling_components.json
 src/main/resources/assets/gtoceum_core/models/item/hand_of_arachne.json
+src/main/resources/assets/gtoceum_core/models/item/heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/heat_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/heavy_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/high_energy_laser_lathe.json
@@ -4884,6 +4921,7 @@ src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_bus.js
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/models/item/thermo_press.json
+src/main/resources/assets/gtoceum_core/models/item/thermodynamic_analysis_platform.json
 src/main/resources/assets/gtoceum_core/models/item/thermodynamic_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/models/item/tissue_sensor.json
@@ -5158,6 +5196,7 @@ src/main/resources/assets/gtoceum_core/models/item/virtual_universe_data_access_
 src/main/resources/assets/gtoceum_core/models/item/void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/models/item/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/models/item/wireless_energy_substation.json
 src/main/resources/assets/gtoceum_core/models/item/wood_distillation.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_1048576a_laser_source_hatch.json

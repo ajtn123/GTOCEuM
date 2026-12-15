@@ -349,6 +349,9 @@ def fuel_cell(text):
 def space_recipes(source, text):
     """Bind each gas output to its real dimension and keep drone tier indices from GTO."""
     if source in ('classified/AssemblyLine.java', 'classified/AssemblyLineA.java'):
+        # Modern has no storage access hatch. The testing port is an AE2 storage provider.
+        text = text.replace('GTAEMachines.ME_STORAGE_ACCESS_HATCH', 'AEBlocks.INTERFACE.asItem()')
+        text = text.replace('GTOBlocks.T4_ME_STORAGE_CORE.asItem()', 'AEItems.CELL_COMPONENT_64K.asItem()')
         text = add_import(text, 'dev.gtoceum.core.api.space.DysonMachines')
         text = text.replace('GeneratorMultiblock.DYSON_SPHERE_LAUNCH_SILO', 'DysonMachines.SILO')
         text = text.replace('GeneratorMultiblock.DYSON_SPHERE_RECEIVING_STATION', 'DysonMachines.RECEIVER')
@@ -422,6 +425,18 @@ def port(source, index, known):
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
     text = space_recipes(source, text)
+    if source == 'classified/AssemblerA.java':
+        # Thermal contacts use the original plate inputs until heat pipe blocks are available.
+        text = text.replace('.inputItems(GTOItems.HEAT_INTERFACE)', '.inputItems(TagPrefix.plate, GTMaterials.Steel, 2)')
+        for count in (2, 4):
+            text = text.replace(f'.inputItems(GTOBlocks.HEAT_PIPES[0], {count})',
+                                f'.inputItems(TagPrefix.plate, GTMaterials.Copper, {2 * count})')
+    # Both source limits on the canner check the same thermal contact in Modern.
+    text = text.replace('                .addCondition(HeatCondition.maximumMachineTemperature(10))\n', '')
+    if re.search(r'\.(?:heat|maxHeat)\(\d+\)', text):
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.HeatCondition')
+        text = re.sub(r'\.heat\((\d+)\)', r'.addCondition(new HeatCondition(false, \1))', text)
+        text = re.sub(r'\.maxHeat\((\d+)\)', r'.addCondition(new HeatCondition(true, \1))', text)
     if source == 'HatchRecipe.java':
         # Modern's arms and conveyors end at OpV. Inline the unavailable GTMThings provider's ingredients.
         text = text.replace('ASSEMBLER_RECIPES.recipeBuilder("programmablec_hatch_"',

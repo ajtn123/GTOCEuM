@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.utils.RegistriesUtils;
 
 import net.minecraft.world.level.material.Fluid;
+
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
@@ -325,6 +327,14 @@ final class Mixer {
                 .duration(240)
                 .save(CoreRecipes.output());
 
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tin_alloy"))
+                .inputItems(TagPrefix.dust, GTMaterials.Iron)
+                .inputFluids(GTMaterials.Tin, 144)
+                .outputFluids(GTMaterials.TinAlloy.getFluid(288))
+                .EUt(30)
+                .duration(200)
+                .addCondition(new HeatCondition(false, 800))
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("pulsating_alloy_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Iron)

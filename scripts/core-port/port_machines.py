@@ -246,6 +246,9 @@ def port(source, index, known):
         text = re.sub(r'            \.recipeModifier\(\(m, u, r\) -> \{\s*if \(m instanceof FlowFuelCellGenerator .*?}\)\n',
                       '', text, flags=re.S)
     if source == 'GTOMachines.java':
+        text = text.replace('PartAbility.UTILITY, HEAT_CONDUCTION', 'HEAT_CONDUCTION')
+        text = text.replace('HeatHatchPartMachine(h, 850, 1, 1)', 'HeatHatchPartMachine(h, 850)')
+        text = text.replace('HeatHatchPartMachine(h, 3600, 2, 4, false)', 'HeatHatchPartMachine(h, 3600)')
         # Modern's dual hatches advertise both input abilities.
         text = text.replace('PartAbility.IMPORT_ITEMS, PartAbility.DUAL_INPUT',
                             'PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS')
@@ -254,6 +257,15 @@ def port(source, index, known):
     # The controller validates the research holder's facing when it forms.
     text = text.replace('blockDirection(RESEARCH_HOLDER.get(), RelativeDirection.FRONT)', 'machines(RESEARCH_HOLDER)')
     if source == 'machines/ExResearchMachines.java':
+        text = text.replace('setExactLimit(1)),\n                                    abilities(HEAT_CONDUCTION))', 'setExactLimit(1)))')
+        for zone in ('LOW_TEMP_INTERFACE', 'HIGH_TEMP_INTERFACE'):
+            text = text.replace('GTOPredicates.recordPosition(' + zone, 'GTOPredicates.recordPosition(GTOPredicates.DataKeys.' + zone)
+        # Modern already limits this plant to horizontal controller facings.
+        text = text.replace('            .noTwist()\n', '')
+        text = text.replace('abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))\n                                    .or(abilities(IMPORT_ITEMS))',
+                            'abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2, 1))\n                                    .or(abilities(IMPORT_ITEMS))')
+        text = text.replace('abilities(IMPORT_ITEMS))\n                                    .or(blocks(STORAGE_DATA_HOLDER',
+                            'abilities(IMPORT_ITEMS).setMinGlobalLimited(1, 1))\n                                    .or(blocks(STORAGE_DATA_HOLDER')
         text = text.replace('com.gregtechceu.gtceu.common.machine.multiblock.part.DataAccessHatchMachine',
                             'dev.gtoceum.core.common.machine.multiblock.part.research.AdvancedDataAccessHatch')
         text = re.sub(r'new DataAccessHatchMachine\(holder, (UHV|UIV|OpV), false\)',
@@ -356,7 +368,8 @@ def droppable_call(source, span, pos):
             calls.append((close + 1 - dot, dot, close + 1, m.group(1)))
     for _, dot, end, name in sorted(calls):
         # The tower registers when GregTech forms it. The ME substation still needs its access hatch.
-        tower_priority = name == 'checkPriority' and 'WirelessEnergySubstationMachine::structure' in masked[span[0]:dot]
+        tower_priority = name == 'checkPriority' and any(marker in masked[span[0]:dot] for marker in
+                ('WirelessEnergySubstationMachine::structure', 'WirelessDimensionRepeaterMachine::new'))
         if name in DROPPABLE or name.endswith('Tooltips') or tower_priority:
             start = dot
             while start > span[0] and masked[start - 1].isspace():

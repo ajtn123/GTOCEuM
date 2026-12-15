@@ -2,7 +2,7 @@
 // src/main/java/com/gtocore/common/wireless/energy/WirelessReceiveCover.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: subscribe to GregTech Modern ticks and use the host's team and the level grid. No priority UI or batching.
+// Changes: queue transfers by priority on the host's team grid and retain partial packets.
 package dev.gtoceum.core.common.wireless.energy;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -21,7 +21,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-public final class WirelessReceiveCover extends CoverBehavior {
+public final class WirelessReceiveCover extends CoverBehavior implements WirelessDispatch.Port {
+    @SaveField private int priority = 2;
+    @Override public int priority() { return priority; }
+    @Override public void priority(int value) {
+        priority = value;
+        if (coverHolder.getHolder() instanceof MetaMachine host) host.setChanged();
+    }
     private final int tier;
     private final long rate;
     private TickableSubscription tick;
@@ -60,7 +66,8 @@ public final class WirelessReceiveCover extends CoverBehavior {
     @Override
     public void onLoad() {
         super.onLoad();
-        tick = coverHolder.subscribeServerTick(tick, this::receive);
+        if (coverHolder.getLevel() instanceof ServerLevel level)
+            tick = coverHolder.subscribeServerTick(tick, () -> WirelessDispatch.submit(level, this, false));
     }
 
     @Override
@@ -77,7 +84,9 @@ public final class WirelessReceiveCover extends CoverBehavior {
         super.onRemoved();
     }
 
-    private void receive() {
+    @Override
+    public void transfer() {
+        if (tick == null) return;
         if (!(coverHolder.getLevel() instanceof ServerLevel level) ||
                 !(coverHolder.getHolder() instanceof MetaMachine host)) return;
         var target = target();

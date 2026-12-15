@@ -14,7 +14,7 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the edits to GregTech's materials;
   - the plain items and blocks, the coil types and the block tier maps;
   - the wireless tower structure, its storage and transfer units, and the receiver cover;
-  - research domains, scan rewards, sample crystals, component and energy technology trees and prerequisites, the team research queue, sample analysis station, sampling holders, advanced data access hatch sizes, research data center, Standard Template Construct carriers, recipe exporter and their recipes;
+  - research domains, scan rewards, sample crystals, component and energy technology trees and prerequisites, the team research queue, sample analysis station, sampling holders, advanced data access hatch sizes, research data center, Standard Template Construct carriers, recipe exporter, data storage testing plant and interface, thermodynamic analysis platform, HeatCondition, WirelessDimensionRepeaterMachine and their recipes;
   - the fluids, effects and damage types;
   - electrochemical ion definitions, molar amounts, charge balancing, ion combinations, the electroplating bath, giant electrochemical workstation, programmable input hatches, Thread Hatch definitions and both membrane hatches;
   - the flow fuel cell, fuel compositions, electrolyte charging and discharge, and the Chemical Energy Devourer;

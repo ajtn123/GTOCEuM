@@ -6,11 +6,15 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 
 import net.minecraft.server.level.ServerLevel;
 
 /** The multiblock sees a normal energy hatch. Only the wireless grid can access the other side. */
-public final class WirelessEnergyHatch extends EnergyHatchPartMachine {
+public final class WirelessEnergyHatch extends EnergyHatchPartMachine implements WirelessDispatch.Port {
+    @SaveField private int priority = 2;
+    @Override public int priority() { return priority; }
+    @Override public void priority(int value) { priority = value; setChanged(); }
     public WirelessEnergyHatch(BlockEntityCreationInfo info, int tier, IO io, int amperage) {
         super(info, tier, io, amperage);
     }
@@ -27,11 +31,14 @@ public final class WirelessEnergyHatch extends EnergyHatchPartMachine {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (!isRemote()) subscribeServerTick(this::transfer);
+        if (getLevel() instanceof ServerLevel level) subscribeServerTick(() -> {
+            if (isFormed() && isWorkingEnabled()) WirelessDispatch.submit(level, this, io == IO.OUT);
+        });
     }
 
-    private void transfer() {
-        if (!isFormed() || !isWorkingEnabled() || !(getLevel() instanceof ServerLevel level)) return;
+    @Override
+    public void transfer() {
+        if (isRemoved() || !isFormed() || !isWorkingEnabled() || !(getLevel() instanceof ServerLevel level)) return;
         long stored = energyContainer.getEnergyStored();
         boolean deposit = io == IO.OUT;
         long request = Math.min(GTValues.V[tier] * amperage,

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 68 machines, 66 builder calls and 4 other statements.
+// - Left out until what they use is ported: 66 machines, 76 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -357,6 +357,20 @@ public final class GTOMachines {
             .abilities(PartAbility.MAINTENANCE)
             .notAllowSharedTooltips()
             .renderer(() -> new MaintenanceHatchPartRenderer(5, GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> HEAT_HATCH = machine("heat_hatch", "导热仓", h -> new HeatHatchPartMachine(h, 850))
+            .allRotation()
+            .abilities(HEAT_CONDUCTION)
+            .tier(ULV)
+            .overlayTieredHullRenderer("neutron_sensor")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ADVANCED_HEAT_HATCH = machine("advanced_heat_hatch", "高级导热仓", h -> new HeatHatchPartMachine(h, 3600))
+            .allRotation()
+            .abilities(HEAT_CONDUCTION)
+            .tier(IV)
+            .overlayTieredHullRenderer("neutron_sensor")
             .register();
 
     public static final MachineEntry<MachineDefinition> CLEANING_CONFIGURATION_MAINTENANCE_HATCH = machine("cleaning_configuration_maintenance_hatch", "超净负荷调节自动维护仓", holder -> new CCMHatchPartMachine(holder, CMHatchPartMachine.DUMMY_CLEANROOM))

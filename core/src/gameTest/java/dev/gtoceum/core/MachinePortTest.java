@@ -253,6 +253,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
             tests.register(GtoceumCore.id("gto_research_branches"), MachinePortTest::checkResearchBranches);
             tests.register(GtoceumCore.id("gto_research_export"), MachinePortTest::checkResearchExport);
+            tests.register(GtoceumCore.id("gto_storage_research"), StorageResearchTest::check);
+            tests.register(GtoceumCore.id("gto_thermal_research"), ThermalResearchTest::check);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
@@ -1483,6 +1485,13 @@ public final class MachinePortTest {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
         helper.assertTrue(halves.stream().filter(holder -> holder.value().data.contains(HalfReaction.KEY)).count() == 21,
                 "The normal preset must load all 21 supported electroplating halves");
+        for (var holder : halves) {
+            if (holder.value().data.get(HalfReaction.KEY) instanceof net.minecraft.nbt.CompoundTag tag) {
+                var lines = HalfReaction.decode(tag).displayLines();
+                helper.assertTrue(lines.size() == tag.keySet().stream().filter(key ->
+                        key.startsWith("in_") || key.startsWith("out_")).count() + 1, "Show each ion and electrolyte");
+            }
+        }
         var materials = com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIALS.stream()
                 .filter(material -> IonMembrane.of(material) != null).toList();
         helper.assertTrue(materials.size() == 20, "Expected 20 membrane materials");
@@ -1917,9 +1926,9 @@ public final class MachinePortTest {
                 "Only LV storage and LV transfer should contribute");
         var grid = WirelessGrid.get(level);
         long tick = level.getGameTime();
-        helper.assertTrue(grid.transfer(owner, GTValues.HV, 1, true, tick) == 0, "No HV coverage");
-        helper.assertTrue(grid.transfer(owner, GTValues.MV, Long.MAX_VALUE, true, tick) == 2176 &&
+        helper.assertTrue(grid.transfer(owner, GTValues.HV, Long.MAX_VALUE, true, tick) == 2176 &&
                 grid.transfer(owner, GTValues.LV, 1, true, tick) == 0, "Hatches share the tower input budget");
+        helper.assertTrue(grid.transfer(owner, GTValues.HV, 1, false, tick) == 0, "No HV draw coverage");
         helper.assertTrue(grid.transfer(java.util.UUID.randomUUID(), GTValues.LV, 1, false, tick) == 0,
                 "Other owners cannot withdraw");
         var saved = tower.saveWithFullMetadata(level.registryAccess());
@@ -1929,6 +1938,7 @@ public final class MachinePortTest {
                 "The controller's saved charge must survive a block entity round trip");
         helper.assertTrue(grid.transfer(owner, GTValues.LV, 2176, false, tick) == 2176,
                 "The output budget is independent of input");
+        WirelessRoutingTest.check(helper, tower, owner, tick + 1);
         tower.invalidateStructure();
         helper.assertTrue(grid.transfer(owner, GTValues.LV, 1, true, tick + 1) == 0, "No power without a tower");
         tower.checkAndFormStructure();
@@ -2164,6 +2174,18 @@ public final class MachinePortTest {
                     (PartAbility.DATA_ACCESS.isApplicable(state.getBlock()) ||
                             PartAbility.OPTICAL_DATA_RECEPTION.isApplicable(state.getBlock()))) {
                 state = GTResearchMachines.DATA_ACCESS_HATCH.get().getBlock().defaultBlockState();
+            } else if (definition == ExResearchMachines.THERMODYNAMIC_ANALYSIS_PLATFORM.get()) {
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.ZPM].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+            } else if (definition == ExResearchMachines.DATA_FORM_TESTING_PLANT.get()) {
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.LuV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.EV].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
             } else if (definition == ExResearchMachines.DATA_CENTER.get()) {
                 state = dataCenterBlock(pos.subtract(controller.getBlockPos()), state);
             } else if (definition == GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.get()) {

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -16,6 +16,8 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
@@ -179,7 +181,25 @@ final class ChemicaRreactor {
                 .duration(240)
                 .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sapphire_sodium_aluminate_dust"))
+                .inputItems(TagPrefix.dust, GTMaterials.Sapphire, 5)
+                .inputItems(TagPrefix.dust, GTMaterials.SodiumHydroxide, 6)
+                .outputItems(TagPrefix.dust, GTOMaterials.SodiumAluminate, 8)
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .EUt(120)
+                .duration(100)
+                .addCondition(new HeatCondition(false, 650))
+                .save(CoreRecipes.output());
 
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("greensapphire_sodium_aluminate_dust"))
+                .inputItems(TagPrefix.dust, GTMaterials.GreenSapphire, 5)
+                .inputItems(TagPrefix.dust, GTMaterials.SodiumHydroxide, 6)
+                .outputItems(TagPrefix.dust, GTOMaterials.SodiumAluminate, 8)
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .EUt(120)
+                .duration(100)
+                .addCondition(new HeatCondition(false, 650))
+                .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("aluminium_trifluoride"))
                 .inputItems(TagPrefix.dust, GTMaterials.Aluminium)

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/thermodynamic_analysis_platform",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/stable_base_casing"
+  }
+}

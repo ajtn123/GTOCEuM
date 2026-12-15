@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 21 machines and 21 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 20 machines and 23 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -273,6 +273,25 @@ public final class MultiBlockG {
             .structure(WirelessEnergySubstationMachine::structure)
             .workableCasingRenderer(GtoceumCore.id("block/casings/wireless_energy_tower_frame"), GtoceumCore.id("block/multiblock/wireless_energy_tower"))
 
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> WIRELESS_DIMENSION_REPEATER = multiblock("wireless_dimension_repeater", "无线电网维度中继器", WirelessDimensionRepeaterMachine::new)
+            .nonYAxisRotation()
+            .workableInSpace()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTBlocks.CASING_PALLADIUM_SUBSTATION)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("wireless_dimension_repeater").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('B', GTOPredicates.integralFramework())
+                            .where('C', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('D', blocks(Blocks.SEA_LANTERN))
+                            .where('E', blocks(Blocks.CRYING_OBSIDIAN))
+                            .where('F', blocks(RegistriesUtils.getBlock("ae2:quantum_ring")))
+                            .where('H', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_palladium_substation"), GTCEu.id("block/multiblock/power_substation"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> SINTERING_FURNACE = multiblock("sintering_furnace", "烧结炉", CoilMultiblockMachine.createCoilMachine(false, true))

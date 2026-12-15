@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/wireless_dimension_repeater",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_palladium_substation"
+  }
+}

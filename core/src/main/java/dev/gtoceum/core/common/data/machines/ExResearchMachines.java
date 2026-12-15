@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 13 machines, 26 builder calls and 1 other statement.
+// - Left out until what they use is ported: 10 machines, 29 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -113,6 +113,13 @@ public final class ExResearchMachines {
             .notAllowSharedTooltips()
 
             .renderer(() -> new OverlayTieredMachineRenderer(OpV, GTCEu.id("block/machine/part/data_access_hatch")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> DATA_FORM_TESTING_ME_INTERFACE = machine("data_form_testing_me_interface", "存储测试 ME 接口", DataFormTestingPart::new)
+            .langValue("Data Storage Testing ME Interface")
+            .tier(EV)
+            .allRotation()
+            .notAllowSharedTooltips()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> DATA_CENTER = multiblock("data_center", "科研数据中心", DataCenter::new)
@@ -251,7 +258,77 @@ public final class ExResearchMachines {
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/research_station"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> DATA_FORM_TESTING_PLANT = multiblock("data_form_testing_plant", "数据存储测试厂", DataFormTestingPlantMachine::new)
+            .langValue("Data Storage Testing Plant")
+            .nonYAxisRotation()
+            .recipeTypes(DATA_TESTING_RECIPES)
+            .block(GTBlocks.HIGH_POWER_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("           ", "    EEE    ", "    EGE    ", "    EEE    ", "           ")
+                            .aisle("  A  A  A  ", "  A DDD A  ", "  B DDD B  ", "  A DDD A  ", "  A  A  A  ")
+                            .aisle(" AA  A  AA ", " AD DDD DA ", " BBBBBBBBB ", " AD DDD DA ", " AA  A  AA ")
+                            .aisle("AAA  A  AAA", "AAD DDD DAA", "BBD DBD DBB", "AAD DDD DAA", "AAA  A  AAA")
+                            .aisle("AA  AAA  AA", "AC  ABA  CA", "BC  ABA  CB", "AC  ABA  CA", "AA  AAA  AA")
+                            .aisle("AA AABAA AA", "AC ADBDA CA", "BC ADDDA CB", "AC A B A CA", "AA AABAA AA")
+                            .aisle("AA  BBB  AA", "AC BB BB CA", "BC BD DB CB", "AC BB BB CA", "AA  BBB  AA")
+                            .aisle("AA AABAA AA", "AC ADBDA CA", "BC ADDDA CB", "AC A B A CA", "AA AABAA AA")
+                            .aisle("AA  AAA  AA", "AC  ABA  CA", "BC  ABA  CB", "AC  ABA  CA", "AA  AAA  AA")
+                            .aisle("AAA  A  AAA", "AAD DDD DAA", "BBD DBD DBB", "AAD DDD DAA", "AAA  A  AAA")
+                            .aisle(" AA  A  AA ", " AD DDD DA ", " BBBBBBBBB ", " AD DDD DA ", " AA  A  AA ")
+                            .aisle("  A  A  A  ", "  A DDD A  ", "  B DDD B  ", "  A DDD A  ", "  A  A  A  ")
+                            .aisle("           ", "    EEE    ", "    EFE    ", "    EEE    ", "           ")
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.COMPUTER_CASING.get()))
+                            .where('B', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                            .where('C', blocks(GTOBlocks.HIGH_PRESSURE_RESISTANT_CASING.get()))
+                            .where('D', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .wherePart('E', blocks(GTBlocks.HIGH_POWER_CASING.get())
+                                    .or(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2, 1))
+                                    .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1, 1))
+                                    .or(machines(STORAGE_DATA_HOLDER.get()).setExactLimit(1))
+                                    .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                            .where('F', controller(definition))
+                            .where('G', machines(DATA_FORM_TESTING_ME_INTERFACE.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/research_station"))
+            .register();
+
     // 热力学分析平台
+    public static final MachineEntry<MultiblockMachineDefinition> THERMODYNAMIC_ANALYSIS_PLATFORM = multiblock("thermodynamic_analysis_platform", "热力学分析平台", ThermodynamicAnalysisPlatformMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTOBlocks.STABLE_BASE_CASING)
+            .nonYAxisRotation()
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("thermodynamic_analysis_platform").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.COMPUTER_CASING.get()))
+                            .wherePart('B', blocks(GTOBlocks.STABLE_BASE_CASING.get())
+                                    .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(machines(THERMODYNAMIC_DATA_HOLDER.get()).setExactLimit(1))
+                                    .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                            .where('C', controller(definition))
+                            .where('D', blocks(GTOBlocks.STABLE_BASE_CASING.get()))
+                            .where('E', GTOPredicates.recordPosition(GTOPredicates.DataKeys.LOW_TEMP_INTERFACE,
+                                    blocks(GTOBlocks.STABLE_BASE_CASING.get())
+                                            .or(abilities(HEAT_CONDUCTION).setExactLimit(1))))
+                            .where('F', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                            .where('G', blocks(GTOBlocks.VACUUM_CHAMBER_OBSERVATION_GLASS.get()))
+                            .where('H', blocks(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK.get()))
+                            .where('I', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('J', blocks(GTOBlocks.THREE_PROOF_COMPUTER_CASING.get()))
+                            .where('K', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('L', blocks(GTOBlocks.COLD_ICE_CASING.get()))
+                            .where('M', blocks(GTOBlocks.BLAZE_CASING.get()))
+                            .where('N', blocks(GTOBlocks.ELECTRIC_POWER_TRANSMISSION_CASING.get()))
+                            .where('O', GTOPredicates.recordPosition(GTOPredicates.DataKeys.HIGH_TEMP_INTERFACE,
+                                    blocks(GTOBlocks.STABLE_BASE_CASING.get())
+                                            .or(abilities(HEAT_CONDUCTION).setExactLimit(1)))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/stable_base_casing"), GTCEu.id("block/multiblock/research_station"))
+            .register();
     // 激光计算测试平台
 
     // 智能扫描管理平台

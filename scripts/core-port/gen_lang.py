@@ -329,6 +329,23 @@ def main():
             key = f"{NS}.research.{source.split('.')[-1]}"
             zh[key], en[key] = f'需要研究 {cn}', f'Requires research in {english_name}'
     en[f'{NS}.research.capacity'] = 'Research data %s / %s bytes'
+    for key, ion_en, ion_zh in (
+            ('electrolyte', 'Electrolyte %s', '电解质 %s'), ('required', 'Requires %s × %s', '消耗 %s × %s'),
+            ('produced', 'Produces %s × %s', '生成 %s × %s'), ('WATER', 'Water', '水系'),
+            ('ORGANIC', 'Organic', '有机系'), ('MOLTEN_SALT', 'Molten salt', '熔盐'),
+            ('SUPERCRITICAL_FLUID', 'Supercritical fluid', '超临界流体'), ('IONIC_LIQUID', 'Ionic liquid', '离子液体'),
+            ('PROTON', 'H⁺', 'H⁺'), ('CHLORIDE', 'Cl⁻', 'Cl⁻'), ('SODIUM', 'Na⁺', 'Na⁺'),
+            ('RHODIUM', 'Rh³⁺', 'Rh³⁺'), ('BERYLLIUM', 'Be²⁺', 'Be²⁺'), ('CUPRIC', 'Cu²⁺', 'Cu²⁺'),
+            ('TITANIUM3', 'Ti³⁺', 'Ti³⁺'), ('HYDROXIDE', 'OH⁻', 'OH⁻'),
+            ('GOLD_CHLORIDE', 'Gold chloride (−1)', '氯金酸根 (−1)'),
+            ('SUPERCRITICAL_OXYGEN', 'Supercritical oxygen (−2)', '超临界氧 (−2)'),
+            ('ANIMIUM', 'Animium (−1)', '灵魂离子 (−1)')):
+        en[f'{NS}.ions.{key}'] = ion_en
+        zh[f'{NS}.ions.{key}'] = ion_zh
+    en[f'{NS}.heat.minimum'] = 'Thermal contact or coil at least %s K'
+    zh[f'{NS}.heat.minimum'] = '导热仓或线圈温度至少为 %s K'
+    en[f'{NS}.heat.below'] = 'Thermal contact below %s K'
+    zh[f'{NS}.heat.below'] = '导热仓温度低于 %s K'
     zh[f'{NS}.research.capacity'] = '研究数据 %s / %s 字节'
     en[f'{NS}.research.local_template'] = 'Record on %s. Use a data access hatch or a powered data bank.'
     zh[f'{NS}.research.local_template'] = '使用%s记录模板。放入数据访问仓或供电的数据银行。'
