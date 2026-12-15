@@ -417,10 +417,9 @@ def port(source, index, known):
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
     text = re.sub(r'new Identifier\(', 'Identifier.parse(', text)
     text = re.sub(r'\bGTOCore\.', 'GtoceumCore.', text)
-    # GTOLib's parallel with GregTech Odyssey's fork's coil overclocks: the Parallel Hatch's parallel and GregTech
-    # Modern 8's cracker and pyrolyse oven modifiers, which apply the coil bonus and the non-perfect overclock together
+    # The cracker needs GTO's discount cap for extended coils. Modern supplies the oven modifier.
     ported = COIL_OVERCLOCK.sub(
-        lambda m: f'.parallelizableOverclock().overclock(GTRecipeModifiers::{COIL_OVERCLOCKS[m[1]]})', text)
+        lambda m: f'.parallelizableOverclock().overclock({COIL_OVERCLOCKS[m[1]]})', text)
     if ported != text and 'import com.gregtechceu.gtceu.common.data.*;' not in ported:
         ported = pr.add_import(ported, 'com.gregtechceu.gtceu.common.data.GTRecipeModifiers')
     text = ported
@@ -459,7 +458,8 @@ def port(source, index, known):
     return text
 
 
-COIL_OVERCLOCKS = {'CRACKER_OVERCLOCK': 'crackerOverclock', 'PYROLYSE_OVEN_OVERCLOCK': 'pyrolyseOvenOverclock'}
+COIL_OVERCLOCKS = {'CRACKER_OVERCLOCK': 'CoilMultiblockMachine.CRACKER_OVERCLOCK',
+                   'PYROLYSE_OVEN_OVERCLOCK': 'GTRecipeModifiers::pyrolyseOvenOverclock'}
 COIL_OVERCLOCK = re.compile(r'\.recipeModifiers\(GTORecipeModifiers\.PARALLEL, RecipeModifier\.('
                             + '|'.join(COIL_OVERCLOCKS) + r')\)')
 

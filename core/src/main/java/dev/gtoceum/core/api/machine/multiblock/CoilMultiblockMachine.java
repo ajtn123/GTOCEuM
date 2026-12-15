@@ -8,6 +8,9 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
+import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
+import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 
 import net.minecraft.network.chat.Component;
 
@@ -20,6 +23,17 @@ import java.util.function.ToLongFunction;
  * multiblock with a parallel limit, written from GTOCore's usage.
  */
 public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine implements IParallelMachine {
+
+    // GTO adds tiers 8 through 15. Its cracker discount stops at tier 8.
+    public static double crackerEnergyFactor(int tier) {
+        return Math.max(0.2, 1.0 - tier * 0.1);
+    }
+
+    public static final RecipeModifier CRACKER_OVERCLOCK = (machine, recipe) -> {
+        if (!(machine instanceof CoilMultiblockMachine coil)) return ModifierFunction.NULL;
+        var oc = GTRecipeModifiers.OC_NON_PERFECT_SUBTICK.getModifier(machine, recipe);
+        return oc.andThen(ModifierFunction.builder().eutMultiplier(crackerEnergyFactor(coil.getCoilTier())).build());
+    };
 
     private final ToLongFunction<? super CoilMultiblockMachine> parallelLimit;
     private boolean checkTemperature;
