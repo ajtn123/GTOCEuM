@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 65 machines, 77 builder calls and 4 other statements.
+// - Left out until what they use is ported: 60 machines, 79 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -520,6 +520,14 @@ public final class GTOMachines {
             .overlayTieredHullRenderer("vault_hatch")
             .register();
 
+    public static final MachineEntry<MachineDefinition> BLOCK_BUS = machine("block_bus", "方块总线", BlockBusPartMachine::new)
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .renderer(() -> new OverlayTieredMachineRenderer(LuV, GTCEu.id("block/machine/part/item_bus.import")))
+            .allowCoverOnFront(true)
+            .register();
+
     public static final MachineEntry<MachineDefinition> LENS_HOUSING = machine("lens_housing", "透镜仓", h -> new ItemPartMachine(h, 1, i -> i.is(CustomTags.LENSES)))
             .tier(EV)
             .allRotation()
@@ -630,6 +638,36 @@ public final class GTOMachines {
             .notAllowSharedTooltips()
             .renderer(() -> new OverlaySteamMachineRenderer(GtoceumCore.id("block/machine/part/" + "vent_hatch")))
             .langValue("Steam Vent Hatch")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> WIRELESS_DATA_HATCH_TRANSMITTER = machine("wireless_data_transmitter_hatch", "无线光学数据源仓", (holder) -> new WirelessOpticalDataHatchMachine(holder, true))
+            .allRotation()
+            .abilities(PartAbility.OPTICAL_DATA_TRANSMISSION)
+            .renderer(() -> new OverlayTieredMachineRenderer(UV, GTCEu.id("block/machine/part/optical_data_hatch")))
+            .notAllowSharedTooltips()
+            .tier(UV)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> WIRELESS_DATA_HATCH_RECEIVER = machine("wireless_data_receiver_hatch", "无线光学数据靶仓", (holder) -> new WirelessOpticalDataHatchMachine(holder, false))
+            .allRotation()
+            .abilities(PartAbility.OPTICAL_DATA_RECEPTION)
+            .renderer(() -> new OverlayTieredMachineRenderer(UV, GTCEu.id("block/machine/part/optical_data_hatch")))
+            .notAllowSharedTooltips()
+            .tier(UV)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> WIRELESS_NETWORK_COMPUTATION_HATCH_TRANSMITTER = machine("wireless_network_computation_transmitter_hatch", "无线网络算力源仓", (holder) -> new WirelessNetworkComputationHatchMachine(holder, true))
+            .allRotation()
+            .abilities(PartAbility.COMPUTATION_DATA_TRANSMISSION)
+            .renderer(() -> new OverlayTieredMachineRenderer(UEV, GTCEu.id("block/machine/part/computation_data_hatch")))
+            .tier(UEV)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> WIRELESS_NETWORK_COMPUTATION_HATCH_RECEIVER = machine("wireless_network_computation_receiver_hatch", "无线网络算力靶仓", (holder) -> new WirelessNetworkComputationHatchMachine(holder, false))
+            .allRotation()
+            .abilities(PartAbility.COMPUTATION_DATA_RECEPTION)
+            .renderer(() -> new OverlayTieredMachineRenderer(UEV, GTCEu.id("block/machine/part/computation_data_hatch")))
+            .tier(UEV)
             .register();
 
     private static final VoxelShape SLOT_MACHINE_SHAPE = Shapes.or(

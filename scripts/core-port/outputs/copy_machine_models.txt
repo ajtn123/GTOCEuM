@@ -18,6 +18,8 @@ src/main/resources/assets/gtoceum_core/blockstates/bioengineering_module.json
 src/main/resources/assets/gtoceum_core/blockstates/biology_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/blaze_blast_furnace.json
+src/main/resources/assets/gtoceum_core/blockstates/block_bus.json
+src/main/resources/assets/gtoceum_core/blockstates/block_conversion_room.json
 src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
@@ -201,6 +203,7 @@ src/main/resources/assets/gtoceum_core/blockstates/iv_wireless_output_hatch_64a.
 src/main/resources/assets/gtoceum_core/blockstates/iv_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/blockstates/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/blockstates/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/blockstates/large_cracker.json
 src/main/resources/assets/gtoceum_core/blockstates/large_crystallization_chamber.json
@@ -802,8 +805,12 @@ src/main/resources/assets/gtoceum_core/blockstates/virtual_universe_data_access_
 src/main/resources/assets/gtoceum_core/blockstates/void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/blockstates/wireless_data_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/wireless_data_transmitter_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/blockstates/wireless_energy_substation.json
+src/main/resources/assets/gtoceum_core/blockstates/wireless_network_computation_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/wireless_network_computation_transmitter_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/wood_distillation.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_1048576a_laser_target_hatch.json
@@ -875,6 +882,8 @@ src/main/resources/assets/gtoceum_core/items/bioengineering_module.json
 src/main/resources/assets/gtoceum_core/items/biology_data_holder.json
 src/main/resources/assets/gtoceum_core/items/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/blaze_blast_furnace.json
+src/main/resources/assets/gtoceum_core/items/block_bus.json
+src/main/resources/assets/gtoceum_core/items/block_conversion_room.json
 src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
@@ -1058,6 +1067,7 @@ src/main/resources/assets/gtoceum_core/items/iv_wireless_output_hatch_64a.json
 src/main/resources/assets/gtoceum_core/items/iv_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/items/iv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/items/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/items/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/items/large_cracker.json
 src/main/resources/assets/gtoceum_core/items/large_crystallization_chamber.json
@@ -1659,8 +1669,12 @@ src/main/resources/assets/gtoceum_core/items/virtual_universe_data_access_hatch.
 src/main/resources/assets/gtoceum_core/items/void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/items/wireless_data_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/items/wireless_data_transmitter_hatch.json
 src/main/resources/assets/gtoceum_core/items/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/items/wireless_energy_substation.json
+src/main/resources/assets/gtoceum_core/items/wireless_network_computation_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/items/wireless_network_computation_transmitter_hatch.json
 src/main/resources/assets/gtoceum_core/items/wood_distillation.json
 src/main/resources/assets/gtoceum_core/items/zpm_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_1048576a_laser_target_hatch.json
@@ -1787,6 +1801,13 @@ src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/
 src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/blaze_blast_furnace/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_bus.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_bus/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/block_conversion_room/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_1.json
@@ -2437,6 +2458,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/iv_world_data_scanne
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_world_data_scanner/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_coke_oven/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_coke_oven/part_1.json
@@ -4308,6 +4334,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_p
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_data_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_data_receiver_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_data_transmitter_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_data_transmitter_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_dimension_repeater/part_1.json
@@ -4318,6 +4348,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_subs
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_substation/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_substation/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wireless_energy_substation/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_network_computation_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_network_computation_receiver_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_network_computation_transmitter_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/wireless_network_computation_transmitter_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wood_distillation.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wood_distillation/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/wood_distillation/part_1.json
@@ -4473,6 +4507,8 @@ src/main/resources/assets/gtoceum_core/models/item/bioengineering_module.json
 src/main/resources/assets/gtoceum_core/models/item/biology_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/black_hole_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/blaze_blast_furnace.json
+src/main/resources/assets/gtoceum_core/models/item/block_bus.json
+src/main/resources/assets/gtoceum_core/models/item/block_conversion_room.json
 src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
@@ -4656,6 +4692,7 @@ src/main/resources/assets/gtoceum_core/models/item/iv_wireless_output_hatch_64a.
 src/main/resources/assets/gtoceum_core/models/item/iv_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/models/item/iv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/models/item/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/models/item/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/models/item/large_cracker.json
 src/main/resources/assets/gtoceum_core/models/item/large_crystallization_chamber.json
@@ -5257,8 +5294,12 @@ src/main/resources/assets/gtoceum_core/models/item/virtual_universe_data_access_
 src/main/resources/assets/gtoceum_core/models/item/void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/water_purification_plant.json
+src/main/resources/assets/gtoceum_core/models/item/wireless_data_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/wireless_data_transmitter_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/wireless_dimension_repeater.json
 src/main/resources/assets/gtoceum_core/models/item/wireless_energy_substation.json
+src/main/resources/assets/gtoceum_core/models/item/wireless_network_computation_receiver_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/wireless_network_computation_transmitter_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/wood_distillation.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_1048576a_laser_target_hatch.json

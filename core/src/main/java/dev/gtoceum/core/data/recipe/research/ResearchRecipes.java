@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.research;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -48,6 +48,45 @@ public final class ResearchRecipes {
         DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier5")).inputItems(AEItems.CELL_COMPONENT_256K).EUt(2L * VA[ZPM]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 18).save(CoreRecipes.output());
         DATA_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("tier11")).inputItems(GTOItems.INFINITE_CELL_COMPONENT).EUt(2L * VA[UHV]).circuitMeta(1).duration(200).addData(DATA_TESTING_CAPACITY, 1 << 31 - 1).save(CoreRecipes.output());
 
+        BIO_RESEARCH_RECIPES.recipeBuilder(CoreRecipes.id("contaminated_petri_dish1"))
+                .inputItems(GTOItems.ELECTRICALY_WIRED_PETRI_DISH)
+                .inputItems(GTOItems.DRAGON_CELLS, 16)
+                .inputItems(CustomTags.UIV_CIRCUITS, 4)
+                .inputItems(GTItems.COVER_SOLAR_PANEL_IV, 4)
+                .outputItems(GTOItems.CONTAMINATED_PETRI_DISH)
+                .inputFluids(GTMaterials.Mutagen, 10000)
+                .EUt(16777216)
+                .duration(600)
+                .addData("biology_points", 4096)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY, 50)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY_END, 650)
+                .save(CoreRecipes.output());
+        BIO_RESEARCH_RECIPES.recipeBuilder(CoreRecipes.id("contaminated_petri_dish2"))
+                .inputItems(GTOItems.ELECTRICALY_WIRED_PETRI_DISH)
+                .inputItems(GTOItems.BIOLOGICAL_CELLS, 16)
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputItems(GTOItems.HIGHLY_CONCURRENT_INTENSIVE_OPTICAL_COMPUTING_CHANNEL, 2)
+                .outputItems(GTOItems.CONTAMINATED_PETRI_DISH)
+                .inputFluids(GTMaterials.Mutagen, 1000)
+                .EUt(2097152)
+                .duration(600)
+                .addData("biology_points", 256)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY, 250)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY_END, 400)
+                .save(CoreRecipes.output());
+        BIO_RESEARCH_RECIPES.recipeBuilder(CoreRecipes.id("contaminated_petri_dish3"))
+                .inputItems(GTOItems.ELECTRICALY_WIRED_PETRI_DISH)
+                .inputItems(GTItems.STEM_CELLS, 16)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .outputItems(GTOItems.CONTAMINATED_PETRI_DISH)
+                .inputFluids(GTOMaterials.PluripotencyInductionGeneTherapyFluid, 2000)
+                .inputFluids(GTMaterials.SterileGrowthMedium, 2250)
+                .EUt(262144)
+                .duration(600)
+                .addData("biology_points", 16)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY, 80)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY_END, 120)
+                .save(CoreRecipes.output());
 
         var crystals = new ItemEntry[] {
                 GTOItems.DATA_CRYSTAL_MK1,

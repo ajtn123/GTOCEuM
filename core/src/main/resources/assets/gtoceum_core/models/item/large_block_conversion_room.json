@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_block_conversion_room",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/aluminium_bronze_casing"
+  }
+}

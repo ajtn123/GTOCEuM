@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 69 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 67 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -139,7 +139,25 @@ final class Assembler {
                 .duration(300) // 15 s
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_data_transmitter_hatch"))
+                .inputItems(RegistriesUtils.getItem("gtceu:data_transmitter_hatch"))
+                .inputItems(GTItems.EMITTER_UHV)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .outputItems(GTOMachines.WIRELESS_DATA_HATCH_TRANSMITTER.asItem())
+                .inputFluids(GTMaterials.Polybenzimidazole, 576)
+                .EUt(524288)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_data_receiver_hatch"))
+                .inputItems(RegistriesUtils.getItem("gtceu:data_receiver_hatch"))
+                .inputItems(GTItems.SENSOR_UHV)
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .outputItems(GTOMachines.WIRELESS_DATA_HATCH_RECEIVER.asItem())
+                .inputFluids(GTMaterials.Polybenzimidazole, 576)
+                .EUt(524288)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_catalyst_hatch"))
                 .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.IV].asItem())

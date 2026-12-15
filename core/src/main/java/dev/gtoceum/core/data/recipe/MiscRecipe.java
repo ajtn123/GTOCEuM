@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes and 17 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes and 16 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -24,7 +24,7 @@ import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
 
-
+import dev.gtoceum.core.common.machine.multiblock.electric.BlockConversionRoomMachine;
 
 
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
@@ -85,6 +85,11 @@ public final class MiscRecipe {
         int i = 0;
         int i1 = 0;
 
+        BlockConversionRoomMachine.COV_RECIPE.forEach((a, b) -> BLOCK_CONVERSIONRECIPES.recipeBuilder(CoreRecipes.id(RegistriesUtils.getIdLocation(a).getPath()))
+                .inputItems(a.asItem())
+                .outputItems(b.asItem())
+                .duration(20)
+                .save(CoreRecipes.output()));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("iron_bucket"), new ItemStack(Items.BUCKET), "ChC", " X ", 'X', new MaterialEntry(plate, Iron), 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, Iron));
 

@@ -586,6 +586,18 @@ The Data Storage Testing Plant consumes an AE2 cell component on circuit 1. Use 
 
 Fill the Thermodynamic Analysis Platform's two heat hatches with at least 1,000 mB each. Start within 10 K of equilibrium, then change the temperature difference before the 600-tick ZPM cycle ends. Basic and advanced hatches cap temperatures at 850 K and 3,600 K. Place a hatch beside a machine controller to condition recipes. Liquid helium at 4 K satisfies the two fuel recipes requiring less than 10 K. Empty contacts cannot satisfy either bound.
 
+### Wireless data and computation
+
+Install a transmitter in a data bank or computation array and a receiver on the consuming machine. Both hatches must be loaded, formed and owned by the same team. Use a screwdriver to cycle through 16 channels. Sneak to cycle backwards. Data banks must stay powered. Computation uses the provider’s live capacity. The research export and queue tests switch real machines from pipes to wireless hatches and check revocation.
+
+### Block conversion rooms
+
+The conversion room works on blocks below its controller once per second. Install a block bus and use a Conversion Simulation Card on the controller to convert inventory instead. Sneak with an empty hand to retrieve the card. The small room converts up to four times the voltage tier minus seven blocks per second. The large room starts at 64 blocks per second at MV and doubles per tier above UHV. A full bus can replace a whole stack in place. Partial conversions wait for output space.
+
+### Nanite modules
+
+The processing center checks mounted ore extraction, bioengineering and polymer twisting controllers against the recipe family. Both sides must be formed and share a team. Use a stack of booster nanites on the center to exchange the booster. Sneak with an empty hand to remove it. Iron starts at ZPM with one percentage point per nanite. Eternity reaches 1.6 points per nanite at OpV. A successful roll keeps the required nanites and suppresses their contaminated output.
+
 ### Wireless energy
 
 Build a rectangular tower with an odd width of 3–11 blocks, a depth of 3–11 and a height of 3–20. Put the controller at the centre of the bottom front edge, use tower frames for all other edges and tiered glass for the faces. Fill the interior with storage units, transfer units or air. The lowest glass tier limits which units contribute. Each ordinary storage unit adds capacity and 4 A of throughput at its voltage. Transfer units add throughput. Super units multiply storage or transfer. A tower supplies one tier above its highest effective ordinary unit, up to MAX.

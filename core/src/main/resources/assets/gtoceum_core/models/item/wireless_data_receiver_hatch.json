@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/wireless_data_receiver_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

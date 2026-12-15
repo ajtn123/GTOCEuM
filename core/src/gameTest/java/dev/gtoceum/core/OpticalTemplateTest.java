@@ -22,6 +22,8 @@ import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.machine.multiblock.part.WirelessOpticalDataHatchMachine;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -108,7 +110,27 @@ final class OpticalTemplateTest {
         });
         helper.runAfterDelay(22, () -> {
             helper.assertFalse(allowed(line, advanced), "Removing the optical pipe revokes access");
-            helper.succeed();
+            line.invalidateStructure();
+            bank.invalidateStructure();
+            level.setBlockAndUpdate(pos, GTOMachines.WIRELESS_DATA_HATCH_RECEIVER.get().getBlock().defaultBlockState());
+            level.setBlockAndUpdate(pos.above(2), GTOMachines.WIRELESS_DATA_HATCH_TRANSMITTER.get().getBlock().defaultBlockState());
+            var rx = (WirelessOpticalDataHatchMachine) MetaMachine.getMachine(level, pos);
+            var tx = (WirelessOpticalDataHatchMachine) MetaMachine.getMachine(level, pos.above(2));
+            rx.setOwnerUUID(team);
+            tx.setOwnerUUID(team);
+            line.checkAndFormStructure();
+            bank.checkAndFormStructure();
+            helper.runAfterDelay(10, () -> {
+                helper.assertTrue(bank.isFormed() && line.isFormed() && allowed(line, advanced),
+                        "The same powered bank must serve a wireless line");
+                rx.setChannel(3);
+                helper.assertFalse(allowed(line, advanced), "Channel isolation");
+                tx.setChannel(3);
+                helper.assertTrue(allowed(line, advanced), "Retuning reconnects the bank");
+                tx.setOwnerUUID(UUID.randomUUID());
+                helper.assertFalse(allowed(line, advanced), "Reassigning a transmitter revokes access immediately");
+                helper.succeed();
+            });
         });
     }
 

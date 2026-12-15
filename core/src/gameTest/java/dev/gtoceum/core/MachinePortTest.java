@@ -259,6 +259,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_me_vault"), VaultTest::check);
             tests.register(GtoceumCore.id("gto_threaded_wiremill"), WiremillTest::check);
             tests.register(GtoceumCore.id("gto_optional_structure"), MachinePortTest::checkOptionalStructure);
+            tests.register(GtoceumCore.id("gto_block_conversion"), MachinePortTest::checkConversion);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
@@ -1906,11 +1907,38 @@ public final class MachinePortTest {
                 center.tick();
                 helper.assertTrue(node.unlocked(history, team) && history.work(team, node) == 38400 &&
                         queue.slots(team).getFirst().target().isEmpty(), "Completed work caps and frees the slot");
+                var rxPos = receiver.getBlockPos();
+                var txPos = transmitter.getBlockPos();
+                array.invalidateStructure();
+                center.invalidateStructure();
+                level.removeBlock(pipePos, false);
+                level.setBlockAndUpdate(txPos, GTOMachines.WIRELESS_NETWORK_COMPUTATION_HATCH_TRANSMITTER.get()
+                        .getBlock().defaultBlockState());
+                level.setBlockAndUpdate(rxPos, GTOMachines.WIRELESS_NETWORK_COMPUTATION_HATCH_RECEIVER.get()
+                        .getBlock().defaultBlockState());
+                var rx = (dev.gtoceum.core.common.machine.multiblock.part.WirelessNetworkComputationHatchMachine)
+                        MetaMachine.getMachine(level, rxPos);
+                var tx = MetaMachine.getMachine(level, txPos);
+                rx.setOwnerUUID(owner);
+                tx.setOwnerUUID(owner);
+                array.checkAndFormStructure();
+                center.checkAndFormStructure();
+                helper.runAfterDelay(12, () -> {
+                var wireless = rx.getTrait(NotifiableComputationContainer.class);
+                helper.assertTrue(array.isFormed() && center.isFormed() && wireless.requestCWUt(4, true) == 4,
+                        "Wireless HPCA simulation");
+                rx.setChannel(7);
+                helper.assertTrue(wireless.requestCWUt(4, true) == 0, "Isolate wireless computation channels");
+                rx.setChannel(0);
+                helper.assertTrue(wireless.requestCWUt(4, false) == 4, "Spend wireless HPCA capacity");
+                tx.setOwnerUUID(other);
+                helper.assertTrue(wireless.getMaxCWUt() == 0, "Team transfer clears the wireless path");
                 helper.setBlock(controllerPos, Blocks.AIR);
                 helper.assertTrue(queue.slots(team).size() == 1 && queue.slots(team).getFirst().position().equals(remote),
                         "Breaking a controller keeps its counterpart in another dimension");
                 queue.remove(remote);
                 helper.succeed();
+                });
             });
         });
     }
@@ -2040,6 +2068,28 @@ public final class MachinePortTest {
     }
 
     /** Places {@code definition}'s controller and the blocks its pattern previews, and checks the structure. */
+    private static void checkConversion(GameTestHelper helper) {
+        var pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos, GTOMachines.BLOCK_BUS.get().getBlock());
+        var bus = (dev.gtoceum.core.common.machine.multiblock.part.BlockBusPartMachine)
+                MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var slots = bus.inventory.storage;
+        var conversions = dev.gtoceum.core.common.machine.multiblock.electric.BlockConversionRoomMachine.COV_RECIPE;
+        for (int i = 0; i < 100; i++) slots.setStackInSlot(i, new ItemStack(Items.STONE, 64));
+        slots.setStackInSlot(0, new ItemStack(Items.OAK_LOG, 10));
+        helper.assertTrue(bus.convert(conversions, 3) == 3 && slots.getStackInSlot(0).getCount() == 10,
+                "A full bus preserves partial inputs");
+        slots.setStackInSlot(1, new ItemStack(Items.CRIMSON_STEM, 62));
+        helper.assertTrue(bus.convert(conversions, 3) == 1 && slots.getStackInSlot(0).getCount() == 8 &&
+                slots.getStackInSlot(1).getCount() == 64, "Only accepted output consumes the budget");
+        helper.assertTrue(bus.convert(conversions, 8) == 0 && slots.getStackInSlot(0).is(Items.CRIMSON_STEM),
+                "A complete stack converts in place");
+        slots.setStackInSlot(2, new ItemStack(Items.GRASS_BLOCK));
+        bus.convert(conversions, 64);
+        helper.assertTrue(slots.getStackInSlot(2).is(Items.MOSS_BLOCK), "One pass cannot also convert moss to sculk");
+        helper.succeed();
+    }
+
     private static void checkOptionalStructure(GameTestHelper helper) {
         var machine = (MoltenCoreMachine) form(helper, MultiBlockA.MOLTEN_CORE.get(), new BlockPos(16, 12, 10));
         helper.assertTrue(machine.isFormed() && machine.recipeTypeAvailable(GTORecipeTypes.DISTILLERY_RECIPES.get()),

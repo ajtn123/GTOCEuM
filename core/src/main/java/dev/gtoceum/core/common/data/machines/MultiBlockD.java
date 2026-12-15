@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 18 machines, 20 builder calls and 1 other statement.
+// - Left out until what they use is ported: 16 machines, 23 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -79,6 +79,42 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredM
 public final class MultiBlockD {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> BLOCK_CONVERSION_ROOM = multiblock("block_conversion_room", "方块转换室", holder -> new BlockConversionRoomMachine(holder, false))
+            .noneRotation()
+            .recipeTypes(GTORecipeTypes.BLOCK_CONVERSIONRECIPES)
+            .block(GTOBlocks.ALUMINIUM_BRONZE_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("block_conversion_room").build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTOBlocks.ALUMINIUM_BRONZE_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(machines(GTOMachines.BLOCK_BUS.get()).setMaxGlobalLimited(1)))
+                            .where('c', blocks(GTOBlocks.SHINING_OBSIDIAN.get()))
+                            .where('d', blocks(GTBlocks.CASING_TEMPERED_GLASS.get())
+                                    .or(blocks(Blocks.IRON_DOOR).setMaxGlobalLimited(4).setPreviewCount(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/aluminium_bronze_casing"), GTCEu.id("block/multiblock/cleanroom"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_BLOCK_CONVERSION_ROOM = multiblock("large_block_conversion_room", "大型方块转换室", holder -> new BlockConversionRoomMachine(holder, true))
+            .noneRotation()
+            .recipeTypes(GTORecipeTypes.BLOCK_CONVERSIONRECIPES)
+            .block(GTOBlocks.ALUMINIUM_BRONZE_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_block_conversion_room").build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTOBlocks.ALUMINIUM_BRONZE_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(machines(GTOMachines.BLOCK_BUS.get()).setMaxGlobalLimited(4)))
+                            .where('c', blocks(GTOBlocks.SHINING_OBSIDIAN.get()))
+                            .where('d', blocks(GTBlocks.CASING_TEMPERED_GLASS.get())
+                                    .or(blocks(Blocks.IRON_DOOR).setMaxGlobalLimited(4).setPreviewCount(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/aluminium_bronze_casing"), GTCEu.id("block/multiblock/cleanroom"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BLAZE_BLAST_FURNACE = multiblock("blaze_blast_furnace", "烈焰高炉", BlazeBlastFurnaceMachine::new)
             .allRotation()

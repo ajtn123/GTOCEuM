@@ -90,6 +90,12 @@ public final class SpaceInfrastructure {
                             .or(abilities(IMPORT_ITEMS).setExactLimit(1))
                             .or(abilities(EXPORT_ITEMS).setExactLimit(1))
                             .or(abilities(INPUT_ENERGY).setExactLimit(1));
+                    if (types[0] == GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES) {
+                        shell = shell.or(machines(dev.gtoceum.core.common.data.machines.ExResearchMachines
+                                .BIOLOGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
+                                .or(abilities(dev.gtoceum.core.api.machine.part.GTOPartAbility.RADIATION_HATCH)
+                                        .setMaxGlobalLimited(8));
+                    }
                     if (tanks > 0) shell = shell.or(abilities(IMPORT_FLUIDS).setExactLimit(tanks))
                             .or(abilities(EXPORT_FLUIDS).setExactLimit(tanks == 6 ? 2 : 1));
                     return Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK)

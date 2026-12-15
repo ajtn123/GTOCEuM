@@ -472,6 +472,7 @@ def port(source, index, known):
         # Missing items must never turn into a scan for the common barrier fallback.
         text = re.sub(r'RegistriesUtils\.getItem\(("[\w.:/-]+")\)', r'\1', text)
     if source == 'research/ResearchRecipes.java':
+        text = text.replace('.researchPoints(ResearchTag.BIOLOGY, ', '.addData("biology_points", ')
         text = text.replace('ScanningRecipes.init();', 'DataScanningManager.reload(ScanningRecipes::init);')
         text = add_import(text, 'dev.gtoceum.core.api.research.scanning.DataScanningManager')
         text = text.replace('.CWUt(4L << (i * 2))', '.CWUt(4 << (i * 2))')
