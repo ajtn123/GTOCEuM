@@ -1,5 +1,5 @@
 // Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625.
-// Source: src/main/java/com/gtocore/common/machine/multiblock/generator/Photovoltaic{PowerStation,SailController}Machine.java
+// Source: src/main/java/com/gtocore/common/machine/multiblock/generator/{AbstractPhotovoltaic,PhotovoltaicPowerStation,PhotovoltaicSailController}Machine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Compact rooftop arrays use Modern sky brightness, energy hatches and Stellaris solar power.
@@ -23,6 +23,9 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.neoforged.fml.ModList;
 
 import java.util.List;
 
@@ -32,6 +35,8 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 
 public final class Photovoltaics {
     private Photovoltaics() {}
+    private static final boolean BOTANIA = ModList.get().isLoaded("botania");
+    private static final Identifier MOTIF = Identifier.parse("botania:daybloom_motif");
 
     enum Array {
         ENERGETIC(1, GTValues.HV, "solid_steel"),
@@ -61,6 +66,7 @@ public final class Photovoltaics {
                     .generator().noRecipeModifier().recipeTypes(GTRecipeTypes.DUMMY_RECIPES).block(casing)
                     .structure(def -> {
                         var shell = blocks(casing.get()).or(abilities(OUTPUT_ENERGY).setExactLimit(1));
+                        if (BOTANIA) shell = shell.or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1, 1));
                         if (orbital) shell = shell.or(abilities(IMPORT_FLUIDS).setExactLimit(1));
                         return Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK)
                                 .aisle("CCC", "C~C", "PPP").aisle("CCC", "CCC", "PPP").aisle("CCC", "CCC", "PPP").build())
@@ -109,9 +115,50 @@ public final class Photovoltaics {
             if (base == 0 || !ProbeReceiver.clearSky(level, center, 1)) return null;
             int power = sail ? base * 16 : base * Math.max(0, 15 - level.getSkyDarken() * 15 / 11);
             if (power == 0) return null;
-            var builder = GTRecipeBuilder.ofRaw().duration(20).EUt(-power);
+            var builder = GTRecipeBuilder.ofRaw().duration(20);
+            if (BOTANIA && hasMotifs()) {
+                if (!ManaOutput.transfer(this, power, true)) {
+                    idle(net.minecraft.network.chat.Component.translatable("gtoceum_core.space.mana_pool"));
+                    return null;
+                }
+                builder.addData("solar_mana", power);
+            } else {
+                builder.EUt(-power);
+            }
             if (sail) builder.inputFluids(GTMaterials.DistilledWater.getFluid(Math.max(1, base / 4)));
             return builder.build();
+        }
+
+        private boolean hasMotifs() {
+            var motif = BuiltInRegistries.ITEM.getValue(MOTIF);
+            return getParts().stream().anyMatch(part -> {
+                if (!(part instanceof com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine bus))
+                    return false;
+                var storage = bus.getInventory().storage;
+                for (int i = 0; i < storage.getSlots(); i++) {
+                    var stack = storage.getStackInSlot(i);
+                    if (stack.is(motif) && stack.getCount() >= 64) return true;
+                }
+                return false;
+            });
+        }
+
+        @Override
+        public boolean onWorking() {
+            if (!super.onWorking()) return false;
+            int mana = getRecipeLogic().getLastRecipe().data.getIntOr("solar_mana", 0);
+            return mana == 0 || BOTANIA && hasMotifs() && ManaOutput.transfer(this, mana, false);
+        }
+    }
+
+    // Keep Botania types out of the classes loaded in standalone core.
+    private static final class ManaOutput {
+        static boolean transfer(Station station, int amount, boolean simulate) {
+            var pos = station.getBlockPos().below(2);
+            if (!(station.getLevel().getBlockEntity(pos) instanceof velrondevs.botania.api.mana.ManaPool pool)
+                    || pool.isFull() || pool.getMaxMana() - pool.getCurrentMana() < amount) return false;
+            if (!simulate) pool.receiveMana(amount);
+            return true;
         }
     }
 }

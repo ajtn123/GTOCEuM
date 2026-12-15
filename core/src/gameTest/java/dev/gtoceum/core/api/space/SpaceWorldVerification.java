@@ -57,11 +57,10 @@ public final class SpaceWorldVerification {
                 // Allow AE2 to discover the drive, power its grid and tick the bus.
                 try {
                     var check = server.submit(() -> StationTest.connectDrive(moon)).join();
-                    int end = server.submit(server::getTickCount).join() + 100;
-                    while (server.submit(server::getTickCount).join() < end) {
-                        java.util.concurrent.locks.LockSupport.parkNanos(100_000_000);
-                    }
+                    waitForGrid(server);
                     server.submit(check).join();
+                    waitForGrid(server);
+                    server.submit(() -> StationTest.verifyRecovery(moon)).join();
                 } finally {
                     server.submit(() -> moon.setChunkForced(0, 0, false)).join();
                 }
@@ -73,6 +72,12 @@ public final class SpaceWorldVerification {
                 server.halt(false);
             }
         });
+    }
+
+    private static void waitForGrid(net.minecraft.server.MinecraftServer server) {
+        int end = server.submit(server::getTickCount).join() + 100;
+        while (server.submit(server::getTickCount).join() < end)
+            java.util.concurrent.locks.LockSupport.parkNanos(100_000_000);
     }
 
     private static String fluid(ServerLevel level) {
@@ -107,7 +112,25 @@ public final class SpaceWorldVerification {
         if (fluid.getFluid() != def.getStoredFluid() || fluid.getAmount() != yield || input.getEnergyStored() != 0)
             throw new IllegalStateException("Fluid rig in " + level.dimension() + " produced " + fluid +
                     " expected " + yield + " with remaining EU " + input.getEnergyStored());
-        return BuiltInRegistries.FLUID.getKey(fluid.getFluid()) + "@" + fluid.getAmount();
+        int maximum = BedrockFluidVeinSavedData.MAXIMUM_VEIN_OPERATIONS;
+        boolean infinite = ConfigHolder.INSTANCE.worldgen.oreVeins.infiniteBedrockOresFluids;
+        if (deposit.getOperationsRemaining() != (infinite ? maximum : maximum - 1))
+            throw new IllegalStateException("Unexpected first depletion in " + level.dimension());
+        // Skip the middle of the vein in this disposable world, then run the real rig across exhaustion.
+        for (int remaining : new int[] { maximum / 2, 1, 0 }) {
+            logic.interruptRecipe();
+            data.depleteVein(0, 0, deposit.getOperationsRemaining() - remaining, true);
+            int expected = Math.max(def.getDepletedYield(), yield * (infinite ? maximum : remaining) / maximum);
+            int before = output.getFluidInTank(0).getAmount();
+            input.changeEnergy(cost);
+            logic.findAndHandleRecipe();
+            if (logic.getFluidToProduce() != expected) throw new IllegalStateException("Wrong depleted yield");
+            for (int tick = 0; tick < 20; tick++) logic.serverTick();
+            if (output.getFluidInTank(0).getAmount() - before != expected ||
+                    deposit.getOperationsRemaining() != (infinite ? maximum : Math.max(0, remaining - 1)))
+                throw new IllegalStateException("Drilling at " + remaining + " operations in " + level.dimension());
+        }
+        return BuiltInRegistries.FLUID.getKey(def.getStoredFluid()) + "@" + yield;
     }
 
     private static String ore(ServerLevel level, SpaceBody body, int x, int z) {

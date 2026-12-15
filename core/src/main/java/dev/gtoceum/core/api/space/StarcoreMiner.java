@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import com.gregtechceu.gtceu.integration.ae2.machine.MEOutputBusPartMachine;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +24,7 @@ import java.util.List;
 public final class StarcoreMiner extends ElectricMultiblockMachine implements CustomRecipeLogic.Holder {
     public StarcoreMiner(BlockEntityCreationInfo info) {
         super(info, new CustomRecipeLogic(), machine -> 1);
+        getRecipeLogic().setKeepSubscribing(true);
     }
 
     static List<ItemStack> outputs(ServerLevel level) {
@@ -38,6 +40,13 @@ public final class StarcoreMiner extends ElectricMultiblockMachine implements Cu
     @Override
     public GTRecipe createCustomRecipe() {
         if (!(getLevel() instanceof ServerLevel level)) return null;
+        // GregTech's ME bus accepts an unlimited queue even when its grid cannot store another item.
+        for (var part : getParts()) {
+            if (part instanceof MEOutputBusPartMachine bus && bus.storageIterator().hasNext()) {
+                idle(Component.translatable("gtoceum_core.space.storage_backlog"));
+                return null;
+            }
+        }
         var ores = outputs(level);
         if (ores.isEmpty()) {
             idle(Component.translatable("gtoceum_core.space.no_ores"));

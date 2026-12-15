@@ -143,6 +143,7 @@ final class StationTest {
         if (!logic.isWorking()) throw new IllegalStateException("Sail failed " + logic.getBestFailureReason());
         logic.handleRecipeWorking();
         if (power.getEnergyStored() != 512) throw new IllegalStateException("Sail energy " + power.getEnergyStored());
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) verifyMana(orbit, sail);
         var station = (Photovoltaics.Station) form(earth, pos.above(10), Photovoltaics.Array.VIBRANT.station.get(), owner);
         if (earth.getSkyDarken() < 11 && station.createCustomRecipe() == null)
             throw new IllegalStateException("No surface generation in daylight");
@@ -150,6 +151,41 @@ final class StationTest {
         if (station.createCustomRecipe() != null) throw new IllegalStateException("Covered station");
         var wrong = (Photovoltaics.Station) form(earth, pos.above(20), Photovoltaics.Array.PULSATING.sail.get(), owner);
         if (wrong.createCustomRecipe() != null) throw new IllegalStateException("Surface sail");
+    }
+
+    private static void verifyMana(ServerLevel orbit, Photovoltaics.Station sail) {
+        var logic = sail.getRecipeLogic();
+        logic.interruptRecipe();
+        var bus = SatelliteCenterTest.bus(sail, IO.IN).getInventory().storage;
+        var motif = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+                net.minecraft.resources.Identifier.parse("botania:daybloom_motif"));
+        bus.insertItem(0, new net.minecraft.world.item.ItemStack(motif, 64), false);
+        if (sail.createCustomRecipe() != null) throw new IllegalStateException("Mana mode without pool");
+        var pos = sail.getBlockPos().below(2);
+        orbit.setBlockAndUpdate(pos, net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                net.minecraft.resources.Identifier.parse("botania:mana_pool")).defaultBlockState());
+        var pool = (velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity) orbit.getBlockEntity(pos);
+        if (pool == null) throw new IllegalStateException("Missing mana pool");
+        // Botania initializes capacity on the first server tick after placement.
+        velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity.serverTick(
+                orbit, pos, orbit.getBlockState(pos), pool);
+        logic.findAndHandleRecipe();
+        if (logic.isWorking()) throw new IllegalStateException("Dry mana sail");
+        SatelliteCenterTest.fill(sail, GTMaterials.DistilledWater.getFluid(8));
+        logic.findAndHandleRecipe();
+        if (!logic.isWorking()) throw new IllegalStateException("Mana sail failed " + logic.getBestFailureReason());
+        long before = sail.getEnergyContainer().getEnergyStored();
+        for (int i = 0; i < 20; i++) logic.handleRecipeWorking();
+        if (pool.getCurrentMana() != 10240 || sail.getEnergyContainer().getEnergyStored() != before ||
+                bus.getStackInSlot(0).getCount() != 64) throw new IllegalStateException("Solar mana " +
+                pool.getCurrentMana() + " EU " + before + " -> " + sail.getEnergyContainer().getEnergyStored() +
+                " motifs " + bus.getStackInSlot(0));
+        logic.onRecipeFinish();
+        pool.receiveMana(pool.getMaxMana() - pool.getCurrentMana() - 511);
+        if (sail.createCustomRecipe() != null) throw new IllegalStateException("Insufficient mana headroom");
+        bus.extractItem(0, 1, false);
+        if (sail.createCustomRecipe() == null) throw new IllegalStateException("Partial stack should select EU");
+        GtoceumCore.LOGGER.info("Solar mana passed");
     }
 
     private static void verifyCollector(ServerLevel orbit, UUID owner) {
@@ -254,18 +290,44 @@ final class StationTest {
         moon.setBlockAndUpdate(pos.relative(side), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
         moon.setBlockAndUpdate(pos, AEBlocks.DRIVE.block().defaultBlockState());
         var drive = (DriveBlockEntity) moon.getBlockEntity(pos);
-        drive.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_256K.stack());
+        drive.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
         var ores = StarcoreMiner.outputs(moon);
+        var power = surface.getEnergyContainer();
+        long cost = 20L * GTValues.VA[GTValues.MAX];
+        power.changeEnergy(cost);
         return () -> {
-            var cell = drive.getCellInventory(0);
-            if (!bus.isOnline() || cell == null || bus.storageIterator().hasNext())
-                throw new IllegalStateException("Starcore export incomplete, online=" + bus.isOnline());
+            if (!bus.isOnline() || !bus.storageIterator().hasNext() || power.getEnergyStored() != cost ||
+                    surface.getRecipeLogic().isWorking())
+                throw new IllegalStateException("Starcore ignored full storage or lost grid power");
+            var storage = drive.getMainNode().getGrid().getStorageService().getInventory();
+            var queued = new java.util.HashMap<AEItemKey, Long>();
+            bus.storageIterator().forEachRemaining(e -> queued.put((AEItemKey) e.getKey(), e.getLongValue()));
+            long accepted = 0;
             for (var ore : ores) {
-                long stored = cell.extract(AEItemKey.of(ore), Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
-                if (stored != 65536) throw new IllegalStateException("Cell stored " + stored + " of " + ore);
+                var key = AEItemKey.of(ore);
+                long stored = storage.extract(key, Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
+                if (stored + queued.getOrDefault(key, 0L) != 65536) throw new IllegalStateException("Lost " + ore);
+                accepted += stored;
             }
-            GtoceumCore.LOGGER.info("Starcore ME cell verified {} ore blocks", 65536L * ores.size());
+            if (accepted == 0) throw new IllegalStateException("No partial transfer to the 1k cell");
+            drive.getInternalInventory().setItemDirect(1, AEItems.ITEM_CELL_256K.stack());
+            drive.getInternalInventory().setItemDirect(2, AEItems.ITEM_CELL_256K.stack());
         };
+    }
+
+    static void verifyRecovery(ServerLevel moon) {
+        var surface = (StarcoreMiner) MetaMachine.getMachine(moon, LUNAR_DRILL);
+        var bus = surface.getParts().stream().filter(MEOutputBusPartMachine.class::isInstance)
+                .map(MEOutputBusPartMachine.class::cast).findFirst().orElseThrow();
+        var storage = bus.getMainNode().getGrid().getStorageService().getInventory();
+        var ores = StarcoreMiner.outputs(moon);
+        for (var ore : ores) {
+            long stored = storage.extract(AEItemKey.of(ore), Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
+            if (stored != 131072) throw new IllegalStateException("Expected two cycles, stored " + stored + " of " + ore);
+        }
+        if (bus.storageIterator().hasNext() || surface.getEnergyContainer().getEnergyStored() != 0)
+            throw new IllegalStateException("Starcore did not resume exactly once");
+        GtoceumCore.LOGGER.info("Starcore ME cell verified {} ore blocks after backpressure", 131072L * ores.size());
     }
 
     private static void verifyDyson(ServerLevel orbit, UUID owner, ProbeReceiver probe, FluidHatchPartMachine hatch) {

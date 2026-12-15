@@ -72,6 +72,14 @@ sourceSets {
 }
 
 dependencies {
+    // Mana pools are an optional output. Compile against the exact Botania Revived pack pin.
+    def botaniaPin = file('../pack/mods/botania-revived.pw.toml').text
+    def botaniaHash = (botaniaPin =~ /hash = "([a-f0-9]+)"/)[0][1]
+    def botaniaFile = (botaniaPin =~ /file-id = (\d+)/)[0][1]
+    def cachedBotania = file("../local/pack-downloads/${botaniaHash}")
+    def botania = cachedBotania.exists() ? files(cachedBotania) : "curse.maven:botania-revived-1725641:${botaniaFile}"
+    compileOnly botania
+    gameTestCompileOnly botania
     // The optional flight HUD integration reads Xaero's current minimap anchor.
     def minimapPin = file('../pack/mods/xaeros-minimap.pw.toml').text
     def minimapHash = (minimapPin =~ /hash = "([a-f0-9]+)"/)[0][1]
