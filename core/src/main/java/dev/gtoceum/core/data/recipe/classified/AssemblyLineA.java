@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 39 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 37 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,6 +18,8 @@ import net.minecraft.world.level.material.Fluid;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 
 import dev.gtoceum.core.api.research.ResearchNode;
+
+import dev.gtoceum.core.api.space.DysonMachines;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -75,6 +77,30 @@ final class AssemblyLineA {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_sphere_launch_silo"))
+                .inputItems(CustomTags.UXV_CIRCUITS, 64)
+                .inputItems(GTOBlocks.DYSON_CONTROL_TOROID.asItem(), 4)
+                .inputItems(GTOBlocks.DYSON_DEPLOYMENT_CORE.asItem(), 4)
+                .inputItems(GTOBlocks.DYSON_DEPLOYMENT_MAGNET.asItem(), 4)
+                .inputItems(GTOItems.ATOMIC_ARCHIVES, 32)
+                .inputItems(GTItems.EMITTER_UIV, 64)
+                .inputItems(TagPrefix.wireGtHex, GTOMaterials.Echoite, 32)
+                .inputItems(GTItems.ENERGY_CLUSTER, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibranium, 16)
+                .inputItems(GTOBlocks.HIGH_ENERGY_LASER_EMITTER.asItem(), 8)
+                .inputItems(TagPrefix.ingot, GTOMaterials.BasicMFPC, 16)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K, 16)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.HexaphaseCopper, 16)
+                .inputItems(GTItems.EMITTER_UIV, 64)
+                .outputItems(DysonMachines.SILO.asItem())
+                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 12800))
+                .inputFluids(GTOMaterials.Enderium, 2304)
+                .inputFluids(GTMaterials.RutheniumTriniumAmericiumNeutronate, 30576)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 8000)
+                .EUt(33554431)
+                .addCondition(new ResearchCondition(ResearchNode.require("dyson_sphere")))
+                .duration(1700)
+                .save(CoreRecipes.output());
 
 
 
@@ -124,6 +150,22 @@ final class AssemblyLineA {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("engineered_data_module"))
+                .inputItems(RegistriesUtils.getItem("gtceu:data_bank"), 8)
+                .inputItems(RegistriesUtils.getItem("gtceu:network_switch"), 8)
+                .inputItems(GTItems.SENSOR_UV, 8)
+                .inputItems(GTItems.TOOL_DATA_MODULE, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_UV, 4)
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Pikyonium, 8)
+                .outputItems(dev.gtoceum.core.api.space.ElevatorMachines.DATA.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTOMaterials.ArtheriumTin, 2880)
+                .EUt(420000)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("computational_data_holder"))
                 .inputItems(ExResearchMachines.RESEARCH_HOLDER)

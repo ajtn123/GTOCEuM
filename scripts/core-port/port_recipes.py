@@ -344,6 +344,14 @@ def fuel_cell(text):
 
 def space_recipes(source, text):
     """Bind each gas output to its real dimension and keep drone tier indices from GTO."""
+    if source in ('classified/AssemblyLine.java', 'classified/AssemblyLineA.java'):
+        text = add_import(text, 'dev.gtoceum.core.api.space.DysonMachines')
+        text = text.replace('GeneratorMultiblock.DYSON_SPHERE_LAUNCH_SILO', 'DysonMachines.SILO')
+        text = text.replace('GeneratorMultiblock.DYSON_SPHERE_RECEIVING_STATION', 'DysonMachines.RECEIVER')
+        text = text.replace('MultiBlockD.ENGINEERED_DATA_MODULE', 'dev.gtoceum.core.api.space.ElevatorMachines.DATA')
+        # GTO's custom MAX battery series is not available in Modern.
+        return re.sub(r'("dyson_sphere_launch_silo".*?)GTOItems.EXTREMELY_MAX_BATTERY',
+                      r'\1GTItems.ENERGY_CLUSTER', text, count=1, flags=re.S)
     if source in ('classified/MinerModule.java', 'classified/DrillingModule.java'):
         text = add_import(text, 'dev.gtoceum.core.common.data.GTOFluids')
         text = re.sub(r'^        SpaceResourceIndex\.add.*\n', '', text, flags=re.M)

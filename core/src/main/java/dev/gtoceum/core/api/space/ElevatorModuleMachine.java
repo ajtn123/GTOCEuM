@@ -11,7 +11,20 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
 public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
-    public ElevatorModuleMachine(BlockEntityCreationInfo info) { super(info); }
+    public ElevatorModuleMachine(BlockEntityCreationInfo info) { super(info, new ModuleLogic(), machine -> 1); }
+
+    private static final class ModuleLogic extends com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic {
+        @Override
+        protected com.gregtechceu.gtceu.api.recipe.ActionResult handleRecipeIO(GTRecipe recipe,
+                com.gregtechceu.gtceu.api.capability.recipe.IO io) {
+            var result = super.handleRecipeIO(recipe, io);
+            if (io == com.gregtechceu.gtceu.api.capability.recipe.IO.OUT && result.isSuccess()) {
+                var lift = ((ElevatorModuleMachine) getMachine()).parent();
+                if (lift != null && lift.running()) EngineeringModule.record(lift, Math.max(1, recipe.batchParallels));
+            }
+            return result;
+        }
+    }
 
     @Override
     public void setActiveRecipeType(int type) {

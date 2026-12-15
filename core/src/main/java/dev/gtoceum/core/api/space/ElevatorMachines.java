@@ -103,5 +103,21 @@ public final class ElevatorMachines {
                     GTCEu.id("block/multiblock/large_miner"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> DATA = multiblock(
+            "engineered_data_module", "Space Elevator Interstellar Engineering Module", EngineeringModule::new)
+            .nonYAxisRotation().recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
+            .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
+                            RelativeDirection.BACK)
+                    .aisle("CCC", "C~C", "CCC").aisle("CCC", "CFC", "CCC").aisle("CCC", "CHC", "CCC").build())
+                    .symbols(Symbols.create().where('~', controller(definition))
+                            .where('C', blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get()))
+                            .where('F', blocks(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get()))
+                            .where('H', blocks(dev.gtoceum.core.common.data.machines.ExResearchMachines
+                                    .INTERSTELLAR_ENGINEERING_DATA_HOLDER.get().getBlock())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
+                    GTCEu.id("block/multiblock/data_bank")).register();
+
     public static void init() {}
 }

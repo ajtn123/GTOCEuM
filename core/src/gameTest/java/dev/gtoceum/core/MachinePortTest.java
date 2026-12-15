@@ -245,6 +245,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_space_progression"), dev.gtoceum.core.api.space.SpaceProgressionTest::check);
             tests.register(GtoceumCore.id("gto_satellite_center"), dev.gtoceum.core.api.space.SatelliteCenterTest::check);
             tests.register(GtoceumCore.id("gto_elevator"), dev.gtoceum.core.api.space.ElevatorTest::check);
+            tests.register(GtoceumCore.id("gto_dyson"), dev.gtoceum.core.api.space.DysonTest::check);
             tests.register(GtoceumCore.id("gto_flow_fuel_cell"), MachinePortTest::checkFlowFuelCell);
             tests.register(GtoceumCore.id("gto_chemical_energy_devourer"), MachinePortTest::checkChemicalGenerator);
             tests.register(GtoceumCore.id("gto_research_queue"), MachinePortTest::checkResearchQueue);
@@ -2037,6 +2038,9 @@ public final class MachinePortTest {
                     controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
                     controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||
+                    controller instanceof dev.gtoceum.core.api.space.DysonSilo ||
+                    controller instanceof dev.gtoceum.core.api.space.DysonReceiver ||
+                    definition.getId().getPath().contains("_photovoltaic_") ||
                     definition == dev.gtoceum.core.api.space.SatelliteCenter.CONTROLLER.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.UV].get().getBlock().defaultBlockState();
@@ -2047,8 +2051,16 @@ public final class MachinePortTest {
                 if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
                     state = GTMachines.FLUID_EXPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
-                    state = GTMachines.ENERGY_INPUT_HATCH[controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ?
+                    state = GTMachines.ENERGY_INPUT_HATCH[controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||
+                            controller instanceof dev.gtoceum.core.api.space.DysonSilo ?
                             GTValues.UIV : GTValues.UV].get().getBlock().defaultBlockState();
+                if (controller instanceof dev.gtoceum.core.api.space.DysonReceiver &&
+                        (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()) ||
+                                PartAbility.OUTPUT_LASER.isApplicable(state.getBlock()) ||
+                                PartAbility.SUBSTATION_OUTPUT_ENERGY.isApplicable(state.getBlock())))
+                    state = GTMachines.LASER_OUTPUT_HATCH_4096[GTValues.OpV].get().getBlock().defaultBlockState();
+                else if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
             } else if (definition == GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get()) {

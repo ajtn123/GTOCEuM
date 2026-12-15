@@ -18,6 +18,8 @@ public final class GTORules {
     public static final TierRule FLUID_TIER = new TierRule(Tier.NORMAL);
     /** Defaults 3, 3 and 4 for the easy, normal and expert presets. */
     public static final IntRule CIRCUIT_ASSEMBLY_LINE_AMOUNT = new IntRule(3);
+    /** Defaults 50, 50 and 75. */
+    public static final IntRule SPACE_DATA_WORKS = new IntRule(50);
     /** Defaults 1.2, 1.5 and 1.6. */
     public static final DoubleRule STEAM_DURATION = new DoubleRule(1.5);
     /** Defaults 16, 8 and 8. */

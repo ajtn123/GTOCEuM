@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 113 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 112 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -16,6 +16,8 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 
 import dev.gtoceum.core.api.research.ResearchNode;
+
+import dev.gtoceum.core.api.space.DysonMachines;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
@@ -562,6 +564,25 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_sphere_receiving_station"))
+                .inputItems(GTMachines.DIODE[GTValues.UIV].asItem(), 4)
+                .inputItems(GTOItems.PM_WAFER, 16)
+                .inputItems(GTItems.SENSOR_UIV, 16)
+                .inputItems(GTOBlocks.DYSON_CONTROL_TOROID.asItem(), 4)
+                .inputItems(GTBlocks.SUPERCONDUCTING_COIL.asItem(), 64)
+                .inputItems(CustomTags.UXV_CIRCUITS, 16)
+                .inputItems(TagPrefix.wireGtHex, GTOMaterials.Echoite, 32)
+                .inputItems(GTOItems.UXV_VOLTAGE_COIL, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibranium, 16)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 12000)
+                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 12800))
+                .inputFluids(GTMaterials.Scandium, 576000)
+                .inputFluids(GTMaterials.MercuryBariumCalciumCuprate, 576000)
+                .outputItems(DysonMachines.RECEIVER.asItem())
+                .EUt(31457280)
+                .duration(1600)
+                .addCondition(new ResearchCondition(ResearchNode.require("dyson_sphere")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("mass_fabricator"))
                 .inputItems(TagPrefix.plateDouble, GTOMaterials.BlackTitanium, 8)

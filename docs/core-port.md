@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 5,548 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,549 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 5,557 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,558 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -353,7 +353,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **828 machines** across 173 multiblocks and 655 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 183 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **837 machines** across 182 multiblocks and 655 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 174 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -426,6 +426,12 @@ The same docking rule applies to the Space Drone Dock, Orbital Smelting Facility
 
 The 3D printers use molten component materials in a cleanroom. Circuits 1–6 select the motor enclosure, pump barrel, piston housing, emitter base, sensor casing and field generator casing respectively. Circuits stand in for programmed data discs. The compact controllers use new crafting recipes in the elevator assembler.
 
+#### Photovoltaics
+
+Build the surface station with an HV, IV or ZPM hull and four matching panels in an assembler. Upgrade a station with two station control casings to make an orbital sail controller. Both structures use nine exposed rooftop panels and an energy output hatch. Each cycle lasts one second. A blocked roof, the wrong environment or a destination without a solar output value prevents a cycle from starting.
+
+Energetic, pulsating and vibrant arrays multiply the local solar value by 1, 4 and 16 respectively. At full daylight a ground array produces 15 times that product in EU/t. Minecraft sky darkening reduces the output with weather and time of day. Sails multiply the product by 16 and consume one quarter of the product in mB of distilled water per cycle. An energetic sail in Earth orbit produces 512 EU/t for 8 mB each second. The compact design supports EU output only.
+
 #### Space Elevator
 
 The elevator, assembler and resource collection module each use a 3×3×3 structure. Use the in-game preview for the casing layout. Place each module controller three blocks to either side of the elevator controller at the same height and facing the same direction. All controllers must belong to the same team. Each needs its own energy input.
@@ -434,9 +440,21 @@ The elevator runs 400-tick cycles at UV on a surface with an orbit. Keep 256 nan
 
 The resource collection module switches between mining and fluid drilling. An ordinary run requires 16 reusable drones of one tier, a circuit and rocket fuel. With MK1 drones and circuit 1, 10,000 mB of Rocket Fuel yields a mixed ore batch in mining mode or 1,000,000 mB of hydrogen in drilling mode. Size the output hatch accordingly. Each power module upgrade quadruples the parallel limit. The assembler has four fluid inputs for multi-fluid recipes including the three space probes.
 
+Mount an Interstellar Engineering Module opposite a working assembler or resource collection module. Put a data crystal in the same team's Interstellar Engineering Data Holder. This passive module needs no energy hatch. Successful output contributes batch work. At UV, 18 units of work yield one engineering point. The module saves the remainder and doubles the award when a powered station connector is loaded at the lift's X and Z in orbit.
+
+#### Dyson spheres
+
+Use the assembly line after Dyson Sphere research to build a Launch Silo and Receiving Station. The silo recipe substitutes GregTech energy clusters for the unavailable Extremely Max Battery. Place the silo on a planetary surface. Each launch takes 64 Dyson Swarm Modules, 512 CWU/t and 31,457,280 EU/t for 200 ticks. All teams in the galaxy share the resulting sphere. Run `/gto_space dyson` for the current galaxy's launches, damage and power.
+
+The receiving station accepts one optical computation hatch above its controller, one fluid input and up to eight dynamo, substation or laser outputs. For N launches it uses floor(√N) mB of Gelid Cryotheum per second and max(1, floor(0.4 × N)) CWU/t. Each launch adds one MAX voltage unit of output before damage. The distance factor is fixed at four pending planet distance data.
+
+The sphere can hold 100,000 launches. Completed generation cycles can increase damage. Above 60% damage, power falls and the receiver emits a redstone warning. The next launch repairs damage instead of adding capacity. A damage event at 100% removes one launch. Only one receiving station or boosted probe can use a galaxy's sphere at once.
+
+The `gto_dyson` GameTest supplies a receiver through an optical pipe from a powered computing array and checks the energy stored after one tick. Dedicated-world checks advance the launch directly after consuming its modules, test interruption and verify probe bonuses and exclusive access. Full launch throughput at 512 CWU/t and a 100,000-launch output network remain untested.
+
 #### Probe reception and planetary drilling
 
-Place the Space Probe Receiver in orbit and keep a 9×9 area above the roof clear. Insert a reusable probe and select circuit 1 for Heavy Lepton Mixture, 2 for Starlight or 3 for Cosmic Element. Higher circuits require higher probe tiers. The six base recipes work independently of a station. Dyson output multipliers are pending.
+Place the Space Probe Receiver in orbit and keep a 9×9 area above the roof clear. Insert a reusable probe and select circuit 1 for Heavy Lepton Mixture, 2 for Starlight or 3 for Cosmic Element. Higher circuits require higher probe tiers. The six base recipes work independently of a station. With exclusive access to a sphere of at least 200 launches, output is multiplied by the number of complete groups of 100 launches. A busy sphere leaves the base recipes available.
 
 The Starcore Miner reads the current dimension's GregTech vein registry. Each 20-tick cycle at MAX voltage requests space for 65,536 standard ore blocks per distinct material. Use bulk output storage. Dimensions without eligible veins leave the miner idle.
 
@@ -522,7 +540,7 @@ Research Data Center Overclocking requires Bioware Supercomputing. With the team
 
 Scan the IV field generator for LuV components and the IV energy input hatch for LuV energy input and output. The component casing chain requires its corresponding component technology and the previous casing from ZPM onward. Assembly points start at ZPM and energy points at UV in their respective casing and hatch chains. Assembler, circuit assembler, assembly line and assembler module outputs earn four assembly points when no explicit scan reward overrides them. The first scan after a recipe reload rebuilds this index.
 
-Seven additional sampling holders share a team-bound, capacity-limited buffer. Energy samplers fit dedicated positions on mega turbines and the large and hyper reactors. Each completed run above 4,194,304 EU/t earns points after 900 continuous ticks. A sampler needs a separate power output. Chemical plants and complexes support catalyst sampling. The catalysis and optical holder crafting recipes still need missing parts. Storage, thermal, biology, interstellar and optical sampling still need their host machines or modules. The remaining tree, its screen, batch export and power-loss refunds remain open.
+Seven additional sampling holders share a team-bound, capacity-limited buffer. Energy samplers fit dedicated positions on mega turbines and the large and hyper reactors. Each completed run above 4,194,304 EU/t earns points after 900 continuous ticks. A sampler needs a separate power output. Chemical plants and complexes support catalyst sampling. The catalysis and optical holder crafting recipes still need missing parts. Interstellar sampling runs on the Space Elevator engineering module. Storage, thermal, biology and optical sampling still need their host machines or modules. The remaining tree, its screen, batch export and power-loss refunds remain open.
 
 The `gto_research` GameTest uses actual scanner lookup and output, checks concurrent discoveries and team isolation, and forms the station. It advances scanner and station completion directly. The `gto_research_queue` test powers an HPCA, samples a crystal and transfers computation through an optical cable to a formed center. It checks EU and coolant consumption, point thresholds, saved progress and slot ownership across dimensions.
 

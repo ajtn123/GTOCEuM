@@ -11,6 +11,11 @@ import com.mojang.authlib.GameProfile;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.api.research.DataCrystal;
+import dev.gtoceum.core.api.research.ResearchTag;
+import dev.gtoceum.core.common.machine.multiblock.part.research.SimpleResearchTagPartMachine;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -39,6 +44,7 @@ final class StationTest {
         var owner = UUID.randomUUID();
         verifyCollector(orbit, owner);
         verifyIndustry(orbit, owner);
+        verifySolar(earth, orbit, owner);
         var player = FakePlayerFactory.get(earth, new GameProfile(owner, "Lift-Test"));
         var pos = new BlockPos(8, 160, 8);
         var core = place(orbit, pos.east(), SpaceInfrastructure.CORE.get(), owner);
@@ -69,6 +75,7 @@ final class StationTest {
         energy.changeEnergy(energy.getEnergyCapacity());
         lift.getRecipeLogic().findAndHandleRecipe();
         if (!lift.running()) throw new IllegalStateException("Lift could not start " + lift.getRecipeLogic().getBestFailureReason());
+        verifyData(earth, lift, owner);
         orbit.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
         if (SpaceElevatorMachine.transfer(player, lift)) throw new IllegalStateException("Blocked arrival allowed");
         orbit.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
@@ -79,6 +86,60 @@ final class StationTest {
         orbit.setBlockAndUpdate(life.getBlockPos(), Blocks.AIR.defaultBlockState());
         if (connector.network().ready()) throw new IllegalStateException("Removed module remained linked");
         GtoceumCore.LOGGER.info("Space station and elevator passed");
+    }
+
+    private static void verifyData(ServerLevel earth, SpaceElevatorMachine lift, UUID owner) {
+        var side = lift.getFrontFacing().getClockWise();
+        var data = (EngineeringModule) form(earth, lift.getBlockPos().relative(side, 3), ElevatorMachines.DATA.get(), owner);
+        var sampler = data.getParts().stream().filter(SimpleResearchTagPartMachine.class::isInstance)
+                .map(SimpleResearchTagPartMachine.class::cast).findFirst().orElseThrow();
+        sampler.setOwnerUUID(owner);
+        sampler.getInventory().setStackInSlot(0, GTOItems.DATA_CRYSTAL_MK1.asStack());
+        var resources = (ElevatorModuleMachine) form(earth, lift.getBlockPos().relative(side, -3),
+                ElevatorMachines.RESOURCES.get(), owner);
+        var input = SatelliteCenterTest.bus(resources, IO.IN).getInventory().storage;
+        input.insertItem(0, GTOItems.SPACE_DRONE_MK1.asStack(16), false);
+        input.insertItem(1, IntCircuitBehaviour.stack(1), false);
+        SatelliteCenterTest.fill(resources, GTMaterials.RocketFuel.getFluid(10000));
+        data.setOwnerUUID(UUID.randomUUID());
+        EngineeringModule.record(lift, 200);
+        data.setOwnerUUID(owner);
+        EngineeringModule.record(lift, 200 / (3 + lift.getTier()) - 1);
+        if (DataCrystal.read(sampler.getInventory().getStackInSlot(0)) != null)
+            throw new IllegalStateException("Early or foreign engineering data");
+        var logic = resources.getRecipeLogic();
+        logic.findAndHandleRecipe();
+        if (!logic.isWorking()) throw new IllegalStateException("Engineering run " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        var crystal = DataCrystal.read(sampler.getInventory().getStackInSlot(0));
+        if (crystal == null || crystal.points().get(ResearchTag.INTERSTELLAR_ENGINEERING) != 2)
+            throw new IllegalStateException("Missing linked engineering data " + crystal);
+    }
+
+    private static void verifySolar(ServerLevel earth, ServerLevel orbit, UUID owner) {
+        var pos = new BlockPos(8, 250, 8);
+        var sail = (Photovoltaics.Station) form(orbit, pos, Photovoltaics.Array.ENERGETIC.sail.get(), owner);
+        var logic = sail.getRecipeLogic();
+        logic.findAndHandleRecipe();
+        if (logic.isWorking()) throw new IllegalStateException("Dry sail");
+        SatelliteCenterTest.fill(sail, GTMaterials.DistilledWater.getFluid(8));
+        var power = sail.getEnergyContainer();
+        power.changeEnergy(-power.getEnergyStored());
+        var roof = pos.above(2);
+        orbit.setBlockAndUpdate(roof, Blocks.STONE.defaultBlockState());
+        if (sail.createCustomRecipe() != null) throw new IllegalStateException("Covered sail");
+        orbit.removeBlock(roof, false);
+        logic.findAndHandleRecipe();
+        if (!logic.isWorking()) throw new IllegalStateException("Sail failed " + logic.getBestFailureReason());
+        logic.handleRecipeWorking();
+        if (power.getEnergyStored() != 512) throw new IllegalStateException("Sail energy " + power.getEnergyStored());
+        var station = (Photovoltaics.Station) form(earth, pos.above(10), Photovoltaics.Array.VIBRANT.station.get(), owner);
+        if (earth.getSkyDarken() < 11 && station.createCustomRecipe() == null)
+            throw new IllegalStateException("No surface generation in daylight");
+        earth.setBlockAndUpdate(pos.above(12), Blocks.STONE.defaultBlockState());
+        if (station.createCustomRecipe() != null) throw new IllegalStateException("Covered station");
+        var wrong = (Photovoltaics.Station) form(earth, pos.above(20), Photovoltaics.Array.PULSATING.sail.get(), owner);
+        if (wrong.createCustomRecipe() != null) throw new IllegalStateException("Surface sail");
     }
 
     private static void verifyCollector(ServerLevel orbit, UUID owner) {
@@ -132,6 +193,7 @@ final class StationTest {
                 .map(FluidHatchPartMachine.class::cast).findFirst().orElseThrow();
         if (hatch.tank.getFluidInTank(0).getAmount() != 100 || input.getStackInSlot(0).isEmpty())
             throw new IllegalStateException("Probe yield or catalyst");
+        verifyDyson(orbit, owner, receiver, hatch);
         var miner = (StarcoreMiner) form(orbit, pos.above(8), SpaceInfrastructure.STARCORE.get(), owner);
         if (miner.createCustomRecipe() != null) throw new IllegalStateException("Orbital ore exploit");
         var ores = StarcoreMiner.outputs(orbit.getServer().getLevel(SpaceBody.MOON.surface()));
@@ -144,5 +206,44 @@ final class StationTest {
             pos = pos.above(7);
             form(orbit, pos, machine.get(), owner);
         }
+    }
+
+    private static void verifyDyson(ServerLevel orbit, UUID owner, ProbeReceiver probe, FluidHatchPartMachine hatch) {
+        var earth = orbit.getServer().overworld();
+        var data = DysonSphere.get(earth);
+        var silo = (DysonSilo) form(earth, new BlockPos(8, 180, 8), DysonMachines.SILO.get(), owner);
+        var receiver = (DysonReceiver) form(earth, new BlockPos(8, 190, 8), DysonMachines.RECEIVER.get(), owner);
+        if (receiver.createCustomRecipe() != null) throw new IllegalStateException("Empty sphere produced power");
+        var launch = earth.recipeAccess().recipeMap().byType(GTORecipeTypes.DYSON_SPHERE_RECIPES.get())
+                .iterator().next().value();
+        var bus = SatelliteCenterTest.bus(silo, IO.IN).getInventory().storage;
+        bus.insertItem(0, GTOItems.DYSON_SWARM_MODULE.asStack(64), false);
+        var logic = silo.getRecipeLogic();
+        logic.setupRecipe(launch);
+        if (!logic.isWorking() || !bus.getStackInSlot(0).isEmpty()) throw new IllegalStateException("Silo inputs");
+        logic.interruptRecipe();
+        if (data.state(earth).launches() != 0) throw new IllegalStateException("Interrupted launch");
+        bus.insertItem(0, GTOItems.DYSON_SWARM_MODULE.asStack(64), false);
+        logic.setupRecipe(launch);
+        logic.onRecipeFinish();
+        if (data.state(orbit).launches() != 1 || receiver.createCustomRecipe() == null)
+            throw new IllegalStateException("Launch did not reach Earth orbit");
+        var damaged = new DysonSphere.State(201, 100);
+        if (damaged.wear(0).launches() != 200 || damaged.launch(1).damage() != 0 ||
+                damaged.launch(1).launches() != 201 || damaged.power() >= damaged.launch(1).power())
+            throw new IllegalStateException("Sphere wear and repair");
+        data.update(earth, damaged);
+        var ops = com.mojang.serialization.JsonOps.INSTANCE;
+        var saved = DysonSphere.CODEC.encodeStart(ops, data).getOrThrow();
+        if (!DysonSphere.CODEC.parse(ops, saved).getOrThrow().state(orbit).equals(damaged))
+            throw new IllegalStateException("Sphere persistence");
+        var work = probe.getRecipeLogic();
+        work.findAndHandleRecipe();
+        if (!work.isWorking() || receiver.createCustomRecipe() != null) throw new IllegalStateException("Probe lease");
+        work.onRecipeFinish();
+        if (hatch.tank.getFluidInTank(0).getAmount() != 300 || receiver.createCustomRecipe() == null)
+            throw new IllegalStateException("Probe boost or release " + hatch.tank.getFluidInTank(0));
+        data.update(earth, new DysonSphere.State(DysonSphere.LIMIT, 0));
+        if (silo.beforeWorking(launch)) throw new IllegalStateException("Sphere capacity");
     }
 }

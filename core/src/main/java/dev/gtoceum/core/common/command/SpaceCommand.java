@@ -34,6 +34,11 @@ public final class SpaceCommand {
             }
             return 1;
         });
+        command.then(Commands.literal("dyson").executes(ctx -> {
+            var level = ctx.getSource().getLevel();
+            ctx.getSource().sendSuccess(() -> dev.gtoceum.core.api.space.DysonMachines.status(level), false);
+            return 1;
+        }));
         var gases = Commands.literal("gas");
         var target = Commands.argument("player", EntityArgument.player());
         for (var body : SpaceBody.values()) {

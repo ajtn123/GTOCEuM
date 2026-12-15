@@ -11,7 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
 
-/** Zero requests a station workspace, positive tiers an elevator and -1 an open orbital sky. */
+/** Zero requests a station, positive tiers an elevator, -1 an open sky and -2 exclusive Dyson access. */
 public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspaceCondition> {
     public static final MapCodec<SpaceWorkspaceCondition> CODEC = RecordCodecBuilder.mapCodec(i ->
             RecipeCondition.isReverse(i).and(Codec.INT.fieldOf("tier").forGetter(SpaceWorkspaceCondition::tier))
@@ -34,12 +34,19 @@ public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspac
 
     @Override
     public Component getTooltips() {
+        if (tier == -2) return Component.translatable("gtoceum_core.space.dyson_access");
         if (tier == -1) return Component.translatable("gtoceum_core.space.probe_sky");
         return Component.translatable(tier == 0 ? "gtoceum_core.space.workspace" : "gtoceum_core.space.lift", tier);
     }
 
     @Override
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
+        if (tier == -2) {
+            if (!(logic.getMachine() instanceof dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine machine)
+                    || !(machine.getLevel() instanceof net.minecraft.server.level.ServerLevel level)) return false;
+            var data = DysonSphere.get(level);
+            return logic.getLastRecipe() == recipe ? data.claim(level, machine) : data.available(level, machine);
+        }
         if (tier == 0) return StationNode.workspace(logic.getMachine());
         if (tier == -1) return logic.getMachine() instanceof ProbeReceiver receiver && receiver.openSky();
         if (!(logic.getMachine() instanceof ElevatorModuleMachine module)) return false;

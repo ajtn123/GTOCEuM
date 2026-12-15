@@ -67,6 +67,8 @@ public final class GtoceumCore {
         dev.gtoceum.core.api.space.SatelliteCenter.init();
         dev.gtoceum.core.api.space.ElevatorMachines.init();
         dev.gtoceum.core.api.space.SpaceInfrastructure.init();
+        dev.gtoceum.core.api.space.Photovoltaics.init();
+        dev.gtoceum.core.api.space.DysonMachines.init();
         if (hasAE2Fork()) {
             dev.gtoceum.core.ae.CoreAE.register(modBus);
         }
