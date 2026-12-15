@@ -2226,7 +2226,7 @@ public final class MachinePortTest {
         return (switch (height) {
             case 1 -> GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER;
             case 2 -> GTMachines.ENERGY_INPUT_HATCH[components == null ? GTValues.ZPM : GTValues.MAX];
-            default -> GTMachines.MAINTENANCE_HATCH;
+            default -> components == OrbitalComputing.STELLAR ? GTMachines.AUTO_MAINTENANCE_HATCH : GTMachines.MAINTENANCE_HATCH;
         }).get().getBlock().defaultBlockState();
     }
 }

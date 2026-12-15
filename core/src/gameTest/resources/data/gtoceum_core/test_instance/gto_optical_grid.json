@@ -1,7 +1,10 @@
 {
   "type": "minecraft:function",
-  "environment": "minecraft:default",
+  "environment": {
+    "type": "minecraft:all_of",
+    "definitions": ["minecraft:default"]
+  },
   "structure": "gtoceum_core:data_center_room",
-  "max_ticks": 520,
+  "max_ticks": 660,
   "function": "gtoceum_core:gto_optical_grid"
 }
