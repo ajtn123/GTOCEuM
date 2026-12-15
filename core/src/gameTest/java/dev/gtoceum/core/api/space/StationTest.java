@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import appeng.api.config.Actionable;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.blockentity.storage.DriveBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.integration.ae2.machine.MEOutputBusPartMachine;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -25,6 +33,8 @@ import java.util.UUID;
 
 /** Disposable dedicated worlds exercise the real orbit, cross-level travel and ownership checks. */
 final class StationTest {
+    private static final BlockPos LUNAR_DRILL = new BlockPos(8, 192, 8);
+
     private static StationNode place(ServerLevel level, BlockPos pos, MachineDefinition machine, UUID owner) {
         level.setBlockAndUpdate(pos, machine.getBlock().defaultBlockState());
         var node = (StationNode) MetaMachine.getMachine(level, pos);
@@ -196,16 +206,66 @@ final class StationTest {
         verifyDyson(orbit, owner, receiver, hatch);
         var miner = (StarcoreMiner) form(orbit, pos.above(8), SpaceInfrastructure.STARCORE.get(), owner);
         if (miner.createCustomRecipe() != null) throw new IllegalStateException("Orbital ore exploit");
-        var ores = StarcoreMiner.outputs(orbit.getServer().getLevel(SpaceBody.MOON.surface()));
+        var moon = orbit.getServer().getLevel(SpaceBody.MOON.surface());
+        var ores = StarcoreMiner.outputs(moon);
         if (ores.isEmpty() || ores.stream().anyMatch(stack -> stack.getCount() != 65536) ||
                 ores.stream().map(stack -> stack.getItem()).distinct().count() != ores.size())
             throw new IllegalStateException("Incorrect lunar ore set " + ores);
+        var surface = (StarcoreMiner) form(moon, LUNAR_DRILL, SpaceInfrastructure.STARCORE.get(), owner);
+        var power = surface.getEnergyContainer();
+        power.changeEnergy(power.getEnergyCapacity());
+        var drilling = surface.getRecipeLogic();
+        drilling.findAndHandleRecipe();
+        if (!drilling.isWorking()) throw new IllegalStateException("Lunar drill start " + drilling.getBestFailureReason());
+        long before = power.getEnergyStored();
+        for (int tick = 0; tick < 20; tick++) drilling.serverTick();
+        long cost = 20L * GTValues.VA[GTValues.MAX];
+        if (before - power.getEnergyStored() != cost)
+            throw new IllegalStateException("Lunar drill power " + (before - power.getEnergyStored()));
+        power.changeEnergy(-power.getEnergyStored());
+        var buffered = new java.util.HashMap<net.minecraft.world.item.Item, Long>();
+        for (var part : surface.getParts()) {
+            if (part instanceof MEOutputBusPartMachine bus)
+                bus.storageIterator().forEachRemaining(entry ->
+                        buffered.merge(((AEItemKey) entry.getKey()).getItem(), entry.getLongValue(), Long::sum));
+        }
+        if (buffered.size() != ores.size() || ores.stream().anyMatch(ore -> buffered.getOrDefault(ore.getItem(), 0L) != 65536L))
+            throw new IllegalStateException("Lunar drill ME output " + buffered + " expected " + ores.size());
+        GtoceumCore.LOGGER.info("Starcore ME buffer received {} lunar ores at 65536 each", ores.size());
         pos = pos.above(8);
         for (var machine : java.util.List.of(SpaceInfrastructure.SMELTER, SpaceInfrastructure.FORGE,
                 SpaceInfrastructure.NANO, SpaceInfrastructure.DRONES, SpaceInfrastructure.BIO, SpaceInfrastructure.PRINTER)) {
             pos = pos.above(7);
             form(orbit, pos, machine.get(), owner);
         }
+    }
+
+    /** Connect the loaded output bus only after checking its offline buffer. */
+    static Runnable connectDrive(ServerLevel moon) {
+        moon.setChunkForced(0, 0, true);
+        var surface = (StarcoreMiner) MetaMachine.getMachine(moon, LUNAR_DRILL);
+        var bus = surface.getParts().stream().filter(MEOutputBusPartMachine.class::isInstance)
+                .map(MEOutputBusPartMachine.class::cast).filter(b -> b.storageIterator().hasNext()).findFirst().orElseThrow();
+        var side = java.util.Arrays.stream(net.minecraft.core.Direction.values()).filter(dir ->
+                moon.isEmptyBlock(bus.getBlockPos().relative(dir)) && moon.isEmptyBlock(bus.getBlockPos().relative(dir, 2)))
+                .findFirst().orElseThrow();
+        bus.setFrontFacing(side);
+        var pos = bus.getBlockPos().relative(side);
+        moon.setBlockAndUpdate(pos.relative(side), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+        moon.setBlockAndUpdate(pos, AEBlocks.DRIVE.block().defaultBlockState());
+        var drive = (DriveBlockEntity) moon.getBlockEntity(pos);
+        drive.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_256K.stack());
+        var ores = StarcoreMiner.outputs(moon);
+        return () -> {
+            var cell = drive.getCellInventory(0);
+            if (!bus.isOnline() || cell == null || bus.storageIterator().hasNext())
+                throw new IllegalStateException("Starcore export incomplete, online=" + bus.isOnline());
+            for (var ore : ores) {
+                long stored = cell.extract(AEItemKey.of(ore), Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
+                if (stored != 65536) throw new IllegalStateException("Cell stored " + stored + " of " + ore);
+            }
+            GtoceumCore.LOGGER.info("Starcore ME cell verified {} ore blocks", 65536L * ores.size());
+        };
     }
 
     private static void verifyDyson(ServerLevel orbit, UUID owner, ProbeReceiver probe, FluidHatchPartMachine hatch) {

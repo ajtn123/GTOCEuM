@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 71 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 70 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -2718,6 +2718,15 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("data_disc"))
+                .inputItems(CustomTags.LV_CIRCUITS, 2)
+                .inputItems(TagPrefix.plate, GTMaterials.Silver)
+                .inputItems(TagPrefix.foil, GTMaterials.Polyethylene, 8)
+                .inputFluids(GTMaterials.PolyvinylChloride, 144)
+                .outputItems(GTOItems.DATA_DISC)
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_tower_frame"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Steel)

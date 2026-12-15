@@ -6,18 +6,26 @@ import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import com.mojang.serialization.JsonOps;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
@@ -51,6 +59,59 @@ public final class SpaceProgressionTest {
     }
 
     public static void check(GameTestHelper helper) {
+        var pos = new BlockPos(8, 2, 8);
+        helper.setBlock(pos, GTMachines.SCANNER[GTValues.HV].get().getBlock());
+        helper.runAfterDelay(2, () -> {
+            checkPrinting(helper, (SimpleTieredMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos)));
+            checkProgression(helper);
+        });
+    }
+
+    private static void checkPrinting(GameTestHelper helper, SimpleTieredMachine scanner) {
+        var recipes = helper.getLevel().recipeAccess().recipeMap();
+        var blank = GTOItems.DATA_DISC.asStack();
+        var discs = new java.util.HashMap<Item, ItemStack>();
+        for (var holder : recipes.byType(GTORecipeTypes.SCANNER_RECIPES.get())) {
+            var recipe = holder.value();
+            for (var disc : RecipeHelper.getOutputItems(recipe)) {
+                if (!disc.is(blank.getItem())) continue;
+                var inputs = RecipeHelper.getInputItems(recipe);
+                var sample = inputs.stream().filter(stack -> !stack.is(blank.getItem())).findFirst().orElseThrow();
+                helper.assertTrue(ItemStack.isSameItemSameComponents(
+                        disc, ComponentPrinting.program(sample)), "Wrong disc " + recipe.id);
+                discs.put(sample.getItem(), disc);
+            }
+        }
+        helper.assertTrue(discs.size() >= 6, "Missing component scans");
+        var sample = discs.keySet().iterator().next();
+        var logic = scanner.getRecipeLogic();
+        scanner.energyContainer.changeEnergy(scanner.energyContainer.getEnergyCapacity());
+        scanner.importItems.setStackInSlot(0, blank.copy());
+        scanner.importItems.setStackInSlot(1, sample.getDefaultInstance());
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking(), "Component scan failed " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        var programmed = scanner.exportItems.getStackInSlot(0).copy();
+        helper.assertTrue(ItemStack.isSameItemSameComponents(programmed, discs.get(sample)), "Scanner wrote the wrong disc");
+        scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
+        scanner.importItems.setStackInSlot(0, programmed);
+        scanner.importItems.setStackInSlot(1, sample.getDefaultInstance());
+        logic.findAndHandleRecipe();
+        helper.assertFalse(logic.isWorking(), "Scanner overwrote a programmed disc");
+        for (var holder : recipes.byType(GTORecipeTypes.THREE_DIMENSIONAL_PRINTER_RECIPES.get())) {
+            var recipe = holder.value();
+            var output = RecipeHelper.getOutputItems(recipe).getFirst();
+            var disc = discs.remove(output.getItem());
+            if (disc == null) continue;
+            var input = recipe.getInputContents(ItemRecipeCapability.CAP).getFirst();
+            var selector = ItemRecipeCapability.CAP.of(input.content());
+            helper.assertTrue(input.chance() == 0 && selector.test(disc) && !selector.test(blank)
+                    && discs.values().stream().noneMatch(selector::test), "Printer selector " + recipe.id);
+        }
+        helper.assertTrue(discs.isEmpty(), "Missing printer recipes " + discs.keySet());
+    }
+
+    private static void checkProgression(GameTestHelper helper) {
         var recipes = helper.getLevel().recipeAccess().recipeMap();
         var components = new java.util.HashSet<net.minecraft.world.item.Item>();
         for (var tier : java.util.List.of(OrbitalComputing.NICH, OrbitalComputing.GWCA, OrbitalComputing.STELLAR)) {

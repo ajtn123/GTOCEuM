@@ -156,7 +156,7 @@ def port():
                     f'builder("{item_id}").properties(p -> p.component(GTDataComponents.DATA_ITEM, '
                     'new DataItem(true, 256))).register()')
             continue
-        if typ == 'DataCrystalItem' and helper == 'item':
+        if typ in ('DataCrystalItem', 'DiscItem') and helper == 'item':
             declare(field, string(args[0]), f'builder("{string(args[0])}").properties(p -> p.stacksTo(1)).register()')
         elif typ == 'Item' and helper in SIMPLE_HELPERS and not chain:
             declare(field, string(args[0]), f'item("{string(args[0])}")')
@@ -235,6 +235,8 @@ def resources(ids, tags):
         text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
         if item_id == 'optical_data_stick':
             text = text.replace(f'{NS}:item/optical_data_stick', 'gtceu:item/data_stick')
+        if item_id == 'data_disc':
+            text = text.replace(f'{NS}:item/data_disc', 'minecraft:item/music_disc_wait')
         out.json(models / f'{item_id}.json', json.loads(text))
         out.json(definitions / f'{item_id}.json',
                    {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})

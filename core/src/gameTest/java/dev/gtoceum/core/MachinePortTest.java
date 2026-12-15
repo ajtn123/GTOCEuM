@@ -2048,7 +2048,22 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
-            if (definition == dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.get() ||
+            if (controller instanceof com.gregtechceu.gtceu.common.machine.multiblock.electric.FluidDrillMachine rig &&
+                    pos.getY() == posController.getY()) {
+                var side = controller.getFrontFacing().getClockWise();
+                state = com.gregtechceu.gtceu.common.machine.multiblock.electric.FluidDrillMachine
+                        .getCasingState(rig.getTier()).defaultBlockState();
+                if (pos.equals(posController.relative(side)))
+                    state = GTMachines.ENERGY_INPUT_HATCH[rig.getTier()].get().getBlock().defaultBlockState();
+                if (pos.equals(posController.relative(side.getOpposite())))
+                    state = GTMachines.FLUID_EXPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+            } else if (controller instanceof dev.gtoceum.core.api.space.StarcoreMiner) {
+                if (PartAbility.EXPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = com.gregtechceu.gtceu.common.data.machines.GTAEMachines.ITEM_EXPORT_BUS_ME.get()
+                            .getBlock().defaultBlockState();
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.MAX].get().getBlock().defaultBlockState();
+            } else if (definition == dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.get() ||
                     controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
                     controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||

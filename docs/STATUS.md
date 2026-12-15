@@ -10,15 +10,15 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record assembly line templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Four sampling paths still need host machines or modules.
 
-At the [space progression](core-port.md#space-progression) checkpoint, all 64 GameTests passed in standalone core and both staged profiles. Core emitted 5,517 recipe IDs. Stellaris 2.0.11 retained 5,572 IDs across reload and 2.1.0-alpha-1 retained 5,573. Diagnostics reported nine known errors and 10 core or 11 pack lookup conflicts.
+At the [space progression](core-port.md#space-progression) checkpoint, all 64 GameTests passed in standalone core and both staged profiles. Core emitted 5,776 recipe IDs. Stellaris 2.0.11 retained 5,831 IDs across reload and 2.1.0-alpha-1 retained 5,832. Diagnostics reported nine known errors and 10 core or 11 pack lookup conflicts.
 
 ## Remaining work across the project
 
-Two Stellar arrays and two chained switches sustained 98,304 CWU/t of capacity for 400 server ticks. A two-launch Dyson receiver fed the grid and four mixers produced PCB coolant. The test meters distribution and supplies raw ingredients.
+Component printers use scanner-programmed discs. The dedicated tests run MV drilling rigs and transfer a full lunar Starcore cycle into a 256k ME cell. Two Stellar arrays and two chained switches sustained 98,304 CWU/t of capacity for 400 server ticks. A two-launch Dyson receiver fed the grid and four mixers produced PCB coolant. The test meters distribution and supplies raw ingredients.
 
 | Area | Remaining work |
 | --- | --- |
-| [Space and world generation](forks/stellaris.md) | Add optional photovoltaic mana output. Check high-tier Starcore Miner output storage and exercise bedrock drilling in dedicated worlds. |
+| [Space and world generation](forks/stellaris.md) | Add optional photovoltaic mana output. Check full-cell recovery during sustained Starcore mining and bedrock vein depletion. |
 | Space travel and survival | Check [planet selection, satellite and elevator controls](core-port.md#space-progression) by hand. Check suit warnings and shelter behavior in the client. Complete the star map, research and quests. |
 | [Research](core-port.md#research) | Exercise template export through optical data banks. Connect storage, thermal, biology and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
 | [Machine framework](core-port-machines.md) | Extend threaded scheduling and grouped inputs to other controllers. Implement optional structure modules, heat and overclocking rules, nanite modules, missing hatches and recovery of interrupted inputs. |

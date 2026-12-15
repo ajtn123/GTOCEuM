@@ -151,7 +151,7 @@ The optical data stick uses GregTech's data stick texture. Items that still refe
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 623 items, including the optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 624 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 5,572 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,573 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 5,831 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,832 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -432,7 +432,7 @@ Place a docking module directly beside the Planetary Gas Collector controller. I
 
 The same docking rule applies to the Space Drone Dock, Orbital Smelting Facility, Orbital Fine Materials Factory, Orbital Nanoprecision Processing Chamber, Space Bio Research Module and Space 3D Printer. Each controller needs its own hatches and power. The smelter uses a heating coil. Its blast and alloy blast modes accept only zero-gravity recipes. The bio module switches between biochemical reactions, incubation and bio research.
 
-The 3D printers use molten component materials in a cleanroom. Circuits 1–6 select the motor enclosure, pump barrel, piston housing, emitter base, sensor casing and field generator casing respectively. Circuits stand in for programmed data discs. The compact controllers use new crafting recipes in the elevator assembler.
+Both 3D printers require a cleanroom, a programmed Data Disc and the matching molten material. Assemble a blank disc from two LV circuits, a silver plate, eight polyethylene foils and 144 mB PVC. Make the first component from bent plates in the Laser Welder. Scan the sample and blank disc together. The scanner consumes both and writes the exact component and material to the disc. The printer keeps the disc for reuse. The six shapes are motor enclosures, pump barrels, piston housings, emitter bases, sensor casings and field generator casings. The compact controllers use new crafting recipes in the elevator assembler.
 
 #### Photovoltaics
 
@@ -482,7 +482,7 @@ The fixture provides startup energy, two launches, Gelid Cryotheum and mixer ing
 
 Place the Space Probe Receiver in orbit and keep a 9×9 area above the roof clear. Insert a reusable probe and select circuit 1 for Heavy Lepton Mixture, 2 for Starlight or 3 for Cosmic Element. Higher circuits require higher probe tiers. The six base recipes work independently of a station. With exclusive access to a sphere of at least 200 launches, output is multiplied by the number of complete groups of 100 launches. A busy sphere leaves the base recipes available.
 
-The Starcore Miner reads the current dimension's GregTech vein registry. Each 20-tick cycle at MAX voltage requests space for 65,536 standard ore blocks per distinct material. Use bulk output storage. Dimensions without eligible veins leave the miner idle.
+The Starcore Miner reads the current dimension's GregTech vein registry. Each 20-tick cycle at MAX voltage requests space for 65,536 standard ore blocks per distinct material. Use an ME Output Bus facing a powered drive. A dedicated lunar test first checks the disconnected bus, then connects the network and verifies 1,376,256 blocks across 21 materials in a single 256k ME item cell. Dimensions without eligible veins leave the miner idle.
 
 For passenger travel, place an elevator connector in a powered orbital station at the same X and Z as the elevator controller. Keep two blocks clear above the connector and provide a clear landing with solid footing in front of the elevator. Sneak and right-click an endpoint with an empty hand. The link rejects duplicate endpoints, blocked landings, foreign teams and inactive machinery. The transfer uses the running elevator and consumes no rocket fuel. Keep the other end loaded so its energy and structure state are current.
 
@@ -492,7 +492,7 @@ With Stellaris 2.1, core registers 305 ore variants across 11 host stones and lo
 
 `port_space_ores.py` expands 44 GTOCore vein definitions into 104 entries for 12 destinations, or 92 entries without Mars. Each worldgen layer targets one dimension. Barnarda C uses ordinary stone and Glacio also accepts deepslate. The Far Orbits integration removes 12 standalone ore features from five biomes on Glacio, Mercury and Venus. Only newly generated chunks pick up these changes.
 
-Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. This samples one seed and does not run a drilling machine.
+Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. Each destination test forms an MV Fluid Drilling Rig, runs a 20-tick cycle and checks its energy use, fluid identity and yield. The Glacio rig must stay idle. Both profiles passed on seeds 271828 and 314159.
 
 ### Electrochemistry
 

@@ -30,7 +30,6 @@
 //     MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
 //   DimensionDataItem: DIMENSION_DATA.
-//   DiscItem: DATA_DISC.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
 //   HeatInsulationArmorItem: HEAT_INSULATION_HELMET, HEAT_INSULATION_CHESTPLATE, HEAT_INSULATION_LEGGINGS,
 //     HEAT_INSULATION_BOOTS.
@@ -111,6 +110,7 @@ public final class GTOItems {
     public static final ItemEntry<Item> GRINDBALL_ALUMINIUM = builder("grindball_aluminium")
             .properties(p -> p.stacksTo(1).durability(100)).register();
     public static final ItemEntry<Item> OPTICAL_DATA_STICK = builder("optical_data_stick").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
+    public static final ItemEntry<Item> DATA_DISC = builder("data_disc").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> NEURAL_MATRIX = builder("neural_matrix").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
     public static final ItemEntry<Item> ATOMIC_ARCHIVES = builder("atomic_archives").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
     public static final ItemEntry<Item> OBSIDIAN_MATRIX = builder("obsidian_matrix").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();

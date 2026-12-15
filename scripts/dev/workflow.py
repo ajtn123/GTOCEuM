@@ -61,8 +61,12 @@ def verify_flight(run, dev):
         print('Survival flight passed')
 
 
-def verify_space(run, dev):
+def verify_space(run, dev, seed):
+    if not -(1 << 63) <= seed < (1 << 63):
+        raise ValueError("World seed must fit a signed 64-bit integer")
     name = 'verify-space' + ('-dev' if dev else '')
+    if seed != 271828:
+        name += f'-{seed}'
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
     if not eula.exists() or 'eula=true' not in eula.read_text().splitlines():
         raise ValueError(f'No accepted development server EULA at {eula}')
@@ -72,11 +76,11 @@ def verify_space(run, dev):
             shutil.copytree(run / 'server' / folder, server / folder)
         shutil.copyfile(eula, server / 'eula.txt')
         (server / 'server.properties').write_text(
-            'server-ip=127.0.0.1\nserver-port=0\nlevel-seed=271828\nview-distance=3\nsimulation-distance=3\n')
+            f'server-ip=127.0.0.1\nserver-port=0\nlevel-seed={seed}\nview-distance=3\nsimulation-distance=3\n')
         text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true'], name)
         for line in text.splitlines():
             if any(marker in line for marker in ('Space sample ', 'Space worlds failed', 'Space flight passed',
-                                                  'Space station and elevator passed')):
+                                                  'Starcore ME cell verified', 'Space station and elevator passed')):
                 print(line.split(']: ')[-1])
         if 'Space worlds passed' not in text:
             raise ValueError(f"World verification did not pass. See local/dev/{name}.log")
@@ -105,7 +109,7 @@ def verify(args):
         if args.command == 'verify-flight':
             return verify_flight(run, args.stellaris_dev)
         if args.command == 'verify-space':
-            return verify_space(run, args.stellaris_dev)
+            return verify_space(run, args.stellaris_dev, args.seed)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
             raise ValueError("No staged mods for the current pack index. Run verify-pack without --reuse.")
         tasks.extend([f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true'])
@@ -188,6 +192,8 @@ def main():
     parser = argparse.ArgumentParser(prog=f'dev.ps1 {command}')
     parser.set_defaults(command=command)
     if command.startswith('verify-'):
+        if command == 'verify-space':
+            parser.add_argument('--seed', type=int, default=271828, help='dedicated world seed (default 271828)')
         if command not in ('verify-space', 'verify-flight'):
             parser.add_argument('test', nargs='?', help='exact test ID without namespace')
         if command in ('verify-pack', 'verify-space', 'verify-flight'):
