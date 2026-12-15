@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 90 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 89 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -218,6 +218,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("fiber_extruder"), MultiBlockH.FIBER_EXTRUDER.asStack(), "ABA", "CDC", "EDE", 'A', new MaterialEntry(TagPrefix.plateDouble, GTOMaterials.StainlessSteel316), 'B', CustomTags.EV_CIRCUITS, 'C', GTItems.ELECTRIC_MOTOR_EV.asStack(), 'D', new MaterialEntry(TagPrefix.plateDouble, GTOMaterials.AluminumAlloy7050), 'E', GTOItems.SPOOLS_MICRO.asStack());
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("pigment_mixer"), new ItemStack(dev.gtoceum.core.common.data.machines.MultiBlockI.PIGMENT_MIXER.asItem()), "ABA", "CDC", "EEE", 'A', new MaterialEntry(TagPrefix.pipeQuadrupleFluid, GTOMaterials.GraphiteCopperComposite), 'B', new MaterialEntry(TagPrefix.rotor, GTMaterials.TungstenSteel), 'C', GTItems.FLUID_REGULATOR_IV.asStack(), 'D', GTMachines.MIXER[GTValues.IV].asStack(), 'E', GTItems.FLUID_CELL_LARGE_TUNGSTEN_STEEL.asStack());
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("reinforced_obsidian"), new ItemStack(GTOBlocks.REINFORCED_OBSIDIAN.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.bolt, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.rod, GTOMaterials.DarkSteel), 'C', new MaterialEntry(TagPrefix.rock, GTMaterials.Obsidian));
 

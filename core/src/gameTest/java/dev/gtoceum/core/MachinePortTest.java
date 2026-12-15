@@ -102,6 +102,9 @@ import dev.gtoceum.core.common.data.machines.MultiBlockB;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.data.machines.MultiBlockI;
+import dev.gtoceum.core.common.machine.multiblock.electric.DissolvingTankMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiologicalExtractionMachine;
 import dev.gtoceum.core.common.data.machines.MultiBlockF;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -131,6 +134,7 @@ import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.machine.multiblock.storage.WirelessEnergySubstationMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import dev.gtoceum.core.common.machine.multiblock.noenergy.HarmonyMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
@@ -235,6 +239,12 @@ public final class MachinePortTest {
                     MachinePortTest::checkAlgaeFarm);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_greenhouse"),
                     MachinePortTest::checkGreenhouse);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_processing_tanks"),
+                    MachinePortTest::checkProcessingTanks);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_pigment_mixer"),
+                    MachinePortTest::checkPigmentMixer);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_harmony"),
+                    MachinePortTest::checkHarmony);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification"),
                     MachinePortTest::checkWaterPurification);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification_upper"),
@@ -996,6 +1006,116 @@ public final class MachinePortTest {
         var water = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(recipe).getFirst();
         helper.assertTrue(water.is(net.minecraft.world.level.material.Fluids.WATER) && water.getAmount() == expected,
                 "The pump makes " + expected + " mB of water, made " + water.getAmount());
+        helper.succeed();
+    }
+
+    private static void checkProcessingTanks(GameTestHelper helper) {
+        var digester = (dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine)
+                form(helper, MultiBlockB.DIGESTION_TANK.get(), new BlockPos(5, 2, 2));
+        helper.assertTrue(digester.isFormed(), "Digestion tank " + digester.getDefaultPatternState().getErrors());
+        int heat = digester.getTemperature();
+        for (int delta = 0; delta <= 1; delta++) {
+            var recipe = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
+                    .blastFurnaceTemp(heat + delta).duration(20).build();
+            helper.assertTrue((digester.rejectRecipe(recipe) == null) == (delta == 0), "Digestion coil limit");
+        }
+        var tank = (DissolvingTankMachine) form(helper, MultiBlockD.DISSOLVING_TANK.get(), new BlockPos(15, 2, 3));
+        helper.assertTrue(tank.isFormed(), "Dissolving tank " + tank.getDefaultPatternState().getErrors());
+        helper.assertTrue(DissolvingTankMachine.balanced(60000, 5000, 30000, 2500) &&
+                !DissolvingTankMachine.balanced(60000, 5001, 30000, 2500) &&
+                !DissolvingTankMachine.balanced(0, 0, 30000, 2500) &&
+                DissolvingTankMachine.balanced(Long.MAX_VALUE, Long.MAX_VALUE, 120000, 120000),
+                "Dissolving tank must compare the full batch without overflow or rounding");
+        var feed = tank.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        var batch = helper.getLevel().getServer().getRecipeManager().recipeMap()
+                .byType(GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES.get()).stream().map(holder -> holder.value())
+                .filter(r -> r.id.getPath().endsWith("/rhenium_sulfuric_solution")).findFirst().orElseThrow();
+        feed.fill(GTOMaterials.MolybdenumFlue.getFluid(30000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(tank.doModifyRecipe(batch) == null, "Missing solvent must prevent startup");
+        feed.fill(GTMaterials.Water.getFluid(2500), IFluidHandler.FluidAction.EXECUTE);
+        var balanced = tank.doModifyRecipe(batch);
+        helper.assertTrue(balanced != null && !balanced.outputs.isEmpty(), "Balanced fluid hatch");
+        feed.fill(GTMaterials.Water.getFluid(1), IFluidHandler.FluidAction.EXECUTE);
+        var spoiled = tank.doModifyRecipe(batch);
+        helper.assertTrue(spoiled != null && spoiled.outputs.isEmpty() && !spoiled.inputs.isEmpty() &&
+                !batch.outputs.isEmpty(), "An extra mB spoils only the current batch and retains its cost");
+        var extractor = (BiologicalExtractionMachine) form(helper, MultiBlockC.BIOCHEMICAL_EXTRACTION.get(),
+                new BlockPos(27, 2, 17));
+        helper.assertTrue(extractor.isFormed(), "Extraction controller " + extractor.getDefaultPatternState().getErrors());
+        helper.assertTrue(BiologicalExtractionMachine.stage(99) == null &&
+                BiologicalExtractionMachine.stage(100) == dev.gtoceum.core.common.data.GTOFluids.CLOUD_SEED_CONCENTRATED.getSource() &&
+                BiologicalExtractionMachine.stage(300) == dev.gtoceum.core.common.data.GTOFluids.FIRE_WATER.getSource() &&
+                BiologicalExtractionMachine.stage(400) == dev.gtoceum.core.common.data.GTOFluids.VAPOR_OF_LEVITY.getSource() &&
+                BiologicalExtractionMachine.stage(401) == null, "Extraction startup stages");
+        helper.succeed();
+    }
+
+    private static void checkHarmony(GameTestHelper helper) {
+        var eye = (HarmonyMachine) form(helper, MultiBlockD.EYE_OF_HARMONY.get(), new BlockPos(26, 20, 6));
+        helper.assertTrue(eye.isFormed(), "Eye of Harmony " + eye.getDefaultPatternState().getErrors());
+        var owner = java.util.UUID.randomUUID();
+        eye.setOwnerUUID(owner);
+        var account = new com.gregtechceu.gtceu.common.machine.owner.PlayerOwner(owner);
+        var cost = HarmonyMachine.cost(1, 1);
+        var grid = WirelessGrid.get(helper.getLevel());
+        var provider = new WirelessGrid.Provider() {
+            private java.math.BigInteger charge = cost.subtract(java.math.BigInteger.ONE);
+            private final WirelessGrid.Budget limit = new WirelessGrid.Budget();
+            public BlockPos position() { return eye.getBlockPos().above(40); }
+            public com.gregtechceu.gtceu.common.machine.owner.MachineOwner owner() { return account; }
+            public int tier() { return GTValues.UV; }
+            public long throughput() { return Long.MAX_VALUE; }
+            public java.math.BigInteger capacity() { return java.math.BigInteger.valueOf(Long.MAX_VALUE); }
+            public java.math.BigInteger stored() { return charge; }
+            public void store(java.math.BigInteger amount) { charge = amount; }
+            public WirelessGrid.Budget budget() { return limit; }
+        };
+        var buses = eye.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).map(ItemBusPartMachine::getInventory).toList();
+        var input = buses.stream().filter(b -> b.getHandlerIO() == IO.IN).findFirst().orElseThrow().storage;
+        var output = buses.stream().filter(b -> b.getHandlerIO() == IO.OUT).findFirst().orElseThrow().storage;
+        input.setStackInSlot(0, com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1));
+        // Isolate the real startup cost and advancement from bulk gas storage and ore randomness.
+        var first = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
+                .addData(GTORecipeDataKeys.TIER, 1).inputItems(Items.STONE).outputItems(Items.COBBLESTONE)
+                .duration(10).build();
+        var second = first.copy();
+        second.data = first.data.copy();
+        second.data.putInt(GTORecipeDataKeys.TIER, 2);
+        var logic = eye.getRecipeLogic();
+        int count = HarmonyMachine.runsToAdvance(1);
+        grid.connect(provider);
+        try {
+            input.setStackInSlot(1, new ItemStack(Items.STONE));
+            for (int slot = 0; slot < output.getSlots(); slot++)
+                output.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
+            helper.assertTrue(!logic.checkMatchedRecipeAvailable(first) &&
+                    provider.stored().equals(cost.subtract(java.math.BigInteger.ONE)) &&
+                    input.getStackInSlot(1).is(Items.STONE), "A full output bus must prevent any startup debit");
+            for (int slot = 0; slot < output.getSlots(); slot++) output.setStackInSlot(slot, ItemStack.EMPTY);
+            helper.assertTrue(!logic.checkMatchedRecipeAvailable(first) && provider.stored().signum() == 0 &&
+                    input.getStackInSlot(1).is(Items.STONE), "Partial prepayment must preserve the input");
+            provider.store(cost.multiply(java.math.BigInteger.valueOf(count - 1)).add(java.math.BigInteger.ONE));
+            for (int run = 1; run <= count; run++) {
+                helper.assertTrue(eye.doModifyRecipe(second) == null, "Early tier unlock before run " + run);
+                input.setStackInSlot(1, new ItemStack(Items.STONE));
+                helper.assertTrue(logic.checkMatchedRecipeAvailable(first), "Paid simulation " + run);
+                logic.onRecipeFinish();
+                logic.resetRecipeLogic();
+            }
+            helper.assertTrue(provider.stored().signum() == 0 && eye.doModifyRecipe(second) != null &&
+                    output.getStackInSlot(0).getCount() == count, "Incorrect payment, output or tier advancement");
+        } finally {
+            grid.disconnect(provider);
+        }
+        helper.succeed();
+    }
+
+    private static void checkPigmentMixer(GameTestHelper helper) {
+        var mixer = form(helper, MultiBlockI.PIGMENT_MIXER.get(), new BlockPos(26, 4, 5));
+        helper.assertTrue(mixer.isFormed(), "Pigment mixer " + mixer.getDefaultPatternState().getErrors());
         helper.succeed();
     }
 
@@ -2811,6 +2931,7 @@ public final class MachinePortTest {
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                     state = GTMachines.ENERGY_INPUT_HATCH[GTValues.MAX].get().getBlock().defaultBlockState();
             } else if (definition == MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get() ||
+                    definition == MultiBlockD.DISSOLVING_TANK.get() ||
                     definition == MultiBlockC.POLYMER_TWISTING_MODULE.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock().defaultBlockState();
@@ -2834,6 +2955,7 @@ public final class MachinePortTest {
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
             } else if (definition == MultiBlockD.FISSION_REACTOR.get() ||
+                    definition == MultiBlockD.EYE_OF_HARMONY.get() ||
                     definition == MultiBlockH.FAST_NEUTRON_BREEDER_REACTOR.get() ||
                     controller instanceof dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine ||
                     controller instanceof dev.gtoceum.core.api.space.SpaceElevatorMachine ||

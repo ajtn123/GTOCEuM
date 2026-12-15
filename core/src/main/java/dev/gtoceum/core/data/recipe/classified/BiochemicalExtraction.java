@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -54,9 +54,41 @@ final class BiochemicalExtraction {
                 .EUt(30)
                 .save(CoreRecipes.output());
 
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("mycgene"))
+                .notConsumable(dev.gtoceum.core.api.registry.CoreItems.PYGRO_SAMPLE.asItem())
+                .inputFluids(GTOMaterials.RapidlyReplicatingAnimalCells, 1000)
+                .inputFluids(GTOMaterials.DNAExtractionBuffer, 100)
+                .outputFluids(GTOMaterials.MycGene.getFluid(100))
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("oct4gene"))
+                .notConsumable(dev.gtoceum.core.api.registry.CoreItems.PYGRO_BRUTE_SAMPLE.asItem())
+                .inputFluids(GTOMaterials.RapidlyReplicatingAnimalCells, 1000)
+                .inputFluids(GTOMaterials.DNAExtractionBuffer, 100)
+                .outputFluids(GTOMaterials.Oct4Gene.getFluid(100))
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("sox2gene"))
+                .notConsumable(dev.gtoceum.core.api.registry.CoreItems.MOGLER_SAMPLE.asItem())
+                .inputFluids(GTOMaterials.RapidlyReplicatingAnimalCells, 1000)
+                .inputFluids(GTOMaterials.DNAExtractionBuffer, 100)
+                .outputFluids(GTOMaterials.Sox2Gene.getFluid(100))
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("kfl4gene"))
+                .notConsumable(dev.gtoceum.core.api.registry.CoreItems.SULFUR_CREEPER_SAMPLE.asItem())
+                .inputFluids(GTOMaterials.RapidlyReplicatingAnimalCells, 1000)
+                .inputFluids(GTOMaterials.DNAExtractionBuffer, 100)
+                .outputFluids(GTOMaterials.Kfl4Gene.getFluid(100))
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
 

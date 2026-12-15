@@ -245,6 +245,12 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    # The mixer uses ordinary electric processing with a perfect overclock. Its colored pools are visual.
+    if source == 'machines/MultiBlockI.java':
+        text = text.replace('PigmentMixer::new', 'dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine::new')
+        text = text.replace('.recipeModifier(RecipeModifier.PERFECT_OVERCLOCKING)', '.perfectOverclock()')
+    text = re.sub(r'\.renderer\((?:Multi)?FluidRenderer\.create\(([^;]*?)\)\)\s*\.hasTESR\(true\)',
+                  r'.workableCasingRenderer(\1)', text)
     text = re.sub(r'\.renderer\(\(\) -> new ArrayMachineRenderer\(([^\n]+)\)\)',
                   r'.workableCasingRenderer(\1)', text)
     if source == 'machines/MultiBlockD.java':

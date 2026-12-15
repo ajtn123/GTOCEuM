@@ -20,6 +20,7 @@ src/main/resources/assets/gtoceum_core/blockstates/auto_configuration_maintenanc
 src/main/resources/assets/gtoceum_core/blockstates/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/blockstates/bio_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/blockstates/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/blockstates/bioengineering_module.json
 src/main/resources/assets/gtoceum_core/blockstates/biology_data_holder.json
@@ -59,10 +60,12 @@ src/main/resources/assets/gtoceum_core/blockstates/dataunit_scanning_station.jso
 src/main/resources/assets/gtoceum_core/blockstates/decay_hastener.json
 src/main/resources/assets/gtoceum_core/blockstates/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/desulfurizer.json
+src/main/resources/assets/gtoceum_core/blockstates/digestion_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/digital_miner.json
 src/main/resources/assets/gtoceum_core/blockstates/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/blockstates/disassembly.json
 src/main/resources/assets/gtoceum_core/blockstates/dissolution_core.json
+src/main/resources/assets/gtoceum_core/blockstates/dissolving_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/blockstates/drawing_tower.json
 src/main/resources/assets/gtoceum_core/blockstates/drilling_control_center.json
@@ -530,6 +533,7 @@ src/main/resources/assets/gtoceum_core/blockstates/ph_neutralization_purificatio
 src/main/resources/assets/gtoceum_core/blockstates/ph_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/blockstates/physical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/blockstates/pigment_mixer.json
 src/main/resources/assets/gtoceum_core/blockstates/planet_core_drilling.json
 src/main/resources/assets/gtoceum_core/blockstates/planetary_gas_collector.json
 src/main/resources/assets/gtoceum_core/blockstates/plasma_centrifuge.json
@@ -989,6 +993,7 @@ src/main/resources/assets/gtoceum_core/items/auto_configuration_maintenance_hatc
 src/main/resources/assets/gtoceum_core/items/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/items/bio_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/items/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/items/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/items/bioengineering_module.json
 src/main/resources/assets/gtoceum_core/items/biology_data_holder.json
@@ -1028,10 +1033,12 @@ src/main/resources/assets/gtoceum_core/items/dataunit_scanning_station.json
 src/main/resources/assets/gtoceum_core/items/decay_hastener.json
 src/main/resources/assets/gtoceum_core/items/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/items/desulfurizer.json
+src/main/resources/assets/gtoceum_core/items/digestion_tank.json
 src/main/resources/assets/gtoceum_core/items/digital_miner.json
 src/main/resources/assets/gtoceum_core/items/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/items/disassembly.json
 src/main/resources/assets/gtoceum_core/items/dissolution_core.json
+src/main/resources/assets/gtoceum_core/items/dissolving_tank.json
 src/main/resources/assets/gtoceum_core/items/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/items/drawing_tower.json
 src/main/resources/assets/gtoceum_core/items/drilling_control_center.json
@@ -1499,6 +1506,7 @@ src/main/resources/assets/gtoceum_core/items/ph_neutralization_purification_unit
 src/main/resources/assets/gtoceum_core/items/ph_sensor.json
 src/main/resources/assets/gtoceum_core/items/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/items/physical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/items/pigment_mixer.json
 src/main/resources/assets/gtoceum_core/items/planet_core_drilling.json
 src/main/resources/assets/gtoceum_core/items/planetary_gas_collector.json
 src/main/resources/assets/gtoceum_core/items/plasma_centrifuge.json
@@ -2017,6 +2025,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig
 src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction.json
+src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_reaction/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_reaction/part_1.json
@@ -2083,6 +2096,10 @@ src/main/resources/assets/gtoceum_core/models/block/machine/circuit_assembly_lin
 src/main/resources/assets/gtoceum_core/models/block/machine/circuit_assembly_line/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/circuit_assembly_line/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/clarifier_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/block/machine/clarifier_purification_unit/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/clarifier_purification_unit/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/clarifier_purification_unit/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/clarifier_purification_unit/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cleaning_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cleaning_configuration_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cold_ice_freezer.json
@@ -2175,6 +2192,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_0.
 src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/desulfurizer/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/digestion_tank.json
+src/main/resources/assets/gtoceum_core/models/block/machine/digestion_tank/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/digestion_tank/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/digestion_tank/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/digestion_tank/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/digital_miner.json
 src/main/resources/assets/gtoceum_core/models/block/machine/digital_miner/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/digital_miner/part_1.json
@@ -2191,6 +2213,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/par
 src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dissolution_core/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dissolving_tank.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dissolving_tank/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dissolving_tank/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dissolving_tank/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/dissolving_tank/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/dragon_egg_copier/part_1.json
@@ -3788,6 +3815,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/physical_vapor_depos
 src/main/resources/assets/gtoceum_core/models/block/machine/physical_vapor_deposition/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/physical_vapor_deposition/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/physical_vapor_deposition/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pigment_mixer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pigment_mixer/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pigment_mixer/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pigment_mixer/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pigment_mixer/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/planet_core_drilling.json
 src/main/resources/assets/gtoceum_core/models/block/machine/planet_core_drilling/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/planet_core_drilling/part_1.json
@@ -5169,6 +5201,7 @@ src/main/resources/assets/gtoceum_core/models/item/auto_configuration_maintenanc
 src/main/resources/assets/gtoceum_core/models/item/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/item/bio_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/models/item/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/models/item/bioengineering_module.json
 src/main/resources/assets/gtoceum_core/models/item/biology_data_holder.json
@@ -5208,10 +5241,12 @@ src/main/resources/assets/gtoceum_core/models/item/dataunit_scanning_station.jso
 src/main/resources/assets/gtoceum_core/models/item/decay_hastener.json
 src/main/resources/assets/gtoceum_core/models/item/degassing_control_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/desulfurizer.json
+src/main/resources/assets/gtoceum_core/models/item/digestion_tank.json
 src/main/resources/assets/gtoceum_core/models/item/digital_miner.json
 src/main/resources/assets/gtoceum_core/models/item/dimensional_focus_engraving_array.json
 src/main/resources/assets/gtoceum_core/models/item/disassembly.json
 src/main/resources/assets/gtoceum_core/models/item/dissolution_core.json
+src/main/resources/assets/gtoceum_core/models/item/dissolving_tank.json
 src/main/resources/assets/gtoceum_core/models/item/dragon_egg_copier.json
 src/main/resources/assets/gtoceum_core/models/item/drawing_tower.json
 src/main/resources/assets/gtoceum_core/models/item/drilling_control_center.json
@@ -5679,6 +5714,7 @@ src/main/resources/assets/gtoceum_core/models/item/ph_neutralization_purificatio
 src/main/resources/assets/gtoceum_core/models/item/ph_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/phase_change_cube.json
 src/main/resources/assets/gtoceum_core/models/item/physical_vapor_deposition.json
+src/main/resources/assets/gtoceum_core/models/item/pigment_mixer.json
 src/main/resources/assets/gtoceum_core/models/item/planet_core_drilling.json
 src/main/resources/assets/gtoceum_core/models/item/planetary_gas_collector.json
 src/main/resources/assets/gtoceum_core/models/item/plasma_centrifuge.json

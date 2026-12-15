@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 4 machines. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 3 machines and 1 builder call. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -46,6 +46,46 @@ public class MultiBlockI {
     public static void init() {}
 
     // 颜料混合机
+    public static final MachineEntry<MultiblockMachineDefinition> PIGMENT_MIXER = multiblock("pigment_mixer", "染料混合机", dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .perfectOCTooltips()
+            .recipeTypes(GTORecipeTypes.PIGMENT_MIXING_RECIPES)
+            .perfectOverclock()
+            .block(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("pigment_mixer").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_PTFE_INERT.get()))
+                            .where('B', blocks(GTOBlocks.STABLE_BASE_CASING.get()))
+                            .where('C', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('D', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .where('E', blocks(GCYMBlocks.CASING_CORROSION_PROOF.get()))
+                            .where('F', blocks(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK.get()))
+                            .where('G', blocks(GTOBlocks.BOROSILICATE_GLASS.get()))
+                            .where('H', blocks(GTOBlocks.COMPRESSOR_CONTROLLER_CASING.get()))
+                            .where('I', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('J', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get()))
+                            .where('K', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('L', GTOPredicates.frame(GTOMaterials.StructuralSteel45))
+                            .wherePart('M', blocks(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(autoAbilities(true, false, true))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2)))
+                            .where('N', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('O', blocks(GTOBlocks.HASTELLOY_N_75_CASING.get()))
+                            .where('P', blocks(GTOBlocks.HASTELLOY_N_75_GEARBOX.get()))
+                            .where('Q', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .where('R', controller(definition))
+                            .where('c', recordPosition(GTOPredicates.DataKeys.CYAN, air()))
+                            .where('m', recordPosition(GTOPredicates.DataKeys.MAGENTA, air()))
+                            .where('y', recordPosition(GTOPredicates.DataKeys.YELLOW, air()))
+                            .where('k', recordPosition(GTOPredicates.DataKeys.BLACK, air()))
+                            .where('w', recordPosition(GTOPredicates.DataKeys.WHITE, air())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/pressure_resistant_housing_mechanical_block"),
+                    GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
 
     // 大型藻类养殖中心
 

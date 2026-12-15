@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -534,6 +534,17 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
                 .save(CoreRecipes.output());
 
+        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("glacio_spirit"))
+                .chance(1000).inputItems(GTOItems.GLACIO_SPIRIT.asItem(), 4).chance(ChanceLogic.getMaxChancedValue())
+                .inputItems(TagPrefix.dust, GTOMaterials.Celestine, 16)
+                .inputItems(GTOItems.ESSENCE)
+                .inputFluids(new FluidStack((net.minecraft.world.level.material.Fluid) dev.gtoceum.core.common.data.GTOFluids.CRYO_FUEL.getSource(), 100))
+                .inputFluids(GTMaterials.Ice, 900)
+                .outputItems(GTOItems.GLACIO_SPIRIT, 64)
+                .EUt(30720)
+                .duration(2000)
+                .addData(GTORecipeDataKeys.RADIOACTIVITY, 40)
+                .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("tetrahedrite_vein_essence"))
                 .inputItems(GTOItems.ESSENCE_SEED)

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "gtoceum_core:reactor_room",
+  "max_ticks": 100,
+  "function": "gtoceum_core:gto_processing_tanks"
+}

@@ -29,6 +29,15 @@ public final class SpaceRecipes {
 
     public static void init() {
         OrbitalAlloys.register();
+        // Glacio has no Glacian Rams. Recover one spirit from a local survey of twenty surface blocks.
+        var glacioStone = CoreRecipes.optionalItem("stellaris_far_orbits:glacio_stone");
+        if (glacioStone != null && SpaceBody.GLACIO.installed()) {
+            WORLD_DATA_SCANNER_RECIPES.recipeBuilder(CoreRecipes.id("glacio_spirit"))
+                    .dimension(SpaceBody.GLACIO.surface()).inputItems(glacioStone, 20)
+                    .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true,
+                            dev.gtoceum.core.api.recipe.DimensionRecords.stack(SpaceBody.GLACIO.surface())))
+                    .outputItems(GTOItems.GLACIO_SPIRIT).EUt(7680).duration(1600).save(CoreRecipes.output());
+        }
         var log = CoreRecipes.optionalItem("stellaris_far_orbits:barnarda_c_log");
         if (log != null) VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(),
                 CoreRecipes.id("barnarda_c_log"), GTOBlocks.BARNARDA_C_LOG.asStack(), log);

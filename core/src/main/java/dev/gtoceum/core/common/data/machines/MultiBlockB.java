@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 40 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 40 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -23,6 +23,7 @@ import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.DigestionTankMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosisPlantMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.water.*;
@@ -66,6 +67,30 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 public final class MultiBlockB {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> DIGESTION_TANK = multiblock("digestion_tank", "煮解池", DigestionTankMachine::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .recipeTypes(DIGESTION_TREATMENT_RECIPES)
+            .parallelizableOverclock()
+            .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("digestion_tank").build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .where('X', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('K', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
+                            .where('Y', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .where('M', heatingCoils())
+                            .wherePart('O', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('A', GTOPredicates.recordPosition(GTOPredicates.DataKeys.A, air()))
+                            .where('#', any()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> WOOD_DISTILLATION = multiblock("wood_distillation", "木化工厂", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
@@ -849,7 +874,7 @@ public final class MultiBlockB {
                             .where('G', GTOPredicates.frame(GTMaterials.StainlessSteel))
                             .where('H', blocks(GTBlocks.FILTER_CASING.get())))
                     .build())
-            .hasTESR(true)
+            .workableCasingRenderer(GtoceumCore.id("block/reinforced_sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> OZONATION_PURIFICATION_UNIT = multiblock("ozonation_purification_unit", "臭氧净化装置", OzonationPurificationUnitMachine::new)

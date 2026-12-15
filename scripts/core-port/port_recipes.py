@@ -493,6 +493,16 @@ def port(source, index, known):
         text = text.replace('BlockEntry<Block> block', 'BlockEntry<? extends Block> block')
     if source == 'classified/FluidSolidfication.java':
         text = text.replace('                .category(GTORecipeCategories.CONDENSE_FLUID_TO_DUST)\n', '')
+    if source in ('classified/BiochemicaReaction.java', 'classified/BiochemicalExtraction.java'):
+        # Stellaris lacks these mobs. Use Glacio-gated catalysts and obtainable loot instead of creative spawn eggs.
+        for mob, egg, loot in [('pygro', 'PIGLIN', 'GOLD_INGOT'), ('pygro_brute', 'PIGLIN_BRUTE', 'GILDED_BLACKSTONE'),
+                               ('mogler', 'HOGLIN', 'PORKCHOP'), ('sulfur_creeper', 'CREEPER', 'GUNPOWDER')]:
+            text = text.replace(f'"ad_astra:{mob}_spawn_egg"',
+                                f'dev.gtoceum.core.api.registry.CoreItems.{mob.upper()}_SAMPLE.asItem()')
+            text = text.replace(f'"{mob}_spawn_egg"', f'"{mob}_sample"')
+            text = text.replace(f'.inputItems(Items.{egg}_SPAWN_EGG.asItem())', f'.inputItems(Items.{loot}, 16)')
+    if source == 'classified/Incubator.java':
+        text = text.replace('ModFluids.CRYO_FUEL.get()', '(net.minecraft.world.level.material.Fluid) dev.gtoceum.core.common.data.GTOFluids.CRYO_FUEL.getSource()')
     if source == 'classified/BiochemicalExtraction.java':
         # Keep the guaranteed result and both original tag members. Organ upgrade items are not registered.
         text = text.replace('Tags.HUMAN_EGG', 'net.minecraft.world.item.crafting.Ingredient.of(Items.VILLAGER_SPAWN_EGG, Items.WITCH_SPAWN_EGG)')

@@ -72,6 +72,11 @@ public final class CoreItems {
 
     /** Vacuum-frozen Ender Pearl for packs without Torchmaster. */
     public static final ItemEntry<Item> FROZEN_PEARL = item("frozen_pearl");
+    // The retired Ad Astra mobs have no entity types in Stellaris. Keep the four reusable recipe keys distinct.
+    public static final ItemEntry<Item> PYGRO_SAMPLE = item("pygro_sample");
+    public static final ItemEntry<Item> PYGRO_BRUTE_SAMPLE = item("pygro_brute_sample");
+    public static final ItemEntry<Item> MOGLER_SAMPLE = item("mogler_sample");
+    public static final ItemEntry<Item> SULFUR_CREEPER_SAMPLE = item("sulfur_creeper_sample");
 
     /** A plain item. */
     public static ItemEntry<Item> item(String id) {

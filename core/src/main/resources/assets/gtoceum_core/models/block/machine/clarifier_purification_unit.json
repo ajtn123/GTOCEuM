@@ -2,9 +2,21 @@
   "parent": "block/block",
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:clarifier_purification_unit",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/reinforced_sterile_water_plant_casing"
+  },
   "variants": {
-    "": {
-      "model": "gtoceum_core:block/reinforced_sterile_water_plant_casing"
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/clarifier_purification_unit/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/clarifier_purification_unit/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/clarifier_purification_unit/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/clarifier_purification_unit/part_1"
     }
   }
 }

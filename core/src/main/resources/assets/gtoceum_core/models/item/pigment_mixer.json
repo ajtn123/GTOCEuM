@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/pigment_mixer",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/pressure_resistant_housing_mechanical_block"
+  }
+}

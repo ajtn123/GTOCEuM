@@ -106,6 +106,20 @@ final class SupplyAudit {
 
     private static void checkEndgame(GameTestHelper helper, Set<String> supplied) {
         var recipes = helper.getLevel().getServer().getRecipeManager().recipeMap();
+        if (SpaceBody.GLACIO.installed()) {
+            var surface = SpaceBody.GLACIO.surface();
+            var survey = recipes.byType(GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.get()).stream()
+                    .map(holder -> holder.value()).filter(recipe -> recipe.id.getPath().endsWith("/glacio_spirit"))
+                    .findFirst().orElseThrow(() -> new AssertionError("Missing Glacio spirit survey"));
+            helper.assertTrue(survey.conditions.stream().anyMatch(condition -> condition instanceof
+                            com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition dim &&
+                            dim.getDimension().equals(surface)), "Spirit survey must run on Glacio");
+            helper.assertTrue(survey.getInputContents(ItemRecipeCapability.CAP).stream().anyMatch(input -> {
+                var selector = ItemRecipeCapability.CAP.of(input.content());
+                return input.chance() == 0 && selector.test(DimensionRecords.stack(surface)) &&
+                        !selector.test(DimensionRecords.stack(Level.OVERWORLD));
+            }), "Spirit survey requires an exact reusable Glacio record");
+        }
         var tiers = new TreeSet<Integer>();
         for (var holder : recipes.byType(GTORecipeTypes.COSMOS_SIMULATION_RECIPES.get())) {
             var recipe = holder.value();
@@ -207,6 +221,9 @@ final class SupplyAudit {
         if (Boolean.getBoolean("gtoceum.smoke.reload")) required.addAll(List.of("planet_scan_satellite",
                 "planet_data_chip", "satellite_control_center", "rocket_drive_1", "barnarda_c_log",
                 "greenhouse", "incubator", "speeding_pipe", "warped_ender_pearl", "super_blast_smelter",
+                "glacio_spirit", "pygro_sample", "pygro_brute_sample", "mogler_sample", "sulfur_creeper_sample",
+                "digestion_tank", "dissolving_tank", "biochemical_extraction", "pigment_mixer",
+                "bio_data_access_hatch", "intelligent_scanning_management_platform",
                 "infinite_cell_component", "nano_scale_niobium_dust", "nano_scale_zirconium_dust",
                 "igbt_chip", "fpga_chip", "uhv_super_wireless_energy_transfer_unit", "uhv_super_wireless_energy_unit"));
         for (String key : required) {
@@ -239,8 +256,10 @@ final class SupplyAudit {
                     "gtoceum_core:space_probe_mk3", "gtoceum_core:starmetal_ore")) {
                 helper.assertTrue(withGaia.contains(key), "Missing endgame route after supplying the Gaia soul: " + key);
             }
-            GtoceumCore.LOGGER.info("Assembly gaps with only the Gaia soul supplied: {}",
-                    remaining.stream().filter(SupplyAudit::assembly).map(Edge::path).sorted().toList());
+            var missingAssemblies = remaining.stream().filter(SupplyAudit::assembly).map(Edge::path).sorted().toList();
+            GtoceumCore.LOGGER.info("Assembly gaps with only the Gaia soul supplied: {}", missingAssemblies);
+            helper.assertTrue(missingAssemblies.stream().allMatch("assembly_line/gravity_bending_device"::equals),
+                    "Unexpected assembly gaps after supplying the Gaia soul: " + missingAssemblies);
         }
         // Counterfactual only. Grant every unproduced resource to isolate cycles from unmodelled world sources.
         supplied.addAll(roots);

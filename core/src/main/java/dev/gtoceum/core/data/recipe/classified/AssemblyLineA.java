@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 15 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 13 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -115,6 +115,31 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("laser_assembly_processing")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("life_furnace"))
+                .inputItems(CustomTags.UIV_CIRCUITS, 32)
+                .inputItems(MultiBlockC.BIOCHEMICAL_REACTION.asItem(), 16)
+                .inputItems(MultiBlockC.BIOCHEMICAL_EXTRACTION.asItem(), 16)
+                .inputItems(GTOItems.BIOWARE_BOULE, 64)
+                .inputItems(GTOItems.BIOWARE_BOULE, 64)
+                .inputItems(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.asItem(), 64)
+                .inputItems(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.asItem(), 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Neutronium, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Infuscolium, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Haderoth, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Alduorite, 32)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.AbyssalAlloy, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Titanium, 64)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Vibranium, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 64)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 16)
+                .outputItems(MultiBlockH.LIFE_FORGE.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 10000)
+                .inputFluids(GTOMaterials.Zylon, 11520)
+                .inputFluids(GTOMaterials.Polyimide, 11520)
+                .EUt(16777215)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("high_energy_bio_engineering")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("flotation_cell_regulator_mega"))
                 .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
@@ -159,6 +184,26 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("energy_injected_fission_tech")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dissolution_core"))
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(MultiBlockD.DISSOLVING_TANK.asItem(), 64)
+                .inputItems(MultiBlockB.DIGESTION_TANK.asItem(), 64)
+                .inputItems(TagPrefix.pipeQuadrupleFluid, GTMaterials.Neutronium, 32)
+                .inputItems(GTMachines.FLUID_HEATER[GTValues.UHV].asItem(), 16)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV, 32)
+                .inputItems(GTItems.FLUID_REGULATOR_UHV, 16)
+                .inputItems(GTMachines.MIXER[GTValues.UHV].asItem(), 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.MaragingSteel300, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.HastelloyX78, 64)
+                .outputItems(MultiBlockH.DISSOLUTION_CORE.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 12960)
+                .inputFluids(GTOMaterials.Orichalcum.getFluid(FluidStorageKeys.PLASMA, 14400))
+                .inputFluids(GTMaterials.Silver.getFluid(FluidStorageKeys.PLASMA, 14400))
+                .inputFluids(GTOMaterials.HighDurabilityCompoundSteel, 9216)
+                .EUt(16777215)
+                .duration(720)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("molecular_oscillation_dehydrator"))
                 .inputItems(CustomTags.UEV_CIRCUITS, 16)
                 .inputItems(TagPrefix.wireGtQuadruple, GTOMaterials.TitanSteel, 16)

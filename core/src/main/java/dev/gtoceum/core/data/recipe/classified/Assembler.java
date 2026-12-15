@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 56 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 53 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -374,6 +374,16 @@ final class Assembler {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dissolving_tank"))
+                .inputItems(GTMachines.HULL[GTValues.EV].asItem())
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_EV, 4)
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Gold, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.StainlessSteel, 8)
+                .outputItems(MultiBlockD.DISSOLVING_TANK.asItem())
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("module_connector"))
                 .inputItems(GTMachines.BUFFER[UV].asItem(), 64)
@@ -2044,6 +2054,18 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("digestion_tank"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.TungstenSteel)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_EV, 2)
+                .inputItems(TagPrefix.pipeNormalFluid, GTMaterials.Chromium, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Electrum, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Cupronickel, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenSteel, 4)
+                .outputItems(MultiBlockB.DIGESTION_TANK.asItem())
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("laser_cooling_unit"))
                 .inputItems(TagPrefix.wireFine, GTMaterials.Gold, 4)
@@ -3238,6 +3260,19 @@ final class Assembler {
                 .EUt(1920)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("biochemical_extraction"))
+                .inputItems(GTMachines.EXTRACTOR[GTValues.ZPM].asItem())
+                .inputItems(GTItems.EMITTER_ZPM, 4)
+                .inputItems(GTItems.SENSOR_ZPM, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM, 8)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTMaterials.NaquadahAlloy, 12)
+                .inputItems(TagPrefix.rod, GTMaterials.NaquadahEnriched, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.UraniumRhodiumDinaquadide, 16)
+                .outputItems(MultiBlockC.BIOCHEMICAL_EXTRACTION.asItem())
+                .inputFluids(GTMaterials.Polybenzimidazole, 2304)
+                .EUt(122880)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("biochemical_reaction"))
                 .inputItems(GTMachines.CHEMICAL_REACTOR[GTValues.ZPM].asItem())

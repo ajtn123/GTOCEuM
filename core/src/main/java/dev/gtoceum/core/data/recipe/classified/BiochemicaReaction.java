@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -39,9 +38,41 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.BIOCHEMICAL_REACTION_R
 final class BiochemicaReaction {
 
     public static void init() {
+        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("pygro_sample"))
+                .inputItems(Items.GOLD_INGOT, 16)
+                .inputItems(GTOItems.GLACIO_SPIRIT)
+                .outputItems(dev.gtoceum.core.api.registry.CoreItems.PYGRO_SAMPLE.asItem())
+                .inputFluids(GTMaterials.Mutagen, 1000)
+                .EUt(7680)
+                .duration(1600)
+                .save(CoreRecipes.output());
 
+        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("pygro_brute_sample"))
+                .inputItems(Items.GILDED_BLACKSTONE, 16)
+                .inputItems(GTOItems.GLACIO_SPIRIT)
+                .outputItems(dev.gtoceum.core.api.registry.CoreItems.PYGRO_BRUTE_SAMPLE.asItem())
+                .inputFluids(GTMaterials.Mutagen, 1000)
+                .EUt(7680)
+                .duration(1600)
+                .save(CoreRecipes.output());
 
+        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("mogler_sample"))
+                .inputItems(Items.PORKCHOP, 16)
+                .inputItems(GTOItems.GLACIO_SPIRIT)
+                .outputItems(dev.gtoceum.core.api.registry.CoreItems.MOGLER_SAMPLE.asItem())
+                .inputFluids(GTMaterials.Mutagen, 1000)
+                .EUt(7680)
+                .duration(1600)
+                .save(CoreRecipes.output());
 
+        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("sulfur_creeper_sample"))
+                .inputItems(Items.GUNPOWDER, 16)
+                .inputItems(GTOItems.GLACIO_SPIRIT)
+                .outputItems(dev.gtoceum.core.api.registry.CoreItems.SULFUR_CREEPER_SAMPLE.asItem())
+                .inputFluids(GTMaterials.Mutagen, 1000)
+                .EUt(7680)
+                .duration(1600)
+                .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("wandering_trader_spawn_egg"))
                 .inputItems(Items.VILLAGER_SPAWN_EGG.asItem())

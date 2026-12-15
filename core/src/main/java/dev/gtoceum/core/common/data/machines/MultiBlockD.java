@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines, 53 builder calls and 1 other statement.
+// - Left out until what they use is ported: 4 machines, 55 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -689,6 +689,63 @@ public final class MultiBlockD {
                             .where('H', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/cleanroom/plascrete"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DISSOLVING_TANK = multiblock("dissolving_tank", "溶解罐", DissolvingTankMachine::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .moduleTooltips(ACCELERATE_HATCH, EXTRA_ENERGY_HATCH)
+            .recipeTypes(GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES)
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> Structure
+                    .root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("X###X", "OOOOO", "XGGGX", "XGGGX", "#XXX#")
+                            .aisle("#####", "OKKKO", "GrrrG", "GrrrG", "XXXXX")
+                            .aisle("#####", "OKKKO", "GrrrG", "GrrrG", "XXXXX")
+                            .aisle("#####", "OKKKO", "GrrrG", "GrrrG", "XXXXX")
+                            .aisle("X###X", "OOSOO", "XGGGX", "XGGGX", "#XXX#")
+                            .port('S', StructureModuleKeys.MODULE_OUT, RelativeDirection.BACK)
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .where('X', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('K', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
+                            .wherePart('O', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(autoAbilities(true, false, true)))
+                            .where('G', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('r', GTOPredicates.recordPosition(GTOPredicates.DataKeys.A, any()))
+                            .where('#', any())
+                            .where('a', GTOPredicates.frame(GTOMaterials.UltraLightweightCompositeSteel))
+                            .where('b', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get()))
+                            .where('c', blocks(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK.get()))
+                            .where('d', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(6))
+                                    .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1)))
+                            .where('e', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('f', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get()))
+                            .where('g', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('h', blocks(GTBlocks.HERMETIC_CASING_LuV.get()))
+                            .where('i', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.MODULE_OUT, Slot.optional(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("bebeb", "bbbbb", "bhhhb", "bbbbb", "bbbbb")
+                            .aisle("bebeb", "caiac", "ciiic", "caiac", "bcccb")
+                            .aisle("bfbfb", "bfifb", "biiib", "bfifb", "bbbbb")
+                            .aisle(" ggg ", "daiad", "diiid", "daiad", " ddd ")
+                            .aisle(" ggg ", "daiad", "diiid", "daiad", " ddd ")
+                            .aisle("bfbfb", "bfifb", "biiib", "bfifb", "bbbbb")
+                            .aisle("bebeb", "caiac", "ciiic", "caiac", "bcccb")
+                            .aisle("bebeb", "bbbbb", "bhhhb", "bbbbb", "bbbbb")
+                            .aisle(" eae ", "     ", "     ", "     ", "     ")
+                            .aisle("aeaea", "     ", "     ", "     ", "     ")
+                            .aisle("aeaea", "     ", "     ", "     ", "     ")
+                            .aisle("aeaea", "  @  ", "     ", "     ", "     ")
+                            .aisle(" aaa ", "     ", "     ", "     ", "     ")
+                            .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.DISSOLVING_TANK_EXTENSION))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/generator/large_gas_turbine"))
             .register();
 
 }

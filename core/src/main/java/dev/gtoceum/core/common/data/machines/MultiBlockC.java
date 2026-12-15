@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 6 machines and 34 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 5 machines and 35 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -22,7 +22,7 @@ import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiochemicalReactionRoomMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiologicalExtractionMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegratedMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesModuleMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.AdvancedInfiniteDrillMachine;
@@ -616,6 +616,35 @@ public final class MultiBlockC {
                             .where('J', blocks(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get()))
                             .where('K', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
                             .where('L', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GtoceumCore.id("block/multiblock/general0"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> BIOCHEMICAL_EXTRACTION = multiblock("biochemical_extraction", "生物提取机", BiologicalExtractionMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.BIOCHEMICAL_EXTRACTION_RECIPES)
+            .parallelizableTooltips()
+            .multipleRecipesTooltips()
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("biochemical_extraction").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('B', blocks(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get()))
+                            .where('C', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('D', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('E', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('F', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('G', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('H', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .wherePart('a', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(GTOPartAbility.THREAD_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(OVERCLOCK_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GtoceumCore.id("block/multiblock/general0"))
             .register();
