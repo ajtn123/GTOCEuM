@@ -1356,6 +1356,56 @@ public final class MachinePortTest {
                     && part.tank.getFluidInTank(0).getAmount() == 2000) &&
                     outputs.stream().anyMatch(part -> part.tank.getFluidInTank(0).is(GTMaterials.Oxygen.getFluid())
                     && part.tank.getFluidInTank(0).getAmount() == 1000), "Electrolysis must deliver both products");
+            outputs.forEach(part -> part.tank.setFluidInTank(0, FluidStack.EMPTY));
+            helper.assertTrue(station.threadLimit() == 4, "A UV Thread Hatch provides four recipe threads");
+            for (String tier : List.of("uv", "uhv", "uev", "uiv", "uxv", "opv")) {
+                helper.assertTrue(helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
+                        Registries.RECIPE, GtoceumCore.id("shaped/" + tier + "_thread_hatch"))).isPresent(),
+                        "Missing Thread Hatch recipe for " + tier);
+            }
+            hydrogen.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking(), "Electrolysis should start first");
+            station.cycleActiveRecipeType();
+            inventory.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
+                    GTOMaterials.PolousPolyolefinSulfonate.get()));
+            hydrogen.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(10000));
+            oxygen.setFluidInTank(0, GTMaterials.Oxygen.getFluid(5000));
+            logic.serverTick();
+            helper.assertTrue(station.runningRecipes() == 2 && hydrogen.getFluidInTank(0).getAmount() == 2000 &&
+                    oxygen.getFluidInTank(0).getAmount() == 1000 && inventory.getStackInSlot(0).getDamageValue() == 2,
+                    "Plating must start once alongside electrolysis and leave duplicate inputs alone");
+            // Do not feed a new batch after the original plating job finishes.
+            hydrogen.setFluidInTank(0, FluidStack.EMPTY);
+            oxygen.setFluidInTank(0, FluidStack.EMPTY);
+            long before = power.getEnergyStored();
+            logic.serverTick();
+            helper.assertTrue(before - power.getEnergyStored() > logic.getLastRecipe().getInputEUt().getTotalEU(),
+                    "Both active recipes must draw energy");
+            var lookup = helper.getLevel().registryAccess();
+            var saved = logic.getSyncDataHolder().serializeNBT(lookup);
+            logic.resetRecipeLogic();
+            helper.assertTrue(station.runningRecipes() == 0, "Invalidation must clear every thread");
+            logic.getSyncDataHolder().deserializeNBT(lookup, saved);
+            helper.assertTrue(station.runningRecipes() == 2, "Both jobs must survive a save and load");
+            int maxTicks = logic.getMaxProgress() + duration + 5;
+            for (int tick = 0; tick < maxTicks && !logic.isWaiting(); tick++) {
+                power.changeEnergy(power.getEnergyCapacity());
+                logic.serverTick();
+            }
+            int firstOutput = outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum();
+            helper.assertTrue(logic.isWaiting() && station.runningRecipes() == 1 &&
+                    (firstOutput == 3000 || firstOutput == 8000),
+                    "The second job must wait for room without overwriting the first job's products, got " +
+                            firstOutput + " mB and " + station.runningRecipes() + " jobs");
+            long blockedPower = power.getEnergyStored();
+            logic.serverTick();
+            helper.assertTrue(power.getEnergyStored() == blockedPower, "Waiting for output space must not draw more EU");
+            outputs.forEach(part -> part.tank.setFluidInTank(0, FluidStack.EMPTY));
+            logic.serverTick();
+            helper.assertTrue(logic.isIdle() && inventory.getStackInSlot(0).getDamageValue() == 2 &&
+                    firstOutput + outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum() == 11000,
+                    "The waiting thread must deliver its products once without consuming inputs again");
             helper.succeed();
         });
     }
@@ -1950,6 +2000,8 @@ public final class MachinePortTest {
                     };
                 } else if (delta.equals(new BlockPos(0, 1, 0))) {
                     state = GTOMachines.SEMIPERMEABLE_MEMBRANE_HATCH.get().getBlock().defaultBlockState();
+                } else if (delta.equals(new BlockPos(1, 1, 0))) {
+                    state = GTOMachines.THREAD_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 }
             } else if (definition == MultiBlockH.ELECTROPLATING_BATH.get()) {
                 var delta = pos.subtract(controller.getBlockPos());

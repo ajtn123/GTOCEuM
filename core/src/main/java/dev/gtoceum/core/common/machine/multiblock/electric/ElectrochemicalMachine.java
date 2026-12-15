@@ -114,7 +114,7 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
 
     private record Half(GTRecipe recipe, HalfReaction reaction) {}
 
-    static final class ReactionLogic extends RecipeLogic {
+    static class ReactionLogic extends RecipeLogic {
         private WeakReference<RecipeMap> source = new WeakReference<>(null);
         private List<Half> halves = List.of();
         private GTRecipe first;
@@ -154,6 +154,11 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
             }
             clearFailureReason();
             recipeDirty = false;
+            searchPairs();
+        }
+
+        protected void searchPairs() {
+            var active = getRLMachine().getRecipeType();
             var bath = getMachine() instanceof ElectrochemicalMachine machine ? machine : null;
             var hatch = bath == null ? ((ElectrochemicalWorkstation) getMachine()).hatch() : bath.hatch;
             if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel level)) return;
@@ -165,6 +170,8 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
                     recipe.data.getCompound(HalfReaction.KEY).ifPresent(tag ->
                             updated.add(new Half(recipe, HalfReaction.decode(tag))));
                 }
+                // A shared bank can supply either orientation. Keep the pair ID stable across reloads.
+                if (bath == null) updated.sort(java.util.Comparator.comparing(half -> half.recipe.id));
                 halves = List.copyOf(updated);
                 source = new WeakReference<>(recipes);
             }

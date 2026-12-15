@@ -16,7 +16,7 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the wireless tower structure, its storage and transfer units, and the receiver cover;
   - research domains, scan rewards, sample crystals, component and energy technology trees and prerequisites, the team research queue, sample analysis station, sampling holders, advanced data access hatch sizes, research data center, Standard Template Construct carriers, recipe exporter and their recipes;
   - the fluids, effects and damage types;
-  - electrochemical ion definitions, molar amounts, charge balancing, ion combinations, the electroplating bath, giant electrochemical workstation and both membrane hatches;
+  - electrochemical ion definitions, molar amounts, charge balancing, ion combinations, the electroplating bath, giant electrochemical workstation, Thread Hatch definitions and both membrane hatches;
   - the flow fuel cell, fuel compositions, electrolyte charging and discharge, and the Chemical Energy Devourer;
   - the recipe types, recipe data keys and the slot limits GTOCore set on GregTech's recipe types;
   - GTOCore's own recipe loaders, and a fixed stand-in for the rules they read;

@@ -2,17 +2,29 @@
 // src/main/java/com/gtocore/common/machine/multiblock/electric/ElectrochemicalWorkstation.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use Modern's active recipe type, shared inputs and coil parallelism for one recipe at a time.
+// Changes: Schedule distinct recipes on the server using Modern's shared handlers and coil parallelism.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
+import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import org.jetbrains.annotations.Nullable;
 
 public final class ElectrochemicalWorkstation extends CoilMultiblockMachine {
     public ElectrochemicalWorkstation(BlockEntityCreationInfo info) {
-        super(info, new ElectrochemicalMachine.ReactionLogic(), CoilMultiblockMachine::getCoilParallel);
+        super(info, new WorkstationLogic(), CoilMultiblockMachine::getCoilParallel);
+    }
+
+    public int threadLimit() {
+        for (var part : getParts()) {
+            if (part instanceof ThreadPartMachine hatch) return hatch.threads();
+        }
+        return 1;
+    }
+
+    public int runningRecipes() {
+        return ((WorkstationLogic) getRecipeLogic()).runningRecipes();
     }
 
     @Nullable SemipermeableMembraneHatch hatch() {

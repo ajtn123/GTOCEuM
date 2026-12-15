@@ -10,7 +10,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record assembly line templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Five sampling paths still need host machines or modules.
 
-At the flow fuel cell checkpoint, all 58 GameTests passed in core and the staged pack. Core emitted 4,525 recipe IDs. The pack retained 4,536 across reload. Existing lookup conflicts are reported separately by `diagnose`.
+At the Thread Hatch checkpoint, all 58 GameTests passed in core and the staged pack. Core emitted 4,531 recipe IDs. The pack retained 4,542 across reload. Existing lookup conflicts are reported separately by `diagnose`.
 
 ## Next work
 

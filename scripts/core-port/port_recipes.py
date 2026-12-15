@@ -341,6 +341,9 @@ def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    if source == 'classified/Vanilla.java':
+        # Modern's highest Parallel Control Hatch is UV. Keep each thread hatch's tiered components.
+        text = re.sub(r'gtceu:(?:uhv|uev|uiv|uxv|opv|max)_parallel_hatch', 'gtceu:uv_parallel_hatch', text)
     if source == 'classified/FuelCellFuel.java':
         text = re.sub(r' +new FuelCellFuel\("ad_astra:cryo_fuel".*?\n', '', text)
         text = text.replace('throw new IllegalArgumentException("Missing fuel composition: " + fluidId);', 'return null;')
