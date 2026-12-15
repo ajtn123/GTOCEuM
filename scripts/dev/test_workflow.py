@@ -3,10 +3,22 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from workflow import check_verification
+from workflow import check_flight, check_verification
 
 
 class VerificationTests(unittest.TestCase):
+    def test_flight(self):
+        success = 'Saturn Ring shelter and roof breach verified\nSurvival flight passed'
+        check_flight(success, 'flight')
+        for warning in ['Failed to load model gtoceum_core:models/item/unit.json',
+                        'Received passengers for unknown entity', 'Caught error loading resourcepacks']:
+            with self.subTest(warning=warning), self.assertRaises(ValueError):
+                check_flight(warning + '\n' + success, 'flight')
+        with self.assertRaisesRegex(ValueError, 'shelter'):
+            check_flight('Survival flight passed', 'flight')
+        with self.assertRaisesRegex(ValueError, 'Breached roof'):
+            check_flight('Survival flight failed in DISCOVERY\r\nIllegalStateException: Breached roof', 'flight')
+
     def check(self, cases, counts=(), selected='example', pack=False):
         with tempfile.TemporaryDirectory() as tmp:
             xml = Path(tmp) / 'report.xml'

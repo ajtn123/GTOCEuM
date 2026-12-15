@@ -47,6 +47,10 @@ To expand a material family, put the wildcard first, followed by the example inp
 
 The computer uses a connected bank in place of the old fixed structure. T1 through T5 cores contribute 256 MiB, 1 GiB, 4 GiB, 16 GiB and 64 GiB per job. A full bank of 481 T5 cores uses AE2's maximum signed 64-bit capacity. The highest glass tier sets the thread count to two raised to the tier, capped at 256. Existing jobs keep their assigned CPUs when the structure changes. Dismantling the interface sends stranded resources to a recovery disk.
 
+The Super Molecular Assembler accepts AE2 crafting patterns through its ME craft pattern hatch. A successful request pays one EU per output item. Products and container returns wait in ten saved slots while network storage is full. The hatch refuses another request until those slots drain. Recipes use AE2 molecular assemblers and speed cards for the missing matrix components.
+
+Run `gto_craft_hatch` for a formed Super Molecular Assembler with an AE2 energy cell. The test rejects a request without GregTech power, executes one paid craft, checks backpressure and then attaches an ME drive to receive the result. The staged `ae_assembler` test checks valid and invalid quotes against a real encoded crafting pattern.
+
 ## Verification and limits
 
 Run `runGameTestServer` in core, then repeat with `-Pgame_run_root=<staged root> -Ppack_smoke_reload=true`. The original five `ae_*` tests in [NetworkTest](../core/src/gameTest/java/dev/gtoceum/core/ae/NetworkTest.java) exercise large item and fluid transfers, disk movement, array capacity loss, stock subtraction, CPU limits, wireless revocation and reconnection, saved views, template conversion, catalyst protection, target removal and transactional pipe extraction.

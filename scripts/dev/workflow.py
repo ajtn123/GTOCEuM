@@ -39,6 +39,20 @@ def logged(command, name):
     return text
 
 
+def check_flight(text, name):
+    # Describe the original failure before checking screenshots from later phases.
+    failure = re.search(r'Survival flight failed in [^\r\n]+(?:\r?\n[^\r\n]+)?', text)
+    if failure:
+        raise ValueError(f'{failure.group()[:340]}. See local/dev/{name}.log')
+    for marker in ('Caught error loading resourcepacks', 'Received passengers for unknown entity',
+                   'Failed to load model gtoceum_core:'):
+        if marker in text:
+            raise ValueError(f'{marker} in local/dev/{name}.log')
+    for marker in ('Saturn Ring shelter and roof breach verified', 'Survival flight passed'):
+        if marker not in text:
+            raise ValueError(f'Missing "{marker}" in local/dev/{name}.log')
+
+
 def verify_flight(run, dev):
     name = 'verify-flight' + ('-dev' if dev else '')
     with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as tmp:
@@ -50,15 +64,13 @@ def verify_flight(run, dev):
         (client / 'options.txt').write_text(
             'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\n')
         text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', '-Pverify_flight=true'], name)
+        check_flight(text, name)
         for shot_name in ('earth-research', 'earth-grid', 'earth-ascent', 'earth-map', 'earth-ring',
                           'moon-descent', 'moon-ascent', 'earth-descent'):
             shot = client / 'screenshots' / f'{shot_name}.png'
             if not shot.exists():
                 raise ValueError(f'Missing {shot.name}. See local/dev/{name}.log')
             shutil.copyfile(shot, LOGS / f'{name}-{shot.name}')
-        if ('Survival flight passed' not in text or 'Caught error loading resourcepacks' in text
-                or 'Received passengers for unknown entity' in text):
-            raise ValueError(f'Client verification did not pass. See local/dev/{name}.log')
         print('Survival flight passed')
 
 

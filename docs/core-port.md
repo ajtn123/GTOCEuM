@@ -151,7 +151,7 @@ The optical data stick uses GregTech's data stick texture. Items that still refe
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 649 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 653 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,256 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 6,257 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,315 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,317 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -354,7 +354,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **843 machines** across 182 multiblocks and 661 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 170 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 953 machines. The machine converter retained 199 multiblock definitions. The [machine report](core-port-machines.md) lists 97 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -429,7 +429,7 @@ The Saturn Ring and Solar Surface require additional protection on arrival. Fit 
 
 Build the station in a mapped orbit. Place a Space Station controller, a docking module and an environmental maintenance module face-to-face in a connected chain. Supply the controller with HV power. Right-click any module to inspect the connected station. Team membership follows machine ownership. Unloaded chunks and other teams' blocks never bridge two stations.
 
-One core supports four blocks, including itself. Each extension adds four slots, up to 32. Multiple connected cores disable the workspace. The core pays 32 EU/t plus 12 EU/t per linked block in one-second intervals. Environmental maintenance enables the industrial workspace. Players still need Stellaris life support.
+A standard core supports four blocks, including itself. The large core supports 16. Transparent docks and observation decks also count as docks. A powered station energy converter halves processing time while the station stays operational. Supply it with a second of UXV power at a time. Each extension adds four slots, up to 32. Multiple connected cores disable the workspace. The core pays 32 EU/t plus 12 EU/t per linked block in one-second intervals. Environmental maintenance enables the industrial workspace. Players still need Stellaris life support.
 
 Place a docking module directly beside the Planetary Gas Collector controller. Its circuit selects an orbital gas recipe. Workspace checks run before inputs are consumed and during processing. Losing power, ownership or a required module pauses work. Reconnecting the station lets it resume.
 
@@ -455,6 +455,8 @@ The resource collection module switches between mining and fluid drilling. An or
 
 Mount an Interstellar Engineering Module opposite a working assembler or resource collection module. Put a data crystal in the same team's Interstellar Engineering Data Holder. This passive module needs no energy hatch. Successful output contributes batch work. At UV, 18 units of work yield one engineering point. The module saves the remainder and doubles the award when a powered station connector is loaded at the lift's X and Z in orbit.
 
+Road of Heaven uses the same placement rules and requires 1,024 spools. The mega assembler and mega resource miner require this upgraded elevator. Their parallel limit grows by a factor of eight per tier. The base modules use a factor of four.
+
 #### High-performance computing arrays
 
 Use the standard GregTech HPCA and an optical computation transmitter. Upgrade four advanced computation components or four active coolers in the assembler to make one NICH part. Repeat with four parts of the preceding grade for GWCA and Stellar. Processors also need two field generators, four data modules and solder. Coolers need four pumps and PCB coolant. The assembly voltage and field generator or pump tier progress together.
@@ -473,7 +475,7 @@ Use the assembly line after Dyson Sphere research to build a Launch Silo and Rec
 
 The receiving station accepts one optical computation hatch above its controller, one fluid input and up to eight dynamo, substation or laser outputs. For N launches it uses floor(√N) mB of Gelid Cryotheum per second and max(1, floor(N × distance / 10)) CWU/t. Each launch adds one MAX voltage unit of output before damage. The distance factor is the rounded number of quarter AU from the local star, with a minimum of one. Moons and rings use their parent planet's stellar distance. Glacio uses one AU and Barnarda C uses 0.3 AU around its own star, independent of the travel distances. The solar system values use rounded [JPL orbital elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html) and [NASA's Ceres distance](https://science.nasa.gov/dwarf-planets/ceres/facts/).
 
-The sphere can hold 100,000 launches. Completed generation cycles can increase damage. Above 60% damage, power falls and the receiver emits a redstone warning. The next launch repairs damage instead of adding capacity. A damage event at 100% removes one launch. Only one receiving station or boosted probe can use a galaxy's sphere at once.
+The sphere can hold 100,000 launches. Completed generation cycles can increase damage. Above 60% damage, power falls and the receiver emits a redstone warning. The next launch repairs damage instead of adding capacity, even if all 100,000 slots are full. A damage event at 100% removes one launch. Only one receiving station or boosted probe can use a galaxy's sphere at once.
 
 The `gto_dyson` GameTest connects two stocked HPCAs to a silo and receiver using optical pipes. It completes the final 200-tick launch with a GWCA array. A competing load on the Stellar array leaves 39,999 CWU/t and the Earth receiver waits. Once 40,000 CWU/t are available it transmits 4,294,967,296,000,000 EU over 20 ticks through adjacent 1,048,576 A OpV laser hatches. The test advances machine ticks directly, checks energy and coolant draw and uses the registered components' actual capacities.
 
@@ -498,6 +500,19 @@ With Stellaris 2.1, core registers 305 ore variants across 11 host stones and lo
 `port_space_ores.py` expands 44 GTOCore vein definitions into 104 entries for 12 destinations, or 92 entries without Mars. Each worldgen layer targets one dimension. Barnarda C uses ordinary stone and Glacio also accepts deepslate. The Far Orbits integration removes 12 standalone ore features from five biomes on Glacio, Mercury and Venus. Only newly generated chunks pick up these changes.
 
 Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. Each destination test forms an MV Fluid Drilling Rig, checks energy use and runs 20-tick cycles at initial yield, half reserves, one operation left and exhaustion. The fixture advances reserves between samples using GregTech's depletion API and checks the actual yield and remaining operations after drilling. The Glacio rig must stay idle. Both profiles passed on seeds 271828 and 314159.
+
+### Extraction, processing and maintenance
+
+Run the world data scanner at the destination. Vanilla dimensions use their local dust and air. Space destinations use stone dust, air and the numbered circuit shown in the recipe viewer. Each survey also consumes a data stick and PCB coolant.
+
+- Void mining uses a dimension record in an item bus and drilling fluid. The rig also needs a numbered circuit to select a registered deposit. The infinite rig draws from the local bedrock deposit without depleting it. It produces 256 times the normal yield at ZPM and 384 times at UV.
+- The advanced infinite drill surveys a five-by-five chunk area. Insert a drill head in its input bus and supply blaze or blaze cube fluid to reach 2,000 K. A neutron drill head increases yield with heat. Distilled water, liquid oxygen and liquid helium cool a running drill. A powered drilling control center within 16 blocks boosts same-team infinite drills by 50% per tier above IV. Only the strongest center applies.
+- Digital miners use GregTech's native ore mining, enchantments and protection checks. The multiblock limits range by power and framework tier. Upstream fluid selection and high-speed batch mining remain open.
+- Install a matching-tier electric machine in the processing plant. The optional extension raises the parallel limit from four to eight times the supply tier. The compound extreme cooling unit needs its wings for plasma condensation.
+- The heat exchanger returns cooled alloy and one steam grade. After 800 continuous ticks it upgrades steam to high-pressure steam or high-pressure steam to supercritical steam. A missing water supply stalls the recipe.
+- The magnetic fluid generator limits plasma parallelism by laser and glass tier. Its accelerator increases parallelism and fuel duration. The Artificial Star accepts a laser output or a wireless interface with a finite local buffer. The wireless grid still applies throughput and storage limits.
+- Both reactor controllers use GregTech fluid transfers. Blocked cooling outputs preserve the input. Excess damage shuts down the controller. This port omits destructive meltdowns.
+- A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. Dispatch is simulated on the server. Drone items use temporary vanilla icons.
 
 ### Electrochemistry
 
@@ -542,6 +557,8 @@ The assembler recipe requires the Chemical Energy Devourer. This generator draws
 Put a Sample Crystal and one item or 1,000 mB of fluid into a GregTech scanner. Each scan takes 400 ticks at 8 EU/t plus 8 EU/t per byte before overclocking. The five crystal sizes range from 4 KiB to 4 GiB. Forms of the same material share their first scan. Repeats give one sixteenth of each domain's points, rounded down. The scanner records discoveries on successful output. The crystal carries the points until a Sample Analysis Station consumes it using EU and optical computation. Slots accept one crystal. The Sample Analysis Holder must face the same way as the controller.
 
 Scan the EV Data Access Hatch for the Data Bank, then the LuV Scanner for the Sample Analysis Station and its holder. Either scan order works. Team history lives in the overworld's saved data and uses the effective FTB party when available.
+
+The intelligent scanning platform reads one unlearned sample per powered cycle and uses the highest-capacity available crystal. Its ME proxy skips already learned samples. The analysis and research center uses the same progression at half duration. The supercomputing center runs GregTech computation components with matched cooling and casing tiers. Leave output space for spent thermal conductors.
 
 #### Recording assembly line templates
 
@@ -622,6 +639,8 @@ The processing center checks mounted ore extraction, bioengineering and polymer 
 Use gold, orichalcum or enderium nanites on the PCB Factory for tiers one through three. Higher tiers need the corresponding nested extension. Tier two starts at 30,720 EU/t and tier three at 491,520 EU/t. The Nano Forge uses carbon, amprosium and draconium. The lower of structure and nanite tier controls parallel processing. Each tier above the recipe requirement doubles the swarm's parallel limit and enables perfect overclocking.
 
 The Component Assembly Line checks casing tier and uses the installed parallel hatch. The Advanced Assembly Line accepts three to fifteen intermediate layers, a terminal output bus and one optical receiver. GregTech's ordered input settings apply. The port uses GregTech item buses, standard parallel and overclock rules.
+
+Computer casings use a static GregTech computer texture in place of the upstream layered renderer. Wireless units use tier-matched hulls. Transfer units have a high-power top face. Their item forms inherit the block models.
 
 ### Wireless energy
 

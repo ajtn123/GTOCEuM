@@ -15,6 +15,17 @@ Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack`
 | P1 | Advanced machines | `gto_processing_array` runs macerators and steam turbines. `gto_drawing_tower` checks intermediate stages and spool selection. `gto_plasma_forge` checks coil substitution and five battery tiers. `gto_swarm_tiers` forms both assembly lines, the PCB Factory and Nano Forge. `gto_nanite_module` runs a mounted polymer module. `gto_block_conversion` checks blocked inventory and partial stacks. |
 | P1 | Electrochemistry | `gto_electrochemistry`, `gto_electrochemical_workstation` and `gto_flow_fuel_cell` cover ion metadata, independent modes, membrane wear and charge cycles. |
 | P1 | Recipe rules | `gto_research_yield` checks team-specific circuit yield and controller restrictions. `gto_thermal_research`, `gto_optical_samples` and `gto_vacuum_and_gravity` check environmental conditions. |
+| P1 | Research and computation | `gto_automated_scanning` and `gto_supercomputing` cover sample credit, array formation and spent conductor storage. The 36-array grid runs for 400 ticks. |
+| P1 | Extraction and processing | `gto_plant_extensions` and `gto_reactors` cover optional structures and blocked coolant outputs. `gto_infinite_drilling` and `gto_void_extraction` check cold startup, bedrock deposits and dimension records. |
+| P1 | Energy and automation | `gto_heat_exchange` checks steam grades, plasma generator formation and disconnected wireless charge retention. `gto_drones` checks owner isolation. `gto_craft_hatch` reconnects storage after a paid request. |
+| P1 | Space | `verify-space` reopens the same world in a second process. `verify-flight` checks an oxygen distributor, a roof breach and the Earth–Moon round trip. |
+
+## Open P1 work
+
+- Establish how a processing encapsulator records a production line and delegates work to execution modules. The pinned public code provides the structure definitions. The controller, access terminal and execution logic live in GTOLib.
+- Complete thermal transfer between individual heaters, coolers and valves. Exercise the Artificial Star against a full wireless tower and the magnetic generator with the optional accelerator. Finish digital miner filters and batch rates.
+- Test in-flight AE crafting requests across a server restart, finish specialized storage and interface upgrades, and run the mixed optical grid alongside active wireless teams through reconnects.
+- Check the remaining orbital modules, satellite and elevator controls and occupied shelter warnings. The flight fixture supplies rockets, fuel cells, a team survey and a suit. It cannot establish survival access to those items or verify every transition frame.
 
 ## Remaining integration work
 
