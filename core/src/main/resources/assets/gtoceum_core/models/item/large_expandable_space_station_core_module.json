@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_expandable_space_station_core_module",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/thermal_conductor_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/luv/side"
+  }
+}

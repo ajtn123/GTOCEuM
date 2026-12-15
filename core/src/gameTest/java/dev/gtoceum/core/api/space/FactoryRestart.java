@@ -41,6 +41,20 @@ final class FactoryRestart {
 
     static void verify(ServerLevel level, boolean restart) {
         dev.gtoceum.core.ArrayTest.restart(level, restart);
+        var sphere = DysonSphere.get(level);
+        var expectedSphere = new DysonSphere.State(257, 72);
+        if (restart) {
+            if (!sphere.state(level).equals(expectedSphere))
+                throw new IllegalStateException("Dyson launches or damage changed across dedicated-server restart: " +
+                        sphere.state(level));
+            // Exercise the post-restart repair rule and confirm the restored sphere can produce power.
+            var repaired = sphere.state(level).launch(1);
+            if (!repaired.equals(new DysonSphere.State(257, 0)) || repaired.power() <= 0)
+                throw new IllegalStateException("Restored Dyson sphere did not repair and resume production: " + repaired);
+            sphere.update(level, repaired);
+        } else {
+            sphere.update(level, expectedSphere);
+        }
         var grid = WirelessGrid.get(level);
         long tick = level.getGameTime();
         if (grid.transfer(OWNER, GTValues.LV, 2176, !restart, tick) != 2176 ||

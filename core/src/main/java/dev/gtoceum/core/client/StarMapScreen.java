@@ -4,6 +4,7 @@ package dev.gtoceum.core.client;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.api.space.SpaceTravel;
+import dev.gtoceum.core.api.research.SpaceProgressOverview;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -23,6 +24,10 @@ import java.util.Locale;
 
 /** Survey planning only. The underlying Stellaris menu and server retain control of travel. */
 public final class StarMapScreen extends Screen {
+    private List<Boolean> researchStatus = List.of();
+    public static void setResearchStatus(List<Boolean> status) {
+        if (Minecraft.getInstance().screen instanceof StarMapScreen map) map.researchStatus = List.copyOf(status);
+    }
     private static final int INK = 0xffeaf5ff, DIM = 0xff99b5cc, GOLD = 0xffffc86b, AQUA = 0xff6ee8da;
     private final List<SpaceBody> bodies = Arrays.stream(SpaceBody.values()).filter(SpaceBody::installed).toList();
     private SpaceBody selected;
@@ -53,6 +58,7 @@ public final class StarMapScreen extends Screen {
 
     @Override
     protected void init() {
+        requestResearchStatus();
         w = Math.min(width - 8, 570);
         h = Math.min(height - 8, 320);
         left = (width - w) / 2;
@@ -76,6 +82,11 @@ public final class StarMapScreen extends Screen {
         for (var body : bodies) {
             if (body.galaxy() == selected.galaxy()) addRenderableWidget(new BodyButton(body));
         }
+    }
+
+    private static void requestResearchStatus() {
+        var player = Minecraft.getInstance().player;
+        if (player != null) player.connection.sendCommand("gto_research map");
     }
 
     // Schematic coordinates deliberately separate moons from their parent planets at the same radius.
@@ -187,6 +198,18 @@ public final class StarMapScreen extends Screen {
             }
             y += h < 260 ? 2 : 4;
         }
+        y += 2;
+        var research = SpaceProgressOverview.NODES;
+        if (y + 10 < bottom) g.text(font, label("map_progression"), x, y, GOLD);
+        y += 10;
+        for (int i = 0; i < researchStatus.size(); i++) {
+            boolean complete = researchStatus.get(i);
+            var status = label(complete ? "map_research_complete" : "map_research_pending",
+                    Component.translatable("gtoceum_core.technology." + research.get(i)));
+            if (y + 10 < bottom) g.text(font, font.plainSubstrByWidth(status.getString(), end - x - 6), x, y, complete ? AQUA : DIM);
+            y += 10;
+        }
+        if (y + 12 < bottom) g.text(font, font.plainSubstrByWidth(label("map_no_quests").getString(), end - x - 6), x, y + 2, DIM);
         super.extractRenderState(g, mouseX, mouseY, delta);
     }
 }

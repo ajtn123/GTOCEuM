@@ -22,6 +22,14 @@ public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspac
     private SpaceWorkspaceCondition(boolean reverse, int tier) { super(reverse); this.tier = tier; }
     public int tier() { return tier; }
 
+    static GTRecipe orbital(com.gregtechceu.gtceu.api.machine.MetaMachine machine, GTRecipe modified) {
+        if (modified == null) return null;
+        boolean accelerated = modified.duration > 1 && StationNode.workspace(machine, true);
+        var copy = require(modified, accelerated ? -3 : 0);
+        if (accelerated) copy.duration = Math.ceilDiv(copy.duration, 2);
+        return copy;
+    }
+
     static GTRecipe require(GTRecipe modified, int tier) {
         if (modified == null) return null;
         var copy = modified.copy();
@@ -34,6 +42,7 @@ public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspac
 
     @Override
     public Component getTooltips() {
+        if (tier == -3) return Component.translatable("gtoceum_core.space.conversion");
         if (tier == -2) return Component.translatable("gtoceum_core.space.dyson_access");
         if (tier == -1) return Component.translatable("gtoceum_core.space.probe_sky");
         return Component.translatable(tier == 0 ? "gtoceum_core.space.workspace" : "gtoceum_core.space.lift", tier);
@@ -47,7 +56,7 @@ public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspac
             var data = DysonSphere.get(level);
             return logic.getLastRecipe() == recipe ? data.claim(level, machine) : data.available(level, machine);
         }
-        if (tier == 0) return StationNode.workspace(logic.getMachine());
+        if (tier == 0 || tier == -3) return StationNode.workspace(logic.getMachine(), tier == -3);
         if (tier == -1) return logic.getMachine() instanceof ProbeReceiver receiver && receiver.openSky();
         if (!(logic.getMachine() instanceof ElevatorModuleMachine module)) return false;
         var lift = module.parent();

@@ -148,6 +148,7 @@ src/main/resources/assets/gtoceum_core/items/dragon_cells.json
 src/main/resources/assets/gtoceum_core/items/dragon_heart.json
 src/main/resources/assets/gtoceum_core/items/dragon_stabilizer_core.json
 src/main/resources/assets/gtoceum_core/items/dragon_stem_cells.json
+src/main/resources/assets/gtoceum_core/items/drone_ultimate_battery.json
 src/main/resources/assets/gtoceum_core/items/dust_blizz.json
 src/main/resources/assets/gtoceum_core/items/dust_cryotheum.json
 src/main/resources/assets/gtoceum_core/items/dyson_swarm_module.json
@@ -727,6 +728,7 @@ src/main/resources/assets/gtoceum_core/models/item/dragon_cells.json
 src/main/resources/assets/gtoceum_core/models/item/dragon_heart.json
 src/main/resources/assets/gtoceum_core/models/item/dragon_stabilizer_core.json
 src/main/resources/assets/gtoceum_core/models/item/dragon_stem_cells.json
+src/main/resources/assets/gtoceum_core/models/item/drone_ultimate_battery.json
 src/main/resources/assets/gtoceum_core/models/item/dust_blizz.json
 src/main/resources/assets/gtoceum_core/models/item/dust_cryotheum.json
 src/main/resources/assets/gtoceum_core/models/item/dyson_swarm_module.json
@@ -1126,6 +1128,7 @@ src/main/resources/assets/gtoceum_core/models/item/x_ray_mirror_plate.json
 src/main/resources/assets/gtoceum_core/models/item/x_ray_waveguide.json
 src/main/resources/assets/gtoceum_core/models/item/yellow_dye_masterbatch.json
 src/main/resources/assets/gtoceum_core/models/item/zero_point_module_fragments.json
+src/main/resources/data/gtceu/tags/item/batteries/uhv.json
 src/main/resources/data/gtceu/tags/item/circuits/ev.json
 src/main/resources/data/gtceu/tags/item/circuits/hv.json
 src/main/resources/data/gtceu/tags/item/circuits/iv.json

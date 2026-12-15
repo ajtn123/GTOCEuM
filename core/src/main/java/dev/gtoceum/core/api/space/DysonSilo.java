@@ -31,7 +31,7 @@ public final class DysonSilo extends ElectricMultiblockMachine {
         if (!(getLevel() instanceof ServerLevel level)) return false;
         var body = SpaceBody.of(level.dimension());
         return body != null && level.dimension() == body.surface() &&
-                DysonSphere.get(level).state(level).launches() < DysonSphere.LIMIT && super.beforeWorking(recipe);
+                DysonSphere.get(level).state(level).acceptsLaunch() && super.beforeWorking(recipe);
     }
 
     private static final class LaunchLogic extends RecipeLogic {

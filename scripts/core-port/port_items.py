@@ -150,6 +150,13 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field == 'DRONE_ULTIMATE_BATTERY':
+            item_id = string(args[0])
+            ids.append(item_id)
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'dev.gtoceum.core.api.registry.CoreItems.battery("{item_id}", GTValues.UHV, 4_800_000_000_000L);')
+            tag(item_id, 'UHV_BATTERIES')
+            continue
         if field.endswith('_MAX_BATTERY') and 'createRechargeableBattery(Long.MAX_VALUE,' in init:
             tier = re.search(r'createRechargeableBattery\(Long.MAX_VALUE, (?:GTValues\.)?(\w+)\)', init)[1]
             item_id = string(args[0])

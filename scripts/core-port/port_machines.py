@@ -195,10 +195,14 @@ SPACE_CONTROLLERS = {
           for tier in ('ENERGETIC', 'PULSATING', 'VIBRANT')),
     },
     'machines/MultiBlockG.java': {'SATELLITE_CONTROL_CENTER'},
+    'machines/MultiBlockB.java': {'ROAD_OF_HEAVEN'},
+    'machines/MultiBlockH.java': {'MEGA_RESOURCE_MINING', 'MEGA_ASSEMBLER'},
     'machines/MultiBlockC.java': {'PLANET_CORE_DRILLING'},
     'machines/MultiBlockD.java': {'SPACE_ELEVATOR', 'ASSEMBLER_MODULE', 'RESOURCE_COLLECTION_MODULE',
                                  'SPACE_PROBE_SURFACE_RECEPTION', 'ENGINEERED_DATA_MODULE'},
     'machines/SpaceMultiblock.java': {
+        'LARGE_EXPANDABLE_SPACE_STATION_CORE_MODULE', 'SPACE_STATION_TRANSPARENT_DOCKING_MODULE',
+        'SPACE_STATION_OBSERVATION_DECK_MODULE', 'SPACE_STATION_ENERGY_CONVERSION_MODULE',
         'SPACE_STATION', 'SPACE_STATION_EXTENSION_MODULE', 'SPACE_STATION_DOCKING_MODULE',
         'SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE', 'SPACE_ELEVATOR_CONNECTOR_MODULE',
         'PLANETARY_GAS_COLLECTOR',
@@ -310,6 +314,24 @@ def port(source, index, known):
     # The controller validates the research holder's facing when it forms.
     text = text.replace('blockDirection(RESEARCH_HOLDER.get(), RelativeDirection.FRONT)', 'machines(RESEARCH_HOLDER)')
     if source == 'machines/ExResearchMachines.java':
+        text = pr.add_import(text, 'dev.gtoceum.core.common.machine.multiblock.electric.SupercomputingCenterMachine')
+        text = text.replace('            .checkPriority(10000)\n', '')
+        text = text.replace('abilities(GTOPartAbility.COMPUTING_COMPONENT, HPCA_COMPONENT)', 'abilities(HPCA_COMPONENT)')
+        text = text.replace("blocks(GTOMachines.THERMAL_CONDUCTOR_HATCH.get())",
+                            "machines(GTOMachines.THERMAL_CONDUCTOR_HATCH)")
+        text = text.replace("abilities(COMPUTATION_DATA_TRANSMISSION).setMaxGlobalLimited(1)",
+                            "abilities(COMPUTATION_DATA_TRANSMISSION).setExactLimit(1)")
+        for series, kind, tier in [('nich', 'empty', 'UV'), ('gwca', 'empty', 'UEV'), ('nich', 'bridge', 'UHV')]:
+            name = f'{series}_{kind}_component'
+            text = re.sub(r'registerHPCAPart\(\s*("' + name + r'", "[^"]+")\s*,.*?\.register\(\)',
+                          r'machine(\1, dev.gtoceum.core.api.space.OrbitalComputing::' + kind +
+                          ').tier(GTValues.' + tier + ').allRotation().abilities(PartAbility.HPCA_COMPONENT)'
+                          '.notAllowSharedTooltips().register()', text, flags=re.S)
+        text = re.sub(r'(multiblock\("analysis_and_research_center".*?)\.recipeTypes\(DUMMY_RECIPES\)',
+                      r'\1.recipeTypes(CRYSTAL_SCAN_RECIPES)', text, flags=re.S)
+        text = text.replace("blocks(RESEARCH_HOLDER.get())", "machines(RESEARCH_HOLDER)")
+        text = text.replace("blocks(INTELLIGENT_SCANNING_ME_PROXY.get())", "machines(INTELLIGENT_SCANNING_ME_PROXY)")
+        text = text.replace('.recipeTypes(SCANNER_RECIPES)', '.recipeTypes(GTRecipeTypes.SCANNER_RECIPES)')
         text = text.replace('setExactLimit(1)),\n                                    abilities(HEAT_CONDUCTION))', 'setExactLimit(1)))')
         for zone in ('LOW_TEMP_INTERFACE', 'HIGH_TEMP_INTERFACE'):
             text = text.replace('GTOPredicates.recordPosition(' + zone, 'GTOPredicates.recordPosition(GTOPredicates.DataKeys.' + zone)

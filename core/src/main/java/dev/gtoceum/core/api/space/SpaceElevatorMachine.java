@@ -24,9 +24,15 @@ import java.util.Set;
 public final class SpaceElevatorMachine extends ElectricMultiblockMachine implements CustomRecipeLogic.Holder {
     private final TierCasings power = new TierCasings(GTORecipeDataKeys.POWER_MODULE_TIER);
 
-    public SpaceElevatorMachine(BlockEntityCreationInfo info) {
+    private final boolean mega;
+
+    public SpaceElevatorMachine(BlockEntityCreationInfo info, boolean mega) {
         super(info, new CustomRecipeLogic(), m -> 1);
+        this.mega = mega;
     }
+
+    public boolean supportsMegaModules() { return mega; }
+    public int requiredSpools() { return mega ? 1024 : 256; }
 
     @Override
     public void formStructure(String name) {
@@ -49,7 +55,7 @@ public final class SpaceElevatorMachine extends ElectricMultiblockMachine implem
         forEachInputItem(stack -> {
             if (stack.is(GTOItems.NANOTUBE_SPOOL.asItem())) spools[0] += stack.getCount();
         });
-        return spools[0] >= 256;
+        return spools[0] >= requiredSpools();
     }
 
     public boolean running() {
@@ -59,7 +65,7 @@ public final class SpaceElevatorMachine extends ElectricMultiblockMachine implem
     @Override
     public GTRecipe createCustomRecipe() {
         if (!equipped()) {
-            idle(Component.translatable("gtoceum_core.space.cable"));
+            idle(Component.translatable("gtoceum_core.space.cable", requiredSpools()));
             return null;
         }
         return GTRecipeBuilder.ofRaw().duration(400).EUt(GTValues.VA[GTValues.UV]).build();

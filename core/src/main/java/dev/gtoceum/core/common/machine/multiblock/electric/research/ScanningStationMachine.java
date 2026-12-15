@@ -17,7 +17,7 @@ import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.machine.multiblock.part.research.ResearchHolderMachine;
 import net.minecraft.server.level.ServerLevel;
 
-public final class ScanningStationMachine extends ElectricMultiblockMachine {
+public class ScanningStationMachine extends ElectricMultiblockMachine {
     private ResearchHolderMachine holder;
 
     public ScanningStationMachine(BlockEntityCreationInfo info) {

@@ -23,8 +23,10 @@ final class DysonSphere extends SavedData {
                 Codec.intRange(0, LIMIT).fieldOf("launches").forGetter(State::launches),
                 Codec.intRange(0, 100).fieldOf("damage").forGetter(State::damage)).apply(i, State::new));
 
+        boolean acceptsLaunch() { return launches < LIMIT || damage > 60; }
+
         State launch(int count) {
-            if (launches == LIMIT || count < 1) return this;
+            if (!acceptsLaunch() || count < 1) return this;
             int repair = damage > 60 ? 1 : 0;
             return new State((int) Math.min(LIMIT, launches + (long) count - repair), repair == 1 ? 0 : damage);
         }

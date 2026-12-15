@@ -11,7 +11,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
 public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
-    public ElevatorModuleMachine(BlockEntityCreationInfo info) { super(info, new ModuleLogic(), machine -> 1); }
+    private final boolean mega;
+
+    public ElevatorModuleMachine(BlockEntityCreationInfo info, boolean mega) {
+        super(info, new ModuleLogic(), machine -> 1);
+        this.mega = mega;
+    }
 
     private static final class ModuleLogic extends com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic {
         @Override
@@ -35,7 +40,7 @@ public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
     @Override
     public long getParallelLimit() {
         var lift = parent();
-        return lift == null ? 1 : 1L << (2 * Math.max(0, lift.moduleTier() - 1));
+        return lift == null ? 1 : 1L << ((mega ? 3 : 2) * Math.max(0, lift.moduleTier() - 1));
     }
 
     /** The two 3-wide structures meet side to side, with their controllers facing the same way. */
@@ -46,7 +51,8 @@ public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
         for (Direction side : new Direction[]{front.getClockWise(), front.getCounterClockWise()}) {
             var pos = getBlockPos().relative(side, 3);
             if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof SpaceElevatorMachine lift &&
-                    lift.isFormed() && lift.getFrontFacing() == front && StationNode.owned(lift, team)) return lift;
+                    lift.isFormed() && (!mega || lift.supportsMegaModules()) &&
+                    lift.getFrontFacing() == front && StationNode.owned(lift, team)) return lift;
         }
         return null;
     }

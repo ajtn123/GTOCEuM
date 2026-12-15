@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/intelligent_scanning_me_proxy",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

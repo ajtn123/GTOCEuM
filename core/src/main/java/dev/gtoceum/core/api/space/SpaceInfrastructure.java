@@ -28,15 +28,22 @@ public final class SpaceInfrastructure {
     public enum Part {
         CORE("space_station"), EXPANSION("space_station_extension_module"),
         DOCK("space_station_docking_module"), ENVIRONMENT("space_station_environmental_maintenance_module"),
-        CONNECTOR("space_elevator_connector_module");
+        CONNECTOR("space_elevator_connector_module"),
+        LARGE_CORE("large_expandable_space_station_core_module"),
+        GLASS_DOCK("space_station_transparent_docking_module"),
+        OBSERVATORY("space_station_observation_deck_module"),
+        CONVERTER("space_station_energy_conversion_module");
 
         public final String id;
         Part(String id) { this.id = id; }
+        public boolean isCore() { return this == CORE || this == LARGE_CORE; }
+        public boolean isDock() { return this == DOCK || this == GLASS_DOCK || this == OBSERVATORY; }
+        public int tier() { return this == CONVERTER ? GTValues.UXV : GTValues.HV; }
     }
 
     private static MachineEntry<MachineDefinition> module(Part part, String overlay) {
         return MachineRegisterUtils.machine(part.id, null, info -> new StationNode(info, part))
-                .tier(GTValues.HV).nonYAxisRotation().recipeType(GTORecipeTypes.DUMMY_RECIPES)
+                .tier(part.tier()).nonYAxisRotation().recipeType(GTORecipeTypes.DUMMY_RECIPES)
                 .workableTieredHullRenderer(GTCEu.id("block/machines/" + overlay)).register();
     }
 
@@ -45,6 +52,10 @@ public final class SpaceInfrastructure {
     public static final MachineEntry<MachineDefinition> DOCK = module(Part.DOCK, "item_collector");
     public static final MachineEntry<MachineDefinition> ENVIRONMENT = module(Part.ENVIRONMENT, "air_scrubber");
     public static final MachineEntry<MachineDefinition> CONNECTOR = module(Part.CONNECTOR, "wiremill");
+    public static final MachineEntry<MachineDefinition> LARGE_CORE = module(Part.LARGE_CORE, "assembler");
+    public static final MachineEntry<MachineDefinition> GLASS_DOCK = module(Part.GLASS_DOCK, "item_collector");
+    public static final MachineEntry<MachineDefinition> OBSERVATORY = module(Part.OBSERVATORY, "scanner");
+    public static final MachineEntry<MachineDefinition> CONVERTER = module(Part.CONVERTER, "transformer");
 
     public static final MachineEntry<MultiblockMachineDefinition> COLLECTOR = MachineRegisterUtils.multiblock(
             "planetary_gas_collector", null, OrbitalMachine::new)
@@ -168,6 +179,14 @@ public final class SpaceInfrastructure {
         station(Part.DOCK, GTItems.ROBOT_ARM_HV.asItem(), DOCK.asItem(), 3);
         station(Part.ENVIRONMENT, GTItems.ELECTRIC_PUMP_HV.asItem(), ENVIRONMENT.asItem(), 4);
         station(Part.CONNECTOR, GTOBlocks.HIGH_STRENGTH_SPACE_ELEVATOR_CABLE.asItem(), CONNECTOR.asItem(), 5);
+        station(Part.LARGE_CORE, CORE.asItem(), LARGE_CORE.asItem(), 6);
+        station(Part.GLASS_DOCK, GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.asItem(), GLASS_DOCK.asItem(), 7);
+        station(Part.OBSERVATORY, GLASS_DOCK.asItem(), OBSERVATORY.asItem(), 8);
+        GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(Part.CONVERTER.id))
+                .inputItems(GTMachines.HULL[GTValues.UXV].asItem()).inputItems(GTItems.FIELD_GENERATOR_UXV, 2)
+                .inputItems(GTOBlocks.SPACE_STATION_CONTROL_CASING.asItem(), 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304).circuitMeta(9)
+                .outputItems(CONVERTER.asItem()).duration(1200).EUt(GTValues.VA[GTValues.UXV]).save(CoreRecipes.output());
         GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planetary_gas_collector"))
                 .inputItems(DOCK.asItem()).inputItems(GTItems.ELECTRIC_PUMP_IV, 4).inputItems(GTItems.SENSOR_IV, 2)
                 .inputFluids(GTMaterials.SolderingAlloy, 1152).outputItems(COLLECTOR.asItem())

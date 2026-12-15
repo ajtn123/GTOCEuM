@@ -25,14 +25,14 @@ public final class StationNode extends TieredEnergyMachine {
     private long poweredUntil = Long.MIN_VALUE;
 
     public StationNode(BlockEntityCreationInfo info, Part part) {
-        super(info, GTValues.HV, false);
+        super(info, part.tier(), false);
         this.part = part;
     }
 
     @Override
     public void onLoad() {
         super.onLoad();
-        if (part == Part.CORE && getLevel() instanceof ServerLevel) {
+        if ((part.isCore() || part == Part.CONVERTER) && getLevel() instanceof ServerLevel) {
             subscribeServerTick(() -> {
                 if (getOffsetTimer() % 20 == 0) supply();
             });
@@ -43,8 +43,8 @@ public final class StationNode extends TieredEnergyMachine {
         return team != null && team.equals(TeamResearch.team(machine.getOwnerUUID()));
     }
 
-    public record Network(StationNode core, int size, int extensions, boolean environment, boolean dock) {
-        public int capacity() { return Math.min(32, 4 + extensions * 4); }
+    public record Network(StationNode core, int size, int extensions, boolean environment, boolean dock, boolean conversion) {
+        public int capacity() { return Math.min(32, (core != null && core.part == Part.LARGE_CORE ? 16 : 4) + extensions * 4); }
         public long demand() { return 20L * (32 + 12 * size); }
         public boolean ready() {
             return core != null && size <= capacity() && environment && dock &&
@@ -57,41 +57,48 @@ public final class StationNode extends TieredEnergyMachine {
     public Network network() {
         var team = TeamResearch.team(getOwnerUUID());
         if (team == null || !(getLevel() instanceof ServerLevel level) || !SpaceBody.isOrbit(level.dimension()))
-            return new Network(null, 0, 0, false, false);
+            return new Network(null, 0, 0, false, false, false);
         var queue = new ArrayDeque<StationNode>();
         var seen = new HashSet<BlockPos>();
         queue.add(this);
         seen.add(getBlockPos());
         int extensions = 0;
-        boolean environment = false, dock = false;
+        boolean environment = false, dock = false, conversion = false;
         StationNode core = null;
         while (!queue.isEmpty()) {
             var node = queue.remove();
             switch (node.part) {
-                case CORE -> {
-                    if (core != null) return new Network(null, seen.size(), extensions, environment, dock);
+                case CORE, LARGE_CORE -> {
+                    if (core != null) return new Network(null, seen.size(), extensions, environment, dock, false);
                     core = node;
                 }
                 case EXPANSION -> extensions++;
                 case ENVIRONMENT -> environment = true;
-                case DOCK -> dock = true;
+                case DOCK, GLASS_DOCK, OBSERVATORY -> dock = true;
+                case CONVERTER -> conversion |= node.poweredUntil > level.getGameTime();
                 default -> {}
             }
             for (var direction : Direction.values()) {
                 var pos = node.getBlockPos().relative(direction);
                 if (!seen.contains(pos) && level.hasChunkAt(pos) &&
                         MetaMachine.getMachine(level, pos) instanceof StationNode next && owned(next, team)) {
-                    if (seen.size() >= 32) return new Network(null, seen.size(), extensions, environment, dock);
+                    if (seen.size() >= 32) return new Network(null, seen.size(), extensions, environment, dock, false);
                     seen.add(pos);
                     queue.add(next);
                 }
             }
         }
-        return new Network(core, seen.size(), extensions, environment, dock);
+        return new Network(core, seen.size(), extensions, environment, dock, conversion);
     }
 
     void supply() {
         var net = network();
+        if (part == Part.CONVERTER) {
+            long cost = 20L * GTValues.VA[GTValues.UXV];
+            if (net.ready() && !net.conversion && energyContainer.getEnergyStored() >= cost &&
+                    energyContainer.removeEnergy(cost) == cost) poweredUntil = getLevel().getGameTime() + 20;
+            return;
+        }
         if (net.core != this || !net.dock || !net.environment || net.size > net.capacity()) return;
         long cost = net.demand();
         if (energyContainer.getEnergyStored() >= cost && energyContainer.removeEnergy(cost) == cost) {
@@ -101,12 +108,19 @@ public final class StationNode extends TieredEnergyMachine {
     }
 
     public static boolean workspace(MetaMachine machine) {
+        return workspace(machine, false);
+    }
+
+    public static boolean workspace(MetaMachine machine, boolean requireConversion) {
         if (!(machine.getLevel() instanceof ServerLevel level) || !SpaceBody.isOrbit(level.dimension())) return false;
         var team = TeamResearch.team(machine.getOwnerUUID());
         for (var direction : Direction.values()) {
             var pos = machine.getBlockPos().relative(direction);
             if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof StationNode node &&
-                    node.part == Part.DOCK && owned(node, team) && node.network().ready()) return true;
+                    node.part.isDock() && owned(node, team)) {
+                var net = node.network();
+                if (net.ready() && (!requireConversion || net.conversion)) return true;
+            }
         }
         return false;
     }

@@ -241,6 +241,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkBrickKiln);
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
+            tests.register(GtoceumCore.id("gto_automated_scanning"), MachinePortTest::checkAutomatedScanning);
+            tests.register(GtoceumCore.id("gto_supercomputing"), MachinePortTest::checkSupercomputing);
             tests.register(GtoceumCore.id("gto_electrochemistry"), MachinePortTest::checkElectrochemistry);
             tests.register(GtoceumCore.id("gto_electrochemical_workstation"), MachinePortTest::checkWorkstation);
             tests.register(GtoceumCore.id("gto_programmable_inputs"), MachinePortTest::checkProgrammableInputs);
@@ -1105,6 +1107,61 @@ public final class MachinePortTest {
         helper.setBlock(pos, GTMachines.SCANNER[GTValues.LuV].get().getBlock());
         // WorkableTieredMachine attaches the scanner's recipe handlers during onLoad.
         helper.runAfterDelay(2, () -> checkResearch(helper, pos));
+    }
+
+    private static void checkSupercomputing(GameTestHelper helper) {
+        var center = (HPCAMachine) form(helper, ExResearchMachines.SUPERCOMPUTING_CENTER.get(), new BlockPos(32, 14, 24));
+        helper.assertTrue(center.isFormed() && !center.getComponents().isEmpty(), "Supercomputer formed=" + center.isFormed()
+                + " components=" + center.getComponents().size() + " errors=" + center.getDefaultPatternState().getErrors()
+                .stream().map(e -> e.pos().subtract(center.getBlockPos()) + " " + center.getLevel().getBlockState(e.pos())
+                        + " " + (e instanceof com.gregtechceu.gtceu.api.multiblock.error.PartAbilityError p ?
+                        p.getPartAbilityName() : e.getClass().getSimpleName())).toList());
+        var pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, GTOMachines.THERMAL_CONDUCTOR_HATCH.get().getBlock());
+        var hatch = (dev.gtoceum.core.common.machine.multiblock.part.ThermalConductorHatchPartMachine)
+                MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var inv = hatch.getInventory().storage;
+        inv.setStackInSlot(0, ChemicalHelper.get(TagPrefix.ingot, GTOMaterials.BasicMFPC, 4));
+        for (int slot = 1; slot < 25; slot++) inv.setStackInSlot(slot, new ItemStack(Items.STONE, 64));
+        helper.assertTrue(hatch.consume(400) == 0 && inv.getStackInSlot(0).getCount() == 4, "No voided conductors");
+        inv.setStackInSlot(1, ItemStack.EMPTY);
+        helper.assertTrue(hatch.consume(400) == 400 && inv.getStackInSlot(0).getCount() == 2 &&
+                inv.getStackInSlot(1).is(ChemicalHelper.get(TagPrefix.ingot, GTOMaterials.InvalidationBasicMFPC).getItem())
+                && inv.getStackInSlot(1).getCount() == 2, "Spent conductors are recoverable");
+        helper.succeed();
+    }
+
+    private static void checkAutomatedScanning(GameTestHelper helper) {
+        var owner = java.util.UUID.randomUUID();
+        var team = TeamResearch.team(owner);
+        var history = TeamResearch.get(helper.getLevel());
+        var blank = GTOItems.DATA_CRYSTAL_MK1.asStack();
+        var loaded = new DataCrystal(team, ResearchPoints.of(ResearchTag.MECHANICS, 1)).write(blank.copy());
+        var center = (ScanningStationMachine) form(helper, ExResearchMachines.ANALYSIS_AND_RESEARCH_CENTER.get(),
+                new BlockPos(12, 10, 12));
+        helper.assertTrue(center.isFormed(), "Analysis center must form with a facing holder");
+        center.setOwnerUUID(owner);
+        var holder = center.getParts().stream().filter(ResearchHolderMachine.class::isInstance)
+                .map(ResearchHolderMachine.class::cast).findFirst().orElseThrow();
+        holder.getInventory().setStackInSlot(0, loaded);
+        center.getRecipeLogic().setupRecipe(recipe(helper, "crystal_scan/crystal_1"));
+        helper.assertTrue(center.getRecipeLogic().isWorking() && history.points(team).values().isEmpty(),
+                "The center accepts paid uploads without early credit");
+        center.getRecipeLogic().onRecipeFinish();
+        helper.assertTrue(history.points(team).get(ResearchTag.MECHANICS) == 1, "The center credits the recorded team");
+        var array = (dev.gtoceum.core.common.machine.multiblock.electric.research.IntelligentScanningManagementPlatformMachine)
+                form(helper, ExResearchMachines.INTELLIGENT_SCANNING_MANAGEMENT_PLATFORM.get(), new BlockPos(46, 16, 36));
+        helper.assertTrue(array.isFormed(), "Automated scanner requires a live proxy part");
+        array.setOwnerUUID(owner);
+        var copper = ChemicalHelper.get(TagPrefix.ingot, GTMaterials.Copper);
+        var sample = DataScanningManager.sample(copper.getItem());
+        helper.assertTrue(array.wants(copper) && !array.wants(blank), "Select unlearned materials, never crystals");
+        history.recordScan(team, sample.key(), sample.group());
+        helper.assertFalse(array.wants(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Copper)),
+                "Stop polling all learned forms of copper");
+        helper.assertTrue(ResearchTemplate.node(recipe(helper, "assembly_line/intelligent_scanning_me_proxy"))
+                == ResearchNode.require("scanner_innovation"), "ME proxy research gate");
+        helper.succeed();
     }
 
     private static void checkResearch(GameTestHelper helper, BlockPos pos) {
@@ -2406,6 +2463,17 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == ExResearchMachines.SUPERCOMPUTING_CENTER.get()) {
+                var block = state.getBlock();
+                if (dev.gtoceum.core.common.block.BlockMap.COMPUTER_CASING_MAP.values().stream().anyMatch(b -> b.get() == block))
+                    state = GTBlocks.COMPUTER_CASING.get().defaultBlockState();
+                if (dev.gtoceum.core.common.block.BlockMap.COMPUTER_HEAT_MAP.values().stream().anyMatch(b -> b.get() == block))
+                    state = GTBlocks.COMPUTER_HEAT_VENT.get().defaultBlockState();
+                if (dev.gtoceum.core.common.block.BlockMap.GLASSMAP.values().stream().anyMatch(b -> b.get() == block))
+                    state = GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get().defaultBlockState();
+                if (PartAbility.HPCA_COMPONENT.isApplicable(block))
+                    state = GTResearchMachines.HPCA_COMPUTATION_COMPONENT.get().getBlock().defaultBlockState();
+            }
             if (definition == MultiBlockD.HYPERDIMENSIONAL_PLASMA_FUSION_CORE.get() && state.isAir()) continue;
             if (definition == MultiBlockD.NYARLATHOTEPS_TENTACLE.get()) {
                 if (state.isAir()) continue;
@@ -2456,7 +2524,7 @@ public final class MachinePortTest {
                     state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UHV].get().getBlock().defaultBlockState();
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
-            } else if (definition == dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.get() ||
+            } else if (controller instanceof dev.gtoceum.core.api.space.SpaceElevatorMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
                     controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||
@@ -2603,7 +2671,7 @@ public final class MachinePortTest {
                 state = arrayBlock(pos.subtract(controller.getBlockPos()), state, components);
             }
             level.setBlockAndUpdate(pos, state);
-            if (definition == ExResearchMachines.PRIMORDIAL_SCANNING_STATION.get() &&
+            if (controller instanceof ScanningStationMachine &&
                     MetaMachine.getMachine(level, pos) instanceof ResearchHolderMachine part) {
                 part.setFrontFacing(controller.getFrontFacing());
             }

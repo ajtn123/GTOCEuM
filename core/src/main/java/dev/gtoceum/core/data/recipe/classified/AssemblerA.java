@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 34 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 32 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -124,6 +124,16 @@ final class AssemblerA {
 
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("thermal_conductor_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.LuV].asItem())
+                .inputItems(TagPrefix.ingot, GTOMaterials.BasicMFPC, 16)
+                .inputItems(TagPrefix.pipeHugeRestrictive, GTMaterials.SterlingSilver, 8)
+                .inputItems(GTItems.ROBOT_ARM_LuV, 8)
+                .outputItems(GTOMachines.THERMAL_CONDUCTOR_HATCH.asItem())
+                .inputFluids(GTMaterials.SodiumPotassium, 2880)
+                .EUt(VA[LuV])
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
 
@@ -662,6 +672,20 @@ final class AssemblerA {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("drone_ultimate_battery"))
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(GTItems.ENERGY_CLUSTER)
+                .inputItems(GTOItems.COOLANT_CELL_60K)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT_WAFER, 8)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 4)
+                .inputItems(TagPrefix.bolt, GTMaterials.Neutronium, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Darmstadtium)
+                .inputItems(GTItems.FIELD_GENERATOR_UV)
+                .outputItems(GTOItems.DRONE_ULTIMATE_BATTERY, 4)
+                .inputFluids(GTMaterials.Polybenzimidazole, 144)
+                .EUt(300000)
+                .duration(2000)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("solar_panel0"))

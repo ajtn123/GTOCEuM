@@ -30,6 +30,6 @@ public final class OrbitalSmelter extends CoilMultiblockMachine {
         if (blast && recipe.conditions.stream().noneMatch(c ->
                 c instanceof GravityCondition gravity && gravity.isZero() && !gravity.isReverse())) return null;
         var modifier = ModifierFunction.builder().eutMultiplier(0.8).durationMultiplier(blast ? 0.15 : 0.6).build();
-        return SpaceWorkspaceCondition.require(super.doModifyRecipe(modifier.apply(recipe)), 0);
+        return SpaceWorkspaceCondition.orbital(this, super.doModifyRecipe(modifier.apply(recipe)));
     }
 }

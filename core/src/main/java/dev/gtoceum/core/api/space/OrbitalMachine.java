@@ -30,7 +30,7 @@ public final class OrbitalMachine extends ElectricMultiblockMachine {
 
     @Override
     public GTRecipe doModifyRecipe(GTRecipe recipe) {
-        return SpaceWorkspaceCondition.require(super.doModifyRecipe(recipe), 0);
+        return SpaceWorkspaceCondition.orbital(this, super.doModifyRecipe(recipe));
     }
 
     private static final class BiologyLogic extends RecipeLogic {

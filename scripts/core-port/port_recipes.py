@@ -355,10 +355,25 @@ def fuel_cell(text):
 
 def space_recipes(source, text):
     """Bind each gas output to its real dimension and keep drone tier indices from GTO."""
+    if source == 'classified/AssemblyLineA.java':
+        text = text.replace('MultiBlockB.ROAD_OF_HEAVEN', 'dev.gtoceum.core.api.space.ElevatorMachines.SUPER')
+        text = text.replace('MultiBlockD.SPACE_ELEVATOR.asItem(), 64', 'dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.asItem(), 64')
+    if source == 'classified/AssemblerModule.java':
+        for old, new in [('MultiBlockD.RESOURCE_COLLECTION_MODULE', 'RESOURCES'),
+                         ('MultiBlockD.ASSEMBLER_MODULE', 'ASSEMBLER'),
+                         ('MultiBlockH.MEGA_RESOURCE_MINING', 'MEGA_RESOURCES'),
+                         ('MultiBlockH.MEGA_ASSEMBLER', 'MEGA_ASSEMBLER')]:
+            text = text.replace(old, 'dev.gtoceum.core.api.space.ElevatorMachines.' + new)
     if source in ('classified/AssemblyLine.java', 'classified/AssemblyLineA.java'):
         # Modern has no storage access hatch. The testing port is an AE2 storage provider.
         text = text.replace('GTAEMachines.ME_STORAGE_ACCESS_HATCH', 'AEBlocks.INTERFACE.asItem()')
         text = text.replace('GTOBlocks.T4_ME_STORAGE_CORE.asItem()', 'AEItems.CELL_COMPONENT_64K.asItem()')
+        text = text.replace('GTOBlocks.T5_ME_STORAGE_CORE.asItem()', 'AEItems.CELL_COMPONENT_256K.asItem()')
+        if 'MEHatchRecipes.registerIntelligentScanningProxy();' in text:
+            source_text = (GTO / 'data/recipe/MEHatchRecipes.java').read_text(encoding='utf-8')
+            proxy = re.search(r'void registerIntelligentScanningProxy\(\) \{\s*(.*?\.save\(\);)', source_text, re.S)[1]
+            text = text.replace('MEHatchRecipes.registerIntelligentScanningProxy();', proxy)
+            text = add_import(text, 'com.gregtechceu.gtceu.common.data.machines.GTAEMachines')
         text = add_import(text, 'dev.gtoceum.core.api.space.DysonMachines')
         text = text.replace('GeneratorMultiblock.DYSON_SPHERE_LAUNCH_SILO', 'DysonMachines.SILO')
         text = text.replace('GeneratorMultiblock.DYSON_SPHERE_RECEIVING_STATION', 'DysonMachines.RECEIVER')

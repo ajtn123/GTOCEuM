@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -739,9 +739,30 @@ public final class NewResearchSystem {
                     .EUt(VA[UV])
                     .save(CoreRecipes.output());
 
+            ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("make_nich_empty_component"))
+                    .inputItems(BIOCOMPUTER_CASING)
+                    .inputItems(CustomTags.UV_CIRCUITS, 2)
+                    .inputItems(NEURAL_MATRIX)
+                    .inputFluids(Helium.getFluid(LIQUID, 8000))
+                    .outputItems(NICH_EMPTY_COMPONENT)
+                    .duration(200)
+                    .EUt(VA[UHV])
+                    .addCondition(new ResearchCondition(ResearchNode.require("bioware_supercomputing")))
+                    .save(CoreRecipes.output());
 
 
 
+            ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("make_nich_bridge_component"))
+                    .inputItems(NICH_EMPTY_COMPONENT)
+                    .inputItems(CustomTags.UEV_CIRCUITS, 2)
+                    .inputItems(EMITTER_UHV)
+                    .inputItems(OPTICAL_PIPES[0].asItem(), 32)
+                    .inputFluids(Helium.getFluid(LIQUID, 8000))
+                    .outputItems(NICH_BRIDGE_COMPONENT)
+                    .duration(200)
+                    .addCondition(new ResearchCondition(ResearchNode.require("bioware_supercomputing")))
+                    .EUt(VA[UHV])
+                    .save(CoreRecipes.output());
         }
 
         // 数据晶片

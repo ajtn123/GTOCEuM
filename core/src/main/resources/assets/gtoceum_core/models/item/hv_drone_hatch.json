@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hv_drone_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

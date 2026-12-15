@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 21 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 18 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.api.research.ResearchNode;
 
 import dev.gtoceum.core.api.space.DysonMachines;
+
+import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 
 import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 
@@ -229,6 +231,32 @@ final class AssemblyLineA {
                 .duration(800)
                 .addCondition(new ResearchCondition(ResearchNode.require("laser_electromagnetic_processing")))
                 .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("super_elevator"))
+                .inputItems(CustomTags.UXV_CIRCUITS, 64)
+                .inputItems(dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.asItem(), 64)
+                .inputItems(GTOItems.EXTREMELY_MAX_BATTERY, 16)
+                .inputItems(GTOItems.ATOMIC_ARCHIVES, 16)
+                .inputItems(GTItems.SENSOR_UXV, 8)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UXV, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_UXV, 8)
+                .inputItems(GTOItems.DRACONIC_CORE, 8)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.Vibramantium, 64)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.HastelloyK243, 64)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.Infuscolium, 64)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Ruridit, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CarbonFiberPolyetheretherketoneComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.FGMTPSThermalProtectionComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.OxideDispersionStrengthenedNickelBasedAlloy, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.OdysseyNanoSuperalloy, 32)
+                .outputItems(dev.gtoceum.core.api.space.ElevatorMachines.SUPER.asItem())
+                .inputFluids(GTOMaterials.CrystalMatrix, 8320)
+                .inputFluids(GTOMaterials.ChromaticGlass, 4288)
+                .inputFluids(GTOMaterials.AstralTitanium, 8320)
+                .inputFluids(GTOMaterials.Echoite, 8320)
+                .EUt(133554431)
+                .duration(1700)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator5")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dyson_sphere_launch_silo"))
                 .inputItems(CustomTags.UXV_CIRCUITS, 64)
@@ -390,6 +418,19 @@ final class AssemblyLineA {
                 .duration(600)
                 .addCondition(new ResearchCondition(ResearchNode.require("virtual_universe_data_storage")))
                 .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("gwca_empty_component"))
+                .inputItems(GTOBlocks.GRAVITON_COMPUTER_CASING.asItem())
+                .inputItems(GTOItems.ATOMIC_ARCHIVES, 4)
+                .inputItems(CustomTags.UEV_CIRCUITS, 4)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV)
+                .inputItems(TagPrefix.pipeLargeFluid, GTOMaterials.Enderium, 2)
+                .inputItems(RegistriesUtils.getItem("gtceu:network_switch"), 4)
+                .outputItems(ExResearchMachines.GWCA_EMPTY_COMPONENT)
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:gelid_cryotheum"), (int) (2000)))
+                .EUt(GTValues.VA[GTValues.UIV])
+                .duration(323)
+                .addCondition(new ResearchCondition(ResearchNode.require("gwca_computing_tech")))
+                .save(CoreRecipes.output());
 
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("engineered_data_module"))
@@ -543,6 +584,38 @@ final class AssemblyLineA {
                 .EUt(420)
                 .addCondition(new ResearchCondition(ResearchNode.require("wetware_tech")))
                 .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("intelligent_scanning_management_platform"))
+                .inputItems(RegistriesUtils.getItem("gtceu:hpca_bridge_component"))
+                .inputItems(GTOItems.NEURAL_MATRIX, 32)
+                .inputItems(ExResearchMachines.BIO_DATA_ACCESS_HATCH, 4)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(RegistriesUtils.getItem("gtceu:normal_optical_pipe"), 32)
+                .inputItems(GTMachines.SCANNER[GTValues.UHV].asItem(), 32)
+                .inputItems(AEItems.CELL_COMPONENT_256K.asItem(), 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TitaniumSteelComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CFCSIC1500CarbonFiberReinforcedComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.GermaniumTungstenNitride, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Mendelevium, 64)
+                .outputItems(ExResearchMachines.INTELLIGENT_SCANNING_MANAGEMENT_PLATFORM)
+                .inputFluids(GTMaterials.YttriumBariumCuprate, 9216)
+                .inputFluids(GTMaterials.Europium, 9216)
+                .inputFluids(GTOMaterials.PlatinumManganeseAntimonyHeuslerAlloy, 9216)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2880)
+                .EUt(1048576)
+                .addCondition(new ResearchCondition(ResearchNode.require("scanner_innovation")))
+                .duration(700)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("intelligent_scanning_me_proxy"))
+                .inputItems(GTAEMachines.ME_PATTERN_BUFFER_PROXY.asItem())
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Naquadah)
+                .inputItems(GTItems.EMITTER_UHV)
+                .inputItems(GTItems.SENSOR_UHV)
+                .outputItems(ExResearchMachines.INTELLIGENT_SCANNING_ME_PROXY)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .EUt(24576)
+                .addCondition(new ResearchCondition(ResearchNode.require("scanner_innovation")))
+                .duration(700)
                 .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_form_testing_me_interface"))
                 .inputItems(AEBlocks.INTERFACE.asItem())

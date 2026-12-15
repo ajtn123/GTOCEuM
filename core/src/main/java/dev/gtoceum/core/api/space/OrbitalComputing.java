@@ -13,6 +13,8 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.hpca.HPCAComponentPartMachine;
 import com.gregtechceu.gtceu.common.machine.trait.hpca.HPCAComputationProviderTrait;
+import com.gregtechceu.gtceu.common.machine.trait.hpca.HPCAComponentTrait;
+import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.common.machine.trait.hpca.HPCACoolantProviderTrait;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -31,6 +33,16 @@ public final class OrbitalComputing {
     public static final Pair NICH = register("nich", LuV, UV, 64, 16);
     public static final Pair GWCA = register("gwca", UV, UEV, 1024, 64);
     public static final Pair STELLAR = register("stellar", UEV, OpV, 16384, 512);
+
+    public static HPCAComponentPartMachine empty(BlockEntityCreationInfo info) {
+        return new HPCAComponentPartMachine(info, true, GTGuiTextures.HPCA_EMPTY_COMPONENT,
+                GTGuiTextures.HPCA_EMPTY_COMPONENT, new HPCAComponentTrait(0, 0, false, false));
+    }
+
+    public static HPCAComponentPartMachine bridge(BlockEntityCreationInfo info) {
+        return new HPCAComponentPartMachine(info, true, GTGuiTextures.HPCA_BRIDGE_COMPONENT,
+                GTGuiTextures.HPCA_BRIDGE_COMPONENT, new HPCAComponentTrait(VA[UHV], VA[UHV], false, true));
+    }
 
     private static Pair register(String name, int standby, int peak, int cwu, int fluid) {
         int cooling = cwu / 4;

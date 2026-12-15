@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/analyze_holder",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/iv/side"
+  }
+}

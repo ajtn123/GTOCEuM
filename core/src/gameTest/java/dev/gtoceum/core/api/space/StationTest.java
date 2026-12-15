@@ -55,6 +55,7 @@ final class StationTest {
         verifyCollector(orbit, owner);
         verifyIndustry(orbit, owner);
         verifySolar(earth, orbit, owner);
+        verifyUpgrades(earth, orbit, owner);
         var player = FakePlayerFactory.get(earth, new GameProfile(owner, "Lift-Test"));
         var pos = new BlockPos(8, 160, 8);
         var core = place(orbit, pos.east(), SpaceInfrastructure.CORE.get(), owner);
@@ -96,6 +97,47 @@ final class StationTest {
         orbit.setBlockAndUpdate(life.getBlockPos(), Blocks.AIR.defaultBlockState());
         if (connector.network().ready()) throw new IllegalStateException("Removed module remained linked");
         GtoceumCore.LOGGER.info("Space station and elevator passed");
+    }
+
+    private static void verifyUpgrades(ServerLevel earth, ServerLevel orbit, UUID owner) {
+        // Elevator routing scans the entire vertical column, including other test structures.
+        var base = new BlockPos(8, 206, 4);
+        var core = place(orbit, base, SpaceInfrastructure.LARGE_CORE.get(), owner);
+        place(orbit, base.east(), SpaceInfrastructure.ENVIRONMENT.get(), owner);
+        var dock = place(orbit, base.west(), SpaceInfrastructure.GLASS_DOCK.get(), owner);
+        var deck = place(orbit, base.north(), SpaceInfrastructure.OBSERVATORY.get(), owner);
+        var converter = place(orbit, base.south(), SpaceInfrastructure.CONVERTER.get(), owner);
+        core.energyContainer.changeEnergy(30000);
+        core.supply();
+        if (!dock.network().ready() || deck.network().capacity() != 16 || dock.network().conversion())
+            throw new IllegalStateException("Large station readiness or unpowered converter");
+        converter.energyContainer.changeEnergy(converter.energyContainer.getEnergyCapacity());
+        converter.supply();
+        if (!dock.network().conversion()) throw new IllegalStateException("Powered conversion module");
+        var job = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw().duration(101).build();
+        if (SpaceWorkspaceCondition.orbital(core, job).duration != 51 || job.duration != 101)
+            throw new IllegalStateException("Station conversion modified the source recipe or speed");
+        converter.setOwnerUUID(UUID.randomUUID());
+        if (SpaceWorkspaceCondition.orbital(core, job).duration != 101)
+            throw new IllegalStateException("Foreign energy conversion");
+
+        var lift = (SpaceElevatorMachine) form(earth, base, ElevatorMachines.SUPER.get(), owner);
+        var inventory = SatelliteCenterTest.bus(lift, IO.IN).getInventory().storage;
+        for (int i = 0; i < 16; i++) {
+            if (i == 4 && lift.equipped()) throw new IllegalStateException("Super lift accepted a standard cable");
+            inventory.insertItem(i, GTOItems.NANOTUBE_SPOOL.asStack(64), false);
+        }
+        lift.getEnergyContainer().changeEnergy(lift.getEnergyContainer().getEnergyCapacity());
+        lift.getRecipeLogic().findAndHandleRecipe();
+        if (!lift.running()) throw new IllegalStateException("Super lift startup");
+        var side = lift.getFrontFacing().getClockWise();
+        var assembler = (ElevatorModuleMachine) form(earth, base.relative(side, 3), ElevatorMachines.MEGA_ASSEMBLER.get(), owner);
+        var miner = (ElevatorModuleMachine) form(earth, base.relative(side, -3), ElevatorMachines.MEGA_RESOURCES.get(), owner);
+        if (assembler.parent() != lift || miner.parent() != lift ||
+                miner.getParallelLimit() != (1L << (3 * (lift.moduleTier() - 1))))
+            throw new IllegalStateException("Mega module attachment");
+        miner.setOwnerUUID(UUID.randomUUID());
+        if (miner.parent() != null) throw new IllegalStateException("Foreign mega module attachment");
     }
 
     private static void verifyData(ServerLevel earth, SpaceElevatorMachine lift, UUID owner) {
@@ -383,5 +425,14 @@ final class StationTest {
             throw new IllegalStateException("Probe boost or release " + hatch.tank.getFluidInTank(0));
         data.update(earth, new DysonSphere.State(DysonSphere.LIMIT, 0));
         if (silo.beforeWorking(launch)) throw new IllegalStateException("Sphere capacity");
+        var full = data.state(earth);
+        for (int cycle = 0; cycle < 10; cycle++) {
+            var worn = full;
+            for (int tick = 0; tick < 61; tick++) worn = worn.wear(0);
+            data.update(earth, worn);
+            if (!silo.beforeWorking(launch) || !worn.launch(1).equals(full) || worn.power() >= full.power())
+                throw new IllegalStateException("Cannot service a full sphere at cycle " + cycle);
+            data.update(earth, worn.launch(1));
+        }
     }
 }

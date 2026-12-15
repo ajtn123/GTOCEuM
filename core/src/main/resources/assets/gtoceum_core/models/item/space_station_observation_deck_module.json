@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/space_station_observation_deck_module",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

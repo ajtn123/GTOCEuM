@@ -67,7 +67,7 @@ def generated_lang():
 def items(en, zh, generated):
     """Names and summary tooltips of the items in core's GTOItems."""
     source = (JAVA / 'common/data/GTOItems.java').read_text(encoding='utf-8')
-    item_ids = re.findall(r'\b(?:item|builder)\("([a-z0-9_]+)"', source)
+    item_ids = re.findall(r'\b(?:item|builder|battery)\("([a-z0-9_]+)"', source)
     # CoreItems.circuits: <name>_<tier> for each tier between two of GregTech's
     tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
@@ -111,6 +111,10 @@ def machines(en, zh, generated):
     chinese = {}
     chinese.update(stellar_computing_components='星际计算组件', stellar_cooling_components='星际冷却组件')
     chinese.update(wireless_energy_interface='无线能源接口')
+    chinese.update(road_of_heaven='通天之路', mega_se_mining='巨型太空电梯资源采集模块',
+                   mega_se_assembler='巨型太空电梯组装模块')
+    for tier in ('hv', 'ev', 'iv'):
+        chinese[tier + '_drone_hatch'] = tier.upper() + ' 无人机仓'
     for path in sorted((JAVA / 'common/data').rglob('*.java')):
         chinese.update(call.findall(path.read_text(encoding='utf-8')))
     outputs = CORE.parent / 'scripts/core-port/outputs/copy_machine_models.txt'
@@ -267,6 +271,7 @@ def core_ui(en, zh):
             "Use a scan satellite, blank chip, matching drive and fuel in the Satellite Control Center. Scan the chip in your team's scanner, then fit the drive to your rocket.",
             "在卫星控制中心放入行星扫描卫星、空白芯片、对应等级的引擎和燃料。用团队的扫描仪读取产出的芯片，再将引擎装到火箭上。"),
         f'{NS}.space.foreign': ("This station belongs to another team", "该空间站属于其他团队"),
+        f'{NS}.space.conversion': ("Requires a powered orbital energy conversion module", "需要已供电的空间站高能转换调配舱"),
         f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),
         f'{NS}.space.no_link': ("Check team ownership, power, matching X/Z coordinates and landing clearance", "请检查团队归属、供电、上下端的 X/Z 坐标和着陆空间"),
         f'{NS}.space.processor': ("%s CWU/t   %s to %s EU/t   %s cooling required", "%s CWU/t   %s 到 %s EU/t   需要 %s 冷却"),
@@ -299,8 +304,12 @@ def core_ui(en, zh):
         f'{NS}.space.map_home': ("Home world", "母星"),
         f'{NS}.space.map_here': ("You are here", "当前位置"),
         f'{NS}.space.map_seal': ("Carry a sealed suit and oxygen.", "携带密封太空服和氧气。"),
+        f'{NS}.space.map_progression': ("Space research", "太空研究"),
+        f'{NS}.space.map_research_complete': ("✓ %s", "✓ %s"),
+        f'{NS}.space.map_research_pending': ("○ %s", "○ %s"),
+        f'{NS}.space.map_no_quests': ("See /gto_research tree for prerequisites.", "使用 /gto_research tree 查看前置条件。"),
         f'{NS}.space.workspace': ("Requires an adjacent docking module on a powered orbital station", "需要相邻的已供电轨道空间站对接舱"),
-        f'{NS}.space.cable': ("Requires UV power, 256 nanotube spools and a surface with an orbit", "需要 UV 供电、256 个纳米管线轴和有轨道的星球表面"),
+        f'{NS}.space.cable': ("Requires UV power, %s nanotube spools and a surface with an orbit", "需要 UV 供电、%s 个纳米管线轴和有轨道的星球表面"),
         f'{NS}.space.lift': ("Requires a running elevator with a tier %s power module or better", "需要连接运行中的太空电梯及至少 %s 级动力模块"),
         f'{NS}.space.module': ("Requires %s", "需要%s"),
         f'item.{NS}.planet_data_chip': ("Blank Planet Data Chip", "空白星球数据芯片"),

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 23 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 22 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -282,6 +282,24 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("laser_rolling_pressing")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("supercomputing_center"))
+                .inputItems(RegistriesUtils.getItem("gtceu:network_switch"), 16)
+                .inputItems(GTItems.TOOL_DATA_MODULE, 8)
+                .inputItems(RegistriesUtils.getItem("gtceu:normal_optical_pipe"), 64)
+                .inputItems(RegistriesUtils.getItem("gtceu:normal_optical_pipe"), 64)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 32)
+                .inputItems(GTItems.COVER_SCREEN, 32)
+                .inputItems(GTOItems.WETWARE_SOC, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.Neutronium, 32)
+                .outputItems(ExResearchMachines.SUPERCOMPUTING_CENTER.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2304)
+                .inputFluids(GTOMaterials.Indalloy140, 2304)
+                .inputFluids(GTMaterials.Osmiridium, 2304)
+                .inputFluids(GTMaterials.Ruridit, 2304)
+                .EUt(2097152)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("super_computing_tech")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("mega_vacuum_drying_furnace"))
                 .inputItems(MultiBlockA.VACUUM_DRYING_FURNACE.asItem(), 16)

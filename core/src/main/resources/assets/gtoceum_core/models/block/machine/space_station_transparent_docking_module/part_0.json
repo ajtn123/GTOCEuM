@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/casings/voltage/hv",
+  "textures": {
+    "overlay_bottom": "gtceu:block/machines/item_collector/overlay_bottom",
+    "overlay_top": "gtceu:block/machines/item_collector/overlay_top"
+  }
+}

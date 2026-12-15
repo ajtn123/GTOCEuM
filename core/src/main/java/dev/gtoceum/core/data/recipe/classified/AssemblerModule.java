@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -472,6 +471,40 @@ final class AssemblerModule {
                 .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 2)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("mega_se_mining"))
+                .inputItems(dev.gtoceum.core.api.space.ElevatorMachines.RESOURCES.asItem(), 4)
+                .inputItems(GTOItems.SPACE_DRONE_MK4, 8)
+                .inputItems(GTOItems.DRONE_ULTIMATE_BATTERY, 8)
+                .inputItems(TagPrefix.gear, GTOMaterials.MoonGoddessTitanium, 4)
+                .inputItems(TagPrefix.gear, GTOMaterials.OdysseyNanoSuperalloy, 4)
+                .inputItems(GTOItems.SCINTILLATOR_CRYSTAL, 2)
+                .inputItems(GTOMachines.DRONE_HATCH[GTValues.IV].asItem())
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UEV, 2)
+                .outputItems(dev.gtoceum.core.api.space.ElevatorMachines.MEGA_RESOURCES.asItem())
+                .inputFluids(GTMaterials.Lubricant, 5000)
+                .inputFluids(GTOMaterials.Echoite, 8320)
+                .duration(1200)
+                .EUt(VA[UXV])
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 3)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("mega_se_assembler"))
+                .inputItems(dev.gtoceum.core.api.space.ElevatorMachines.ASSEMBLER.asItem(), 4)
+                .inputItems(GTOItems.MAGNETIC_TRAP, 8)
+                .inputItems(GTOItems.UNSTABLE_STAR, 8)
+                .inputItems(TagPrefix.gear, GTOMaterials.PlatinumManganeseAntimonyHeuslerAlloy, 32)
+                .inputItems(TagPrefix.gear, GTOMaterials.NanoStrengthenedShapeMemoryAlloy, 8)
+                .inputItems(GTOItems.LEPTON_TRAP_CRYSTAL, 2)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.Astrium, 4)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UEV, 2)
+                .inputItems(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK3, 2)
+                .inputItems(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK4, 2)
+                .outputItems(dev.gtoceum.core.api.space.ElevatorMachines.MEGA_ASSEMBLER.asItem())
+                .inputFluids(GTMaterials.Lubricant, 5000)
+                .inputFluids(GTOMaterials.Echoite, 8320)
+                .duration(1200)
+                .EUt(VA[UXV])
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 3)
+                .save(CoreRecipes.output());
     }
 }

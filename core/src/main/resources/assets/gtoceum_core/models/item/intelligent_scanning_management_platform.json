@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/intelligent_scanning_management_platform",
+  "textures": {
+    "particle": "gtoceum_core:block/neutronium_stable_casing"
+  }
+}

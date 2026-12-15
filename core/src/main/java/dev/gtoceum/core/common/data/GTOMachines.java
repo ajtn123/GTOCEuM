@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 53 machines, 86 builder calls and 4 other statements.
+// - Left out until what they use is ported: 51 machines, 86 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -265,6 +265,17 @@ public final class GTOMachines {
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/" + "energy_hatch.output_16a")))
                     .register(),
             tiersBetween(LV, HV));
+
+    public static final MachineEntry<MachineDefinition>[] DRONE_HATCH = registerTieredMachines("drone_hatch", tier -> GTOValues.VNFR[tier] + "无人机仓",
+            DroneHatchPartMachine::new, (tier, builder) -> builder
+                    .langValue(GTOValues.VNFR[tier] + " Drone Hatch")
+                    .allRotation()
+                    .abilities(GTOPartAbility.DRONE_HATCH)
+                    .notAllowSharedTooltips()
+                    .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/item_bus.import")))
+                    .allowCoverOnFront(true)
+                    .register(),
+            HV, EV, IV);
 
     public static final MachineEntry<MachineDefinition>[] WIRELESS_INPUT_HATCH_2 = registerWirelessEnergyHatch(IO.IN, 2,
             PartAbility.INPUT_ENERGY);
@@ -620,6 +631,14 @@ public final class GTOMachines {
             .allRotation()
             .notAllowSharedTooltips()
             .workableTieredHullRenderer(GTCEu.id("block/machine/part/data_access_hatch"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> THERMAL_CONDUCTOR_HATCH = machine("thermal_conductor_hatch", "导热剂仓", ThermalConductorHatchPartMachine::new)
+            .tier(LuV)
+            .allRotation()
+            .notAllowSharedTooltips()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .allowCoverOnFront(true)
             .register();
 
     public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)

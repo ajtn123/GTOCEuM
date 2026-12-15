@@ -41,6 +41,7 @@ public final class ResearchCommand {
         }
         int pages = Math.ceilDiv(ResearchNode.values().size(), PAGE_SIZE);
         event.getDispatcher().register(Commands.literal("gto_research").executes(ctx -> list(ctx, 1))
+                .then(Commands.literal("map").executes(ctx -> dev.gtoceum.core.api.research.SpaceProgressOverview.send(ctx.getSource().getPlayerOrException())))
                 .then(Commands.literal("tree").executes(ctx ->
                         dev.gtoceum.core.api.research.ResearchOverview.send(ctx.getSource().getPlayerOrException())))
                 .then(Commands.argument("page", IntegerArgumentType.integer(1, pages))

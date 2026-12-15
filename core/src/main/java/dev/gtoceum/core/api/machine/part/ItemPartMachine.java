@@ -33,8 +33,12 @@ public class ItemPartMachine extends MultiblockPartMachine implements IMuiMachin
     private final NotifiableItemStackHandler inventory;
 
     public ItemPartMachine(BlockEntityCreationInfo info, int slots, Predicate<ItemStack> filter) {
+        this(info, new NotifiableItemStackHandler(slots, IO.IN, IO.BOTH).setFilter(filter));
+    }
+
+    protected ItemPartMachine(BlockEntityCreationInfo info, NotifiableItemStackHandler handler) {
         super(info);
-        inventory = attachTrait(new NotifiableItemStackHandler(slots, IO.IN, IO.BOTH).setFilter(filter));
+        inventory = attachTrait(handler);
     }
 
     public NotifiableItemStackHandler getInventory() {
@@ -54,10 +58,14 @@ public class ItemPartMachine extends MultiblockPartMachine implements IMuiMachin
     @Override
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
                             UISettings settings) {
-        var row = Flow.row().coverChildren().center();
-        for (int i = 0; i < inventory.getSlots(); i++) {
-            row.child(new ItemSlot().slot(new ModularSlot(inventory.storage, i)));
+        var grid = Flow.column().coverChildren().center();
+        int width = inventory.getSlots() == 25 ? 5 : 9;
+        for (int start = 0; start < inventory.getSlots(); start += width) {
+            var row = Flow.row().coverChildren();
+            for (int i = start; i < Math.min(start + width, inventory.getSlots()); i++)
+                row.child(new ItemSlot().slot(new ModularSlot(inventory.storage, i)));
+            grid.child(row);
         }
-        mainWidget.child(row);
+        mainWidget.child(grid);
     }
 }

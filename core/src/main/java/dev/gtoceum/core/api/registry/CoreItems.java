@@ -29,8 +29,12 @@ public final class CoreItems {
     private CoreItems() {}
 
     public static ItemEntry<ComponentItem> battery(String id, int tier) {
+        return battery(id, tier, Long.MAX_VALUE);
+    }
+
+    public static ItemEntry<ComponentItem> battery(String id, int tier, long capacity) {
         return REGISTRATE.item(id, ComponentItem::new)
-                .onRegister(GTItems.attach(ElectricStats.createRechargeableBattery(Long.MAX_VALUE, tier)))
+                .onRegister(GTItems.attach(ElectricStats.createRechargeableBattery(capacity, tier)))
                 .register();
     }
 

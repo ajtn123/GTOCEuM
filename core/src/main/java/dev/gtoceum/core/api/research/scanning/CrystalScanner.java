@@ -36,8 +36,11 @@ public final class CrystalScanner implements GTRecipeType.ICustomRecipeLogic {
         for (var handler : holder.getCapabilitiesFlat(IO.IN, ItemRecipeCapability.CAP)) {
             for (Object value : handler.getContents()) {
                 if (!(value instanceof ItemStack stack) || stack.isEmpty()) continue;
-                if (DataCrystal.capacity(stack) > 0) crystal = stack;
-                else if (item.isEmpty()) item = stack;
+                if (DataCrystal.capacity(stack) > 0) {
+                    if (DataCrystal.capacity(stack) > DataCrystal.capacity(crystal)) crystal = stack;
+                } else if (item.isEmpty() && (!(machine instanceof
+                        dev.gtoceum.core.common.machine.multiblock.electric.research.IntelligentScanningManagementPlatformMachine array)
+                        || array.wants(stack))) item = stack;
             }
         }
         if (crystal.isEmpty()) return null;

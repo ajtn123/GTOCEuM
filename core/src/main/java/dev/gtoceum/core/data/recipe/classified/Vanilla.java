@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 107 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 104 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -166,6 +166,9 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("wireless_energy_tower_frame"), GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.asStack(2), "PhP", "EFE", "PwP", 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'E', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'F', new MaterialEntry(TagPrefix.frameGt, GTMaterials.Steel));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("three_dimensional_printer"), new ItemStack(MultiBlockC.THREE_DIMENSIONAL_PRINTER.asItem()), "ABA", "CDC", "EFE", 'B', GTItems.CONVEYOR_MODULE_HV.asItem(), 'F', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Titanium), 'D', GTMachines.HULL[GTValues.HV].asItem(), 'C', GTItems.FLUID_REGULATOR_HV.asItem(), 'E', GTItems.ROBOT_ARM_HV.asItem(), 'A', GTItems.SENSOR_HV.asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ev_drone_hatch"), new ItemStack(GTOMachines.DRONE_HATCH[GTValues.EV].asItem()), "ABA", "CDC", "ABA", 'B', CustomTags.EV_CIRCUITS, 'D', GTMachines.ITEM_IMPORT_BUS[GTValues.EV].asItem(), 'C', GTItems.ROBOT_ARM_EV.asItem(), 'A', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Titanium));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("iv_drone_hatch"), new ItemStack(GTOMachines.DRONE_HATCH[GTValues.IV].asItem()), "ABA", "CDC", "ABA", 'B', CustomTags.IV_CIRCUITS, 'D', GTMachines.ITEM_IMPORT_BUS[GTValues.IV].asItem(), 'C', GTItems.ROBOT_ARM_IV.asItem(), 'A', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.TungstenSteel));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("hv_drone_hatch"), new ItemStack(GTOMachines.DRONE_HATCH[GTValues.HV].asItem()), "ABA", "CDC", "ABA", 'B', CustomTags.HV_CIRCUITS, 'D', GTMachines.ITEM_IMPORT_BUS[GTValues.HV].asItem(), 'C', GTItems.ROBOT_ARM_HV.asItem(), 'A', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.StainlessSteel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("machine_access_interface"), new ItemStack(GTOMachines.MACHINE_ACCESS_INTERFACE.asItem()), "ABA", "CDC", "ABA", 'B', GTItems.COVER_FLUID_DETECTOR_ADVANCED.asItem(), 'D', GTMachines.HULL[GTValues.IV].asItem(), 'C', GTItems.COVER_ITEM_DETECTOR_ADVANCED.asItem(), 'A', GTItems.SENSOR_IV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("luv_processing_array"), new ItemStack(MultiBlockG.PROCESSING_ARRAY[GTValues.LuV].asItem()), "ABA", "BCB", "ABA", 'B', CustomTags.LuV_CIRCUITS, 'C', GTItems.EMITTER_LuV.asItem(), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.HSSE));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("iv_processing_array"), new ItemStack(MultiBlockG.PROCESSING_ARRAY[GTValues.IV].asItem()), "ABA", "BCB", "ABA", 'B', CustomTags.IV_CIRCUITS, 'C', GTItems.EMITTER_IV.asItem(), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.TungstenSteel));

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/space_station_transparent_docking_module",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

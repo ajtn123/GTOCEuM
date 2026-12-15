@@ -34,8 +34,11 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 public final class ElevatorMachines {
     private ElevatorMachines() {}
 
-    public static final MachineEntry<MultiblockMachineDefinition> ELEVATOR = multiblock(
-            "space_elevator", "Space Elevator", SpaceElevatorMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> ELEVATOR = elevator("space_elevator", "Space Elevator", false);
+    public static final MachineEntry<MultiblockMachineDefinition> SUPER = elevator("road_of_heaven", "Road of Heaven", true);
+
+    private static MachineEntry<MultiblockMachineDefinition> elevator(String id, String title, boolean mega) {
+        return multiblock(id, title, info -> new SpaceElevatorMachine(info, mega))
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
@@ -56,9 +59,13 @@ public final class ElevatorMachines {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
                     GTCEu.id("block/multiblock/assembly_line"))
             .register();
+    }
 
-    public static final MachineEntry<MultiblockMachineDefinition> ASSEMBLER = multiblock(
-            "assembler_module", "Space Elevator Assembler", ElevatorModuleMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> ASSEMBLER = assembler("assembler_module", "Space Elevator Assembler", false);
+    public static final MachineEntry<MultiblockMachineDefinition> MEGA_ASSEMBLER = assembler("mega_se_assembler", "Mega Space Elevator Assembler", true);
+
+    private static MachineEntry<MultiblockMachineDefinition> assembler(String id, String title, boolean mega) {
+        return multiblock(id, title, info -> new ElevatorModuleMachine(info, mega))
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.ASSEMBLER_MODULE_RECIPES)
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
@@ -79,9 +86,13 @@ public final class ElevatorMachines {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
                     GTCEu.id("block/multiblock/gcym/large_assembler"))
             .register();
+    }
 
-    public static final MachineEntry<MultiblockMachineDefinition> RESOURCES = multiblock(
-            "resource_collection_module", "Space Elevator Resource Collection Module", ElevatorModuleMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> RESOURCES = resources("resource_collection_module", "Space Elevator Resource Collection Module", false);
+    public static final MachineEntry<MultiblockMachineDefinition> MEGA_RESOURCES = resources("mega_se_mining", "Mega Space Elevator Resource Module", true);
+
+    private static MachineEntry<MultiblockMachineDefinition> resources(String id, String title, boolean mega) {
+        return multiblock(id, title, info -> new ElevatorModuleMachine(info, mega))
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.MINER_MODULE_RECIPES, GTORecipeTypes.DRILLING_MODULE_RECIPES)
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
@@ -102,6 +113,7 @@ public final class ElevatorMachines {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
                     GTCEu.id("block/multiblock/large_miner"))
             .register();
+    }
 
     public static final MachineEntry<MultiblockMachineDefinition> DATA = multiblock(
             "engineered_data_module", "Space Elevator Interstellar Engineering Module", EngineeringModule::new)
