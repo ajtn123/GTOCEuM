@@ -21,6 +21,22 @@ public final class CoreClientEvents {
 
     private CoreClientEvents() {}
 
+    // Stellaris 2.1 alpha registers the blender renderer but omits its layer on NeoForge.
+    // The model class is absent from the stable compile dependency.
+    @SubscribeEvent
+    public static void registerLayers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        var mod = net.neoforged.fml.ModList.get().getModContainerById("stellaris");
+        if (mod.isEmpty() || !mod.get().getModInfo().getVersion().toString().equals("2.1.0-alpha-1")) return;
+        try {
+            var model = Class.forName("org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockModel");
+            var location = (net.minecraft.client.model.geom.ModelLayerLocation) model.getField("LAYER_LOCATION").get(null);
+            var layer = (net.minecraft.client.model.geom.builders.LayerDefinition) model.getMethod("createBodyLayer").invoke(null);
+            event.registerLayerDefinition(location, () -> layer);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot register Stellaris blender layer", e);
+        }
+    }
+
     /**
      * Adds an item's summary line (its {@code <description id>.tooltip} text, as GTOCore does) and the lines in
      * {@link ItemTooltips}.

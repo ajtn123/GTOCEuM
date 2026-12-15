@@ -72,6 +72,13 @@ sourceSets {
 }
 
 dependencies {
+    // Flight verification sends the same Architectury payload as Stellaris' planet screen.
+    def architecturyPin = file('../pack/mods/architectury-api.pw.toml').text
+    def architecturyHash = (architecturyPin =~ /hash = "([a-f0-9]+)"/)[0][1]
+    def architecturyFile = (architecturyPin =~ /file-id = (\d+)/)[0][1]
+    def cachedArchitectury = file("../local/pack-downloads/${architecturyHash}")
+    if (cachedArchitectury.exists()) gameTestCompileOnly files(cachedArchitectury)
+    else gameTestCompileOnly("curse.maven:architectury-api-419699:${architecturyFile}") { transitive = false }
     // RocketEntity implements Potentials' FluidProvider. Keep both optional outside the pack.
     ['stellaris', 'potentials'].each { slug ->
         def pin = file("../pack/mods/${slug}.pw.toml").text
@@ -118,6 +125,7 @@ neoForge {
         }
         client {
             client()
+            systemProperty 'gtoceum.verify.flight', providers.gradleProperty('verify_flight').getOrElse('false')
         }
         server {
             server()

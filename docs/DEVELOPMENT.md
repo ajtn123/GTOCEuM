@@ -28,6 +28,8 @@ Use `verify-pack --build-local` after changing local mods. Use `verify-pack --re
 
 Run `./dev.ps1 verify-space` or `./dev.ps1 verify-space --stellaris-dev` to check natural ore generation and bedrock fluid yields. Both accept `--reuse` after staging. Each run copies the staged server mods, configuration and existing Far Orbits development server EULA into a temporary directory. The server binds to loopback, generates seed 271828, checks up to 16 GregTech grid centers per destination, checks fuel selection and capacity, tests lunar transfer, exercises a docked orbital collector and transfers a simulated player up and down a powered Space Elevator, then shuts down. Logs remain under `local/dev/verify-space*.log`.
 
+Run `./dev.ps1 verify-flight --reuse` or `./dev.ps1 verify-flight --reuse --stellaris-dev` with the corresponding staged pack. Each launches a graphical Minecraft client in a disposable profile, creates a survival world and checks an Earth–Moon round trip. The fixture supplies the discovery and fueled rockets. It checks synchronized access, sends Stellaris destination packets and waits for the client to mount a lander in each destination. It skips manually operating the controls, mining materials and descending to the surface. Loading warnings stay in the log. A resource pack fallback or missing success marker fails the command. See `local/dev/verify-flight*.log`.
+
 Each step overwrites its own log in `local/dev/`. Focused tests use separate logs. Read the summary first, then inspect the indicated lines. Other arguments go straight to Gradle, for example `.\dev.ps1 runClient`.
 
 ### Stellaris development profile

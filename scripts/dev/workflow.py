@@ -39,6 +39,22 @@ def logged(command, name):
     return text
 
 
+def verify_flight(run, dev):
+    name = 'verify-flight' + ('-dev' if dev else '')
+    with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as tmp:
+        client = Path(tmp) / 'client'
+        for folder in ('mods', 'config'):
+            shutil.copytree(run / 'client' / folder, client / folder)
+        # Warnings remain in the log. Actual loading errors still stop the client.
+        (client / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
+        (client / 'options.txt').write_text(
+            'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\n')
+        text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', '-Pverify_flight=true'], name)
+        if 'Survival flight passed' not in text or 'Caught error loading resourcepacks' in text:
+            raise ValueError(f'Client verification did not pass. See local/dev/{name}.log')
+        print('Survival flight passed')
+
+
 def verify_space(run, dev):
     name = 'verify-space' + ('-dev' if dev else '')
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
@@ -62,7 +78,7 @@ def verify_space(run, dev):
 
 
 def verify(args):
-    pack = args.command in ('verify-pack', 'verify-space')
+    pack = args.command in ('verify-pack', 'verify-space', 'verify-flight')
     selected = getattr(args, 'test', None)
     if selected and (not selected.isidentifier() or not (TESTS / (selected + '.json')).is_file()):
         raise ValueError("Use the name of a core test_instance JSON file without its suffix")
@@ -80,6 +96,8 @@ def verify(args):
             if args.build_local:
                 stage.append('-BuildLocalMods')
             logged(stage, 'stage-pack')
+        if args.command == 'verify-flight':
+            return verify_flight(run, args.stellaris_dev)
         if args.command == 'verify-space':
             return verify_space(run, args.stellaris_dev)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
@@ -164,9 +182,9 @@ def main():
     parser = argparse.ArgumentParser(prog=f'dev.ps1 {command}')
     parser.set_defaults(command=command)
     if command.startswith('verify-'):
-        if command != 'verify-space':
+        if command not in ('verify-space', 'verify-flight'):
             parser.add_argument('test', nargs='?', help='exact test ID without namespace')
-        if command in ('verify-pack', 'verify-space'):
+        if command in ('verify-pack', 'verify-space', 'verify-flight'):
             parser.add_argument('--stellaris-dev', action='store_true',
                                 help='stage the local Stellaris 2.1 NeoForge JAR in a separate pack profile')
             mode = parser.add_mutually_exclusive_group()
