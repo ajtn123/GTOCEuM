@@ -344,6 +344,28 @@ def fuel_cell(text):
 
 def space_recipes(source, text):
     """Bind each gas output to its real dimension and keep drone tier indices from GTO."""
+    if source in ('classified/MinerModule.java', 'classified/DrillingModule.java'):
+        text = add_import(text, 'dev.gtoceum.core.common.data.GTOFluids')
+        text = re.sub(r'^        SpaceResourceIndex\.add.*\n', '', text, flags=re.M)
+        if source == 'classified/MinerModule.java':
+            for name in ('GTOMaterials', 'GTOItems'):
+                text = add_import(text, 'dev.gtoceum.core.common.data.' + name)
+            text = add_import(text, 'com.gregtechceu.gtceu.common.data.GTMaterials')
+            text = add_import(text, 'net.neoforged.neoforge.fluids.FluidStack')
+            text = add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry')
+            rocket = (GTO / 'api/data/RocketFuels.java').read_text(encoding='utf-8')
+            fuels = re.search(r'FluidStack\[\]\[\] fuels = \{.*?\n    };', rocket, re.S)[0]
+            text = text.replace('    private static final int[] baseTime',
+                                '    private static final ' + fuels + '\n    private static final int[] baseTime')
+            text = text.replace('RocketFuels.fuels', 'fuels').replace('RocketFuels.drones', 'DrillingModule.drones')
+            text = text.replace('IntObjectHolder<Material>', 'ItemStack').replace('    @SafeVarargs\n', '')
+            text = re.sub(r'        ItemStack\[\] blocks = new ItemStack\[oreHolders.*?minDroneTire, blocks\);',
+                          '        buildMinerModule(id, circuit, minDroneTire, oreHolders);', text, flags=re.S)
+            text = text.replace('ore(int count, Material mat)', 'ore(int count, MaterialRegistryEntry mat)')
+            text = text.replace('new IntObjectHolder<>(count, mat)', 'ChemicalHelper.get(TagPrefix.ore, mat, count)')
+        text = text.replace('private static final Item[] drones', 'static final Item[] drones')
+        text = text.replace('ModFluids.CRYO_FUEL.get()', '(net.minecraft.world.level.material.Fluid) GTOFluids.CRYO_FUEL.getSource()')
+        return text
     if source == 'classified/SpaceDebrisCollection.java':
         text = add_import(text, 'dev.gtoceum.core.api.space.SpaceBody.Galaxy')
         text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.GalaxyCondition')

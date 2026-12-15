@@ -313,6 +313,7 @@ src/main/resources/assets/gtoceum_core/items/oilsands_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/olivine_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/omni_matter.json
 src/main/resources/assets/gtoceum_core/items/optical_circuit_board.json
+src/main/resources/assets/gtoceum_core/items/optical_data_stick.json
 src/main/resources/assets/gtoceum_core/items/optical_printed_circuit_board.json
 src/main/resources/assets/gtoceum_core/items/optical_processing_core.json
 src/main/resources/assets/gtoceum_core/items/optical_ram_chip.json
@@ -852,6 +853,7 @@ src/main/resources/assets/gtoceum_core/models/item/oilsands_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/olivine_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/omni_matter.json
 src/main/resources/assets/gtoceum_core/models/item/optical_circuit_board.json
+src/main/resources/assets/gtoceum_core/models/item/optical_data_stick.json
 src/main/resources/assets/gtoceum_core/models/item/optical_printed_circuit_board.json
 src/main/resources/assets/gtoceum_core/models/item/optical_processing_core.json
 src/main/resources/assets/gtoceum_core/models/item/optical_ram_chip.json

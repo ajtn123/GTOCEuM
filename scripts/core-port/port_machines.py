@@ -188,11 +188,15 @@ def target_class(source):
 # before resolving imports so a newly ported helper cannot register a duplicate controller.
 SPACE_CONTROLLERS = {
     'machines/MultiBlockG.java': {'SATELLITE_CONTROL_CENTER'},
-    'machines/MultiBlockD.java': {'SPACE_ELEVATOR', 'ASSEMBLER_MODULE'},
+    'machines/MultiBlockC.java': {'PLANET_CORE_DRILLING'},
+    'machines/MultiBlockD.java': {'SPACE_ELEVATOR', 'ASSEMBLER_MODULE', 'RESOURCE_COLLECTION_MODULE',
+                                 'SPACE_PROBE_SURFACE_RECEPTION'},
     'machines/SpaceMultiblock.java': {
         'SPACE_STATION', 'SPACE_STATION_EXTENSION_MODULE', 'SPACE_STATION_DOCKING_MODULE',
         'SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE', 'SPACE_ELEVATOR_CONNECTOR_MODULE',
         'PLANETARY_GAS_COLLECTOR',
+        'ORBITAL_SMELTING_FACILITY', 'ORBITAL_FINE_MATERIALS_FACTORY', 'ORBITAL_NANOPRECISION_PROCESSING_CHAMBER',
+        'SPACE_DRONE_DOCK', 'SPACE_BIO_RESEARCH_MODULE', 'SPACE_3D_PRINTER',
     },
 }
 

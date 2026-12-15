@@ -39,6 +39,7 @@ PLAIN_BUILDER_CALLS = {'properties', 'tag', 'model', 'noop', 'register'}
 # These GTOCore data items use DataItemBehavior(true). Match GregTech's
 # TOOL_DATA_MODULE bank format and capacity so they can be used as data media.
 STC_BANK_ITEMS = {
+    'OPTICAL_DATA_STICK',
     'NEURAL_MATRIX', 'ATOMIC_ARCHIVES', 'OBSIDIAN_MATRIX',
     'CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT', 'MICROCOSM',
 }
@@ -232,6 +233,8 @@ def resources(ids, tags):
         if not model.exists():
             continue  # a hand-made GTOCore model, which waits for GTO's answer about its assets
         text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
+        if item_id == 'optical_data_stick':
+            text = text.replace(f'{NS}:item/optical_data_stick', 'gtceu:item/data_stick')
         out.json(models / f'{item_id}.json', json.loads(text))
         out.json(definitions / f'{item_id}.json',
                    {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})

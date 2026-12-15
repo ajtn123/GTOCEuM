@@ -10,8 +10,20 @@ import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
-public final class ElevatorAssemblerMachine extends ElectricMultiblockMachine {
-    public ElevatorAssemblerMachine(BlockEntityCreationInfo info) { super(info); }
+public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
+    public ElevatorModuleMachine(BlockEntityCreationInfo info) { super(info); }
+
+    @Override
+    public void setActiveRecipeType(int type) {
+        if (type != getActiveRecipeType()) getRecipeLogic().markLastRecipeDirty();
+        super.setActiveRecipeType(type);
+    }
+
+    @Override
+    public long getParallelLimit() {
+        var lift = parent();
+        return lift == null ? 1 : 1L << (2 * Math.max(0, lift.moduleTier() - 1));
+    }
 
     /** The two 3-wide structures meet side to side, with their controllers facing the same way. */
     public SpaceElevatorMachine parent() {

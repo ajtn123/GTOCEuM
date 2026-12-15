@@ -147,11 +147,11 @@ Not ported yet:
 | Connecting rods | With the bio-oscillation generator |
 | The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
 
-The item textures are GTO's and wait for GTO's answer, so these items show missing textures.
+The optical data stick uses GregTech's data stick texture. Items that still refer to GTO textures show missing textures until asset permissions are resolved.
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers the 622 items that need no item class or behaviour of their own: crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 623 items, including the optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 4,634 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 4,635 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 5,548 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,549 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -276,7 +276,7 @@ GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few r
 
 `scripts/core-port/port_machines.py` ports GTOCore's machine definitions (`common/data/GTOMachines.java` and `common/data/machines/`) into `dev.gtoceum.core.common.data`. `GtoceumCore` runs `GTOMachines.init()` after the recipe types, with the core's machine creative tab selected. The script reuses `port_recipes.py`'s import mapping and compile loop. At each compile error it leaves out the innermost builder call that only adds to a machine, such as a tooltip, a renderer, a part option or a structure module. Otherwise it leaves out the whole definition. [`core-port-machines.md`](core-port-machines.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those machines back.
 
-Remaining work includes the mana machines that depend on Botania, additional AE2 machines beyond the [core integration](core-ae.md), GTOCore's copies and changes of GregTech's machines (`GCYMMachines`, `GTMachineModify`), and the space station protocols and modules (`StationModules`, `Towers`, `GTOMachineProtocols`).
+Remaining work includes the mana machines that depend on Botania, additional AE2 machines beyond the [core integration](core-ae.md), GTOCore's copies and changes of GregTech's machines (`GCYMMachines`, `GTMachineModify`), and the remaining space station protocols and modules (`StationModules`, `Towers`, `GTOMachineProtocols`).
 
 **Stand-ins.** GTOLib is closed, and GTOCore's GregTech fork's structure API is not in GregTech Modern 8, so the core has stand-ins named as GTOCore uses them, written from that usage:
 - `api.pattern`: `Structure`, `Piece`, `Symbols`, `Slot`, `PortKey`, `ParamKey` and `MultiBlockFileReader` build GregTech Modern 8 patterns from GTOCore's structures. A piece's aisles become the pattern's slices. `MultiBlockFileReader` reads GTOCore's 234 `.mbs` structure files, which the core ships in `gtoceum_core/pattern/`. `GTOPredicates` and `StructureModuleKeys` are ported;
@@ -353,7 +353,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The port registers **819 machines** across 164 multiblocks and 655 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 192 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The port registers **828 machines** across 173 multiblocks and 655 single-block machines, counting each tier. The [machine report](core-port-machines.md) lists 183 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -422,15 +422,27 @@ One core supports four blocks, including itself. Each extension adds four slots,
 
 Place a docking module directly beside the Planetary Gas Collector controller. Its circuit selects an orbital gas recipe. Workspace checks run before inputs are consumed and during processing. Losing power, ownership or a required module pauses work. Reconnecting the station lets it resume.
 
+The same docking rule applies to the Space Drone Dock, Orbital Smelting Facility, Orbital Fine Materials Factory, Orbital Nanoprecision Processing Chamber, Space Bio Research Module and Space 3D Printer. Each controller needs its own hatches and power. The smelter uses a heating coil. Its blast and alloy blast modes accept only zero-gravity recipes. The bio module switches between biochemical reactions, incubation and bio research.
+
+The 3D printers use molten component materials in a cleanroom. Circuits 1–6 select the motor enclosure, pump barrel, piston housing, emitter base, sensor casing and field generator casing respectively. Circuits stand in for programmed data discs. The compact controllers use new crafting recipes in the elevator assembler.
+
 #### Space Elevator
 
-The elevator and assembler each use a 3×3×3 structure. Use the in-game preview for the casing layout. Place the assembler controller three blocks to either side of the elevator controller at the same height and facing the same direction. Both machines must belong to the same team. Each needs its own energy input.
+The elevator, assembler and resource collection module each use a 3×3×3 structure. Use the in-game preview for the casing layout. Place each module controller three blocks to either side of the elevator controller at the same height and facing the same direction. All controllers must belong to the same team. Each needs its own energy input.
 
 The elevator runs 400-tick cycles at UV on a surface with an orbit. Keep 256 nanotube spools in its item bus. They represent the installed cable and are recoverable. The power module inside the elevator sets the maximum allowed recipe tier. Research upgrades II–V in sequence to build higher modules. The interstellar drive uses the working assembler, a tier 7 drive, a wetware mainframe, Glacio air and UV components. It opens the tier 8 Barnarda C route after the team completes its survey.
 
+The resource collection module switches between mining and fluid drilling. An ordinary run requires 16 reusable drones of one tier, a circuit and rocket fuel. With MK1 drones and circuit 1, 10,000 mB of Rocket Fuel yields a mixed ore batch in mining mode or 1,000,000 mB of hydrogen in drilling mode. Size the output hatch accordingly. Each power module upgrade quadruples the parallel limit. The assembler has four fluid inputs for multi-fluid recipes including the three space probes.
+
+#### Probe reception and planetary drilling
+
+Place the Space Probe Receiver in orbit and keep a 9×9 area above the roof clear. Insert a reusable probe and select circuit 1 for Heavy Lepton Mixture, 2 for Starlight or 3 for Cosmic Element. Higher circuits require higher probe tiers. The six base recipes work independently of a station. Dyson output multipliers are pending.
+
+The Starcore Miner reads the current dimension's GregTech vein registry. Each 20-tick cycle at MAX voltage requests space for 65,536 standard ore blocks per distinct material. Use bulk output storage. Dimensions without eligible veins leave the miner idle.
+
 For passenger travel, place an elevator connector in a powered orbital station at the same X and Z as the elevator controller. Keep two blocks clear above the connector and provide a clear landing with solid footing in front of the elevator. Sneak and right-click an endpoint with an empty hand. The link rejects duplicate endpoints, blocked landings, foreign teams and inactive machinery. The transfer uses the running elevator and consumes no rocket fuel. Keep the other end loaded so its energy and structure state are current.
 
-The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The Planetary Gas Collector uses the station workspace. The drone dock remains pending.
+The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The Planetary Gas Collector uses the station workspace. The Space Drone Dock runs the debris recipes in a powered station workspace.
 
 With Stellaris 2.1, core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits. The stable profile omits the Mars stone and its deposit.
 

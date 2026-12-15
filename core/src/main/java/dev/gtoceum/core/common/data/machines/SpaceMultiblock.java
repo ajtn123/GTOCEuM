@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 10 machines and 2 other statements. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 4 machines and 2 other statements. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -64,7 +64,9 @@ public class SpaceMultiblock {
     // 工业空间站环境维护舱
 
     // 轨道冶炼所
+
     // 轨道精细材料工厂
+
     // 轨道纳米精密加工舱
 
     // 太空无人机船坞
@@ -76,4 +78,5 @@ public class SpaceMultiblock {
     // 行星气体采集装置
 
     // 空间3D打印机
+
 }

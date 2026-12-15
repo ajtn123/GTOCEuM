@@ -38,6 +38,7 @@ final class StationTest {
     static void verify(ServerLevel earth, ServerLevel orbit) {
         var owner = UUID.randomUUID();
         verifyCollector(orbit, owner);
+        verifyIndustry(orbit, owner);
         var player = FakePlayerFactory.get(earth, new GameProfile(owner, "Lift-Test"));
         var pos = new BlockPos(8, 160, 8);
         var core = place(orbit, pos.east(), SpaceInfrastructure.CORE.get(), owner);
@@ -82,7 +83,7 @@ final class StationTest {
 
     private static void verifyCollector(ServerLevel orbit, UUID owner) {
         var pos = new BlockPos(8, 176, 8);
-        var collector = (OrbitalCollector) form(orbit, pos, SpaceInfrastructure.COLLECTOR.get(), owner);
+        var collector = (OrbitalMachine) form(orbit, pos, SpaceInfrastructure.COLLECTOR.get(), owner);
         var front = collector.getFrontFacing();
         var inventory = SatelliteCenterTest.bus(collector, IO.IN).getInventory().storage;
         inventory.insertItem(0, IntCircuitBehaviour.stack(1), false);
@@ -108,5 +109,40 @@ final class StationTest {
                 .map(FluidHatchPartMachine.class::cast).findFirst().orElseThrow();
         if (output.tank.getFluidInTank(0).getAmount() < 256000)
             throw new IllegalStateException("Orbital gas missing");
+    }
+
+    private static void verifyIndustry(ServerLevel orbit, UUID owner) {
+        var pos = new BlockPos(8, 192, 8);
+        var receiver = (ProbeReceiver) form(orbit, pos, SpaceInfrastructure.RECEIVER.get(), owner);
+        var input = SatelliteCenterTest.bus(receiver, IO.IN).getInventory().storage;
+        input.insertItem(0, GTOItems.SPACE_PROBE_MK1.asStack(), false);
+        input.insertItem(1, IntCircuitBehaviour.stack(1), false);
+        var energy = receiver.getEnergyContainer();
+        energy.changeEnergy(energy.getEnergyCapacity());
+        var logic = receiver.getRecipeLogic();
+        var roof = pos.relative(receiver.getFrontFacing().getOpposite()).offset(4, 4, 4);
+        orbit.setBlockAndUpdate(roof, Blocks.GLASS.defaultBlockState());
+        logic.findAndHandleRecipe();
+        if (logic.isWorking()) throw new IllegalStateException("Probe ignored roof");
+        orbit.removeBlock(roof, false);
+        logic.findAndHandleRecipe();
+        if (!logic.isWorking()) throw new IllegalStateException("Probe failed " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        var hatch = receiver.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).findFirst().orElseThrow();
+        if (hatch.tank.getFluidInTank(0).getAmount() != 100 || input.getStackInSlot(0).isEmpty())
+            throw new IllegalStateException("Probe yield or catalyst");
+        var miner = (StarcoreMiner) form(orbit, pos.above(8), SpaceInfrastructure.STARCORE.get(), owner);
+        if (miner.createCustomRecipe() != null) throw new IllegalStateException("Orbital ore exploit");
+        var ores = StarcoreMiner.outputs(orbit.getServer().getLevel(SpaceBody.MOON.surface()));
+        if (ores.isEmpty() || ores.stream().anyMatch(stack -> stack.getCount() != 65536) ||
+                ores.stream().map(stack -> stack.getItem()).distinct().count() != ores.size())
+            throw new IllegalStateException("Incorrect lunar ore set " + ores);
+        pos = pos.above(8);
+        for (var machine : java.util.List.of(SpaceInfrastructure.SMELTER, SpaceInfrastructure.FORGE,
+                SpaceInfrastructure.NANO, SpaceInfrastructure.DRONES, SpaceInfrastructure.BIO, SpaceInfrastructure.PRINTER)) {
+            pos = pos.above(7);
+            form(orbit, pos, machine.get(), owner);
+        }
     }
 }

@@ -8,12 +8,13 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.data.GTOFluids;
 
 
 import dev.gtoceum.core.common.data.GTOItems;
@@ -37,9 +38,17 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.DRILLING_MODULE_RECIPE
 
 final class DrillingModule {
 
-    private static final Item[] drones = {
+    static final Item[] drones = {
             GTOItems.SPACE_DRONE_MK1.asItem(), GTOItems.SPACE_DRONE_MK2.asItem(), GTOItems.SPACE_DRONE_MK3.asItem(),
             GTOItems.SPACE_DRONE_MK4.asItem(), GTOItems.SPACE_DRONE_MK5.asItem(), GTOItems.SPACE_DRONE_MK6.asItem()
+    };
+    private static final FluidStack[][] fuels = {
+            { GTMaterials.RocketFuel.getFluid(10000), GTOMaterials.RocketFuelRp1.getFluid(6000) },
+            { GTOMaterials.DenseHydrazineFuelMixture.getFluid(10000), GTOMaterials.RocketFuelCn3h7o3.getFluid(6000) },
+            { GTOMaterials.RocketFuelH8n4c2o4.getFluid(10000), new FluidStack((net.minecraft.world.level.material.Fluid) GTOFluids.CRYO_FUEL.getSource(), 6000) },
+            {},
+            {},
+            {}
     };
     private static final FluidStack[] stellarFuel = { GTOMaterials.StellarEnergyRocketFuel.getFluid(10000) };
     private static final int[] baseTime = { 600, 400 };
@@ -50,6 +59,17 @@ final class DrillingModule {
 
     private static void buildDrillingModule(String id, int circuit, int minDroneTire, FluidStack fluidStack) {
         for (int i = minDroneTire - 1; i < 6; i++) {
+            for (int j = 0; j < fuels[minDroneTire - 1].length; j++) {
+                DRILLING_MODULE_RECIPES.recipeBuilder(CoreRecipes.id(id + "_" + i + "_" + j))
+                        .notConsumable(new ItemStack(drones[i], 16))
+                        .circuitMeta(circuit)
+                        .inputFluids(fuels[minDroneTire - 1][j])
+                        .outputFluids(fluidStack)
+                        .EUt(VA[8 + i])
+                        .addData(GTORecipeDataKeys.TIER, minDroneTire)
+                        .duration(baseTime[j] >> i)
+                        .save(CoreRecipes.output());
+            }
         }
     }
 

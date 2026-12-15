@@ -5,8 +5,14 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 
-public final class OrbitalCollector extends ElectricMultiblockMachine {
-    public OrbitalCollector(BlockEntityCreationInfo info) { super(info); }
+public final class OrbitalMachine extends ElectricMultiblockMachine {
+    public OrbitalMachine(BlockEntityCreationInfo info) { super(info); }
+
+    @Override
+    public void setActiveRecipeType(int type) {
+        if (type != getActiveRecipeType()) getRecipeLogic().markLastRecipeDirty();
+        super.setActiveRecipeType(type);
+    }
 
     @Override
     public GTRecipe doModifyRecipe(GTRecipe recipe) {

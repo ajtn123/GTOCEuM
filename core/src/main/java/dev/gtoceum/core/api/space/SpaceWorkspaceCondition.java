@@ -11,7 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
 
-/** Zero requests a station workspace. Positive tiers request an active elevator power module. */
+/** Zero requests a station workspace, positive tiers an elevator and -1 an open orbital sky. */
 public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspaceCondition> {
     public static final MapCodec<SpaceWorkspaceCondition> CODEC = RecordCodecBuilder.mapCodec(i ->
             RecipeCondition.isReverse(i).and(Codec.INT.fieldOf("tier").forGetter(SpaceWorkspaceCondition::tier))
@@ -34,14 +34,16 @@ public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspac
 
     @Override
     public Component getTooltips() {
+        if (tier == -1) return Component.translatable("gtoceum_core.space.probe_sky");
         return Component.translatable(tier == 0 ? "gtoceum_core.space.workspace" : "gtoceum_core.space.lift", tier);
     }
 
     @Override
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         if (tier == 0) return StationNode.workspace(logic.getMachine());
-        if (!(logic.getMachine() instanceof ElevatorAssemblerMachine assembler)) return false;
-        var lift = assembler.parent();
+        if (tier == -1) return logic.getMachine() instanceof ProbeReceiver receiver && receiver.openSky();
+        if (!(logic.getMachine() instanceof ElevatorModuleMachine module)) return false;
+        var lift = module.parent();
         return lift != null && lift.moduleTier() >= tier && lift.running();
     }
 

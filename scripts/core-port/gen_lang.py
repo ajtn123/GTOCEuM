@@ -261,6 +261,8 @@ def core_ui(en, zh):
         f'{NS}.space.foreign': ("This station belongs to another team", "该空间站属于其他团队"),
         f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),
         f'{NS}.space.no_link': ("Check team ownership, power, matching X/Z coordinates and landing clearance", "请检查团队归属、供电、上下端的 X/Z 坐标和着陆空间"),
+        f'{NS}.space.probe_sky': ("Requires a clear 9×9 sky above the receiver in orbit", "需要在轨道上，接收器上方 9×9 范围无遮挡"),
+        f'{NS}.space.no_ores': ("No ore veins in this dimension", "当前维度没有矿脉"),
         f'{NS}.space.workspace': ("Requires an adjacent docking module on a powered orbital station", "需要相邻的已供电轨道空间站对接舱"),
         f'{NS}.space.cable': ("Requires UV power, 256 nanotube spools and a surface with an orbit", "需要 UV 供电、256 个纳米管线轴和有轨道的星球表面"),
         f'{NS}.space.lift': ("Requires a running elevator with a tier %s power module or better", "需要连接运行中的太空电梯及至少 %s 级动力模块"),

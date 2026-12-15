@@ -5,6 +5,9 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -20,14 +23,18 @@ public final class ElevatorTest {
     public static void check(GameTestHelper helper) {
         var controller = new BlockPos(8, 3, 8);
         var lift = (SpaceElevatorMachine) MachinePortTest.form(helper, ElevatorMachines.ELEVATOR.get(), controller);
-        var assembler = (ElevatorAssemblerMachine) MachinePortTest.form(helper, ElevatorMachines.ASSEMBLER.get(),
+        var assembler = (ElevatorModuleMachine) MachinePortTest.form(helper, ElevatorMachines.ASSEMBLER.get(),
                 controller.relative(lift.getFrontFacing().getClockWise(), 3));
-        var collector = (OrbitalCollector) MachinePortTest.form(helper, SpaceInfrastructure.COLLECTOR.get(),
+        var collector = (OrbitalMachine) MachinePortTest.form(helper, SpaceInfrastructure.COLLECTOR.get(),
                 new BlockPos(16, 3, 16));
+        var resources = (ElevatorModuleMachine) MachinePortTest.form(helper, ElevatorMachines.RESOURCES.get(),
+                controller.relative(lift.getFrontFacing().getCounterClockWise(), 3));
         helper.assertTrue(lift.isFormed() && lift.moduleTier() > 0, "Space elevator power tier");
         helper.assertTrue(assembler.isFormed() && collector.isFormed(), "Assembler and gas collector must form");
         var owner = UUID.randomUUID();
         lift.setOwnerUUID(owner);
+        resources.setOwnerUUID(owner);
+        helper.assertTrue(resources.parent() == lift, "Resource module requires the same lift");
         assembler.setOwnerUUID(UUID.randomUUID());
         helper.assertTrue(assembler.parent() == null && !StationNode.workspace(collector), "No foreign or ground workspace");
         assembler.setOwnerUUID(owner);
@@ -41,6 +48,7 @@ public final class ElevatorTest {
                 energy.changeEnergy(energy.getEnergyCapacity());
                 lift.getRecipeLogic().findAndHandleRecipe();
                 helper.assertTrue(lift.running(), "Powered elevator must run " + lift.getRecipeLogic().getBestFailureReason());
+                collect(helper, resources);
                 var drive = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.get())
                         .stream().map(h -> h.value()).filter(r -> r.id.getPath().endsWith("rocket_drive_8"))
                         .findFirst().orElseThrow();
@@ -73,5 +81,30 @@ public final class ElevatorTest {
             }
             helper.succeed();
         });
+    }
+
+    private static void collect(GameTestHelper helper, ElevatorModuleMachine machine) {
+        var input = SatelliteCenterTest.bus(machine, IO.IN).getInventory().storage;
+        input.insertItem(0, GTOItems.SPACE_DRONE_MK1.asStack(16), false);
+        input.insertItem(1, IntCircuitBehaviour.stack(1), false);
+        SatelliteCenterTest.fill(machine, GTMaterials.RocketFuel.getFluid(10000));
+        var logic = machine.getRecipeLogic();
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking(), "Mining failed " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        var output = SatelliteCenterTest.bus(machine, IO.OUT).getInventory().storage;
+        helper.assertTrue(!output.getStackInSlot(0).isEmpty(), "Mining produced no ore");
+        machine.cycleActiveRecipeType();
+        SatelliteCenterTest.fill(machine, GTMaterials.RocketFuel.getFluid(10000));
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking(), "Drilling failed " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        var tank = machine.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.OUT)
+                .findFirst().orElseThrow().tank;
+        helper.assertTrue(tank.getFluidInTank(0).getAmount() == 1000000 &&
+                tank.getFluidInTank(0).getFluid() == GTMaterials.Hydrogen.getFluid(1000000).getFluid() &&
+                input.getStackInSlot(0).getCount() == 16, "Unexpected drilling output " + tank.getFluidInTank(0) +
+                " and drones " + input.getStackInSlot(0));
     }
 }

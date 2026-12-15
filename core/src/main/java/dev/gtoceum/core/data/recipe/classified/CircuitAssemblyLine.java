@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -956,6 +955,31 @@ final class CircuitAssemblyLine {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("supracausal_computer"))
+                .notConsumable(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK5.asItem())
+                .inputItems(GTOItems.SUPRACAUSAL_PRINTED_CIRCUIT_BOARD)
+                .inputItems(GTOItems.SUPRACAUSAL_ASSEMBLY.asStack(GTORules.CIRCUIT_ASSEMBLY_LINE_AMOUNT.get()))
+                .inputItems(GTOItems.SMD_CAPACITOR_SUPRACAUSAL, 32)
+                .inputItems(GTOItems.SMD_DIODE_SUPRACAUSAL, 32)
+                .inputItems(GTOItems.SMD_RESISTOR_SUPRACAUSAL, 32)
+                .inputItems(GTOItems.SMD_TRANSISTOR_SUPRACAUSAL, 32)
+                .inputItems(GTOItems.SMD_INDUCTOR_SUPRACAUSAL, 32)
+                .inputItems(GTOItems.SUPRACAUSAL_RAM_CHIP, 32)
+                .inputItems(GTOItems.OPTICAL_DATA_STICK, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.TriniumTitanium, 32)
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.Legendarium, 64)
+                .inputItems(TagPrefix.plate, GTOMaterials.Starmetal, 16)
+                .inputItems(GTOItems.NUCLEAR_STAR)
+                .inputItems(GTOItems.EIGENFOLDED_KERR_MANIFOLD)
+                .inputItems(TagPrefix.plate, GTOMaterials.CosmicNeutronium, 4)
+                .inputFluids(GTOMaterials.Taranium, 288)
+                .inputFluids(GTOMaterials.TriniumTitanium, 1296)
+                .inputFluids(GTOMaterials.Adamantine, 432)
+                .inputFluids(GTOMaterials.FullerenePolymerMatrixPulp, 864)
+                .outputItems(GTOItems.SUPRACAUSAL_COMPUTER)
+                .EUt(125829120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("bioware_mainframe2"))
                 .notConsumable(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK2.asItem())

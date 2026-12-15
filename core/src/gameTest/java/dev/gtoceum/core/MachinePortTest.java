@@ -2034,8 +2034,9 @@ public final class MachinePortTest {
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
             if (definition == dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.get() ||
-                    definition == dev.gtoceum.core.api.space.ElevatorMachines.ASSEMBLER.get() ||
-                    definition == dev.gtoceum.core.api.space.SpaceInfrastructure.COLLECTOR.get() ||
+                    controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
+                    controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||
+                    controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||
                     definition == dev.gtoceum.core.api.space.SatelliteCenter.CONTROLLER.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.UV].get().getBlock().defaultBlockState();
@@ -2046,7 +2047,8 @@ public final class MachinePortTest {
                 if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
                     state = GTMachines.FLUID_EXPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
-                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+                    state = GTMachines.ENERGY_INPUT_HATCH[controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ?
+                            GTValues.UIV : GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
             } else if (definition == GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get()) {

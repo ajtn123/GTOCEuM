@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.*;
 import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Structure;
@@ -46,7 +47,7 @@ public final class SpaceInfrastructure {
     public static final MachineEntry<MachineDefinition> CONNECTOR = module(Part.CONNECTOR, "wiremill");
 
     public static final MachineEntry<MultiblockMachineDefinition> COLLECTOR = MachineRegisterUtils.multiblock(
-            "planetary_gas_collector", null, OrbitalCollector::new)
+            "planetary_gas_collector", null, OrbitalMachine::new)
             .nonYAxisRotation().recipeTypes(GTORecipeTypes.SPACE_GAS_COLLECTOR_RECIPES)
             .block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
@@ -62,6 +63,76 @@ public final class SpaceInfrastructure {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
                     GTCEu.id("block/multiblock/gcym/large_assembler")).register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> SMELTER = industry(
+            "orbital_smelting_facility", "electric_blast_furnace", 6, GTORecipeTypes.SPACE_SMELTING_RECIPES,
+            GTORecipeTypes.ALLOY_BLAST_RECIPES, GTORecipeTypes.BLAST_RECIPES);
+    public static final MachineEntry<MultiblockMachineDefinition> FORGE = industry(
+            "orbital_fine_materials_factory", "implosion_compressor", 3, GTORecipeTypes.SUPERMATERIAL_FORGING_RECIPES);
+    public static final MachineEntry<MultiblockMachineDefinition> NANO = industry(
+            "orbital_nanoprecision_processing_chamber", "hpca", 3, GTORecipeTypes.MICROGRAVITY_NANOFABRICATION_RECIPES);
+    public static final MachineEntry<MultiblockMachineDefinition> DRONES = industry(
+            "space_drone_dock", "large_miner", 0, GTORecipeTypes.SPACE_DEBRIS_COLLECTION_RECIPES);
+    public static final MachineEntry<MultiblockMachineDefinition> BIO = industry(
+            "space_bio_research_module", "large_chemical_reactor", 5, GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES,
+            GTORecipeTypes.INCUBATOR_RECIPES, GTORecipeTypes.BIO_RESEARCH_RECIPES);
+    public static final MachineEntry<MultiblockMachineDefinition> PRINTER = industry(
+            "space_3d_printer", "assembly_line", 3, GTORecipeTypes.THREE_DIMENSIONAL_PRINTER_RECIPES);
+
+    private static MachineEntry<MultiblockMachineDefinition> industry(String id, String overlay, int tanks,
+                                                                     GTRecipeTypeEntry... types) {
+        boolean smelting = types[0] == GTORecipeTypes.SPACE_SMELTING_RECIPES;
+        var builder = smelting ? MachineRegisterUtils.multiblock(id, null, OrbitalSmelter::new)
+                : MachineRegisterUtils.multiblock(id, null, OrbitalMachine::new);
+        return builder
+                .nonYAxisRotation().recipeTypes(types).block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
+                .structure(definition -> {
+                    var shell = blocks(GTOBlocks.SPACE_STATION_CONTROL_CASING.get())
+                            .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                            .or(abilities(EXPORT_ITEMS).setExactLimit(1))
+                            .or(abilities(INPUT_ENERGY).setExactLimit(1));
+                    if (tanks > 0) shell = shell.or(abilities(IMPORT_FLUIDS).setExactLimit(tanks))
+                            .or(abilities(EXPORT_FLUIDS).setExactLimit(tanks == 6 ? 2 : 1));
+                    return Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK)
+                            .aisle("CCC", "C~C", "CCC").aisle("CCC", "CPC", "CCC").aisle("CCC", "CCC", "CCC").build())
+                            .symbols(Symbols.create().where('~', controller(definition)).where('C', shell)
+                                    .where('P', smelting ? heatingCoils() : blocks(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get()))).build();
+                })
+                .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
+                        GTCEu.id("block/multiblock/" + overlay)).register();
+    }
+
+    public static final MachineEntry<MultiblockMachineDefinition> RECEIVER = MachineRegisterUtils.multiblock(
+            "space_probe_surface_reception", null, ProbeReceiver::new)
+            .nonYAxisRotation().perfectOverclock().recipeTypes(GTORecipeTypes.SPACE_PROBE_SURFACE_RECEPTION_RECIPES)
+            .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
+            .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
+                            RelativeDirection.BACK)
+                    .aisle("CCC", "C~C", "CCC").aisle("CCC", "CPC", "CCC").aisle("CCC", "CCC", "CCC").build())
+                    .symbols(Symbols.create().where('~', controller(definition))
+                            .where('P', blocks(GTOBlocks.COSMIC_DETECTION_RECEIVER_MATERIAL_RAY_ABSORBING_ARRAY.get()))
+                            .where('C', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(EXPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(INPUT_ENERGY).setExactLimit(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
+                    GTCEu.id("block/multiblock/research_station")).register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> STARCORE = MachineRegisterUtils.multiblock(
+            "planet_core_drilling", null, StarcoreMiner::new)
+            .nonYAxisRotation().recipeTypes(GTRecipeTypes.DUMMY_RECIPES).block(GTOBlocks.MOLECULAR_CASING)
+            .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
+                            RelativeDirection.BACK)
+                    .aisle("CCC", "C~C", "CCC").aisle("CCC", "CPC", "CCC").aisle("CCC", "CCC", "CCC").build())
+                    .symbols(Symbols.create().where('~', controller(definition))
+                            .where('P', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
+                            .where('C', blocks(GTOBlocks.MOLECULAR_CASING.get())
+                                    .or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1))
+                                    .or(abilities(INPUT_ENERGY).setExactLimit(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
+                    GTCEu.id("block/multiblock/bedrock_ore_miner")).register();
+
     private static void station(Part part, ItemLike component, ItemLike output, int circuit) {
         GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(part.id))
                 .inputItems(GTOBlocks.SPACE_STATION_CONTROL_CASING.asItem(), 4)
@@ -72,6 +143,20 @@ public final class SpaceInfrastructure {
     }
 
     public static void recipes() {
+        ComponentPrinting.recipes();
+        industrial("orbital_smelting_facility", GTItems.FIELD_GENERATOR_UV.asItem(), SMELTER.asItem(), 1, 1);
+        industrial("orbital_fine_materials_factory", GTItems.ELECTRIC_PISTON_UV.asItem(), FORGE.asItem(), 2, 2);
+        industrial("orbital_nanoprecision_processing_chamber", GTItems.EMITTER_UV.asItem(), NANO.asItem(), 3, 2);
+        industrial("space_drone_dock", GTItems.CONVEYOR_MODULE_UV.asItem(), DRONES.asItem(), 4, 1);
+        industrial("space_bio_research_module", GTItems.ELECTRIC_PUMP_UV.asItem(), BIO.asItem(), 5, 1);
+        industrial("space_3d_printer", GTItems.ROBOT_ARM_UV.asItem(), PRINTER.asItem(), 6, 1);
+        industrial("space_probe_surface_reception", GTItems.SENSOR_UIV.asItem(), RECEIVER.asItem(), 7, 3);
+        industrial("planet_core_drilling", GTItems.ELECTRIC_MOTOR_OpV.asItem(), STARCORE.asItem(), 8, 5);
+        GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("resource_collection_module"))
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.asItem(), 4)
+                .inputItems(GTMachines.HULL[GTValues.UV].asItem()).inputItems(GTItems.ELECTRIC_PUMP_UV, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_UV, 4).inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .outputItems(ElevatorMachines.RESOURCES.asItem()).duration(1200).EUt(491520).save(CoreRecipes.output());
         station(Part.CORE, GTItems.SENSOR_HV.asItem(), CORE.asItem(), 1);
         station(Part.EXPANSION, GTItems.ELECTRIC_MOTOR_HV.asItem(), EXTENSION.asItem(), 2);
         station(Part.DOCK, GTItems.ROBOT_ARM_HV.asItem(), DOCK.asItem(), 3);
@@ -93,5 +178,14 @@ public final class SpaceInfrastructure {
                 .inputItems(GTMachines.HULL[GTValues.UV].asItem()).inputItems(GTItems.ROBOT_ARM_UV, 4)
                 .inputItems(GTItems.CONVEYOR_MODULE_UV, 4).inputFluids(GTMaterials.SolderingAlloy, 2304)
                 .outputItems(ElevatorMachines.ASSEMBLER.asItem()).duration(1200).EUt(491520).save(CoreRecipes.output());
+    }
+
+    private static void industrial(String id, ItemLike part, ItemLike result, int circuit, int tier) {
+        GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id(id))
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.asItem(), 4)
+                .inputItems(GTOBlocks.SPACE_STATION_CONTROL_CASING.asItem(), 8)
+                .inputItems(part, 4).circuitMeta(circuit).inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .addData(dev.gtoceum.core.common.data.GTORecipeDataKeys.POWER_MODULE_TIER, tier)
+                .outputItems(result).duration(1200).EUt(GTValues.VA[GTValues.UV + tier - 1]).save(CoreRecipes.output());
     }
 }

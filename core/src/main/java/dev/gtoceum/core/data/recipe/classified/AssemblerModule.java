@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -280,6 +280,23 @@ final class AssemblerModule {
                 .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 3)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("space_probe_mk2"))
+                .inputItems(GTItems.ENERGY_CLUSTER)
+                .inputItems(GTOItems.OPTICAL_DATA_STICK, 64)
+                .inputItems(GTItems.EMITTER_UXV, 2)
+                .inputItems(GTItems.SENSOR_UXV, 2)
+                .inputItems(GTItems.FIELD_GENERATOR_UXV)
+                .inputItems(TagPrefix.plate, GTOMaterials.Vibranium, 4)
+                .inputItems(TagPrefix.plate, GTOMaterials.CelestialTungsten, 8)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1296)
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .inputFluids(GTMaterials.Lubricant, 5760)
+                .inputFluids(GTMaterials.Neutronium, 1296)
+                .outputItems(GTOItems.SPACE_PROBE_MK2)
+                .EUt(125829120)
+                .duration(400)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 4)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("scintillator"))
                 .inputItems(TagPrefix.screw, GTOMaterials.HighDurabilityCompoundSteel, 12)
@@ -360,6 +377,22 @@ final class AssemblerModule {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("optical_data_stick"))
+                .inputItems(GTOItems.OPTICAL_PRINTED_CIRCUIT_BOARD)
+                .inputItems(GTOItems.OPTICAL_RAM_CHIP)
+                .inputItems(GTBlocks.OPTICAL_PIPES[0].asItem(), 8)
+                .inputItems(GTItems.CRYSTAL_CENTRAL_PROCESSING_UNIT, 2)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.ThuliumHexaborideCeramics, 2)
+                .inputItems(TagPrefix.bolt, GTMaterials.HSSS, 16)
+                .inputItems(TagPrefix.gemExquisite, GTMaterials.CertusQuartz)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTMaterials.HastelloyC276, 2)
+                .inputFluids(GTOMaterials.Sunnarium, 10)
+                .inputFluids(GTOMaterials.FluxedElectrum, 288)
+                .outputItems(GTOItems.OPTICAL_DATA_STICK)
+                .EUt(524288)
+                .duration(240)
+                .addData(GTORecipeDataKeys.POWER_MODULE_TIER, 1)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("energy_cluster"))
                 .inputItems(GTOItems.BIOWARE_PRINTED_CIRCUIT_BOARD)

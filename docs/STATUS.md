@@ -10,7 +10,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record assembly line templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Five sampling paths still need host machines or modules.
 
-At the [space progression](core-port.md#space-progression) checkpoint, all 62 GameTests passed in standalone core and both staged profiles. Core emitted 4,580 recipe IDs. Stellaris 2.0.11 retained 4,634 IDs across reload and 2.1.0-alpha-1 retained 4,635. Diagnostics reported nine known errors and 10 core or 11 pack lookup conflicts.
+At the [space progression](core-port.md#space-progression) checkpoint, all 62 GameTests passed in standalone core and both staged profiles. Core emitted 5,494 recipe IDs. Stellaris 2.0.11 retained 5,548 IDs across reload and 2.1.0-alpha-1 retained 5,549. Diagnostics reported nine known errors and 10 core or 11 pack lookup conflicts.
 
 ## Remaining work across the project
 
@@ -18,7 +18,7 @@ At the [space progression](core-port.md#space-progression) checkpoint, all 62 Ga
 
 | Area | Remaining work |
 | --- | --- |
-| [Space and world generation](forks/stellaris.md) | Expand the station module set with processing, drone and research facilities. Follow with photovoltaics, probes, elevator mining and data modules, Dyson machines and planet drilling. Exercise drilling machines in dedicated worlds. |
+| [Space and world generation](forks/stellaris.md) | Implement photovoltaics, elevator data modules and Dyson machinery. Check high-tier Starcore Miner output storage and exercise bedrock drilling in dedicated worlds. |
 | Space travel and survival | Check the [satellite, rocket and elevator routes](core-port.md#space-progression) in a client. Complete orbit distances, suits, hazard protection, the star map, research and quests. |
 | [Research](core-port.md#research) | Exercise template export through optical data banks. Connect storage, thermal, biology, interstellar and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
 | [Machine framework](core-port-machines.md) | Extend threaded scheduling and grouped inputs to other controllers. Implement optional structure modules, heat and overclocking rules, nanite modules, missing hatches and recovery of interrupted inputs. |
