@@ -67,7 +67,7 @@ def generated_lang():
 def items(en, zh, generated):
     """Names and summary tooltips of the items in core's GTOItems."""
     source = (JAVA / 'common/data/GTOItems.java').read_text(encoding='utf-8')
-    item_ids = re.findall(r'\b(?:item|builder|battery|drone)\("([a-z0-9_]+)"', source)
+    item_ids = re.findall(r'\b(?:item|builder|battery|drone|ulvCover)\("([a-z0-9_]+)"', source)
     # CoreItems.circuits: <name>_<tier> for each tier between two of GregTech's
     tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
@@ -78,6 +78,8 @@ def items(en, zh, generated):
             en[key] = f'{tier} {amps}A Wireless Energy Receiver'
             zh[key] = f'{tier} {amps}A 无线能源接收器'
     for item_id in item_ids:
+        if item_id == 'reinforced_echo_shard':
+            continue  # Local replacement named with the other pack-specific items below.
         for suffix in ('', '.tooltip'):
             gto_key = f'item.gtocore.{item_id}{suffix}'
             if gto_key in generated:
@@ -333,6 +335,7 @@ def core_ui(en, zh):
         f'{NS}.space.cable': ("Requires UV power, %s nanotube spools and a surface with an orbit", "需要 UV 供电、%s 个纳米管线轴和有轨道的星球表面"),
         f'{NS}.space.lift': ("Requires a running elevator with a tier %s power module or better", "需要连接运行中的太空电梯及至少 %s 级动力模块"),
         f'{NS}.space.module': ("Requires %s", "需要%s"),
+        f'item.{NS}.reinforced_echo_shard': ("Reinforced Echo Shard", "强化回响碎片"),
         f'item.{NS}.planet_data_chip': ("Blank Planet Data Chip", "空白星球数据芯片"),
         f'item.{NS}.debris_deflector': ("Debris Deflector", "碎片偏转器"),
         f'item.{NS}.thermal_radiation_shield': ("Thermal and Radiation Shield", "隔热防辐射护盾"),

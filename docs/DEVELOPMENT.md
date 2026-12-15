@@ -18,7 +18,7 @@ The first four commands accept `--json` for detail. For offline CI or Linux use 
 
 Run `./dev.ps1 verify-logins` after staging the stable pack to open two test clients. A disposable offline development server binds only to 127.0.0.1. One player rejoins while the second keeps transferring EU. Logs are under `local/dev/login-*.log`.
 
-After a full staged reload, run `python scripts/dev/supply.py` to inspect the remaining dependencies after the audit grants external sources. Pass resource names such as `exotic_mainframe` or `fluid/spacetime` to select the outputs. Use `--stellaris-dev` for the development profile.
+After a staged reload, run `python scripts/dev/supply.py --baseline cosmic_mainframe` for the immediate missing ingredients. Use `--sources` for one set of unproduced inputs that would make a route reachable. The script chooses alternatives locally and does not guarantee the smallest set. Omit both options to inspect cycles after granting all unproduced inputs. Use `--stellaris-dev` for the development profile. Both reports assume external mods supply their ingredients and ignore machine access, research, amounts and power.
 
 ```powershell
 .\dev.ps1 verify-core gto_research_branches

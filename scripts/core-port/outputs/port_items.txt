@@ -406,6 +406,7 @@ src/main/resources/assets/gtoceum_core/items/regenerated_remnant_energy_adsorber
 src/main/resources/assets/gtoceum_core/items/regenerated_soul_core.json
 src/main/resources/assets/gtoceum_core/items/regenerated_source_energy_body.json
 src/main/resources/assets/gtoceum_core/items/regional_smelting_silicon_boule.json
+src/main/resources/assets/gtoceum_core/items/reinforced_echo_shard.json
 src/main/resources/assets/gtoceum_core/items/relativistic_spinorial_memory_system.json
 src/main/resources/assets/gtoceum_core/items/remnant_energy_adsorber.json
 src/main/resources/assets/gtoceum_core/items/remnant_erosion_catalyst_embryo.json
@@ -551,8 +552,12 @@ src/main/resources/assets/gtoceum_core/items/uiv_integrated_control_core.json
 src/main/resources/assets/gtoceum_core/items/uiv_voltage_coil.json
 src/main/resources/assets/gtoceum_core/items/uiv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/ultrashort_pulse_laser.json
+src/main/resources/assets/gtoceum_core/items/ulv_conveyor_module.json
 src/main/resources/assets/gtoceum_core/items/ulv_electric_motor.json
 src/main/resources/assets/gtoceum_core/items/ulv_electric_piston.json
+src/main/resources/assets/gtoceum_core/items/ulv_electric_pump.json
+src/main/resources/assets/gtoceum_core/items/ulv_fluid_regulator.json
+src/main/resources/assets/gtoceum_core/items/ulv_robot_arm.json
 src/main/resources/assets/gtoceum_core/items/unaligned_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/unstable_gaia_soul.json
 src/main/resources/assets/gtoceum_core/items/unstable_star.json
@@ -972,6 +977,7 @@ src/main/resources/assets/gtoceum_core/models/item/regenerated_remnant_energy_ad
 src/main/resources/assets/gtoceum_core/models/item/regenerated_soul_core.json
 src/main/resources/assets/gtoceum_core/models/item/regenerated_source_energy_body.json
 src/main/resources/assets/gtoceum_core/models/item/regional_smelting_silicon_boule.json
+src/main/resources/assets/gtoceum_core/models/item/reinforced_echo_shard.json
 src/main/resources/assets/gtoceum_core/models/item/relativistic_spinorial_memory_system.json
 src/main/resources/assets/gtoceum_core/models/item/remnant_energy_adsorber.json
 src/main/resources/assets/gtoceum_core/models/item/remnant_erosion_catalyst_embryo.json
@@ -1111,8 +1117,12 @@ src/main/resources/assets/gtoceum_core/models/item/uhv_voltage_coil.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_integrated_control_core.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_voltage_coil.json
 src/main/resources/assets/gtoceum_core/models/item/ultrashort_pulse_laser.json
+src/main/resources/assets/gtoceum_core/models/item/ulv_conveyor_module.json
 src/main/resources/assets/gtoceum_core/models/item/ulv_electric_motor.json
 src/main/resources/assets/gtoceum_core/models/item/ulv_electric_piston.json
+src/main/resources/assets/gtoceum_core/models/item/ulv_electric_pump.json
+src/main/resources/assets/gtoceum_core/models/item/ulv_fluid_regulator.json
+src/main/resources/assets/gtoceum_core/models/item/ulv_robot_arm.json
 src/main/resources/assets/gtoceum_core/models/item/unaligned_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/unstable_gaia_soul.json
 src/main/resources/assets/gtoceum_core/models/item/unstable_star.json

@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -290,6 +289,15 @@ final class ChemicalBath {
                 .inputFluids(GTOMaterials.PhototuningAgent, 12000)
                 .EUt(520000)
                 .duration(520)
+                .save(CoreRecipes.output());
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("platinum_sdb_resin_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.SDBHICResin)
+                .outputItems(TagPrefix.dust, GTOMaterials.PlatinumSDBResin)
+                .inputFluids(GTOMaterials.ChloroplatinicAcid, 1000)
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(2000))
+                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(6000))
+                .EUt(488)
+                .duration(1024)
                 .save(CoreRecipes.output());
     }
 }

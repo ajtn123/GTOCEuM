@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 17 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 16 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1192,6 +1192,25 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("atomic_energy_excitation_plant"))
+                .inputItems(GTMachines.MIXER[GTValues.UEV].asItem(), 8)
+                .inputItems(GTMachines.CENTRIFUGE[GTValues.UEV].asItem(), 8)
+                .inputItems(GTMachines.CHEMICAL_REACTOR[GTValues.UEV].asItem(), 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 32)
+                .inputItems(CustomTags.UIV_CIRCUITS, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Adamantine, 12)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.HighDurabilityCompoundSteel, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Enderite, 16)
+                .inputItems(dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD, 4)
+                .inputFluids(GTMaterials.Lubricant, 8000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2000)
+                .inputFluids(GTOMaterials.Echoite, 1152)
+                .inputFluids(GTOMaterials.TranscendingMatter, 32000)
+                .outputItems(MultiBlockA.ATOMIC_ENERGY_EXCITATION_PLANT.asItem())
+                .EUt(31457280)
+                .duration(4000)
+                .addCondition(new ResearchCondition(ResearchNode.require("atomic_energy_exciting")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_bending_core"))
                 .inputItems(GTOBlocks.MANIPULATOR.asItem())

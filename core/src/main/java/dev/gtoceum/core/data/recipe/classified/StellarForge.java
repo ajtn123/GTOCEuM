@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -432,6 +432,18 @@ final class StellarForge {
                 .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 1)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("blazecube_plasma"))
+                .inputItems(GTOBlocks.NAQUADRIA_CHARGE.asItem())
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_dust"), 4)
+                .inputItems(Items.SCULK_CATALYST, 4)
+                .inputFluids(GTOMaterials.Sanguinite, 576)
+                .inputFluids(GTOMaterials.Tartarite, 576)
+                .inputFluids(GTMaterials.Blaze, 576)
+                .outputFluids(GTOMaterials.BlazeCube.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .EUt(31457280)
+                .duration(128)
+                .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 1)
+                .save(CoreRecipes.output());
         STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("modified_dragon_heart"))
                 .inputItems(Items.DRAGON_EGG, 64)
                 .inputItems(GTOItems.DRAGON_CARDIOMYOCYTE_CLUSTER, 32)

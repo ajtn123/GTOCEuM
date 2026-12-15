@@ -10,6 +10,13 @@ import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.api.item.component.ElectricStats;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.cover.ConveyorCover;
+import com.gregtechceu.gtceu.common.cover.RobotArmCover;
+import com.gregtechceu.gtceu.common.cover.PumpCover;
+import com.gregtechceu.gtceu.common.cover.FluidRegulatorCover;
+import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
+import com.gregtechceu.gtceu.client.renderer.cover.IOCoverRenderer;
+import com.gregtechceu.gtceu.GTCEu;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.network.chat.Component;
@@ -27,6 +34,25 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
  */
 public final class CoreItems {
     private CoreItems() {}
+
+    public static ItemEntry<ComponentItem> ulvCover(String id) {
+        // Modern's pump rate formula rounds down to zero at ULV. Use the rates on GTO's component tooltips.
+        var cover = REGISTRATE.cover(id, (def, host, side) -> switch (id) {
+            case "ulv_electric_pump" -> new PumpCover(def, host, side, GTValues.ULV, 32);
+            case "ulv_fluid_regulator" -> new FluidRegulatorCover(def, host, side, GTValues.ULV, 16);
+            case "ulv_conveyor_module" -> new ConveyorCover(def, host, side, GTValues.ULV, 2);
+            case "ulv_robot_arm" -> new RobotArmCover(def, host, side, GTValues.ULV, 2);
+            default -> throw new IllegalArgumentException(id);
+        }, () -> () -> {
+            if (id.equals("ulv_electric_pump") || id.equals("ulv_fluid_regulator"))
+                return IOCoverRenderer.PUMP_LIKE_COVER_RENDERER;
+            String texture = "block/cover/" + (id.equals("ulv_robot_arm") ? "arm" : "conveyor");
+            return new IOCoverRenderer(GTCEu.id(texture), null, GTCEu.id(texture + "_emissive"),
+                    GTCEu.id(texture + "_inverted_emissive"));
+        });
+        return REGISTRATE.item(id, ComponentItem::new)
+                .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover))).register();
+    }
 
     public static ItemEntry<ComponentItem> battery(String id, int tier) {
         return battery(id, tier, Long.MAX_VALUE);

@@ -280,14 +280,15 @@ def port_tag_prefixes(text):
 
 
 def component_recipes(text):
-    """Keep the research-dependent families. Lower tiers continue to use GregTech's own recipes."""
+    """Keep GTO's ULV and research-dependent families. GregTech supplies LV through IV."""
     text = add_import(text, 'dev.gtoceum.core.api.space.OrbitalComputing')
     for series in ('NICH', 'GWCA'):
         text = text.replace(f'ExResearchMachines.{series}_COMPUTING_COMPONENTS',
                             f'OrbitalComputing.{series}.processor()')
-    text = (text[:text.index('        componentULV();')] +
+    text = (text[:text.index('        componentULV();')] + '        componentULV();\n' +
             text[text.index('        assembly_line(LuV,'):text.index('        componentMAX();')] +
-            '    }\n\n' + text[text.index('    private static void assembly_line('):])
+            '    }\n\n' + text[text.index('    private static void componentULV('):text.index('    private static void componentMAX(')] +
+            text[text.index('    private static void assembly_line('):])
     text = add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry')
     text = add_import(text, 'dev.gtoceum.core.api.research.ResearchNode')
     text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
@@ -458,6 +459,19 @@ def port(source, index, known):
         text = re.sub(r"('H', )(MultiStepItemHelper\.toMultiStepItem\(GTOItems\.HOT_IRON_INGOT\.asStack\(\), \d+, 2\))",
                       r'\1MultiStepItemHelper.exact(\2)', text)
     text = space_recipes(source, text)
+    text = text.replace('GTOTagPrefix.MXene', 'GTOTagPrefix.MXENE')
+    text = text.replace('DDItems.REINFORCED_ECHO_SHARD.get()', 'dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD')
+    text = text.replace('DDItems.SCULK_BONE.get()', 'net.minecraft.world.item.Items.SCULK_CATALYST')
+    text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:hydrogen", (\d+)\)',
+                  r'com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(\1)', text)
+    if source == 'generated/GlassRecipe.java':
+        text = text.replace('BlockEntry<Block> block', 'BlockEntry<? extends Block> block')
+    if source == 'classified/FluidSolidfication.java':
+        text = text.replace('                .category(GTORecipeCategories.CONDENSE_FLUID_TO_DUST)\n', '')
+    if source == 'classified/BiochemicalExtraction.java':
+        # Keep the guaranteed result and both original tag members. Organ upgrade items are not registered.
+        text = text.replace('Tags.HUMAN_EGG', 'net.minecraft.world.item.crafting.Ingredient.of(Items.VILLAGER_SPAWN_EGG, Items.WITCH_SPAWN_EGG)')
+        text = re.sub(r'^ +\.chancedOutput\(GTOOrganItems\.tierOrgan\(.*\n', '', text, flags=re.M)
     if source == 'MachineRecipe.java':
         # Modern's voltage coils stop at UV and MAX sensor defaults to LV. Resolve GTO's high tiers explicitly.
         def speed_hatch(match):
@@ -635,6 +649,31 @@ def port(source, index, known):
     if 'RegistriesUtils.' in text:
         text = add_import(text, 'dev.gtoceum.core.utils.RegistriesUtils')
     text = port_recipe_ids(text)
+    if source == 'classified/StellarForge.java':
+        builder = 'STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("blazecube_plasma"))'
+        gem = 'CoreRecipes.optionalItem("apotheosis:gem_dust")'
+        text = text.replace(builder, f'if ({gem} != null) ' + builder)
+        text = text.replace('RegistriesUtils.getItem("apotheosis:gem_dust")', gem)
+        text = text.replace('RegistriesUtils.getItem("deeperdarker:sculk_bone")', 'Items.SCULK_CATALYST')
+    if source == 'classified/Extractor.java':
+        builder = 'EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("dragon_breath"))'
+        breath = 'CoreRecipes.optionalItem("apothic_enchanting:infused_breath")'
+        text = text.replace(builder, f'if ({breath} != null) ' + builder)
+        text = text.replace('Ench.Items.INFUSED_BREATH.get()', breath)
+    if source == 'classified/BiochemicaReaction.java':
+        for recipe, old, new in (
+                ('eschericia_petri_dish', 'farmersdelight:minced_beef', 'farmersdelight:minced_beef'),
+                ('brevibacterium_petri_dish', 'farmersdelight:rich_soil', 'farmersdelight:rich_soil'),
+                ('hyperthermophilic_archaeon_dish', 'ad_astra:mercury_stone', 'stellaris_far_orbits:mercury_stone')):
+            builder = f'BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("{recipe}"))'
+            item = f'CoreRecipes.optionalItem("{new}")'
+            text = text.replace(builder, f'if ({item} != null) ' + builder)
+            text = text.replace(f'RegistriesUtils.getItem("{old}")', item)
+    if source == 'classified/Crystallization.java':
+        builder = 'CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("soul_crystal"))'
+        text = text.replace(builder, 'if (CoreRecipes.soulShelf() != null && CoreRecipes.echoGrass() != null) ' + builder)
+        text = text.replace('.notConsumable("apotheosis:soul_touched_sculkshelf")', '.notConsumable(CoreRecipes.soulShelf())')
+        text = text.replace('RegistriesUtils.getItem("deeperdarker:echo_soil")', 'CoreRecipes.echoGrass()')
     if source == 'classified/ArcGenerator.java':
         # The staged pack has Botania Revived. Only register the industrial route if its ingredient exists.
         builder = 'ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("sanguinite_dust"))'
@@ -770,7 +809,7 @@ def remove_absent_mods(ported):
     while True:
         source = Source(ported.text)
         hits = []
-        for m in re.finditer(r'"(\w+)[:"]|\bRLUtils\.(\w+)\(', ported.text):
+        for m in re.finditer(r'(?<!CoreRecipes\.optionalItem\()"(\w+)[:"]|\bRLUtils\.(\w+)\(', ported.text):
             if (m.group(1) or '') in ABSENT_MODS or (m.group(2) or '') in ABSENT_RL:
                 span = source.innermost(m.start())
                 mod = absent_mod(ported.text[span[0]:span[1]]) if span else None

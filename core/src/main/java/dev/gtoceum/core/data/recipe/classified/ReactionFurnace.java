@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -768,6 +767,14 @@ final class ReactionFurnace {
                 .EUt(1024000)
                 .blastFurnaceTemp(11500)
                 .duration(6500)
+                .save(CoreRecipes.output());
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("hyplatinum_sdb_resin_catalystdrogen"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.PlatinumSDBResin)
+                .inputFluids(GTOMaterials.HydrogenDeuterium, 1000)
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(1000))
+                .outputFluids(GTMaterials.Deuterium.getFluid(1000))
+                .duration(160).EUt(VA[EV])
+                .blastFurnaceTemp(2100)
                 .save(CoreRecipes.output());
         REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("boron_oxygen_framework_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.PreformedBoronOxygenFramework)

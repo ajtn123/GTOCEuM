@@ -54,6 +54,18 @@ public final class CoreRecipes {
 
     private CoreRecipes() {}
 
+    public static @Nullable Item optionalItem(String id) {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).orElse(null);
+    }
+
+    public static @Nullable Item soulShelf() {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse("apothic_enchanting:soul_touched_sculkshelf")).orElse(null);
+    }
+
+    public static @Nullable Item echoGrass() {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse("world_of_silence:echo_grass")).orElse(null);
+    }
+
     public static @Nullable Item blazeQuartz() {
         return BuiltInRegistries.ITEM.getOptional(Identifier.parse("botania:quartz_blaze")).orElse(null);
     }
@@ -111,7 +123,8 @@ public final class CoreRecipes {
      */
     public static void removeReplaced(Consumer<Identifier> removal) {
         for (Identifier id : SAVED) {
-            removal.accept(GTCEu.id(id.getPath()));
+            // MetaTileEntityLoader emits tiered machine patterns directly under gtceu. Keep their own IDs.
+            if (id.getNamespace().equals(GtoceumCore.ID)) removal.accept(GTCEu.id(id.getPath()));
         }
         // Different native names for the same operation. Only remove them when the replacement loaded.
         replace(removal, "blasting/hot_iron_ingot", "smelting/wrought_iron_ingot");

@@ -245,9 +245,9 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,364 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,366 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,749 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,751 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
-**IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
+**IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
 **Differences from GTOCore.**
 - Chances keep their base chance. The expert one-step fluid recipes retain their combined base probabilities. GregTech Modern 8 has no per-tier chance boost. The normal preset does not load these expert recipes.
@@ -501,11 +501,27 @@ With Stellaris 2.1, core registers 305 ore variants across 11 host stones and lo
 
 Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. Each destination test forms an MV Fluid Drilling Rig, checks energy use and runs 20-tick cycles at initial yield, half reserves, one operation left and exhaustion. The fixture advances reserves between samples using GregTech's depletion API and checks the actual yield and remaining operations after drilling. The Glacio rig must stay idle. Both profiles passed on seeds 271828 and 314159.
 
+### First Moon flight
+
+Use an HV assembler for the satellite. It takes two HV sensors, four HV cadmium batteries, two HV emitters, two advanced power thrusters, two solar panel covers, one HV robot arm, four stainless steel rods, 16 stainless steel plates and 1,152 mB of PVC. For the tier 1 drive, use one HV sensor, one HV emitter, four advanced power thrusters, eight small steel fluid pipes, 12 tier 1 heavy-duty plates and 2,304 mB of aluminium.
+
+Craft the four Stellaris suit pieces and install the tier 1 oxygen module in the helmet. This module uses iron ingots, titanium nuggets and clear glass. A mixer on circuit 1 converts GregTech oxygen to Stellaris oxygen one for one. Fill the helmet before launch. Make an engineering station, nose cone, four fins, engine, titanium plating for the launch pad and a fluid cell. Use the engineering station to assemble the rocket with eight titanium ingots and the rocket parts. Budget Rocket Fuel for the survey and both legs of the flight.
+
+The staged test crafts each pattern with sample ingredients and matches the rocket in a placed station. It checks the satellite, controller, chip and drive in the supply graph. The client flight separately uses supplied equipment and a larger oxygen module.
+
+### Component production
+
+Hand-form curved copper plates with hammers for the first ULV motors. The pump, regulator, arm and conveyor also work as covers. Two regulators go into the precision steam mechanism. Superconductor bases use wiremill circuit 5. Sinter ceramic blanks and cut each block into nine bricks, then cut each brick into four flakes. The loom on circuit 4 converts two fibers into mesh. The drawing tower accepts the jumbo spool for bulk fiber production.
+
+The hydrogen recipes use GregTech hydrogen. The precision assembler uses sculk catalysts in place of Deeper and Darker sculk bones to make reinforced echo shards for the bedrock drill and grinding head. Soul crystals take World of Silence echo grass, a silicon seed, liquid echo shards and helium with a reusable Apothic Enchanting soul-touched sculkshelf. The extraction recipe for cerebrum accepts the upstream villager or witch spawn egg catalyst. Optional organ byproducts remain unavailable.
+
 ### High-tier supply routes
 
 Distill 121,000 mB of liquefied Glacio air for 2,000 mB of aether. The cracking route returns 999 mB per bucket and needs a starting supply. Distill the same volume of liquefied Jupiter air for 3,000 mB of salamander. The arc generator uses Botania Revived’s blaze quartz with salamander for sanguinite. Both superheavy alloys use the orbital smelter with their registered component ratios.
 
 World of Silence replaces Deeper and Darker. The local starter recipe autoclaves 16 resonant quartz and 16 echo shard dust with 1,000 mB of transcending matter for one resonarium gem. Use the GregTech gem upgrade recipes for the flawless and exquisite grades. This is a pack balance choice, subject to survival playtesting.
+
+The alloy blast smelter produces Abyssal Alloy using Barnarda air, radon and the registered dust ratios at 10,800 K. This supplies the plates used in cosmic diodes. Soul crystals supply the celenegil route into legendarium plasma. The stellar forge takes Apotheosis gem dust and sculk catalysts for BlazeCube plasma. Extract dragon breath from Apothic Enchanting infused breath. Convert Far Orbits Barnarda C logs one for one in a crafting grid before using them in the incubator.
 
 ### Extraction, processing and maintenance
 

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes and 23 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes and 23 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -129,6 +129,21 @@ public class ExpertFluidProcessing {
                 .EUt(30)
                 .duration(120)
                 .save(CoreRecipes.output());
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_sulfide2"))
+                .inputFluids(SulfurContainingAsphaltResidualOil, 4000)
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(1000))
+                .outputFluids(HydrogenSulfide.getFluid(480))
+                .outputFluids(AsphaltResidualOil.getFluid(4000))
+                .EUt(7)
+                .duration(400)
+                .save(CoreRecipes.output());
+        CRACKING_RECIPES.recipeBuilder(CoreRecipes.id("cracked_asphalt_residual_oil"))
+                .inputFluids(AsphaltResidualOil, 1000)
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(6000))
+                .outputFluids(CrackedAsphaltResidualOil.getFluid(1000))
+                .EUt(120)
+                .duration(600)
+                .save(CoreRecipes.output());
         DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("ammonia3"))
                 .inputFluids(CrackedAsphaltResidualOil, 1000)
                 .outputFluids(Ammonia.getFluid(60))
@@ -152,6 +167,15 @@ public class ExpertFluidProcessing {
                 .outputFluids(LowPressureLightGas.getFluid(4000))
                 .EUt(120)
                 .duration(400)
+                .save(CoreRecipes.output());
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("helium4"))
+                .inputFluids(LowPressureLightGas, 4000)
+                .outputFluids(Helium.getFluid(10))
+                .outputFluids(CarbonMonoxide.getFluid(300))
+                .outputFluids(Methane.getFluid(600))
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(90))
+                .EUt(240)
+                .duration(600)
                 .save(CoreRecipes.output());
         DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("naphthalene1"))
                 .inputFluids(LowPressureAromaticHydrocarbonMixture, 4000)
@@ -237,6 +261,15 @@ public class ExpertFluidProcessing {
                 .EUt(120)
                 .duration(350)
                 .save(CoreRecipes.output());
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen1"))
+                .chance(600).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(PureHydrogen, 3000)
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(2970))
+                .outputFluids(Deuterium.getFluid(24))
+                .outputFluids(HydrogenDeuterium.getFluid(6))
+                .EUt(120)
+                .duration(1050)
+                .save(CoreRecipes.output());
         REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("helium1"))
                 .chance(400).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
                 .inputFluids(PureHelium, 2000)
@@ -252,6 +285,16 @@ public class ExpertFluidProcessing {
                 .outputFluids(Helium3.getFluid(750))
                 .EUt(120)
                 .duration(700)
+                .save(CoreRecipes.output());
+        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("tritium_hydreide"))
+                .chance(400).inputItems(TagPrefix.dust, SilicaGel).chance(ChanceLogic.getMaxChancedValue())
+                .inputFluids(GTOMaterials.PureDeuterium, 9000)
+                .outputFluids(GTOMaterials.TritiumHydride.getFluid(500))
+                .outputFluids(GTOMaterials.HydrogenDeuterium.getFluid(6000))
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(2000))
+                .outputFluids(GTMaterials.Deuterium.getFluid(500))
+                .EUt(1920)
+                .duration(1536)
                 .save(CoreRecipes.output());
         SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("stone_dust2"))
                 .inputItems(TagPrefix.dust, SedimentarySludge)
@@ -759,6 +802,42 @@ public class ExpertFluidProcessing {
                 .addData(GTORecipeDataKeys.MODULE, 1)
                 .save(CoreRecipes.output());
 
+        NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.recipeBuilder(CoreRecipes.id("heavy_flash_explosion_gas"))
+                .inputItems(GTOTagPrefix.NANITES, Iron)
+                .inputItems(TagPrefix.dust, GTOMaterials.SilicaGel)
+                .inputFluids(HeavyFlashExplosionGas, 1008000)
+                .outputItems(GTOTagPrefix.CONTAMINABLE_NANITES, Iron)
+                .chancedOutput(TagPrefix.dust, Iron, 42, 375)
+                .chancedOutput(TagPrefix.dust, Nickel, 42, 375)
+                .chancedOutput(TagPrefix.dust, Cobalt, 42, 375)
+                .chancedOutput(TagPrefix.dustSmall, Clay, 252, 1500)
+                .chancedOutput(TagPrefix.dustTiny, Diatomite, 252, 1500)
+                .chancedOutput(TagPrefix.dustTiny, GnomeCrystal, 252, 1500)
+                .chancedOutput(TagPrefix.dustTiny, SylphCrystal, 252, 1500)
+                .chancedOutput(TagPrefix.dust, Sodium, 42, 375)
+                .chancedOutput(TagPrefix.dust, Potassium, 42, 375)
+                .chancedOutput(TagPrefix.dust, Magnesium, 42, 375)
+                .chancedOutput(TagPrefix.dust, Titanium, 42, 375)
+                .chancedOutput(TagPrefix.dust, Vanadium, 42, 375)
+                .chancedOutput(TagPrefix.dust, Manganese, 42, 375)
+                .chancedOutput(TagPrefix.dust, Dysprosium, 42, 375)
+                .outputFluids(TritiumHydride.getFluid(36400))
+                .chancedOutput(TritiumHydride.getFluid(19600), 5000)
+                .chancedOutput(TritiumHydride.getFluid(14000), 3000)
+                .outputFluids(HydrogenDeuterium.getFluid(436800))
+                .chancedOutput(HydrogenDeuterium.getFluid(235200), 5000)
+                .chancedOutput(HydrogenDeuterium.getFluid(168000), 3000)
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(145600))
+                .chancedOutput(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(78400), 5000)
+                .chancedOutput(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(56000), 3000)
+                .outputFluids(Deuterium.getFluid(36400))
+                .chancedOutput(Deuterium.getFluid(19600), 5000)
+                .chancedOutput(Deuterium.getFluid(14000), 3000)
+                .EUt(7680L)
+                .duration(1008)
+                .blastFurnaceTemp(7777)
+                .addData(GTORecipeDataKeys.MODULE, 1)
+                .save(CoreRecipes.output());
 
         NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.recipeBuilder(CoreRecipes.id("mixed_fluorine"))
                 .inputItems(GTOTagPrefix.NANITES, Iron)

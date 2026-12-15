@@ -99,6 +99,7 @@ final class SpaceTravelTest {
     }
 
     static void check(GameTestHelper helper) {
+        LaunchEquipment.check(helper);
         var pos = new BlockPos(10, 2, 10);
         helper.setBlock(pos, GTMachines.SCANNER[GTValues.HV].get().getBlock());
         helper.runAfterDelay(2, () -> checkScanner(helper, pos));

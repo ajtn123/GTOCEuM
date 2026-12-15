@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -91,6 +90,14 @@ final class FluidSolidfication {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ATOMIZATION_CONDENSATION_RECIPES.recipeBuilder(CoreRecipes.id("superheavy_mix"))
+                .outputItems(TagPrefix.dust, GTOMaterials.SuperheavyMix)
+                .outputFluids(Nitrogen.getFluid(144 * 857))
+                .inputFluids(GTOMaterials.HighPressureNitrogen.getFluid(144 * 1000))
+                .inputFluids(GTOMaterials.SuperheavyMix, 144)
+                .EUt(122880)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         FLUID_SOLIDFICATION_RECIPES.recipeBuilder(CoreRecipes.id("honey_block"))
                 .notConsumable(GTItems.SHAPE_MOLD_BLOCK.asItem())

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -255,6 +255,13 @@ final class ArcGenerator {
                 .duration(60)
                 .save(CoreRecipes.output());
 
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("echobone"))
+                .inputItems(TagPrefix.rod, GTMaterials.Bone)
+                .inputFluids(GTMaterials.EchoShard, 144)
+                .outputItems(net.minecraft.world.item.Items.SCULK_CATALYST)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("prismarine"))
@@ -265,6 +272,15 @@ final class ArcGenerator {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("reinforced_deepslate"))
+                .inputItems(TagPrefix.rock, GTMaterials.Deepslate)
+                .inputItems(TagPrefix.block, GTMaterials.EchoShard)
+                .inputItems(net.minecraft.world.item.Items.SCULK_CATALYST, 4)
+                .inputFluids(GTMaterials.EchoShard, 1440)
+                .outputItems(Blocks.REINFORCED_DEEPSLATE.asItem())
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("dust_blizz"))
                 .inputItems(TagPrefix.dust, GTOMaterials.FrozenVolatileIce, 256)

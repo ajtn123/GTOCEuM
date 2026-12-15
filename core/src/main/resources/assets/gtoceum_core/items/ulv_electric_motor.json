@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/ulv_electric_motor"
+    "model": "gtoceum_core:item/ulv_electric_motor",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 10724259
+      }
+    ]
   }
 }

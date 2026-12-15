@@ -4,6 +4,8 @@ Rebuild the gameplay of GregTech Modern GTO Edition on the `26.1.2-gto` branch o
 
 The miner loop in `9b957147d` checks power and advances the pipe once per tick. `IMiner` selects targets, sets the per-operation batch size and handles non-ore targets. Stock miners default to one ore. The GTOCEuM miners select ore and fluid sources and keep a full tank from deleting a source.
 
+The chemical bath in `a121a60af` has two fluid inputs. The platinum resin recipe needs chloroplatinic acid and hydrogen in separate tanks.
+
 ## References
 
 Use the latest revision of each source. Check for newer ones before each phase.

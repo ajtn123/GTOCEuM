@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 29 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 26 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -704,6 +704,29 @@ final class AssemblerA {
                 .duration(2000)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("highly_concurrent_intensive_optical_computing_channel"))
+                .inputItems(TagPrefix.plate, GTOMaterials.Shadowium, 4)
+                .inputItems(TagPrefix.foil, GTOMaterials.PhotonicKristallite, 2)
+                .inputItems(GTOTagPrefix.MXENE, GTOMaterials.TungstenTetraborideCeramics, 4)
+                .inputItems(TagPrefix.dust, GTOMaterials.CosmicCopperIKPBANanotubes, 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Tritanium, 16)
+                .outputItems(GTOItems.HIGHLY_CONCURRENT_INTENSIVE_OPTICAL_COMPUTING_CHANNEL)
+                .inputFluids(GTOMaterials.QuartzFiberReinforcedSilica, 288)
+                .EUt(45120)
+                .duration(228)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("sealed_exotic_singularity_platform"))
+                .inputItems(GTOItems.EMPTY_LASER_COOLING_CONTAINER)
+                .inputItems(GTItems.SENSOR_UV)
+                .inputItems(TagPrefix.dust, GTOMaterials.NanoGoldDepositedCarbonNanotubeModifiedNHSLipoicEsterQDot, 4)
+                .inputItems(TagPrefix.foil, GTOMaterials.PolyVinylBpyRheniumCarbonylHexafluorophosphate, 4)
+                .inputItems(TagPrefix.rod, GTOMaterials.LeadMagnesiumNiobateShapePiezoelectricCeramic, 2)
+                .inputItems(GTOTagPrefix.MXENE, GTOMaterials.Titanium3Carbide, 4)
+                .outputItems(GTOItems.SEALED_SINGULARITY_PLATFORM)
+                .inputFluids(GTOMaterials.WoodsGlass, 1296)
+                .EUt(1228000)
+                .duration(244)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("solar_panel0"))
                 .inputItems(GTItems.SILICON_WAFER, 2)
@@ -789,6 +812,17 @@ final class AssemblerA {
 
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fermi_energy_gap_transition_glass"))
+                .inputItems(GTOBlocks.PLASMA_FIELD_GLASS.asItem())
+                .inputItems(GTOBlocks.QUANTUM_GLASS.asItem())
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Astrium, 4)
+                .inputItems(GTOTagPrefix.MXENE, GTOMaterials.SiliconNitrideCeramic, 4)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.Enderite, 16)
+                .outputItems(GTOBlocks.FERMI_ENERGY_GAP_TRANSITION_GLASS.asItem())
+                .inputFluids(GTOMaterials.UltraHighPuritySilicon, 1000)
+                .EUt(4100000)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("coprocessor_computing_casing"))
                 .inputItems(GTBlocks.ADVANCED_COMPUTER_CASING.asItem())

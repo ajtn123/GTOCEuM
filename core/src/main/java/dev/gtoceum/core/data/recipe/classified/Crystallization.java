@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -201,5 +200,17 @@ final class Crystallization {
                 .duration(15000)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.soulShelf() != null && CoreRecipes.echoGrass() != null) CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("soul_crystal"))
+                .notConsumable(CoreRecipes.soulShelf())
+                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTOMaterials.UltraHighPuritySilicon)
+                .inputItems(CoreRecipes.echoGrass())
+                .outputItems(TagPrefix.gem, GTOMaterials.SoulCrystal, 4)
+                .inputFluids(GTMaterials.EchoShard, 20000)
+                .inputFluids(GTMaterials.Helium, 1000)
+                .EUt(1048576)
+                .blastFurnaceTemp(11112)
+                .duration(600)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
     }
 }

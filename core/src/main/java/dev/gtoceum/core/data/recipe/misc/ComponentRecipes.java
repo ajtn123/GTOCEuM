@@ -10,6 +10,8 @@
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
 package dev.gtoceum.core.data.recipe.misc;
 
+import net.minecraft.world.item.ItemStack;
+
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
@@ -56,6 +58,7 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 public final class ComponentRecipes {
 
     public static void init() {
+        componentULV();
         assembly_line(LuV, ChemicalHelper.getItem(pipeSmallFluid, NiobiumTitanium), QUANTUM_STAR.asItem(), ChemicalHelper.getItem(rodLong, SamariumMagnetic), HSSS, Ruridit, NiobiumTitanium, SolderingAlloy, Lubricant, HSSE, SiliconeRubber, HSSS, Palladium, Ruthenium, IndiumTinBariumTitaniumCuprate);
         assembly_line(ZPM, ChemicalHelper.getItem(pipeNormalFluid, Polybenzimidazole), QUANTUM_STAR.asItem(), ChemicalHelper.getItem(rodLong, SamariumMagnetic), Osmiridium, Europium, VanadiumGallium, SolderingAlloy, Lubricant, MarM200Steel, StyreneButadieneRubber, NaquadahAlloy, Trinium, Duranium, UraniumRhodiumDinaquadide);
         assembly_line(UV, ChemicalHelper.getItem(pipeLargeFluid, Naquadah), GRAVI_STAR.asItem(), ChemicalHelper.getItem(rodLong, SamariumMagnetic), Tritanium, Americium, YttriumBariumCuprate, SolderingAlloy, Lubricant, Naquadria, StyreneButadieneRubber, Tritanium, Naquadah, Tritanium, EnrichedNaquadahTriniumEuropiumDuranide);
@@ -72,6 +75,123 @@ public final class ComponentRecipes {
         integrated_control_core(UXV, OrbitalComputing.GWCA.processor().asItem(), GTOItems.ATOMIC_ARCHIVES.asItem(), ChemicalHelper.getItem(pipeNormalFluid, HeavyQuarkDegenerateMatter), HastelloyK243, NaquadriaticTaranium, Taranium, Legendarium, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, AstralTitanium);
         integrated_control_core(OpV, OrbitalComputing.GWCA.processor().asItem(), GTOItems.OBSIDIAN_MATRIX.asItem(), ChemicalHelper.getItem(pipeLargeFluid, HeavyQuarkDegenerateMatter), Vibramantium, Starmetal, CrystalMatrix, AwakenedDraconium, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, CelestialTungsten);
 
+    }
+
+    private static void componentULV() {
+        // 工作台
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_electric_motor"), new ItemStack(GTOItems.ULV_ELECTRIC_MOTOR.asItem()), "CWR", "WMW", "RWC", 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, Copper), 'W', new MaterialEntry(wireGtDouble, Tin), 'R', new MaterialEntry(rod, Copper), 'M', new MaterialEntry(rod, IronMagnetic));
+
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_electric_piston"), new ItemStack(GTOItems.ULV_ELECTRIC_PISTON.asItem()), "PPP", "CRR", "CMG", 'P', new MaterialEntry(plate, Copper), 'C', new MaterialEntry(cableGtSingle, Lead), 'R', new MaterialEntry(rod, Copper), 'M', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'G', new MaterialEntry(gearSmall, Copper));
+
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_electric_conveyor"), new ItemStack(GTOItems.ULV_CONVEYOR_MODULE.asItem()), "RRR", "MCM", "RRR", 'R', new MaterialEntry(plate, Rubber), 'M', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', new MaterialEntry(cableGtSingle, Lead));
+
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_electric_pump"), new ItemStack(GTOItems.ULV_ELECTRIC_PUMP.asItem()), "SFR", "sPw", "RMC", 'S', new MaterialEntry(screw, Iron), 'R', new MaterialEntry(ring, Rubber), 'F', new MaterialEntry(rotor, Iron), 'P', new MaterialEntry(pipeNormalFluid, Copper), 'M', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', new MaterialEntry(cableGtSingle, Lead));
+
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_robot_arm"), new ItemStack(GTOItems.ULV_ROBOT_ARM.asItem()), "CCC", "MRM", "PVR", 'R', new MaterialEntry(rod, Copper), 'C', new MaterialEntry(cableGtSingle, Lead), 'M', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'P', GTOItems.ULV_ELECTRIC_PISTON.asItem(), 'V', VACUUM_TUBE.asItem());
+
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_fluid_regulator"), new ItemStack(GTOItems.ULV_FLUID_REGULATOR.asItem()), "SFR", "sPw", "RMC", 'S', new MaterialEntry(screw, Iron), 'R', VACUUM_TUBE.asItem(), 'F', new MaterialEntry(rotor, Iron), 'P', GTOItems.ULV_ELECTRIC_PUMP.asItem(), 'M', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', new MaterialEntry(cableGtSingle, Lead));
+
+        // 组装机
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("motor_ulv"))
+                .inputItems(GTOTagPrefix.CURVED_PLATE, Copper, 2)
+                .inputItems(rod, Copper, 2)
+                .inputItems(rod, IronMagnetic)
+                .inputItems(wireGtDouble, Tin, 4)
+                .outputItems(GTOItems.ULV_ELECTRIC_MOTOR)
+                .duration(50).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("conveyor_ulv"))
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 2)
+                .inputItems(cableGtSingle, Lead, 2)
+                .inputFluids(Rubber, L * 6)
+                .outputItems(GTOItems.ULV_CONVEYOR_MODULE)
+                .duration(50).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("pump_ulv"))
+                .inputItems(pipeNormalFluid, Copper)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR)
+                .inputItems(screw, Iron)
+                .inputItems(rotor, Iron)
+                .inputItems(ring, Rubber, 2)
+                .inputItems(cableGtSingle, Lead)
+                .outputItems(GTOItems.ULV_ELECTRIC_PUMP)
+                .duration(50).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fluid_regulator_ulv"))
+                .inputItems(GTOItems.ULV_ELECTRIC_PUMP)
+                .inputItems(CIRCUIT.get(ULV), 2)
+                .inputItems(rotor, Iron)
+                .circuitMeta(1)
+                .outputItems(GTOItems.ULV_FLUID_REGULATOR)
+                .duration(50).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("piston_ulv"))
+                .inputItems(rod, Copper, 2)
+                .inputItems(cableGtSingle, Lead, 2)
+                .inputItems(plate, Copper, 3)
+                .inputItems(gearSmall, Copper)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR)
+                .outputItems(GTOItems.ULV_ELECTRIC_PISTON)
+                .duration(50).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("arm_ulv"))
+                .inputItems(cableGtSingle, Lead, 3)
+                .inputItems(rod, Copper, 2)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 2)
+                .inputItems(GTOItems.ULV_ELECTRIC_PISTON)
+                .inputItems(CIRCUIT.get(ULV))
+                .outputItems(GTOItems.ULV_ROBOT_ARM)
+                .duration(100).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        // 部件装配线
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("motor_ulv"))
+                .circuitMeta(1)
+                .inputItems(rod, IronMagnetic, 12)
+                .inputItems(wireGtDouble, Tin, 48)
+                .inputFluids(Copper, L * 36)
+                .outputItems(GTOItems.ULV_ELECTRIC_MOTOR, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, LV)
+                .duration(400).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("conveyor_ulv"))
+                .circuitMeta(2)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 24)
+                .inputItems(cableGtSingle, Lead, 12)
+                .inputFluids(Rubber, L * 72)
+                .outputItems(GTOItems.ULV_CONVEYOR_MODULE, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, LV)
+                .duration(400).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("pump_ulv"))
+                .circuitMeta(3)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 12)
+                .inputItems(cableGtSingle, Lead, 12)
+                .inputFluids(Copper, L * 36)
+                .inputFluids(Iron, L * 50)
+                .inputFluids(Rubber, L * 6)
+                .outputItems(GTOItems.ULV_ELECTRIC_PUMP, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, LV)
+                .duration(400).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("piston_ulv"))
+                .circuitMeta(4)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 12)
+                .inputItems(cableGtSingle, Lead, 24)
+                .inputFluids(Copper, L * 60)
+                .outputItems(GTOItems.ULV_ELECTRIC_PISTON, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, LV)
+                .duration(400).EUt(VA[ULV]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("arm_ulv"))
+                .circuitMeta(5)
+                .inputItems(GTOItems.ULV_ELECTRIC_MOTOR, 12)
+                .inputItems(GTOItems.ULV_ELECTRIC_PISTON, 12)
+                .inputItems(cableGtSingle, Lead, 36)
+                .inputItems(CIRCUIT.get(ULV), 12)
+                .inputFluids(Copper, L * 24)
+                .outputItems(GTOItems.ULV_ROBOT_ARM, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, LV)
+                .duration(400).EUt(VA[ULV]).save(CoreRecipes.output());
     }
 
     private static void assembly_line(int tier, Item pipe, Item emitter_gem, Item magnetic, MaterialRegistryEntry... material) {

@@ -10,7 +10,9 @@ package dev.gtoceum.core.api.space;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOFluids;
@@ -27,6 +29,9 @@ public final class SpaceRecipes {
 
     public static void init() {
         OrbitalAlloys.register();
+        var log = CoreRecipes.optionalItem("stellaris_far_orbits:barnarda_c_log");
+        if (log != null) VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(),
+                CoreRecipes.id("barnarda_c_log"), GTOBlocks.BARNARDA_C_LOG.asStack(), log);
         DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("io_ash"))
                 .chancedOutput(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
                         TagPrefix.dustTiny, GTMaterials.Naquadah), 1000)

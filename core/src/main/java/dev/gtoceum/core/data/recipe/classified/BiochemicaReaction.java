@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -78,6 +78,14 @@ final class BiochemicaReaction {
                 .duration(2400)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("farmersdelight:rich_soil") != null) BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("brevibacterium_petri_dish"))
+                .inputItems(CoreRecipes.optionalItem("farmersdelight:rich_soil"))
+                .inputItems(GTOItems.PREPARATION_PETRI_DISH)
+                .outputItems(GTOItems.BREVIBACTERIUM_PETRI_DISH)
+                .inputFluids(GTOMaterials.BacterialGrowthMedium, 1000)
+                .EUt(30720)
+                .duration(2400)
+                .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("cupriavidus_petri_dish"))
                 .inputItems(Items.COARSE_DIRT.asItem())
@@ -108,6 +116,14 @@ final class BiochemicaReaction {
                 .duration(2400)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("farmersdelight:minced_beef") != null) BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("eschericia_petri_dish"))
+                .inputItems(CoreRecipes.optionalItem("farmersdelight:minced_beef"))
+                .inputItems(GTOItems.PREPARATION_PETRI_DISH)
+                .outputItems(GTOItems.ESCHERICIA_PETRI_DISH)
+                .inputFluids(GTOMaterials.BacterialGrowthMedium, 1000)
+                .EUt(30720)
+                .duration(2400)
+                .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("bifidobacteriumm_petri_dish"))
                 .inputItems(GTOItems.PREPARATION_PETRI_DISH)
@@ -345,6 +361,16 @@ final class BiochemicaReaction {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone") != null) BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("hyperthermophilic_archaeon_dish"))
+                .inputItems(GTOItems.PREPARATION_PETRI_DISH)
+                .inputItems(CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone"))
+                .outputItems(GTOItems.HYPERTHERMOPHILIC_ARCHAEON_DISH)
+                .inputFluids(GTOMaterials.BacterialGrowthMedium, 1000)
+                .inputFluids(GTOMaterials.CosmicDustDispersant, 1000)
+                .inputFluids(GTOMaterials.Sanguinite, 1000)
+                .EUt(510000)
+                .duration(1280)
+                .save(CoreRecipes.output());
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("hyperthermophilic_archaeon_dust"))
                 .inputItems(GTOItems.HYPERTHERMOPHILIC_ARCHAEON_DISH)
                 .outputItems(TagPrefix.dust, GTOMaterials.HyperthermophilicArchaeon)

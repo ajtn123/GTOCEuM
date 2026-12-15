@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 17 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 15 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -471,6 +471,24 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
                 .duration(400)
                 .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("laser_computation_testing_platform"))
+                .inputItems(CustomTags.UEV_CIRCUITS, 4)
+                .inputItems(GTOItems.LASER_DIODE, 16)
+                .inputItems(GTOItems.MAGNETIC_TRAP, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.PhotonicKristallite, 8)
+                .inputItems(GTItems.GRAVI_STAR)
+                .inputItems(GTOBlocks.VACUUM_CHAMBER_BEAM_BLOCK.asItem(), 8)
+                .inputItems(GTItems.SENSOR_UHV, 8)
+                .inputItems(GTItems.SENSOR_UV, 8)
+                .inputItems(GTItems.SENSOR_ZPM, 8)
+                .inputItems(GTOTagPrefix.MXENE, GTMaterials.TungstenCarbide, 4)
+                .outputItems(ExResearchMachines.LASER_COMPUTATION_TESTING_PLATFORM)
+                .inputFluids(GTOMaterials.SeaborgiumDopedNanotubes, 144)
+                .inputFluids(GTOMaterials.Sunnarium, 10)
+                .EUt(420000)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
+                .duration(400)
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("beam_access_hatch"))
                 .inputItems(GTBlocks.HERMETIC_CASING_UV.asItem())
                 .inputItems(GTItems.FLUID_REGULATOR_UHV, 4)
@@ -638,6 +656,19 @@ final class AssemblyLineA {
                 .EUt(24576)
                 .addCondition(new ResearchCondition(ResearchNode.require("scanner_innovation")))
                 .duration(700)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("excitation_crystal"))
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_UHV.asItem())
+                .inputItems(GTOBlocks.OPTICAL_RESONANCE_CHAMBER.asItem(), 2)
+                .inputItems(TagPrefix.gemExquisite, GTMaterials.Amethyst, 64)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.PhotonicKristallite)
+                .inputItems(GTOTagPrefix.MXENE, GTOMaterials.TungstenTetraborideCeramics, 16)
+                .inputItems(GTOItems.HIGHLY_REFLECTIVE_MIRROR, 8)
+                .outputItems(GTOMachines.EXCITATION_CRYSTAL.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(7680)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
+                .duration(768)
                 .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_form_testing_me_interface"))
                 .inputItems(AEBlocks.INTERFACE.asItem())

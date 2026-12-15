@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 59 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 57 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1933,6 +1933,15 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("echo_casing"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Europium)
+                .inputItems(dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSE, 6)
+                .circuitMeta(6)
+                .outputItems(GTOBlocks.ECHO_CASING.asItem())
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("naquadah_alloy_casing"))
@@ -2258,6 +2267,17 @@ final class Assembler {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("large_steam_storage_tank"))
+                .inputItems(GTMultiMachines.STEEL_MULTIBLOCK_TANK.asItem())
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTMaterials.Cobalt, 16)
+                .inputItems(TagPrefix.turbineBlade, GTMaterials.Brass, 4)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Brass, 2)
+                .inputItems(RegistriesUtils.getItem("gtceu:steel_drum"), 4)
+                .inputItems(GTOItems.ULV_ELECTRIC_PUMP, 4)
+                .outputItems(MultiBlockC.LARGE_STEAM_STORAGE_TANK.asItem())
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ozone_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.HastelloyC276)

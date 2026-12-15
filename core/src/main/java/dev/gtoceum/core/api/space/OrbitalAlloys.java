@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/mixin/gtm/recipe/AlloyBlastRecipeProducerMixin.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use the GregTech producer directly for the two missing superheavy alloy routes.
+// Changes: Use the GregTech producer directly for missing terrestrial and orbital alloy routes.
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -18,7 +18,8 @@ import dev.gtoceum.core.common.data.GTORecipeTypes;
 final class OrbitalAlloys extends AlloyBlastRecipeProducer {
     static void register() {
         var producer = new OrbitalAlloys();
-        for (var entry : java.util.List.of(GTOMaterials.SuperheavyLAlloy, GTOMaterials.SuperheavyHAlloy)) {
+        for (var entry : java.util.List.of(GTOMaterials.SuperheavyLAlloy, GTOMaterials.SuperheavyHAlloy,
+                GTOMaterials.AbyssalAlloy)) {
             var material = entry.get();
             producer.produce(material, material.getPropertyOrThrow(PropertyKey.BLAST), CoreRecipes.output());
         }
@@ -26,9 +27,11 @@ final class OrbitalAlloys extends AlloyBlastRecipeProducer {
 
     @Override protected GTRecipeBuilder createBuilder(BlastProperty property, Material material) {
         int duration = super.createBuilder(property, material).duration;
+        boolean orbital = material != GTOMaterials.AbyssalAlloy.get();
         int voltage = property.getEUtOverride();
-        return GTORecipeTypes.SPACE_SMELTING_RECIPES.recipeBuilder(CoreRecipes.id(material.getName()))
-                .duration(Math.max(1, duration / 4)).EUt(voltage < 0 ? GTValues.VA[GTValues.MV] : voltage)
+        var type = orbital ? GTORecipeTypes.SPACE_SMELTING_RECIPES : GTORecipeTypes.ALLOY_BLAST_RECIPES;
+        return type.recipeBuilder(CoreRecipes.id(material.getName()))
+                .duration(orbital ? Math.max(1, duration / 4) : duration).EUt(voltage < 0 ? GTValues.VA[GTValues.MV] : voltage)
                 .blastFurnaceTemp(property.getBlastTemperature());
     }
 }

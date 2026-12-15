@@ -39,7 +39,11 @@ final class SupplyAudit {
     private static Set<String> fluids(Object content) {
         var result = new TreeSet<String>();
         for (var stack : SizedIngredientExtensions.getFluids(FluidRecipeCapability.CAP.of(content))) {
-            if (!stack.isEmpty()) result.add("fluid/" + BuiltInRegistries.FLUID.getKey(stack.getFluid()));
+            if (stack.isEmpty()) continue;
+            var fluid = stack.getFluid();
+            // A flowing variant in a tag cannot bootstrap its still fluid from an external source.
+            if (fluid instanceof net.minecraft.world.level.material.FlowingFluid flowing) fluid = flowing.getSource();
+            result.add("fluid/" + BuiltInRegistries.FLUID.getKey(fluid));
         }
         return result;
     }
@@ -132,6 +136,22 @@ final class SupplyAudit {
         resolve(pending, supplied);
         var produced = new HashSet<String>();
         edges.forEach(e -> produced.addAll(e.outputs));
+        helper.assertTrue(dev.gtoceum.core.common.data.GTORecipeTypes.CHEMICAL_BATH_RECIPES.get()
+                .getMaxInputs(FluidRecipeCapability.CAP) >= 2, "Platinum resin needs two chemical bath tanks");
+        for (String key : List.of("woven_kevlar", "cerebrum", "reinforced_echo_shard", "bedrock_drill",
+                "uhv_loom", "uhv_cluster", "uhv_rolling", "uhv_unpacker", "uhv_arc_generator",
+                "amprosium_borosilicate_glass", "highly_concurrent_intensive_optical_computing_channel",
+                "sealed_exotic_singularity_platform", "platinum_sdb_resin_dust")) {
+            helper.assertTrue(produced.contains(GtoceumCore.ID + ":" + key), "Missing component recipe for " + key);
+        }
+        var required = new ArrayList<>(List.of("ulv_electric_motor", "ulv_electric_piston", "ulv_conveyor_module",
+                "ulv_robot_arm", "ulv_electric_pump", "ulv_fluid_regulator", "precision_steam_mechanism"));
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) required.addAll(List.of("planet_scan_satellite",
+                "planet_data_chip", "satellite_control_center", "rocket_drive_1", "barnarda_c_log"));
+        for (String key : required) {
+            String id = GtoceumCore.ID + ":" + key;
+            helper.assertTrue(produced.contains(id) && supplied.contains(id), "No baseline production route for " + id);
+        }
         var gaps = new TreeSet<String>();
         var roots = new TreeSet<String>();
         for (var edge : pending) {
@@ -147,26 +167,31 @@ final class SupplyAudit {
                 edges.size(), pending.size(), gaps.size(), roots.size(), missing.size());
         gaps.stream().filter(g -> g.startsWith("suprachronal_assembly_line/max_"))
                 .forEach(g -> GtoceumCore.LOGGER.info("Assembly supply: {}", g));
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) writePending("supply-unresolved.json", pending, supplied);
         // Counterfactual only. Grant every unproduced resource to isolate cycles from unmodelled world sources.
         supplied.addAll(roots);
         resolve(pending, supplied);
         var bootstrap = pending.stream().filter(SupplyAudit::assembly).sorted(Comparator.comparing(Edge::path)).toList();
         // Keep the remaining alternatives together. A tag is satisfied by any one of its members.
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            writePending("supply-blockers.json", pending, supplied);
+            for (var edge : bootstrap) {
+                for (var choices : edge.inputs) {
+                    if (!Collections.disjoint(supplied, choices)) continue;
+                    helper.assertTrue(edge.path.equals("assembly_line/gravity_bending_device") &&
+                                    choices.equals(Set.of("gtoceum_core:laureril_rod")),
+                            "Unresolved assembly cycle in " + edge.path + " through " + choices);
+                }
+            }
             for (String key : List.of("fluid/aether", "fluid/salamander", "fluid/infinity", "fluid/spacetime",
-                    "exotic_mainframe", "resonating_gem")) {
+                    "exotic_mainframe", "resonating_gem", "soul_crystal_gem", "abyssalalloy_plate",
+                    "cosmic_mainframe", "timepiece", "hyperdimensional_drone", "magnesium_oxide_ceramic_flake",
+                    "legendarium_superconductor_base", "dmap_catalyst", "eschericia_petri_dish",
+                    "hyperthermophilic_archaeon_dish", "woven_kevlar", "bedrock_drill", "superheavy_mix_dust",
+                    "fluid/blazecube_plasma", "fluid/dragon_breath")) {
                 String id = key.startsWith("fluid/") ? "fluid/gtoceum_core:" + key.substring(6) : "gtoceum_core:" + key;
                 helper.assertTrue(produced.contains(id) && !roots.contains(id) && supplied.contains(id),
                         "Missing high-tier producer or unresolved recipe cycle for " + id);
-            }
-            var unresolved = pending.stream().map(edge -> new Edge(edge.path,
-                    edge.inputs.stream().filter(choices -> Collections.disjoint(supplied, choices)).toList(),
-                    edge.outputs.stream().filter(key -> !supplied.contains(key)).collect(java.util.stream.Collectors.toCollection(TreeSet::new))))
-                    .filter(edge -> !edge.outputs.isEmpty()).sorted(Comparator.comparing(Edge::path)).toList();
-            try (var writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of("supply-blockers.json"))) {
-                new com.google.gson.Gson().toJson(unresolved, writer);
-            } catch (java.io.IOException failure) {
-                throw new java.io.UncheckedIOException(failure);
             }
         }
         GtoceumCore.LOGGER.info("Assembly still blocked with all external sources supplied: {}", bootstrap.size());
@@ -187,5 +212,17 @@ final class SupplyAudit {
                 "Audit all nine MAX recipes");
         helper.assertTrue(missing.stream().noneMatch(p -> p.startsWith("assembly_line/") ||
                 p.startsWith("suprachronal_assembly_line/")), "Empty assembly ingredients: " + missing);
+    }
+
+    private static void writePending(String file, List<Edge> pending, Set<String> supplied) {
+        var unresolved = pending.stream().map(edge -> new Edge(edge.path,
+                edge.inputs.stream().filter(choices -> Collections.disjoint(supplied, choices)).toList(),
+                edge.outputs.stream().filter(key -> !supplied.contains(key)).collect(java.util.stream.Collectors.toCollection(TreeSet::new))))
+                .filter(edge -> !edge.outputs.isEmpty()).sorted(Comparator.comparing(Edge::path)).toList();
+        try (var writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of(file))) {
+            new com.google.gson.Gson().toJson(unresolved, writer);
+        } catch (java.io.IOException failure) {
+            throw new java.io.UncheckedIOException(failure);
+        }
     }
 }

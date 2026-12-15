@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 11 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -42,9 +41,20 @@ public final class GlassRecipe {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        addGlass(GTValues.EV, GTMaterials.Titanium.get(), GTOBlocks.TITANIUM_BOROSILICATE_GLASS);
+        addGlass(GTValues.IV, GTMaterials.Tungsten.get(), GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS);
+        addGlass(GTValues.LuV, GTMaterials.HSSS.get(), GTOBlocks.HSSS_BOROSILICATE_GLASS);
+        addGlass(GTValues.ZPM, GTMaterials.Naquadah.get(), GTOBlocks.NAQUADAH_BOROSILICATE_GLASS);
+        addGlass(GTValues.UV, GTMaterials.Tritanium.get(), GTOBlocks.TRITANIUM_BOROSILICATE_GLASS);
+        addGlass(GTValues.UHV, GTMaterials.Neutronium.get(), GTOBlocks.AMPROSIUM_BOROSILICATE_GLASS);
+        addGlass(GTValues.UEV, GTOMaterials.Enderium.get(), GTOBlocks.ENDERIUM_BOROSILICATE_GLASS);
+        addGlass(GTValues.UIV, GTOMaterials.Taranium.get(), GTOBlocks.TARANIUM_BOROSILICATE_GLASS);
+        addGlass(GTValues.UXV, GTOMaterials.HeavyQuarkDegenerateMatter.get(), GTOBlocks.QUARKS_BOROSILICATE_GLASS);
+        addGlass(GTValues.OpV, GTOMaterials.Draconium.get(), GTOBlocks.DRACONIUM_BOROSILICATE_GLASS);
+        addGlass(GTValues.MAX, GTOMaterials.CosmicNeutronium.get(), GTOBlocks.COSMIC_NEUTRONIUM_BOROSILICATE_GLASS);
     }
 
-    private static void addGlass(int tier, Material material, BlockEntry<Block> block) {
+    private static void addGlass(int tier, Material material, BlockEntry<? extends Block> block) {
         FluidStack fluidStack = material.getFluid(1152);
         FLUID_SOLIDFICATION_RECIPES.recipeBuilder(CoreRecipes.id("borosilicate_glass_" + material.getName()))
                 .inputItems(GTOBlocks.BOROSILICATE_GLASS.asItem())

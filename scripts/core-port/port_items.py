@@ -143,6 +143,8 @@ def port():
     def tag(item_id, constant):
         tags.setdefault(gt_tags[constant.removeprefix('CustomTags.')], []).append(item_id)
 
+    # Deeper and Darker is absent. Preserve the intermediate shared by its replacement recipes.
+    declare('REINFORCED_ECHO_SHARD', 'reinforced_echo_shard', 'item("reinforced_echo_shard")')
     for typ, field, init in statements(source):
         if init.startswith('registerTieredCover(') and field.startswith('WIRELESS_ENERGY_RECEIVE_COVER_'):
             continue  # WirelessReceivers registers the whole series, including MAX
@@ -154,6 +156,12 @@ def port():
             # The vent is a crafting component pending the standalone cover implementation.
             ids.append('air_vent')
             declarations.append('    public static final ItemEntry<Item> AIR_VENT = item("air_vent");')
+            continue
+        if field in ('ULV_ELECTRIC_PUMP', 'ULV_FLUID_REGULATOR', 'ULV_CONVEYOR_MODULE', 'ULV_ROBOT_ARM'):
+            item_id = string(args[0])
+            ids.append(item_id)
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'dev.gtoceum.core.api.registry.CoreItems.ulvCover("{item_id}");')
             continue
         if field in ('HV_DRONE', 'EV_DRONE', 'IV_DRONE'):
             item_id = string(args[0])
@@ -270,6 +278,17 @@ def resources(ids, tags):
     out = Outputs(CORE, 'port_items')
     ported = set(ids)
     for item_id in ids:
+        if item_id == 'reinforced_echo_shard' or item_id in (
+                'ulv_robot_arm', 'ulv_electric_pump', 'ulv_fluid_regulator', 'ulv_conveyor_module',
+                'ulv_electric_motor', 'ulv_electric_piston'):
+            echo = item_id == 'reinforced_echo_shard'
+            texture = 'minecraft:item/echo_shard' if echo else 'gtceu:item/' + item_id[1:]
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
+                     'textures': {'layer0': texture}})
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
+                                'tints': [{'type': 'minecraft:constant', 'value': 0x93CAFF if echo else 0xA3A3A3}]}})
+            continue
         # Reuse vanilla models until the upstream hand-made textures are cleared for distribution.
         drone_icons = {'hv_drone': 'iron_horse_armor', 'ev_drone': 'golden_horse_armor',
                        'iv_drone': 'diamond_horse_armor', 'drone_ultimate_battery': 'redstone'}

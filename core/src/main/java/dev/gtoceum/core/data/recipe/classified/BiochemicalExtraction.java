@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 10 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -47,6 +47,12 @@ final class BiochemicalExtraction {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("cerebrum"))
+                .notConsumable(net.minecraft.world.item.crafting.Ingredient.of(Items.VILLAGER_SPAWN_EGG, Items.WITCH_SPAWN_EGG))
+                .outputItems(GTOItems.CEREBRUM)
+                .duration(200)
+                .EUt(30)
+                .save(CoreRecipes.output());
 
 
 

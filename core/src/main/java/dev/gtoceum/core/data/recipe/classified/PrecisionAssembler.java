@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -62,6 +62,18 @@ final class PrecisionAssembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("reinforced_echo_shard"))
+                .inputItems(TagPrefix.plate, GTMaterials.EchoShard, 4)
+                .inputItems(net.minecraft.world.item.Items.SCULK_CATALYST, 4)
+                .inputItems(Items.NETHERITE_SCRAP.asItem(), 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Echoite)
+                .inputFluids(GTOMaterials.LiquidHydrogen, 8000)
+                .inputFluids(GTOMaterials.Echoite.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .outputItems(dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD)
+                .EUt(7864320)
+                .duration(200)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("power_core"))
                 .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_1.asItem(), 4)
@@ -120,6 +132,20 @@ final class PrecisionAssembler {
         // .cleanroom(CleanroomType.CLEANROOM)
         // .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("bedrock_drill"))
+                .inputItems(dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD)
+                .inputItems(Blocks.BEDROCK.asItem())
+                .inputItems(TagPrefix.toolHeadBuzzSaw, GTMaterials.Neutronium)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Neutronium, 4)
+                .inputFluids(GTMaterials.Rhodium, 576)
+                .inputFluids(GTMaterials.HastelloyX, 576)
+                .inputFluids(GTMaterials.HSSS, 576)
+                .inputFluids(GTMaterials.HSSE, 576)
+                .outputItems(GTOItems.BEDROCK_DRILL)
+                .EUt(491520)
+                .duration(1600)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dyson_swarm_module"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahEnriched, 16)
@@ -378,6 +404,20 @@ final class PrecisionAssembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("machine_casing_grinding_head"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Europium)
+                .inputItems(dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD, 8)
+                .inputItems(GTItems.COMPONENT_GRINDER_TUNGSTEN, 6)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSE, 36)
+                .inputFluids(GTMaterials.AnnealedCopper, 1440)
+                .inputFluids(GTMaterials.Invar, 1440)
+                .inputFluids(GTMaterials.NickelZincFerrite, 1440)
+                .inputFluids(GTMaterials.Osmiridium, 1440)
+                .outputItems(GTOBlocks.MACHINE_CASING_GRINDING_HEAD.asItem())
+                .EUt(491520)
+                .duration(1600)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("draconium_antimatter_fuel_rod"))
                 .inputItems(GTOItems.PELLET_ANTIMATTER, 64)

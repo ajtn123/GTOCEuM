@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -93,6 +93,14 @@ final class Extractor {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apothic_enchanting:infused_breath") != null) EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("dragon_breath"))
+                .inputItems(CoreRecipes.optionalItem("apothic_enchanting:infused_breath"), 3)
+                .outputItems(Items.GLASS_BOTTLE.asItem())
+                .outputFluids(GTOMaterials.DragonBreath.getFluid(1000))
+                .EUt(30)
+                .duration(200)
+                .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
+                .save(CoreRecipes.output());
 
         EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("tin"))
                 .inputItems(TagPrefix.dust, GTMaterials.Tin)
