@@ -17,6 +17,11 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
 /** One series for each amperage, including MAX which GTO registers separately. */
 public final class WirelessReceivers {
+    public static final com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry<
+            com.gregtechceu.gtceu.api.machine.MachineDefinition> INTERFACE =
+            dev.gtoceum.core.api.registry.MachineRegisterUtils.machine("wireless_energy_interface", null,
+                    WirelessEnergyInterfaceMachine::new).tier(GTValues.MAX).allRotation()
+                    .overlayTieredHullRenderer("energy_hatch.input").register();
     private record Receiver(ItemEntry<ComponentItem> item, Holder<CoverDefinition> cover) {}
 
     private static final List<Receiver> SINGLE = register(1);

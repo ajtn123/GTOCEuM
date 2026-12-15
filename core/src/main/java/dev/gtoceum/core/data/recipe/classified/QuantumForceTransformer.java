@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -122,6 +122,18 @@ final class QuantumForceTransformer {
                 .duration(3200)
                 .save(CoreRecipes.output());
 
+        QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_ingot"))
+                .notConsumable(GTOTagPrefix.NANITES, GTOMaterials.CosmicNeutronium)
+                .chancedInput(new ItemStack(GTOItems.COSMIC_SINGULARITY.asItem()), 1000)
+                .inputItems(GTOItems.HYPERCUBE)
+                .inputItems(TagPrefix.ingot, GTOMaterials.Infinity)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 576)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 576)
+                .inputFluids(GTOMaterials.PrimordialMatter, 500)
+                .outputItems(TagPrefix.ingot, GTOMaterials.Cosmic)
+                .EUt(128849018880L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("quantum_anomaly"))
                 .chancedInput(ChemicalHelper.get(GTOTagPrefix.NANITES, GTOMaterials.Draconium), 100)
@@ -177,6 +189,32 @@ final class QuantumForceTransformer {
                 .duration(1600)
                 .save(CoreRecipes.output());
 
+        QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("eternal_singularity_1"))
+                .notConsumable(GTOItems.ETERNITY_CATALYST.asItem())
+                .inputItems(TagPrefix.block, GTOMaterials.Neutron, 64)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_0)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_1)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_2)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_3)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_4)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_5)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_6)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_7)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_8)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_9)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_10)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_11)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_12)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_13)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_14)
+                .inputItems(GTOItems.COMBINED_SINGULARITY_15)
+                .inputFluids(GTOMaterials.CosmicNeutronium, 1000)
+                .inputFluids(GTOMaterials.ExcitedDtec, 1000)
+                .inputFluids(GTOMaterials.SpatialFluid, 1000)
+                .outputItems(GTOItems.INFINITY_SINGULARITY.get(), 16)
+                .EUt(32212254720L)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("radox_gas"))
                 .notConsumable(GTOItems.QUANTUM_ANOMALY.asItem())
@@ -199,6 +237,20 @@ final class QuantumForceTransformer {
                 .chancedOutput(new ItemStack(GTOItems.TIMEPIECE.asItem()), 2500)
                 .EUt(2013265920)
                 .duration(200)
+                .save(CoreRecipes.output());
+        QUANTUM_FORCE_TRANSFORMER_RECIPES.recipeBuilder(CoreRecipes.id("microcosm"))
+                .inputItems(GTOItems.COSMIC_SINGULARITY)
+                .inputItems(CustomTags.MAX_CIRCUITS, 32)
+                .inputItems(GTOItems.SUPRACAUSAL_RAM_CHIP, 32)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.TranscendentMetal, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Eternity, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.SpaceTime, 16)
+                .inputItems(GTOItems.TIMEPIECE, 64)
+                .outputItems(GTOItems.MICROCOSM)
+                .inputFluids(GTOMaterials.TemporalFluid, 10000)
+                .inputFluids(GTOMaterials.SpatialFluid, 10000)
+                .EUt(4_280_000_000L)
+                .duration(400)
                 .save(CoreRecipes.output());
     }
 }

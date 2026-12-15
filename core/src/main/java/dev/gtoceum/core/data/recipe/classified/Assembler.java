@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 67 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 66 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -18,6 +18,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 
 import dev.gtoceum.core.utils.RegistriesUtils;
+
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -182,6 +184,15 @@ final class Assembler {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("basic_circuit_board"))
+                .inputItems(GTItems.COATED_BOARD)
+                .inputItems(TagPrefix.foil, GTMaterials.Copper, 4)
+                .outputItems(GTItems.BASIC_CIRCUIT_BOARD)
+                .inputFluids(GTMaterials.Glue, 100)
+                .EUt(7)
+                .duration(200)
+                .addCondition(new VacuumCondition(2))
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("electricaly_wired_petri_dish"))

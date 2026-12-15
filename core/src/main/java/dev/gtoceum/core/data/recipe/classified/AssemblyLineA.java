@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 34 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 32 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -50,6 +50,24 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLY_LINE_RECIPES;
 final class AssemblyLineA {
 
     public static void init() {
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("hand_of_arachne"))
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(GTOMachines.LOOM[GTValues.UHV].asItem(), 16)
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.Mithril, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.Adamantine, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HastelloyC276, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Zeron100, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Lemurite, 8)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Infuscolium, 16)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Quantanium, 8)
+                .outputItems(MultiBlockC.HAND_OF_ARACHNE.asItem())
+                .inputFluids(GTOMaterials.LiquidCrystalKevlar, 2304)
+                .inputFluids(GTMaterials.TantalumCarbide, 4608)
+                .inputFluids(GTMaterials.Cobalt, 9216)
+                .EUt(16777215)
+                .duration(720)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_assembly_processing")))
+                .save(CoreRecipes.output());
 
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("flotation_cell_regulator_mega"))
@@ -164,6 +182,18 @@ final class AssemblyLineA {
                 .inputFluids(GTOMaterials.ArtheriumTin, 2880)
                 .EUt(420000)
                 .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
+                .duration(400)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("beam_access_hatch"))
+                .inputItems(GTBlocks.HERMETIC_CASING_UV.asItem())
+                .inputItems(GTItems.FLUID_REGULATOR_UHV, 4)
+                .inputItems(GTOItems.MAGNETIC_TRAP, 16)
+                .inputItems(TagPrefix.foil, GTOMaterials.PhotonicKristallite, 8)
+                .inputItems(GTOBlocks.OPTICAL_RESONANCE_CHAMBER.asItem())
+                .outputItems(GTOMachines.BEAM_ACCESS_HATCH.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 2880)
+                .EUt(4200)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
                 .duration(400)
                 .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_form_testing_plant"))

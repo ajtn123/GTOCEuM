@@ -237,6 +237,10 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    if source == 'machines/MultiBlockD.java':
+        # Keep the supported single-slot bus when the optional huge bus is unavailable.
+        text = text.replace("blocks(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(blocks(GTMachines.ITEM_IMPORT_BUS[0].get()))",
+                            "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
     if source == 'machines/MultiBlockC.java':
         text = text.replace(".port('N', GTOMachineProtocols.MODULE_PORT)", "")
         text = text.replace(".where('S', controller(definition)))\n"
@@ -258,6 +262,8 @@ def port(source, index, known):
         text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
         text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':
+        text = text.replace('.noneRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)',
+                            '.allRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)')
         text = text.replace('PartAbility.UTILITY, HEAT_CONDUCTION', 'HEAT_CONDUCTION')
         text = text.replace('HeatHatchPartMachine(h, 850, 1, 1)', 'HeatHatchPartMachine(h, 850)')
         text = text.replace('HeatHatchPartMachine(h, 3600, 2, 4, false)', 'HeatHatchPartMachine(h, 3600)')

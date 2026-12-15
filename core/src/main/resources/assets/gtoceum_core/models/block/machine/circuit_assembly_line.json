@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:circuit_assembly_line",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/casings/pikyonium_machine_casing"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/circuit_assembly_line/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/circuit_assembly_line/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/circuit_assembly_line/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/circuit_assembly_line/part_1"
+    }
+  }
+}

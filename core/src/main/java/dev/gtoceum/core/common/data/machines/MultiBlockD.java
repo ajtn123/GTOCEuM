@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 16 machines, 23 builder calls and 1 other statement.
+// - Left out until what they use is ported: 15 machines, 26 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -23,6 +23,7 @@ import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.assembly.CircuitAssemblyLineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
@@ -79,6 +80,46 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredM
 public final class MultiBlockD {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> CIRCUIT_ASSEMBLY_LINE = multiblock("circuit_assembly_line", "电路装配线", CircuitAssemblyLineMachine::new)
+            .allRotation()
+            .recipeTypes(CIRCUIT_ASSEMBLY_LINE_RECIPES)
+            .specialParallelizableTooltips()
+            .block(GTOBlocks.PIKYONIUM_MACHINE_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("bbb", "bbb", "bfb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "cec", "bdb")
+                            .aisle("bbb", "bab", "bgb")
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTOBlocks.PIKYONIUM_MACHINE_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('c', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('d', machines(GTMachines.ITEM_IMPORT_BUS[0].get()))
+                            .where('e', blocks(GTOBlocks.MACHINE_CASING_CIRCUIT_ASSEMBLY_LINE.get()))
+                            .where('f', abilities(EXPORT_ITEMS))
+                            .where('g', abilities(IMPORT_FLUIDS_4X)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/pikyonium_machine_casing"), GTCEu.id("block/multiblock/assembly_line"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BLOCK_CONVERSION_ROOM = multiblock("block_conversion_room", "方块转换室", holder -> new BlockConversionRoomMachine(holder, false))
             .noneRotation()

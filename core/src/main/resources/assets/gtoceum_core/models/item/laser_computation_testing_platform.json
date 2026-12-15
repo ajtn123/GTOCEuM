@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/laser_computation_testing_platform",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/laser_safe_engraving_casing"
+  }
+}

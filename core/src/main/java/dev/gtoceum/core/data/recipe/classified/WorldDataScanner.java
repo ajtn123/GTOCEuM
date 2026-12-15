@@ -13,6 +13,10 @@ package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import net.minecraft.world.level.Level;
+
+import dev.gtoceum.core.api.recipe.DimensionRecords;
+
 import dev.gtoceum.core.common.data.GTOItems;
 
 

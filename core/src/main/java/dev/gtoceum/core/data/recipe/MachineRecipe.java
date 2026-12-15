@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 34 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 22 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -158,6 +158,43 @@ public final class MachineRecipe {
                 .inputFluids(GTOMaterials.Radox.getFluid(L * multiplier))
                 .outputItems(GTMachines.HULL[14]).save(CoreRecipes.output());
 
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.DEHYDRATOR, "WCW", "AMA", "PRP", 'M', HULL, 'P', PLATE, 'C',
+                CIRCUIT, 'W', WIRE_QUAD, 'R', ROBOT_ARM, 'A', CABLE_QUAD);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.ARC_GENERATOR, "WEW", "AMA", "WSW", 'M', HULL, 'E',
+                EMITTER, 'W', WIRE_HEX, 'S', SENSOR, 'A', CABLE_TIER_UP);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.UNPACKER, "WCW", "VMR", "BCB", 'M', HULL, 'R', ROBOT_ARM, 'V',
+                CONVEYOR, 'C', CIRCUIT, 'W', CABLE, 'B', Tags.Items.CHESTS_WOODEN);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.CLUSTER, "MMM", "CHC", "MMM", 'H', HULL, 'M', MOTOR, 'C', CIRCUIT);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.ROLLING, "EWE", "CMC", "PWP", 'M', HULL, 'E', MOTOR, 'P', PISTON, 'C',
+                CIRCUIT, 'W', CABLE);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.LAMINATOR, "WPW", "CMC", "GGG", 'M', HULL, 'P', PUMP, 'C', CIRCUIT, 'W',
+                CABLE, 'G', CONVEYOR);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.LOOM, "CWC", "EME", "EWE", 'M', HULL, 'E', MOTOR, 'C', CIRCUIT,
+                'W', CABLE);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.VACUUM_PUMP, "CLC", "LML", "PLP", 'M', HULL, 'P', PUMP, 'C', CIRCUIT, 'L', PIPE_LARGE);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.LASER_WELDER, "WEW", "CMC", "PPP", 'M', HULL, 'P', PLATE, 'C', CIRCUIT, 'E', EMITTER, 'W', CABLE);
+        registerMachineRecipe(CoreRecipes.output(), GTOMachines.WORLD_DATA_SCANNER, "CDC", "BAB", "CDC", 'A', HULL, 'B', CABLE, 'C', SENSOR, 'D', CIRCUIT);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("lv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[LV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[LV].asItem(), 'C', GTItems.SENSOR_LV, 'F', GTItems.FIELD_GENERATOR_LV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("mv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[MV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[MV].asItem(), 'C', GTItems.SENSOR_MV, 'F', GTItems.FIELD_GENERATOR_MV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("hv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[HV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[HV].asItem(), 'C', GTItems.SENSOR_HV, 'F', GTItems.FIELD_GENERATOR_HV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("ev_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[EV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[EV].asItem(), 'C', GTItems.SENSOR_EV, 'F', GTItems.FIELD_GENERATOR_EV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("iv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[IV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[IV].asItem(), 'C', GTItems.SENSOR_IV, 'F', GTItems.FIELD_GENERATOR_IV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("luv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[LuV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[LuV].asItem(), 'C', GTItems.SENSOR_LuV, 'F', GTItems.FIELD_GENERATOR_LuV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("zpm_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[ZPM].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[ZPM].asItem(), 'C', GTItems.SENSOR_ZPM, 'F', GTItems.FIELD_GENERATOR_ZPM);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[UV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UV].asItem(), 'C', GTItems.SENSOR_UV, 'F', GTItems.FIELD_GENERATOR_UV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uhv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[UHV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UHV].asItem(), 'C', GTItems.SENSOR_UHV, 'F', GTItems.FIELD_GENERATOR_UHV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uev_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[UEV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UEV].asItem(), 'C', GTItems.SENSOR_UEV, 'F', GTItems.FIELD_GENERATOR_UEV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uiv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[UIV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UIV].asItem(), 'C', GTItems.SENSOR_UIV, 'F', GTItems.FIELD_GENERATOR_UIV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uxv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[UXV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UXV].asItem(), 'C', GTItems.SENSOR_UXV, 'F', GTItems.FIELD_GENERATOR_UXV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("opv_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[OpV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[OpV].asItem(), 'C', GTItems.SENSOR_OpV, 'F', GTItems.FIELD_GENERATOR_OpV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("max_accelerate_hatch"), GTOMachines.ACCELERATE_HATCH[MAX].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[MAX].asItem(), 'C', GTOItems.MAX_SENSOR, 'F', GTOItems.MAX_FIELD_GENERATOR);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uv_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[UV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UV].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_UV, 'F', GTItems.VOLTAGE_COIL_UV);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uhv_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[UHV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UHV].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_UHV, 'F', GTOItems.UHV_VOLTAGE_COIL);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uev_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[UEV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UEV].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_UEV, 'F', GTOItems.UEV_VOLTAGE_COIL);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uiv_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[UIV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UIV].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_UIV, 'F', GTOItems.UIV_VOLTAGE_COIL);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uxv_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[UXV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[UXV].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_UXV, 'F', GTOItems.UXV_VOLTAGE_COIL);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("opv_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[OpV].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[OpV].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_OpV, 'F', GTOItems.OPV_VOLTAGE_COIL);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("max_overclock_hatch"), GTOMachines.OVERCLOCK_HATCH[MAX].asStack(), "CFC", "FAF", "CFC", 'A', GTMachines.HULL[MAX].asItem(), 'C', GTOItems.INTEGRATED_CONTROL_CORE_MAX, 'F', GTOItems.MAX_VOLTAGE_COIL);
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("lv_thermal_generator"), new ItemStack(GTOMachines.THERMAL_GENERATOR[LV].asItem()), "ABA", "CDC", "EFE", 'B', GTItems.ELECTRIC_MOTOR_LV.asItem(), 'F', GTBlocks.FIREBOX_BRONZE.asItem(), 'D', GTMachines.HULL[LV].asItem(), 'C', CustomTags.LV_CIRCUITS, 'E', new MaterialEntry(TagPrefix.cableGtSingle, GTMaterials.Cobalt), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Invar));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("mv_thermal_generator"), new ItemStack(GTOMachines.THERMAL_GENERATOR[MV].asItem()), "ABA", "CDC", "EFE", 'B', GTItems.ELECTRIC_MOTOR_MV.asItem(), 'F', GTBlocks.FIREBOX_STEEL.asItem(), 'D', GTMachines.HULL[MV].asItem(), 'C', CustomTags.MV_CIRCUITS, 'E', new MaterialEntry(TagPrefix.cableGtSingle, GTMaterials.AnnealedCopper), 'A', new MaterialEntry(TagPrefix.plate, GTOMaterials.DarkSteel));

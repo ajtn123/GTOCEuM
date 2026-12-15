@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 8 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -204,5 +204,27 @@ final class DimensionallytranscendentPlasmaForge {
                 .blastFurnaceTemp(96000)
                 .save(CoreRecipes.output());
 
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("eternity"))
+                .notConsumable(GTOItems.ETERNITY_CATALYST.asItem())
+                .inputItems(GTOItems.INFINITY_SINGULARITY.get())
+                .inputFluids(GTOMaterials.PrimordialMatter, 1000)
+                .inputFluids(GTOMaterials.RawStarMatter.getFluid(FluidStorageKeys.PLASMA, 9000))
+                .outputFluids(GTOMaterials.Eternity.getFluid(10000))
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(32212254720L)
+                .duration(4800)
+                .blastFurnaceTemp(56000)
+                .save(CoreRecipes.output());
+        DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("chaos_infinity_alloy"))
+                .inputItems(GTOItems.INFINITY_SINGULARITY)
+                .inputItems(GTOItems.CHAOS_SHARD)
+                .inputFluids(GTOMaterials.Infinity, 1000)
+                .inputFluids(GTOMaterials.Chaos, 1000)
+                .outputFluids(GTOMaterials.ChaosInfinityAlloy.getFluid(4000))
+                .outputFluids(GTOMaterials.DimensionallyTranscendentResidue.getFluid(100))
+                .EUt(2222222222L)
+                .blastFurnaceTemp(66666)
+                .duration(1200)
+                .save(CoreRecipes.output());
     }
 }

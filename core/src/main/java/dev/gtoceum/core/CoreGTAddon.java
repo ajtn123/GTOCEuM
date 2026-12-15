@@ -25,6 +25,7 @@ public final class CoreGTAddon implements IGTAddon {
     public void addRecipes(RecipeOutput provider) {
         CoreRecipes.add(provider, () -> {
             CoreRecipeLoader.init();
+            dev.gtoceum.core.api.recipe.DimensionRecords.recipes();
             dev.gtoceum.core.api.space.SatelliteCenter.recipes();
             dev.gtoceum.core.api.space.SpaceInfrastructure.recipes();
             dev.gtoceum.core.api.space.Photovoltaics.recipes();

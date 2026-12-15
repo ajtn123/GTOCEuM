@@ -8,18 +8,20 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.research;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
+
 import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-
+import dev.gtoceum.core.common.recipe.condition.BeamCondition;
 import dev.gtoceum.core.config.GTORules;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -86,6 +88,15 @@ public final class ResearchRecipes {
                 .addData("biology_points", 16)
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 80)
                 .addData(GTORecipeDataKeys.RADIOACTIVITY_END, 120)
+                .save(CoreRecipes.output());
+        BEAM_GUIDED_COMPUTATION_TESTING_RECIPES.recipeBuilder(CoreRecipes.id("optical_computing_channel"))
+                .inputItems(TagPrefix.rod, GTOMaterials.PhotonicKristallite, 4)
+                .inputItems(GTOItems.LITHOGRAPHY_MASK)
+                .inputFluids(GTMaterials.Silver.getFluid(FluidStorageKeys.PLASMA, 2000))
+                .EUt(1074000)
+                .duration(2400)
+                .addCondition(new VacuumCondition(4))
+                .addCondition(new BeamCondition(64, 749, 751))
                 .save(CoreRecipes.output());
 
         var crystals = new ItemEntry[] {

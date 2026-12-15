@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -242,6 +242,17 @@ final class StellarForge {
                 .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 3)
                 .save(CoreRecipes.output());
 
+        STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("eternity_dust"))
+                .inputItems(GTOBlocks.QUANTUM_CHROMODYNAMIC_CHARGE.asItem(), 4)
+                .inputItems(GTOItems.INFINITY_SINGULARITY.get())
+                .inputFluids(GTOMaterials.PrimordialMatter, 1000)
+                .inputFluids(GTOMaterials.DimensionallyTranscendentResidue, 1000)
+                .outputItems(TagPrefix.dust, GTOMaterials.Eternity)
+                .outputFluids(GTOMaterials.TemporalFluid.getFluid(1000))
+                .EUt(2013265920)
+                .duration(800)
+                .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 3)
+                .save(CoreRecipes.output());
 
         STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("extremely_durable_plasma_cell"))
                 .inputItems(GTOBlocks.QUANTUM_CHROMODYNAMIC_CHARGE.asItem())

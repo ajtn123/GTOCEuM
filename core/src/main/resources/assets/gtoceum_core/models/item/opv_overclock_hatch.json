@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/opv_overclock_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/opv/side"
+  }
+}

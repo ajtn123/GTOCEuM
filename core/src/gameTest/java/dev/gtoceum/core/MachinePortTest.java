@@ -260,6 +260,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_threaded_wiremill"), WiremillTest::check);
             tests.register(GtoceumCore.id("gto_optional_structure"), MachinePortTest::checkOptionalStructure);
             tests.register(GtoceumCore.id("gto_block_conversion"), MachinePortTest::checkConversion);
+            tests.register(GtoceumCore.id("gto_optical_samples"), OpticalSamplingTest::check);
             tests.register(GtoceumCore.id("gto_energy_sampling"), MachinePortTest::checkEnergySampling);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_combustion_engine_intake"),
                     MachinePortTest::checkCombustionEngineIntake);
@@ -1883,6 +1884,12 @@ public final class MachinePortTest {
             var ops = com.mojang.serialization.JsonOps.INSTANCE;
             var copy = ResearchQueue.CODEC.parse(ops, ResearchQueue.CODEC.encodeStart(ops, queue).getOrThrow()).getOrThrow();
             var restored = TeamResearch.CODEC.parse(ops, TeamResearch.CODEC.encodeStart(ops, history).getOrThrow()).getOrThrow();
+            var overview = dev.gtoceum.core.api.research.ResearchOverview.snapshot(restored, copy, team);
+            var codec = dev.gtoceum.core.api.research.ResearchOverview.CODEC;
+            var screen = codec.parse(ops, codec.encodeStart(ops, overview).getOrThrow()).getOrThrow();
+            helper.assertTrue(screen.nodes().size() == ResearchNode.values().size() && screen.slots().size() == 2 &&
+                    screen.nodes().stream().anyMatch(e -> e.node() == node && e.work() == 4),
+                    "The research screen receives team assignments and current computation");
             helper.assertTrue(copy.slots(team).size() == 2 && copy.bind(team, pos).target().orElseThrow() == node &&
                     restored.work(team, node) == 4, "Dimensions, assignments and work survive a reload");
             helper.assertFalse(copy.cancel(other, pos), "Only the assigned team can cancel");
@@ -2003,6 +2010,21 @@ public final class MachinePortTest {
         helper.assertTrue(grid.transfer(owner, GTValues.LV, 1, true, tick + 1) == 0, "No power without a tower");
         tower.checkAndFormStructure();
         helper.assertTrue(tower.isFormed(), "The tower can reconnect");
+        var portPos = new BlockPos(1, 2, 4);
+        helper.setBlock(portPos, WirelessReceivers.INTERFACE.get().getBlock());
+        var port = (dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine)
+                MetaMachine.getMachine(level, helper.absolutePos(portPos));
+        port.setOwnerUUID(owner);
+        port.energyContainer.changeEnergy(101);
+        port.transfer();
+        helper.assertTrue(port.energyContainer.getEnergyStored() == 1 && tower.stored().longValueExact() == 90,
+                "Interface credits 90 EU and retains the fractional input");
+        port.energyContainer.changeEnergy(9);
+        port.transfer();
+        helper.assertTrue(port.energyContainer.getEnergyStored() == 0 && tower.stored().longValueExact() == 99,
+                "The 10% loss is independent of packet boundaries");
+        helper.assertTrue(grid.transfer(owner, GTValues.LV, 99, false, level.getGameTime()) == 99,
+                "Withdraw only delivered power");
 
         // Attach the parts directly so the test exercises their real tick subscriptions without a second factory.
         var a = new BlockPos(1, 2, 1);

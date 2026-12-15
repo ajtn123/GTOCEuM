@@ -26,7 +26,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** Server-side access to the team's research queue until the technology tree screen is available. */
+/** The research overview and commands share the same team and queue checks. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class ResearchCommand {
     private static final int PAGE_SIZE = 10;
@@ -41,6 +41,8 @@ public final class ResearchCommand {
         }
         int pages = Math.ceilDiv(ResearchNode.values().size(), PAGE_SIZE);
         event.getDispatcher().register(Commands.literal("gto_research").executes(ctx -> list(ctx, 1))
+                .then(Commands.literal("tree").executes(ctx ->
+                        dev.gtoceum.core.api.research.ResearchOverview.send(ctx.getSource().getPlayerOrException())))
                 .then(Commands.argument("page", IntegerArgumentType.integer(1, pages))
                         .executes(ctx -> list(ctx, IntegerArgumentType.getInteger(ctx, "page"))))
                 .then(info)

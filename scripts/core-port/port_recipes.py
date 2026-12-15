@@ -426,6 +426,24 @@ def port(source, index, known):
     text = port_imports(text, index, known)
     text = space_recipes(source, text)
     if source == 'MachineRecipe.java':
+        # Modern's voltage coils stop at UV and MAX sensor defaults to LV. Resolve GTO's high tiers explicitly.
+        def speed_hatch(match):
+            name = match[1]
+            rows = []
+            for tier in ('LV MV HV EV IV LuV ZPM UV UHV UEV UIV UXV OpV MAX'.split() if name == 'ACCELERATE'
+                         else 'UV UHV UEV UIV UXV OpV MAX'.split()):
+                if name == 'OVERCLOCK':
+                    c = f'GTOItems.INTEGRATED_CONTROL_CORE_{tier}'
+                    f = 'GTItems.VOLTAGE_COIL_UV' if tier == 'UV' else f'GTOItems.{tier.upper()}_VOLTAGE_COIL'
+                else:
+                    c = 'GTOItems.MAX_SENSOR' if tier == 'MAX' else f'GTItems.SENSOR_{tier}'
+                    f = 'GTOItems.MAX_FIELD_GENERATOR' if tier == 'MAX' else f'GTItems.FIELD_GENERATOR_{tier}'
+                rows.append(f'VanillaRecipeHelper.addShapedRecipe(GTOCore.id("{tier.lower()}_{name.lower()}_hatch"), '
+                            f'GTOMachines.{name}_HATCH[{tier}].asStack(), "CFC", "FAF", "CFC", '
+                            f'\'A\', GTMachines.HULL[{tier}].asItem(), \'C\', {c}, \'F\', {f});')
+            return '\n        '.join(rows)
+        text = re.sub(r'registerMachineRecipe\(GTOMachines\.(ACCELERATE|OVERCLOCK)_HATCH,[^;]+;', speed_hatch, text)
+        text = text.replace('registerMachineRecipe(GTOMachines.', 'registerMachineRecipe(CoreRecipes.output(), GTOMachines.')
         # Upgrading a stocked vault with a plain shaped recipe would discard its contents.
         for vault in ('ITEM_VAULT', 'FLUID_VAULT', 'GENERAL_VAULT'):
             text = re.sub(r"('[ABV]', )MultiBlockG\." + vault + r"\.asItem\(\)",
@@ -471,6 +489,9 @@ def port(source, index, known):
     if source == 'research/ScanningRecipes.java':
         # Missing items must never turn into a scan for the common barrier fallback.
         text = re.sub(r'RegistriesUtils\.getItem\(("[\w.:/-]+")\)', r'\1', text)
+    if re.search(r'\.vacuum\(\d+\)', text):
+        text = re.sub(r'\.vacuum\((\d+)\)', r'.addCondition(new VacuumCondition(\1))', text)
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.VacuumCondition')
     if source == 'research/ResearchRecipes.java':
         text = text.replace('.researchPoints(ResearchTag.BIOLOGY, ', '.addData("biology_points", ')
         text = text.replace('ScanningRecipes.init();', 'DataScanningManager.reload(ScanningRecipes::init);')
@@ -503,6 +524,8 @@ def port(source, index, known):
         text = add_import(gated, 'dev.gtoceum.core.api.research.ResearchNode')
         text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
     # GTO splits the receiver covers between GTMThings and GTOItems. Core registers both series by tier.
+    text = text.replace('WirelessMachines.WIRELESS_ENERGY_INTERFACE.asItem()', 'WirelessReceivers.INTERFACE.asItem()')
+    text = text.replace('WirelessMachines.WIRELESS_COMPUTATION_HATCH_', 'GTOMachines.WIRELESS_NETWORK_COMPUTATION_HATCH_')
     def receiver(match):
         tier = {'LUV': 'LuV', 'OPV': 'OpV'}.get(match[1], match[1])
         return f'WirelessReceivers.item(GTValues.{tier}, {4 if match[2] else 1})'
@@ -531,6 +554,15 @@ def port(source, index, known):
         text = add_import(text, 'net.minecraft.world.level.material.Fluid')
     # A dimension condition on a vanilla dimension; GTOCore's own dimensions wait for step 7
     vanilla = {'OVERWORLD': 'OVERWORLD', 'THE_NETHER': 'NETHER', 'THE_END': 'END'}
+    # A dimension record must compare all stack components. A plain item ingredient aliases all three records.
+    marker = r'GTOItems\.DIMENSION_DATA\.get\(\)\.getDimensionData\(GTODimensions\.(OVERWORLD|THE_NETHER|THE_END)\)'
+    if re.search(marker, text):
+        text = re.sub(marker, lambda m: f'DimensionRecords.stack(Level.{vanilla[m[1]]})', text)
+        text = re.sub(r'\.notConsumable\((DimensionRecords\.stack\(Level\.\w+\))\)',
+                      r'.notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, \1))',
+                      text)
+        text = add_import(text, 'dev.gtoceum.core.api.recipe.DimensionRecords')
+        text = add_import(text, 'net.minecraft.world.level.Level')
     ported = re.sub(r'\.dimension\(GTODimensions\.(OVERWORLD|THE_NETHER|THE_END)\)',
                     lambda m: f'.dimension(Level.{vanilla[m.group(1)]})', text)
     if ported != text:

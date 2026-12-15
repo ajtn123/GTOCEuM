@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 112 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 109 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -77,7 +77,39 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("nanites_circuit_assembly_factory"))
+                .inputItems(GTMachines.CIRCUIT_ASSEMBLER[GTValues.UHV].asItem(), 16)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Iridium, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Osmium, 16)
+                .inputItems(GTItems.SENSOR_UEV, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UEV, 16)
+                .inputItems(GTItems.ROBOT_ARM_UEV, 16)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Ceruclase, 32)
+                .outputItems(MultiBlockC.NANITES_CIRCUIT_ASSEMBLY_FACTORY.asItem())
+                .inputFluids(GTOMaterials.Mithril, 1000)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
+                .EUt(2097152)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_assembly_processing")))
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("precision_assembly_center"))
+                .inputItems(MultiBlockA.PRECISION_ASSEMBLER.asItem(), 16)
+                .inputItems(GTOItems.PRECISION_CIRCUIT_ASSEMBLY_ROBOT_MK1, 64)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(GTItems.ROBOT_ARM_UIV, 32)
+                .inputItems(GTItems.CONVEYOR_MODULE_UIV, 16)
+                .inputItems(GTItems.EMITTER_UIV, 16)
+                .inputItems(GTItems.SENSOR_UIV, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Alduorite, 32)
+                .outputItems(MultiBlockC.PRECISION_ASSEMBLY_CENTER.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 4608)
+                .inputFluids(GTOMaterials.Sanguinite, 2304)
+                .EUt(8388608)
+                .duration(1600)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_assembly_processing")))
+                .save(CoreRecipes.output());
 
 
 
@@ -1369,6 +1401,32 @@ final class AssemblyLine {
 
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("hyperdimensional_drone"))
+                .inputItems(GTOItems.MAX_ROBOT_ARM, 2)
+                .inputItems(GTOItems.MAX_CONVEYOR_MODULE, 2)
+                .inputItems(GTOItems.MAX_EMITTER, 2)
+                .inputItems(GTOItems.MAX_SENSOR, 2)
+                .inputItems(GTOItems.MAX_FIELD_GENERATOR)
+                .inputItems(GTOItems.CHAOTIC_CORE)
+                .inputItems(GTOItems.DRACONIC_ENERGY_CORE)
+                .inputItems(GTOItems.SPACETIME_CATALYST)
+                .inputItems(GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.BlackDwarfMatter)
+                .inputItems(GTOItems.DYSON_SWARM_MODULE, 64)
+                .inputItems(GTOItems.DYSON_SWARM_MODULE, 64)
+                .inputItems(GTOItems.DYSON_SWARM_MODULE, 64)
+                .inputItems(GTOItems.DYSON_SWARM_MODULE, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TranscendentMetal, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Hypogen, 16)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 28800)
+                .inputFluids(GTOMaterials.TranscendentMetal, 20000)
+                .inputFluids(GTOMaterials.Rhugnor, 20000)
+                .inputFluids(GTOMaterials.SpaceTime, 10000)
+                .outputItems(GTOItems.HYPERDIMENSIONAL_DRONE)
+                .EUt(2013265920)
+                .duration(4800)
+                .addCondition(new ResearchCondition(ResearchNode.require("suprachronal_drone")))
+                .save(CoreRecipes.output());
 
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("component_assembly_line_casing_uv"))

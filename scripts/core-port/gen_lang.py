@@ -110,6 +110,7 @@ def machines(en, zh, generated):
     call = re.compile(r'\b(?:multiblock|machine)\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"')
     chinese = {}
     chinese.update(stellar_computing_components='星际计算组件', stellar_cooling_components='星际冷却组件')
+    chinese.update(wireless_energy_interface='无线能源接口')
     for path in sorted((JAVA / 'common/data').rglob('*.java')):
         chinese.update(call.findall(path.read_text(encoding='utf-8')))
     outputs = CORE.parent / 'scripts/core-port/outputs/copy_machine_models.txt'
@@ -328,7 +329,22 @@ def main():
         elif source.startswith('gtocore.technode.') and source.split('.')[-1] in nodes:
             key = f"{NS}.research.{source.split('.')[-1]}"
             zh[key], en[key] = f'需要研究 {cn}', f'Requires research in {english_name}'
+            title = f"{NS}.technology.{source.split('.')[-1]}"
+            zh[title], en[title] = cn, english_name
     en[f'{NS}.research.capacity'] = 'Research data %s / %s bytes'
+    for key, english_name, chinese in [
+        ('title', 'Research', '研究'), ('ready', 'Available', '可研究'), ('all', 'All technologies', '所有科技'),
+        ('refresh', 'Refresh', '刷新'), ('details', 'Details and recipes', '详情与配方'),
+        ('start', 'Start', '开始'), ('cancel', 'Cancel job', '取消任务'), ('done', 'Unlocked', '已解锁'),
+        ('no_center', 'No team data center', '队伍没有数据中心'), ('locked', 'Requirements pending', '条件未满足'),
+        ('scanned', 'Scanned %s', '已扫描 %s'), ('scan', 'Scan for discount %s', '扫描以降低算力需求 %s'),
+        ('carrier', 'Carrier %s', '载体 %s'),
+    ]:
+        en[f'{NS}.tree.{key}'], zh[f'{NS}.tree.{key}'] = english_name, chinese
+    en[f'{NS}.hatch.duration'] = 'Recipe duration %s%%'
+    zh[f'{NS}.hatch.duration'] = '配方耗时 %s%%'
+    en[f'{NS}.beam.required'] = 'Beam %s–%s nm at intensity %s or higher'
+    zh[f'{NS}.beam.required'] = '光束 %s–%s nm，强度至少 %s'
     en[f'{NS}.wireless.channel'] = 'Wireless channel %s'
     zh[f'{NS}.wireless.channel'] = '无线频道 %s'
     en[f'{NS}.flotation.repeat'] = 'Repeat recipes across threads %s'

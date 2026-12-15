@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/excitation_crystal",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

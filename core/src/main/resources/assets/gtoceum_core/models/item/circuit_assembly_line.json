@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/circuit_assembly_line",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/pikyonium_machine_casing"
+  }
+}

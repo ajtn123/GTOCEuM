@@ -10,7 +10,7 @@ from java_structure import mask
 TIERS = 'LuV ZPM UV UHV UEV UIV UXV OpV MAX'.split()
 ROOTS = """DataCenter ScanStation DataStorageIteration ChemicalPlantEnvironmentControl Thermodynamics
            ExcitationCrystalLaser SpaceElevator5 SupercriticalPhaseBasicResearch DataCenterOverclocking
-           LaserConditionControlling""".split()
+           LaserConditionControlling SuprachronalCircuits""".split()
 
 
 def discovery(target):
@@ -124,6 +124,7 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.MultiBlockD;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static dev.gtoceum.core.api.research.scanning.DataScanningManager.*;

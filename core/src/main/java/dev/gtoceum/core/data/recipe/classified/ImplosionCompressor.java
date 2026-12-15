@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -232,6 +231,11 @@ final class ImplosionCompressor {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("eternal_singularity"))
+                .notConsumable(GTOTagPrefix.NANITES, GTOMaterials.Eternity, 16)
+                .inputItems(TagPrefix.dust, GTOMaterials.SpaceTime)
+                .outputItems(GTOItems.INFINITY_SINGULARITY.get())
+                .save(CoreRecipes.output());
 
         ELECTRIC_IMPLOSION_COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("command_block_core"))
                 .inputItems(Blocks.COMMAND_BLOCK.asItem())

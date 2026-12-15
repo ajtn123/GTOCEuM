@@ -47,8 +47,12 @@ final class OpticalTemplateTest {
                 "UHV data modules require a bank");
         var templates = ResearchTemplate.templates(level.recipeAccess().recipeMap())
                 .filter(r -> ResearchTemplate.exportName(r).startsWith("suprachronal_assembly_line/")).toList();
-        helper.assertTrue(templates.size() == 6 && ResearchTemplate.exportName(motor).equals("electric_motor_luv"),
-                "List the six MAX templates alongside the original short names");
+        helper.assertTrue(templates.stream().filter(r -> ResearchTemplate.exportName(r).startsWith(
+                        "suprachronal_assembly_line/max_")).count() == 8 &&
+                        templates.stream().filter(r -> ResearchTemplate.exportName(r).startsWith(
+                                "suprachronal_assembly_line/suprachronal_circuit_")).count() == 15 &&
+                        ResearchTemplate.exportName(motor).equals("electric_motor_luv"),
+                "List eight MAX components and fifteen suprachronal circuit templates alongside the original short names");
         var max = templates.stream().filter(r -> ResearchTemplate.exportName(r).equals(
                 "suprachronal_assembly_line/max_electric_motor")).findFirst().orElseThrow();
         var blank = GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT.asStack();

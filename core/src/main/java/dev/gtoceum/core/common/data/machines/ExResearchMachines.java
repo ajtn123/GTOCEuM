@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 10 machines, 29 builder calls and 1 other statement.
+// - Left out until what they use is ported: 9 machines, 30 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -330,6 +330,36 @@ public final class ExResearchMachines {
             .workableCasingRenderer(GtoceumCore.id("block/casings/stable_base_casing"), GTCEu.id("block/multiblock/research_station"))
             .register();
     // 激光计算测试平台
+    public static final MachineEntry<MultiblockMachineDefinition> LASER_COMPUTATION_TESTING_PLATFORM = multiblock("laser_computation_testing_platform", "光学共振测试平台", LaserComputationTestingPlatformMachine::new)
+            .langValue("Optical Resonance Testing Platform")
+            .nonYAxisRotation()
+            .recipeTypes(BEAM_GUIDED_COMPUTATION_TESTING_RECIPES)
+            .nonYAxisRotation()
+            .block(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("laser_computation_testing_platform").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
+                            .where('B', machines(GTOMachines.BEAM_ACCESS_HATCH.get()))
+                            .where('C', blocks(GTOBlocks.THREE_PROOF_COMPUTER_CASING.get()))
+                            .where('D', blocks(GTOBlocks.OPTICAL_RESONANCE_CHAMBER.get()))
+                            .where('E', blocks(GTBlocks.COMPUTER_CASING.get()))
+                            .where('F', blocks(GTOBlocks.LASER_CASING.get()))
+                            .where('G', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                            .where('H', blocks(GTOBlocks.ELECTRON_PERMEABLE_AMPROSIUM_COATED_GLASS.get()))
+                            .where('I', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('J', blocks(GTOBlocks.OPTICAL_DYNAMIC_COATING_INSTRUMENT_PROTECTIVE_SHIELD_GLASS.get()))
+                            .where('K', blocks(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK.get()))
+                            .where('L', blocks(GTOBlocks.HIGH_ENERGY_LASER_EMITTER.get()))
+                            .wherePart('M', blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(machines(OPTICAL_DATA_HOLDER.get()).setExactLimit(1)))
+                            .where('N', controller(definition))
+                            .where('O', machines(GTOMachines.EXCITATION_CRYSTAL.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/gcym/laser_safe_engraving_casing"), GTCEu.id("block/multiblock/research_station"))
+            .register();
 
     // 智能扫描管理平台
 }

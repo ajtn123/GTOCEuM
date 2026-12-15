@@ -16,20 +16,18 @@
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
 //   ComponentItem: ORDER, TEMP_ORDER, REALLY_MAX_BATTERY, TRANSCENDENT_MAX_BATTERY, EXTREMELY_MAX_BATTERY,
-//     INSANELY_MAX_BATTERY, MEGA_MAX_BATTERY, SUPER_CAPACITOR, HV_DRONE, EV_DRONE, IV_DRONE, HYPERDIMENSIONAL_DRONE,
-//     MAX_ELECTRIC_PUMP, MAX_CONVEYOR_MODULE, MAX_ROBOT_ARM, ULV_ELECTRIC_PUMP, ULV_CONVEYOR_MODULE,
-//     ULV_FLUID_REGULATOR, ULV_ROBOT_ARM, LV_POWER_AMPLIFIERS, MV_POWER_AMPLIFIERS, HV_POWER_AMPLIFIERS,
-//     EV_POWER_AMPLIFIERS, IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, AIR_VENT,
-//     HEAT_INTERFACE, HEAT_DETECTOR_COVER, STEAM_PUMP, WIRELESS_CHARGER_COVER, TIME_TWISTER, PATTERN_MODIFIER_PRO,
-//     COSMIC_SINGULARITY, GRASS_HARVESTER, COORDINATE_CARD, COVER_INSPECTOR, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2,
-//     DRONE_ULTIMATE_BATTERY, WREATH, PALM_SIZED_BANK, PATTERN_BUFFER_UPGRADER0, PATTERN_BUFFER_UPGRADER1,
-//     PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0, STORAGE_ACCESSOR_REPLACER1, STORAGE_ACCESSOR_REPLACER2,
-//     TRAVEL_STAFF, DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR, DATA_CENTER_AGGREGATION_TERMINAL,
-//     TESSERACT_TARGET_MARKER, STOPGAP_MEASURES, MAGNETIZED_GOLDEN_CARROT, MAGNETIZED_GOLDEN_APPLE,
-//     MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_MANA_COOKIE, MAGNETIZED_ENCHANTED_GOLDEN_APPLE,
+//     INSANELY_MAX_BATTERY, MEGA_MAX_BATTERY, SUPER_CAPACITOR, HV_DRONE, EV_DRONE, IV_DRONE, MAX_ELECTRIC_PUMP,
+//     ULV_ELECTRIC_PUMP, ULV_CONVEYOR_MODULE, ULV_FLUID_REGULATOR, ULV_ROBOT_ARM, LV_POWER_AMPLIFIERS,
+//     MV_POWER_AMPLIFIERS, HV_POWER_AMPLIFIERS, EV_POWER_AMPLIFIERS, IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS,
+//     CREATIVE_POWER_AMPLIFIER, RAIN_FILM, AIR_VENT, HEAT_INTERFACE, HEAT_DETECTOR_COVER, STEAM_PUMP,
+//     WIRELESS_CHARGER_COVER, TIME_TWISTER, PATTERN_MODIFIER_PRO, GRASS_HARVESTER, COORDINATE_CARD, COVER_INSPECTOR,
+//     SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, DRONE_ULTIMATE_BATTERY, WREATH, PALM_SIZED_BANK, PATTERN_BUFFER_UPGRADER0,
+//     PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0, STORAGE_ACCESSOR_REPLACER1,
+//     STORAGE_ACCESSOR_REPLACER2, TRAVEL_STAFF, DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR,
+//     DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER, STOPGAP_MEASURES, MAGNETIZED_GOLDEN_CARROT,
+//     MAGNETIZED_GOLDEN_APPLE, MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_MANA_COOKIE, MAGNETIZED_ENCHANTED_GOLDEN_APPLE,
 //     MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
-//   DimensionDataItem: DIMENSION_DATA.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
 //   HeatInsulationArmorItem: HEAT_INSULATION_HELMET, HEAT_INSULATION_CHESTPLATE, HEAT_INSULATION_LEGGINGS,
 //     HEAT_INSULATION_BOOTS.
@@ -89,6 +87,9 @@ public final class GTOItems {
     public static final ItemEntry<Item> VIBRANT_CRYSTAL = item("vibrant_crystal");
     public static final ItemEntry<Item> ENDER_CRYSTAL = item("ender_crystal");
     public static final ItemEntry<Item> PRESCIENT_CRYSTAL = item("prescient_crystal");
+    public static final ItemEntry<Item> HYPERDIMENSIONAL_DRONE = builder("hyperdimensional_drone").properties(p -> p.stacksTo(1)).register();
+    public static final ItemEntry<Item> MAX_CONVEYOR_MODULE = item("max_conveyor_module");
+    public static final ItemEntry<Item> MAX_ROBOT_ARM = item("max_robot_arm");
     public static final ItemEntry<Item> MAX_ELECTRIC_MOTOR = item("max_electric_motor");
     public static final ItemEntry<Item> MAX_ELECTRIC_PISTON = item("max_electric_piston");
     public static final ItemEntry<Item> MAX_FIELD_GENERATOR = item("max_field_generator");
@@ -109,6 +110,7 @@ public final class GTOItems {
             .properties(p -> p.stacksTo(1).durability(50)).register();
     public static final ItemEntry<Item> GRINDBALL_ALUMINIUM = builder("grindball_aluminium")
             .properties(p -> p.stacksTo(1).durability(100)).register();
+    public static final ItemEntry<Item> DIMENSION_DATA = builder("dimension_data").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> OPTICAL_DATA_STICK = builder("optical_data_stick").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
     public static final ItemEntry<Item> DATA_DISC = builder("data_disc").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> NEURAL_MATRIX = builder("neural_matrix").properties(p -> p.component(GTDataComponents.DATA_ITEM, new DataItem(true, 256))).register();
@@ -204,6 +206,8 @@ public final class GTOItems {
     public static final ItemEntry<Item> SPACE_DRONE_MK5 = item("space_drone_mk5");
     public static final ItemEntry<Item> SPACE_DRONE_MK6 = item("space_drone_mk6");
     public static final ItemEntry<Item> NEUTRON_PILE = item("neutron_pile");
+    public static final ItemEntry<Item> INFINITY_SINGULARITY = item("infinity_singularity");
+    public static final ItemEntry<Item> COSMIC_SINGULARITY = item("cosmic_singularity");
     public static final ItemEntry<Item> ENTANGLED_SINGULARITY = item("entangled_singularity");
     public static final ItemEntry<Item> SPACETIME_CATALYST = item("spacetime_catalyst");
     public static final ItemEntry<Item> ETERNITY_CATALYST = item("eternity_catalyst");

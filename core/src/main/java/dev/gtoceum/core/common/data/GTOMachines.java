@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 60 machines, 79 builder calls and 4 other statements.
+// - Left out until what they use is ported: 55 machines, 86 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -26,6 +26,7 @@ import dev.gtoceum.core.common.data.machines.*;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 
 import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
+import dev.gtoceum.core.common.machine.electric.beam.*;
 
 import dev.gtoceum.core.common.machine.multiblock.part.*;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.*;
@@ -155,6 +156,24 @@ public final class GTOMachines {
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/vacuum_pump"))
                     .register(),
             LV, MV, HV);
+    public static final MachineEntry<MachineDefinition>[] BEAM_GENERATOR = registerTieredMachines("raybeam_generator", tier -> "%s射线发生器%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]), BeamGeneratorMachine::new,
+            (tier, builder) -> builder
+                    .langValue("%s Beam Generator%s".formatted(VLVH[tier], VLVT[tier]))
+                    .allRotation()
+                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)
+                    .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
+                    .recipeType(GTORecipeTypes.BEAM_GENERATE_RECIPES)
+                    .workableTieredHullRenderer(GtoceumCore.id("block/machines/raybeam_generator"))
+                    .register(),
+            UV, UHV, UEV, UIV, UXV, OpV);
+
+    public static final MachineEntry<MachineDefinition> EXCITATION_CRYSTAL = machine("excitation_crystal", "激发晶体", ExcitationCrystal::new)
+            .tier(UV)
+            .recipeType(GTORecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier()
+            .noneRotation()
+            .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
+            .register();
 
     public static final MachineEntry<MachineDefinition> DATA_EXPORT_MACHINE = machine("data_export_machine", "配方刻录机", DataExportMachine::new)
             .langValue("Recipe Exporter")
@@ -175,6 +194,26 @@ public final class GTOMachines {
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/thread_hatch/thread_hatch_mk" + (tier - 7)))
                     .notAllowSharedTooltips().register(),
             UV, UHV, UEV, UIV, UXV, OpV, MAX);
+
+    public static final MachineEntry<MachineDefinition>[] OVERCLOCK_HATCH = registerTieredMachines("overclock_hatch", tier -> GTOValues.VNFR[tier] + "超频仓",
+            OverclockPartMachine::new, (tier, builder) -> builder
+                    .langValue(GTOValues.VNFR[tier] + " Overclock Hatch")
+                    .allRotation()
+                    .abilities(GTOPartAbility.OVERCLOCK_HATCH)
+                    .workableTieredHullRenderer(GtoceumCore.id("block/machines/overclock_hatch/overclock_hatch_mk" + (tier - 7)))
+                    .notAllowSharedTooltips()
+                    .register(),
+            UV, UHV, UEV, UIV, UXV, OpV, MAX);
+
+    public static final MachineEntry<MachineDefinition>[] ACCELERATE_HATCH = registerTieredMachines("accelerate_hatch", tier -> GTOValues.VNFR[tier] + "加速仓",
+            AccelerateHatchPartMachine::new, (tier, builder) -> builder
+                    .langValue(GTOValues.VNFR[tier] + " Accelerate Hatch")
+                    .allRotation()
+                    .abilities(GTOPartAbility.ACCELERATE_HATCH)
+                    .notAllowSharedTooltips()
+                    .workableTieredHullRenderer(GtoceumCore.id("block/machines/accelerate_hatch/accelerate_hatch_mk" + tier))
+                    .register(),
+            tiersBetween(LV, MAX));
 
     public static final MachineEntry<MachineDefinition>[] PROGRAMMABLEC_HATCH = registerTieredMachines("programmablec_hatch", tier -> GTOValues.VNFR[tier] + "可编程仓",
             (holder, tier) -> new ProgrammableHatchPartMachine(holder, tier, IN),
@@ -684,5 +723,11 @@ public final class GTOMachines {
             Shapes.box(1 / 16.0, 17 / 16.0, 1 / 16.0, 15 / 16.0, 23 / 16.0, 15 / 16.0),
             Shapes.box(1.25 / 16.0, 17.75 / 16.0, -0.5 / 16.0, 14.75 / 16.0, 21.75 / 16.0, 0.6 / 16.0),
             Shapes.box(0.5 / 16.0, 23 / 16.0, 0.5 / 16.0, 15.5 / 16.0, 24.5 / 16.0, 15.5 / 16.0));
+
+    public static final MachineEntry<MachineDefinition> BEAM_ACCESS_HATCH = machine("beam_access_hatch", "光束接入仓", BeamAccessPartMachine::new)
+            .allRotation()
+            .overlayTieredHullRenderer("neutron_sensor")
+            .tier(UV)
+            .register();
 
 }

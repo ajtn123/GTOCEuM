@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 18 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 15 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -65,6 +65,18 @@ public final class GTMTRecipe {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_energy_interface"))
+                .inputItems(GTMachines.ENERGY_INPUT_HATCH[1].asItem())
+                .inputItems(WirelessReceivers.item(GTValues.LV, 1).asItem())
+                .inputItems(Items.ENDER_PEARL, 16)
+                .inputItems(CustomTags.LV_CIRCUITS, 4)
+                .inputItems(TagPrefix.spring, GTMaterials.Iron, 4)
+                .inputItems(TagPrefix.foil, GTMaterials.Steel, 16)
+                .inputFluids(GTMaterials.SolderingAlloy, 144)
+                .outputItems(WirelessReceivers.INTERFACE.asItem())
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.LV])
+                .save(CoreRecipes.output());
 
 
 
@@ -464,7 +476,27 @@ public final class GTMTRecipe {
 
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_computation_transmitter_hatch"))
+                .inputItems(GTResearchMachines.COMPUTATION_HATCH_TRANSMITTER.asItem())
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.EMITTER_ZPM)
+                .inputFluids(GTMaterials.Polybenzimidazole, 576)
+                .outputItems(GTOMachines.WIRELESS_NETWORK_COMPUTATION_HATCH_TRANSMITTER)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_computation_receiver_hatch"))
+                .inputItems(GTResearchMachines.COMPUTATION_HATCH_RECEIVER.asItem())
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.SENSOR_ZPM)
+                .inputFluids(GTMaterials.Polybenzimidazole, 576)
+                .outputItems(GTOMachines.WIRELESS_NETWORK_COMPUTATION_HATCH_RECEIVER)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .save(CoreRecipes.output());
 
 
 

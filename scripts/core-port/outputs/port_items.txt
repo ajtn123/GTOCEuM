@@ -117,6 +117,7 @@ src/main/resources/assets/gtoceum_core/items/depleted_reactor_uranium_simple.jso
 src/main/resources/assets/gtoceum_core/items/diamond_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/items/diamond_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/diffractor_grating_mirror.json
+src/main/resources/assets/gtoceum_core/items/dimension_data.json
 src/main/resources/assets/gtoceum_core/items/disposable_crowbar.json
 src/main/resources/assets/gtoceum_core/items/disposable_crowbar_mold.json
 src/main/resources/assets/gtoceum_core/items/disposable_file.json
@@ -224,6 +225,7 @@ src/main/resources/assets/gtoceum_core/items/hv_4a_wireless_energy_receive_cover
 src/main/resources/assets/gtoceum_core/items/hv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/hyper_stable_self_healing_adhesive.json
 src/main/resources/assets/gtoceum_core/items/hypercube.json
+src/main/resources/assets/gtoceum_core/items/hyperdimensional_drone.json
 src/main/resources/assets/gtoceum_core/items/hyperthermophilic_archaeon_dish.json
 src/main/resources/assets/gtoceum_core/items/igbt_chip.json
 src/main/resources/assets/gtoceum_core/items/igbt_wafer.json
@@ -267,11 +269,13 @@ src/main/resources/assets/gtoceum_core/items/manganese_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/manifold_oscillatory_power_cell.json
 src/main/resources/assets/gtoceum_core/items/martian_raptor_liver.json
 src/main/resources/assets/gtoceum_core/items/max_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/max_conveyor_module.json
 src/main/resources/assets/gtoceum_core/items/max_electric_motor.json
 src/main/resources/assets/gtoceum_core/items/max_electric_piston.json
 src/main/resources/assets/gtoceum_core/items/max_emitter.json
 src/main/resources/assets/gtoceum_core/items/max_field_generator.json
 src/main/resources/assets/gtoceum_core/items/max_integrated_control_core.json
+src/main/resources/assets/gtoceum_core/items/max_robot_arm.json
 src/main/resources/assets/gtoceum_core/items/max_sensor.json
 src/main/resources/assets/gtoceum_core/items/max_voltage_coil.json
 src/main/resources/assets/gtoceum_core/items/max_wireless_energy_receive_cover.json
@@ -672,6 +676,7 @@ src/main/resources/assets/gtoceum_core/models/item/depleted_reactor_uranium_simp
 src/main/resources/assets/gtoceum_core/models/item/diamond_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/models/item/diamond_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/diffractor_grating_mirror.json
+src/main/resources/assets/gtoceum_core/models/item/dimension_data.json
 src/main/resources/assets/gtoceum_core/models/item/disposable_crowbar.json
 src/main/resources/assets/gtoceum_core/models/item/disposable_crowbar_mold.json
 src/main/resources/assets/gtoceum_core/models/item/disposable_file.json
@@ -775,6 +780,7 @@ src/main/resources/assets/gtoceum_core/models/item/hui_circuit_4.json
 src/main/resources/assets/gtoceum_core/models/item/hui_circuit_5.json
 src/main/resources/assets/gtoceum_core/models/item/hyper_stable_self_healing_adhesive.json
 src/main/resources/assets/gtoceum_core/models/item/hypercube.json
+src/main/resources/assets/gtoceum_core/models/item/hyperdimensional_drone.json
 src/main/resources/assets/gtoceum_core/models/item/hyperthermophilic_archaeon_dish.json
 src/main/resources/assets/gtoceum_core/models/item/igbt_chip.json
 src/main/resources/assets/gtoceum_core/models/item/igbt_wafer.json
@@ -811,11 +817,13 @@ src/main/resources/assets/gtoceum_core/models/item/mana_crystal.json
 src/main/resources/assets/gtoceum_core/models/item/manganese_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/manifold_oscillatory_power_cell.json
 src/main/resources/assets/gtoceum_core/models/item/martian_raptor_liver.json
+src/main/resources/assets/gtoceum_core/models/item/max_conveyor_module.json
 src/main/resources/assets/gtoceum_core/models/item/max_electric_motor.json
 src/main/resources/assets/gtoceum_core/models/item/max_electric_piston.json
 src/main/resources/assets/gtoceum_core/models/item/max_emitter.json
 src/main/resources/assets/gtoceum_core/models/item/max_field_generator.json
 src/main/resources/assets/gtoceum_core/models/item/max_integrated_control_core.json
+src/main/resources/assets/gtoceum_core/models/item/max_robot_arm.json
 src/main/resources/assets/gtoceum_core/models/item/max_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/max_voltage_coil.json
 src/main/resources/assets/gtoceum_core/models/item/medium_frequency_laser.json

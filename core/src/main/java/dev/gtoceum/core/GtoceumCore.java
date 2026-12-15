@@ -41,6 +41,7 @@ public final class GtoceumCore {
 
     public GtoceumCore(IEventBus modBus) {
         WirelessGrid.register(modBus);
+        modBus.addListener(dev.gtoceum.core.api.research.ResearchOverview::register);
         dev.gtoceum.core.api.space.PlanetDiscovery.register(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {
             dev.gtoceum.core.api.space.SpaceTravel.register(modBus);

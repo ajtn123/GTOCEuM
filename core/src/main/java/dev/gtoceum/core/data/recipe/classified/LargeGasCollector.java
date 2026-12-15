@@ -8,10 +8,12 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes and 7 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.api.recipe.DimensionRecords;
 
 
 import dev.gtoceum.core.common.data.GTOItems;
@@ -33,10 +35,52 @@ final class LargeGasCollector {
     }
 
     public static void init() {
+        LARGE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("1"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.OVERWORLD)))
+                .circuitMeta(1)
+                .outputFluids(GTMaterials.Air.getFluid(100000))
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        LARGE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("3"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.END)))
+                .circuitMeta(1)
+                .outputFluids(GTMaterials.EnderAir.getFluid(100000))
+                .EUt(1920)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        LARGE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("2"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.NETHER)))
+                .circuitMeta(1)
+                .outputFluids(GTMaterials.NetherAir.getFluid(100000))
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        LARGE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("5"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.NETHER)))
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .outputFluids(GTMaterials.LiquidNetherAir.getFluid(100000))
+                .EUt(1920)
+                .duration(2000)
+                .save(CoreRecipes.output());
 
+        LARGE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("4"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.OVERWORLD)))
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .outputFluids(GTMaterials.LiquidAir.getFluid(100000))
+                .EUt(480)
+                .duration(2000)
+                .save(CoreRecipes.output());
 
+        LARGE_GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("6"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.END)))
+                .notConsumable(GTMultiMachines.VACUUM_FREEZER.asItem())
+                .outputFluids(GTMaterials.LiquidEnderAir.getFluid(100000))
+                .EUt(7680)
+                .duration(2000)
+                .save(CoreRecipes.output());
     }
 }

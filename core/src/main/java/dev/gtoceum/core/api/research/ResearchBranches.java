@@ -13,6 +13,7 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.MultiBlockD;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static dev.gtoceum.core.api.research.scanning.DataScanningManager.*;
@@ -65,6 +66,14 @@ final class ResearchBranches {
                 () -> itemKey(GTOItems.ENERGY_CONTROL_MODULE_MK2.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 32L, ResearchTag.ASSEMBLY, 192L), LaserFoundations, IridiumCasingProduction);
         var LaserConditionControlling = ResearchNode.register("laser_reaction_adjuster", 2, 384 * 20 * 2400L, 0.8f,
                 () -> itemKey(GTMultiMachines.LARGE_CHEMICAL_REACTOR.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 108L, ResearchTag.CATALYSIS, 640L), LaserBatchProduction);
+        var LaserAssemblyProcessing = ResearchNode.register("laser_assembly_processing", 2, 512 * 20 * 2400L, 0.8f,
+                () -> itemKey(GTMachines.ASSEMBLER[UHV].asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 108L), LaserBatchProduction);
+        var SuprachronalAssemblyLine = ResearchNode.register("suprachronal_assembly_line", 4, 1024 * 20 * 4800L, 0.92f,
+                () -> itemKey(MultiBlockD.CIRCUIT_ASSEMBLY_LINE.asItem()), ResearchPoints.of(ResearchTag.MECHANICS, 160L), LaserAssemblyProcessing);
+        var SuprachronalDrone = ResearchNode.register("suprachronal_drone", 7, 4096 * 20 * 28800L, 0.92f,
+                () -> itemKey(GTOItems.CHAOTIC_CORE.asItem()), ResearchPoints.EMPTY, SuprachronalAssemblyLine);
+        var SuprachronalCircuits = ResearchNode.register("suprachronal_circuits", 7, 4096 * 20 * 28800L, 0.92f,
+                () -> itemKey(GTOItems.SUPRACAUSAL_MAINFRAME.asItem()), ResearchPoints.EMPTY, SuprachronalDrone);
         var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 0, 32 * 20 * 20L, 1.0f,
                 () -> "item/gtceu:iv_field_generator", ResearchPoints.EMPTY);
         var ComponentInAssemblyLinezpm = ResearchNode.register("component_in_assembly_line1", 0, 32 * 20 * 240L, 1.0f,

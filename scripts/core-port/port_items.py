@@ -133,6 +133,8 @@ def port():
     # This debris drop is a plain item declared without the usual final modifier.
     source = source.replace('public static ItemEntry<Item> NEUTRON_PILE =',
                             'public static final ItemEntry<Item> NEUTRON_PILE =')
+    source = source.replace('public static ItemEntry<Item> INFINITY_SINGULARITY =',
+                            'public static final ItemEntry<Item> INFINITY_SINGULARITY =')
     gt_tags = custom_tags()
     declarations, left_out, ids, tags = [], {}, [], {}
 
@@ -150,13 +152,17 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field in ('MAX_ROBOT_ARM', 'MAX_CONVEYOR_MODULE', 'INFINITY_SINGULARITY', 'COSMIC_SINGULARITY'):
+            declare(field, string(args[0]), f'item("{string(args[0])}")')
+            continue
         if field in STC_BANK_ITEMS:
             item_id = string(args[0])
             declare(field, item_id,
                     f'builder("{item_id}").properties(p -> p.component(GTDataComponents.DATA_ITEM, '
                     'new DataItem(true, 256))).register()')
             continue
-        if typ in ('DataCrystalItem', 'DiscItem') and helper == 'item':
+        # The hyperdimensional drone is a reusable circuit ingredient. Flight behaviour is separate.
+        if (typ in ('DataCrystalItem', 'DiscItem', 'DimensionDataItem') or field == 'HYPERDIMENSIONAL_DRONE') and helper == 'item':
             declare(field, string(args[0]), f'builder("{string(args[0])}").properties(p -> p.stacksTo(1)).register()')
         elif typ == 'Item' and helper in SIMPLE_HELPERS and not chain:
             declare(field, string(args[0]), f'item("{string(args[0])}")')
