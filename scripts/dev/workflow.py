@@ -55,7 +55,8 @@ def verify_flight(run, dev):
                 shot = client / 'screenshots' / f'{body}-{leg}.png'
                 if shot.exists():
                     shutil.copyfile(shot, LOGS / f'{name}-{shot.name}')
-        if 'Survival flight passed' not in text or 'Caught error loading resourcepacks' in text:
+        if ('Survival flight passed' not in text or 'Caught error loading resourcepacks' in text
+                or 'Received passengers for unknown entity' in text):
             raise ValueError(f'Client verification did not pass. See local/dev/{name}.log')
         print('Survival flight passed')
 
