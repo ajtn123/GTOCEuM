@@ -2,6 +2,10 @@
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import org.exodusstudio.stellaris.common.utils.Utils;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
@@ -34,6 +38,7 @@ import java.util.UUID;
 
 final class SpaceTravelTest {
     static void flight(ServerLevel earth, ServerLevel moon) {
+        verifySuit(earth);
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Space-Pilot"));
         var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), earth);
         verifyCost(rocket);
@@ -93,6 +98,25 @@ final class SpaceTravelTest {
         helper.runAfterDelay(2, () -> checkScanner(helper, pos));
     }
 
+    private static void verifySuit(ServerLevel level) {
+        var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Suit-Test"));
+        player.setItemSlot(EquipmentSlot.HEAD, BuiltInRegistries.ITEM.getValue(
+                Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance());
+        player.setItemSlot(EquipmentSlot.CHEST, GTItems.NANO_CHESTPLATE.asStack());
+        player.setItemSlot(EquipmentSlot.LEGS, GTItems.QUANTUM_LEGGINGS.asStack());
+        if (Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Missing boots sealed the suit");
+        player.setItemSlot(EquipmentSlot.FEET, GTItems.QUANTUM_BOOTS.asStack());
+        if (!Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("GT suit seal");
+        player.setItemSlot(EquipmentSlot.HEAD, GTItems.QUANTUM_HELMET.asStack());
+        if (Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Missing oxygen helmet");
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        var oxygen = level.recipeAccess().recipeMap().byType(GTORecipeTypes.MIXER_RECIPES.get()).stream()
+                .map(h -> h.value()).filter(r -> r.id.getPath().endsWith("life_support_oxygen")).findFirst().orElseThrow();
+        var fluid = RecipeHelper.getOutputFluids(oxygen).getFirst();
+        if (fluid.isEmpty() || fluid.getAmount() != 1000 || !BuiltInRegistries.FLUID.getKey(fluid.getFluid())
+                .equals(Identifier.parse("stellaris:oxygen"))) throw new IllegalStateException("Life support oxygen");
+    }
+
     private static void verifyCost(RocketEntity rocket) {
         if (SpaceBody.MARS.installed() && !SpaceTravel.HAS_STATS)
             throw new IllegalStateException("Missing 2.1 rocket stats");
@@ -101,6 +125,20 @@ final class SpaceTravelTest {
             var method = Class.forName("org.exodusstudio.stellaris.common.travel.PlanetAccess")
                     .getMethod("getFuelCost", Modules.class, Planet.class, Planet.class);
             var origin = PlanetsData.getPlanet(SpaceBody.EARTH.surface());
+            var destinations = new java.util.ArrayList<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>>();
+            for (var body : SpaceBody.values()) {
+                if (!body.installed()) continue;
+                destinations.add(body.surface());
+                if (body.orbit() != null) destinations.add(body.orbit());
+            }
+            for (var from : destinations) for (var to : destinations) {
+                int tier = Math.max(1, Math.max(SpaceBody.of(from).tier(), SpaceBody.of(to).tier()));
+                rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(tier))));
+                int cost = (int) method.invoke(null, rocket.getRocketModules(), PlanetsData.getPlanet(from),
+                        PlanetsData.getPlanet(to));
+                if (from == to ? cost != 0 : cost <= 0 || cost > rocket.getTankCapacity())
+                    throw new IllegalStateException("Route " + from + " to " + to + " cost " + cost);
+            }
             for (var body : SpaceBody.values()) {
                 if (!body.installed() || body == SpaceBody.EARTH) continue;
                 rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(body.tier()))));

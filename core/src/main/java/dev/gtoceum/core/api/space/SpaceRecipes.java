@@ -25,6 +25,11 @@ public final class SpaceRecipes {
     private SpaceRecipes() {}
 
     public static void init() {
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("life_support_oxygen"))
+                .inputFluids(GTMaterials.Oxygen, 1000).circuitMeta(1)
+                .outputFluids(new FluidStack(net.minecraft.core.registries.BuiltInRegistries.FLUID.getValue(
+                        net.minecraft.resources.Identifier.parse("stellaris:oxygen")), 1000))
+                .duration(100).EUt(30).save(CoreRecipes.output());
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("cryo_fuel"))
                 .inputItems(Items.BLUE_ICE, 16)
                 .inputFluids(GTMaterials.CetaneBoostedDiesel, 1000)

@@ -2,6 +2,7 @@
 package dev.gtoceum.core.common.command;
 
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
@@ -39,6 +40,30 @@ public final class SpaceCommand {
             ctx.getSource().sendSuccess(() -> dev.gtoceum.core.api.space.DysonMachines.status(level), false);
             return 1;
         }));
+        for (var mode : SpaceResources.CollectionMode.values()) {
+            command.then(Commands.literal(mode.name().toLowerCase(java.util.Locale.ROOT))
+                    .then(Commands.argument("drone", IntegerArgumentType.integer(1, 6))
+                            .then(Commands.argument("circuit", IntegerArgumentType.integer(1, 32)).executes(ctx -> {
+                                var source = ctx.getSource();
+                                var recipes = SpaceResources.collection(source.getLevel().recipeAccess().recipeMap(),
+                                        mode, IntegerArgumentType.getInteger(ctx, "drone"),
+                                        IntegerArgumentType.getInteger(ctx, "circuit"));
+                                for (var recipe : recipes) {
+                                    var line = Component.empty();
+                                    for (var fluid : RecipeHelper.getInputFluids(recipe))
+                                        line.append(fluid.getAmount() + " mB ").append(fluid.getHoverName()).append(" ");
+                                    line.append("→ ");
+                                    for (var item : RecipeHelper.getOutputItems(recipe))
+                                        line.append(item.getCount() + "× ").append(item.getHoverName()).append(" ");
+                                    for (var fluid : RecipeHelper.getOutputFluids(recipe))
+                                        line.append(fluid.getAmount() + " mB ").append(fluid.getHoverName()).append(" ");
+                                    line.append(" (" + recipe.duration + " t)");
+                                    source.sendSuccess(() -> line, false);
+                                }
+                                if (recipes.isEmpty()) source.sendFailure(Component.translatable("gtoceum_core.space.no_collection"));
+                                return recipes.size();
+                            }))));
+        }
         var gases = Commands.literal("gas");
         var target = Commands.argument("player", EntityArgument.player());
         for (var body : SpaceBody.values()) {

@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/electric/space/DysonSphereReceivingStationMcahine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Modern energy and CWU hatches, shared galaxy access and baseline distance four.
+// Changes: Modern energy and CWU hatches, shared galaxy access and stellar distance scaling.
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -23,12 +23,14 @@ public final class DysonReceiver extends ElectricMultiblockMachine implements Cu
 
     @Override
     public GTRecipe createCustomRecipe() {
-        if (!(getLevel() instanceof ServerLevel level) || SpaceBody.of(level.dimension()) == null) return null;
+        if (!(getLevel() instanceof ServerLevel level)) return null;
+        var body = SpaceBody.of(level.dimension());
+        if (body == null) return null;
         var data = DysonSphere.get(level);
         var sphere = data.state(level);
         if (sphere.launches() == 0 || !data.available(level, this)) return null;
         return SpaceWorkspaceCondition.require(GTRecipeBuilder.ofRaw().duration(20)
-                .CWUt(Math.max(1, sphere.launches() * 4 / 10)).EUt(-sphere.power())
+                .CWUt(body.receiverCWU(sphere.launches())).EUt(-sphere.power())
                 .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(),
                         (int) Math.sqrt(sphere.launches()))).build(), -2);
     }

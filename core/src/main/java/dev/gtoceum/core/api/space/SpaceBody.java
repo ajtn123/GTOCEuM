@@ -77,6 +77,46 @@ public enum SpaceBody {
     public String translationKey() { return "planet." + namespace + "." + path(); }
     public int tier() { return tier; }
     public Galaxy galaxy() { return galaxy; }
+
+    /** Mean stellar radius in Stellaris units (100 per AU). Moons share their parent planet's solar distance. */
+    public int stellarDistance() {
+        return switch (this) {
+            case SOLAR_SURFACE -> 0;
+            case MERCURY -> 39;
+            case VENUS -> 72;
+            case EARTH, MOON, GLACIO, BARNARDA_C -> 100;
+            case MARS -> 152;
+            case CERES -> 280;
+            case IO, GANYMEDE -> 520;
+            case ENCELADUS, TITAN, SATURN_RING -> 954;
+            case PLUTO -> 3948;
+        };
+    }
+
+    /** Four units at Earth, rounded to the nearest quarter AU with a one-unit minimum. */
+    public int dysonDistance() { return Math.max(1, (stellarDistance() + 12) / 25); }
+
+    public int receiverCWU(int launches) {
+        return Math.max(1, launches * dysonDistance() / 10);
+    }
+
+    public int launchTicks(int base) {
+        return (int) Math.clamp((long) base * dysonDistance() / 4, 1, Integer.MAX_VALUE);
+    }
+
+    /** Effective route length for disconnected 2.1 planets. Keep short trips linear and compress long legs. */
+    public static double routeDistance(ResourceKey<Level> from, ResourceKey<Level> to) {
+        var a = of(from);
+        var b = of(to);
+        if (a == null || b == null || from == to) return 0;
+        if (a == b) return 1;
+        int ascent = (from == a.orbit ? 1 : 0) + (to == b.orbit ? 1 : 0);
+        if (a.galaxy != b.galaxy) return 110 + 3 * (a.tier + b.tier) + ascent;
+        int gap = Math.abs(a.stellarDistance() - b.stellarDistance());
+        int local = (a == MOON || b == MOON) ? 3 : 0;
+        int distance = Math.max(3, gap + local) + ascent;
+        return distance <= 60 ? distance : 60 + 12 * Math.log(distance / 60.0);
+    }
     public ResourceKey<Level> surface() { return surface; }
     public @Nullable ResourceKey<Level> orbit() { return orbit; }
 

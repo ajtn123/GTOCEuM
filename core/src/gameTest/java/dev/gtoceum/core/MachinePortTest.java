@@ -2058,7 +2058,7 @@ public final class MachinePortTest {
                         (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()) ||
                                 PartAbility.OUTPUT_LASER.isApplicable(state.getBlock()) ||
                                 PartAbility.SUBSTATION_OUTPUT_ENERGY.isApplicable(state.getBlock())))
-                    state = GTMachines.LASER_OUTPUT_HATCH_4096[GTValues.OpV].get().getBlock().defaultBlockState();
+                    state = GTOMachines.LASER_OUTPUT_HATCH_1048576[GTValues.OpV].get().getBlock().defaultBlockState();
                 else if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()))
                     state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))

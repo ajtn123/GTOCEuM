@@ -22,16 +22,13 @@ import java.util.List;
 @Pseudo
 @Mixin(targets = "org.exodusstudio.stellaris.common.travel.PlanetAccess", remap = false)
 abstract class PlanetAccessMixin {
-    // Far Orbits currently omits the 2.1 travel graph, so unrelated planets can have zero distance.
-    @Inject(method = "getFuelCost", at = @At("RETURN"), cancellable = true)
-    private static void gtoceum$unmappedCost(Modules<RocketModule> modules, Planet from, Planet to,
-                                              CallbackInfoReturnable<Integer> cir) {
-        if (cir.getReturnValue() != 0 || from == null || from.dimension().equals(to.dimension())) return;
-        var origin = SpaceBody.of(ResourceKey.create(Registries.DIMENSION, from.dimension()));
-        var target = SpaceBody.of(ResourceKey.create(Registries.DIMENSION, to.dimension()));
-        if (origin != null && target != null) {
-            cir.setReturnValue(SpaceTravel.launchCost(Math.max(origin.tier(), target.tier())));
-        }
+    // Supply missing links before Stellaris calculates fuel, applies module efficiency and sorts the map.
+    @Inject(method = "getDistance", at = @At("RETURN"), cancellable = true)
+    private static void gtoceum$unmappedDistance(Planet from, Planet to, CallbackInfoReturnable<Double> cir) {
+        if (cir.getReturnValue() != 0 || from == null) return;
+        double distance = SpaceBody.routeDistance(ResourceKey.create(Registries.DIMENSION, from.dimension()),
+                ResourceKey.create(Registries.DIMENSION, to.dimension()));
+        if (distance > 0) cir.setReturnValue(distance);
     }
 
     @Inject(method = "checkRequirements", at = @At("RETURN"))

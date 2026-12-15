@@ -10,7 +10,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal research preset includes component and energy progression, Bioware Supercomputing and data center overclocking. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record assembly line templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Four sampling paths still need host machines or modules.
 
-At the [space progression](core-port.md#space-progression) checkpoint, all 63 GameTests passed in standalone core and both staged profiles. Core emitted 5,503 recipe IDs. Stellaris 2.0.11 retained 5,557 IDs across reload and 2.1.0-alpha-1 retained 5,558. Diagnostics reported nine known errors and 10 core or 11 pack lookup conflicts.
+At the [space progression](core-port.md#space-progression) checkpoint, all 63 GameTests passed in standalone core and both staged profiles. Core emitted 5,503 recipe IDs. Stellaris 2.0.11 retained 5,558 IDs across reload and 2.1.0-alpha-1 retained 5,559. Diagnostics reported nine known errors and 10 core or 11 pack lookup conflicts.
 
 ## Remaining work across the project
 
@@ -18,8 +18,8 @@ At the [space progression](core-port.md#space-progression) checkpoint, all 63 Ga
 
 | Area | Remaining work |
 | --- | --- |
-| [Space and world generation](forks/stellaris.md) | Complete Dyson distance scaling and optional photovoltaic mana output. Check high-tier Starcore Miner output storage and exercise bedrock drilling in dedicated worlds. |
-| Space travel and survival | Check the [satellite, rocket and elevator routes](core-port.md#space-progression) in a client. Complete orbit distances, suits, hazard protection, the star map, research and quests. |
+| [Space and world generation](forks/stellaris.md) | Add optional photovoltaic mana output. Check high-tier Starcore Miner output storage and exercise bedrock drilling in dedicated worlds. |
+| Space travel and survival | Check the [satellite, rocket and elevator routes](core-port.md#space-progression) in a client. Complete native Far Orbits route records, suit hazard protection, the star map, research and quests. |
 | [Research](core-port.md#research) | Exercise template export through optical data banks. Connect storage, thermal, biology and optical samplers to their hosts. Complete dependent unlocks and carrier production. |
 | [Machine framework](core-port-machines.md) | Extend threaded scheduling and grouped inputs to other controllers. Implement optional structure modules, heat and overclocking rules, nanite modules, missing hatches and recovery of interrupted inputs. |
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |

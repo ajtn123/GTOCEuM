@@ -261,6 +261,8 @@ def core_ui(en, zh):
         f'{NS}.space.foreign': ("This station belongs to another team", "该空间站属于其他团队"),
         f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),
         f'{NS}.space.no_link': ("Check team ownership, power, matching X/Z coordinates and landing clearance", "请检查团队归属、供电、上下端的 X/Z 坐标和着陆空间"),
+        f'{NS}.space.no_collection': ("No collection recipe for this drone and circuit", "此无人机和电路组合没有采集配方"),
+        f'{NS}.space.dyson_distance': ("   Distance %s   %s ticks per launch   %s CWU/t", "   距离 %s   每次发射 %s 刻   %s CWU/t"),
         f'{NS}.space.dyson_status': ("%s   %s/%s launches   %s%% damage   %s EU/t", "%s   已发射 %s/%s   损坏 %s%%   %s EU/t"),
         f'{NS}.space.dyson_access': ("Requires exclusive use of this galaxy's Dyson sphere", "需要独占当前星系的戴森球"),
         f'{NS}.space.probe_sky': ("Requires a clear 9×9 sky above the receiver in orbit", "需要在轨道上，接收器上方 9×9 范围无遮挡"),

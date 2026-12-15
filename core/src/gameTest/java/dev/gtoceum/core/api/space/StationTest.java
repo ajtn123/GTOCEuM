@@ -217,6 +217,13 @@ final class StationTest {
         var launch = earth.recipeAccess().recipeMap().byType(GTORecipeTypes.DYSON_SPHERE_RECIPES.get())
                 .iterator().next().value();
         var bus = SatelliteCenterTest.bus(silo, IO.IN).getInventory().storage;
+        if (silo.fullModifyRecipe(launch).duration != 200) throw new IllegalStateException("Earth launch duration");
+        var pluto = earth.getServer().getLevel(SpaceBody.PLUTO.surface());
+        var distant = (DysonSilo) form(pluto, new BlockPos(8, 190, 8), DysonMachines.SILO.get(), owner);
+        if (distant.fullModifyRecipe(launch).duration != 7900 || launch.duration != 200)
+            throw new IllegalStateException("Pluto launch duration or shared recipe mutation");
+        if (SpaceBody.PLUTO.receiverCWU(100000) != 1580000 || SpaceBody.SOLAR_SURFACE.launchTicks(200) != 50)
+            throw new IllegalStateException("Dyson distance extremes");
         bus.insertItem(0, GTOItems.DYSON_SWARM_MODULE.asStack(64), false);
         var logic = silo.getRecipeLogic();
         logic.setupRecipe(launch);

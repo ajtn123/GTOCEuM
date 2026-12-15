@@ -25,9 +25,14 @@ public final class DysonMachines {
 
     public static net.minecraft.network.chat.Component status(net.minecraft.server.level.ServerLevel level) {
         var state = DysonSphere.get(level).state(level);
-        return net.minecraft.network.chat.Component.translatable("gtoceum_core.space.dyson_status",
+        var line = net.minecraft.network.chat.Component.translatable("gtoceum_core.space.dyson_status",
                 SpaceBody.galaxyOf(level.dimension()).name(), state.launches(), DysonSphere.LIMIT,
                 state.damage(), state.power());
+        var body = SpaceBody.of(level.dimension());
+        if (body != null) line.append(net.minecraft.network.chat.Component.translatable(
+                "gtoceum_core.space.dyson_distance", body.dysonDistance(), body.launchTicks(200),
+                state.launches() == 0 ? 0 : body.receiverCWU(state.launches())));
+        return line;
     }
 
     public static final MachineEntry<MultiblockMachineDefinition> SILO = register(false);

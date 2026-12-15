@@ -52,6 +52,17 @@ public final class SpaceProgressionTest {
 
     public static void check(GameTestHelper helper) {
         var recipes = helper.getLevel().recipeAccess().recipeMap();
+        for (var mode : SpaceResources.CollectionMode.values()) {
+            var first = SpaceResources.collection(recipes, mode, 1, 1);
+            helper.assertTrue(first.size() == 2 && first.stream().allMatch(r -> r.duration == 400 || r.duration == 600),
+                    "Expected two MK1 fuels for " + mode + ", found " + first.size());
+        }
+        helper.assertTrue(SpaceResources.collection(recipes, SpaceResources.CollectionMode.DRILLING, 6, 31).size() == 1 &&
+                SpaceResources.collection(recipes, SpaceResources.CollectionMode.DRILLING, 1, 31).isEmpty(),
+                "Stellar drilling must require MK6");
+        helper.assertTrue(SpaceBody.EARTH.dysonDistance() == 4 && SpaceBody.MOON.dysonDistance() == 4 &&
+                SpaceBody.MARS.launchTicks(200) == 300 && SpaceBody.PLUTO.receiverCWU(100000) == 1580000,
+                "Stellar distances must use the parent planet for moons");
         var mods = ModList.get();
         boolean stellaris = mods.isLoaded("stellaris");
         boolean far = mods.isLoaded("stellaris_far_orbits");

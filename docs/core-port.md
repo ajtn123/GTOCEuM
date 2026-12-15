@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 5,557 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,558 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 5,558 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds a Mars survey for 5,559 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -389,7 +389,7 @@ GameTests:
 
 `SpaceBody` maps 15 destinations and 12 orbits to tiers, galaxies and available solar output values. Mars requires Stellaris 2.1. Solar Surface uses tier 7 provisionally. Solar Surface and Saturn Ring have no assigned power output. Orbit counts as zero gravity for recipes, and natural vacuum requires an orbit without local oxygen. Pumps and maintenance hatches still work.
 
-Run `/gto_space` for tiers, survey circuit numbers and team discoveries. `/gto_space gas io` reads the current orbital gas recipes. Earth starts unlocked. Operators can use `/gto_space unlock <player> <body>`.
+Run `/gto_space` for tiers, survey circuit numbers and team discoveries. `/gto_space gas io` reads the current orbital gas recipes. `/gto_space mining 1 1` and `/gto_space drilling 1 1` list the active fuel, output and duration alternatives for a drone tier and circuit. Earth starts unlocked. Operators can use `/gto_space unlock <player> <body>`.
 
 1. Make a blank planet data chip in a circuit assembler. Build a planet scan satellite and the target tier's drive. Tiers 1–6 use the assembler, tier 7 the assembly line and tier 8 the Space Elevator assembler module.
 2. In the Satellite Control Center, select the destination's circuit and supply the satellite, chip, matching loose drive and 16,000 mB of fuel. For the Moon use circuit 1, a tier 1 drive and Rocket Fuel. The 6,000-tick survey consumes the satellite and fuel and returns data on the chip. Keep the drive for the rocket.
@@ -412,7 +412,11 @@ The engineering station installs one motor. Fitting a drive selects its fluid. T
 | 6 | Cryogenic Rocket Fuel | 9,000 mB |
 | 7–8 | Stellar Energy Rocket Fuel | 10,000–11,000 mB |
 
-The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. Stable Stellaris charges 1,000 mB for a tier 1 launch and another 250 mB per higher drive tier. Stellaris 2.1 keeps its own distance calculation. When two distinct known destinations have no positive route cost, core applies the same scale to the higher of the two destination tiers. This covers missing travel data in Far Orbits. The special destination rules apply to both the surface and its orbit.
+The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. Stable Stellaris charges 1,000 mB for a tier 1 launch and another 250 mB per higher drive tier. Stellaris 2.1 keeps positive distances from its planet records. For missing links, core supplies an effective distance to the map and fuel calculator. Local trips use the radial gap with a minimum of three units between bodies, one per orbit leg and three for the Moon. Above 60 units the game uses 60 + 12 × ln(distance / 60) to fit outer planets into existing tanks. Interstellar trips use 110 + 3 × the sum of the two tiers, plus orbit legs. The special destination rules apply to both the surface and its orbit.
+
+#### Life support
+
+A Stellaris helmet with a filled oxygen module works with NanoMuscle or QuarkTech chestplates, leggings and boots. Mix compatible pieces by slot. The helmet and oxygen drain remain under Stellaris control. Mixer circuit 1 converts 1,000 mB of GregTech oxygen into 1,000 mB of Stellaris oxygen at 30 EU/t for 100 ticks. The seal grants no extra temperature or radiation protection.
 
 #### Station assembly
 
@@ -444,13 +448,13 @@ Mount an Interstellar Engineering Module opposite a working assembler or resourc
 
 #### Dyson spheres
 
-Use the assembly line after Dyson Sphere research to build a Launch Silo and Receiving Station. The silo recipe substitutes GregTech energy clusters for the unavailable Extremely Max Battery. Place the silo on a planetary surface. Each launch takes 64 Dyson Swarm Modules, 512 CWU/t and 31,457,280 EU/t for 200 ticks. All teams in the galaxy share the resulting sphere. Run `/gto_space dyson` for the current galaxy's launches, damage and power.
+Use the assembly line after Dyson Sphere research to build a Launch Silo and Receiving Station. The silo recipe substitutes GregTech energy clusters for the unavailable Extremely Max Battery. Place the silo on a planetary surface. Each launch takes 64 Dyson Swarm Modules, 512 CWU/t and 31,457,280 EU/t for 50 ticks per distance unit. Earth takes 200 ticks and Pluto takes 7,900. All teams in the galaxy share the resulting sphere. Run `/gto_space dyson` for the current galaxy's launches, damage and power.
 
-The receiving station accepts one optical computation hatch above its controller, one fluid input and up to eight dynamo, substation or laser outputs. For N launches it uses floor(√N) mB of Gelid Cryotheum per second and max(1, floor(0.4 × N)) CWU/t. Each launch adds one MAX voltage unit of output before damage. The distance factor is fixed at four pending planet distance data.
+The receiving station accepts one optical computation hatch above its controller, one fluid input and up to eight dynamo, substation or laser outputs. For N launches it uses floor(√N) mB of Gelid Cryotheum per second and max(1, floor(N × distance / 10)) CWU/t. Each launch adds one MAX voltage unit of output before damage. The distance factor is the rounded number of quarter AU from the local star, with a minimum of one. Moons and rings use their parent planet's stellar distance. Glacio and Barnarda C provisionally use one AU around their respective stars. The solar system values use rounded [JPL orbital elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html) and [NASA's Ceres distance](https://science.nasa.gov/dwarf-planets/ceres/facts/).
 
 The sphere can hold 100,000 launches. Completed generation cycles can increase damage. Above 60% damage, power falls and the receiver emits a redstone warning. The next launch repairs damage instead of adding capacity. A damage event at 100% removes one launch. Only one receiving station or boosted probe can use a galaxy's sphere at once.
 
-The `gto_dyson` GameTest supplies a receiver through an optical pipe from a powered computing array and checks the energy stored after one tick. Dedicated-world checks advance the launch directly after consuming its modules, test interruption and verify probe bonuses and exclusive access. Full launch throughput at 512 CWU/t and a 100,000-launch output network remain untested.
+The `gto_dyson` GameTest runs a powered computing array through an optical pipe. It raises the test component's CWU capacity for the last launch and for a full sphere, checks that 39,999 CWU/t cannot power an Earth receiver, then supplies 40,000 CWU/t. At 100,000 launches it verifies all 20 ticks through adjacent 1,048,576 A OpV laser hatches, totaling 4,294,967,296,000,000 EU. The test accelerates ticks and supplies power directly. It does not build a survival-scale computing network.
 
 #### Probe reception and planetary drilling
 
