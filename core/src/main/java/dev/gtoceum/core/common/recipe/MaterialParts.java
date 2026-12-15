@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625.
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625.
 // Source: src/main/java/com/gtocore/data/recipe/generated/GTOPartsRecipeHandler.java
 // Source: src/main/java/com/gtocore/data/recipe/generated/GTOWireRecipeHandler.java
 // Source: src/main/java/com/gtocore/data/recipe/generated/GTOMaterialRecipeHandler.java

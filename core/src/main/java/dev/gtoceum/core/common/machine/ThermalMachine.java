@@ -1,4 +1,4 @@
-// Adapted from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625.
+// Adapted from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625.
 // Sources: common/machine/noenergy/heat/{Heater,Cooler,AdvancedCooler,BoilWater,HeatValve}Machine.java
 // and common/machine/electric/ElectricHeaterMachine.java under src/main/java/com/gtocore.
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)

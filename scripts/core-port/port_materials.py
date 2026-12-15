@@ -54,7 +54,7 @@ PORTED_INITS = ['MagicMaterial', 'MaterialA', 'MaterialB', 'MaterialC', 'Materia
 
 def header(path, changes):
     lines = [
-        f'// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {REVISION}:',
+        f'// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {REVISION}:',
         f'// src/main/java/com/gtocore/{path}',
         '// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)',
         '// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0',

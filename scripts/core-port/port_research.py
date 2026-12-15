@@ -135,7 +135,7 @@ def generate(gto, output, revision):
         ids[f'EnergyIOs[{label}]'] = ids.pop(f'energy{tier}')
         ids[f'ComponentInAssemblyLines[{label}]'] = ids[component]
 
-    header = f"""// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at {revision}:
+    header = f"""// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {revision}:
 // src/main/java/com/gtocore/data/techtree/{{AENodes,BaseNodes,ComponentNodes,EnergyNodes,MachinesNode,NanitesNodes,SpaceNodes}}.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0

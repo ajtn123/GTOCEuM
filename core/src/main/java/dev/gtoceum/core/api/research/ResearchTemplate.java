@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at c63ceb70:
 // src/main/java/com/gtocore/api/research/STCDataItemHelper.java
 // src/main/java/com/gtocore/data/techtree/BaseNodes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
