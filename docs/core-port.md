@@ -246,7 +246,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,809 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 6,812 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,824 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 6,827 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -343,7 +343,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 - The steam fluid hatches use GregTech's normal screen style, not GTOCore's steam one.
 - Steam multiblocks do not overclock yet. GTOCore's large steam multiblocks overclock by the large steam hatch they use; that comes with GTOCore's steam recipe modifiers.
 - GregTech's simple machines and generators that GTOCore registers use GregTech Modern 8's overclock and generator logic. GTOCore's generator efficiency and its upgradeable overclock come with GTOCore's recipe modifiers.
-- The wireless grid currently links machines within one dimension. See [Wireless energy](#wireless-energy) for the supported parts and limits.
+- EU now follows ME networks across dimensions. See [Wireless energy](#wireless-energy) for the supported parts and limits.
 - A limit set on an `.or(...)` of predicates applies to each predicate, as in the GregTech GTOCore was written for: the converter marks such unions `recursive()`, because GregTech Modern 8 limits the union as a whole.
 - GregTech Modern 8's predicates set no facing, so structure previews do not turn rotor holders outward.
 - [Space conditions](#space-progression) can also satisfy vacuum and gravity requirements. The gravity hatch still selects between two recipe settings and the vacuum pump screen omits its tier.
@@ -355,7 +355,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The current inventory counts 973 machines. The machine converter retained 207 multiblock definitions. The [machine report](core-port-machines.md) lists 77 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 988 machines. The machine converter retained 207 multiblock definitions. The [machine report](core-port-machines.md) lists 77 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -534,7 +534,7 @@ The digestion tank checks coil heat and marks the active pool with steam. Contac
 
 #### Eye of Harmony
 
-Research Universe Simulation, assemble the controller, and provide an exact World Data Scanner record and a programmed circuit from 1 to 4. Each simulation consumes 1,024,000 mB of cosmic element and 1,024,000,000 mB each of hydrogen and helium. The team grid prepays startup EU over successive transfers. Each circuit step doubles speed and multiplies energy cost by eight. The machine advances after starting 17 plus four times its current tier in matching runs. Lower-tier repeats do not advance it.
+Research Universe Simulation, assemble the controller, and provide an exact World Data Scanner record and a programmed circuit from 1 to 4. Each simulation consumes 1,024,000 mB of cosmic element and 1,024,000,000 mB each of hydrogen and helium. The connected ME grid prepays startup EU over successive transfers. Each circuit step doubles speed and multiplies energy cost by eight. The machine advances after starting 17 plus four times its current tier in matching runs. Lower-tier repeats do not advance it.
 
 The `gto_harmony` test forms the Eye, fills the output bus and verifies that no EU is drawn. It then supplies all but one EU and verifies that the input survives. The last EU completes prepayment. The test advances 21 jobs through native item buses and checks the tier unlock and total debit. It uses a test grid provider and small item batches.
 
@@ -557,7 +557,7 @@ Run the world data scanner at the destination. Vanilla dimensions use their loca
 - Digital miners use GregTech's native ore mining, enchantments and protection checks. The multiblock limits range by power and framework tier. Use one configured GregTech item filter on the controller. Sneak with an empty hand to retrieve it. A paid cycle mines a batch on one layer. The single HV miner handles up to four blocks. The multiblock limit is `4 × 2^tier` blocks. Use an empty bucket on the controller to cycle ignore, collect and void modes. Only source blocks qualify. Install a GregTech fluid filter to limit the selection. Sneak with an empty hand to recover the item filter first and the fluid filter second. A full collection tank leaves the source in place.
 - Install a matching-tier electric machine in the processing plant. The optional extension raises the parallel limit from four to eight times the supply tier. The compound extreme cooling unit needs its wings for plasma condensation.
 - The heat exchanger returns cooled alloy and one steam grade. After 800 continuous ticks it upgrades steam to high-pressure steam or high-pressure steam to supercritical steam. A missing water supply stalls the recipe.
-- The magnetic fluid generator limits plasma parallelism by laser and glass tier. Its accelerator increases parallelism and fuel duration. The Artificial Star accepts a laser output or a wireless interface with a finite local buffer. The wireless grid still applies throughput and storage limits.
+- The magnetic fluid generator limits plasma parallelism by laser and glass tier. Its accelerator increases parallelism and fuel duration. The Artificial Star accepts a laser output or a wireless interface with a finite local buffer. The ME grid applies port and storage limits.
 - Both reactor controllers use GregTech fluid transfers. Blocked cooling outputs preserve the input. Excess damage shuts down the controller. This port omits destructive meltdowns.
 - A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. For portable maintenance, use a charged drone in hand to deploy it and use it again to recall it. The carried drone scans one loaded chunk per tick within 32, 96 or 288 blocks. Both modes charge for completed service only. Dispatch is simulated on the server. Drone items use temporary vanilla icons.
 
@@ -701,15 +701,26 @@ Computer casings use a static GregTech computer texture in place of the upstream
 
 ### Wireless energy
 
-Open `/gto_grid map` to inspect loaded towers and links for your team. Refresh after changing routes.
+GT EU follows the connected AE2 grid. Use ME cable or adjacent ME ports. A Quantum Network Bridge can extend the same network across dimensions. Separate subnets have separate EU even for the same owner. Connecting two networks shares their accessible storage, so use a separate subnet when power must stay private. Wireless computation and data hatches still use their own team channels.
+
+#### Migrating an existing factory
+
+Existing block IDs and the controller's saved EU remain in place. Attach ME cable to each storage controller, dynamo hatch, energy hatch and Eye of Harmony. Each machine node requires a channel. The receiver cover draws through the exposed AE node on the adjacent block facing the cover. Standalone GT cables attach to the front of an interface. The former dimension repeater is now an ME Energy Monitor. Its old link settings have no effect. Replace interdimensional links with an AE2 bridge.
+
+1. Power the ME network with conventional AE power or put an ME Grid Power Supply on a network with a charged array. The optional supply converts up to 512 EU per tick to AE power at 1 EU per AE. It can draw from a channelled array while the grid boots. Fractional AE stays in its saved buffer. An empty network still needs external startup power.
+2. Feed a generator into an ME EU Input Interface or install an ME Dynamo Hatch on a multiblock. The input interface accepts up to 16 A at MAX voltage. The previous interface loss has been removed.
+3. Use an ME Energy Hatch on a consuming multiblock or an LV through MAX ME EU Output Interface for GT cables. Choose an output voltage safe for the cable and machine. Outputs can emit 16 A. The staged ingredient audit reaches LV through UEV. The four higher tiers still depend on late-game hatches outside the baseline. Assemble a tier's 2 A ME Energy Hatch with an Engineering Processor to make its output interface.
+4. Aim at an owned ME machine for `/gto_grid` or `/gto_grid map`. Empty-hand use of a formed monitor opens the same screen. Refresh for updated controller balances and total EU transferred into and out of the network over the last 20 ticks. Set port order with `/gto_grid priority <0–4>`. Higher numbers run first, with rotation among equals.
+
+#### Energy storage and dispatch
 
 Build a rectangular tower with an odd width of 3–11 blocks, a depth of 3–11 and a height of 3–20. Put the controller at the centre of the bottom front edge, use tower frames for all other edges and tiered glass for the faces. Fill the interior with storage units, transfer units or air. The lowest glass tier limits which units contribute. Each ordinary storage unit adds capacity and 4 A of throughput at its voltage. Transfer units add throughput. Super units multiply storage or transfer. A tower supplies one tier above its highest effective ordinary unit, up to MAX.
 
-A generator's wireless dynamo deposits EU. The standalone Wireless Energy Interface accepts generator packets on its front and delivers 90% to the grid. Undelivered EU stays buffered. Wireless energy hatches and 1 A or 4 A receiver covers draw EU. Hatches only transfer when enabled and attached to a multiblock. Each server level keeps a live index of formed towers. A tower stops accepting transfers as soon as its controller chunk leaves the live chunk map, even if its unload callback is still pending. Players share storage with their GregTech team. Each tower has separate per-tick input and output limits. Towers of the same supply tier pool storage and throughput. Deposits prefer higher tiers and ignore voltage. Draws use the lowest sufficient tier first.
+Each tick the ports offer energy from their local buffers. Consumers first take compatible offers, then withdraw any shortfall from storage. Unused offers go into available storage. If storage is full or disconnected, the unaccepted portion stays in the source. A powered pair of interfaces can operate without a storage array. The Eye prepays from storage directly.
 
-Charge is saved on the controller. Unloading or invalidating the tower disconnects it. Reforming the same controller restores access. **Empty the tower before breaking the controller.** Its dropped item and the unit blocks do not carry the stored EU. Use `/gto_grid` for the team summary. Aim at a formed repeater and run `/gto_grid link <dimension>` or `/gto_grid unlink`. Local towers take precedence over remote ones, then the nearest dimension wins. Each repeater adds 99,999,999 A at its framework tier with separate directional budgets. Aim at a hatch or receiver and run `/gto_grid priority <0–4>` to set priority. Higher values run first, with rotation among equals. Hatches use GregTech's normal energy hatch models and receivers use its wireless transmitter art.
+Arrays pool storage and throughput by supply tier. Deposits prefer higher tiers. Draws start at the lowest sufficient tier. Each controller retains separate input and output budgets across grid changes within a tick. Charge stays on the controller through an unload, split or invalidation. **Empty the array before breaking its controller.** Neither the dropped controller nor the storage units carry its EU.
 
-The `gto_wireless_energy` GameTest builds a variable-size tower and checks glass limits, ownership, throughput in both directions, disconnection, saved charge and transfer through hatches and a receiver. The hatch attachments are simulated. The receiver runs on an LV autoclave. The recipe test checks the controller, an LV unit, the receiver and both LV hatches.
+`gto_wireless_energy` checks formation, glass limits, charge persistence, active ME nodes, network splits, reconnection and receiver covers. `gto_me_power` checks cold start, lossless direct transfers, metering and priority with adjacent nodes. The dedicated server reopens the same world and checks the array's saved charge with an AE power cell.
 
 ## Language files
 

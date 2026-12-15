@@ -1,120 +1,123 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.wireless.energy;
 
+import appeng.api.networking.GridServices;
+import appeng.api.networking.IGridNode;
+import appeng.api.networking.IGridService;
+import appeng.api.networking.IGridServiceProvider;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
 import com.mojang.serialization.Codec;
 import dev.gtoceum.core.GtoceumCore;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-import java.math.BigInteger;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.function.Supplier;
-
-/**
- * A server level owns its live providers. Only their EU persists, on the controller block entities.
- * Each supply tier pools its towers. Draws use the lowest sufficient tier first and deposits use the highest.
- */
-public final class WirelessGrid {
+/** Per-ME-grid routing. Charge and tick budgets stay with the physical controllers across grid splits. */
+public final class WirelessGrid implements IGridService, IGridServiceProvider {
     private static final DeferredRegister<AttachmentType<?>> TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, GtoceumCore.ID);
-    private static final Supplier<AttachmentType<WirelessGrid>> GRID = TYPES.register("wireless_grid",
-            () -> AttachmentType.builder(WirelessGrid::new).build());
+    private static final Supplier<AttachmentType<WirelessDispatch>> QUEUE = TYPES.register("wireless_grid",
+            () -> AttachmentType.builder(WirelessDispatch::new).build());
     public static final Supplier<AttachmentType<BigInteger>> CHARGE = TYPES.register("tower_charge",
             () -> AttachmentType.builder(() -> BigInteger.ZERO)
                     .serialize(Codec.STRING.xmap(BigInteger::new, BigInteger::toString).fieldOf("eu")).build());
 
-    private final Map<BlockPos, Provider> providers = new LinkedHashMap<>();
-    final WirelessDispatch dispatch = new WirelessDispatch();
-    private final Map<Relay, ServerLevel> links = new LinkedHashMap<>();
-    private ServerLevel level;
+    // Offers exist only while the server dispatches this tick. EU remains in the source until accepted.
+    private final List<Offer> offers = new ArrayList<>();
+    private final Map<IGridNode, Provider> towers = new LinkedHashMap<>();
+
+    private final Meter input = new Meter();
+    private final Meter output = new Meter();
+
+    /** Last twenty game ticks, including idle ticks. Samples belong to the grid instance, never to a controller. */
+    private static final class Meter {
+        private final long[] times = new long[20];
+        private final BigInteger[] samples = new BigInteger[20];
+
+        void record(long tick, long amount) {
+            if (amount == 0) return;
+            int slot = Math.floorMod(tick, samples.length);
+            if (times[slot] != tick || samples[slot] == null) samples[slot] = BigInteger.ZERO;
+            times[slot] = tick;
+            samples[slot] = samples[slot].add(BigInteger.valueOf(amount));
+        }
+
+        String total(long tick) {
+            var total = BigInteger.ZERO;
+            for (int i = 0; i < samples.length; i++)
+                if (samples[i] != null && times[i] <= tick && tick - times[i] < samples.length)
+                    total = total.add(samples[i]);
+            return total.toString();
+        }
+    }
+
+    public WirelessGrid() {}
 
     public static void register(IEventBus bus) {
         TYPES.register(bus);
+        GridServices.register(WirelessGrid.class, WirelessGrid.class);
     }
 
-    public static WirelessGrid get(ServerLevel level) {
-        var grid = level.getData(GRID);
-        grid.level = level;
-        return grid;
+    static WirelessDispatch dispatch(ServerLevel level) {
+        return level.getServer().overworld().getData(QUEUE);
     }
 
-    public interface Relay {
-        @Nullable MachineOwner owner();
-        int tier();
-        Budget budget();
-        @Nullable ResourceKey<Level> target();
+    @Override public void addNode(IGridNode node, @Nullable CompoundTag savedData) {
+        if (node.getOwner() instanceof Provider tower) towers.put(node, tower);
     }
 
-    // Only the overworld attachment owns the live relay index. Unloaded links never force chunks.
-    public void link(Relay relay) { get(level.getServer().overworld()).links.put(relay, level); }
-    public void unlink(Relay relay) { get(level.getServer().overworld()).links.remove(relay); }
-
-    public void connect(Provider tower) {
-        providers.put(tower.position(), tower);
+    @Override public void removeNode(IGridNode node) {
+        towers.remove(node);
     }
 
-    public void disconnect(Provider tower) {
-        providers.remove(tower.position(), tower);
+    private static WirelessGrid active(@Nullable IGridNode node) {
+        return node != null && node.isActive() ? node.getGrid().getService(WirelessGrid.class) : null;
     }
 
-    public GridOverview overview(UUID player) {
-        var towers = new ArrayList<GridOverview.Tower>();
-        var edges = new ArrayList<GridOverview.Link>();
-        for (var world : level.getServer().getAllLevels()) {
-            for (var tower : get(world).providers.values()) {
-                if (!belongsTo(tower.owner(), player)) continue;
-                towers.add(new GridOverview.Tower(world.dimension().identifier().toString(),
+    public static GridOverview overview(@Nullable IGridNode node) {
+        var service = active(node);
+        var entries = new ArrayList<GridOverview.Tower>();
+        if (service != null) service.towers.forEach((source, tower) -> {
+            if (source.isActive() && tower.available())
+                entries.add(new GridOverview.Tower(source.getLevel().dimension().identifier().toString(),
                         tower.position().toShortString(), tower.tier(), tower.throughput(),
                         tower.stored().toString(), tower.capacity().toString()));
-            }
-        }
-        get(level.getServer().overworld()).links.forEach((relay, origin) -> {
-            if (!belongsTo(relay.owner(), player)) return;
-            var target = relay.target();
-            edges.add(new GridOverview.Link(origin.dimension().identifier().toString(),
-                    target == null ? "" : target.identifier().toString(), relay.tier()));
         });
-        return new GridOverview(level.dimension().identifier().toString(), towers, edges);
+        long tick = node == null ? 0 : node.getLevel().getGameTime();
+        return new GridOverview(node == null ? "" : node.getLevel().dimension().identifier().toString(), entries,
+                service == null ? "0" : service.input.total(tick), service == null ? "0" : service.output.total(tick));
     }
 
-    public List<Component> describe(UUID player) {
-        var result = new ArrayList<Component>();
-        for (var world : level.getServer().getAllLevels()) {
-            for (var tower : get(world).providers.values()) {
-                if (!belongsTo(tower.owner(), player)) continue;
-                result.add(Component.literal(world.dimension().identifier() + " [" + tower.position().toShortString() +
-                        "] " + tower.stored() + "/" + tower.capacity() + " EU, " + tower.throughput() + " EU/t, " +
-                        (tower.tier() < 0 ? "offline" : GTValues.VN[tower.tier()])));
-            }
-        }
-        get(level.getServer().overworld()).links.forEach((relay, origin) -> {
-            if (!belongsTo(relay.owner(), player)) return;
-            var target = relay.target();
-            result.add(Component.literal(origin.dimension().identifier() + " ↔ " +
-                    (target == null ? "unlinked" : target.identifier()) + " " + GTValues.VN[relay.tier()]));
-        });
-        return result;
+    public static List<Component> describe(@Nullable IGridNode node) {
+        var lines = new ArrayList<Component>();
+        if (active(node) == null) return lines;
+        var view = overview(node);
+        lines.add(Component.translatable("gtoceum_core.grid.flow", view.input(), view.output()));
+        for (var tower : view.towers())
+            lines.add(Component.literal(tower.world() + " [" + tower.position() + "] " + tower.stored() + "/" +
+                    tower.capacity() + " EU, " + tower.throughput() + " EU/t, " +
+                    (tower.tier() < 0 ? "offline" : GTValues.VN[tower.tier()])));
+        return lines;
     }
 
     public interface Provider {
         BlockPos position();
-        @Nullable MachineOwner owner();
+        default boolean available() { return true; }
         int tier();
         long throughput();
         BigInteger capacity();
@@ -148,79 +151,86 @@ public final class WirelessGrid {
                 (player.equals(owner.getPlayerUUID()) || owner.getMembers().contains(player));
     }
 
-    /** Called on the server thread. A short deposit or withdrawal charges only the EU that actually moved. */
-    public long transfer(@Nullable UUID player, int tier, long request, boolean deposit, long tick) {
-        if (player == null || MachineOwner.EMPTY.equals(player) || request <= 0) return 0;
-        long moved = local(player, tier, request, deposit, tick);
-        if (moved == request || level == null) return moved;
-        var relays = get(level.getServer().overworld()).links;
-        if (relays.isEmpty()) return moved;
-        var queue = new ArrayDeque<Route>();
-        var visited = new HashSet<ServerLevel>();
-        visited.add(level);
-        queue.add(new Route(level, List.of()));
-        while (!queue.isEmpty() && moved < request) {
-            var route = queue.remove();
-            var neighbors = new LinkedHashMap<ServerLevel, List<Leg>>();
-            relays.forEach((relay, origin) -> {
-                var key = relay.target();
-                if (key == null || !belongsTo(relay.owner(), player)) return;
-                var target = level.getServer().getLevel(key);
-                boolean forward = origin == route.world;
-                var next = forward ? target : target == route.world ? origin : null;
-                if (next != null && !visited.contains(next))
-                    neighbors.computeIfAbsent(next, ignored -> new ArrayList<>()).add(new Leg(relay, forward == deposit));
-            });
-            for (var entry : neighbors.entrySet()) {
-                var parallel = entry.getValue();
-                if (!deposit && parallel.stream().noneMatch(leg -> leg.relay.tier() >= tier)) continue;
-                var path = new ArrayList<>(route.path);
-                path.add(parallel);
-                long limit = request - moved;
-                for (var hop : path) {
-                    long available = 0;
-                    for (var leg : hop) available += Math.min(limit - available, leg.available(tick));
-                    limit = available;
-                }
-                if (limit == 0) continue;
-                visited.add(entry.getKey());
-                long sent = get(entry.getKey()).local(player, tier, limit, deposit, tick);
-                for (var hop : path) {
-                    long left = sent;
-                    for (var leg : hop) {
-                        long used = Math.min(left, leg.available(tick));
-                        leg.relay.budget().use(leg.outbound, used);
-                        left -= used;
-                    }
-                }
-                moved += sent;
-                if (moved == request) break;
-                queue.add(new Route(entry.getKey(), path));
+    static final class Offer {
+        private final WirelessGrid service;
+        private final IGridNode source;
+        private final int tier;
+        private final NotifiableEnergyContainer buffer;
+        private long remaining;
+
+        private Offer(WirelessGrid service, IGridNode source, int tier, long limit,
+                      NotifiableEnergyContainer buffer) {
+            this.service = service;
+            this.source = source;
+            this.tier = tier;
+            this.buffer = buffer;
+            remaining = Math.min(limit, buffer.getEnergyStored());
+        }
+
+        long draw(long request) {
+            if (remaining == 0 || active(source) != service) return 0;
+            long sent = -buffer.changeEnergy(-Math.min(request, remaining));
+            remaining -= sent;
+            long tick = source.getLevel().getGameTime();
+            service.input.record(tick, sent);
+            service.output.record(tick, sent);
+            return sent;
+        }
+
+        void finish() {
+            service.offers.remove(this);
+            if (remaining <= 0 || active(source) != service) return;
+            long accepted = service.route(tier, Math.min(remaining, buffer.getEnergyStored()), true,
+                    source.getLevel().getGameTime(), false);
+            if (accepted > 0) buffer.changeEnergy(-accepted);
+        }
+    }
+
+    static @Nullable Offer offer(IGridNode node, int tier, long limit,
+            NotifiableEnergyContainer buffer) {
+        var service = active(node);
+        if (service == null || buffer.getEnergyStored() <= 0) return null;
+        var offer = new Offer(service, node, tier, limit, buffer);
+        service.offers.add(offer);
+        return offer;
+    }
+
+    public static long transfer(@Nullable IGridNode node, int tier, long request, boolean deposit, long tick) {
+        var service = active(node);
+        if (service == null || request <= 0) return 0;
+        long direct = 0;
+        if (!deposit) {
+            for (var offer : service.offers) {
+                if (offer.tier >= tier) direct += offer.draw(request - direct);
+                if (direct == request) return direct;
             }
         }
-        return moved;
+        return direct + service.route(tier, request - direct, deposit, tick, false);
     }
 
-    private record Route(ServerLevel world, List<List<Leg>> path) {}
-    private record Leg(Relay relay, boolean outbound) {
-        long available(long tick) {
-            return relay.budget().available(tick, outbound, GTValues.V[relay.tier()] * 99_999_999L);
-        }
+    // Only the dedicated AE supply may use channelled storage to restart an unpowered grid.
+    static long bootstrap(IGridNode node, long request, long tick) {
+        return node.getGrid().getService(WirelessGrid.class).route(0, request, false, tick, true);
     }
 
-    private long local(UUID player, int tier, long request, boolean deposit, long tick) {
+    private long route(int tier, long request, boolean deposit, long tick, boolean bootstrap) {
+        var providers = new ArrayList<Provider>();
+        towers.forEach((source, tower) -> {
+            if ((bootstrap ? source.meetsChannelRequirements() : source.isActive()) && tower.available()) providers.add(tower);
+        });
         long moved = 0;
         for (int t = deposit ? GTValues.MAX : Math.max(0, tier); t >= 0 && t <= GTValues.MAX; t += deposit ? -1 : 1) {
-            moved += transferTier(player, t, request - moved, deposit, tick);
+            moved += transferTier(providers, t, request - moved, deposit, tick);
             if (moved == request) break;
         }
+        (deposit ? input : output).record(tick, moved);
         return moved;
     }
 
-    private long transferTier(UUID player, int tier, long request, boolean deposit, long tick) {
+    private static long transferTier(List<Provider> providers, int tier, long request, boolean deposit, long tick) {
         long allowed = 0;
-        for (Provider tower : providers.values()) {
-            if (tower.tier() != tier || !belongsTo(tower.owner(), player)) continue;
+        for (Provider tower : providers) {
+            if (tower.tier() != tier) continue;
             long available = tower.budget().available(tick, deposit, tower.throughput());
             allowed += Math.min(available, request - allowed);
             if (allowed == request) break;
@@ -228,8 +238,8 @@ public final class WirelessGrid {
         if (allowed == 0) return 0;
 
         long moved = 0;
-        for (Provider tower : providers.values()) {
-            if (tower.tier() != tier || !belongsTo(tower.owner(), player)) continue;
+        for (Provider tower : providers) {
+            if (tower.tier() != tier) continue;
             var stored = tower.stored();
             var available = deposit ? tower.capacity().subtract(stored) : stored.min(tower.capacity());
             if (available.signum() <= 0) continue;
@@ -240,9 +250,9 @@ public final class WirelessGrid {
         }
 
         long remaining = moved;
-        for (Provider tower : providers.values()) {
+        for (Provider tower : providers) {
             if (remaining == 0) break;
-            if (tower.tier() != tier || !belongsTo(tower.owner(), player)) continue;
+            if (tower.tier() != tier) continue;
             var budget = tower.budget();
             long used = Math.min(remaining, budget.available(tick, deposit, tower.throughput()));
             budget.use(deposit, used);

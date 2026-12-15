@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/opv_me_eu_output",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/opv/side"
+  }
+}

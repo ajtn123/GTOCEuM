@@ -140,6 +140,8 @@ public final class FactoryLines {
         hatch.setOwnerUUID(owner);
         var tower = MachinePortTest.buildTower(level, new BlockPos(690, 232, 710), owner);
         if (!tower.isFormed()) throw new IllegalStateException("Star tower formation");
+        var node = dev.gtoceum.core.MEGridFixture.power(level, tower);
+        dev.gtoceum.core.MEGridFixture.join(node, hatch);
         tower.store(tower.capacity());
         var fuel = recipe("annihilate_generator/infinity_antimatter_fuel_rod");
         input(star).getInventory().storage.insertItem(0, GTOItems.INFINITY_ANTIMATTER_FUEL_ROD.asStack(), false);

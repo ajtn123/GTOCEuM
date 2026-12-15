@@ -254,6 +254,7 @@ public final class MachinePortTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_brick_kiln"),
                     MachinePortTest::checkBrickKiln);
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
+            tests.register(GtoceumCore.id("gto_me_power"), WirelessRoutingTest::ports);
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_automated_scanning"), MachinePortTest::checkAutomatedScanning);
             tests.register(GtoceumCore.id("gto_supercomputing"), MachinePortTest::checkSupercomputing);
@@ -1057,14 +1058,12 @@ public final class MachinePortTest {
         helper.assertTrue(eye.isFormed(), "Eye of Harmony " + eye.getDefaultPatternState().getErrors());
         var owner = java.util.UUID.randomUUID();
         eye.setOwnerUUID(owner);
-        var account = new com.gregtechceu.gtceu.common.machine.owner.PlayerOwner(owner);
         var cost = HarmonyMachine.cost(1, 1);
-        var grid = WirelessGrid.get(helper.getLevel());
+        var grid = MEGridFixture.power(helper.getLevel(), eye);
         var provider = new WirelessGrid.Provider() {
             private java.math.BigInteger charge = cost.subtract(java.math.BigInteger.ONE);
             private final WirelessGrid.Budget limit = new WirelessGrid.Budget();
             public BlockPos position() { return eye.getBlockPos().above(40); }
-            public com.gregtechceu.gtceu.common.machine.owner.MachineOwner owner() { return account; }
             public int tier() { return GTValues.UV; }
             public long throughput() { return Long.MAX_VALUE; }
             public java.math.BigInteger capacity() { return java.math.BigInteger.valueOf(Long.MAX_VALUE); }
@@ -1086,7 +1085,10 @@ public final class MachinePortTest {
         second.data.putInt(GTORecipeDataKeys.TIER, 2);
         var logic = eye.getRecipeLogic();
         int count = HarmonyMachine.runsToAdvance(1);
-        grid.connect(provider);
+        var source = appeng.api.networking.GridHelper.createManagedNode(provider, (ownerNode, changed) -> {});
+        source.create(helper.getLevel(), provider.position());
+        appeng.api.networking.GridHelper.createConnection(grid, source.getNode());
+        MEGridFixture.boot(grid);
         try {
             input.setStackInSlot(1, new ItemStack(Items.STONE));
             for (int slot = 0; slot < output.getSlots(); slot++)
@@ -1108,7 +1110,7 @@ public final class MachinePortTest {
             helper.assertTrue(provider.stored().signum() == 0 && eye.doModifyRecipe(second) != null &&
                     output.getStackInSlot(0).getCount() == count, "Incorrect payment, output or tier advancement");
         } finally {
-            grid.disconnect(provider);
+            source.destroy();
         }
         helper.succeed();
     }
@@ -1366,12 +1368,14 @@ public final class MachinePortTest {
         hatch.setOwnerUUID(owner);
         // Exercise the generator output port without building the entire Artificial Star.
         hatch.addedToController(magnetic, DEFAULT_STRUCTURE);
+        var node = MEGridFixture.power(level, tower);
+        MEGridFixture.join(node, hatch);
         try {
             hatch.transfer();
             helper.assertTrue(hatch.energyContainer.getEnergyStored() == peak && tower.stored().equals(tower.capacity()),
                     "Full tower rejects the peak pulse without loss");
             long released = tower.throughput() / 2;
-            helper.assertTrue(WirelessGrid.get(level).transfer(owner, GTValues.LV, released, false,
+            helper.assertTrue(WirelessGrid.transfer(node, GTValues.LV, released, false,
                     level.getGameTime()) == released, "Make space in the tower");
             hatch.transfer();
             helper.assertTrue(hatch.energyContainer.getEnergyStored() == peak - released &&
@@ -2495,23 +2499,23 @@ public final class MachinePortTest {
         helper.assertTrue(tower.isFormed() && tower.tier() == GTValues.MV, "The 3x3x5 tower supplies MV");
         helper.assertTrue(tower.throughput() == 68 * 32 && tower.capacity().longValueExact() == 4 * 32 * 72000,
                 "Only LV storage and LV transfer should contribute");
-        var grid = WirelessGrid.get(level);
+        var node = MEGridFixture.power(level, tower);
         long tick = level.getGameTime();
-        helper.assertTrue(grid.transfer(owner, GTValues.HV, Long.MAX_VALUE, true, tick) == 2176 &&
-                grid.transfer(owner, GTValues.LV, 1, true, tick) == 0, "Hatches share the tower input budget");
-        helper.assertTrue(grid.transfer(owner, GTValues.HV, 1, false, tick) == 0, "No HV draw coverage");
-        helper.assertTrue(grid.transfer(java.util.UUID.randomUUID(), GTValues.LV, 1, false, tick) == 0,
-                "Other owners cannot withdraw");
+        helper.assertTrue(WirelessGrid.transfer(node, GTValues.HV, Long.MAX_VALUE, true, tick) == 2176 &&
+                WirelessGrid.transfer(node, GTValues.LV, 1, true, tick) == 0, "Hatches share the tower input budget");
+        helper.assertTrue(WirelessGrid.transfer(node, GTValues.HV, 1, false, tick) == 0, "No HV draw coverage");
+        helper.assertTrue(WirelessGrid.transfer(null, GTValues.LV, 1, false, tick) == 0,
+                "No transfer without an ME node");
         var saved = tower.saveWithFullMetadata(level.registryAccess());
         var restored = (WirelessEnergySubstationMachine) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
                 tower.getBlockPos(), tower.getBlockState(), saved, level.registryAccess());
         helper.assertTrue(restored != null && restored.stored().longValueExact() == 2176,
                 "The controller's saved charge must survive a block entity round trip");
-        helper.assertTrue(grid.transfer(owner, GTValues.LV, 2176, false, tick) == 2176,
+        helper.assertTrue(WirelessGrid.transfer(node, GTValues.LV, 2176, false, tick) == 2176,
                 "The output budget is independent of input");
         WirelessRoutingTest.check(helper, tower, owner, tick + 1);
         tower.invalidateStructure();
-        helper.assertTrue(grid.transfer(owner, GTValues.LV, 1, true, tick + 1) == 0, "No power without a tower");
+        helper.assertTrue(WirelessGrid.transfer(node, GTValues.LV, 1, true, tick + 1) == 0, "No power without a tower");
         tower.checkAndFormStructure();
         helper.assertTrue(tower.isFormed(), "The tower can reconnect");
         var portPos = new BlockPos(1, 2, 4);
@@ -2519,15 +2523,12 @@ public final class MachinePortTest {
         var port = (dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine)
                 MetaMachine.getMachine(level, helper.absolutePos(portPos));
         port.setOwnerUUID(owner);
+        MEGridFixture.join(node, port);
         port.energyContainer.changeEnergy(101);
         port.transfer();
-        helper.assertTrue(port.energyContainer.getEnergyStored() == 1 && tower.stored().longValueExact() == 90,
-                "Interface credits 90 EU and retains the fractional input");
-        port.energyContainer.changeEnergy(9);
-        port.transfer();
-        helper.assertTrue(port.energyContainer.getEnergyStored() == 0 && tower.stored().longValueExact() == 99,
-                "The 10% loss is independent of packet boundaries");
-        helper.assertTrue(grid.transfer(owner, GTValues.LV, 99, false, level.getGameTime()) == 99,
+        helper.assertTrue(port.energyContainer.getEnergyStored() == 0 && tower.stored().longValueExact() == 101,
+                "ME input delivers exact EU");
+        helper.assertTrue(WirelessGrid.transfer(node, GTValues.LV, 101, false, level.getGameTime()) == 101,
                 "Withdraw only delivered power");
 
         // Attach the parts directly so the test exercises their real tick subscriptions without a second factory.
@@ -2540,6 +2541,7 @@ public final class MachinePortTest {
         for (var hatch : List.of(sender, receiver)) {
             hatch.setOwnerUUID(owner);
             hatch.addedToController(tower, DEFAULT_STRUCTURE);
+            MEGridFixture.join(node, hatch);
         }
         var autoclavePos = b.east();
         helper.setBlock(autoclavePos, GTMachines.AUTOCLAVE[GTValues.LV].get().getBlock());
@@ -2550,6 +2552,9 @@ public final class MachinePortTest {
         var stack = WirelessReceivers.item(GTValues.LV, 1).asStack();
         helper.assertTrue(covers.placeCoverOnSide(Direction.UP, stack, cover, null), "LV receiver fits an LV machine");
         helper.assertFalse(covers.placeCoverOnSide(Direction.DOWN, stack, cover, null), "Only one receiver per machine");
+        helper.setBlock(autoclavePos.above(), WirelessReceivers.INTERFACE.get().getBlock());
+        MEGridFixture.join(node, (dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine)
+                MetaMachine.getMachine(level, helper.absolutePos(autoclavePos.above())));
         long capacity = machine.energyContainer.getEnergyCapacity();
         machine.energyContainer.changeEnergy(capacity - 32);
         receiver.setWorkingEnabled(false);

@@ -10,7 +10,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 import java.util.List;
 
-public record GridOverview(String origin, List<Tower> towers, List<Link> links) implements CustomPacketPayload {
+public record GridOverview(String origin, List<Tower> towers, String input, String output) implements CustomPacketPayload {
     public record Tower(String world, String position, int tier, long throughput, String stored, String capacity) {
         static final Codec<Tower> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("world").forGetter(Tower::world),
@@ -21,18 +21,12 @@ public record GridOverview(String origin, List<Tower> towers, List<Link> links) 
                 Codec.STRING.fieldOf("capacity").forGetter(Tower::capacity)).apply(i, Tower::new));
     }
 
-    public record Link(String from, String to, int tier) {
-        static final Codec<Link> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.STRING.fieldOf("from").forGetter(Link::from),
-                Codec.STRING.fieldOf("to").forGetter(Link::to),
-                Codec.INT.fieldOf("tier").forGetter(Link::tier)).apply(i, Link::new));
-    }
-
     private static final Type<GridOverview> TYPE = new Type<>(GtoceumCore.id("grid_overview"));
     private static final Codec<GridOverview> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("origin").forGetter(GridOverview::origin),
             Tower.CODEC.listOf().fieldOf("towers").forGetter(GridOverview::towers),
-            Link.CODEC.listOf().fieldOf("links").forGetter(GridOverview::links)).apply(i, GridOverview::new));
+            Codec.STRING.fieldOf("input").forGetter(GridOverview::input),
+            Codec.STRING.fieldOf("output").forGetter(GridOverview::output)).apply(i, GridOverview::new));
 
     @Override public Type<GridOverview> type() { return TYPE; }
 

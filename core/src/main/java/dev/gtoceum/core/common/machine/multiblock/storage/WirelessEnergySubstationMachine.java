@@ -2,17 +2,20 @@
 // src/main/java/com/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: use Modern's expandable pattern and level-local providers linked by dimension repeaters.
+// Changes: use Modern's expandable pattern and a channel-bearing ME node to expose stored EU.
 // Save EU on the controller and expose the live tower summary through the grid command.
 package dev.gtoceum.core.common.machine.multiblock.storage;
 
+import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import appeng.api.networking.IManagedGridNode;
+import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
+import dev.gtoceum.core.common.wireless.energy.MEPowerNode;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandableMultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
 
 import dev.gtoceum.core.api.machine.multiblock.TierCasings;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
@@ -36,7 +39,14 @@ import java.util.List;
 
 import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 
-public final class WirelessEnergySubstationMachine extends MultiblockControllerMachine implements WirelessGrid.Provider {
+public final class WirelessEnergySubstationMachine extends MultiblockControllerMachine implements WirelessGrid.Provider, IGridConnectedMachine {
+    @SaveField private final MEPowerNode me = attachTrait(new MEPowerNode(this));
+    private boolean online;
+
+    @Override public IManagedGridNode getMainNode() { return me.getMainNode(); }
+    @Override public boolean isOnline() { return online; }
+    @Override public void setOnline(boolean value) { online = value; }
+
     private final WirelessGrid.Budget budget = new WirelessGrid.Budget();
     private BigInteger capacity = BigInteger.ZERO;
     private int supplyTier = -1;
@@ -99,28 +109,15 @@ public final class WirelessEnergySubstationMachine extends MultiblockControllerM
         supplyTier = totals.tier();
         throughput = totals.throughput();
         capacity = totals.capacity();
-        WirelessGrid.get(level).connect(this);
-    }
-
-    @Override
-    public void invalidateStructure(String name) {
-        if (getLevel() instanceof ServerLevel level) WirelessGrid.get(level).disconnect(this);
-        super.invalidateStructure(name);
-    }
-
-    @Override
-    public void onUnload() {
-        if (getLevel() instanceof ServerLevel level) WirelessGrid.get(level).disconnect(this);
-        super.onUnload();
     }
 
     @Override public BlockPos position() { return getBlockPos(); }
-    @Override public MachineOwner owner() {
+    @Override public boolean available() {
         // A chunk can leave the live chunk map before the block entity receives onUnload.
         // Deny grid access in that interval without loading the chunk again.
-        if (!(getLevel() instanceof ServerLevel level) || !isFormed() || isRemoved()) return null;
+        if (!(getLevel() instanceof ServerLevel level) || !isFormed() || isRemoved()) return false;
         var pos = getBlockPos();
-        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null ? null : getOwner();
+        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
     }
     @Override public int tier() { return supplyTier; }
     @Override public long throughput() { return throughput; }

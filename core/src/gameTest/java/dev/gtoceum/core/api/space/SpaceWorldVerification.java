@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachi
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -97,8 +98,8 @@ public final class SpaceWorldVerification {
         var level = server.overworld();
         var pos = new BlockPos(1608, 244, 1608);
         var owner = java.util.UUID.randomUUID();
-        var other = java.util.UUID.randomUUID();
-        var grid = server.submit(() -> dev.gtoceum.core.common.wireless.energy.WirelessGrid.get(level)).join();
+
+
         var original = server.submit(() -> DysonSphere.get(level).state(level)).join();
         try {
             for (int cycle = 0; cycle < 3; cycle++) {
@@ -108,13 +109,17 @@ public final class SpaceWorldVerification {
                     level.getChunk(100, 100);
                     if (round == 0 && !MachinePortTest.buildTower(level, pos, owner).isFormed())
                         throw new IllegalStateException("Chunk test tower");
+                    if (round == 0) level.setBlockAndUpdate(pos.below(),
+                            appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
                 }).join();
                 waitForGrid(server);
+                var node = server.submit(() -> ((com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine)
+                        com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, pos)).getMainNode().getNode()).join();
                 server.submit(() -> {
                     long now = level.getGameTime();
-                    if (round > 0 && grid.transfer(owner, GTValues.LV, 1024, false, now) != 1024 ||
-                            grid.transfer(other, GTValues.LV, 1, false, now) != 0 ||
-                            grid.transfer(owner, GTValues.LV, 1024, true, now) != 1024)
+                    if (round > 0 && WirelessGrid.transfer(node, GTValues.LV, 1024, false, now) != 1024 ||
+                            WirelessGrid.transfer(null, GTValues.LV, 1, false, now) != 0 ||
+                            WirelessGrid.transfer(node, GTValues.LV, 1024, true, now) != 1024)
                         throw new IllegalStateException("Tower reconnect " + round);
                     var data = DysonSphere.get(level);
                     var state = round == 0 ? new DysonSphere.State(DysonSphere.LIMIT, 0) : data.state(level);
@@ -136,7 +141,7 @@ public final class SpaceWorldVerification {
                     java.util.concurrent.locks.LockSupport.parkNanos(100_000_000);
                 }
                 server.submit(() -> {
-                    if (grid.transfer(owner, GTValues.LV, 1, false, level.getGameTime()) != 0)
+                    if (WirelessGrid.transfer(node, GTValues.LV, 1, false, level.getGameTime()) != 0)
                         throw new IllegalStateException("Unloaded tower still available");
                 }).join();
             }

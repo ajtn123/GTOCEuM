@@ -112,7 +112,9 @@ def machines(en, zh, generated):
     call = re.compile(r'\b(?:multiblock|machine)\("([a-z0-9_]+)",\s*"((?:[^"\\]|\\.)*)"')
     chinese = {}
     chinese.update(stellar_computing_components='星际计算组件', stellar_cooling_components='星际冷却组件')
-    chinese.update(wireless_energy_interface='无线能源接口')
+    chinese.update(wireless_energy_interface='ME EU 输入接口', me_grid_supply='ME 电网供电器')
+    for tier in ('LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX'):
+        chinese[tier.lower() + '_me_eu_output'] = tier + ' ME EU 输出接口'
     chinese.update(me_craft_pattern_part_machine='ME 合成样板仓')
     chinese.update(road_of_heaven='通天之路', mega_se_mining='巨型太空电梯资源采集模块',
                    mega_se_assembler='巨型太空电梯组装模块', mega_se_assembly_line='太空电梯装配线')
@@ -394,10 +396,12 @@ def main():
     zh[f'{NS}.restricted_machine'] = '需要%s'
     zh[f'{NS}.beam.required'] = '光束 %s–%s nm，强度至少 %s'
     en[f'{NS}.wireless.channel'] = 'Wireless channel %s'
-    en[f'{NS}.grid.empty'] = 'No loaded towers or repeaters. Form a wireless energy substation to supply this dimension.'
-    zh[f'{NS}.grid.empty'] = '没有已加载的能源塔或中继器。组装无线能源变电站以向此维度供电。'
-    en[f'{NS}.grid.count'] = '%s links    %s towers    %s / %s'
-    zh[f'{NS}.grid.count'] = '%s 条连接    %s 座能源塔    %s / %s'
+    en[f'{NS}.grid.empty'] = 'No active storage arrays. Look at a connected ME power port.'
+    zh[f'{NS}.grid.empty'] = '没有可用的能源存储阵列。请看向已连接的 ME 电力接口。'
+    en[f'{NS}.grid.flow'] = 'ME grid · last 20 ticks    In %s EU    Out %s EU'
+    zh[f'{NS}.grid.flow'] = 'ME 电网 · 最近 20 刻    输入 %s EU    输出 %s EU'
+    en[f'{NS}.grid.count'] = '%s arrays    %s / %s'
+    zh[f'{NS}.grid.count'] = '%s 座存储阵列    %s / %s'
     zh[f'{NS}.wireless.channel'] = '无线频道 %s'
     en[f'{NS}.flotation.repeat'] = 'Repeat recipes across threads %s'
     zh[f'{NS}.flotation.repeat'] = '多线程重复配方 %s'
@@ -448,6 +452,22 @@ def main():
     en[f'itemGroup.{NS}.block'], zh[f'itemGroup.{NS}.block'] = 'GTOCEuM Core | Blocks', 'GTOCEuM 核心 | 方块'
     en[f'itemGroup.{NS}.item'], zh[f'itemGroup.{NS}.item'] = 'GTOCEuM Core | Items', 'GTOCEuM 核心 | 物品'
     en[f'itemGroup.{NS}.machine'], zh[f'itemGroup.{NS}.machine'] = 'GTOCEuM Core | Machines', 'GTOCEuM 核心 | 机器'
+    # Preserve registry IDs and saves while describing the new ME endpoints.
+    for key in list(en):
+        if 'wireless_' not in key:
+            continue
+        en[key] = en[key].replace('Wireless Energy', 'ME Energy').replace('Wireless Dynamo', 'ME Dynamo')
+        if key in zh:
+            zh[key] = zh[key].replace('无线能源', 'ME 能源').replace('无线动力', 'ME 动力')
+    for name, english_name, chinese_name in (
+            ('wireless_energy_interface', 'ME EU Input Interface', 'ME EU 输入接口'),
+            ('wireless_energy_substation', 'ME Energy Storage Array', 'ME 能源存储阵列'),
+            ('wireless_dimension_repeater', 'ME Energy Monitor', 'ME 能源监视器'),
+            ('me_grid_supply', 'ME Grid Power Supply', 'ME 电网供电器')):
+        key = f'block.{NS}.{name}'
+        en[key], zh[key] = english_name, chinese_name
+    for tier in ('LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX'):
+        en[f'block.{NS}.{tier.lower()}_me_eu_output'] = tier + ' ME EU Output Interface'
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in (('en_us', en), ('zh_cn', zh)):
         text = json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n'

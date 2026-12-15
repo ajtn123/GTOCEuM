@@ -1,7 +1,7 @@
 {
   "type": "minecraft:function",
   "environment": "minecraft:default",
-  "structure": "gtoceum_core:machine_room",
-  "max_ticks": 60,
+  "structure": "gtoceum_core:reactor_room",
+  "max_ticks": 160,
   "function": "gtoceum_core:gto_wireless_energy"
 }

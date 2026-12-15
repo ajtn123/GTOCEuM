@@ -8,7 +8,7 @@ import dev.gtoceum.core.common.machine.multiblock.storage.WirelessDimensionRepea
 import dev.gtoceum.core.common.wireless.energy.WirelessDispatch;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.DimensionArgument;
+import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.BlockHitResult;
@@ -26,39 +26,25 @@ public final class WirelessCommand {
         return machine != null && WirelessGrid.belongsTo(machine.getOwner(), player.getUUID()) ? machine : null;
     }
 
+    private static appeng.api.networking.IGridNode node(ServerPlayer player) {
+        var machine = selected(player);
+        if (machine instanceof WirelessDimensionRepeaterMachine monitor && !monitor.isFormed()) return null;
+        return machine instanceof IGridConnectedMachine port ? port.getMainNode().getNode() : null;
+    }
+
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         var command = Commands.literal("gto_grid").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
-            var lines = WirelessGrid.get(player.level()).describe(player.getUUID());
-            if (lines.isEmpty()) player.sendSystemMessage(Component.literal("No active towers or dimension repeaters."));
+            var lines = WirelessGrid.describe(node(player));
+            if (lines.isEmpty()) player.sendSystemMessage(Component.literal("Look at a connected ME machine with active EU storage."));
             lines.forEach(player::sendSystemMessage);
             return lines.size();
         });
         command.then(Commands.literal("map").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
-                    WirelessGrid.get(player.level()).overview(player.getUUID()));
-            return 1;
-        }));
-        command.then(Commands.literal("link").then(Commands.argument("target", DimensionArgument.dimension())
-                .executes(ctx -> {
-                    var player = ctx.getSource().getPlayerOrException();
-                    var target = DimensionArgument.getDimension(ctx, "target");
-                    if (!(selected(player) instanceof WirelessDimensionRepeaterMachine relay) ||
-                            !relay.isFormed() || target == player.level()) {
-                        ctx.getSource().sendFailure(Component.literal("Target another dimension while looking at your team's formed repeater."));
-                        return 0;
-                    }
-                    relay.target(target.dimension());
-                    player.sendSystemMessage(Component.literal("Linked to " + target.dimension().identifier()));
-                    return 1;
-                })));
-        command.then(Commands.literal("unlink").executes(ctx -> {
-            var player = ctx.getSource().getPlayerOrException();
-            if (!(selected(player) instanceof WirelessDimensionRepeaterMachine relay)) return 0;
-            relay.target(null);
-            player.sendSystemMessage(Component.literal("Dimension repeater disconnected."));
+                    WirelessGrid.overview(node(player)));
             return 1;
         }));
         command.then(Commands.literal("priority").then(Commands.argument("value", IntegerArgumentType.integer(0, 4))
@@ -70,7 +56,7 @@ public final class WirelessCommand {
                                     .filter(WirelessDispatch.Port.class::isInstance).map(WirelessDispatch.Port.class::cast)
                                     .findFirst().orElse(null);
                     if (port == null) {
-                        ctx.getSource().sendFailure(Component.literal("Look at your team's wireless hatch or receiver."));
+                        ctx.getSource().sendFailure(Component.literal("Look at your team's ME power port or receiver."));
                         return 0;
                     }
                     port.priority(IntegerArgumentType.getInteger(ctx, "value"));

@@ -33,7 +33,14 @@ public final class GridLoginTest {
             level.setChunkForced(x, 20, true);
             if (!MachinePortTest.buildTower(level, new BlockPos(x * 16 + 8, 240, 328), player.getUUID()).isFormed())
                 throw new IllegalStateException("Multiplayer tower formation");
+            level.setBlockAndUpdate(new BlockPos(x * 16 + 8, 239, 328),
+                    appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
         }
+    }
+
+    private static appeng.api.networking.IGridNode node(net.minecraft.server.level.ServerLevel level, int x) {
+        var machine = com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, new BlockPos(x * 16 + 8, 240, 328));
+        return ((com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine) machine).getMainNode().getNode();
     }
 
     @SubscribeEvent
@@ -48,23 +55,25 @@ public final class GridLoginTest {
         var owners = visits.keySet().iterator();
         var first = owners.next();
         var second = owners.next();
-        var grid = WirelessGrid.get(server.overworld());
+        var a = node(server.overworld(), 21);
+        var b = node(server.overworld(), 22);
+        if (a == null || b == null || !a.isActive() || !b.isActive()) return;
         long now = server.overworld().getGameTime();
         var player = server.getPlayerList().getPlayer(first);
         if (server.getPlayerList().getPlayer(second) == null) return;
-        if (grid.transfer(second, GTValues.LV, 333, true, now) != 333 ||
-                grid.transfer(second, GTValues.LV, 334, false, now) != 333)
+        if (WirelessGrid.transfer(b, GTValues.LV, 333, true, now) != 333 ||
+                WirelessGrid.transfer(b, GTValues.LV, 334, false, now) != 333)
             throw new IllegalStateException("Second team balance");
         if (!returning) {
             if (player == null || player.tickCount < 40 || !player.connection.hasClientLoaded() ||
                     !server.getPlayerList().getPlayer(second).connection.hasClientLoaded()) return;
-            if (grid.transfer(first, GTValues.LV, 700, true, now) != 700) throw new IllegalStateException("Deposit");
+            if (WirelessGrid.transfer(a, GTValues.LV, 700, true, now) != 700) throw new IllegalStateException("Deposit");
             returning = true;
             player.connection.disconnect(Component.literal("Grid rejoin"));
             return;
         }
         if (player == null || visits.get(first) < 2) return;
-        if (recovered == 0 && grid.transfer(first, GTValues.LV, 701, false, now) != 700)
+        if (recovered == 0 && WirelessGrid.transfer(a, GTValues.LV, 701, false, now) != 700)
             throw new IllegalStateException("Lost or duplicated charge after login");
         if (++recovered == 100) {
             GtoceumCore.LOGGER.info("Multiplayer grid reconnect passed");

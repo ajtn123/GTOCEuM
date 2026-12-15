@@ -92,6 +92,7 @@ src/main/resources/assets/gtoceum_core/blockstates/ev_drone_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/ev_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_rocket_engine.json
@@ -164,6 +165,7 @@ src/main/resources/assets/gtoceum_core/blockstates/hv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/blockstates/hv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/hv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_rolling.json
@@ -213,6 +215,7 @@ src/main/resources/assets/gtoceum_core/blockstates/iv_drone_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/iv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_processing_array.json
@@ -300,6 +303,7 @@ src/main/resources/assets/gtoceum_core/blockstates/luv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/luv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_processing_array.json
@@ -346,6 +350,7 @@ src/main/resources/assets/gtoceum_core/blockstates/lv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/blockstates/lv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/lv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_rolling.json
@@ -382,6 +387,7 @@ src/main/resources/assets/gtoceum_core/blockstates/max_4194304a_laser_target_hat
 src/main/resources/assets/gtoceum_core/blockstates/max_65536a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/max_65536a_laser_target_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/max_accelerate_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/max_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/max_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/max_neutron_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/max_overclock_hatch.json
@@ -415,6 +421,7 @@ src/main/resources/assets/gtoceum_core/blockstates/max_wireless_output_hatch_4a.
 src/main/resources/assets/gtoceum_core/blockstates/max_wireless_output_hatch_64a.json
 src/main/resources/assets/gtoceum_core/blockstates/max_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/blockstates/me_craft_pattern_part_machine.json
+src/main/resources/assets/gtoceum_core/blockstates/me_grid_supply.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_brewer.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_se_assembler.json
@@ -438,6 +445,7 @@ src/main/resources/assets/gtoceum_core/blockstates/mv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/blockstates/mv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/mv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_rolling.json
@@ -486,6 +494,7 @@ src/main/resources/assets/gtoceum_core/blockstates/opv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/opv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_parallel_hatch.json
@@ -637,6 +646,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uev_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uev_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_parallel_hatch.json
@@ -691,6 +701,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uhv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uhv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_parallel_hatch.json
@@ -745,6 +756,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uiv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uiv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_parallel_hatch.json
@@ -810,6 +822,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_programmablec_hatch.json
@@ -863,6 +876,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uxv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uxv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_parallel_hatch.json
@@ -939,6 +953,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/zpm_me_eu_output.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_programmablec_hatch.json
@@ -1065,6 +1080,7 @@ src/main/resources/assets/gtoceum_core/items/ev_drone_hatch.json
 src/main/resources/assets/gtoceum_core/items/ev_laminator.json
 src/main/resources/assets/gtoceum_core/items/ev_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/ev_loom.json
+src/main/resources/assets/gtoceum_core/items/ev_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/ev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/ev_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/ev_rocket_engine.json
@@ -1137,6 +1153,7 @@ src/main/resources/assets/gtoceum_core/items/hv_energy_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/hv_laminator.json
 src/main/resources/assets/gtoceum_core/items/hv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/hv_loom.json
+src/main/resources/assets/gtoceum_core/items/hv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/hv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/hv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/hv_rolling.json
@@ -1186,6 +1203,7 @@ src/main/resources/assets/gtoceum_core/items/iv_drone_hatch.json
 src/main/resources/assets/gtoceum_core/items/iv_laminator.json
 src/main/resources/assets/gtoceum_core/items/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/iv_loom.json
+src/main/resources/assets/gtoceum_core/items/iv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/items/iv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/iv_processing_array.json
@@ -1273,6 +1291,7 @@ src/main/resources/assets/gtoceum_core/items/luv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/luv_laminator.json
 src/main/resources/assets/gtoceum_core/items/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/luv_loom.json
+src/main/resources/assets/gtoceum_core/items/luv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/items/luv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/luv_processing_array.json
@@ -1319,6 +1338,7 @@ src/main/resources/assets/gtoceum_core/items/lv_energy_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/lv_laminator.json
 src/main/resources/assets/gtoceum_core/items/lv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/lv_loom.json
+src/main/resources/assets/gtoceum_core/items/lv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/lv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/lv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/lv_rolling.json
@@ -1355,6 +1375,7 @@ src/main/resources/assets/gtoceum_core/items/max_4194304a_laser_target_hatch.jso
 src/main/resources/assets/gtoceum_core/items/max_65536a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/items/max_65536a_laser_target_hatch.json
 src/main/resources/assets/gtoceum_core/items/max_accelerate_hatch.json
+src/main/resources/assets/gtoceum_core/items/max_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/max_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/max_neutron_compressor.json
 src/main/resources/assets/gtoceum_core/items/max_overclock_hatch.json
@@ -1388,6 +1409,7 @@ src/main/resources/assets/gtoceum_core/items/max_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/max_wireless_output_hatch_64a.json
 src/main/resources/assets/gtoceum_core/items/max_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/items/me_craft_pattern_part_machine.json
+src/main/resources/assets/gtoceum_core/items/me_grid_supply.json
 src/main/resources/assets/gtoceum_core/items/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/items/mega_brewer.json
 src/main/resources/assets/gtoceum_core/items/mega_se_assembler.json
@@ -1411,6 +1433,7 @@ src/main/resources/assets/gtoceum_core/items/mv_energy_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/mv_laminator.json
 src/main/resources/assets/gtoceum_core/items/mv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/mv_loom.json
+src/main/resources/assets/gtoceum_core/items/mv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/mv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/mv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/mv_rolling.json
@@ -1459,6 +1482,7 @@ src/main/resources/assets/gtoceum_core/items/opv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/opv_laminator.json
 src/main/resources/assets/gtoceum_core/items/opv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/opv_loom.json
+src/main/resources/assets/gtoceum_core/items/opv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/opv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/items/opv_parallel_hatch.json
@@ -1610,6 +1634,7 @@ src/main/resources/assets/gtoceum_core/items/uev_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uev_laminator.json
 src/main/resources/assets/gtoceum_core/items/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uev_loom.json
+src/main/resources/assets/gtoceum_core/items/uev_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/uev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/uev_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/items/uev_parallel_hatch.json
@@ -1664,6 +1689,7 @@ src/main/resources/assets/gtoceum_core/items/uhv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uhv_loom.json
+src/main/resources/assets/gtoceum_core/items/uhv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/uhv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/uhv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/items/uhv_parallel_hatch.json
@@ -1718,6 +1744,7 @@ src/main/resources/assets/gtoceum_core/items/uiv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uiv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uiv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uiv_loom.json
+src/main/resources/assets/gtoceum_core/items/uiv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/uiv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/uiv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/items/uiv_parallel_hatch.json
@@ -1783,6 +1810,7 @@ src/main/resources/assets/gtoceum_core/items/uv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uv_loom.json
+src/main/resources/assets/gtoceum_core/items/uv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/uv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/uv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/items/uv_programmablec_hatch.json
@@ -1836,6 +1864,7 @@ src/main/resources/assets/gtoceum_core/items/uxv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uxv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uxv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uxv_loom.json
+src/main/resources/assets/gtoceum_core/items/uxv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/uxv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/uxv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/items/uxv_parallel_hatch.json
@@ -1912,6 +1941,7 @@ src/main/resources/assets/gtoceum_core/items/zpm_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/zpm_laminator.json
 src/main/resources/assets/gtoceum_core/items/zpm_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/zpm_loom.json
+src/main/resources/assets/gtoceum_core/items/zpm_me_eu_output.json
 src/main/resources/assets/gtoceum_core/items/zpm_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/items/zpm_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/items/zpm_programmablec_hatch.json
@@ -2342,6 +2372,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ev_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ev_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_programmablec_hatch.json
@@ -2617,6 +2649,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/hv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/hv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_programmablec_hatch.json
@@ -2780,6 +2814,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_naquadah_reactor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_naquadah_reactor/part_1.json
@@ -3076,6 +3112,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_naquadah_reactor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_naquadah_reactor/part_1.json
@@ -3210,6 +3248,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_programmablec_hatch.json
@@ -3324,6 +3364,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/max_accelerate_hatch
 src/main/resources/assets/gtoceum_core/models/block/machine/max_accelerate_hatch/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/max_accelerate_hatch/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/max_accelerate_hatch/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/max_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/max_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/max_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/max_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/max_neutron_compressor.json
@@ -3402,6 +3444,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/max_wireless_output_
 src/main/resources/assets/gtoceum_core/models/block/machine/max_wireless_output_hatch_65536a/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/me_craft_pattern_part_machine.json
 src/main/resources/assets/gtoceum_core/models/block/machine/me_craft_pattern_part_machine/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/me_grid_supply.json
+src/main/resources/assets/gtoceum_core/models/block/machine/me_grid_supply/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_bath_tank/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_bath_tank/part_1.json
@@ -3505,6 +3549,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_programmablec_hatch.json
@@ -3667,6 +3713,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/opv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/opv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_overclock_hatch.json
@@ -4235,6 +4283,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uev_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uev_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_overclock_hatch.json
@@ -4385,6 +4435,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uhv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uhv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_overclock_hatch.json
@@ -4535,6 +4587,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uiv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uiv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_overclock_hatch.json
@@ -4737,6 +4791,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_overclock_hatch.json
@@ -4882,6 +4938,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uxv_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uxv_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_neutron_accelerator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_overclock_hatch.json
@@ -5103,6 +5161,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/zpm_me_eu_output.json
+src/main/resources/assets/gtoceum_core/models/block/machine/zpm_me_eu_output/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_naquadah_reactor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_naquadah_reactor/part_1.json
@@ -5273,6 +5333,7 @@ src/main/resources/assets/gtoceum_core/models/item/ev_drone_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/ev_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/ev_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/ev_loom.json
+src/main/resources/assets/gtoceum_core/models/item/ev_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/ev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/ev_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/ev_rocket_engine.json
@@ -5345,6 +5406,7 @@ src/main/resources/assets/gtoceum_core/models/item/hv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/models/item/hv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/hv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/hv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/hv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/hv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/hv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/hv_rolling.json
@@ -5394,6 +5456,7 @@ src/main/resources/assets/gtoceum_core/models/item/iv_drone_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/iv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/iv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/iv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/iv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/iv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/iv_processing_array.json
@@ -5481,6 +5544,7 @@ src/main/resources/assets/gtoceum_core/models/item/luv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/luv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/luv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/luv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/luv_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/luv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/luv_processing_array.json
@@ -5527,6 +5591,7 @@ src/main/resources/assets/gtoceum_core/models/item/lv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/models/item/lv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/lv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/lv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/lv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/lv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/lv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lv_rolling.json
@@ -5563,6 +5628,7 @@ src/main/resources/assets/gtoceum_core/models/item/max_4194304a_laser_target_hat
 src/main/resources/assets/gtoceum_core/models/item/max_65536a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/max_65536a_laser_target_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/max_accelerate_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/max_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/max_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/max_neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/max_overclock_hatch.json
@@ -5596,6 +5662,7 @@ src/main/resources/assets/gtoceum_core/models/item/max_wireless_output_hatch_4a.
 src/main/resources/assets/gtoceum_core/models/item/max_wireless_output_hatch_64a.json
 src/main/resources/assets/gtoceum_core/models/item/max_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/models/item/me_craft_pattern_part_machine.json
+src/main/resources/assets/gtoceum_core/models/item/me_grid_supply.json
 src/main/resources/assets/gtoceum_core/models/item/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/item/mega_brewer.json
 src/main/resources/assets/gtoceum_core/models/item/mega_se_assembler.json
@@ -5619,6 +5686,7 @@ src/main/resources/assets/gtoceum_core/models/item/mv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/models/item/mv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/mv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/mv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/mv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/mv_rolling.json
@@ -5667,6 +5735,7 @@ src/main/resources/assets/gtoceum_core/models/item/opv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/opv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/opv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/opv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/opv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/opv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/opv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/opv_parallel_hatch.json
@@ -5818,6 +5887,7 @@ src/main/resources/assets/gtoceum_core/models/item/uev_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uev_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uev_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/uev_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uev_parallel_hatch.json
@@ -5872,6 +5942,7 @@ src/main/resources/assets/gtoceum_core/models/item/uhv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uhv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_parallel_hatch.json
@@ -5926,6 +5997,7 @@ src/main/resources/assets/gtoceum_core/models/item/uiv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uiv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_parallel_hatch.json
@@ -5991,6 +6063,7 @@ src/main/resources/assets/gtoceum_core/models/item/uv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/uv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/uv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uv_programmablec_hatch.json
@@ -6044,6 +6117,7 @@ src/main/resources/assets/gtoceum_core/models/item/uxv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uxv_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_overclock_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_parallel_hatch.json
@@ -6120,6 +6194,7 @@ src/main/resources/assets/gtoceum_core/models/item/zpm_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_loom.json
+src/main/resources/assets/gtoceum_core/models/item/zpm_me_eu_output.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_naquadah_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_neutron_accelerator.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_programmablec_hatch.json

@@ -38,6 +38,7 @@ final class FactoryRestart {
         if (!MachinePortTest.buildTower(level, TOWER, OWNER).isFormed() ||
                 !VaultTest.build(level, VAULT, MultiBlockG.GENERAL_VAULT.get()).isFormed())
             throw new IllegalStateException("Restart fixtures did not form");
+        level.setBlockAndUpdate(TOWER.below(), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
         level.setBlockAndUpdate(VAULT.south(3), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
     }
 
@@ -58,10 +59,10 @@ final class FactoryRestart {
         } else {
             sphere.update(level, expectedSphere);
         }
-        var grid = WirelessGrid.get(level);
+        var node = ((com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine) MetaMachine.getMachine(level, TOWER)).getMainNode().getNode();
         long tick = level.getGameTime();
-        if (grid.transfer(OWNER, GTValues.LV, 2176, !restart, tick) != 2176 ||
-                restart && grid.transfer(OWNER, GTValues.LV, 1, false, tick + 1) != 0)
+        if (WirelessGrid.transfer(node, GTValues.LV, 2176, !restart, tick) != 2176 ||
+                restart && WirelessGrid.transfer(node, GTValues.LV, 1, false, tick + 1) != 0)
             throw new IllegalStateException("Tower ownership, charge or reconnection failed");
         var hatch = (MEStorageHatch) MetaMachine.getMachine(level, VAULT.south(2));
         if (hatch == null || !hatch.isOnline()) throw new IllegalStateException("Vault is offline");

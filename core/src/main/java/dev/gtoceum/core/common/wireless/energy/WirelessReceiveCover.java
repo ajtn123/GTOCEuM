@@ -2,7 +2,7 @@
 // src/main/java/com/gtocore/common/wireless/energy/WirelessReceiveCover.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: queue transfers by priority on the host's team grid and retain partial packets.
+// Changes: queue transfers by priority from the attached ME node and retain partial packets.
 package dev.gtoceum.core.common.wireless.energy;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -95,7 +95,10 @@ public final class WirelessReceiveCover extends CoverBehavior implements Wireles
         long need = Math.min(rate, target.getEnergyCapacity() - target.getEnergyStored());
         if (need < voltage) return;
         if (carry < need) {
-            carry += WirelessGrid.get(level).transfer(host.getOwnerUUID(), tier, need - carry, false, level.getGameTime());
+            var adjacent = host.getBlockPos().relative(attachedSide);
+            if (!level.hasChunkAt(adjacent)) return;
+            var node = appeng.api.networking.GridHelper.getExposedNode(level, adjacent, attachedSide.getOpposite());
+            carry += WirelessGrid.transfer(node, tier, need - carry, false, level.getGameTime());
         }
         // Battery buffers account for their cells in acceptEnergyFromNetwork. Keep partial packets for next tick.
         if (carry >= voltage) carry -= voltage * target.acceptEnergyFromNetwork(null, voltage, carry / voltage);
