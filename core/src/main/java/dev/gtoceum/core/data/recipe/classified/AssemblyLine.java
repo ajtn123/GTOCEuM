@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblyLine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 117 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 113 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -889,9 +889,73 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("energy_io10")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("power_module_3"))
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_2.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 2)
+                .inputItems(GTItems.CONVEYOR_MODULE_UV, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UEV)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Quantanium, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TitanSteel, 6)
+                .inputFluids(GTOMaterials.Indalloy140, 864)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Californium, 1152)
+                .inputFluids(GTMaterials.Lubricant, 2304)
+                .outputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_3.asItem())
+                .EUt(491520)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator3")))
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("power_module_2"))
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_1.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 2)
+                .inputItems(GTItems.CONVEYOR_MODULE_ZPM, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV)
+                .inputItems(TagPrefix.gearSmall, GTMaterials.Neutronium, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.FluxedElectrum, 6)
+                .inputFluids(GTOMaterials.Indalloy140, 864)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Berkelium, 1152)
+                .inputFluids(GTMaterials.Lubricant, 2304)
+                .outputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_2.asItem())
+                .EUt(122880)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator2")))
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("power_module_5"))
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_4.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 2)
+                .inputItems(GTItems.CONVEYOR_MODULE_UEV, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UXV)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Vibramantium)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CelestialTungsten, 6)
+                .inputFluids(GTOMaterials.Indalloy140, 864)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Mendelevium, 1152)
+                .inputFluids(GTMaterials.Lubricant, 2304)
+                .outputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_5.asItem())
+                .EUt(7864320)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator5")))
+                .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("power_module_4"))
+                .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_3.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 2)
+                .inputItems(GTItems.CONVEYOR_MODULE_UHV, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UIV)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Infuscolium, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Uruium, 6)
+                .inputFluids(GTOMaterials.Indalloy140, 864)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Fermium, 1152)
+                .inputFluids(GTMaterials.Lubricant, 2304)
+                .outputItems(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_4.asItem())
+                .EUt(1966080)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator4")))
+                .save(CoreRecipes.output());
 
 
 

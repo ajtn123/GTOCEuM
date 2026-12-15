@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625:
 // src/main/java/com/gtocore/data/techtree/{BaseNodes,ComponentNodes,EnergyNodes,MachinesNode,SpaceNodes}.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -41,6 +41,14 @@ final class ResearchBranches {
                 () -> materialKey(GTOMaterials.StellarEnergyRocketFuel.get()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 180L));
         var SpaceElevator = ResearchNode.register("space_elevator", 2, 64 * 20 * 1200L, 0.92f,
                 () -> itemKey(GTItems.GRAVITATION_ENGINE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 400L), SuperRocketTech);
+        var SpaceElevator2 = ResearchNode.register("space_elevator2", 3, 512 * 20 * 1200L, 0.92f,
+                () -> itemKey(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_1.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 1920L), SpaceElevator);
+        var SpaceElevator3 = ResearchNode.register("space_elevator3", 3, 512 * 20 * 2400L, 0.92f,
+                () -> itemKey(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_2.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 7680L), SpaceElevator2);
+        var SpaceElevator4 = ResearchNode.register("space_elevator4", 4, 512 * 20 * 4800L, 0.92f,
+                () -> itemKey(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_3.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 15360L), SpaceElevator3);
+        var SpaceElevator5 = ResearchNode.register("space_elevator5", 4, 512 * 20 * 9600L, 0.92f,
+                () -> itemKey(GTOBlocks.SPACE_ELEVATOR_POWER_MODULE_4.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 25600L), SpaceElevator4);
         var SupercriticalPhaseBasicResearch = ResearchNode.register("supercritical_phase_basic_research", 0, 32 * 20 * 300L, 1.0F,
                 () -> materialKey(GTOMaterials.SupercriticalSteam.get()), ResearchPoints.EMPTY);
         var WetwareTech = ResearchNode.register("wetware_tech", 1, 64 * 20 * 120L, 0.92f,
