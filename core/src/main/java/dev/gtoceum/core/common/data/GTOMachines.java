@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 51 machines, 86 builder calls and 4 other statements.
+// - Left out until what they use is ported: 49 machines, 90 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -28,6 +28,7 @@ import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
 import dev.gtoceum.core.common.machine.electric.beam.*;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.miner.SingleDigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.part.*;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.*;
 import dev.gtoceum.core.common.machine.multiblock.part.voiding.*;
@@ -743,6 +744,12 @@ public final class GTOMachines {
             .tier(UEV)
             .register();
 
+    public static final MachineEntry<MachineDefinition> WIRELESS_ENERGY_INTERFACE_HATCH = machine("wireless_energy_interface_hatch", "无线能源接口仓", info -> new dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch(info, GTValues.MAX, IO.OUT, 1048576))
+            .allRotation()
+            .renderer(() -> new OverlayTieredMachineRenderer(MAX, GTCEu.id("block/machine/part/energy_hatch.input")))
+            .tier(MAX)
+            .register();
+
     private static final VoxelShape SLOT_MACHINE_SHAPE = Shapes.or(
             Shapes.box(0, 0, 0, 1, 2 / 16.0, 1),
             Shapes.box(1 / 16.0, 2 / 16.0, 1 / 16.0, 15 / 16.0, 17 / 16.0, 15 / 16.0),
@@ -757,6 +764,15 @@ public final class GTOMachines {
             Shapes.box(1 / 16.0, 17 / 16.0, 1 / 16.0, 15 / 16.0, 23 / 16.0, 15 / 16.0),
             Shapes.box(1.25 / 16.0, 17.75 / 16.0, -0.5 / 16.0, 14.75 / 16.0, 21.75 / 16.0, 0.6 / 16.0),
             Shapes.box(0.5 / 16.0, 23 / 16.0, 0.5 / 16.0, 15.5 / 16.0, 24.5 / 16.0, 15.5 / 16.0));
+
+    public static final MachineEntry<MachineDefinition>[] DIGITAL_MINER = registerTieredMachines("digital_miner", tier -> "%s数字型采矿机%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]), SingleDigitalMiner::new,
+            (tier, builder) -> builder
+                    .langValue("%s DIGITAL_MINER%s".formatted(VLVH[tier], VLVT[tier]))
+                    .nonYAxisRotation()
+                    .recipeType(GTRecipeTypes.DUMMY_RECIPES)
+                    .workableTieredHullRenderer(GTCEu.id("block/machines/miner"))
+                    .register(),
+            LV, MV, HV);
 
     public static final MachineEntry<MachineDefinition> BEAM_ACCESS_HATCH = machine("beam_access_hatch", "光束接入仓", BeamAccessPartMachine::new)
             .allRotation()

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 7 machines and 33 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 6 machines and 34 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -25,6 +25,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.Bioche
 
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegratedMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesModuleMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.AdvancedInfiniteDrillMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 
@@ -746,6 +747,38 @@ public final class MultiBlockC {
                             .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_INFINITE_DRILLER = multiblock("advanced_infinite_driller", "进阶无尽钻机", AdvancedInfiniteDrillMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .laserTooltips()
+            .block(GTOBlocks.HYPER_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("advanced_infinite_driller").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('B', blocks(GTOBlocks.HYPER_CORE.get()))
+                            .wherePart('C', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(abilities(INPUT_LASER).setMaxGlobalLimited(1)))
+                            .where('D', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('E', blocks(GCYMBlocks.HEAT_VENT.get()))
+                            .where('F', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .wherePart('G', abilities(EXPORT_FLUIDS))
+                            .where('H', blocks(GTOBlocks.RESTRAINT_DEVICE.get()))
+                            .where('I', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('J', GTOPredicates.frame(GTOMaterials.Amprosium))
+                            .where('K', blocks(GTOBlocks.DIMENSIONAL_BRIDGE_CASING.get()))
+                            .where('L', blocks(GTOBlocks.MACHINE_CASING_GRINDING_HEAD.get()))
+                            .where('M', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTMaterials.Vanadium)))
+                            .where('N', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('O', controller(definition))
+                            .where('P', blocks(GTOBlocks.NAQUADRIATICTARANIUM_COIL_BLOCK.get())))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fluid_drilling_rig"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_COMPRESSOR = multiblock("neutron_compressor", "中子态素压缩机", ElectricMultiblockMachine::new)

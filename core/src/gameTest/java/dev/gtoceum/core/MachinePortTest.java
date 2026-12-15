@@ -102,6 +102,7 @@ import dev.gtoceum.core.common.data.machines.MultiBlockB;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.data.machines.MultiBlockF;
 import dev.gtoceum.core.common.block.CleanroomFilterType;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -243,6 +244,13 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_automated_scanning"), MachinePortTest::checkAutomatedScanning);
             tests.register(GtoceumCore.id("gto_supercomputing"), MachinePortTest::checkSupercomputing);
+            tests.register(GtoceumCore.id("gto_void_extraction"), MachinePortTest::checkVoidExtraction);
+            tests.register(GtoceumCore.id("gto_reactors"), MachinePortTest::checkReactors);
+            tests.register(GtoceumCore.id("gto_plant_extensions"), MachinePortTest::checkPlantExtensions);
+            tests.register(GtoceumCore.id("gto_infinite_drilling"), MachinePortTest::checkDrilling);
+            tests.register(GtoceumCore.id("gto_drones"), MachinePortTest::checkDrones);
+            tests.register(GtoceumCore.id("gto_heat_exchange"), MachinePortTest::checkExchange);
+            tests.register(GtoceumCore.id("gto_craft_hatch"), dev.gtoceum.core.ae.AssemblerTest::hatch);
             tests.register(GtoceumCore.id("gto_electrochemistry"), MachinePortTest::checkElectrochemistry);
             tests.register(GtoceumCore.id("gto_electrochemical_workstation"), MachinePortTest::checkWorkstation);
             tests.register(GtoceumCore.id("gto_programmable_inputs"), MachinePortTest::checkProgrammableInputs);
@@ -1107,6 +1115,197 @@ public final class MachinePortTest {
         helper.setBlock(pos, GTMachines.SCANNER[GTValues.LuV].get().getBlock());
         // WorkableTieredMachine attaches the scanner's recipe handlers during onLoad.
         helper.runAfterDelay(2, () -> checkResearch(helper, pos));
+    }
+
+    private static void checkPlantExtensions(GameTestHelper helper) {
+        var plant = (dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingPlantMachine)
+                form(helper, MultiBlockD.PROCESSING_PLANT.get(), new BlockPos(6, 8, 6));
+        helper.assertTrue(plant.isFormed() && plant.getTier() > 0 && plant.getParallelLimit() == 8L * plant.getTier(),
+                "Extended plant tier=" + plant.getTier() + " parallel=" + plant.getParallelLimit()
+                        + " errors=" + plant.getDefaultPatternState().getErrors());
+        var cooler = (dev.gtoceum.core.common.machine.multiblock.electric.processing.CompoundExtremeCoolingMachine)
+                form(helper, MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get(), new BlockPos(42, 14, 37));
+        helper.assertTrue(cooler.hasWings() && cooler.getDefinition().getRecipeTypes().length == 3,
+                "Cooling wings and three modes required " + cooler.getDefaultPatternState().getErrors());
+        helper.succeed();
+    }
+
+    private static void checkReactors(GameTestHelper helper) {
+        var reactor = (dev.gtoceum.core.common.machine.multiblock.electric.FissionReactorMachine)
+                form(helper, MultiBlockD.FISSION_REACTOR.get(), new BlockPos(10, 10, 10));
+        var level = helper.getLevel();
+        var job = recipe(helper, "fission_reactor/reactor_uranium_dual");
+        helper.assertTrue(reactor.isFormed() && reactor.doModifyRecipe(job) == null, "Empty reactor formed="
+                + reactor.isFormed() + " limit=" + reactor.getParallelLimit() + " errors="
+                + reactor.getDefaultPatternState().getErrors());
+        var interior = reactor.getDefaultPatternState().getCache().long2ObjectEntrySet().stream()
+                .filter(entry -> entry.getValue().getBlockState().isAir())
+                .map(entry -> BlockPos.of(entry.getLongKey())).collect(java.util.stream.Collectors.toSet());
+        var fuel = interior.stream().filter(p -> interior.contains(p.east())).findFirst().orElseThrow();
+        reactor.invalidateStructure();
+        level.setBlockAndUpdate(fuel, GTOBlocks.FISSION_FUEL_COMPONENT.get().defaultBlockState());
+        level.setBlockAndUpdate(fuel.east(), GTOBlocks.FISSION_COOLER_COMPONENT.get().defaultBlockState());
+        reactor.checkStructurePattern(DEFAULT_STRUCTURE);
+        reactor.checkAndFormStructure();
+        helper.assertTrue(reactor.getParallelLimit() == 1 && reactor.cooling() == 8, "Count adjacent cooling");
+        var feed = reactor.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).filter(bus -> bus.getInventory().getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().getInventory().storage;
+        feed.setStackInSlot(0, GTOItems.REACTOR_URANIUM_DUAL.asStack());
+        var work = reactor.getRecipeLogic();
+        work.setupRecipe(job.copy());
+        reactor.updateHeat();
+        helper.assertTrue(work.isWorking() && reactor.temperature() == 303, "Heat rises without coolant");
+        var tanks = reactor.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).toList();
+        var cold = tanks.stream().filter(h -> h.tank.getHandlerIO() == IO.IN).findFirst().orElseThrow().tank;
+        var hot = tanks.stream().filter(h -> h.tank.getHandlerIO() == IO.OUT).findFirst().orElseThrow().tank;
+        cold.fill(GTMaterials.SodiumPotassium.getFluid(160), IFluidHandler.FluidAction.EXECUTE);
+        for (int i = 0; i < hot.getTanks(); i++) hot.setFluidInTank(i, GTMaterials.Water.getFluid(1000));
+        reactor.updateHeat();
+        helper.assertTrue(cold.getFluidInTank(0).getAmount() == 160 && reactor.temperature() == 308,
+                "A blocked hatch preserves coolant");
+        for (int i = 0; i < hot.getTanks(); i++) hot.setFluidInTank(i, FluidStack.EMPTY);
+        reactor.updateHeat();
+        helper.assertTrue(cold.getFluidInTank(0).isEmpty() && hot.getFluidInTank(0).getAmount() == 160 &&
+                work.getProgress() > 0 && reactor.temperature() == 308, "Cooling advances work and returns hot coolant");
+        var breeder = (dev.gtoceum.core.common.machine.multiblock.electric.FastNeutronBreederReactor)
+                form(helper, MultiBlockH.FAST_NEUTRON_BREEDER_REACTOR.get(), new BlockPos(46, 16, 34));
+        var breed = recipe(helper, "fast_neutron_breeder_reactor/thorium_depleted_breeder_rod");
+        helper.assertTrue(breeder.isFormed() && breeder.doModifyRecipe(breed) == null, "No breeder work below flux");
+        var source = breeder.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).filter(bus -> bus.getInventory().getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().getInventory().storage;
+        source.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.PARTICLE_SOURCE, GTOMaterials.Californium252Source));
+        source.setStackInSlot(1, GTItems.NEUTRON_REFLECTOR.asStack());
+        breeder.updateFlux();
+        helper.assertTrue(breeder.flux() == 1021 && source.getStackInSlot(0).isEmpty()
+                && !source.getStackInSlot(1).isEmpty(), "Source consumed once, reflector stays installed");
+        helper.succeed();
+    }
+
+    private static void checkExchange(GameTestHelper helper) {
+        var exchanger = form(helper, MultiBlockD.HEAT_EXCHANGER.get(), new BlockPos(15, 10, 16));
+        helper.assertTrue(exchanger.isFormed(), "Exchanger " + exchanger.getDefaultPatternState().getErrors());
+        var cap = com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability.CAP;
+        for (var id : java.util.List.of("hot_sodium_potassium", "supercritical_sodium_potassium")) {
+            var recipe = recipe(helper, "heat_exchanger/" + id);
+            var cold = dev.gtoceum.core.common.machine.multiblock.noenergy.HeatExchangerMachine.cycle(recipe, 600);
+            var hot = dev.gtoceum.core.common.machine.multiblock.noenergy.HeatExchangerMachine.cycle(recipe, 800);
+            var original = recipe.getOutputContents(cap);
+            helper.assertTrue(original.size() == 3 && cold.getOutputContents(cap).size() == 2
+                    && hot.getOutputContents(cap).size() == 2 && hot.getInputContents(cap).size() == 2
+                    && cold.getOutputContents(cap).getLast() == original.get(1)
+                    && hot.getOutputContents(cap).getLast() == original.get(2),
+                    "Select one steam grade without changing shared recipes " + id);
+        }
+        var magnetic = form(helper, GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get(), new BlockPos(48, 14, 38));
+        helper.assertTrue(magnetic.isFormed(), "Plasma generator " + magnetic.getDefaultPatternState().getErrors());
+        var pos = new BlockPos(3, 6, 5);
+        helper.setBlock(pos, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock());
+        var hatch = (dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch)
+                MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        long peak = recipe(helper, "annihilate_generator/infinity_antimatter_fuel_rod").getOutputEUt().getTotalEU();
+        helper.assertTrue(peak > 0 && hatch.energyContainer.changeEnergy(peak) == peak, "Peak generator buffer");
+        hatch.transfer();
+        helper.assertTrue(hatch.energyContainer.getEnergyStored() == peak, "Disconnected port preserves charge");
+        helper.succeed();
+    }
+
+    private static void checkDrones(GameTestHelper helper) {
+        var center = (dev.gtoceum.core.api.machine.multiblock.DroneControlCenterMachine)
+                form(helper, MultiBlockG.DRONE_CONTROL_CENTER.get(), new BlockPos(24, 12, 24));
+        var owner = java.util.UUID.randomUUID();
+        center.setOwnerUUID(owner);
+        helper.assertTrue(center.isFormed(), "Drone center " + center.getDefaultPatternState().getErrors());
+        var hangar = (dev.gtoceum.core.common.machine.multiblock.part.DroneHatchPartMachine)
+                center.getParts().stream().filter(p -> p instanceof dev.gtoceum.core.common.machine.multiblock.part.DroneHatchPartMachine)
+                        .findFirst().orElseThrow();
+        var drone = GTOItems.HV_DRONE.asStack();
+        var charge = com.gregtechceu.gtceu.api.capability.GTCapabilityHelper.getElectricItem(drone);
+        charge.charge(10000, GTValues.HV, true, false);
+        hangar.getInventory().storage.setStackInSlot(0, drone);
+        var pos = new BlockPos(9, 12, 9);
+        helper.setBlock(pos, GTMachines.MAINTENANCE_HATCH.get().getBlock());
+        var hatch = (com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine)
+                MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        hatch.setOwnerUUID(java.util.UUID.randomUUID());
+        hatch.setMaintenanceProblems((byte) 0);
+        for (int i = 0; i < 81; i++) center.dispatch();
+        helper.assertTrue(charge.getCharge() == 10000 && hatch.getMaintenanceProblems() == 0, "Skip other teams");
+        hatch.setOwnerUUID(owner);
+        for (int i = 0; i < 81; i++) center.dispatch();
+        helper.assertTrue(charge.getCharge() == 10000 - GTValues.VA[GTValues.HV] && hatch.getMaintenanceProblems() == 63,
+                "One service flight " + charge.getCharge() + " maintenance " + hatch.getMaintenanceProblems());
+        helper.succeed();
+    }
+
+    private static void checkDrilling(GameTestHelper helper) {
+        var miner = (dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner)
+                form(helper, MultiBlockA.DIGITAL_MINER.get(), new BlockPos(10, 12, 10));
+        helper.assertTrue(miner.isFormed() && miner.getRecipeLogic().getCurrentRadius() <= 128
+                && !miner.drainInput(true), "Digital miner needs energy");
+        var rig = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.INFFluidDrillMachine)
+                form(helper, MultiBlockD.INFINITY_FLUID_DRILLING_RIG.get(), new BlockPos(19, 12, 48));
+        helper.assertTrue(rig.isFormed() && rig.getTier() >= GTValues.ZPM, "Rig power tier " + rig.getTier());
+        var level = helper.getLevel();
+        var data = com.gregtechceu.gtceu.api.data.worldgen.bedrockfluid.BedrockFluidVeinSavedData.getOrCreate(level);
+        var key = new net.minecraft.world.level.ChunkPos(rig.getBlockPos().getX() >> 4, rig.getBlockPos().getZ() >> 4);
+        var deposit = level.registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements()
+                .filter(e -> e.value().canGenerate()).findFirst().orElseThrow();
+        var entry = new com.gregtechceu.gtceu.api.data.worldgen.bedrockfluid.FluidVeinWorldEntry(deposit, 100, 5000);
+        var saved = data.veinFluids.put(key, entry);
+        try {
+            helper.assertTrue(rig.createCustomRecipe() != null && entry.getOperationsRemaining() == 5000,
+                    "Infinite drilling preserves the local vein");
+        } finally {
+            if (saved == null) data.veinFluids.remove(key);
+            else data.veinFluids.put(key, saved);
+        }
+        var advanced = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.AdvancedInfiniteDrillMachine)
+                form(helper, MultiBlockC.ADVANCED_INFINITE_DRILLER.get(), new BlockPos(48, 12, 32));
+        helper.assertTrue(advanced.isFormed() && advanced.createCustomRecipe() == null,
+                "Cold drill should idle " + advanced.getDefaultPatternState().getErrors());
+        var bus = (com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine)
+                advanced.getParts().stream().filter(p -> PartAbility.IMPORT_ITEMS.isApplicable(p.getDefinition().getBlock()))
+                        .findFirst().orElseThrow();
+        var tank = advanced.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN).findFirst().orElseThrow().tank;
+        tank.setFluidInTank(0, GTOMaterials.BlazeCube.getFluid(5000));
+        advanced.updateHeat();
+        helper.assertTrue(advanced.temperature() == 300, "Heat requires a drill head");
+        bus.getInventory().storage.setStackInSlot(0, ChemicalHelper.get(TagPrefix.toolHeadDrill, GTMaterials.Steel));
+        advanced.updateHeat();
+        helper.assertTrue(advanced.temperature() == 1300 && advanced.createCustomRecipe() == null,
+                "One heat charge remains below operating temperature " + advanced.temperature());
+        helper.succeed();
+    }
+
+    private static void checkVoidExtraction(GameTestHelper helper) {
+        var owner = java.util.UUID.randomUUID();
+        for (int i = 0; i < 2; i++) {
+            var rig = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine)
+                    form(helper, (i == 0 ? MultiBlockA.VOID_MINER : MultiBlockA.VOID_FLUID_DRILLING_RIG).get(),
+                            new BlockPos(16 + 32 * i, 12, 24));
+            rig.setOwnerUUID(owner);
+            helper.assertTrue(rig.isFormed() && rig.createCustomRecipe() == null, "Missing survey record " + i);
+            var bus = (com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine)
+                    rig.getParts().stream().filter(p -> PartAbility.IMPORT_ITEMS.isApplicable(p.getDefinition().getBlock()))
+                    .findFirst().orElseThrow();
+            var inv = bus.getInventory().storage;
+            inv.setStackInSlot(0, GTOItems.DIMENSION_DATA.asStack());
+            helper.assertTrue(rig.createCustomRecipe() == null, "Blank dimension record");
+            inv.setStackInSlot(0, dev.gtoceum.core.api.recipe.DimensionRecords.stack(net.minecraft.world.level.Level.OVERWORLD));
+            if (i == 1) {
+                helper.assertTrue(rig.createCustomRecipe() == null, "Fluid extraction requires a circuit");
+                inv.setStackInSlot(1, com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1));
+            }
+            var job = rig.createCustomRecipe();
+            helper.assertTrue(job != null && (i == 0 ? job.getOutputContents(ItemRecipeCapability.CAP).size() == 4 :
+                    job.getOutputContents(com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability.CAP).size() == 1),
+                    "Registered dimension output at tier " + rig.getTier() + " rig " + i);
+        }
+        helper.succeed();
     }
 
     private static void checkSupercomputing(GameTestHelper helper) {
@@ -2444,7 +2643,8 @@ public final class MachinePortTest {
 
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
         if ((definition == MultiBlockA.MOLTEN_CORE.get() || definition == MultiBlockD.PCB_FACTORY.get() ||
-                definition == MultiBlockD.NANO_FORGE.get()) &&
+                definition == MultiBlockD.NANO_FORGE.get() || definition == MultiBlockD.PROCESSING_PLANT.get() ||
+                definition == MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get()) &&
                 pattern instanceof dev.gtoceum.core.api.pattern.OptionalPattern optional)
             pattern = optional.expanded();
         var slices = new Int2IntArrayMap();
@@ -2463,6 +2663,13 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == MultiBlockD.FISSION_REACTOR.get() &&
+                    (state.is(GTOBlocks.FISSION_FUEL_COMPONENT.get()) || state.is(GTOBlocks.FISSION_COOLER_COMPONENT.get())))
+                state = Blocks.AIR.defaultBlockState();
+            if (definition == MultiBlockD.INFINITY_FLUID_DRILLING_RIG.get() && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+            if (definition == MultiBlockD.PROCESSING_PLANT.get() && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
             if (definition == ExResearchMachines.SUPERCOMPUTING_CENTER.get()) {
                 var block = state.getBlock();
                 if (dev.gtoceum.core.common.block.BlockMap.COMPUTER_CASING_MAP.values().stream().anyMatch(b -> b.get() == block))
@@ -2524,7 +2731,10 @@ public final class MachinePortTest {
                     state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UHV].get().getBlock().defaultBlockState();
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
-            } else if (controller instanceof dev.gtoceum.core.api.space.SpaceElevatorMachine ||
+            } else if (definition == MultiBlockD.FISSION_REACTOR.get() ||
+                    definition == MultiBlockH.FAST_NEUTRON_BREEDER_REACTOR.get() ||
+                    controller instanceof dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine ||
+                    controller instanceof dev.gtoceum.core.api.space.SpaceElevatorMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
                     controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ProbeReceiver ||

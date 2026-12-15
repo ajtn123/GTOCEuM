@@ -181,8 +181,18 @@ def port(command):
         convert('port_space_fluids', *inputs)
     if command in ('port-machines', 'port-all'):
         convert('port_machines', *inputs)
-        logged(GRADLE + ['runData'], 'port-data')
-        convert('copy_machine_models', 'core')
+        generated = CORE / 'src/generated'
+        existed = generated.exists()
+        try:
+            logged(GRADLE + ['runData'], 'port-data')
+            convert('copy_machine_models', 'core')
+        finally:
+            # Partial data runs duplicate main resources and prevent Gradle from running again.
+            # Preserve the failed run for inspection, leaving any pre-existing directory alone.
+            if not existed and generated.is_dir() and not generated.is_symlink():
+                backup = Path(tempfile.mkdtemp(dir=LOGS, prefix='failed-datagen-')) / 'generated'
+                generated.rename(backup)
+                print(f'Incomplete generated resources saved under {backup.relative_to(ROOT)}')
     if command in ('port-recipes', 'port-all'):
         convert('port_recipes', *inputs)
     convert('gen_lang', *inputs)

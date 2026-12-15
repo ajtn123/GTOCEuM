@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 11 machines, 36 builder calls and 1 other statement.
+// - Left out until what they use is ported: 7 machines, 50 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -27,10 +27,13 @@ import dev.gtoceum.core.common.machine.multiblock.electric.assembly.CircuitAssem
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ColdIceFreezerMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFurnaceMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.smelter.DimensionallyTranscendentPlasmaForgeMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.INFFluidDrillMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.noenergy.HeatExchangerMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronActivatorMachine;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -358,6 +361,54 @@ public final class MultiBlockD {
             .workableCasingRenderer(GtoceumCore.id("block/casings/molecular_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> PROCESSING_PLANT = multiblock("processing_plant", "通用工厂", ProcessingPlantMachine::new)
+            .allRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .eutMultiplierTooltips(0.9)
+            .durationMultiplierTooltips(0.8)
+            .specialParallelizableTooltips()
+            .moduleTooltips(EXTRA_ENERGY_HATCH, CATALYST_HATCH, MANA_AMPLIFIER_HATCH)
+            .block(GTOBlocks.MULTI_FUNCTIONAL_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("bbb", "bbb", "bbb")
+                            .aisle("bbb", "bcb", "bbb")
+                            .aisle("bbb", "bab", "bbb")
+                            .port('a', StructureModuleKeys.MODULE_OUT, RelativeDirection.BACK)
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('a', controller(definition))
+                            .wherePart('b', blocks(GTOBlocks.MULTI_FUNCTIONAL_CASING.get())
+                                    .setMinGlobalLimited(14)
+                                    .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_ITEMS))
+                                    .or(abilities(EXPORT_ITEMS))
+                                    .or(abilities(IMPORT_FLUIDS))
+                                    .or(abilities(EXPORT_FLUIDS))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(4).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('c', GTOPredicates.integralFramework())
+                            .where('A', blocks(GTOBlocks.MULTI_FUNCTIONAL_CASING.get())
+                                    .or(GTOPredicates.autoIOAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(4))
+                                    .or(machines(GTOMachines.CATALYST_HATCH).setMaxGlobalLimited(1)
+                                            .or(machines(ExResearchMachines.CATALYSIS_DATA_HOLDER).setMaxGlobalLimited(1, 0)))
+                                    )
+                            .where('B', blocks(GTOBlocks.MULTI_FUNCTIONAL_CASING.get()))
+                            .where('C', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('D', blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
+                            .where('E', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.MODULE_OUT, Slot.optional(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                            .aisle("  BBBA", "  CCCA", "  CCCA")
+                            .aisle("  DDDA", "@    A", "  EEEA")
+                            .aisle("  BBBA", "  CCCA", "  CCCA")
+                            .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.PROCESSING_PLANT_EXTENSION))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/multi_functional_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> NANO_FORGE = multiblock("nano_forge", "纳米锻炉", NanoForgeMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANO_FORGE_RECIPES)
@@ -438,6 +489,44 @@ public final class MultiBlockD {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> HEAT_EXCHANGER = multiblock("heat_exchanger", "热交换机", HeatExchangerMachine::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.HEAT_EXCHANGER_RECIPES)
+            .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("heat_exchanger").build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .wherePart('A',
+                                    blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()).setMinGlobalLimited(98)
+                                            .or(autoAbilities(definition.getRecipeTypes()))
+                                            .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('B', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('D', frames(GTMaterials.HSSG)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
+                    GTCEu.id("block/multiblock/implosion_compressor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> INFINITY_FLUID_DRILLING_RIG = multiblock("infinity_fluid_drilling_rig", "无尽流体钻机", holder -> new INFFluidDrillMachine(holder, GTValues.ZPM, 256))
+            .allRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("infinity_fluid_drilling_rig").build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .wherePart('X', blocks(GTOBlocks.IRIDIUM_CASING.get()).setMinGlobalLimited(3)
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1)))
+                            .where('C', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('F', frames(GTMaterials.Ruridit))
+                            .where('#', any()))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fluid_drilling_rig"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_ASSEMBLY_LINE = multiblock("advanced_assembly_line", "进阶装配线", com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::new)
             .allRotation()
             .recipeTypes(GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
@@ -482,6 +571,29 @@ public final class MultiBlockD {
                         .build();
             })
             .hasTESR(true)
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> FISSION_REACTOR = multiblock("fission_reactor", "裂变反应堆", FissionReactorMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.FISSION_REACTOR_RECIPES)
+            .specialParallelizableTooltips()
+            .block(GTOBlocks.FISSION_REACTOR_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("fission_reactor").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .wherePart('A', blocks(GTOBlocks.FISSION_REACTOR_CASING.get())
+                                    .or(machines(GTOMachines.HEAT_SENSOR.get()).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1)))
+                            .where('B', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()).or(blocks(GTOBlocks.FISSION_REACTOR_CASING.get())))
+                            .where('C', air().or(blocks(GTOBlocks.FISSION_FUEL_COMPONENT.get(), GTOBlocks.FISSION_COOLER_COMPONENT.get()).setPreviewCount(1))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/fission_reactor_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     private static final int KUANGBIAO_CROSS_RECIPE = 6;

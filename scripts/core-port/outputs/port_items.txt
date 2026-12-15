@@ -167,6 +167,7 @@ src/main/resources/assets/gtoceum_core/items/essence_seed.json
 src/main/resources/assets/gtoceum_core/items/essentia_matter.json
 src/main/resources/assets/gtoceum_core/items/etched_silicon_boule.json
 src/main/resources/assets/gtoceum_core/items/ev_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/ev_drone.json
 src/main/resources/assets/gtoceum_core/items/ev_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/exotic_chip.json
 src/main/resources/assets/gtoceum_core/items/exotic_circuit_board.json
@@ -230,6 +231,7 @@ src/main/resources/assets/gtoceum_core/items/hui_circuit_3.json
 src/main/resources/assets/gtoceum_core/items/hui_circuit_4.json
 src/main/resources/assets/gtoceum_core/items/hui_circuit_5.json
 src/main/resources/assets/gtoceum_core/items/hv_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/hv_drone.json
 src/main/resources/assets/gtoceum_core/items/hv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/hyper_stable_self_healing_adhesive.json
 src/main/resources/assets/gtoceum_core/items/hypercube.json
@@ -252,6 +254,7 @@ src/main/resources/assets/gtoceum_core/items/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/items/inverter.json
 src/main/resources/assets/gtoceum_core/items/iron_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/iv_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/iv_drone.json
 src/main/resources/assets/gtoceum_core/items/iv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/kevlar_fiber.json
 src/main/resources/assets/gtoceum_core/items/kinetic_matter.json
@@ -746,6 +749,7 @@ src/main/resources/assets/gtoceum_core/models/item/essence.json
 src/main/resources/assets/gtoceum_core/models/item/essence_seed.json
 src/main/resources/assets/gtoceum_core/models/item/essentia_matter.json
 src/main/resources/assets/gtoceum_core/models/item/etched_silicon_boule.json
+src/main/resources/assets/gtoceum_core/models/item/ev_drone.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_chip.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_circuit_board.json
 src/main/resources/assets/gtoceum_core/models/item/exotic_printed_circuit_board.json
@@ -807,6 +811,7 @@ src/main/resources/assets/gtoceum_core/models/item/hui_circuit_2.json
 src/main/resources/assets/gtoceum_core/models/item/hui_circuit_3.json
 src/main/resources/assets/gtoceum_core/models/item/hui_circuit_4.json
 src/main/resources/assets/gtoceum_core/models/item/hui_circuit_5.json
+src/main/resources/assets/gtoceum_core/models/item/hv_drone.json
 src/main/resources/assets/gtoceum_core/models/item/hyper_stable_self_healing_adhesive.json
 src/main/resources/assets/gtoceum_core/models/item/hypercube.json
 src/main/resources/assets/gtoceum_core/models/item/hyperdimensional_drone.json
@@ -825,6 +830,7 @@ src/main/resources/assets/gtoceum_core/models/item/insanely_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/models/item/inverter.json
 src/main/resources/assets/gtoceum_core/models/item/iron_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/iv_drone.json
 src/main/resources/assets/gtoceum_core/models/item/kevlar_fiber.json
 src/main/resources/assets/gtoceum_core/models/item/kinetic_matter.json
 src/main/resources/assets/gtoceum_core/models/item/lapis_vein_essence.json

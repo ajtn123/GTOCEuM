@@ -19,6 +19,16 @@ import java.util.List;
 public final class DimensionRecords {
     private DimensionRecords() {}
 
+    public static net.minecraft.server.level.ServerLevel resolve(net.minecraft.server.level.ServerLevel level, ItemStack record) {
+        if (!record.is(GTOItems.DIMENSION_DATA.get())) return null;
+        var data = record.get(DataComponents.CUSTOM_DATA);
+        if (data == null) return null;
+        var id = net.minecraft.resources.Identifier.tryParse(data.copyTag().getStringOr("dimension", ""));
+        if (id == null) return null;
+        var key = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, id);
+        return ItemStack.isSameItemSameComponents(record, stack(key)) ? level.getServer().getLevel(key) : null;
+    }
+
     public static ItemStack stack(ResourceKey<Level> dimension) {
         var stack = GTOItems.DIMENSION_DATA.asStack();
         var data = new CompoundTag();
@@ -29,8 +39,17 @@ public final class DimensionRecords {
         return stack;
     }
 
-    /** Scan the local atmosphere in each vanilla world. */
+    /** GregTech indexes inputs before it checks dimensions. Give each planet a stable selector. */
     public static void recipes() {
+        for (var body : dev.gtoceum.core.api.space.SpaceBody.values()) {
+            if (body == dev.gtoceum.core.api.space.SpaceBody.EARTH || !body.installed()) continue;
+            var key = body.surface();
+            GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.recipeBuilder(CoreRecipes.id("local_" + body.path()))
+                    .circuitMeta(body.ordinal())
+                    .inputItems(GTItems.TOOL_DATA_STICK).inputItems(TagPrefix.dust, GTMaterials.Stone, 64)
+                    .inputFluids(GTMaterials.PCBCoolant, 1000).inputFluids(GTMaterials.Air, 64000)
+                    .outputItems(stack(key)).dimension(key).EUt(480).duration(4000).save(CoreRecipes.output());
+        }
         for (var key : List.of(Level.OVERWORLD, Level.NETHER, Level.END)) {
             var dust = key == Level.END ? GTMaterials.Endstone : key == Level.NETHER ? GTMaterials.Netherrack : GTMaterials.Stone;
             var air = key == Level.END ? GTMaterials.EnderAir : key == Level.NETHER ? GTMaterials.NetherAir : GTMaterials.Air;

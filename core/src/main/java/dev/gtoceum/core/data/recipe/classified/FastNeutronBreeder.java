@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -274,5 +273,20 @@ class FastNeutronBreeder {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fast_neutron_breeder_reactor"))// 快中子增殖堆
+                .inputItems(TagPrefix.frameGt, GTOMaterials.BabbittAlloy)
+                .inputItems(GTItems.ROBOT_ARM_IV, 16)
+                .inputItems(GTItems.SENSOR_IV, 4)
+                .inputItems(GTItems.ADVANCED_SYSTEM_ON_CHIP, 4)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.NiobiumTitanium, 4)
+                .inputItems(TagPrefix.plate, GTMaterials.Trinium, 8)
+                .inputItems(TagPrefix.plateDense, GTMaterials.NaquadahAlloy, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)                                // 任意ZPM电路
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 4)
+                .outputItems(MultiBlockH.FAST_NEUTRON_BREEDER_REACTOR.asItem())
+                .inputFluids(GTMaterials.PolyphenyleneSulfide, 1296)
+                .EUt(30720)
+                .duration(400)
+                .save(CoreRecipes.output());
     }
 }

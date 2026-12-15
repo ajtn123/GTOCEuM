@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/processing_plant",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/multi_functional_casing"
+  }
+}

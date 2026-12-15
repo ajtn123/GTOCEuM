@@ -355,8 +355,12 @@ public final class PortSmokeTest {
         long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()
             .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
             .count();
-        helper.assertTrue(registered == 150 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export")),
-            "Expected 149 ported types and the IV exporter, found " + registered);
+        helper.assertTrue(registered == 151 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
+                && BuiltInRegistries.RECIPE_TYPE.containsKey(core("extraction_job")),
+            "Expected 149 ported types, the IV exporter and extraction jobs, found " + registered);
+        helper.assertTrue(GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.get().getMaxInputs(ItemRecipeCapability.CAP) == 3
+                && GTORecipeTypes.EXTRACTION_JOB.get().getMaxOutputs(ItemRecipeCapability.CAP) == 4,
+            "Allow the survey selector and four ore rolls");
         var arcGenerator = GTORecipeTypes.ARC_GENERATOR_RECIPES.get();
         helper.assertTrue(arcGenerator.getId().equals(core("arc_generator")),
             "Unexpected arc generator ID " + arcGenerator.getId());

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 15 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 9 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -472,8 +472,44 @@ public final class GTMTRecipe {
                 .EUt(GTValues.VA[GTValues.MAX])
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_bedrock_ore_miner"))
+                .inputItems(GTOMachines.DIGITAL_MINER[GTValues.LV].asItem(), 4)
+                .inputItems(GTItems.FIELD_GENERATOR_LV, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_MV, 4)
+                .inputItems(GTItems.EMITTER_MV, 2)
+                .inputItems(GTItems.SENSOR_MV, 2)
+                .inputItems(CustomTags.HV_CIRCUITS, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .outputItems(GTMultiMachines.BEDROCK_ORE_MINER[GTValues.MV].asItem())
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.MV])
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_bedrock_ore_miner"))
+                .inputItems(GTOMachines.DIGITAL_MINER[GTValues.MV].asItem(), 4)
+                .inputItems(GTItems.FIELD_GENERATOR_MV, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_HV, 4)
+                .inputItems(GTItems.EMITTER_HV, 2)
+                .inputItems(GTItems.SENSOR_HV, 2)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .outputItems(GTMultiMachines.BEDROCK_ORE_MINER[GTValues.HV].asItem())
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.HV])
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_bedrock_ore_miner"))
+                .inputItems(GTOMachines.DIGITAL_MINER[GTValues.HV].asItem(), 4)
+                .inputItems(GTItems.FIELD_GENERATOR_HV, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_EV, 4)
+                .inputItems(GTItems.EMITTER_EV, 2)
+                .inputItems(GTItems.SENSOR_EV, 2)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .outputItems(GTMultiMachines.BEDROCK_ORE_MINER[GTValues.EV].asItem())
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.EV])
+                .save(CoreRecipes.output());
 
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_computation_transmitter_hatch"))
@@ -500,8 +536,44 @@ public final class GTMTRecipe {
 
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_digital_miner"))
+                .inputItems(GTMachines.MINER[GTValues.LV].asItem())
+                .inputItems(GTItems.ROBOT_ARM_LV, 2)
+                .inputItems(GTItems.EMITTER_LV, 2)
+                .inputItems(GTItems.SENSOR_LV, 2)
+                .inputItems(CustomTags.MV_CIRCUITS, 4)
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Tin, 4)
+                .outputItems(GTOMachines.DIGITAL_MINER[GTValues.LV].asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.LV])
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_digital_miner"))
+                .inputItems(GTMachines.MINER[GTValues.MV].asItem())
+                .inputItems(GTItems.ROBOT_ARM_MV, 2)
+                .inputItems(GTItems.EMITTER_MV, 2)
+                .inputItems(GTItems.SENSOR_MV, 2)
+                .inputItems(CustomTags.HV_CIRCUITS, 4)
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Copper, 4)
+                .outputItems(GTOMachines.DIGITAL_MINER[GTValues.MV].asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.MV])
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_digital_miner"))
+                .inputItems(GTMachines.MINER[GTValues.HV].asItem())
+                .inputItems(GTItems.ROBOT_ARM_HV, 2)
+                .inputItems(GTItems.EMITTER_HV, 2)
+                .inputItems(GTItems.SENSOR_HV, 2)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Gold, 4)
+                .outputItems(GTOMachines.DIGITAL_MINER[GTValues.HV].asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .duration(400)
+                .EUt(GTValues.VA[GTValues.HV])
+                .save(CoreRecipes.output());
 
     }
 }

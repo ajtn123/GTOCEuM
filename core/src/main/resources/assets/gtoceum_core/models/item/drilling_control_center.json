@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/drilling_control_center",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_solid_steel"
+  }
+}

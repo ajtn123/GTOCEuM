@@ -12,7 +12,8 @@ public final class DroneHatchPartMachine extends ItemBusPartMachine {
     public DroneHatchPartMachine(BlockEntityCreationInfo info, int tier) { super(info, tier, IO.IN); }
 
     @Override protected boolean matchesFilter(ItemStack stack) {
-        return super.matchesFilter(stack) && (stack.is(GTOItems.SPACE_DRONE_MK1.get()) ||
+        return super.matchesFilter(stack) && (stack.is(GTOItems.HV_DRONE.get()) || stack.is(GTOItems.EV_DRONE.get()) ||
+                stack.is(GTOItems.IV_DRONE.get()) || stack.is(GTOItems.SPACE_DRONE_MK1.get()) ||
                 stack.is(GTOItems.SPACE_DRONE_MK2.get()) || stack.is(GTOItems.SPACE_DRONE_MK3.get()) ||
                 stack.is(GTOItems.SPACE_DRONE_MK4.get()) || stack.is(GTOItems.SPACE_DRONE_MK5.get()) ||
                 stack.is(GTOItems.SPACE_DRONE_MK6.get()) || stack.is(GTOItems.DRONE_ULTIMATE_BATTERY.get()));

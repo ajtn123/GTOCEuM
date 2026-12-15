@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 21 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 21 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -246,6 +246,16 @@ public final class MachineRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_vacuum_pump"), new ItemStack(GTOMachines.STEAM_VACUUM_PUMP.first().asItem()), "DSD", "SMS", "GSG", 'M', GTBlocks.BRONZE_BRICKS_HULL.asItem(), 'S', new MaterialEntry(pipeNormalFluid, Bronze), 'D', GTMachines.BRONZE_DRUM.asItem(), 'G', new MaterialEntry(gearSmall, Bronze));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_alloy_smelter_bronze"), new ItemStack(GTMachines.STEAM_ALLOY_SMELTER.left().asItem()), "XXX", "FMF", "XXX", 'M', GTBlocks.BRONZE_BRICKS_HULL.asItem(), 'X', new MaterialEntry(TagPrefix.pipeSmallFluid, GTMaterials.Bronze), 'F', Blocks.FURNACE.asItem());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("infinity_fluid_drilling_rig"))
+                .inputItems(GTMachines.HULL[UV])
+                .inputItems(frameGt, Ruridit, 4)
+                .inputItems(CustomTags.UV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UV, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UV, 4)
+                .inputItems(gear, Neutronium, 4)
+                .circuitMeta(2)
+                .outputItems(MultiBlockD.INFINITY_FLUID_DRILLING_RIG)
+                .duration(400).EUt(VA[UV]).save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wood_distillation"))
                 .inputItems(MultiBlockA.LARGE_PYROLYSE_OVEN.asItem(), 16)

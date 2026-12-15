@@ -111,6 +111,7 @@ def machines(en, zh, generated):
     chinese = {}
     chinese.update(stellar_computing_components='星际计算组件', stellar_cooling_components='星际冷却组件')
     chinese.update(wireless_energy_interface='无线能源接口')
+    chinese.update(me_craft_pattern_part_machine='ME 合成样板仓')
     chinese.update(road_of_heaven='通天之路', mega_se_mining='巨型太空电梯资源采集模块',
                    mega_se_assembler='巨型太空电梯组装模块')
     for tier in ('hv', 'ev', 'iv'):
@@ -180,6 +181,7 @@ def recipe_types(en, zh, generated):
     """Names of the recipe types in core's GTORecipeTypes, which also name their default recipe categories.
     GTOCore's generated language files have them as gtceu.<name>; GregTech Modern 8 reads recipe_type.<ns>.<name>."""
     source = (JAVA / 'common/data/GTORecipeTypes.java').read_text(encoding='utf-8')
+    generated['gtceu.extraction_job'] = ('资源采集作业', 'Resource extraction')
     for name in re.findall(r'\bregister\("([a-z0-9_]+)"', source):
         zh[f'recipe_type.{NS}.{name}'], en[f'recipe_type.{NS}.{name}'] = generated[f'gtceu.{name}']
 
@@ -272,6 +274,10 @@ def core_ui(en, zh):
             "在卫星控制中心放入行星扫描卫星、空白芯片、对应等级的引擎和燃料。用团队的扫描仪读取产出的芯片，再将引擎装到火箭上。"),
         f'{NS}.space.foreign': ("This station belongs to another team", "该空间站属于其他团队"),
         f'{NS}.space.conversion': ("Requires a powered orbital energy conversion module", "需要已供电的空间站高能转换调配舱"),
+        f'{NS}.multiblock.magnetic_fluid_generator.extension': ("Magnetohydrodynamic Accelerator Channel", "磁流体加速通道"),
+        f'{NS}.multiblock.magnetic_fluid_generator.extension.desc': ("Raises base parallelism to 64 and doubles fuel duration", "基础并行提高到64，燃料持续时间翻倍"),
+        f'{NS}.multiblock.compound_extreme_cooling_unit.wings': ("Plasma Condensing Wings", "等离子冷凝翼"),
+        f'{NS}.multiblock.compound_extreme_cooling_unit.wings.desc': ("Required for plasma condensing mode", "等离子冷凝模式需要搭建冷凝翼"),
         f'{NS}.space.station': ("Modules %s/%s · Environment %s · Dock %s · Ready %s", "舱段 %s/%s · 环境 %s · 对接 %s · 就绪 %s"),
         f'{NS}.space.no_link': ("Check team ownership, power, matching X/Z coordinates and landing clearance", "请检查团队归属、供电、上下端的 X/Z 坐标和着陆空间"),
         f'{NS}.space.processor': ("%s CWU/t   %s to %s EU/t   %s cooling required", "%s CWU/t   %s 到 %s EU/t   需要 %s 冷却"),

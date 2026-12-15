@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 15 machines and 34 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 12 machines and 40 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -24,6 +24,8 @@ import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine;
+
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
@@ -33,6 +35,9 @@ import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.GTOValues;
+
+import dev.gtoceum.core.api.machine.multiblock.DrillingControlCenterMachine;
+import dev.gtoceum.core.api.machine.multiblock.DroneControlCenterMachine;
 
 import dev.gtoceum.core.api.machine.multiblock.*;
 
@@ -270,6 +275,45 @@ public final class MultiBlockG {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> DRILLING_CONTROL_CENTER = multiblock("drilling_control_center", "钻井控制中枢", DrillingControlCenterMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("drilling_control_center").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .where('C', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()))
+                            .where('D', blocks(GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get()))
+                            .where('E', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('F', blocks(GTBlocks.MACHINE_CASING_IV.get()))
+                            .where('G', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .where('H', blocks(GTBlocks.HERMETIC_CASING_IV.get()))
+                            .where('I', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GtoceumCore.id("block/multiblock/general0"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DRONE_CONTROL_CENTER = multiblock("drone_control_center", "无人机控制中心", DroneControlCenterMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("drone_control_center").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .wherePart('B', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1))
+                                    .or(abilities(GTOPartAbility.DRONE_HATCH).setExactLimit(1)))
+                            .where('C', blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
+                            .where('D', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GtoceumCore.id("block/multiblock/general0"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> WIRELESS_ENERGY_SUBSTATION = multiblock("wireless_energy_substation", "无线能源塔", WirelessEnergySubstationMachine::new)
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
@@ -476,6 +520,30 @@ public final class MultiBlockG {
                             .where('G', blocks(GTBlocks.STEEL_HULL.get())))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/gcym/large_material_press"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> SUPER_MOLECULAR_ASSEMBLER = multiblock("super_molecular_assembler", "超级分子装配室", SuperMolecularAssemblerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("super_molecular_assembler").build())
+                    .symbols(Symbols.create()
+                            .where('A', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('B', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('C', blocks(GTOBlocks.ZIRCONIA_CERAMIC_HIGH_STRENGTH_BENDING_RESISTANCE_MECHANICAL_BLOCK.get()).setMinGlobalLimited(20)
+                                    .or(machines(dev.gtoceum.core.ae.CraftPatternHatch.HATCH).setMinGlobalLimited(1, 1))
+                                    .or(abilities(INPUT_ENERGY).setMinGlobalLimited(1, 1).setMaxGlobalLimited(2)))
+                            .where('D', blocks(GTOBlocks.NAQUADAH_BOROSILICATE_GLASS.get()))
+                            .where('E', blocks(GTOBlocks.MAGTECH_CASING.get()))
+                            .where('F', blocks(GTOBlocks.PROCESS_MACHINE_CASING.get()))
+                            .where('G', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .where('H', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('I', blocks(GTOBlocks.COMPRESSOR_CONTROLLER_CASING.get()))
+                            .where('J', GTOPredicates.frame(GTMaterials.Europium))
+                            .where('K', blocks(GTOBlocks.EXTREME_DENSITY_CASING.get()))
+                            .where('L', controller(definition)))
+                    .build())
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> RARITY_FORGE = multiblock("rarity_forge", "珍宝锻炉", CrossRecipeMultiblockMachine::createHatchParallel)

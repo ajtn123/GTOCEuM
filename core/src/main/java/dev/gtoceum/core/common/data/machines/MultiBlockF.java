@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 10 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 12 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -19,6 +19,8 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.CompoundExtremeCoolingMachine;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
@@ -108,6 +110,18 @@ public final class MultiBlockF {
                             .where('f', GTOPredicates.frame(GTMaterials.NaquadahEnriched)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/lafium_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> COMPOUND_EXTREME_COOLING_UNIT = multiblock("compound_extreme_cooling_unit", "复合式极端冷却装置", CompoundExtremeCoolingMachine::new)
+            .allRotation()
+            .parallelizableTooltips()
+            .laserTooltips()
+            .multipleRecipesTooltips()
+            .recipeTypes(VACUUM_RECIPES, ATOMIZATION_CONDENSATION_RECIPES)
+            .recipeTypes(GTORecipeTypes.PLASMA_CONDENSER_RECIPES)
+            .block(GTBlocks.CASING_ALUMINIUM_FROSTPROOF)
+            .structure(CompoundExtremeCoolingMachine::structure)
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_frost_proof"), GTCEu.id("block/multiblock/vacuum_freezer"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> COMPOUND_DISTILLATION_FRACTIONATOR = multiblock("compound_distillation_fractionator", "复合式蒸馏分馏塔", CrossRecipeMultiblockMachine::createHatchParallel)

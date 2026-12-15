@@ -74,6 +74,7 @@ public final class GtoceumCore {
         dev.gtoceum.core.api.space.Photovoltaics.init();
         dev.gtoceum.core.api.space.DysonMachines.init();
         dev.gtoceum.core.api.space.OrbitalComputing.init();
+        dev.gtoceum.core.ae.CraftPatternHatch.init();
         if (hasAE2Fork()) {
             dev.gtoceum.core.ae.CoreAE.register(modBus);
         }

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 22 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 17 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -693,6 +693,28 @@ final class AssemblyLine {
                 .duration(1000).EUt(VA[ZPM])
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("nanites_integrated_processing_center"))
+                .inputItems(MultiBlockD.PROCESSING_PLANT.asItem(), 4)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Carbon, 64)
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 32)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM, 16)
+                .inputItems(GTItems.SENSOR_ZPM, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM, 32)
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTItems.QUANTUM_STAR, 4)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.Trinaquadalloy, 32)
+                .outputItems(MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.asItem())
+                .inputFluids(GTOMaterials.Indalloy140, 2304)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTOMaterials.DuraniumAlloy, 2304)
+                .inputFluids(GTOMaterials.Trinaquadalloy, 2304)
+                .EUt(122880)
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("nanites_production_line")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("ore_extraction_module"))
                 .inputItems(GTItems.ELECTRIC_MOTOR_ZPM, 32)
@@ -1006,6 +1028,26 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("particle_accelerator")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("annihilate_generator"))
+                .inputItems(GTOBlocks.GRAVITON_FIELD_CONSTRAINT_CASING.asItem())
+                .inputItems(GTItems.EMITTER_UXV, 4)
+                .inputItems(GTItems.SENSOR_UXV, 4)
+                .inputItems(CustomTags.OpV_CIRCUITS, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_UXV, 16)
+                .inputItems(GTOItems.RYDBERG_SPINORIAL_ASSEMBLY, 4)
+                .inputItems(GTOItems.UXV_VOLTAGE_COIL, 16)
+                .inputItems(GTOItems.INSANELY_MAX_BATTERY)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Draconium, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Legendarium, 8)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 4000)
+                .inputFluids(GTOMaterials.NeutroniumDopedNanotubes, 4000)
+                .inputFluids(GTMaterials.Europium, 8192)
+                .inputFluids(GTOMaterials.Tairitsu, 8192)
+                .outputItems(GeneratorMultiblock.ANNIHILATE_GENERATOR.asItem())
+                .EUt(125829120)
+                .duration(1800)
+                .addCondition(new ResearchCondition(ResearchNode.require("annihilation_generator")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("neutron_compressor"))
                 .inputItems(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asItem(), 16)
@@ -1750,6 +1792,23 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("void_fluid_drilling_rig"))
+                .inputItems(RegistriesUtils.getItem("gtceu:mv_fluid_drilling_rig"))
+                .inputItems(RegistriesUtils.getItem("gtceu:hv_fluid_drilling_rig"))
+                .inputItems(RegistriesUtils.getItem("gtceu:ev_fluid_drilling_rig"))
+                .inputItems(GTItems.FIELD_GENERATOR_MV, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_HV, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_EV, 4)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(TagPrefix.screw, GTMaterials.HSSE, 16)
+                .inputItems(TagPrefix.rodLong, GTMaterials.HSSG, 4)
+                .inputItems(TagPrefix.plate, GTMaterials.HSSE, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 1440)
+                .outputItems(MultiBlockA.VOID_FLUID_DRILLING_RIG.asItem())
+                .EUt(30720)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("void_miner")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("iridium_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.Iridium, 2)
@@ -2694,6 +2753,32 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("dyson_sphere_series_casing")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("compound_extreme_cooling_unit"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.HSSE, 64)
+                .inputItems(MultiBlockA.PLASMA_CONDENSER.asItem(), 16)
+                .inputItems(GCYMMachines.MEGA_VACUUM_FREEZER.asItem(), 16)
+                .inputItems(GTOItems.EMPTY_LASER_COOLING_CONTAINER, 64)
+                .inputItems(GTOItems.HIGH_FREQUENCY_LASER, 64)
+                .inputItems(GTOItems.MEDIUM_FREQUENCY_LASER, 64)
+                .inputItems(GTOItems.LOW_FREQUENCY_LASER, 64)
+                .inputItems(GTItems.FLUID_REGULATOR_UHV, 64)
+                .inputItems(GTItems.EMITTER_UEV, 16)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Invar, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Germanium, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.GalliumArsenide, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TinAlloy, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.NickelZincFerrite, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Ruridit, 64)
+                .inputFluids(GTMaterials.Hafnium, 5760)
+                .inputFluids(GTMaterials.Indium, 5760)
+                .inputFluids(GTMaterials.Nobelium, 5760)
+                .inputFluids(GTMaterials.Lawrencium, 5760)
+                .outputItems(MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.asItem())
+                .EUt(1966080)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("compound_extreme_plasma_condenser")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_compression_field_generator"))
                 .inputItems(GTOBlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asItem())
@@ -3533,6 +3618,22 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("super_molecular_assembler"))
+                .inputItems(GTMachines.ASSEMBLER[ZPM].asItem())
+                .inputItems(appeng.core.definitions.AEBlocks.MOLECULAR_ASSEMBLER.block().asItem(), 32)
+                .inputItems(appeng.core.definitions.AEItems.SPEED_CARD.asItem(), 32)
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 4)
+                .inputItems(GTItems.EMITTER_ZPM, 8)
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_ZPM.asItem(), 8)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Tritanium, 64)
+                .inputItems(TagPrefix.plate, GTOMaterials.MarM200Steel, 32)
+                .outputItems(MultiBlockG.SUPER_MOLECULAR_ASSEMBLER.asItem())
+                .inputFluids(GTOMaterials.Indalloy140, 2304)
+                .inputFluids(GTMaterials.Polybenzimidazole, 2304)
+                .EUt(122880)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("me_advanced_assembly")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uranium_rhodium_dinaquadide_single_wire"))
                 .inputItems(GTOTagPrefix.SUPERCONDUCTOR_BASE, GTMaterials.UraniumRhodiumDinaquadide, 16)

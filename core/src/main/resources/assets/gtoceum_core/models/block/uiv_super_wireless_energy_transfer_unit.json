@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "gtoceum_core:block/casings/wireless_energy_transfer_unit/uiv"
+    "bottom": "gtceu:block/casings/voltage/uiv/bottom",
+    "side": "gtceu:block/casings/voltage/uiv/side",
+    "top": "gtceu:block/casings/hpca/high_power_casing"
   }
 }

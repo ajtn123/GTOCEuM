@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:void_fluid_drilling_rig",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/solid/machine_casing_sturdy_hsse"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/void_fluid_drilling_rig/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/void_fluid_drilling_rig/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/void_fluid_drilling_rig/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/void_fluid_drilling_rig/part_1"
+    }
+  }
+}

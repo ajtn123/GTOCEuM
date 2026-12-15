@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/infinity_fluid_drilling_rig",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/iridium_casing"
+  }
+}

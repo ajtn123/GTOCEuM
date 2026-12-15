@@ -150,6 +150,14 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field in ('HV_DRONE', 'EV_DRONE', 'IV_DRONE'):
+            item_id = string(args[0])
+            tier = field.split('_')[0]
+            ids.append(item_id)
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'dev.gtoceum.core.api.registry.CoreItems.battery("{item_id}", GTValues.{tier}, '
+                                f'100000L << (GTValues.{tier} * 2));')
+            continue
         if field == 'DRONE_ULTIMATE_BATTERY':
             item_id = string(args[0])
             ids.append(item_id)
@@ -259,6 +267,14 @@ def resources(ids, tags):
     ported = set(ids)
     for item_id in ids:
         # Reuse vanilla models until the upstream hand-made textures are cleared for distribution.
+        drone_icons = {'hv_drone': 'iron_horse_armor', 'ev_drone': 'golden_horse_armor',
+                       'iv_drone': 'diamond_horse_armor', 'drone_ultimate_battery': 'redstone'}
+        if item_id in drone_icons:
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
+                     'textures': {'layer0': f'minecraft:item/{drone_icons[item_id]}'}})
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
+            continue
         if item_id in ('infinity_catalyst', 'infinity_singularity'):
             icon = 'nether_star' if item_id == 'infinity_catalyst' else 'ender_eye'
             out.json(definitions / f'{item_id}.json',

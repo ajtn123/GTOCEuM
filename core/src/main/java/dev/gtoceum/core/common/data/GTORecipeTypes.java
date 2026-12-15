@@ -216,7 +216,7 @@ public final class GTORecipeTypes {
 
     public static final GTRecipeTypeEntry WORLD_DATA_SCANNER_RECIPES = register("world_data_scanner", ELECTRIC)
             .setEUIO(IO.IN)
-            .setMaxIOSize(2, 1, 2, 0)
+            .setMaxIOSize(3, 1, 2, 0)
             .setSound(GTSoundEntries.ARC)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .register();
@@ -1149,6 +1149,13 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry F1A1B = register("f1a1b", MAGIC)
             .setMaxIOSize(0, 0, 1, 1)
             .setSound(GTSoundEntries.FURNACE)
+            .register();
+
+    // Per-job extraction plans never enter the recipe lookup index.
+    public static final GTRecipeTypeEntry EXTRACTION_JOB = register("extraction_job", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 4, 1, 25)
+            .setXEIVisible(false)
             .register();
 
     public static void init() {}

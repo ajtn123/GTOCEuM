@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hv_digital_miner",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

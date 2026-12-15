@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 65 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 59 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -295,6 +295,18 @@ final class Assembler {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("void_miner"))
+                .inputItems(GTMultiMachines.BEDROCK_ORE_MINER[GTValues.HV].asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_EV, 4)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(TagPrefix.gear, GTMaterials.Titanium, 2)
+                .inputItems(TagPrefix.rodLong, GTMaterials.Titanium, 2)
+                .inputItems(TagPrefix.plate, GTMaterials.TungstenSteel, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 1440)
+                .outputItems(MultiBlockA.VOID_MINER.asItem())
+                .EUt(480)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("inconel_625_casing"))
                 .inputItems(GTMachines.HULL[GTValues.EV].asItem())
@@ -432,6 +444,21 @@ final class Assembler {
                 .duration(2400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heat_exchanger"))
+                .inputItems(GTMachines.HULL[GTValues.IV].asItem())
+                .inputItems(TagPrefix.pipeHugeFluid, GTMaterials.TungstenCarbide, 8)
+                .inputItems(TagPrefix.gear, GTOMaterials.MarM200Steel, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Lapis, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Diamond, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Obsidian, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.MarM200Steel, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenSteel, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenSteel, 16)
+                .inputFluids(GTMaterials.Redstone, 5760)
+                .outputItems(MultiBlockD.HEAT_EXCHANGER.asItem())
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("zpm_neutron_accelerator"))
                 .inputItems(GTMachines.HULL[GTValues.ZPM].asItem())
@@ -1644,6 +1671,17 @@ final class Assembler {
                 .duration(1000)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fission_reactor"))
+                .inputItems(GTMachines.HULL[GTValues.IV].asItem())
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(GTItems.COVER_SCREEN)
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 4)
+                .inputItems(TagPrefix.plateDense, GTOMaterials.ReactorSteel, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .outputItems(MultiBlockD.FISSION_REACTOR.asItem())
+                .EUt(480)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dyson_deployment_magnet"))
                 .inputItems(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UIV].asItem())
@@ -2997,8 +3035,53 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_drone"))
+                .inputItems(GTItems.ENERGIUM_CRYSTAL)
+                .inputItems(GTItems.ELECTRIC_MOTOR_HV, 4)
+                .inputItems(GTItems.ROBOT_ARM_HV)
+                .inputItems(GTItems.EMITTER_HV)
+                .inputItems(GTItems.SENSOR_HV)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(GTItems.COVER_MAINTENANCE_DETECTOR)
+                .inputItems(GTItems.COVER_ITEM_DETECTOR)
+                .inputItems(TagPrefix.plate, GTMaterials.StainlessSteel, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(GTOItems.HV_DRONE)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_drone"))
+                .inputItems(GTItems.ENERGIUM_CRYSTAL)
+                .inputItems(GTItems.ELECTRIC_MOTOR_EV, 4)
+                .inputItems(GTItems.ROBOT_ARM_EV)
+                .inputItems(GTItems.EMITTER_EV)
+                .inputItems(GTItems.SENSOR_EV)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(GTItems.COVER_MAINTENANCE_DETECTOR)
+                .inputItems(GTItems.COVER_ITEM_DETECTOR)
+                .inputItems(TagPrefix.plate, GTMaterials.TungstenSteel, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(GTOItems.EV_DRONE)
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_drone"))
+                .inputItems(GTItems.ENERGY_LAPOTRONIC_ORB)
+                .inputItems(GTItems.ELECTRIC_MOTOR_IV, 4)
+                .inputItems(GTItems.ROBOT_ARM_IV)
+                .inputItems(GTItems.EMITTER_IV)
+                .inputItems(GTItems.SENSOR_IV)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTItems.COVER_MAINTENANCE_DETECTOR)
+                .inputItems(GTItems.COVER_ITEM_DETECTOR)
+                .inputItems(TagPrefix.plate, GTMaterials.Naquadah, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(GTOItems.IV_DRONE)
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planet_scan_satellite"))
                 .inputItems(GTItems.SENSOR_HV, 2)

@@ -25,6 +25,18 @@ public final class ResearchRecipes {
     public static void init() {
         // The advanced center shares the sample upload protocol, so upgrade an existing station.
         var assembler = dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_RECIPES;
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_craft_pattern_part_machine"))
+                .inputItems(com.gregtechceu.gtceu.common.data.machines.GTAEMachines.ME_PATTERN_BUFFER.asItem())
+                .inputItems(appeng.core.definitions.AEBlocks.MOLECULAR_ASSEMBLER.block().asItem())
+                .inputItems(appeng.core.definitions.AEItems.SPEED_CARD.asItem(), 4)
+                .inputItems(GTItems.EMITTER_ZPM, 2).inputItems(CustomTags.UV_CIRCUITS, 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.YttriumBariumCuprate, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.YttriumBariumCuprate, 64)
+                .inputFluids(dev.gtoceum.core.common.data.GTOMaterials.Indalloy140, 288)
+                .inputFluids(GTMaterials.Polybenzimidazole, 576)
+                .outputItems(dev.gtoceum.core.ae.CraftPatternHatch.HATCH)
+                .addCondition(new ResearchCondition(ResearchNode.require("me_advanced_assembly")))
+                .duration(600).EUt(122880).save(CoreRecipes.output());
         assembler.recipeBuilder(CoreRecipes.id("analyze_holder"))
                 .inputItems(ExResearchMachines.RESEARCH_HOLDER).inputItems(GTItems.SENSOR_IV, 2)
                 .inputFluids(GTMaterials.SolderingAlloy, 576).outputItems(ExResearchMachines.ANALYZE_HOLDER)

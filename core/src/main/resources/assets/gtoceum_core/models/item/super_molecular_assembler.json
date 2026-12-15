@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/super_molecular_assembler",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/oxidation_resistant_hastelloy_n_mechanical_casing"
+  }
+}

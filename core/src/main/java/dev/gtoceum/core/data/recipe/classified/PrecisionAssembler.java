@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -473,6 +473,19 @@ final class PrecisionAssembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("magnetic_fluid_generator"))
+                .inputItems(GTOBlocks.PLASMA_HEATER_CASING.asItem(), 32)
+                .inputItems(GTMachines.POLARIZER[GTValues.LuV].asItem(), 8)
+                .inputItems(TagPrefix.wireGtOctal, GTMaterials.SamariumIronArsenicOxide, 32)
+                .inputItems(TagPrefix.rodLong, GTMaterials.RhodiumPlatedPalladium, 16)
+                .outputItems(GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.asItem())
+                .inputFluids(GTMaterials.Trinium, 2304)
+                .inputFluids(GTMaterials.RedSteel, 2304)
+                .inputFluids(GTMaterials.Praseodymium, 2304)
+                .inputFluids(GTMaterials.Polybenzimidazole, 2304)
+                .EUt(30720)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wetware_soc"))
                 .inputItems(GTItems.HIGHLY_ADVANCED_SOC)

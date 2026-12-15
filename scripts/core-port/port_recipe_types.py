@@ -91,6 +91,13 @@ public final class GTORecipeTypes {{
 
 {declarations}
 
+    // Per-job extraction plans never enter the recipe lookup index.
+    public static final GTRecipeTypeEntry EXTRACTION_JOB = register("extraction_job", MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxIOSize(2, 4, 1, 25)
+            .setXEIVisible(false)
+            .register();
+
     public static void init() {{}}
 
     private static GTRecipeTypeBuilder register(String name, String group) {{
@@ -185,6 +192,9 @@ def port():
         if helper == 'halfReactionType':
             left_out.setdefault('half reaction UI', []).append(field)
         calls = method_calls(chain)
+        if field == 'WORLD_DATA_SCANNER_RECIPES':
+            # Planetary records use distinct selector circuits in addition to the data stick and dust.
+            calls = [(key, '3, 1, 2, 0' if key == 'setMaxIOSize' else val) for key, val in calls]
         if field == 'SATELLITE_LAUNCH_RECIPES':
             # The target circuit is a fourth item input. Surveys are visible in the recipe viewer.
             calls = [(key, '4, 1, 1, 0' if key == 'setMaxIOSize' else val)

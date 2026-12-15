@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 9 machines, 92 builder calls and 1 other statement.
+// - Left out until what they use is ported: 6 machines, 98 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -26,8 +26,11 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidFluidDrillingRigMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
@@ -78,6 +81,28 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 public final class MultiBlockA {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> DIGITAL_MINER = multiblock("digital_miner", "数字型采矿机", DigitalMiner::new)
+            .nonYAxisRotation()
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .recipeTypes(DUMMY_RECIPES)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("digital_miner").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS))
+                                    .or(abilities(EXPORT_ITEMS)))
+                            .where('B', controller(definition))
+                            .where('C', blocks(GTBlocks.CASING_STEEL_SOLID.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.Steel))
+                            .where('E', blocks(GTBlocks.STEEL_HULL.get()))
+                            .where('F', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
+                            .where('G', GTOPredicates.integralFramework()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/machines/miner"))
+            .hasTESR(true)
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> EVAPORATION_PLANT = multiblock("evaporation_plant", "蒸发塔", ElectricMultiblockMachine::new)
             .nonYAxisRotation()
@@ -352,6 +377,54 @@ public final class MultiBlockA {
                             .build(), StructureModuleKeys.EXT_IN).count(StructureModuleKeys.MATTER_FABRICATOR_EXTENSION))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> VOID_FLUID_DRILLING_RIG = multiblock("void_fluid_drilling_rig", "虚空流体钻机", VoidFluidDrillingRigMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.CASING_HSSE_STURDY)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("void_fluid_drilling_rig").build())
+                    .symbols(Symbols.create()
+                            .where('B', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('C', blocks(GTBlocks.CASING_HSSE_STURDY.get()))
+                            .where('D', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
+                            .where('E', GTOPredicates.frame(GTMaterials.HSSG))
+                            .where('F', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .where('G', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('H', controller(definition))
+                            .where('I', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .wherePart('A', blocks(GTBlocks.CASING_HSSE_STURDY.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setMinGlobalLimited(1))
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(EXPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), GTCEu.id("block/multiblock/fluid_drilling_rig"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> VOID_MINER = multiblock("void_miner", "虚空采矿机", VoidMinerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .recipeModifier(IParallelMachine.accurateParallel(64))
+            .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("void_miner").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get()))
+                            .where('C', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                            .where('E', blocks(GTBlocks.MACHINE_CASING_HV.get()))
+                            .where('F', blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
+                            .where('G', controller(definition))
+                            .wherePart('B', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setMinGlobalLimited(1))
+                                    .or(abilities(IMPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(EXPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/large_miner"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_VOID_MINER = multiblock("large_void_miner", "大型虚空采矿厂", ElectricMultiblockMachine::new)

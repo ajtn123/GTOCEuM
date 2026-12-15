@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:super_molecular_assembler",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/oxidation_resistant_hastelloy_n_mechanical_casing"
+    }
+  }
+}

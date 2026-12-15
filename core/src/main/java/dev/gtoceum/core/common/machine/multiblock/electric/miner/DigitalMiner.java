@@ -1,0 +1,53 @@
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at 66e57625.
+// Source: src/main/java/com/gtocore/common/machine/multiblock/electric/miner/DigitalMiner.java
+// Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Changes: Use the native ore miner with framework-limited power and range and no drilling fluid.
+package dev.gtoceum.core.common.machine.multiblock.electric.miner;
+
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.common.machine.multiblock.electric.LargeMinerMachine;
+import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
+import com.gregtechceu.gtceu.utils.GTUtil;
+import dev.gtoceum.core.api.machine.multiblock.TierCasings;
+import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import net.minecraft.world.InteractionResult;
+
+public final class DigitalMiner extends LargeMinerMachine {
+    private final TierCasings framework = new TierCasings(GTORecipeDataKeys.INTEGRAL_FRAMEWORK_TIER);
+    private int radius = 8;
+
+    public DigitalMiner(BlockEntityCreationInfo info) {
+        super(info, GTValues.LV, 1, 16, 0, 0);
+    }
+
+    @Override public void formStructure(String name) {
+        super.formStructure(name);
+        framework.read(getPatternState(name));
+        radius = 8 << Math.min(4, getEnergyTier());
+        getRecipeLogic().setVoltageTier(getEnergyTier());
+        if (getRecipeLogic().getCurrentRadius() > radius) getRecipeLogic().setCurrentRadius(radius);
+    }
+
+    @Override public int getEnergyTier() {
+        if (energyContainer == null || framework == null) return 0;
+        return Math.min(framework.getTier(GTORecipeDataKeys.INTEGRAL_FRAMEWORK_TIER),
+                GTUtil.getFloorTierByVoltage(energyContainer.getInputVoltage()));
+    }
+
+    @Override public InteractionResult onScrewdriverClick(ExtendedUseOnContext context) {
+        var result = super.onScrewdriverClick(context);
+        if (getRecipeLogic().getCurrentRadius() > radius) getRecipeLogic().setCurrentRadius(radius);
+        return result;
+    }
+
+    @Override public boolean drainInput(boolean simulate) {
+        if (energyContainer == null || !isFormed()) return false;
+        long stored = energyContainer.getEnergyStored();
+        long cost = getRecipeLogic().resolveEnchantmentCost(GTValues.VA[getEnergyTier()], stored);
+        if (cost <= 0 || stored < cost) return false;
+        if (!simulate) energyContainer.changeEnergy(-cost);
+        return true;
+    }
+}

@@ -365,6 +365,9 @@ def space_recipes(source, text):
                          ('MultiBlockH.MEGA_ASSEMBLER', 'MEGA_ASSEMBLER')]:
             text = text.replace(old, 'dev.gtoceum.core.api.space.ElevatorMachines.' + new)
     if source in ('classified/AssemblyLine.java', 'classified/AssemblyLineA.java'):
+        # Use the installed AE2 crafting infrastructure for the matrix upgrades.
+        text = text.replace('"expatternprovider:assembler_matrix_crafter"', 'appeng.core.definitions.AEBlocks.MOLECULAR_ASSEMBLER.block().asItem()')
+        text = text.replace('"expatternprovider:assembler_matrix_speed"', 'appeng.core.definitions.AEItems.SPEED_CARD.asItem()')
         # Modern has no storage access hatch. The testing port is an AE2 storage provider.
         text = text.replace('GTAEMachines.ME_STORAGE_ACCESS_HATCH', 'AEBlocks.INTERFACE.asItem()')
         text = text.replace('GTOBlocks.T4_ME_STORAGE_CORE.asItem()', 'AEItems.CELL_COMPONENT_64K.asItem()')

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 7 machines and 31 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 6 machines and 32 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -23,7 +23,7 @@ import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.FastNeutronBreederReactor;
 import dev.gtoceum.core.common.machine.multiblock.electric.KerrNewmanHomogenizer;
 
 import dev.gtoceum.core.config.GTORules;
@@ -240,6 +240,44 @@ public final class MultiBlockH {
             .register();
 
     // 快中子增殖堆
+    public static final MachineEntry<MultiblockMachineDefinition> FAST_NEUTRON_BREEDER_REACTOR = multiblock("fast_neutron_breeder_reactor", "快中子增殖堆", FastNeutronBreederReactor::new)
+            .nonYAxisRotation()
+            .specialParallelizableTooltips()
+            .recipeTypes(GTORecipeTypes.FAST_NEUTRON_BREEDER_REACTOR_RECIPES)
+            .block(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE)
+            .recipeModifiers(RecipeModifier.NO_MODIFIER)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("fast_neutron_breeder_reactor").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.ABS_GREY_CASING.get()))
+                            .where('B', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get()))
+                            .where('C', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('D', blocks(GTOBlocks.HIGH_STRENGTH_CONCRETE.get()))
+                            .where('E', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('F', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('G', blocks(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get()))
+                            .where('H', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('I', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('J', GTOPredicates.frame(GTOMaterials.BabbittAlloy))
+                            .wherePart('K', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(machines(GTOMachines.HEAT_SENSOR.get()).setMaxGlobalLimited(1).setMinGlobalLimited(0))
+                                    .or(machines(GTOMachines.NEUTRON_SENSOR.get()).setMaxGlobalLimited(1).setMinGlobalLimited(0))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('L', blocks(GTOBlocks.RADIATION_ABSORBENT_CASING.get()))
+                            .where('M', blocks(GTOBlocks.PBI_RADIATION_RESISTANT_MECHANICAL_ENCLOSURE.get()))
+                            .where('N', blocks(GTOBlocks.FISSION_REACTOR_CASING.get()))
+                            .where('O', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('P', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get()))
+                            .where('Q', blocks(GTOBlocks.FISSION_FUEL_COMPONENT.get()))
+                            .where('R', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('S', blocks(GTBlocks.HERMETIC_CASING_ZPM.get()))
+                            .where('T', blocks(GTOBlocks.FISSION_COOLER_COMPONENT.get()))
+                            .where('U', controller(definition))
+                            .where('V', GTOPredicates.frame(GTMaterials.TungstenCarbide)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/boron_carbide_ceramic_radiation_resistant_mechanical_cube"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
 
     // 中子辐照室
 

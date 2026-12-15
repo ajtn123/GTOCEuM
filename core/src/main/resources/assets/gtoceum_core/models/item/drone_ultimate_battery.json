@@ -1,56 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "overrides": [
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/0",
-      "predicate": {
-        "gtceu:battery": 0.0
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/1",
-      "predicate": {
-        "gtceu:battery": 0.01
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/2",
-      "predicate": {
-        "gtceu:battery": 0.02
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/3",
-      "predicate": {
-        "gtceu:battery": 0.03
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/4",
-      "predicate": {
-        "gtceu:battery": 0.04
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/5",
-      "predicate": {
-        "gtceu:battery": 0.05
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/6",
-      "predicate": {
-        "gtceu:battery": 0.06
-      }
-    },
-    {
-      "model": "gtoceum_core:item/drone_ultimate_battery/7",
-      "predicate": {
-        "gtceu:battery": 0.07
-      }
-    }
-  ],
   "textures": {
-    "layer0": "gtoceum_core:item/drone_ultimate_battery/1"
+    "layer0": "minecraft:item/redstone"
   }
 }

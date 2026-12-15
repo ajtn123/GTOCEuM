@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:fast_neutron_breeder_reactor",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/boron_carbide_ceramic_radiation_resistant_mechanical_cube"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/fast_neutron_breeder_reactor/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/fast_neutron_breeder_reactor/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/fast_neutron_breeder_reactor/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/fast_neutron_breeder_reactor/part_1"
+    }
+  }
+}

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 18 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 17 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -182,6 +182,28 @@ final class AssemblyLineA {
                 .duration(801)
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("advanced_infinite_driller"))
+                .inputItems(CustomTags.UEV_CIRCUITS, 16)
+                .inputItems(MultiBlockD.INFINITY_FLUID_DRILLING_RIG.asItem(), 16)
+                .inputItems(RegistriesUtils.getItem("gtceu:ev_fluid_drilling_rig"), 16)
+                .inputItems(RegistriesUtils.getItem("gtceu:hv_fluid_drilling_rig"), 16)
+                .inputItems(RegistriesUtils.getItem("gtceu:mv_fluid_drilling_rig"), 16)
+                .inputItems(MultiBlockG.DRILLING_CONTROL_CENTER.asItem(), 64)
+                .inputItems(MultiBlockG.DRILLING_CONTROL_CENTER.asItem(), 64)
+                .inputItems(MultiBlockG.DRILLING_CONTROL_CENTER.asItem(), 64)
+                .inputItems(TagPrefix.toolHeadDrill, GTMaterials.Neutronium, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.HSSE, 32)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.CobaltOxideCeramic, 64)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTMaterials.NaquadahAlloy, 32)
+                .outputItems(MultiBlockC.ADVANCED_INFINITE_DRILLER.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 10000)
+                .inputFluids(GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 6144)
+                .inputFluids(GTMaterials.Holmium, 6144)
+                .inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 32768))
+                .EUt(16777214)
+                .duration(801)
+                .addCondition(new ResearchCondition(ResearchNode.require("planet_core_extraction")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("extreme_electric_furnace"))
                 .inputItems(CustomTags.UEV_CIRCUITS, 8)

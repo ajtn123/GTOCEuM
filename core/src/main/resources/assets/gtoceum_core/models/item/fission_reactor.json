@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/fission_reactor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/fission_reactor_casing"
+  }
+}

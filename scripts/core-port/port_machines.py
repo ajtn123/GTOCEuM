@@ -60,6 +60,8 @@ STAND_INS = {
         'dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine',
     'com.gtolib.api.registries.GTORegistration': 'dev.gtoceum.core.api.registry.GTORegistration',
     'com.gtolib.utils.register.BlockRegisterUtils': 'dev.gtoceum.core.api.registry.BlockRegisterUtils',
+    'com.gtolib.api.machine.impl.DrillingControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DrillingControlCenterMachine',
+    'com.gtolib.api.machine.impl.DroneControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DroneControlCenterMachine',
     'com.gtolib.api.machine.part.ItemPartMachine': 'dev.gtoceum.core.api.machine.part.ItemPartMachine',
 }
 for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRenderer', 'MaintenanceHatchPartRenderer',
@@ -261,17 +263,45 @@ def port(source, index, known):
         text = text.replace("blocks(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(blocks(GTMachines.ITEM_IMPORT_BUS[0].get()))",
                             "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
     if source == 'machines/MultiBlockA.java':
+        text = text.replace('.renderer(DigitalMinerRenderer::new)',
+                            '.workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), '
+                            'GTCEu.id("block/machines/miner"))')
+        text = text.replace('abilities(GTOPartAbility.ITEMS_INPUT_BUS)', 'abilities(IMPORT_ITEMS)')
+        text = re.sub(r'(multiblock\("void_miner".*?\.or\(abilities\(IMPORT_FLUIDS\)\.setExactLimit\(1\)\))',
+                      r'\1\n                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))', text, flags=re.S)
         text = text.replace('RegistriesUtils.getBlock("ad_astra:steel_block")',
                             'ChemicalHelper.getBlock(TagPrefix.block, GTMaterials.Steel)')
         text = text.replace('TierCasingCrossRecipeMultiblockMachine.createParallel(MachineUtils::getHatchParallel,',
                             'TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(),')
+    if source == 'machines/MultiBlockD.java':
+        text = text.replace('GTOPredicates.fissionComponent()',
+                            'blocks(GTOBlocks.FISSION_FUEL_COMPONENT.get(), GTOBlocks.FISSION_COOLER_COMPONENT.get()).setPreviewCount(1)')
+        text = text.replace('.or(Predicates.blocks(ManaMachine.MANA_AMPLIFIER_HATCH.get()).setMaxGlobalLimited(1)))', ')')
+        text = text.replace('blocks(GTOMachines.CATALYST_HATCH.get())', 'machines(GTOMachines.CATALYST_HATCH)')
+        text = text.replace('blocks(CATALYSIS_DATA_HOLDER.get())', 'machines(ExResearchMachines.CATALYSIS_DATA_HOLDER)')
+        text = pr.add_import(text, 'dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingPlantMachine')
+    if source == 'machines/MultiBlockF.java':
+        text = pr.add_import(text, 'dev.gtoceum.core.common.machine.multiblock.electric.processing.CompoundExtremeCoolingMachine')
+    if source in ('machines/MultiBlockD.java', 'machines/MultiBlockH.java'):
+        for sensor in ('NEUTRON_SENSOR', 'HEAT_SENSOR'):
+            text = text.replace('blocks(GTOMachines.' + sensor + '.get())', 'machines(GTOMachines.' + sensor + '.get())')
     if source == 'machines/MultiBlockC.java':
+        text = re.sub(r'(multiblock\("advanced_infinite_driller".*?\.wherePart\(\'C\', blocks\(GTOBlocks.HYPER_MECHANICAL_CASING.get\(\)\))',
+                      r'\1\n                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))', text, flags=re.S)
+        text = re.sub(r'(multiblock\("advanced_infinite_driller".*?abilities\(IMPORT_FLUIDS\).setMaxGlobalLimited\(2\))',
+                      r'\1.setPreviewCount(1)', text, flags=re.S)
+        text = re.sub(r"\.where\('G', abilities\(EXPORT_FLUIDS\)\.or\(blocks\(CustomMachines\.ME_EXPORT_BUFFER.*?LEGACY_FLUID_EXPORT_HATCH_ME\.get\(\)\)\)\)",
+                      ".wherePart('G', abilities(EXPORT_FLUIDS))", text, flags=re.S)
         text = text.replace(".port('N', GTOMachineProtocols.MODULE_PORT)", "")
         text = text.replace(".where('S', controller(definition)))\n"
                             "                    .atPort(GTOMachineProtocols.MODULE_PORT, Slot.machines(GTOMachineProtocols.NANITES_MODULE))",
                             ".where('S', controller(definition))\n"
                             "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))")
     if source == 'machines/MultiBlockG.java':
+        text = text.replace('blocks(GTAEMachines.ME_CRAFT_PATTERN_PART_MACHINE.get(), GTAEMachines.LEGACY_ME_CRAFT_PATTERN_PART_MACHINE.get())',
+                            'machines(dev.gtoceum.core.ae.CraftPatternHatch.HATCH).setMinGlobalLimited(1, 1)')
+        text = re.sub(r'(multiblock\("super_molecular_assembler".*?abilities\(INPUT_ENERGY\))\.setMaxGlobalLimited\(2\)',
+                      r'\1.setMinGlobalLimited(1, 1).setMaxGlobalLimited(2)', text, flags=re.S)
         text = text.replace('blocks(GTOMachines.SPOOL_HATCH.get())', 'machines(GTOMachines.SPOOL_HATCH.get())')
         # The machine interface forwards to the controller. Only the optional amplifier is absent.
         text = text.replace('blocks(GTOMachines.MACHINE_ACCESS_INTERFACE.get())',
@@ -285,6 +315,11 @@ def port(source, index, known):
             text = text.replace(f'RegistriesUtils.getBlock("{block}")',
                                 f'RegistriesUtils.optionalBlock("{block}", net.minecraft.world.level.block.Blocks.{fallback})')
     if source == 'machines/GeneratorMultiblock.java':
+        text = text.replace('blocks(GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get())',
+                            'machines(GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH)')
+        text = text.replace('.renderer(AnnihilateGeneratorRenderer::new)',
+                            '.workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), '
+                            'GTOCore.id("block/multiblock/general0"))')
         text = text.replace('.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES)\n'
                             '            .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)',
                             '.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES, '
@@ -299,6 +334,10 @@ def port(source, index, known):
         text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
         text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':
+        text = text.replace('WirelessEnergyInterfacePartMachine::new',
+                            'info -> new dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch('
+                            'info, GTValues.MAX, IO.OUT, 1048576)')
+        text = text.replace('GTORecipeTypes.DIGITAL_MINER_RECIPE', 'GTRecipeTypes.DUMMY_RECIPES')
         text = text.replace('.renderer(() -> new OverlayTieredMachineRenderer(IV, GTCEu.id("block/machine/part/data_access_hatch")))',
                             '.workableTieredHullRenderer(GTCEu.id("block/machine/part/data_access_hatch"))')
         text = text.replace('.noneRotation()\n                    .recipeModifier(BeamGeneratorMachine.BEAM_OVERCLOCK)',

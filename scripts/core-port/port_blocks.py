@@ -203,7 +203,20 @@ def generated_models(model_id, out):
     file = GTO_GENERATED / 'assets/gtocore/models' / f'{path}.json'
     if not file.exists():
         return False
-    out[model_id] = gto_json(file)
+    model = gto_json(file)
+    # Use native parents while the legacy perspective and layered casing loaders are unavailable.
+    if model.get('loader') == 'forge:separate_transforms' and 'parent' in model.get('base', {}):
+        model = {'parent': model['base']['parent']}
+    if model.get('loader') == f'{NS}:y_layered':
+        model = {'parent': 'minecraft:block/cube_all',
+                 'textures': {'all': 'gtceu:block/casings/hpca/computer_casing/side'}}
+    unit = re.fullmatch(r'block/(uhv|uev|uiv|uxv|opv|max)_super_wireless_energy(_transfer)?_unit', path)
+    if unit:
+        casing = f'gtceu:block/casings/voltage/{unit[1]}'
+        model = {'parent': 'minecraft:block/cube_bottom_top', 'textures': {
+            'bottom': f'{casing}/bottom', 'side': f'{casing}/side',
+            'top': 'gtceu:block/casings/hpca/high_power_casing' if unit[2] else f'{casing}/top'}}
+    out[model_id] = model
     parent = out[model_id].get('parent', '')
     return ':' not in parent or generated_models(parent, out)
 

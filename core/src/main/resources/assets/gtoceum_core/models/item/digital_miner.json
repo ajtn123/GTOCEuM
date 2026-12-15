@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/digital_miner",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_casing_solid_steel"
+  }
+}
