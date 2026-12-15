@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 96 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 95 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -198,6 +198,7 @@ final class Vanilla {
         }
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_coke_oven"), new ItemStack(MultiBlockG.LARGE_COKE_OVEN.asItem()), "AhA", "BCB", "DDD", 'A', new MaterialEntry(TagPrefix.rod, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.springSmall, GTMaterials.Steel), 'C', GTMultiMachines.COKE_OVEN.asItem(), 'D', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("gas_compressor"), new ItemStack(MultiBlockG.GAS_COMPRESSOR.asItem()), "ABA", "CDC", "ABA", 'A', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.plateDense, GTMaterials.Steel), 'C', GTItems.FLUID_REGULATOR_LV.asItem(), 'D', GTMachines.COMPRESSOR[GTValues.LV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("infinite_intake_hatch"), new ItemStack(GTOMachines.INFINITE_INTAKE_HATCH.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Potin), 'B', GTOItems.AIR_VENT.asItem(), 'C', GTMachines.FLUID_IMPORT_HATCH[GTValues.ULV].asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("infinite_water_hatch"), new ItemStack(GTOMachines.INFINITE_WATER_HATCH.asItem()), "ABA", "CDC", "ABA", 'A', GTItems.COVER_INFINITE_WATER.asItem(), 'B', RegistriesUtils.getItemStack("gtceu:tungsten_steel_drum"), 'C', GTItems.ELECTRIC_PUMP_IV.asItem(), 'D', RegistriesUtils.getItemStack("gtceu:reservoir_hatch"));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("fluid_cell"), new ItemStack(GTItems.FLUID_CELL.asItem()), " Ah", "CDC", "hA ", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Tin), 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Tin), 'D', new ItemStack(Items.GLASS_PANE.asItem()));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_vent_hatch"), new ItemStack(GTOMachines.STEAM_VENT_HATCH.asItem()), "ABA", "ACA", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'B', new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Bronze), 'C', new MaterialEntry(TagPrefix.rotor, GTMaterials.Bronze));

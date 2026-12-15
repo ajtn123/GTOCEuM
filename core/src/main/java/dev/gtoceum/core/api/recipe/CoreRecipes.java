@@ -54,6 +54,10 @@ public final class CoreRecipes {
 
     private CoreRecipes() {}
 
+    public static @Nullable Item blazeQuartz() {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse("botania:quartz_blaze")).orElse(null);
+    }
+
     /** Runs the loaders with GregTech's recipe output. */
     public static void add(RecipeOutput recipeOutput, Runnable loaders) {
         SAVED.clear();

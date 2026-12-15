@@ -32,6 +32,7 @@ public final class CoreGTAddon implements IGTAddon {
             dev.gtoceum.core.api.space.OrbitalComputing.recipes();
             if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) dev.gtoceum.core.api.space.SpaceRecipes.init();
             dev.gtoceum.core.common.recipe.ResearchRecipes.init();
+            dev.gtoceum.core.common.recipe.ResonariumSeed.register();
             if (GtoceumCore.hasAE2Fork()) dev.gtoceum.core.ae.CoreAE.recipes();
         });
     }

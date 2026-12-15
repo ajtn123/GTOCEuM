@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 39 machines, 92 builder calls and 4 other statements.
+// - Left out until what they use is ported: 38 machines, 93 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -702,6 +702,13 @@ public final class GTOMachines {
             .allRotation()
             .abilities(PartAbility.IMPORT_FLUIDS)
             .renderer(() -> new OverlayTieredMachineRenderer(IV, GTCEu.id("block/machine/part/reservoir_hatch")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> INFINITE_INTAKE_HATCH = machine("infinite_intake_hatch", "无限进气仓", InfiniteIntakeHatchPartMachine::new)
+            .tier(ULV)
+            .allRotation()
+            .abilities(PartAbility.IMPORT_FLUIDS)
+            .overlayTieredHullRenderer("intake_hatch")
             .register();
 
     public static final MachineEntry<MachineDefinition> VOID_OUTPUT_BUS = machine("void_output_bus", "虚空输出总线", VoidOutputBusPartMachine::new)

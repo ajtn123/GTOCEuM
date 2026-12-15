@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -276,6 +276,16 @@ final class ArcGenerator {
                 .duration(1600)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.blazeQuartz() != null) ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("sanguinite_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.Adamantium)
+                .inputItems(CoreRecipes.blazeQuartz())
+                .inputItems(TagPrefix.dust, GTMaterials.Netherrack)
+                .inputItems(TagPrefix.dustTiny, GTOMaterials.EnergeticNetherite)
+                .outputItems(TagPrefix.dust, GTOMaterials.Sanguinite)
+                .inputFluids(GTOMaterials.Salamander, 10)
+                .EUt(1966080)
+                .duration(600)
+                .save(CoreRecipes.output());
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("astral_silver"))
                 .inputItems(TagPrefix.ingot, GTMaterials.Silver)

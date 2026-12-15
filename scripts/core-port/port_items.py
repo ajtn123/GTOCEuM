@@ -150,6 +150,11 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field == 'AIR_VENT':
+            # The vent is a crafting component pending the standalone cover implementation.
+            ids.append('air_vent')
+            declarations.append('    public static final ItemEntry<Item> AIR_VENT = item("air_vent");')
+            continue
         if field in ('HV_DRONE', 'EV_DRONE', 'IV_DRONE'):
             item_id = string(args[0])
             tier = field.split('_')[0]

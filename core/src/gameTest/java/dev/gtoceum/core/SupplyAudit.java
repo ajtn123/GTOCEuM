@@ -151,6 +151,24 @@ final class SupplyAudit {
         supplied.addAll(roots);
         resolve(pending, supplied);
         var bootstrap = pending.stream().filter(SupplyAudit::assembly).sorted(Comparator.comparing(Edge::path)).toList();
+        // Keep the remaining alternatives together. A tag is satisfied by any one of its members.
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            for (String key : List.of("fluid/aether", "fluid/salamander", "fluid/infinity", "fluid/spacetime",
+                    "exotic_mainframe", "resonating_gem")) {
+                String id = key.startsWith("fluid/") ? "fluid/gtoceum_core:" + key.substring(6) : "gtoceum_core:" + key;
+                helper.assertTrue(produced.contains(id) && !roots.contains(id) && supplied.contains(id),
+                        "Missing high-tier producer or unresolved recipe cycle for " + id);
+            }
+            var unresolved = pending.stream().map(edge -> new Edge(edge.path,
+                    edge.inputs.stream().filter(choices -> Collections.disjoint(supplied, choices)).toList(),
+                    edge.outputs.stream().filter(key -> !supplied.contains(key)).collect(java.util.stream.Collectors.toCollection(TreeSet::new))))
+                    .filter(edge -> !edge.outputs.isEmpty()).sorted(Comparator.comparing(Edge::path)).toList();
+            try (var writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of("supply-blockers.json"))) {
+                new com.google.gson.Gson().toJson(unresolved, writer);
+            } catch (java.io.IOException failure) {
+                throw new java.io.UncheckedIOException(failure);
+            }
+        }
         GtoceumCore.LOGGER.info("Assembly still blocked with all external sources supplied: {}", bootstrap.size());
         var frequency = new TreeMap<String, Integer>();
         for (var edge : bootstrap) {

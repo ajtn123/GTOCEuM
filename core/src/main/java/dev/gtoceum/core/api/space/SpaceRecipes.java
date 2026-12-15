@@ -1,6 +1,7 @@
 // Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore) at d34d1408:
 // src/main/java/com/gtocore/data/recipe/classified/{RocketAssembler,AssemblyLine,CircuitAssembler,Mixer,FuelRefining}.java
 // src/main/java/com/gtocore/common/machine/multiblock/electric/space/SatelliteControlCenterMachine.java
+// Planetary air distillation: src/main/java/com/gtocore/data/recipe/gtm/chemistry/DistillationRecipes.java at 66e57625.
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use drives for launches, blue ice for ice shards and return data to a separate scanner.
@@ -25,6 +26,41 @@ public final class SpaceRecipes {
     private SpaceRecipes() {}
 
     public static void init() {
+        OrbitalAlloys.register();
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("io_ash"))
+                .chancedOutput(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
+                        TagPrefix.dustTiny, GTMaterials.Naquadah), 1000)
+                .inputFluids(GTOMaterials.JupiterAir.getFluid(
+                        com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 121000))
+                .outputFluids(GTOMaterials.Gnome.getFluid(3000))
+                .outputFluids(GTOMaterials.Undine.getFluid(3000))
+                .outputFluids(GTOMaterials.Sylph.getFluid(3000))
+                .outputFluids(GTOMaterials.Salamander.getFluid(3000))
+                .outputFluids(GTMaterials.Ethane.getFluid(5000))
+                .outputFluids(GTMaterials.CarbonDioxide.getFluid(1000))
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .outputFluids(GTMaterials.Methane.getFluid(50000))
+                .outputFluids(GTMaterials.Ammonia.getFluid(16000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(50000))
+                .outputFluids(GTMaterials.Helium.getFluid(1000))
+                .outputFluids(GTOMaterials.MolybdenumFlue.getFluid(325))
+                .EUt(1920).duration(1210).save(CoreRecipes.output());
+        // Cracking returns only 999 mB per bucket. Glacio supplies the initial aether and replaces losses.
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("small_celestine_dust"))
+                .chancedOutput(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
+                        TagPrefix.dustSmall, GTOMaterials.Celestine), 2500)
+                .inputFluids(GTOMaterials.GlacioAir.getFluid(
+                        com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 121000))
+                .outputFluids(GTOMaterials.Aether.getFluid(2000))
+                .outputFluids(GTMaterials.Water.getFluid(1000))
+                .outputFluids(GTMaterials.Oxygen.getFluid(20000))
+                .outputFluids(GTMaterials.CarbonDioxide.getFluid(5000))
+                .outputFluids(GTMaterials.Nitrogen.getFluid(70000))
+                .outputFluids(GTMaterials.Argon.getFluid(4000))
+                .outputFluids(GTMaterials.Helium.getFluid(3000))
+                .outputFluids(GTMaterials.Tritium.getFluid(125))
+                .outputFluids(GTMaterials.Deuterium.getFluid(160))
+                .EUt(1920).duration(1190).save(CoreRecipes.output());
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("life_support_oxygen"))
                 .inputFluids(GTMaterials.Oxygen, 1000).circuitMeta(1)
                 .outputFluids(new FluidStack(net.minecraft.core.registries.BuiltInRegistries.FLUID.getValue(

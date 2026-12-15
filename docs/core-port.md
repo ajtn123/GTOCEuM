@@ -245,7 +245,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,333 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,335 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,364 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite and world data surveys for 6,366 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. 81 do, such as the plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each recipe it adds (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -354,7 +354,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The current inventory counts 966 machines. The machine converter retained 201 multiblock definitions. The [machine report](core-port-machines.md) lists 84 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 967 machines. The machine converter retained 201 multiblock definitions. The [machine report](core-port-machines.md) lists 83 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -501,18 +501,26 @@ With Stellaris 2.1, core registers 305 ore variants across 11 host stones and lo
 
 Pluto's Certus Quartz uses Modern's layered generator. Moon Cheese needs replacement blocks. Moon deepslate is outside the lunar stone rule. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. Each destination test forms an MV Fluid Drilling Rig, checks energy use and runs 20-tick cycles at initial yield, half reserves, one operation left and exhaustion. The fixture advances reserves between samples using GregTech's depletion API and checks the actual yield and remaining operations after drilling. The Glacio rig must stay idle. Both profiles passed on seeds 271828 and 314159.
 
+### High-tier supply routes
+
+Distill 121,000 mB of liquefied Glacio air for 2,000 mB of aether. The cracking route returns 999 mB per bucket and needs a starting supply. Distill the same volume of liquefied Jupiter air for 3,000 mB of salamander. The arc generator uses Botania Revived’s blaze quartz with salamander for sanguinite. Both superheavy alloys use the orbital smelter with their registered component ratios.
+
+World of Silence replaces Deeper and Darker. The local starter recipe autoclaves 16 resonant quartz and 16 echo shard dust with 1,000 mB of transcending matter for one resonarium gem. Use the GregTech gem upgrade recipes for the flawless and exquisite grades. This is a pack balance choice, subject to survival playtesting.
+
 ### Extraction, processing and maintenance
 
 Run the world data scanner at the destination. Vanilla dimensions use their local dust and air. Space destinations use stone dust, air and the numbered circuit shown in the recipe viewer. Each survey also consumes a data stick and PCB coolant.
 
 - Void mining uses a dimension record in an item bus and drilling fluid. The rig also needs a numbered circuit to select a registered deposit. The infinite rig draws from the local bedrock deposit without depleting it. It produces 256 times the normal yield at ZPM and 384 times at UV.
 - The advanced infinite drill surveys a five-by-five chunk area. Insert a drill head in its input bus and supply blaze or blaze cube fluid to reach 2,000 K. A neutron drill head increases yield with heat. Distilled water, liquid oxygen and liquid helium cool a running drill. A powered drilling control center within 16 blocks boosts same-team infinite drills by 50% per tier above IV. Only the strongest center applies.
-- Digital miners use GregTech's native ore mining, enchantments and protection checks. The multiblock limits range by power and framework tier. Use one configured GregTech item filter on the controller. Sneak with an empty hand to retrieve it. A paid cycle mines a batch on one layer. The single HV miner handles up to four blocks. The multiblock limit is `4 × 2^tier` blocks. Fluid selection remains open.
+- Digital miners use GregTech's native ore mining, enchantments and protection checks. The multiblock limits range by power and framework tier. Use one configured GregTech item filter on the controller. Sneak with an empty hand to retrieve it. A paid cycle mines a batch on one layer. The single HV miner handles up to four blocks. The multiblock limit is `4 × 2^tier` blocks. Use an empty bucket on the controller to cycle ignore, collect and void modes. Only source blocks qualify. Install a GregTech fluid filter to limit the selection. Sneak with an empty hand to recover the item filter first and the fluid filter second. A full collection tank leaves the source in place.
 - Install a matching-tier electric machine in the processing plant. The optional extension raises the parallel limit from four to eight times the supply tier. The compound extreme cooling unit needs its wings for plasma condensation.
 - The heat exchanger returns cooled alloy and one steam grade. After 800 continuous ticks it upgrades steam to high-pressure steam or high-pressure steam to supercritical steam. A missing water supply stalls the recipe.
 - The magnetic fluid generator limits plasma parallelism by laser and glass tier. Its accelerator increases parallelism and fuel duration. The Artificial Star accepts a laser output or a wireless interface with a finite local buffer. The wireless grid still applies throughput and storage limits.
 - Both reactor controllers use GregTech fluid transfers. Blocked cooling outputs preserve the input. Excess damage shuts down the controller. This port omits destructive meltdowns.
 - A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. For portable maintenance, use a charged drone in hand to deploy it and use it again to recall it. The carried drone scans one loaded chunk per tick within 32, 96 or 288 blocks. Both modes charge for completed service only. Dispatch is simulated on the server. Drone items use temporary vanilla icons.
+
+The Infinite Intake Hatch collects 8,000 mB of the dimension’s gas collector fluid each second when its face is open and the hatch is enabled. The Air Vent is a crafting component. Its standalone cover behavior remains unported.
 
 ### Heat transport and processing encapsulation
 

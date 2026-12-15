@@ -132,8 +132,7 @@ final class AssemblerA {
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_interface"))
                 .inputItems(GTMachines.HULL[GTValues.LV].asItem())
-                .inputItems(TagPrefix.rod, GTMaterials.Steel, 8)
-                .inputItems(TagPrefix.rotor, GTMaterials.Iron)
+                .inputItems(GTOItems.AIR_VENT.asItem())
                 .inputItems(TagPrefix.pipeSmallFluid, GTMaterials.Steel, 2)
                 .outputItems(GTOMachines.VACUUM_INTERFACE.asItem())
                 .inputFluids(GTMaterials.TinAlloy, 288)

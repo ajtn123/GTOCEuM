@@ -17,7 +17,7 @@
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
 //   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, ULV_ELECTRIC_PUMP, ULV_CONVEYOR_MODULE, ULV_FLUID_REGULATOR,
 //     ULV_ROBOT_ARM, LV_POWER_AMPLIFIERS, MV_POWER_AMPLIFIERS, HV_POWER_AMPLIFIERS, EV_POWER_AMPLIFIERS,
-//     IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, AIR_VENT, HEAT_INTERFACE,
+//     IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, HEAT_INTERFACE,
 //     HEAT_DETECTOR_COVER, STEAM_PUMP, WIRELESS_CHARGER_COVER, TIME_TWISTER, PATTERN_MODIFIER_PRO, GRASS_HARVESTER,
 //     COORDINATE_CARD, COVER_INSPECTOR, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, WREATH, PALM_SIZED_BANK,
 //     PATTERN_BUFFER_UPGRADER0, PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0,
@@ -111,6 +111,7 @@ public final class GTOItems {
     public static final ItemEntry<Item> INTEGRATED_CONTROL_CORE_MAX = item("max_integrated_control_core");
     public static final ItemEntry<Item> ULV_ELECTRIC_MOTOR = item("ulv_electric_motor");
     public static final ItemEntry<Item> ULV_ELECTRIC_PISTON = item("ulv_electric_piston");
+    public static final ItemEntry<Item> AIR_VENT = item("air_vent");
     public static final ItemEntry<Item> COMMAND_WAND = builder("command_wand")
             .properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> GRINDBALL_SOAPSTONE = builder("grindball_soapstone")

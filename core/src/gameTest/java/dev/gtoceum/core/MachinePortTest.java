@@ -1541,6 +1541,21 @@ public final class MachinePortTest {
     }
 
     private static void checkChemicalGenerator(GameTestHelper helper) {
+        var pos = new BlockPos(4, 5, 4);
+        helper.setBlock(pos, GTOMachines.INFINITE_INTAKE_HATCH.get().getBlock());
+        var intake = (dev.gtoceum.core.common.machine.multiblock.part.InfiniteIntakeHatchPartMachine)
+                MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var face = pos.relative(intake.getFrontFacing());
+        helper.setBlock(face, Blocks.STONE);
+        intake.intake();
+        helper.assertTrue(intake.tank.isEmpty(), "Obstructed intake");
+        helper.setBlock(face, Blocks.AIR);
+        intake.intake();
+        helper.assertTrue(intake.tank.getFluidInTank(0).is(GTMaterials.Air.getFluid()) &&
+                intake.tank.getFluidInTank(0).getAmount() == 8000, "Dimensional air intake");
+        intake.setWorkingEnabled(false);
+        intake.intake();
+        helper.assertTrue(intake.tank.getFluidInTank(0).getAmount() == 8000, "Disabled intake");
         recipe(helper, "assembler/chemical_energy_devourer");
         recipe(helper, "assembler/fuel_cell_generator");
         var generator = (ChemicalEnergyDevourerMachine) form(helper, GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get(),

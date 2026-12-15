@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes and 13 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes and 12 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -101,6 +101,7 @@ public final class MiscRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("wrought_iron_ingot"), ChemicalHelper.get(ingot, WroughtIron), "h", "H", 'H', MultiStepItemHelper.exact(MultiStepItemHelper.toMultiStepItem(GTOItems.HOT_IRON_INGOT.asStack(), 2, 2)));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("raw_vacuum_tube"), new ItemStack(GTOItems.RAW_VACUUM_TUBE.asItem()), "PTP", "WWW", 'P', new MaterialEntry(bolt, Steel), 'T', GLASS_TUBE.asItem(), 'W', new MaterialEntry(wireGtSingle, Copper));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("air_vent"), new ItemStack(GTOItems.AIR_VENT.asItem()), "RRR", "ROR", "RRR", 'R', new MaterialEntry(rod, Steel), 'O', new MaterialEntry(rotor, Iron));
 
 
         VACUUM_PUMP_RECIPES.recipeBuilder(CoreRecipes.id("a"))

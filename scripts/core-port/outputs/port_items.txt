@@ -1,6 +1,7 @@
 src/main/resources/assets/gtoceum_core/items/actinium_superhydride_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/items/activated_carbon_filter_mesh.json
 src/main/resources/assets/gtoceum_core/items/aerographene.json
+src/main/resources/assets/gtoceum_core/items/air_vent.json
 src/main/resources/assets/gtoceum_core/items/amorphous_matter.json
 src/main/resources/assets/gtoceum_core/items/anchored_soul_core.json
 src/main/resources/assets/gtoceum_core/items/annihilation_constrainer.json
@@ -584,6 +585,7 @@ src/main/resources/assets/gtoceum_core/items/zpm_wireless_energy_receive_cover.j
 src/main/resources/assets/gtoceum_core/models/item/actinium_superhydride_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/models/item/activated_carbon_filter_mesh.json
 src/main/resources/assets/gtoceum_core/models/item/aerographene.json
+src/main/resources/assets/gtoceum_core/models/item/air_vent.json
 src/main/resources/assets/gtoceum_core/models/item/amorphous_matter.json
 src/main/resources/assets/gtoceum_core/models/item/anchored_soul_core.json
 src/main/resources/assets/gtoceum_core/models/item/annihilation_constrainer.json

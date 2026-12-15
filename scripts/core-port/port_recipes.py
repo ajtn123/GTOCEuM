@@ -488,10 +488,7 @@ def port(source, index, known):
         # The contact cover still uses a steel plate substitute.
         text = text.replace('.inputItems(GTOItems.HEAT_INTERFACE)', '.inputItems(TagPrefix.plate, GTMaterials.Steel, 2)')
         text = text.replace('GTOBlocks.HEAT_PIPES[0]', 'GTOBlocks.NORMAL_HEAT_PIPE')
-        # Inline the single vent's shaped ingredients until the placeable cover is available.
-        text = text.replace('.inputItems(GTOItems.AIR_VENT)',
-                            '.inputItems(TagPrefix.rod, GTMaterials.Steel, 8)\n'
-                            '                .inputItems(TagPrefix.rotor, GTMaterials.Iron)')
+        text = text.replace('.inputItems(GTOItems.AIR_VENT)', '.inputItems(GTOItems.AIR_VENT.asItem())')
         text = text.replace('.outputItems(GTOMachines.VACUUM_INTERFACE)',
                             '.outputItems(GTOMachines.VACUUM_INTERFACE.asItem())')
     # Both source limits on the canner check the same thermal contact in Modern.
@@ -638,6 +635,11 @@ def port(source, index, known):
     if 'RegistriesUtils.' in text:
         text = add_import(text, 'dev.gtoceum.core.utils.RegistriesUtils')
     text = port_recipe_ids(text)
+    if source == 'classified/ArcGenerator.java':
+        # The staged pack has Botania Revived. Only register the industrial route if its ingredient exists.
+        builder = 'ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("sanguinite_dust"))'
+        text = text.replace(builder, 'if (CoreRecipes.blazeQuartz() != null) ' + builder)
+        text = text.replace('RegistriesUtils.getItem("botania:quartz_blaze")', 'CoreRecipes.blazeQuartz()')
     if source == 'MiscRecipe.java':
         # Native carbon monoxide already owns circuit 1. Leave 2–6 for the other dimensions.
         text = re.sub(r'(AIR_SCRUBBER_RECIPES\.recipeBuilder\(CoreRecipes\.id\("overworld_scrubber"\)\)\s*\.circuitMeta\()1\)',

@@ -248,6 +248,9 @@ def ae_integration(en, zh):
     labels[f'{NS}.ae.interface_page'] = ("ME Interface page %s/4", "ME 接口第 %s/4 页")
     labels[f'{NS}.drone.launch'] = ("Maintenance drone deployed within %s blocks", "维护无人机已部署，范围 %s 格")
     labels[f'{NS}.drone.recall'] = ("Maintenance drone recalled", "维护无人机已召回")
+    labels[f'{NS}.miner.fluid.0'] = ("Ignore fluid sources", "忽略流体源")
+    labels[f'{NS}.miner.fluid.1'] = ("Collect fluid sources", "收集流体源")
+    labels[f'{NS}.miner.fluid.2'] = ("Void fluid sources", "销毁流体源")
     for suffix in ('ii', 'iii', 'iv', 'v'):
         labels[f'block.{NS}.me_interface_{suffix}'] = (f'ME Interface {suffix.upper()}', f'ME 接口 {suffix.upper()}')
     for tier, size in enumerate((1, 4, 16, 64, 256), 1):
