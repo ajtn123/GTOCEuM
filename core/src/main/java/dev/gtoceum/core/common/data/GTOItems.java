@@ -15,11 +15,10 @@
 //   AffixCanvas: AFFIX_CANVAS.
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
-//   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, HEAT_INTERFACE,
-//     HEAT_DETECTOR_COVER, STEAM_PUMP, TIME_TWISTER, PATTERN_MODIFIER_PRO, GRASS_HARVESTER, COORDINATE_CARD,
-//     COVER_INSPECTOR, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, WREATH, PALM_SIZED_BANK, PATTERN_BUFFER_UPGRADER0,
-//     PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0, STORAGE_ACCESSOR_REPLACER1,
-//     STORAGE_ACCESSOR_REPLACER2, DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR,
+//   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, TIME_TWISTER,
+//     PATTERN_MODIFIER_PRO, COORDINATE_CARD, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, WREATH, PALM_SIZED_BANK,
+//     PATTERN_BUFFER_UPGRADER0, PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0,
+//     STORAGE_ACCESSOR_REPLACER1, STORAGE_ACCESSOR_REPLACER2, DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR,
 //     DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER, STOPGAP_MEASURES, MAGNETIZED_GOLDEN_CARROT,
 //     MAGNETIZED_GOLDEN_APPLE, MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_MANA_COOKIE, MAGNETIZED_ENCHANTED_GOLDEN_APPLE,
 //     MAGNETIZED_GOLDEN_MELON_SLICE.
@@ -119,7 +118,10 @@ public final class GTOItems {
     public static final ItemEntry<ComponentItem> EV_POWER_AMPLIFIERS = amplifier("ev_power_amplifiers", GTValues.EV);
     public static final ItemEntry<ComponentItem> IV_POWER_AMPLIFIERS = amplifier("iv_power_amplifiers", GTValues.IV);
     public static final ItemEntry<ComponentItem> LUV_POWER_AMPLIFIERS = amplifier("luv_power_amplifiers", GTValues.LuV);
-    public static final ItemEntry<Item> AIR_VENT = item("air_vent");
+    public static final ItemEntry<ComponentItem> AIR_VENT = utilityCover("air_vent");
+    public static final ItemEntry<ComponentItem> HEAT_INTERFACE = utilityCover("heat_interface");
+    public static final ItemEntry<ComponentItem> HEAT_DETECTOR_COVER = utilityCover("heat_detector_cover");
+    public static final ItemEntry<ComponentItem> STEAM_PUMP = utilityCover("steam_pump");
     public static final ItemEntry<ComponentItem> WIRELESS_CHARGER_COVER = chargerCover("wireless_charger_cover");
     public static final ItemEntry<Item> COMMAND_WAND = builder("command_wand")
             .properties(p -> p.stacksTo(1)).register();
@@ -674,6 +676,8 @@ public final class GTOItems {
     public static final ItemEntry<Item> DISPOSABLE_MALLET_MOLD = item("disposable_mallet_mold");
     public static final ItemEntry<Item> DISPOSABLE_SCREWDRIVER_MOLD = item("disposable_screwdriver_mold");
     public static final ItemEntry<Item> DISPOSABLE_SAW_MOLD = item("disposable_saw_mold");
+    public static final ItemEntry<ComponentItem> GRASS_HARVESTER = fieldTool("grass_harvester");
+    public static final ItemEntry<ComponentItem> COVER_INSPECTOR = fieldTool("cover_inspector");
     public static final ItemEntry<Item> MICRON_PAN_FIBER = item("micron_pan_fiber");
     public static final ItemEntry<Item> PREOXIDIZED_MICRON_PAN_FIBER = item("preoxidized_micron_pan_fiber");
     public static final ItemEntry<Item> NANO_PAN_FIBER = item("nano_pan_fiber");

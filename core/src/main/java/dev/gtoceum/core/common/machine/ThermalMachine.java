@@ -7,6 +7,7 @@
 package dev.gtoceum.core.common.machine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
@@ -53,6 +54,7 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
     }
 
     public int temperature() { return 293 + heat / kind.capacity; }
+    public int heatSignal() { return kind.limit == 0 ? 0 : Math.ceilDiv(heat * 15, kind.limit); }
 
     public boolean contact(Direction side) {
         return switch (kind) {
@@ -106,8 +108,17 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
                     pending.add(next);
                     continue;
                 }
-                if (!(MetaMachine.getMachine(getLevel(), next) instanceof ThermalMachine target)
-                        || !target.contact(side.getOpposite())) continue;
+                var neighbor = MetaMachine.getMachine(getLevel(), next);
+                if (neighbor == null) continue;
+                if (neighbor.getCoverContainer().getCoverAtSide(side.getOpposite()) instanceof HeatInterfaceCover port) {
+                    seen.add(next);
+                    int moved = port.receive(temperature(), kind.capacity, left);
+                    if (moved > 0) change(-moved);
+                    left -= moved;
+                    if (left == 0) return;
+                    continue;
+                }
+                if (!(neighbor instanceof ThermalMachine target) || !target.contact(side.getOpposite())) continue;
                 seen.add(next);
                 if (target.kind == Kind.HEAT_VALVE) {
                     pending.add(next);

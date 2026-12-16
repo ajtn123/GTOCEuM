@@ -85,6 +85,22 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  utilities:
+    air_vent: "Collects 200 mB of local air each second while this face is unobstructed."
+    heat_interface: "Connect this face to a heater or heat pipe. Capacity increases with machine tier."
+    heat_detector_cover: "Outputs a redstone signal from stored heat. Use a screwdriver to invert it."
+    steam_pump: "Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank."
+    cover_inspector: "Sneak-use on a machine or pipe to inspect all six faces."
+    grass_harvester: "Use on grass, ferns or seagrass to harvest seeds and occasional vegetables."
+  inspector:
+    face: "%s — %s"
+    empty: "No covers installed"
+    down: "Bottom"
+    up: "Top"
+    north: "North"
+    south: "South"
+    west: "West"
+    east: "East"
   charger:
     enabled: "ME charging covers enabled. Sneak-use with an empty hand to retrieve the field generator."
     tooltip: "Charges nearby teammates’ gear. Install an HV field generator and connect the controller to ME for covers."

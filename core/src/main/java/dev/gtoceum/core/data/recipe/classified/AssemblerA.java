@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 22 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 20 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -90,6 +90,21 @@ final class AssemblerA {
                 .EUt(7)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heat_interface"))
+                .inputItems(TagPrefix.plate, GTMaterials.Steel, 2)
+                .circuitMeta(17)
+                .outputItems(GTOItems.HEAT_INTERFACE.asItem())
+                .duration(200)
+                .EUt(7)
+                .save(CoreRecipes.output());
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heat_detector_cover"))
+                .inputItems(TagPrefix.plate, GTMaterials.Steel, 2)
+                .inputItems(TagPrefix.dust, GTMaterials.RedAlloy, 1)
+                .circuitMeta(18)
+                .outputItems(GTOItems.HEAT_DETECTOR_COVER.asItem())
+                .duration(200)
+                .EUt(7)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_machine_controller_cover"))
                 .inputItems(GTItems.COVER_MACHINE_CONTROLLER)
@@ -113,7 +128,7 @@ final class AssemblerA {
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heat_hatch"))
                 .inputItems(GTMachines.HULL[ULV].asItem())
-                .inputItems(TagPrefix.plate, GTMaterials.Steel, 2)
+                .inputItems(GTOItems.HEAT_INTERFACE)
                 .inputItems(TagPrefix.rotor, GTMaterials.Copper, 1)
                 .inputItems(GTOBlocks.NORMAL_HEAT_PIPE.asItem(), 2)
                 .outputItems(GTOMachines.HEAT_HATCH)

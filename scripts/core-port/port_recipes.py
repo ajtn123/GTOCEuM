@@ -604,8 +604,6 @@ def port(source, index, known):
     text = text.replace('SpaceMultiblock.SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE.asItem()',
                         'dev.gtoceum.core.api.space.SpaceInfrastructure.ENVIRONMENT.asItem()')
     if source == 'classified/AssemblerA.java':
-        # The contact cover still uses a steel plate substitute.
-        text = text.replace('.inputItems(GTOItems.HEAT_INTERFACE)', '.inputItems(TagPrefix.plate, GTMaterials.Steel, 2)')
         text = text.replace('GTOBlocks.HEAT_PIPES[0]', 'GTOBlocks.NORMAL_HEAT_PIPE')
         text = text.replace('.inputItems(GTOItems.AIR_VENT)', '.inputItems(GTOItems.AIR_VENT.asItem())')
         text = text.replace('.outputItems(GTOMachines.VACUUM_INTERFACE)',

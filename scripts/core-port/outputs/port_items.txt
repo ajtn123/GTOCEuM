@@ -81,6 +81,7 @@ src/main/resources/assets/gtoceum_core/items/cosmic_processing_core.json
 src/main/resources/assets/gtoceum_core/items/cosmic_processing_unit_core.json
 src/main/resources/assets/gtoceum_core/items/cosmic_ram_chip.json
 src/main/resources/assets/gtoceum_core/items/cosmic_ram_wafer.json
+src/main/resources/assets/gtoceum_core/items/cover_inspector.json
 src/main/resources/assets/gtoceum_core/items/create_ultimate_battery.json
 src/main/resources/assets/gtoceum_core/items/crudely_fused_star_blood_crystal_ore.json
 src/main/resources/assets/gtoceum_core/items/crudely_harmonized_soul_jade_crystal_ore.json
@@ -204,6 +205,7 @@ src/main/resources/assets/gtoceum_core/items/gold_algae.json
 src/main/resources/assets/gtoceum_core/items/gold_algae_fiber.json
 src/main/resources/assets/gtoceum_core/items/gold_medal.json
 src/main/resources/assets/gtoceum_core/items/graphene_iron_plate.json
+src/main/resources/assets/gtoceum_core/items/grass_harvester.json
 src/main/resources/assets/gtoceum_core/items/grating_lithography_mask.json
 src/main/resources/assets/gtoceum_core/items/graviton_transducer.json
 src/main/resources/assets/gtoceum_core/items/green_algae.json
@@ -214,6 +216,8 @@ src/main/resources/assets/gtoceum_core/items/grindball_soapstone.json
 src/main/resources/assets/gtoceum_core/items/happy_water_god_core.json
 src/main/resources/assets/gtoceum_core/items/hassium_seed_crystal.json
 src/main/resources/assets/gtoceum_core/items/heartofthesmogus.json
+src/main/resources/assets/gtoceum_core/items/heat_detector_cover.json
+src/main/resources/assets/gtoceum_core/items/heat_interface.json
 src/main/resources/assets/gtoceum_core/items/heavy_duty_plate_1.json
 src/main/resources/assets/gtoceum_core/items/heavy_duty_plate_2.json
 src/main/resources/assets/gtoceum_core/items/heavy_duty_plate_3.json
@@ -522,6 +526,7 @@ src/main/resources/assets/gtoceum_core/items/standard_industrial_components_smal
 src/main/resources/assets/gtoceum_core/items/star_blood_crystal_etched_crystal_plate.json
 src/main/resources/assets/gtoceum_core/items/star_blood_crystal_giant_polycrystal.json
 src/main/resources/assets/gtoceum_core/items/star_debris_sand.json
+src/main/resources/assets/gtoceum_core/items/steam_pump.json
 src/main/resources/assets/gtoceum_core/items/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/strange_structure_steel_45_plate.json
@@ -605,7 +610,6 @@ src/main/resources/assets/gtoceum_core/items/zpm_wireless_energy_receive_cover.j
 src/main/resources/assets/gtoceum_core/models/item/actinium_superhydride_plasma_containment_cell.json
 src/main/resources/assets/gtoceum_core/models/item/activated_carbon_filter_mesh.json
 src/main/resources/assets/gtoceum_core/models/item/aerographene.json
-src/main/resources/assets/gtoceum_core/models/item/air_vent.json
 src/main/resources/assets/gtoceum_core/models/item/amorphous_matter.json
 src/main/resources/assets/gtoceum_core/models/item/anchored_soul_core.json
 src/main/resources/assets/gtoceum_core/models/item/annihilation_constrainer.json

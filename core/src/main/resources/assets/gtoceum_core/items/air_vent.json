@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/air_vent"
+    "model": "minecraft:block/iron_trapdoor_bottom"
   }
 }

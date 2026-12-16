@@ -180,10 +180,12 @@ def port():
             declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
                                 f'dev.gtoceum.core.api.registry.CoreItems.rotor("{item_id}", {args[2]});')
             continue
-        if field == 'AIR_VENT':
-            # The vent is a crafting component pending the standalone cover implementation.
-            ids.append('air_vent')
-            declarations.append('    public static final ItemEntry<Item> AIR_VENT = item("air_vent");')
+        if field in ('AIR_VENT', 'STEAM_PUMP', 'HEAT_INTERFACE', 'HEAT_DETECTOR_COVER',
+                     'COVER_INSPECTOR', 'GRASS_HARVESTER'):
+            item_id = string(args[0])
+            ids.append(item_id)
+            register = 'fieldTool' if field in ('COVER_INSPECTOR', 'GRASS_HARVESTER') else 'utilityCover'
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = {register}("{item_id}");')
             continue
         if field in ('ULV_ELECTRIC_PUMP', 'ULV_FLUID_REGULATOR', 'ULV_CONVEYOR_MODULE', 'ULV_ROBOT_ARM'):
             item_id = string(args[0])
@@ -305,7 +307,15 @@ def resources(ids, tags):
     definitions = RESOURCES / 'assets' / NS / 'items'
     out = Outputs(CORE, 'port_items')
     ported = set(ids)
+    # Temporary icons until upstream texture permissions are settled.
+    utilities = {'air_vent': 'minecraft:block/iron_trapdoor_bottom', 'steam_pump': 'gtceu:item/lv_electric_pump',
+                 'heat_interface': 'minecraft:item/copper_ingot', 'heat_detector_cover': 'minecraft:item/comparator',
+                 'grass_harvester': 'minecraft:item/iron_hoe', 'cover_inspector': 'minecraft:item/spyglass'}
     for item_id in ids:
+        if item_id in utilities:
+            icon = utilities[item_id]
+            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': icon}})
+            continue
         if item_id == 'wireless_charger_cover':
             out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/mv_voltage_coil'}})
             continue

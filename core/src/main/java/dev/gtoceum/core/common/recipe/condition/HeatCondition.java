@@ -17,6 +17,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
+import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -45,6 +46,8 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         var machine = logic.getMachine();
         int hottest = machine instanceof CoilMultiblockMachine coil ? coil.getTemperature() : -1;
+        var contact = HeatInterfaceCover.find(machine);
+        if (contact != null) hottest = Math.max(hottest, contact.temperature());
         if (machine instanceof MultiblockControllerMachine controller) {
             for (var part : controller.getParts()) {
                 if (part instanceof HeatHatchPartMachine port) hottest = Math.max(hottest, port.temperature());

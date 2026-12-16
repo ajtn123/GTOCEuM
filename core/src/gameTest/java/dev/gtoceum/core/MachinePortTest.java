@@ -268,6 +268,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_drones"), MachinePortTest::checkDrones);
             tests.register(GtoceumCore.id("gto_heat_exchange"), MachinePortTest::checkExchange);
             tests.register(GtoceumCore.id("gto_craft_hatch"), dev.gtoceum.core.ae.AssemblerTest::hatch);
+            tests.register(GtoceumCore.id("gto_utility_covers"), UtilityCoverTest::check);
             tests.register(GtoceumCore.id("gto_equipment_storage"), EquipmentStorageTest::check);
             tests.register(GtoceumCore.id("gto_utility_machines"), UtilityMachinesTest::check);
             tests.register(GtoceumCore.id("gto_production_recovery"), ProductionRecoveryTest::check);

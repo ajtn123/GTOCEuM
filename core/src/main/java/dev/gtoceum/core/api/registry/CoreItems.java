@@ -8,6 +8,13 @@ import java.util.function.Supplier;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.item.ComponentItem;
+import com.gregtechceu.gtceu.api.cover.CoverDefinition;
+import dev.gtoceum.core.common.cover.AirVentCover;
+import dev.gtoceum.core.common.cover.HeatDetectorCover;
+import dev.gtoceum.core.common.cover.HeatInterfaceCover;
+import dev.gtoceum.core.common.cover.SteamPumpCover;
+import dev.gtoceum.core.common.item.CoverInspectorBehavior;
+import dev.gtoceum.core.common.item.GrassHarvesterBehaviour;
 import com.gregtechceu.gtceu.api.item.component.ElectricStats;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.cover.ConveyorCover;
@@ -78,6 +85,42 @@ public final class CoreItems {
 
     public static ItemEntry<ComponentItem> rotor(String id, int durability) {
         return REGISTRATE.item(id, ComponentItem::new).properties(p -> p.durability(durability)).register();
+    }
+
+    public static ItemEntry<ComponentItem> utilityCover(String id) {
+        CoverDefinition.CoverBehaviourProvider factory = switch (id) {
+            case "air_vent" -> AirVentCover::new;
+            case "steam_pump" -> SteamPumpCover::new;
+            case "heat_interface" -> HeatInterfaceCover::new;
+            case "heat_detector_cover" -> HeatDetectorCover::new;
+            default -> throw new IllegalArgumentException(id);
+        };
+        var cover = REGISTRATE.cover(id, factory, () -> () -> switch (id) {
+            case "steam_pump" -> IOCoverRenderer.PUMP_LIKE_COVER_RENDERER;
+            case "air_vent" -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
+                    GTCEu.id("block/cover/fluid_filter"));
+            case "heat_interface" -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
+                    GTCEu.id("block/cover/machine_controller"));
+            default -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
+                    GTCEu.id("block/cover/energy_detector"));
+        });
+        return REGISTRATE.item(id, ComponentItem::new)
+                .onRegister(item -> item.attachComponents(new CoverPlaceBehavior(cover)))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.utilities." + id)))
+                .register();
+    }
+
+    public static ItemEntry<ComponentItem> fieldTool(String id) {
+        var item = REGISTRATE.item(id, ComponentItem::new);
+        switch (id) {
+            case "grass_harvester" -> item.properties(p -> p.durability(128))
+                    .onRegister(GTItems.attach(new GrassHarvesterBehaviour()));
+            case "cover_inspector" -> item.properties(p -> p.stacksTo(1))
+                    .onRegister(GTItems.attach(new CoverInspectorBehavior()));
+            default -> throw new IllegalArgumentException(id);
+        }
+        return item.onRegister(value -> ItemTooltips.add(value,
+                () -> Component.translatable("gtoceum_core.utilities." + id))).register();
     }
 
     public static ItemEntry<ComponentItem> chargerCover(String id) {

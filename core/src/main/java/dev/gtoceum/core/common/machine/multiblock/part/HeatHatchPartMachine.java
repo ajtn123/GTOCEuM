@@ -15,6 +15,10 @@ public final class HeatHatchPartMachine extends FluidHatchPartMachine {
         this.limit = limit;
     }
 
+    public int heatSignal() {
+        return Math.ceilDiv(Math.max(0, temperature()) * 15, limit);
+    }
+
     /** Empty ports have no temperature and cannot satisfy a cold recipe. */
     public int temperature() {
         var fluid = tank.getFluidInTank(0);

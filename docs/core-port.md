@@ -155,7 +155,7 @@ The optical data stick uses GregTech's data stick texture. Items that still refe
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 674 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 679 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -166,7 +166,7 @@ The script also writes the GregTech tags that GTOCore names in code, such as cir
 
 The client adds each item's `<description id>.tooltip` text under its name, as GTOCore does, plus the tier lines of GTOCore's circuits. GTOLib's animated text colours are replaced by fixed colours, except the full-colour tier, which cycles its hue.
 
-The item list in `GTOItems`' header shows what is left out and why: items with their own classes or behaviours, such as batteries, covers, drones, armour, AE2 cells, data items, food, buckets and reward bags. They come with the features that use them. Hand-made models, like the textures, wait for GTO's answer.
+The [behavior review](item-coverage.md) maps custom items, covers, armor, blocks and information tools to the systems that implement them. The header of `GTOItems` only lists omissions from that converter. Some of those features live in other registries or forks. Hand-made models and textures still await clarification from GTO.
 
 `MaterialIgnored` now uses the Neutron Coin, Kevlar fiber and woven Kevlar items.
 

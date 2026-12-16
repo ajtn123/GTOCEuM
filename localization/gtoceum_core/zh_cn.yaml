@@ -85,6 +85,22 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  utilities:
+    air_vent: "此面无遮挡时，每秒收集 200 mB 当前维度的空气。"
+    heat_interface: "将此面接入加热器或热管。热容随机器等级提高。"
+    heat_detector_cover: "根据储热量输出红石信号。用螺丝刀反转信号。"
+    steam_pump: "每刻最多输送 1,000,000 mB 蒸汽，不抽取其他流体。"
+    cover_inspector: "潜行右键机器或管道，查看六面的覆盖板。"
+    grass_harvester: "右键草、蕨或海草收获种子，偶尔也能获得蔬菜。"
+  inspector:
+    face: "%s面 — %s"
+    empty: "未安装覆盖板"
+    down: "下"
+    up: "上"
+    north: "北"
+    south: "南"
+    west: "西"
+    east: "东"
   charger:
     enabled: "已启用 ME 充能覆盖板。潜行空手使用以取回力场发生器。"
     tooltip: "为附近队员的装备充能。安装 HV 力场发生器并将控制器接入 ME 网络可启用覆盖板。"
