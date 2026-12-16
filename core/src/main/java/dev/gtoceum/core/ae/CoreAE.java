@@ -96,6 +96,7 @@ public final class CoreAE {
     }
 
     public static void register(IEventBus bus) {
+        appeng.api.config.PowerUnit.setFePerEu(() -> com.gregtechceu.gtceu.api.capability.compat.FeCompat.ratio(false));
         // The upstream AE2 fallback does not register the brushable block or our two feature types.
         bus.addListener((AddPackFindersEvent event) -> event.addPackFinders(id("ae_progression"),
                 PackType.SERVER_DATA, Component.literal("GTOCEuM AE2"), PackSource.BUILT_IN, true, Pack.Position.TOP));

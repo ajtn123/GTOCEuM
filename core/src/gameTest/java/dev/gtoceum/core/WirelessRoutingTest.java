@@ -1,15 +1,24 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import appeng.api.config.Actionable;
+import appeng.api.config.PowerMultiplier;
+import appeng.api.config.PowerUnit;
 import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGridNode;
+import appeng.blockentity.misc.ChargerBlockEntity;
+import appeng.core.definitions.AEBlocks;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
+import com.gregtechceu.gtceu.api.capability.compat.FeCompat;
 import dev.gtoceum.core.common.machine.multiblock.storage.WirelessEnergySubstationMachine;
+import dev.gtoceum.core.common.wireless.energy.MEGridSupply;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import java.util.UUID;
 
@@ -49,13 +58,29 @@ public final class WirelessRoutingTest {
         @Override public void close() { remote.destroy(); }
     }
 
+    private static void checkPackConversion(GameTestHelper helper) {
+        helper.assertTrue(FeCompat.toFe(1, FeCompat.ratio(false)) == 1 &&
+                FeCompat.toEu(1, FeCompat.ratio(true)) == 1 &&
+                PowerUnit.FE.convertTo(PowerUnit.AE, 1) == 1,
+                "The pack must use 1 EU = 1 FE = 1 AE");
+        var pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos, AEBlocks.CHARGER.block());
+        var absolute = helper.absolutePos(pos);
+        var charger = (ChargerBlockEntity) helper.getLevel().getBlockEntity(absolute);
+        var input = GTCapabilityHelper.getEnergyContainer(helper.getLevel(), absolute, Direction.UP);
+        helper.assertTrue(input != null && input.acceptEnergyFromNetwork(Direction.UP, 32, 1) == 1 &&
+                charger.getAECurrentPower() == 32, "A 32 EU packet must charge an AE2 Charger by 32 AE through FE");
+    }
+
     static void ports(GameTestHelper helper) {
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) checkPackConversion(helper);
         CraftedEnergyCellTest.check(helper);
         var level = helper.getLevel();
         var input = new BlockPos(3, 2, 3);
         var output = input.east();
         var tower = MachinePortTest.buildTower(level, helper.absolutePos(new BlockPos(10, 2, 5)), UUID.randomUUID());
-        tower.store(java.math.BigInteger.valueOf(8192));
+        tower.store(java.math.BigInteger.valueOf(1_000_000));
+        helper.setBlock(new BlockPos(11, 1, 5), AEBlocks.ENERGY_CELL.block());
         helper.setBlock(new BlockPos(10, 1, 5),
                 WirelessReceivers.SUPPLY.get().getBlock());
         helper.setBlock(input, WirelessReceivers.INTERFACE.get().getBlock());
@@ -79,7 +104,7 @@ public final class WirelessRoutingTest {
             helper.setBlock(input.below(), appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block());
         });
         helper.succeedWhen(() -> {
-            helper.assertTrue(tower.getMainNode().isActive() && tower.stored().longValueExact() < 8192 &&
+            helper.assertTrue(tower.getMainNode().isActive() && tower.stored().longValueExact() < 1_000_000 &&
                     tower.stored().signum() > 0, "ME grid supply must cold-start from array charge");
             helper.assertTrue(sender.energyContainer.getEnergyStored() == 0 &&
                     receiver.energyContainer.getEnergyStored() == 512 && low.energyContainer.getEnergyStored() == 388,
@@ -87,7 +112,36 @@ public final class WirelessRoutingTest {
             var view = WirelessGrid.overview(sender.getMainNode().getNode());
             helper.assertTrue(view.towers().isEmpty() && view.input().equals("900") && view.output().equals("900"),
                     "Direct transfers must appear once on each side of the grid meter");
+            var supply = (MEGridSupply) MetaMachine.getMachine(level, helper.absolutePos(new BlockPos(10, 1, 5)));
+            checkSupplyConversion(helper, tower, supply);
         });
+    }
+
+    private static void checkSupplyConversion(GameTestHelper helper, WirelessEnergySubstationMachine tower,
+                                              MEGridSupply supply) {
+        var energy = supply.getMainNode().getNode().getGrid().getEnergyService();
+        double rate = PowerUnit.FE.convertTo(PowerUnit.AE, FeCompat.toFeLong(1, FeCompat.ratio(false)));
+        helper.assertTrue(PowerUnit.AE.convertTo(PowerUnit.EU, rate * 32) == 32,
+                "EU display must invert the configured EU export rate");
+        long tick = helper.getLevel().getGameTime() + 1;
+        energy.extractAEPower(1_000_000, Actionable.MODULATE, PowerMultiplier.ONE);
+        supply.supply(tick);
+        supply.supply(tick);
+        helper.assertTrue(energy.extractAEPower(1_000_000, Actionable.MODULATE, PowerMultiplier.ONE) == 1024,
+                "Supply must deliver exactly 1024 AE per tick to an empty cell");
+        energy.injectPower(1_000_000, Actionable.MODULATE);
+        tick++;
+        long before = tower.stored().longValueExact();
+        // Together the two fractional requests should consume exactly 16 EU, including any carry.
+        for (double eu : new double[] { 8.25, 7.75 }) {
+            double ae = eu * rate;
+            helper.assertTrue(energy.extractAEPower(ae, Actionable.MODULATE, PowerMultiplier.ONE) == ae,
+                    "Supply test needs a charged ME network");
+            supply.supply(tick);
+            helper.assertTrue(energy.getEnergyDemand(1) < 1e-8, "Supply must refill the missing AE");
+        }
+        helper.assertTrue(before - tower.stored().longValueExact() == 16,
+                "Grid supply must follow the EU to FE to AE rate and retain fractional charge");
     }
 
     static void check(GameTestHelper helper, WirelessEnergySubstationMachine tower, UUID owner, long tick) {

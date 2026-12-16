@@ -41,6 +41,8 @@ def main():
                     f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nenforce-secure-profile=false\n'
                     'level-seed=271828\nview-distance=3\nsimulation-distance=3\npause-when-empty-seconds=-1\n')
             else:
+                if name == 'GridWest':
+                    (work / 'config/gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
                 (work / 'options.txt').write_text(
                     'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
