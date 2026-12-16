@@ -1,0 +1,15 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:crafting_station",
+  "replaceable_textures": [
+    "bottom",
+    "top",
+    "side"
+  ],
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/crafting_station/part_0"
+    }
+  }
+}

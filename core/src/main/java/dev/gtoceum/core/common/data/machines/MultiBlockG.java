@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 7 machines and 43 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 5 machines and 44 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -674,6 +674,21 @@ public final class MultiBlockG {
             .workableCasingRenderer(GTCEu.id("block/casings/voltage/lv/side"), GtoceumCore.id("block/multiblock/general0"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> WIRELESS_CHARGER = multiblock("wireless_charger", "无线充能器", dev.gtoceum.core.common.machine.multiblock.electric.AreaChargerMachine::new).noRecipeModifier()
+            .allRotation()
+            .tips(Component.translatable("gtoceum_core.charger.tooltip"))
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("wireless_charger").build())
+                    .symbols(Symbols.create()
+                            .wherePart('a', blocks(GTBlocks.CASING_STEEL_SOLID.get()).or(abilities(INPUT_ENERGY).setMinGlobalLimited(1, 1)))
+                            .where('i', controller(definition))
+                            .where('c', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> INTEGRATED_VAPOR_DEPOSITION_SYSTEM = multiblock("integrated_vapor_deposition_system", "综合气相沉积系统",
             TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
             .nonYAxisRotation()
@@ -740,6 +755,27 @@ public final class MultiBlockG {
             .block(GTBlocks.STEEL_HULL)
             .structure(MultiblockMEStorageMachine::structure)
             .workableCasingRenderer(GTCEu.id("block/casings/steam/steel/side"), GTCEu.id("block/multiblock/multiblock_tank"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> DRAWER_STORAGE = multiblock("drawer_storage", "超级仓储整合器", DrawerStorageMachine::new)
+            .langValue("Super Storage Integrator")
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.STEEL_HULL)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("drawer_storage").build())
+                    .symbols(Symbols.create()
+                            .where('A', GTOPredicates.frame(GTMaterials.Bronze))
+                            .where('B', blocks(GCYMBlocks.CASING_INDUSTRIAL_STEAM.get()))
+                            .where('C', blocks(GTOBlocks.INFUSED_GOLD_CASING.get()))
+                            .where('D', GTOPredicates.hermeticCasing())
+                            .where('E', blocks(GTOBlocks.INFUSED_GOLD_CASING.get())
+                                    .or(machines(GTOMachines.VAULT_HATCH.get()).setExactLimit(1))
+                                    .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1, 1)))
+                            .where('F', controller(definition)))
+                    .build())
+            .blockProp(p -> p.explosionResistance(100))
+            .workableCasingRenderer(GtoceumCore.id("block/casings/infused_gold_casing"), GTCEu.id("block/multiblock/multiblock_tank"))
             .register();
 
     public static void init() {}

@@ -49,7 +49,12 @@ def main():
     # Publish changes only after checking all generated files.
     outputs = Outputs(CORE, 'copy_machine_models')
     for file in files:
-        outputs.json(CORE / 'src/main/resources' / file, json.loads((GENERATED / file).read_text(encoding='utf-8')))
+        model = json.loads((GENERATED / file).read_text(encoding='utf-8'))
+        for machine, vanilla in (('redstone_timer', 'repeater'), ('crafting_station', 'crafting_table'),
+                                 ('travel_anchor', 'lodestone')):
+            if file.endswith(f'/machine/{machine}/part_0.json'):
+                model = {'parent': f'minecraft:block/{vanilla}'}
+        outputs.json(CORE / 'src/main/resources' / file, model)
     outputs.close()
     shutil.rmtree(CORE / 'src/generated')
     print(f'{len(names)} machines; {len(outputs.written)} files')

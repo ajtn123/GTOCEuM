@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 23 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 22 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -140,6 +140,16 @@ final class AssemblerA {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_charger_cover"))
+                .inputItems(dev.gtoceum.core.common.wireless.energy.WirelessReceivers.item(GTValues.MV, 1).asItem())
+                .inputItems(GTMachines.CHARGER_4[GTValues.MV].asItem())
+                .inputItems(GTItems.EMITTER_MV)
+                .inputItems(CustomTags.MV_CIRCUITS, 2)
+                .outputItems(GTOItems.WIRELESS_CHARGER_COVER)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("thermal_conductor_hatch"))
                 .inputItems(GTMachines.HULL[GTValues.LuV].asItem())

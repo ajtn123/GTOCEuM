@@ -8,6 +8,8 @@ This inventory covers the Minecraft 26.1.2 pack. Stages reflect recipe component
 | --- | --- | --- |
 | Starting out | Walking, swimming, boats, horses and minecarts | Vanilla movement and transport, subject to pack recipes. See [surface speeds](#surface-speeds) for roads. |
 | Early exploration | OpenBlocks Elevator | Each white elevator costs eight white wool and one ender pearl. Use aligned blocks for vertical travel. |
+| LV | [Travel Anchor](machine-coverage.md#utilities) | Link two loaded team anchors up to 96 blocks apart with a data stick. |
+| LV onward | Staff of Travelling | Craft with an LV or higher battery. Sneak-use on a team anchor to record it. Use within 192 blocks or sneak-use toward a clear landing up to 24 blocks away. Each successful trip costs 128 EU. |
 | LV | Equipment Foundry, liquid-fuel jetpack | The foundry needs LV robot arms, an LV hull, steel plates and a steel crate. Install the Liquid Fuel Thruster on compatible chest armor and supply fuel. |
 | LV onward | Powered movement upgrades | Motors improve movement, pumps improve swimming and pistons increase step height or jumping. Check the target armor slot in JEI. |
 | MV | Electric jetpack | The Power Thruster takes an MV motor and aluminium even though the assembler draws only 30 EU/t. |

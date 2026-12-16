@@ -268,6 +268,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_drones"), MachinePortTest::checkDrones);
             tests.register(GtoceumCore.id("gto_heat_exchange"), MachinePortTest::checkExchange);
             tests.register(GtoceumCore.id("gto_craft_hatch"), dev.gtoceum.core.ae.AssemblerTest::hatch);
+            tests.register(GtoceumCore.id("gto_equipment_storage"), EquipmentStorageTest::check);
+            tests.register(GtoceumCore.id("gto_utility_machines"), UtilityMachinesTest::check);
             tests.register(GtoceumCore.id("gto_production_recovery"), ProductionRecoveryTest::check);
             tests.register(GtoceumCore.id("gto_bio_oscillation"), OscillationTest::check);
             tests.register(GtoceumCore.id("gto_mob_processing"), MobProcessingTest::check);
@@ -3153,6 +3155,10 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == MultiBlockG.WIRELESS_CHARGER.get() && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                state = GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
+            if (definition == MultiBlockG.DRAWER_STORAGE.get() && PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                state = GTMachines.ITEM_IMPORT_BUS[GTValues.HV].get().getBlock().defaultBlockState();
             if (definition == GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get()) {
                 var block = state.getBlock();
                 if (PartAbility.OUTPUT_LASER.isApplicable(block))

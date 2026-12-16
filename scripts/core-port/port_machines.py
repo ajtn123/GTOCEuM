@@ -61,6 +61,7 @@ STAND_INS = {
         'dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine',
     'com.gtolib.api.registries.GTORegistration': 'dev.gtoceum.core.api.registry.GTORegistration',
     'com.gtolib.utils.register.BlockRegisterUtils': 'dev.gtoceum.core.api.registry.BlockRegisterUtils',
+    'com.gtolib.api.machine.impl.CraftingStationMachine': 'dev.gtoceum.core.common.machine.noenergy.CraftingStationMachine',
     'com.gtolib.api.machine.impl.ProcessingEncapsulatorMachine': 'dev.gtoceum.core.api.machine.multiblock.ProcessingEncapsulatorMachine',
     'com.gtolib.api.machine.impl.EncapsulatorExecutionModuleMachine': 'dev.gtoceum.core.api.machine.multiblock.EncapsulatorExecutionModuleMachine',
     'com.gtolib.api.machine.impl.DrillingControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DrillingControlCenterMachine',
@@ -363,6 +364,11 @@ def port(source, index, known):
         text = text.replace('blocks(GTOMachines.HEAT_HATCH.get())', 'machines(GTOMachines.HEAT_HATCH.get())')
         text = text.replace('.setPreviewCount(1)), abilities(HEAT_CONDUCTION))', '.setPreviewCount(1)))')
     if source == 'GTOMachines.java':
+        text = text.replace('.workableTieredHullRenderer(GTMThings.id("block/machines/wireless_energy_monitor"))',
+                            '.overlayTieredHullRenderer("item_bus.export")')
+        text = text.replace('CraftingStationMachine::new)', 'CraftingStationMachine::new).tier(ULV)')
+        text = text.replace('.renderer(RedstoneTimerRenderer::new)', '.tier(LV)')
+        text = text.replace('.renderer(TravelAnchorRenderer::new)', '.tier(LV)')
         text = pr.add_import(text, 'dev.gtoceum.core.ae.MeWirelessConnectMachine')
         text = pr.add_import(text, 'dev.gtoceum.core.common.machine.noenergy.PlatformDeploymentMachine')
         text = text.replace('MeWirelessConnectMachine::new)', 'MeWirelessConnectMachine::new).tier(EV).overlayTieredHullRenderer("item_bus.import")')
@@ -498,6 +504,19 @@ def port(source, index, known):
         text = text.replace('.structure(MultiblockMEStorageMachine::structure)\n'
                             '            .blockBuilder(b -> b.properties(p -> p.explosionResistance(100)))',
                             '.structure(MultiblockMEStorageMachine::structure)')
+        start = text.index(' WIRELESS_CHARGER =')
+        end = text.index('.register();', start)
+        text = text[:start] + text[start:end].replace('            .checkPriority(1000)\n', '') + text[end:]
+        text = text.replace('WirelessChargerMachine::new)',
+                            'dev.gtoceum.core.common.machine.multiblock.electric.AreaChargerMachine::new).noRecipeModifier()')
+        text = text.replace('.ruleTooltips(GTORules.WIRELESS_CHARGER_AMOUNT)',
+                            '.tips(Component.translatable("gtoceum_core.charger.tooltip"))')
+        text = text.replace(".wherePart('a', blocks(GTBlocks.CASING_STEEL_SOLID.get()).or(abilities(INPUT_ENERGY)))",
+                            ".wherePart('a', blocks(GTBlocks.CASING_STEEL_SOLID.get()).or(abilities(INPUT_ENERGY).setMinGlobalLimited(1, 1)))")
+        text = text.replace("blocks(GTOMachines.VAULT_HATCH.get())", "machines(GTOMachines.VAULT_HATCH.get()).setExactLimit(1)")
+        text = text.replace("abilities(GTOPartAbility.ITEMS_INPUT_BUS)", "abilities(IMPORT_ITEMS).setMinGlobalLimited(1, 1)")
+        text = text.replace('.blockBuilder(b -> b.properties(p -> p.explosionResistance(100)))',
+                            '.blockProp(p -> p.explosionResistance(100))')
         text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
         text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':

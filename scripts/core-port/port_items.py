@@ -154,6 +154,14 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field == 'WIRELESS_CHARGER_COVER':
+            ids.append('wireless_charger_cover')
+            declarations.append('    public static final ItemEntry<ComponentItem> WIRELESS_CHARGER_COVER = chargerCover("wireless_charger_cover");')
+            continue
+        if field == 'TRAVEL_STAFF':
+            ids.append('travel_staff')
+            declarations.append('    public static final ItemEntry<ComponentItem> TRAVEL_STAFF = travelStaff("travel_staff");')
+            continue
         if field.endswith('_POWER_AMPLIFIERS'):
             item_id = string(args[0])
             ids.append(item_id)
@@ -298,6 +306,12 @@ def resources(ids, tags):
     out = Outputs(CORE, 'port_items')
     ported = set(ids)
     for item_id in ids:
+        if item_id == 'wireless_charger_cover':
+            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/mv_voltage_coil'}})
+            continue
+        if item_id == 'travel_staff':
+            out.json(definitions / 'travel_staff.json', {'model': {'type': 'minecraft:model', 'model': 'minecraft:item/breeze_rod'}})
+            continue
         if item_id.endswith('_power_amplifiers') or item_id in ('speed_upgrade_module', 'energy_upgrade_module'):
             if item_id.endswith('_power_amplifiers'):
                 icon = 'gtceu:item/' + item_id.split('_')[0] + '_voltage_coil'

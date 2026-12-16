@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 42 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 41 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -97,6 +97,16 @@ final class Assembler {
                 .outputItems(GTBlocks.COIL_TRITANIUM.asItem()).duration(900)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_charger"))
+                .inputItems(GTMachines.CHARGER_4[GTValues.LV].asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LV, 16)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.ManganesePhosphide, 16)
+                .inputItems(TagPrefix.plateDense, GTMaterials.SteelMagnetic, 8)
+                .inputItems(TagPrefix.plateDense, GTMaterials.Steel, 8)
+                .outputItems(MultiBlockG.WIRELESS_CHARGER.asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("sterile_cleaning_maintenance_hatch"))
                 .inputItems(GTMachines.HULL[GTValues.ZPM].asItem())

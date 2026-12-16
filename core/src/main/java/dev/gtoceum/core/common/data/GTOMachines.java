@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 21 machines, 121 builder calls and 4 other statements.
+// - Left out until what they use is ported: 17 machines, 124 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -45,6 +45,8 @@ import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.GTOValues;
+
+import dev.gtoceum.core.common.machine.noenergy.CraftingStationMachine;
 
 import dev.gtoceum.core.api.machine.part.ItemPartMachine;
 
@@ -264,6 +266,19 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> BOILER = machine("boiler", "外置热源锅炉", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.ULV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.BOILER))
             .tier(GTValues.ULV).nonYAxisRotation().recipeType(GTORecipeTypes.F1A1B)
             .noRecipeModifier().workableTieredHullRenderer(GTCEu.id("block/machines/fluid_heater"))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> REDSTONE_TIMER = machine("redstone_timer", "红石定时器", RedstoneTimerMachine::new)
+            .nonYAxisRotation()
+            .tier(LV)
+            .shape(Shapes.box(0, 0, 0, 1, 0.125, 1))
+            .blockProp(BlockBehaviour.Properties::noOcclusion)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> PERFORMANCE_MONITOR = machine("performance_monitor", "性能监控器", PerformanceMonitorMachine::new)
+            .nonYAxisRotation()
+            .overlayTieredHullRenderer("item_bus.export")
+            .tier(LV)
             .register();
 
     public static final MachineEntry<MachineDefinition> ELECTRIC_HEATER = machine("electric_heater", "电力加热器", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.LV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.ELECTRIC_HEATER))
@@ -933,6 +948,17 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = machine("industrial_platform_deployment_tools", "工业平台展开工具", PlatformDeploymentMachine::new)
             .nonYAxisRotation()
             .tier(MV).overlayTieredHullRenderer("item_bus.export")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> TRAVEL_ANCHOR = machine("travel_anchor", "旅行锚", TravelAnchorMachine::new)
+            .noneRotation()
+            .tier(LV)
+            .blockProp(BlockBehaviour.Properties::noOcclusion)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> CRAFTING_STATION = machine("crafting_station", "合成站", CraftingStationMachine::new).tier(ULV)
+            .langValue("Crafting Station")
+            .nonYAxisRotation()
             .register();
 
     private static final VoxelShape SLOT_MACHINE_SHAPE = Shapes.or(

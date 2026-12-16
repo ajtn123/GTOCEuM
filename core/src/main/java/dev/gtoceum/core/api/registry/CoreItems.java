@@ -80,6 +80,23 @@ public final class CoreItems {
         return REGISTRATE.item(id, ComponentItem::new).properties(p -> p.durability(durability)).register();
     }
 
+    public static ItemEntry<ComponentItem> chargerCover(String id) {
+        var cover = REGISTRATE.cover(id, dev.gtoceum.core.common.cover.WirelessChargerCover::new,
+                () -> () -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
+                        GTCEu.id("block/cover/wireless_transmitter")));
+        return REGISTRATE.item(id, ComponentItem::new)
+                .onRegister(item -> item.attachComponents(new CoverPlaceBehavior(cover)))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.charger.cover")))
+                .register();
+    }
+
+    public static ItemEntry<ComponentItem> travelStaff(String id) {
+        return REGISTRATE.item(id, ComponentItem::new).properties(p -> p.stacksTo(1))
+                .onRegister(GTItems.attach(new dev.gtoceum.core.common.item.TravelStaffBehavior()))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.anchor.tooltip")))
+                .register();
+    }
+
     public static ItemEntry<ComponentItem> drone(String id, int tier) {
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(GTItems.attach(new dev.gtoceum.core.common.item.MaintenanceDrone(tier)))

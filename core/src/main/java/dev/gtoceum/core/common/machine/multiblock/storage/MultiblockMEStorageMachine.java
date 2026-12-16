@@ -42,7 +42,7 @@ import java.util.Map;
 
 import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 
-public final class MultiblockMEStorageMachine extends MultiblockControllerMachine implements MEStorage {
+public class MultiblockMEStorageMachine extends MultiblockControllerMachine implements MEStorage {
     private static final String CONTENTS = "gtoceum_vault";
     // One capacity unit holds 24 items or 1000 mB. Their least common multiple is 3000.
     private static final int SCALE = 3000;
@@ -52,6 +52,8 @@ public final class MultiblockMEStorageMachine extends MultiblockControllerMachin
     private record Entry(String slot, long amount) {}
     private long capacity, used;
     private int nextSlot;
+    private int itemTypes, fluidTypes;
+    protected int casingFactor;
 
     public MultiblockMEStorageMachine(BlockEntityCreationInfo info, @Nullable AEKeyType filter) {
         super(info);
@@ -105,15 +107,17 @@ public final class MultiblockMEStorageMachine extends MultiblockControllerMachin
         tiers.read(getDefaultPatternState());
         long cells = getDefaultPatternState().getCache().values().stream().filter(info ->
                 BlockMap.HERMETIC_CASING.values().stream().anyMatch(v -> v.get() == info.getBlockState().getBlock())).count();
-        capacity = cells * 800L * (tiers.getTier(GTORecipeDataKeys.HERMETIC_CASING_TIER) + 1) * SCALE;
+        casingFactor = tiers.getTier(GTORecipeDataKeys.HERMETIC_CASING_TIER) + 1;
+        capacity = cells * 800L * casingFactor * SCALE;
         entries.clear();
+        itemTypes = fluidTypes = 0;
         used = 0;
         nextSlot = 0;
         var ops = getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);
         for (String slot : inventory.keySet()) {
             var stack = GenericStack.CODEC.parse(ops, inventory.get(slot)).getOrThrow();
             entries.put(stack.what(), new Entry(slot, stack.amount()));
-            used += stack.amount() * cost(stack.what());
+            record(stack.what(), stack.amount(), 1);
         }
         for (var part : getParts()) if (part instanceof MEStorageHatch port) port.refresh();
     }
@@ -124,14 +128,30 @@ public final class MultiblockMEStorageMachine extends MultiblockControllerMachin
         super.invalidateStructure(name);
     }
 
+    protected final long stored(AEKey key) {
+        var entry = entries.get(key);
+        return entry == null ? 0 : entry.amount;
+    }
+
+    protected final int usedTypes(boolean fluids) { return fluids ? fluidTypes : itemTypes; }
+
+    private void record(AEKey key, long delta, int types) {
+        if (key instanceof AEItemKey) itemTypes += types;
+        else fluidTypes += types;
+        if (sharedCapacity()) used += delta * cost(key);
+    }
+
+    protected boolean sharedCapacity() { return true; }
+    protected long space(AEKey key) { return Math.max(0, (capacity - used) / cost(key)); }
+
     private static int cost(AEKey key) { return key instanceof AEItemKey ? SCALE / 24 : SCALE / 1000; }
 
     @Override
     public long insert(AEKey key, long amount, Actionable mode, IActionSource source) {
-        if (!isFormed() || isRemote() || amount <= 0 || used >= capacity ||
+        if (!isFormed() || isRemote() || amount <= 0 ||
                 !(key instanceof AEItemKey || key instanceof AEFluidKey) || filter != null && key.getType() != filter)
             return 0;
-        long accepted = Math.min(amount, (capacity - used) / cost(key));
+        long accepted = Math.min(amount, space(key));
         if (accepted > 0 && mode == Actionable.MODULATE) change(key, accepted);
         return accepted;
     }
@@ -159,7 +179,7 @@ public final class MultiblockMEStorageMachine extends MultiblockControllerMachin
             inventory.put(slot, GenericStack.CODEC.encodeStart(ops, new GenericStack(key, amount)).getOrThrow());
             entries.put(key, new Entry(slot, amount));
         }
-        used += delta * cost(key);
+        record(key, delta, old == null ? 1 : amount == 0 ? -1 : 0);
         setChanged();
     }
 

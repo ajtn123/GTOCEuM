@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 11 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 10 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -64,6 +64,7 @@ public final class MachineRecipe {
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("vault_hatch"), new ItemStack(GTOMachines.VAULT_HATCH.asItem()), " P ", "PVP", " P ", 'P', new MaterialEntry(plateDouble, WroughtIron), 'V', net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, MultiBlockG.GENERAL_VAULT.asStack()));
         // 合成站：按 GTCE 原版配方——两个木箱 + 工作台 + 四块青铜板 + 青铜机壳 + 锻造锤（'h' 是 GT 工具符号）
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("crafting_station"), new ItemStack(GTOMachines.CRAFTING_STATION.asItem()), "CWC", "PHP", "PhP", 'C', Tags.Items.CHESTS_WOODEN, 'W', net.minecraft.world.item.Items.CRAFTING_TABLE, 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'H', GTBlocks.BRONZE_HULL.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("evaporation_plant"), new ItemStack(MultiBlockA.EVAPORATION_PLANT.asItem()), "CBC", "FMF", "CBC", 'M', GTMachines.HULL[HV].asItem(), 'B', new MaterialEntry(TagPrefix.wireGtDouble, GTMaterials.Kanthal), 'C', CustomTags.HV_CIRCUITS, 'F', GTItems.ELECTRIC_PUMP_HV);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("casing_uev"), new ItemStack(GTBlocks.MACHINE_CASING_UEV.asItem()), "PPP", "PwP", "PPP", 'P', new MaterialEntry(plate, GTOMaterials.Quantanium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("casing_uiv"), new ItemStack(GTBlocks.MACHINE_CASING_UIV.asItem()), "PPP", "PwP", "PPP", 'P', new MaterialEntry(plate, GTOMaterials.Adamantium));

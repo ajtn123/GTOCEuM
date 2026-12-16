@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/crafting_station",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ulv/side"
+  }
+}

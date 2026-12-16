@@ -741,6 +741,9 @@ def port(source, index, known):
                 '        dev.gtoceum.core.api.recipe.GemUpgrades.register(gem);\n    }\n}\n')
             text = re.sub(r'^import (?:static )?.*(?:PrimordialReconstructor|adventure\.Adventure|GTORecipeCategories).*;\n',
                           '', text, flags=re.M)
+    if source == 'classified/AssemblerA.java':
+        text = text.replace('RegistriesUtils.getItem("gtmthings:mv_wireless_energy_receive_cover")',
+                            'dev.gtoceum.core.common.wireless.energy.WirelessReceivers.item(GTValues.MV, 1).asItem()')
     if source == 'classified/Compressor.java':
         # Magmatter disables automatic material recipes. Compact it at the same cost as SpaceTime.
         compress = re.search(r'        COMPRESSOR_RECIPES\.recipeBuilder\(CoreRecipes\.id\("spacetime_block"\)\).*?\.save\(\);',
@@ -806,6 +809,8 @@ def port(source, index, known):
     text = re.sub(r'\.save\(\)', '.save(CoreRecipes.output())', text)
     text = port_crafting(text)
     if source == 'classified/Vanilla.java':
+        text = text.replace('Ingredient.merge(Arrays.stream(CustomTags.BATTERIES_ARRAY, GTValues.LV, CustomTags.BATTERIES_ARRAY.length).map(Ingredient::of).toList())',
+                            'net.neoforged.neoforge.common.crafting.CompoundIngredient.of(Arrays.stream(CustomTags.BATTERIES_ARRAY, GTValues.LV, CustomTags.BATTERIES_ARRAY.length).map(com.gregtechceu.gtceu.utils.TagUtil::ingredient).toArray(Ingredient[]::new))')
         cooking = 'VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("electric_cooking"),'
         pot = 'CoreRecipes.optionalItem("farmersdelight:cooking_pot")'
         text = text.replace(cooking, f'if ({pot} != null) ' + cooking)

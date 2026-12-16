@@ -85,6 +85,19 @@ The Rarity Forge converts Apotheosis salvage and upgrades matching gem pairs one
 
 The standard GregTech recipe logic applies these modifiers after machine-specific overclocking. The original laser-loss overclocking formula is unavailable. The Precision Assembler and Processing Array use GregTech Modern overclocking.
 
+## Utilities
+
+| Machine | Controls and limits |
+| --- | --- |
+| Performance Monitor | Use an empty hand to time nearby loaded machines in a 3×3 chunk area. After two seconds the monitor lists the eight slowest by average µs/t. It skips other teams’ machines. Sneak-use to measure device callbacks on the ME grid connected at the rear. Global profiling stays unchanged. |
+| Redstone Timer | Configure the wait and pulse lengths in ticks, strength from 1 to 15 and whether to resume a paused cycle. Mode 0 runs continuously, 1 needs a signal on the front and 2 requires no signal. Pulses leave the back. A soft mallet disables the clock and resets the cycle. |
+| Crafting Station | The regular crafting screen keeps its 3×3 grid in the block. One player can edit it at a time. Breaking the station drops the ingredients. |
+| Travel Anchor | Sneak-use a data stick on a destination, then use it on a source. Use the source empty-handed to travel. Sneak-use empty-handed to clear it. Both anchors must be loaded, on the same team, within 96 blocks and in the same dimension. The Staff of Travelling can record its own destination. |
+| Super Storage Integrator | Connect one vault hatch and supply empty super or quantum chests and tanks through item import buses. Separate item and fluid pools share each pool’s combined capacity across its type limit. The lowest hermetic casing tier plus one multiplies capacity. Use a stack of chests or tanks to set that pool’s type limit to the stack size. Sneak-use empty-handed to restore both automatic limits. Removing containers can block insertion but never prevents extraction. |
+| Wireless Charger | EU input hatches supply nearby team members’ equipment at the native GregTech standard charging range. Install one HV field generator on an HV or higher controller to enable storage charging. Attach the charging cover to a GT inventory with its face against an ME connection on the controller’s network. Sneak-use the controller with an empty hand to remove the upgrade. |
+
+The original private drawer capacity formula is unavailable. The port uses the native container sizes and does not destroy overflow. The wireless charger has no machine-to-machine EU output. The ME network identifies which upgraded charger can reach a cover. The charge comes from the controller’s input hatches.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -98,7 +111,8 @@ The standard GregTech recipe logic applies these modifiers after machine-specifi
 | Magic | `MAGICA_MODULE` | Defer alongside the magic recipes and their progression decisions. |
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
-| Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
+| Optional | `TRADING_STATION` | The upstream Tips chapter uses it for check-in rewards and minigame currency. Revisit with the arcade content. |
+| Magic | `VILLAGE_TRADING_STATION` | The controller recipe is in MagicRecipesA. Easy Villagers provides the base automatic trader. |
 
 ## Restored production modifiers
 

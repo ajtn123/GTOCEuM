@@ -85,6 +85,33 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  charger:
+    enabled: "ME charging covers enabled. Sneak-use with an empty hand to retrieve the field generator."
+    tooltip: "Charges nearby teammates’ gear. Install an HV field generator and connect the controller to ME for covers."
+    cover: "Face an ME cable on the same network as an upgraded HV charger to charge items in this machine."
+  drawer:
+    status: "Items %s/%s types × %s each. Fluids %s/%s types × %s mB each."
+  timer:
+    interval: "Off time (ticks)"
+    duration: "Pulse (ticks)"
+    strength: "Strength"
+    control: "0 Always 1 On 2 Off"
+    resume: "Resume 0 No 1 Yes"
+  monitor:
+    busy: "Sampling tick time for two seconds…"
+    disconnected: "Connect an ME device to the back of the monitor."
+    grid: "ME device callbacks averaged %s µs per server tick."
+    count: "Measured %s nearby machines. Showing up to eight slowest."
+    entry: "%s at %s averaged %s µs/t."
+  station:
+    busy: "Someone else is using this crafting station."
+  anchor:
+    recorded: "Saved travel anchor."
+    linked: "Travel anchor linked. Use with an empty hand to travel."
+    cleared: "Travel link cleared."
+    failed: "No accessible destination. Check the link, range, team and landing space."
+    power: "Travel requires 128 EU."
+    tooltip: "Sneak-use on a team anchor to save it. Use to travel or sneak-use in air to blink."
   upgrade:
     amplifier: "Up to %s× speed at proportionally higher EU/t. One per electric machine."
     capped: "This upgrade is at its limit"

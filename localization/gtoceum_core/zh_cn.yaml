@@ -85,6 +85,33 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  charger:
+    enabled: "已启用 ME 充能覆盖板。潜行空手使用以取回力场发生器。"
+    tooltip: "为附近队员的装备充能。安装 HV 力场发生器并将控制器接入 ME 网络可启用覆盖板。"
+    cover: "朝向与已升级 HV 充能器同网的 ME 线缆，给机器内物品充能。"
+  drawer:
+    status: "物品 %s/%s 种，每种 %s 件。流体 %s/%s 种，每种 %s mB。"
+  timer:
+    interval: "间隔（刻）"
+    duration: "脉冲时长（刻）"
+    strength: "信号强度"
+    control: "0 常开 1 有信号 2 无信号"
+    resume: "恢复进度 0 否 1 是"
+  monitor:
+    busy: "正在统计两秒内的耗时……"
+    disconnected: "请在监控器背面连接 ME 设备。"
+    grid: "ME 设备平均每刻耗时 %s 微秒。"
+    count: "已测量附近 %s 台机器，最多显示耗时最高的八台。"
+    entry: "%s（%s）平均耗时 %s 微秒/刻。"
+  station:
+    busy: "其他玩家正在使用这个合成站。"
+  anchor:
+    recorded: "已记录旅行锚。"
+    linked: "已连接旅行锚，空手使用即可传送。"
+    cleared: "已清除旅行锚连接。"
+    failed: "无法到达目的地。请检查连接、距离、队伍与落脚空间。"
+    power: "传送需要 128 EU。"
+    tooltip: "潜行使用以记录队伍的旅行锚。直接使用即可传送，潜行对空使用则短距闪现。"
   upgrade:
     amplifier: "速度最高提升至 %s 倍，EU/t 按比例提高。每台电力机器限装一个。"
     capped: "升级已达到上限"

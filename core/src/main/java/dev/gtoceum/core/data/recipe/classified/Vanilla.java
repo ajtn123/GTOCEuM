@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 62 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 57 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -204,6 +204,8 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("molecular_assembly_factory"), new ItemStack(MultiBlockG.MOLECULAR_ASSEMBLY_FACTORY.asItem()), "ABA", "BCB", "DBD", 'A', CustomTags.HV_CIRCUITS, 'B', net.neoforged.fml.ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_molecular_assembler") : appeng.core.definitions.AEBlocks.MOLECULAR_ASSEMBLER.asItem(), 'C', GTOBlocks.MULTI_FUNCTIONAL_CASING.asItem(), 'D', new MaterialEntry(TagPrefix.gearSmall, GTMaterials.StainlessSteel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("spool_hatch"), new ItemStack(GTOMachines.SPOOL_HATCH.asItem()), "ABA", "BCB", "DBD", 'B', SPOOLS_LARGE.asItem(), 'D', GTItems.ELECTRIC_MOTOR_IV, 'C', GTMachines.HULL[GTValues.IV].asItem(), 'A', CustomTags.IV_CIRCUITS);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("drawing_tower"), new ItemStack(MultiBlockG.DRAWING_TOWER.asItem()), "ANA", "MCM", "DBD", 'B', SPOOLS_LARGE.asItem(), 'M', new MaterialEntry(TagPrefix.spring, GTMaterials.HSLASteel), 'N', new MaterialEntry(TagPrefix.wireGtDouble, GTMaterials.Tungsten), 'D', GTItems.ELECTRIC_MOTOR_IV, 'C', GTMachines.HULL[GTValues.IV].asItem(), 'A', CustomTags.IV_CIRCUITS);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("redstone_timer"), new ItemStack(GTOMachines.REDSTONE_TIMER.asItem()), "ACA", "BDB", "EEE", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'B', new ItemStack(Blocks.REDSTONE_TORCH.asItem()), 'C', new ItemStack(Items.CLOCK), 'D', CustomTags.LV_CIRCUITS, 'E', new ItemStack(Blocks.SMOOTH_STONE_SLAB.asItem()));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("performance_monitor"), new ItemStack(GTOMachines.PERFORMANCE_MONITOR.asItem()), "AAA", "ABA", "AAA", 'B', GTItems.PORTABLE_SCANNER.asItem(), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("drilling_control_center"), new ItemStack(MultiBlockG.DRILLING_CONTROL_CENTER.asItem()), "ABA", "B B", "DBD", 'B', GTItems.FIELD_GENERATOR_EV.asItem(), 'D', new MaterialEntry(TagPrefix.wireGtHex, GTMaterials.SamariumIronArsenicOxide), 'A', GTItems.SENSOR_IV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("polymerization_reactor"), new ItemStack(MultiBlockG.POLYMERIZATION_REACTOR.asItem()), "ABA", "CDC", "EFE", 'A', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.VanadiumSteel), 'B', GTItems.ELECTRIC_PUMP_HV.asItem(), 'C', new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.StainlessSteel), 'D', GTBlocks.COIL_KANTHAL.asItem(), 'E', CustomTags.EV_CIRCUITS, 'F', GTMachines.HULL[GTValues.HV].asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("electric_heater"), new ItemStack(GTOMachines.ELECTRIC_HEATER.asItem()), "ABA", "BCB", "DBD", 'A', new MaterialEntry(TagPrefix.rodLong, GTMaterials.AnnealedCopper), 'B', new MaterialEntry(TagPrefix.wireGtOctal, GTMaterials.Cupronickel), 'C', GTMachines.HULL[GTValues.LV].asItem(), 'D', new MaterialEntry(TagPrefix.plate, GTMaterials.AnnealedCopper));
@@ -242,10 +244,13 @@ final class Vanilla {
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("reinforced_obsidian"), new ItemStack(GTOBlocks.REINFORCED_OBSIDIAN.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.bolt, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.rod, GTOMaterials.DarkSteel), 'C', new MaterialEntry(TagPrefix.rock, GTMaterials.Obsidian));
 
+        Ingredient lvBatteries = net.neoforged.neoforge.common.crafting.CompoundIngredient.of(Arrays.stream(CustomTags.BATTERIES_ARRAY, GTValues.LV, CustomTags.BATTERIES_ARRAY.length).map(com.gregtechceu.gtceu.utils.TagUtil::ingredient).toArray(Ingredient[]::new));
+        VanillaRecipeHelper.addShapedEnergyTransferRecipe(CoreRecipes.output(), false, false, true, GtoceumCore.id("travel_staff"), lvBatteries, GTOItems.TRAVEL_STAFF.asStack(), " CA", " B ", "B  ", 'A', GTOItems.VIBRANT_CRYSTAL.asItem(), 'B', new MaterialEntry(TagPrefix.rod, GTMaterials.Silver), 'C', lvBatteries);
 
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("me_wireless_machine_configurator"), new ItemStack(dev.gtoceum.core.ae.CoreAE.CONFIGURATOR.get()), " A ", "BCB", " D ", 'A', AEItems.WIRELESS_RECEIVER.asItem(), 'B', new MaterialEntry(TagPrefix.ingot, GTMaterials.Iron), 'C', CustomTags.EV_CIRCUITS, 'D', AEItems.ENGINEERING_PROCESSOR.asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("travel_anchor"), new ItemStack(GTOMachines.TRAVEL_ANCHOR.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTOMaterials.DarkSteel), 'B', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'C', GTMachines.HULL[GTValues.LV].asItem());
 
 
 

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/drawer_storage",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/infused_gold_casing"
+  }
+}
