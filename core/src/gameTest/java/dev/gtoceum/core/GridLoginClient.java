@@ -30,7 +30,13 @@ public final class GridLoginClient {
             skinTicks++;
         } else if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
             if (++skinTicks == 15) capture(mc, "skin-" + skinIndex);
-            if (skinTicks == 20) {
+            if (skinIndex == 1) {
+                if (skinTicks == 20) appeng.integration.abstraction.ItemListMod.setSearchText("diamond");
+                if (skinTicks == 35) capture(mc, "jei-search");
+                if (skinTicks == 40) appeng.integration.abstraction.ItemListMod.setSearchText("");
+                if (skinTicks < 45) return true;
+            }
+            if (skinTicks >= 20) {
                 mc.screen.onClose();
                 skinTicks = 0;
                 skinIndex++;

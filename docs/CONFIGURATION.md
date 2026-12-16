@@ -180,6 +180,14 @@ The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) l
 | `general.fluidMode` | `ANY` | `FALLBACK` | Show fluid information when no higher-priority target is available. |
 | `general.itemModNameTooltip` | `true` | `false` | Avoid adding another mod name to item tooltips. |
 
+## JEI
+
+[Client settings](../pack/config/jei/client/default/jei-client.ini)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `ingredientList.hideIngredientsWhenNotSearching` | `false` | `true` | Keep the search field available and show ingredients only while a query is present. |
+
 ## Patchouli
 
 [Client settings](../pack/config/patchouli-client.toml)

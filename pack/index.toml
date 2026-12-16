@@ -73,6 +73,10 @@ file = "config/jade/jade.json"
 hash = "e3d98dca69f37f1838f3a3c0c895dade31eb5211fcd931cd5b12786f96dabffb"
 
 [[files]]
+file = "config/jei/client/default/jei-client.ini"
+hash = "0b4e296635cc7d4950eaf9b64bbeabdaf3c4b6cdb53cfb196e31bc7e1175a090"
+
+[[files]]
 file = "config/merequester-common.toml"
 hash = "0b7970632a5eb2145f371e6af4752efca0c1c1ee6ab1319f583818e29df319d6"
 

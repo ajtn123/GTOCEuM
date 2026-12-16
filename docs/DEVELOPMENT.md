@@ -10,6 +10,8 @@ The command tests and builds Container Skins, publishes ModularUI and GregTech t
 
 The staging script checks resource pack pins and installs their ZIP files on clients. The login fixture checks CozyUI+ rule loading and opens six containers. Inspect `local/dev/GridEast-skin-0.png` through `-5.png` for the Ender Chest, red and blue shulkers, dispenser, dropper and ordinary chest respectively. Server staging excludes both Container Skins and the resource pack.
 
+Compare `GridEast-skin-1.png` with `GridEast-jei-search.png` for the same red shulker before and during a diamond search. The blue shulker capture follows clearing the query. Check that JEI retains the search bar and hides the item grid when the query is empty.
+
 Check the `minecraft:textures/atlas/gui.png-atlas` size in the client log when changing UI packs. The 26.1.2 menu test logged 8192 × 8192 before CozyUI+ and the login clients logged 16384 × 16384 with no-fonts 1.11. This comparison measures atlas dimensions only. Check actual GPU memory and frame times on lower-end clients before release.
 
 ## Check survival routes

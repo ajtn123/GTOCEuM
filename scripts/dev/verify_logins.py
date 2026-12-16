@@ -74,7 +74,7 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu', *(f'skin-{i}' for i in range(6))):
+            for menu in ('main-menu', 'pause-menu', 'jei-search', *(f'skin-{i}' for i in range(6))):
                 shutil.copyfile(root / name / 'client/screenshots' / f'{menu}.png', LOGS / f'{name}-{menu}.png')
             output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
