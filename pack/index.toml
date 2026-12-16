@@ -184,21 +184,6 @@ hash = "b537911730acd0f5dc4d572c5e17fd7d6b420c319628a16065a6c341205b5b5b"
 metafile = true
 
 [[files]]
-file = "mods/building-gadgets.pw.toml"
-hash = "64312863bc234a85eaa10adad9e31be611b8b0793b7016abba878a45ef0b2524"
-metafile = true
-
-[[files]]
-file = "mods/camera-mod.pw.toml"
-hash = "674b60c3b46669298ede738c36b924b95c5042e4745fbc38d8d3d555fcf0b871"
-metafile = true
-
-[[files]]
-file = "mods/chisel-reborn.pw.toml"
-hash = "89a8b1523d7ceca37285d97bc48f78eaf14c2c4e775128030a44795f970206a6"
-metafile = true
-
-[[files]]
 file = "mods/client-tweaks.pw.toml"
 hash = "ea05819eaded86cfe873ed2dc23e7b8748d640615995fe8c5ea28ccf04f867a1"
 metafile = true
@@ -216,11 +201,6 @@ metafile = true
 [[files]]
 file = "mods/collective.pw.toml"
 hash = "28723bd5dbfccd4c49079c42043400a785431fa193c4211db444ae52fdd5c5e3"
-metafile = true
-
-[[files]]
-file = "mods/construction-wands-revived.pw.toml"
-hash = "7c9af0712760b482d2f525c088ddfed2eec286e7286e7eeb30192a2f162cca93"
 metafile = true
 
 [[files]]
@@ -256,11 +236,6 @@ metafile = true
 [[files]]
 file = "mods/default-options.pw.toml"
 hash = "e0556dac7ce9c253ee49d8a98fef37535bfba3f0f68e3f103c1a62408b0893b6"
-metafile = true
-
-[[files]]
-file = "mods/dungeon-crawl.pw.toml"
-hash = "44cde5b09df0356596fde470501920d8b1ca2dffa57ce296538ce3e0d6047a30"
 metafile = true
 
 [[files]]
@@ -429,11 +404,6 @@ hash = "98ab44d98234279f1b054067ea3ea7dc665658f3945c8c2174a7f178e9f2f0c3"
 metafile = true
 
 [[files]]
-file = "mods/hang-glider.pw.toml"
-hash = "2d27c44cd5f08caff464d6b94fcc57111cfab548d994f137afdfc57d4a536635"
-metafile = true
-
-[[files]]
 file = "mods/hide-experimental-warning.pw.toml"
 hash = "168e6a263237776245bf78b4c64596a8599f508183930f9c4445526b2697dfc0"
 metafile = true
@@ -441,11 +411,6 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "f1762e0e539220ad17b1f938afaf351a77c31a451177a7960de138fd028dfb00"
-metafile = true
-
-[[files]]
-file = "mods/immersive-aircraft.pw.toml"
-hash = "2b8bb5c920322f74d8375f8ebd57b35ab0cb93dc9c5711152708e4fd948825cd"
 metafile = true
 
 [[files]]
@@ -504,18 +469,8 @@ hash = "3d655e77096471da2b0e71d785ad43d6861847a6984e01a83c0aff82a5774f8f"
 metafile = true
 
 [[files]]
-file = "mods/magnum-torch.pw.toml"
-hash = "7919bcfd7ce6eed404bc512cd4e3b8715af57909e4169361c6ecacac41063bc3"
-metafile = true
-
-[[files]]
 file = "mods/masterful-botany.pw.toml"
 hash = "57801b8a6c3f7bafce8950b94e6dd4e97845120a891b3d0aadb7e119ba6d1f5d"
-metafile = true
-
-[[files]]
-file = "mods/measurements.pw.toml"
-hash = "3264b7acc6887ee8705a16431619e39c56f3ce9f92fa9a312fb4da6cc6158e88"
 metafile = true
 
 [[files]]
@@ -536,16 +491,6 @@ metafile = true
 [[files]]
 file = "mods/modernfix.pw.toml"
 hash = "2f032543e8dbd5e4d896197f77c3e4f23509e7d42b69b2996aac5a33089173de"
-metafile = true
-
-[[files]]
-file = "mods/modular-routers.pw.toml"
-hash = "0599e58b61792ebd63dc077da3ef5bb118406f45c5d733bcf66ce19edb102041"
-metafile = true
-
-[[files]]
-file = "mods/more-red.pw.toml"
-hash = "ce4e46a2bb871dae5f47ccabab2dfbcb2ccab9b03afeb64489c8bc9598424317"
 metafile = true
 
 [[files]]
@@ -594,11 +539,6 @@ hash = "58e7bb2c9c496469b36bf02b5a02d34f62b9ef57bb7a613eac1d06bc2e70a4bd"
 metafile = true
 
 [[files]]
-file = "mods/pipez.pw.toml"
-hash = "f0419946c97099f88c5d78523915a02859e4f7bcf91cfaa69c4611ce3b72ea48"
-metafile = true
-
-[[files]]
 file = "mods/placebo.pw.toml"
 hash = "7f58f69079e947900d188726ed7c6b347d8b6c43082930e4aa2fea3f48102f97"
 metafile = true
@@ -624,6 +564,11 @@ hash = "735f2b928f27fb1c16e2436fcf1b7e246d03e1f7e8bcf23db5e2408a6e3cc4f4"
 metafile = true
 
 [[files]]
+file = "mods/rechiseled-applied-energistics-2.pw.toml"
+hash = "07f472f288c27c9f4fd08b62ba0e5e724f8ac6fe280291aa5b98a39c18dd7aba"
+metafile = true
+
+[[files]]
 file = "mods/rechiseled.pw.toml"
 hash = "e168a1be9b6a14d0a2c8855240cbf68e3186ab63665860e4ccf2947c849815a7"
 metafile = true
@@ -641,11 +586,6 @@ metafile = true
 [[files]]
 file = "mods/searchables.pw.toml"
 hash = "8e8afae1e4ea9e7548f00b8a8db7fc8b04482de7fd77df2d6e8b65226daf90f3"
-metafile = true
-
-[[files]]
-file = "mods/shrink_.pw.toml"
-hash = "3db64223746b3f8cf316e4efa28acd3506c2146a4483a955ed4a43165cb36570"
 metafile = true
 
 [[files]]
@@ -716,11 +656,6 @@ metafile = true
 [[files]]
 file = "mods/tool-belt.pw.toml"
 hash = "71d5d9e1da01b226b43207c9debc765576e91bfad0dc59d26265b3d3a86edd70"
-metafile = true
-
-[[files]]
-file = "mods/when-dungeons-arise.pw.toml"
-hash = "0cd75ffafb20ec9048044e337b8c1720ee471a426c4dc6c389ba9a5765052bae"
 metafile = true
 
 [[files]]

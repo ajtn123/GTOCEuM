@@ -25,7 +25,6 @@ abstract class SimpleJsonResourceReloadListenerMixin {
     private static JsonElement gtoceum$upgradeLegacyData(Reader reader, Operation<JsonElement> original,
                                                          @Local(argsOnly = true) FileToIdConverter lister,
                                                          @Local Map.Entry<Identifier, Resource> entry) {
-        return LegacyDataFixes.upgrade(lister.prefix(), lister.fileToId(entry.getKey()), entry.getValue().sourcePackId(),
-                original.call(reader));
+        return LegacyDataFixes.upgrade(lister.prefix(), lister.fileToId(entry.getKey()), original.call(reader));
     }
 }

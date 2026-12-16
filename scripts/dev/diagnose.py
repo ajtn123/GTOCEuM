@@ -17,8 +17,6 @@ RECIPE = re.compile(r'Added (\d+) recipes ported from GTOCore')
 
 
 def baseline(line):
-    if "Couldn't load advancements: [dungeons_arise:find_thornborn_towers, dungeons_arise:find_fishing_hut]" in line:
-        return 'Dungeons Arise advancement links'
     if 'Invalid REFMAP JSON in :' in line and 'Expected BEGIN_OBJECT but was STRING' in line:
         return 'Unnamed mixin refmap'
     return None

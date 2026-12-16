@@ -8,8 +8,7 @@
     "ResearchYieldMixin",
     "ScannerCompletionMixin",
     "TemplateCopyMixin",
-    "SimpleJsonResourceReloadListenerMixin",
-    "TagLoaderMixin"
+    "SimpleJsonResourceReloadListenerMixin"
   ],
   "client": [
     "BilingualTranslationLoaderMixin",

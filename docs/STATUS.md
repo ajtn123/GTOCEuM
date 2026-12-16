@@ -12,7 +12,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal preset includes 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-All 98 GameTests passed in standalone core and both staged profiles. Core emitted 6,705 recipe IDs. Stellaris 2.0.11 retained 6,826 IDs across reload and 2.1.0-alpha-1 retained 6,829. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. Both packs retain two known diagnostics. See [framework checks](BLOCKERS.md).
+All 98 GameTests passed in standalone core and both staged profiles. Core emitted 6,705 recipe IDs. Stellaris 2.0.11 retained 6,826 IDs across reload and 2.1.0-alpha-1 retained 6,829. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. Both packs retain one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
@@ -35,7 +35,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |
 | [AE2 and automation](core-ae.md) | Review optional add-on recipes and cable parts. The tiered block interfaces accept long stock quantities. |
 | [ME power and wireless systems](core-port.md#wireless-energy) | Combine the separate player login, chunk unload and optical load checks in longer release tests. |
-| [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester, Modular Routers and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
+| [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
 | [Pack integrations](mod-integration.md) | Finish cross-mod recipes, replacement behavior and optional integration checks. |
 | Player experience | Write original quests and rewards, connect progression to JEI and Jade, show running jobs, and finish localization, models and effects. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |

@@ -41,6 +41,9 @@ public final class GtoceumCore {
 
     public GtoceumCore(IEventBus modBus) {
         WirelessGrid.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("openpartiesandclaims")) {
+            ClaimSpawnProtection.register();
+        }
         modBus.addListener(dev.gtoceum.core.common.wireless.energy.GridOverview::register);
         modBus.addListener(dev.gtoceum.core.api.research.ResearchOverview::register);
         modBus.addListener(dev.gtoceum.core.api.research.SpaceProgressOverview::register);

@@ -111,6 +111,7 @@ public final class PortSmokeTest {
         }
 
         checkLegacyData(helper, level);
+        if (ModList.get().isLoaded("openpartiesandclaims")) ClaimSpawnTest.check(helper);
 
         for (var id : expectedIds("gtoceum.smoke.items")) {
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "Missing pack item " + id);
@@ -284,7 +285,7 @@ public final class PortSmokeTest {
                     !ae.isMatterCanonBlockDamageEnabled() && !ae.isTinyTntBlockDamageEnabled(),
                     "Staged AE2 channel and block damage settings");
             var gt = com.gregtechceu.gtceu.config.ConfigHolder.INSTANCE;
-            helper.assertTrue(gt.compat.ae2.meHatchEnergyUsage == 1.0 &&
+            helper.assertTrue(gt.compat.ae2.meHatchEnergyUsage == 4.0 &&
                     !gt.recipes.hardAdvancedIronRecipes && gt.recipes.enchantedTools &&
                     !gt.machines.requireGTToolsForBlocks && !gt.machines.shouldWeatherOrTerrainExplosion &&
                     gt.machines.dualChamberPressurizationMode == 2 && gt.machines.orderedAssemblyLineItems &&
@@ -468,16 +469,14 @@ public final class PortSmokeTest {
     // The pinned mods' pre-26.1 data files that LegacyDataFixes upgrades.
     private static void checkLegacyData(GameTestHelper helper, ServerLevel level) {
         var server = level.getServer();
-        if (ModList.get().isLoaded("dungeons_arise")) {
-            // find_plague_asylum's parent had the legacy icon format
-            for (var name : List.of("find_keep_kayra", "find_plague_asylum")) {
-                var id = Identifier.fromNamespaceAndPath("dungeons_arise", name);
-                helper.assertTrue(server.getAdvancements().tree().get(id) != null, "Missing advancement " + id);
-            }
-            var ignoresEnsnaring = TagKey.create(Registries.ENTITY_TYPE,
-                Identifier.fromNamespaceAndPath("dungeons_arise", "ignores_ensnaring"));
-            helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.LINGERING_POTION).is(ignoresEnsnaring),
-                "Thrown potions must be in " + ignoresEnsnaring.location());
+        if (ModList.get().isLoaded("world_of_silence")) {
+            var recipes = server.getRecipeManager();
+            helper.assertFalse(recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    Identifier.parse("world_of_silence:dimension_changer_recipe"))).isPresent(),
+                    "Dimension Changer crafting must stay disabled");
+            helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    Identifier.parse("world_of_silence:warden_hearth"))).isPresent(),
+                    "Sculk Flint and Steel must remain craftable");
         }
         if (ModList.get().isLoaded("factory_blocks") && !ModList.get().isLoaded("chipped")) {
             var recipe = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("factory_blocks", "mason_table"));
@@ -506,6 +505,7 @@ public final class PortSmokeTest {
                 LOGGER.error("Datapack reload failed", failure);
                 helper.fail("The datapack reload failed: " + failure);
             }
+            checkLegacyData(helper, helper.getLevel());
             var motor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
             var entries = motor.recipeType.getDataStickEntry(oldMotor.id.toString());
             helper.assertTrue(ResearchTemplate.node(motor) != null && entries != null && entries.size() == 1 &&

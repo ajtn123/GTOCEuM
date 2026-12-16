@@ -64,6 +64,9 @@ dependencies {
     compileOnly botania
     gameTestCompileOnly botania
     compileOnly cursePin('xaeros-minimap').dependency
+    def claims = cursePin('open-parties-and-claims').dependency
+    compileOnly claims
+    gameTestCompileOnly claims
     gameTestCompileOnly cursePin('architectury-api').dependency
     // RocketEntity implements Potentials' FluidProvider. Keep both optional outside the pack.
     ['stellaris', 'potentials'].each { slug ->

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.ModifyRecipeJsonsEvent;
 import java.util.List;
 
 /**
- * Adds the conditions that pinned mods' optional recipes are missing.
+ * Applies pack recipe exclusions and missing conditions before deserialization.
  */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class RecipeFixes {
@@ -23,6 +23,9 @@ public final class RecipeFixes {
 
     @SubscribeEvent
     public static void onModifyRecipeJsons(ModifyRecipeJsonsEvent event) {
+        // The Dimension Changer offers direct End travel before the End Remastered portal is unlocked.
+        event.getRecipeJsons().remove(Identifier.fromNamespaceAndPath("world_of_silence", "dimension_changer_recipe"));
+
         // Factory Blocks' Chipped workbench recipes need Chipped's recipe serializers.
         for (Identifier id : CHIPPED_RECIPES) {
             if (event.getRecipeJsons().get(id) instanceof JsonObject recipe && !recipe.has("neoforge:conditions")) {

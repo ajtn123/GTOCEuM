@@ -1,10 +1,10 @@
 # NeoForge 26.1.2 mod integration
 
-The reference is GregTech Odyssey at `e54e069`. GTOCEuM targets fresh worlds on Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The default pack stages 133 client JARs and 109 server JARs, GregTech Modern included. The Better P2P source build is staged separately for local testing. [Pack lock](../pack/index.toml)
+The reference is GregTech Odyssey at `e54e069`. GTOCEuM targets fresh worlds on Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The default pack stages 121 client JARs and 97 server JARs, GregTech Modern included. The Better P2P source build is staged separately for local testing. [Pack lock](../pack/index.toml)
 
 ## Upgraded
 
-These 78 original projects have target builds in the default pack from the same publisher projects. Version, side, and publisher file pins are recorded in the linked packwiz entries.
+These 65 original projects have target builds in the default pack from the same publisher projects. Version, side, and publisher file pins are recorded in the linked packwiz entries.
 
 | Mod | Side | Locked file |
 | --- | --- | --- |
@@ -19,9 +19,6 @@ These 78 original projects have target builds in the default pack from the same 
 | Athena | Client | [athena-4.7.3.jar](../pack/mods/athena.pw.toml) |
 | AttributeFix | Client and server | [AttributeFix-neoforge-MC26.1.2-26.1.2.3.jar](../pack/mods/attributefix.pw.toml) |
 | Balm | Client and server | [balm-neoforge-26.1.2-26.1.2.16.jar](../pack/mods/balm.pw.toml) |
-| Building Gadgets | Client and server | [buildinggadgets2-26.1.2.4.jar](../pack/mods/building-gadgets.pw.toml) |
-| Camera Mod | Client and server | [camera-neoforge-1.1.9+26.1.2.jar](../pack/mods/camera-mod.pw.toml) |
-| Chisel Reborn [Forge/Fabric/NeoForge] | Client and server | [chisel-neoforge-2.2.1+mc26.1.2.jar](../pack/mods/chisel-reborn.pw.toml) |
 | Client Tweaks | Client | [clienttweaks-neoforge-26.1.2-26.1.2.9.jar](../pack/mods/client-tweaks.pw.toml) |
 | Cloth Config API (Fabric/Forge/NeoForge) | Client and server | [cloth-config-26.1.154.jar](../pack/mods/cloth-config.pw.toml) |
 | Controlling | Client | [Controlling-neoforge-26.1.2-26.1.2.7.jar](../pack/mods/controlling.pw.toml) |
@@ -30,7 +27,6 @@ These 78 original projects have target builds in the default pack from the same 
 | Cryonic Config | Client and server | [cryonicconfig-neoforge-1.0.0+mc26.1.2.jar](../pack/mods/cryonicconfig.pw.toml) |
 | Curios API | Client and server | [curios-neoforge-15.0.0+26.1.2.jar](../pack/mods/curios.pw.toml) |
 | Default Options | Client | [defaultoptions-neoforge-26.1.2-26.1.2.2.jar](../pack/mods/default-options.pw.toml) |
-| Dungeon Crawl | Client and server | [DungeonCrawl-NeoForge-26.1-2.3.17.jar](../pack/mods/dungeon-crawl.pw.toml) |
 | Easy Villagers | Client and server | [easy-villagers-neoforge-1.1.49+26.1.2.jar](../pack/mods/easy-villagers.pw.toml) |
 | Effortless Building | Client and server | [effortlessbuilding-neoforge-26.1.2-4.3.jar](../pack/mods/effortless-building.pw.toml) |
 | End Remastered [NeoForge/Fabric] | Client and server | [endrem-neoforge-26.1-6.2.0.jar](../pack/mods/endremastered.pw.toml) |
@@ -49,8 +45,6 @@ These 78 original projects have target builds in the default pack from the same 
 | Functional Storage | Client and server | [functionalstorage-26.1.2-1.6.6.jar](../pack/mods/functional-storage.pw.toml) |
 | GeckoLib | Client and server | [geckolib-neoforge-26.1.2-5.5.3.jar](../pack/mods/geckolib.pw.toml) |
 | Glodium | Client and server | [Glodium-26.1-1.2-neoforge.jar](../pack/mods/glodium.pw.toml) |
-| Hang Glider | Client and server | [hangglider-v26.1.2-mc26.1.x+neoforge.jar](../pack/mods/hang-glider.pw.toml) |
-| Immersive Aircraft | Client and server | [immersive_aircraft-neoforge-1.7.0+26.1.2.jar](../pack/mods/immersive-aircraft.pw.toml) |
 | Inventory Essentials | Client and server | [inventoryessentials-neoforge-26.1.2-26.1.2.8.jar](../pack/mods/inventory-essentials.pw.toml) |
 | Inventory Tweaks - ReFoxed | Client and server | [invtweaks-26.1.2-1.4.0.jar](../pack/mods/inventory-tweaks-refoxed.pw.toml) |
 | Jade 🔍 | Client and server | [Jade-mc26.1-NeoForge-26.1.12.jar](../pack/mods/jade.pw.toml) |
@@ -59,30 +53,24 @@ These 78 original projects have target builds in the default pack from the same 
 | LDLib | Client and server | [ldlib2-neoforge-26.1-26.1.2.47.jar](../pack/mods/ldlib.pw.toml) |
 | LibX | Client and server | [LibX-26.1.2-7.0.8.jar](../pack/mods/libx.pw.toml) |
 | ME Requester | Client and server | [merequester-neoforge-26.1.2-1.5.2.jar](../pack/mods/merequester.pw.toml) |
-| Measurements | Client and server | [Measurements-neoforge-26.1-4.0.0.jar](../pack/mods/measurements.pw.toml) |
 | Modern UI | Client | [ModernUI-NeoForge-26.1.2-3.13.0.5-universal.jar](../pack/mods/modern-ui.pw.toml) |
-| Modular Routers | Client and server | [modular-routers-26.1.2.2.jar](../pack/mods/modular-routers.pw.toml) |
-| More Red | Client and server | [morered-26.1.2.3.jar](../pack/mods/more-red.pw.toml) |
 | Mouse Tweaks | Client | [MouseTweaks-neoforge-mc26.1-2.31.jar](../pack/mods/mouse-tweaks.pw.toml) |
 | Nature's Compass | Client and server | [NaturesCompass-26.1-3.3.0-neoforge.jar](../pack/mods/natures-compass.pw.toml) |
 | No Telemetry | Client | [no-telemetry-1.10.0.jar](../pack/mods/no-telemetry.pw.toml) |
 | Open Parties and Claims | Client and server | [open-parties-and-claims-neoforge-26.1.2-0.34.1.jar](../pack/mods/open-parties-and-claims.pw.toml) |
 | OpenBlocks Elevator | Client and server | [elevatorid-neoforge-26.1.2-1.16.4.jar](../pack/mods/openblocks-elevator.pw.toml) |
 | Patchouli | Client and server | [patchouli-neoforge-26.1-94.jar](../pack/mods/patchouli.pw.toml) |
-| Pipez | Client and server | [pipez-neoforge-1.2.31+26.1.2.jar](../pack/mods/pipez.pw.toml) |
 | Placebo | Client and server | [Placebo-26.1.2-10.0.2.jar](../pack/mods/placebo.pw.toml) |
 | Puzzles Lib | Client and server | [puzzleslib-v26.1.16-mc26.1.x+neoforge.jar](../pack/mods/puzzles-lib.pw.toml) |
 | Resourceful Config | Client and server | [ResourcefulConfig-4.0.1.jar](../pack/mods/resourceful-config.pw.toml) |
 | Resourceful Lib | Client and server | [ResourcefulLib-4.0.2.jar](../pack/mods/resourceful-lib.pw.toml) |
 | Searchables | Client | [Searchables-neoforge-26.1.2-1.0.2.jar](../pack/mods/searchables.pw.toml) |
-| Shrink. | Client and server | [shrink-neoforge-26.1.2-2.1.1.jar](../pack/mods/shrink_.pw.toml) |
 | Sophisticated Backpacks | Client and server | [sophisticatedbackpacks-26.1.2-3.26.23.2262.jar](../pack/mods/sophisticated-backpacks.pw.toml) |
 | Sophisticated Core | Client and server | [sophisticatedcore-26.1.2-1.5.44.2510.jar](../pack/mods/sophisticated-core.pw.toml) |
 | Spice of Life: Carrot Edition | Client and server | [solcarrot-26.1-1.19.0.jar](../pack/mods/spice-of-life-carrot-edition.pw.toml) |
 | Terralith | Client and server | [Terralith_26.1_v2.6.1_Neoforge.jar](../pack/mods/terralith.pw.toml) |
 | Titanium | Client and server | [titanium-26.1.2-4.0.18.jar](../pack/mods/titanium.pw.toml) |
 | Tool Belt | Client and server | [ToolBelt-26.1.2-2.9.5.jar](../pack/mods/tool-belt.pw.toml) |
-| When Dungeons Arise - Forge! | Client and server | [DungeonsArise-26.1.2-2.1.71-release.jar](../pack/mods/when-dungeons-arise.pw.toml) |
 | Xaero's Minimap | Client and server | [xaerominimap-neoforge-26.1.2-26.6.2.jar](../pack/mods/xaeros-minimap.pw.toml) |
 | Xaero's World Map | Client and server | [xaeroworldmap-neoforge-26.1.2-1.47.2.jar](../pack/mods/xaeros-world-map.pw.toml) |
 
@@ -113,7 +101,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Original project | Adopted downstream port | Verification and follow-up |
 | --- | --- | --- |
 | Botania | Botania Revived 2.0.2 | Loaded with both Botania add-ons. The GTO Edition changes are tracked under Rebased. [Pack pin](../pack/mods/botania-revived.pw.toml) |
-| Construction Wand | Construction Wands Revived 4.0.2 | The Infinity Wand recipe and `constructionwand:infinity_wand` and `constructionwand:core_angel` resolve. Test placement, undo, and the GTO AE2 supply adapter. [Pack pin](../pack/mods/construction-wands-revived.pw.toml) |
 | Extrabotany: Reburn | Extra Botany Revived 1.0.4 | Loaded in the same runtime as Botania Revived and Masterful Botany. Verify Gaia, disarm hooks, flowers, and rewards. [Pack pin](../pack/mods/extra-botany-revived.pw.toml) |
 | Farmer's Delight | Farmer's Delight Neoforged 1.3.4 (3) | The cooking pot and its recipe registered. Verify cutting, cooking, and GTO recipes. [Pack pin](../pack/mods/farmers-delight-neoforged.pw.toml) |
 | MythicBotany | Masterful Botany 1.0.3 | Alfheim and aerialite items and recipes registered with the selected Botania stack. Verify rituals, biomes, and resource generation. [Pack pin](../pack/mods/masterful-botany.pw.toml) |
@@ -126,7 +113,7 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Advanced Backups | FTB Backups 3 26.1.2.3 | Loaded. Verify scheduled backups and a restore in a disposable world. [Pack pin](../pack/mods/ftb-backups-3.pw.toml) |
 | AdvancementNoMore | Advancement Disable 1.1.2 | Loaded. Verify namespace policy with the converted progression. [Pack pin](../pack/mods/advancementdisable.pw.toml) |
 | Armor Points ++ | Overflowing Bars 26.1.0 | The client initialized. Verify stacked health, armor, toughness, and absorption. [Pack pin](../pack/mods/overflowing-bars.pw.toml) |
-| Deeper and Darker | World of Silence 1.5.0 | The architect crystal and its recipe registered. The vanilla crafting-table recipe passed. Map Echo gear and dimension progression. [Pack pin](../pack/mods/world-of-silence.pw.toml) |
+| Deeper and Darker | World of Silence 1.5.0 | Supplies Echo Grass and Resonant Quartz for [two progression routes](#world-of-silence). [Pack pin](../pack/mods/world-of-silence.pw.toml) |
 | EMI recipe viewing | Just Enough Items 29.54.0.123 | The client initialized. Port the required GTO recipe categories and transfer behavior to JEI. [Pack pin](../pack/mods/jei.pw.toml) |
 | Item Filters | FTB Filter System 26.1.2.3 | The smart filter loaded with FTB Quests. Convert legacy filter definitions and test quest turn-ins. [Pack pin](../pack/mods/ftb-filter-system.pw.toml) |
 | MoreMoreLang | Bilingual Tooltips 1.0.1 | The client initialized. Compare item, fluid, and Jade tooltip coverage. [Pack pin](../pack/mods/bilingual-tooltips.pw.toml) |
@@ -134,7 +121,6 @@ The baseline in `2fc2671` staged 85 client JARs and 73 server JARs, including se
 | Oculus | Iris 1.11.4 and Sodium 0.9.2 | Both initialized on the client. Verify shader packs and GTO rendering. Sodium is included because Iris requires it. [Iris pin](../pack/mods/iris.pw.toml) · [Sodium pin](../pack/mods/sodium.pw.toml) |
 | Open Loader | Global Packs 26.1.0 | Loaded. Convert the data and resource pack layout and test reload order. [Pack pin](../pack/mods/globalpacks.pw.toml) |
 | Spice of Life: Classic Edition | Spice of Life Onion 1.5.6 | The food book and its recipe registered. The selected mod rewards food variety. [Pack pin](../pack/mods/spice-of-life-onion.pw.toml) |
-| Torchmaster | Magnum Torch 26.1.0 | The diamond torch and its recipe registered. Verify configured spawn ranges and account for the other Torchmaster features. [Pack pin](../pack/mods/magnum-torch.pw.toml) |
 | Xtones Reworked | Rechiseled 1.2.6 | The chisel and its recipe registered. Map decorative variants and pack recipe references. [Pack pin](../pack/mods/rechiseled.pw.toml) |
 | Yeetus Experimentus | Hide Experimental Warning 1.3 | The client initialized. Verify world creation and loading dialogs. [Pack pin](../pack/mods/hide-experimental-warning.pw.toml) |
 
@@ -183,7 +169,6 @@ The original dedicated checks on NeoForge 26.1.2.130 excluded Ars Nouveau and it
 | Botania GTO Edition | Botania Revived 2.0.2 | Keep Revived and both add-ons. Native and GT progression choices remain open after review of GTOCore PR #118. [Dependencies, progress, and test status](forks/botania.md) |
 | GregTech Modern GTO Edition | The `26.1.2` branch starts from upstream GregTech Modern 8.0.0 at `d49b4309`. The GTO edition's gameplay is rebuilt on `26.1.2-gto`, with 26.12.6 as the behavior reference. | Standalone port runs. The dedicated server and the client load worlds, and all 250 GameTests pass. The integrations with pack mods are ported, and bloom matches upstream. The GTO gameplay port is in progress. [Port status](forks/gregtech-modern.md) · [GTO port plan](forks/gregtech-modern-gto.md) |
 | ExtendedAE GTO Edition | Upstream ExtendedAE 1.1.1 staged. 1.1.2 passed a dedicated-server smoke test with AE2 26.1.15-beta. | [Core](ae-addons.md) adds ME return buffers and crafting lock release to both provider forms and validates assembler pushes and restored jobs. Throughput tuning and connector reload tests remain. [Pack pin](../pack/mods/ex-pattern-provider.pw.toml) |
-| Building Gadgets 2 GTO fork | Upstream Building Gadgets 2 26.1.2.4 | The current GTO pack uses the regular mod with a GTOCore Template Manager integration. The newer Matter Manipulator fork is a separate port choice. [Dependency and port assessment](forks/building-gadgets.md) |
 
 ## Optimization
 
@@ -194,7 +179,7 @@ The original pack's 31 optimization projects were not ported one for one. The pa
 | ModernFix 5.27.27 | Client and server | Startup time, memory, and general fixes. GregTech Modern integrates with it. |
 | FerriteCore 9.0.0 | Client and server | Memory use of block states and models. |
 | Lithium 0.24.7 | Client and server | Game logic: entities, AI, block ticks, collisions. |
-| Structure Layout Optimizer 1.1.5 | Client and server | Jigsaw structure generation, for Dungeons Arise and Terralith. Needs Resourceful Config, already in the pack. |
+| Structure Layout Optimizer 1.1.5 | Client and server | Jigsaw structure generation. Needs Resourceful Config, already in the pack. |
 | AI Improvements 0.5.4 | Client and server | Mob AI goals. |
 | Clumps 26.1.2.1 | Client and server | Merges experience orbs. |
 | FastWorkbench, FastFurnace 10.0.0 and FastSuite 7.0.0 | Client and server | Recipe lookup caching. They need Placebo, already in the pack. |
@@ -255,15 +240,55 @@ These are the original pack's optimization projects, for reference.
 | Redirector [Modern] | Client and server |
 | Structure Layout Optimizer | Client and server |
 
+## Building and decoration
+
+Effortless Building supplies survival building modes, including walls, slopes, domes, mirrors, arrays, replacement and undo/redo. Defaults allow 2,000 blocks per operation, 64 per axis and 32 blocks of reach. Its AE2 integration can restock materials through a wireless terminal.
+
+Rechiseled handles decorative variants. [Rechiseled: Applied Energistics 2 1.0.1](../pack/mods/rechiseled-applied-energistics-2.pw.toml) adds certus quartz, fluix and sky stone designs. Its Chiseling Pattern Encoder creates patterns for AE2 autocrafting. Check the connected texture preview when changing Fusion or Rechiseled.
+
+## World of Silence
+
+The Otherside adds nine biome definitions, sculk mobs and equipment. Clear sculk veins from the ancient city portal and light it with Sculk Flint and Steel. Its recipe uses four sculk blocks, four sculk shriekers and flint and steel.
+
+- The [Resonarium starter](../core/src/main/java/dev/gtoceum/core/common/recipe/ResonariumSeed.java) autoclaves 16 Resonant Quartz (`world_of_silence:resonant_quarz`), 16 Echo Shard Dust and 1,000 mB of Transcending Matter into one gem. Later upgrades feed Resonarium plasma production.
+- [Soul Crystal crystallization](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/Crystallization.java) uses Echo Grass and a reusable Soul-Touched Sculkshelf. Exquisite Soul Crystals feed the Celenegil recipe.
+
+Removing World of Silence from the stable test pack dropped the ported recipe count from 6,826 to 6,824. The supply audit could no longer reach the Eye of Harmony even with a Gaia soul supplied. Replace both inputs and rerun the audit before removing this mod. Core removes the Dimension Changer crafting recipe at load and reload because the item offers direct End travel without the End Remastered portal check. The item stays registered and Sculk Flint and Steel remains craftable.
+
 ## Removed
 
 | Project | Reason |
 | --- | --- |
+| Dungeon Crawl | Omit the additional underground dungeons and staged loot. |
+| When Dungeons Arise | Omit the additional structures and their netherite loot. The upstream chest rewards and old advancement and entity tag fixes no longer apply. |
+| Building Gadgets 2 and Construction Wands Revived | Effortless Building covers general construction. Gadget templates, cut/paste and wand cores are omitted. See the [archived gadget assessment](forks/building-gadgets.md). |
+| Chisel Reborn | Rechiseled and its AE2 add-on provide decorative variants. |
+| Pipez | Use GregTech transport and AE2. Omit or replace the two optional upstream Steam tasks and their pipe rewards when porting quests. |
+| Camera Mod | Removed the standalone photography mod. ExtraBotany retains its own camera. |
+| Measurements | The optional tape measure has no progression requirement. |
+| Shrink. | The pack omits personal resizing and entity capture through this mod. |
+| Hang Glider | Omit unpowered early gliding. |
+| Immersive Aircraft | Omit the upstream aircraft chapter. Review Steam's engine, the ULV gear icon and the Tips biplane reference during quest conversion. |
+| Torchmaster and Magnum Torch | [Claim protection](CONFIGURATION.md#claim-spawn-protection) suppresses natural monsters and patrols. The pack omits the separate creature and aquatic torches. |
+| More Red | Vanilla redstone covers basic controls. GregTech pipes and AE2 handle item transport. See [redstone alternatives](#redstone-alternatives) for more complex circuits. |
+| Modular Routers | GregTech and AE2 cover routine transfers. The pack omits router-specific player interactions and the upstream router recipes. |
 | Farmer's Respite | Omitted for now. Its kettle, tea, and coffee are part of the Food side progression. The ULV Assembler and Packer quests use its items as rewards, and their machine tasks can stay. During conversion, omit Respite-only quests and recipes, remove its loot and viewer hooks, and replace or omit the two ULV food rewards. The original team's Fabric branch has MIT code and reserves its assets. [Code license](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE) · [Asset terms](https://github.com/Chefs-Delight/Farmersrespite-Fabric/blob/f5eacb08b53c84583d92160545e524a722591b75/LICENSE_ASSETS) |
 | GTO Seal Runtime | GTOCEuM uses open source builds and standard NeoForge mod loading. |
 | Botarium | Not needed. It was Ad Astra's transfer library, and GTOCore used it only in its Ad Astra integrations: space suit oxygen, the oxygen distributor, and the Space Elevator's planet menu. The pack uses Stellaris, and those features use NeoForge's transfer API and vanilla menus when they are rebuilt. |
 | Duplicationless | Not needed. Only GTO's GregTech fork used it, for `RegistryEntry` ID lookups; GregTech Modern 8 looks up registries directly. |
 | Event Wrapper | Not needed. ExtraBotany 1.20.1 required it, and no GTO code uses it. Extra Botany Revived 26.1.2 loads without it. |
+
+### Redstone alternatives
+
+For simple machine controls, start with vanilla repeaters, comparators and redstone torches. For compact builds, these optional projects offer NeoForge 26.1.2 releases. None ships with the pack or has been tested here.
+
+| If you need | Candidate |
+| --- | --- |
+| Compact gates on floors, walls or ceilings | [Tiny Gates](https://www.curseforge.com/minecraft/mc-mods/tiny-gates) provides repeater-sized gates without requiring Tiny Redstone. |
+| Wiring around corners and across walls or ceilings | [Slimy Circuits](https://www.curseforge.com/minecraft/mc-mods/slimy-circuits) adds surface-mounted redstone paste, repeaters and logic gates. |
+| Timers and circuits that store a bit | [Redstone Logic](https://modrinth.com/mod/redstone-logic/version/GLfcUbwo) includes clocks, pulse generators, RS latches and D flip-flops. |
+
+Check signal timing before rebuilding a circuit. These options do not guarantee compatibility with More Red’s bundled cables or existing builds.
 
 ## Client startup localization
 
@@ -275,11 +300,10 @@ These are the original pack's optimization projects, for reference.
 
 ## Data fixes
 
-GTOCEuM Core upgrades these files as they are read, so no third-party files are copied. `LegacyDataFixes` handles data files and tags, and `RecipeFixes` handles recipes through NeoForge's `ModifyRecipeJsonsEvent`. The pack smoke test checks them.
+GTOCEuM Core upgrades these files as they are read, so no third-party files are copied. `LegacyDataFixes` handles legacy loot modifier lists, and `RecipeFixes` handles recipes through NeoForge's `ModifyRecipeJsonsEvent`. The pack smoke test checks them.
 
 | Source | Pack-side change |
 | --- | --- |
-| When Dungeons Arise 2.1.71 | Five advancements wrote their icons as `{"item": ...}`, the pre-1.20.5 format. They are read as `{"id": ...}`, which also restores `find_plague_asylum`, a child of one of them. The `ignores_ensnaring` entity tag listed `minecraft:potion`, which 1.21.5 split, so the tag and its predicate failed to load. It now lists the splash and lingering potions. |
 | Factory Blocks 1.4.2 | Its two Chipped workbench recipes load only when Chipped is installed. Chipped is not in the pack. |
 | Apothic Enchanting 2.1.0 | NeoForge 26.1 loads every file in `loot_modifiers` as a modifier, so the old `neoforge:global_loot_modifiers` list file is skipped. Apothic's `warden_tendril` modifier loads from its own file either way. |
 
@@ -293,8 +317,7 @@ GTOCEuM Core upgrades these files as they are read, so no third-party files are 
 
 | Area | Finding or remaining check |
 | --- | --- |
-| When Dungeons Arise | `find_fishing_hut` and `find_thornborn_towers` name `find_small_prairie_house` as their parent, which the mod does not ship, so they stay unloaded. |
-| Botania and Shrink | Client item definitions fail to parse, without visible effect. Botania's optional Sophisticated Storage chests and barrels reference Sophisticated Storage's model types, and those items are not registered without that mod, which is not in the pack. Shrink ships two stray model files in `items/` with no matching items. Its real `shrinking_device` definition keeps the pre-1.21.4 `overrides`, which 26.1 ignores, so the device always shows its powered texture. |
+| Botania | Client item definitions fail to parse, without visible effect. Botania's optional Sophisticated Storage chests and barrels reference Sophisticated Storage's model types, and those items are not registered without that mod, which is not in the pack. |
 | Mixin refmaps | The "could not be read" warnings are harmless, because 26.1 runs with Mojang names and nothing is remapped. The single "Invalid REFMAP JSON" error comes from AE2 Toggleable View Cell, whose Mixin config names an empty refmap. It does not come from Apothic. |
 | FTB Library entity icons | FTB Library logs missing icon settings for Ars Nouveau, Botania and its add-ons, Stellaris and World of Silence mobs only in development mode, then falls back to its default icon. Players do not see these messages. World of Silence also lacks models for two sculk slime spawn eggs. |
 | Pack gameplay | Full GTO progression, replacement behavior, and multiplayer compatibility need later checks. |
