@@ -41,6 +41,12 @@ public final class MaterialParts {
     private MaterialParts() {}
 
     public static void register() {
+        // The fuel cell canner emits fluid and the next machine takes dust. Match the native
+        // extractor's 144 mB per dust so the return route cannot multiply material.
+        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_saturated_nickel_tetracarbonyl_dust"))
+                .inputFluids(GTOMaterials.HydrogenSaturatedNickelTetracarbonyl, 144)
+                .outputItems(TagPrefix.dust, GTOMaterials.HydrogenSaturatedNickelTetracarbonyl)
+                .duration(200).EUt(GTValues.VA[GTValues.ZPM]).save(CoreRecipes.output());
         CUTTER_RECIPES.recipeBuilder(CoreRecipes.id("cut_sic_boule"))
                 .inputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_SINGLE_CRYSTAL)
                 .outputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_WAFER, 64)

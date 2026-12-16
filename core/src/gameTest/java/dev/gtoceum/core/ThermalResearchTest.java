@@ -36,6 +36,15 @@ final class ThermalResearchTest {
             var recipes = helper.getLevel().recipeAccess().recipeMap();
             var fuel = recipes.byType(GTORecipeTypes.CANNER_RECIPES.get()).stream().map(h -> h.value())
                     .filter(r -> r.id.getPath().endsWith("/hydrogen_saturated_nickel_tetracarbonyl")).findFirst().orElseThrow();
+            var freezing = recipes.byType(GTORecipeTypes.VACUUM_RECIPES.get()).stream().map(h -> h.value())
+                    .filter(r -> r.id.getPath().endsWith("/hydrogen_saturated_nickel_tetracarbonyl_dust"))
+                    .findFirst().orElseThrow();
+            var liquid = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(freezing).getFirst();
+            var dust = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(freezing).getFirst();
+            helper.assertTrue(liquid.getAmount() == 144 && dust.getCount() == 1 &&
+                            com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(fuel).stream()
+                                    .anyMatch(output -> output.getFluid() == liquid.getFluid()),
+                    "Freeze one material unit of the canner output for the metallic hydrogen chain");
             var cold = fuel.conditions.stream().filter(HeatCondition.class::isInstance).findFirst().orElseThrow();
             helper.assertFalse(cold.check(fuel, logic), "Missing heat contacts cannot satisfy a maximum");
             for (var hatch : contacts) hatch.tank.setFluidInTank(0, GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000));
