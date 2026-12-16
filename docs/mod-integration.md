@@ -24,7 +24,6 @@ These 78 original projects have target builds in the default pack from the same 
 | Chisel Reborn [Forge/Fabric/NeoForge] | Client and server | [chisel-neoforge-2.2.1+mc26.1.2.jar](../pack/mods/chisel-reborn.pw.toml) |
 | Client Tweaks | Client | [clienttweaks-neoforge-26.1.2-26.1.2.9.jar](../pack/mods/client-tweaks.pw.toml) |
 | Cloth Config API (Fabric/Forge/NeoForge) | Client and server | [cloth-config-26.1.154.jar](../pack/mods/cloth-config.pw.toml) |
-| Configuration | Client and server | [configuration-neoforge-4.1.2+26.1.2.jar](../pack/mods/configuration.pw.toml) |
 | Controlling | Client | [Controlling-neoforge-26.1.2-26.1.2.7.jar](../pack/mods/controlling.pw.toml) |
 | Corpse | Client and server | [corpse-neoforge-1.1.22+26.1.2.jar](../pack/mods/corpse.pw.toml) |
 | Crafting Tweaks | Client and server | [craftingtweaks-neoforge-26.1.2-26.1.2.4.jar](../pack/mods/crafting-tweaks.pw.toml) |

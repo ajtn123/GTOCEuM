@@ -1,0 +1,62 @@
+[compat.minimap]
+surfaceRockProspectRange = 24
+oreBlockProspectRange = 24
+oreScaleStop = 1.0
+oreIconSize = 32
+oreNamePrefix = "- "
+borderColor = "#00000000"
+buttonAnchor = "BOTTOM_LEFT"
+direction = "VERTICAL"
+xOffset = 20
+yOffset = 0
+
+[compat.minimap.toggle]
+ftbChunksIntegration = false
+journeyMapIntegration = true
+xaerosMapIntegration = true
+
+[client]
+temperaturesInCelsius = false
+machinesEmissiveTextures = true
+machinesHaveBERsByDefault = true
+aprilFoolsMode = false
+toolUseSounds = true
+toolCraftingSounds = true
+defaultPaintingColor = "#FFFFFF"
+useVBO = true
+inWorldPreviewDuration = 10
+
+[client.armorHud]
+hudLocation = 1
+hudOffsetX = 0
+hudOffsetY = 0
+
+[client.bloom]
+type = "UNREAL"
+emissiveTexturesHaveBloom = true
+maxBrightness = 0.5
+minBrightness = 0.2
+baseBrightness = 0.1
+strength = 1.5
+blurSampleStep = 1.0
+
+[client.renderer]
+renderFluids = true
+renderGrowingPlants = true
+coloredMaterialBlockOutline = true
+coloredTieredMachineOutline = true
+coloredWireOutline = true
+assemblyLineLaser = "#1FA1FC"
+
+[client.tankItemFluidPreview]
+drum = false
+quantumTank = false
+
+[client.ui]
+smoothProgressBar = true
+animationTime = 300
+tooltipPos = "NEXT_TO_MOUSE"
+defaultUIColor = "#FFFFFF"
+escRestoresLastText = false
+useDarkThemeByDefault = false
+replaceVanillaTooltips = false

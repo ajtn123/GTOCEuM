@@ -17,8 +17,16 @@ file = "config/fml.toml"
 hash = "b0e94f971134dd50b081452ee60adc44a485d3149052aea2fb43f0ac3e767cc8"
 
 [[files]]
-file = "config/gtceu.yaml"
-hash = "c5c302ac443f3dc7baedb60c75ce67f8e90dd000eaa79d5f3843b83040fa7f28"
+file = "config/gtceu-client.toml"
+hash = "20ca6972e550a7a76fa3a9a27dc05f9732209f7f8e3ade3f48cb87b0c6fcec20"
+
+[[files]]
+file = "config/gtceu-server.toml"
+hash = "997cde2f171c5c200241838752de1123b936ec603a5133d621014e303c9570b7"
+
+[[files]]
+file = "config/gtceu.toml"
+hash = "37ed3e20cb6664df6bec380b50a4e5f2e8f9637fdc0cf9802fa768aa50b9e755"
 
 [[files]]
 file = "config/merequester-common.toml"
@@ -160,11 +168,6 @@ metafile = true
 [[files]]
 file = "mods/collective.pw.toml"
 hash = "28723bd5dbfccd4c49079c42043400a785431fa193c4211db444ae52fdd5c5e3"
-metafile = true
-
-[[files]]
-file = "mods/configuration.pw.toml"
-hash = "9eaab2fbdacaf676786dfed7277b08b28e448b69f700cc62820c5421a9953b23"
 metafile = true
 
 [[files]]

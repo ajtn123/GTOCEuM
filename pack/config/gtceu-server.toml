@@ -1,0 +1,18 @@
+[machines]
+shouldWeatherOrTerrainExplosion = false
+superStorageInteraction = "GTCEU"
+energyUsageMultiplier = 100
+prospectorEnergyUseMultiplier = 100
+doesExplosionDamagesTerrain = true
+harmlessActiveTransformers = false
+recipeDurationMultiplier = 1.0
+generatorDurationMultiplier = 1.0
+gt6StylePipesCables = true
+ghostCircuit = true
+onlyOwnerGUI = false
+onlyOwnerBreak = false
+ownerOPBypass = 2
+
+[gameplay]
+hazardsEnabled = true
+universalHazards = true
