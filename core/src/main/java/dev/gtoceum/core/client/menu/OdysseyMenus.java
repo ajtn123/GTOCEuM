@@ -2,9 +2,12 @@
 package dev.gtoceum.core.client.menu;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -19,7 +22,7 @@ import dev.gtoceum.core.GtoceumCore;
 public final class OdysseyMenus {
     private OdysseyMenus() {}
 
-    private static boolean enabled() {
+    public static boolean enabled() {
         return ModList.get().isLoaded("modernui") && !Boolean.getBoolean("gtoceum.vanillaMenus");
     }
 
@@ -34,6 +37,15 @@ public final class OdysseyMenus {
         var mc = Minecraft.getInstance();
         if (screen.getClass() == TitleScreen.class && !mc.isDemo()) {
             event.setNewScreen(MenuFragment.create(mc, screen, false));
+        } else if (screen.getClass() == GenericMessageScreen.class && !mc.isDemo()
+                && screen.getTitle().getContents() instanceof TranslatableContents message
+                && (message.getKey().equals("selectWorld.data_read") || message.getKey().equals("selectWorld.resource_load"))) {
+            event.setNewScreen(new GenericMessageScreen(screen.getTitle()) {
+                @Override
+                public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+                    OrbitBackdrop.draw(graphics);
+                }
+            });
         } else if (screen.getClass() == PauseScreen.class && ((PauseScreen) screen).showsPauseMenu()
                 && mc.player != null && !mc.isDemo()) {
             event.setNewScreen(MenuFragment.create(mc, screen, true));

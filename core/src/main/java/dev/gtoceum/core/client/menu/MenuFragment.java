@@ -51,7 +51,7 @@ public final class MenuFragment extends Fragment implements ScreenCallback {
         menu.host = new SimpleScreen(menu, menu, null, parent.getTitle()) {
             @Override
             public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-                if (!paused) graphics.fillGradient(0, 0, width, height, 0xff060d1e, 0xff153553);
+                if (!paused) OrbitBackdrop.draw(graphics);
             }
         };
         if (paused) menu.pauseActions(mc, parent);
@@ -112,7 +112,7 @@ public final class MenuFragment extends Fragment implements ScreenCallback {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, DataSet state) {
-        return new MenuLayout(requireContext(), paused, actions, credits, action -> {
+        return new MenuLayout(requireContext(), actions, credits, action -> {
             var mc = Minecraft.getInstance();
             mc.schedule(() -> {
                 if (mc.screen == host) action.run();

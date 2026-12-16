@@ -17,16 +17,14 @@ final class MenuLayout extends ViewGroup {
     private static final int GOLD = 0xffffb876;
     private static final int WHITE = 0xfff3f7fc;
     private final Paint paint = new Paint();
-    private final OrbitBackdrop orbit;
     private final int count;
     private float unit;
     private int left, top;
 
-    MenuLayout(Context context, boolean paused, List<MenuFragment.Action> actions, MenuFragment.Action credits,
+    MenuLayout(Context context, List<MenuFragment.Action> actions, MenuFragment.Action credits,
                Consumer<Runnable> dispatch) {
         super(context);
         setWillNotDraw(false);
-        orbit = paused ? null : new OrbitBackdrop();
         count = actions.size();
         addView(heading("G R E G T E C H™", GOLD));
         addView(heading("ODYSSEY", WHITE));
@@ -85,17 +83,7 @@ final class MenuLayout extends ViewGroup {
     }
 
     @Override
-    protected void onSizeChanged(int w, int h, int oldW, int oldH) {
-        if (w <= 0 || h <= 0) return;
-        if (orbit != null) orbit.resize(w, h);
-    }
-
-    @Override
     protected void onDraw(Canvas canvas) {
-        if (orbit != null) {
-            orbit.draw(canvas, paint);
-            postInvalidateOnAnimation();
-        }
         paint.setColor(0xe006101d);
         canvas.drawRoundRect(left - 6 * unit, top + 122 * unit,
                 left + 276 * unit, top + (129 + 47 * count) * unit, 10 * unit, paint);
