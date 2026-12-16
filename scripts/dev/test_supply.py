@@ -75,5 +75,59 @@ class SupplyTest(unittest.TestCase):
         self.assertNotIn(edge['path'], resolve(graph, 1, seeds, research=False)[1])
         self.assertIn(edge['path'], resolve(graph, 1, seeds)[1])
 
+    def test_first_points_are_cumulative_and_repeat_income_is_separate(self):
+        graph = dict(environment=['overworld'], recipes=[], requirements={}, sources={
+            'survey': dict(inputs=[['overworld']], outputs=[]),
+            'early': dict(inputs=[['research/first']], outputs=[]),
+            'sample': dict(inputs=[['lab']], outputs=[], voltage=120),
+        }, income={'source/survey': {'space': 2}, 'source/early': {'space': 2},
+                   'source/sample': {'space': None}}, research={
+            'first': dict(parents=[], work=0, points={'space': 2}),
+            'second': dict(parents=['first'], work=0, points={'space': 4}),
+            'late': dict(parents=['second'], work=0, points={'space': 20}),
+        })
+        for ceiling, seeds in [(128, []), (32, ['lab'])]:
+            known, _ = resolve(graph, ceiling, seeds, external=False)
+            self.assertIn('research/second', known)
+            self.assertNotIn('research/late', known)
+        self.assertIn('research/late', resolve(graph, 128, ['lab'], external=False)[0])
+
+    def test_scans_only_replace_zero_discounted_work(self):
+        graph = dict(environment=['discovery/free', 'discovery/paid'], recipes=[], requirements={},
+                     income={'source/scan': {}}, research={
+                         name: dict(parents=[], work=100, scannedWork=discounted, points={})
+                         for name, discounted in [('free', 0), ('paid', 1)]})
+        known, _ = resolve(graph, 8, external=False)
+        self.assertIn('research/free', known)
+        self.assertNotIn('research/paid', known)
+        self.assertIn('research/paid', resolve(graph, 8, ['source/computation'], external=False)[0])
+
+    def test_host_and_its_fuel_must_both_be_available(self):
+        graph = dict(environment=['steam', 'electric_press'], sources={
+            'steam_press': dict(inputs=[['bronze_press'], ['steam']], outputs=['ready_steam']),
+            'electric_press': dict(inputs=[['electric_press'], ['power']], outputs=['ready_electric']),
+        }, research={}, hosts={}, poweredHosts={'press': {'ready_steam': 1, 'ready_electric': 2}},
+            recipes=[dict(path='make', inputs=[], outputs=['plate'])], stations={'make': [['filter']]},
+            requirements={'make': dict(machine='press', voltage=30, conditions=[])})
+        self.assertNotIn('plate', resolve(graph, 32, ['filter'], external=False)[0])
+        self.assertNotIn('plate', resolve(graph, 32, ['power'], external=False)[0])
+        for extra in ('bronze_press', 'power'):
+            self.assertIn('plate', resolve(graph, 32, ['filter', extra], external=False)[0])
+        graph['requirements']['make']['voltage'] = 120
+        self.assertNotIn('plate', resolve(graph, 128, ['filter', 'bronze_press'], external=False)[0])
+
+    def test_station_quantities_and_tool_reservations(self):
+        graph = dict(recipes=[dict(path='cut', inputs=[['wood'], ['knife']], outputs=['strips', 'bark']),
+                             dict(path='assemble', inputs=[['strips'], ['bark']], outputs=['box'])],
+                     requirements={}, coproducts={'cut': {'strips': 2, 'bark': 1}},
+                     tools={'cut': [1]}, craftingYields={'assemble': 1}, quantities={'assemble': [4, 1]},
+                     furnaceTicks={'cut': 150}, assemblerEnergy={'assemble': 40})
+        known = dict(wood='source/logs', knife='source/tools', strips='cut', bark='cut', box='assemble')
+        costs = bill(graph, known, {'box': 3})
+        self.assertEqual(costs['batches'], {'assemble': 3, 'cut': 6})
+        self.assertEqual(costs['materials']['knife']['reserved'], 1)
+        self.assertEqual(costs['materials']['wood']['quantity'], 6)
+        self.assertEqual((costs['furnaceTicks'], costs['crystalAssemblerAE']), (900, 120))
+
     def test_unresolved_empty_tag(self):
         self.assertNotIn('output', source_sets({'output': [('machine', [()])]}, set()))

@@ -179,6 +179,12 @@ def verify(args):
     check_verification(report, xml, selected, pack)
     if not selected and not pack:
         check_jar()
+    if pack and not selected:
+        profile = ['--stellaris-dev'] if args.stellaris_dev else []
+        audit = logged(PYTHON + [str(HERE / 'survival.py'), '--check', *profile],
+                       'survival-dev' if args.stellaris_dev else 'survival')
+        for line in audit.splitlines()[-2:]:
+            print(line)
     diagnose.display(report)
 
 

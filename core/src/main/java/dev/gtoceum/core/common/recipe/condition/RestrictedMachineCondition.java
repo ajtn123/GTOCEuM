@@ -5,7 +5,8 @@
 // Changes: Use a serialized machine identifier and Modern recipe logic.
 package dev.gtoceum.core.common.recipe.condition;
 
-import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
@@ -31,6 +32,11 @@ public final class RestrictedMachineCondition extends RecipeCondition<Restricted
         this.id = id;
     }
 
+    public boolean accepts(MachineDefinition machine) {
+        return MULTIBLOCK.equals(id) ? machine instanceof MultiblockMachineDefinition :
+                id.equals(machine.getId());
+    }
+
     public static RestrictedMachineCondition multiblock() { return new RestrictedMachineCondition(); }
     @Override public RestrictedMachineCondition createTemplate() { return multiblock(); }
     @Override public RecipeConditionType<RestrictedMachineCondition> getType() { return GTORecipeConditions.MACHINE.value(); }
@@ -43,8 +49,6 @@ public final class RestrictedMachineCondition extends RecipeCondition<Restricted
 
     @Override
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
-        var machine = logic.getMachine();
-        return MULTIBLOCK.equals(id) ? machine instanceof MultiblockControllerMachine :
-                id.equals(machine.getDefinition().getId());
+        return accepts(logic.getMachine().getDefinition());
     }
 }

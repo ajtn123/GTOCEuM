@@ -33,6 +33,8 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
         this.threshold = threshold;
     }
 
+    public int threshold() { return threshold; }
+
     @Override public RecipeConditionType<HeatCondition> getType() { return GTORecipeConditions.HEAT.value(); }
     @Override public HeatCondition createTemplate() { return new HeatCondition(); }
     @Override public Component getTooltips() {

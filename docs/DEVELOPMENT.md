@@ -8,6 +8,10 @@ Run `.\dev.ps1 build-all` or `python3 -B scripts/dev/workflow.py build-all` with
 
 The command publishes ModularUI and GregTech to Maven Local, builds AE2, Better P2P, Ars Nouveau, Ars Meteorites and Far Orbits, then builds lib and core including core GameTest classes. Better P2P uses its standalone AE2 dependency. Logs go to `local/dev/build-*.log`. Run `.\dev.ps1 verify-pack` separately to stage and test the pack. The staging list in `scripts/local-mods.json` covers only the mods bundled from local builds.
 
+## Check survival routes
+
+A full `verify-pack` run also checks 18 milestone builds. Results are in `local/dev/survival.log` and `local/dev/survival-dev.log`. Use `python scripts/dev/survival.py --check --json` on the last staged export for quantities and blocked core jobs. Add `--stellaris-dev` for the development profile. Use `python scripts/dev/survival.py --tier EV moon_data_chip` or `python scripts/dev/survival.py --bill 256 nanotube_spool` for individual routes. See [assumptions and limits](survival-progression.md#how-to-read-the-results).
+
 ## Inspect without starting Java
 
 | Command after `.\dev.ps1` | Result |

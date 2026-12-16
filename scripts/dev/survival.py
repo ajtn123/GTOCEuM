@@ -1,0 +1,621 @@
+# SPDX-License-Identifier: MIT
+"""Follow the staged pack's own recipes from listed survival activities, without free external components."""
+import argparse
+from collections import Counter, defaultdict
+import json
+from progression import CORE, TIERS, bill, constraints, load, report_dir, resolve
+
+GT = 'gtceu:'
+MC = 'minecraft:'
+OW = 'visit/minecraft:overworld'
+NETHER = 'visit/minecraft:the_nether'
+END = 'visit/minecraft:the_end'
+MAGIC = [CORE + 'unstable_gaia_soul', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom', CORE + 'laureril_ingot',
+         'botania:life_essence', 'botania:terrasteel_ingot', 'extrabotany:photonium_ingot', 'extrabotany:shadowium_ingot',
+         'masterfulbotany:alfsteel_ingot', CORE + 'source_energy_catalyst_crystal']
+
+
+def group(namespace, names):
+    return [namespace + key for key in names.split()]
+
+
+def build(dev=False):
+    graph = load(dev)
+    path = report_dir(dev) / 'supply-survival.json'
+    if not path.exists():
+        raise SystemExit('Rerun dev.ps1 verify-pack gto_recipes for the selected profile.')
+    data = json.loads(path.read_text(encoding='utf8'))
+    graph['recipes'].extend(data['recipes'])
+    for key in ('requirements', 'craftingYields'):
+        graph[key].update(data[key])
+    graph['stations'] = data['stations']
+    graph['tools'] = data['tools']
+    graph['sources'] = {}
+    graph['omitted'] = data['omitted']
+    costs = json.loads((report_dir(dev) / 'supply-costs.json').read_text(encoding='utf8'))
+    graph.update(costs)
+    graph['handTools'] = set(graph['handTools'])
+    graph['items'] = set(data['items'])
+    graph['destinations'] = data['bodies']
+    graph['environment'] = [OW]
+
+    def source(name, outputs, *inputs):
+        groups = [[value] if isinstance(value, str) else value for value in inputs]
+        if name in graph['sources'] or not groups:
+            raise ValueError(f'Invalid source {name}')
+        graph['sources'][name] = dict(inputs=groups, outputs=sorted(set(outputs)))
+
+    def vanilla(name, names, *inputs):
+        source(name, group(MC, names), *inputs)
+
+    # A witness is a repeatable activity. Quantities of raw drops are reported at that boundary.
+    vanilla('foraging', 'flint stick gravel sand clay_ball dirt sugar_cane cactus kelp bamboo wheat_seeds '
+            'oak_sapling dandelion poppy apple pumpkin sweet_berries cocoa_beans lily_pad '
+            'brown_mushroom red_mushroom moss_block sea_pickle', OW)
+    vanilla('wildflowers', 'allium azure_bluet blue_orchid glow_berries lilac lily_of_the_valley orange_tulip '
+            'oxeye_daisy peony pink_petals pink_tulip red_tulip rose_bush spore_blossom sunflower white_tulip '
+            'mangrove_propagule', OW)
+    vanilla('sniffer', 'torchflower_seeds pitcher_plant', OW, MC + 'brush')
+    vanilla('beach_treasure', 'heart_of_the_sea nautilus_shell', OW, GT + 'flint_shovel')
+    vanilla('warm_ocean', 'bubble_coral fire_coral brain_coral horn_coral tube_coral', OW, 'source/silk_touch')
+    vanilla('mangrove', 'mangrove_log', MC + 'mangrove_propagule', GT + 'flint_axe')
+    vanilla('milking', 'milk_bucket', OW, MC + 'bucket')
+    vanilla('wither_rose', 'wither_rose', MC + 'nether_star')
+    trees = 'spruce birch jungle acacia dark_oak cherry pale_oak'.split()
+    source('forest', [MC + tree + '_sapling' for tree in trees], OW)
+    source('logs', [MC + tree + '_log' for tree in trees], OW, GT + 'flint_axe')
+    vanilla('bees', 'honey_bottle', OW, MC + 'glass_bottle')
+    vanilla('farming', 'wheat carrot potato beetroot beetroot_seeds melon_slice egg', OW)
+    vanilla('shearing', 'honeycomb vine fern large_fern tall_grass', OW, MC + 'shears')
+    vanilla('snow', 'snowball', OW, GT + 'flint_shovel')
+    vanilla('animals', 'feather leather rabbit_hide white_wool ink_sac chicken beef porkchop mutton '
+            'cod salmon pufferfish tropical_fish rabbit rabbit_foot', OW)
+    vanilla('hostile_drops', 'string bone rotten_flesh gunpowder spider_eye ender_pearl slime_ball '
+            'phantom_membrane glow_ink_sac', OW)
+    source('knife', [CORE + 'plant_fiber'], OW, 'farmersdelight:flint_knife')
+    source('wood', [MC + 'oak_log', GT + 'rubber_log', GT + 'rubber_sapling', GT + 'sticky_resin'],
+           OW, GT + 'flint_axe')
+    vanilla('stone', 'cobblestone cobbled_deepslate granite diorite andesite coal tuff calcite sandstone pointed_dripstone',
+            OW, [MC + 'wooden_pickaxe', GT + 'flint_pickaxe'])
+    vanilla('surface_mining', 'raw_iron raw_copper amethyst_shard', OW, MC + 'stone_pickaxe')
+    vanilla('deep_mining', 'raw_gold redstone lapis_lazuli diamond emerald', OW, MC + 'iron_pickaxe')
+    source('chests', [GT + 'copper_coin'], OW)
+    vanilla('ancient_city', 'echo_shard', OW, MC + 'iron_pickaxe')
+    vanilla('silk_touch', 'ice packed_ice blue_ice grass_block sculk_catalyst sculk sculk_sensor sculk_shrieker', OW, 'source/silk_touch')
+    source('enchanting', ['source/silk_touch'], MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'diamond_pickaxe')
+    source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
+    for name in ('water', 'lava'):
+        source(name, ['fluid/' + MC + name, MC + name + '_bucket'], OW, MC + 'bucket')
+    source('portal', [MC + 'obsidian'], MC + 'diamond_pickaxe', 'fluid/minecraft:water', 'fluid/minecraft:lava')
+    source('otherside', ['world_of_silence:resonant_quarz', 'world_of_silence:echo_grass'],
+           'world_of_silence:otherside', MC + 'diamond_pickaxe', MC + 'echo_shard')
+    source('warden', ['apothic_enchanting:warden_tendril'], OW, MC + 'echo_shard')
+    source('apotheosis_drops', ['apotheosis:gem'], OW, MC + 'iron_pickaxe')
+    source('affix_salvage', group('apotheosis:', 'timeworn_fabric mysterious_scrap_metal luminous_crystal_shard '
+           'arcane_sands godforged_pearl'), 'apotheosis:salvaging_table', END)
+    source('crush_gem', ['apotheosis:gem_dust'], 'apotheosis:gem', MC + 'anvil')
+    # The two starter shelves accept water and regeneration respectively. Require both supply chains
+    # before exposing the shared potion item ID to component-insensitive ingredient groups.
+    vanilla('shelf_potions', 'potion', MC + 'brewing_stand', MC + 'glass_bottle', 'fluid/minecraft:water',
+            MC + 'nether_wart', MC + 'blaze_powder', MC + 'ghast_tear')
+    vanilla('ocean_monument', 'prismarine_shard prismarine_crystals sea_lantern wet_sponge', OW, MC + 'iron_pickaxe')
+    source('infusion', ['source/infusion'], MC + 'enchanting_table', MC + 'lapis_lazuli',
+           ['apothic_enchanting:hellshelf', 'apothic_enchanting:seashelf'])
+    source('nether', [NETHER], MC + 'obsidian', MC + 'flint_and_steel')
+    vanilla('nether_resources', 'netherrack ancient_debris quartz glowstone_dust magma_block soul_sand '
+            'soul_soil blackstone basalt nether_wart crimson_fungus warped_fungus shroomlight', NETHER)
+    vanilla('bastion', 'gilded_blackstone', NETHER, 'source/silk_touch')
+    vanilla('nether_mobs', 'blaze_rod wither_skeleton_skull ghast_tear magma_cream', NETHER)
+    vanilla('wither', 'nether_star', MC + 'soul_sand', MC + 'wither_skeleton_skull')
+    # One specific set of twelve distinct End Remastered eyes. Vanilla eyes cannot fill the frame.
+    eyes = group('endrem:', 'lost_eye black_eye old_eye cold_eye rogue_eye corrupted_eye magical_eye')
+    source('eye_chests', eyes, OW, MC + 'iron_pickaxe')
+    source('eye_nether', ['endrem:cursed_eye', 'endrem:nether_eye'], NETHER)
+    source('eye_wither', ['endrem:wither_eye'], MC + 'nether_star')
+    source('eye_guardian', ['endrem:guardian_eye'], MC + 'prismarine_shard')
+    source('eye_witch', ['endrem:witch_pupil'], OW)
+    source('end', [END], *eyes, *group('endrem:', 'cursed_eye nether_eye wither_eye guardian_eye witch_eye'))
+    vanilla('end_resources', 'end_stone chorus_fruit chorus_flower shulker_shell dragon_egg elytra dragon_head', END)
+    vanilla('dragon_breath', 'dragon_breath', END, MC + 'glass_bottle')
+
+    # Apothic Spawners' Capturing enchantment. Limit the source to the ordinary Overworld mobs
+    # named by extraction and heart recipes, excluding bosses and blacklisted species.
+    source('capturing', [MC + mob + '_spawn_egg' for mob in
+                         'chicken cow goat parrot phantom sheep witch'.split()],
+           OW, MC + 'enchanting_table', MC + 'lapis_lazuli')
+    # Natural Overworld meteorites are disabled. The seven brush rewards are alternatives in a
+    # repeatable Ancient World loot table. Access requires the complete 3x3 reactor.
+    source('ancient', ['visit/' + CORE + 'ancient_world'], OW, CORE + 'ancient_reactor_core',
+           MC + 'diamond_block', GT + 'steel_block')
+    source('archaeology', group('ae2:', 'silicon_press logic_processor_press engineering_processor_press '
+                           'calculation_processor_press fluix_upgrade_smithing_template certus_quartz_crystal fluix_crystal'),
+           'visit/' + CORE + 'ancient_world', MC + 'brush')
+    source('entro', ['extendedae:entro_crystal'], 'extendedae:entro_seed', 'ae2:fluix_block')
+    source('sky_stone', ['ae2:sky_stone_block'], 'visit/' + CORE + 'ancient_world', MC + 'diamond_pickaxe')
+    source('vibration', ['source/ae_power'], 'ae2:vibration_chamber', 'source/furnace_fuel')
+    source('me_supply', ['source/ae_power'], CORE + 'me_grid_supply', 'source/power')
+    source('steam', ['fluid/gtceu:steam', 'source/steam'], 'fluid/minecraft:water', 'source/furnace_fuel',
+           [GT + 'lp_steam_solid_boiler', GT + 'hp_steam_solid_boiler', GT + 'lp_steam_solar_boiler'])
+    source('turbine', ['source/power'], 'source/steam', GT + 'lv_steam_turbine')
+    for grade in ('basic', 'cascade'):
+        ingot = grade + '_mfpc_ingot'
+        source('spent/' + grade, [CORE + 'invalidation_' + ingot], CORE + 'thermal_conductor_hatch',
+               CORE + ingot, CORE + 'supercomputing_center', CORE + 'nich_computing_components',
+               CORE + 'nich_cooling_components', 'source/computation')
+    source('farm', group(CORE, 'red_algae green_algae blue_algae gold_algae brown_algae'),
+           CORE + 'algae_farm', 'fluid/minecraft:water')
+
+    for level, blocks in data['ores'].items():
+        # Overworld iron and copper can be mined with stone. Require an iron pick for the wider vein catalog.
+        drops = {key for values in blocks.values() for key in values}
+        source('mine/' + level, drops, 'visit/' + level, MC + 'iron_pickaxe')
+        source('silk/' + level, blocks, 'visit/' + level, 'source/silk_touch')
+    for level, drops in data['fluids'].items():
+        source('drill/' + level, drops, 'visit/' + level, GT + 'mv_fluid_drilling_rig', 'source/power')
+
+    launch = group('stellaris:', 'rocket rocket_launch_pad space_suit_helmet space_suit_chestplate '
+                   'space_suit_leggings space_suit_boots space_suit_oxygen_module_tier_1 fluid_cell')
+    launch += ['fluid/stellaris:oxygen', GT + 'mv_scanner']
+    specials = {'saturn_ring': 'debris_deflector', 'solar_surface': 'thermal_radiation_shield'}
+    source('earth_orbit', ['visit/stellaris:earth_orbit'], *launch, CORE + 'rocket_drive_1', graph['drives']['1']['fuel'])
+    for level, tier in data['bodies'].items():
+        if tier == 0:
+            continue
+        name = level.split(':')[1].removesuffix('_orbit')
+        gear = [CORE + specials[name]] if name in specials else []
+        source('fly/' + level, ['visit/' + level], *launch, CORE + name + '_data_chip',
+               CORE + f'rocket_drive_{tier}', graph['drives'][str(tier)]['fuel'], *gear)
+        stone = level + '_stone'
+        if stone in graph['items']:
+            source('terrain/' + level, [stone], 'visit/' + level)
+    source('barnarda_forest', ['stellaris_far_orbits:barnarda_c_log'],
+           'visit/stellaris_far_orbits:barnarda_c', GT + 'flint_axe')
+    source('solar_ore', [CORE + 'tartarite_ore'], 'visit/stellaris_far_orbits:solar_surface', 'source/silk_touch')
+
+    for galaxy, home in [('SOLAR', OW), ('PROXIMA_CENTAURI', 'visit/stellaris_far_orbits:glacio'),
+                         ('BARNARDA', 'visit/stellaris_far_orbits:barnarda_c')]:
+        source('galaxy/' + galaxy, ['galaxy/' + galaxy], home)
+    for tier in range(1, 6):
+        source(f'elevator/{tier}', [f'elevator/{tier}'], 'power/8', CORE + 'space_elevator', CORE + 'nanotube_spool',
+               CORE + 'space_elevator_mechanical_casing', CORE + 'space_elevator_internal_support',
+               CORE + 'space_elevator_module_base', GT + 'hv_input_bus', GT + 'uv_energy_input_hatch',
+               [CORE + f'space_elevator_power_module_{n}' for n in range(tier, 6)])
+    source('station', ['source/station'], 'visit/stellaris:earth_orbit', 'source/power',
+           *group(CORE, 'space_station space_station_docking_module space_station_environmental_maintenance_module'))
+    for host in group(CORE, 'orbital_smelting_facility orbital_fine_materials_factory orbital_nanoprecision_processing_chamber '
+                      'space_drone_dock space_bio_research_module space_3d_printer'):
+        key = 'station/' + host
+        source(key, [key], 'source/station', host)
+        for hosts in graph['hosts'].values():
+            if host in hosts:
+                hosts[key] = hosts.pop(host)
+
+    environment(graph, source)
+    # The engraving slot requires 16 copies of the output. It cannot establish the first circuit.
+    graph['hosts'][GT + 'circuit_assembler'].pop(CORE + 'large_steam_circuit_assembler', None)
+    # Pair each machine with its actual energy source before treating hosts as alternatives.
+    # A bronze steam machine accepts up to LV, with twice the normal duration (SimpleSteamMachine).
+    graph['poweredHosts'] = {}
+    types = {q['machine'] for q in graph['requirements'].values() if q['voltage'] > 0}
+    for machine in sorted(types):
+        hosts = graph['hosts'].get(machine, {})
+        steam = {host for host in hosts if 'steam_' in host and 'turbine' not in host}
+        if not steam:
+            continue
+        aliases = graph['poweredHosts'][machine] = {}
+        for host, tier in hosts.items():
+            if host in steam:
+                energy = 'steam'
+                if tier < 0 or host.startswith(GT + 'lp_steam_'):
+                    tier = 1
+            else:
+                energy = 'power'
+            key = energy + '/' + host
+            if key not in graph['sources']:
+                source(key, [key], host, 'source/' + energy)
+            aliases[key] = tier
+    for edge in graph['recipes']:
+        path = edge['path']
+        req = graph['requirements'].get(path)
+        if not req:
+            continue
+        gates = graph['stations'].setdefault(path, [])
+        if req['voltage'] > 0 and req['machine'] not in graph['poweredHosts']:
+            gates.append(['source/power'])
+    research(graph, report_dir(dev), source)
+    power(graph, source)
+    return graph
+
+
+def environment(graph, source):
+    source('explosion', ['source/explosion'], MC + 'tnt', MC + 'flint_and_steel')
+    source('cold_contact', ['source/cold_contact'], CORE + 'heat_hatch', 'fluid/gtceu:liquid_helium')
+    source('heater', ['source/heater'], CORE + 'heater', 'source/furnace_fuel')
+    source('electric_heat', ['source/heater', 'source/electric_heater'], CORE + 'electric_heater', 'power/1')
+    # Earth orbit and the Solar Surface supply the two natural gravity conditions. A vacuum pump
+    # is also usable beside a single-block host before any orbital infrastructure is available.
+    source('orbit', ['source/zero_gravity'] + [f'vacuum/{i}' for i in range(1, 5)], 'visit/stellaris:earth_orbit')
+    source('gravity', ['source/strong_gravity'], 'visit/stellaris_far_orbits:solar_surface')
+    source('pump/steam', ['vacuum/1'], CORE + 'lp_steam_vacuum_pump', GT + 'bronze_huge_fluid_pipe', 'source/steam')
+    source('pump/hp', ['vacuum/1', 'vacuum/2'], CORE + 'hp_steam_vacuum_pump', GT + 'bronze_huge_fluid_pipe', 'source/steam')
+    for tier in range(1, 4):
+        prefix = TIERS[tier].lower()
+        source('pump/' + prefix, [f'vacuum/{i}' for i in range(1, tier + 2)],
+               CORE + prefix + '_vacuum_pump', GT + prefix + '_fluid_regulator', f'power/{tier}')
+    # The tested straight beam uses low frequency with selector 2, 128 intensity at 750 nm.
+    source('beam', ['source/beam'], CORE + 'beam_access_hatch', CORE + 'uhv_raybeam_generator',
+           CORE + 'low_frequency_laser', GT + 'programmed_circuit', 'power/9')
+
+
+def power(graph, source):
+    # Four low-tier amps can be stepped up one tier. This checks that the transformers can
+    # actually be built in sequence. It does not promise continuous production at peak load.
+    source('grid/1', ['power/1'], 'source/power')
+    for tier in range(2, len(TIERS)):
+        source(f'grid/{tier}', [f'power/{tier}'], f'power/{tier - 1}', GT + TIERS[tier - 1].lower() + '_transformer_1a')
+
+    def delivery(voltage):
+        return 'power/' + str(next((n for n in range(1, len(TIERS)) if 8 * 4 ** n >= voltage), len(TIERS) - 1))
+
+    def high_current(demand):
+        for index in range(1, len(TIERS)):
+            tier = TIERS[index].lower()
+            for amps in [2] + [4 ** n for n in range(1, 13)]:
+                if 8 * 4 ** index * amps < demand:
+                    continue
+                suffix = '' if amps == 2 else f'_{amps}a'
+                for key in (GT + tier + '_energy_input_hatch' + suffix, CORE + tier + '_wireless_input_hatch' + suffix):
+                    if key in graph['items']:
+                        yield key
+
+    for event in graph['sources'].values():
+        if event.get('voltage', 0) > 32:
+            event['inputs'].append([delivery(event['voltage'])])
+    for path, req in graph['requirements'].items():
+        if req['voltage'] > 32:
+            gates = graph['stations'].setdefault(path, [])
+            gates.append([delivery(req['voltage'])])
+            demand = req['voltage'] * req['amperage']
+            if demand > 8 * 4 ** 14:
+                gates.append(list(high_current(demand)))
+    temperatures = set()
+    for path, heat in graph['temperatures'].items():
+        if graph['requirements'][path]['machine'] != 'gtceu:electric_blast_furnace':
+            continue
+        key = f'heat/{heat}'
+        if heat not in temperatures:
+            temperatures.add(heat)
+            coils = defaultdict(list)
+            for coil, capacity in graph['coils'].items():
+                tier = max(2, 2 + (heat - capacity + 99) // 100)
+                if tier < len(TIERS):
+                    coils[tier].append(coil)
+            for tier, options in coils.items():
+                source(key + '/' + str(tier), [key], options, f'power/{tier}')
+        graph['stations'].setdefault(path, []).append([key])
+
+
+def research(graph, directory, source):
+    data = json.loads((directory / 'supply-scans.json').read_text(encoding='utf8'))
+    crystals = data['crystals']
+    scans = data['scans']
+    graph['income'] = {}
+    graph['activities'] = set()
+    graph['scans'] = scans
+    graph['crystals'] = crystals
+
+    def award(name, rewards, *gates):
+        source(name, [], *gates)
+        graph['income']['source/' + name] = rewards
+
+    def activity(path):
+        graph['activities'].add(path)
+        return 'activity/' + path
+
+    def powered(name, voltage, outputs, *gates):
+        source(name, outputs, 'source/power', *gates)
+        graph['sources'][name]['voltage'] = voltage
+
+    def upload(size):
+        return [activity('crystal_scan/crystal_' + key[-1]) for key, capacity in crystals.items() if capacity >= size]
+
+    # A discovery is recorded by the scanner. Uploading its points separately consumes the crystal.
+    source('hpca', ['source/hpca'], 'source/power', *group(GT, 'high_performance_computation_array '
+           'hpca_computation_component hpca_heat_sink_component hpca_empty_component '
+           'computation_receiver_hatch computation_transmitter_hatch normal_optical_pipe'))
+    source('computation', ['source/computation'], 'source/hpca', CORE + 'data_center',
+           CORE + 'hsss_borosilicate_glass', 'fluid/gtceu:pcb_coolant')
+    source('upload', ['source/upload'], 'source/hpca', CORE + 'research_holder',
+           [CORE + 'dataunit_scanning_station', CORE + 'analysis_and_research_center'])
+    for level, tier in graph['destinations'].items():
+        if tier <= 0 or level.endswith('_orbit'):
+            continue
+        body = level.split(':')[1]
+        award('survey/' + body, {'interstellar_engineering': 1 << tier}, CORE + body + '_data_chip', GT + 'mv_scanner')
+    for crystal in crystals:
+        path = 'crystal_scan/crystal_' + crystal[-1]
+        graph['stations'].setdefault(path, []).append(['source/upload'])
+    relevant = {domain for gate in graph['research'].values() for domain in gate['points']}
+    discoveries = {gate['discovery'] for gate in graph['research'].values()}
+    samples = {}
+    for group_id, record in scans.items():
+        if not (relevant & record['first'].keys() or group_id in discoveries):
+            continue
+        for key in record['samples']:
+            samples[key] = group_id
+        energy = 8 * (1 + record['bytes'])
+        mediums = [key for key, capacity in crystals.items() if capacity >= record['bytes']]
+        scanners = [key for key, tier in graph['hosts'][GT + 'scanner'].items()
+                    if tier < 0 or 8 * 4 ** tier >= energy]
+        powered('scan/' + group_id, energy, ['scan/' + group_id], record['samples'], mediums, scanners)
+        rewards = {domain: None if record['repeat'].get(domain) else value
+                   for domain, value in record['first'].items() if domain in relevant}
+        if rewards:
+            award('credit/' + group_id, rewards, 'scan/' + group_id, upload(record['bytes']))
+    for node, gate in graph['research'].items():
+        matches = sorted({'scan/' + samples[key] for key in gate['samples'] if key in samples})
+        target = 'discovery/' + node
+        if matches:
+            source(target, [target], gate['samples'], matches)
+        else:
+            powered(target, 8, [target], gate['samples'], list(crystals), list(graph['hosts'][GT + 'scanner']))
+
+    # Production sampling bypasses the one-time scan reward. Require a compatible controller,
+    # a usable holder and a sufficiently large blank crystal for at least one point.
+    def holder(domain, part, size, *gates):
+        award('holder/' + domain, {domain: None}, CORE + part + '_data_holder', upload(size), *gates)
+
+    holder('computation', 'computational', 128, 'source/hpca')
+    holder('data_storage', 'storage', 64, CORE + 'data_form_testing_me_interface', 'source/ae_power',
+           activity('data_form_density_testing/tier1'))
+    holder('thermodynamics', 'thermodynamic', 128, CORE + 'thermodynamic_analysis_platform',
+           CORE + 'heat_hatch', 'fluid/minecraft:water', 'fluid/minecraft:lava')
+    holder('catalysis', 'catalysis', 256, CORE + 'catalyst_hatch', CORE + 'catalyst_base',
+           CORE + 'chemical_plant')
+    holder('interstellar_engineering', 'interstellar_engineering', 512, CORE + 'space_elevator',
+           CORE + 'engineered_data_module', 'visit/stellaris:moon')
+    holder('optics', 'optical', 65536, CORE + 'beam_access_hatch',
+           activity('beam_guided_computation_testing/optical_computing_channel'))
+    holder('biology', 'biology', 4096, CORE + 'space_bio_research_module',
+           activity('bio_research/contaminated_petri_dish1'))
+
+
+def solve(graph, tier=None, magic=False, extras=()):
+    voltage = 8 * 4 ** TIERS.index(tier) if tier else 2 ** 63 - 1
+    return resolve(graph, voltage, list(extras) + (MAGIC if magic else []), external=False)
+
+
+def blockers(graph, known, target, voltage=2 ** 63 - 1, limit=6):
+    pending = []
+    for edge in graph['recipes']:
+        if target not in edge['outputs']:
+            continue
+        groups = constraints(graph, edge, voltage)
+        missing = [g for g in groups if known.keys().isdisjoint(g)]
+        pending.append((edge['path'], missing))
+    for name, source in graph['sources'].items():
+        if target in source['outputs']:
+            pending.append(('source/' + name, [g for g in source['inputs'] if known.keys().isdisjoint(g)]))
+    pending.sort(key=lambda row: (len(row[1]), row[0]))
+    for path, missing in pending[:limit]:
+        print(' ', path, ' '.join('/'.join(k.replace(CORE, '') for k in g[:3]) + ('/...' if len(g) > 3 else '')
+                                    if g else '<empty>' for g in missing))
+
+
+def milestones(graph):
+    tier1 = graph['drives']['1']
+    def one(*keys):
+        return dict.fromkeys(keys, 1)
+
+    return [
+        ('Stone', 'ULV', False, one('farmersdelight:flint_knife', GT + 'flint_axe', MC + 'crafting_table',
+                                    MC + 'stone_pickaxe', MC + 'furnace')),
+        ('Bronze', 'ULV', False, one(*group(GT, 'lp_steam_solid_boiler lp_steam_alloy_smelter '
+                                           'lp_steam_macerator primitive_blast_furnace'))),
+        ('ULV', 'steam', False, one(*group(CORE, 'brick_kiln primitive_blast_furnace_hatch ulv_electric_motor '
+                                        'ulv_electric_pump ulv_electric_piston ulv_robot_arm ulv_conveyor_module '
+                                        'ulv_fluid_regulator'))),
+        ('LV', 'LV', False, one(*group(GT, 'lv_steam_turbine lv_machine_hull basic_electronic_circuit '
+                                       'lv_electric_motor lv_assembler ulv_super_chest ulv_super_tank'))),
+        ('MV', 'MV', False, one(*group(GT, 'mv_scanner mv_machine_hull mv_electric_motor electric_blast_furnace'),
+                                CORE + 'precision_steam_mechanism')),
+        ('HV / ME', 'HV', False, {**one(GT + 'hv_electric_motor', CORE + 'ancient_reactor_core', MC + 'brush',
+                                        *group('ae2:', 'energy_acceptor controller drive fluix_glass_cable inscriber '
+                                               'pattern_provider molecular_assembler crafting_unit')),
+                                GT + 'steel_block': 4, MC + 'diamond_block': 4}),
+        ('Moon', 'EV', False, {**one(GT + 'ev_electric_motor', CORE + 'moon_data_chip', CORE + 'rocket_drive_1',
+                                    *group('stellaris:', 'engineering_station rocket rocket_launch_pad space_suit_helmet '
+                                           'space_suit_chestplate space_suit_leggings space_suit_boots '
+                                           'space_suit_oxygen_module_tier_1 fluid_cell')),
+                                tier1['fuel']: 2 * tier1['launchCost'], 'fluid/stellaris:oxygen': 1000}),
+        ('IV', 'IV', False, one(GT + 'iv_electric_motor', GT + 'iv_scanner', CORE + 'data_export_machine',
+                                CORE + 'data_crystal_mk1', CORE + 'rocket_assembler')),
+        ('LuV', 'LuV', False, one(GT + 'luv_electric_motor', CORE + 'chemical_plant')),
+        ('ZPM', 'ZPM', False, one(*group(GT, 'zpm_electric_motor high_performance_computation_array '
+                                          'hpca_computation_component hpca_heat_sink_component '
+                                          'computation_receiver_hatch computation_transmitter_hatch normal_optical_pipe'),
+                                  *group(CORE, 'data_crystal_mk2 dataunit_scanning_station data_center research_holder hsss_borosilicate_glass'))),
+        ('UV', 'UV', False, one(GT + 'uv_electric_motor', CORE + 'space_elevator',
+                                CORE + 'orbital_fine_materials_factory')),
+        ('Lift', 'UHV', False, {GT + 'uhv_electric_motor': 1, CORE + 'nanotube_spool': 256,
+                                 CORE + 'space_elevator_power_module_1': 1, CORE + 'space_elevator': 1,
+                                 CORE + 'space_elevator_mechanical_casing': 18,
+                                 CORE + 'space_elevator_internal_support': 4, CORE + 'space_elevator_module_base': 1,
+                                 GT + 'hv_input_bus': 1, GT + 'uv_energy_input_hatch': 1}),
+        ('UHV', 'UHV', True, one(GT + 'uhv_scanner', CORE + 'data_crystal_mk3', CORE + 'uhv_fusion_reactor',
+                                  CORE + 'stellar_forge')),
+        ('UEV', 'UEV', True, one(GT + 'uev_electric_motor')),
+        ('UIV', 'UIV', True, one(GT + 'uiv_electric_motor', CORE + 'data_crystal_mk4', CORE + 'uev_fusion_reactor',
+                                  CORE + 'gravity_bending_device')),
+        ('UXV', 'UXV', True, one(GT + 'uxv_electric_motor')),
+        ('OpV', 'OpV', True, one(GT + 'opv_electric_motor', CORE + 'data_crystal_mk5')),
+        ('Cosmic', None, True, one(*group(CORE, 'max_electric_motor eye_of_harmony hyperdimensional_drone'))),
+    ]
+
+
+def require_keys(label, required, available):
+    missing = sorted(set(required) - set(available))
+    if missing:
+        raise ValueError(f'{label} missing {len(missing)} routes, including {missing[:6]}')
+
+
+def unresolved_core(graph, known, done):
+    """Keep residual jobs visible. Fail on a new unclassified block, including a closed conversion cycle."""
+    # Classify by a specific unavailable input. These groups never satisfy an ingredient.
+    classes = {
+        'magic': set(group(CORE, 'gaiasteel_gear gaiasteel_plate double_gaiasteel_plate orichalcos_plate '
+                           'double_orichalcos_plate colorful_mystical_flower aerialite_plate diamond_crystal_circuit '
+                           'elf_glass_lens fibrillation_magebloom_carbon_fiber mana_glass_lens chaos_infinity_glass')
+                     + group('fluid/' + CORE, 'phantomic_electrolyte_buffer bifrost_perm elf_glass '
+                             'superconducting_ion_energy_release superconducting_ion_energy_storage flowing_ciphers')),
+        'operator': {MC + 'command_block', CORE + 'command_block_core'},
+        'unverified drops': {MC + 'player_head', MC + 'villager_spawn_egg', CORE + 'zero_point_module_fragments'},
+        'unseeded materials': set(group(CORE, 'beryllium_aluminium_alloy_plate exquisite_boron_doped_diamond_gem '
+                                        'exquisite_phosphorus_doped_diamond_gem exquisite_silicon_doped_diamond_gem '
+                                        'exquisite_wide_bandgap_semiconductor_grade_diamond_gem')),
+        'expert': {'fluid/' + CORE + 'hydrogen_deuterium'},
+    }
+    groups = defaultdict(list)
+    for edge in graph['recipes']:
+        path = edge['path']
+        if ':' in path.split('/')[0] or path in done:
+            continue
+        absent = {k for choices in constraints(graph, edge, 2 ** 63 - 1)
+                  if known.keys().isdisjoint(choices) for k in choices}
+        if path.startswith(('integrated_ore_processor/', 'isa_mill/')) and any(
+                key.startswith((GT + 'raw_', CORE + 'raw_')) for key in absent):
+            reason = 'unsupported ore form'
+        else:
+            reason = next((name for name, keys in classes.items() if keys & absent), None)
+        if not reason:
+            raise ValueError(f'Unclassified blocked core recipe {path}, missing {sorted(absent)[:5]}')
+        groups[reason].append(path)
+    return {name: sorted(paths) for name, paths in sorted(groups.items())}
+
+
+def coverage(graph, known, completed):
+    return {
+        'recipes': sum(edge['path'] in completed for edge in graph['recipes']),
+        'assemblies': sum(p.startswith(('assembly_line/', 'suprachronal_assembly_line/')) for p in completed),
+        'research': sum(p.startswith('research/') for p in known),
+        'discoveries': sum(p.startswith('discovery/') for p in known),
+        'destinations': sum('visit/' + key in known for key in graph['destinations']),
+    }
+
+
+def verify(graph):
+    """Check both the no-grants route and the explicitly separated magic scenario."""
+    if len(graph['research']) != 153 or len(graph['crystals']) != 5:
+        raise ValueError('Expected 153 normal research nodes and five crystal tiers')
+    if len(graph['drives']) != 8 or not graph['destinations']:
+        raise ValueError('Missing installed travel data. Refresh the staged pack reports.')
+    # A stale registry name must fail here even when another alternative happens to work.
+    for name, event in graph['sources'].items():
+        keys = event['outputs'] + [k for group in event['inputs'] for k in group]
+        require_keys(name, (k for k in keys if ':' in k and '/' not in k), graph['items'])
+    jobs = {edge['path'] for edge in graph['recipes']}
+    assemblies = {p for p in jobs if p.startswith(('assembly_line/', 'suprachronal_assembly_line/'))}
+    if not assemblies:
+        raise ValueError('No assembly-line jobs in the staged report')
+    base, completed = solve(graph)
+    if set(MAGIC) & {k for k, v in base.items() if v == 'scenario'} or 'external assumption' in base.values():
+        raise ValueError('The survival check must start without grants')
+    require_keys('First production', [CORE + 'nanotube_spool', 'elevator/1', 'source/ae_power',
+                 'source/computation', 'source/upload', 'source/station', 'visit/' + CORE + 'ancient_world',
+                 'visit/stellaris:moon', GT + 'uhv_electric_motor'], base)
+    require_keys('Installed worlds', ('visit/' + key for key in graph['destinations']), base)
+    require_keys('Before an operating elevator', ['rocket_assembler/orbital_fine_materials_factory',
+                 'shaped/rocket_assembler'], completed)
+    # Prove the first spools without relying on the queue order when several producers exist.
+    ground = dict(graph, sources={k: v for k, v in graph['sources'].items() if not k.startswith('elevator/')})
+    before, _ = solve(ground)
+    require_keys('Without an elevator', [CORE + 'nanotube_spool', CORE + 'orbital_fine_materials_factory'], before)
+    record = {'loaded': len(jobs), 'survival': coverage(graph, base, completed),
+              'magicInputs': MAGIC, 'milestones': []}
+    previous = None
+    for name, tier, magic, items in milestones(graph):
+        if previous != (tier, magic):
+            if tier == 'steam':
+                steam = dict(graph, sources={k: v for k, v in graph['sources'].items() if k != 'turbine'})
+                known, done = solve(steam, 'LV')
+                if 'source/power' in known:
+                    raise ValueError('The steam-only scenario received grid power')
+                require_keys('Steam bootstrap', [GT + 'lv_steam_turbine', GT + 'basic_electronic_circuit'], known)
+            else:
+                known, done = solve(graph, tier, magic)
+            previous = (tier, magic)
+        require_keys(name, items, known)
+        if name == 'Moon':
+            require_keys(name, ['visit/stellaris:moon'], known)
+        if name == 'Lift':
+            require_keys(name, ['elevator/1'], known)
+        costs = bill(graph, known, items, expected=True)
+        if costs['unverified']:
+            raise ValueError(f'{name} unmetered yields: {list(costs["unverified"])[:8]}')
+        record['milestones'].append(dict(name=name, ceiling=tier, magic=magic, targets=items,
+                operations=len(costs['batches']), expectedYields=len(costs['stochastic']),
+                **{k: costs[k] for k in ('baseEU', 'baseTicks', 'peakStartupEU', 'furnaceTicks', 'crystalAssemblerAE')}))
+    # Only the final scenario has unrestricted throughput and the nine deferred magic inputs.
+    require_keys('Assembly line', assemblies, done)
+    require_keys('Assembly bootstrap', ['assembler/upgrade_uv_scanner', 'fuel_cell_energy_absorption/metallic_hydrogen_charge',
+                 'source/holder/optics', 'source/holder/biology', 'source/holder/catalysis',
+                 'source/holder/thermodynamics', 'source/holder/interstellar_engineering',
+                 'source/holder/computation', 'source/holder/data_storage'], done)
+    require_keys('Crystal processing', graph['activities'], done)
+    for prefix in ('research/', 'discovery/'):
+        require_keys(prefix, (prefix + node for node in graph['research']), known)
+    record['withMagic'] = coverage(graph, known, done)
+    record['unresolvedCore'] = unresolved_core(graph, known, done)
+    return record
+
+
+def check(graph, as_json=False):
+    report = verify(graph)
+    if as_json:
+        print(json.dumps(report, indent=2))
+        return
+    for row in report['milestones']:
+        print(f"{row['name']:9} {row['operations']:4} recipes, {row['baseEU']:25} base EU, "
+              f"{row['baseTicks']:22} machine ticks, {row['expectedYields']:3} mean yields"
+              + (' (magic scenario)' if row['magic'] else ''))
+    print('Remaining core recipes', {name: len(paths) for name, paths in report['unresolvedCore'].items()})
+    for label in ('survival', 'withMagic'):
+        result = report[label]
+        print(f"{label} {result['recipes']}/{report['loaded']} recipes, {result['assemblies']} assemblies, "
+              f"{result['research']} research, {result['discoveries']} scan targets, "
+              f"{result['destinations']} installed destinations")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stellaris-dev', action='store_true')
+    parser.add_argument('--check', action='store_true', help='Verify both scenarios and milestone quantities')
+    parser.add_argument('--json', action='store_true', help='Emit a machine-readable milestone report with --check')
+    parser.add_argument('--magic', action='store_true', help='Supply only the nine deferred magic inputs')
+    parser.add_argument('--tier', choices=TIERS)
+    parser.add_argument('--bill', type=int)
+    parser.add_argument('targets', nargs='*')
+    args = parser.parse_args()
+    if args.check and (args.targets or args.tier or args.bill is not None or args.magic):
+        parser.error('--check selects its own tiers, inputs and quantities')
+    if args.json and not args.check:
+        parser.error('Use --json with --check')
+    if args.bill is not None and (not args.targets or args.bill < 1):
+        parser.error('--bill requires a positive quantity and at least one target')
+    graph = build(args.stellaris_dev)
+    if args.check:
+        return check(graph, args.json)
+    known, completed = solve(graph, args.tier, args.magic)
+    targets = [item if ':' in item or '/' in item else CORE + item for item in args.targets]
+    if args.bill:
+        print(json.dumps(bill(graph, known, dict.fromkeys(targets, args.bill), expected=True), indent=2))
+        return
+    print(len(known), 'available,', len(completed), 'completed;', len(graph['recipes']), 'loaded recipes')
+    for target in targets:
+        print(target, known.get(target, 'BLOCKED'))
+        if target not in known:
+            blockers(graph, known, target, 8 * 4 ** TIERS.index(args.tier) if args.tier else 2 ** 63 - 1)
+
+
+if __name__ == '__main__':
+    main()

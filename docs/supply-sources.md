@@ -21,11 +21,13 @@ The 2026-12-16 stable baseline had 551 distinct missing inputs. Classification n
 | 1 | Equipment component | The generator uses a cluster made from 1,024 tier 0 hearts. The two repeatable recipes use a goat or sheep spawn egg, available through Apothic Spawners. |
 | 1 | Unverified salvage | Packer consumes 64 zero point module fragments. No source is assumed from that recipe. |
 
-The first fixes and the restored heart component removed 13 roots. The remaining 538 include the 518 ore variants. The gravity bending device requires Laureril rods from a separate unseeded material cycle. It is absent from this root list because the graph contains conversion recipes for the material.
+The restored routes, including the heart component and late crystal components, removed 16 roots. The remaining 535 include 518 ore variants. The gravity bending device requires Laureril rods from a separate unseeded material cycle. It is absent from this root list because the graph contains conversion recipes for the material.
 
 ## Evidence limits
 
 The staged server writes `supply-graph.json` beside the unresolved reports. It includes registered machine hosts and tiers, GT recipe voltage, amperage, duration, conditions, quantities and chances. A listed host may still require an unavailable controller, structure, template, energy supply or research node. The material pass assumes non-core inputs are supplied and checks initial availability before adding outputs. It does not establish a fresh-world route.
+
+The [full survival check](survival-progression.md#from-steam-to-the-endgame) also uses the native recipe loaders, world activities, survey and scan income, power delivery and environment. Use its figures for progression decisions. The smaller checks below isolate regressions in the core portfolio and assume that external inputs are available.
 
 ## Machine and research constraints
 

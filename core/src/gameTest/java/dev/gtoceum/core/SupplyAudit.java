@@ -40,13 +40,13 @@ import java.util.*;
 
 /** Material reachability. This does not prove that the required machines or destinations are unlocked. */
 final class SupplyAudit {
-    private record Edge(String path, List<Set<String>> inputs, Set<String> outputs) {}
+    record Edge(String path, List<Set<String>> inputs, Set<String> outputs) {}
 
-    private static String item(ItemStack stack) {
+    static String item(ItemStack stack) {
         return stack.isEmpty() || stack.is(Items.BARRIER) ? "" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
-    private static Set<String> items(ItemStack[] stacks) {
+    static Set<String> items(ItemStack[] stacks) {
         var result = new TreeSet<String>();
         for (var stack : stacks) if (!stack.isEmpty() && !stack.is(Items.BARRIER)) result.add(item(stack));
         return result;
@@ -185,11 +185,13 @@ final class SupplyAudit {
         var requirements = new TreeMap<String, Requirements>();
         var craftingYields = new TreeMap<String, Integer>();
         var missing = new TreeSet<String>();
+        var survival = Boolean.getBoolean("gtoceum.smoke.reload") ? new SurvivalReport() : null;
         for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
             var id = holder.id().identifier();
             boolean core = id.getNamespace().equals(GtoceumCore.ID);
             int craftingYield = 0;
-            if (!core && !id.getNamespace().equals("gtceu")) continue;
+            boolean gregtech = id.getNamespace().equals("gtceu");
+            if (!core && !gregtech && survival == null) continue;
             var inputs = new ArrayList<Set<String>>();
             var outputs = new TreeSet<String>();
             if (holder.value() instanceof GTRecipe recipe) {
@@ -219,16 +221,22 @@ final class SupplyAudit {
                         craftingYield = result.getCount();
                     }
                 }
-            } else continue;
+            } else {
+                if (survival != null) survival.mechanics(id, holder.value());
+                continue;
+            }
             outputs.remove("");
-            if (!core && outputs.stream().noneMatch(k -> k.contains("gtoceum_core:"))) continue;
+            String path = core ? id.getPath() : id.toString();
+            var edge = new Edge(path, inputs, outputs);
+            boolean baseline = core || gregtech && outputs.stream().anyMatch(k -> k.contains("gtoceum_core:"));
+            if (survival != null) survival.add(edge, holder.value(), craftingYield, baseline);
+            if (!baseline) continue;
             for (var choices : inputs) {
                 if (core && choices.isEmpty()) missing.add(id.getPath());
                 for (var choice : choices) if (!choice.startsWith("gtoceum_core:") &&
                         !choice.startsWith("fluid/gtoceum_core:")) supplied.add(choice);
             }
-            String path = core ? id.getPath() : id.toString();
-            edges.add(new Edge(path, inputs, outputs));
+            edges.add(edge);
             if (craftingYield > 0 && outputs.size() == 1) craftingYields.put(path, craftingYield);
             if (holder.value() instanceof GTRecipe recipe && Boolean.getBoolean("gtoceum.smoke.reload"))
                 requirements.put(path, requirements(recipe));
@@ -326,6 +334,7 @@ final class SupplyAudit {
                     "stellar_forge", "fishing_ground", "neutron_irradiation_chamber",
                     "neutron_irradiation_hatch"))
                 helper.assertTrue(supplied.contains("gtoceum_core:" + machine), "No baseline controller route " + machine);
+            survival.write(helper);
             writeReport("supply-graph.json", Map.of("environment", environment, "roots", roots,
                     "hosts", hosts, "requirements", requirements, "research", research(helper),
                     "craftingYields", craftingYields,
@@ -446,10 +455,10 @@ final class SupplyAudit {
 
     private record Amount(Set<String> choices, int quantity, int chance, int maxChance) {}
 
-    private record Requirements(String machine, long voltage, long amperage, int duration, long startupEU,
+    record Requirements(String machine, long voltage, long amperage, int duration, long startupEU,
                                 List<String> conditions, List<Amount> inputs, List<Amount> outputs) {}
 
-    private static Requirements requirements(GTRecipe recipe) {
+    static Requirements requirements(GTRecipe recipe) {
         var input = new ArrayList<Amount>();
         var output = new ArrayList<Amount>();
         for (var entry : recipe.getInputContents(ItemRecipeCapability.CAP))
@@ -472,7 +481,7 @@ final class SupplyAudit {
                 recipe.duration, recipe.data.getLongOr("eu_to_start", 0), conditions, input, output);
     }
 
-    private static void writeReport(String file, Object report) {
+    static void writeReport(String file, Object report) {
         try (var writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of(file))) {
             new com.google.gson.Gson().toJson(report, writer);
         } catch (java.io.IOException failure) {

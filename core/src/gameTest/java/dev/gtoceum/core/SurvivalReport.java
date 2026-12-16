@@ -1,0 +1,335 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import appeng.recipes.handlers.ChargerRecipe;
+import appeng.recipes.handlers.InscriberProcessType;
+import appeng.recipes.handlers.InscriberRecipe;
+import appeng.recipes.transform.TransformRecipe;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
+import dev.gtoceum.core.api.research.DataCrystal;
+import dev.gtoceum.core.api.research.scanning.DataScanningManager;
+import dev.gtoceum.core.api.space.PlanetaryOres;
+import dev.gtoceum.core.api.space.SpaceBody;
+import dev.gtoceum.core.api.space.SpaceTravel;
+import dev.gtoceum.core.common.recipe.condition.BeamCondition;
+import dev.gtoceum.core.common.recipe.condition.GalaxyCondition;
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
+import dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+import com.gregtechceu.gtceu.common.recipe.condition.AdjacentFluidCondition;
+import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+
+import java.util.*;
+
+import static dev.gtoceum.core.SupplyAudit.*;
+
+/** Supplement the core-only regression report with actual native producers and world-specific gates. */
+final class SurvivalReport {
+    private final List<Edge> recipes = new ArrayList<>();
+    private final Map<String, Requirements> requirements = new TreeMap<>();
+    private final Map<String, Integer> yields = new TreeMap<>();
+    private final Map<String, List<Set<String>>> stations = new TreeMap<>();
+    private final Map<String, List<Integer>> tools = new TreeMap<>();
+    private final Map<String, Integer> omitted = new TreeMap<>();
+    private final Map<String, List<Integer>> quantities = new TreeMap<>();
+    private final Map<String, Map<String, Integer>> coproducts = new TreeMap<>();
+    private final Map<String, Integer> furnaceTicks = new TreeMap<>();
+    private final Map<String, Long> assemblerEnergy = new TreeMap<>();
+    private final Map<String, Integer> temperatures = new TreeMap<>();
+
+    private void require(String path, String key) {
+        stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(Set.of(key));
+    }
+
+    void add(Edge edge, Recipe<?> recipe, int yield, boolean baseline) {
+        // Sampling jobs can have no physical output. Their beam, vacuum and other gates still apply.
+        if (!baseline && edge.outputs().isEmpty()) return;
+        String path = edge.path();
+        if (recipe instanceof GTRecipe gt) {
+            var dimensions = new TreeSet<String>();
+            for (var condition : gt.conditions) {
+                if (condition instanceof DimensionCondition dim && !dim.isReverse())
+                    dimensions.add("visit/" + dim.getDimension().identifier());
+                if (condition instanceof GalaxyCondition galaxy && !galaxy.isReverse())
+                    require(path, "galaxy/" + galaxy.galaxy().name());
+                if (condition instanceof CleanroomCondition cleanroom && !cleanroom.isReverse()) {
+                    require(path, "gtceu:cleanroom");
+                    require(path, cleanroom.getCleanroom() == CleanroomType.STERILE_CLEANROOM ?
+                            "gtceu:sterilizing_filter_casing" : "gtceu:filter_casing");
+                }
+                if (condition instanceof RestrictedMachineCondition restricted) {
+                    var controllers = new TreeSet<String>();
+                    GTRegistries.MACHINES.stream().filter(machine ->
+                            restricted.accepts(machine) != restricted.isReverse() &&
+                                    Arrays.asList(machine.getRecipeTypes()).contains(gt.getType()))
+                            .forEach(machine -> controllers.add(machine.getId().toString()));
+                    stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(controllers);
+                }
+                if (condition instanceof AdjacentFluidCondition adjacent && !adjacent.isReverse()) {
+                    for (var options : adjacent.getOrInitFluids(gt)) {
+                        var fluids = new TreeSet<String>();
+                        for (var fluid : options) fluids.add("fluid/" + BuiltInRegistries.FLUID.getKey(fluid.value()));
+                        stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(fluids);
+                    }
+                }
+                if (condition instanceof GravityCondition gravity && !gravity.isReverse())
+                    require(path, gravity.isZero() ? "source/zero_gravity" : "source/strong_gravity");
+                if (condition instanceof VacuumCondition vacuum && !vacuum.isReverse())
+                    require(path, "vacuum/" + vacuum.getTier());
+                if (condition instanceof HeatCondition hot) {
+                    if (hot.isReverse()) require(path, "source/cold_contact");
+                    else require(path, hot.threshold() > 800 ? "source/electric_heater" : "source/heater");
+                }
+                if (condition instanceof BeamCondition && !condition.isReverse()) require(path, "source/beam");
+            }
+            int heat = gt.data.getIntOr("ebf_temp", 0);
+            if (heat > 0) temperatures.put(path, heat);
+            var type = gt.getType();
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.get() ||
+                    type == dev.gtoceum.core.common.data.GTORecipeTypes.MINER_MODULE_RECIPES.get() ||
+                    type == dev.gtoceum.core.common.data.GTORecipeTypes.DRILLING_MODULE_RECIPES.get()) {
+                int tier = gt.data.getIntOr(dev.gtoceum.core.common.data.GTORecipeDataKeys.POWER_MODULE_TIER, 1);
+                require(path, "elevator/" + Math.max(1, tier));
+            }
+            if (!dimensions.isEmpty()) stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(dimensions);
+            if (!baseline) requirements.put(path, requirements(gt));
+        } else if (recipe instanceof SingleItemRecipe) {
+            var type = recipe.getType();
+            if (type == RecipeType.SMELTING) require(path, "minecraft:furnace");
+            else if (type == RecipeType.BLASTING) require(path, "minecraft:blast_furnace");
+            else if (type == RecipeType.SMOKING) require(path, "minecraft:smoker");
+            else if (type == RecipeType.CAMPFIRE_COOKING) require(path, "minecraft:campfire");
+            else if (type == RecipeType.STONECUTTING) require(path, "minecraft:stonecutter");
+            else require(path, "station/" + BuiltInRegistries.RECIPE_TYPE.getKey(type));
+            if (recipe instanceof AbstractCookingRecipe cooking && type != RecipeType.CAMPFIRE_COOKING) {
+                require(path, "source/furnace_fuel");
+                furnaceTicks.put(path, cooking.cookingTime());
+            }
+        } else {
+            if (recipe instanceof ShapedRecipe shaped ? shaped.getWidth() > 2 || shaped.getHeight() > 2
+                    : edge.inputs().size() > 4) require(path, "minecraft:crafting_table");
+        }
+        if (baseline) return;
+        recipes.add(edge);
+        if (yield > 0 && edge.outputs().size() == 1) yields.put(path, yield);
+    }
+
+    private static Set<String> choices(Ingredient ingredient) {
+        return items(SizedIngredientExtensions.getItems(ingredient));
+    }
+
+    void mechanics(Identifier id, Recipe<?> recipe) {
+        String path = id.getNamespace().equals(GtoceumCore.ID) ? id.getPath() : id.toString();
+        var inputs = new ArrayList<Set<String>>();
+        ItemStack output;
+        if (recipe instanceof com.glodblock.github.extendedae.recipe.CrystalAssemblerRecipe assembler) {
+            var amounts = new ArrayList<Integer>();
+            for (var input : assembler.getInputs()) {
+                inputs.add(choices(input.getIngredient()));
+                amounts.add(input.getAmount());
+            }
+            var fluid = assembler.getFluid();
+            if (fluid != null && !fluid.isEmpty()) {
+                var choices = new TreeSet<String>();
+                for (var stack : SizedIngredientExtensions.getStacks(fluid.getIngredient()))
+                    choices.add("fluid/" + BuiltInRegistries.FLUID.getKey(stack.getFluid()));
+                inputs.add(choices);
+                amounts.add(fluid.getAmount());
+            }
+            quantities.put(path, amounts);
+            assemblerEnergy.put(path, assembler.energy);
+            require(path, "extendedae:crystal_assembler");
+            require(path, "source/ae_power");
+            output = assembler.output.create();
+        } else if (recipe instanceof appeng.recipes.quartzcutting.QuartzCuttingRecipe quartz) {
+            quartz.ingredients().forEach(ingredient -> inputs.add(choices(ingredient)));
+            if (inputs.size() > 4) require(path, "minecraft:crafting_table");
+            for (int i = 0; i < inputs.size(); i++) {
+                if (inputs.get(i).stream().anyMatch(key -> key.endsWith("_cutting_knife"))) tools.put(path, List.of(i));
+            }
+            output = quartz.result().create();
+        } else if (recipe instanceof dev.shadowsoffire.apothic_enchanting.table.infusion.InfusionRecipe infusion) {
+            inputs.add(choices(infusion.getInput()));
+            require(path, "minecraft:enchanting_table");
+            require(path, "source/infusion");
+            output = infusion.getOutput().create();
+        } else if (recipe instanceof vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe cutting) {
+            cutting.getIngredients().forEach(ingredient -> inputs.add(choices(ingredient)));
+            tools.put(path, List.of(inputs.size()));
+            inputs.add(choices(cutting.getTool()));
+            require(path, "farmersdelight:cutting_board");
+            var results = new TreeMap<String, Integer>();
+            for (var result : cutting.getRollableResults()) {
+                if (result.chance() < 1) continue;
+                var stack = result.stack().create();
+                if (!item(stack).isEmpty()) results.merge(item(stack), stack.getCount(), Integer::sum);
+            }
+            if (results.isEmpty()) return;
+            recipes.add(new Edge(path, inputs, results.keySet()));
+            coproducts.put(path, results);
+            return;
+        } else if (recipe instanceof org.exodusstudio.stellaris.common.data.recipes.RocketStationRecipe rocket) {
+            rocket.recipeItems().forEach(ingredient -> inputs.add(choices(ingredient)));
+            require(path, "stellaris:engineering_station");
+            output = rocket.output().create();
+        } else if (recipe instanceof InscriberRecipe inscriber) {
+            inputs.add(choices(inscriber.getMiddleInput()));
+            inscriber.getTopOptional().ifPresent(ingredient -> inputs.add(choices(ingredient)));
+            inscriber.getBottomOptional().ifPresent(ingredient -> inputs.add(choices(ingredient)));
+            if (inscriber.getProcessType() == InscriberProcessType.INSCRIBE)
+                tools.put(path, java.util.stream.IntStream.range(1, inputs.size()).boxed().toList());
+            require(path, "ae2:inscriber");
+            require(path, "source/ae_power");
+            output = inscriber.result().create();
+        } else if (recipe instanceof ChargerRecipe charger) {
+            inputs.add(choices(charger.ingredient()));
+            require(path, "ae2:charger");
+            stations.get(path).add(Set.of("ae2:crank", "source/ae_power"));
+            output = charger.result().create();
+        } else if (recipe instanceof TransformRecipe transform) {
+            transform.ingredients().forEach(ingredient -> inputs.add(choices(ingredient)));
+            var when = transform.circumstance();
+            if (when.isExplosion()) require(path, "source/explosion");
+            else if (when.isFluid()) {
+                var fluids = new TreeSet<String>();
+                for (var fluid : when.getFluidsForRendering())
+                    fluids.add("fluid/" + BuiltInRegistries.FLUID.getKey(fluid));
+                stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(fluids);
+            } else return;
+            output = transform.result().create();
+        } else {
+            omitted.merge(recipe.getClass().getName(), 1, Integer::sum);
+            return;
+        }
+        if (item(output).isEmpty()) return;
+        recipes.add(new Edge(path, inputs, Set.of(item(output))));
+        yields.put(path, output.getCount());
+    }
+
+    private static TagPrefix prefix(ResourceKey<Level> dimension) {
+        var body = SpaceBody.of(dimension);
+        if (dimension == Level.OVERWORLD || body == SpaceBody.BARNARDA_C)
+            return ChemicalHelper.getOrePrefix(Blocks.STONE.defaultBlockState()).orElseThrow();
+        if (dimension == Level.NETHER) return ChemicalHelper.getOrePrefix(Blocks.NETHERRACK.defaultBlockState()).orElse(null);
+        if (dimension == Level.END) return ChemicalHelper.getOrePrefix(Blocks.END_STONE.defaultBlockState()).orElse(null);
+        return body != null && body.installed() ? PlanetaryOres.prefix(body) : null;
+    }
+
+    private static boolean installed(GameTestHelper helper, ResourceKey<Level> dimension) {
+        // GameTestServer instantiates only the three vanilla levels. Dedicated travel checks cover
+        // the installed Stellaris destinations in the same profile.
+        var body = SpaceBody.of(dimension);
+        return helper.getLevel().getServer().getLevel(dimension) != null || body != null && body.installed();
+    }
+
+    private record Scan(Set<String> samples, long bytes, Map<String, Long> first, Map<String, Long> repeat) {}
+
+    private static void scan(Map<String, Scan> scans, DataScanningManager.Sample sample) {
+        var reward = sample.reward();
+        if (reward.values().isEmpty()) return;
+        var scan = scans.computeIfAbsent(sample.group(), ignored -> {
+            var first = new TreeMap<String, Long>();
+            var repeat = new TreeMap<String, Long>();
+            reward.values().forEach((key, amount) -> first.put(key.getSerializedName(), amount));
+            reward.repeated().values().forEach((key, amount) -> repeat.put(key.getSerializedName(), amount));
+            return new Scan(new TreeSet<>(), reward.bytes(), first, repeat);
+        });
+        scan.samples.add(sample.key().startsWith("item/") ? sample.key().substring(5) : sample.key());
+    }
+
+    private static void research() {
+        var scans = new TreeMap<String, Scan>();
+        var crystals = new TreeMap<String, Long>();
+        for (var item : BuiltInRegistries.ITEM) {
+            var stack = item.getDefaultInstance();
+            if (stack.isEmpty()) continue;
+            long bytes = DataCrystal.capacity(stack);
+            if (bytes > 0) crystals.put(item(stack), bytes);
+            else scan(scans, DataScanningManager.sample(item));
+        }
+        for (var fluid : BuiltInRegistries.FLUID) {
+            var state = fluid.defaultFluidState();
+            if (!state.isEmpty() && state.isSource()) scan(scans, DataScanningManager.sample(fluid));
+        }
+        writeReport("supply-scans.json", Map.of("crystals", crystals, "scans", scans));
+    }
+
+    void write(GameTestHelper helper) {
+        research();
+        var level = helper.getLevel();
+        var fluids = new TreeMap<String, Set<String>>();
+        var ores = new TreeMap<String, Map<String, Set<String>>>();
+        for (var entry : level.registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements().toList()) {
+            var deposit = entry.value();
+            if (deposit.getWeight() <= 0 || deposit.getMinimumYield() <= 0) continue;
+            for (var dimension : deposit.dimensionFilter) {
+                if (!installed(helper, dimension)) continue;
+                fluids.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeSet<>())
+                        .add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
+            }
+        }
+        for (var entry : level.registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements().toList()) {
+            var vein = entry.value();
+            if (vein.weight() <= 0 || vein.density() <= 0 || vein.veinGenerator() == null) continue;
+            for (var dimension : vein.dimensionFilter()) {
+                var prefix = prefix(dimension);
+                if (prefix == null || !installed(helper, dimension)) continue;
+                var blocks = ores.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
+                for (var part : vein.veinGenerator().getAllEntries()) {
+                    if (part.chance() <= 0) continue;
+                    var block = part.map(state -> state.getBlock(), material -> ChemicalHelper.getBlock(prefix, material));
+                    if (block == null || block == Blocks.AIR) continue;
+                    var id = item(new ItemStack(block));
+                    if (id.isEmpty() || blocks.containsKey(id)) continue;
+                    if (block instanceof com.gregtechceu.gtceu.api.block.OreBlock ore) {
+                        var primary = MaterialLootTest.primaryDrop(level, helper.absolutePos(net.minecraft.core.BlockPos.ZERO), ore);
+                        blocks.put(id, Set.of(BuiltInRegistries.ITEM.getKey(primary).toString()));
+                    }
+                }
+            }
+        }
+        var bodies = new TreeMap<String, Integer>();
+        for (var body : SpaceBody.values()) if (body.installed()) {
+            bodies.put(body.surface().identifier().toString(), body.tier());
+            if (body.orbit() != null) bodies.put(body.orbit().identifier().toString(), body.tier());
+        }
+        var drives = new TreeMap<Integer, Map<String, Object>>();
+        if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {
+            for (int tier = 1; tier <= 8; tier++) {
+                drives.put(tier, Map.of("fuel", "fluid/" + BuiltInRegistries.FLUID.getKey(SpaceTravel.fuelFluid(tier)),
+                        "launchCost", SpaceTravel.launchCost(tier)));
+            }
+        }
+        var coils = new TreeMap<String, Integer>();
+        com.gregtechceu.gtceu.api.GTCEuAPI.HEATING_COILS.forEach((type, block) ->
+                coils.put(item(new ItemStack(block.get())), type.getCoilTemperature()));
+        var reusable = new TreeSet<String>();
+        for (var item : BuiltInRegistries.ITEM) {
+            if (!(item instanceof com.gregtechceu.gtceu.api.item.IGTTool)) continue;
+            var stack = item.getDefaultInstance();
+            if (item.getCraftingRemainder(stack) != null) reusable.add(item(stack));
+        }
+        writeReport("supply-costs.json", Map.of("quantities", quantities, "coproducts", coproducts,
+                "furnaceTicks", furnaceTicks, "assemblerEnergy", assemblerEnergy, "temperatures", temperatures,
+                "coils", coils, "handTools", reusable, "drives", drives));
+        var registry = BuiltInRegistries.ITEM.keySet().stream().map(Identifier::toString).sorted().toList();
+        writeReport("supply-survival.json", Map.of("recipes", recipes.stream().sorted(Comparator.comparing(Edge::path)).toList(),
+                "requirements", requirements, "craftingYields", yields, "stations", stations, "tools", tools,
+                "omitted", omitted, "ores", ores, "fluids", fluids, "bodies", bodies, "items", registry));
+    }
+}

@@ -16,11 +16,15 @@ CARRIERS = ['gtceu:data_stick', 'gtceu:data_orb', 'gtceu:data_module'] + [
                             'closed_timelike_curve_guidance_unit', 'microcosm')]
 
 
-def load(dev=False):
+def report_dir(dev=False):
     profile = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
     if dev:
         profile += '-stellaris-dev'
-    path = ROOT / 'local/pack-runs' / profile / 'gameTestServer/supply-graph.json'
+    return ROOT / 'local/pack-runs' / profile / 'gameTestServer'
+
+
+def load(dev=False):
+    path = report_dir(dev) / 'supply-graph.json'
     if not path.exists():
         raise SystemExit('Run dev.ps1 verify-pack for the selected profile first.')
     graph = json.loads(path.read_text(encoding='utf-8'))
@@ -31,6 +35,7 @@ def load(dev=False):
 
 def constraints(graph, edge, voltage):
     yield from edge['inputs']
+    yield from graph.get('stations', {}).get(edge['path'], ())
     req = graph['requirements'].get(edge['path'])
     if not req:
         return
@@ -45,7 +50,10 @@ def constraints(graph, edge, voltage):
             return tier >= 6 and 160_000_000 << (tier - 6) >= req['startupEU']
         return True
 
-    yield [host for host, tier in graph['hosts'].get(req['machine'], {}).items() if accepts(tier)]
+    hosts = graph['hosts'].get(req['machine'], {})
+    if req['voltage'] > 0:
+        hosts = graph.get('poweredHosts', {}).get(req['machine'], hosts)
+    yield [host for host, tier in hosts.items() if accepts(tier)]
     if req['machine'] == CORE + 'neutron_irradiation':
         yield [CORE + 'neutron_irradiation_chamber']
     for condition in req['conditions']:
@@ -77,12 +85,23 @@ def resolve(graph, voltage, seeds=(), external=True, research=True):
                 if external and not key.startswith((CORE, 'fluid/' + CORE, 'research/')):
                     known.setdefault(key, 'external assumption')
 
+    income = graph.get('income', {})
+    thresholds = defaultdict(set)
+    balances = Counter()
+    for event, source in graph.get('sources', {}).items():
+        if source.get('voltage', 0) <= voltage:
+            add('source/' + event, source['inputs'], source['outputs'])
     if research:
         for node, gate in graph['research'].items():
-            # Points and computation are separate assumptions. Check discovery alternatives for
-            # the first computation bootstrap, which cannot require a completed data center.
             groups = [['research/' + parent] for parent in gate['parents']]
-            if gate['work']:
+            if income:
+                for domain, amount in gate['points'].items():
+                    thresholds[domain].add(amount)
+                    groups.append([f'points/{domain}/{amount}'])
+                if gate['work']:
+                    groups.append(['source/computation'] + (['discovery/' + node] if not gate['scannedWork'] else []))
+            elif gate['work']:
+                # The core-only check assumes external point income and computing infrastructure.
                 groups.append([CORE + 'data_center'] + (gate['samples'] if not gate['scannedWork'] else []))
             add('unlock/' + node, groups, ['research/' + node])
     for edge in graph['recipes']:
@@ -91,12 +110,27 @@ def resolve(graph, voltage, seeds=(), external=True, research=True):
     ready = deque(known)
     completed = set()
 
+    def release(key, path):
+        if key not in known:
+            known[key] = path
+            ready.append(key)
+
     def finish(path):
         completed.add(path)
         for key in produced[path]:
-            if key not in known:
-                known[key] = path
-                ready.append(key)
+            release(key, path)
+        if not income:
+            return
+        if path in graph.get('activities', ()):
+            release('activity/' + path, path)
+        # One credit per material group. A repeatable award can reach any finite threshold once
+        # its first full crystal is affordable. The threshold itself is team progress, never spent.
+        for domain, amount in income.get(path, {}).items():
+            balances[domain] += amount if amount is not None else max(thresholds[domain], default=0)
+            for cost in sorted(thresholds[domain]):
+                if cost <= balances[domain]:
+                    release(f'points/{domain}/{cost}', path)
+                    thresholds[domain].remove(cost)
 
     for path, pending in remaining.items():
         if not pending:
@@ -133,7 +167,7 @@ def bill(graph, known, targets, expected=False):
         products[path].append(key)
     needs, reusable = Counter(targets), Counter()
     leaves, gaps, batches, stochastic = {}, {}, {}, {}
-    energy = ticks = startup = 0
+    energy = ticks = startup = fuel_ticks = assembler_ae = 0
     for path, keys in reversed(products.items()):
         demand = {key: needs[key] + reusable[key] for key in keys if needs[key] + reusable[key]}
         if not demand:
@@ -158,9 +192,14 @@ def bill(graph, known, targets, expected=False):
                         stochastic[key] = path
             inputs = req['inputs']
         else:
-            if len(edge['outputs']) == 1:
+            if path in graph.get('coproducts', {}):
+                yields.update(graph['coproducts'][path])
+            elif len(edge['outputs']) == 1:
                 yields[edge['outputs'][0]] = graph.get('craftingYields', {}).get(path, 0)
-            inputs = [dict(choices=group, quantity=1, chance=1) for group in edge['inputs']]
+            tools = graph.get('tools', {}).get(path, ())
+            amounts = graph.get('quantities', {}).get(path)
+            inputs = [dict(choices=group, quantity=amounts[index] if amounts else 1, chance=int(index not in tools))
+                      for index, group in enumerate(edge['inputs'])]
         for key in demand:
             if yields[key] <= 0:
                 gaps[key] = dict(quantity=demand[key], path=path, reason='unverified or random yield')
@@ -168,6 +207,8 @@ def bill(graph, known, targets, expected=False):
         if not runs:
             continue
         batches[path] = runs
+        fuel_ticks += runs * graph.get('furnaceTicks', {}).get(path, 0)
+        assembler_ae += runs * graph.get('assemblerEnergy', {}).get(path, 0)
         if req:
             ticks += runs * req['duration']
             energy += runs * req['duration'] * req['voltage'] * req['amperage']
@@ -183,13 +224,14 @@ def bill(graph, known, targets, expected=False):
             # chests and bronze hand tools on the primitive blast furnace and kiln routes.
             key = min(choices, key=lambda k: (not k.startswith('minecraft:'),
                                               not k.startswith('gtceu:bronze_'), order[k], k))
-            if entry['chance'] == 0:
+            if entry['chance'] == 0 or (not req and key in graph.get('handTools', ())):
                 held[key] += entry['quantity']
             else:
                 needs[key] += runs * entry['quantity']
         reusable |= held
     return dict(targets=targets, batches=batches, materials=leaves, unverified=gaps, stochastic=stochastic,
-                baseEU=energy, baseTicks=ticks, peakStartupEU=startup)
+                baseEU=energy, baseTicks=ticks, peakStartupEU=startup, furnaceTicks=fuel_ticks,
+                crystalAssemblerAE=assembler_ae)
 
 
 def check_milestones(graph):

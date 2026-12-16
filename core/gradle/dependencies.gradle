@@ -78,6 +78,9 @@ dependencies {
     compileOnly inventory
     gameTestCompileOnly inventory
     gameTestCompileOnly packPin('farmers-delight-neoforged').dependency
+    gameTestCompileOnly packPin('apothic-enchanting').dependency
+    gameTestCompileOnly packPin('ex-pattern-provider').dependency
+    gameTestCompileOnly packPin('glodium').dependency
     gameTestCompileOnly packPin('mouse-tweaks').dependency
     def botania = packPin('botania-revived').dependency
     compileOnly botania
