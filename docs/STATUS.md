@@ -4,7 +4,7 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
-Sophisticated Backpacks and Core have been removed. [GreyTech™ standard issue cells](portable-cells.md) are planned as personal quest rewards. Standard AE2 portable cells remain available through their existing recipes.
+Five personal advancements award [GreyTech™ standard issue cells](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. Automatic building, utility cards and client verification remain open.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
 
@@ -16,11 +16,13 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and both staged packs passed 104 GameTests. Core emitted 6,725 recipe IDs. The stable pack retained 6,847 and the Stellaris development profile retained 6,850 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and both staged packs passed 105 GameTests. Core emitted 6,725 recipe IDs. The stable pack retained 6,847 and the Stellaris development profile retained 6,850 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
 ## Remaining work across the project
+
+[Machine coverage](machine-coverage.md) classifies each omitted definition and groups omitted builder calls by method. Check gameplay separately from the generated inventory.
 
 The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switches, on-site coolant processing and two separate ME energy networks owned by one player. The dedicated server reopens the same world in a second process and checks ME array reconnection and charge, mixed vault contents and Dyson launch count and damage. It restores a paid AE2 craft with storage disconnected, checks delivery after reconnection and repairs a processing array interrupted after seven ticks and checks that four paid macerations return exactly 32 seeds.
 
