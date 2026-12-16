@@ -22,6 +22,8 @@ Each player earns a crafting terminal, four portable item cells and one portable
 
 Open the terminal and put up to five portable cells in the slots on the right. The terminal combines their inventories and saves the 3×3 crafting grid separately. Remove a cell to carry its contents away. Empty slots provide no storage. The terminal also works as a crafting table with no cells installed.
 
+Installing a non-issued portable item or fluid cell earns **Warranty Void**. The joke has no effect on the terminal or its cells.
+
 Both issued and powered portable item and fluid cells fit. Powered transfers draw from the cell being used. A discharged cell stays removable. The terminal has no wireless link. Mounted item cells can supply the GregTech builder and use their own installed automation cards.
 
 ## Standard issue cells

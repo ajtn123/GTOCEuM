@@ -1,0 +1,20 @@
+{
+  "parent": "gtoceum_core:issue/workbench",
+  "display": {
+    "icon": {
+      "id": "ae2:portable_item_cell_1k"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.warranty_void.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.warranty_void.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "install": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

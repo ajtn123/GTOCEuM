@@ -106,6 +106,14 @@ public final class IssueTerminal extends Item implements IMenuItem {
 
         @Override public boolean isClientSide() { return player.level().isClientSide(); }
 
+        @Override public void onChangeInventory(AppEngInternalInventory inventory, int slot) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer server
+                    && inventory.getStackInSlot(slot).getItem() instanceof PortableCellItem cell && !cell.isStandardIssue()) {
+                var advancement = server.level().getServer().getAdvancements().get(CoreAE.id("issue/warranty_void"));
+                if (advancement != null) server.getAdvancements().award(advancement, "install");
+            }
+        }
+
         @Override public void saveChangedInventory(AppEngInternalInventory inventory) {
             mounted = null;
             save();

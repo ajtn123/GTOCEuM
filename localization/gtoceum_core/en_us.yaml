@@ -503,6 +503,9 @@ recipe_type:
 advancement:
   gtoceum_core:
     issue:
+      warranty_void:
+        title: "Warranty Void"
+        description: "Install an aftermarket portable cell in your standard issue terminal. GreyTech™ has logged the incident."
       workbench:
         title: "GreyTech™ Standard Issue"
         description: "Get a crafting table to receive a crafting terminal and a portable item cell. Install cells in the five slots on the right."

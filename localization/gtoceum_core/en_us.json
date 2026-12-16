@@ -7,6 +7,8 @@
   "advancement.gtoceum_core.issue.multiblock.title": "Construction supplies",
   "advancement.gtoceum_core.issue.steam.description": "Obtain a low-pressure steam machine or boiler to receive a portable fluid cell.",
   "advancement.gtoceum_core.issue.steam.title": "Steam logistics",
+  "advancement.gtoceum_core.issue.warranty_void.description": "Install an aftermarket portable cell in your standard issue terminal. GreyTech™ has logged the incident.",
+  "advancement.gtoceum_core.issue.warranty_void.title": "Warranty Void",
   "advancement.gtoceum_core.issue.workbench.description": "Get a crafting table to receive a crafting terminal and a portable item cell. Install cells in the five slots on the right.",
   "advancement.gtoceum_core.issue.workbench.title": "GreyTech™ Standard Issue",
   "block.gtoceum_core.abs_black_casing": "Abs Black Casing",

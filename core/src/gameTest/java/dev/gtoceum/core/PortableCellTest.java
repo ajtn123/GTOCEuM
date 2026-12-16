@@ -106,6 +106,26 @@ final class PortableCellTest {
                     && inv.countItem(dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get()) == 1
                     && player.getInventory().countItem(AEItems.ISSUE_FLUID_CELL.asItem()) == 1,
                     "Incorrect personal reward count " + i);
+
+            var terminal = dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get();
+            var warranty = level.getServer().getAdvancements().get(dev.gtoceum.core.ae.CoreAE.id("issue/warranty_void"));
+            h.assertTrue(warranty != null, "Missing warranty advancement");
+            inv.setItem(0, new ItemStack(terminal));
+            var powered = i == 0 ? AEItems.PORTABLE_ITEM_CELL1K.stack() : AEItems.PORTABLE_FLUID_CELL1K.stack();
+            inv.setItem(9, powered);
+            trigger.trigger(player, inv, powered);
+            var host = terminal.getMenuHost(player, MenuLocators.forInventorySlot(0), null);
+            var menu = new appeng.menu.me.items.CraftingTermMenu(1, inv, host);
+            var slots = menu.getSlots(appeng.menu.SlotSemantics.STORAGE_CELL);
+            slots.get(0).set(AEItems.ISSUE_ITEM_CELL.stack());
+            slots.get(1).set(AEItems.ISSUE_FLUID_CELL.stack());
+            h.assertFalse(player.getAdvancements().getOrStartProgress(warranty).isDone(), "Carrying or issued cells voided warranty");
+            slots.get(4).set(inv.removeItemNoUpdate(9));
+            h.assertTrue(player.getAdvancements().getOrStartProgress(warranty).isDone(), "Installing a powered cell did not void warranty");
+            player.getAdvancements().revoke(warranty, "install");
+            var reopened = terminal.getMenuHost(player, MenuLocators.forInventorySlot(0), null);
+            reopened.getPortableCells().extractItem(4, 1, false);
+            h.assertFalse(player.getAdvancements().getOrStartProgress(warranty).isDone(), "Reopening or removal voided warranty");
         }
     }
 

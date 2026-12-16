@@ -503,6 +503,9 @@ recipe_type:
 advancement:
   gtoceum_core:
     issue:
+      warranty_void:
+        title: "保修失效"
+        description: "在标准配发合成终端中安装非配发的便携式存储元件。格雷科技™ 已将此事记录在案。"
       workbench:
         title: "格雷科技™ 标准配发"
         description: "获得工作台，领取合成终端和便携式物品元件。将元件放入终端右侧的五个插槽。"
