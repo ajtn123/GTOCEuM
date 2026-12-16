@@ -29,7 +29,7 @@ Dungeon, igloo and shipwreck treasure chests can contain copper coins. Dungeon r
 
 ## From steam to the endgame
 
-Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stellaris-dev` for the other profile. Both full runs export the loaded recipe graph and check the following milestones. To rerun the check against an existing export, use `python scripts/dev/survival.py --check`. Add `--json` for exact target quantities, nominal durations, peak fusion ignition, fuel ticks, crystal assembler AE and outstanding recipe IDs.
+Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stellaris-dev` for the other profile. Both full runs export the loaded recipe graph and check 19 milestone builds. To rerun the check against an existing export, use `python scripts/dev/survival.py --check`. Add `--json` for exact target quantities, nominal durations, peak fusion ignition, fuel ticks, crystal assembler AE and outstanding recipe IDs.
 
 | Stage | What to make or do | What the check requires |
 | --- | --- | --- |
@@ -38,7 +38,8 @@ Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stella
 | ULV | Make the kiln and hatch, motor, pump, piston, robot arm, conveyor and regulator. Prepare the first LV turbine and electronic circuit. | Steam only. Steam can run nominal LV recipes for glass and steel before the first electric grid. |
 | LV | Run the turbine, make a hull, assembler and storage. | A basic circuit, motor, ULV Super Chest and Tank. Emptying a storage block is insufficient to make the first one. |
 | MV | Build the electric blast furnace and process Dark Steel. | A hull, motor, scanner and Precision Steam Mechanism. The separate core audit also checks Dark Steel without an alloy blast smelter. |
-| HV and AE2 | Build the [Ancient Reactor](core-ae.md#ancient-world-and-meteorites) with four diamond blocks and four steel blocks. Brush suspicious Sky Stone. | A powered inscriber, controller, drive, cable, pattern provider, molecular assembler, crafting unit and two [ME teleportation endpoints](transportation.md#me-teleportation). The bridge pair needs 16 rings, two chambers and two entangled singularities. |
+| HV and AE2 | Build the [Ancient Reactor](core-ae.md#ancient-world-and-meteorites) with four diamond blocks and four steel blocks. Brush suspicious Sky Stone. | A powered inscriber, 1k item cell, controller, drive, cable, pattern provider, molecular assembler, crafting unit, wireless terminals, import and export cards, quest detector, monitor, tier II card and interface, ExtendedAE buses and I/O port, and two [ME teleportation endpoints](transportation.md#me-teleportation). The bridge pair needs 16 rings, two chambers and two entangled singularities. |
+| ME expansion | Assemble dedicated resource cells at EV. Easy Villagers supplies captured villagers by picking them up in the world. | A tier III speed card and interface, Pattern Content Access Terminal, factory cell and white concrete cell. The audit separately checks all 16 concrete colors. |
 | EV and Moon | Assemble and scan a lunar survey chip. Fit a tier 1 drive, oxygen module and full suit. | A rocket, pad, engineering station, fluid cell, 2,000 mB fuel for two launches and a sample 1,000 mB oxygen fill. The fill is a production target, not an endurance guarantee. |
 | IV | Start recording assembly templates. | IV motor and scanner, Recipe Exporter, MK I crystal and Rocket Assembler. |
 | LuV | Advance chemical processing and assembly. | LuV motor and Chemical Plant. |
@@ -48,6 +49,8 @@ Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stella
 | UHV | Upgrade two UV scanners with UHV equipment. | UHV scanner, MK III crystal, UHV fusion and Stellar Forge. This and subsequent checks allow the deferred magic inputs below. |
 | UEV through OpV | Progress through the motor tiers and unlock higher computation. | One motor at each tier, MK IV at UIV, MK V at OpV, UEV fusion and the Gravity Bending Device. |
 | Cosmic | Supply high-current hatches and complete both assembly lines. | MAX motor, Eye of Harmony and Hyperdimensional Drone. Some demands exceed one MAX amp. |
+
+The [first-cell world test](core-ae.md#verification-and-limits) runs independently of the HV equipment list. It starts with LV machines, power and prepared materials and obtains its presses from natural deposits. It checks the processor and storage route within that workshop. The HV milestone groups a larger network and the bridge pair in one bill.
 
 ### How to read the results
 

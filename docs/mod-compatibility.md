@@ -60,7 +60,7 @@ These projects have different histories from the removed pins. A successful opti
 
 | Candidate | Why test it | First check |
 | --- | --- | --- |
-| [Better P2P](forks/better-p2p.md) | Separate local test build for AE2 network management | Link and rename tunnels, then reconnect with the pack's AE2 fork. |
+| [Better P2P](forks/better-p2p.md) | Separate local test build for AE2 network management | The two-client `verify-logins --better-p2p` profile checks linking and renaming before a reload and reconnect. Test other tunnel add-ons separately. |
 | [Ars Meteorites](forks/ars-meteorites.md) | Separate ritual and JEI test profile | Test both rituals, Source costs, terrain protection and recipe reload. |
 | Sophisticated Storage | Additional storage options, absent from both current packs | Pair with matching Core. Check Botania chest and barrel models, controllers and AE2 storage buses. |
 | Chipped | Factory Blocks has two conditional workbench recipes. | Check both recipes with Chipped installed and ensure they disappear cleanly without it. |
