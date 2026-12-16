@@ -21,6 +21,7 @@ public final class GregTechOverrides {
     private GregTechOverrides() {}
 
     public static void register() {
+        ExplorationCoins.recipes();
         // Do not accept filled containers in the shaped recipe.
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreRecipes.id("drawer_storage"),
                 MultiBlockG.DRAWER_STORAGE.asStack(), "PDP", "DCD", "PDP",

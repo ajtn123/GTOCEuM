@@ -16,3 +16,13 @@ Stable and Stellaris development both passed with seeds 271828 and 314159. The f
 GregTech prepares its dynamic loot tables before Minecraft loads the loot registry. Generating these tables with the recipes was too late for the first startup. A manual reload could mask the problem.
 
 The recipe test checks raw tin, raw iron, Silk Touch tin ore and the LV macerator before a reload. The datapack reload test repeats those checks. Both dedicated profiles also check the guaranteed product of a naturally generated ore in each sampled destination, including the Solar Surface. Random host-stone dust is a bonus.
+
+## Exploration and scanning
+
+Dungeon, igloo and shipwreck treasure chests can contain copper coins. Dungeon rolls add one to twelve with weight six. Igloos and shipwrecks add one to eight with weight three. The remaining entries and number of rolls come from the chest. Eight coins upgrade to one coin of the next material. The reverse recipe returns all eight. A gold coin for the Virtual Coin Currency scan therefore costs 512 copper coins. The scan is optional.
+
+| Tier | Denomination |
+| ---: | --- |
+| 0–3 | Copper, cupronickel, silver, gold |
+| 4–6 | Osmium, naquadah, amprosium |
+| 7–9 | Adamantine, infinity, neutron |

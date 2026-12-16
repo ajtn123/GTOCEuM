@@ -15,6 +15,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 /** Dynamic material and machine loot must exist before the very first datapack reload. */
 public final class MaterialLootTest {
@@ -36,6 +43,23 @@ public final class MaterialLootTest {
         pickaxe.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(Enchantments.SILK_TOUCH), 1);
         check(helper, "tin_ore", "gtceu:tin_ore", pickaxe);
+        var params = new LootParams.Builder(helper.getLevel()).withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                .create(LootContextParamSets.CHEST);
+        var coin = BuiltInRegistries.ITEM.getOptional(Identifier.parse("gtceu:copper_coin")).orElseThrow();
+        for (var key : List.of(BuiltInLootTables.SIMPLE_DUNGEON, BuiltInLootTables.IGLOO_CHEST,
+                BuiltInLootTables.SHIPWRECK_TREASURE)) {
+            var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
+            boolean found = false;
+            for (int seed = 1; seed <= 256 && !found; seed++) {
+                for (var stack : table.getRandomItems(params, seed)) {
+                    if (!stack.is(coin)) continue;
+                    helper.assertTrue(stack.getCount() <= (key == BuiltInLootTables.SIMPLE_DUNGEON ? 12 : 8),
+                            "Incorrect copper coin roll in " + key);
+                    found = true;
+                }
+            }
+            helper.assertTrue(found, "No copper coin drops in " + key);
+        }
     }
 
     private static void check(GameTestHelper helper, String name, String id, ItemStack tool) {
