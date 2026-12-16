@@ -134,6 +134,20 @@ Passive animals, spawners, raids, summons and scripted encounters keep their nor
 | `sidebar.buttons."ftblibrary:toggle/night".enabled` | `true` | `false` | Hide the shortcut for setting nighttime. |
 | `sidebar.buttons."ftblibrary:toggle/rain".enabled` | `true` | `false` | Hide the weather shortcut. |
 
+## FTB Quests
+
+The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links the five equipment advancements and the first research unlock. The [quest file](../pack/config/ftbquests/quests/data.json5) supplies the fields required by the pinned reader.
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `version` | `13` | `13` | Use the installed JSON5 format. |
+| `default_reward_team` | `false` | `false` | Keep personal rewards as the default. |
+| `default_consume_items` | `false` | `false` | Item checks keep the player’s equipment. |
+| `default_autoclaim_rewards` | `disabled` | `disabled` | Leave claiming under player control. |
+| `default_quest_shape` | `circle` | `circle` | Use the standard quest marker. |
+| `default_quest_disable_jei` | `false` | `false` | Keep access to recipe lookup. |
+| `drop_loot_crates` | `false` | `false` | Keep loot crates disabled. |
+
 ## FTB Ultimine
 
 [Server settings](../pack/config/ftbultimine-server.json5)

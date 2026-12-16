@@ -30,7 +30,7 @@ public final class GridLoginTest {
     private static final Map<UUID, Integer> screens = new LinkedHashMap<>();
     private static int ticks;
     private static boolean returning;
-    private static int recovered;
+    private static int recovered, reading;
     private static java.util.concurrent.CompletableFuture<Void> reloading;
 
     @SubscribeEvent
@@ -137,6 +137,7 @@ public final class GridLoginTest {
         if (!returning) {
             if (player == null || screens.get(first) != 2 || screens.get(second) != 2 || !player.connection.hasClientLoaded() ||
                     !server.getPlayerList().getPlayer(second).connection.hasClientLoaded()) return;
+            if (++reading < 80) return;
             if (reloading == null) {
                 reloading = server.reloadResources(server.getPackRepository().getSelectedIds());
                 return;

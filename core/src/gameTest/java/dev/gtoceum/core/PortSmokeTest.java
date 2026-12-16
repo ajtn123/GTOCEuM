@@ -224,7 +224,33 @@ public final class PortSmokeTest {
     }
 
     // GTOCore's plain items, with their tags, names and the items GregTech uses in place of its own.
+    private static void checkInsulation(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pig = helper.spawn(EntityType.PIG, new net.minecraft.core.BlockPos(1, 2, 1));
+        var pieces = List.of(GTOItems.HEAT_INSULATION_HELMET, GTOItems.HEAT_INSULATION_CHESTPLATE,
+                GTOItems.HEAT_INSULATION_LEGGINGS, GTOItems.HEAT_INSULATION_BOOTS);
+        var heat = level.damageSources().source(com.gregtechceu.gtceu.common.data.GTDamageTypes.HEAT);
+        var wave = dev.gtoceum.core.common.data.GTODamageTypes.getMachineHeatWaveDamageSource(pig,
+                net.minecraft.network.chat.Component.literal("Heater"), 800);
+        for (int i = 0; i < pieces.size(); i++) {
+            var stack = pieces.get(i).asStack();
+            var slot = stack.get(net.minecraft.core.component.DataComponents.EQUIPPABLE).slot();
+            pig.setItemSlot(slot, stack);
+            var ordinary = new LivingIncomingDamageEvent(pig, new DamageContainer(heat, 20));
+            var pulse = new LivingIncomingDamageEvent(pig, new DamageContainer(wave, 20));
+            NeoForge.EVENT_BUS.post(ordinary);
+            NeoForge.EVENT_BUS.post(pulse);
+            helper.assertTrue((i == 3 ? ordinary.isCanceled() : ordinary.getAmount() == 20 - 5 * (i + 1)) &&
+                    pulse.getAmount() == 20 - 3 * (i + 1) && stack.getDamageValue() == 2, "Insulation at " + slot);
+        }
+        var unrelated = new LivingIncomingDamageEvent(pig, new DamageContainer(level.damageSources().generic(), 10));
+        NeoForge.EVENT_BUS.post(unrelated);
+        helper.assertTrue(!unrelated.isCanceled() && unrelated.getAmount() == 10, "Insulation applies only to heat");
+        pig.discard();
+    }
+
     private static void checkItems(GameTestHelper helper) {
+        checkInsulation(helper);
         long items = BuiltInRegistries.ITEM.keySet().stream()
             .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
             .count();
@@ -303,6 +329,7 @@ public final class PortSmokeTest {
         FirstCircuitTest.recipes(helper);
         ComponentBatchTest.check(helper);
         GeneratedRecipeTest.check(helper);
+        if (ModList.get().isLoaded("ftbquests")) ResearchQuestTest.check(helper);
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
         for (int from = 2; from <= 8; from++) {

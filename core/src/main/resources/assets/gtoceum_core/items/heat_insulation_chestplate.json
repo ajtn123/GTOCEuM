@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtceu:item/hazmat_chestpiece",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 9201172
+      }
+    ]
+  }
+}

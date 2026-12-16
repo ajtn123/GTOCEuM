@@ -10,6 +10,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.ResearchQueue;
+import dev.gtoceum.core.api.research.ResearchOverview;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
@@ -35,15 +36,17 @@ public final class ResearchCommand {
     public static void register(RegisterCommandsEvent event) {
         var slot = Commands.argument("slot", IntegerArgumentType.integer(1));
         var info = Commands.literal("info");
+        var tree = Commands.literal("tree").executes(ctx -> ResearchOverview.send(ctx.getSource().getPlayerOrException()));
         for (var node : ResearchNode.values()) {
             slot.then(Commands.literal(node.getSerializedName()).executes(ctx -> change(ctx, node)));
+            tree.then(Commands.literal(node.getSerializedName()).executes(ctx ->
+                    ResearchOverview.send(ctx.getSource().getPlayerOrException(), node)));
             info.then(Commands.literal(node.getSerializedName()).executes(ctx -> details(ctx, node)));
         }
         int pages = Math.ceilDiv(ResearchNode.values().size(), PAGE_SIZE);
         event.getDispatcher().register(Commands.literal("gto_research").executes(ctx -> list(ctx, 1))
                 .then(Commands.literal("map").executes(ctx -> dev.gtoceum.core.api.research.SpaceProgressOverview.send(ctx.getSource().getPlayerOrException())))
-                .then(Commands.literal("tree").executes(ctx ->
-                        dev.gtoceum.core.api.research.ResearchOverview.send(ctx.getSource().getPlayerOrException())))
+                .then(tree)
                 .then(Commands.argument("page", IntegerArgumentType.integer(1, pages))
                         .executes(ctx -> list(ctx, IntegerArgumentType.getInteger(ctx, "page"))))
                 .then(info)

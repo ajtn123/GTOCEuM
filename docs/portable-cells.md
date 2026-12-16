@@ -2,7 +2,7 @@
 
 ## Decision and current state
 
-The pack uses AE2 portable cells for personal storage. Five personal advancements issue starter equipment. The built-in AE2 data pack contains the [advancements](../core/src/main/resources/ae_progression/data/gtoceum_core/advancement/issue) and their loot tables. When the FTB quest book is ready, link these milestones from it and keep a single reward source.
+The pack uses AE2 portable cells for personal storage. Five personal advancements issue starter equipment. The built-in AE2 data pack contains the [advancements](../core/src/main/resources/ae_progression/data/gtoceum_core/advancement/issue) and their loot tables. The [GreyTech chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) follows these advancements. The chapter has no item rewards of its own, so each player receives one copy per milestone.
 
 Upstream [Stone Age progression](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/StoneageChapter.java#L191) grants a personal backpack after the workbench and four leather. The [backpack chapter](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/BackpackChapter.java) emphasizes carrying construction materials. Preserve those benefits through equipment issued to each player. The GreyTech™ name follows the corporate theme of the upstream [Palm-Sized Bank](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/common/data/translation/GTOItemTooltips.java#L145).
 

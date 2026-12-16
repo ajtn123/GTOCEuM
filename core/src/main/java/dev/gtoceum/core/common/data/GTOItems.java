@@ -24,8 +24,6 @@
 //     MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
-//   HeatInsulationArmorItem: HEAT_INSULATION_HELMET, HEAT_INSULATION_CHESTPLATE, HEAT_INSULATION_LEGGINGS,
-//     HEAT_INSULATION_BOOTS.
 //   Item (custom): SHAPE_EXTRUDER_ROD_LONG, PHILOSOPHERS_STONE.
 //   ItemEntry<ComponentItem>[] (custom): MYSTERIOUS_BOOST_DRINK, LARGE_MYSTERIOUS_BOOST_DRINK.
 //   ItemEntry<TarotArcanum>[] (registerTarotArcanum): TAROT_ARCANUM.
@@ -658,6 +656,10 @@ public final class GTOItems {
     public static final ItemEntry<Item> SPIRIT_BONE = item("spirit_bone");
     public static final ItemEntry<Item> DRAGON_BONE = item("dragon_bone");
     public static final ItemEntry<Item> CHITIN = item("chitin");
+    public static final ItemEntry<Item> HEAT_INSULATION_HELMET = insulation("heat_insulation_helmet", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final ItemEntry<Item> HEAT_INSULATION_CHESTPLATE = insulation("heat_insulation_chestplate", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final ItemEntry<Item> HEAT_INSULATION_LEGGINGS = insulation("heat_insulation_leggings", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final ItemEntry<Item> HEAT_INSULATION_BOOTS = insulation("heat_insulation_boots", net.minecraft.world.item.equipment.ArmorType.BOOTS);
     public static final ItemEntry<Item> SPEED_UPGRADE_MODULE = upgrade("speed_upgrade_module", true);
     public static final ItemEntry<Item> ENERGY_UPGRADE_MODULE = upgrade("energy_upgrade_module", false);
     public static final ItemEntry<Item> DISPOSABLE_FILE = item("disposable_file");

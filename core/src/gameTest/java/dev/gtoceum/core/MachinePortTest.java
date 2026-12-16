@@ -2492,10 +2492,10 @@ public final class MachinePortTest {
             var ops = com.mojang.serialization.JsonOps.INSTANCE;
             var copy = ResearchQueue.CODEC.parse(ops, ResearchQueue.CODEC.encodeStart(ops, queue).getOrThrow()).getOrThrow();
             var restored = TeamResearch.CODEC.parse(ops, TeamResearch.CODEC.encodeStart(ops, history).getOrThrow()).getOrThrow();
-            var overview = dev.gtoceum.core.api.research.ResearchOverview.snapshot(restored, copy, team);
+            var overview = dev.gtoceum.core.api.research.ResearchOverview.snapshot(restored, copy, team).focused(node);
             var codec = dev.gtoceum.core.api.research.ResearchOverview.CODEC;
             var screen = codec.parse(ops, codec.encodeStart(ops, overview).getOrThrow()).getOrThrow();
-            helper.assertTrue(screen.nodes().size() == ResearchNode.values().size() && screen.slots().size() == 2 &&
+            helper.assertTrue(screen.focus().orElseThrow() == node && screen.nodes().size() == ResearchNode.values().size() && screen.slots().size() == 2 &&
                     screen.nodes().stream().anyMatch(e -> e.node() == node && e.work() == 4),
                     "The research screen receives team assignments and current computation");
             helper.assertTrue(copy.slots(team).size() == 2 && copy.bind(team, pos).target().orElseThrow() == node &&

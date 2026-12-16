@@ -68,6 +68,33 @@ public final class GridLoginClient {
                 if (++cellStep == 4) GtoceumCore.LOGGER.info("Portable cell screens passed");
             }
         }
+        if (cellStep == 4 && mc.screen == null && mc.player != null) {
+            var file = dev.ftb.mods.ftbquests.client.ClientQuestFile.getInstance();
+            if (file == null) return;
+            var task = file.getTask(0x4700000000000206L);
+            if (!(task instanceof dev.gtoceum.core.integration.ftb.ResearchTask)) return;
+            task.client().onButtonClicked(task, null, true);
+            cellStep++;
+        } else if (cellStep == 5 && mc.screen instanceof dev.gtoceum.core.client.ResearchScreen tree) {
+            var search = tree.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
+                    .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow();
+            String database = dev.gtoceum.core.api.research.ResearchNode.require("data_base").title().getString();
+            var selected = tree.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
+                    .map(net.minecraft.client.gui.components.Button.class::cast)
+                    .anyMatch(button -> button.getMessage().getString().startsWith("› " + database.substring(0, 1)));
+            if (!selected) throw new AssertionError("Research tree selection");
+            search.setValue("nothing_matches_this_text");
+            var next = tree.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
+                    .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow();
+            next.setValue("WETWARE_TECH");
+            if (tree.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
+                    .map(net.minecraft.client.gui.components.Button.class::cast)
+                    .noneMatch(button -> button.getMessage().getString().startsWith("› ")))
+                throw new AssertionError("Research search must select the matching row");
+            GtoceumCore.LOGGER.info("Research tree search passed");
+            cellStep++;
+            tree.onClose();
+        }
         if (mc.screen instanceof DisconnectedScreen) {
             if (attempts >= 2 || ticks % 40 != 0) {
                 if (attempts >= 2) mc.stop();

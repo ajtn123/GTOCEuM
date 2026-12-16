@@ -169,6 +169,13 @@ def port():
             declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
                                 f'amplifier("{item_id}", GTValues.{tier});')
             continue
+        if typ == 'HeatInsulationArmorItem':
+            item_id = string(args[0])
+            slot = field.removeprefix('HEAT_INSULATION_')
+            declare(field, item_id, f'insulation("{item_id}", net.minecraft.world.item.equipment.ArmorType.{slot})')
+            armor = {'HELMET': 'head', 'CHESTPLATE': 'chest', 'LEGGINGS': 'leg', 'BOOTS': 'foot'}[slot]
+            tags.setdefault(f'minecraft:{armor}_armor', []).append(item_id)
+            continue
         if typ == 'UpgradeModuleItem':
             item_id = string(args[0])
             speed = str(field == 'SPEED_UPGRADE_MODULE').lower()
@@ -312,6 +319,12 @@ def resources(ids, tags):
                  'heat_interface': 'minecraft:item/copper_ingot', 'heat_detector_cover': 'minecraft:item/comparator',
                  'grass_harvester': 'minecraft:item/iron_hoe', 'cover_inspector': 'minecraft:item/spyglass'}
     for item_id in ids:
+        if item_id.startswith('heat_insulation_'):
+            slot = item_id.removeprefix('heat_insulation_')
+            icon = {'helmet': 'headpiece', 'chestplate': 'chestpiece'}.get(slot, slot)
+            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model',
+                     'model': f'gtceu:item/hazmat_{icon}', 'tints': [{'type': 'minecraft:constant', 'value': 0x8C6614}]}})
+            continue
         if item_id in utilities:
             icon = utilities[item_id]
             out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': icon}})

@@ -217,6 +217,10 @@ src/main/resources/assets/gtoceum_core/items/happy_water_god_core.json
 src/main/resources/assets/gtoceum_core/items/hassium_seed_crystal.json
 src/main/resources/assets/gtoceum_core/items/heartofthesmogus.json
 src/main/resources/assets/gtoceum_core/items/heat_detector_cover.json
+src/main/resources/assets/gtoceum_core/items/heat_insulation_boots.json
+src/main/resources/assets/gtoceum_core/items/heat_insulation_chestplate.json
+src/main/resources/assets/gtoceum_core/items/heat_insulation_helmet.json
+src/main/resources/assets/gtoceum_core/items/heat_insulation_leggings.json
 src/main/resources/assets/gtoceum_core/items/heat_interface.json
 src/main/resources/assets/gtoceum_core/items/heavy_duty_plate_1.json
 src/main/resources/assets/gtoceum_core/items/heavy_duty_plate_2.json
@@ -1198,3 +1202,7 @@ src/main/resources/data/gtoceum_core/tags/item/algae.json
 src/main/resources/data/gtoceum_core/tags/item/algae_fiber.json
 src/main/resources/data/gtoceum_core/tags/item/organ_heart.json
 src/main/resources/data/gtoceum_core/tags/item/vein_essence.json
+src/main/resources/data/minecraft/tags/item/chest_armor.json
+src/main/resources/data/minecraft/tags/item/foot_armor.json
+src/main/resources/data/minecraft/tags/item/head_armor.json
+src/main/resources/data/minecraft/tags/item/leg_armor.json

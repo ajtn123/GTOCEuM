@@ -37,6 +37,22 @@ file = "config/ftblibrary-client.json5"
 hash = "8dd6c3cae6d617e57e5b44cd801a98c349809091a89cd3589f8b513efda047f4"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/greytech.json5"
+hash = "fc6842cf96994baf5d9c535ea1f89313101f8db0ce58fa2152a208346a337238"
+
+[[files]]
+file = "config/ftbquests/quests/data.json5"
+hash = "6af11f605a314572bbf0d3f9cfcfc3acca74ae3e1da931c45296281306bc8ae9"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/greytech.json5"
+hash = "3cdbb2b4ad7bfb9a4f0425d2cd0aebc340689b0d55fc72f7b14157a0adc3e654"
+
+[[files]]
+file = "config/ftbquests/quests/lang/zh_cn/greytech.json5"
+hash = "7414eb1a40d0fa5bc5b24bf0c289cb9a4fc0f9ea7698319a1308994e2325a8f9"
+
+[[files]]
 file = "config/ftbultimine-server.json5"
 hash = "b4eb05889cd44acd01afe8987fb508c868fb9dafc7684040a66feceef31e334f"
 

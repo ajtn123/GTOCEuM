@@ -79,12 +79,18 @@ fluid:
   gtoceum_core:
     cryo_fuel: "Cryogenic Rocket Fuel"
 
+ftbquests:
+  task:
+    gtoceum_core:
+      research: "Research technology"
+
 ftbultimine:
   shape:
     gtoceum_core:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  insulation: "Each piece reduces GregTech heat damage by 25% and machine heat wave damage by 15%. Protection costs durability."
   utilities:
     air_vent: "Collects 200 mB of local air each second while this face is unobstructed."
     heat_interface: "Connect this face to a heater or heat pipe. Capacity increases with machine tier."
@@ -367,7 +373,10 @@ gtoceum_core:
     points_pending: "Submit missing research points"
     work: "Base work %s CWU · after scanning %s CWU"
     record: "Record this recipe on %s, then insert it into a data hatch"
-    command: "View team progress with /gto_research tree"
+    command: "Open /gto_research tree %s for team progress"
+    search: "Search name or ID"
+    no_match: "No matches"
+    compute_pending: "Can compute now. Points still needed."
     all: "All technologies"
     cancel: "Cancel job"
     carrier: "Carrier %s"

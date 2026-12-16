@@ -65,7 +65,7 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
                     Component.translatable("gtoceum_core.research.tag." + tag.getSerializedName()).append(" " + points))));
             if (ResearchTemplate.requiresTemplate(recipe))
                 tooltip.addLine(Text.lang("gtoceum_core.tree.record", ResearchTemplate.carrier(node).getHoverName()));
-            tooltip.addLine(Text.lang("gtoceum_core.tree.command"));
+            tooltip.addLine(Text.lang("gtoceum_core.tree.command", node.getSerializedName()));
             widget.textComponents.child(Text.of(getTooltips()).asWidget().tooltip(tooltip));
         };
     }

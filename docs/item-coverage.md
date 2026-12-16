@@ -14,3 +14,15 @@ The normal preset uses GregTech Modern, AE2 and the installed space mods alongsi
 | Heat Detector | Assemble two steel plates and red alloy dust with circuit 18. Place on a thermal machine, heat hatch or machine with an interface. | Emits a strength of 0–15. A screwdriver inverts the signal. A disabled detector emits zero. |
 
 Run `./dev.ps1 verify-core gto_utility_covers` to exercise the live network, machine recipe condition, directional signal, blocked intake, filtered transfer and canceled harvest. The temporary icons use existing Minecraft and GregTech models. The [machine coverage review](machine-coverage.md) describes the travel staff, charger covers, permanent upgrades, power amplifiers and monitoring tools.
+
+## Equipment and special blocks
+
+| Group | Normal-preset behavior | Evidence |
+| --- | --- | --- |
+| Heat insulation | Surround each chainmail piece with four brown wool, a dust of asbestos and three stone plates. Each correct slot reduces GregTech heat by 25% and machine heat waves by 15%. Four pieces block heat and absorb 60% of a heat wave. Each use costs durability. | `gto_items` checks each slot, damage, wear and unrelated damage. |
+| Advanced armor | Use the Equipment Foundry for batteries, movement and flight. A Stellaris oxygen helmet works with NanoMuscle and QuarkTech. The Saturn Ring and Solar Surface consume chestplate EU. Warden armor requires the removed Deeper and Darker. The port retains powered flight and World of Silence progression. Unlimited phasing and Otherside access are excluded. | [Transportation](transportation.md), [space hazards](core-port.md) and `SpaceTravelTest` |
+| Batteries and energy storage | Five MAX batteries and the ultimate drone battery use GregTech electric components. The charger checks the actual ME grid. ME arrays store surplus EU. Their old tower parts do not create a wireless network. | `EquipmentStorageTest` and `GridLoginTest` |
+| Research and survey media | Scanner, crystal upload and template handlers own the data on the stack. Blank dimension records fail the void rigs. Component and element programs select exact outputs. | `MachinePortTest`, `SpaceProgressionTest` and `GeneratedRecipeTest` |
+| Industrial materials | Tool durability controls disposable batches. Rotor materials determine electrochemical half reactions. GregTech handles ordinary tool, wire, pipe, recycling and polarizing forms. | [Recipe parity](recipe-parity.md) and `GeneratedRecipeTest` |
+| Controller and display interaction | The terminal forms structures from carried and permitted storage. Anchors, personal crafting storage, drawer and vault controllers, performance monitors and optical networks have dedicated interactions. The pack uses GT fluid pipes, ME transfers and bounded heat pipes. | [Machine coverage](machine-coverage.md), `UtilityMachinesTest`, `VaultTest`, `HeatNetworkTest` and `PortableSupplyTest` |
+| Biology | The heart and cell components support incubation and power generation. The pack omits implanted organ equipment and uses a Bioware Processor for the corresponding research scan. | [Research audit](research-audit.md) and `OscillationTest` |

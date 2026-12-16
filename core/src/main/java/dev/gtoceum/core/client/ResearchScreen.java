@@ -9,6 +9,7 @@ import dev.gtoceum.core.api.research.ResearchTemplate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -20,6 +21,8 @@ public final class ResearchScreen extends Screen {
     private Entry selected;
     private int page, slot, rows, left, top, split, right, bottom;
     private boolean ready;
+    private String query = "";
+    private EditBox search;
 
     private ResearchScreen(ResearchOverview view) {
         super(label("title"));
@@ -31,7 +34,10 @@ public final class ResearchScreen extends Screen {
         if (view.nodes().isEmpty()) return;
         var client = Minecraft.getInstance();
         var next = new ResearchScreen(view);
-        if (client.screen instanceof ResearchScreen old) {
+        if (view.focus().isPresent()) {
+            next.selected = next.entry(view.focus().get());
+        } else if (client.screen instanceof ResearchScreen old) {
+            next.query = old.query;
             next.selected = next.entry(old.selected.node());
             next.ready = old.ready && next.available(next.selected);
             next.slot = Math.min(old.slot, Math.max(0, view.slots().size() - 1));
@@ -67,12 +73,16 @@ public final class ResearchScreen extends Screen {
     }
 
     private List<Entry> visible() {
-        return ready ? view.nodes().stream().filter(this::available).toList() : view.nodes();
+        String term = query.strip().toLowerCase(java.util.Locale.ROOT);
+        return view.nodes().stream().filter(e -> !ready || available(e))
+                .filter(e -> term.isEmpty() || e.node().getSerializedName().contains(term) ||
+                        name(e.node()).getString().toLowerCase(java.util.Locale.ROOT).contains(term)).toList();
     }
 
     private void select(Entry e) {
         selected = e;
         if (!available(e)) ready = false;
+        if (!visible().contains(e)) query = "";
         rebuildWidgets();
     }
 
@@ -85,14 +95,29 @@ public final class ResearchScreen extends Screen {
         right = left + w;
         bottom = top + h;
         split = left + w * 2 / 5;
-        rows = Math.max(1, (h - 79) / 19);
+        rows = Math.max(1, (h - 99) / 19);
         var list = visible();
         page = Math.max(0, list.indexOf(selected)) / rows;
-        int x = left + 5, y = top + 26, col = split - x - 4;
+        int x = left + 5, y = top + 47, col = split - x - 4;
+        search = new EditBox(font, x, top + 26, col, 17, label("search"));
+        search.setMaxLength(100);
+        search.setHint(label("search"));
+        search.setValue(query);
+        search.setResponder(value -> {
+            int cursor = search.getCursorPosition();
+            query = value;
+            var matches = visible();
+            if (!matches.isEmpty() && !matches.contains(selected)) selected = matches.getFirst();
+            rebuildWidgets();
+            setFocused(search);
+            search.setCursorPosition(Math.min(cursor, query.length()));
+        });
+        addRenderableWidget(search);
         button(x, top + 4, col, label(ready ? "ready" : "all"), () -> {
             ready = !ready;
-            if (visible().isEmpty()) ready = false;
-            select(visible().getFirst());
+            var matches = visible();
+            if (matches.isEmpty()) rebuildWidgets();
+            else select(matches.getFirst());
         });
         for (var e : list.stream().skip((long) page * rows).limit(rows).toList()) {
             var title = Component.literal(e == selected ? "› " : e.unlocked() ? "✓ " : available(e) ? "+ " : "· ")
@@ -101,8 +126,10 @@ public final class ResearchScreen extends Screen {
             y += 19;
         }
         int pages = Math.ceilDiv(list.size(), rows);
-        button(x, bottom - 51, 23, Component.literal("<"), () -> select(list.get(Math.floorMod(page - 1, pages) * rows)));
-        button(split - 27, bottom - 51, 23, Component.literal(">"), () -> select(list.get((page + 1) % pages * rows)));
+        if (pages > 1) {
+            button(x, bottom - 51, 23, Component.literal("<"), () -> select(list.get(Math.floorMod(page - 1, pages) * rows)));
+            button(split - 27, bottom - 51, 23, Component.literal(">"), () -> select(list.get((page + 1) % pages * rows)));
+        }
         int start = split + 6, end = right - 6;
         button(end - 21, top + 4, 21, Component.literal("×"), this::onClose);
         button(end - 102, top + 4, 78, label("refresh"), () -> command("tree"));
@@ -138,19 +165,25 @@ public final class ResearchScreen extends Screen {
         g.fill(split, top + 25, right - 1, bottom - 28, 0xff122232);
         int x = split + 7, y = top + 30, w = right - x - 7;
         int white = 0xffebf5fc, teal = 0xff70edcd, grey = 0xffabbdcb;
-        g.text(font, (page + 1) + " / " + Math.ceilDiv(visible().size(), rows), left + 35, bottom - 46, grey);
+        int pages = Math.ceilDiv(visible().size(), rows);
+        if (pages == 0) g.text(font, label("no_match"), left + 6, top + 52, grey);
+        else g.text(font, (page + 1) + " / " + pages, left + 35, bottom - 46, grey);
         if (view.slots().isEmpty()) g.text(font, label("no_center"), left + 8, bottom - 19, grey);
         g.text(font, font.plainSubstrByWidth(title.getString(), w - 103), x, top + 9, white);
         var n = selected.node();
         var lines = new java.util.ArrayList<Component>();
         lines.add(name(n));
+        boolean missing = n.requirements().values().entrySet().stream()
+                .anyMatch(e -> view.points().get(e.getKey()) < e.getValue());
         lines.add(label(selected.unlocked() ? "done" :
                 n.prerequisites().stream().anyMatch(parent -> !entry(parent).unlocked()) ? "parents_pending" :
-                available(selected) ? "ready" : "points_pending"));
+                available(selected) ? (missing ? "compute_pending" : "ready") : "points_pending"));
         lines.add(Component.literal(selected.work() + " / " + selected.required() + " CWU"));
         for (var need : n.requirements().values().entrySet()) {
             lines.add(Component.translatable("gtoceum_core.research.tag." + need.getKey().getSerializedName())
-                    .append(" " + view.points().get(need.getKey()) + " / " + need.getValue()));
+                    .append(" " + view.points().get(need.getKey()) + " / " + need.getValue())
+                    .withStyle(view.points().get(need.getKey()) < need.getValue()
+                            ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.GREEN));
         }
         lines.add(label(selected.scanned() ? "scanned" : "scan", n.scanName()));
         lines.add(label("carrier", ResearchTemplate.carrier(n).getHoverName()));

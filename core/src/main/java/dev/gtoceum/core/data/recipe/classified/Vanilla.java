@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 52 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 48 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -275,6 +275,10 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uv_raybeam_generator"), new ItemStack(GTOMachines.BEAM_GENERATOR[GTValues.UV].asItem()), "ABA", "CDC", "EFE", 'A', CustomTags.UHV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTMaterials.Glowstone), 'C', GTItems.EMITTER_UV.asItem(), 'D', GTMachines.HULL[GTValues.UV].asItem(), 'E', new MaterialEntry(TagPrefix.plate, GTMaterials.Darmstadtium), 'F', GTOBlocks.OPTICAL_RESONANCE_CHAMBER.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("heat_valve"), new ItemStack(GTOMachines.HEAT_VALVE.asItem()), "ABA", "CDC", "ABA", 'A', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Invar), 'B', Items.COMPARATOR, 'C', Items.REPEATER, 'D', GTBlocks.MACHINE_CASING_LV.asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("heat_insulation_helmet"), new ItemStack(GTOItems.HEAT_INSULATION_HELMET.asItem()), "ABA", "CDC", "ACA", 'A', Items.BROWN_WOOL, 'B', new MaterialEntry(TagPrefix.dust, GTMaterials.Asbestos), 'C', new MaterialEntry(TagPrefix.plate, GTMaterials.Stone), 'D', Items.CHAINMAIL_HELMET);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("heat_insulation_chestplate"), new ItemStack(GTOItems.HEAT_INSULATION_CHESTPLATE.asItem()), "ABA", "CDC", "ACA", 'A', Items.BROWN_WOOL, 'B', new MaterialEntry(TagPrefix.dust, GTMaterials.Asbestos), 'C', new MaterialEntry(TagPrefix.plate, GTMaterials.Stone), 'D', Items.CHAINMAIL_CHESTPLATE);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("heat_insulation_leggings"), new ItemStack(GTOItems.HEAT_INSULATION_LEGGINGS.asItem()), "ABA", "CDC", "ACA", 'A', Items.BROWN_WOOL, 'B', new MaterialEntry(TagPrefix.dust, GTMaterials.Asbestos), 'C', new MaterialEntry(TagPrefix.plate, GTMaterials.Stone), 'D', Items.CHAINMAIL_LEGGINGS);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("heat_insulation_boots"), new ItemStack(GTOItems.HEAT_INSULATION_BOOTS.asItem()), "ABA", "CDC", "ACA", 'A', Items.BROWN_WOOL, 'B', new MaterialEntry(TagPrefix.dust, GTMaterials.Asbestos), 'C', new MaterialEntry(TagPrefix.plate, GTMaterials.Stone), 'D', Items.CHAINMAIL_BOOTS);
     }
 
     private static void addUpg(Item input, ItemStack output) {

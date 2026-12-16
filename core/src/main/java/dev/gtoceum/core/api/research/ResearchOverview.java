@@ -14,7 +14,8 @@ import java.util.List;
 import java.util.UUID;
 
 /** Only the requesting team's visible progress travels to the client. Queue edits use the existing commands. */
-public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<Slot> slots) implements CustomPacketPayload {
+public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<Slot> slots,
+                               java.util.Optional<ResearchNode> focus) implements CustomPacketPayload {
     public record Slot(String location, java.util.Optional<ResearchNode> target) {
         static final Codec<Slot> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("location").forGetter(Slot::location),
@@ -34,7 +35,8 @@ public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<Sl
     public static final Codec<ResearchOverview> CODEC = RecordCodecBuilder.create(i -> i.group(
             Entry.CODEC.listOf().fieldOf("nodes").forGetter(ResearchOverview::nodes),
             ResearchPoints.CODEC.fieldOf("points").forGetter(ResearchOverview::points),
-            Slot.CODEC.listOf().fieldOf("slots").forGetter(ResearchOverview::slots)).apply(i, ResearchOverview::new));
+            Slot.CODEC.listOf().fieldOf("slots").forGetter(ResearchOverview::slots),
+            ResearchNode.CODEC.optionalFieldOf("focus").forGetter(ResearchOverview::focus)).apply(i, ResearchOverview::new));
 
     @Override public Type<ResearchOverview> type() { return TYPE; }
 
@@ -48,13 +50,22 @@ public record ResearchOverview(List<Entry> nodes, ResearchPoints points, List<Sl
                 n.requiredWork(history, team), history.scanned(team, n.discoveryKey()), n.unlocked(history, team))).toList();
         var slots = queue.slots(team).stream().map(s -> new Slot(s.position().dimension().identifier() + " " +
                 s.position().pos().toShortString(), s.target())).toList();
-        return new ResearchOverview(entries, history.points(team), slots);
+        return new ResearchOverview(entries, history.points(team), slots, java.util.Optional.empty());
+    }
+
+    public ResearchOverview focused(ResearchNode node) {
+        return new ResearchOverview(nodes, points, slots, java.util.Optional.of(node));
     }
 
     public static int send(ServerPlayer player) {
+        return send(player, null);
+    }
+
+    public static int send(ServerPlayer player, ResearchNode focus) {
         var team = TeamResearch.team(player.getUUID());
         if (team == null) return 0;
-        PacketDistributor.sendToPlayer(player, snapshot(TeamResearch.get(player.level()), ResearchQueue.get(player.level()), team));
+        var view = snapshot(TeamResearch.get(player.level()), ResearchQueue.get(player.level()), team);
+        PacketDistributor.sendToPlayer(player, focus == null ? view : view.focused(focus));
         return 1;
     }
 }

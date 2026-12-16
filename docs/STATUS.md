@@ -4,6 +4,8 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+The [survival route](survival-progression.md) separates fresh-world checks from the 18 production bills and the deferred magic scenario. The normal-preset gameplay reviews cover [portable cells](portable-cells.md), [machine omissions](machine-coverage.md), [special items and blocks](item-coverage.md), [GregTech recipe parity](recipe-parity.md) and [team research](research-audit.md). The GreyTech chapter links five personal grants and one team research unlock. The rest of the quest book remains future work.
+
 Both pack profiles passed the [fresh-world crafting check](survival-progression.md) on seeds 271828 and 314159.
 
 Five personal advancements award [GreyTech™ standard issue cells](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
@@ -18,7 +20,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and both staged packs passed 118 GameTests. Core emitted 9,541 recipe IDs. The stable pack retained 9,776 and the Stellaris development profile retained 9,779 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and both staged packs passed 119 GameTests. Core emitted 10,099 recipe IDs. The stable pack retained 10,334 and the Stellaris development profile retained 10,337 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The two packs also derived 1,883 disassembly recipes each after loading. These are counted separately from core recipe emissions. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
@@ -32,7 +34,7 @@ The [early industry batch](machine-coverage.md#early-industry-and-bulk-processin
 
 The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switches, on-site coolant processing and two separate ME energy networks owned by one player. The dedicated server reopens the same world in a second process and checks ME array reconnection and charge, mixed vault contents and Dyson launch count and damage. It restores a paid AE2 craft with storage disconnected, checks delivery after reconnection and repairs a processing array interrupted after seven ticks and checks that four paid macerations return exactly 32 seeds.
 
-The [P2 survival checks](BLOCKERS.md#p2-survival-progression-checks) cover ULV components, glass, fibers, catalysts, ceramics, superconductor bases, tiered machine crafting and the first Moon launch equipment. The stable audit checks 32,749 recipes. It found 7,175 without a demonstrated ingredient route, including 147 assemblies. The [535 classified missing inputs](supply-sources.md) include 518 ore variants.
+The [P2 survival checks](BLOCKERS.md#p2-survival-progression-checks) cover ULV components, glass, fibers, catalysts, ceramics, superconductor bases, tiered machine crafting and the first Moon launch equipment. The stable audit checks 33,307 recipes. It found 7,191 without a demonstrated ingredient route, including 147 assemblies. The [535 classified missing inputs](supply-sources.md) include 518 ore variants.
 
 The [survival audit](survival-progression.md#from-steam-to-the-endgame) checks 18 builds using the staged pack's own recipes, world sources, machines, travel requirements, power, scans and research gates. With no grants it reaches the first elevator, 109 of 359 assemblies, 129 nodes, 84 scan targets and every installed destination. Supplying nine deferred magic inputs in the audit reaches all 359 assemblies and 153 technologies and scan targets. Both profiles classify 324 other core jobs with no demonstrated route. No uninterrupted end-to-end playthrough has been performed.
 
@@ -42,9 +44,9 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | --- | --- |
 | [Space and world generation](forks/stellaris.md) | Expand seed coverage and run long multiplayer extraction soaks. The dedicated test produces a researched LuV motor on the elevator. |
 | Space travel and survival | The staged test crafts [first-flight equipment](core-port.md#first-moon-flight) from sample ingredients. The client verifies discovery, elevator controls and the rocket round trip with supplied equipment. Check resource gathering and tier 1 oxygen endurance in a fresh world and add quest guidance. |
-| [Research](core-port.md#research) | Trace high-tier ingredient supply and add scan targets as the corresponding equipment becomes available. |
+| [Research](research-audit.md) | The normal preset has 153 audited nodes. Extend the GreyTech chapter with guidance for the later unlocks. |
 | [Machine framework](core-port-machines.md) | The [machine review](machine-coverage.md) covers every skipped definition and builder method. Revisit optional trading, arcade games and client displays with the quest and UI work. |
-| [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |
+| [Recipe and content coverage](core-port-recipes.md) | See [recipe parity](recipe-parity.md) and [item behavior](item-coverage.md). Remaining optional content includes the deferred magic routes and unverified salvage sources. |
 | [AE2 and automation](core-ae.md) | Review optional add-on recipes and cable parts. The tiered block interfaces accept long stock quantities. |
 | [ME power and wireless systems](core-port.md#wireless-energy) | Combine the separate player login, chunk unload and optical load checks in longer release tests. |
 | [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |

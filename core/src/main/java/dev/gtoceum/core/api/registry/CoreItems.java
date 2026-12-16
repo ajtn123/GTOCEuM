@@ -110,6 +110,13 @@ public final class CoreItems {
                 .register();
     }
 
+    public static ItemEntry<Item> insulation(String id, net.minecraft.world.item.equipment.ArmorType slot) {
+        return REGISTRATE.item(id, Item::new)
+                .properties(p -> p.humanoidArmor(net.minecraft.world.item.equipment.ArmorMaterials.CHAINMAIL, slot))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.insulation")))
+                .register();
+    }
+
     public static ItemEntry<ComponentItem> fieldTool(String id) {
         var item = REGISTRATE.item(id, ComponentItem::new);
         switch (id) {

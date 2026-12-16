@@ -1,0 +1,85 @@
+{
+  "id": "4700000000000001",
+  "group": "",
+  "filename": "greytech",
+  "order_index": 0,
+  "quests": [
+    {
+      "id": "4700000000000101",
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000000201",
+          "type": "advancement",
+          "advancement": "gtoceum_core:issue/workbench",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "4700000000000102",
+      "x": 1.5,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000000202",
+          "type": "advancement",
+          "advancement": "gtoceum_core:issue/leather",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "4700000000000103",
+      "x": 3.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000000203",
+          "type": "advancement",
+          "advancement": "gtoceum_core:issue/bronze",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "4700000000000104",
+      "x": 4.5,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000000204",
+          "type": "advancement",
+          "advancement": "gtoceum_core:issue/steam",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "4700000000000105",
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000000205",
+          "type": "advancement",
+          "advancement": "gtoceum_core:issue/multiblock",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "4700000000000106",
+      "x": 7.5,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000000206",
+          "type": "gtoceum_core:research",
+          "node": "data_base"
+        }
+      ]
+    }
+  ]
+}

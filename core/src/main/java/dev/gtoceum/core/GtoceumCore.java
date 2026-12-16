@@ -101,6 +101,9 @@ public final class GtoceumCore {
         modBus.addListener(EventPriority.HIGH, false, PostMaterialEvent.class, GTOTagPrefix::modifyGregTechPrefixes);
         // GregTech's recipe types read their slot limits only when recipes and machines use them
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(RecipeTypeModify::init));
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbquests"))
+            modBus.addListener(FMLCommonSetupEvent.class, event ->
+                    event.enqueueWork(dev.gtoceum.core.integration.ftb.ResearchTask::register));
         LOGGER.info("GTOCEuM Core initialized");
     }
 

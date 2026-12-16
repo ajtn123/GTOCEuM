@@ -76,6 +76,8 @@ def main():
             output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
+            if 'Research tree search passed' not in text:
+                raise RuntimeError(f'Missing research screen check in {output}')
             if 'Portable cell screens passed' not in text:
                 raise RuntimeError(f'Missing portable cell screens in {output}')
             screen_checks += text.count('Portable cell screens passed')
