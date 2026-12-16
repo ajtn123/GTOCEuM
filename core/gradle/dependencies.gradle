@@ -88,6 +88,7 @@ dependencies {
     gameTestCompileOnly inventory
     compileOnly packPin('curios').dependency
     gameTestCompileOnly packPin('curios').dependency
+    gameTestCompileOnly packPin('jei').dependency
     gameTestCompileOnly packPin('farmers-delight-neoforged').dependency
     gameTestCompileOnly packPin('apothic-enchanting').dependency
     gameTestCompileOnly packPin('ex-pattern-provider').dependency

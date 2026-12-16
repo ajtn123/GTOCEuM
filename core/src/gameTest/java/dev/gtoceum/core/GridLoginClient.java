@@ -22,14 +22,34 @@ public final class GridLoginClient {
     private static boolean checkingSkins(Minecraft mc) {
         if (attempts != 1 || pauseTicks < 45 || skinIndex >= SkinFixture.BLOCKS.size()) return false;
         if (mc.player == null || mc.level == null || mc.gameMode == null) return true;
+        int scale = (mc.getUser().getName().equals("GridWest") ? 1 : 2)
+                + (mc.getWindow().getHeight() == 1080 ? 2 : 0);
+        if (mc.screen instanceof mezz.jei.api.runtime.IRecipesGui) {
+            if (++skinTicks == 35) {
+                if (mc.getWindow().getGuiScale() != scale || mc.screen.width != mc.getWindow().getGuiScaledWidth())
+                    throw new AssertionError("Unexpected recipe screen scale");
+                capture(mc, skinIndex == 3 ? "jei-crafting" : "jei-brewing");
+            }
+            if (skinTicks == 40) mc.screen.onClose();
+            return true;
+        }
         var pos = SkinFixture.position(mc.getUser().getName().equals("GridEast") ? 48 : 64, skinIndex);
         if (skinTicks == 0) {
             if (mc.screen != null || !mc.level.getBlockState(pos).is(SkinFixture.BLOCKS.get(skinIndex))) return true;
+            // Some clients round the configured GUI scale up to an even number.
+            mc.getWindow().setGuiScale(scale);
             mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
                     new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), net.minecraft.core.Direction.UP, pos, false));
             skinTicks++;
         } else if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
             if (++skinTicks == 15) capture(mc, "skin-" + skinIndex);
+            if ((skinIndex == 3 || skinIndex == 4) && skinTicks == 20) {
+                var runtime = appeng.client.integrations.jei.JEIPlugin.instance();
+                var type = skinIndex == 3 ? mezz.jei.api.constants.RecipeTypes.CRAFTING
+                        : mezz.jei.api.constants.RecipeTypes.BREWING;
+                runtime.getRecipesGui().showTypes(java.util.List.of(type));
+                return true;
+            }
             if (skinIndex == 1) {
                 if (skinTicks == 20) appeng.integration.abstraction.ItemListMod.setSearchText("diamond");
                 if (skinTicks == 35) capture(mc, "jei-search");
@@ -40,6 +60,7 @@ public final class GridLoginClient {
                 mc.screen.onClose();
                 skinTicks = 0;
                 skinIndex++;
+                if (skinIndex == SkinFixture.BLOCKS.size()) mc.resizeGui();
             }
         }
         return true;
@@ -74,6 +95,9 @@ public final class GridLoginClient {
         }
         if (attempts == 0 && dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen)) {
             if (mc.screen instanceof TitleScreen || mc.screen.isPauseScreen()) throw new AssertionError("Title menu");
+            if (titleTicks == 0 && mc.options.overrideWidth > 0 && mc.options.overrideHeight > 0) {
+                mc.getWindow().setWindowed(mc.options.overrideWidth, mc.options.overrideHeight);
+            }
             if (titleTicks == 45) return true; // Wait for the UI thread.
             if (++titleTicks == 40) capture(mc, "main-menu");
             if (titleTicks == 45) clickMenu(mc, "options.title");

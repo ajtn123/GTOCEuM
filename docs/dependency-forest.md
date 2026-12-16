@@ -6,7 +6,7 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `a30fa92d4ffb`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
+Pack index `10ab95b6eba6`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
 
 ## Client forest
 
@@ -183,9 +183,8 @@ toastcontrol
 toolbelt
 world_of_silence
 xaerominimap
-└── + xaerolib
 xaeroworldmap
-└── xaerolib
+└── + xaerolib
 ```
 
 ## Client lookup
@@ -326,7 +325,7 @@ xaeroworldmap
 | World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.5.0-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
-| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaerominimap-neoforge-26.1.2-26.6.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
+| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
 
 ## Server forest
 

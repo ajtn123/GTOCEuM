@@ -12,6 +12,10 @@ The staging script checks resource pack pins and installs their ZIP files on cli
 
 Compare `GridEast-skin-1.png` with `GridEast-jei-search.png` for the same red shulker before and during a diamond search. The blue shulker capture follows clearing the query. Check that JEI retains the search bar and hides the item grid when the query is empty.
 
+Edit the JEI sprites under `resources/cozyui-sequent/assets/jei/textures/gui/sprites/`. Run `./scripts/stage-pack.ps1` after asset edits to rebuild `client/resourcepacks/cozyui-sequent.zip`. Existing clients retain their pack selection. Enable the overlay above CozyUI+ and reload resources with F3+T. The login fixture also captures `jei-crafting` and `jei-brewing` at GUI scales 2 (GridEast) and 1 (GridWest). Run the login fixture separately from other Gradle runs.
+
+Use `./dev.ps1 verify-logins --1080p` for native 1920 × 1080 screenshots at GUI scales 4 (GridEast) and 3 (GridWest). The fixture checks the PNG dimensions and saves these captures with a `-1080p.png` suffix.
+
 Check the `minecraft:textures/atlas/gui.png-atlas` size in the client log when changing UI packs. The 26.1.2 menu test logged 8192 × 8192 before CozyUI+ and the login clients logged 16384 × 16384 with no-fonts 1.11. This comparison measures atlas dimensions only. Check actual GPU memory and frame times on lower-end clients before release.
 
 ## Check survival routes

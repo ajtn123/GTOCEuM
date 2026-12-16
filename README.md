@@ -42,6 +42,7 @@ $runRoot = .\scripts\stage-pack.ps1
 - `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. Files ported from GTOCore keep GTOCore's license, stated in each file. [GTOCore port](docs/core-port.md)
 - `lib/` builds GTOCEuM Lib, the home for ports from GregTech Odyssey's GTOUtils, GTORenders and DataSyncLib. Each file states its license. It is empty until a feature is needed. [Licensing](lib/README.md#licensing)
 - `localization/` holds the language files of everything this repository builds, one folder per namespace. [Localization](localization/README.md)
+- `resources/` holds independently developed resource packs. The [cozyui-sequent](https://github.com/ajtn123/cozyui-sequent) submodule supplies the JEI overlay. Staging builds a client ZIP from its working tree. Third-party pins stay in `pack/resourcepacks/`.
 - `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)
 - `mods/` holds dependency forks as they enter development, and add-ons that may be released on their own, such as Stellaris: Far Orbits (`mods/stellaris-far-orbits`), which adds GTO's destinations to Stellaris.
 - Git ignores `local/`, which holds port plans, workstation tools and reference checkouts under `local/original/`.

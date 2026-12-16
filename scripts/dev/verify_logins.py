@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Start a private disposable server and two real development clients on loopback."""
+import argparse
 import hashlib
 import shutil
 import socket
+import struct
 import subprocess
 import tempfile
 import time
@@ -20,6 +22,9 @@ def wait_for(process, log, marker, timeout):
 
 
 def main():
+    parser = argparse.ArgumentParser(prog='dev.ps1 verify-logins')
+    parser.add_argument('--1080p', dest='full_hd', action='store_true', help='Capture 1920×1080 at GUI scales 3 and 4')
+    full_hd = parser.parse_args().full_hd
     profile = ROOT / 'local/pack-runs' / hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
     if 'eula=true' not in eula.read_text().splitlines():
@@ -45,8 +50,11 @@ def main():
                 if name == 'GridWest':
                     (work / 'config/gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
+                scale = (1 if name == 'GridWest' else 2) + (2 if full_hd else 0)
+                size = 'overrideWidth:1920\noverrideHeight:1080\n' if full_hd else ''
                 (work / 'options.txt').write_text(
                     (ROOT / 'pack/options.txt').read_text().rstrip() + '\n'
+                    f'{size}guiScale:{scale}\n'
                     'key_key.ae2.portable_item_cell:key.keyboard.f22\n'
                     'key_key.ae2.portable_fluid_cell:key.keyboard.f23\n'
                     'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
@@ -74,12 +82,22 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu', 'jei-search', *(f'skin-{i}' for i in range(6))):
-                shutil.copyfile(root / name / 'client/screenshots' / f'{menu}.png', LOGS / f'{name}-{menu}.png')
+            for menu in ('main-menu', 'pause-menu', 'jei-search', 'jei-crafting', 'jei-brewing',
+                         *(f'skin-{i}' for i in range(6))):
+                capture = root / name / 'client/screenshots' / f'{menu}.png'
+                suffix = '-1080p' if full_hd else ''
+                if full_hd:
+                    with capture.open('rb') as png:
+                        width, height = struct.unpack('>II', png.read(24)[16:24])
+                    if (width, height) != (1920, 1080):
+                        raise RuntimeError(f'Expected 1920x1080, got {width}x{height} in {capture}')
+                shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
             output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
             if 'Loaded 21 container skins' not in text or 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'CozyUI+ container rules did not load in {output}')
+            if 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text:
+                raise RuntimeError(f'Missing CozyUI Sequent overlay in {output}')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
             if 'Research tree search passed' not in text:
                 raise RuntimeError(f'Missing research screen check in {output}')

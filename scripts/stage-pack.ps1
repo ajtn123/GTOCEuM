@@ -152,6 +152,33 @@ $failures = $activePins | ForEach-Object -Parallel {
 } -ThrottleLimit 8
 if ($failures) { throw ($failures -join [Environment]::NewLine) }
 
+# Package authored resource packs from their working trees, including local artwork edits.
+# Keep Git, development tools and unrelated local files out of the client distribution.
+$localResources = @()
+if (-not $SkipLocalMods) {
+    foreach ($name in @('cozyui-sequent')) {
+        $source = Join-Path $workspace "resources/$name"
+        if (!(Test-Path -LiteralPath "$source/pack.mcmeta" -PathType Leaf)) {
+            throw "Missing resources/$name. Run git submodule update --init resources/$name."
+        }
+        $zip = Join-Path $runRoot "$name.zip"
+        [IO.Directory]::CreateDirectory($runRoot) | Out-Null
+        $stream = [IO.File]::Create($zip)
+        try {
+            $archive = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
+            try {
+                $files = @(Get-ChildItem -Path "$source/*" -Include pack.mcmeta,pack.png,README.md,LICENSE*.txt,NOTICE*.txt -File)
+                $files += Get-ChildItem -LiteralPath "$source/assets" -File -Recurse
+                foreach ($file in $files | Sort-Object FullName) {
+                    $path = [IO.Path]::GetRelativePath($source, $file.FullName).Replace('\', '/')
+                    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $path) | Out-Null
+                }
+            } finally { $archive.Dispose() }
+        } finally { $stream.Dispose() }
+        $localResources += $zip
+    }
+}
+
 foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     $side = if ($run -in @('client', 'data')) { 'client' } else { 'server' }
     $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
@@ -171,6 +198,10 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     }
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath $localMod.Path -Destination $destination
+    }
+    if ($side -eq 'client' -and $localResources.Count) {
+        $packDir = [IO.Directory]::CreateDirectory((Join-Path $runRoot "$run/resourcepacks"))
+        Copy-Item -LiteralPath $localResources -Destination $packDir.FullName -Force
     }
     if ($run -eq 'client' -and $optionsEntry.Success) {
         $playerOptions = Join-Path $runRoot 'client/options.txt'
