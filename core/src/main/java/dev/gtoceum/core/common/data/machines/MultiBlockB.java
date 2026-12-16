@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 40 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 37 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -149,6 +149,9 @@ public final class MultiBlockB {
                             .where('n', blocks(GTOBlocks.TITANIUM_ALLOY_FRAME_INTERNAL.get()))
                             .where('o', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
                             .where('@', any()))
+                    .atPort(StructureModuleKeys.MODULE_OUT, Slot.optional(MultiBlockFileReader.piece("wood_dist_crossrecipe", MultiBlockFileReader.portBehind('E').andThen(MultiBlockFileReader.replace("EABCDFGHIJKLMNO", " abcdfghijklmno"))::apply)
+                            .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.CROSS_RECIPE_MODULE))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/blast_furnace"))
             .register();
@@ -412,6 +415,9 @@ public final class MultiBlockB {
                             .where('l', blocks(GTOBlocks.LOW_TEMPERATURE_FUEL_PIPE_CASING.get()))
                             .where('m', blocks(GTOBlocks.LOAD_BEARING_STRUCTURAL_STEEL_MECHANICAL_BLOCK.get()))
                             .where('@', any()))
+                    .atPort(StructureModuleKeys.MODULE_OUT, Slot.optional(MultiBlockFileReader.piece("fuel_refining_crossrecipe", MultiBlockFileReader.portBehind('C').andThen(MultiBlockFileReader.replace("CABDEFGHIJKLM", " abdefghijklm"))::apply)
+                            .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
+                            .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.CROSS_RECIPE_MODULE))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/gcym/large_brewer"))
             .register();
@@ -455,6 +461,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> LIGHTNING_ROD = multiblock("lightning_rod", "引雷针", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
             .nonYAxisRotation()
             .recipeTypes(ARC_GENERATOR_RECIPES)
+            .glassParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
             .block(GTBlocks.CASING_PALLADIUM_SUBSTATION)

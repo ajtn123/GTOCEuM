@@ -160,6 +160,26 @@ public final class MultiblockBuilder {
         return this;
     }
 
+    /** GTOLib's steam rule tooltip. The rules are not shown, as for the other tooltip helpers. */
+    public MultiblockBuilder steamRuleTooltips() {
+        return this;
+    }
+
+    /** GTOLib's large steam rule tooltip. The rules are not shown, as for the other tooltip helpers. */
+    public MultiblockBuilder largeSteamRuleTooltips() {
+        return this;
+    }
+
+    /** GTOLib's glass parallel tooltip. The formula is not shown, as for the other tooltip helpers. */
+    public MultiblockBuilder glassParallelTooltips() {
+        return this;
+    }
+
+    /** GTOLib's lossy overclock tooltip. The rule is not shown, as for the other tooltip helpers. */
+    public MultiblockBuilder lossyOCTooltips() {
+        return this;
+    }
+
     // Behaviour
 
     public MultiblockBuilder tier(int tier) {

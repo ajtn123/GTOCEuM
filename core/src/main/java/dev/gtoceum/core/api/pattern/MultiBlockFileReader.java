@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.function.UnaryOperator;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -17,12 +18,56 @@ import java.util.zip.GZIPInputStream;
  * GTOLib is not available, so the format is read from the files: a gzip stream holding the int -1, the version 15, a
  * byte 1, the char, string and aisle directions as ordinals of UP, DOWN, LEFT, RIGHT, FRONT and BACK, a varint aisle
  * count, and per aisle a varint string count and its strings in modified UTF-8.
+ * <p>
+ * The piece transformations are written from GTOCore's use of them. {@link #portBehind} marks the cell where the
+ * block a piece attaches to sits; a port on a symbol the piece does not hold goes on the cell behind it. {@link
+ * #remapAll} gives a piece's characters the keys of a namespace, so that pieces of one structure can use the same
+ * characters for different blocks.
  */
 public final class MultiBlockFileReader {
+
+    /** The key a remapped piece's anchor character stands for. */
+    public static final String REMAPPED_ANCHOR = "remapped_anchor";
 
     private static final String[] DIRECTIONS = { "UP", "DOWN", "LEFT", "RIGHT", "FRONT", "BACK" };
 
     private MultiBlockFileReader() {}
+
+    /** The key a character of a piece remapped to a namespace stands for. */
+    public static String namespace(int namespace, char symbol) {
+        return namespace + ":" + symbol;
+    }
+
+    /** The piece of a structure file, changed by {@code change}. */
+    public static Piece.Builder piece(String name, UnaryOperator<Piece.Builder> change) {
+        return change.apply(piece(name));
+    }
+
+    /** Replaces each character of {@code from} with the character at the same place in {@code to}. */
+    public static UnaryOperator<Piece.Builder> replace(String from, String to) {
+        return builder -> builder.replace(from, to);
+    }
+
+    /**
+     * Marks the cell with this symbol as the place of the block the piece attaches to. A port declared afterwards
+     * for a symbol the piece does not hold goes on the cell behind it.
+     */
+    public static UnaryOperator<Piece.Builder> portBehind(char symbol) {
+        return builder -> builder.portBehind(symbol);
+    }
+
+    /** Gives every character of the piece the key of a namespace, and {@code anchor} the remapped anchor key. */
+    public static UnaryOperator<Piece.Builder> remapAll(int namespace, char anchor) {
+        return builder -> builder.remap(namespace, anchor, new int[0][]);
+    }
+
+    /**
+     * Gives every character of the piece the key of a namespace, and {@code anchor} the remapped anchor key. The
+     * cells of {@code erased}, as aisle, row and column, are left out of the piece.
+     */
+    public static UnaryOperator<Piece.Builder> remapAll(int namespace, char anchor, int[][] erased) {
+        return builder -> builder.remap(namespace, anchor, erased);
+    }
 
     public static Piece.Builder piece(String name) {
         String path = "/gtoceum_core/pattern/" + name + ".mbs";

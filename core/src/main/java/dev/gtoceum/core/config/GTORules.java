@@ -5,7 +5,8 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core.
 // - A stand-in until GTOCore's rule system (GTOLib's rules and presets) is ported: only the rules the ported recipes and machines
-//   read, fixed at the normal preset, GTOCore's default. Rules cannot be changed yet.
+//   read, and the rules GTOCore's machines that are left out of the port read, fixed at the normal preset, GTOCore's
+//   default. Rules cannot be changed yet.
 package dev.gtoceum.core.config;
 
 public final class GTORules {
@@ -40,6 +41,26 @@ public final class GTORules {
     public static final DoubleRule CONFIGURABLE_MAINTENANCE_MIN = new DoubleRule(0.8);
     /** The Large Steam Storage Tank's capacity in mB. Defaults 12,960,000,000, 8,640,000,000 and 6,480,000,000. */
     public static final LongRule STEAM_TANK_CAPACITY = new LongRule(8640000000L);
+    /** The Large Steam Circuit Assembler's parallels. Defaults 8, 4 and 4. */
+    public static final IntRule STEAM_CIRCUIT_PARALLELS = new IntRule(4);
+    /** The Large Steam Circuit Assembler's multiply mode duration. Defaults 2, 4 and 6. */
+    public static final IntRule STEAM_CIRCUIT_DURATION = new IntRule(4);
+    /** The Large Steam Circuit Assembler's multiply mode steam cost. Defaults 2, 4 and 6. */
+    public static final IntRule STEAM_CIRCUIT_STEAM_COST = new IntRule(4);
+    /** The Large Steam Circuit Assembler's multiply mode output. Defaults 4, 2 and 2. */
+    public static final IntRule STEAM_CIRCUIT_OUTPUT = new IntRule(2);
+    /** The circuits the Large Steam Circuit Assembler engraves before it runs one. Defaults 8, 16 and 32. */
+    public static final IntRule STEAM_CIRCUIT_ENGRAVING = new IntRule(16);
+    /** The Large Steam Solar Boiler's steam per collector tube and tick. Defaults 20, 15 and 10. */
+    public static final IntRule STEAM_SOLAR_RATE = new IntRule(15);
+    /** The chance that a lightning strike breaks the rod above a Lightning Rod. Defaults 0.2, 0.3 and 0.4. */
+    public static final DoubleRule LIGHTNING_ROD_BREAK = new DoubleRule(0.3);
+    /** The Wind Mill Turbine's output amperage. Defaults 2, 1 and 1. */
+    public static final IntRule WIND_MILL_AMPERAGE = new IntRule(1);
+    /** The field generators a Wireless Charger takes. Defaults 1, 16 and 64. */
+    public static final IntRule WIRELESS_CHARGER_AMOUNT = new IntRule(16);
+    /** The ME Simple Pattern Buffer's slots; 0 leaves it out. Defaults 9, 0 and 0. */
+    public static final IntRule SIMPLE_PATTERN_BUFFER_SLOTS = new IntRule(0);
 
     public enum Tier {
         EASY,

@@ -599,6 +599,7 @@ src/main/resources/assets/gtoceum_core/blockstates/steam_foundry.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_mixer.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_ore_washer.json
+src/main/resources/assets/gtoceum_core/blockstates/steam_piston_hammer.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_pressor.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_separator.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_vent_hatch.json
@@ -1587,6 +1588,7 @@ src/main/resources/assets/gtoceum_core/items/steam_foundry.json
 src/main/resources/assets/gtoceum_core/items/steam_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/steam_mixer.json
 src/main/resources/assets/gtoceum_core/items/steam_ore_washer.json
+src/main/resources/assets/gtoceum_core/items/steam_piston_hammer.json
 src/main/resources/assets/gtoceum_core/items/steam_pressor.json
 src/main/resources/assets/gtoceum_core/items/steam_separator.json
 src/main/resources/assets/gtoceum_core/items/steam_vent_hatch.json
@@ -4124,6 +4126,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/steam_ore_washer/par
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_ore_washer/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_ore_washer/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_ore_washer/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_piston_hammer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_piston_hammer/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_piston_hammer/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_piston_hammer/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/steam_piston_hammer/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_pressor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_pressor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/steam_pressor/part_1.json
@@ -5840,6 +5847,7 @@ src/main/resources/assets/gtoceum_core/models/item/steam_foundry.json
 src/main/resources/assets/gtoceum_core/models/item/steam_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/steam_mixer.json
 src/main/resources/assets/gtoceum_core/models/item/steam_ore_washer.json
+src/main/resources/assets/gtoceum_core/models/item/steam_piston_hammer.json
 src/main/resources/assets/gtoceum_core/models/item/steam_pressor.json
 src/main/resources/assets/gtoceum_core/models/item/steam_separator.json
 src/main/resources/assets/gtoceum_core/models/item/steam_vent_hatch.json

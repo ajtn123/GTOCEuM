@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 machines and 32 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 3 machines and 28 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -162,6 +162,7 @@ public final class MultiBlockH {
 
     public static final MachineEntry<MultiblockMachineDefinition> ENTROPY_FLUX_ENGINE = multiblock("entropy_flux_engine", "熵流引擎", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
             .nonYAxisRotation()
+            .glassParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
             .recipeTypes(GTORecipeTypes.DECAY_HASTENER_RECIPES)
@@ -191,6 +192,7 @@ public final class MultiBlockH {
 
     public static final MachineEntry<MultiblockMachineDefinition> TRANSLIMINAL_OASIS = multiblock("transliminal_oasis", "超限绿洲", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
             .nonYAxisRotation()
+            .glassParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
             .recipeTypes(GTORecipeTypes.GREENHOUSE_RECIPES)
@@ -507,6 +509,7 @@ public final class MultiBlockH {
     public static final MachineEntry<MultiblockMachineDefinition> GIANT_SINTERING_ARRAY = multiblock("giant_sintering_array", "巨型烧结阵列",
             CoilTieredCasingMultiblockMachine.createGlassTieredParallel(true, true))
             .nonYAxisRotation()
+            .glassParallelTooltips()
             .laserTooltips()
             .recipeTypes(GTORecipeTypes.SINTERING_FURNACE_RECIPES)
             .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
@@ -540,6 +543,7 @@ public final class MultiBlockH {
             .nonYAxisRotation()
             .multipleRecipesTooltips()
             .laserTooltips()
+            .glassParallelTooltips()
             .recipeTypes(GTORecipeTypes.SIFTER_RECIPES)
             .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
             .structure(definition -> Structure

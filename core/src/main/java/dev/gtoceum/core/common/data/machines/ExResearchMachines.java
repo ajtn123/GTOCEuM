@@ -13,6 +13,8 @@ package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
+import static dev.gtoceum.core.api.pattern.GTOPredicates.blockDirection;
+
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.research.ResearchTag;

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 6 machines, 95 builder calls and 1 other statement.
+// - Left out until what they use is ported: 5 machines, 76 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -16,6 +16,8 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
 import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
+
+import static dev.gtoceum.core.api.pattern.GTOPredicates.blockDirection;
 
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
@@ -210,6 +212,7 @@ public final class MultiBlockA {
             TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.RARE_EARTH_CENTRIFUGAL_RECIPES)
+            .glassParallelTooltips()
             .laserTooltips()
             .block(GTOBlocks.SPS_CASING)
             .structure(definition -> Structure
@@ -570,6 +573,8 @@ public final class MultiBlockA {
             .allRotation()
             .recipeTypes(GTORecipeTypes.PRECISION_ASSEMBLER_RECIPES)
             .recipeTypes(GTRecipeTypes.ASSEMBLER_RECIPES)
+            .lossyOCTooltips()
+            .glassParallelTooltips()
             .laserTooltips()
             .block(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING)
             .structure(definition -> Structure
@@ -801,8 +806,32 @@ public final class MultiBlockA {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/cracking_unit"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> STEAM_PISTON_HAMMER = multiblock("steam_piston_hammer", "蒸汽活塞锤", SteamMultiblockMachine::new)
+            .nonYAxisRotation()
+            .steamRuleTooltips()
+            .recipeTypes(GTRecipeTypes.FORGE_HAMMER_RECIPES)
+            .steamOverclock()
+            .block(GTBlocks.CASING_BRONZE_BRICKS)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("steam_piston_hammer").build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .wherePart('A', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                                    .or(abilities(STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(machines(GTOMachines.STEAM_VENT_HATCH.get()).setExactLimit(1)))
+                            .where('B', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTMaterials.WroughtIron)))
+                            .where('C', blockDirection(Blocks.STICKY_PISTON, DOWN))
+                            .where('D', abilities(STEAM))
+                            .where('E', blocks(GTBlocks.CASING_BRONZE_BRICKS.get()))
+                            .where('#', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/machines/forge_hammer"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_FORGE_HAMMER = multiblock("large_steam_forge_hammer", "大型蒸汽锻造锤", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.FORGE_HAMMER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -827,6 +856,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_PRESSOR = multiblock("steam_pressor", "蒸汽挤压机", SteamMultiblockMachine::new)
             .allRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTRecipeTypes.COMPRESSOR_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -846,6 +876,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_FOUNDRY = multiblock("steam_foundry", "蒸汽铸造炉", SteamMultiblockMachine::new)
             .allRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTRecipeTypes.ALLOY_SMELTER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -866,6 +897,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_MACERATOR = multiblock("large_steam_macerator", "大型蒸汽研磨机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.MACERATOR_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -892,6 +924,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_MIXER = multiblock("large_steam_mixer", "大型蒸汽搅拌机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.MIXER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -915,6 +948,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_MIXER = multiblock("steam_mixer", "蒸汽搅拌机", SteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTRecipeTypes.MIXER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -939,6 +973,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_SEPARATOR = multiblock("steam_separator", "蒸汽分离机", (holder) -> new SteamMultiblockMachine(holder, 8))
             .nonYAxisRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTRecipeTypes.CENTRIFUGE_RECIPES)
             .steamOverclock(0)
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -962,6 +997,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_CENTRIFUGE = multiblock("large_steam_centrifuge", "大型蒸汽离心机", (holder) -> new LargeSteamMultiblockMachine(holder, 8))
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.CENTRIFUGE_RECIPES)
             .steamOverclock(0)
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -990,6 +1026,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_THERMAL_CENTRIFUGE = multiblock("large_steam_thermal_centrifuge", "大型蒸汽热力离心机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.THERMAL_CENTRIFUGE_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -1014,6 +1051,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_BATH = multiblock("large_steam_bath", "大型蒸汽浸洗机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.CHEMICAL_BATH_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -1040,6 +1078,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_BATH = multiblock("steam_bath", "蒸汽浸洗机", SteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTRecipeTypes.CHEMICAL_BATH_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -1064,6 +1103,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_ORE_WASHER = multiblock("large_steam_ore_washer", "大型蒸汽洗矿机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.ORE_WASHER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -1090,6 +1130,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_ORE_WASHER = multiblock("steam_ore_washer", "蒸汽洗矿机", SteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTRecipeTypes.ORE_WASHER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -1113,6 +1154,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_FURNACE = multiblock("large_steam_furnace", "大型蒸汽熔炉", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTRecipeTypes.FURNACE_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -1202,6 +1244,11 @@ public final class MultiBlockA {
                             .where('q', blocks(GTOBlocks.HOLLOW_CASING.get()))
                             .where('s', blocks(GTOBlocks.INDUSTRIAL_FRAMELESS_GLASS.get()))
                             .where('@', any()))
+                    .atPort(StructureModuleKeys.EXT_OUT, Slot.optional(MultiBlockFileReader
+                            .piece("petrochem_crossrecipe", a -> MultiBlockFileReader.replace("ABCDEFGHIJKLMNOPQR", " bcdefghijklmnopqs")
+                                    .apply(MultiBlockFileReader.portBehind('A').apply(a)))
+                            .port('@', StructureModuleKeys.EXT_IN, FRONT)
+                            .build(), StructureModuleKeys.EXT_IN).count(StructureModuleKeys.PETROCHEMICAL_PLANT_EXTENSION))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
@@ -1690,6 +1737,11 @@ public final class MultiBlockA {
                             .where('j', GTOPredicates.frame(GTOMaterials.TungstenAlloyYG10))
                             .where('k', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
                             .where('@', any()))
+                    .atPort(StructureModuleKeys.EXT_OUT, Slot.optional(MultiBlockFileReader
+                            .piece("implosion_sub", a -> MultiBlockFileReader.replace("ABCDEFGHIJKL", "abcdefghijk ")
+                                    .apply(MultiBlockFileReader.portBehind('L').apply(a)))
+                            .port('@', StructureModuleKeys.EXT_IN, FRONT)
+                            .build(), StructureModuleKeys.EXT_IN).count(StructureModuleKeys.IMPLOSION_EXTENSION))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
                     GTCEu.id("block/multiblock/implosion_compressor"))

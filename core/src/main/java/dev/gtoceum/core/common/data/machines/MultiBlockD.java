@@ -7,8 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 4 machines, 55 builder calls and 1 other statement.
-//   docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 4 machines and 54 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -81,6 +80,7 @@ import static dev.gtoceum.core.common.data.machines.ExResearchMachines.CATALYSIS
 import static dev.gtoceum.core.common.data.machines.ExResearchMachines.INTERSTELLAR_ENGINEERING_DATA_HOLDER;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredMultis;
+import static dev.gtoceum.core.api.pattern.MultiBlockFileReader.namespace;
 
 public final class MultiBlockD {
 
@@ -575,6 +575,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_ASSEMBLY_LINE = multiblock("advanced_assembly_line", "进阶装配线", com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::new)
             .allRotation()
             .recipeTypes(GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+            .lossyOCTooltips()
             .parallelizableTooltips()
             .laserTooltips()
             .assemblyLine()

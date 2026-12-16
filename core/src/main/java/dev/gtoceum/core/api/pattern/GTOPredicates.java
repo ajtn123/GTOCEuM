@@ -12,10 +12,12 @@
 // - The rotor holder predicates check the holder's tier and that the block in front of it is air, as GregTech's large
 //   turbines do. GregTech Modern 8's predicates set no facing, so the preview does not turn the holders, and the
 //   wider rotor clearance GTOCore checks is left to the rotor holder.
-// - Left out until what they need is ported: the ME storage, crafting storage, wireless energy, fission, data block
-//   and DTPF coil predicates.
+// - Left out until what they need is ported: the wireless energy, fission, data block and DTPF coil predicates.
 // - Position recording passes its predicate through: GregTech Modern 8's predicates hold no match data, so the
 //   positions, which GTOCore's machines read for fluid renders and their own checks, are not recorded yet.
+// - blockDirection resolves the vertical directions only: GregTech Modern 8's predicates cannot see the controller's
+//   facing, and a horizontal direction turns with it.
+// - The ME storage and crafting storage core predicates match the blocks the core's AE2 integration registers.
 package dev.gtoceum.core.api.pattern;
 
 import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
@@ -32,9 +34,13 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
+import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -233,6 +239,47 @@ public final class GTOPredicates {
     /** Matches what {@code original} matches. The positions are not recorded yet; see the notes above. */
     public static MultiPredicate recordPosition(String key, MultiPredicate original) {
         return original;
+    }
+
+    /**
+     * A block whose facing property points in a structure-relative direction. Only the vertical directions resolve:
+     * they stay the same for every horizontal controller, while a horizontal direction turns with the controller's
+     * facing, which GregTech Modern 8's predicates cannot see.
+     */
+    public static MultiPredicate blockDirection(Block block, RelativeDirection direction) {
+        Direction facing = direction.getDefaultFacing();
+        if (facing.getAxis() != Direction.Axis.Y) {
+            throw new IllegalArgumentException("blockDirection resolves UP and DOWN only until a predicate can read " +
+                    "the controller's facing");
+        }
+        return Predicates.builder("BlockDirection")
+                .predicate(ctx -> ctx.state().is(block) && ctx.state().hasProperty(BlockStateProperties.FACING) &&
+                        ctx.state().getValue(BlockStateProperties.FACING) == facing)
+                .blocks(block)
+                .toMultiPredicate();
+    }
+
+    /** The ME storage cores, for GTOCore's ME Storage tower. */
+    public static MultiPredicate MEStorageCore() {
+        return registeredBlocks("ME Storage Cores", "t%d_me_storage_core");
+    }
+
+    /** The crafting storage cores, for GTOCore's ME crafting computer. */
+    public static MultiPredicate craftingStorageCore() {
+        return registeredBlocks("Crafting Storage Cores", "t%d_crafting_storage_core");
+    }
+
+    /**
+     * The five tiered blocks the AE2 integration registers under these names. They are looked up in the block
+     * registry, so the predicate is empty without the AE2 fork.
+     */
+    private static MultiPredicate registeredBlocks(String name, String format) {
+        List<Block> blocks = new ArrayList<>();
+        for (int tier = 1; tier <= 5; tier++) {
+            BuiltInRegistries.BLOCK.getOptional(GtoceumCore.id(format.formatted(tier)))
+                    .ifPresent(blocks::add);
+        }
+        return Predicates.blocks(name, blocks);
     }
 
     /** The names of GTOCore's recorded positions. */

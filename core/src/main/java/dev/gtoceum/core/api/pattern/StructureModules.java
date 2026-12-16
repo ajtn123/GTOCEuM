@@ -17,13 +17,18 @@ public final class StructureModules {
 
     private StructureModules() {}
 
+    /** Upstream module constants and ported controllers share one translation namespace. */
+    static String moduleKey(String key) {
+        return key.startsWith("gtocore.") ? "gtoceum_core." + key.substring("gtocore.".length()) : key;
+    }
+
     public static boolean has(MultiblockControllerMachine machine, String moduleNameKey) {
-        return machine.isFormed() && OptionalPattern.active(machine.getDefaultPatternState()).contains(moduleNameKey);
+        return machine.isFormed() && OptionalPattern.active(machine.getDefaultPatternState()).contains(moduleKey(moduleNameKey));
     }
 
     /** Records that the recipe needs the module, named by its language key, as the machine's recipe failure. */
     public static void recordMissing(MultiblockControllerMachine machine, GTRecipe recipe, String moduleNameKey) {
         RecipeLogic.putFailureReason(machine, recipe,
-                Component.translatable(MODULE_REQUIRED, Component.translatable(moduleNameKey)));
+                Component.translatable(MODULE_REQUIRED, Component.translatable(moduleKey(moduleNameKey))));
     }
 }

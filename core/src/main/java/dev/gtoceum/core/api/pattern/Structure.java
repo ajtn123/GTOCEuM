@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.WeakHashMap;
 
@@ -84,30 +85,42 @@ public final class Structure {
 
         public IBlockPattern build() {
             var builder = MultiblockPatternBuilder.start(root.aisleDir, root.stringDir, root.charDir);
-            Set<Character> used = new TreeSet<>();
-            List<String[]> all = new ArrayList<>(root.aisles);
             for (String[] aisle : root.aisles) builder.slice(aisle);
             if (tower != null) {
                 builder.sliceRepeatable(tower.min, tower.max, tower.layer.aisles.getFirst());
                 for (String[] aisle : tower.top.aisles) builder.slice(aisle);
-                all.addAll(tower.layer.aisles);
-                all.addAll(tower.top.aisles);
             }
-            for (String[] aisle : all) {
-                for (String row : aisle) {
-                    for (char c : row.toCharArray()) used.add(c);
-                }
+            List<Piece> pieces = new ArrayList<>();
+            pieces.add(root);
+            if (tower != null) {
+                pieces.add(tower.layer);
+                pieces.add(tower.top);
             }
+            Map<Character, MultiPredicate> resolved = new TreeMap<>();
+            Map<Character, String> keys = new TreeMap<>();
             Set<Character> missing = new TreeSet<>();
-            for (char c : used) {
-                MultiPredicate predicate = symbols.predicates.get(c);
-                if (predicate == null) {
-                    // GTOCore's structures leave spaces and some unused cells undefined: they accept any block
-                    predicate = Predicates.any();
-                    if (c != ' ') missing.add(c);
+            for (Piece piece : pieces) {
+                for (String[] aisle : piece.aisles) {
+                    for (String row : aisle) {
+                        for (char c : row.toCharArray()) {
+                            String key = piece.keyOf(c);
+                            String previous = keys.putIfAbsent(c, key);
+                            if (previous != null && !previous.equals(key)) {
+                                throw new IllegalStateException("Two pieces of one structure use " + c +
+                                        " for different keys");
+                            }
+                            MultiPredicate predicate = symbols.get(key);
+                            if (predicate == null) {
+                                // GTOCore's structures leave spaces and some unused cells undefined: they accept any block
+                                predicate = Predicates.any();
+                                if (c != ' ') missing.add(c);
+                            }
+                            resolved.putIfAbsent(c, predicate);
+                        }
+                    }
                 }
-                builder.where(c, predicate);
             }
+            resolved.forEach(builder::where);
             if (!missing.isEmpty()) {
                 GtoceumCore.LOGGER.warn("A ported GTOCore structure has no predicate for {}; they accept any block",
                         missing);

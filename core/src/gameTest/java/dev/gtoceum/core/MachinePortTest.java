@@ -283,6 +283,10 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_me_vault"), VaultTest::check);
             tests.register(GtoceumCore.id("gto_threaded_wiremill"), WiremillTest::check);
             tests.register(GtoceumCore.id("gto_optional_structure"), MachinePortTest::checkOptionalStructure);
+            tests.register(GtoceumCore.id("gto_pattern_helpers"),
+                    dev.gtoceum.core.api.pattern.PatternHelpersTest::check);
+            tests.register(GtoceumCore.id("gto_steam_piston_hammer"),
+                    dev.gtoceum.core.api.pattern.SteamPistonHammerTest::check);
             tests.register(GtoceumCore.id("gto_block_conversion"), MachinePortTest::checkConversion);
             tests.register(GtoceumCore.id("gto_optical_samples"), OpticalSamplingTest::check);
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
@@ -2807,6 +2811,9 @@ public final class MachinePortTest {
         var machine = (MoltenCoreMachine) form(helper, MultiBlockA.MOLTEN_CORE.get(), new BlockPos(16, 12, 10));
         helper.assertTrue(machine.isFormed() && machine.recipeTypeAvailable(GTORecipeTypes.DISTILLERY_RECIPES.get()),
                 "A complete chamber must unlock distillery recipes");
+        var upstreamKey = MoltenCoreMachine.DISTILLERY.nameKey().replace("gtoceum_core.", "gtocore.");
+        helper.assertTrue(dev.gtoceum.core.api.pattern.StructureModules.has(machine, upstreamKey),
+                "Upstream and ported module names must resolve to the same installed chamber");
         var outer = machine.getBlockPos().relative(machine.getFrontFacing().getOpposite(), 20).below(9);
         helper.assertFalse(helper.getLevel().isEmptyBlock(outer), "The outer chamber wall must be present");
         helper.getLevel().removeBlock(outer, false);
@@ -2815,6 +2822,8 @@ public final class MachinePortTest {
             helper.assertTrue(machine.isFormed() && !machine.recipeTypeAvailable(GTORecipeTypes.DISTILLERY_RECIPES.get())
                     && machine.recipeTypeAvailable(GTORecipeTypes.FLUID_HEATER_RECIPES.get()),
                     "Breaking the extension must preserve the base machine and revoke its extra mode");
+            helper.assertFalse(dev.gtoceum.core.api.pattern.StructureModules.has(machine, upstreamKey),
+                    "The removed chamber must also disappear under its upstream name");
             helper.succeed();
         });
     }

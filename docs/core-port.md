@@ -246,7 +246,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,824 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 6,827 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,826 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 6,829 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -355,11 +355,14 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The current inventory counts 988 machines. The machine converter retained 207 multiblock definitions. The [machine report](core-port-machines.md) lists 77 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 989 machines. The [machine report](core-port-machines.md) lists 76 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
 - `gtoceum_core:gto_multiblock_forms` builds the Evaporation Plant from its pattern's preview, forms it, and checks its parallel limit;
+- `gtoceum_core:gto_pattern_helpers` checks that reusing a builder preserves earlier pieces and that remapped extensions compile.
+- `gtoceum_core:gto_optional_structure` checks both upstream and ported module keys before and after removing the distillery chamber.
+- `gtoceum_core:gto_steam_piston_hammer` verifies that the steam-powered hammer consumes three iron ingots and delivers two iron plates.
 - `gtoceum_core:gto_steam_multiblock_forms` forms the Steam Compressor with the Steam Vent Hatch its structure requires;
 - `gtoceum_core:gto_single_block_machines` checks the single-block machines: the count, the Arc Generator's recipe type, an IV 16,384 A laser target hatch, and that the Large Steam Input Hatch takes steam but not water;
 - `gtoceum_core:gto_multiblock_parts` checks that the Void Output Bus takes every output and passes on its priority, that the tag-filtered bus takes only a tag filter, that the Infinite Water Hatch never runs dry, and that a Steam Fluid Input Hatch swaps into the output hatch with its fluid;

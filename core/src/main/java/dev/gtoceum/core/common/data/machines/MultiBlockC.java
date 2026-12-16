@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines and 35 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 5 machines and 33 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -73,6 +73,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_CRUSHER = multiblock("large_steam_crusher", "大型蒸汽破碎机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .largeSteamRuleTooltips()
             .recipeTypes(GTORecipeTypes.CRUSHER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)
@@ -99,6 +100,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_CRUSHER = multiblock("steam_crusher", "蒸汽破碎机", SteamMultiblockMachine::new)
             .nonYAxisRotation()
+            .steamRuleTooltips()
             .recipeTypes(GTORecipeTypes.CRUSHER_RECIPES)
             .steamOverclock()
             .block(GTBlocks.CASING_BRONZE_BRICKS)

@@ -245,6 +245,10 @@ def port(source, index, known):
             text = re.sub(rf'\bTags\.{tag}\b', f'CustomTags.{tag}', text)
             text = pr.add_import(text, 'com.gregtechceu.gtceu.data.recipe.CustomTags')
     text = pr.port_imports(text, index, known)
+    # GTOCore's GregTech fork has blockDirection in its Predicates; the core's stand-in is in GTOPredicates.
+    if re.search(r'(?<![\w.])blockDirection\(', text) and not re.search(
+            r'import static dev\.gtoceum\.core\.api\.pattern\.GTOPredicates\.(?:\*|blockDirection);', text):
+        text = pr.add_import(text, 'dev.gtoceum.core.api.pattern.GTOPredicates.blockDirection', static=True)
     # The mixer uses ordinary electric processing with a perfect overclock. Its colored pools are visual.
     if source == 'machines/MultiBlockI.java':
         text = text.replace('PigmentMixer::new', 'dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine::new')
@@ -525,9 +529,12 @@ def droppable_call(source, span, pos):
         if close is not None and dot <= pos <= close:
             calls.append((close + 1 - dot, dot, close + 1, m.group(1)))
     for _, dot, end, name in sorted(calls):
-        # The tower registers when GregTech forms it. The ME substation still needs its access hatch.
+        # The tower registers when GregTech forms it. The ME storage tower and the wireless charger are ported
+        # without a priority too. The ME energy substation keeps its access hatch out and stays left out: core's
+        # ME-managed power replaces it.
         tower_priority = name == 'checkPriority' and any(marker in masked[span[0]:dot] for marker in
-                ('WirelessEnergySubstationMachine::structure', 'WirelessDimensionRepeaterMachine::new'))
+                ('WirelessEnergySubstationMachine::structure', 'WirelessDimensionRepeaterMachine::new',
+                 'MEStorageMachine::new', 'WirelessChargerMachine::new'))
         if name in DROPPABLE or name.endswith('Tooltips') or tower_priority:
             start = dot
             while start > span[0] and masked[start - 1].isspace():

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 89 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 87 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -145,6 +145,8 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("gravity_hatch"), new ItemStack(GTOMachines.GRAVITY_HATCH.asItem()), "ABA", "BCB", "DBD", 'A', GTItems.ROBOT_ARM_UV.asItem(), 'B', GTItems.GRAVI_STAR.asItem(), 'C', GTMachines.HULL[GTValues.UV].asItem(), 'D', GTItems.GRAVITATION_ENGINE.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("flint_axe"), ToolHelper.get(GTToolType.AXE, GTMaterials.Flint), "AA", "BC", 'A', new MaterialEntry(TagPrefix.gem, GTMaterials.Flint), 'B', GTOItems.PLANT_FIBER.asItem(), 'C', new MaterialEntry(TagPrefix.rod, GTMaterials.Wood));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("command_wand"), new ItemStack(GTOItems.COMMAND_WAND.asItem()), "  A", " B ", "B  ", 'A', GTOItems.COMMAND_BLOCK_CORE.asItem(), 'B', new MaterialEntry(TagPrefix.rod, GTOMaterials.Eternity));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_piston_hammer"), new ItemStack(MultiBlockA.STEAM_PISTON_HAMMER.asItem()), "ABA", "CDC", "AEA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'B', new MaterialEntry(TagPrefix.ring, GTMaterials.WroughtIron), 'C', new MaterialEntry(TagPrefix.spring, GTMaterials.Iron), 'D', RegistriesUtils.getItemStack("gtceu:lp_steam_forge_hammer"), 'E', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.WroughtIron));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_steam_forge_hammer"), new ItemStack(MultiBlockA.LARGE_STEAM_FORGE_HAMMER.asItem()), "ABA", "CDC", "AEA", 'A', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Bronze), 'B', new MaterialEntry(TagPrefix.spring, GTMaterials.Steel), 'C', GTOItems.PRECISION_STEAM_MECHANISM.asItem(), 'D', MultiBlockA.STEAM_PISTON_HAMMER.asItem(), 'E', new MaterialEntry(TagPrefix.block, GTMaterials.WroughtIron));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("shrieker"), new ItemStack(Blocks.SCULK_SHRIEKER.asItem()), " A ", "ABA", " A ", 'A', new MaterialEntry(TagPrefix.rod, GTMaterials.EchoShard), 'B', new ItemStack(Blocks.SCULK_SENSOR.asItem()));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("vacuum_configuration_hatch"), new ItemStack(GTOMachines.VACUUM_CONFIGURATION_HATCH.asItem()), "ABA", "CDC", "ABA", 'A', GTOMachines.VACUUM_HATCH.asItem(), 'B', CustomTags.UHV_CIRCUITS, 'C', GTItems.GRAVI_STAR.asItem(), 'D', GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("stabilizer_core"), new ItemStack(GTOItems.STABILIZER_CORE.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.plateDouble, GTOMaterials.Infuscolium), 'B', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Neutronium), 'C', GTOItems.TIME_DILATION_CONTAINMENT_UNIT.asItem());

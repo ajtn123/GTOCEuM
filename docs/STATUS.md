@@ -12,7 +12,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The normal preset includes 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-All 96 GameTests passed in standalone core and both staged profiles. Core emitted 6,703 recipe IDs. Stellaris 2.0.11 retained 6,824 IDs across reload and 2.1.0-alpha-1 retained 6,827. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. Both packs retain three known diagnostics. See [framework checks](BLOCKERS.md).
+All 98 GameTests passed in standalone core and both staged profiles. Core emitted 6,705 recipe IDs. Stellaris 2.0.11 retained 6,826 IDs across reload and 2.1.0-alpha-1 retained 6,829. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. Both packs retain two known diagnostics. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
