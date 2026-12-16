@@ -1,0 +1,24 @@
+{
+  admin: {
+    god: { enabled: false }
+  },
+  misc: {
+    anvil: { enabled: false },
+    crafting: { enabled: false },
+    enderchest: { enabled: false },
+    rec: { enabled: false },
+    smithing: { enabled: false },
+    stonecutter: { enabled: false }
+  },
+  teleportation: {
+    back: { cooldown: 30, max: 10, only_on_death: false, warmup: 0 },
+    home: { cooldown: 10, max: 20, warmup: 0 },
+    rtp: {
+      cooldown: 600, warmup: 0, min_distance: 500, max_distance: 25000, max_tries: 100,
+      dimension_blacklist: ["minecraft:the_end"], dimension_whitelist: []
+    },
+    spawn: { cooldown: 10, warmup: 0 },
+    tpa: { cooldown: 10, warmup: 0 },
+    warp: { cooldown: 10, warmup: 0 }
+  }
+}

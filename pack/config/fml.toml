@@ -1,3 +1,6 @@
+earlyWindowControl = false
+versionCheck = false
+
 [dependencyOverrides]
 # NaNny 1.0.1 declares the wrong Minecraft range in its NeoForge metadata.
 nanny = ["-minecraft"]

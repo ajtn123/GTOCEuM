@@ -1,0 +1,6 @@
+["Meteorite Ritual Settings"]
+	baseRadius = 5
+	maxRadius = 50
+	MeteoriteWay = false
+	enableRecipe = false
+	enableDataRecipe = false

@@ -1,0 +1,12 @@
+[serverConfig]
+permissionSystem = "permission_api"
+primaryPartySystem = "ftb_teams"
+playerConfigurablePlayerConfigOptions = []
+
+[serverConfig.parties]
+enabled = false
+
+[serverConfig.claims]
+maxPlayerClaims = 10000
+maxPlayerClaimForceloads = 10000
+maxClaimDistance = 100

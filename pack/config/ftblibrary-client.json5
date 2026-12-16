@@ -1,0 +1,13 @@
+{
+  sidebar: {
+    buttons: {
+      "ftbteams:my_team": { enabled: true, y: 1 },
+      "ftbquests:quests": { enabled: true, x: 2, y: 1 },
+      "ftbessentials:trash_can": { enabled: true, x: 1, y: 2 },
+      "ftblibrary:toggle/gamemode": { enabled: false },
+      "ftblibrary:toggle/day": { enabled: false, x: 1 },
+      "ftblibrary:toggle/night": { enabled: false, x: 2 },
+      "ftblibrary:toggle/rain": { enabled: false, x: 3 }
+    }
+  }
+}

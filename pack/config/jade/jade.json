@@ -1,0 +1,11 @@
+{
+  "general": {
+    "fluidMode": "FALLBACK",
+    "itemModNameTooltip": false
+  },
+  "plugin": {
+    "minecraft": {
+      "entity_armor.max_for_render": 40
+    }
+  }
+}

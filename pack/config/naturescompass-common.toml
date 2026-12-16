@@ -1,0 +1,7 @@
+[General]
+	allowTeleport = true
+	displayCoordinates = true
+	radiusModifier = 2500
+	sampleSpaceModifier = 16
+	biomeBlacklist = []
+	maxSamples = 50000

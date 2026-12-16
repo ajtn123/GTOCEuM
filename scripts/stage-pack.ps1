@@ -44,6 +44,13 @@ $configFiles = @(
     }
 )
 if ($configHashes.Count) { throw "Missing indexed config files: $($configHashes.Keys -join ', ')" }
+$options = Join-Path $pack 'options.txt'
+$optionsEntry = [regex]::Match($index, '(?m)^file = "options\.txt"\r?\nhash = "([0-9a-f]{64})"\r?$')
+if ($optionsEntry.Success -or (Test-Path -LiteralPath $options)) {
+    if (!$optionsEntry.Success -or (Get-FileHash -LiteralPath $options -Algorithm SHA256).Hash -ne $optionsEntry.Groups[1].Value) {
+        throw 'Unindexed or modified options.txt. Run packwiz refresh first.'
+    }
+}
 $modEntries = [regex]::Matches($index, '(?m)^file = "(mods/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
 $mods = foreach ($entry in $modEntries) {
     $entryPath = Join-Path $pack $entry.Groups[1].Value
@@ -157,6 +164,12 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     }
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath $localMod.Path -Destination $destination
+    }
+    if ($run -eq 'client' -and $optionsEntry.Success) {
+        $playerOptions = Join-Path $runRoot 'client/options.txt'
+        if (!(Test-Path -LiteralPath $playerOptions)) {
+            Copy-Item -LiteralPath $options -Destination $playerOptions
+        }
     }
     foreach ($relative in $configFiles) {
         $target = Join-Path $runRoot "$run/$relative"

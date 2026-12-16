@@ -1,0 +1,55 @@
+[entity]
+	[entity.general]
+		allow_remove_calls = true
+		enable_call_bubbling = true
+	[entity.mob]
+		[entity.mob.remove_look_goal]
+			remove_look_goal = true
+			is_allowlist = false
+			filter_list = []
+		[entity.mob.remove_look_random]
+			remove_look_random = false
+			is_allowlist = false
+			filter_list = []
+		[entity.mob.replace_look_controller]
+			replace_look_controller = true
+			is_allowlist = false
+			filter_list = []
+	[entity.fish]
+		remove_swim = false
+		remove_panic = false
+		remove_avoid_player = true
+		remove_follow_leader = true
+		remove_puff = true
+	[entity.squid]
+		remove_flee = false
+		remove_random_move = false
+	[entity.cow]
+		remove_float = true
+		remove_panic = false
+		remove_breed = false
+		remove_tempt = false
+		remove_follow_parent = true
+		remove_stroll = false
+	[entity.chicken]
+		remove_float = true
+		remove_panic = false
+		remove_breed = false
+		remove_tempt = false
+		remove_follow_parent = true
+		remove_stroll = false
+	[entity.pig]
+		remove_float = true
+		remove_panic = false
+		remove_breed = false
+		remove_tempt = false
+		remove_follow_parent = true
+		remove_stroll = false
+	[entity.sheep]
+		remove_float = true
+		remove_panic = false
+		remove_breed = false
+		remove_tempt = false
+		remove_follow_parent = true
+		remove_stroll = false
+		remove_eat_block = false

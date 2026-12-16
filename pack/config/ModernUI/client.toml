@@ -1,0 +1,19 @@
+[screen]
+animationDuration = 200
+blurRadius = 2
+framerateInactive = 30
+
+[tooltip]
+colorFill = ["#E0000000"]
+colorStroke = ["#F0AADCF0", "#F0FFC3F7", "#F0BFF2B2", "#F0D27F3D"]
+borderWidth = 1.3333333730697632
+cornerRadius = 3.0
+shadowOpacity = 0.3499999940395355
+
+[view]
+scrollbarSize = 8
+
+[font]
+firstFontFamily = "Source Han Sans CN Medium"
+fallbackFontFamilyList = ["Noto Sans", "Segoe UI Variable", "Segoe UI", "San Francisco", "Open Sans", "SimHei", "STHeiti", "Segoe UI Symbol", "mui-i18n-compat"]
+useColorEmoji = false

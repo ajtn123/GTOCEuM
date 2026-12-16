@@ -1,0 +1,11 @@
+{
+  "gravityConfig": {
+    "enableGravityEffects": true
+  },
+  "oxygenConfig": {
+    "enableOxygenSystem": true
+  },
+  "vehicleConfig": {
+    "rocketTpHeight": 1000
+  }
+}

@@ -1,0 +1,23 @@
+[[sorting.containerOverrides]]
+containerClass = "appeng.client.gui.*"
+sortRange = ""
+
+[[sorting.containerOverrides]]
+containerClass = "de.mari_023.ae2wtlib.*"
+sortRange = ""
+
+[[sorting.containerOverrides]]
+containerClass = "com.glodblock.github.extendedae.*"
+sortRange = ""
+
+[[sorting.containerOverrides]]
+containerClass = ".*PatternContentAccessTerminalScreen"
+sortRange = ""
+
+[[sorting.containerOverrides]]
+containerClass = "brachy.modularui.*"
+sortRange = ""
+
+[[sorting.containerOverrides]]
+containerClass = "net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer"
+sortRange = ""
