@@ -295,6 +295,7 @@ public final class PortSmokeTest {
                     gt.machines.dualChamberPressurizationMode == 2 && gt.machines.orderedAssemblyLineItems &&
                     !gt.machines.orderedAssemblyLineFluids, "Staged GregTech recipe, machine and ME settings");
         }
+        MaterialLootTest.check(helper);
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
         for (String type : List.of("chemical_reactor", "large_chemical_reactor")) {
@@ -539,6 +540,7 @@ public final class PortSmokeTest {
                 return previous.contains(recipe.id) && matches != null && matches.size() == 1 &&
                         matches.iterator().next() == recipe;
             }), "All suprachronal templates must resolve to reloaded recipes");
+            MaterialLootTest.check(helper);
         });
     }
 

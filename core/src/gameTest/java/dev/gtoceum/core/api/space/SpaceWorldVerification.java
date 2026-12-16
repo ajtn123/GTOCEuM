@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachi
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.MaterialLootTest;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
@@ -236,7 +237,9 @@ public final class SpaceWorldVerification {
         var chunk = level.getChunk(x, z);
         var solarOre = body == SpaceBody.SOLAR_SURFACE ?
                 ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTOMaterials.Tartarite) : null;
-        for (var section : chunk.getSections()) {
+        var sections = chunk.getSections();
+        for (int index = 0; index < sections.length; index++) {
+            var section = sections[index];
             if (!section.maybeHas(state -> state.getBlock() instanceof OreBlock)) continue;
             for (int i = 0; i < 4096; i++) {
                 var block = section.getBlockState(i & 15, i >> 8, (i >> 4) & 15).getBlock();
@@ -245,7 +248,12 @@ public final class SpaceWorldVerification {
                         body == SpaceBody.BARNARDA_C ? ore.tagPrefix == TagPrefix.ore.get() :
                         ore.tagPrefix == PlanetaryOres.prefix(body) ||
                         body == SpaceBody.GLACIO && ore.tagPrefix == TagPrefix.oreDeepslate.get();
-                if (matches) return BuiltInRegistries.BLOCK.getKey(block) + "@" + x + "," + z;
+                if (matches) {
+                    var at = new BlockPos((x << 4) + (i & 15), (chunk.getSectionYFromSectionIndex(index) << 4) + (i >> 8),
+                            (z << 4) + (i >> 4 & 15));
+                    MaterialLootTest.primaryDrop(level, at, ore);
+                    return BuiltInRegistries.BLOCK.getKey(block) + "@" + x + "," + z;
+                }
             }
         }
         return null;
