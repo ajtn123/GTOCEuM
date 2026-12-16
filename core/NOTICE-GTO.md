@@ -8,7 +8,7 @@ Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey
 
 Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Noncommercial-1.0.0.txt`, <https://polyformproject.org/licenses/noncommercial/1.0.0>).
 
-- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, current reference revision `66e57625`.
+- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, base reference revision `66e57625`. Inventory, cutting board and Ultimine integrations use `a5e871ef`.
 - Ported so far:
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;
@@ -36,5 +36,7 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
   - the block loot tables in `src/main/resources/data/gtoceum_core/loot_table/`;
   - the damage types in `src/main/resources/data/gtoceum_core/damage_type/`.
 - The machines' blockstates, models and client item definitions in the same directories are made by GregTech Modern 8's model builders from the ported machine definitions, in core's data run, and copied by `scripts/core-port/copy_machine_models.py` (listed in `scripts/core-port/outputs/copy_machine_models.txt`). They are under the same license.
+
+- The cutting board recipe in `src/main/resources/data/gtoceum_core/recipe/cutting/onion.json` adapts `data/recipe/classified/Vanilla.java` at `a5e871ef` to the Farmer's Delight 26.1 recipe format. The Ultimine exclusion tag adapts the default chain mining blacklist in `config/GTOConfig.java` at the same revision. Both retain the license above.
 
 GTOCore's textures are licensed under CC BY-NC-SA 4.0 and its quest texts are All Rights Reserved. GTOCEuM Core contains neither yet.

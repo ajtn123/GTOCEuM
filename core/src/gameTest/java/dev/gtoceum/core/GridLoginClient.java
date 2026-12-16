@@ -19,6 +19,31 @@ public final class GridLoginClient {
     private static int ticks, attempts;
 
     @SubscribeEvent
+    public static void checkInventory(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
+        if (Integer.getInteger("gtoceum.verify.loginPort", 0) == 0) return;
+        var mc = Minecraft.getInstance();
+        var config = yalter.mousetweaks.Main.config;
+        if (config.lmbTweakWithoutItem || !config.lmbTweakWithItem || !config.rmbTweak || !config.wheelTweak) {
+            throw new AssertionError("Mouse Tweaks gesture configuration");
+        }
+        var screen = new net.minecraft.client.gui.screens.inventory.InventoryScreen(event.getPlayer());
+        var handler = new yalter.mousetweaks.handlers.GuiContainerHandler(screen);
+        var ghost = new brachy.modularui.widgets.slot.ModularSlot(
+                new net.neoforged.neoforge.items.ItemStackHandler(1), 0);
+        ghost.initialize(null, true);
+        if (!handler.isIgnored(ghost)
+                || !net.blay09.mods.inventoryessentials.InventoryEssentialsIgnores.shouldIgnoreSlot(screen, ghost)) {
+            throw new AssertionError("Inventory gestures must skip ghost slots");
+        }
+        if (!appeng.client.gui.me.search.ExtraNameSearch.matches(
+                net.minecraft.network.chat.Component.literal("钻石"), "zuanshi")) {
+            throw new AssertionError("AE2 Pinyin search");
+        }
+        mc.options.save();
+        GtoceumCore.LOGGER.info("Inventory gesture checks passed");
+    }
+
+    @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         int port = Integer.getInteger("gtoceum.verify.loginPort", 0);
         if (port == 0) return;

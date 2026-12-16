@@ -26,6 +26,22 @@ requiredMods = ["ae2importexportcard"]
 config = "gtoceum_core.extendedae.mixins.json"
 requiredMods = ["extendedae"]
 
+[[mixins]]
+config = "gtoceum_core.inventoryessentials.mixins.json"
+requiredMods = ["inventoryessentials"]
+
+[[mixins]]
+config = "gtoceum_core.mousetweaks.mixins.json"
+requiredMods = ["mousetweaks"]
+
+[[mixins]]
+config = "gtoceum_core.farmersdelight.mixins.json"
+requiredMods = ["farmersdelight"]
+
+[[mixins]]
+config = "gtoceum_core.ftbultimine.mixins.json"
+requiredMods = ["ftbultimine"]
+
 [[dependencies.gtoceum_core]]
 modId = "minecraft"
 type = "required"

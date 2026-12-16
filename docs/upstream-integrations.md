@@ -1,0 +1,46 @@
+# Upstream gameplay integrations
+
+Compared with [GTOCore-Main 0.6.0 at a5e871ef](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/a5e871ef/src/main/java/com/gtocore). This inventory groups the upstream `integration` packages and related mod-specific mixins by what players can do. See the [pack catalog](mod-integration.md) for installed versions and the [dependency forest](dependency-forest.md) for required libraries.
+
+## Inventory and search
+
+| Integration | Current behavior | Scope |
+| --- | --- | --- |
+| Mouse Tweaks | Right-drag, left-drag with an item and wheel transfers stay enabled. Wheel transfers respect occupied ModularUI destinations and treat take-only slots as outputs. | ModularUI supplies hover lookup. The pack skips ghost, disabled, non-pickup and AE2 view-cell slots. The upstream virtual ingredient and two-in-one menus have no direct counterparts. |
+| Inventory Essentials | Shift-drag and transfer shortcuts skip hidden, ghost and AE2 view-cell slots. The server checks both bulk and single transfers. | Fresh profiles leave sorting to Inventory Tweaks Refoxed. Existing profiles keep their key bindings. See [client settings](CONFIGURATION.md#mouse-tweaks). |
+| Just Enough Characters | Pinyin search works on AE2 facility names, locations, resources and crafting material names. | The installed mod already targets terminal names, tooltips, pattern access, ME Requester and JEI. The upstream recipe export search UI is still missing. |
+| Bilingual Tooltips | AE2 searches the active display name and the secondary language table for translatable names. | Uses the root translation key. Nested component arguments and a second Jade tooltip line need separate work. |
+
+## Mining and cutting
+
+| Integration | Current behavior | Scope |
+| --- | --- | --- |
+| FTB Ultimine | Select **Shapeless (Area)** to reach another matching block up to three blocks away on each axis. Only matching blocks extend the search. Results are sorted by distance and stay in loaded chunks. | Uses FTB's matcher and the pack's merged tags. The excluded block tag protects AE2 cable buses. |
+| Ultimine tool limits | Normal survival starts at 32 for GT tools, 16 for ordinary tool components and one for other items. Mining hammers and drills on GT ore and the LV chainsaw on wood multiply the base by four. Powered GT tools also multiply by two per electric tier. | The server ceiling always applies. Creative players use that ceiling. Ars spell books use 64, 128 or 256. The infinite spray can uses GT's chain length. The custom Apotheosis bonus, Vajra and alternate difficulty presets remain open. |
+| Farmer’s Delight | Use a knife to cut an onion on a board over obsidian. Each successful cut consumes the onion, plays a sound and has a 5% chance to turn the block below into crying obsidian with visual lightning. | Also accepts successful cuts of other onions tagged `c:crops/onion`. The pack adds the missing cutting recipe for the Farmer’s Delight onion. |
+
+## Other upstream groups
+
+| Integration | Port status and remaining work |
+| --- | --- |
+| AE2 and add-ons | [Core AE2](core-ae.md) and the [fork](forks/applied-energistics-2.md) cover crafting, terminals, routing and wireless access. Review the [remaining add-on differences](ae-addons.md), including recipe and UI parity. |
+| GregTech, LDLib and EMI | GT, ModularUI and JEI supply the current machine UI and recipe browser. Research, quest, satellite and specialized process displays still need individual JEI equivalents. |
+| Jade | GT already provides recipe logic, output, machine mode, maintenance, parallel operation and ME connectivity. Audit GTO-specific providers for vacuum, temperature, upgrade modules, acceleration, grid statistics and recipe shortcuts. |
+| FTB Teams, Quests, Library and XMod Compat | Team research is active. Custom tasks, deferred reward delivery, quest editing protections, trades and recipe links need the quest implementation. |
+| Apotheosis | Gem filtering, bedrock vein restoration and bonus Ultimine limits remain open. Review boss and affix changes separately. |
+| Xaero maps | GT map support and space HUD positioning exist. Compare upstream embedded previews, hotkeys, map state and waypoint behavior. |
+| Open Parties and Claims | Keep claim protection and the pack’s hostile spawn rule. Upstream overrides grant broad access. Importing those would change multiplayer permissions. |
+| Botania, Extra Botany and Mythic Botany | Retain the pack’s chosen mods. Flower ticking, pylon rendering, Gaia encounters, Alfheim access and mana displays await gameplay decisions. |
+| End Remastered | The current eye registration already omits durability. Using an eye can consume it. Upstream's damageability override did not grant unlimited uses. |
+| Tool Belt | The current `BeltAttachment` clone handler has no call to `Player.revive()`. The old capability fix has no target. |
+| Easy Villagers, Corpse and Curios | Check villager rendering, death history limits and equipment on respawn against current mod behavior before applying old Forge fixes. |
+| Patchouli, Balm, GeckoLib, ModernFix, Sodium and renderer fixes | Check book lookup, recipe pages, model caching and level unload behavior against current APIs. These are version-specific patches. |
+| Ad Astra | Stellaris and Far Orbits provide travel, oxygen and planet progression. Old Ad Astra registration and overlay hooks do not apply. |
+| Removed or absent mods | No integration for Chisel, Construction Wands, Building Gadgets, More Red, Pipez, Biomes We’ve Gone, CorgiLib, Deeper and Darker, Flerovium, Jumbo Furnace or Render Blender. |
+| Ars Meteorites | The [separate test profile](forks/ars-meteorites.md) covers ritual behavior. The default staging manifest omits this mod. Upstream meteorite palettes reference Ad Astra and Deeper and Darker blocks that need replacements. |
+| Other mod recipe classes | The upstream ComputerCraft, Super Factory Manager, Immersive Aircraft and Modular Routers recipe sets target mods outside this pack. |
+| Sophisticated Backpacks and Core | Removed. [AE2 portable cells](portable-cells.md) will cover personal storage and multiblock supplies. Sophisticated Storage remains absent. |
+
+## Verification
+
+Run `./dev.ps1 verify-pack core_loaded` to check the server transfer policy, Area registration and traversal, tool limits, cable tag and cutting recipe. Run `./dev.ps1 verify-pack` for the complete reload suite. Run `./dev.ps1 verify-logins` for two fresh clients, their persisted sort bindings, Mouse Tweaks settings, ghost slot filtering, Pinyin lookup, JEI registration and multiplayer reconnect. These checks do not simulate physical mouse drags or measure the random conversion rate.

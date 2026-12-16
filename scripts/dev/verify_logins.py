@@ -45,6 +45,7 @@ def main():
                     (work / 'config/gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
                 (work / 'options.txt').write_text(
+                    (ROOT / 'pack/options.txt').read_text().rstrip() + '\n'
                     'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
             log = LOGS / f'login-{name}.log'
             with log.open('wb') as out:
@@ -66,6 +67,12 @@ def main():
         for name in ('GridEast', 'GridWest'):
             output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
+            options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
+            if ('Inventory gesture checks passed' not in text
+                    or 'key_key.inventoryessentials.sort_inventory:key.keyboard.unknown' not in options
+                    or 'key_key.invtweaks_sort_either.desc:key.mouse.middle' not in options):
+                bindings = [line for line in options if 'sort_inventory' in line or 'sort_either' in line]
+                raise RuntimeError(f'Inventory gesture or sort binding check failed in {output}: {bindings}')
             if 'GregTech JEI recipe registration complete' not in text or any(
                 'Caught an error from mod plugin' in line and 'gtceu:jei_plugin' in line
                 for line in text.splitlines()

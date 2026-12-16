@@ -112,6 +112,9 @@ public final class PortSmokeTest {
         }
 
         checkLegacyData(helper, level);
+        if (ModList.get().isLoaded("inventoryessentials")) IntegrationChecks.inventory(helper);
+        if (ModList.get().isLoaded("farmersdelight")) IntegrationChecks.cutting(helper);
+        if (ModList.get().isLoaded("ftbultimine")) IntegrationChecks.ultimine(helper);
         if (ModList.get().isLoaded("openpartiesandclaims")) ClaimSpawnTest.check(helper);
 
         for (var id : expectedIds("gtoceum.smoke.items")) {

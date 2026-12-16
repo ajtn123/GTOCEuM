@@ -140,7 +140,7 @@ Passive animals, spawners, raids, summons and scripted encounters keep their nor
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
-| `costs_limits.max_blocks` | `64` | `32768` | Allow large connected veins to be mined in one action, subject to tool and resource limits. |
+| `costs_limits.max_blocks` | `64` | `32768` | Set the server ceiling. The [normal preset](upstream-integrations.md#mining-and-cutting) applies lower limits by tool. |
 | `misc.merge_tags` | `minecraft:base_stone_overworld`, `c:ores/*`, `forge:ores/*` | `minecraft:base_stone_overworld`, `c:ores` | In shapeless mode, group base stone together and let different ore types in the common ore tag count as one group. |
 
 ## Inventory Tweaks
@@ -221,6 +221,14 @@ Passive animals, spawners, raids, summons and scripted encounters keep their nor
 | --- | --- | --- | --- |
 | `showLoadWarnings` | `true` | `false` | Skip the warning screen at startup. Warnings remain in the log. |
 
+## Mouse Tweaks
+
+[Client settings](../pack/config/MouseTweaks.cfg)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `LMBTweakWithoutItem` | `1` | `0` | Let Inventory Essentials handle empty-hand Shift-drag. Keep Mouse Tweaks wheel transfers, left-drag with an item and right-drag placement. |
+
 ## Minecraft
 
 [Client options](../pack/options.txt). Packwiz and development staging preserve existing player options.
@@ -229,6 +237,7 @@ Passive animals, spawners, raids, summons and scripted encounters keep their nor
 | --- | --- | --- | --- |
 | `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
 | `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
+| `key_key.inventoryessentials.sort_inventory` | `key.mouse.middle` | `key.keyboard.unknown` | Leave middle-click to Inventory Tweaks Refoxed and respect its [screen exclusions](../pack/config/invtweaks-client.toml). |
 
 ## Stellaris
 

@@ -41,6 +41,7 @@ public final class GtoceumCore {
 
     public GtoceumCore(IEventBus modBus) {
         WirelessGrid.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbultimine")) AreaShape.register();
         if (net.neoforged.fml.ModList.get().isLoaded("openpartiesandclaims")) {
             ClaimSpawnProtection.register();
         }
