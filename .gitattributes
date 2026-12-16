@@ -1,3 +1,8 @@
-/core/gradlew text eol=lf
-/lib/gradlew text eol=lf
+*           text=auto               eol=lf
+*.java      text        diff=java   eol=lf
+*.gradle    text        diff=java   eol=lf
+*.bat       text                    eol=crlf
+*.png       binary
+*.jar       binary
+
 /pack/** -text
