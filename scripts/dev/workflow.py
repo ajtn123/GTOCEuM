@@ -210,7 +210,8 @@ def port(command):
         raise ValueError(f"Missing {reference} checkout. See docs/core-port.md.")
 
     def convert(script, *args):
-        output = logged(PYTHON + [str(PORT / (script + '.py')), *args], script)
+        runner = ['uv', 'run', '--python', sys.executable, '--script'] if script == 'gen_lang' else PYTHON
+        output = logged(runner + [str(PORT / (script + '.py')), *args], script)
         for line in output.splitlines()[-2:]:
             print(line[:200])
 

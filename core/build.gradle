@@ -87,6 +87,7 @@ tasks.named('processResources', ProcessResources) {
     }
     // All of GTOCEuM's language files live in ../localization/<namespace>/.
     from('../localization/gtoceum_core') {
+        include '*.json'
         into 'assets/gtoceum_core/lang'
     }
 }

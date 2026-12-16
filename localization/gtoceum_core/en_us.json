@@ -1456,6 +1456,7 @@
   "fluid.gtoceum_core.nutrient_distillation": "Nutrient Distillation",
   "fluid.gtoceum_core.vapor_of_levity": "Vapor Of Levity",
   "fluid.gtoceum_core.xp_juice": "XP Juice",
+  "ftbultimine.shape.gtoceum_core.area": "Shapeless (Area)",
   "gtoceum_core.ae.array": "Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses.",
   "gtoceum_core.ae.batch": "Encode one copy for each visible provider",
   "gtoceum_core.ae.catalyst": "Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.",

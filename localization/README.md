@@ -1,23 +1,39 @@
 # Localization
 
-This folder holds the language files of everything this repository builds, with one folder per namespace and one file per language:
+This folder holds the language files of everything this repository builds, with one folder per namespace.
 
 | Folder | Mod | Packed by | Written by |
 | --- | --- | --- | --- |
 | `gtoceum_core/` | GTOCEuM Core | `core/build.gradle`, as `assets/gtoceum_core/lang/` | `scripts/core-port/gen_lang.py` |
 | `gtoceum_lib/` | GTOCEuM Lib | `lib/build.gradle`, as `assets/gtoceum_lib/lang/` | Not created yet; Lib has no texts |
 
-Each build packs its namespace's folder into its jar, so the jars contain the language files in the usual place.
+Core packages only the JSON files in its language directory.
 
 To add a language, add a file named for its Minecraft language code, such as `ja_jp.json`, next to `en_us.json`.
 
-## Generated files
+## Editing core translations
 
-`gtoceum_core/en_us.json` and `zh_cn.json` are generated, so editing them by hand loses the edit at the next run. Change the source or `gen_lang.py` instead, then rerun it:
+Edit [en_us.yaml](gtoceum_core/en_us.yaml) and [zh_cn.yaml](gtoceum_core/zh_cn.yaml) together. Each contains the pack’s explicit names, overrides and templates. The generator imports the remaining names from Java and upstream resources. Explicit translations take precedence.
 
-```sh
-python -I scripts/core-port/gen_lang.py local/original/GTOCore-Main core
+The generator joins nested keys with dots. For example, this entry produces `block.gtoceum_core.zpm_me_eu_output`.
+
+```yaml
+block:
+  gtoceum_core:
+    zpm_me_eu_output: "ZPM ME EU Output Interface"
 ```
+
+When a key has its own text and child entries, use `_value` for the parent. Quote numeric segments such as `"0"`. The generator rejects duplicate paths and mismatched sets of explicit keys across languages.
+
+```yaml
+gtoceum_core:
+  gui:
+    output_priority:
+      _value: "Multiblock Output Priority"
+      desc: "Higher values receive multiblock outputs first"
+```
+
+Run `./dev.ps1 port-lang` from the repository root. It uses uv to run the pinned YAML parser and reads `local/original/GTOCore-Main`. Keep both generated JSON files alongside the YAML. Direct edits to generated JSON are overwritten on the next run.
 
 The script reads GTOCore's sources and generated language files. [Language files](../docs/core-port.md#language-files) describes what comes from where.
 

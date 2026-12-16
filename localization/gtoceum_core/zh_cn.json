@@ -1456,6 +1456,7 @@
   "fluid.gtoceum_core.nutrient_distillation": "营养精华液",
   "fluid.gtoceum_core.vapor_of_levity": "轻盈之气",
   "fluid.gtoceum_core.xp_juice": "经验汁",
+  "ftbultimine.shape.gtoceum_core.area": "不定形 (不连续)",
   "gtoceum_core.ae.array": "连接一个 ME 存储访问仓、密封机械方块和输入总线。在总线中放入存储组件。",
   "gtoceum_core.ae.batch": "为每个可见供应器编码一份样板",
   "gtoceum_core.ae.catalyst": "将可重复使用的催化剂放入共享槽，不要将其编码为样板输入。",

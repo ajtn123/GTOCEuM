@@ -733,7 +733,7 @@ Arrays pool storage and throughput by supply tier. Deposits prefer higher tiers.
 
 ## Language files
 
-`scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` into `localization/gtoceum_core/`, where all of GTOCEuM's language files live (see [`localization/README.md`](../localization/README.md)). Core's build packs them into the jar as `assets/gtoceum_core/lang/`. The texts come from GTOCore:
+`scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` into `localization/gtoceum_core/`, where all of GTOCEuM's language files live (see [`localization/README.md`](../localization/README.md)). Core's build packs them into the jar as `assets/gtoceum_core/lang/`. Run `./dev.ps1 port-lang` after editing the adjacent `en_us.yaml` and `zh_cn.yaml`. Their nested entries override imported translations. GTOCore supplies these base texts:
 - material names: English from the registry path, as GregTech names its own materials, or the explicit name, and Chinese from the builder call;
 - prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls;
 - item, block, fluid, effect and recipe type names, summary tooltips, death messages and the other keys the core uses, from GTOCore's generated language files.
