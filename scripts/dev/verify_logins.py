@@ -57,10 +57,19 @@ def main():
                 client, output = start(name, 'client', [f'-Plogin_port={port}', f'-Plogin_name={name}'])
                 wait_for(client, output, 'ModernFix reached bootstrap stage', 150)
             wait_for(server, log, 'Multiplayer grid reconnect passed', 230)
-            print('Multiplayer grid reconnect passed')
         finally:
             for process in jobs:
                 process.wait(timeout=420)
+
+        for name in ('GridEast', 'GridWest'):
+            output = LOGS / f'login-{name}.log'
+            text = output.read_text(encoding='utf-8', errors='replace')
+            if 'GregTech JEI recipe registration complete' not in text or any(
+                'Caught an error from mod plugin' in line and 'gtceu:jei_plugin' in line
+                for line in text.splitlines()
+            ):
+                raise RuntimeError(f'GregTech JEI registration failed or missing in {output}')
+        print('Multiplayer grid reconnect and GregTech JEI registration passed')
 
 
 if __name__ == '__main__':

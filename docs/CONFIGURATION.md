@@ -53,7 +53,7 @@ The pack has no matching configuration for AllTheLeaks, AsyncParticles, Chloride
 
 On a fresh client, check the FTB sidebar, Jade fluid mode, JEI search position and Xaero profile after the first save. The two-player fixture overrides the frame rate and view distance. The flight fixture supplies its own player options and uses the shipped mod configs. Its lander brakes throughout descent, so a return trip from Y 1,000 takes several minutes.
 
-The pre-existing GregTech JEI plugin error during representative arc furnace recipe registration also occurs with these settings. It references a missing iron pickaxe entry. A successful login does not certify JEI recipe coverage.
+Run `./dev.ps1 verify-logins` after staging the stable pack to check that both clients finish GregTech JEI recipe registration. Arc furnace and macerator examples use a registered pickaxe when available. Missing tools no longer interrupt registration of later categories.
 
 ## Editing and checks
 
