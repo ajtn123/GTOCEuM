@@ -22,6 +22,8 @@ Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack`
 
 ## P1 integration coverage
 
+- The electric Stellar Forge uses the upstream structure and all three containment tiers. The machine halves duration on the Solar Surface and again after a completed batch. `gto_stellar_forge` tests tier rejection, a paid first input and the second batch discount. It forces the finish callback and disables overclocking for the timing comparison. The optional mana outputs and upstream failure effects remain unported.
+
 - [Processing encapsulation](core-port.md#heat-transport-and-processing-encapsulation) uses tool data sticks, ordered terminals and execution modules. `gto_encapsulation` checks module formation, net inputs, repeated catalysts and AE2 encoding. The dedicated server forms a chemical plant, full center and module. It records a running recipe and makes 144 mB of silica sol, including a check that an unpowered center refuses binding. The public source omits GTOLib controller logic.
 - `gto_heat_network` checks heaters, valves, cooling and blocked steam output. `gto_digital_batch` checks filters and energy accounting. The generator test injects the peak recipe output into a real hatch. The dedicated check forms the entire Artificial Star, supplies an infinity rod, holds its tower full for 400 recipe ticks and checks that transfer resumes without losing the buffered EU.
 - `ae_interfaces` checks four upgraded interface blocks and recovery disks. The factory restart test delivers a paid AE2 craft once after reconnecting storage. The client opens page four’s stock editor at three billion, submits five billion and verifies that the request changes only the configuration. See [storage and add-on replacements](core-ae.md).

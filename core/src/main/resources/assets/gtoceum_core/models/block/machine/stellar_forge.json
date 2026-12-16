@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:stellar_forge",
+  "variants": {
+    "": {
+      "model": "gtceu:block/atomic_casing"
+    }
+  }
+}

@@ -605,6 +605,7 @@ src/main/resources/assets/gtoceum_core/blockstates/steam_separator.json
 src/main/resources/assets/gtoceum_core/blockstates/steam_vent_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/stellar_computing_components.json
 src/main/resources/assets/gtoceum_core/blockstates/stellar_cooling_components.json
+src/main/resources/assets/gtoceum_core/blockstates/stellar_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/storage_data_holder.json
@@ -1594,6 +1595,7 @@ src/main/resources/assets/gtoceum_core/items/steam_separator.json
 src/main/resources/assets/gtoceum_core/items/steam_vent_hatch.json
 src/main/resources/assets/gtoceum_core/items/stellar_computing_components.json
 src/main/resources/assets/gtoceum_core/items/stellar_cooling_components.json
+src/main/resources/assets/gtoceum_core/items/stellar_forge.json
 src/main/resources/assets/gtoceum_core/items/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/storage_data_holder.json
@@ -4147,6 +4149,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/stellar_computing_co
 src/main/resources/assets/gtoceum_core/models/block/machine/stellar_computing_components/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/stellar_cooling_components.json
 src/main/resources/assets/gtoceum_core/models/block/machine/stellar_cooling_components/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/stellar_forge.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sterile_cleaning_maintenance_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sterile_configuration_cleaning_maintenance_hatch.json
@@ -5853,6 +5856,7 @@ src/main/resources/assets/gtoceum_core/models/item/steam_separator.json
 src/main/resources/assets/gtoceum_core/models/item/steam_vent_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/stellar_computing_components.json
 src/main/resources/assets/gtoceum_core/models/item/stellar_cooling_components.json
+src/main/resources/assets/gtoceum_core/models/item/stellar_forge.json
 src/main/resources/assets/gtoceum_core/models/item/sterile_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/storage_data_holder.json

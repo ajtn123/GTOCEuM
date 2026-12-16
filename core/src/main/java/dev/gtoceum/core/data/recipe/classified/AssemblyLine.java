@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblyLine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 13 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 11 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1579,6 +1579,28 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("qft_series_casing")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("star_ultimate_material_forge_factory"))
+                .inputItems(MultiBlockA.STELLAR_FORGE.asItem(), 4)
+                .inputItems(GTMachines.ELECTRIC_FURNACE[GTValues.UIV].asItem(), 4)
+                .inputItems(GTMachines.ARC_FURNACE[GTValues.UIV].asItem(), 4)
+                .inputItems(GTMachines.ALLOY_SMELTER[GTValues.UIV].asItem(), 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV, 16)
+                .inputItems(GTOItems.TRANSCENDENT_MAX_BATTERY)
+                .inputItems(GTItems.SENSOR_UXV, 4)
+                .inputItems(CustomTags.UXV_CIRCUITS, 16)
+                .inputItems(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.asItem(), 8)
+                .inputItems(GTOBlocks.HYPER_CORE.asItem(), 8)
+                .inputItems(TagPrefix.plate, GTOMaterials.Vibranium, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibramantium, 32)
+                .inputFluids(GTMaterials.IncoloyMA956, 5760)
+                .inputFluids(GTOMaterials.GermaniumTungstenNitride, 5760)
+                .inputFluids(GTOMaterials.AbyssalAlloy, 5760)
+                .inputFluids(GTMaterials.TitaniumCarbide, 5760)
+                .outputItems(MultiBlockE.STAR_ULTIMATE_MATERIAL_FORGE_FACTORY.asItem())
+                .EUt(31457280)
+                .duration(1200)
+                .addCondition(new ResearchCondition(ResearchNode.require("stellar_ultimate_forge")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("restraint_device"))
                 .inputItems(GTOBlocks.HOLLOW_CASING.asItem(), 2)
@@ -2968,6 +2990,28 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("component_production_enhancement")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("stellar_forge"))
+                .inputItems(GTOBlocks.STELLAR_CONTAINMENT_CASING.asItem(), 4)
+                .inputItems(TagPrefix.bolt, GTMaterials.NaquadahAlloy, 64)
+                .inputItems(TagPrefix.plate, GTMaterials.Trinium, 32)
+                .inputItems(TagPrefix.screw, GTMaterials.Darmstadtium, 64)
+                .inputItems(TagPrefix.rod, GTOMaterials.HighDurabilityCompoundSteel, 64)
+                .inputItems(TagPrefix.gear, GTMaterials.TitaniumTungstenCarbide, 32)
+                .inputItems(GTOItems.NM_CHIP, 32)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(GTItems.SENSOR_UHV, 8)
+                .inputItems(GTItems.EMITTER_UHV, 8)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 4)
+                .inputItems(GTItems.ULTIMATE_BATTERY)
+                .inputFluids(GTMaterials.SolderingAlloy, 20736)
+                .inputFluids(GTMaterials.Neutronium, 2880)
+                .inputFluids(GTMaterials.Protactinium, 2880)
+                .inputFluids(GTMaterials.Fermium, 2880)
+                .outputItems(MultiBlockA.STELLAR_FORGE.asItem())
+                .EUt(1966080)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("stellar_forge")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("hyperdimensional_drone"))
                 .inputItems(GTOItems.MAX_ROBOT_ARM, 2)

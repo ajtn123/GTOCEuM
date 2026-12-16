@@ -292,6 +292,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_stellar_forge"), MachinePortTest::checkStellarForge);
             tests.register(GtoceumCore.id("gto_plasma_forge"), MachinePortTest::checkPlasmaForge);
             tests.register(GtoceumCore.id("gto_processing_array"), ArrayTest::check);
             tests.register(GtoceumCore.id("gto_drawing_tower"), MachinePortTest::checkDrawingTower);
@@ -2708,6 +2709,58 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static void checkStellarForge(GameTestHelper helper) {
+        var forge = (dev.gtoceum.core.common.machine.multiblock.electric.StellarForgeMachine)
+                form(helper, MultiBlockA.STELLAR_FORGE.get(), new BlockPos(35, 5, 35));
+        helper.assertTrue(forge.isFormed(), "Stellar forge " + forge.getDefaultPatternState().getErrors());
+        var positions = forge.getDefaultPatternState().getCache().long2ObjectEntrySet().stream()
+                .filter(e -> dev.gtoceum.core.common.block.BlockMap.SCMAP.values().stream()
+                        .anyMatch(b -> e.getValue().getBlockState().getBlock() == b.get()))
+                .map(e -> BlockPos.of(e.getLongKey())).toList();
+        helper.assertTrue(!positions.isEmpty(), "Missing containment casings");
+        // Exercise the containment gate independently of subtick batches on the high-amp laser.
+        forge.setOverclockCountLimit(0);
+        var recipes = List.of(recipe(helper, "stellar_forge/neutron"),
+                recipe(helper, "stellar_forge/contained_exotic_matter"), recipe(helper, "stellar_forge/dense_neutron_plasma"));
+        for (int i = 1; i <= 3; i++) {
+            forge.invalidateStructure();
+            var casing = ((net.minecraft.world.level.block.Block) dev.gtoceum.core.common.block.BlockMap.SCMAP.get(i).get()).defaultBlockState();
+            for (var pos : positions) helper.getLevel().getChunkAt(pos).setBlockState(pos, casing, 0);
+            forge.checkStructurePattern(DEFAULT_STRUCTURE);
+            forge.checkAndFormStructure();
+            helper.assertTrue(forge.isFormed() && forge.getTier() == GTValues.UXV + i - 1, "Containment tier " + i);
+            for (var part : forge.getParts()) {
+                if (part instanceof com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine hatch)
+                    hatch.setMaintenanceProblems((byte) 63);
+            }
+            for (int j = 0; j < 3; j++)
+                helper.assertTrue((forge.doModifyRecipe(recipes.get(j).copy()) != null) == (j < i),
+                        "Containment tier " + i + " for " + recipes.get(j).id + " casings=" + forge.getCasingTiers()
+                                + " voltage=" + forge.getOverclockVoltage() + " parts=" + forge.getParts().size()
+                                + " failure=" + forge.getRecipeLogic().getBestFailureReason());
+        }
+        var feed = forge.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).filter(bus -> bus.getInventory().getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().getInventory().storage;
+        var job = recipes.getFirst();
+        int slot = 0;
+        for (var input : job.getInputContents(ItemRecipeCapability.CAP)) {
+            var stack = com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions
+                    .getItems(ItemRecipeCapability.CAP.of(input.content()))[0];
+            feed.setStackInSlot(slot++, stack.copyWithCount(2 * stack.getCount()));
+        }
+        var logic = forge.getRecipeLogic();
+        var power = forge.getEnergyContainer();
+        power.changeEnergy(power.getEnergyCapacity());
+        helper.assertTrue(logic.checkMatchedRecipeAvailable(job.copy()), "Start first stellar batch " + logic.getBestFailureReason());
+        int first = logic.getMaxProgress();
+        logic.onRecipeFinish();
+        helper.assertTrue(logic.isWorking() && logic.getConsecutiveRecipes() == 1 &&
+                logic.getMaxProgress() == Math.max(1, first / 2) && job.duration == 200,
+                "Second batch should receive the consecutive processing discount");
+        helper.succeed();
+    }
+
     private static void checkPlasmaForge(GameTestHelper helper) {
         int tier = GTValues.UEV;
         for (var battery : List.of(GTOItems.REALLY_MAX_BATTERY, GTOItems.TRANSCENDENT_MAX_BATTERY,
@@ -2913,6 +2966,12 @@ public final class MachinePortTest {
                     state = GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get().defaultBlockState();
                 if (dev.gtoceum.core.common.block.BlockMap.HERMETIC_CASING.values().stream().anyMatch(b -> b.get() == block))
                     state = GTBlocks.HERMETIC_CASING_IV.get().defaultBlockState();
+            }
+            if (definition == MultiBlockA.STELLAR_FORGE.get()) {
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.INPUT_LASER.isApplicable(state.getBlock()))
+                    state = GTOMachines.LASER_INPUT_HATCH_16384[GTValues.UXV].get().getBlock().defaultBlockState();
             }
             if (definition == MultiBlockD.FISSION_REACTOR.get() &&
                     (state.is(GTOBlocks.FISSION_FUEL_COMPONENT.get()) || state.is(GTOBlocks.FISSION_COOLER_COMPONENT.get())))

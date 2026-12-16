@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockA.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines, 76 builder calls and 1 other statement.
+// - Left out until what they use is ported: 4 machines, 78 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -26,7 +26,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.StellarForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
@@ -1745,6 +1745,54 @@ public final class MultiBlockA {
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
                     GTCEu.id("block/multiblock/implosion_compressor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> STELLAR_FORGE = multiblock("stellar_forge", "恒星炎炀锻炉", StellarForgeMachine::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.STELLAR_FORGE_RECIPES)
+            .moduleTooltips(OUTPUT_MANA)
+            .lossyOCTooltips()
+            .laserTooltips()
+            .block(GCYMBlocks.CASING_ATOMIC)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("stellar_forge").port('Q', StructureModuleKeys.EXT_OUT, BACK).build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('B', blocks(GCYMBlocks.CASING_ATOMIC.get()))
+                            .wherePart('C', blocks(GCYMBlocks.CASING_ATOMIC.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('D', GTOPredicates.frame(GTMaterials.Trinium))
+                            .where('E', blocks(GTOBlocks.ADVANCED_FUSION_COIL.get()))
+                            .where('F', blocks(GTOBlocks.RADIATION_ABSORBENT_CASING.get()))
+                            .where('G', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                            .where('H', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get()))
+                            .where('I', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get()))
+                            .where('J', blocks(GTOBlocks.MAGNESIUM_OXIDE_CERAMIC_HIGH_TEMPERATURE_INSULATION_MECHANICAL_BLOCK.get()))
+                            .where('K', blocks(GTOBlocks.MAGTECH_CASING.get()))
+                            .where('L', blocks(GTOBlocks.PLASMA_HEATER_CASING.get()))
+                            .where('M', GTOPredicates.tierBlock(SCMAP, GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER))
+                            .where('N', blocks(GTOBlocks.QUANTUM_GLASS.get()))
+                            .where('O', blocks(GTOBlocks.NEUTRONIUM_STABLE_CASING.get()))
+                            .where('P', blocks(GTOBlocks.EXTREME_DENSITY_CASING.get()))
+                            .where('Q', controller(definition))
+                            .where('R', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
+                            .where('S', blocks(GTOBlocks.HOLLOW_CASING.get()))
+                            .where('b', blocks(GTOBlocks.HERETICAL_MECHANICAL_CASING.get()))
+                            .where('c', blocks(GCYMBlocks.CASING_ATOMIC.get()))
+                            .where('d', blocks(GTOBlocks.THE_END_CASING.get()))
+                            .where('e', blocks(GTOBlocks.MAGIC_CORE.get()))
+                            .where('f', blocks(GCYMBlocks.CASING_ATOMIC.get())
+                                    .or(autoIOAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(OUTPUT_MANA)))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.EXT_OUT, Slot.optional(MultiBlockFileReader
+                            .piece("stellar_forge_magic", a -> MultiBlockFileReader.replace("ABCDEFG", " bcdef ")
+                                    .apply(MultiBlockFileReader.portBehind('G').apply(a)))
+                            .port('@', StructureModuleKeys.EXT_IN, FRONT)
+                            .build(), StructureModuleKeys.EXT_IN).count(StellarForgeMachine.MAGIC_MODULE))
+                    .build())
+            .hasTESR(true)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> COMPONENT_ASSEMBLY_LINE = multiblock("component_assembly_line", "部件装配车间", TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(), GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER))
