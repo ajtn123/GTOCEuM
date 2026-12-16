@@ -1,5 +1,6 @@
 [tweaks]
 enableButtons = 0
+quickStack = false
 
 [[sorting.containerOverrides]]
 containerClass = "appeng.client.gui.*"

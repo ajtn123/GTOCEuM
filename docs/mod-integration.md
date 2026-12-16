@@ -80,7 +80,7 @@ Mouse Tweaks handles repeated right-drag placement, collection of matching stack
 
 Inventory Essentials handles inventory movement. Ctrl-click transfers one item, Ctrl+Shift-click moves matching stacks, and Shift-drag moves stacks under the cursor. Space with left click moves the whole inventory from an occupied slot. Space with right click moves one of each. The mod also refills depleted blocks and replaces broken tools from inventory.
 
-The pack disables Mouse Tweaks’ empty-hand left drag. Inventory Tweaks’ sort buttons are hidden. Fresh profiles leave Inventory Essentials’ sort key unbound so Inventory Tweaks Refoxed handles middle-click with its configured exclusions. Existing profiles keep their key bindings. If both sort actions fire, unbind **Sort Inventory** under **Inventory Essentials** in Controls.
+The pack disables Mouse Tweaks’ empty-hand left drag. Inventory Tweaks’ sort and quick-stack buttons are hidden. Fresh profiles leave Inventory Essentials’ sort key unbound so Inventory Tweaks Refoxed handles middle-click with its configured exclusions. Existing profiles keep their key bindings. If both sort actions fire, unbind **Sort Inventory** under **Inventory Essentials** in Controls.
 
 [Upstream integration audit](upstream-integrations.md) covers the slot protections and other gameplay hooks.
 

@@ -10,6 +10,8 @@ The command tests and builds Container Skins, publishes ModularUI and GregTech t
 
 The staging script checks resource pack pins and installs their ZIP files on clients. The login fixture checks CozyUI+ rule loading and opens six containers. Inspect `local/dev/GridEast-skin-0.png` through `-5.png` for the Ender Chest, red and blue shulkers, dispenser, dropper and ordinary chest respectively. Server staging excludes both Container Skins and the resource pack.
 
+Check the `minecraft:textures/atlas/gui.png-atlas` size in the client log when changing UI packs. The 26.1.2 menu test logged 8192 × 8192 before CozyUI+ and the login clients logged 16384 × 16384 with no-fonts 1.11. This comparison measures atlas dimensions only. Check actual GPU memory and frame times on lower-end clients before release.
+
 ## Check survival routes
 
 A full `verify-pack` run also checks 18 milestone builds. Results are in `local/dev/survival.log` and `local/dev/survival-dev.log`. Use `python scripts/dev/survival.py --check --json` on the last staged export for quantities and blocked core jobs. Add `--stellaris-dev` for the development profile. Use `python scripts/dev/survival.py --tier EV moon_data_chip` or `python scripts/dev/survival.py --bill 256 nanotube_spool` for individual routes. See [assumptions and limits](survival-progression.md#how-to-read-the-results).

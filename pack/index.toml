@@ -66,7 +66,7 @@ hash = "e8bb1616d4bb46adcae6b16b532123cc1f60d5b9b20f75b3a69d540961e990eb"
 
 [[files]]
 file = "config/invtweaks-client.toml"
-hash = "a32c44d396b5e5179d20a7beaf51c3e5e21ad9a78d74edf0a3a00b650f612ce7"
+hash = "d4c790bc4f25504fd03ce477b8583eac8a2d23b282067c8a300590461322e9c0"
 
 [[files]]
 file = "config/jade/jade.json"

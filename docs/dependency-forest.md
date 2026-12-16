@@ -6,7 +6,7 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `77656ed3b0a4`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
+Pack index `95afbbb93741`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
 
 ## Client forest
 

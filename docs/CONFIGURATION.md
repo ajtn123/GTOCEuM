@@ -164,6 +164,7 @@ The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) l
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
 | `tweaks.enableButtons` | `3` | `0` | Hide both inventory sort buttons and keep middle-click sorting. |
+| `tweaks.quickStack` | `true` | `false` | Remove the quick-stack arrows next to the player and container inventories. |
 | `appeng.client.gui.*` | Selected AE2 screens | `""` | Protect all AE2 screens from inventory sorting. |
 | `de.mari_023.ae2wtlib.*` | Selected wireless terminals | `""` | Cover all AE2 Wireless Terminals screens. |
 | `com.glodblock.github.extendedae.*` | ExtendedAE client GUI package | `""` | Cover ExtendedAE menus outside the default package match. |
