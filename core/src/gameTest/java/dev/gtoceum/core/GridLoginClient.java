@@ -33,6 +33,7 @@ public final class GridLoginClient {
     private static int driveTicks, driveReady;
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
     private static int skinIndex, skinTicks;
+    private static boolean rejoinExpected;
 
     private static boolean checkingSkins(Minecraft mc) {
         if (attempts != 1 || pauseTicks < 45 || skinIndex >= SkinFixture.BLOCKS.size()) return false;
@@ -81,7 +82,7 @@ public final class GridLoginClient {
         return true;
     }
 
-    private static void capture(Minecraft mc, String name) {
+    static void capture(Minecraft mc, String name) {
         net.minecraft.client.Screenshot.grab(mc.gameDirectory, name + ".png",
                 mc.getMainRenderTarget(), 1, message -> GtoceumCore.LOGGER.info("Menu {}", message.getString()));
     }
@@ -162,7 +163,10 @@ public final class GridLoginClient {
 
     private static void tick(int port) {
         var mc = Minecraft.getInstance();
-        if (++ticks > 7200) { mc.stop(); return; }
+        if (++ticks > 7200 || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
+            mc.stop();
+            return;
+        }
         if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {
@@ -181,12 +185,19 @@ public final class GridLoginClient {
                 if (++cellStep == 4) GtoceumCore.LOGGER.info("Portable cell screens passed");
             }
         }
-        if (cellStep == 4 && mc.screen instanceof appeng.client.gui.me.common.MEStorageScreen<?> terminal) {
+        if ((cellStep == 4 || cellStep == 7) && mc.screen instanceof appeng.client.gui.me.common.MEStorageScreen<?> terminal) {
             var drives = terminal.getMenu().getSlots(appeng.menu.SlotSemantics.STORAGE_CELL);
             if (drives.size() != 5 || drives.stream().anyMatch(slot -> !slot.hasItem() || slot.x < 170)
                     || drives.getLast().y - drives.getFirst().y != 72) {
                 if (++driveTicks > 120) throw new AssertionError("Missing right-hand portable cell panel "
                         + drives.stream().map(s -> s.x + "," + s.y + " " + s.getItem()).toList());
+                return;
+            }
+            if (cellStep == 7) {
+                rejoinExpected = true;
+                GtoceumCore.LOGGER.info("Mounted terminal reopened after recipe sync");
+                terminal.onClose();
+                cellStep++;
                 return;
             }
             if (++driveReady == 10 && attempts == 1) capture(mc, "issue-terminal");
@@ -196,6 +207,7 @@ public final class GridLoginClient {
             }
             return;
         }
+        if (cellStep == 5 && attempts == 1 && AutomationScreens.tick(mc)) return;
         if (cellStep == 5 && mc.screen == null && mc.player != null) {
             var file = dev.ftb.mods.ftbquests.client.ClientQuestFile.getInstance();
             if (file == null) return;
@@ -224,10 +236,11 @@ public final class GridLoginClient {
             tree.onClose();
         }
         if (mc.screen instanceof DisconnectedScreen) {
-            if (attempts >= 2 || ticks % 40 != 0) {
-                if (attempts >= 2) mc.stop();
+            if (!rejoinExpected || attempts >= 2) {
+                mc.stop();
                 return;
             }
+            if (ticks % 40 != 0) return;
         } else if (!dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen) || attempts > 0) return;
         if (attempts == 0) checkPanelTiming(mc);
         if (!appeng.util.Platform.formatPower(32, true).equals("32 EU/t")) {

@@ -2,6 +2,7 @@
 """Start a private disposable server and two real development clients on loopback."""
 import argparse
 import hashlib
+import json
 import shutil
 import socket
 import struct
@@ -13,9 +14,31 @@ from pathlib import Path
 from workflow import GRADLE, LOGS, ROOT
 
 
-def wait_for(process, log, marker, timeout):
+def detector_chapter(work):
+    """Stock, submission and exclusion cases exist only in the disposable server."""
+    tasks = [
+        {'count': 16}, {'count': 6, 'consume_items': True},
+        {'count': 3, 'consume_items': True}, {'count': 40, 'consume_items': True},
+        {'only_from_crafting': True}, {'task_screen_only': True},
+        {'type': 'fluid', 'fluid': {'fluid': 'minecraft:water', 'amount': 2000}},
+    ]
+    quests = []
+    for index, task in enumerate(tasks, 1):
+        if 'type' not in task:
+            task = {'type': 'item', 'item': {'id': 'minecraft:emerald', 'count': 1},
+                    'consume_items': False, **task}
+        quests.append({'id': f'480000000000010{index}', 'x': index * 1.5, 'y': 0.0,
+                       'can_repeat': index == 3, 'repeat_cooldown': 300,
+                       'tasks': [{'id': f'480000000000020{index}', **task}]})
+    chapter = {'id': '4800000000000001', 'group': '', 'filename': 'detector', 'order_index': 1, 'quests': quests}
+    (work / 'config/ftbquests/quests/chapters/detector.json5').write_text(json.dumps(chapter), encoding='utf-8')
+
+
+def wait_for(process, log, marker, timeout, clients=()):
     end = time.monotonic() + timeout
     while marker not in log.read_text(encoding='utf-8', errors='replace'):
+        if any(client.poll() is not None for client in clients):
+            raise RuntimeError(f'A test client exited before {marker}. See local/dev/login-*Grid*.log')
         if process.poll() is not None or time.monotonic() > end:
             raise RuntimeError(f'Missing {marker} in {log}')
         time.sleep(1)
@@ -24,7 +47,17 @@ def wait_for(process, log, marker, timeout):
 def main():
     parser = argparse.ArgumentParser(prog='dev.ps1 verify-logins')
     parser.add_argument('--1080p', dest='full_hd', action='store_true', help='Capture 1920×1080 at GUI scales 3 and 4')
-    full_hd = parser.parse_args().full_hd
+    parser.add_argument('--better-p2p', action='store_true', help='Test the optional local Better P2P JAR on both sides')
+    flags = parser.parse_args()
+    full_hd = flags.full_hd
+    addon = None
+    if flags.better_p2p:
+        jars = [p for p in (ROOT / 'mods/betterp2p/build/libs').glob('betterp2p-*.jar')
+                if not p.name.endswith(('-sources.jar', '-javadoc.jar', '-raw.jar'))]
+        if len(jars) != 1:
+            raise ValueError('Build one Better P2P JAR in mods/betterp2p/build/libs first')
+        addon = jars[0]
+    prefix = 'login-better-p2p' if addon else 'login'
     profile = ROOT / 'local/pack-runs' / hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
     if 'eula=true' not in eula.read_text().splitlines():
@@ -40,7 +73,11 @@ def main():
             work = root / name / kind
             for folder in ('mods', 'config'):
                 shutil.copytree(profile / kind / folder, work / folder)
+            if addon:
+                shutil.copyfile(addon, work / 'mods' / addon.name)
+                args = [*args, f'-PbetterP2pTestJar={addon}']
             if kind == 'server':
+                detector_chapter(work)
                 shutil.copyfile(eula, work / 'eula.txt')
                 (work / 'server.properties').write_text(
                     f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nenforce-secure-profile=false\n'
@@ -58,7 +95,7 @@ def main():
                     'key_key.ae2.portable_item_cell:key.keyboard.f22\n'
                     'key_key.ae2.portable_fluid_cell:key.keyboard.f23\n'
                     'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
-            log = LOGS / f'login-{name}.log'
+            log = LOGS / f'{prefix}-{name}.log'
             with log.open('wb') as out:
                 jobs.append(subprocess.Popen(GRADLE + ['run' + kind.capitalize(), f'-Pgame_run_root={work.parent}', *args],
                                              cwd=ROOT, stdout=out, stderr=subprocess.STDOUT))
@@ -70,29 +107,46 @@ def main():
             for name in ('GridEast', 'GridWest'):
                 client, output = start(name, 'client', [f'-Plogin_port={port}', f'-Plogin_name={name}'])
                 wait_for(client, output, 'ModernFix reached bootstrap stage', 150)
-            wait_for(server, log, 'Multiplayer grid reconnect passed', 230)
+            wait_for(server, log, 'Multiplayer grid reconnect passed', 300, jobs[1:])
+        except BaseException:
+            (root / 'stop-login-test').touch()
+            for capture in root.glob('Grid*/client/screenshots/*.png'):
+                shutil.copyfile(capture, LOGS / f'failed-{capture.parents[2].name}-{capture.name}')
+            raise
         finally:
             for process in jobs:
                 process.wait(timeout=420)
 
-        evidence = (LOGS / 'login-server.log').read_text(encoding='utf-8', errors='replace')
+        if any(job.returncode for job in jobs):
+            raise RuntimeError(f'A game process failed during shutdown. See local/dev/{prefix}-*.log')
+        evidence = log.read_text(encoding='utf-8', errors='replace')
+        if addon and evidence.count('Better P2P pair linked and named') != 2:
+            raise RuntimeError('Missing optional Better P2P link checks')
+        if evidence.count('ME detector consent checks passed') != 2:
+            raise RuntimeError('Missing independent detector checks')
+        if 'Multiplayer optical load passed' not in evidence:
+            raise RuntimeError('Missing optical load and remote chunk unload')
+        if 'Wireless restock and live crafting passed' not in evidence:
+            raise RuntimeError('Missing real-player wireless restock and simultaneous crafting check')
         if 'Equipped cells survived datapack reload' not in evidence:
             raise RuntimeError('Missing Curios reload check')
         if 'Portable cell reconnect passed' not in evidence or evidence.count('Equipped shortcut passed for') < 3:
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
-        screen_checks = 0
+        screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
             for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing',
-                         *(f'skin-{i}' for i in range(6))):
+                         'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
+                         'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
+                         *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
-                suffix = '-1080p' if full_hd else ''
+                suffix = ('-p2p' if addon and menu != 'better-p2p' else '') + ('-1080p' if full_hd else '')
                 if full_hd:
                     with capture.open('rb') as png:
                         width, height = struct.unpack('>II', png.read(24)[16:24])
                     if (width, height) != (1920, 1080):
                         raise RuntimeError(f'Expected 1920x1080, got {width}x{height} in {capture}')
                 shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
-            output = LOGS / f'login-{name}.log'
+            output = LOGS / f'{prefix}-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
             if 'Loaded 21 container skins' not in text or 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'CozyUI+ container rules did not load in {output}')
@@ -104,6 +158,9 @@ def main():
             if 'Portable cell screens passed' not in text:
                 raise RuntimeError(f'Missing portable cell screens in {output}')
             screen_checks += text.count('Portable cell screens passed')
+            sync_checks += text.count('Mounted terminal reopened after recipe sync')
+            if 'GenericPacketSplitter.handle(' in text:
+                raise RuntimeError(f'Split packet incomplete during reload or reconnect in {output}')
             if ('Inventory gesture checks passed' not in text
                     or 'key_key.inventoryessentials.sort_inventory:key.keyboard.unknown' not in options
                     or 'key_key.invtweaks_sort_either.desc:key.mouse.middle' not in options):
@@ -114,9 +171,11 @@ def main():
                 for line in text.splitlines()
             ):
                 raise RuntimeError(f'GregTech JEI registration failed or missing in {output}')
+        if sync_checks != 1:
+            raise RuntimeError('Expected one client to reopen the issued terminal after reload')
         if screen_checks < 3:
             raise RuntimeError('Missing portable cell screens on rejoin')
-        print('Multiplayer grid and portable cell reconnect, screens and GregTech JEI registration passed')
+        print('Multiplayer ME automation, detector consent, terminal reload, reconnect and GregTech JEI passed')
 
 
 if __name__ == '__main__':

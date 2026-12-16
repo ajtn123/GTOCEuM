@@ -178,15 +178,18 @@ public final class OpticalGridTest {
         return parent.relative(front, 4).above(rise);
     }
 
-    private static IEnergyContainer switchPower(NetworkSwitchMachine network) {
+    static IEnergyContainer switchPower(NetworkSwitchMachine network) {
         return network.getParts().stream().filter(EnergyHatchPartMachine.class::isInstance)
                 .map(p -> ((EnergyHatchPartMachine) p).energyContainer).findFirst().orElseThrow();
     }
 
     private static NetworkSwitchMachine buildSwitch(GameTestHelper helper, BlockPos hub, Direction front, int height,
                                                     boolean split) {
-        var level = helper.getLevel();
-        var center = helper.absolutePos(hub);
+        return buildSwitch(helper.getLevel(), helper.absolutePos(hub), front, height, split);
+    }
+
+    static NetworkSwitchMachine buildSwitch(net.minecraft.server.level.ServerLevel level, BlockPos center,
+                                            Direction front, int height, boolean split) {
         var side = front.getClockWise();
         for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = 0; z <= 2; z++) {
             var pos = center.relative(side, x).above(y).relative(front, -z);
@@ -205,8 +208,8 @@ public final class OpticalGridTest {
         }
         var network = (NetworkSwitchMachine) MetaMachine.getMachine(level, center);
         network.checkAndFormStructure();
-        helper.assertTrue(network.isFormed() && network.getEnergyUsage() == (split ? 3 : 4) * NetworkSwitchMachine.EUT_PER_HATCH,
-                "Switch must form with the expected optical hatches");
+        if (!network.isFormed() || network.getEnergyUsage() != (split ? 3 : 4) * NetworkSwitchMachine.EUT_PER_HATCH)
+            throw new IllegalStateException("Switch must form with the expected optical hatches");
         var power = switchPower(network);
         power.changeEnergy(power.getEnergyCapacity() / 3);
         return network;

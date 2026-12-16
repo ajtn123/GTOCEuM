@@ -3167,9 +3167,14 @@ public final class MachinePortTest {
     }
 
     public static HPCAMachine formArray(GameTestHelper helper, BlockPos pos, OrbitalComputing.Pair components) {
+        return formArray(helper.getLevel(), helper.absolutePos(pos), components);
+    }
+
+    public static HPCAMachine formArray(net.minecraft.server.level.ServerLevel level, BlockPos pos,
+                                        OrbitalComputing.Pair components) {
         var definition = GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get();
-        helper.setBlock(pos, definition.getBlock());
-        return (HPCAMachine) formPlaced(helper.getLevel(), definition, helper.absolutePos(pos), false, components);
+        level.setBlockAndUpdate(pos, definition.getBlock().defaultBlockState());
+        return (HPCAMachine) formPlaced(level, definition, pos, false, components);
     }
 
     private static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,

@@ -12,6 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.gregtechceu.gtceu.api.GTValues;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import dev.gtoceum.core.ae.LiveCraftingTest;
+import dev.gtoceum.core.api.space.MultiplayerFactory;
+import dev.gtoceum.core.ae.AutomationFixture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,6 +33,9 @@ public final class GridLoginTest {
     private static final Map<UUID, Integer> screens = new LinkedHashMap<>();
     private static int ticks;
     private static boolean returning;
+    private static LiveCraftingTest crafting;
+    private static MultiplayerFactory factory;
+    private static final Map<UUID, AutomationFixture> automation = new LinkedHashMap<>();
     private static int recovered, reading;
     private static java.util.concurrent.CompletableFuture<Void> reloading;
 
@@ -78,6 +84,7 @@ public final class GridLoginTest {
                 }
             }
             player.teleportTo(base + .5, 200, 48.5);
+            automation.put(player.getUUID(), new AutomationFixture((net.minecraft.server.level.ServerPlayer) player, base));
             int x = 20 + visits.size();
             level.setChunkForced(x, 20, true);
             if (!MachinePortTest.buildTower(level, new BlockPos(x * 16 + 8, 240, 328), player.getUUID()).isFormed())
@@ -127,7 +134,7 @@ public final class GridLoginTest {
         var player = event.getEntity();
         var id = player.getUUID();
         if (menu.getType() == appeng.menu.me.items.CraftingTermMenu.TYPE) {
-            screens.replace(id, 3, 4);
+            if (!screens.replace(id, 3, 4)) screens.replace(id, 6, 7);
             return;
         }
         boolean item = menu.getType() == appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE;
@@ -145,17 +152,38 @@ public final class GridLoginTest {
     public static void tick(ServerTickEvent.Post event) {
         if (!Boolean.getBoolean("gtoceum.verify.logins")) return;
         var server = event.getServer();
-        if (++ticks > 7200) {
+        try {
+            run(server);
+        } catch (RuntimeException | AssertionError failure) {
+            GtoceumCore.LOGGER.error("Multiplayer verification failed", failure);
+            server.halt(false);
+        }
+    }
+
+    private static void run(net.minecraft.server.MinecraftServer server) {
+        if (++ticks > 7200 || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
             server.halt(false);
             return;
         }
         for (var online : server.getPlayerList().getPlayers()) {
+            if (screens.getOrDefault(online.getUUID(), 0) == 4) {
+                var fixture = automation.get(online.getUUID());
+                if (fixture == null || fixture.tick(online)) {
+                    automation.remove(online.getUUID());
+                    screens.put(online.getUUID(), 5);
+                }
+            }
             if (screens.replace(online.getUUID(), 2, 3)) {
                 appeng.menu.MenuOpener.open(appeng.menu.me.items.CraftingTermMenu.TYPE, online,
                         appeng.menu.locator.MenuLocators.forInventorySlot(6));
             }
         }
         if (visits.size() != 2) return;
+        if (crafting == null) {
+            crafting = new LiveCraftingTest(server.overworld());
+            factory = new MultiplayerFactory(server.overworld());
+        }
+        factory.tick();
         var owners = visits.keySet().iterator();
         var first = owners.next();
         var second = owners.next();
@@ -169,7 +197,7 @@ public final class GridLoginTest {
                 WirelessGrid.transfer(b, GTValues.LV, 334, false, now) != 333)
             throw new IllegalStateException("Second team balance");
         if (!returning) {
-            if (player == null || screens.get(first) != 4 || screens.get(second) != 4 || !player.connection.hasClientLoaded() ||
+            if (player == null || screens.get(first) < 5 || screens.get(second) != 5 || !player.connection.hasClientLoaded() ||
                     !server.getPlayerList().getPlayer(second).connection.hasClientLoaded()) return;
             if (++reading < 80) return;
             if (reloading == null) {
@@ -178,18 +206,29 @@ public final class GridLoginTest {
             }
             if (!reloading.isDone()) return;
             reloading.join();
+            // Wait for a client response after the recipe sync. Disconnecting immediately can discard
+            // NeoForge's split payloads before the receiving client processes its last fragment.
+            if (screens.replace(first, 5, 6)) {
+                appeng.menu.MenuOpener.open(appeng.menu.me.items.CraftingTermMenu.TYPE, player,
+                        appeng.menu.locator.MenuLocators.forInventorySlot(6));
+                return;
+            }
+            if (screens.get(first) != 7) return;
+            if (!crafting.readyToDisconnect(player, server.getPlayerList().getPlayer(second))) return;
             checkEquipped(player);
             checkEquipped(server.getPlayerList().getPlayer(second));
             GtoceumCore.LOGGER.info("Equipped cells survived datapack reload");
             if (WirelessGrid.transfer(a, GTValues.LV, 700, true, now) != 700) throw new IllegalStateException("Deposit");
             returning = true;
+            factory.disconnect();
             player.connection.disconnect(Component.literal("Grid rejoin"));
             return;
         }
         if (player == null || visits.get(first) < 2) return;
         if (recovered == 0 && WirelessGrid.transfer(a, GTValues.LV, 701, false, now) != 700)
             throw new IllegalStateException("Lost or duplicated charge after login");
-        if (++recovered >= 100 && screens.get(first) == 4) {
+        boolean delivered = crafting.afterRejoin(player, server.getPlayerList().getPlayer(second));
+        if (++recovered >= 100 && delivered && screens.get(first) == 5 && factory.verified()) {
             GtoceumCore.LOGGER.info("Multiplayer grid reconnect passed");
             server.halt(false);
         }
