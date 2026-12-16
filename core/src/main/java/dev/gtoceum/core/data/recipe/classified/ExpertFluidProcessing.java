@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/ExpertFluidProcessing.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes and 9 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 9 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -363,6 +363,17 @@ public class ExpertFluidProcessing {
                 .chancedOutput(TagPrefix.dust, Clay, 7500)
                 .EUt(30)
                 .duration(2000)
+                .save(CoreRecipes.output());
+        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("calcium_chloreide_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.BleachingStone, 6)
+                .outputItems(TagPrefix.dust, GTMaterials.CalciumChloride)
+                .outputItems(TagPrefix.dust, GTMaterials.FullersEarth)
+                .outputItems(TagPrefix.dust, GTMaterials.CalciumCarbonate)
+                .outputItems(TagPrefix.dust, GTMaterials.MagnesiumChloride)
+                .outputFluids(GTMaterials.Chlorine.getFluid(1000))
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen.getFluid(1000))
+                .EUt(120)
+                .duration(300)
                 .save(CoreRecipes.output());
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("uvarovite_deust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.CalciumSulfateStone, 9)

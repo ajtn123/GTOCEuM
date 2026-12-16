@@ -150,6 +150,18 @@ final class SupplyAudit {
                             RecipeHelper.getOutputItems(recipe).stream().anyMatch(s -> s.is(ore.getItem()) && s.getCount() == 60)),
                     "Missing elevator ore route on circuit " + circuit);
         }
+        if (SpaceBody.SATURN_RING.installed()) {
+            var stone = BuiltInRegistries.ITEM.getOptional(Identifier.parse("stellaris_far_orbits:saturn_ring_stone"))
+                    .orElseThrow().getDefaultInstance();
+            helper.assertTrue(recipes.byType(com.gregtechceu.gtceu.common.data.GTRecipeTypes.MACERATOR_RECIPES.get())
+                    .stream().map(holder -> holder.value()).anyMatch(recipe ->
+                            recipe.id.equals(GtoceumCore.id("macerator/saturn_ring_grunt")) &&
+                            recipe.getInputContents(ItemRecipeCapability.CAP).stream()
+                                    .anyMatch(input -> ItemRecipeCapability.CAP.of(input.content()).test(stone)) &&
+                            RecipeHelper.getOutputItems(recipe).stream().anyMatch(stack -> stack.getCount() == 4 &&
+                                    item(stack).equals("gtoceum_core:saturn_ring_grunt"))),
+                    "Macerate the actual Saturn Ring terrain drop into four fragments");
+        }
         if (!SpaceBody.SOLAR_SURFACE.installed()) return;
         for (int tier = 1; tier <= 10; tier++) helper.assertTrue(tiers.contains(tier), "Unreachable simulation tier " + tier);
         var registry = helper.getLevel().registryAccess();
@@ -166,6 +178,8 @@ final class SupplyAudit {
         var supplied = new HashSet<String>();
         sources(helper, supplied);
         checkEndgame(helper, supplied);
+        var environment = new TreeSet<>(supplied);
+        var requirements = new TreeMap<String, Requirements>();
         var missing = new TreeSet<String>();
         for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
             var id = holder.id().identifier();
@@ -201,8 +215,34 @@ final class SupplyAudit {
                 for (var choice : choices) if (!choice.startsWith("gtoceum_core:") &&
                         !choice.startsWith("fluid/gtoceum_core:")) supplied.add(choice);
             }
-            edges.add(new Edge(core ? id.getPath() : id.toString(), inputs, outputs));
+            String path = core ? id.getPath() : id.toString();
+            edges.add(new Edge(path, inputs, outputs));
+            if (holder.value() instanceof GTRecipe recipe && Boolean.getBoolean("gtoceum.smoke.reload"))
+                requirements.put(path, requirements(recipe));
         }
+        // These outputs come from controller ticks, outside the recipe map. Require the installed
+        // machinery and a runnable input chain. Never grant the byproducts as starting resources.
+        var cycles = new ArrayList<Edge>();
+        for (var edge : edges) {
+            if (edge.path.equals("water_purification_plant/c")) {
+                var feed = new ArrayList<>(edge.inputs);
+                feed.add(Set.of("gtoceum_core:water_purification_plant"));
+                feed.add(Set.of("gtoceum_core:flocculation_purification_unit"));
+                feed.add(Set.of("fluid/gtoceum_core:poly_aluminium_chloride"));
+                cycles.add(new Edge("controller/flocculation", feed, Set.of("fluid/gtoceum_core:flocculation_waste_solution")));
+            } else if (edge.path.equals("fission_reactor/reactor_uranium_dual")) {
+                var feed = new ArrayList<>(edge.inputs);
+                feed.add(Set.of("gtoceum_core:fission_reactor"));
+                feed.add(Set.of("gtoceum_core:fission_fuel_component"));
+                feed.add(Set.of("gtoceum_core:fission_cooler_component"));
+                feed.add(Set.of("fluid/gtceu:sodium_potassium"));
+                for (String state : List.of("hot", "supercritical"))
+                    cycles.add(new Edge("controller/fission_" + state, feed,
+                            Set.of("fluid/gtoceum_core:" + state + "_sodium_potassium")));
+            }
+        }
+        int loadedRecipes = edges.size();
+        edges.addAll(cycles);
         var pending = new ArrayList<>(edges);
         resolve(pending, supplied);
         var produced = new HashSet<String>();
@@ -230,6 +270,18 @@ final class SupplyAudit {
             String id = GtoceumCore.ID + ":" + key;
             helper.assertTrue(produced.contains(id) && supplied.contains(id), "No baseline production route for " + id);
         }
+        for (String tier : List.of("lv", "mv", "hv")) {
+            for (String direction : List.of("input", "output")) {
+                String hatch = "gtoceum_core:" + tier + "_energy_" + direction + "_hatch_16a";
+                helper.assertTrue(supplied.contains(hatch), "Missing production route for " + hatch);
+            }
+        }
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            for (String key : List.of("fluid/gtoceum_core:isobutylene", "gtoceum_core:dicarboxy_biphenyl_dust",
+                    "gtoceum_core:saturn_ring_grunt", "fluid/gtoceum_core:flocculation_waste_solution",
+                    "fluid/gtoceum_core:hot_sodium_potassium", "fluid/gtoceum_core:supercritical_sodium_potassium"))
+                helper.assertTrue(supplied.contains(key), "Missing baseline industrial route for " + key);
+        }
         var gaps = new TreeSet<String>();
         var roots = new TreeSet<String>();
         for (var edge : pending) {
@@ -242,10 +294,21 @@ final class SupplyAudit {
                 gaps.add(edge.path + " " + blockers);
         }
         GtoceumCore.LOGGER.info("Supply audit: {} recipes, {} unresolved, {} assembly, {} external sources, {} empty ingredients",
-                edges.size(), pending.size(), gaps.size(), roots.size(), missing.size());
+                loadedRecipes, pending.size(), gaps.size(), roots.size(), missing.size());
         gaps.stream().filter(g -> g.startsWith("suprachronal_assembly_line/max_"))
                 .forEach(g -> GtoceumCore.LOGGER.info("Assembly supply: {}", g));
         if (Boolean.getBoolean("gtoceum.smoke.reload")) writePending("supply-unresolved.json", pending, supplied);
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            var hosts = new TreeMap<String, Map<String, Integer>>();
+            GTRegistries.MACHINES.stream().forEach(machine -> {
+                for (var type : machine.getRecipeTypes())
+                    hosts.computeIfAbsent(type.id.toString(), ignored -> new TreeMap<>())
+                            .put(machine.getId().toString(), machine.getTier());
+            });
+            writeReport("supply-graph.json", Map.of("environment", environment, "roots", roots,
+                    "hosts", hosts, "requirements", requirements,
+                    "recipes", edges.stream().sorted(Comparator.comparing(Edge::path)).toList()));
+        }
         // Isolate the deferred magic gate without granting ore variants or other missing inputs.
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
             var withGaia = new HashSet<>(supplied);
@@ -312,8 +375,40 @@ final class SupplyAudit {
                 edge.inputs.stream().filter(choices -> Collections.disjoint(supplied, choices)).toList(),
                 edge.outputs.stream().filter(key -> !supplied.contains(key)).collect(java.util.stream.Collectors.toCollection(TreeSet::new))))
                 .filter(edge -> !edge.outputs.isEmpty()).sorted(Comparator.comparing(Edge::path)).toList();
+        writeReport(file, unresolved);
+    }
+
+    private record Amount(Set<String> choices, int quantity, int chance, int maxChance) {}
+
+    private record Requirements(String machine, long voltage, long amperage, int duration,
+                                List<String> conditions, List<Amount> inputs, List<Amount> outputs) {}
+
+    private static Requirements requirements(GTRecipe recipe) {
+        var input = new ArrayList<Amount>();
+        var output = new ArrayList<Amount>();
+        for (var entry : recipe.getInputContents(ItemRecipeCapability.CAP))
+            input.add(new Amount(items(SizedIngredientExtensions.getItems(ItemRecipeCapability.CAP.of(entry.content()))),
+                    ItemRecipeCapability.CAP.of(entry.content()).count(), entry.chance(), entry.maxChance()));
+        for (var entry : recipe.getInputContents(FluidRecipeCapability.CAP))
+            input.add(new Amount(fluids(entry.content()), FluidRecipeCapability.CAP.of(entry.content()).amount(),
+                    entry.chance(), entry.maxChance()));
+        for (var entry : recipe.getOutputContents(ItemRecipeCapability.CAP))
+            output.add(new Amount(items(SizedIngredientExtensions.getItems(ItemRecipeCapability.CAP.of(entry.content()))),
+                    ItemRecipeCapability.CAP.of(entry.content()).count(), entry.chance(), entry.maxChance()));
+        for (var entry : recipe.getOutputContents(FluidRecipeCapability.CAP))
+            output.add(new Amount(fluids(entry.content()), FluidRecipeCapability.CAP.of(entry.content()).amount(),
+                    entry.chance(), entry.maxChance()));
+        var energy = recipe.getInputEUt();
+        var conditions = recipe.conditions.stream().map(condition -> condition instanceof
+                dev.gtoceum.core.common.recipe.condition.ResearchCondition research
+                ? "research/" + research.node().getSerializedName() : condition.getClass().getSimpleName()).toList();
+        return new Requirements(recipe.getType().id.toString(), energy.voltage(), energy.amperage(),
+                recipe.duration, conditions, input, output);
+    }
+
+    private static void writeReport(String file, Object report) {
         try (var writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of(file))) {
-            new com.google.gson.Gson().toJson(unresolved, writer);
+            new com.google.gson.Gson().toJson(report, writer);
         } catch (java.io.IOException failure) {
             throw new java.io.UncheckedIOException(failure);
         }

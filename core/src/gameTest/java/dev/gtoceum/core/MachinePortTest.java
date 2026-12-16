@@ -1185,6 +1185,13 @@ public final class MachinePortTest {
         unit.setChlorideTaken(250000);
         helper.assertTrue(Math.abs(unit.getSuccessChance() - 0.625) < 1e-9,
                 "A half level of extra chloride halves 20% five times, gave " + unit.getSuccessChance());
+        unit.setChlorideTaken(1000);
+        unit.afterWorking();
+        long waste = unit.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.OUT)
+                .mapToLong(part -> part.tank.getFluidInTank(0).is(GTOMaterials.FlocculationWasteSolution.getFluid())
+                        ? part.tank.getFluidInTank(0).getAmount() : 0).sum();
+        helper.assertTrue(waste == 1000, "Flocculation must return the chloride dose as waste, got " + waste);
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(1020000) == 80,
                 "1,020,000 mB of ozone gives 80%");
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(0) == 0, "No ozone gives 0%");
@@ -1317,7 +1324,15 @@ public final class MachinePortTest {
         for (int i = 0; i < hot.getTanks(); i++) hot.setFluidInTank(i, FluidStack.EMPTY);
         reactor.updateHeat();
         helper.assertTrue(cold.getFluidInTank(0).isEmpty() && hot.getFluidInTank(0).getAmount() == 160 &&
+                hot.getFluidInTank(0).is(GTOMaterials.HotSodiumPotassium.getFluid()) &&
                 work.getProgress() > 0 && reactor.temperature() == 308, "Cooling advances work and returns hot coolant");
+        hot.setFluidInTank(0, FluidStack.EMPTY);
+        for (int i = 0; i < 104; i++) reactor.updateHeat();
+        cold.fill(GTMaterials.SodiumPotassium.getFluid(160), IFluidHandler.FluidAction.EXECUTE);
+        reactor.updateHeat();
+        helper.assertTrue(reactor.temperature() == 828 && cold.getFluidInTank(0).isEmpty() &&
+                hot.getFluidInTank(0).is(GTOMaterials.SupercriticalSodiumPotassium.getFluid()) &&
+                hot.getFluidInTank(0).getAmount() == 160, "Above 825 K the reactor must return supercritical coolant");
         var breeder = (dev.gtoceum.core.common.machine.multiblock.electric.FastNeutronBreederReactor)
                 form(helper, MultiBlockH.FAST_NEUTRON_BREEDER_REACTOR.get(), new BlockPos(46, 16, 34));
         var breed = recipe(helper, "fast_neutron_breeder_reactor/thorium_depleted_breeder_rod");

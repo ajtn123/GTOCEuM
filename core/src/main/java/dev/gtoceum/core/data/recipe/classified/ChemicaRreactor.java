@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/ChemicaRreactor.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -3562,6 +3561,14 @@ final class ChemicaRreactor {
                 .inputItems(TagPrefix.dustTiny, GTOMaterials.AluminumOxynitrideGlassCeramic)
                 .outputItems(TagPrefix.dust, GTOMaterials.PreformedBoronOxygenFramework)
                 .inputFluids(GTMaterials.HydrogenPeroxide, 1000)
+                .outputFluids(RegistriesUtils.getFluidStack("minecraft:water", 1000))
+                .EUt(30000L)
+                .duration(200)
+                .save(CoreRecipes.output());
+        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dicarboxy_biphenyl_dust"))
+                .outputItems(TagPrefix.dust, GTOMaterials.DicarboxyBiphenyl)
+                .inputFluids(GTOMaterials.BenzoicAcid, 2000)
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen.getFluid(1000))
                 .outputFluids(RegistriesUtils.getFluidStack("minecraft:water", 1000))
                 .EUt(30000L)
                 .duration(200)

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/DigestionTeatment.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -141,6 +140,16 @@ final class DigestionTeatment {
                 .blastFurnaceTemp(5600)
                 .save(CoreRecipes.output());
 
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("isobutylene"))
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.ZnFeAlClCatalyst)
+                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.OleflexCatalyst)
+                .inputFluids(GTMaterials.Butane, 1000)
+                .outputFluids(GTOMaterials.Isobutylene.getFluid(250))
+                .outputFluids(GTMaterials.Butene.getFluid(750))
+                .EUt(480L)
+                .duration(200)
+                .blastFurnaceTemp(4500)
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("oleflex_catalyst_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Platinum)

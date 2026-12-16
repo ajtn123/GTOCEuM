@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/HatchRecipe.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 11 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 5 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -178,7 +178,15 @@ final class HatchRecipe {
         }
 
         for (int tier = 1; tier < 4; tier++) {
-            MachineDefinition transformer;
+            var hatch = GTOMachines.ENERGY_INPUT_HATCH_16A[tier];
+            var transformer = GTMachines.TRANSFORMER[tier];
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("energy_hatch_16a_" + VN[tier].toLowerCase()))
+                    .inputItems(transformer)
+                    .inputItems(GTOMachines.ENERGY_INPUT_HATCH_4A[tier])
+                    .inputItems(WIRE_OCT.get(tier), 2)
+                    .inputItems(PLATE.get(tier), 4)
+                    .outputItems(hatch)
+                    .duration(200).EUt(VA[tier]).save(CoreRecipes.output());
         }
 
         for (int tier = 1; tier < 4; tier++) {
@@ -194,9 +202,17 @@ final class HatchRecipe {
         }
 
         for (int tier = 1; tier < 4; tier++) {
+            var hatch = GTOMachines.ENERGY_OUTPUT_HATCH_16A[tier];
 
-            MachineDefinition transformer;
+            var transformer = GTMachines.TRANSFORMER[tier];
 
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dynamo_hatch_16a_" + VN[tier].toLowerCase()))
+                    .inputItems(transformer)
+                    .inputItems(GTOMachines.ENERGY_OUTPUT_HATCH_4A[tier])
+                    .inputItems(WIRE_OCT.get(tier), 2)
+                    .inputItems(PLATE.get(tier), 4)
+                    .outputItems(hatch)
+                    .duration(200).EUt(VA[tier]).save(CoreRecipes.output());
         }
 
         List<ItemEntry<ComponentItem>> WIRELESS_ENERGY_RECEIVE_COVER = List.of(

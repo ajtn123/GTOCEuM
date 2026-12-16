@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/processing/StoneDustProcess.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -337,7 +337,7 @@ public final class StoneDustProcess {
                 .save(CoreRecipes.output());
 
         MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("saturn_ring_grunt"))
-                .inputItems(GTOBlocks.SATURN_RING_STONE.asItem())
+                .inputItems(java.util.Objects.requireNonNullElse(CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_stone"), GTOBlocks.SATURN_RING_STONE.asItem()))
                 .outputItems(GTOBlocks.SATURN_RING_GRUNT.asItem(), 4)
                 .chancedOutput(TagPrefix.dust, GTOMaterials.Cruptix, 1)
                 .EUt(30)
@@ -350,6 +350,17 @@ public final class StoneDustProcess {
                 .outputFluids(GTOMaterials.TitanylSulfate.getFluid(100))
                 .EUt(1920)
                 .duration(400)
+                .save(CoreRecipes.output());
+        ELECTROLYZER_RECIPES.recipeBuilder(CoreRecipes.id("livingsteel_dust1"))
+                .inputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment, 37)
+                .outputItems(TagPrefix.dust, GTOMaterials.Livingsteel, 4)
+                .outputItems(TagPrefix.dust, GTMaterials.WroughtIron, 6)
+                .outputItems(TagPrefix.dust, GTMaterials.Neodymium, 2)
+                .outputItems(TagPrefix.dust, GTMaterials.Lead, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Stone, 16)
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen.getFluid(7000))
+                .EUt(768)
+                .duration(2000)
                 .save(CoreRecipes.output());
         SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("prasiolite_d1ust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment, 10)

@@ -493,6 +493,8 @@ def port(source, index, known):
     text = text.replace('DDItems.SCULK_BONE.get()', 'net.minecraft.world.item.Items.SCULK_CATALYST')
     text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:hydrogen", (\d+)\)',
                   r'com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(\1)', text)
+    text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:oxygen", (\d+)\)',
+                  r'com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen.getFluid(\1)', text)
     if source == 'generated/GlassRecipe.java':
         text = text.replace('BlockEntry<Block> block', 'BlockEntry<? extends Block> block')
     if source == 'classified/FluidSolidfication.java':
@@ -699,6 +701,16 @@ def port(source, index, known):
         breath = 'CoreRecipes.optionalItem("apothic_enchanting:infused_breath")'
         text = text.replace(builder, f'if ({breath} != null) ' + builder)
         text = text.replace('Ench.Items.INFUSED_BREATH.get()', breath)
+    if source == 'HatchRecipe.java':
+        # Modern stores registry entries in both arrays. Let the builder resolve them like the 4A hatches.
+        text = text.replace('MachineDefinition hatch = GTOMachines.ENERGY_', 'var hatch = GTOMachines.ENERGY_')
+        text = re.sub(r'MachineDefinition transformer;\s+transformer = GTMachines.TRANSFORMER',
+                      'var transformer = GTMachines.TRANSFORMER', text)
+    if source == 'processing/StoneDustProcess.java':
+        # Far Orbits owns the terrain and its loot. Keep the standalone block for core-only runs.
+        text = text.replace('GTOBlocks.SATURN_RING_STONE.asItem()',
+                            'java.util.Objects.requireNonNullElse(CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_stone"), '
+                            'GTOBlocks.SATURN_RING_STONE.asItem())')
     if source == 'classified/BiochemicaReaction.java':
         for recipe, old, new in (
                 ('eschericia_petri_dish', 'farmersdelight:minced_beef', 'farmersdelight:minced_beef'),
@@ -740,7 +752,7 @@ def port(source, index, known):
     # GTOCore's catalyst: one catalyst item of the material, used up whole from a bus and by one durability point
     # from a catalyst hatch (CatalystHatchPartMachine)
     if re.search(r'\.catalyst\(', text):
-        text = re.sub(r'\.catalyst\(([\w.]+)\)', r'.inputItems(GTOTagPrefix.CATALYST, \1)', text)
+        text = re.sub(r'\.catalyst\(([\w.]+)(?:,\s*1)?\)', r'.inputItems(GTOTagPrefix.CATALYST, \1)', text)
         text = add_import(text, 'dev.gtoceum.core.api.data.tag.GTOTagPrefix')
     text = port_tag_prefixes(text)
     # GregTech's lens tag by colour: GregTech Modern 8 has a field for each colour's tag
