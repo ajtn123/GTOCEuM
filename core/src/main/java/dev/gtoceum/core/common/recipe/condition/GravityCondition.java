@@ -7,6 +7,7 @@
 // - A configured gravity part overrides the natural orbit and solar surface rules.
 package dev.gtoceum.core.common.recipe.condition;
 
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import dev.gtoceum.core.api.machine.feature.IGravityPartMachine;
 import dev.gtoceum.core.api.space.SpaceEnvironment;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
@@ -68,6 +69,8 @@ public final class GravityCondition extends RecipeCondition<GravityCondition> {
     protected boolean testCondition(@NotNull GTRecipe recipe, @NotNull RecipeLogic recipeLogic) {
         if (recipeLogic.getMachine() instanceof MultiblockControllerMachine controller) {
             for (var part : controller.getParts()) {
+                if (part instanceof ModularHatchPartMachine hatch
+                        && !hatch.controlsGravity()) continue;
                 if (part instanceof IGravityPartMachine gravity) {
                     return gravity.getCurrentGravity() == (zero ? 0 : 100);
                 }

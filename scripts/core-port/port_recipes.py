@@ -472,6 +472,13 @@ def port(source, index, known):
         text = text.replace('for (Material m : extra)', 'for (var m : extra)')
         text = text.replace('c.chancedOutput(TagPrefix.dust, m,', 'c.chancedOutput(TagPrefix.dust, m.get(),')
     text = text.replace('Blocks.CHAIN.asItem()', 'net.minecraft.world.item.Items.IRON_CHAIN')
+    if source == 'classified/AssemblyLineA.java':
+        for hatch in ('AUTO_CONFIGURATION_MAINTENANCE_HATCH', 'ADVANCED_HEAT_HATCH'):
+            text = text.replace(f'.inputItems(GTOMachines.{hatch},', f'.inputItems(GTOMachines.{hatch}.asItem(),')
+    text = text.replace('CraftingComponents.BUFFER.get(GTValues.LuV)',
+                        'com.gregtechceu.gtceu.common.data.GTMachines.BUFFER[GTValues.LuV].asItem()')
+    if source == 'HatchRecipe.java':
+        text = text.replace('GTOMachines.TESSERACT_GENERATOR.asItem()', 'appeng.core.definitions.AEBlocks.INTERFACE.asItem()')
     if source == 'generated/PetrochemRecipes.java':
         text = text.replace('Material... cracked', 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... cracked')
         text = text.replace('cracked[0].getName()', 'cracked[0].get().getName()')

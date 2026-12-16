@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 34 machines, 100 builder calls and 4 other statements.
+// - Left out until what they use is ported: 28 machines, 114 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -27,12 +27,13 @@ import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 
 import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
 import dev.gtoceum.core.common.machine.electric.beam.*;
-
+import dev.gtoceum.core.common.machine.generator.LightningRodMachine;
 import dev.gtoceum.core.common.machine.generator.WindMillTurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.miner.SingleDigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.part.*;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.*;
 import dev.gtoceum.core.common.machine.multiblock.part.voiding.*;
+import dev.gtoceum.core.common.machine.noenergy.*;
 
 import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 
@@ -176,6 +177,16 @@ public final class GTOMachines {
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
             .register();
+
+    public static final MachineEntry<MachineDefinition>[] LIGHTNING_ROD = registerTieredMachines(
+            "lightning_rod", tier -> "%s避雷针%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]),
+            LightningRodMachine::new,
+            (tier, builder) -> builder
+                    .langValue("%s Lightning Rod%s".formatted(VLVH[tier], VLVT[tier]))
+                    .nonYAxisRotation()
+                    .renderer(() -> new SimpleGeneratorMachineRenderer(tier, GtoceumCore.id("block/generators/lightning_rod")))
+                    .register(),
+            EV, IV, LuV);
 
     public static final MachineEntry<MachineDefinition>[] WIND_MILL_TURBINE = registerTieredMachines(
             "wind_mill_turbine", tier -> "%s风力发电机%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]),
@@ -397,6 +408,12 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition>[] LASER_OUTPUT_HATCH_16777216 = registerLaserHatch(IO.OUT, 16777216,
             PartAbility.OUTPUT_LASER);
 
+    public static final MachineEntry<MachineDefinition> VOID_ENERGY_HATCH = machine("void_energy_hatch", "能量销毁仓", VoidEnergyHatch::new)
+            .tier(MAX)
+            .abilities(PartAbility.OUTPUT_ENERGY, PartAbility.OUTPUT_LASER)
+            .renderer(() -> new OverlayTieredMachineRenderer(MAX, GTCEu.id("block/machine/part/" + "energy_hatch.output_16a")))
+            .register();
+
     public static final MachineEntry<MachineDefinition>[] NEUTRON_ACCELERATOR = registerTieredMachines("neutron_accelerator", tier -> GTOValues.VNFR[tier] + "中子加速器",
             NeutronAcceleratorPartMachine::new,
             (tier, builder) -> builder
@@ -449,6 +466,14 @@ public final class GTOMachines {
             .abilities(PartAbility.MAINTENANCE)
             .notAllowSharedTooltips()
             .renderer(() -> new MaintenanceHatchPartRenderer(5, GTCEu.id("block/machine/part/maintenance.full_auto")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> MODULAR_CONFIGURATION_MAINTENANCE_HATCH = machine("modular_configuration_maintenance_hatch", "环境控制自动维护仓", ModularHatchPartMachine::new)
+            .langValue("Environment Control Auto Maintenance Hatch")
+            .allRotation()
+            .abilities(PartAbility.MAINTENANCE)
+            .notAllowSharedTooltips()
+            .renderer(() -> new MaintenanceHatchPartRenderer(6, GTCEu.id("block/machine/part/maintenance.full_auto")))
             .register();
 
     public static final MachineEntry<MachineDefinition> HEAT_HATCH = machine("heat_hatch", "导热仓", h -> new HeatHatchPartMachine(h, 850))
@@ -717,6 +742,15 @@ public final class GTOMachines {
             .allowCoverOnFront(true)
             .register();
 
+    public static final MachineEntry<MachineDefinition> INFINITE_PARALLEL_HATCH = machine("infinite_parallel_hatch", "无限并行控制仓", InfiniteParallelHatch::new)
+            .langValue("Infinite Parallel Control Hatch")
+            .tier(MAX)
+            .allRotation()
+            .abilities(PARALLEL_HATCH)
+            .notAllowSharedTooltips()
+            .workableTieredHullRenderer(GTCEu.id("block/machines/parallel_hatch"))
+            .register();
+
     public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)
             .tier(IV)
             .allRotation()
@@ -841,6 +875,15 @@ public final class GTOMachines {
             .tier(MAX)
             .register();
 
+    public static final MachineEntry<MachineDefinition> MIRROR_HATCH = machine("mirror_hatch", "IO镜像仓", MirrorHatchPartMachine::new)
+            .langValue("IO Mirror Hatch")
+            .tier(HV)
+            .allRotation()
+            .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.EXPORT_ITEMS)
+            .renderer(() -> new OverlayTieredMachineRenderer(HV, GTCEu.id("block/machine/part/dual_hatch.import")))
+            .allowCoverOnFront(true)
+            .register();
+
     private static final VoxelShape SLOT_MACHINE_SHAPE = Shapes.or(
             Shapes.box(0, 0, 0, 1, 2 / 16.0, 1),
             Shapes.box(1 / 16.0, 2 / 16.0, 1 / 16.0, 15 / 16.0, 17 / 16.0, 15 / 16.0),
@@ -864,6 +907,12 @@ public final class GTOMachines {
                     .workableTieredHullRenderer(GTCEu.id("block/machines/miner"))
                     .register(),
             LV, MV, HV);
+
+    public static final MachineEntry<MachineDefinition> EXHAUST_FAN = machine("exhaust_fan", "消声仓排气口", ExhaustFanMachine::new).abilities(PartAbility.MUFFLER)
+            .allRotation()
+            .overlayTieredHullRenderer("rotor_hatch")
+            .tier(0)
+            .register();
 
     public static final MachineEntry<MachineDefinition> BEAM_ACCESS_HATCH = machine("beam_access_hatch", "光束接入仓", BeamAccessPartMachine::new)
             .allRotation()

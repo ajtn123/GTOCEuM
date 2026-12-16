@@ -18,6 +18,20 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 
 The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model without a spinning block renderer. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch.
 
+## Forestry, generators and support parts
+
+| Machine | Operation in this port |
+| --- | --- |
+| Tree Growth Simulator | Sneak-use the controller with a GregTech axe or chainsaw. An empty hand takes it back. Material speed, harvest level and Efficiency reduce processing time. Fortune and chainsaws increase yield. Wear applies after successful input consumption. |
+| Lightning Rod | EV, IV and LuV variants collect a strike from an upright vanilla lightning rod directly above. Output is 256 A at the previous voltage tier. The rod may break. Another strike at full charge overloads the generator. |
+| Exhaust Fan | A direct muffler outlet. Keep the three blocks in front clear. Remote exhaust pipes are outside this port. |
+| Environment Control Auto Maintenance Hatch | Sneak-use to install an electric heater, gravity or vacuum configuration hatch, or a configurable cleaning hatch. The heater enables 273–4,800 K. The gravity setting accepts 0–100. The vacuum module provides tier 4. Sneak-use empty-handed to recover the modules one at a time. |
+| IO Mirror Hatch | Sneak-use a data stick on an item, fluid or dual hatch, then use it on the mirror. Both ends must be loaded in the same dimension and owned by the same team. The assembler uses an ME Interface in place of the original Tesseract Generator. |
+| Infinite Parallel Control Hatch | The control accepts 1 through 2,147,483,647 parallel operations. Inputs, power and output space still limit actual production. |
+| Void Energy Hatch | Discards generator output permanently. Cables cannot charge or discharge it. |
+
+The two last hatches have no upstream survival recipe in the reference snapshot. They remain available for creative setups and tests.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -32,9 +46,9 @@ The thermal hatches use registered fluid temperatures. They do not simulate heat
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
-| Required | `GOD_FORGE`, `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY`, `TREE_GROWTH_SIMULATOR` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
-| Required | `KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR`, `NEUTRON_VORTEX`, `LHC`, `ADJUSTABLE_SEMI_REFLECTOR`, `RAY_BEAM_POLARIZER`, `BEAM_REDIRECTOR`, `ENERGY_INJECTOR`, `LIGHTNING_ROD`, `SOLAR_STORM_AGGREGATION_REACTOR` | Review power, fusion and particle processing independently of the native MK IV and V reactors. |
-| Required | `CONNECTING_ROD_HATCH`, `EXHAUST_FAN`, `MIRROR_HATCH`, `MODULAR_CONFIGURATION_MAINTENANCE_HATCH`, `INFINITE_PARALLEL_HATCH`, `VOID_ENERGY_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
+| Required | `GOD_FORGE`, `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
+| Required | `KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR`, `NEUTRON_VORTEX`, `LHC`, `ADJUSTABLE_SEMI_REFLECTOR`, `RAY_BEAM_POLARIZER`, `BEAM_REDIRECTOR`, `ENERGY_INJECTOR`, `SOLAR_STORM_AGGREGATION_REACTOR` | Review power, fusion and particle processing independently of the native MK IV and V reactors. |
+| Required | `CONNECTING_ROD_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
 | Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS`, `VOID_TRANSPORTER`, `NETHER_REACTOR_CORE` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
 | Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |
 

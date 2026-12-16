@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 12 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 11 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -369,6 +369,26 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("laser_high_temp_thermal_processing")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("modular_maintenance_hatch"))
+                .inputItems(GTMachines.HULL[GTValues.LuV].asItem())
+                .inputItems(GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.asItem(), 4)
+                .inputItems(GTOMachines.ADVANCED_HEAT_HATCH.asItem(), 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_LuV, 8)
+                .inputItems(GTItems.ROBOT_ARM_LuV, 8)
+                .inputItems(CustomTags.LuV_CIRCUITS, 16)
+                .inputItems(GTItems.EMITTER_LuV, 4)
+                .inputItems(GTItems.SENSOR_LuV, 4)
+                .inputItems(com.gregtechceu.gtceu.common.data.GTMachines.BUFFER[GTValues.LuV].asItem(), 4)
+                .inputItems(TagPrefix.foil, GTMaterials.StainlessSteel, 16)
+                .inputFluids(GTMaterials.Lubricant, 1000)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .inputFluids(GTMaterials.Cupronickel, 576)
+                .inputFluids(GTMaterials.Brass, 576)
+                .outputItems(GTOMachines.MODULAR_CONFIGURATION_MAINTENANCE_HATCH.asItem())
+                .addCondition(new ResearchCondition(ResearchNode.require("self_maintenance_system")))
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .duration(800)
+                .save(CoreRecipes.output());
 
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("sintering_furnace"))

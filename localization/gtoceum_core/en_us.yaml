@@ -196,6 +196,10 @@ gtoceum_core:
       "0": "Ignore fluid sources"
       "1": "Collect fluid sources"
       "2": "Void fluid sources"
+  mirror:
+    recorded: "Hatch location recorded"
+    connected: "Mirror hatch connected"
+    denied: "Select a loaded hatch owned by your team in this dimension"
   steam:
     engraving: "Circuit: %s (%s/16), output ×%s"
   multiblock:

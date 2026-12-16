@@ -316,6 +316,8 @@ def port(source, index, known):
         text = text.replace('blocks(GTOMachines.HEAT_HATCH.get())', 'machines(GTOMachines.HEAT_HATCH.get())')
         text = text.replace('.setPreviewCount(1)), abilities(HEAT_CONDUCTION))', '.setPreviewCount(1)))')
     if source == 'GTOMachines.java':
+        text = text.replace('ExhaustFanMachine::new)', 'ExhaustFanMachine::new).abilities(PartAbility.MUFFLER)')
+        text = text.replace('h -> new ParallelHatchPartMachine(h, -1)', 'InfiniteParallelHatch::new')
         text = text.replace('.abilities(PartAbility.IMPORT_ITEMS, GTOPartAbility.ITEMS_INPUT_BUS)',
                             '.abilities(PartAbility.IMPORT_ITEMS)')
         text = text.replace('.renderer(() -> new WindMillTurbineRenderer(tier))',

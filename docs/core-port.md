@@ -249,7 +249,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 8,004 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 8,007 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 8,011 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 8,014 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -701,7 +701,7 @@ The forge produces the Infinity Catalyst from contained exotic matter, essentia 
 
 The UHV and UEV fusion computers use the normal GregTech ring with MK IV and MK V casings and their matching coils. Sixteen input hatches give 1.28 and 2.56 billion EU of startup capacity. `gto_high_fusion` forms both rings, rejects a one-EU shortfall, checks the tier boundary and verifies that a hot ring pays the startup cost once. Taranium-rich helium plasma requires 1.2 billion EU and Infinity requires 2.1 billion.
 
-The Hyperdimensional Plasma Fusion Core runs plasma and stellar recipes. Use a uniform set of Uruium coils for stellar forging or plasma recipes up to 32,000 K. Infinity coils support 36,000 K plasma recipes. Mixing coil types invalidates the structure. The five rechargeable MAX batteries run from UEV through MAX, with a capacity of 9,223,372,038,007,775,807 EU each.
+The Hyperdimensional Plasma Fusion Core runs plasma and stellar recipes. Use a uniform set of Uruium coils for stellar forging or plasma recipes up to 32,000 K. Infinity coils support 36,000 K plasma recipes. Mixing coil types invalidates the structure. The five rechargeable MAX batteries run from UEV through MAX, with a capacity of 9,223,372,038,014,775,807 EU each.
 
 ### Nanite modules
 

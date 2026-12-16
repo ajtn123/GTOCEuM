@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
@@ -43,8 +44,11 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
         var machine = logic.getMachine();
         int hottest = machine instanceof CoilMultiblockMachine coil ? coil.getTemperature() : -1;
         if (machine instanceof MultiblockControllerMachine controller) {
-            for (var part : controller.getParts())
+            for (var part : controller.getParts()) {
                 if (part instanceof HeatHatchPartMachine port) hottest = Math.max(hottest, port.temperature());
+                if (part instanceof ModularHatchPartMachine hatch)
+                    hottest = Math.max(hottest, hatch.temperature());
+            }
         }
         var level = machine.getLevel();
         if (level != null) for (var side : Direction.values()) {

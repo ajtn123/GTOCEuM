@@ -196,6 +196,10 @@ gtoceum_core:
       "0": "忽略流体源"
       "1": "收集流体源"
       "2": "销毁流体源"
+  mirror:
+    recorded: "已记录仓的位置"
+    connected: "镜像仓已连接"
+    denied: "请选择本维度内已加载且属于你所在队伍的仓"
   steam:
     engraving: "电路：%s（%s/16），输出 ×%s"
   multiblock:

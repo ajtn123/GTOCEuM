@@ -295,6 +295,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_forestry_and_parts"), ForestryAndPartsTest::check);
             tests.register(GtoceumCore.id("gto_industrial_machines"), IndustrialMachineTest::check);
             tests.register(GtoceumCore.id("gto_high_fusion"), MachinePortTest::checkHighFusion);
             tests.register(GtoceumCore.id("gto_primitive_hatch"), MachinePortTest::checkPrimitiveHatch);

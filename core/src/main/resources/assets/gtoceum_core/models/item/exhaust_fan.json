@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/exhaust_fan",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ulv/side"
+  }
+}

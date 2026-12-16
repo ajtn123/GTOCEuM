@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -67,6 +67,15 @@ final class HatchRecipe {
         var activeTransformer = GTMultiMachines.ACTIVE_TRANSFORMER.asItem();
         var coverEnergyDetector = GTItems.COVER_ENERGY_DETECTOR_ADVANCED.asItem();
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mirror_hatch"))
+                .inputItems(appeng.core.definitions.AEBlocks.INTERFACE.asItem())
+                .inputItems(GTMachines.HULL[HV].asItem())
+                .inputItems(GTItems.SENSOR_HV)
+                .inputItems(GTItems.EMITTER_HV)
+                .outputItems(GTOMachines.MIRROR_HATCH.asItem())
+                .EUt(VA[HV])
+                .duration(200)
+                .save(CoreRecipes.output());
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_uhv"), new ItemStack(GTMachines.ROTOR_HOLDER[UHV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[UHV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.Orichalcum), 'S', new MaterialEntry(TagPrefix.gearSmall, GTMaterials.Neutronium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_uev"), new ItemStack(GTMachines.ROTOR_HOLDER[UEV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[UEV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.AstralTitanium), 'S', new MaterialEntry(TagPrefix.gearSmall, GTOMaterials.Quantanium));

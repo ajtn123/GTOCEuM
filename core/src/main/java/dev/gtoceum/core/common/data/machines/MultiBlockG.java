@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 12 machines and 36 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 11 machines and 38 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -27,6 +27,7 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.TreeGrowthSimulator;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 
@@ -251,6 +252,30 @@ public final class MultiBlockG {
                             .where('F', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/large_miner"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> TREE_GROWTH_SIMULATOR = multiblock("tree_growth_simulator", "原木拟生场", TreeGrowthSimulator::new)
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.TREE_GROWTH_SIMULATOR_RECIPES)
+            .block(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("tree_growth_simulator").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GCYMBlocks.CASING_INDUSTRIAL_STEAM.get()))
+                            .wherePart('B', blocks(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', GTOPredicates.frame(GTMaterials.Steel))
+                            .where('D', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
+                            .where('E', blocks(GTOBlocks.REINFORCED_WOOD_CASING.get()))
+                            .where('F', blocks(Blocks.MOSS_BLOCK))
+                            .where('G', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('H', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/brass_reinforced_wooden_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_GREENHOUSE = multiblock("large_greenhouse", "大型温室", ElectricMultiblockMachine::new)

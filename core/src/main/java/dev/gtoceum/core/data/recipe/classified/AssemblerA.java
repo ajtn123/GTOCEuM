@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 25 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 24 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -811,6 +811,15 @@ final class AssemblerA {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("exhaust_fan"))
+                .inputItems(GTBlocks.MACHINE_CASING_ULV.asItem())
+                .inputItems(TagPrefix.rotor, GTMaterials.Steel, 4)
+                .inputItems(GTOItems.AIR_VENT, 4)
+                .outputItems(GTOMachines.EXHAUST_FAN.asItem())
+                .circuitMeta(18)
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fermi_energy_gap_transition_glass"))
                 .inputItems(GTOBlocks.PLASMA_FIELD_GLASS.asItem())

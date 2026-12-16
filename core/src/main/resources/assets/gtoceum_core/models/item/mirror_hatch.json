@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mirror_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}
