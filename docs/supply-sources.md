@@ -56,4 +56,14 @@ The water is the first missing link in a loop. The arc generator uses it to make
 
 The cap limits recipe voltage. It does not model the earliest age of every ingredient. For example, the Dark Steel blast recipe uses 120 EU/t and upstream intends two LV energy hatches to supply the blast furnace. The data exporter requires an IV scanner even though its assembler recipe costs only 300 EU/t.
 
-The graph assumes non-core ingredients and hosts, valid structures, correct dimensions, sufficient research points, power and output space. It treats material forms as repeatable, ignores most stack components and does not multiply an entire dependency tree into a shopping list. The current milestone checks cannot establish survival acquisition. Keep these assumptions visible when comparing the two audits.
+The graph assumes non-core ingredients and hosts, valid structures, correct dimensions, sufficient research points, power and output space. It treats material forms as repeatable, ignores most stack components and leaves non-core supply routes unexpanded. The current milestone checks cannot establish survival acquisition. Keep these assumptions visible when comparing the two audits.
+
+## Batch quantities
+
+Run `python scripts/dev/progression.py --bill 1 --tier MV --exclude-machine gtceu:alloy_blast_smelter precision_steam_mechanism` to inspect the early Dark Steel route. The JSON includes operation counts, item or fluid demand, reusable GT ingredients, base EU, summed machine ticks and peak fusion startup EU. Multiple targets share the same count. Names accept a namespace or the default core namespace. Fluids use `fluid/` before the name.
+
+The early route runs the mixer three times and the electric blast furnace eight times. The gear, two regulators and their component chains bring the total to 609,440 base EU and 6,310 machine ticks, assuming external inputs and equipment are ready. The initial space equipment check covers a chip, satellite, drive and exporter. It totals 625,200 base EU and 1,940 machine ticks with the same assumptions.
+
+The planner rounds each batch up, shares simultaneous products of the selected recipe and reserves the largest per-job requirement for GT catalysts. Crafting slots count as individual uses, including tools. Each external material remains a leaf. No credit is taken for leftover containers, tool durability, incidental byproducts from other recipes or parallel execution. The selected first route can be expensive. Its cost is not a minimum or a measure of elapsed play time.
+
+By default, missing guaranteed yields appear under `unverified`. Use `--expected` to plan using the mean output at the base chance, with each such dependency listed under `stochastic`. This is a throughput estimate. Actual random results can leave a batch short. Neither option grants resources. The separate `--magic` diagnostic lists its assumptions under `diagnosticGrants`.

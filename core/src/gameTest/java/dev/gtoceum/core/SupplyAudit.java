@@ -183,10 +183,12 @@ final class SupplyAudit {
         checkEndgame(helper, supplied);
         var environment = new TreeSet<>(supplied);
         var requirements = new TreeMap<String, Requirements>();
+        var craftingYields = new TreeMap<String, Integer>();
         var missing = new TreeSet<String>();
         for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
             var id = holder.id().identifier();
             boolean core = id.getNamespace().equals(GtoceumCore.ID);
+            int craftingYield = 0;
             if (!core && !id.getNamespace().equals("gtceu")) continue;
             var inputs = new ArrayList<Set<String>>();
             var outputs = new TreeSet<String>();
@@ -199,17 +201,24 @@ final class SupplyAudit {
                 for (var entry : recipe.getOutputContents(FluidRecipeCapability.CAP)) outputs.addAll(fluids(entry.content()));
             } else if (holder.value() instanceof ShapedRecipe shaped) {
                 for (var cell : shaped.getIngredients()) cell.ifPresent(i -> inputs.add(items(SizedIngredientExtensions.getItems(i))));
-                outputs.add(item(((ShapedRecipeAccessor) shaped).getResult().create()));
+                var result = ((ShapedRecipeAccessor) shaped).getResult().create();
+                outputs.add(item(result));
+                craftingYield = result.getCount();
             } else if (holder.value() instanceof ShapelessRecipe shapeless) {
                 var placement = shapeless.placementInfo();
                 if (placement.isImpossibleToPlace() || shapeless.result() == null) continue;
                 for (var ingredient : placement.ingredients()) inputs.add(items(SizedIngredientExtensions.getItems(ingredient)));
-                outputs.add(item(shapeless.result().create()));
+                var result = shapeless.result().create();
+                outputs.add(item(result));
+                craftingYield = result.getCount();
             } else if (holder.value() instanceof SingleItemRecipe single) {
                 inputs.add(items(SizedIngredientExtensions.getItems(single.input())));
-                for (var display : single.display())
-                    for (var result : display.result().resolveForStacks(SizedIngredientExtensions.displayContext()))
+                for (var display : single.display()) {
+                    for (var result : display.result().resolveForStacks(SizedIngredientExtensions.displayContext())) {
                         outputs.add(item(result));
+                        craftingYield = result.getCount();
+                    }
+                }
             } else continue;
             outputs.remove("");
             if (!core && outputs.stream().noneMatch(k -> k.contains("gtoceum_core:"))) continue;
@@ -220,6 +229,7 @@ final class SupplyAudit {
             }
             String path = core ? id.getPath() : id.toString();
             edges.add(new Edge(path, inputs, outputs));
+            if (craftingYield > 0 && outputs.size() == 1) craftingYields.put(path, craftingYield);
             if (holder.value() instanceof GTRecipe recipe && Boolean.getBoolean("gtoceum.smoke.reload"))
                 requirements.put(path, requirements(recipe));
         }
@@ -318,6 +328,7 @@ final class SupplyAudit {
                 helper.assertTrue(supplied.contains("gtoceum_core:" + machine), "No baseline controller route " + machine);
             writeReport("supply-graph.json", Map.of("environment", environment, "roots", roots,
                     "hosts", hosts, "requirements", requirements, "research", research(helper),
+                    "craftingYields", craftingYields,
                     "recipes", edges.stream().sorted(Comparator.comparing(Edge::path)).toList()));
         }
         // Isolate the deferred magic gate without granting ore variants or other missing inputs.

@@ -2,10 +2,38 @@
 import unittest
 
 from supply import source_sets
-from progression import CORE, resolve
+from progression import CORE, bill, resolve
 
 
 class SupplyTest(unittest.TestCase):
+    def test_batch_costs_and_coproducts(self):
+        def amount(key, n, chance=10000):
+            return dict(choices=[key], quantity=n, chance=chance, maxChance=10000)
+
+        known = dict(ore='environment', tool='external assumption', plate='press', wire='press', box='craft')
+        graph = dict(recipes=[dict(path='press'), dict(path='craft', outputs=['box'],
+                                                   inputs=[['plate', 'box'], ['plate']])],
+                     craftingYields={'craft': 2},
+                     requirements={'press': dict(inputs=[amount('ore', 3), amount('tool', 2, 0), amount('tool', 1, 0)],
+                                                 outputs=[amount('plate', 2), amount('wire', 1)],
+                                                 voltage=8, amperage=2, duration=50, startupEU=17)})
+        costs = bill(graph, known, {'box': 5, 'wire': 2})
+        self.assertEqual(costs['batches'], {'craft': 3, 'press': 3})
+        self.assertEqual(costs['materials']['ore']['quantity'], 9)
+        self.assertEqual(costs['materials']['tool']['reserved'], 3)
+        self.assertEqual((costs['baseEU'], costs['baseTicks'], costs['peakStartupEU']), (2400, 150, 17))
+        self.assertFalse(costs['unverified'])
+        graph['requirements']['press']['outputs'][1]['chance'] = 1000
+        self.assertEqual(bill(graph, known, {'wire': 1})['unverified']['wire']['quantity'], 1)
+        estimate = bill(graph, known, {'wire': 1}, expected=True)
+        self.assertEqual(estimate['batches']['press'], 10)
+        self.assertEqual(estimate['stochastic'], {'wire': 'press'})
+        self.assertEqual(estimate['materials']['tool']['quantity'], 3)
+        with self.assertRaises(ValueError):
+            bill(graph, known, {'missing': 1})
+        with self.assertRaises(ValueError):
+            bill(graph, known, {'plate': 0})
+
     def test_recycling_and_alternatives(self):
         routes = {
             'plate': [('press', [('ingot',)])],

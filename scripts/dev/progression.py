@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: MIT
 """Trace the first available production route with explicit host, voltage and research constraints."""
 import argparse
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
+from fractions import Fraction
+from math import ceil
 import hashlib
 import json
 from pathlib import Path
@@ -109,6 +111,87 @@ def resolve(graph, voltage, seeds=(), external=True, research=True):
     return known, completed
 
 
+def without_machines(graph, excluded):
+    """Omit recipes using unavailable machine types, even when their voltage is low."""
+    return dict(graph, recipes=[edge for edge in graph['recipes']
+                                if graph['requirements'].get(edge['path'], {}).get('machine') not in excluded])
+
+
+def bill(graph, known, targets, expected=False):
+    """Expand only first-production witnesses. Keep reusable stock apart from consumed inputs."""
+    if any(n < 1 for n in targets.values()):
+        raise ValueError('Quantities must be positive')
+    missing = set(targets) - known.keys()
+    if missing:
+        raise ValueError(f'No route for {sorted(missing)}')
+    edges = {edge['path']: edge for edge in graph['recipes']}
+    order = {key: i for i, key in enumerate(known)}
+    # resolve releases every new product of a job together. Reverse the jobs, not the items,
+    # so two demands for co-products of a single operation never pay twice.
+    products = defaultdict(list)
+    for key, path in known.items():
+        products[path].append(key)
+    needs, reusable = Counter(targets), Counter()
+    leaves, gaps, batches, stochastic = {}, {}, {}, {}
+    energy = ticks = startup = 0
+    for path, keys in reversed(products.items()):
+        demand = {key: needs[key] + reusable[key] for key in keys if needs[key] + reusable[key]}
+        if not demand:
+            continue
+        if path not in edges:
+            for key, count in demand.items():
+                leaves[key] = dict(quantity=count, reserved=reusable[key], source=path)
+            continue
+        edge = edges[path]
+        req = graph['requirements'].get(path)
+        yields = Counter()
+        if req:
+            for out in req['outputs']:
+                if len(out['choices']) != 1 or out['maxChance'] <= 0:
+                    continue
+                key = out['choices'][0]
+                if out['chance'] >= out['maxChance']:
+                    yields[key] += out['quantity']
+                elif expected and out['chance'] > 0:
+                    yields[key] += Fraction(out['quantity'] * out['chance'], out['maxChance'])
+                    if key in demand:
+                        stochastic[key] = path
+            inputs = req['inputs']
+        else:
+            if len(edge['outputs']) == 1:
+                yields[edge['outputs'][0]] = graph.get('craftingYields', {}).get(path, 0)
+            inputs = [dict(choices=group, quantity=1, chance=1) for group in edge['inputs']]
+        for key in demand:
+            if yields[key] <= 0:
+                gaps[key] = dict(quantity=demand[key], path=path, reason='unverified or random yield')
+        runs = max((ceil(Fraction(count, yields[k])) for k, count in demand.items() if yields[k] > 0), default=0)
+        if not runs:
+            continue
+        batches[path] = runs
+        if req:
+            ticks += runs * req['duration']
+            energy += runs * req['duration'] * req['voltage'] * req['amperage']
+            startup = max(startup, req['startupEU'])
+        held = Counter()
+        for entry in inputs:
+            # Only use alternatives available before this operation. In particular a recycling
+            # shortcut discovered later cannot provide its own first ingredient.
+            choices = [k for k in entry['choices'] if k in order and order[k] < order[keys[0]]]
+            if not choices:
+                raise ValueError(f'Missing earlier input for {path}: {entry["choices"]}')
+            # Prefer common materials over exotic interchangeable variants, e.g. vanilla
+            # chests and bronze hand tools on the primitive blast furnace and kiln routes.
+            key = min(choices, key=lambda k: (not k.startswith('minecraft:'),
+                                              not k.startswith('gtceu:bronze_'), order[k], k))
+            if entry['chance'] == 0:
+                held[key] += entry['quantity']
+            else:
+                needs[key] += runs * entry['quantity']
+        reusable |= held
+    return dict(targets=targets, batches=batches, materials=leaves, unverified=gaps, stochastic=stochastic,
+                baseEU=energy, baseTicks=ticks, peakStartupEU=startup)
+
+
 def check_milestones(graph):
     # These are nominal recipe voltage limits. A pair of LV inputs can supply a 120 EU/t blast furnace.
     stages = {
@@ -119,11 +202,17 @@ def check_milestones(graph):
         'LuV': ['data_center'],
     }
     for tier, targets in stages.items():
-        known, _ = resolve(graph, 8 * 4 ** TIERS.index(tier))
+        stage = without_machines(graph, {'gtceu:alloy_blast_smelter'}) if tier == 'MV' else graph
+        known, _ = resolve(stage, 8 * 4 ** TIERS.index(tier))
         missing = [target for target in targets if CORE + target not in known]
         if missing:
             raise ValueError(f'No route at {tier} recipe voltage for {missing}')
-        print(tier, ' '.join(targets))
+        costs = bill(stage, known, {CORE + item: 1 for item in targets})
+        if tier == 'MV' and not any('electric_blast_furnace/blast_dark_steel' in p for p in costs['batches']):
+            raise ValueError('Recheck the early Dark Steel route without an alloy blast smelter')
+        if costs['unverified']:
+            raise ValueError(f"Missing {tier} quantities: {costs['unverified']}")
+        print(tier, ' '.join(targets), costs['baseEU'], 'base EU', costs['baseTicks'], 'machine ticks')
     magic = [CORE + 'unstable_gaia_soul', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom',
              CORE + 'laureril_ingot']
     known, completed = resolve(graph, 2 ** 63 - 1, magic)
@@ -135,12 +224,18 @@ def check_milestones(graph):
     for item in ['uhv_fusion_reactor', 'uev_fusion_reactor', 'stellar_forge', 'eye_of_harmony', 'max_electric_motor']:
         if CORE + item not in known:
             raise ValueError(f'Missing late-game output {item}')
+        estimate = bill(graph, known, {CORE + item: 1}, expected=True)
+        print(item, estimate['baseEU'], 'nominal EU,', len(estimate['stochastic']), 'random outputs,',
+              len(estimate['unverified']), 'unmetered outputs (magic scenario)')
     print(f'Diagnostic only. With three magic inputs, all {len(assemblies)} assemblies have a route.')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stellaris-dev', action='store_true')
+    parser.add_argument('--exclude-machine', action='append', default=[], help='Exclude a recipe type ID. Repeatable.')
+    parser.add_argument('--expected', action='store_true', help='For --bill, use mean output at base chances.')
+    parser.add_argument('--bill', type=int, metavar='COUNT', help='Combined recipe bill for COUNT of each target, in JSON.')
     parser.add_argument('--check', action='store_true', help='Check the milestone and magic-isolation scenarios.')
     parser.add_argument('--tier', choices=TIERS, help='Optional nominal voltage ceiling. Multiblocks may exceed MAX.')
     parser.add_argument('--gaia', action='store_true', help='Diagnostic only. Supply one deferred magic input.')
@@ -148,11 +243,39 @@ def main():
     parser.add_argument('targets', nargs='*')
     args = parser.parse_args()
     graph = load(args.stellaris_dev)
+    if args.exclude_machine:
+        unknown = set(args.exclude_machine) - {req['machine'] for req in graph['requirements'].values()}
+        if unknown:
+            parser.error(f'Unrecognized machine types: {sorted(unknown)}')
+        graph = without_machines(graph, set(args.exclude_machine))
     seeds = [CORE + 'unstable_gaia_soul'] if args.gaia or args.magic else []
     if args.magic:
         seeds += ['fluid/' + CORE + 'the_water_from_the_well_of_wisdom', CORE + 'laureril_ingot']
     voltage = 8 * 4 ** TIERS.index(args.tier) if args.tier else 2 ** 63 - 1
     known, completed = resolve(graph, voltage, seeds)
+    if args.expected and args.bill is None:
+        parser.error('--expected requires --bill')
+    if args.bill is not None:
+        if not args.targets or args.bill <= 0:
+            parser.error('--bill requires a positive count and targets')
+        targets = Counter()
+        for name in args.targets:
+            key = name if ':' in name else ('fluid/' + CORE + name[6:] if name.startswith('fluid/') else CORE + name)
+            targets[key] += args.bill
+        try:
+            result = bill(graph, known, targets, expected=args.expected)
+        except ValueError as exc:
+            parser.error(str(exc))
+        result['excludedMachines'] = args.exclude_machine
+        result['voltageTier'] = args.tier
+        result['diagnosticGrants'] = seeds
+        result['assumptions'] = ('First route, external supplies, installed infrastructure and research. '
+                                 'No incidental byproduct credit, overclocking or returned containers. '
+                                 'Unmetered controllers stop expansion. ' +
+                                 ('Random output uses mean yield per batch, with no guarantee.' if args.expected
+                                  else 'Only guaranteed yields are counted.'))
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return
     ceiling = args.tier or 'No'
     print(f'{ceiling} voltage cap, {len(seeds)} diagnostic grants. Assumes external ingredients and machines, '
           'research points, adequate installed power and valid environments.')
@@ -174,7 +297,7 @@ def main():
                 hosts = graph['hosts'].get(req['machine'], {})
                 if req['startupEU']:
                     print('   startup', req['startupEU'], 'EU')
-                print('   installed hosts', ', '.join(hosts))
+                print('   registered hosts', ', '.join(hosts))
                 for entry in req['inputs']:
                     if not entry['choices']:
                         print('   empty ingredient')
