@@ -248,6 +248,13 @@ public final class SpaceProgressionTest {
         var restored = TeamResearch.CODEC.parse(JsonOps.INSTANCE, saved).getOrThrow();
         helper.assertTrue(PlanetDiscovery.unlocked(restored, team, SpaceBody.of(SpaceBody.IO.orbit())) &&
                 !PlanetDiscovery.unlocked(restored, UUID.randomUUID(), SpaceBody.IO), "Discovery must stay with the team");
+        var engineering = dev.gtoceum.core.api.research.ResearchTag.INTERSTELLAR_ENGINEERING;
+        helper.assertTrue(restored.points(team).get(engineering) == 32 &&
+                        !PlanetDiscovery.unlock(restored, team, SpaceBody.IO) &&
+                        !PlanetDiscovery.unlock(restored, team, SpaceBody.EARTH) &&
+                        PlanetDiscovery.unlock(restored, team, SpaceBody.MOON) &&
+                        restored.points(team).get(engineering) == 34 && restored.points(UUID.randomUUID()).get(engineering) == 0,
+                "Credit each surveyed planet to its own team exactly once across save and reload");
         if (stellaris) SpaceTravelTest.check(helper);
         else helper.succeed();
     }

@@ -73,8 +73,12 @@ public final class TeamResearch extends SavedData {
     }
 
     public void credit(DataCrystal crystal) {
-        var old = teams.computeIfAbsent(crystal.team(), Progress::create);
-        teams.put(crystal.team(), new Progress(old.scans, old.points.plus(crystal.points()), old.work));
+        credit(crystal.team(), crystal.points());
+    }
+
+    public void credit(UUID team, ResearchPoints reward) {
+        var old = teams.computeIfAbsent(team, Progress::create);
+        teams.put(team, new Progress(old.scans, old.points.plus(reward), old.work));
         setDirty();
     }
 

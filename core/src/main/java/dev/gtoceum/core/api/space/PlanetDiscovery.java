@@ -2,6 +2,8 @@
 package dev.gtoceum.core.api.space;
 
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.research.ResearchPoints;
+import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.api.research.TeamResearch;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,6 +44,8 @@ public final class PlanetDiscovery {
     public static boolean unlock(TeamResearch progress, UUID team, SpaceBody body) {
         if (team == null || unlocked(progress, team, body)) return false;
         progress.recordScan(team, key(body), "planet/" + body.galaxy().name());
+        // ExResearchManager.triggerPlanetaryResearch awards 2^tier on the first unlock.
+        progress.credit(team, ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 1L << body.tier()));
         return true;
     }
 

@@ -5,9 +5,11 @@
 // Changes: port the data bank and scanning station with team conditions and the modern recipe builder.
 package dev.gtoceum.core.common.recipe;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
@@ -16,6 +18,8 @@ import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
@@ -27,8 +31,20 @@ public final class ResearchRecipes {
     private ResearchRecipes() {}
 
     public static void init() {
+        crystalComponents();
         // The advanced center shares the sample upload protocol, so upgrade an existing station.
-        var assembler = dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_RECIPES;
+        var assembler = GTORecipeTypes.ASSEMBLER_RECIPES;
+        // A first optics or heart-cluster scan exceeds UV. The normal UHV scanner takes UEV
+        // circuits whose own research requires those scans. Retain UHV hardware and scan costs.
+        assembler.recipeBuilder(CoreRecipes.id("upgrade_uv_scanner"))
+                .inputItems(GTMachines.SCANNER[GTValues.UV].asItem(), 2)
+                .inputItems(GTMachines.HULL[GTValues.UHV].asItem())
+                .inputItems(GTItems.SENSOR_UHV).inputItems(GTItems.EMITTER_UHV)
+                .inputItems(GTItems.WETWARE_MAINFRAME_UHV, 8)
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.Europium, 2)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .outputItems(GTMachines.SCANNER[GTValues.UHV].asItem())
+                .duration(1200).EUt(GTValues.VA[GTValues.UV]).save(CoreRecipes.output());
         // GTOLib's production-line recipes are absent from the public loader. Upgrade the existing array interface.
         assembler.recipeBuilder(CoreRecipes.id("machine_access_terminal"))
                 .inputItems(GTOMachines.MACHINE_ACCESS_INTERFACE.asItem()).inputItems(GTItems.TOOL_DATA_ORB, 4)
@@ -105,5 +121,30 @@ public final class ResearchRecipes {
                 .outputItems(ExResearchMachines.PRIMORDIAL_SCANNING_STATION)
                 .addCondition(new ResearchCondition(ResearchNode.require("scan_station")))
                 .duration(1200).EUt(100000).save(CoreRecipes.output());
+    }
+
+    // The public loader defines both final assemblies but stops after the MK III circuit.
+    // Continue its six-input pattern at the voltage and solder cost of each final assembly.
+    private static void crystalComponents() {
+        GTORecipeTypes.CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("assembler_data_crystal_component_mk4"))
+                .inputItems(GTOItems.EXOTIC_PRINTED_CIRCUIT_BOARD, 8)
+                .inputItems(GTOItems.EXOTIC_RAM_CHIP, 32)
+                .inputItems(GTOItems.PM_CHIP, 16)
+                .inputItems(GTOItems.EXOTIC_CHIP, 64)
+                .inputItems(GTOItems.OPTICAL_SLICE, 64)
+                .inputItems(TagPrefix.plate, GTMaterials.Emerald, 12)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, GTValues.L * 128)
+                .outputItems(GTOItems.DATA_CRYSTAL_COMPONENT_MK4)
+                .EUt(GTValues.VA[GTValues.UIV]).duration(2000).save(CoreRecipes.output());
+        GTORecipeTypes.CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("assembler_data_crystal_component_mk5"))
+                .inputItems(GTOItems.COSMIC_PRINTED_CIRCUIT_BOARD, 8)
+                .inputItems(GTOItems.COSMIC_RAM_CHIP, 32)
+                .inputItems(GTOItems.FM_CHIP, 16)
+                .inputItems(GTOItems.EXOTIC_CHIP, 64)
+                .inputItems(GTOItems.EXOTIC_RAM_CHIP, 64)
+                .inputItems(TagPrefix.plate, GTMaterials.NetherStar, 12)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, GTValues.L * 128)
+                .outputItems(GTOItems.DATA_CRYSTAL_COMPONENT_MK5)
+                .EUt(GTValues.VA[GTValues.OpV]).duration(2000).save(CoreRecipes.output());
     }
 }

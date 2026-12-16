@@ -310,6 +310,19 @@ public final class PortSmokeTest {
                     recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("gtceu:" + path))).isEmpty(),
                     "Both reactors require reusable circuit 5 for " + path);
         }
+        for (int tier = 1; tier <= 5; tier++) {
+            var circuit = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    core("circuit_assembler/assembler_data_crystal_component_mk" + tier))).orElseThrow().value();
+            var assembly = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    core("assembler/assembler_data_crystal_mk" + tier))).orElseThrow().value();
+            var part = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(circuit).getFirst();
+            var required = ItemRecipeCapability.CAP.of(assembly.getInputContents(ItemRecipeCapability.CAP).getFirst().content());
+            helper.assertTrue(circuit.duration == 2000 && assembly.duration == 1600 &&
+                            circuit.getInputEUt().voltage() == assembly.getInputEUt().voltage() &&
+                            circuit.getInputContents(ItemRecipeCapability.CAP).size() == 6 &&
+                            part.getCount() == 1 && required.count() == 3 && required.test(part.copyWithCount(3)),
+                    "Crystal MK " + tier + " needs three matching components at the same tier");
+        }
         for (String path : List.of("gtceu:mixer/rocket_fuel_from_oxygen", "gtoceum_core:mixer/rocket_fuel_h8n4c2o4"))
             helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse(path))).isPresent(),
                     "Missing fuel route " + path);
