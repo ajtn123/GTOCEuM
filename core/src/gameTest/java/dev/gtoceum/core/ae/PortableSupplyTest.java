@@ -10,7 +10,13 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.items.tools.powered.PortableCellItem;
 import com.gregtechceu.gtceu.api.multiblock.util.AutobuildHelper;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
+import com.gregtechceu.gtceu.common.item.behavior.TerminalBehavior;
+import dev.gtoceum.core.EquippedCells;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -21,7 +27,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -113,11 +123,57 @@ final class PortableSupplyTest {
             }
             security.owner = player.getUUID();
             h.assertTrue(place(player, terminal, target) && available(player, terminal) == 2, "Network debit");
+            buildFurnace(h, player, terminal, grid);
             h.setBlock(pos.above(), Blocks.AIR);
             h.assertTrue(available(player, terminal) == 0, "Disconnected grid still accessible");
+            // Keep the drop in a clear line of sight beneath the newly built furnace.
+            player.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(1, 2, 1))));
             cards(h, player);
             h.succeed();
         });
+    }
+
+    private static void buildFurnace(GameTestHelper h, ServerPlayer player, ItemStack terminal,
+                                     appeng.api.storage.MEStorage grid) {
+        var pos = new BlockPos(3, 7, 2);
+        h.setBlock(pos, GTMultiMachines.PRIMITIVE_BLAST_FURNACE.get().getBlock());
+        var center = h.absolutePos(pos);
+        var controller = (MultiblockControllerMachine) MetaMachine.getMachine(h.getLevel(), center);
+        var inventory = player.getInventory();
+        inventory.clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, terminal);
+        var bricks = GTBlocks.CASING_PRIMITIVE_BRICKS.asItem();
+        var key = AEItemKey.of(bricks);
+        inventory.setItem(1, new ItemStack(bricks, 5));
+        var carried = AEItems.ISSUE_ITEM_CELL.stack();
+        inventory.setItem(2, carried);
+        var powered = equipped();
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) powered = EquippedCells.equip(player, powered);
+        else inventory.setItem(3, powered);
+        var first = StorageCells.getCellInventory(carried, null);
+        var second = StorageCells.getCellInventory(powered, null);
+        h.assertTrue(!player.isCreative() && first.insert(key, 9, Actionable.MODULATE, SOURCE) == 9
+                        && second.insert(key, 7, Actionable.MODULATE, SOURCE) == 7
+                        && grid.insert(key, 11, Actionable.MODULATE, SOURCE) == 11
+                        && AutobuildHelper.available(player, terminal, bricks, 64) == 32,
+                "Survival furnace needs 32 firebricks from inventory, two cells and ME");
+        var behavior = new TerminalBehavior();
+        var context = new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(center), Direction.NORTH, center, false));
+        h.assertTrue(behavior.onItemUseFirst(terminal, context) == InteractionResult.SUCCESS,
+                "Load the furnace in the terminal");
+        player.setShiftKeyDown(true);
+        try {
+            h.assertTrue(behavior.useOn(context) == InteractionResult.SUCCESS && controller.isFormed(),
+                    "Build the primitive furnace in survival " + controller.getDefaultPatternState().getErrors());
+        } finally {
+            player.setShiftKeyDown(false);
+        }
+        h.assertTrue(AutobuildHelper.available(player, terminal, bricks, 64) == 0
+                        && StorageCells.getCellInventory(carried, null).getAvailableStacks().isEmpty()
+                        && StorageCells.getCellInventory(powered, null).getAvailableStacks().isEmpty()
+                        && grid.extract(key, 1, Actionable.SIMULATE, SOURCE) == 0,
+                "Autobuild did not charge all four sources exactly once");
     }
 
     private static int available(ServerPlayer player, ItemStack terminal) {

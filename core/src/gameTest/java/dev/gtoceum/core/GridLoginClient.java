@@ -55,8 +55,10 @@ public final class GridLoginClient {
             if (cellStep % 2 == 0 && mc.screen == null) {
                 String action = cellStep == 0 ? appeng.api.features.HotkeyAction.PORTABLE_ITEM_CELL
                         : appeng.api.features.HotkeyAction.PORTABLE_FLUID_CELL;
-                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
-                        new appeng.core.network.serverbound.HotkeyPacket(action));
+                var mapping = appeng.client.Hotkeys.getHotkeyMapping(action);
+                if (mapping == null || mapping.mapping().isUnbound())
+                    throw new AssertionError("Unbound fixture shortcut " + action);
+                net.minecraft.client.KeyMapping.click(mapping.mapping().getKey());
                 cellStep++;
             } else if (cellStep % 2 == 1 && mc.screen instanceof appeng.client.gui.me.common.MEStorageScreen<?> screen) {
                 var expected = cellStep == 1 ? appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE

@@ -20,6 +20,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -106,6 +113,7 @@ final class PortableCellTest {
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Cell-Tester"));
         var stack = new ItemStack(item);
         var other = stack.copy();
+        disassembly(h, item, powered);
         player.getInventory().setItem(0, stack);
         var host = item.getMenuHost(player, MenuLocators.forInventorySlot(0), null);
         h.assertTrue(host.getLinkStatus().connected() && host.insert(player, key, count, Actionable.MODULATE) == count,
@@ -131,6 +139,41 @@ final class PortableCellTest {
         powered.injectAEPower(target, 10, Actionable.MODULATE);
         h.assertTrue(!recipe.matches(pair(saved, target), level) && recipe.assemble(pair(saved, output)).isEmpty()
                 && !recipe.matches(pair(saved, other), level), "Conversion accepted unsafe destination");
+    }
+
+    private static void disassembly(GameTestHelper h, PortableCellItem issued, PortableCellItem powered) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(2, 2, 2));
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        for (boolean onBlock : new boolean[]{true, false}) {
+            for (var item : List.of(issued, powered)) {
+                var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Dismantle"));
+                var cell = new ItemStack(item);
+                var hand = InteractionHand.MAIN_HAND;
+                player.setItemInHand(hand, cell);
+                player.setShiftKeyDown(true);
+                var inventory = player.getInventory();
+                var drops = StorageCellDisassemblyRecipe.getDisassemblyResult(level, item);
+                h.assertTrue(drops.isEmpty() == (item == issued), "Unexpected disassembly recipe for " + item);
+                if (onBlock) {
+                    var outcome = item.onItemUseFirst(cell, new UseOnContext(player, hand, hit));
+                    h.assertTrue(outcome == (item == issued ? InteractionResult.PASS : InteractionResult.SUCCESS),
+                            "Incorrect secondary use on a block " + item);
+                } else {
+                    item.use(level, player, hand);
+                    player.closeContainer();
+                }
+                if (item == issued) {
+                    h.assertTrue(player.getItemInHand(hand) == cell && cell.getCount() == 1 &&
+                                    inventory.getNonEquipmentItems().stream().filter(s -> !s.isEmpty()).count() == 1,
+                            "Empty issued cell gave back an AE component, block=" + onBlock);
+                } else {
+                    h.assertTrue(inventory.countItem(item) == 0 && drops.stream()
+                                    .allMatch(s -> inventory.countItem(s.getItem()) >= s.getCount()),
+                            "Powered cell disassembly failed, block=" + onBlock);
+                }
+            }
+        }
     }
 
     private static CraftingInput pair(ItemStack a, ItemStack b) {

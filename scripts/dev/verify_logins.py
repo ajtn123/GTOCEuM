@@ -46,6 +46,8 @@ def main():
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
                 (work / 'options.txt').write_text(
                     (ROOT / 'pack/options.txt').read_text().rstrip() + '\n'
+                    'key_key.ae2.portable_item_cell:key.keyboard.f22\n'
+                    'key_key.ae2.portable_fluid_cell:key.keyboard.f23\n'
                     'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
             log = LOGS / f'login-{name}.log'
             with log.open('wb') as out:
@@ -64,8 +66,9 @@ def main():
             for process in jobs:
                 process.wait(timeout=420)
 
-        if 'Portable cell reconnect passed' not in (LOGS / 'login-server.log').read_text(encoding='utf-8', errors='replace'):
-            raise RuntimeError('Missing portable cell reconnect check')
+        evidence = (LOGS / 'login-server.log').read_text(encoding='utf-8', errors='replace')
+        if 'Portable cell reconnect passed' not in evidence or evidence.count('Equipped shortcut passed for') < 3:
+            raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = 0
         for name in ('GridEast', 'GridWest'):
             output = LOGS / f'login-{name}.log'

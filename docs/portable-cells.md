@@ -22,7 +22,7 @@ Each player earns four portable item cells and one portable fluid cell independe
 
 The two GreyTech™ models use AE2’s 1K housing with an orange screen. Both have 512 usable bytes with an overhead of 8 bytes per type. The item cell stores up to 54 distinct types. The fluid cell stores up to 18. The internal supply powers only the local terminal and transfers. These cells have no upgrade slots, no registered charging capability and no disassembly recipe.
 
-Use the cell in hand or bind AE2’s portable item and fluid hotkeys. The cells also use AE2’s Curios tag. Check selection with multiple equipped cells in a client. There is no lost-equipment reissue policy yet.
+Use the cell in hand or bind AE2’s portable item and fluid hotkeys. The cells also use AE2’s Curios tag. Each shortcut tries registered cell types from highest tier down to standard issue. For matching cells of the same type the first equipped Curios stack takes precedence, then the first inventory stack. There is no lost-equipment reissue policy yet.
 
 Craft an issued cell with a pristine matching 1K portable cell to move its contents and filters into a normal powered cell. The recipe consumes both inputs. A used, charged, named, filtered or upgraded destination is rejected if its components differ from a new stack. The new cell needs charging. Craft a powered 256K item cell with a core 1M component, then a 1M cell with a 4M component for the last two tiers. Each upgrade returns the previous component.
 
@@ -61,4 +61,6 @@ Link the terminal to a wireless access point to use network stock. The network n
 
 ## Verification
 
-Run `verify-core gto_portable_cells` for cell limits, conversion and personal rewards. Run `verify-core ae_supply` for material order, cancellation, network access, pickup, attraction, restock and deposit. The two-client `verify-logins` run opens both screens through the AE2 hotkey packets and checks saved cell contents after reconnect. Remaining manual checks include both disassembly gestures, equipped cells, physical key selection and a survival build of the first multiblock.
+Run `verify-core gto_portable_cells` for cell limits, conversion and personal rewards. Run `verify-core ae_supply` for material order, cancellation, network access, pickup, attraction, restock and deposit. The disassembly checks sneak-use both in the air and on a block. An empty issued cell stays intact. The equivalent powered cell returns its registered components. The builder loads a primitive blast furnace through the terminal, then forms it with five loose firebricks, nine from the issued cell, seven from the powered cell and eleven from linked ME storage. In the pack the powered cell is equipped in Curios.
+
+The two-client *verify-logins* fixture binds the portable shortcuts to F22 and F23 in temporary client options. It sends clicks through Minecraft’s key mappings, opens the two screens, checks the actual server menu locators and verifies contents after reconnect. One client wears two matching item cells and also carries one. The other wears a fluid cell and carries a matching spare. The fixture leaves pack bindings unchanged.

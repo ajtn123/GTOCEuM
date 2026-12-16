@@ -6,6 +6,9 @@ import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.storage.StorageCells;
 import appeng.core.definitions.AEItems;
+import appeng.integration.modules.curios.CuriosIntegration;
+import appeng.menu.locator.ItemMenuHostLocator;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.gregtechceu.gtceu.api.GTValues;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
@@ -15,6 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -41,6 +45,16 @@ public final class GridLoginTest {
                     Actionable.MODULATE, IActionSource.empty());
             player.getInventory().setItem(7, issued);
             player.getInventory().setItem(8, AEItems.ISSUE_FLUID_CELL.stack());
+            if (player.getGameProfile().name().equals("GridEast")) {
+                for (int n : new int[]{7, 13}) {
+                    var worn = AEItems.ISSUE_ITEM_CELL.stack();
+                    StorageCells.getCellInventory(worn, null).insert(AEItemKey.of(Items.BRICKS), n,
+                            Actionable.MODULATE, IActionSource.empty());
+                    EquippedCells.equip(player, worn);
+                }
+            } else {
+                EquippedCells.equip(player, AEItems.ISSUE_FLUID_CELL.stack());
+            }
             var level = player.level().getServer().overworld();
             int x = 20 + visits.size();
             level.setChunkForced(x, 20, true);
@@ -56,8 +70,24 @@ public final class GridLoginTest {
                     || !player.getInventory().getItem(8).is(AEItems.ISSUE_FLUID_CELL.asItem())) {
                 throw new IllegalStateException("Lost portable cell contents on reconnect");
             }
+            checkEquipped(player);
             GtoceumCore.LOGGER.info("Portable cell reconnect passed");
         }
+    }
+
+    private static ArrayList<ItemStack> checkEquipped(net.minecraft.world.entity.player.Player player) {
+        boolean east = player.getGameProfile().name().equals("GridEast");
+        var expected = (east ? AEItems.ISSUE_ITEM_CELL : AEItems.ISSUE_FLUID_CELL).asItem();
+        var worn = new ArrayList<ItemStack>();
+        CuriosIntegration.forEachStack(player, (type, index, stack) -> {
+            if (stack.is(expected)) worn.add(stack);
+        });
+        if (worn.size() != (east ? 2 : 1) || east && !worn.stream().map(stack ->
+                StorageCells.getCellInventory(stack, null).extract(AEItemKey.of(Items.BRICKS), 64,
+                        Actionable.SIMULATE, IActionSource.empty())).sorted().toList().equals(java.util.List.of(7L, 13L))) {
+            throw new IllegalStateException("Equipped portable cell state " + worn);
+        }
+        return worn;
     }
 
     private static appeng.api.networking.IGridNode node(net.minecraft.server.level.ServerLevel level, int x) {
@@ -69,9 +99,17 @@ public final class GridLoginTest {
     public static void closed(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close event) {
         if (!Boolean.getBoolean("gtoceum.verify.logins") || !(event.getContainer()
                 instanceof appeng.menu.me.common.MEStorageMenu menu)) return;
-        var id = event.getEntity().getUUID();
-        if (menu.getType() == appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE) screens.put(id, 1);
-        if (menu.getType() == appeng.menu.me.common.MEStorageMenu.PORTABLE_FLUID_CELL_TYPE) screens.replace(id, 1, 2);
+        var player = event.getEntity();
+        var id = player.getUUID();
+        boolean item = menu.getType() == appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE;
+        if (!item && menu.getType() != appeng.menu.me.common.MEStorageMenu.PORTABLE_FLUID_CELL_TYPE) return;
+        boolean equipped = item == player.getGameProfile().name().equals("GridEast");
+        var expected = equipped ? checkEquipped(player).getFirst() : player.getInventory().getItem(item ? 7 : 8);
+        if (!(menu.getLocator() instanceof ItemMenuHostLocator locator) || locator.locateItem(player) != expected)
+            throw new IllegalStateException("Portable shortcut opened the wrong stack " + menu.getLocator());
+        if (equipped) GtoceumCore.LOGGER.info("Equipped shortcut passed for {}", player.getGameProfile().name());
+        if (item) screens.put(id, 1);
+        else screens.replace(id, 1, 2);
     }
 
     @SubscribeEvent
