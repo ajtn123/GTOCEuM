@@ -188,6 +188,8 @@ The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) l
 | --- | --- | --- | --- |
 | `ingredientList.hideIngredientsWhenNotSearching` | `false` | `true` | Keep the search field available and show ingredients only while a query is present. |
 
+Core uses the full JEI search row for text. The gear and its mouse shortcuts are removed. JEI's keyboard bindings and server permissions are unchanged. This layout change is independent of the resource pack.
+
 ## Patchouli
 
 [Client settings](../pack/config/patchouli-client.toml)
@@ -261,10 +263,10 @@ The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) l
 | --- | --- | --- | --- |
 | `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
 | `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
-| `resourcePacks` | `[]` | Vanilla, mod resources, CozyUI+ 1.11 no-fonts | Enable [CozyUI+](https://modrinth.com/resourcepack/cozyui-plus/version/vXaZkfWj) on fresh clients. Existing clients can enable it in Options → Resource Packs. |
+| `resourcePacks` | `[]` | Vanilla, mod resources, CozyUI+ 1.11 no-fonts, cozyui-sequent | Enable the JEI overlay above [CozyUI+](https://modrinth.com/resourcepack/cozyui-plus/version/vXaZkfWj) on fresh clients. Existing clients can select both in Options → Resource Packs. |
 | `key_key.inventoryessentials.sort_inventory` | `key.mouse.middle` | `key.keyboard.unknown` | Leave middle-click to Inventory Tweaks Refoxed and respect its [screen exclusions](../pack/config/invtweaks-client.toml). |
 
-The client loads [Container Skins](../mods/container-skins/README.md) for chest, shulker, dispenser and dropper artwork. The no-fonts ZIP still includes enchantment translations with private-use glyphs. Core ignores that ZIP's language overrides to keep the active language and fonts intact. Disable CozyUI+ in Resource Packs to restore the underlying textures.
+The client loads [Container Skins](../mods/container-skins/README.md) for chest, shulker, dispenser and dropper artwork. The no-fonts ZIP still includes enchantment translations with private-use glyphs. Core ignores that ZIP's language overrides to keep the active language and fonts intact. Disable both CozyUI+ and [cozyui-sequent](../resources/cozyui-sequent/README.md) in Resource Packs to restore the underlying textures.
 
 ## Stellaris
 

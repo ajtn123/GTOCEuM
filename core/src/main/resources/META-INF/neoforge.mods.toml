@@ -11,6 +11,10 @@ enumExtensions = "META-INF/enumextensions.json"
 config = "gtoceum_core.mixins.json"
 
 [[mixins]]
+config = "gtoceum_core.jei.mixins.json"
+requiredMods = ["jei"]
+
+[[mixins]]
 config = "gtoceum_core.space.mixins.json"
 requiredMods = ["stellaris"]
 
