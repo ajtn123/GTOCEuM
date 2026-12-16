@@ -104,7 +104,11 @@ public class CraftPatternHatch extends MEPatternBufferPartMachine {
             return false;
         store(products);
         for (var input : inputs) input.clear();
-        if (!(this instanceof FactoryPatternHatch)) deliver(pending.getSlots());
+        // AE2 records expected outputs only after pushPattern returns. A synchronous insert
+        // reaches the drive before the CPU can claim it, leaving the job permanently busy.
+        if (!(this instanceof FactoryPatternHatch)) scheduleForNextServerTick(() -> {
+            if (!isRemoved() && isBusy()) deliver(pending.getSlots());
+        });
         return true;
     }
 

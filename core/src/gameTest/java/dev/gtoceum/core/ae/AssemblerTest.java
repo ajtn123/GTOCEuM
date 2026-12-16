@@ -131,10 +131,11 @@ public final class AssemblerTest {
             stock.add(oak, 4);
             helper.assertTrue(!hatch.pushPattern(plan, inputs) && stock.get(oak) == 4, "Busy hatch refuses a second craft");
             connectDrive(helper.getLevel(), hatch);
-            helper.succeedWhen(() -> {
+            helper.runAfterDelay(45, () -> {
                 helper.assertTrue(!hatch.isBusy(), "Pending craft drains after storage reconnects");
                 var stored = hatch.getMainNode().getGrid().getStorageService().getInventory().getAvailableStacks();
                 helper.assertTrue(stored.get(AEItemKey.of(Items.CRAFTING_TABLE)) == 1, "Exactly one result");
+                CraftingLoadTest.start(helper, hatch, energy);
             });
     }
 
