@@ -1,3 +1,6 @@
+[tweaks]
+enableButtons = 0
+
 [[sorting.containerOverrides]]
 containerClass = "appeng.client.gui.*"
 sortRange = ""

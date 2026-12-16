@@ -57,6 +57,21 @@ public final class GridLoginTest {
                 EquippedCells.equip(player, AEItems.ISSUE_FLUID_CELL.stack());
             }
             var level = player.level().getServer().overworld();
+            int base = player.getGameProfile().name().equals("GridEast") ? 48 : 64;
+            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+                level.setBlockAndUpdate(new BlockPos(base + dx, 199, 48 + dz),
+                        net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState());
+            }
+            for (int i = 0; i < SkinFixture.BLOCKS.size(); i++) {
+                var pos = SkinFixture.position(base, i);
+                level.setBlockAndUpdate(pos, SkinFixture.BLOCKS.get(i).defaultBlockState());
+                if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container container) {
+                    container.setItem(0, new ItemStack(Items.DIAMOND, 16));
+                    container.setItem(1, new ItemStack(Items.GOLD_INGOT, 32));
+                    container.setItem(2, new ItemStack(Items.IRON_INGOT, 64));
+                }
+            }
+            player.teleportTo(base + .5, 200, 48.5);
             int x = 20 + visits.size();
             level.setChunkForced(x, 20, true);
             if (!MachinePortTest.buildTower(level, new BlockPos(x * 16 + 8, 240, 328), player.getUUID()).isFormed())

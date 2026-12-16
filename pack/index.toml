@@ -66,7 +66,7 @@ hash = "e8bb1616d4bb46adcae6b16b532123cc1f60d5b9b20f75b3a69d540961e990eb"
 
 [[files]]
 file = "config/invtweaks-client.toml"
-hash = "4456c5a0b84b7643de6009af4ef74488055464107cdfe33db2652cb363e9b1ac"
+hash = "a32c44d396b5e5179d20a7beaf51c3e5e21ad9a78d74edf0a3a00b650f612ce7"
 
 [[files]]
 file = "config/jade/jade.json"
@@ -705,5 +705,10 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "11c20d8d18fe4659ca789a3383d4e0e3c9315639f1a79b870ac6cfe493ec785f"
+hash = "4b5642fb9cf28783e7f3433c858f5605df240de40c4d433a7f94d8ec1bad23af"
 preserve = true
+
+[[files]]
+file = "resourcepacks/cozyui-plus.pw.toml"
+hash = "65cb8e6e6fd52acb34ee4b8de0257149788d94e60378d48e8fd01b62c9e72b29"
+metafile = true

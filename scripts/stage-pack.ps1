@@ -51,13 +51,15 @@ if ($optionsEntry.Success -or (Test-Path -LiteralPath $options)) {
         throw 'Unindexed or modified options.txt. Run packwiz refresh first.'
     }
 }
-$modEntries = [regex]::Matches($index, '(?m)^file = "(mods/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
+$modEntries = [regex]::Matches($index, '(?m)^file = "((?:mods|resourcepacks)/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
 $mods = foreach ($entry in $modEntries) {
     $entryPath = Join-Path $pack $entry.Groups[1].Value
     $entryHash = (Get-FileHash -LiteralPath $entryPath -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($entryHash -cne $entry.Groups[2].Value) { throw "Pack index hash mismatch for $entryPath" }
     $metadata = Get-Content -LiteralPath $entryPath -Raw
-    $name = [regex]::Match($metadata, '(?m)^filename = "([^"\r\n/\\]+\.jar)"').Groups[1].Value
+    $folder = $entry.Groups[1].Value.Split('/')[0]
+    $extension = if ($folder -eq 'mods') { 'jar' } else { 'zip' }
+    $name = [regex]::Match($metadata, ('(?m)^filename = "([^"\r\n/\\]+\.' + $extension + ')"')).Groups[1].Value
     $side = [regex]::Match($metadata, '(?m)^side = "(client|server|both)"').Groups[1].Value
     $format = [regex]::Match($metadata, '(?m)^hash-format = "(sha1|sha256|sha512)"').Groups[1].Value
     $hash = [regex]::Match($metadata, '(?m)^hash = "([0-9a-f]+)"').Groups[1].Value
@@ -68,15 +70,18 @@ $mods = foreach ($entry in $modEntries) {
     if (-not $url -and $metadata -match '(?m)^mode = "metadata:curseforge"') {
         $fileId = [regex]::Match($metadata, '(?m)^file-id = (\d+)').Groups[1].Value
         if ($fileId.Length -lt 4) { throw "Invalid CurseForge file ID in $entryPath" }
-        $folder = $fileId.Substring(0, $fileId.Length - 3)
+        $cdnFolder = $fileId.Substring(0, $fileId.Length - 3)
         $subfolder = [int]$fileId.Substring($fileId.Length - 3)
-        $url = "https://edge.forgecdn.net/files/$folder/$subfolder/$([uri]::EscapeDataString($name))"
+        $url = "https://edge.forgecdn.net/files/$cdnFolder/$subfolder/$([uri]::EscapeDataString($name))"
     }
     if (-not $url) { throw "Missing HTTPS download URL in $entryPath" }
-    [pscustomobject]@{ Name = $name; Side = $side; Format = $format; Hash = $hash; Url = $url; Metafile = Split-Path -Leaf $entryPath }
+    if ($folder -eq 'resourcepacks' -and $side -ne 'client') { throw "Expected a client resource pack in $entryPath" }
+    [pscustomobject]@{ Folder = $folder; Name = $name; Side = $side; Format = $format; Hash = $hash; Url = $url; Metafile = Split-Path -Leaf $entryPath }
 }
-if (@($mods).Count -ne @(Get-ChildItem (Join-Path $pack 'mods') -Filter '*.pw.toml' -File -ErrorAction SilentlyContinue).Count) {
-    throw 'A mod metafile is missing from the index. Run packwiz refresh first.'
+foreach ($folder in 'mods', 'resourcepacks') {
+    if (@($mods | Where-Object Folder -eq $folder).Count -ne @(Get-ChildItem (Join-Path $pack $folder) -Filter '*.pw.toml' -File -ErrorAction SilentlyContinue).Count) {
+        throw "A $folder metafile is missing from the index. Run packwiz refresh first."
+    }
 }
 $duplicates = $mods | Group-Object Name | Where-Object Count -gt 1
 if ($duplicates) { throw "Duplicate mod filenames: $($duplicates.Name -join ', ')" }
@@ -160,7 +165,9 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
         if (Test-Path -LiteralPath $jar -PathType Leaf) { Remove-Item -LiteralPath $jar }
     }
     foreach ($mod in ($activePins | Where-Object Side -in @('both', $side))) {
-        Copy-Item -LiteralPath (Join-Path $cache $mod.Hash) -Destination (Join-Path $destination $mod.Name)
+        $target = Join-Path $runRoot "$run/$($mod.Folder)/$($mod.Name)"
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $cache $mod.Hash) -Destination $target
     }
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath $localMod.Path -Destination $destination

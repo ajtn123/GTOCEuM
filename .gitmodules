@@ -29,3 +29,7 @@
 	path = mods/stellaris-far-orbits
 	url = https://github.com/ajtn123/Stellaris-Far-Orbits.git
 	branch = 26.1.2
+[submodule "mods/container-skins"]
+	path = mods/container-skins
+	url = https://github.com/ajtn123/Container-Skins.git
+	branch = 26.1.2

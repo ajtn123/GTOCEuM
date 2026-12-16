@@ -44,6 +44,7 @@ def logged(command, name):
 def build_all():
     # Local Maven publications feed core. Ars Meteorites reads Ars Nouveau's shaded JAR.
     projects = (
+        ("mods/container-skins", "build"),
         ("mods/modularui", "publishToMavenLocal"),
         ("mods/gregtech-modern", "publishToMavenLocal"),
         ("mods/applied-energistics-2", "jar"),
@@ -82,11 +83,12 @@ def verify_flight(run, dev):
     name = 'verify-flight' + ('-dev' if dev else '')
     with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as tmp:
         client = Path(tmp) / 'client'
-        for folder in ('mods', 'config'):
+        for folder in ('mods', 'config', 'resourcepacks'):
             shutil.copytree(run / 'client' / folder, client / folder)
         # Warnings remain in the log. Actual loading errors still stop the client.
         (client / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
         (client / 'options.txt').write_text(
+            (ROOT / 'pack/options.txt').read_text().rstrip() + '\n'
             'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\n')
         text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', '-Pverify_flight=true'], name)
         check_flight(text, name)

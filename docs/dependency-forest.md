@@ -6,11 +6,11 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `aec83ce32b91`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
+Pack index `77656ed3b0a4`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
 
 ## Client forest
 
-123 staged JARs · 134 mod IDs including core · 73 required links
+124 staged JARs · 135 mod IDs including core · 73 required links
 
 ```text
 advancementdisable
@@ -56,6 +56,7 @@ clienttweaks
 └── + shogi_api
 clumps
 collective
+container_skins
 controlling
 └── searchables
 corpse
@@ -182,9 +183,8 @@ toastcontrol
 toolbelt
 world_of_silence
 xaerominimap
-└── + xaerolib
 xaeroworldmap
-└── xaerolib
+└── + xaerolib
 ```
 
 ## Client lookup
@@ -220,6 +220,7 @@ xaeroworldmap
 | Clumps | `clumps` | — | — | `Clumps-neoforge-26.1.2-26.1.2.1.jar` |
 | Collective | `collective` | — | — | `collective-26.1.2-8.88.jar` |
 | conditional mixin | `conditional_mixin` | — | — | `moreculling-neoforge-26.1.2-1.7.4.jar > conditional-mixin-neoforge-0.6.3.jar` |
+| Container Skins | `container_skins` | — | — | `container-skins-26.1.2-1.0.0.jar` |
 | Controlling | `controlling` | — | — | `Controlling-neoforge-26.1.2-26.1.2.7.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
 | Crafting Tweaks | `craftingtweaks` | — | — | `craftingtweaks-neoforge-26.1.2-26.1.2.4.jar` |
@@ -324,7 +325,7 @@ xaeroworldmap
 | World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.5.0-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
-| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaerominimap-neoforge-26.1.2-26.6.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
+| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
 
 ## Server forest
 

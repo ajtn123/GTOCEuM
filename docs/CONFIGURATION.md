@@ -159,10 +159,11 @@ The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) l
 
 ## Inventory Tweaks
 
-[Client settings](../pack/config/invtweaks-client.toml). Each row is a `[[sorting.containerOverrides]]` entry. The first column gives the `containerClass` pattern and the value is its `sortRange`. An empty range disables sorting for that container. Built-in exclusions still apply.
+[Client settings](../pack/config/invtweaks-client.toml). The class patterns below are `[[sorting.containerOverrides]]` entries. An empty `sortRange` disables sorting for that container. Built-in exclusions still apply.
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
+| `tweaks.enableButtons` | `3` | `0` | Hide both inventory sort buttons and keep middle-click sorting. |
 | `appeng.client.gui.*` | Selected AE2 screens | `""` | Protect all AE2 screens from inventory sorting. |
 | `de.mari_023.ae2wtlib.*` | Selected wireless terminals | `""` | Cover all AE2 Wireless Terminals screens. |
 | `com.glodblock.github.extendedae.*` | ExtendedAE client GUI package | `""` | Cover ExtendedAE menus outside the default package match. |
@@ -251,7 +252,10 @@ The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) l
 | --- | --- | --- | --- |
 | `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
 | `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
+| `resourcePacks` | `[]` | Vanilla, mod resources, CozyUI+ 1.11 no-fonts | Enable [CozyUI+](https://modrinth.com/resourcepack/cozyui-plus/version/vXaZkfWj) on fresh clients. Existing clients can enable it in Options → Resource Packs. |
 | `key_key.inventoryessentials.sort_inventory` | `key.mouse.middle` | `key.keyboard.unknown` | Leave middle-click to Inventory Tweaks Refoxed and respect its [screen exclusions](../pack/config/invtweaks-client.toml). |
+
+The client loads [Container Skins](../mods/container-skins/README.md) for chest, shulker, dispenser and dropper artwork. The no-fonts ZIP still includes enchantment translations with private-use glyphs. Core ignores that ZIP's language overrides to keep the active language and fonts intact. Disable CozyUI+ in Resource Packs to restore the underlying textures.
 
 ## Stellaris
 

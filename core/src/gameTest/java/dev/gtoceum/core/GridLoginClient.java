@@ -17,6 +17,27 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class GridLoginClient {
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
+    private static int skinIndex, skinTicks;
+
+    private static boolean checkingSkins(Minecraft mc) {
+        if (attempts != 1 || pauseTicks < 45 || skinIndex >= SkinFixture.BLOCKS.size()) return false;
+        if (mc.player == null || mc.level == null || mc.gameMode == null) return true;
+        var pos = SkinFixture.position(mc.getUser().getName().equals("GridEast") ? 48 : 64, skinIndex);
+        if (skinTicks == 0) {
+            if (mc.screen != null || !mc.level.getBlockState(pos).is(SkinFixture.BLOCKS.get(skinIndex))) return true;
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), net.minecraft.core.Direction.UP, pos, false));
+            skinTicks++;
+        } else if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
+            if (++skinTicks == 15) capture(mc, "skin-" + skinIndex);
+            if (skinTicks == 20) {
+                mc.screen.onClose();
+                skinTicks = 0;
+                skinIndex++;
+            }
+        }
+        return true;
+    }
 
     private static void capture(Minecraft mc, String name) {
         net.minecraft.client.Screenshot.grab(mc.gameDirectory, name + ".png",
@@ -101,7 +122,7 @@ public final class GridLoginClient {
         if (port == 0) return;
         var mc = Minecraft.getInstance();
         if (++ticks > 7200) { mc.stop(); return; }
-        if (mc.getOverlay() != null || checkingMenu(mc)) return;
+        if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {
                 String action = cellStep == 0 ? appeng.api.features.HotkeyAction.PORTABLE_ITEM_CELL

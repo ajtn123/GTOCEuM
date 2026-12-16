@@ -39,8 +39,9 @@ def main():
                 shutil.copyfile(eula, work / 'eula.txt')
                 (work / 'server.properties').write_text(
                     f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nenforce-secure-profile=false\n'
-                    'level-seed=271828\nview-distance=3\nsimulation-distance=3\npause-when-empty-seconds=-1\n')
+                    'level-seed=271828\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\npause-when-empty-seconds=-1\n')
             else:
+                shutil.copytree(profile / 'client/resourcepacks', work / 'resourcepacks')
                 if name == 'GridWest':
                     (work / 'config/gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
@@ -73,10 +74,12 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu'):
+            for menu in ('main-menu', 'pause-menu', *(f'skin-{i}' for i in range(6))):
                 shutil.copyfile(root / name / 'client/screenshots' / f'{menu}.png', LOGS / f'{name}-{menu}.png')
             output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
+            if 'Loaded 21 container skins' not in text or 'Caught error loading resourcepacks' in text:
+                raise RuntimeError(f'CozyUI+ container rules did not load in {output}')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
             if 'Research tree search passed' not in text:
                 raise RuntimeError(f'Missing research screen check in {output}')

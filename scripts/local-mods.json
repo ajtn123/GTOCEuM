@@ -1,5 +1,12 @@
 [
     {
+        "name": "Container Skins",
+        "project": "mods/container-skins",
+        "task": "jar",
+        "jar": "build/libs/container-skins-26.1.2-*.jar",
+        "side": "client"
+    },
+    {
         "name": "GregTech Modern",
         "project": "mods/gregtech-modern",
         "task": "jar",
