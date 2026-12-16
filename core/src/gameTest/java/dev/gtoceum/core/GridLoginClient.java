@@ -14,8 +14,22 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-@EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class GridLoginClient {
+    // Client data generation scans subscribers without the staged pack's JEI or UI mods.
+    @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
+    public static final class Events {
+        private static final int PORT = Integer.getInteger("gtoceum.verify.loginPort", 0);
+
+        @SubscribeEvent
+        public static void login(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
+            if (PORT != 0) checkInventory(event);
+        }
+
+        @SubscribeEvent
+        public static void clientTick(ClientTickEvent.Post event) {
+            if (PORT != 0) tick(PORT);
+        }
+    }
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
     private static int skinIndex, skinTicks;
 
@@ -120,9 +134,7 @@ public final class GridLoginClient {
         return true;
     }
 
-    @SubscribeEvent
-    public static void checkInventory(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
-        if (Integer.getInteger("gtoceum.verify.loginPort", 0) == 0) return;
+    private static void checkInventory(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
         var mc = Minecraft.getInstance();
         cellStep = 0;
         var config = yalter.mousetweaks.Main.config;
@@ -146,10 +158,7 @@ public final class GridLoginClient {
         GtoceumCore.LOGGER.info("Inventory gesture checks passed");
     }
 
-    @SubscribeEvent
-    public static void tick(ClientTickEvent.Post event) {
-        int port = Integer.getInteger("gtoceum.verify.loginPort", 0);
-        if (port == 0) return;
+    private static void tick(int port) {
         var mc = Minecraft.getInstance();
         if (++ticks > 7200) { mc.stop(); return; }
         if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)) return;
