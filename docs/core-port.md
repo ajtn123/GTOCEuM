@@ -710,7 +710,7 @@ The processing center checks mounted ore extraction, bioengineering and polymer 
 
 Use gold, orichalcum or enderium nanites on the PCB Factory for tiers one through three. Higher tiers need the corresponding nested extension. Tier two starts at 30,720 EU/t and tier three at 491,520 EU/t. The Nano Forge uses carbon, amprosium and draconium. The lower of structure and nanite tier controls parallel processing. Each tier above the recipe requirement doubles the swarm's parallel limit and enables perfect overclocking.
 
-The Component Assembly Line checks casing tier and uses the installed parallel hatch. The Advanced Assembly Line accepts three to fifteen intermediate layers, a terminal output bus and one optical receiver. GregTech's ordered input settings apply. The port uses GregTech item buses, standard parallel and overclock rules.
+The Component Assembly Line checks casing tier and uses the installed parallel hatch. It includes the [16-part LV–IV and 64-part MAX batches](recipe-parity.md). The Advanced Assembly Line accepts three to fifteen intermediate layers, a terminal output bus and one optical receiver. GregTech's ordered input settings apply. The port uses GregTech item buses, standard parallel and overclock rules.
 
 Computer casings use a static GregTech computer texture in place of the upstream layered renderer. Wireless units use tier-matched hulls. Transfer units have a high-power top face. Their item forms inherit the block models.
 

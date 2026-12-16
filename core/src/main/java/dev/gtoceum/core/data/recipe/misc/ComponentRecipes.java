@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/misc/ComponentRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -59,6 +59,13 @@ public final class ComponentRecipes {
 
     public static void init() {
         componentULV();
+
+        assembler(LV, ChemicalHelper.getItem(gem, Quartzite), ChemicalHelper.getItem(gem, EnderPearl), Steel, Tin, SteelMagnetic, Copper, Rubber, Bronze, Tin, Brass, ManganesePhosphide);
+        assembler(MV, ChemicalHelper.getItem(gemFlawless, Emerald), ChemicalHelper.getItem(gem, EnderEye), Aluminium, Copper, SteelMagnetic, Cupronickel, Rubber, Steel, Bronze, Electrum, MagnesiumDiboride);
+        assembler(HV, ChemicalHelper.getItem(gem, EnderEye), QUANTUM_EYE.asItem(), StainlessSteel, Silver, SteelMagnetic, Electrum, Rubber, VanadiumSteel, Steel, Chromium, MercuryBariumCalciumCuprate);
+        assembler(EV, QUANTUM_EYE.asItem(), ChemicalHelper.getItem(gem, NetherStar), Titanium, Aluminium, NeodymiumMagnetic, Kanthal, SiliconeRubber, StainlessSteel, Aluminium, Platinum, UraniumTriplatinum);
+        assembler(IV, QUANTUM_STAR.asItem(), QUANTUM_STAR.asItem(), TungstenSteel, Tungsten, NeodymiumMagnetic, Graphene, SiliconeRubber, TungstenCarbide, Titanium, Iridium, SamariumIronArsenicOxide);
+
         assembly_line(LuV, ChemicalHelper.getItem(pipeSmallFluid, NiobiumTitanium), QUANTUM_STAR.asItem(), ChemicalHelper.getItem(rodLong, SamariumMagnetic), HSSS, Ruridit, NiobiumTitanium, SolderingAlloy, Lubricant, HSSE, SiliconeRubber, HSSS, Palladium, Ruthenium, IndiumTinBariumTitaniumCuprate);
         assembly_line(ZPM, ChemicalHelper.getItem(pipeNormalFluid, Polybenzimidazole), QUANTUM_STAR.asItem(), ChemicalHelper.getItem(rodLong, SamariumMagnetic), Osmiridium, Europium, VanadiumGallium, SolderingAlloy, Lubricant, MarM200Steel, StyreneButadieneRubber, NaquadahAlloy, Trinium, Duranium, UraniumRhodiumDinaquadide);
         assembly_line(UV, ChemicalHelper.getItem(pipeLargeFluid, Naquadah), GRAVI_STAR.asItem(), ChemicalHelper.getItem(rodLong, SamariumMagnetic), Tritanium, Americium, YttriumBariumCuprate, SolderingAlloy, Lubricant, Naquadria, StyreneButadieneRubber, Tritanium, Naquadah, Tritanium, EnrichedNaquadahTriniumEuropiumDuranide);
@@ -75,6 +82,7 @@ public final class ComponentRecipes {
         integrated_control_core(UXV, OrbitalComputing.GWCA.processor().asItem(), GTOItems.ATOMIC_ARCHIVES.asItem(), ChemicalHelper.getItem(pipeNormalFluid, HeavyQuarkDegenerateMatter), HastelloyK243, NaquadriaticTaranium, Taranium, Legendarium, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, AstralTitanium);
         integrated_control_core(OpV, OrbitalComputing.GWCA.processor().asItem(), GTOItems.OBSIDIAN_MATRIX.asItem(), ChemicalHelper.getItem(pipeLargeFluid, HeavyQuarkDegenerateMatter), Vibramantium, Starmetal, CrystalMatrix, AwakenedDraconium, SuperMutatedLivingSolder, Lubricant, StyreneButadieneRubber, CelestialTungsten);
 
+        componentMAX();
     }
 
     private static void componentULV() {
@@ -192,6 +200,278 @@ public final class ComponentRecipes {
                 .outputItems(GTOItems.ULV_ROBOT_ARM, 16)
                 .addData(COMPONENT_ASSEMBLY_CASING_TIER, LV)
                 .duration(400).EUt(VA[ULV]).save(CoreRecipes.output());
+    }
+
+    private static void componentMAX() {
+        // 普通配方使用超时空装配线
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_integrated_control_core"))
+                .circuitMeta(9)
+                .inputItems(GTOItems.CLOSED_TIMELIKE_CURVE_GUIDANCE_UNIT, 48)
+                .inputItems(GTOItems.OBSIDIAN_MATRIX, 96)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.ChaosInfinityAlloy, 288)
+                .inputItems(CustomTags.MAX_CIRCUITS, 96)
+                .inputItems(GTOItems.MAX_EMITTER, 96)
+                .inputItems(GTOItems.NUCLEAR_STAR, 192)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.Cosmic, 3072)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 96)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1769472)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 3538944)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Shirabon, 110592)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.INTEGRATED_CONTROL_CORE_MAX, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_field_generator"))
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.ChaosInfinityAlloy, 288)
+                .inputItems(CustomTags.MAX_CIRCUITS, 96)
+                .inputItems(GTOItems.MAX_EMITTER, 96)
+                .inputItems(GTOItems.NUCLEAR_STAR, 192)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity, 48)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.Cosmic, 3072)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 96)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1769472)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 3538944)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Shirabon, 110592)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.MAX_FIELD_GENERATOR, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_sensor"))
+                .circuitMeta(7)
+                .inputItems(CustomTags.MAX_CIRCUITS, 96)
+                .inputItems(TagPrefix.plate, GTOMaterials.TranscendentMetal, 192)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 48)
+                .inputItems(GTOItems.NUCLEAR_STAR, 192)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity, 48)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 96)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1769472)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 3538944)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Shirabon, 110592)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.MAX_SENSOR, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_electric_piston"))
+                .circuitMeta(2)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 48)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TranscendentMetal, 192)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 48)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 884736)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 1769472)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 3072000)
+                .inputFluids(GTOMaterials.TranscendentMetal, 148992)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.MAX_ELECTRIC_PISTON, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_electric_pump"))
+                .circuitMeta(3)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TranscendentMetal, 96)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 48)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 48)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 884736)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 1769472)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 3072000)
+                .inputFluids(GTMaterials.StyreneButadieneRubber, 110592)
+                .inputFluids(GTOMaterials.TranscendentMetal, 33792)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Infinity, 41472)
+                .inputFluids(GTOMaterials.Neutron, 442368)
+                .outputItems(GTOItems.MAX_ELECTRIC_PUMP, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_conveyor_module"))
+                .circuitMeta(5)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 96)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.TranscendentMetal, 96)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 48)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 884736)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 3072000)
+                .inputFluids(GTMaterials.StyreneButadieneRubber, 1050624)
+                .inputFluids(GTOMaterials.TranscendentMetal, 44544)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.MAX_CONVEYOR_MODULE, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_electric_motor"))
+                .circuitMeta(1)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.Magmatter, 48)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 48)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 768000)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 1536000)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 3072000)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .inputFluids(GTOMaterials.TranscendentMetal, 95 * L * 8)
+                .outputItems(GTOItems.MAX_ELECTRIC_MOTOR, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_robot_arm"))
+                .circuitMeta(4)
+                .inputItems(CustomTags.UXV_CIRCUITS, 192)
+                .inputItems(CustomTags.OpV_CIRCUITS, 96)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 192)
+                .inputItems(GTOItems.MAX_ELECTRIC_PISTON, 48)
+                .inputItems(CustomTags.MAX_CIRCUITS, 48)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 96)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 884736)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 1769472)
+                .inputFluids(GTOMaterials.DimensionAllyshiftedSuperFluid, 3072000)
+                .inputFluids(GTOMaterials.TranscendentMetal, 152064)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.MAX_ROBOT_ARM, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id("max_emitter"))
+                .circuitMeta(6)
+                .inputItems(CustomTags.MAX_CIRCUITS, 96)
+                .inputItems(GTOItems.MAX_ELECTRIC_MOTOR, 48)
+                .inputItems(GTOItems.NUCLEAR_STAR, 192)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.Infinity, 48)
+                .inputItems(TagPrefix.foil, GTOMaterials.Cosmic, 3072)
+                .inputItems(TagPrefix.cableGtHex, GTOMaterials.CosmicNeutronium, 96)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 1769472)
+                .inputFluids(GTOMaterials.SpacetimeContinuum, 3538944)
+                .inputFluids(GTOMaterials.TranscendentMetal, 55296)
+                .inputFluids(GTOMaterials.BlackDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.WhiteDwarfMatter, 110592)
+                .inputFluids(GTOMaterials.Shirabon, 110592)
+                .inputFluids(GTOMaterials.Infinity, 27648)
+                .outputItems(GTOItems.MAX_EMITTER, 64)
+                .EUt(2013265920)
+                .duration(12000)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, 14)
+                .save(CoreRecipes.output());
+    }
+
+    private static void assembler(int tier, Item emitter_gem, Item field_gem, MaterialRegistryEntry... material) {
+        Item motor = ELECTRIC_MOTORS[tier].asItem();
+        Item conveyor = CONVEYOR_MODULES[tier].asItem();
+        Item pump = ELECTRIC_PUMPS[tier].asItem();
+        Item piston = ELECTRIC_PISTONS[tier].asItem();
+        Item robot_arm = ROBOT_ARMS[tier].asItem();
+        Item emitter = EMITTERS[tier].asItem();
+        Item sensor = SENSORS[tier].asItem();
+        Item field_generator = FIELD_GENERATORS[tier].asItem();
+        TagKey<Item> circuit = (TagKey<Item>) CIRCUIT.get(tier);
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("electric_motor_%s", VNL[tier])))
+                .circuitMeta(1)
+                .inputItems(rod, material[2], 12)
+                .inputItems(wireGtDouble, material[3], 48)
+                .inputItems(cableGtSingle, material[1], 24)
+                .inputFluids(material[0], L * 40)
+                .outputItems(motor, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("conveyor_module_%s", VNL[tier])))
+                .circuitMeta(2)
+                .inputItems(motor, 24)
+                .inputItems(cableGtSingle, material[1], 24)
+                .inputFluids(material[0], L * 24)
+                .inputFluids(material[4], L * 72)
+                .outputItems(conveyor, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("electric_pump_%s", VNL[tier])))
+                .circuitMeta(3)
+                .inputItems(motor, 12)
+                .inputItems(cableGtSingle, material[1], 24)
+                .inputFluids(material[0], L * 30)
+                .inputFluids(material[5], L * 36)
+                .inputFluids(material[6], L * 51)
+                .inputFluids(material[4], L * 6)
+                .outputItems(pump, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("electric_piston_%s", VNL[tier])))
+                .circuitMeta(4)
+                .inputItems(motor, 12)
+                .inputItems(cableGtSingle, material[1], 24)
+                .inputFluids(material[0], L * (36 + 6 * 12 + 12))
+                .outputItems(piston, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("robot_arm_%s", VNL[tier])))
+                .circuitMeta(5)
+                .inputItems(motor, 12)
+                .inputItems(piston, 12)
+                .inputItems(cableGtSingle, material[1], 36)
+                .inputItems(circuit, 12)
+                .inputFluids(material[0], L * 24)
+                .outputItems(robot_arm, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("emitter_%s", VNL[tier])))
+                .circuitMeta(6)
+                .inputItems(emitter_gem, 12)
+                .inputItems(cableGtSingle, material[1], 24)
+                .inputItems(circuit, 24)
+                .inputFluids(material[0], L * 48)
+                .inputFluids(material[7], L * 12)
+                .outputItems(emitter, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("sensor_%s", VNL[tier])))
+                .circuitMeta(7)
+                .inputItems(emitter_gem, 12)
+                .inputItems(cableGtSingle, material[1], 12)
+                .inputItems(circuit, 24)
+                .inputFluids(material[0], L * 54)
+                .inputFluids(material[7], L * 6)
+                .outputItems(sensor, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
+
+        COMPONENT_ASSEMBLY_RECIPES.recipeBuilder(CoreRecipes.id(String.format("field_generator_%s", VNL[tier])))
+                .circuitMeta(8)
+                .inputItems(emitter, 12)
+                .inputItems(field_gem, 12)
+                .inputItems(wireGtQuadruple, material[8], 48)
+                .inputItems(circuit, 24)
+                .inputFluids(material[0], L * 96)
+                .outputItems(field_generator, 16)
+                .addData(COMPONENT_ASSEMBLY_CASING_TIER, tier)
+                .duration(400).EUt(VA[tier]).save(CoreRecipes.output());
     }
 
     private static void assembly_line(int tier, Item pipe, Item emitter_gem, Item magnetic, MaterialRegistryEntry... material) {

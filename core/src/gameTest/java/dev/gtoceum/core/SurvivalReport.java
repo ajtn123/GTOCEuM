@@ -133,6 +133,11 @@ final class SurvivalReport {
             }
             int heat = gt.data.getIntOr("ebf_temp", 0);
             if (heat > 0) temperatures.put(path, heat);
+            int casing = gt.data.getIntOr(dev.gtoceum.core.common.data.GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER, 0);
+            if (casing > 0) {
+                String tier = com.gregtechceu.gtceu.api.GTValues.VNL[casing];
+                require(path, "gtoceum_core:component_assembly_line_casing_" + tier);
+            }
             var type = gt.getType();
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.get() ||
                     type == dev.gtoceum.core.common.data.GTORecipeTypes.MINER_MODULE_RECIPES.get() ||

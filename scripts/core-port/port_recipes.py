@@ -281,15 +281,16 @@ def port_tag_prefixes(text):
 
 
 def component_recipes(text):
-    """Keep GTO's ULV and research-dependent families. GregTech supplies LV through IV."""
+    """Keep specialized and bulk routes. GregTech supplies ordinary LV through IV assembler recipes."""
     text = add_import(text, 'dev.gtoceum.core.api.space.OrbitalComputing')
     for series in ('NICH', 'GWCA'):
         text = text.replace(f'ExResearchMachines.{series}_COMPUTING_COMPONENTS',
                             f'OrbitalComputing.{series}.processor()')
-    text = (text[:text.index('        componentULV();')] + '        componentULV();\n' +
-            text[text.index('        assembly_line(LuV,'):text.index('        componentMAX();')] +
-            '    }\n\n' + text[text.index('    private static void componentULV('):text.index('    private static void componentMAX(')] +
-            text[text.index('    private static void assembly_line('):])
+    start = text.index('    private static void assembler(')
+    end = text.index('    private static void assembly_line(')
+    bulk = re.sub(r'^        ASSEMBLER_RECIPES\.recipeBuilder\(.*?\.save\(\);\s*\n',
+                  '', text[start:end], flags=re.S | re.M)
+    text = text[:start] + bulk + text[end:]
     text = add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry')
     text = add_import(text, 'dev.gtoceum.core.api.research.ResearchNode')
     text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')

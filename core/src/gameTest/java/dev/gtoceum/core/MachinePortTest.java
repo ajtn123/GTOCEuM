@@ -3078,6 +3078,12 @@ public final class MachinePortTest {
                 "The minimum advanced line uses GregTech ordered inputs and three repeatable layers");
         var components = form(helper, MultiBlockA.COMPONENT_ASSEMBLY_LINE.get(), new BlockPos(120, 8, 30));
         helper.assertTrue(components.isFormed(), "Component assembly line forms with a consistent casing tier");
+        var componentLine = (TierCasingCrossRecipeMultiblockMachine) components;
+        int casing = componentLine.getCasingTier(GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER);
+        helper.assertTrue(casing >= GTValues.LV && componentLine.getTierCasings().allows(componentLine,
+                ComponentBatchTest.batch(helper, "electric_motor_lv")), "The formed line permits an LV batch");
+        helper.assertTrue(componentLine.getTierCasings().allows(componentLine, ComponentBatchTest.batch(helper, "max_electric_motor"))
+                == (casing >= GTValues.MAX), "The MAX motor batch requires a MAX casing");
         var pcb = (dev.gtoceum.core.common.machine.multiblock.electric.PCBFactoryMachine)
                 form(helper, MultiBlockD.PCB_FACTORY.get(), new BlockPos(32, 6, 7));
         var forge = (dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoForgeMachine)

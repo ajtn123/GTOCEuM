@@ -301,6 +301,7 @@ public final class PortSmokeTest {
         }
         MaterialLootTest.check(helper);
         FirstCircuitTest.recipes(helper);
+        ComponentBatchTest.check(helper);
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
         for (int from = 2; from <= 8; from++) {
