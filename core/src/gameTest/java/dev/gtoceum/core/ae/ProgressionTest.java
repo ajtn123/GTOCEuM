@@ -136,6 +136,8 @@ final class ProgressionTest {
         for (var path : new String[] {"shaped/ancient_reactor_core", "shaped/me_disk_box", "shaped/me_disk_storage",
                 "shaped/me_2in1_terminal", "shaped/facility_terminal", "shaped/wireless_facility_management_terminal",
                 "shaped/me_wireless_access_control", "shaped/tesseract_target_marker", "shapeless/pattern_wildcard",
+                "shapeless/cell_pickup_card", "shapeless/cell_magnet_card", "shapeless/cell_restock_card",
+                "shapeless/cell_deposit_card",
                 "assembler/annihilation_core_better", "assembler/formation_core_better", "assembler/pattern_provider_better",
                 "assembler/blank_pattern_less", "assembler/blank_pattern_better", "assembler/blank_pattern_best",
                 "assembler/advanced_tesseract_generator", "assembler/me_storage_access_hatch", "assembler/me_cpu",

@@ -56,6 +56,10 @@ public final class CoreAE {
             p -> hasWirelessPages() ? WirelessPages.create(p) : new WirelessFacility(p.stacksTo(1)));
 
     public static final Supplier<Item> DRIVE = ITEMS.registerSimpleItem("me_disk", () -> new Item.Properties().stacksTo(1));
+    public static final Supplier<Item> PICKUP = ITEMS.registerItem("cell_pickup_card", Upgrades::createUpgradeCardItem);
+    public static final Supplier<Item> MAGNET = ITEMS.registerItem("cell_magnet_card", Upgrades::createUpgradeCardItem);
+    public static final Supplier<Item> RESTOCK = ITEMS.registerItem("cell_restock_card", Upgrades::createUpgradeCardItem);
+    public static final Supplier<Item> DEPOSIT = ITEMS.registerItem("cell_deposit_card", Upgrades::createUpgradeCardItem);
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
     static final List<DeferredBlock<TieredInterface>> INTERFACES = new ArrayList<>();
     private static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();
@@ -136,6 +140,8 @@ public final class CoreAE {
         ENTITIES.register(bus);
         PatternHatches.register();
         if (net.neoforged.fml.ModList.get().isLoaded("ae2importexportcard")) CardJobs.register();
+        // AE2 finalizes key bindings before the deferred common setup queue runs.
+        appeng.api.features.HotkeyAction.register(PortableSupply::deposit, "gto_cell_deposit");
         bus.addListener(CoreAE::setup);
         bus.addListener(CoreAE::capabilities);
         bus.addListener(ExtendedProviders::blocks);
@@ -151,6 +157,7 @@ public final class CoreAE {
 
     public static void recipes() {
         GeneratedAERecipes.init();
+        PortableSupply.recipes();
         AEProgression.add();
     }
 
@@ -162,6 +169,7 @@ public final class CoreAE {
 
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            PortableSupply.setup();
             GridLinkables.register(WIRELESS.get(), WirelessTerminalItem.LINKABLE_HANDLER);
             for (var block : INTERFACES) {
                 Upgrades.add(AEItems.CRAFTING_CARD, block.get(), 1);

@@ -64,10 +64,16 @@ def main():
             for process in jobs:
                 process.wait(timeout=420)
 
+        if 'Portable cell reconnect passed' not in (LOGS / 'login-server.log').read_text(encoding='utf-8', errors='replace'):
+            raise RuntimeError('Missing portable cell reconnect check')
+        screen_checks = 0
         for name in ('GridEast', 'GridWest'):
             output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
+            if 'Portable cell screens passed' not in text:
+                raise RuntimeError(f'Missing portable cell screens in {output}')
+            screen_checks += text.count('Portable cell screens passed')
             if ('Inventory gesture checks passed' not in text
                     or 'key_key.inventoryessentials.sort_inventory:key.keyboard.unknown' not in options
                     or 'key_key.invtweaks_sort_either.desc:key.mouse.middle' not in options):
@@ -78,7 +84,9 @@ def main():
                 for line in text.splitlines()
             ):
                 raise RuntimeError(f'GregTech JEI registration failed or missing in {output}')
-        print('Multiplayer grid reconnect and GregTech JEI registration passed')
+        if screen_checks < 3:
+            raise RuntimeError('Missing portable cell screens on rejoin')
+        print('Multiplayer grid and portable cell reconnect, screens and GregTech JEI registration passed')
 
 
 if __name__ == '__main__':

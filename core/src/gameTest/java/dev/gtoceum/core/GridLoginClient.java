@@ -16,12 +16,13 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class GridLoginClient {
-    private static int ticks, attempts;
+    private static int ticks, attempts, cellStep;
 
     @SubscribeEvent
     public static void checkInventory(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
         if (Integer.getInteger("gtoceum.verify.loginPort", 0) == 0) return;
         var mc = Minecraft.getInstance();
+        cellStep = 0;
         var config = yalter.mousetweaks.Main.config;
         if (config.lmbTweakWithoutItem || !config.lmbTweakWithItem || !config.rmbTweak || !config.wheelTweak) {
             throw new AssertionError("Mouse Tweaks gesture configuration");
@@ -50,6 +51,21 @@ public final class GridLoginClient {
         var mc = Minecraft.getInstance();
         if (++ticks > 7200) { mc.stop(); return; }
         if (mc.getOverlay() != null) return;
+        if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
+            if (cellStep % 2 == 0 && mc.screen == null) {
+                String action = cellStep == 0 ? appeng.api.features.HotkeyAction.PORTABLE_ITEM_CELL
+                        : appeng.api.features.HotkeyAction.PORTABLE_FLUID_CELL;
+                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+                        new appeng.core.network.serverbound.HotkeyPacket(action));
+                cellStep++;
+            } else if (cellStep % 2 == 1 && mc.screen instanceof appeng.client.gui.me.common.MEStorageScreen<?> screen) {
+                var expected = cellStep == 1 ? appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE
+                        : appeng.menu.me.common.MEStorageMenu.PORTABLE_FLUID_CELL_TYPE;
+                if (screen.getMenu().getType() != expected) throw new AssertionError("Wrong portable screen");
+                screen.onClose();
+                if (++cellStep == 4) GtoceumCore.LOGGER.info("Portable cell screens passed");
+            }
+        }
         if (mc.screen instanceof DisconnectedScreen) {
             if (attempts >= 2 || ticks % 40 != 0) {
                 if (attempts >= 2) mc.stop();

@@ -324,6 +324,10 @@ item:
     mv_wireless_energy_receive_cover: "MV 1A ME Energy Receiver"
     opv_4a_wireless_energy_receive_cover: "OpV 4A ME Energy Receiver"
     opv_wireless_energy_receive_cover: "OpV 1A ME Energy Receiver"
+    cell_pickup_card: "Portable Cell Pickup Card"
+    cell_magnet_card: "Portable Cell Magnet Card"
+    cell_restock_card: "Portable Cell Restock Card"
+    cell_deposit_card: "Portable Cell Deposit Card"
     pattern_wildcard: "ME Pattern Wildcard"
     planet_data_chip: "Blank Planet Data Chip"
     pluto_data_chip: "Pluto Data Chip"
@@ -367,6 +371,7 @@ itemGroup:
 
 key:
   ae2:
+    gto_cell_deposit: "Deposit matching items into portable cells"
     wireless_gto_facility_terminal: "Open Wireless ME Facility Management Terminal"
 
 recipe_type:

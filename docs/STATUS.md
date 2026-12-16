@@ -4,7 +4,7 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
-Five personal advancements award [GreyTech™ standard issue cells](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. Automatic building, utility cards and client verification remain open.
+Five personal advancements award [GreyTech™ standard issue cells](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
 
@@ -16,7 +16,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and both staged packs passed 105 GameTests. Core emitted 6,725 recipe IDs. The stable pack retained 6,847 and the Stellaris development profile retained 6,850 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and both staged packs passed 106 GameTests. Core emitted 6,729 recipe IDs. The stable pack retained 6,851 and the Stellaris development profile retained 6,854 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 

@@ -40,13 +40,25 @@ The stage labels are balance targets. Powered item cells use half the nominal st
 | LuV | 1M | 512 | 7 |
 | ZPM | 4M | 1,024 | 8 |
 
-Reuse GT-integrated storage components. Keep portable cells usable away from a network. Wireless terminals remain the remote network interface. Retain AE2 filtering, void and energy cards. Evaluate pickup with an LV Item Collector, attraction with LV/HV magnets, restocking with an LV robot arm, deposit with an LV conveyor and compression with an LV piston. Also evaluate crafting access, GT and ME charging, a Curios slot and a configurable B shortcut. Omit nested storage and automatic food, furnace and entertainment features.
+## Portable item cell cards
 
-## Construction and verification
+Craft a Basic Card with the GregTech part below. Install each card at most once per powered item cell. The cards use AE2 power, match exact item components and work from player inventory or Curios. Standard issue and fluid cells take none of these cards.
 
-1. Run `verify-core gto_portable_cells` to check local power, independent copies, serialization, conversion, type limits, powered upgrades and personal rewards. Check relogging, both disassembly gestures and Curios in a client.
-2. Extend the [GregTech automatic builder](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/multiblock/util/AutobuildHelper.java) in its GTO fork. Count and consume player inventory first, carried cells second and permitted ME storage last when enabled. Show combined availability before placement. See upstream [PlayerSupply](https://github.com/GregTech-Odyssey/GregTech-Modern/blob/024293f73/src/main/java/com/gregtechceu/gtceu/api/machine/multiblockpro/PlayerSupply.java).
-3. Verify that a cancelled or failed placement neither duplicates nor loses items. Check disconnected grids, denied ME access, multiple cells, depleted powered cells and a full inventory. Confirm upgrades retain contents, filters and compatible cards.
-4. Run focused GameTests, full pack reload and two-client survival checks. Check quest rewards with teammates and verify the first multiblock can be built using only earlier rewards.
+| Card | LV part | Behavior |
+| --- | --- | --- |
+| Pickup | Item Collector | Routes eligible pickups through cell filters. Leftovers remain on the ground for the next pickup attempt. |
+| Magnet | Item Magnet | Pulls visible drops within six blocks toward the player if the cell can accept them. Respects pickup delay, ownership, nearby players and remote movement restrictions. |
+| Restock | Robot Arm | Tops up partially filled hotbar stacks, leaving empty slots alone. |
+| Deposit | Conveyor Module | Bind **Deposit matching items into portable cells** in AE2 controls. It moves stacks from the main inventory into cells already holding that exact item. The hotbar stays untouched. |
 
-Other possible issue items include a survey compass, field terminal, personal accounting terminal and emergency rations. These remain optional ideas.
+Sneak to pause magnet and restock. The two run every ten ticks. The magnet costs one AE per pull before the configured power multiplier. Normal transfers use AE2’s powered storage operations. Installing a void card opts into AE2’s normal overflow deletion behavior.
+
+## Automatic construction
+
+The [GregTech terminal](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/multiblock/util/AutobuildHelper.java) previews the available materials for up to 32 replaceable positions per pass. It consumes plain stacks in the main inventory first, then portable item cells in inventory and Curios, then the linked ME network. Named or otherwise customized blocks stay in storage. Starter cells need no charging. Powered cells need energy.
+
+Link the terminal to a wireless access point to use network stock. The network needs power and an active access point within range. Core checks wireless permissions and solar storms. A placement listener can cancel the block or revoke access before payment. If the final withdrawal fails the builder restores the original block.
+
+## Verification
+
+Run `verify-core gto_portable_cells` for cell limits, conversion and personal rewards. Run `verify-core ae_supply` for material order, cancellation, network access, pickup, attraction, restock and deposit. The two-client `verify-logins` run opens both screens through the AE2 hotkey packets and checks saved cell contents after reconnect. Remaining manual checks include both disassembly gestures, equipped cells, physical key selection and a survival build of the first multiblock.

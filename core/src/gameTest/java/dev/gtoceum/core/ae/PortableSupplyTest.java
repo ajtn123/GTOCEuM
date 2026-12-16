@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.ae;
+
+import appeng.api.config.Actionable;
+import appeng.api.features.GridLinkables;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.storage.StorageCells;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import appeng.items.tools.powered.PortableCellItem;
+import com.gregtechceu.gtceu.api.multiblock.util.AutobuildHelper;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.level.BlockEvent;
+
+final class PortableSupplyTest {
+    private static final AEItemKey STONE = AEItemKey.of(Items.STONE);
+    private static final IActionSource SOURCE = IActionSource.empty();
+
+    static void check(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Builder"));
+        var pos = new BlockPos(3, 3, 3);
+        h.setBlock(pos.below(), AEBlocks.CREATIVE_ENERGY_CELL.block());
+        h.setBlock(pos, CoreAE.DISK.get());
+        h.setBlock(pos.west(), CoreAE.SECURITY.get());
+        h.setBlock(pos.above(), AEBlocks.WIRELESS_ACCESS_POINT.block().defaultBlockState()
+                .setValue(BlockStateProperties.FACING, Direction.UP));
+        var disk = (NetworkMachine) level.getBlockEntity(h.absolutePos(pos));
+        var security = (NetworkMachine) level.getBlockEntity(h.absolutePos(pos.west()));
+        security.owner = UUID.randomUUID();
+        disk.interact(player, AEItems.CELL_COMPONENT_1K.stack());
+        var access = h.absolutePos(pos.above());
+        player.setPos(Vec3.atCenterOf(access.east()));
+        h.runAfterDelay(40, () -> {
+            var grid = disk.getMainNode().getGrid().getStorageService().getInventory();
+            h.assertTrue(grid.insert(STONE, 3, Actionable.MODULATE, SOURCE) == 3, "Network fixture");
+            var terminal = new ItemStack(GTItems.TERMINAL.asItem());
+            var inv = player.getInventory();
+            inv.setItem(0, terminal);
+            GridLinkables.get(terminal.getItem()).link(terminal, GlobalPos.of(level.dimension(), access));
+            inv.setItem(1, new ItemStack(Items.STONE));
+            inv.setItem(2, new ItemStack(Items.STONE));
+            var named = new ItemStack(Items.STONE);
+            named.set(DataComponents.CUSTOM_NAME, Component.literal("Reserved"));
+            inv.setItem(3, named);
+            var issued = AEItems.ISSUE_ITEM_CELL.stack();
+            var powered = AEItems.PORTABLE_ITEM_CELL1K.stack();
+            inv.setItem(4, issued);
+            inv.setItem(5, powered);
+            fill(issued, 2);
+            fill(powered, 1);
+            h.assertTrue(available(player, terminal) == 4, "Counted locked grid, named stack or empty battery");
+            AEItems.PORTABLE_ITEM_CELL1K.get().injectAEPower(powered, 50, Actionable.MODULATE);
+            security.owner = player.getUUID();
+            h.assertTrue(available(player, terminal) == 8 && available(player, terminal) == 8
+                    && AEItems.PORTABLE_ITEM_CELL1K.get().getAECurrentPower(powered) == 50, "Preview charged or missed stock");
+            player.setPos(Vec3.atCenterOf(access.east(256)));
+            h.assertTrue(available(player, terminal) == 5, "Out-of-range grid supplied materials");
+            player.setPos(Vec3.atCenterOf(access.east()));
+            var start = h.absolutePos(new BlockPos(2, 5, 6));
+            for (int i = 0; i < 5; ++i) {
+                h.assertTrue(place(player, terminal, start.east(i)), "Placement " + i);
+                h.assertTrue(count(issued) == Math.max(0, Math.min(2, 3 - i))
+                        && count(powered) == (i < 4 ? 1 : 0)
+                        && grid.extract(STONE, 9, Actionable.SIMULATE, SOURCE) == 3, "Wrong order " + i);
+            }
+            h.assertTrue(!place(player, terminal, start) && named.getCount() == 1, "Replaced an occupied block");
+            for (int i = 1; i < 36; ++i) if (inv.getItem(i).isEmpty()) inv.setItem(i, new ItemStack(Items.DIRT, 64));
+            var target = start.north();
+            var original = level.getBlockState(target);
+            h.assertTrue(original.canBeReplaced() && available(player, terminal) == 3,
+                    "Expected replaceable target " + original + " with three ME blocks, found " + available(player, terminal));
+            Consumer<BlockEvent.EntityPlaceEvent> veto = event -> {
+                if (event.getEntity() == player) event.setCanceled(true);
+            };
+            NeoForge.EVENT_BUS.addListener(veto);
+            try {
+                h.assertTrue(!place(player, terminal, target), "Cancelled placement accepted");
+                h.assertTrue(level.getBlockState(target) == original, "Veto left " + level.getBlockState(target));
+                h.assertTrue(available(player, terminal) == 3, "Veto left stock " + available(player, terminal));
+            } finally {
+                NeoForge.EVENT_BUS.unregister(veto);
+            }
+            Consumer<BlockEvent.EntityPlaceEvent> revoke = event -> {
+                if (event.getEntity() == player) security.owner = UUID.randomUUID();
+            };
+            NeoForge.EVENT_BUS.addListener(revoke);
+            try {
+                h.assertTrue(!place(player, terminal, target) && level.getBlockState(target) == original
+                        && available(player, terminal) == 0, "Permission change during placement ignored");
+            } finally {
+                NeoForge.EVENT_BUS.unregister(revoke);
+            }
+            security.owner = player.getUUID();
+            h.assertTrue(place(player, terminal, target) && available(player, terminal) == 2, "Network debit");
+            h.setBlock(pos.above(), Blocks.AIR);
+            h.assertTrue(available(player, terminal) == 0, "Disconnected grid still accessible");
+            cards(h, player);
+            h.succeed();
+        });
+    }
+
+    private static int available(ServerPlayer player, ItemStack terminal) {
+        return AutobuildHelper.available(player, terminal, Items.STONE, 64);
+    }
+
+    private static boolean place(ServerPlayer player, ItemStack terminal, BlockPos pos) {
+        return AutobuildHelper.placeFromSupply(player, terminal, pos, Blocks.STONE.defaultBlockState());
+    }
+
+    private static long fill(ItemStack cell, int count) {
+        return StorageCells.getCellInventory(cell, null).insert(STONE, count, Actionable.MODULATE, SOURCE);
+    }
+
+    private static long count(ItemStack cell) {
+        return StorageCells.getCellInventory(cell, null).extract(STONE, Long.MAX_VALUE, Actionable.SIMULATE, SOURCE);
+    }
+
+    private static ItemStack equipped(Item... cards) {
+        var stack = AEItems.PORTABLE_ITEM_CELL1K.stack();
+        var cell = (PortableCellItem) stack.getItem();
+        cell.injectAEPower(stack, 1000, Actionable.MODULATE);
+        var upgrades = cell.getUpgrades(stack);
+        for (var card : cards) {
+            if (!upgrades.addItems(new ItemStack(card)).isEmpty()) throw new AssertionError("Unsupported " + card);
+        }
+        return stack;
+    }
+
+    private static void cards(GameTestHelper h, ServerPlayer player) {
+        var inv = player.getInventory();
+        inv.clearContent();
+        var cell = equipped(CoreAE.RESTOCK.get(), CoreAE.DEPOSIT.get());
+        inv.setItem(1, cell);
+        inv.setItem(2, new ItemStack(Items.STONE, 60));
+        inv.setItem(9, new ItemStack(Items.STONE, 11));
+        inv.setItem(10, new ItemStack(Items.DIRT, 6));
+        fill(cell, 1);
+        h.assertTrue(PortableSupply.deposit(player) && count(cell) == 12 && inv.getItem(9).isEmpty()
+                && inv.getItem(10).getCount() == 6 && inv.getItem(2).getCount() == 60, "Matching deposit");
+        var host = AEItems.PORTABLE_ITEM_CELL1K.get().getMenuHost(player,
+                appeng.menu.locator.MenuLocators.forInventorySlot(1), null);
+        var oldMenu = player.containerMenu;
+        player.containerMenu = new appeng.menu.me.common.MEStorageMenu(
+                appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, 1, inv, host);
+        try {
+            h.assertTrue(host.getInventory().extract(STONE, 64, Actionable.SIMULATE, SOURCE) == 12, "Open cell stock");
+            PortableSupply.restock(player);
+            h.assertTrue(count(cell) == 8 && inv.getItem(2).getCount() == 64
+                    && host.getInventory().extract(STONE, 64, Actionable.SIMULATE, SOURCE) == 8, "Open cell restock");
+        } finally {
+            player.containerMenu = oldMenu;
+        }
+        var pickup = equipped(CoreAE.PICKUP.get(), CoreAE.MAGNET.get());
+        inv.setItem(1, pickup);
+        long capacity = fill(pickup, 100000);
+        StorageCells.getCellInventory(pickup, null).extract(STONE, 2, Actionable.MODULATE, SOURCE);
+        var drop = new ItemEntity(h.getLevel(), player.getX(), player.getY(), player.getZ() + 2,
+                new ItemStack(Items.STONE, 5));
+        drop.setNoPickUpDelay();
+        drop.setDeltaMovement(Vec3.ZERO);
+        h.getLevel().addFreshEntity(drop);
+        drop.setTarget(UUID.randomUUID());
+        drop.playerTouch(player);
+        PortableSupply.attract(player);
+        h.assertTrue(drop.getItem().getCount() == 5 && drop.getDeltaMovement().equals(Vec3.ZERO), "Private drop stolen");
+        drop.setTarget(null);
+        PortableSupply.attract(player);
+        h.assertTrue(drop.getDeltaMovement().z < 0, "Magnet failed");
+        drop.playerTouch(player);
+        h.assertTrue(count(pickup) == capacity && drop.getItem().getCount() == 3
+                && inv.countItem(Items.STONE) == 64, "Partial pickup duplicated or lost items");
+        drop.playerTouch(player);
+        h.assertTrue(count(pickup) == capacity && inv.countItem(Items.STONE) == 67, "Vanilla fallback");
+    }
+}

@@ -324,6 +324,10 @@ item:
     mv_wireless_energy_receive_cover: "MV 1A ME 能源接收器"
     opv_4a_wireless_energy_receive_cover: "OpV 4A ME 能源接收器"
     opv_wireless_energy_receive_cover: "OpV 1A ME 能源接收器"
+    cell_pickup_card: "便携元件拾取卡"
+    cell_magnet_card: "便携元件磁力卡"
+    cell_restock_card: "便携元件补货卡"
+    cell_deposit_card: "便携元件存入卡"
     pattern_wildcard: "ME 样板通配符"
     planet_data_chip: "空白星球数据芯片"
     pluto_data_chip: "冥王星数据芯片"
@@ -367,6 +371,7 @@ itemGroup:
 
 key:
   ae2:
+    gto_cell_deposit: "将同类物品存入便携元件"
     wireless_gto_facility_terminal: "打开无线 ME 设施管理终端"
 
 recipe_type:
