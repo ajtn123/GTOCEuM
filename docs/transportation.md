@@ -48,7 +48,9 @@ Use a renamed Name Tag to label a powered endpoint or a blank Name Tag to clear 
 
 The source draws up to 8,192 EU/t from HV or higher ME energy inputs or storage. Closing the picker cancels travel. Partial charge stays in the source for the next trip. The endpoint debits the fare only on successful arrival.
 
-The fare uses 8 EU per block of straight-line 3D distance, scaled by AE2's wireless terminal drain multiplier and rounded up to at least 1 EU. Across dimensions add 4,096 blocks per [space route unit](../core/src/main/java/dev/gtoceum/core/api/space/SpaceBody.java), with a minimum of one unit. At default settings a 100-block trip costs 800 EU. At matching coordinates an Overworld–Nether trip costs 32,768 EU and an Overworld–Moon trip costs 98,304 EU. These prices apply only to ME passenger trips.
+Within one dimension, ME travel costs 8 EU per block of straight-line 3D distance. Across dimensions, only the [space route distance](../core/src/main/java/dev/gtoceum/core/api/space/SpaceBody.java) counts, at 32,768 EU per route unit with a minimum of one unit. Endpoint coordinates have no effect on cross-dimensional fares. AE2's wireless terminal drain multiplier scales both fares, rounded up to at least 1 EU.
+
+At default settings a local 100-block trip costs 800 EU, an Overworld–Nether trip costs 32,768 EU and an Overworld–Moon trip costs 98,304 EU.
 
 ## Teleports and magic
 

@@ -91,8 +91,9 @@ public final class EndpointTest {
         var nether = earth.getServer().getLevel(Level.NETHER);
         var moon = earth.getServer().getLevel(SpaceBody.MOON.surface());
         var source = place(earth, pos, player);
-        var dest = place(nether, pos, player);
-        var lunar = place(moon, pos, player);
+        // Offset all three axes to catch accidental coordinate charges across dimensions.
+        var dest = place(nether, pos.offset(37, -12, 19), player);
+        var lunar = place(moon, pos.offset(-28, -20, 43), player);
         var port = supply(earth, pos.east(2), source);
         player.setPos(Vec3.atCenterOf(pos.above()));
         var node = MEGridFixture.node(source);

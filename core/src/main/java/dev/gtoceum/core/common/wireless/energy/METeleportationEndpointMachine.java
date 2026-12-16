@@ -84,8 +84,9 @@ public final class METeleportationEndpointMachine extends MetaMachine implements
     public long fare(METeleportationEndpointMachine target) {
         var from = getLevel().dimension();
         var to = target.getLevel().dimension();
-        double blocks = Math.sqrt(getBlockPos().distSqr(target.getBlockPos()));
-        if (from != to) blocks += 4096 * Math.max(1, SpaceBody.routeDistance(from, to));
+        double blocks = from == to
+                ? Math.sqrt(getBlockPos().distSqr(target.getBlockPos()))
+                : 4096 * Math.max(1, SpaceBody.routeDistance(from, to));
         return Math.max(1L, (long) Math.ceil(8 * AEConfig.instance().wireless_getDrainRate(blocks)));
     }
 
