@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -117,7 +116,7 @@ public final class SurvivalFlight {
             if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(3))
                 throw new IllegalStateException("Timed out in " + phase + " screen=" + mc.screen);
             if (phase == Phase.TITLE) {
-                if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null) return;
+                if (!dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen) || mc.getOverlay() != null) return;
                 advance(Phase.JOIN);
                 mc.createWorldOpenFlows().createFreshLevel("flight", new LevelSettings("flight", GameType.SURVIVAL,
                         LevelSettings.DifficultySettings.DEFAULT, false, WorldDataConfiguration.DEFAULT),

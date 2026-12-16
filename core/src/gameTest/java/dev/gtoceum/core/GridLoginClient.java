@@ -16,7 +16,58 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class GridLoginClient {
-    private static int ticks, attempts, cellStep;
+    private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
+
+    private static void capture(Minecraft mc, String name) {
+        net.minecraft.client.Screenshot.grab(mc.gameDirectory, name + ".png",
+                mc.getMainRenderTarget(), 1, message -> GtoceumCore.LOGGER.info("Menu {}", message.getString()));
+    }
+
+    private static void clickMenu(Minecraft mc, String key) {
+        var mui = (icyllis.modernui.mc.MuiScreen) mc.screen;
+        var root = (icyllis.modernui.view.ViewGroup) mui.getFragment().requireView();
+        var label = net.minecraft.client.resources.language.I18n.get(key);
+        root.post(() -> {
+            for (int i = 0; i < root.getChildCount(); i++) {
+                if (root.getChildAt(i) instanceof icyllis.modernui.widget.TextView text
+                        && label.contentEquals(text.getText())) {
+                    text.performClick();
+                    return;
+                }
+            }
+            throw new AssertionError("Missing menu button " + label);
+        });
+    }
+
+    private static boolean checkingMenu(Minecraft mc) {
+        if (attempts == 0 && mc.screen instanceof net.minecraft.client.gui.screens.options.OptionsScreen options) {
+            options.onClose();
+            titleTicks = 50;
+            return true;
+        }
+        if (attempts == 0 && dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen)) {
+            if (mc.screen instanceof TitleScreen || mc.screen.isPauseScreen()) throw new AssertionError("Title menu");
+            if (titleTicks == 45) return true; // Wait for the UI thread.
+            if (++titleTicks == 40) capture(mc, "main-menu");
+            if (titleTicks == 45) clickMenu(mc, "options.title");
+            return titleTicks < 66;
+        }
+        if (attempts != 1 || mc.player == null || mc.player.tickCount < 12 || pauseTicks > 44) return false;
+        if (pauseTicks == 0) {
+            if (mc.screen != null) return true;
+            mc.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+        }
+        if (!(mc.screen instanceof icyllis.modernui.mc.MuiScreen) || !mc.screen.isPauseScreen())
+            throw new AssertionError("Pause menu");
+        // Keep one-time login notices out of the fixture screenshots.
+        if (++pauseTicks == 30) {
+            mc.getToastManager().clear();
+            mc.gui.getChat().clearMessages(false);
+        }
+        if (pauseTicks == 40) capture(mc, "pause-menu");
+        if (pauseTicks == 45) clickMenu(mc, "menu.returnToGame");
+        return true;
+    }
 
     @SubscribeEvent
     public static void checkInventory(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
@@ -50,7 +101,7 @@ public final class GridLoginClient {
         if (port == 0) return;
         var mc = Minecraft.getInstance();
         if (++ticks > 7200) { mc.stop(); return; }
-        if (mc.getOverlay() != null) return;
+        if (mc.getOverlay() != null || checkingMenu(mc)) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {
                 String action = cellStep == 0 ? appeng.api.features.HotkeyAction.PORTABLE_ITEM_CELL
@@ -100,7 +151,7 @@ public final class GridLoginClient {
                 if (attempts >= 2) mc.stop();
                 return;
             }
-        } else if (!(mc.screen instanceof TitleScreen) || attempts > 0) return;
+        } else if (!dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen) || attempts > 0) return;
         if (attempts == 0) checkPanelTiming(mc);
         if (!appeng.util.Platform.formatPower(32, true).equals("32 EU/t")) {
             throw new AssertionError("Pack AE2 power display should show 32 EU/t for 32 AE/t");

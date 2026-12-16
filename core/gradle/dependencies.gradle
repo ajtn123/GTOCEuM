@@ -79,6 +79,8 @@ dependencies {
         compileOnly ftb
         gameTestCompileOnly ftb
     }
+    compileOnly packPin('modern-ui').dependency
+    gameTestCompileOnly packPin('modern-ui').dependency
     compileOnly packPin('just-enough-characters').dependency
     compileOnly packPin('bilingual-tooltips').dependency
     def inventory = packPin('inventory-essentials').dependency
