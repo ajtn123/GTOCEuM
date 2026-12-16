@@ -99,10 +99,10 @@ def verify_flight(run, dev):
         print('Survival flight passed')
 
 
-def verify_space(run, dev, seed):
+def verify_space(run, dev, seed, start_only=False):
     if not -(1 << 63) <= seed < (1 << 63):
         raise ValueError("World seed must fit a signed 64-bit integer")
-    name = 'verify-space' + ('-dev' if dev else '')
+    name = ('verify-start' if start_only else 'verify-space') + ('-dev' if dev else '')
     if seed != 271828:
         name += f'-{seed}'
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
@@ -115,6 +115,14 @@ def verify_space(run, dev, seed):
         shutil.copyfile(eula, server / 'eula.txt')
         (server / 'server.properties').write_text(
             f'server-ip=127.0.0.1\nserver-port=0\nlevel-seed={seed}\nview-distance=3\nsimulation-distance=3\n')
+        if start_only:
+            text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_start=true'], name)
+            for line in text.splitlines():
+                if 'Survival start ' in line:
+                    print(line.split(']: ')[-1])
+            if 'Survival start passed' not in text:
+                raise ValueError(f'Survival start failed. See local/dev/{name}.log')
+            return
         text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true'], name)
         for line in text.splitlines():
             if any(marker in line for marker in ('Space sample ', 'Space worlds failed', 'Space flight passed',
@@ -152,7 +160,7 @@ def verify(args):
         if args.command == 'verify-flight':
             return verify_flight(run, args.stellaris_dev)
         if args.command == 'verify-space':
-            return verify_space(run, args.stellaris_dev, args.seed)
+            return verify_space(run, args.stellaris_dev, args.seed, args.start_only)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
             raise ValueError("No staged mods for the current pack index. Run verify-pack without --reuse.")
         tasks.extend([f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true'])
@@ -254,6 +262,7 @@ def main():
         return build_all()
     if command.startswith('verify-'):
         if command == 'verify-space':
+            parser.add_argument('--start-only', action='store_true', help='Check fresh Overworld progression only')
             parser.add_argument('--seed', type=int, default=271828, help='dedicated world seed (default 271828)')
         if command not in ('verify-space', 'verify-flight'):
             parser.add_argument('test', nargs='?', help='exact test ID without namespace')

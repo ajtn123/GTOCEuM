@@ -1,0 +1,13 @@
+{
+  "type": "gtoceum_core:grass_fiber",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:blocks/short_grass"
+    },
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": { "items": "#c:tools/knife" }
+    }
+  ]
+}

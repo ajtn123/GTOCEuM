@@ -4,6 +4,8 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+Both pack profiles passed the [fresh-world crafting check](survival-progression.md) on seeds 271828 and 314159.
+
 Five personal advancements award [GreyTech™ standard issue cells](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
