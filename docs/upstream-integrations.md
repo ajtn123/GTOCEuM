@@ -39,7 +39,7 @@ Compared with [GTOCore-Main 0.6.0 at a5e871ef](https://github.com/GregTech-Odyss
 | Removed or absent mods | No integration for Chisel, Construction Wands, Building Gadgets, More Red, Pipez, Biomes We’ve Gone, CorgiLib, Deeper and Darker, Flerovium, Jumbo Furnace or Render Blender. |
 | Ars Meteorites | The [separate test profile](forks/ars-meteorites.md) covers ritual behavior. The default staging manifest omits this mod. Upstream meteorite palettes reference Ad Astra and Deeper and Darker blocks that need replacements. |
 | Other mod recipe classes | The upstream ComputerCraft, Super Factory Manager, Immersive Aircraft and Modular Routers recipe sets target mods outside this pack. |
-| Sophisticated Backpacks and Core | Removed. [AE2 portable cells](portable-cells.md) will cover personal storage and multiblock supplies. Sophisticated Storage remains absent. |
+| Sophisticated Backpacks and Core | Removed. [AE2 portable cells](portable-cells.md) cover personal storage and multiblock supplies. Sophisticated Storage remains absent. |
 
 ## Verification
 

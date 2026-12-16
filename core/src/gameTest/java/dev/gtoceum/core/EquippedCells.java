@@ -10,6 +10,13 @@ import top.theillusivec4.curios.api.CuriosCapability;
 public final class EquippedCells {
     private EquippedCells() {}
 
+    static void afterReload(net.minecraft.gametest.framework.GameTestHelper h) {
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(h.getLevel(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "AfterReload"));
+        var cell = appeng.core.definitions.AEItems.ISSUE_ITEM_CELL.stack();
+        h.assertTrue(equip(player, cell).is(cell.getItem()), "Player slots disappeared after datapack reload");
+    }
+
     public static ItemStack equip(Player player, ItemStack cell) {
         var inventory = player.getCapability(CuriosCapability.INVENTORY);
         if (inventory == null) throw new IllegalStateException("Missing Curios inventory");

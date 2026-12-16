@@ -31,6 +31,7 @@ public final class GridLoginTest {
     private static int ticks;
     private static boolean returning;
     private static int recovered;
+    private static java.util.concurrent.CompletableFuture<Void> reloading;
 
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
@@ -136,6 +137,15 @@ public final class GridLoginTest {
         if (!returning) {
             if (player == null || screens.get(first) != 2 || screens.get(second) != 2 || !player.connection.hasClientLoaded() ||
                     !server.getPlayerList().getPlayer(second).connection.hasClientLoaded()) return;
+            if (reloading == null) {
+                reloading = server.reloadResources(server.getPackRepository().getSelectedIds());
+                return;
+            }
+            if (!reloading.isDone()) return;
+            reloading.join();
+            checkEquipped(player);
+            checkEquipped(server.getPlayerList().getPlayer(second));
+            GtoceumCore.LOGGER.info("Equipped cells survived datapack reload");
             if (WirelessGrid.transfer(a, GTValues.LV, 700, true, now) != 700) throw new IllegalStateException("Deposit");
             returning = true;
             player.connection.disconnect(Component.literal("Grid rejoin"));

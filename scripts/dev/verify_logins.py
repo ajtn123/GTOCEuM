@@ -67,6 +67,8 @@ def main():
                 process.wait(timeout=420)
 
         evidence = (LOGS / 'login-server.log').read_text(encoding='utf-8', errors='replace')
+        if 'Equipped cells survived datapack reload' not in evidence:
+            raise RuntimeError('Missing Curios reload check')
         if 'Portable cell reconnect passed' not in evidence or evidence.count('Equipped shortcut passed for') < 3:
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = 0

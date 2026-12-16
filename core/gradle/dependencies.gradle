@@ -77,6 +77,7 @@ dependencies {
     def inventory = packPin('inventory-essentials').dependency
     compileOnly inventory
     gameTestCompileOnly inventory
+    compileOnly packPin('curios').dependency
     gameTestCompileOnly packPin('curios').dependency
     gameTestCompileOnly packPin('farmers-delight-neoforged').dependency
     gameTestCompileOnly packPin('apothic-enchanting').dependency

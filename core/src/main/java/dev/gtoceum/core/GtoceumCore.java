@@ -43,6 +43,10 @@ public final class GtoceumCore {
 
     public GtoceumCore(IEventBus modBus) {
         WirelessGrid.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,
+                    dev.gtoceum.core.common.CuriosReload::beforeSync);
+        }
         dev.gtoceum.core.common.GrassFiber.register(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("ftbultimine")) AreaShape.register();
         if (net.neoforged.fml.ModList.get().isLoaded("openpartiesandclaims")) {
