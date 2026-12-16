@@ -302,6 +302,7 @@ public final class PortSmokeTest {
         MaterialLootTest.check(helper);
         FirstCircuitTest.recipes(helper);
         ComponentBatchTest.check(helper);
+        GeneratedRecipeTest.check(helper);
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
         for (int from = 2; from <= 8; from++) {
@@ -570,13 +571,14 @@ public final class PortSmokeTest {
         }
         var server = helper.getLevel().getServer();
         var key = ResourceKey.create(Registries.RECIPE, core("assembly_line/electric_motor_luv"));
+        var beforeSalvage = GeneratedRecipeTest.salvageIds(server.getRecipeManager().recipeMap());
         var oldMotor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
         var previous = ResearchTemplate.templates(server.getRecipeManager().recipeMap())
                 .filter(r -> r.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get())
                 .map(r -> r.id).collect(java.util.stream.Collectors.toSet());
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
-        helper.succeedWhen(() -> {
-            helper.assertTrue(reload.isDone(), "The datapack reload is still running");
+        helper.startSequence().thenWaitUntil(() ->
+                helper.assertTrue(reload.isDone(), "The datapack reload is still running")).thenExecute(() -> {
             Throwable failure = reload.handle((ignored, error) -> error).join();
             if (failure != null) {
                 LOGGER.error("Datapack reload failed", failure);
@@ -595,8 +597,10 @@ public final class PortSmokeTest {
                         matches.iterator().next() == recipe;
             }), "All suprachronal templates must resolve to reloaded recipes");
             MaterialLootTest.check(helper);
+            helper.assertTrue(!beforeSalvage.isEmpty() && beforeSalvage.equals(
+                    GeneratedRecipeTest.salvageIds(server.getRecipeManager().recipeMap())), "Disassembly changed across reload");
             if (ModList.get().isLoaded("curios")) EquippedCells.afterReload(helper);
-        });
+        }).thenSucceed();
     }
 
     private static void checkNanny(GameTestHelper helper, ServerLevel level) {

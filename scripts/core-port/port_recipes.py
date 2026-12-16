@@ -652,6 +652,19 @@ def port(source, index, known):
                              lambda args, _, end: (f'.addData(HalfReaction.KEY, HalfReaction.encode({args}))', end))
     if source == 'misc/ComponentRecipes.java':
         text = component_recipes(text)
+    if source == 'generated/ElementCopying.java':
+        text = add_import(text, 'dev.gtoceum.core.api.recipe.DataDiscs')
+        text = add_import(text, 'net.neoforged.neoforge.common.crafting.DataComponentIngredient')
+        text = text.replace('List<Material> ', 'var ').replace('for (Material e : ', 'for (var e : ')
+        text = re.sub(r' +Element element = [^;]+;\n', '', text)
+        text = text.replace('(int) element.mass()', '(int) Math.max(1, e.getMass())')
+        text = text.replace('GTOItems.DATA_DISC.get().getDisc(fluid)', 'DataDiscs.element(new FluidStack(fluid, 1000))')
+        text = text.replace('GTOItems.DATA_DISC.get().getDisc(stack)', 'DataDiscs.element(stack)')
+        text = text.replace('.inputItems(GTOItems.DATA_DISC)',
+                            '.inputItems(DataComponentIngredient.of(true, GTOItems.DATA_DISC.asStack()))')
+        text = text.replace('.notConsumable(data)', '.notConsumable(DataComponentIngredient.of(true, data))')
+        text = text.replace('SCANNER_RECIPES.recipeBuilder(e.getName())',
+                            'SCANNER_RECIPES.recipeBuilder("element_" + e.getName())')
     if source == 'research/ScanningRecipes.java':
         # Missing items must never turn into a scan for the common barrier fallback.
         text = re.sub(r'RegistriesUtils\.getItem\(("[\w.:/-]+")\)', r'\1', text)

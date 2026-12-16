@@ -61,11 +61,11 @@ The checks use item and fluid IDs. Components, placement space, player travel, h
 
 ### Remaining core recipe routes
 
-After the magic scenario the report classifies 310 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
+After the magic scenario the report classifies 324 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
 
 | Jobs | Reason |
 | ---: | --- |
-| 175 | Other magic resources, including rotor electrolytes, special lenses, glass and metals. |
+| 189 | Other magic resources, including rotor electrolytes, special lenses, glass and metals. These include 14 disposable tool alternatives using molten Gaiasteel or Orichalcos. |
 | 115 | Raw ore variants with no demonstrated source for that exact form. An available refined metal does not establish a raw ore drop. |
 | 7 | Command-block derivatives requiring operator items. |
 | 6 | No verified repeatable source for player heads, villager spawn eggs or Zero Point Module fragments. |

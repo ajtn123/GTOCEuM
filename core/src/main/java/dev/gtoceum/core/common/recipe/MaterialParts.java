@@ -41,6 +41,7 @@ public final class MaterialParts {
     private MaterialParts() {}
 
     public static void register() {
+        DisposableTools.register();
         // The fuel cell canner emits fluid and the next machine takes dust. Match the native
         // extractor's 144 mB per dust so the return route cannot multiply material.
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_saturated_nickel_tetracarbonyl_dust"))

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/generated/ElementCopying.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,10 +8,13 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 8 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+
+import dev.gtoceum.core.api.recipe.DataDiscs;
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -37,8 +40,176 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.SCANNER_RECIPES;
 public final class ElementCopying {
 
     public static void init() {
+        var fes = List.of(
+                GTMaterials.Hydrogen,
+                GTMaterials.Deuterium,
+                GTMaterials.Tritium,
+                GTMaterials.Helium,
+                GTMaterials.Helium3,
+                GTMaterials.Nitrogen,
+                GTMaterials.Oxygen,
+                GTMaterials.Fluorine,
+                GTMaterials.Neon,
+                GTMaterials.Chlorine,
+                GTMaterials.Argon,
+                GTMaterials.Bromine,
+                GTMaterials.Krypton,
+                GTMaterials.Xenon,
+                GTMaterials.Mercury,
+                GTMaterials.Radon);
 
+        var ies = List.of(
+                GTMaterials.Actinium,
+                GTMaterials.Aluminium,
+                GTMaterials.Americium,
+                GTMaterials.Antimony,
+                GTMaterials.Arsenic,
+                GTMaterials.Astatine,
+                GTMaterials.Barium,
+                GTMaterials.Berkelium,
+                GTMaterials.Beryllium,
+                GTMaterials.Bismuth,
+                GTMaterials.Bohrium,
+                GTMaterials.Boron,
+                GTMaterials.Caesium,
+                GTMaterials.Calcium,
+                GTMaterials.Californium,
+                GTMaterials.Carbon,
+                GTMaterials.Cadmium,
+                GTMaterials.Cerium,
+                GTMaterials.Chromium,
+                GTMaterials.Cobalt,
+                GTMaterials.Copernicium,
+                GTMaterials.Copper,
+                GTMaterials.Curium,
+                GTMaterials.Darmstadtium,
+                GTMaterials.Dubnium,
+                GTMaterials.Dysprosium,
+                GTMaterials.Einsteinium,
+                GTMaterials.Erbium,
+                GTMaterials.Europium,
+                GTMaterials.Fermium,
+                GTMaterials.Flerovium,
+                GTMaterials.Francium,
+                GTMaterials.Gadolinium,
+                GTMaterials.Gallium,
+                GTMaterials.Germanium,
+                GTMaterials.Gold,
+                GTMaterials.Hafnium,
+                GTMaterials.Hassium,
+                GTMaterials.Holmium,
+                GTMaterials.Indium,
+                GTMaterials.Iodine,
+                GTMaterials.Iridium,
+                GTMaterials.Iron,
+                GTMaterials.Lanthanum,
+                GTMaterials.Lawrencium,
+                GTMaterials.Lead,
+                GTMaterials.Lithium,
+                GTMaterials.Livermorium,
+                GTMaterials.Lutetium,
+                GTMaterials.Magnesium,
+                GTMaterials.Mendelevium,
+                GTMaterials.Manganese,
+                GTMaterials.Meitnerium,
+                GTMaterials.Molybdenum,
+                GTMaterials.Moscovium,
+                GTMaterials.Neodymium,
+                GTMaterials.Neptunium,
+                GTMaterials.Nickel,
+                GTMaterials.Nihonium,
+                GTMaterials.Niobium,
+                GTMaterials.Nobelium,
+                GTMaterials.Oganesson,
+                GTMaterials.Osmium,
+                GTMaterials.Palladium,
+                GTMaterials.Phosphorus,
+                GTMaterials.Polonium,
+                GTMaterials.Platinum,
+                GTMaterials.Plutonium239,
+                GTMaterials.Plutonium241,
+                GTMaterials.Potassium,
+                GTMaterials.Praseodymium,
+                GTMaterials.Promethium,
+                GTMaterials.Protactinium,
+                GTMaterials.Radium,
+                GTMaterials.Rhenium,
+                GTMaterials.Rhodium,
+                GTMaterials.Roentgenium,
+                GTMaterials.Rubidium,
+                GTMaterials.Ruthenium,
+                GTMaterials.Rutherfordium,
+                GTMaterials.Samarium,
+                GTMaterials.Scandium,
+                GTMaterials.Seaborgium,
+                GTMaterials.Selenium,
+                GTMaterials.Silicon,
+                GTMaterials.Silver,
+                GTMaterials.Sodium,
+                GTMaterials.Strontium,
+                GTMaterials.Sulfur,
+                GTMaterials.Tantalum,
+                GTMaterials.Technetium,
+                GTMaterials.Tellurium,
+                GTMaterials.Tennessine,
+                GTMaterials.Terbium,
+                GTMaterials.Thorium,
+                GTMaterials.Thallium,
+                GTMaterials.Thulium,
+                GTMaterials.Tin,
+                GTMaterials.Titanium,
+                GTOMaterials.Titanium50,
+                GTMaterials.Tungsten,
+                GTMaterials.Uranium238,
+                GTMaterials.Uranium235,
+                GTMaterials.Vanadium,
+                GTMaterials.Ytterbium,
+                GTMaterials.Yttrium,
+                GTMaterials.Zinc,
+                GTMaterials.Zirconium);
 
+        for (var e : fes) {
+            int mass = (int) Math.max(1, e.getMass());
+            Fluid fluid = e.getFluid();
+            ItemStack data = DataDiscs.element(new FluidStack(fluid, 1000));
+            FluidStack stack = new FluidStack(fluid, 1000);
+            SCANNER_RECIPES.recipeBuilder(CoreRecipes.id("element_" + e.getName()))
+                    .inputItems(DataComponentIngredient.of(true, GTOItems.DATA_DISC.asStack()))
+                    .inputFluids(stack)
+                    .outputItems(data)
+                    .EUt(480)
+                    .duration(mass << 8)
+                    .save(CoreRecipes.output());
 
+            ELEMENT_COPYING_RECIPES.recipeBuilder(CoreRecipes.id(e.getName()))
+                    .notConsumable(DataComponentIngredient.of(true, data))
+                    .inputFluids(GTMaterials.UUMatter.getFluid(mass))
+                    .outputFluids(stack)
+                    .duration(mass)
+                    .EUt(GTValues.V[GTValues.UXV])
+                    .save(CoreRecipes.output());
+        }
+
+        for (var e : ies) {
+            int mass = (int) Math.max(1, e.getMass());
+            ItemStack stack = ChemicalHelper.get(TagPrefix.dust, e);
+            ItemStack data = DataDiscs.element(stack);
+
+            SCANNER_RECIPES.recipeBuilder(CoreRecipes.id("element_" + e.getName()))
+                    .inputItems(DataComponentIngredient.of(true, GTOItems.DATA_DISC.asStack()))
+                    .inputItems(stack)
+                    .outputItems(data)
+                    .EUt(480)
+                    .duration(mass << 8)
+                    .save(CoreRecipes.output());
+
+            ELEMENT_COPYING_RECIPES.recipeBuilder(CoreRecipes.id(e.getName()))
+                    .notConsumable(DataComponentIngredient.of(true, data))
+                    .inputFluids(GTMaterials.UUMatter.getFluid(mass))
+                    .outputItems(stack)
+                    .duration(mass)
+                    .EUt(GTValues.V[GTValues.UXV])
+                    .save(CoreRecipes.output());
+        }
     }
 }

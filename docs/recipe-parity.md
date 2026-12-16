@@ -17,6 +17,14 @@ The normal preset uses the GregTech Modern fork on 26.1.2 together with core ove
 | Crafting and vanilla | The pack keeps the configurable Modern recipe additions. The AE2 Matter Condenser interchanges glass and iron positions so the Stellaris tier 1 tank stays craftable. The cost of each stays the same. |
 | Storage and add-ons | The drawer recipe uses empty containers to avoid losing contents. Modern storage, the ME interfaces and the pack’s portable cells cover the main storage uses. [Removed mods](mod-compatibility.md) have no mandatory recipes or progression targets in this path. |
 
+## Generated recipes
+
+The core scanner writes separate programs for 108 solid elements, 16 fluid samples and each printable component. A blank disc and the actual sample are consumed. The Element Copier retains the matching disc and spends one mB of UU-Matter and one tick per unit of mass at UXV. A fluid scan covers a bucket and a solid scan covers one dust. The supply reports track the encoded program so copying requires the first sample.
+
+The 3D Printer accepts eight disposable tool molds. Use 72 mB of a molten material that has the corresponding GregTech tool. The yield uses the material’s base durability divided by the tool’s wear cost, rounded down. The mold stays in the printer.
+
+The GregTech fork exposes parsed recipes after removals and tag binding. Core derives Disassembly jobs from assembler, assembly line, circuit line and machine laser-welding recipes. Only unique, deterministic, single-product jobs are eligible, subject to upstream exclusions. An ordinary recipe takes priority over a circuit-line copy. Return the full batch with no custom components. The machine returns guaranteed concrete ingredients, universal circuits for tier tags and unambiguous fluids. It skips molds, random chances and ambiguous alternatives. The forward supply audit excludes salvage so it cannot establish first production.
+
 ## Removal and verification
 
 [CoreRecipes](../core/src/main/java/dev/gtoceum/core/api/recipe/CoreRecipes.java) records IDs during each reload. Core replaces an identical GregTech path after successfully registering its own recipe. Renamed paths need an explicit replacement check. This also covers wheat, treated wood, tin, rocket fuel and the sapling extractor. The public reference calls `RecipeFilter.init()`. No caller of its separate `getJsonFilter()` list was found. The port leaves working vanilla, food and ore paths alone unless a specific replacement or progression gate requires a change.

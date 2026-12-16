@@ -10,6 +10,9 @@ import net.minecraft.resources.Identifier;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.data.recipe.CoreRecipeLoader;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
+
+import java.util.List;
 import java.util.function.Consumer;
 
 /** Registers GTOCEuM Core with GregTech Modern as an addon. */
@@ -45,6 +48,12 @@ public final class CoreGTAddon implements IGTAddon {
             dev.gtoceum.core.common.recipe.ResonariumSeed.register();
             if (GtoceumCore.hasAE2Fork()) dev.gtoceum.core.ae.CoreAE.recipes();
         });
+    }
+
+    @Override
+    public void addDerivedRecipes(List<RecipeHolder<?>> recipes, Consumer<RecipeHolder<?>> output) {
+        int count = dev.gtoceum.core.common.recipe.Disassembly.register(recipes, output);
+        GtoceumCore.LOGGER.info("Derived {} disassembly recipes from the active recipe map", count);
     }
 
     /**

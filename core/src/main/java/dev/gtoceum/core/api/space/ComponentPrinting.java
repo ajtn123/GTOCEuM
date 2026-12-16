@@ -12,13 +12,9 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.api.recipe.DataDiscs;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
 import java.util.List;
@@ -27,14 +23,6 @@ import static dev.gtoceum.core.api.data.tag.GTOTagPrefix.*;
 
 final class ComponentPrinting {
     private ComponentPrinting() {}
-
-    static ItemStack program(ItemStack sample) {
-        var disc = GTOItems.DATA_DISC.asStack();
-        var id = BuiltInRegistries.ITEM.getKey(sample.getItem());
-        CustomData.update(DataComponents.CUSTOM_DATA, disc, tag -> tag.putString("component", id.toString()));
-        disc.set(DataComponents.LORE, new ItemLore(List.of(sample.getHoverName())));
-        return disc;
-    }
 
     static void recipes() {
         var shapes = List.of(MOTOR_ENCLOSURE, PUMP_BARREL, PISTON_HOUSING, EMITTER_BASES, SENSOR_CASING,
@@ -63,14 +51,14 @@ final class ComponentPrinting {
                 if (shape == FIELD_GENERATOR_CASING) welder.inputItems(plate.copyWithCount(4)).circuitMeta(7);
                 welder.outputItems(output).duration(mass).EUt(30).save(CoreRecipes.output());
 
-                var disc = program(output);
+                var disc = DataDiscs.component(output);
                 int voltage = GTValues.VA[material.getBlastTemperature() >= 2800 ? GTValues.LV : GTValues.ULV];
                 GTORecipeTypes.SCANNER_RECIPES.recipeBuilder(CoreRecipes.id(name))
                         .inputItems(DataComponentIngredient.of(true, GTOItems.DATA_DISC.asStack()))
                         .inputItems(output).outputItems(disc).duration(mass).EUt(voltage * 16L).save(CoreRecipes.output());
                 long amount = prefix.getMaterialAmount(material);
                 GTORecipeTypes.THREE_DIMENSIONAL_PRINTER_RECIPES.recipeBuilder(CoreRecipes.id(name))
-                        .notConsumable(disc).inputFluids(material.getFluid((int) (GTValues.L * amount / GTValues.M)))
+                        .notConsumable(DataComponentIngredient.of(true, disc)).inputFluids(material.getFluid((int) (GTValues.L * amount / GTValues.M)))
                         .outputItems(output).duration((int) Math.max(1, material.getMass() * amount / GTValues.M))
                         .EUt(16).cleanroom(CleanroomType.CLEANROOM).save(CoreRecipes.output());
             }

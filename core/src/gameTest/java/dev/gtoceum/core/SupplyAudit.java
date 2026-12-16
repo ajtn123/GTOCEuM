@@ -43,6 +43,16 @@ final class SupplyAudit {
     record Edge(String path, List<Set<String>> inputs, Set<String> outputs) {}
 
     static String item(ItemStack stack) {
+        if (stack.is(dev.gtoceum.core.common.data.GTOItems.DATA_DISC.asItem())) {
+            var data = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+            if (data != null) {
+                var tag = data.copyTag();
+                for (var kind : List.of("component", "element")) {
+                    String key = tag.getStringOr(kind, "");
+                    if (!key.isEmpty()) return "disc/" + kind + "/" + key;
+                }
+            }
+        }
         return stack.isEmpty() || stack.is(Items.BARRIER) ? "" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
@@ -188,6 +198,9 @@ final class SupplyAudit {
         var survival = Boolean.getBoolean("gtoceum.smoke.reload") ? new SurvivalReport() : null;
         for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
             var id = holder.id().identifier();
+            // Optional salvage reverses active jobs. It cannot establish first production of their inputs.
+            if (holder.value() instanceof GTRecipe salvage &&
+                    salvage.getType() == dev.gtoceum.core.common.data.GTORecipeTypes.DISASSEMBLY_RECIPES.get()) continue;
             boolean core = id.getNamespace().equals(GtoceumCore.ID);
             int craftingYield = 0;
             boolean gregtech = id.getNamespace().equals("gtceu");

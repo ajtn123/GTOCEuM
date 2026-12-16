@@ -475,7 +475,7 @@ def unresolved_core(graph, known, done):
         'magic': set(group(CORE, 'gaiasteel_gear gaiasteel_plate double_gaiasteel_plate orichalcos_plate '
                            'double_orichalcos_plate colorful_mystical_flower aerialite_plate diamond_crystal_circuit '
                            'elf_glass_lens fibrillation_magebloom_carbon_fiber mana_glass_lens chaos_infinity_glass')
-                     + group('fluid/' + CORE, 'phantomic_electrolyte_buffer bifrost_perm elf_glass '
+                     + group('fluid/' + CORE, 'gaiasteel orichalcos phantomic_electrolyte_buffer bifrost_perm elf_glass '
                              'superconducting_ion_energy_release superconducting_ion_energy_storage flowing_ciphers')),
         'operator': {MC + 'command_block', CORE + 'command_block_core'},
         'unverified drops': {MC + 'player_head', MC + 'villager_spawn_egg', CORE + 'zero_point_module_fragments'},

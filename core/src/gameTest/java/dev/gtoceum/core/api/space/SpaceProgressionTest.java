@@ -76,11 +76,11 @@ public final class SpaceProgressionTest {
         for (var holder : recipes.byType(GTORecipeTypes.SCANNER_RECIPES.get())) {
             var recipe = holder.value();
             for (var disc : RecipeHelper.getOutputItems(recipe)) {
-                if (!disc.is(blank.getItem())) continue;
+                if (!disc.is(blank.getItem()) || recipe.id.getPath().startsWith("scanner/element_")) continue;
                 var inputs = RecipeHelper.getInputItems(recipe);
                 var sample = inputs.stream().filter(stack -> !stack.is(blank.getItem())).findFirst().orElseThrow();
                 helper.assertTrue(ItemStack.isSameItemSameComponents(
-                        disc, ComponentPrinting.program(sample)), "Wrong disc " + recipe.id);
+                        disc, dev.gtoceum.core.api.recipe.DataDiscs.component(sample)), "Wrong disc " + recipe.id);
                 discs.put(sample.getItem(), disc);
             }
         }
