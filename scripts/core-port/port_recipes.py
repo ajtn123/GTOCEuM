@@ -459,6 +459,10 @@ def port(source, index, known):
         text = re.sub(r"('H', )(MultiStepItemHelper\.toMultiStepItem\(GTOItems\.HOT_IRON_INGOT\.asStack\(\), \d+, 2\))",
                       r'\1MultiStepItemHelper.exact(\2)', text)
     text = space_recipes(source, text)
+    # Same AE2 item and pattern. Carry the inert state through crafting, placement and dismantling.
+    if source == 'classified/Vanilla.java':
+        text = text.replace('new ItemStack(AEBlocks.CREATIVE_ENERGY_CELL.block().asItem())',
+                            'dev.gtoceum.core.api.recipe.CoreRecipes.craftedEnergyCell()')
     # The retired Ad Astra duct supplied the pressure line inside the larger stainless pipe.
     text = text.replace('.inputItems("ad_astra:fluid_pipe_duct")',
                         '.inputItems(TagPrefix.pipeNormalFluid, GTMaterials.TungstenSteel)')

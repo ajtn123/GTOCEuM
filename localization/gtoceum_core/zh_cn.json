@@ -1490,6 +1490,7 @@
   "gtoceum_core.condition.galaxy": "需要位于%s",
   "gtoceum_core.condition.gravity": "需要强重力环境",
   "gtoceum_core.condition.zero_gravity": "需要无重力环境",
+  "gtoceum_core.crafted_energy_cell": "创造能源元件（无供电功能）",
   "gtoceum_core.death.attack.blast_furnace.1": "员工 %s 在高炉里顷刻炼化",
   "gtoceum_core.death.attack.blast_furnace.2": "员工 %s 尝试在高炉里蒸桑拿",
   "gtoceum_core.death.attack.machine_heat_wave": "悲，员工 %s 死于 %s 的 %sK热浪",

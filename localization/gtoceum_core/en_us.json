@@ -1490,6 +1490,7 @@
   "gtoceum_core.condition.galaxy": "Requires %s",
   "gtoceum_core.condition.gravity": "Requires Strong Gravity Environment",
   "gtoceum_core.condition.zero_gravity": "Requires Zero Gravity Environment",
+  "gtoceum_core.crafted_energy_cell": "Creative Energy Cell (Inert)",
   "gtoceum_core.death.attack.blast_furnace.1": "Player %s melted in a blast furnace.",
   "gtoceum_core.death.attack.blast_furnace.2": "Player %s tired to have a sauna in a blast furnace.",
   "gtoceum_core.death.attack.machine_heat_wave": "Alas, employee %1$s died from a %3$sK heat wave from %2$s.",

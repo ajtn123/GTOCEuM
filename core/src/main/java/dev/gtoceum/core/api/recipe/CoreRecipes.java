@@ -38,6 +38,16 @@ import java.util.regex.Pattern;
  * ported loaders save to {@link #output()}, which holds that output while {@link #add} runs them.
  */
 public final class CoreRecipes {
+    /** The AE2 fork reads this property before the cell's grid node is created. */
+    public static ItemStack craftedEnergyCell() {
+        var stack = new ItemStack(appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block());
+        stack.set(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                new net.minecraft.world.item.component.BlockItemStateProperties(java.util.Map.of("gto_crafted", "true")));
+        stack.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+                net.minecraft.network.chat.Component.translatable("gtoceum_core.crafted_energy_cell"));
+        return stack;
+    }
+
 
     private static final Pattern INVALID = Pattern.compile("[^a-z0-9/._-]");
 

@@ -206,6 +206,7 @@ def ae_integration(en, zh):
         'gtoceum_core.ae.reactor': ("In the Overworld, surround the core with four steel blocks and place diamond blocks at the four corners.", "在主世界中，将钢块放在核心四周，在四角摆放钻石块。"),
         'gtoceum_core.ae.no_landing': ("The destination needs solid ground and two clear blocks above it.", "目的地需要坚实的地面及其上方两格空位。"),
         'item.gtoceum_core.frozen_pearl': ("Frozen Pearl", "冰冻珍珠"),
+        'gtoceum_core.crafted_energy_cell': ("Creative Energy Cell (Inert)", "创造能源元件（无供电功能）"),
         'item.gtoceum_core.pygro_sample': ("Pygro Sample", "星际猪灵样本"),
         'item.gtoceum_core.pygro_brute_sample': ("Pygro Brute Sample", "星际猪灵蛮兵样本"),
         'item.gtoceum_core.mogler_sample': ("Mogler Sample", "星际疣猪兽样本"),

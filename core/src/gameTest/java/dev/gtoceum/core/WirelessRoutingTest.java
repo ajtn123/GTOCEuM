@@ -50,6 +50,7 @@ public final class WirelessRoutingTest {
     }
 
     static void ports(GameTestHelper helper) {
+        CraftedEnergyCellTest.check(helper);
         var level = helper.getLevel();
         var input = new BlockPos(3, 2, 3);
         var output = input.east();

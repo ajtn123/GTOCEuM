@@ -2,6 +2,8 @@
 
 GTOCEuM builds its AE2 fork from `mods/applied-energistics-2` on `26.1.2-gto`. The branch starts at `7760419` on upstream `26.1`, tagged `v26.1.15-beta`. Local staging uses the fork with the `ae2` mod ID. Staging with `-SkipLocalMods` uses the packwiz pin. ExtendedAE, the wireless terminals, and the card add-ons use their upstream builds. [GTOCEuM fork](https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto) · [Upstream release](https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.15-beta)
 
+The pack's [Creative Energy Cell recipe](../core-port.md#infinite-cell-component) sets the item block-state component `gto_crafted=true`. The fork reads it before creating the block entity and keeps it on drops. Only unmarked cells register an AE power provider. Run `verify-pack gto_me_power` to check both variants with the fork. Stock AE2 does not interpret the marker.
+
 The GTO branch at `374e632fd` supports a configurable slot range, item stack multipliers and 64-bit stock amounts. The ten standard item and fluid cells have twice the original byte budget. The older integer menu methods remain for add-on callers.
 
 The fork exposes the pattern provider's own return buffer through AE2's ME storage capability for both blocks and cable parts. A machine can insert a result through that capability and the crafting lock clears when the full result reaches the network. The block and part GameTests exercise simulated insertion, partial returns, and the final unlock. Core supplies the pack-specific machines, progression and integrations that use these hooks. [Original GTO fix](https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/4819b8a1fefb2969127022fc7d0de2f2c1068287)

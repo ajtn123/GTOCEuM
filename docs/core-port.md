@@ -518,11 +518,17 @@ The hydrogen recipes use GregTech hydrogen. The precision assembler uses sculk c
 
 ### High-tier supply routes
 
-The super blast smelter uses 64 rotary hearth furnaces and 64 blast alloy smelters in place of the old GCYM mega controllers. Its assembly requires laser high-temperature processing research. The infinite cell component consumes 64 of the fork's 256M components. Cut silicon carbide and germanium-doped crystals into 64 wafers each in an EV cleanroom, then engrave and cut the patterned wafers into six IGBT or FPGA chips at IV. Ultra-fine grinding in the Nano Phagocytosis Plant supplies nanoscale niobium and zirconium.
+The super blast smelter uses 64 rotary hearth furnaces and 64 blast alloy smelters in place of the old GCYM mega controllers. Its assembly requires laser high-temperature processing research. Cut silicon carbide and germanium-doped crystals into 64 wafers each in an EV cleanroom, then engrave and cut the patterned wafers into six IGBT or FPGA chips at IV. Ultra-fine grinding in the Nano Phagocytosis Plant supplies nanoscale niobium and zirconium.
 
 Vacuum-freeze an ender pearl at 120 EU/t for 600 ticks, then arc-smelt it with 576 mB of blaze at 480 EU/t for 200 ticks to get a warped ender pearl. Core supplies the frozen intermediate in place of Torchmaster. The speeding pipe uses a normal tungsten steel fluid pipe inside the huge stainless steel pipe in place of Ad Astra's duct.
 
 The greenhouse samples the weakest skylight across its nine planting positions. Darkness blocks new work and resets progress at the next one-second check. Light levels 1 through 12 subtract ten ticks per second. The greenhouse is also a crafting ingredient for the incubator and large greenhouse.
+
+#### Infinite Cell Component
+
+The Infinite Cell Component is a crafting and research item. The Suprachronal Assembly Line needs 64 components. Scanning one gives 120 Data Storage points and it serves as the tier 11 data-testing input.
+
+Each component requires 64 of the AE2 fork's 256M components and 64 Creative Energy Cells among its assembly inputs. Surround a UV Field Generator with eight Dense Energy Cells to craft a Creative Energy Cell (Inert). The crafted version cannot power a network. Creative-menu copies still work. The pack's AE2 fork enforces this distinction through placement and dismantling.
 
 #### Processing tanks and pigment mixing
 
