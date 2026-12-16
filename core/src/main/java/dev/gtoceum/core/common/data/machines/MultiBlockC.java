@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockC.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,8 +7,10 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines and 33 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 5 machines and 31 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
+
+import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -492,6 +494,7 @@ public final class MultiBlockC {
             CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (2 * (m.getTier() - 1)), false, false))
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.CHEMICAL_VAPOR_DEPOSITION_RECIPES)
+            .parallelizableOverclock().recipeModifier(ProductionModifiers.CHEMICAL_DEPOSITION)
             .block(GTBlocks.CASING_PTFE_INERT)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("chemical_vapor_deposition").build())
@@ -514,6 +517,7 @@ public final class MultiBlockC {
             TierCasingParallelMultiblockMachine.createParallel(m -> 1L << (2 * (m.getTier() - 1)), GTORecipeDataKeys.GLASS_TIER))
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.PHYSICAL_VAPOR_DEPOSITION_RECIPES)
+            .parallelizableOverclock().recipeModifier(ProductionModifiers.PHYSICAL_DEPOSITION)
             .block(GTBlocks.PLASTCRETE)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("physical_vapor_deposition").build())

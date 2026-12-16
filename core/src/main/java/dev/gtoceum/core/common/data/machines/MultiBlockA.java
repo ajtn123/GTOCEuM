@@ -7,9 +7,11 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 machines, 80 builder calls and 1 other statement.
+// - Left out until what they use is ported: 3 machines, 75 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
+
+import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -160,6 +162,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> PLASMA_CONDENSER = multiblock("plasma_condenser", "等离子冷凝器",
             TierCasingMultiblockMachine.createMachine(GTORecipeDataKeys.GLASS_TIER))
+            .recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()
             .allRotation()
             .recipeTypes(GTORecipeTypes.PLASMA_CONDENSER_RECIPES)
             .perfectOCTooltips()
@@ -435,6 +438,7 @@ public final class MultiBlockA {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.LARGE_VOID_MINER_RECIPES)
             .recipeTypes(GTORecipeTypes.RANDOM_ORE_RECIPES)
+            .recipeModifier(ProductionModifiers.VOID_MINER)
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_void_miner").build())
@@ -455,6 +459,7 @@ public final class MultiBlockA {
             .recipeTypes(GTORecipeTypes.LARGE_CHEMICAL_RECIPES)
             .parallelizableTooltips()
             .perfectOCTooltips()
+            .recipeModifier(ProductionModifiers.coilDiscount(0.25))
             .block(GTBlocks.CASING_PTFE_INERT)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("chemical_plant").build())
@@ -662,6 +667,7 @@ public final class MultiBlockA {
             .recipeTypes(GTORecipeTypes.LASER_WELDER_RECIPES)
             .parallelizableTooltips()
             .perfectOCTooltips()
+            .recipeModifier(ProductionModifiers.LASER).perfectOverclock()
             .block(GTOBlocks.IRIDIUM_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("engraving_laser_plant").build())
@@ -1618,6 +1624,7 @@ public final class MultiBlockA {
             .recipeTypes(GTORecipeTypes.VACUUM_DRYING_RECIPES)
             .recipeTypes(GTORecipeTypes.DEHYDRATOR_RECIPES)
             .specialParallelizableTooltips()
+            .overclock(ProductionModifiers.DRYER)
             .block(GTOBlocks.RED_STEEL_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("vacuum_drying_furnace").build())

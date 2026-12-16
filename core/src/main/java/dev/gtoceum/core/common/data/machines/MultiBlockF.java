@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockF.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,8 +7,10 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 12 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 11 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
+
+import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -287,6 +289,7 @@ public final class MultiBlockF {
             .perfectOCTooltips()
             .laserTooltips()
             .recipeTypes(GTORecipeTypes.NANO_FORGE_RECIPES)
+            .recipeModifier(ProductionModifiers.SWARM).perfectOverclock()
             .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("swarm_core").build())

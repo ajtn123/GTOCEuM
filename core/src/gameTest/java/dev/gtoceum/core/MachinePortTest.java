@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
+
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
@@ -1259,7 +1261,27 @@ public final class MachinePortTest {
         helper.assertTrue(furnace.getCoilParallel() == 1L << (coil / 900), "The coil parallel doubles every 900 K");
         GTRecipe hot = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
                 .blastFurnaceTemp(coil + 1).duration(20).build();
-        helper.assertTrue(furnace.rejectRecipe(hot) == null, "The Vacuum Drying Furnace does not check temperatures");
+        helper.assertTrue(furnace.rejectRecipe(hot) == null, "Drying heat is checked by the recipe modifier");
+        var tooHot = GTORecipeTypes.VACUUM_DRYING_RECIPES.get().recipeBuilder(GtoceumCore.id("hot_drying"))
+                .blastFurnaceTemp(coil + 10000).duration(20).EUt(8).build();
+        helper.assertTrue(ProductionModifiers.DRYER.applyModifier(furnace, tooHot) == null,
+                "Drying furnace accepted an overheated job");
+        var welding = GTORecipeTypes.LASER_WELDER_RECIPES.get().recipeBuilder(GtoceumCore.id("laser_speed"))
+                .duration(100).EUt(32).build();
+        var precision = GTORecipeTypes.PRECISION_LASER_ENGRAVER_RECIPES.get()
+                .recipeBuilder(GtoceumCore.id("precision_speed")).duration(100).EUt(32).build();
+        helper.assertTrue(ProductionModifiers.LASER.applyModifier(furnace, welding).duration == 20
+                && ProductionModifiers.LASER.applyModifier(furnace, precision).duration == 100,
+                "Laser welder bonus leaked to precision engraving");
+        helper.assertTrue(ProductionModifiers.SWARM.applyModifier(furnace, precision).duration == 5
+                && precision.duration == 100, "Swarm multiplier mutated source recipe");
+        helper.assertTrue(ProductionModifiers.oreLimit(GTValues.ZPM - 1) == 1
+                && ProductionModifiers.oreLimit(GTValues.ZPM) == 1
+                && ProductionModifiers.oreLimit(GTValues.UV) == 4
+                && ProductionModifiers.oreLimit(GTValues.UHV) == 16, "Random ore parallel tiers");
+        helper.assertTrue(ProductionModifiers.depositionDuration(5400) == 0.8
+                && Math.abs(ProductionModifiers.depositionDuration(14400) - 0.32) < 1e-8
+                && ProductionModifiers.depositionDuration(23400) == 0.2, "CVD heat scaling and floor");
         furnace.checkTemperature(false);
         helper.assertTrue(furnace.rejectRecipe(hot) != null, "A checked machine refuses a recipe hotter than its coils");
         GTRecipe warm = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()

@@ -232,8 +232,42 @@ def without_space_controllers(text, fields):
     return text
 
 
+# Each mapping replaces one public GTOCore builder call. Apply the bonus before Modern's
+# normal overclock, or replace the overclock when the machine supplies its own algorithm.
+PRODUCTION_MODIFIERS = {
+    'CHEMICAL_PLANT': '.recipeModifier(ProductionModifiers.coilDiscount(0.25))',
+    'POLYMERIZATION_REACTOR': '.recipeModifier(ProductionModifiers.coilDiscount(0.5))',
+    'PHYSICAL_VAPOR_DEPOSITION': '.parallelizableOverclock().recipeModifier(ProductionModifiers.PHYSICAL_DEPOSITION)',
+    'CHEMICAL_VAPOR_DEPOSITION': '.parallelizableOverclock().recipeModifier(ProductionModifiers.CHEMICAL_DEPOSITION)',
+    'THERMO_PRESS': '.parallelizableOverclock().recipeModifier(ProductionModifiers.PRESS)',
+    'PLASMA_CONDENSER': '.recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()',
+    'ENGRAVING_LASER_PLANT': '.recipeModifier(ProductionModifiers.LASER).perfectOverclock()',
+    'LARGE_VOID_MINER': '.recipeModifier(ProductionModifiers.VOID_MINER)',
+    'VACUUM_DRYING_FURNACE': '.overclock(ProductionModifiers.DRYER)',
+    'SWARM_CORE': '.recipeModifier(ProductionModifiers.SWARM).perfectOverclock()',
+    'LARGE_NAQUADAH_REACTOR': '.overclock(ProductionModifiers.GENERATOR)',
+}
+
+
+def production_modifiers(text):
+    for field, replacement in PRODUCTION_MODIFIERS.items():
+        start = re.search(r'\b' + field + r'\s*=\s*multiblock\(', text)
+        if not start:
+            continue
+        end = text.index('.register();', start.end())
+        call = re.search(r'\.recipeModifiers?\(', text[start.end():end])
+        if not call:
+            raise ValueError(f'Expected recipe modifier for {field}')
+        pos = start.end() + call.start()
+        opening = call.group()
+        arg = pr.argument(text[pos:], opening)
+        text = text[:pos] + replacement + text[pos + len(opening) + len(arg) + 1:]
+    return text
+
+
 def port(source, index, known):
     text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
+    text = production_modifiers(text)
     if source in SPACE_CONTROLLERS:
         text = without_space_controllers(text, SPACE_CONTROLLERS[source])
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
@@ -483,6 +517,8 @@ def port(source, index, known):
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
+    if 'ProductionModifiers.' in text:
+        text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.ProductionModifiers')
     return text
 
 

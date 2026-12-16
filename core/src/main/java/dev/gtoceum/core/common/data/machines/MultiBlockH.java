@@ -7,8 +7,10 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 2 machines and 29 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 2 machines and 28 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
+
+import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -691,6 +693,7 @@ public final class MultiBlockH {
             .nonYAxisRotation()
             .parallelizableTooltips()
             .recipeTypes(GTORecipeTypes.THERMO_PRESSING_RECIPES)
+            .parallelizableOverclock().recipeModifier(ProductionModifiers.PRESS)
             .block(GTOBlocks.COMPRESSOR_CONTROLLER_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("thermo_press").build())

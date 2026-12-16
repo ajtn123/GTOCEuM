@@ -11,7 +11,9 @@ class MachineCoverageTest(unittest.TestCase):
         report = (docs / "core-port-machines.md").read_text(encoding="utf8")
         review = (docs / "machine-coverage.md").read_text(encoding="utf8")
         definitions, calls = report.split("## ")[1:3]
-        machines, methods = review.split("## ")[1:3]
+        sections = dict(section.split("\n", 1) for section in review.split("## ")[1:])
+        machines = sections["Machine decisions"]
+        methods = sections["Builder calls"]
         names = re.findall(r"`([A-Z0-9_]+)`", definitions)
         skipped = re.findall(r": \.([a-zA-Z]+)\(", calls)
         self.assertEqual(len(names), int(re.search(r"Machines \((\d+)\)", definitions)[1]))

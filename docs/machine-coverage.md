@@ -23,6 +23,23 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 | Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS`, `VOID_TRANSPORTER`, `NETHER_REACTOR_CORE` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
 | Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |
 
+## Restored production modifiers
+
+The converter maps 11 public GTOCore controller declarations to [ProductionModifiers](../core/src/main/java/dev/gtoceum/core/api/machine/multiblock/ProductionModifiers.java). These calls are absent from the skipped inventory below.
+
+| Controller | Behavior |
+| --- | --- |
+| Chemical plant and polymerization reactor | Each coil tier above Cupronickel saves 5% of base time and EU/t. The port interprets upstream’s 0.25 and 0.5 parameters as minimum multipliers. |
+| Physical and chemical vapor deposition | Physical duration scales by the inverse square root of glass tier. Chemical duration scales with coil temperature and stops at 20%. |
+| Thermo press and plasma condenser | Duration scales by 0.9 per hermetic tier or 1/1.1 per glass tier, respectively. |
+| Engraving laser plant | Normal engraving and welding use parallel hatches. Welding gets a fivefold speed bonus. Precision engraving stays single. |
+| Large void miner | Random ore parallel quadruples each tier above ZPM. Fixed recipes retain their normal behavior. |
+| Vacuum drying furnace | Vacuum drying uses Modern blast furnace heat checks and overclocking. Dehydration retains ordinary electrical overclocking. |
+| Swarm core | Nano forge jobs take 5% of base time before perfect overclocking. |
+| Large naquadah reactor | Fuel parallel is bounded by available fuel and the output voltage limit. |
+
+The private GTOLib implementation is unavailable. The coil floors and the large naquadah reactor’s output limit are port choices. Verify throughput against survival builds.
+
 ## Builder calls
 
 The table covers every skipped method in the converter report. Method names identify the review queue. A builder call can be redundant when a host implements the same behavior directly.
