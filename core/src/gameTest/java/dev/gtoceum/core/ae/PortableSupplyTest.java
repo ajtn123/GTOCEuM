@@ -146,14 +146,17 @@ final class PortableSupplyTest {
         var key = AEItemKey.of(bricks);
         inventory.setItem(1, new ItemStack(bricks, 5));
         var carried = AEItems.ISSUE_ITEM_CELL.stack();
-        inventory.setItem(2, carried);
+        var portable = new ItemStack(CoreAE.ISSUE_TERMINAL.get());
+        inventory.setItem(2, portable);
         var powered = equipped();
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) powered = EquippedCells.equip(player, powered);
         else inventory.setItem(3, powered);
         var first = StorageCells.getCellInventory(carried, null);
         var second = StorageCells.getCellInventory(powered, null);
-        h.assertTrue(!player.isCreative() && first.insert(key, 9, Actionable.MODULATE, SOURCE) == 9
-                        && second.insert(key, 7, Actionable.MODULATE, SOURCE) == 7
+        h.assertTrue(first.insert(key, 9, Actionable.MODULATE, SOURCE) == 9, "Seed issued cell");
+        portable.set(net.minecraft.core.component.DataComponents.CONTAINER,
+                net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(carried)));
+        h.assertTrue(!player.isCreative() && second.insert(key, 7, Actionable.MODULATE, SOURCE) == 7
                         && grid.insert(key, 11, Actionable.MODULATE, SOURCE) == 11
                         && AutobuildHelper.available(player, terminal, bricks, 64) == 32,
                 "Survival furnace needs 32 firebricks from inventory, two cells and ME");
@@ -170,7 +173,8 @@ final class PortableSupplyTest {
             player.setShiftKeyDown(false);
         }
         h.assertTrue(AutobuildHelper.available(player, terminal, bricks, 64) == 0
-                        && StorageCells.getCellInventory(carried, null).getAvailableStacks().isEmpty()
+                        && CoreAE.ISSUE_TERMINAL.get().getMenuHost(player, appeng.menu.locator.MenuLocators.forInventorySlot(2), null)
+                        .getInventory().getAvailableStacks().isEmpty()
                         && StorageCells.getCellInventory(powered, null).getAvailableStacks().isEmpty()
                         && grid.extract(key, 1, Actionable.SIMULATE, SOURCE) == 0,
                 "Autobuild did not charge all four sources exactly once");

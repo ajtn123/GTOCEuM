@@ -22,6 +22,11 @@ public final class CoreClientEvents {
     private CoreClientEvents() {}
 
     @SubscribeEvent
+    public static void monitors(appeng.client.api.renderer.parts.RegisterPartRendererEvent event) {
+        event.register(dev.gtoceum.core.ae.ExchangeStorageMonitor.class, new appeng.client.renderer.part.MonitorRenderer());
+    }
+
+    @SubscribeEvent
     public static void setupSearch(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         if (net.neoforged.fml.ModList.get().isLoaded("ae2")) event.enqueueWork(TerminalSearch::register);
     }

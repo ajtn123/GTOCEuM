@@ -26,7 +26,8 @@
   },
   "rewards": {
     "loot": [
-      "gtoceum_core:issue/item"
+      "gtoceum_core:issue/item",
+      "gtoceum_core:issue/terminal"
     ]
   }
 }

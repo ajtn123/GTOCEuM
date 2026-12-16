@@ -44,6 +44,12 @@ public final class GridLoginTest {
             var issued = AEItems.ISSUE_ITEM_CELL.stack();
             StorageCells.getCellInventory(issued, null).insert(AEItemKey.of(Items.BRICKS), 32,
                     Actionable.MODULATE, IActionSource.empty());
+            var terminal = new ItemStack(dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get());
+            terminal.set(net.minecraft.core.component.DataComponents.CONTAINER,
+                    net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(
+                            issued.copy(), AEItems.ISSUE_ITEM_CELL.stack(), AEItems.ISSUE_FLUID_CELL.stack(),
+                            AEItems.ISSUE_ITEM_CELL.stack(), AEItems.ISSUE_ITEM_CELL.stack())));
+            player.getInventory().setItem(6, terminal);
             player.getInventory().setItem(7, issued);
             player.getInventory().setItem(8, AEItems.ISSUE_FLUID_CELL.stack());
             if (player.getGameProfile().name().equals("GridEast")) {
@@ -79,6 +85,9 @@ public final class GridLoginTest {
             level.setBlockAndUpdate(new BlockPos(x * 16 + 8, 239, 328),
                     appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
         } else {
+            var drives = player.getInventory().getItem(6).get(net.minecraft.core.component.DataComponents.CONTAINER);
+            if (drives == null || java.util.stream.StreamSupport.stream(drives.nonEmptyItems().spliterator(), false).count() != 5)
+                throw new IllegalStateException("Missing installed cells on reconnect");
             var stack = player.getInventory().getItem(7);
             if (!stack.is(AEItems.ISSUE_ITEM_CELL.asItem())
                     || StorageCells.getCellInventory(stack, null).extract(AEItemKey.of(Items.BRICKS), 64,
@@ -117,6 +126,10 @@ public final class GridLoginTest {
                 instanceof appeng.menu.me.common.MEStorageMenu menu)) return;
         var player = event.getEntity();
         var id = player.getUUID();
+        if (menu.getType() == appeng.menu.me.items.CraftingTermMenu.TYPE) {
+            screens.replace(id, 3, 4);
+            return;
+        }
         boolean item = menu.getType() == appeng.menu.me.common.MEStorageMenu.PORTABLE_ITEM_CELL_TYPE;
         if (!item && menu.getType() != appeng.menu.me.common.MEStorageMenu.PORTABLE_FLUID_CELL_TYPE) return;
         boolean equipped = item == player.getGameProfile().name().equals("GridEast");
@@ -136,6 +149,12 @@ public final class GridLoginTest {
             server.halt(false);
             return;
         }
+        for (var online : server.getPlayerList().getPlayers()) {
+            if (screens.replace(online.getUUID(), 2, 3)) {
+                appeng.menu.MenuOpener.open(appeng.menu.me.items.CraftingTermMenu.TYPE, online,
+                        appeng.menu.locator.MenuLocators.forInventorySlot(6));
+            }
+        }
         if (visits.size() != 2) return;
         var owners = visits.keySet().iterator();
         var first = owners.next();
@@ -150,7 +169,7 @@ public final class GridLoginTest {
                 WirelessGrid.transfer(b, GTValues.LV, 334, false, now) != 333)
             throw new IllegalStateException("Second team balance");
         if (!returning) {
-            if (player == null || screens.get(first) != 2 || screens.get(second) != 2 || !player.connection.hasClientLoaded() ||
+            if (player == null || screens.get(first) != 4 || screens.get(second) != 4 || !player.connection.hasClientLoaded() ||
                     !server.getPlayerList().getPlayer(second).connection.hasClientLoaded()) return;
             if (++reading < 80) return;
             if (reloading == null) {
@@ -170,7 +189,7 @@ public final class GridLoginTest {
         if (player == null || visits.get(first) < 2) return;
         if (recovered == 0 && WirelessGrid.transfer(a, GTValues.LV, 701, false, now) != 700)
             throw new IllegalStateException("Lost or duplicated charge after login");
-        if (++recovered >= 100 && screens.get(first) == 2) {
+        if (++recovered >= 100 && screens.get(first) == 4) {
             GtoceumCore.LOGGER.info("Multiplayer grid reconnect passed");
             server.halt(false);
         }

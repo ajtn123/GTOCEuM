@@ -172,6 +172,7 @@ gtoceum_core:
     excluded: "Excluded %s from wildcard patterns"
     exclusions: "Excluded materials %s"
     included: "Allowed %s in wildcard patterns"
+    preferences: "Page %s/7 · First key per row wins. Left-click an item, right-click a fluid. Empty hand clears."
     interface_page: "ME Interface page %s/4"
     manage: "Manage patterns on this network"
     marked: "%s destinations · %s (%s)"
@@ -427,6 +428,13 @@ item:
     mars_data_chip: "Mars Data Chip"
     max_4a_wireless_energy_receive_cover: "MAX 4A ME Energy Receiver"
     max_wireless_energy_receive_cover: "MAX 1A ME Energy Receiver"
+    me_interface_ii_part: "ME Interface II (Cable Part)"
+    me_interface_iii_part: "ME Interface III (Cable Part)"
+    me_interface_iv_part: "ME Interface IV (Cable Part)"
+    me_interface_v_part: "ME Interface V (Cable Part)"
+    greytech_terminal: "GreyTech™ Standard Issue Crafting Terminal"
+    exchange_storage_monitor: "ME Exchange Storage Monitor"
+    me_pattern_content_sort_machine: "ME Pattern Content Access Terminal"
     me_2in1_terminal: "ME 2-in-1 Terminal"
     me_disk: "ME Storage Disk"
     mercury_data_chip: "Mercury Data Chip"
@@ -497,7 +505,7 @@ advancement:
     issue:
       workbench:
         title: "GreyTech™ Standard Issue"
-        description: "Get a crafting table to receive a portable item cell. It needs no charger."
+        description: "Get a crafting table to receive a crafting terminal and a portable item cell. Install cells in the five slots on the right."
       leather:
         title: "Extra pockets"
         description: "Carry four leather in one stack to receive another item cell."

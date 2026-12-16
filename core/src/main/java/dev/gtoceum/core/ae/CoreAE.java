@@ -52,6 +52,13 @@ public final class CoreAE {
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GtoceumCore.ID);
 
+    public static final Supplier<IssueTerminal> ISSUE_TERMINAL = ITEMS.registerItem("greytech_terminal",
+            p -> new IssueTerminal(p.stacksTo(1)));
+    public static final Supplier<PartItem<ExchangeStorageMonitor>> MONITOR = ITEMS.registerItem("exchange_storage_monitor",
+            p -> new PartItem<>(p, ExchangeStorageMonitor.class, ExchangeStorageMonitor::new));
+    public static final Supplier<PartItem<PatternContentTerminal>> CONTENT = ITEMS.registerItem("me_pattern_content_sort_machine",
+            p -> new PartItem<>(p, PatternContentTerminal.class, PatternContentTerminal::new));
+    static final List<Supplier<PartItem<TieredInterface.Part>>> INTERFACE_PARTS = new ArrayList<>();
     public static final Supplier<PartItem<DualTerminal>> DUAL = ITEMS.registerItem("me_2in1_terminal",
             p -> new PartItem<>(p, DualTerminal.class, DualTerminal::new));
     public static final Supplier<WirelessTerminalItem> WIRELESS = ITEMS.registerItem("wireless_facility_terminal",
@@ -118,6 +125,8 @@ public final class CoreAE {
             var block = BLOCKS.registerBlock(name, p -> new TieredInterface(p, index), BlockBehaviour.Properties::of);
             ITEMS.registerSimpleBlockItem(block);
             INTERFACES.add(block);
+            INTERFACE_PARTS.add(ITEMS.registerItem(name + "_part",
+                    p -> new PartItem<>(p, TieredInterface.Part.class, item -> new TieredInterface.Part(item, index))));
             INTERFACE_TYPES.add(ENTITIES.register(name, () -> {
                 var type = new BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>(
                         (pos, state) -> new TieredInterface.Entity(INTERFACE_TYPES.get(index).get(), pos, state), block.get());
@@ -150,6 +159,12 @@ public final class CoreAE {
         bus.addListener(CoreAE::capabilities);
         bus.addListener(ExtendedProviders::blocks);
         bus.addListener(ExtendedProviders::parts);
+        bus.addListener((appeng.api.parts.RegisterPartCapabilitiesEvent event) -> {
+            event.register(AECapabilities.GENERIC_INTERNAL_INV, (part, ctx) -> part.getInterfaceLogic().getStorage(), TieredInterface.Part.class);
+            event.register(AECapabilities.ME_STORAGE, (part, ctx) -> part.getInterfaceLogic().getInventory(), TieredInterface.Part.class);
+            event.register(AECapabilities.ME_STORAGE_INSERT, (part, ctx) -> part.getInterfaceLogic().getInsertInventory(), TieredInterface.Part.class);
+        });
+        appeng.api.networking.GridServices.register(PatternPreferences.class, PatternPreferences.class);
         bus.addListener(CoreAE::creative);
         bus.addListener(TerminalAction::register);
         NeoForge.EVENT_BUS.addListener(CoreAE::wirelessAccess);
@@ -174,6 +189,11 @@ public final class CoreAE {
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             PortableSupply.setup();
+            PatternPreferences.install();
+            for (var part : INTERFACE_PARTS) {
+                Upgrades.add(AEItems.CRAFTING_CARD, part.get(), 1);
+                Upgrades.add(AEItems.FUZZY_CARD, part.get(), 1);
+            }
             GridLinkables.register(WIRELESS.get(), WirelessTerminalItem.LINKABLE_HANDLER);
             for (var block : INTERFACES) {
                 Upgrades.add(AEItems.CRAFTING_CARD, block.get(), 1);

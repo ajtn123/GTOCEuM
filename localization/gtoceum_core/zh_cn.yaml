@@ -172,6 +172,7 @@ gtoceum_core:
     excluded: "已从通配符样板中排除 %s"
     exclusions: "已排除材料 %s"
     included: "已在通配符样板中允许 %s"
+    preferences: "第 %s/7 页 · 每行首个资源优先。左键物品，右键流体，空手清除。"
     interface_page: "ME 接口第 %s/4 页"
     manage: "管理网络中的样板"
     marked: "%s 个目标 · %s（%s）"
@@ -427,6 +428,13 @@ item:
     mars_data_chip: "火星数据芯片"
     max_4a_wireless_energy_receive_cover: "MAX 4A ME 能源接收器"
     max_wireless_energy_receive_cover: "MAX 1A ME 能源接收器"
+    me_interface_ii_part: "ME 接口 II（线缆部件）"
+    me_interface_iii_part: "ME 接口 III（线缆部件）"
+    me_interface_iv_part: "ME 接口 IV（线缆部件）"
+    me_interface_v_part: "ME 接口 V（线缆部件）"
+    greytech_terminal: "格雷科技™ 标准配发合成终端"
+    exchange_storage_monitor: "ME 交换存储监控器"
+    me_pattern_content_sort_machine: "ME 样板内容访问终端"
     me_2in1_terminal: "ME 2合1终端"
     me_disk: "ME 存储磁盘"
     mercury_data_chip: "水星数据芯片"
@@ -497,7 +505,7 @@ advancement:
     issue:
       workbench:
         title: "格雷科技™ 标准配发"
-        description: "获得工作台，领取无需充电的便携式物品元件。"
+        description: "获得工作台，领取合成终端和便携式物品元件。将元件放入终端右侧的五个插槽。"
       leather:
         title: "更多口袋"
         description: "携带一组至少四张皮革，领取额外的物品元件。"

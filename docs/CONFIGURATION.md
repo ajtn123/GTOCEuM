@@ -56,7 +56,6 @@ ME hatches and buses use the default `compat.ae2.meHatchEnergyUsage` of 4 AE/t. 
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
-| `device.oversize_interface_multiplier` | `16` | `4096` | Stock up to 262,144 planks or 16,384,000 mB of water per slot. Key types with their own multipliers keep those rates. |
 | `device.assembler_matrix_max_size` | `6` | `15` | The setting measures the distance between opposite corners on each axis. A span of 15 permits a 16 × 16 × 16 matrix including casing, which fits in one chunk when aligned. |
 
 ## ME Requester

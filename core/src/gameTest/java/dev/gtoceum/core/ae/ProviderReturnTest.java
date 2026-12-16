@@ -15,14 +15,10 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
-import appeng.helpers.InterfaceLogicHost;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
-import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -38,17 +34,6 @@ final class ProviderReturnTest {
         var log = AEItemKey.of(Items.OAK_LOG);
         var water = AEFluidKey.of(Fluids.WATER);
         var source = IActionSource.empty();
-        var interfacePos = pos.south(2);
-        helper.setBlock(interfacePos, BuiltInRegistries.BLOCK.getOptional(Identifier.parse("extendedae:oversize_interface"))
-                .orElseThrow());
-        var oversized = (InterfaceLogicHost) level.getBlockEntity(helper.absolutePos(interfacePos));
-        GtoceumCore.LOGGER.info("Oversize Interface stock limits: planks={} water={}",
-                oversized.getConfig().getMaxAmount(result), oversized.getConfig().getMaxAmount(water));
-        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
-            helper.assertTrue(oversized.getConfig().getMaxAmount(result) == 262144L &&
-                    oversized.getConfig().getMaxAmount(water) == 16384000L,
-                    "Staged ExtendedAE oversize interface multiplier");
-        }
         var pattern = PatternDetailsHelper.encodeProcessingPattern(
                 List.of(new GenericStack(log, 2)), List.of(new GenericStack(result, 8)));
         logic.getPatternInv().addItems(pattern);

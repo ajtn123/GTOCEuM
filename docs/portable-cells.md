@@ -8,15 +8,21 @@ Upstream [Stone Age progression](https://github.com/GregTech-Odyssey/GTOCore-Mai
 
 ## Personal rewards
 
-Each player earns four portable item cells and one portable fluid cell independently. Obtaining the item triggers the reward. The advancement tree shows the workbench first. The other milestones can be earned in any order.
+Each player earns a crafting terminal, four portable item cells and one portable fluid cell independently. Obtaining the item triggers the reward. The advancement tree shows the workbench first. The other milestones can be earned in any order.
 
 | Milestone | Personal reward |
 | --- | --- |
-| First workbench | Standard issue portable item cell |
+| First workbench | Standard issue crafting terminal and one portable item cell |
 | Hold four leather in one stack | Standard issue portable item cell |
 | First bronze ingot | Standard issue portable item cell |
 | First low-pressure steam machine or boiler | Standard issue portable fluid cell |
 | Brick kiln or primitive blast furnace controller | Standard issue portable item cell |
+
+## Standard issue crafting terminal
+
+Open the terminal and put up to five portable cells in the slots on the right. The terminal combines their inventories and saves the 3×3 crafting grid separately. Remove a cell to carry its contents away. Empty slots provide no storage. The terminal also works as a crafting table with no cells installed.
+
+Both issued and powered portable item and fluid cells fit. Powered transfers draw from the cell being used. A discharged cell stays removable. The terminal has no wireless link. Mounted item cells can supply the GregTech builder and use their own installed automation cards.
 
 ## Standard issue cells
 
@@ -61,6 +67,6 @@ Link the terminal to a wireless access point to use network stock. The network n
 
 ## Verification
 
-Run `verify-core gto_portable_cells` for cell limits, conversion and personal rewards. Run `verify-core ae_supply` for material order, cancellation, network access, pickup, attraction, restock and deposit. The disassembly checks sneak-use both in the air and on a block. An empty issued cell stays intact. The equivalent powered cell returns its registered components. The builder loads a primitive blast furnace through the terminal, then forms it with five loose firebricks, nine from the issued cell, seven from the powered cell and eleven from linked ME storage. In the pack the powered cell is equipped in Curios.
+Run `verify-core ae_interfaces` for the five slots, combined storage, powered transfers, saved crafting grid and removable cells. Run `verify-core gto_portable_cells` for cell limits, conversion and personal rewards. Run `verify-core ae_supply` for material order, cancellation, network access, pickup, attraction, restock and deposit. The disassembly checks sneak-use both in the air and on a block. An empty issued cell stays intact. The equivalent powered cell returns its registered components. The builder loads a primitive blast furnace through the terminal, then forms it with five loose firebricks, nine from the issued cell, seven from the powered cell and eleven from linked ME storage. In the pack the powered cell is equipped in Curios.
 
 The two-client *verify-logins* fixture binds the portable shortcuts to F22 and F23 in temporary client options. It sends clicks through Minecraft’s key mappings, opens the two screens, checks the actual server menu locators and verifies equipped contents after a live datapack reload and reconnect. Curios 15 leaves its replacement slot maps empty on reload. Core populates the empty maps before Curios synchronizes them. One client wears two matching item cells and also carries one. The other wears a fluid cell and carries a matching spare. The fixture leaves pack bindings unchanged.

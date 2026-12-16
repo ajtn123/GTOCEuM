@@ -82,7 +82,7 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu', 'jei-search', 'jei-crafting', 'jei-brewing',
+            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing',
                          *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
                 suffix = '-1080p' if full_hd else ''

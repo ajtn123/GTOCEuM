@@ -83,6 +83,7 @@ dependencies {
     gameTestCompileOnly packPin('modern-ui').dependency
     compileOnly packPin('just-enough-characters').dependency
     compileOnly packPin('bilingual-tooltips').dependency
+    compileOnly packPin('jei').dependency
     def inventory = packPin('inventory-essentials').dependency
     compileOnly inventory
     gameTestCompileOnly inventory

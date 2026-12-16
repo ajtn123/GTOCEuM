@@ -18,7 +18,7 @@ hash = "b7363293275c84cbcc43b0666f0ddd6e63857fd00052edf8c4bd5e4f85518c3c"
 
 [[files]]
 file = "config/extendedae-common.toml"
-hash = "784b401e236c98a87775135ca9f3466baba160ec826c9d2e26fe5af7c70f4e8e"
+hash = "654c89818897541db2b28debf3abe7fd7d35f4e8ab0f737884e563abb2e06cc5"
 
 [[files]]
 file = "config/fml.toml"
@@ -46,11 +46,11 @@ hash = "6af11f605a314572bbf0d3f9cfcfc3acca74ae3e1da931c45296281306bc8ae9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/greytech.json5"
-hash = "3cdbb2b4ad7bfb9a4f0425d2cd0aebc340689b0d55fc72f7b14157a0adc3e654"
+hash = "98450af4fa3cb1fda141450461416881ca7a98a479def738f667cfd9d76c2f51"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/greytech.json5"
-hash = "7414eb1a40d0fa5bc5b24bf0c289cb9a4fc0f9ea7698319a1308994e2325a8f9"
+hash = "cfc513132672446b3954b95bb8c537b480ec9ba9e92f21ce7c11c3f00ccfe81b"
 
 [[files]]
 file = "config/ftbultimine-server.json5"

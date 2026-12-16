@@ -8,7 +8,7 @@ The [survival route](survival-progression.md) separates fresh-world checks from 
 
 Both pack profiles passed the [fresh-world crafting check](survival-progression.md) on seeds 271828 and 314159.
 
-Five personal advancements award [GreyTech™ standard issue cells](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
+Five personal advancements award [GreyTech™ standard issue crafting equipment](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
 
@@ -20,7 +20,7 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and the stable staged pack passed 119 GameTests. Core emitted 10,098 recipe IDs. The stable pack retained 10,333 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The stable pack also derived 1,884 disassembly recipes after loading. These are counted separately from core recipe emissions. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and the stable staged pack passed 119 GameTests. Core emitted 10,108 recipe IDs. The stable pack retained 10,343 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The stable pack also derived 1,884 disassembly recipes after loading. These are counted separately from core recipe emissions. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
@@ -47,7 +47,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Research](research-audit.md) | The normal preset has 153 audited nodes. Extend the GreyTech chapter with guidance for the later unlocks. |
 | [Machine framework](core-port-machines.md) | The [machine review](machine-coverage.md) covers every skipped definition and builder method. Revisit optional trading, arcade games and client displays with the quest and UI work. |
 | [Recipe and content coverage](core-port-recipes.md) | See [recipe parity](recipe-parity.md) and [item behavior](item-coverage.md). Remaining optional content includes the deferred magic routes and unverified salvage sources. |
-| [AE2 and automation](core-ae.md) | The survival audit covers the eleven optional add-on outputs. Review [three terminal workflows and tiered cable parts](ae-addons.md#remaining-terminal-and-cable-parts), then test client disconnects during live jobs. |
+| [AE2 and automation](core-ae.md) | The survival audit covers the eleven optional add-on outputs. The [terminal workflows and tiered cable parts](ae-addons.md#terminals-and-cable-parts) have server tests. Test client disconnects during live jobs. |
 | [ME power and wireless systems](core-port.md#wireless-energy) | Combine the separate player login, chunk unload and optical load checks in longer release tests. |
 | [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
 | [Pack integrations](mod-integration.md) | Finish cross-mod recipes and replacement behavior. After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |

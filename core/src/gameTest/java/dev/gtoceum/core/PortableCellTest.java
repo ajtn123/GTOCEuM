@@ -103,6 +103,7 @@ final class PortableCellTest {
                 trigger.trigger(player, inv, stack);
             }
             h.assertTrue(player.getInventory().countItem(AEItems.ISSUE_ITEM_CELL.asItem()) == 4
+                    && inv.countItem(dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get()) == 1
                     && player.getInventory().countItem(AEItems.ISSUE_FLUID_CELL.asItem()) == 1,
                     "Incorrect personal reward count " + i);
         }

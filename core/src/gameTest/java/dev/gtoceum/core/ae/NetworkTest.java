@@ -120,6 +120,7 @@ public final class NetworkTest {
         var player = FakePlayerFactory.getMinecraft(level);
         var oak = AEItemKey.of(Items.OAK_PLANKS);
         var water = AEFluidKey.of(Fluids.WATER);
+        TerminalTest.check(helper);
         long[] scale = {4096L, 262144L, 16777216L, 1073741824L};
         for (int i = 0; i < scale.length; i++) {
             var pos = new BlockPos(3 + i * 3, 4, 5);
@@ -165,7 +166,7 @@ public final class NetworkTest {
         helper.runAfterDelay(30, () -> {
             var tile = (TieredInterface.Entity) level.getBlockEntity(helper.absolutePos(new BlockPos(3, 4, 5)));
             helper.assertTrue(tile.getMainNode().isActive(), "Interface joins an AE grid");
-            helper.succeed();
+            TerminalTest.active(helper);
         });
     }
 

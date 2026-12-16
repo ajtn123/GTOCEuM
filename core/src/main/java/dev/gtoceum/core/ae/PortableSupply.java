@@ -70,6 +70,11 @@ final class PortableSupply {
             var stack = inv.getItem(i);
             if (stack.getItem() instanceof PortableCellItem) {
                 add(result, player, stack, MenuLocators.forInventorySlot(i), card);
+            } else if (stack.getItem() instanceof IssueTerminal terminal) {
+                var host = player.containerMenu instanceof appeng.menu.AEBaseMenu menu
+                        && menu.getTarget() instanceof IssueTerminal.Host open && open.getItemStack() == stack
+                        ? open : terminal.getMenuHost(player, MenuLocators.forInventorySlot(i), null);
+                host.collect(result, card);
             }
         }
         CuriosIntegration.forEachStack(player, (type, index, stack) -> {
@@ -103,7 +108,7 @@ final class PortableSupply {
     }
 
     private static int store(ServerPlayer player, ItemStack stack, List<PortableCellMenuHost<?>> cells, boolean matching) {
-        if (stack.isEmpty() || stack.getItem() instanceof IBasicCellItem) return 0;
+        if (stack.isEmpty() || stack.getItem() instanceof IBasicCellItem || stack.getItem() instanceof IssueTerminal) return 0;
         var key = AEItemKey.of(stack);
         int before = stack.getCount();
         for (var host : cells) {

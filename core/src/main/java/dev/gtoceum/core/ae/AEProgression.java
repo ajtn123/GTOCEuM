@@ -32,9 +32,20 @@ public final class AEProgression {
     private AEProgression() {}
 
     static void add() {
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("exchange_storage_monitor"),
+                new ItemStack(CoreAE.MONITOR.get()), "ABA", 'A', CustomTags.MV_CIRCUITS, 'B', AEParts.STORAGE_MONITOR.asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("me_pattern_content_sort_machine"),
+                new ItemStack(CoreAE.CONTENT.get()), "ABA", "BCB", "DBD", 'A', GTItems.ROBOT_ARM_HV.asItem(),
+                'B', CustomTags.HV_CIRCUITS, 'C', com.gregtechceu.gtceu.common.data.GTBlocks.MACHINE_CASING_HV.asItem(),
+                'D', AEItems.BLANK_PATTERN.asItem());
         var circuits = java.util.List.of(CustomTags.EV_CIRCUITS, CustomTags.LuV_CIRCUITS, CustomTags.UV_CIRCUITS, CustomTags.UEV_CIRCUITS);
         for (int tier = 0; tier < CoreAE.INTERFACES.size(); tier++) {
             var block = CoreAE.INTERFACES.get(tier);
+            var part = CoreAE.INTERFACE_PARTS.get(tier).get();
+            VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), block.getId().withSuffix("_part"),
+                    new ItemStack(part), block.get().asItem());
+            VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), block.getId().withSuffix("_from_part"),
+                    new ItemStack(block.get()), part);
             var previous = tier == 0 ? AEBlocks.INTERFACE.asItem() : CoreAE.INTERFACES.get(tier - 1).get().asItem();
             VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), block.getId(),
                     new ItemStack(block.get()), " A ", "ACA", " A ", 'A', previous, 'C', circuits.get(tier));
@@ -128,6 +139,10 @@ public final class AEProgression {
         }
         result.put("ae2:inscriber/silicon_print", "laser_engraver/printed_silicon");
         result.put("extendedae:cutter/silicon_print", "laser_engraver/printed_silicon");
+        for (String path : java.util.List.of("ex_interface", "ex_interface_part", "interface_upgrade", "assembler/ex_interface"))
+            result.put("extendedae:" + path, "shaped/me_interface_ii");
+        for (String path : java.util.List.of("oversize_interface", "oversize_interface_part", "assembler/oversize_interface"))
+            result.put("extendedae:" + path, "shaped/me_interface_iii");
         result.put("extendedae:assembler/ex_pattern_provider", "shaped/ex_pattern_provider");
         result.put("extendedae:pattern_provider_upgrade", "shapeless/ex_pattern_provider_up");
         result.put("extendedae:me_packing_tape", "shaped/me_packing_tape");

@@ -149,7 +149,15 @@ final class ProgressionTest {
             checks.add("assembler/t" + ++tier + "_me_storage_core");
             checks.add("assembler/t" + tier + "_crafting_storage_core");
         }
-        for (var block : CoreAE.INTERFACES) checks.add("shaped/" + block.getId().getPath());
+        checks.add("shaped/exchange_storage_monitor");
+        checks.add("shaped/me_pattern_content_sort_machine");
+        for (var block : CoreAE.INTERFACES) {
+            checks.add("shaped/" + block.getId().getPath());
+            checks.add("shapeless/" + block.getId().getPath() + "_part");
+            checks.add("shapeless/" + block.getId().getPath() + "_from_part");
+        }
+        if (ModList.get().isLoaded("extendedae") && manager.byKey(ResourceKey.create(Registries.RECIPE,
+                Identifier.parse("extendedae:assembler/vacuum_interface"))).isEmpty()) failures.add("missing vacuum interface");
         for (var path : checks) {
             var holder = manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path)));
             if (holder.isEmpty()) {

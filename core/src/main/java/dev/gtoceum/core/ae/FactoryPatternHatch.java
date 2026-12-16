@@ -89,7 +89,8 @@ public final class FactoryPatternHatch extends CraftPatternHatch {
         var storage = getMainNode().getGrid().getStorageService().getInventory();
         for (int slot = 0; slot < SLOTS && space() >= 9; slot++) {
             if (threshold[slot] == 0) continue;
-            var details = PatternDetailsHelper.decodePattern(getPatternInventory().getStackInSlot(slot), getLevel());
+            var details = PatternDetailsHelper.decodePattern(
+                    PatternPreferences.resolve(getGrid(), getPatternInventory().getStackInSlot(slot)), getLevel());
             if (!(details instanceof IMolecularAssemblerSupportedPattern pattern)
                     || !(pattern.getPrimaryOutput().what() instanceof AEItemKey key)) continue;
             long stock = storage.extract(key, Long.MAX_VALUE, Actionable.SIMULATE, actionSource);

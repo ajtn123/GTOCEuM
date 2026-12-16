@@ -30,6 +30,7 @@ public final class GridLoginClient {
             if (PORT != 0) tick(PORT);
         }
     }
+    private static int driveTicks, driveReady;
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
     private static int skinIndex, skinTicks;
 
@@ -137,6 +138,7 @@ public final class GridLoginClient {
     private static void checkInventory(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
         var mc = Minecraft.getInstance();
         cellStep = 0;
+        driveTicks = driveReady = 0;
         var config = yalter.mousetweaks.Main.config;
         if (config.lmbTweakWithoutItem || !config.lmbTweakWithItem || !config.rmbTweak || !config.wheelTweak) {
             throw new AssertionError("Mouse Tweaks gesture configuration");
@@ -179,14 +181,29 @@ public final class GridLoginClient {
                 if (++cellStep == 4) GtoceumCore.LOGGER.info("Portable cell screens passed");
             }
         }
-        if (cellStep == 4 && mc.screen == null && mc.player != null) {
+        if (cellStep == 4 && mc.screen instanceof appeng.client.gui.me.common.MEStorageScreen<?> terminal) {
+            var drives = terminal.getMenu().getSlots(appeng.menu.SlotSemantics.STORAGE_CELL);
+            if (drives.size() != 5 || drives.stream().anyMatch(slot -> !slot.hasItem() || slot.x < 170)
+                    || drives.getLast().y - drives.getFirst().y != 72) {
+                if (++driveTicks > 120) throw new AssertionError("Missing right-hand portable cell panel "
+                        + drives.stream().map(s -> s.x + "," + s.y + " " + s.getItem()).toList());
+                return;
+            }
+            if (++driveReady == 10 && attempts == 1) capture(mc, "issue-terminal");
+            if (driveReady == 16) {
+                terminal.onClose();
+                cellStep++;
+            }
+            return;
+        }
+        if (cellStep == 5 && mc.screen == null && mc.player != null) {
             var file = dev.ftb.mods.ftbquests.client.ClientQuestFile.getInstance();
             if (file == null) return;
             var task = file.getTask(0x4700000000000206L);
             if (!(task instanceof dev.gtoceum.core.integration.ftb.ResearchTask)) return;
             task.client().onButtonClicked(task, null, true);
             cellStep++;
-        } else if (cellStep == 5 && mc.screen instanceof dev.gtoceum.core.client.ResearchScreen tree) {
+        } else if (cellStep == 6 && mc.screen instanceof dev.gtoceum.core.client.ResearchScreen tree) {
             var search = tree.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
                     .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow();
             String database = dev.gtoceum.core.api.research.ResearchNode.require("data_base").title().getString();
