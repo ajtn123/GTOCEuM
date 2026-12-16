@@ -649,6 +649,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uev_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_arc_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_cluster.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_dehydrator.json
+src/main/resources/assets/gtoceum_core/blockstates/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_loom.json
@@ -704,6 +705,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uhv_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_arc_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_cluster.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_dehydrator.json
+src/main/resources/assets/gtoceum_core/blockstates/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_loom.json
@@ -1643,6 +1645,7 @@ src/main/resources/assets/gtoceum_core/items/uev_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/items/uev_arc_generator.json
 src/main/resources/assets/gtoceum_core/items/uev_cluster.json
 src/main/resources/assets/gtoceum_core/items/uev_dehydrator.json
+src/main/resources/assets/gtoceum_core/items/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/items/uev_laminator.json
 src/main/resources/assets/gtoceum_core/items/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uev_loom.json
@@ -1698,6 +1701,7 @@ src/main/resources/assets/gtoceum_core/items/uhv_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/items/uhv_arc_generator.json
 src/main/resources/assets/gtoceum_core/items/uhv_cluster.json
 src/main/resources/assets/gtoceum_core/items/uhv_dehydrator.json
+src/main/resources/assets/gtoceum_core/items/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/items/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uhv_loom.json
@@ -4303,6 +4307,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uev_dehydrator/part_
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_dehydrator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_dehydrator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_dehydrator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_laminator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_laminator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_laminator/part_1.json
@@ -4455,6 +4460,7 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uhv_dehydrator/part_
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_dehydrator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_dehydrator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_dehydrator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_laminator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_laminator/part_1.json
@@ -5925,6 +5931,7 @@ src/main/resources/assets/gtoceum_core/models/item/uev_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uev_arc_generator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_cluster.json
 src/main/resources/assets/gtoceum_core/models/item/uev_dehydrator.json
+src/main/resources/assets/gtoceum_core/models/item/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/uev_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uev_loom.json
@@ -5980,6 +5987,7 @@ src/main/resources/assets/gtoceum_core/models/item/uhv_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_arc_generator.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_cluster.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_dehydrator.json
+src/main/resources/assets/gtoceum_core/models/item/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_loom.json

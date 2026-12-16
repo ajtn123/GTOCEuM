@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockD.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 4 machines and 54 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 3 machines and 57 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -641,6 +641,51 @@ public final class MultiBlockD {
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/fission_reactor_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition>[] FUSION_REACTOR = registerTieredMultis("fusion_reactor", tier -> "核聚变反应堆控制电脑 MK-" + FormattingUtil.toRomanNumeral(tier - 5),
+            FusionReactorMachine::new, (tier, builder) -> builder
+                    .allRotation()
+                    .langValue("Fusion Reactor Computer MK %s".formatted(FormattingUtil.toRomanNumeral(tier - 5)))
+                    .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
+                    .overclock(FusionReactorMachine::recipeModifier)
+                    .perfectOCTooltips()
+                    .block(() -> (tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get())
+                    .structure(definition -> {
+                        var casing = blocks((tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get());
+                        return Structure.root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                                .aisle("###############", "######OGO######", "###############")
+                                .aisle("######ICI######", "####GGAAAGG####", "######ICI######")
+                                .aisle("####CC###CC####", "###EAAOGOAAE###", "####CC###CC####")
+                                .aisle("###C#######C###", "##EKEG###GEKE##", "###C#######C###")
+                                .aisle("##C#########C##", "#GAE#######EAG#", "##C#########C##")
+                                .aisle("##C#########C##", "#GAG#######GAG#", "##C#########C##")
+                                .aisle("#I###########I#", "OAO#########OAO", "#I###########I#")
+                                .aisle("#C###########C#", "GAG#########GAG", "#C###########C#")
+                                .aisle("#I###########I#", "OAO#########OAO", "#I###########I#")
+                                .aisle("##C#########C##", "#GAG#######GAG#", "##C#########C##")
+                                .aisle("##C#########C##", "#GAE#######EAG#", "##C#########C##")
+                                .aisle("###C#######C###", "##EKEG###GEKE##", "###C#######C###")
+                                .aisle("####CC###CC####", "###EAAOGOAAE###", "####CC###CC####")
+                                .aisle("######ICI######", "####GGAAAGG####", "######ICI######")
+                                .aisle("###############", "######OSO######", "###############")
+                                .build())
+                                .symbols(Symbols.create()
+                                        .where('S', controller(definition))
+                                        .where('G', blocks(GTBlocks.FUSION_GLASS.get()).or(casing))
+                                        .where('E', casing.or(
+                                                blocks(INPUT_ENERGY.getBlockRange(tier, GTValues.UEV).toArray(Block[]::new))
+                                                        .setMinGlobalLimited(1).setPreviewCount(16)))
+                                        .wherePart('C', casing)
+                                        .where('K', blocks((tier == GTValues.UHV ? GTOBlocks.ADVANCED_FUSION_COIL : GTOBlocks.FUSION_COIL_MK2).get()))
+                                        .where('O', casing.or(abilities(EXPORT_FLUIDS)))
+                                        .where('A', air())
+                                        .where('I', casing.or(abilities(IMPORT_FLUIDS).setMinGlobalLimited(2)))
+                                        .where('#', any()))
+                                .build();
+                    })
+                    .hasTESR(true)
+                    .register(),
+            GTValues.UHV, GTValues.UEV);
 
     private static final int KUANGBIAO_CROSS_RECIPE = 6;
     private static final int[][] KUANGBIAO_2_ERASED = { { 22, 0, 7 }, { 22, 0, 8 }, { 22, 0, 9 }, { 23, 0, 7 } };

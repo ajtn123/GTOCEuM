@@ -292,6 +292,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_high_fusion"), MachinePortTest::checkHighFusion);
             tests.register(GtoceumCore.id("gto_primitive_hatch"), MachinePortTest::checkPrimitiveHatch);
             tests.register(GtoceumCore.id("gto_irradiation"), MachinePortTest::checkIrradiation);
             tests.register(GtoceumCore.id("gto_fishing_ground"), MachinePortTest::checkFishingGround);
@@ -2592,6 +2593,35 @@ public final class MachinePortTest {
     }
 
     /** The Brick Kiln forms from bricks and runs the brick furnace recipes without energy. */
+    private static void checkHighFusion(GameTestHelper helper) {
+        var taranium = recipe(helper, "fusion_reactor/taranium_rich_liquid_helium_4_plasma");
+        var infinity = recipe(helper, "fusion_reactor/infinity");
+        for (int tier : List.of(GTValues.UHV, GTValues.UEV)) {
+            var reactor = (com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine)
+                    form(helper, MultiBlockD.FUSION_REACTOR[tier].get(),
+                            new BlockPos(tier == GTValues.UHV ? 15 : 42, 4, 25));
+            helper.assertTrue(reactor.isFormed() && reactor.getTier() == tier,
+                    "Fusion ring " + tier + " " + reactor.getDefaultPatternState().getErrors());
+            var buffer = reactor.getTrait(com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer.class);
+            long capacity = tier == GTValues.UHV ? 1_280_000_000L : 2_560_000_000L;
+            helper.assertTrue(buffer != null && buffer.getEnergyCapacity() == capacity,
+                    "16 fusion inputs should store " + capacity + ", got " + (buffer == null ? -1 : buffer.getEnergyCapacity()));
+            var sample = tier == GTValues.UHV ? taranium : infinity;
+            long startup = sample.data.getLongOr("eu_to_start", 0);
+            buffer.changeEnergy(startup - 1);
+            helper.assertTrue(reactor.doModifyRecipe(sample.copy()) == null && buffer.getEnergyStored() == startup - 1,
+                    "A short startup charge must remain available");
+            buffer.changeEnergy(1);
+            if (tier == GTValues.UHV)
+                helper.assertTrue(reactor.doModifyRecipe(infinity.copy()) == null && buffer.getEnergyStored() == startup,
+                        "MK IV cannot run the MK V recipe");
+            helper.assertTrue(reactor.doModifyRecipe(sample.copy()) != null && buffer.getEnergyStored() == 0 &&
+                    reactor.doModifyRecipe(sample.copy()) != null && buffer.getEnergyStored() == 0,
+                    "A hot ring should pay startup once " + sample.id);
+        }
+        helper.succeed();
+    }
+
     private static void checkPrimitiveHatch(GameTestHelper helper) {
         var furnace = (com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveBlastFurnaceMachine)
                 form(helper, GTMultiMachines.PRIMITIVE_BLAST_FURNACE.get(), new BlockPos(3, 2, 2));

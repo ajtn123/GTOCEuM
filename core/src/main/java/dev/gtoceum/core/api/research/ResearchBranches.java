@@ -103,7 +103,7 @@ final class ResearchBranches {
         var TokamakFusionReactor4 = ResearchNode.register("tokamak_fusion_reactor4", 3, 256 * 20 * 2400L, 0.92f,
                 () -> itemKey(GTMultiMachines.FUSION_REACTOR[UV].asItem()), ResearchPoints.EMPTY, TokamakFusionReactor3);
         var TokamakFusionReactor5 = ResearchNode.register("tokamak_fusion_reactor5", 4, 512 * 20 * 4800L, 0.92f,
-                () -> itemKey(GTOBlocks.FUSION_CASING_MK4.asItem()), ResearchPoints.EMPTY, TokamakFusionReactor4);
+                () -> itemKey(MultiBlockD.FUSION_REACTOR[UHV].asItem()), ResearchPoints.EMPTY, TokamakFusionReactor4);
         var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 0, 32 * 20 * 20L, 1.0f,
                 () -> "item/gtceu:iv_field_generator", ResearchPoints.EMPTY);
         var CrystalTechMainframe = ResearchNode.register("crystal_tech_mainframe", 1, 32 * 20 * 240L, 0.92F,

@@ -296,6 +296,14 @@ def port(source, index, known):
         text = text.replace('TierCasingCrossRecipeMultiblockMachine.createParallel(MachineUtils::getHatchParallel,',
                             'TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(),')
     if source == 'machines/MultiBlockD.java':
+        # The normal fusion ring uses the native controller, its own overclock and the two pack casing sets.
+        text = text.replace('FusionCasings.getCasingState(tier)',
+                            '(tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get()')
+        text = text.replace('FusionCasings.getCoilState(tier)',
+                            '(tier == GTValues.UHV ? GTOBlocks.ADVANCED_FUSION_COIL : GTOBlocks.FUSION_COIL_MK2).get()')
+        text = text.replace('TraceabilityPredicate casing =', 'var casing =')
+        text = text.replace('.recipeModifiers(FusionReactorMachine::recipeModifier)',
+                            '.overclock(FusionReactorMachine::recipeModifier)')
         text = text.replace('GTOPredicates.fissionComponent()',
                             'blocks(GTOBlocks.FISSION_FUEL_COMPONENT.get(), GTOBlocks.FISSION_COOLER_COMPONENT.get()).setPreviewCount(1)')
         text = text.replace('.or(Predicates.blocks(ManaMachine.MANA_AMPLIFIER_HATCH.get()).setMaxGlobalLimited(1)))', ')')

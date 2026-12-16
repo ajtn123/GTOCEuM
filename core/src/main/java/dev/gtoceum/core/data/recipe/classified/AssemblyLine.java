@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 11 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 9 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1755,6 +1755,23 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("energy_io9")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uev_fusion_reactor"))
+                .inputItems(GTOBlocks.FUSION_COIL_MK2.asItem(), 4)
+                .inputItems(CustomTags.UIV_CIRCUITS, 16)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_60K, 8)
+                .inputItems(GTOItems.UNSTABLE_STAR, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Seaborgium, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 16)
+                .inputItems(GTOItems.NM_CHIP, 64)
+                .inputItems(GTOItems.NM_CHIP, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.Enderite, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTOMaterials.Mithril, 2304)
+                .outputItems(MultiBlockD.FUSION_REACTOR[GTValues.UEV].asItem())
+                .EUt(1966080)
+                .duration(1000)
+                .addCondition(new ResearchCondition(ResearchNode.require("tokamak_fusion_reactor5")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uhv_energy_input_hatch"))
                 .inputItems(GTMachines.HULL[GTValues.UHV].asItem())
@@ -1985,6 +2002,22 @@ final class AssemblyLine {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("uhv_fusion_reactor"))
+                .inputItems(GTOBlocks.ADVANCED_FUSION_COIL.asItem(), 4)
+                .inputItems(CustomTags.UEV_CIRCUITS, 16)
+                .inputItems(GTOItems.SPACE_COOLANT_CELL_30K, 8)
+                .inputItems(GTItems.GRAVI_STAR, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Orichalcum, 16)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 16)
+                .inputItems(GTOItems.NM_CHIP, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.RutheniumTriniumAmericiumNeutronate, 32)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTMaterials.Europium, 2304)
+                .outputItems(MultiBlockD.FUSION_REACTOR[GTValues.UHV].asItem())
+                .EUt(491520)
+                .duration(1000)
+                .addCondition(new ResearchCondition(ResearchNode.require("tokamak_fusion_reactor4")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dimensionally_transcendent_plasma_forge"))
                 .inputItems(TagPrefix.frameGt, GTOMaterials.BlackTitanium, 16)

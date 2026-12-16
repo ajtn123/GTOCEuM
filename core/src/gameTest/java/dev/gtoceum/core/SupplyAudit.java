@@ -435,7 +435,7 @@ final class SupplyAudit {
 
     private record Amount(Set<String> choices, int quantity, int chance, int maxChance) {}
 
-    private record Requirements(String machine, long voltage, long amperage, int duration,
+    private record Requirements(String machine, long voltage, long amperage, int duration, long startupEU,
                                 List<String> conditions, List<Amount> inputs, List<Amount> outputs) {}
 
     private static Requirements requirements(GTRecipe recipe) {
@@ -458,7 +458,7 @@ final class SupplyAudit {
                 dev.gtoceum.core.common.recipe.condition.ResearchCondition research
                 ? "research/" + research.node().getSerializedName() : condition.getClass().getSimpleName()).toList();
         return new Requirements(recipe.getType().id.toString(), energy.voltage(), energy.amperage(),
-                recipe.duration, conditions, input, output);
+                recipe.duration, recipe.data.getLongOr("eu_to_start", 0), conditions, input, output);
     }
 
     private static void writeReport(String file, Object report) {

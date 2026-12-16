@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:uhv_fusion_reactor",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/fusion_casing_mk4"
+    }
+  }
+}

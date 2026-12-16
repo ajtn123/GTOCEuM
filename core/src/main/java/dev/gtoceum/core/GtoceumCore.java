@@ -2,6 +2,8 @@
 package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.EventPriority;
@@ -72,6 +74,8 @@ public final class GtoceumCore {
         GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
+        FusionReactorMachine.registerFusionTier(GTValues.UHV, "MKIV");
+        FusionReactorMachine.registerFusionTier(GTValues.UEV, "MKV");
         dev.gtoceum.core.common.data.AdvancedParallelHatches.init();
         dev.gtoceum.core.api.space.SatelliteCenter.init();
         dev.gtoceum.core.api.space.ElevatorMachines.init();

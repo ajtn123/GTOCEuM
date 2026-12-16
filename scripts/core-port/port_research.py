@@ -14,12 +14,11 @@ ROOTS = """DataCenter ScanStation DataStorageIteration ChemicalPlantEnvironmentC
 
 
 def discovery(target):
-    # The normal pack has no organ equipment or UHV fusion controller. Use related, craftable
+    # The normal pack has no organ equipment. Use related, craftable
     # components for those optional discounts. Keep separate targets for the two bioware nodes.
     alternatives = {
         'GTOOrganItems.tierOrgan(OrganType.HEART, OrganTier.PROTOTYPE)': 'GTOItems.BIOWARE_PROCESSOR',
         'GTOItems.BIO_CARDIOMYOCYTE_CLUSTER': 'GTOItems.SMD_CAPACITOR_BIOWARE',
-        'MultiBlockD.FUSION_REACTOR[UHV]': 'GTOBlocks.FUSION_CASING_MK4',
     }
     target = alternatives.get(target, target)
     optional = {

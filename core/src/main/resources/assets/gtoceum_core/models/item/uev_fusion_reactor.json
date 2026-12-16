@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uev_fusion_reactor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/fusion/fusion_casing_mk5"
+  }
+}
