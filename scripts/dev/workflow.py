@@ -116,7 +116,8 @@ def verify_space(run, dev, seed, start_only=False):
             shutil.copytree(run / 'server' / folder, server / folder)
         shutil.copyfile(eula, server / 'eula.txt')
         (server / 'server.properties').write_text(
-            f'server-ip=127.0.0.1\nserver-port=0\nlevel-seed={seed}\nview-distance=3\nsimulation-distance=3\n')
+            f'server-ip=127.0.0.1\nserver-port=0\nlevel-seed={seed}\n'
+            'view-distance=3\nsimulation-distance=3\npause-when-empty-seconds=-1\n')
         if start_only:
             text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_start=true'], name)
             for line in text.splitlines():
