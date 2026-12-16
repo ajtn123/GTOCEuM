@@ -1,4 +1,22 @@
-# Upstream sync · 2026-12-15
+# Upstream references
+
+## Reference refresh · 2026-12-16
+
+The local archive covers all 24 public GregTech-Odyssey repositories and `wanggugu197/Ars-Meteorites`. The snapshot under `local/original/upstream-20261216T093107Z.json` records 130 branches and 1,442 tags. Git retains the corresponding objects under `refs/archive/20261216T093107Z/` in each clone. The archive is local and excluded from Git. See [checkout pins and required versions](core-port.md#references) and run `./dev.ps1 refs` to check the active references offline.
+
+| Source | Current reference | Change since the previous snapshot or sync |
+| --- | --- | --- |
+| GTOCore-Main `0.6.0` | [`a5e871ef`](https://github.com/GregTech-Odyssey/GTOCore-Main/compare/66e57625...a5e871ef) | Processing plants apply the power amplifier before calculating parallelism. ME storage now uses an explicit unlimited-capacity check when displaying bytes. The transfer tooltip and EMI search formatting changed. |
+| GregTech Odyssey pack `0.6.0` | [`3105973d`](https://github.com/GregTech-Odyssey/GregTech-Odyssey/compare/e54e069...3105973d) | Japanese and Russian translations and pack indexes changed. The bundled GTOCore JAR remains 26.10.5. |
+| Applied Energistics 2 GTO `gto` | [`9e82ac258`](https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/compare/477e6ca8e...9e82ac258) | Portable cell inventory clicks now perform insertion on the server. Review this when implementing [portable cells](portable-cells.md). The version remains 15.2612.7. |
+| GregTech Modern GTO `gto` | [`024293f73`](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/024293f73) | Unchanged. Only [the steam pressure branch](https://github.com/GregTech-Odyssey/GregTech-Modern/tree/21040850e) moved in this repository. |
+| GregTech Modern `1.21` | [`69ff62085`](https://github.com/GregTechCEu/GregTech-Modern/compare/0eb58d28e...69ff62085) | Ten additional commits cover registration, HPCA screens, predicates, spoilage, depleted vein markers and other fixes. Review applicability to the 26.1.2 fork separately. |
+
+The upstream AE2 `26.1`, ModularUI `1.21.1`, Better P2P `1.21`, Ars Meteorites `1.21.1` and both Stellaris branches still match the revisions below. Ars Nouveau [main](https://github.com/baileyholl/Ars-Nouveau/tree/079d8996f) and [1.21.x](https://github.com/baileyholl/Ars-Nouveau/tree/8f0faf35e) are available for comparison. The [licensed base](forks/ars-nouveau.md#asset-terms) stays at 5.4.1.
+
+This refresh updated reference checkouts and tracking branches only. The following sync record describes the earlier changes actually incorporated in the port.
+
+## Gameplay sync · 2026-12-15
 
 The projects target Minecraft 26.1.2 and NeoForge. The table records the source tips reviewed in this pass. The forks contain adapted changes, so a reviewed revision does not imply merge ancestry or full feature parity.
 
@@ -13,7 +31,7 @@ The projects target Minecraft 26.1.2 and NeoForge. The table records the source 
 | Ars Meteorites | [1.21.1](https://github.com/wanggugu197/Ars-Meteorites/tree/9e8daee4) | No separate fork | `435acc79` already uses this source. Upstream master targets Minecraft 1.20.1. |
 | Far Orbits | [Stellaris stable](https://github.com/st0x0ef/stellaris-2.0/tree/5e24ac5d) and [development](https://github.com/st0x0ef/stellaris-2.0/tree/99a574b4) | Pack-specific addon | `9c1bf53` targets both profiles. Neither reference moved. |
 
-## Differences to preserve
+### Differences to preserve
 
 - GTOCore-Main pins GregTech 26.12.5. This pass also includes the ore cache fix from 26.12.6. The GTO coil-label removal targets EMI's duplicate parameter rows. The local recipe viewer does not register those rows. The provider search change updates private GTOLib to `81f4034a`, whose implementation was unavailable.
 - GregTech 1.21 moved dynamic data injection into new handlers. The 26.1.2 port retains its registry and reload hooks. Its generated tags and circuit ordering incorporate the compatible behavior changes. ModularUI keeps its render-state pipeline and compatibility callbacks.
@@ -21,7 +39,7 @@ The projects target Minecraft 26.1.2 and NeoForge. The table records the source 
 - Ars Nouveau stays on the [licensed base](forks/ars-nouveau.md#asset-terms). Later upstream code and art have different terms. Ars and AE2 keep their own game profiles instead of sharing one cross-mod identity.
 - Better P2P retains the port's card modes and permission checks. The newer upstream collapsible screen, bulk selection and network merge controls remain outside this sync. Protocol 3 requires the same Better P2P build on both sides. The optional JAR remains separate from default staging.
 
-## Verification
+### Verification
 
 All 250 GregTech GameTests, 7 ModularUI tests, 32 focused AE2 tests and 17 tooling tests passed. Core and both pack profiles passed 91 GameTests each. The stable and development reloads retained 6,749 and 6,751 recipe IDs respectively, with three known diagnostics per profile. GregTech's coverage agent still warns about the size of Minecraft's Blocks initializer. This run did not exercise the client screens.
 

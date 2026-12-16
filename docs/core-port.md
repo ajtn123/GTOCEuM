@@ -6,25 +6,28 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 | Source | Revision | License | Use |
 | --- | --- | --- | --- |
-| GTOCore-Main | `66e57625` (2026-12-15) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
+| GTOCore-Main | `a5e871ef` (2026-12-16) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
 | GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `local/original/GTOCore` |
 | GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
-| GregTech Odyssey pack | `e54e069` (2026-12-14) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
+| GregTech Odyssey pack | `3105973d` (2026-12-15) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
 GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
 
-GTOCore-Main `66e57625` pins the following dependencies. The [upstream sync record](UPSTREAM.md) also tracks newer fork revisions. The checkouts under `local/original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
+[GTOCore-Main `a5e871ef`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef142a6b9abab1f035a211ebb2c1fecfbb/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
 
-The converters read the source checkout's Git revision for generated headers. Older handwritten ports retain their original revision. This refresh adds three material definitions. The four new cola recipes remain in the omission report until their ingredients and output items are available.
-
-| Reference | Version | Revision |
+| Reference | Version required by GTOCore-Main | Checkout revision |
 | --- | --- | --- |
-| GregTech Modern GTO | 26.12.5 | `a3953069d` |
-| GTOUtils | 26.12.1 | `cac009b` |
-| GTORenders | 26.12.1 | `dd110d8` |
-| Applied Energistics 2 GTO | 15.2612.7 | `477e6ca8e` |
-| ExtendedAE GTO | 1.2612.5 | `f8da417` |
-| Ars Nouveau GTO | 4.12.30 | `afc394d` |
+| GregTech Modern GTO | 26.12.5 (`a3953069d`) | `024293f73` (26.12.6) |
+| GTOUtils | 26.12.1 | `cac009b37` |
+| GTORenders | 26.12.1 | `dd110d827` |
+| DataSyncLib | 26.11.4 | `eefdaa036` |
+| RecipeSearch | 26.8.4 | `3f0a1e778` |
+| Applied Energistics 2 GTO | 15.2612.7 | `9e82ac258` |
+| ExtendedAE GTO | 1.2612.5 | `f8da417e4` |
+| Ars Nouveau GTO | 4.12.30 | `afc394de5` |
+| Botania GTO | 457.2611.6 | `7f6b7a7e69` (500.2611.6, [separate behavior review](forks/botania.md)) |
+
+Converters record their actual source revision when generating files. Existing port headers retain their provenance. The 26.1.2 pack and local forks keep their own build versions.
 
 The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
 

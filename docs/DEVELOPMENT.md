@@ -14,7 +14,7 @@ The command publishes ModularUI and GregTech to Maven Local, builds AE2, Better 
 | --- | --- |
 | `status` | Inventory counts and leading omissions. Machine counts use generated blockstates. |
 | `port-diff HEAD^` | Compare the working tree with a commit containing converter reports. Defaults to HEAD. |
-| `refs` | Compare local reference checkouts with documented pins without fetching. |
+| `refs` | Compare the 12 [documented checkouts](core-port.md#references) with local Git HEADs without fetching. The [upstream record](UPSTREAM.md) distinguishes updated references from ported changes. |
 | `diagnose local/dev/verify-pack.log` | Summarize tests, recipe counts, conflicts and errors with line numbers. |
 | `check-tools` | Run Python tests and check converter totals, resources, research translations and Java notices. |
 

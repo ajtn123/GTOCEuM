@@ -7,8 +7,8 @@ Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. Port Ars Nouveau unde
 | Reference | Use |
 | --- | --- |
 | Upstream Ars Nouveau 5.4.1 at `9f77918` | Base of the standalone `26.1.2` branch in `mods/ars-nouveau`. This Minecraft 1.21.1 NeoForge revision uses LGPLv3 and precedes the asset license change. [Pinned source and license](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918ff2de65f1b7b7ea18a27daf6da544098c) |
-| Ars Nouveau GTO Edition 4.12.29 at `dd90ba32` | Ported `1.20` behavior reference for GTO's mechanics and integrated AE2 storage. [GTO Edition reference](ars-nouveau-gto.md#references) |
-| Published `26.1.2-gto` at `f33a3c902` | The pack stages GTO Edition alongside the pinned mods. This branch owns the GTO mechanics and optional AE2 Source integration. [Local staging list](../../scripts/local-mods.json) |
+| Ars Nouveau GTO Edition 4.12.30 at `afc394de5` | Ported `1.20` behavior reference for GTO's mechanics and integrated AE2 storage. [GTO Edition reference](ars-nouveau-gto.md#references) |
+| Local `26.1.2-gto` build | The pack stages GTO Edition alongside the pinned mods. This branch owns the GTO mechanics and optional AE2 Source integration. [Local staging list](../../scripts/local-mods.json) |
 
 ## Port order
 

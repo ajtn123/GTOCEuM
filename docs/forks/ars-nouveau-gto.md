@@ -6,6 +6,7 @@ Rebuild the deliberate gameplay changes of Ars Nouveau GTO Edition against the s
 
 | Revision | Use |
 | --- | --- |
+| [GTO Edition 4.12.30 at `afc394de5`](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/tree/afc394de5) | Current `1.20` behavior reference and GTOCore-Main dependency. |
 | GTO Edition 4.12.29 at `dd90ba32e38db01f43dbb24b045133ef5c090d72` | Previous reference on the `1.20` branch, verified against the Git remote on December 10, 2026. This is the original behavior reference. [Pinned commit](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/commit/dd90ba32e38db01f43dbb24b045133ef5c090d72) · [Gameplay notes](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/GTO_CHANGES.md) |
 | Upstream Ars Nouveau 4.12.7 at `2c74064b` | GTO's branch point. Differences between this revision and standalone 5.4.1 can come from upstream. |
 | Standalone `26.1.2` at `2ce779fce`, based on 5.4.1 at `9f77918` | Target APIs, recipes, behavior, and shared data generation. [Standalone port](ars-nouveau.md) |

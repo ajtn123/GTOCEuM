@@ -14,25 +14,35 @@ CHECKOUTS = {
     "GregTech Odyssey pack": "GregTech-Odyssey",
     "GregTech Modern GTO": "GregTech-Modern",
     "GTOUtils": "GTOUtils",
+    "GTORenders": "GTORenders",
+    "DataSyncLib": "DataSyncLib",
+    "RecipeSearch": "RecipeSearch",
+    "Botania GTO": "Botania-gto",
     "Applied Energistics 2 GTO": "Applied-Energistics-2-gto",
     "ExtendedAE GTO": "ExtendedAE-GTO-Edition",
     "Ars Nouveau GTO": "Ars-Nouveau-gto",
 }
-PATTERNS = (
-    re.compile(r"\| (GTOCore-Main|GTOCore|GregTech Odyssey pack) \| `([0-9a-f]+)`"),
-    re.compile(r"\| (GregTech Modern GTO|GTOUtils|Applied Energistics 2 GTO|ExtendedAE GTO|Ars Nouveau GTO) \| [^|]+ \| `([0-9a-f]+)`"),
-)
+PIN = re.compile(r"`([0-9a-f]{7,40})`")
 
 
 def references():
     refs = {}
     for line in DOC.read_text(encoding="utf-8").splitlines():
-        for pattern in PATTERNS:
-            match = pattern.match(line)
-            if match:
-                name, pin = match.groups()
-                refs[name] = {"name": name, "path": "local/original/" + CHECKOUTS[name], "pin": pin}
-                break
+        if not line.startswith("| "):
+            continue
+        columns = [cell.strip() for cell in line.strip("|").split("|")]
+        name = columns[0]
+        if name not in CHECKOUTS:
+            continue
+        # The source table has four columns. The dependency table ends with
+        # the checkout revision, even if the required version pins an older commit.
+        cell = columns[1] if len(columns) == 4 else columns[-1]
+        match = PIN.match(cell)
+        if match:
+            refs[name] = {"name": name, "path": "local/original/" + CHECKOUTS[name], "pin": match[1]}
+    missing = CHECKOUTS.keys() - refs.keys()
+    if missing:
+        raise ValueError(f"Missing checkout revisions in {DOC}: {sorted(missing)}")
     return list(refs.values())
 
 
