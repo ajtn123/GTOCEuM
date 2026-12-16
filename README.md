@@ -30,7 +30,7 @@ The first build downloads and recompiles Minecraft. If NeoForm reports a write e
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and packaged loader config into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, and GTOCEuM Lib. The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, and GTOCEuM Lib. The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1

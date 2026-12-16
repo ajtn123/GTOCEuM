@@ -35,6 +35,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Recipe and content coverage](core-port-recipes.md) | Compare GregTech loaders, port deliberate changes, fill conditions, modifiers and high-tier component chains, and resolve missing tags and recipe conflicts. Cover special items, blocks, batteries, armour and covers with custom behavior. |
 | [AE2 and automation](core-ae.md) | Review optional add-on recipes and cable parts. The tiered block interfaces accept long stock quantities. |
 | [ME power and wireless systems](core-port.md#wireless-energy) | Combine the separate player login, chunk unload and optical load checks in longer release tests. |
+| [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester, Modular Routers and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
 | [Pack integrations](mod-integration.md) | Finish cross-mod recipes, replacement behavior and optional integration checks. |
 | Player experience | Write original quests and rewards, connect progression to JEI and Jade, show running jobs, and finish localization, models and effects. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |

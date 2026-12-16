@@ -278,6 +278,18 @@ public final class PortSmokeTest {
     // GTOCore's fluids, buckets, effects and damage types, and what Gelid Cryotheum and Blazing Pyrotheum do to mobs.
     // GTOCore's own recipes, ported by scripts/core-port/port_recipes.py and added through GregTech's addon hook.
     private static void checkRecipes(GameTestHelper helper) {
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            var ae = appeng.core.AEConfig.instance();
+            helper.assertTrue(ae.getChannelMode() == appeng.api.networking.pathing.ChannelMode.INFINITE &&
+                    !ae.isMatterCanonBlockDamageEnabled() && !ae.isTinyTntBlockDamageEnabled(),
+                    "Staged AE2 channel and block damage settings");
+            var gt = com.gregtechceu.gtceu.config.ConfigHolder.INSTANCE;
+            helper.assertTrue(gt.compat.ae2.meHatchEnergyUsage == 1.0 &&
+                    !gt.recipes.hardAdvancedIronRecipes && gt.recipes.enchantedTools &&
+                    !gt.machines.requireGTToolsForBlocks && !gt.machines.shouldWeatherOrTerrainExplosion &&
+                    gt.machines.dualChamberPressurizationMode == 2 && gt.machines.orderedAssemblyLineItems &&
+                    !gt.machines.orderedAssemblyLineFluids, "Staged GregTech recipe, machine and ME settings");
+        }
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
         long ported = recipes.getRecipes().stream()

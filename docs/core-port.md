@@ -711,7 +711,7 @@ GT EU follows the connected AE2 grid. Use ME cable or adjacent ME ports. A Quant
 
 #### Migrating an existing factory
 
-Existing block IDs and the controller's saved EU remain in place. Attach ME cable to each storage controller, dynamo hatch, energy hatch and Eye of Harmony. Each machine node requires a channel. The receiver cover draws through the exposed AE node on the adjacent block facing the cover. Standalone GT cables attach to the front of an interface. The former dimension repeater is now an ME Energy Monitor. Its old link settings have no effect. Replace interdimensional links with an AE2 bridge.
+Existing block IDs and the controller's saved EU remain in place. Attach ME cable to each storage controller, dynamo hatch, energy hatch and Eye of Harmony. Each machine node requests a channel. The [pack defaults](CONFIGURATION.md) allow unlimited channels and set ME hatch idle draw to 1 AE/t. The receiver cover draws through the exposed AE node on the adjacent block facing the cover. Standalone GT cables attach to the front of an interface. The former dimension repeater is now an ME Energy Monitor. Its old link settings have no effect. Replace interdimensional links with an AE2 bridge.
 
 1. Power the ME network with conventional AE power or put an ME Grid Power Supply on a network with a charged array. The optional supply converts up to 512 EU per tick to AE power at 1 EU per AE. It can draw from a channelled array while the grid boots. Fractional AE stays in its saved buffer. An empty network still needs external startup power.
 2. Feed a generator into an ME EU Input Interface or install an ME Dynamo Hatch on a multiblock. The input interface accepts up to 16 A at MAX voltage. The previous interface loss has been removed.

@@ -1,8 +1,36 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/ae2-client.toml"
+hash = "599e84be43524c4eca612252573fb65905c2970900e2c35480643b02e4e144f0"
+
+[[files]]
+file = "config/ae2-common.toml"
+hash = "40551339a4c6980d9745882562f2e4308602548d1fe384ef9c0bcb47bf0bc196"
+
+[[files]]
+file = "config/extendedae-common.toml"
+hash = "0c03cc0052ddf3c62ed6771d5c53b5723a9dbc27497cb61b3db3e336bbd5adc5"
+
+[[files]]
 file = "config/fml.toml"
 hash = "b0e94f971134dd50b081452ee60adc44a485d3149052aea2fb43f0ac3e767cc8"
+
+[[files]]
+file = "config/gtceu.yaml"
+hash = "c5c302ac443f3dc7baedb60c75ce67f8e90dd000eaa79d5f3843b83040fa7f28"
+
+[[files]]
+file = "config/merequester-common.toml"
+hash = "51a5d5d059b5ba100bfa45c61bd00bc2b1ef5bca23b51b35e2bdde8f7c995057"
+
+[[files]]
+file = "config/modularrouters-common.toml"
+hash = "d114d7427771dfbbb0a1d30836b840bc85ab208feece82e031404d689efb9bb7"
+
+[[files]]
+file = "config/solcarrot-server.toml"
+hash = "17ab672484f751ee427c3adda4717a40ad3c65a32a9f9117c8cffbef7219ae7c"
 
 [[files]]
 file = "mods/advancementdisable.pw.toml"

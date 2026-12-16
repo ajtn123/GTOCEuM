@@ -24,17 +24,26 @@ if ($StellarisDev) {
 }
 $cache = (New-Item -ItemType Directory -Force (Join-Path $workspace 'local/pack-downloads')).FullName
 $index = Get-Content -LiteralPath (Join-Path $pack 'index.toml') -Raw
-$loaderConfig = Join-Path $pack 'config/fml.toml'
-$loaderEntry = [regex]::Match($index, '(?m)^file = "config/fml\.toml"\r?\nhash = "([0-9a-f]{64})"\r?$')
-if ($loaderEntry.Success -ne (Test-Path -LiteralPath $loaderConfig -PathType Leaf)) {
-    throw 'Pack loader configuration differs from the index. Run packwiz refresh first.'
+# Only copy paths discovered under the pack's config tree. Check both missing and unindexed files.
+$configRoot = Join-Path $pack 'config'
+$configHashes = @{}
+foreach ($entry in [regex]::Matches($index, '(?m)^file = "(config/[^"\\]+)"\r?\nhash = "([0-9a-f]{64})"\r?$')) {
+    $configHashes.Add($entry.Groups[1].Value, $entry.Groups[2].Value)
 }
-if ($loaderEntry.Success) {
-    $loaderHash = (Get-FileHash -LiteralPath $loaderConfig -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($loaderHash -cne $loaderEntry.Groups[1].Value) {
-        throw 'Pack index hash mismatch for config/fml.toml'
+$configFiles = @(
+    if (Test-Path -LiteralPath $configRoot -PathType Container) {
+        foreach ($file in Get-ChildItem -LiteralPath $configRoot -Recurse -File -Force) {
+            $relative = [IO.Path]::GetRelativePath($pack, $file.FullName).Replace('\', '/')
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($configHashes[$relative] -cne $hash) {
+                throw "Unindexed or modified pack file $relative. Run packwiz refresh first."
+            }
+            $configHashes.Remove($relative)
+            $relative
+        }
     }
-}
+)
+if ($configHashes.Count) { throw "Missing indexed config files: $($configHashes.Keys -join ', ')" }
 $modEntries = [regex]::Matches($index, '(?m)^file = "(mods/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
 $mods = foreach ($entry in $modEntries) {
     $entryPath = Join-Path $pack $entry.Groups[1].Value
@@ -149,9 +158,10 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath $localMod.Path -Destination $destination
     }
-    if ($loaderEntry.Success) {
-        $config = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/config")).FullName
-        Copy-Item -LiteralPath $loaderConfig -Destination $config
+    foreach ($relative in $configFiles) {
+        $target = Join-Path $runRoot "$run/$relative"
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $pack $relative) -Destination $target
     }
 }
 Write-Output $runRoot
