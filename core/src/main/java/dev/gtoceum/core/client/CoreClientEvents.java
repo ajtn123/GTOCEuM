@@ -22,6 +22,11 @@ public final class CoreClientEvents {
     private CoreClientEvents() {}
 
     @SubscribeEvent
+    public static void setupSearch(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) event.enqueueWork(TerminalSearch::register);
+    }
+
+    @SubscribeEvent
     public static void mapButton(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post event) {
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) StarMapScreen.addButton(event);
     }
