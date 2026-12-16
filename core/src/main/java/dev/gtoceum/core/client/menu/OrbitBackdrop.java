@@ -12,7 +12,6 @@ import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class OrbitBackdrop {
-    private static final long START = System.nanoTime();
     private static final RenderPipeline ORBIT = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
             .withLocation(GtoceumCore.id("pipeline/orbit"))
             .withFragmentShader(GtoceumCore.id("core/orbit"))
@@ -25,9 +24,8 @@ public final class OrbitBackdrop {
         event.registerPipeline(ORBIT);
     }
 
-    public static void draw(GuiGraphicsExtractor graphics) {
-        // World time stops in menus. Pass a shared 12-minute clock in the quad's RGB bytes.
-        int millis = (int) (((System.nanoTime() - START) / 1_000_000L) % 720_000);
-        graphics.fill(ORBIT, 0, 0, graphics.guiWidth(), graphics.guiHeight(), 0xff000000 | millis);
+    public static void draw(GuiGraphicsExtractor graphics, int width, int height, int millis) {
+        // Pass the animation clock to the fragment shader in the quad's RGB bytes.
+        graphics.fill(ORBIT, 0, 0, width, height, 0xff000000 | millis);
     }
 }

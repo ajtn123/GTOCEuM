@@ -51,7 +51,7 @@ public final class MenuFragment extends Fragment implements ScreenCallback {
         menu.host = new SimpleScreen(menu, menu, null, parent.getTitle()) {
             @Override
             public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-                if (!paused) OrbitBackdrop.draw(graphics);
+                if (!paused) extractPanorama(graphics, partialTick);
             }
         };
         if (paused) menu.pauseActions(mc, parent);

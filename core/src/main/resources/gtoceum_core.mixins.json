@@ -13,7 +13,7 @@
   "client": [
     "BilingualTranslationLoaderMixin",
     "ClientLanguageMixin",
-    "LevelLoadingScreenMixin",
+    "PanoramaMixin",
     "ModelProviderMixin",
     "ExistingFileHelperMixin"
   ],
