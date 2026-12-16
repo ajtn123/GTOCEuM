@@ -21,13 +21,13 @@ This is a navigation aid. See the linked plans for design decisions and implemen
 - Core mixes generated and handwritten files under `core/src/main/`. Check the header for the converter. Machine declarations live in `common/data/machines`, implementations in `common/machine`, generated recipes in `data/recipe` and conversion scripts in [scripts/core-port](../scripts/core-port/).
 - Generated resources are kept under source sets such as `mods/gregtech-modern/src/generated/resources/`; check the owning build before editing generated output.
 - `pack/` is the packwiz manifest and index. `scripts/stage-pack.ps1` stages selected pinned and local mod builds into `local/pack-runs/`.
-- `local/` and `original/` are ignored workstation and reference checkouts. They are not project source. Port references and revisions are recorded in [core-port](core-port.md).
+- Git ignores `local/`, including the reference checkouts in `local/original/`. Port references and revisions are recorded in [core-port](core-port.md).
 - [Localization](../localization/README.md) covers language resources. The core bundles `localization/gtoceum_core` at build time.
 
 ## References and submodules
 
 - `.gitmodules` declares dependency forks including GregTech Modern, ModularUI, AE2, Ars Nouveau, BetterP2P, Ars Meteorites and Far Orbits. Their paths under `mods/` are submodules.
-- Reference checkouts under `original/` inform ports but are ignored by Git. Consult the relevant fork or port plan for revisions and license requirements before reusing code or assets.
+- Reference checkouts under `local/original/` inform ports but are ignored by Git. Consult the relevant fork or port plan for revisions and license requirements before reusing code or assets.
 - The repository [AGENTS.md](../AGENTS.md) and [license notes](../lib/README.md#licensing) govern porting and attribution.
 
 ## Far Orbits

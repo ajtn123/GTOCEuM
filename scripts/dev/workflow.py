@@ -205,14 +205,16 @@ def check_verification(report, xml, selected, pack):
 
 
 def port(command):
-    if not (ROOT / 'original/GTOCore-Main/src/main/java/com/gtocore').is_dir():
-        raise ValueError("Missing original/GTOCore-Main checkout. See docs/core-port.md.")
+    reference = 'local/original/GTOCore-Main'
+    if not (ROOT / reference / 'src/main/java/com/gtocore').is_dir():
+        raise ValueError(f"Missing {reference} checkout. See docs/core-port.md.")
+
     def convert(script, *args):
         output = logged(PYTHON + [str(PORT / (script + '.py')), *args], script)
         for line in output.splitlines()[-2:]:
             print(line[:200])
 
-    inputs = ('original/GTOCore-Main', 'core')
+    inputs = (reference, 'core')
     if command == 'port-all':
         convert('port_space_ores', *inputs)
         convert('port_space_fluids', *inputs)

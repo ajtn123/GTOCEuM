@@ -6,14 +6,14 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 | Source | Revision | License | Use |
 | --- | --- | --- | --- |
-| GTOCore-Main | `66e57625` (2026-12-15) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `original/GTOCore-Main` |
-| GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `original/GTOCore` |
+| GTOCore-Main | `66e57625` (2026-12-15) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
+| GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `local/original/GTOCore` |
 | GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
 | GregTech Odyssey pack | `e54e069` (2026-12-14) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
 GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
 
-GTOCore-Main `66e57625` pins the following dependencies. The [upstream sync record](UPSTREAM.md) also tracks newer fork revisions. The checkouts under `original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
+GTOCore-Main `66e57625` pins the following dependencies. The [upstream sync record](UPSTREAM.md) also tracks newer fork revisions. The checkouts under `local/original/` supply behavior references. The 26.1.2 pack and fork builds keep their own versions.
 
 The converters read the source checkout's Git revision for generated headers. Older handwritten ports retain their original revision. This refresh adds three material definitions. The four new cola recipes remain in the omission report until their ingredients and output items are available.
 
@@ -239,7 +239,7 @@ The names, which also name each type's default recipe category, come from GTOCor
 
 The recipe and machine converters compile intermediate Java sources in `core/build/port-recipes/src`. They request English compiler diagnostics so the conversion rules also work on localized JDKs. They write the converted loaders and machine definitions to the main source tree after the last compile round succeeds.
 
-The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-preset recipes from the project root with `python -I scripts/core-port/port_ae.py original/GTOCore-Main core`. The script reuses the general converter and writes only `GeneratedAERecipes.java`. Handwritten machine recipes and the list of upstream shortcuts live in `AEProgression.java`.
+The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-preset recipes from the project root with `python -I scripts/core-port/port_ae.py local/original/GTOCore-Main core`. The script reuses the general converter and writes only `GeneratedAERecipes.java`. Handwritten machine recipes and the list of upstream shortcuts live in `AEProgression.java`.
 
 `scripts/core-port/port_recipes.py` ports GTOCore's own recipe loaders (`data/recipe/`) into `dev.gtoceum.core.data.recipe`. `CoreRecipeLoader` runs them in GTOCore's order from `CoreGTAddon.addRecipes`, after GregTech's loaders and before recycling. The script:
 - points imports to the classes on core's compile classpath, which `scripts/core-port/classpath.init.gradle` prints. GTOLib's helpers become the core's stand-ins: `RLUtils`, `RegistriesUtils` and `TagUtils` in `dev.gtoceum.core.utils`, and `GTORules` in `dev.gtoceum.core.config`. `GTORules` holds only the rules the recipes read, fixed at GTOCore's default normal preset. It also writes `GTORecipeDataKeys`;

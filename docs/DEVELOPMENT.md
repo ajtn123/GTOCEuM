@@ -58,7 +58,7 @@ The pack workflow replaces the Stellaris pin only in `local/pack-runs/<index has
 
 ## Regenerate
 
-Check `.\dev.ps1 refs` and the [source revision](core-port.md) first. The converters read `original/GTOCore-Main`. Save any manual work in generated directories first.
+Check `.\dev.ps1 refs` and the [source revision](core-port.md) first. The converters read `local/original/GTOCore-Main`. Save any manual work in generated directories first.
 
 - `port-machines` regenerates machines, runs data generation and copies owned models. The copy step clears the scratch directory `core/src/generated`.
 - `port-recipes` regenerates recipes and research branches.

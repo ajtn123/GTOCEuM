@@ -16,7 +16,7 @@ To add a language, add a file named for its Minecraft language code, such as `ja
 `gtoceum_core/en_us.json` and `zh_cn.json` are generated, so editing them by hand loses the edit at the next run. Change the source or `gen_lang.py` instead, then rerun it:
 
 ```sh
-python -I scripts/core-port/gen_lang.py original/GTOCore-Main core
+python -I scripts/core-port/gen_lang.py local/original/GTOCore-Main core
 ```
 
 The script reads GTOCore's sources and generated language files. [Language files](../docs/core-port.md#language-files) describes what comes from where.

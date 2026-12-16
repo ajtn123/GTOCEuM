@@ -29,4 +29,4 @@ The GTO fork directly uses DataSyncLib to serialize cover settings and synchroni
 
 The standalone `26.1.2.4` server GameTest passed with GTOCEuM core and Building Gadgets alone. It checked the five gadget items, the Template Manager, and all six crafting recipes. The same JAR also loaded in the staged full server and client profiles. Tool behavior, AE2 patterns, and the newer GTO fork's integrations require gameplay checks. No pack pins changed during the investigation.
 
-The GTO fork is under `original/BuildingGadgets2-gto` and regular `v26.1.2.4` source is under `local/building-gadgets-reference`. The standalone run log is `local/building-gadgets-verification/standalone-gametest.log`.
+The GTO fork is under `local/original/BuildingGadgets2-gto` and regular `v26.1.2.4` source is under `local/building-gadgets-reference`. The standalone run log is `local/building-gadgets-verification/standalone-gametest.log`.

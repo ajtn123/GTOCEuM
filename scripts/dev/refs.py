@@ -31,7 +31,7 @@ def references():
             match = pattern.match(line)
             if match:
                 name, pin = match.groups()
-                refs[name] = {"name": name, "path": "original/" + CHECKOUTS[name], "pin": pin}
+                refs[name] = {"name": name, "path": "local/original/" + CHECKOUTS[name], "pin": pin}
                 break
     return list(refs.values())
 

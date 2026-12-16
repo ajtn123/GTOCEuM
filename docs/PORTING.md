@@ -1,6 +1,6 @@
 # Porting lookup
 
-The behavior reference is `original/GTOCore-Main`. GTOLib is private. See [the port plan](core-port.md) for versions and decisions.
+The behavior reference is `local/original/GTOCore-Main`. GTOLib is private. See [the port plan](core-port.md) for versions and decisions.
 
 ## Common equivalents
 

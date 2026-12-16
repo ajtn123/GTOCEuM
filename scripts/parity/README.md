@@ -12,7 +12,7 @@ These tools check the GTO gameplay port on `mods/gregtech-modern` (`26.1.2-gto`)
 
 The references are Minecraft 1.20.1 Forge builds. They need a JDK 17 and a JDK 21, for example Microsoft's OpenJDK zips unpacked in `local/tools`. Pass both to Gradle with `-Porg.gradle.java.installations.paths=<jdk21>,<jdk17>`. Upstream 1.7.0's Gradle also has to run on the JDK 21 (`JAVA_HOME`).
 
-1. Add a worktree of `original/GregTech-Modern` under `local/`: `gto-reference` at the GTO edition's commit, or `gtm-1.7-reference` at `5c18ed93`.
+1. Add a worktree of `local/original/GregTech-Modern` under `local/`: `gto-reference` at the GTO edition's commit, or `gtm-1.7-reference` at `5c18ed93`.
 2. Copy the matching `ParityDump.java` to `src/main/java/com/gregtechceu/gtceu/utils/dev/` and apply `build.patch`. The patch adds the `parityDump` run. For the GTO edition it also drops Just Enough Characters, a client mod that stops the server from loading.
 3. Run `gradlew runParityDump` with the JDK paths, then copy `build/parity` to `local/parity/<name>`.
 
