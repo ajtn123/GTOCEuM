@@ -14,18 +14,21 @@ ROOTS = """DataCenter ScanStation DataStorageIteration ChemicalPlantEnvironmentC
 
 
 def discovery(target):
-    # Some items have not been ported yet. Keep the exact discovery key so that a missing item never
-    # discounts work via a placeholder. The full computation path is still valid.
+    # The normal pack has no organ equipment or UHV fusion controller. Use related, craftable
+    # components for those optional discounts. Keep separate targets for the two bioware nodes.
+    alternatives = {
+        'GTOOrganItems.tierOrgan(OrganType.HEART, OrganTier.PROTOTYPE)': 'GTOItems.BIOWARE_PROCESSOR',
+        'GTOItems.BIO_CARDIOMYOCYTE_CLUSTER': 'GTOItems.SMD_CAPACITOR_BIOWARE',
+        'MultiBlockD.FUSION_REACTOR[UHV]': 'GTOBlocks.FUSION_CASING_MK4',
+    }
+    target = alternatives.get(target, target)
     optional = {
-        'GTOOrganItems.tierOrgan(OrganType.HEART, OrganTier.PROTOTYPE)': 'gtoceum_core:prototype_heart',
         'EPPItemAndBlock.EX_ASSEMBLER': 'extendedae:ex_molecular_assembler',
         'GTAEMachines.ME_PATTERN_BUFFER': 'gtceu:me_pattern_buffer',
         'GTAEMachines.ME_PATTERN_BUFFER_PROXY': 'gtceu:me_pattern_buffer_proxy',
         'GTOAEParts.Pattern_Content_Access_Terminal.get()': 'gtoceum_core:me_2in1_terminal',
         'GTOItems.IV_DRONE': 'gtoceum_core:iv_drone',
-        'MultiBlockD.FUSION_REACTOR[UHV]': 'gtoceum_core:uhv_fusion_reactor',
         'MultiBlockA.VOID_MINER': 'gtoceum_core:void_miner',
-        'MultiBlockA.STELLAR_FORGE': 'gtoceum_core:stellar_forge',
         'GCYMMachines.LARGE_ASSEMBLER': 'gtceu:large_assembler',
         'SpaceMultiblock.LARGE_EXPANDABLE_SPACE_STATION_CORE_MODULE.asItem()': 'gtoceum_core:large_expandable_space_station_core_module',
     }

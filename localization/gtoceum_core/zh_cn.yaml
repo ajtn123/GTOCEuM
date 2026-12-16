@@ -261,6 +261,12 @@ gtoceum_core:
     unknown: "%s（等级 %s）未发现"
     workspace: "需要相邻的已供电轨道空间站对接舱"
   tree:
+    parent: "前置科技 %s"
+    parents_pending: "请先完成未解锁的前置科技"
+    points_pending: "请提交缺少的研究点数"
+    work: "基础算力 %s CWU · 扫描后 %s CWU"
+    record: "用%s记录此配方，再放入数据仓"
+    command: "使用 /gto_research tree 查看队伍进度"
     all: "所有科技"
     cancel: "取消任务"
     carrier: "载体 %s"

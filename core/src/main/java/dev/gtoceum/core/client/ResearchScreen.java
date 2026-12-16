@@ -52,8 +52,7 @@ public final class ResearchScreen extends Screen {
     }
 
     private static Component name(ResearchNode n) {
-        return Component.translatableWithFallback("gtoceum_core.technology." + n.getSerializedName(),
-                n.getSerializedName().replace('_', ' '));
+        return n.title();
     }
 
     private void command(String suffix) {
@@ -120,7 +119,7 @@ public final class ResearchScreen extends Screen {
         });
         if (!view.slots().isEmpty()) {
             var center = view.slots().get(slot);
-            var target = center.target().map(n -> n.getSerializedName()).orElse("—");
+            var target = center.target().map(n -> n.title().getString()).orElse("—");
             button(x, bottom - 24, w - 135, Component.literal("#" + (slot + 1) + "  " + center.location() + "  " + target), () -> {
                 slot = (slot + 1) % view.slots().size();
                 rebuildWidgets();
@@ -145,13 +144,15 @@ public final class ResearchScreen extends Screen {
         var n = selected.node();
         var lines = new java.util.ArrayList<Component>();
         lines.add(name(n));
-        lines.add(label(selected.unlocked() ? "done" : available(selected) ? "ready" : "locked"));
+        lines.add(label(selected.unlocked() ? "done" :
+                n.prerequisites().stream().anyMatch(parent -> !entry(parent).unlocked()) ? "parents_pending" :
+                available(selected) ? "ready" : "points_pending"));
         lines.add(Component.literal(selected.work() + " / " + selected.required() + " CWU"));
         for (var need : n.requirements().values().entrySet()) {
             lines.add(Component.translatable("gtoceum_core.research.tag." + need.getKey().getSerializedName())
                     .append(" " + view.points().get(need.getKey()) + " / " + need.getValue()));
         }
-        lines.add(label(selected.scanned() ? "scanned" : "scan", n.discoveryKey()));
+        lines.add(label(selected.scanned() ? "scanned" : "scan", n.scanName()));
         lines.add(label("carrier", ResearchTemplate.carrier(n).getHoverName()));
         for (var line : lines) {
             for (var part : font.split(line, w)) {

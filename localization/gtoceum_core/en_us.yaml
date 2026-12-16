@@ -261,6 +261,12 @@ gtoceum_core:
     unknown: "%s (tier %s) — undiscovered"
     workspace: "Requires an adjacent docking module on a powered orbital station"
   tree:
+    parent: "Requires %s"
+    parents_pending: "Complete the highlighted prerequisites"
+    points_pending: "Submit missing research points"
+    work: "Base work %s CWU · after scanning %s CWU"
+    record: "Record this recipe on %s, then insert it into a data hatch"
+    command: "View team progress with /gto_research tree"
     all: "All technologies"
     cancel: "Cancel job"
     carrier: "Carrier %s"

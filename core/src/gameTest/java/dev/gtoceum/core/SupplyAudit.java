@@ -9,6 +9,9 @@ import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.DimensionRecords;
+import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.api.research.TeamResearch;
+import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -306,7 +309,7 @@ final class SupplyAudit {
                             .put(machine.getId().toString(), machine.getTier());
             });
             writeReport("supply-graph.json", Map.of("environment", environment, "roots", roots,
-                    "hosts", hosts, "requirements", requirements,
+                    "hosts", hosts, "requirements", requirements, "research", research(helper),
                     "recipes", edges.stream().sorted(Comparator.comparing(Edge::path)).toList()));
         }
         // Isolate the deferred magic gate without granting ore variants or other missing inputs.
@@ -376,6 +379,50 @@ final class SupplyAudit {
                 edge.outputs.stream().filter(key -> !supplied.contains(key)).collect(java.util.stream.Collectors.toCollection(TreeSet::new))))
                 .filter(edge -> !edge.outputs.isEmpty()).sorted(Comparator.comparing(Edge::path)).toList();
         writeReport(file, unresolved);
+    }
+
+    private record Gate(int tier, long work, long scannedWork, String discovery, Set<String> samples,
+                        List<String> parents, Map<String, Long> points) {}
+
+    private static Map<String, Gate> research(GameTestHelper helper) {
+        var history = TeamResearch.get(helper.getLevel());
+        var fresh = UUID.randomUUID();
+        var scanned = UUID.randomUUID();
+        var targets = new TreeMap<String, Set<String>>();
+        for (var node : ResearchNode.values()) targets.put(node.discoveryKey(), new TreeSet<>());
+        for (var item : BuiltInRegistries.ITEM) {
+            if (item == Items.AIR || item == Items.BARRIER) continue;
+            var entry = ChemicalHelper.getMaterialEntry(item);
+            String key = DataScanningManager.itemKey(item);
+            String group = entry == null ? key : DataScanningManager.materialKey(entry.material());
+            if (targets.containsKey(key)) targets.get(key).add(key.substring(5));
+            if (targets.containsKey(group)) targets.get(group).add(key.substring(5));
+        }
+        for (var fluid : BuiltInRegistries.FLUID) {
+            if (fluid.defaultFluidState().isEmpty() || !fluid.defaultFluidState().isSource()) continue;
+            var sample = DataScanningManager.sample(fluid);
+            for (var key : List.of(sample.key(), sample.group()))
+                if (targets.containsKey(key)) targets.get(key).add(sample.key());
+        }
+        var gates = new TreeMap<String, Gate>();
+        for (var node : ResearchNode.values()) {
+            String discovery = node.discoveryKey();
+            var samples = targets.get(discovery);
+            helper.assertTrue(!samples.isEmpty(), "Unregistered scan for " + node.getSerializedName() + " " + discovery);
+            history.recordScan(scanned, discovery, discovery);
+            long work = node.requiredWork(history, fresh);
+            long discounted = node.requiredWork(history, scanned);
+            helper.assertTrue(work > 0 && discounted >= 0 && discounted <= work,
+                    "Invalid computation scaling for " + node.getSerializedName());
+            var parents = node.prerequisites().stream().map(ResearchNode::getSerializedName).toList();
+            helper.assertTrue(gates.keySet().containsAll(parents), "Research prerequisites out of order " + parents);
+            var points = new TreeMap<String, Long>();
+            node.requirements().values().forEach((tag, count) -> points.put(tag.getSerializedName(), count));
+            gates.put(node.getSerializedName(), new Gate(node.carrierTier(), work, discounted, discovery,
+                    samples, parents, points));
+        }
+        helper.assertTrue(gates.size() == 153, "Audit all normal research nodes, found " + gates.size());
+        return gates;
     }
 
     private record Amount(Set<String> choices, int quantity, int chance, int maxChance) {}

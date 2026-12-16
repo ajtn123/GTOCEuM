@@ -4,6 +4,9 @@ package dev.gtoceum.core.common.recipe.condition;
 import com.gregtechceu.gtceu.api.capability.IDataAccessHatch;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.screen.RichTooltip;
+import com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
@@ -48,6 +51,23 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
     @Override
     public Component getTooltips() {
         return Component.translatable("gtoceum_core.research." + node.getSerializedName());
+    }
+
+    @Override
+    public RecipeUIModifier modifyUI() {
+        return (recipe, widget) -> {
+            var tooltip = new RichTooltip();
+            for (var parent : node.prerequisites())
+                tooltip.addLine(Text.lang("gtoceum_core.tree.parent", parent.title()));
+            tooltip.addLine(Text.lang("gtoceum_core.tree.scan", node.scanName()));
+            tooltip.addLine(Text.lang("gtoceum_core.tree.work", node.requiredWork(false), node.requiredWork(true)));
+            node.requirements().values().forEach((tag, points) -> tooltip.addLine(Text.comp(
+                    Component.translatable("gtoceum_core.research.tag." + tag.getSerializedName()).append(" " + points))));
+            if (ResearchTemplate.requiresTemplate(recipe))
+                tooltip.addLine(Text.lang("gtoceum_core.tree.record", ResearchTemplate.carrier(node).getHoverName()));
+            tooltip.addLine(Text.lang("gtoceum_core.tree.command"));
+            widget.textComponents.child(Text.of(getTooltips()).asWidget().tooltip(tooltip));
+        };
     }
 
     @Override

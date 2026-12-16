@@ -6,6 +6,10 @@
 package dev.gtoceum.core.api.research;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import net.minecraft.util.StringRepresentable;
@@ -94,8 +98,31 @@ public final class ResearchNode implements StringRepresentable {
         return prerequisites;
     }
 
+    public Component title() {
+        return Component.translatableWithFallback("gtoceum_core.technology." + id, id.replace('_', ' '));
+    }
+
+    public Component scanName() {
+        String key = discoveryKey();
+        int split = key.indexOf('/');
+        Identifier target = Identifier.parse(key.substring(split + 1));
+        return switch (key.substring(0, split)) {
+            case "item" -> BuiltInRegistries.ITEM.getOptional(target)
+                    .map(item -> item.getDefaultInstance().getHoverName()).orElse(Component.literal(key));
+            case "fluid" -> BuiltInRegistries.FLUID.getOptional(target)
+                    .map(fluid -> fluid.getFluidType().getDescription()).orElse(Component.literal(key));
+            case "material" -> GTRegistries.MATERIALS.getOptional(target)
+                    .<Component>map(material -> material.getLocalizedName()).orElse(Component.literal(key));
+            default -> Component.literal(key);
+        };
+    }
+
+    public long requiredWork(boolean scanned) {
+        return scanned ? (long) (computation * (1 - discount)) : computation;
+    }
+
     public long requiredWork(TeamResearch history, UUID team) {
-        return history.scanned(team, discovery.get()) ? (long) (computation * (1 - discount)) : computation;
+        return requiredWork(history.scanned(team, discovery.get()));
     }
 
     public boolean prerequisitesMet(TeamResearch history, UUID team) {

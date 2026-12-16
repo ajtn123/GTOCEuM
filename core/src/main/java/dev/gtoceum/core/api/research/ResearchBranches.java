@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/techtree/{AENodes,BaseNodes,ComponentNodes,EnergyNodes,MachinesNode,NanitesNodes,SpaceNodes}.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -103,7 +103,7 @@ final class ResearchBranches {
         var TokamakFusionReactor4 = ResearchNode.register("tokamak_fusion_reactor4", 3, 256 * 20 * 2400L, 0.92f,
                 () -> itemKey(GTMultiMachines.FUSION_REACTOR[UV].asItem()), ResearchPoints.EMPTY, TokamakFusionReactor3);
         var TokamakFusionReactor5 = ResearchNode.register("tokamak_fusion_reactor5", 4, 512 * 20 * 4800L, 0.92f,
-                () -> "item/gtoceum_core:uhv_fusion_reactor", ResearchPoints.EMPTY, TokamakFusionReactor4);
+                () -> itemKey(GTOBlocks.FUSION_CASING_MK4.asItem()), ResearchPoints.EMPTY, TokamakFusionReactor4);
         var ComponentInAssemblyLineluv = ResearchNode.register("component_in_assembly_line", 0, 32 * 20 * 20L, 1.0f,
                 () -> "item/gtceu:iv_field_generator", ResearchPoints.EMPTY);
         var CrystalTechMainframe = ResearchNode.register("crystal_tech_mainframe", 1, 32 * 20 * 240L, 0.92F,
@@ -139,7 +139,7 @@ final class ResearchBranches {
         var SPSTech = ResearchNode.register("sps_tech", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> itemKey(GTOItems.PELLET_ANTIMATTER.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 2560L), TokamakFusionReactor4);
         var CyberneticExoskeleton = ResearchNode.register("cybernetic_exoskeleton", 4, 1024 * 20 * 19200L, 0.8f,
-                () -> "item/gtoceum_core:prototype_heart", ResearchPoints.of(ResearchTag.ASSEMBLY, 400L, ResearchTag.BIOLOGY, 880L), BiowareTech);
+                () -> itemKey(GTOItems.BIOWARE_PROCESSOR.asItem()), ResearchPoints.of(ResearchTag.ASSEMBLY, 400L, ResearchTag.BIOLOGY, 880L), BiowareTech);
         var AtomicEnergyExciting = ResearchNode.register("atomic_energy_exciting", 4, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GeneratorMultiblock.LARGE_NAQUADAH_REACTOR.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 128L), SPSTech);
         var PlanetCoreExtraction = ResearchNode.register("planet_core_extraction", 4, 1024 * 20 * 7200L, 0.8f,
@@ -179,7 +179,7 @@ final class ResearchBranches {
         var StellarUltimateForge = ResearchNode.register("stellar_ultimate_forge", 4, 2048 * 20 * 7200L, 0.92f,
                 () -> itemKey(GTOBlocks.ULTIMATE_STELLAR_CONTAINMENT_CASING.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 8000L), StellarForge);
         var HyperDimensionalForge = ResearchNode.register("hyper_dimensional_forge", 5, 2048 * 20 * 8000L, 0.92f,
-                () -> "item/gtoceum_core:stellar_forge", ResearchPoints.of(ResearchTag.MATERIAL, 8000L), StellarForge);
+                () -> itemKey(MultiBlockA.STELLAR_FORGE.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 8000L), StellarForge);
         var DragonCore = ResearchNode.register("dragon_core", 5, 2048 * 20 * 28800L, 0.92f,
                 () -> itemKey(GTOItems.DRACONIC_CORE.asItem()), ResearchPoints.EMPTY, SupracausalTech);
         var HyperDimensionalForgeCoil = ResearchNode.register("hyper_dimensional_forge_coil", 5, 2048 * 20 * 10800L, 0.8f,
@@ -237,7 +237,7 @@ final class ResearchBranches {
         var DysonSphere = ResearchNode.register("dyson_sphere", 4, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GTOItems.DYSON_SWARM_MODULE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 256L), DysonSphereSeriesCasing);
         var BioEnergyConversion = ResearchNode.register("bio_energy_conversion", 2, 256 * 20 * 2400L, 0.8f,
-                () -> itemKey(GTOItems.BIO_CARDIOMYOCYTE_CLUSTER.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L, ResearchTag.ENERGY, 300L), BiowareTech);
+                () -> itemKey(GTOItems.SMD_CAPACITOR_BIOWARE.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L, ResearchTag.ENERGY, 300L), BiowareTech);
         var AnnihilationGenerator = ResearchNode.register("annihilation_generator", 5, 8192 * 20 * 7200L, 0.8f,
                 () -> itemKey(GTOItems.ANNIHILATION_CONSTRAINER.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 16384L), AdvancedMassFabricationTech);
         var QFTSeriesCasing = ResearchNode.register("qft_series_casing", 4, 2048 * 20 * 7200L, 0.92f,
