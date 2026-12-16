@@ -1,6 +1,0 @@
-[text]
-allowShadow = true
-shadowOffset = 0.8
-defaultFontBehavior = "IGNORE_ALL"
-defaultFontRuleSet = ["^minecraft:font\\/(nonlatin_european|accented|ascii|element_ideographs|cjk_punctuations|ellipsis|2em_dash)\\.png$", "^minecraft:include\\/space \\/ minecraft:space$"]
-linearMetrics = true

@@ -1,7 +1,1 @@
 disableAdvancementLocking = true
-noAdvancementBooks = []
-testingMode = false
-inventoryButtonBook = ""
-useShiftForQuickLookup = false
-textOverflowMode = "RESIZE"
-quickLookupTime = 10

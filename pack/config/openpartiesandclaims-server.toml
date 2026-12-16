@@ -7,6 +7,6 @@ playerConfigurablePlayerConfigOptions = []
 enabled = false
 
 [serverConfig.claims]
-maxPlayerClaims = 10000
-maxPlayerClaimForceloads = 10000
-maxClaimDistance = 100
+maxPlayerClaims = 1024
+maxPlayerClaimForceloads = 1024
+maxClaimDistance = 32

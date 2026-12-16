@@ -1,62 +1,250 @@
 # Pack configuration
 
-These hand-maintained defaults adapt the settings from [GregTech Odyssey 0.6.0 at 3105973](https://github.com/GregTech-Odyssey/GregTech-Odyssey/tree/3105973/config) to the Minecraft 26.1.2 builds in this pack. New installations use [pack/config](../pack/config). Server administrators can change them without rebuilding core.
+These tables cover [the shipped settings](../pack/config) for Minecraft 26.1.2. **Default** is the installed mod’s value on a fresh profile. **Value** is what the pack supplies. Lists are shown in order. Where a section links several files, the links identify which settings belong to each file.
 
-## Power and automation
+## Applied Energistics 2
 
-| File | Pack behavior |
-| --- | --- |
-| [ae2-common.toml](../pack/config/ae2-common.toml) | Infinite channels, normal AE power usage, developer tools off, no block damage from the Matter Cannon or Tiny TNT. Networks still need power and a physical connection. |
-| [ae2-client.toml](../pack/config/ae2-client.toml) | Full-height terminals, pinned crafts, separate terminal search, facade items visible in the recipe viewer with facade recipes hidden. The older JEI-specific keys moved to the recipe viewer section. |
-| [gtceu.toml](../pack/config/gtceu.toml), [server](../pack/config/gtceu-server.toml), [client](../pack/config/gtceu-client.toml) | ME hatches draw 1 AE/t at idle. Multiblocks gain a recipe tier from multiple energy hatches only when all share a voltage. Assembly lines check item order and allow any fluid order. Weather and adjacent terrain no longer trigger explosions. GT tools are optional for breaking machinery. Advanced iron recipes are relaxed, tool enchantments enabled and UI animations last 300 ms. |
-| [extendedae-common.toml](../pack/config/extendedae-common.toml) | The Oversize Interface multiplier is 4,096. A slot holds 262,144 planks or 16,384,000 mB of water. Assembler Matrix maximum size is 16. Namespace-specific entries follow the installed version. |
-| [merequester-common.toml](../pack/config/merequester-common.toml) | Each ME Requester supports 16 requests, needs no channel and draws 1,000 AE/t at idle. |
-| [modularrouters-common.toml](../pack/config/modularrouters-common.toml) | Routers start at 40 ticks per operation, with a 10-tick minimum and a 200-tick low-power interval. Fluid transfers start at 100 mB, gain 20 mB per upgrade and cap at 1,000 mB. |
-| [solcarrot-server.toml](../pack/config/solcarrot-server.toml) | Earn one heart per ten unique foods through 100 foods. The current NeoForge server configuration lives in the config directory. |
+[Common settings](../pack/config/ae2-common.toml)
 
-**Plan power before placing a Requester.** One ME Grid Power Supply can deliver 512 AE/t. Two supplies leave only 24 AE/t for the rest of a network with one idle Requester. Include controller, hatch, wireless and active crafting costs when sizing the network.
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `general.unsupportedDeveloperTools` | `false` in releases, `true` in development | `false` | Keep development tools off during pack testing too. |
+| `general.matterCannonBlockDamage` | `true` | `false` | Prevent block damage from the Matter Cannon. |
+| `general.tinyTntBlockDamage` | `true` | `false` | Prevent Tiny TNT from breaking blocks. |
+| `general.channels` | `DEFAULT` | `INFINITE` | Remove cable channel limits. Devices still need a connected, powered grid and AE2 still accounts for channel power. |
+| `powerRatios.forgeEnergy` | `0.5` | `1.0` | Accept one AE per FE to match GregTech’s export ratio. |
 
-## GregTech configuration
+[Client settings](../pack/config/ae2-client.toml)
 
-The pack fork uses NeoForge ModConfigSpec. It reads 109 startup settings from `gtceu.toml` before registering tiers and materials. Restart the game and server to change those settings. Keep the same startup file on both sides. NeoForge synchronizes the 15 gameplay settings in `gtceu-server.toml` when a player joins. The 47 rendering, minimap and UI settings in `gtceu-client.toml` stay local. There is no YAML loader or migration step.
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `client.powerUnit` | `AE` | `EU` | Show stored energy and consumption in EU and EU/t alongside GT machines. Players can also select AE or FE. |
+| `terminals.terminalStyle` | `SMALL` | `FULL` | Use the available screen height for more terminal rows. |
+| `search.syncWithExternalSearch` | `true` | `false` | Keep the terminal search independent of JEI. |
 
-The current fork has no matching options for harder rods, unique stone drops, low-energy progress, long-distance pipe minimums, three NanoSaber stats or the old FE converter switch. Native cable conversion remains enabled at 4 FE per EU.
+## GregTech
 
-## Server and survival defaults
+[Startup settings](../pack/config/gtceu.toml) load before tier and material registration. Keep this file identical on client and server and restart both after editing.
 
-| Area | Port decisions |
-| --- | --- |
-| Claims | Open Parties and Claims uses FTB Teams and the registered NeoForge permission API. FTB Ranks is absent. The separate OPAC party system is off. The upstream limits allow **10,000 claims and 10,000 forced chunks per player** within a claim distance of 100. Review server capacity before opening multiplayer. The old per-world `fromParty` key is gone. |
-| Commands and mining | FTB Essentials allows 20 homes and 10 back entries. God mode and the upstream list of remote workstations are disabled. Ultimine permits **32,768 blocks per action** and merges base stone and the current common ore tag. FTB XMod Compat already uses automatic permissions and stage selection. |
-| Backups | FTB Backups 3 replaces Advanced Backups. The one-hour interval approximates the upstream uptime schedule. Keep five ZIPs within 50 GB, compression level 4, with notifications for admins and automatic runs while players are online. The old incremental chain and activity controls have no exact equivalents. |
-| Travel | Stellaris uses Y 1,000 for rocket departure and lander arrival, with oxygen and gravity enabled. Ad Astra machine and planet settings have no direct mapping to Far Orbits. |
-| World and mobs | AI Improvements removes the upstream look, fish and farm-animal goals. Structure Layout Optimizer deduplicates template pool entries, which can change structure layout for a given seed. Nature’s Compass keeps upstream search settings. Apotheosis boss announcements reach 96 blocks. |
-| Other gameplay | Ars Meteorites uses radii 5–50 and disables both built-in and data recipe switches. No replacement recipes are included in this settings pass. Extra Botany’s shared settings match its defaults. Its old telemetry controls have disappeared. AttributeFix already raises attack damage, armor, toughness and maximum health to one million. |
-| Crafting | FastWorkbench hides the crafting table tooltip and uses a two-tick grid interval. Titanium prefers Minecraft and then GregTech items. Sophisticated Core’s old list only enabled items. Current defaults leave them enabled. |
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `recipes.hardAdvancedIronRecipes` | `true` | `false` | Keep the simpler recipes for iron doors, iron trapdoors, anvils and minecarts. |
+| `recipes.enchantedTools` | `false` | `true` | Give eligible GT tools their predefined enchantments. |
+| `compat.energy.feToEuRatio` | `4` | `1` | Set the reverse converter rate to one FE per EU. |
+| `compat.energy.euToFeRatio` | `4` | `1` | Export one FE per EU. Native FE compatibility and the ME Grid Power Supply use this rate. |
+| `machines.requireGTToolsForBlocks` | `true` | `false` | Allow ordinary mining tools on eligible GT blocks and machines. |
+| `machines.dualChamberPressurizationMode` | `1` | `2` | Require at least two energy hatches and matching voltage on all of them for a one-tier boost. Two HV hatches plus an MV hatch stay at HV. |
+| `machines.orderedAssemblyLineFluids` | `true` | `false` | Allow fluids in any order and permit multi-fluid input hatches. Item order still matters. |
 
-## Client defaults
+[Server settings](../pack/config/gtceu-server.toml) synchronize when players join.
 
-[options.txt](../pack/options.txt) seeds a fresh client. Packwiz marks it for preservation and development staging skips existing player options. The current resource pack list stays under Minecraft’s control. Matching key actions use the upstream bindings, including migrated FTB Quests and Xaero shortcuts. The client saves Crafting Tweaks’ compress-all and refill-last keys without their old Ctrl modifiers. JEI keeps its shortcuts because the upstream controls assumed EMI was installed. Its search bar is centered, with tooltip search enabled and prefixes for mods and tags.
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `machines.shouldWeatherOrTerrainExplosion` | `true` | `false` | Prevent rain and nearby fluids from triggering machine explosions. Overvoltage and machine-specific failures still apply. |
 
-- The FTB sidebar keeps team, quest and trash buttons and hides the four creative toggles. Old empty FTB client templates need no overrides.
-- Xaero uses the top-right minimap offset, disabled update checks, disabled status effects and no world map footsteps. Jade keeps the armor limit and target exclusions. Fluid targeting uses FALLBACK because the installed Jade removed SOURCE_ONLY. Obsolete plugin IDs and sort entries are omitted.
-- Modern UI carries over fonts, tooltip colors, blur and text metrics. Patchouli unlocks entries. Inventory Tweaks excludes storage and modular screens from sorting and keeps the current tag-based categories. Sophisticated Core disables button sounds.
-- FML skips the early window and version checks. NeoForge skips the loading warning screen. BadOptimizations, ImmediatelyFast, Lithium and ModernFix use supported upstream overrides. The separate HUD batching flag is gone.
+### Energy conversion
 
-## Scope
+The pack uses **1 EU = 1 FE = 1 AE**. Each ME Grid Power Supply delivers up to 1,024 AE/t. At full load its average draw in EU/t is `1024 / (euToFeRatio × forgeEnergy)`. At 4 FE per EU and 0.5 AE per FE, for example, it draws 512 EU/t. The EU display uses the same conversion. Converted energy stays buffered in AE and the supply works in one direction.
 
-The upstream tree has 394 files in `config` and nine under `defaultconfigs`. OpenLoader and FTB Quests account for 339 of them. This pass excludes quests, resource packs, data packs, generated names and enchantment definitions. Global Packs handles pack loading. No quest or world data is installed by the config port.
+### Inherited settings
 
-The pack has no matching configuration for AllTheLeaks, AsyncParticles, Chloride, Fast Recipe Search, LeanObject or Nolijium. More Red exposes server settings only. Old Forge renderer flags, unsupported ModernFix mixins, EMI-only layout controls and obsolete Ad Astra mechanics are omitted. Edit these files directly as the pack diverges from upstream.
+ME hatches and buses use the default `compat.ae2.meHatchEnergyUsage` of 4 AE/t. The pack ships no GregTech client file. To change the 250 ms panel animation duration locally, set `animationTime` under `[client.ui]` in `config/gtceu-client.toml` to a value from 1 to 500 ms.
 
-## Verification notes
+## ExtendedAE
 
-On a fresh client, check the FTB sidebar, Jade fluid mode, JEI search position and Xaero profile after the first save. The two-player fixture overrides the frame rate and view distance. The flight fixture supplies its own player options and uses the shipped mod configs. Its lander brakes throughout descent, so a return trip from Y 1,000 takes several minutes.
+[Common settings](../pack/config/extendedae-common.toml)
 
-Run `./dev.ps1 verify-logins` after staging the stable pack to check that both clients finish GregTech JEI recipe registration. Arc furnace and macerator examples use a registered pickaxe when available. Missing tools no longer interrupt registration of later categories.
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `device.oversize_interface_multiplier` | `16` | `4096` | Stock up to 262,144 planks or 16,384,000 mB of water per slot. Key types with their own multipliers keep those rates. |
+| `device.assembler_matrix_max_size` | `6` | `15` | The setting measures the distance between opposite corners on each axis. A span of 15 permits a 16 × 16 × 16 matrix including casing, which fits in one chunk when aligned. |
 
-## Editing and checks
+## ME Requester
 
-Run `packwiz refresh` from `pack/` after editing a shipped file. Staging verifies the pack index and every file under `config/`, including nested files. It copies them to the client, data, server and GameTest profiles. A changed index gets a new profile directory. To test fresh defaults, run `./dev.ps1 verify-pack` and `./dev.ps1 verify-pack --stellaris-dev` from the repository root.
+[Common settings](../pack/config/merequester-common.toml)
 
-The staged recipe test reads AE2 and GregTech settings from their running config objects. The provider test checks ExtendedAE capacity using actual item and fluid keys. Standalone core uses its own mod defaults.
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `requester.requests` | `5` | `9` | Maintain nine independent stock targets per requester. |
+| `requester.idle_energy` | `5.0` | `9.0` | Budget 9 AE/t per requester even when no crafting is running. |
+
+## Ars Meteorites
+
+[Ritual settings](../pack/config/arsmeteorites-ritual.toml) under `["Meteorite Ritual Settings"]`
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `baseRadius` | `7` | `5` | Start with a smaller meteorite before adding extra ingredients. |
+| `maxRadius` | `30` | `50` | Allow additional ingredients to grow the radius to 50 blocks. |
+| `enableRecipe` | `true` | `false` | Disable built-in recipes and integrations. The default data loader still accepts `data/<namespace>/meteorite_recipes/`. |
+
+## Spice of Life Carrot Edition
+
+[Server settings](../pack/config/solcarrot-server.toml)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `milestones.milestones` | `[5, 10, 15, 20, 25]` | `[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]` | Reward every ten distinct foods through 100. At the default two hearts per milestone, this grants up to 20 extra hearts. |
+
+## Open Parties and Claims
+
+[Server settings](../pack/config/openpartiesandclaims-server.toml)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `serverConfig.permissionSystem` | `prometheus` | `permission_api` | Use NeoForge’s permission API. |
+| `serverConfig.primaryPartySystem` | `argonauts_guilds` | `ftb_teams` | Use FTB Teams membership for shared access. |
+| `serverConfig.playerConfigurablePlayerConfigOptions` | 88 options | `[]` | Leave claim protection and other player settings under server control. |
+| `serverConfig.parties.enabled` | `true` | `false` | Avoid maintaining a second party system alongside FTB Teams. |
+| `serverConfig.claims.maxPlayerClaims` | `500` | `1024` | Allow each player to protect a large factory footprint. |
+| `serverConfig.claims.maxPlayerClaimForceloads` | `10` | `1024` | Allow all claimed chunks to stay loaded if requested. Check server capacity before opening multiplayer. |
+| `serverConfig.claims.maxClaimDistance` | `5` | `32` | Permit claims up to 32 chunks away along either horizontal axis. |
+
+### Claim spawn protection
+
+GTOCEuM Core suppresses natural monster spawns, phantoms and patrols throughout the height of a claimed chunk, even when the owner is offline. Unclaiming restores normal spawning immediately. Build natural hostile mob farms outside claims.
+
+Passive animals, spawners, raids, summons and scripted encounters keep their normal rules. Existing monsters can enter or remain in a claim. The integration is inactive without Open Parties and Claims.
+
+## FTB Backups 3
+
+[Server settings](../pack/config/ftbbackups3-server.json5)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `backup_timer` | `120` | `60` | Schedule automatic backups every hour instead of every two hours. |
+| `notify_admins_only` | `false` | `true` | Limit backup progress messages to admins and the single-player host. |
+
+## FTB Essentials
+
+[Command settings](../pack/config/ftbessentials.json5)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `misc.enderchest.enabled` | `true` | `false` | Disable the command that opens an Ender Chest from anywhere. |
+
+## FTB Library
+
+[Client settings](../pack/config/ftblibrary-client.json5)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `sidebar.buttons."ftblibrary:toggle/gamemode".enabled` | `true` | `false` | Hide the game mode shortcut in the inventory sidebar. |
+| `sidebar.buttons."ftblibrary:toggle/day".enabled` | `true` | `false` | Hide the shortcut for setting daytime. |
+| `sidebar.buttons."ftblibrary:toggle/night".enabled` | `true` | `false` | Hide the shortcut for setting nighttime. |
+| `sidebar.buttons."ftblibrary:toggle/rain".enabled` | `true` | `false` | Hide the weather shortcut. |
+
+## FTB Ultimine
+
+[Server settings](../pack/config/ftbultimine-server.json5)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `costs_limits.max_blocks` | `64` | `32768` | Allow large connected veins to be mined in one action, subject to tool and resource limits. |
+| `misc.merge_tags` | `minecraft:base_stone_overworld`, `c:ores/*`, `forge:ores/*` | `minecraft:base_stone_overworld`, `c:ores` | In shapeless mode, group base stone together and let different ore types in the common ore tag count as one group. |
+
+## Inventory Tweaks
+
+[Client settings](../pack/config/invtweaks-client.toml). Each row is a `[[sorting.containerOverrides]]` entry. The first column gives the `containerClass` pattern and the value is its `sortRange`. An empty range disables sorting for that container. Built-in exclusions still apply.
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `appeng.client.gui.*` | Selected AE2 screens | `""` | Protect all AE2 screens from inventory sorting. |
+| `de.mari_023.ae2wtlib.*` | Selected wireless terminals | `""` | Cover all AE2 Wireless Terminals screens. |
+| `com.glodblock.github.extendedae.*` | ExtendedAE client GUI package | `""` | Cover ExtendedAE menus outside the default package match. |
+| `.*PatternContentAccessTerminalScreen` | No matching rule | `""` | Protect pattern contents from sorting regardless of the screen’s package. |
+| `brachy.modularui.*` | No matching rule | `""` | Preserve the layout of machine and other ModularUI slots. |
+
+## Jade
+
+[Client settings](../pack/config/jade/jade.json)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `general.fluidMode` | `ANY` | `FALLBACK` | Show fluid information when no higher-priority target is available. |
+| `general.itemModNameTooltip` | `true` | `false` | Avoid adding another mod name to item tooltips. |
+
+## Patchouli
+
+[Client settings](../pack/config/patchouli-client.toml)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `disableAdvancementLocking` | `false` | `true` | Let players read advancement-locked book entries while planning progression. Recipe unlocks are unchanged. |
+
+## Titanium
+
+[Tag settings](../pack/config/titanium/titanium-tags.toml)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `TagConfig.ITEM_PREFERENCE` | 16 namespaces, starting with `minecraft` and `emendatusenigmatica` | `["minecraft", "gtceu"]` | Prefer vanilla items, then GregTech items, when Titanium chooses an item from a tag. |
+
+## Xaero’s Lib
+
+[Common settings](../pack/config/xaero/lib/common.cfg)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `allow_internet_access` | `true` | `false` | Disable internet access through Xaero’s shared library. |
+
+## Xaero’s Minimap
+
+[Client settings](../pack/config/xaero/minimap/client.cfg)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `update_notifications` | `true` | `false` | Keep minimap update prompts out of the pack. |
+
+## Xaero’s World Map
+
+[Client settings](../pack/config/xaero/world-map/client.cfg)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `update_notifications` | `true` | `false` | Keep world map update prompts out of the pack. |
+
+## FML
+
+[Loader settings](../pack/config/fml.toml)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `versionCheck` | `true` | `false` | Skip FML’s mod update checks on startup. |
+| `dependencyOverrides.nanny` | No override | `["-minecraft"]` | Ignore NaNny’s incorrect Minecraft version range for this pinned build. Other dependency checks remain in place. |
+
+## NeoForge
+
+[Client settings](../pack/config/neoforge-client.toml)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `showLoadWarnings` | `true` | `false` | Skip the warning screen at startup. Warnings remain in the log. |
+
+## Minecraft
+
+[Client options](../pack/options.txt). Packwiz and development staging preserve existing player options.
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
+| `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
+
+## Stellaris
+
+The pack leaves these settings at their defaults. Check `config/stellaris.json` on older installations if the terrain is invisible during descent.
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `vehicleConfig.rocketTpHeight` | `400` | `400` inherited | Start lander descent and trigger rocket departure at Y=400. At Y=1,000, terrain can be beyond the client’s render distance. |
+| `gravityConfig.enableGravityEffects` | `true` | `true` inherited | Keep planetary gravity active. |
+| `oxygenConfig.enableOxygenSystem` | `true` | `true` inherited | Keep oxygen requirements active during space travel. |
+
+## Editing and verification
+
+These settings are maintained by hand, using [GregTech Odyssey 0.6.0](https://github.com/GregTech-Odyssey/GregTech-Odyssey/tree/3105973/config) as a reference. The configuration port excludes quests, resource packs, data packs, generated names and enchantment definitions. Global Packs handles pack loading.
+
+1. After editing a shipped file, run `packwiz refresh` from `pack/`. Staging verifies the index and nested config files. A changed index creates a new profile directory.
+2. Run `./dev.ps1 verify-pack` and `./dev.ps1 verify-pack --stellaris-dev` from the repository root. The pack tests check loaded GregTech and AE2 settings and ExtendedAE item and fluid capacities. Standalone core tests use mod defaults.
+3. Stage the stable pack before running `./dev.ps1 verify-logins`. The two clients check GregTech panel timing, EU display, JEI registration and reconnect behavior.
+4. On a fresh client, check the FTB sidebar, Jade fluid targeting, JEI search position and Xaero profile after saving. Check terrain visibility at the start of lander descent. The login and flight fixtures use their own player options.

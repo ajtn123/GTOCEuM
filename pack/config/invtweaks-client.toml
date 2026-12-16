@@ -17,7 +17,3 @@ sortRange = ""
 [[sorting.containerOverrides]]
 containerClass = "brachy.modularui.*"
 sortRange = ""
-
-[[sorting.containerOverrides]]
-containerClass = "net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer"
-sortRange = ""

@@ -1,116 +1,60 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/ModernUI/client.toml"
-hash = "aa301b6fa1126db7f630fa3b1f34ab146384d252ff39f2c7561114a8f578bae0"
-
-[[files]]
-file = "config/ModernUI/text.toml"
-hash = "0e62f8caf548bede7ea627ce02adee1180201688efedd264f64ea7ec11c03f71"
-
-[[files]]
 file = "config/ae2-client.toml"
-hash = "599e84be43524c4eca612252573fb65905c2970900e2c35480643b02e4e144f0"
+hash = "557eac6a99dc0757ae3040e332dae01c44d3fd0130eafa4cb507feb3e94a35f6"
 
 [[files]]
 file = "config/ae2-common.toml"
-hash = "40551339a4c6980d9745882562f2e4308602548d1fe384ef9c0bcb47bf0bc196"
-
-[[files]]
-file = "config/aiimprovements-common.toml"
-hash = "581c5c164c974e28d6beb987b3aa5b759d10165ed4967264d90acfe8092f76f2"
-
-[[files]]
-file = "config/apotheosis/apotheosis.cfg"
-hash = "a0d679a8ac07e1962f02f7cc58b007bc6899f81b64373e2eb9938a00d079b464"
+hash = "9ef7d289668431ea922f68435db005e214be6d58993a4fc6e4a90aa91dc76735"
 
 [[files]]
 file = "config/arsmeteorites-ritual.toml"
-hash = "e1f15ea84f3fbccf612540d35a008bb48782d938d1f87eb87b9b3be453901ea9"
-
-[[files]]
-file = "config/badoptimizations.txt"
-hash = "57e0d00a37f356abefb0a0c7b1e1e41ec3dcc8742df274dd64e910e74f75284b"
+hash = "b7363293275c84cbcc43b0666f0ddd6e63857fd00052edf8c4bd5e4f85518c3c"
 
 [[files]]
 file = "config/extendedae-common.toml"
-hash = "0c03cc0052ddf3c62ed6771d5c53b5723a9dbc27497cb61b3db3e336bbd5adc5"
-
-[[files]]
-file = "config/fastbench.cfg"
-hash = "235df34213d039e072555c692e1b79eac1fd73ff7a84953ff5642f258d7ce22f"
+hash = "784b401e236c98a87775135ca9f3466baba160ec826c9d2e26fe5af7c70f4e8e"
 
 [[files]]
 file = "config/fml.toml"
-hash = "2255e8b37bef7409519fa4c6e0052a7a7b65c5c9c18c4a52f494390d0eabcb28"
+hash = "31c59d5d8d44ac05873a18ef94df13e5d8779996211c10e04962cf772d2eec42"
 
 [[files]]
 file = "config/ftbbackups3-server.json5"
-hash = "243e9c64e44b4f8326df3c1d9a7049359236da1fd45a5de5449f6eab45b90b52"
+hash = "3d49524bc11af8d8b86a266577cf535cf744da349d1980d7b0065937cc5b7a9f"
 
 [[files]]
 file = "config/ftbessentials.json5"
-hash = "6789bd85a819a722aa289197ecc0176a71dbf820455667e2d17165d48c5b18dd"
+hash = "d63a95eb47b06dd995b58cf245b46c45556175474323b122c17cb863b175245f"
 
 [[files]]
 file = "config/ftblibrary-client.json5"
-hash = "9d9e0af85a56edf2ee7749e590738bbef27b9aaca10b4d65bea23f0de0036ed5"
+hash = "8dd6c3cae6d617e57e5b44cd801a98c349809091a89cd3589f8b513efda047f4"
 
 [[files]]
 file = "config/ftbultimine-server.json5"
 hash = "b4eb05889cd44acd01afe8987fb508c868fb9dafc7684040a66feceef31e334f"
 
 [[files]]
-file = "config/gtceu-client.toml"
-hash = "20ca6972e550a7a76fa3a9a27dc05f9732209f7f8e3ade3f48cb87b0c6fcec20"
-
-[[files]]
 file = "config/gtceu-server.toml"
-hash = "997cde2f171c5c200241838752de1123b936ec603a5133d621014e303c9570b7"
+hash = "9bfc86da6feea54045f284f35e2e506af6712c70d954d6285ee75b19943ee5c1"
 
 [[files]]
 file = "config/gtceu.toml"
-hash = "37ed3e20cb6664df6bec380b50a4e5f2e8f9637fdc0cf9802fa768aa50b9e755"
-
-[[files]]
-file = "config/immediatelyfast.json"
-hash = "050006f49990a5f4fc7501073c024512474fa88ab67384b4738c3b07c305d116"
+hash = "e8bb1616d4bb46adcae6b16b532123cc1f60d5b9b20f75b3a69d540961e990eb"
 
 [[files]]
 file = "config/invtweaks-client.toml"
-hash = "ffabcc5f53a673b775198b821b6ad3b02e105df97dbd67c24757941e60ba14cc"
-
-[[files]]
-file = "config/jade/hide-entities.json"
-hash = "da999b0f27108249407d6cb3430899b91b54d2dd258ec2008f79b7cadb4e7c3b"
+hash = "4456c5a0b84b7643de6009af4ef74488055464107cdfe33db2652cb363e9b1ac"
 
 [[files]]
 file = "config/jade/jade.json"
-hash = "c364e25760428170809d77705bdc5e0822443c40d0961d77529b190f228b99a9"
-
-[[files]]
-file = "config/jei/client/default/jei-client.ini"
-hash = "534525d2823c9a3d8b32b5ef391256d300c8d9f982340e0806ad68f7d45c7cd5"
-
-[[files]]
-file = "config/lithium.properties"
-hash = "06237473fddcf3badf278e34f327a3801fee46f358dfae81969db574089ddc8c"
+hash = "e3d98dca69f37f1838f3a3c0c895dade31eb5211fcd931cd5b12786f96dabffb"
 
 [[files]]
 file = "config/merequester-common.toml"
-hash = "51a5d5d059b5ba100bfa45c61bd00bc2b1ef5bca23b51b35e2bdde8f7c995057"
-
-[[files]]
-file = "config/modernfix-mixins.properties"
-hash = "ff666c1fb8ec9a148b7f87238ab85c9c54e5d26f789f56802533330b2b07c71e"
-
-[[files]]
-file = "config/modularrouters-common.toml"
-hash = "d114d7427771dfbbb0a1d30836b840bc85ab208feece82e031404d689efb9bb7"
-
-[[files]]
-file = "config/naturescompass-common.toml"
-hash = "1abdafdcf0666a3171c991c61cc81f9a72d3e29d1b4b3cbb16c42416dd2568a5"
+hash = "0b7970632a5eb2145f371e6af4752efca0c1c1ee6ab1319f583818e29df319d6"
 
 [[files]]
 file = "config/neoforge-client.toml"
@@ -118,27 +62,15 @@ hash = "281e3647be0a3f5ce1e8d6b75ef68113feb3cd0e15c1b166c4e0109f7e24841e"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "fb2799d80174fc295fa1278647eeae9c0fc1cee22ff5b7c4db1efb34069dd85d"
+hash = "c0d28daa496a6afaff737ce17f7cd8b31c2af07c688a60f9c69251604c99ba11"
 
 [[files]]
 file = "config/patchouli-client.toml"
-hash = "e6c0109fc64ddb3dca9e91912395aed27d2aab9655414ff07007539ac23e0c7e"
+hash = "7857dac1cd8b9816e0b2a538849e0398049a565a0d92b6d151522c5a5111df75"
 
 [[files]]
 file = "config/solcarrot-server.toml"
-hash = "17ab672484f751ee427c3adda4717a40ad3c65a32a9f9117c8cffbef7219ae7c"
-
-[[files]]
-file = "config/sophisticatedcore-client.toml"
-hash = "f51d80885cd23957b6a2d1d8ffcd4f46eefb1ef105030dbeb78c1fff14db4477"
-
-[[files]]
-file = "config/stellaris.json"
-hash = "b1c3705e167fa6580bec19f807093f6c8baebc7c749d160d23dec25cead2d175"
-
-[[files]]
-file = "config/structure_layout_optimizer.jsonc"
-hash = "87217b1fc850e94f59d833e5808d219b4b69034ad0ee513366e3216bc344f4cf"
+hash = "205b2e4aaaa6c3afd69bc4cc1e616267f0ecaefdf95ef070f520f704faab938c"
 
 [[files]]
 file = "config/titanium/titanium-tags.toml"
@@ -146,35 +78,15 @@ hash = "4a78b0e79e625176e2c21e3cb9a062bbac3635c8630180a64028d96978a2905d"
 
 [[files]]
 file = "config/xaero/lib/common.cfg"
-hash = "82b008e200d962d65caa845b3c9c4b9319adffac66a6568145f58f3a0a7ab32f"
+hash = "e027fcf33aea710373fb7ce3896ac216e81686066b7e37c1530fff14346de47a"
 
 [[files]]
 file = "config/xaero/minimap/client.cfg"
-hash = "80c77d2c2882d29b5ae19be7588b19fd6e9ef6ef1a9b66feda121bde76943263"
-
-[[files]]
-file = "config/xaero/minimap/common.cfg"
-hash = "3d797674c3b040f73ddfc00926f0e00fbee0fd8ce310b36a5623b858210f70d3"
-
-[[files]]
-file = "config/xaero/minimap/profiles/default.cfg"
-hash = "99c6343b9da28ea439b0223e05a6ee90a22d7cb963f0e1d71eed5e2896687326"
+hash = "d9d126c87b6ecea7f9a26e18828f133317cb7720c37ff9069ae976c2b9f67dd5"
 
 [[files]]
 file = "config/xaero/world-map/client.cfg"
-hash = "33bcf15d5706daf090323b03c16e357c44bdb8e5f29a2f65ef839316b6e94c5f"
-
-[[files]]
-file = "config/xaero/world-map/common.cfg"
-hash = "e9bc7f87e112872f3d9043a8094c2dbed47ce5adcc0f7fb9d70aebd361e2e131"
-
-[[files]]
-file = "config/xaero/world-map/profiles/default.cfg"
-hash = "d1a2fdccb08b8f8ab70947121a810329f7cb7a0ae2aa1bbfd867e45e636608a5"
-
-[[files]]
-file = "config/xaerohud.txt"
-hash = "1e90fa2120f4e0a8c1338d7cceb4b89c272759e7753ca7d8502b9093e173d679"
+hash = "d9d126c87b6ecea7f9a26e18828f133317cb7720c37ff9069ae976c2b9f67dd5"
 
 [[files]]
 file = "mods/advancementdisable.pw.toml"
@@ -828,5 +740,5 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "4f0da9b35b17f2f65429eb86338910866127e10881acf190e19fdaf476ce4b36"
+hash = "abfa2a4cf35e594ebd35bb1ddf27def419f3049153cc6360ffd9d0e3b3b53989"
 preserve = true

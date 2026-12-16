@@ -1,12 +1,4 @@
 {
-  auto: true,
-  archival_plugin: "ftbbackups3:zip",
   backup_timer: 60,
-  backups_to_keep: 5,
-  max_total_size: "50 GB",
-  compression_level: 4,
-  excluded_files: ["glob:*.neoforge-tmp", "glob:session.lock", "glob:*_old"],
-  notify_admins_only: true,
-  only_if_players_online: true,
-  force_on_shutdown: false
+  notify_admins_only: true
 }
