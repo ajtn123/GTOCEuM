@@ -3,11 +3,11 @@ filename = "easy-villagers-neoforge-1.1.49+26.1.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "536ef216f7efe83a29ad4d93d86825fc4ebcacc2"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/Kaov2qgi/versions/EKDaA6hI/easy-villagers-neoforge-1.1.49%2B26.1.2.jar"
+hash-format = "sha512"
+hash = "e66d984c7162f7aa426345c663e1a33523cbb1e02bdcf143186faee066e1da28853e801921e839734f6911a424d99b5f0d1d2cd3ce1bee037927b357a0f5e83f"
 
 [update]
-[update.curseforge]
-file-id = 9289507
-project-id = 400514
+[update.modrinth]
+mod-id = "Kaov2qgi"
+version = "EKDaA6hI"

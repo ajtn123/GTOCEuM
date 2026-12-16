@@ -3,11 +3,11 @@ filename = "open-parties-and-claims-neoforge-26.1.2-0.34.1.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "5474c7ebbdeb71316f6e920925b5ea2cdbd4cf7f"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/gF3BGWvG/versions/IxoU466B/open-parties-and-claims-neoforge-26.1.2-0.34.1.jar"
+hash-format = "sha512"
+hash = "0fabe564c0846784358174662ef222e90a181d4e4aee144cda1fb36940594115b396b6df6021fde877d9663045bb424a5b66b61e5df1e4f1e7144224128c31ec"
 
 [update]
-[update.curseforge]
-file-id = 9927850
-project-id = 636608
+[update.modrinth]
+mod-id = "gF3BGWvG"
+version = "IxoU466B"

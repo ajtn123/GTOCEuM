@@ -3,11 +3,11 @@ filename = "defaultoptions-neoforge-26.1.2-26.1.2.2.jar"
 side = "client"
 
 [download]
-hash-format = "sha1"
-hash = "7f8ad08bcdaedfdf8ffab8d25427213c6511be63"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/WEg59z5b/versions/hakaEFny/defaultoptions-neoforge-26.1.2-26.1.2.2.jar"
+hash-format = "sha512"
+hash = "478203219bf5bb195c161b78bb47243c812978b2e04877ad4bac8ca3a8124294260479df5659b3f67da186a7ae7c2a334823b1c3a78dae963034039d896fbc6e"
 
 [update]
-[update.curseforge]
-file-id = 8498224
-project-id = 232131
+[update.modrinth]
+mod-id = "WEg59z5b"
+version = "hakaEFny"

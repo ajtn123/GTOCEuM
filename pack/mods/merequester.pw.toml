@@ -3,11 +3,11 @@ filename = "merequester-neoforge-26.1.2-1.5.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "7ed0f6cd851e13e8a3aa5c0b2c2f8f81f164db5c"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/E6BFl96N/versions/JOuKE4W4/merequester-neoforge-26.1.2-1.5.2.jar"
+hash-format = "sha512"
+hash = "25ad63bd3cad9c950b74997ad6a958d0bd4828df4fb479d1b8035cb46160be431628e9ce5e1138aea074a0a781da5abc7d3704cb8caceaf3510bd3b6881ffa95"
 
 [update]
-[update.curseforge]
-file-id = 9714194
-project-id = 688367
+[update.modrinth]
+mod-id = "E6BFl96N"
+version = "JOuKE4W4"

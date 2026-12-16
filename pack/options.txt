@@ -1,2 +1,3 @@
 version:4790
 realmsNotifications:false
+key_key.inventoryessentials.sort_inventory:key.keyboard.unknown

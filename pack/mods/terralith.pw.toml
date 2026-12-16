@@ -3,11 +3,11 @@ filename = "Terralith_26.1_v2.6.1_Neoforge.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "eded79445f9a50631e64c9f934d16243af3fac41"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/8oi3bsk5/versions/xViRqWKj/Terralith_26.1_v2.6.1_Neoforge.jar"
+hash-format = "sha512"
+hash = "5f45bbfebac54e97e2cbe9408f799f36e5885d95382f8fede8e0ce5aeb93601ccf0d14a0f500ed5a1ec75be9501ef0f7d72982ad5b23bcef57ee3398eec5ecf5"
 
 [update]
-[update.curseforge]
-file-id = 7841479
-project-id = 513688
+[update.modrinth]
+mod-id = "8oi3bsk5"
+version = "xViRqWKj"

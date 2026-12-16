@@ -3,11 +3,11 @@ filename = "polylib-neoforge-26.1.2-2.0.11.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "7edb8d0552d2007c0aeb73b8d91e1bbcfe15413c"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/6lvkzFFj/versions/PBpjCLyz/polylib-neoforge-26.1.2-2.0.11.jar"
+hash-format = "sha512"
+hash = "912a5bc5a36aa824c3da6054b46040eccc2dafc0ef664c681b359b6b53a394a437f1841a5970753f72b99c37af2c93bc2dd4b16112c100f0896d1622a64a840c"
 
 [update]
-[update.curseforge]
-file-id = 8596523
-project-id = 576589
+[update.modrinth]
+mod-id = "6lvkzFFj"
+version = "PBpjCLyz"

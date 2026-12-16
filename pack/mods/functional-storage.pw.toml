@@ -3,11 +3,11 @@ filename = "functionalstorage-26.1.2-1.6.6.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "7ba8cddc42684255cf32f2d4e39a904922e00d91"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/cO40ZIg3/versions/l17SiLUw/functionalstorage-26.1.2-1.6.6.jar"
+hash-format = "sha512"
+hash = "558d7a39e307975e1f5f84269c5d655d9c72182356c36d0ee4cf94bf3811a1ac44eb97d995ba08cc5857ae54960f210a0a4a1e0675ba2ce47273d7b7e0e5aaa1"
 
 [update]
-[update.curseforge]
-file-id = 9896865
-project-id = 556861
+[update.modrinth]
+mod-id = "cO40ZIg3"
+version = "l17SiLUw"

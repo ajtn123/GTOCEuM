@@ -3,11 +3,11 @@ filename = "architectury-neoforge-20.2.19.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "fcc0085769b9fae7593ff45334063e0c00a734ed"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/lhGA9TYQ/versions/PEfNiMIG/architectury-neoforge-20.2.19.jar"
+hash-format = "sha512"
+hash = "866304f1c9c8106662c809cc331a38e85fa250a922b7c9edeba39fee7631548ed3197d429acd47356b6c97d5b75a6dace9841221227106351ddcd97f267b0920"
 
 [update]
-[update.curseforge]
-file-id = 9793489
-project-id = 419699
+[update.modrinth]
+mod-id = "lhGA9TYQ"
+version = "PEfNiMIG"

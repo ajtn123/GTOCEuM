@@ -3,11 +3,11 @@ filename = "cryonicconfig-neoforge-1.0.0+mc26.1.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "7735d7f7eea8f6fe92d1136c667a26d0df0f7d87"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/oEhQIkOs/versions/aSI6h8xL/cryonicconfig-neoforge-1.0.0%2Bmc26.1.2.jar"
+hash-format = "sha512"
+hash = "9e2926a87de81c97d49ef94d5d86ea8ae3a3f8b141c59a0dafc4f9d4552e64e327e4e8ef79abb305e3e26690432976b03a96ed99dcb01a5e49924f3082d914fe"
 
 [update]
-[update.curseforge]
-file-id = 8177038
-project-id = 1208896
+[update.modrinth]
+mod-id = "oEhQIkOs"
+version = "aSI6h8xL"

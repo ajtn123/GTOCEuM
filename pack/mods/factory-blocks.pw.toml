@@ -3,11 +3,11 @@ filename = "factory_blocks-neoforge-1.4.2+mc26.1.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "cca501f12578dfd41df0180a35bd4e714ef848d8"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/ht0eTMEs/versions/uc1QsdGf/factory_blocks-neoforge-1.4.2%2Bmc26.1.2.jar"
+hash-format = "sha512"
+hash = "18a9fc7eab01074b668a2fd0b12e6cd4885e23594ee8d1ad74d4f66b3b8154fe169b6430b37ae853122c922bc9d0260306f915bf2afa8a2007a10c7412751393"
 
 [update]
-[update.curseforge]
-file-id = 8177196
-project-id = 640001
+[update.modrinth]
+mod-id = "ht0eTMEs"
+version = "uc1QsdGf"

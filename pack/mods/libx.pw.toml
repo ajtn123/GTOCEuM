@@ -3,11 +3,11 @@ filename = "LibX-26.1.2-7.0.8.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "4c88a02423fcb014aaf7c909bcdc5056f5799d5a"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/qEH6GYul/versions/5iFf8LgZ/LibX-26.1.2-7.0.8.jar"
+hash-format = "sha512"
+hash = "b767e06bc5fccc7be9da70e3f59a20974668d40877f8f63a604c044b7c14479a18e95fa520744fedd4a49c2761453ee149636118314f6149a9f550300fd51441"
 
 [update]
-[update.curseforge]
-file-id = 9850860
-project-id = 412525
+[update.modrinth]
+mod-id = "qEH6GYul"
+version = "5iFf8LgZ"

@@ -3,11 +3,11 @@ filename = "effortlessbuilding-neoforge-26.1.2-4.3.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "1e96e5718b03d46ce1c369d1a6cc8a4b327be8cd"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/DYtfQEYj/versions/YJVsBCh6/effortlessbuilding-neoforge-26.1.2-4.3.jar"
+hash-format = "sha512"
+hash = "0ef3866f7802d11fe0de4554c58f7bf3f43fd05f23878c220596ff24c579f2058007decf92d75f6c4985b9eb69f5d43a06f500bccb72e75a5722164b24ed1542"
 
 [update]
-[update.curseforge]
-file-id = 8553874
-project-id = 302113
+[update.modrinth]
+mod-id = "DYtfQEYj"
+version = "YJVsBCh6"

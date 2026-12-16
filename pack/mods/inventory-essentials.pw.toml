@@ -3,11 +3,11 @@ filename = "inventoryessentials-neoforge-26.1.2-26.1.2.8.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "b5e091b7e0145bf6d6af7d04605ee0b5cccae804"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/Boon8xwi/versions/qC6uiP1m/inventoryessentials-neoforge-26.1.2-26.1.2.8.jar"
+hash-format = "sha512"
+hash = "7a804b56b3c2d24301c8b1c06052e47e7059b2ebe8496798b66b5e3459ddcb44ac9d4709ee527d3c29910d407a3ddde752d416496a1fd421cb59409cc56c0cbb"
 
 [update]
-[update.curseforge]
-file-id = 10034051
-project-id = 368825
+[update.modrinth]
+mod-id = "Boon8xwi"
+version = "qC6uiP1m"

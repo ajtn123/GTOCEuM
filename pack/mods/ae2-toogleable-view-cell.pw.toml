@@ -3,11 +3,11 @@ filename = "AE2ToggleableViewCell-26.1-1.0.1.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "ac6d052ac0f194d866a728e192dd861ee629b0ac"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/7GNdjsfs/versions/mDQwsD4r/AE2ToggleableViewCell-26.1-1.0.1.jar"
+hash-format = "sha512"
+hash = "f766c71690717ed71af66bb591d62ff9e3f2b6c6f4d14f745766a754d081c0ff814662ceb47c065adf7bc2ecde7a3b02976f7c2961e5c1df6b00ee993abee858"
 
 [update]
-[update.curseforge]
-file-id = 8150916
-project-id = 1141472
+[update.modrinth]
+mod-id = "7GNdjsfs"
+version = "mDQwsD4r"

@@ -3,11 +3,11 @@ filename = "ApothicSpawners-26.1.2-2.0.1.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "a8a70d6bad56e716055b6ef9f673412b59625785"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/DfxVkOAO/versions/4tD6MEQ3/ApothicSpawners-26.1.2-2.0.1.jar"
+hash-format = "sha512"
+hash = "eaee07de506f07be5c78bdef09c9cb33ed00655a70d279499b6801f6ecf128907728e6e1e46863a7073a95409f3d17a08cdb41d98da2f6830e47afcec604f8cf"
 
 [update]
-[update.curseforge]
-file-id = 8529719
-project-id = 986583
+[update.modrinth]
+mod-id = "DfxVkOAO"
+version = "4tD6MEQ3"

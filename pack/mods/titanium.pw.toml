@@ -3,11 +3,11 @@ filename = "titanium-26.1.2-4.0.18.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "a28b8a0c5966c656da8ba4146118211e3df240e4"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/1Ro7m06l/versions/GNVaITfB/titanium-26.1.2-4.0.18.jar"
+hash-format = "sha512"
+hash = "d08e85058dc743a0e7ab402e1c5d7aa6757d78a59fafbf4e3e14cc21a204b55c72119164a234f6e7f78c2ca26d80046f22a9e60941c633e6b13d5bbb7ea8e409"
 
 [update]
-[update.curseforge]
-file-id = 9815893
-project-id = 287342
+[update.modrinth]
+mod-id = "1Ro7m06l"
+version = "GNVaITfB"

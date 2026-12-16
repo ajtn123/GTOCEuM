@@ -3,11 +3,11 @@ filename = "clienttweaks-neoforge-26.1.2-26.1.2.9.jar"
 side = "client"
 
 [download]
-hash-format = "sha1"
-hash = "1fffe174a2694644885a090fdf14f8e23eba3448"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/vPNqo58Q/versions/mb9QZonE/clienttweaks-neoforge-26.1.2-26.1.2.9.jar"
+hash-format = "sha512"
+hash = "99cb2a821e494dbf040cc2d918b4a2bd6897e2db13e2604cd04d48e904e93dea281095d34651f3a4f94ca1f164211f2d7ad9e14b4e8ee3e6b43a83033ac3be0a"
 
 [update]
-[update.curseforge]
-file-id = 10031318
-project-id = 251407
+[update.modrinth]
+mod-id = "vPNqo58Q"
+version = "mb9QZonE"

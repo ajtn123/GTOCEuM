@@ -3,11 +3,11 @@ filename = "ResourcefulLib-4.0.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "b7b1ad354cf0e566782da065061882510ea8e0cb"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/G1hIVOrD/versions/2wWp7MFY/ResourcefulLib-neoforge-4.0.2.jar"
+hash-format = "sha512"
+hash = "497114830f284b7a0de46157d1342e57b0bd15b17348311205e011068298539bc112d8cd20408157f606aa1d7d1015f95613b4e97abdec0abb89dc0c6aa05901"
 
 [update]
-[update.curseforge]
-file-id = 9358032
-project-id = 570073
+[update.modrinth]
+mod-id = "G1hIVOrD"
+version = "2wWp7MFY"

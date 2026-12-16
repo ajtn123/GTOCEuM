@@ -28,29 +28,36 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-// Read CurseForge coordinates from packwiz so a file update also updates compilation.
-def cursePin = { String slug, String artifact = slug ->
+// Follow the pack pin on either host. Staged copies also support offline builds.
+def packPin = { String slug, String artifact = slug ->
     def pin = file("../pack/mods/${slug}.pw.toml").text
-    def hash = (pin =~ /hash = "([a-f0-9]{40})"/)[0][1]
-    def projectId = (pin =~ /project-id = (\d+)/)[0][1]
-    def fileId = (pin =~ /file-id = (\d+)/)[0][1]
+    def hash = (pin =~ /hash = "([a-f0-9]+)"/)[0][1]
     def cached = file("../local/pack-downloads/${hash}")
-    def coordinate = "curse.maven:${artifact}-${projectId}:${fileId}"
-    [sha1: hash, dependency: cached.isFile() ? files(cached) : dependencies.create(coordinate) { transitive = false }]
+    def coordinate
+    if (pin.contains('[update.modrinth]')) {
+        def projectId = (pin =~ /mod-id = "([^"]+)"/)[0][1]
+        def versionId = (pin =~ /version = "([^"]+)"/)[0][1]
+        coordinate = "maven.modrinth:${projectId}:${versionId}"
+    } else {
+        def projectId = (pin =~ /project-id = ([0-9]+)/)[0][1]
+        def fileId = (pin =~ /file-id = ([0-9]+)/)[0][1]
+        coordinate = "curse.maven:${artifact}-${projectId}:${fileId}"
+    }
+    [hash: hash, dependency: cached.isFile() ? files(cached) : dependencies.create(coordinate) { transitive = false }]
 }
 
 // Compile against the nested API from the exact pack pin.
-def wireless = cursePin('applied-energistics-2-wireless-terminals', 'ae2wtlib')
-def wirelessHash = wireless.sha1
+def wireless = packPin('applied-energistics-2-wireless-terminals', 'ae2wtlib')
+def wirelessHash = wireless.hash
 def extractWirelessApi = tasks.register('extractWirelessApi') {
     def parentJar = configurations.wirelessTerminalMod
     def apiJar = layout.buildDirectory.file('wireless/ae2wtlib-api.jar')
     inputs.files(parentJar)
-    inputs.property('sha1', wirelessHash)
+    inputs.property('hash', wirelessHash)
     outputs.file(apiJar)
     doLast {
         def jar = parentJar.singleFile
-        if (MessageDigest.getInstance('SHA-1').digest(jar.bytes).encodeHex().toString() != wirelessHash) {
+        if (MessageDigest.getInstance(wirelessHash.size() == 128 ? 'SHA-512' : 'SHA-1').digest(jar.bytes).encodeHex().toString() != wirelessHash) {
             throw new GradleException('AE2WTLib does not match the pack pin')
         }
         def api = zipTree(jar).matching { include 'META-INF/jarjar/*ae2wtlib_api-*.jar' }.singleFile
@@ -60,14 +67,26 @@ def extractWirelessApi = tasks.register('extractWirelessApi') {
 
 def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
 dependencies {
-    def botania = cursePin('botania-revived').dependency
+    ['ftb-ultimine-forge', 'ftb-library-forge'].each { slug ->
+        def ftb = packPin(slug).dependency
+        compileOnly ftb
+        gameTestCompileOnly ftb
+    }
+    compileOnly packPin('just-enough-characters').dependency
+    compileOnly packPin('bilingual-tooltips').dependency
+    def inventory = packPin('inventory-essentials').dependency
+    compileOnly inventory
+    gameTestCompileOnly inventory
+    gameTestCompileOnly packPin('farmers-delight-neoforged').dependency
+    gameTestCompileOnly packPin('mouse-tweaks').dependency
+    def botania = packPin('botania-revived').dependency
     compileOnly botania
     gameTestCompileOnly botania
-    compileOnly cursePin('xaeros-minimap').dependency
-    def claims = cursePin('open-parties-and-claims').dependency
+    compileOnly packPin('xaeros-minimap').dependency
+    def claims = packPin('open-parties-and-claims').dependency
     compileOnly claims
     gameTestCompileOnly claims
-    gameTestCompileOnly cursePin('architectury-api').dependency
+    gameTestCompileOnly packPin('architectury-api').dependency
     // RocketEntity implements Potentials' FluidProvider. Keep both optional outside the pack.
     ['stellaris', 'potentials'].each { slug ->
         def pin = file("../pack/mods/${slug}.pw.toml").text

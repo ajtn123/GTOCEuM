@@ -1,0 +1,13 @@
+name = "Particle Muter"
+filename = "particlemuter-mc26.1.2-1.0.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "e12fa8682fd30b857f455222c7d07a871ba55f3c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9833839
+project-id = 1827977

@@ -3,11 +3,11 @@ filename = "corpse-neoforge-1.1.22+26.1.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "7b9e4b8e47b3d823bf5ddc6b96ccadfa67334386"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/WrpuIfhw/versions/buu5IbwO/corpse-neoforge-1.1.22%2B26.1.2.jar"
+hash-format = "sha512"
+hash = "c7ce6a32bc00dc72d116f5e4d17f311e62f8c4fd94087c6c9fce1af232d1ff57bcf8c31da3de5d236fd1cf3e21c3953544da15a80e0eba2d4a756ad90cda9e02"
 
 [update]
-[update.curseforge]
-file-id = 9289330
-project-id = 316582
+[update.modrinth]
+mod-id = "WrpuIfhw"
+version = "buu5IbwO"

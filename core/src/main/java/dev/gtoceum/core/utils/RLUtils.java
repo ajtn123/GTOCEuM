@@ -57,10 +57,6 @@ public final class RLUtils {
         return Identifier.fromNamespaceAndPath("farmersrespite", path);
     }
 
-    public static Identifier sp(String path) {
-        return Identifier.fromNamespaceAndPath("sophisticatedbackpacks", path);
-    }
-
     /** GTOCore's own IDs are GTOCEuM Core's. */
     static Identifier namespaced(Identifier id) {
         return id.getNamespace().equals("gtocore") ? Identifier.fromNamespaceAndPath(GtoceumCore.ID, id.getPath()) : id;

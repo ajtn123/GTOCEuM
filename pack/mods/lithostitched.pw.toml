@@ -3,11 +3,11 @@ filename = "lithostitched-1.8.1-neoforge-26.1.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "d75234f094b08e0d11a4ac6ade43f01c33a659a9"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/XaDC71GB/versions/pLlJIqyp/lithostitched-1.8.1-neoforge-26.1.jar"
+hash-format = "sha512"
+hash = "2d4bec8cda3c9f18f6806bf757c7c9352e86454237b35239d59b11e28a98023a106ea8ecd7137ea46a397f2ff7a5ce1d4e0e532fd53ecda6e6c5e51b0e1c7a61"
 
 [update]
-[update.curseforge]
-file-id = 9170254
-project-id = 936015
+[update.modrinth]
+mod-id = "XaDC71GB"
+version = "pLlJIqyp"

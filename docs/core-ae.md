@@ -22,6 +22,8 @@ The scope excludes expert and mana variants, the quest detector, higher-tier cab
 
 ## Player workflows
 
+See the [portable cell plan](portable-cells.md) for early quest equipment, powered upgrades and integration with the GregTech multiblock builder.
+
 Upgrade an ME interface block through tiers II to V. Each has 36 slots in four pages. Sneak with an empty hand and use the block to cycle pages. The slot capacities multiply the ordinary item and fluid limits by 4,096, 262,144, 16,777,216 and 1,073,741,824 respectively. The amount editor sends a 64-bit target for these blocks. The server verifies the current slot key and capacity before changing the requested stock. Dismantling an interface with fluids or more than one stack in any slot packages all its stock in a recovery disk. Ordinary item stacks still drop loose. `ae_interfaces` checks all pages and recovers tier V stock.
 
 | Feature | How to use it |

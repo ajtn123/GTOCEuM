@@ -3,11 +3,11 @@ filename = "appliedenergistics2-26.1.14-beta.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "fdf22b72eeff78feba4ef3c3f335b839e3d8c59c"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/XxWD5pD3/versions/mpyl4AMr/appliedenergistics2-26.1.14-beta.jar"
+hash-format = "sha512"
+hash = "86bdfd194471153134e5bd05913ef3319c597ff9a4e8caf357b9fca5ad1899cee235dc8f0e5edea2a865eadd0c6be89d8ff221080814af324b64d19640e43eeb"
 
 [update]
-[update.curseforge]
-file-id = 9676909
-project-id = 223794
+[update.modrinth]
+mod-id = "XxWD5pD3"
+version = "mpyl4AMr"

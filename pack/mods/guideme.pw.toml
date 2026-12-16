@@ -3,11 +3,11 @@ filename = "guideme-26.1.17-beta.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "856a13f4373cfb6edd97a1c5959f5a0010e4eec5"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/Ck4E7v7R/versions/OTeLaTlN/guideme-26.1.17-beta.jar"
+hash-format = "sha512"
+hash = "9f341f066fad0b49e8d6818f54e0711fa55630abf5c284d9814bf8f5855989e04c51441fea916cae9ea87d699560c43b920cdf06e946251f100e911cd31a7b51"
 
 [update]
-[update.curseforge]
-file-id = 9366331
-project-id = 1173950
+[update.modrinth]
+mod-id = "Ck4E7v7R"
+version = "OTeLaTlN"

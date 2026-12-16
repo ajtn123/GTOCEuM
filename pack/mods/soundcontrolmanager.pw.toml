@@ -1,0 +1,13 @@
+name = "Sound Control & Manager"
+filename = "soundcontrol-1.2-26.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/C36KYszn/versions/Ad317XfA/soundcontrol-1.2-26.1-neoforge.jar"
+hash-format = "sha512"
+hash = "1e9589cfc23e7e35167d12155d44657e61bf48cc1f55c7e2aa7ff265544ab147a08f2faf009f2b68d3ea4b971de82a85807095dbc13fdaefb02f9875554d2a89"
+
+[update]
+[update.modrinth]
+mod-id = "C36KYszn"
+version = "Ad317XfA"

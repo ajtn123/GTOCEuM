@@ -3,11 +3,11 @@ filename = "kotlinforforge-6.5.0-all.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "8867046d743652ffa9511af1476628b11727e440"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/ordsPcFz/versions/sGsRJU5e/kotlinforforge-6.5.0-all.jar"
+hash-format = "sha512"
+hash = "dc8b47e5af59025570a6d182b4392188d40e3e1ee74545de080c07b0eb52d2c5c13761c21fccbcd1ac09ddf4eeec030c3b167142abbbfd06b1bb4f394792c6cb"
 
 [update]
-[update.curseforge]
-file-id = 9522310
-project-id = 351264
+[update.modrinth]
+mod-id = "ordsPcFz"
+version = "sGsRJU5e"

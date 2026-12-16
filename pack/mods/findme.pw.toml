@@ -3,11 +3,11 @@ filename = "findme-4.0.0-neoforge.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "5ecdf1c24f4f5c5c4d2350c5c0a557a17fdf01ed"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/rEuzehyH/versions/g5s3fjhE/findme-4.0.0-neoforge.jar"
+hash-format = "sha512"
+hash = "fd5797c5c4963aae7b7b9c8c51bad310fad0bcdf4f406c392f5a2ed0e8d10cfd2efff92a1c0c0d689fcfe1cf3123251189d660ffc0699ce35f3776258543d124"
 
 [update]
-[update.curseforge]
-file-id = 8282363
-project-id = 291936
+[update.modrinth]
+mod-id = "rEuzehyH"
+version = "g5s3fjhE"

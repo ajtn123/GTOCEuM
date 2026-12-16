@@ -3,11 +3,11 @@ filename = "xaerominimap-neoforge-26.1.2-26.6.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "de9288b51a1ca06bd33f47fd49cd2aa900f64c45"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/1bokaNcj/versions/ktORDOcM/xaerominimap-neoforge-26.1.2-26.6.2.jar"
+hash-format = "sha512"
+hash = "270e64cac5feef399a7671190f886853718cc44c2ed7ef9b676184b375aaaf9a4e58f459832cf06c2ed969404a86ac9efbf58671bb871ca4d9c989f2774712df"
 
 [update]
-[update.curseforge]
-file-id = 9323140
-project-id = 263420
+[update.modrinth]
+mod-id = "1bokaNcj"
+version = "ktORDOcM"

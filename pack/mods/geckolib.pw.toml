@@ -3,11 +3,11 @@ filename = "geckolib-neoforge-26.1.2-5.5.3.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "75d6b0ba7fff196719f0205e6e607b3c43609f7d"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/8BmcQJ2H/versions/1MNDO4Vd/geckolib-neoforge-26.1.2-5.5.3.jar"
+hash-format = "sha512"
+hash = "461ee6e3d04ec3f8e9f7262a31f5996cc73593a7250f2fd1bede09d498275a80acbf15ed1377229fde6539279c7d31403eab3bc4549d7e432eab7ae49fe26dc7"
 
 [update]
-[update.curseforge]
-file-id = 9770647
-project-id = 388172
+[update.modrinth]
+mod-id = "8BmcQJ2H"
+version = "1MNDO4Vd"

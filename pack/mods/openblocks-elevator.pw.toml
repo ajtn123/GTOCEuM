@@ -3,11 +3,11 @@ filename = "elevatorid-neoforge-26.1.2-1.16.4.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "71c5bcd2b56b95203f187ff49e1852cdb2e630b3"
-mode = "metadata:curseforge"
+url = "https://cdn.modrinth.com/data/hi2dSXTu/versions/AtlrxH6J/elevatorid-neoforge-26.1.2-1.16.4.jar"
+hash-format = "sha512"
+hash = "4245bd614ebb678d7cb1cc03a6702e92ae3f59f43c8ac3462e6e72fdd3b23028f6e54e231180b4e53737d06791c4982685955204c0db8ddd8ef09df33f037d0b"
 
 [update]
-[update.curseforge]
-file-id = 9738049
-project-id = 250832
+[update.modrinth]
+mod-id = "hi2dSXTu"
+version = "AtlrxH6J"
