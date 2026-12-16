@@ -4,7 +4,11 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
-See [upstream sync](UPSTREAM.md) for source revisions, port decisions and outstanding conflicts.
+Sophisticated Backpacks and Core have been removed. [GreyTech™ standard issue cells](portable-cells.md) are planned as personal quest rewards. Standard AE2 portable cells remain available through their existing recipes.
+
+[Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
+
+See [upstream sync](UPSTREAM.md) for source revisions and conflicts. The [gameplay integration audit](upstream-integrations.md) tracks ported features, replacements and remaining work by mod.
 
 The [electroplating bath and giant workstation](core-port.md#electrochemistry) support parallel reactions and membrane wear. Run `.\dev.ps1 verify-core gto_electrochemistry` for separate inputs and `.\dev.ps1 verify-core gto_electrochemical_workstation` for shared inputs and mode switching.
 
@@ -36,7 +40,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [AE2 and automation](core-ae.md) | Review optional add-on recipes and cable parts. The tiered block interfaces accept long stock quantities. |
 | [ME power and wireless systems](core-port.md#wireless-energy) | Combine the separate player login, chunk unload and optical load checks in longer release tests. |
 | [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
-| [Pack integrations](mod-integration.md) | Finish cross-mod recipes, replacement behavior and optional integration checks. |
+| [Pack integrations](mod-integration.md) | Finish cross-mod recipes and replacement behavior. After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |
 | Player experience | Write original quests and rewards, connect progression to JEI and Jade, show running jobs, and finish localization, models and effects. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
 | Magic (last) | Reconcile Botania progression, mana and Ars Source transfers with GT and AE2. |

@@ -5,7 +5,7 @@
 
 GTOCEuM is an open-source port of GregTech Odyssey gameplay to Minecraft **26.1.2** on NeoForge **26.1.2.130**. The development core uses standard NeoForge mod loading. The development pack pins compatible upstream mods for integration testing.
 
-The integration tables track upgrades, replacements, forks, and remaining gaps. [Mod integration status](docs/mod-integration.md)
+See [default mod integrations](docs/mod-integration.md) for the bundled features and [optional mod compatibility](docs/mod-compatibility.md) for removed mods and planned add-on tests.
 
 ## Development
 

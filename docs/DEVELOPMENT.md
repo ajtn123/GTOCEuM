@@ -1,6 +1,6 @@
 # Development commands
 
-Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+ with the standard library. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
+Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+. Localization also uses uv to run the pinned YAML parser. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
 
 ## Build the workspace
 
@@ -22,7 +22,9 @@ The first four commands accept `--json` for detail. For offline CI or Linux use 
 
 ## Verify gameplay
 
-Run `./dev.ps1 verify-logins` after staging the stable pack to open two test clients. A disposable offline development server binds only to 127.0.0.1. One player rejoins while the second keeps transferring EU. Logs are under `local/dev/login-*.log`.
+Prefer Modrinth for new packwiz pins. For a source-only change, match the exact JAR by hash, retain its filename and side, and use the Modrinth version’s SHA-512 and direct download URL. Keep CurseForge when the same build is unavailable. Run `packwiz refresh` from `pack/` and stage both profiles.
+
+Run `./dev.ps1 verify-logins` after staging the stable pack to open two test clients. A disposable offline development server binds only to 127.0.0.1. One player rejoins while the second keeps transferring EU. Both clients check inventory gestures, saved sort bindings, Pinyin search and JEI registration. Let the login run finish before rebuilding core resources. The reconnect reads live pack metadata from the build directory. Logs are under `local/dev/login-*.log`.
 
 After a staged reload, run `python scripts/dev/supply.py --baseline cosmic_mainframe` for the immediate missing ingredients. Use `--sources` for one set of unproduced inputs that would make a route reachable. The script chooses alternatives locally and does not guarantee the smallest set. Omit both options to inspect cycles after granting all unproduced inputs. Use `--stellaris-dev` for the development profile. Both reports assume external mods supply their ingredients and ignore machine access, research, amounts and power.
 
@@ -60,6 +62,7 @@ The pack workflow replaces the Stellaris pin only in `local/pack-runs/<index has
 
 Check `.\dev.ps1 refs` and the [source revision](core-port.md) first. The converters read `local/original/GTOCore-Main`. Save any manual work in generated directories first.
 
+- `port-lang` merges [explicit YAML translations](../localization/README.md#editing-core-translations) with imported names and regenerates the two language JSON files.
 - `port-machines` regenerates machines, runs data generation and copies owned models. The copy step clears the scratch directory `core/src/generated`.
 - `port-recipes` regenerates recipes and research branches.
 - `port-all` first regenerates planetary material lists, ore veins and bedrock fluid packs with `port_space_ores.py` and `port_space_fluids.py`, then runs both workflows in that order. Run one converter workflow at a time because they share outputs.
