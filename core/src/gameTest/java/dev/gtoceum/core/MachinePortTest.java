@@ -292,6 +292,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_primitive_hatch"), MachinePortTest::checkPrimitiveHatch);
             tests.register(GtoceumCore.id("gto_irradiation"), MachinePortTest::checkIrradiation);
             tests.register(GtoceumCore.id("gto_fishing_ground"), MachinePortTest::checkFishingGround);
             tests.register(GtoceumCore.id("gto_stellar_forge"), MachinePortTest::checkStellarForge);
@@ -2591,7 +2592,59 @@ public final class MachinePortTest {
     }
 
     /** The Brick Kiln forms from bricks and runs the brick furnace recipes without energy. */
+    private static void checkPrimitiveHatch(GameTestHelper helper) {
+        var furnace = (com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveBlastFurnaceMachine)
+                form(helper, GTMultiMachines.PRIMITIVE_BLAST_FURNACE.get(), new BlockPos(3, 2, 2));
+        var level = helper.getLevel();
+        var positions = furnace.getDefaultPatternState().getCache().long2ObjectEntrySet().stream()
+                .filter(entry -> entry.getValue().getBlockState().is(GTBlocks.CASING_PRIMITIVE_BRICKS.get()))
+                .map(e -> BlockPos.of(e.getLongKey())).limit(6).toList();
+        helper.assertTrue(furnace.isFormed() && positions.size() == 6, "Original furnace must form");
+        furnace.invalidateStructure();
+        var block = GTOMachines.PRIMITIVE_BLAST_FURNACE_HATCH.get().getBlock();
+        for (var pos : positions) level.setBlockAndUpdate(pos, block.defaultBlockState());
+        furnace.checkStructurePattern(DEFAULT_STRUCTURE);
+        furnace.checkAndFormStructure();
+        helper.assertFalse(furnace.isFormed(), "At most five primitive hatches");
+        level.setBlockAndUpdate(positions.getLast(), GTBlocks.CASING_PRIMITIVE_BRICKS.get().defaultBlockState());
+        furnace.checkStructurePattern(DEFAULT_STRUCTURE);
+        furnace.checkAndFormStructure();
+        helper.assertTrue(furnace.isFormed() && furnace.getParts().size() == 5,
+                "Five primitive hatches must form " + furnace.getDefaultPatternState().getErrors());
+        var hatch = MetaMachine.getMachine(level, positions.getFirst());
+        var access = hatch.getItemHandlerCap(null, false);
+        int output = furnace.importItems.getSlots();
+        helper.assertTrue(access != null && access.getSlots() == output + furnace.exportItems.getSlots() &&
+                access.insertItem(0, new ItemStack(Items.IRON_INGOT), false).isEmpty() &&
+                furnace.importItems.getStackInSlot(0).is(Items.IRON_INGOT) && access.extractItem(0, 1, false).isEmpty(),
+                "Automation can deposit into the controller without extracting unprocessed inputs");
+        furnace.exportItems.storage.setStackInSlot(0, new ItemStack(Items.BRICK, 2));
+        helper.assertTrue(access.extractItem(output, 1, false).is(Items.BRICK) &&
+                furnace.exportItems.getStackInSlot(0).getCount() == 1, "Furnace output must be shared");
+        furnace.invalidateStructure();
+        helper.assertTrue(access.extractItem(output, 1, false).isEmpty() &&
+                furnace.exportItems.getStackInSlot(0).getCount() == 1, "Detached proxy retains no access");
+        helper.succeed();
+    }
+
     private static void checkBrickKiln(GameTestHelper helper) {
+        var manager = helper.getLevel().getServer().getRecipeManager();
+        var hatchRecipe = (net.minecraft.world.item.crafting.ShapedRecipe) manager.byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("shaped/primitive_blast_furnace_hatch"))).orElseThrow().value();
+        var row = net.minecraft.world.item.crafting.CraftingInput.of(3, 1, List.of(new ItemStack(Items.CHEST),
+                GTBlocks.CASING_PRIMITIVE_BRICKS.asStack(), new ItemStack(Items.CHEST)));
+        helper.assertTrue(hatchRecipe.matches(row, helper.getLevel()), "Two chests around primitive bricks");
+        var hatch = hatchRecipe.assemble(row);
+        var kilnRecipe = (net.minecraft.world.item.crafting.ShapedRecipe) manager.byKey(ResourceKey.create(
+                Registries.RECIPE, GtoceumCore.id("shaped/brick_kiln"))).orElseThrow().value();
+        var slots = kilnRecipe.getIngredients().stream().map(slot -> slot.map(ingredient -> {
+            if (ingredient.test(hatch)) return hatch;
+            return java.util.Arrays.stream(com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions
+                    .getItems(ingredient)).filter(ingredient::test).findFirst().orElseThrow();
+        }).orElse(ItemStack.EMPTY)).toList();
+        var grid = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, slots);
+        helper.assertTrue(slots.get(4) == hatch && kilnRecipe.matches(grid, helper.getLevel()) &&
+                kilnRecipe.assemble(grid).is(MultiBlockH.BRICK_KILN.asItem()), "Craft a kiln around the furnace hatch");
         var kiln = form(helper, MultiBlockH.BRICK_KILN.get());
         helper.assertTrue(kiln.isFormed(), "The Brick Kiln must form from its previewed blocks");
         helper.assertTrue(kiln instanceof dev.gtoceum.core.api.machine.multiblock.NoEnergyMultiblockMachine,

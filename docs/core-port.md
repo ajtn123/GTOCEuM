@@ -249,7 +249,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 6,842 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 6,845 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 6,848 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -391,7 +391,7 @@ GameTests:
 - `gtoceum_core:gto_water_purification` forms the water purification plant and a flocculation unit 16 blocks away, and checks the link, the energy-limited recipe and the flocculation and ozonation chances;
 - `gtoceum_core:gto_water_purification_upper` forms the extreme temperature fluctuation unit and checks a second of liquid helium cooling, the laser's first lens and the degasser's requested fluids;
 - `gtoceum_core:gto_coil_temperature` forms the vacuum drying furnace and checks its temperature, coil parallel, temperature check and voltage bonus;
-- `gtoceum_core:gto_brick_kiln` forms the brick kiln and checks it runs the brick furnace recipes without energy.
+- `gtoceum_core:gto_brick_kiln` crafts the primitive blast furnace hatch from two chests and a primitive brick casing, uses it in the kiln recipe and forms the unpowered kiln. `gto_primitive_hatch` tests five connected ports, rejects a sixth, checks directional transfers and verifies that cached access stops after disassembly. The GregTech GTO fork exposes the optional port ability and core supplies the hatch. The staged pack also uses the Farmer’s Delight cooking pot in the Electric Cooking controller recipe.
 
 ### Space progression
 

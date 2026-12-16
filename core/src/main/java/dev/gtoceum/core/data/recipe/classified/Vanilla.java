@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/Vanilla.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 87 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 86 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -183,6 +183,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("machine_access_interface"), new ItemStack(GTOMachines.MACHINE_ACCESS_INTERFACE.asItem()), "ABA", "CDC", "ABA", 'B', GTItems.COVER_FLUID_DETECTOR_ADVANCED.asItem(), 'D', GTMachines.HULL[GTValues.IV].asItem(), 'C', GTItems.COVER_ITEM_DETECTOR_ADVANCED.asItem(), 'A', GTItems.SENSOR_IV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("luv_processing_array"), new ItemStack(MultiBlockG.PROCESSING_ARRAY[GTValues.LuV].asItem()), "ABA", "BCB", "ABA", 'B', CustomTags.LuV_CIRCUITS, 'C', GTItems.EMITTER_LuV.asItem(), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.HSSE));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("iv_processing_array"), new ItemStack(MultiBlockG.PROCESSING_ARRAY[GTValues.IV].asItem()), "ABA", "BCB", "ABA", 'B', CustomTags.IV_CIRCUITS, 'C', GTItems.EMITTER_IV.asItem(), 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.TungstenSteel));
+        if (CoreRecipes.optionalItem("farmersdelight:cooking_pot") != null) VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("electric_cooking"), new ItemStack(MultiBlockG.ELECTRIC_COOKING.asItem()), "ABA", "CDC", "EFE", 'B', GTItems.ELECTRIC_PUMP_HV.asItem(), 'F', GTItems.ELECTRIC_MOTOR_HV.asItem(), 'D', CoreRecipes.optionalItem("farmersdelight:cooking_pot"), 'C', new MaterialEntry(TagPrefix.pipeQuadrupleFluid, GTMaterials.StainlessSteel), 'E', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.StainlessSteel), 'A', CustomTags.HV_CIRCUITS);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("isostatic_press"), new ItemStack(MultiBlockG.ISOSTATIC_PRESS.asItem()), "ABA", "CDC", "EEE", 'B', GTItems.ELECTRIC_PISTON_EV.asItem(), 'D', GTMachines.COMPRESSOR[GTValues.HV].asItem(), 'C', new MaterialEntry(TagPrefix.cableGtQuadruple, GTMaterials.Nichrome), 'E', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Titanium), 'A', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Titanium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("sintering_furnace"), new ItemStack(MultiBlockG.SINTERING_FURNACE.asItem()), "ABA", "BCB", "DBD", 'B', new MaterialEntry(TagPrefix.cableGtQuadruple, GTMaterials.Kanthal), 'D', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.StainlessSteel), 'C', GTMachines.ELECTRIC_FURNACE[GTValues.HV].asItem(), 'A', CustomTags.HV_CIRCUITS);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("spool_hatch"), new ItemStack(GTOMachines.SPOOL_HATCH.asItem()), "ABA", "BCB", "DBD", 'B', SPOOLS_LARGE.asItem(), 'D', GTItems.ELECTRIC_MOTOR_IV, 'C', GTMachines.HULL[GTValues.IV].asItem(), 'A', CustomTags.IV_CIRCUITS);

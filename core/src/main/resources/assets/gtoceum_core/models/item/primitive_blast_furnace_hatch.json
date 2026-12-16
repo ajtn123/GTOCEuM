@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/primitive_blast_furnace_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/solid/machine_primitive_bricks"
+  }
+}

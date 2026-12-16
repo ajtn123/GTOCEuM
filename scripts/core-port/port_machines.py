@@ -356,6 +356,10 @@ def port(source, index, known):
         text = text.replace('AEKeyTypes.ITEMS', 'appeng.api.stacks.AEKeyType.items()')
         text = text.replace('AEKeyTypes.FLUIDS', 'appeng.api.stacks.AEKeyType.fluids()')
     if source == 'GTOMachines.java':
+        text = text.replace('.modelRenderer(() -> GTCEu.id("block/machine/part/primitive_blast_furnace_hatch"))',
+                            '.abilities(com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.PRIMITIVE_BLAST_FURNACE_HATCH)\n'
+                            '            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_primitive_bricks"), '
+                            'GtoceumCore.id("block/machines/heater/basic"))')
         for part, terminal in [('Terminal', 'true'), ('Link', 'false')]:
             text = text.replace(f'MachineAccess{part}PartMachine::new',
                                 'info -> new dev.gtoceum.core.api.machine.multiblock.MachineAccessPort(info, ' + terminal + ')')

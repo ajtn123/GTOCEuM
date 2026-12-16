@@ -555,6 +555,7 @@ src/main/resources/assets/gtoceum_core/blockstates/polymer_twisting_module.json
 src/main/resources/assets/gtoceum_core/blockstates/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/blockstates/primitive_blast_furnace_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/blockstates/processing_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_power_station.json
@@ -1548,6 +1549,7 @@ src/main/resources/assets/gtoceum_core/items/polymer_twisting_module.json
 src/main/resources/assets/gtoceum_core/items/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/items/precision_assembler.json
 src/main/resources/assets/gtoceum_core/items/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/items/primitive_blast_furnace_hatch.json
 src/main/resources/assets/gtoceum_core/items/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/items/processing_plant.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_power_station.json
@@ -3935,6 +3937,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_c
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/precision_assembly_center/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/primitive_blast_furnace_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/primitive_blast_furnace_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/primitive_blast_furnace_hatch/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/primitive_blast_furnace_hatch/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/primitive_blast_furnace_hatch/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/processing_encapsulator/part_1.json
@@ -5824,6 +5831,7 @@ src/main/resources/assets/gtoceum_core/models/item/polymer_twisting_module.json
 src/main/resources/assets/gtoceum_core/models/item/polymerization_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/precision_assembly_center.json
+src/main/resources/assets/gtoceum_core/models/item/primitive_blast_furnace_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/models/item/processing_plant.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_power_station.json

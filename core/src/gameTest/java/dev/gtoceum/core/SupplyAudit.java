@@ -312,7 +312,8 @@ final class SupplyAudit {
             for (var requirement : requirements.values())
                 if (!hosts.containsKey(requirement.machine)) unhosted.add(requirement.machine);
             helper.assertTrue(unhosted.isEmpty(), "Loaded GT recipes with no registered host " + unhosted);
-            for (String machine : List.of("stellar_forge", "fishing_ground", "neutron_irradiation_chamber",
+            for (String machine : List.of("primitive_blast_furnace_hatch", "brick_kiln", "electric_cooking",
+                    "stellar_forge", "fishing_ground", "neutron_irradiation_chamber",
                     "neutron_irradiation_hatch"))
                 helper.assertTrue(supplied.contains("gtoceum_core:" + machine), "No baseline controller route " + machine);
             writeReport("supply-graph.json", Map.of("environment", environment, "roots", roots,

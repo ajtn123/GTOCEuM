@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/MachineRecipe.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 17 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 16 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +57,7 @@ public final class MachineRecipe {
 
     public static void init() {
         HatchRecipe.init();
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("brick_kiln"), new ItemStack(MultiBlockH.BRICK_KILN.asItem()), "wAB", "BCD", "hAB", 'A', new MaterialEntry(TagPrefix.rodLong, GTMaterials.WroughtIron), 'B', new MaterialEntry(TagPrefix.screw, GTMaterials.WroughtIron), 'C', GTOMachines.PRIMITIVE_BLAST_FURNACE_HATCH.asStack(), 'D', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.WroughtIron));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("item_vault"), new ItemStack(MultiBlockG.ITEM_VAULT.asItem()), "RPR", "PCP", "RPR", 'P', new MaterialEntry(plateDouble, GTMaterials.Steel), 'R', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Steel), 'C', GTMachines.BRONZE_CRATE.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("fluid_vault"), new ItemStack(MultiBlockG.FLUID_VAULT.asItem()), "RPR", "PCP", "RPR", 'P', new MaterialEntry(plateDouble, GTMaterials.Steel), 'R', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Steel), 'C', GTMachines.BRONZE_DRUM.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("general_vault"), new ItemStack(MultiBlockG.GENERAL_VAULT.asItem()), "PAP", "RPR", "PBP", 'P', new MaterialEntry(plateDouble, GTMaterials.Steel), 'R', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Steel), 'A', net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, MultiBlockG.ITEM_VAULT.asStack()), 'B', net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, MultiBlockG.FLUID_VAULT.asStack()));

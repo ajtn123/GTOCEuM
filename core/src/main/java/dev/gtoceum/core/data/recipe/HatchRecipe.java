@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 5 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -73,6 +73,7 @@ final class HatchRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_uiv"), new ItemStack(GTMachines.ROTOR_HOLDER[UIV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[UIV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.CelestialTungsten), 'S', new MaterialEntry(TagPrefix.gearSmall, GTOMaterials.Infuscolium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_uxv"), new ItemStack(GTMachines.ROTOR_HOLDER[UXV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[UXV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.Vibramantium), 'S', new MaterialEntry(TagPrefix.gearSmall, GTOMaterials.HastelloyK243));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("rotor_holder_opv"), new ItemStack(GTMachines.ROTOR_HOLDER[OpV].asItem()), "SGS", "GHG", "SGS", 'H', GTMachines.HULL[OpV].asItem(), 'G', new MaterialEntry(TagPrefix.gear, GTOMaterials.HexaphaseCopper), 'S', new MaterialEntry(TagPrefix.gearSmall, GTOMaterials.TranscendentMetal));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("primitive_blast_furnace_hatch"), new ItemStack(GTOMachines.PRIMITIVE_BLAST_FURNACE_HATCH.asItem()), "ABA", 'B', GTBlocks.CASING_PRIMITIVE_BRICKS.asItem(), 'A', TagUtils.createItemTag(RLUtils.forge("chests")));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("steam_fluid_input_hatch"), new ItemStack(GTOMachines.STEAM_FLUID_INPUT_HATCH.asItem()), " A ", " B ", "   ", 'A', RegistriesUtils.getItemStack("gtceu:wood_drum"), 'B', GTBlocks.BRONZE_HULL.asItem());
 

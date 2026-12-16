@@ -748,6 +748,11 @@ def port(source, index, known):
                             '        extraction')
     text = re.sub(r'\.save\(\)', '.save(CoreRecipes.output())', text)
     text = port_crafting(text)
+    if source == 'classified/Vanilla.java':
+        cooking = 'VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("electric_cooking"),'
+        pot = 'CoreRecipes.optionalItem("farmersdelight:cooking_pot")'
+        text = text.replace(cooking, f'if ({pot} != null) ' + cooking)
+        text = text.replace("""'D', RegistriesUtils.getItemStack("farmersdelight:cooking_pot")""", "'D', " + pot)
     # GTOCore's catalyst: one catalyst item of the material, used up whole from a bus and by one durability point
     # from a catalyst hatch (CatalystHatchPartMachine)
     if re.search(r'\.catalyst\(', text):
