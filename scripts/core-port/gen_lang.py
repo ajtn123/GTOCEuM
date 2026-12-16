@@ -73,7 +73,7 @@ def generated_lang():
 def items(en, zh, generated):
     """Names and summary tooltips of the items in core's GTOItems."""
     source = (JAVA / 'common/data/GTOItems.java').read_text(encoding='utf-8')
-    item_ids = re.findall(r'\b(?:item|builder|battery|drone|ulvCover)\("([a-z0-9_]+)"', source)
+    item_ids = re.findall(r'\b(?:item|builder|battery|drone|rotor|ulvCover)\("([a-z0-9_]+)"', source)
     # CoreItems.circuits: <name>_<tier> for each tier between two of GregTech's
     tiers = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):

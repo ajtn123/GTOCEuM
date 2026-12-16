@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/wood_kinetic_rotor",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 12092244
+      }
+    ]
+  }
+}

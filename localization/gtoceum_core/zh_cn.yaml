@@ -196,7 +196,15 @@ gtoceum_core:
       "0": "忽略流体源"
       "1": "收集流体源"
       "2": "销毁流体源"
+  steam:
+    engraving: "电路：%s（%s/16），输出 ×%s"
   multiblock:
+    integrated_ore_processor:
+      extension:
+        _value: "矿石处理扩展模块"
+        desc: "安装扩展模块可同时运行八条配方线"
+        repeat: "允许重复配方"
+        distinct: "仅限不同配方"
     compound_extreme_cooling_unit:
       wings:
         _value: "等离子冷凝翼"

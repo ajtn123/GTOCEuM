@@ -9,7 +9,12 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.config.GTORules;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
@@ -40,6 +45,16 @@ public final class AEProgression {
                 'A', AEItems.LOGIC_PROCESSOR.asItem(), 'B', GTItems.SENSOR_HV.asItem(),
                 'C', AEBlocks.WIRELESS_ACCESS_POINT.asItem(), 'D', AEBlocks.INTERFACE.asItem(),
                 'E', CustomTags.HV_CIRCUITS);
+        boolean expert = GTORules.RECIPE_TIER.isExpert();
+        int tier = expert ? GTValues.EV : GTValues.MV;
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("huge_item_import_bus"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[tier].asItem())
+                .inputItems(expert ? GTItems.ROBOT_ARM_EV : GTItems.ROBOT_ARM_MV, expert ? 16 : 4)
+                .inputItems(GTMachines.SUPER_CHEST[tier].asItem(), expert ? 16 : 4)
+                .inputFluids(expert ? GTMaterials.RhodiumPlatedPalladium.getFluid(2160)
+                        : GTOMaterials.StainlessSteel155Ph.getFluid(288))
+                .outputItems(GTOMachines.HUGE_ITEM_IMPORT_BUS.asItem())
+                .EUt(GTValues.VA[tier]).duration(600).save(CoreRecipes.output());
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_wildcard_pattern_buffer_v2"))
                 .inputItems(GTAEMachines.ME_PATTERN_BUFFER.asItem())
                 .inputItems(CustomTags.ZPM_CIRCUITS, 4)

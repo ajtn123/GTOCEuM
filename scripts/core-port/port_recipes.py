@@ -471,6 +471,14 @@ def port(source, index, known):
         text = text.replace('Material... extra', 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... extra')
         text = text.replace('for (Material m : extra)', 'for (var m : extra)')
         text = text.replace('c.chancedOutput(TagPrefix.dust, m,', 'c.chancedOutput(TagPrefix.dust, m.get(),')
+    text = text.replace('Blocks.CHAIN.asItem()', 'net.minecraft.world.item.Items.IRON_CHAIN')
+    if source == 'generated/PetrochemRecipes.java':
+        text = text.replace('Material... cracked', 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... cracked')
+        text = text.replace('cracked[0].getName()', 'cracked[0].get().getName()')
+        text = re.sub(r'\n[ \t]*\.HU\(2\)', '', text)  # The steam cracker reads its thermal bath directly.
+    if source == 'classified/Vanilla.java':
+        text = text.replace('RegistriesUtils.getItemStack("ad_astra:airlock")',
+                            'new ItemStack(net.minecraft.world.item.Items.IRON_DOOR)')
     text = text.replace('"torchmaster:frozen_pearl"', 'dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.asItem()')
     if source == 'classified/CosmosSimulation.java':
         # Planetary simulations use the local survey registry and are built in CosmicSurveys.

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/primitive_distillation_tower",
+  "textures": {
+    "particle": "gtceu:block/casings/steam/steel/side"
+  }
+}

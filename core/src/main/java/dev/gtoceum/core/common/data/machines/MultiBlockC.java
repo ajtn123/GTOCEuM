@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines and 31 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 3 machines and 34 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -29,8 +29,9 @@ import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegrate
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesModuleMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.AdvancedInfiniteDrillMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.noenergy.PrimitiveDistillationTowerMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
@@ -72,6 +73,61 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 public final class MultiBlockC {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> PRIMITIVE_DISTILLATION_TOWER = multiblock("primitive_distillation_tower", "原始蒸馏塔", PrimitiveDistillationTowerMachine::new).distillationLayers()
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DISTILLATION_RECIPES)
+            .block(GTBlocks.STEEL_HULL)
+            .structure(definition -> {
+                var symbols = Symbols.create()
+                        .where('~', controller(definition))
+                        .where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get()))
+                        .where('B', blocks(GTBlocks.STEEL_HULL.get()).or(abilities(PartAbility.EXPORT_FLUIDS_1X).setPreviewCount(1).setMaxLayerLimited(1)))
+                        .where('C', GTOPredicates.recordPosition(GTOPredicates.DataKeys.A, machines(GTOMachines.HEAT_HATCH.get())))
+                        .wherePart('D', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1)).or(abilities(IMPORT_FLUIDS).setExactLimit(1).setPreviewCount(1))
+                                .or(machines(GTOMachines.HEAT_HATCH.get()).setExactLimit(1).setPreviewCount(1)))
+                        .where(' ', air());
+                var base = Piece.start(RelativeDirection.RIGHT, RelativeDirection.BACK, RelativeDirection.UP)
+                        .aisle("D~D", "DAD", "DDD")
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var layer = Piece.start(RelativeDirection.RIGHT, RelativeDirection.BACK, RelativeDirection.UP)
+                        .aisle("BBB", "B B", "BBB")
+                        .portBefore(PortKey.IN)
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var top = Piece.start(RelativeDirection.RIGHT, RelativeDirection.BACK, RelativeDirection.UP)
+                        .aisle("BBB", "BCB", "BBB")
+                        .portBefore(PortKey.IN)
+                        .build();
+                return Structure.root(base)
+                        .symbols(symbols)
+                        .atPort(PortKey.OUT, Towers.layers(layer, top, StructureModuleKeys.PRIMITIVE_DISTILLATION_TOWER_LAYERS, 1, 10))
+                        .build();
+            })
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> STEAM_CRACKER = multiblock("steam_cracker", "蒸汽裂化机", LargeSteamCracker::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.STEAM_CRACKING_RECIPES)
+            .block(GTBlocks.CASING_BRONZE_BRICKS)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("steam_cracker").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .wherePart('A', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                                    .or(abilities(STEAM).setExactLimit(1))
+                                    .or(abilities(HEAT_CONDUCTION).setExactLimit(1).setPreviewCount(1))
+                                    .or(machines(GTMachines.ITEM_IMPORT_BUS[GTValues.ULV].get()).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(GTOPartAbility.STEAM_IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(GTOPartAbility.STEAM_EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1)))
+                            .where('B', blocks(GTBlocks.BRONZE_HULL.get()))
+                            .where('C', blocks(GTBlocks.FIREBOX_BRONZE.get()))
+                            .where(' ', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GtoceumCore.id("block/multiblock/steam_cracker"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_CRUSHER = multiblock("large_steam_crusher", "大型蒸汽破碎机", LargeSteamMultiblockMachine::new)
             .nonYAxisRotation()

@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:large_algae_farm",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/stainless_steel_corrosion_resistant_casing"
+    }
+  }
+}

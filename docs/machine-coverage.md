@@ -2,6 +2,22 @@
 
 The [converter report](core-port-machines.md) measures missing Java declarations. This review groups them by gameplay impact. **Required** means the gameplay route still needs verification or implementation. **Replaced** means another path serves the role, with no claim of exact parity. Optional features stay on the backlog.
 
+## Early industry and bulk processing
+
+| Machine | Operation in this port |
+| --- | --- |
+| Wind Mill Turbine | ULV through HV. Install a wood, iron, steel or carbon rotor by hand. Leave a 5×5 area clear behind the machine. Height and weather affect generation in the Overworld. The rotor wears and can be removed with an empty hand. |
+| Large Steam Solar Boiler | Build the five-block-wide collector with 3–29 panel rows. Each exposed panel produces 15 mB of steam per tick in bright weather. The boiler stops when dry. |
+| Leap Forward One Blast Furnace | Each of 2–32 layers adds two parallel operations. Heat builds during work and shortens recipes above 400 K. The hot chamber damages occupants. |
+| Large Steam Circuit Assembler | Place 16 matching circuits in an input bus and sneak-use with an empty hand to engrave. Sneak-use with an item to toggle double output at four times the duration and steam rate. |
+| Primitive Distillation Tower | Install heat hatches at both ends. Each bath requires at least one bucket. The lower bath must reach 400 K. Fluid products leave in layer order. |
+| Steam Cracker | Heat the bath to at least 450 K. Higher temperatures shift output from light to severe cracking. Uninterrupted operation improves yield over 40 batches. |
+| Huge Item Import Bus | Accepts a single item type and component set. Eight working slots refill from the reserve through the ninth slot. A recipe sees the working inventory, not the full reserve. |
+| Integrated Ore Processor | Accepts ores and raw ores. Circuit 1 runs dry, 2–4 use distilled water, 5–7 use the ore’s chemical wash and 8 uses magnetic separation. The extension supports eight lines. Sneak-use empty-handed to toggle duplicate recipes. |
+| Large Algae Farm | Supply seed algae and colored halide lamps in item buses and biomass in a fluid hatch. Growth depends on lamp color, seed count, glass and power tier. |
+
+The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model without a spinning block renderer. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -16,10 +32,9 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
-| Required | `LEAP_FORWARD_ONE_BLAST_FURNACE`, `LARGE_STEAM_CIRCUIT_ASSEMBLER`, `LARGE_STEAM_SOLAR_BOILER`, `PRIMITIVE_DISTILLATION_TOWER`, `STEAM_CRACKER`, `WIND_MILL_TURBINE` | Compare primitive and steam throughput with the existing smaller processing machines. |
-| Required | `INTEGRATED_ORE_PROCESSOR`, `LARGE_ALGAE_FARM`, `GOD_FORGE`, `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY`, `TREE_GROWTH_SIMULATOR` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
+| Required | `GOD_FORGE`, `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY`, `TREE_GROWTH_SIMULATOR` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
 | Required | `KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR`, `NEUTRON_VORTEX`, `LHC`, `ADJUSTABLE_SEMI_REFLECTOR`, `RAY_BEAM_POLARIZER`, `BEAM_REDIRECTOR`, `ENERGY_INJECTOR`, `LIGHTNING_ROD`, `SOLAR_STORM_AGGREGATION_REACTOR` | Review power, fusion and particle processing independently of the native MK IV and V reactors. |
-| Required | `CONNECTING_ROD_HATCH`, `EXHAUST_FAN`, `HUGE_ITEM_IMPORT_BUS`, `MIRROR_HATCH`, `MODULAR_CONFIGURATION_MAINTENANCE_HATCH`, `INFINITE_PARALLEL_HATCH`, `VOID_ENERGY_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
+| Required | `CONNECTING_ROD_HATCH`, `EXHAUST_FAN`, `MIRROR_HATCH`, `MODULAR_CONFIGURATION_MAINTENANCE_HATCH`, `INFINITE_PARALLEL_HATCH`, `VOID_ENERGY_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
 | Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS`, `VOID_TRANSPORTER`, `NETHER_REACTOR_CORE` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
 | Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |
 

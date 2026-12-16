@@ -7,8 +7,8 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 machines, 75 builder calls and 1 other statement.
-//   docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 81 builder calls and 1 other statement. docs/core-port-machines.md lists
+//   them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -33,10 +33,11 @@ import dev.gtoceum.core.common.machine.multiblock.electric.StellarForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.IntegratedOreProcessor;
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidFluidDrillingRigMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.noenergy.AdvancedPrimitiveBlastFurnaceMachine;
+import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCircuitAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.SteamMultiblockMachine;
 import dev.gtoceum.core.config.GTORules;
@@ -792,6 +793,75 @@ public final class MultiBlockA {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/machines/chemical_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> INTEGRATED_ORE_PROCESSOR = multiblock("integrated_ore_processor", "集成矿石处理厂", IntegratedOreProcessor::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.INTEGRATED_ORE_PROCESSOR)
+            .parallelizableTooltips()
+            .moduleTooltips(new PartAbility[0])
+            .block(GTBlocks.CASING_STAINLESS_CLEAN)
+            .structure(definition -> Structure
+                    .root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("aaaaaa     ", "abbbba     ", "abbbba     ", "abbbba     ", "abbbba     ", "aaaaaa     ", "           ", "           ", "           ", "           ", "           ", "           ")
+                            .aisle("aaaaaaaaaaa", "bd  d accca", "bd  d accca", "bd  d accca", "bd  d accca", "aaaaaaaccca", "       ccc ", "       ccc ", "       ccc ", "       ccc ", "       ccc ", "           ")
+                            .aisle("aaaaaaaaaaa", "b ee  c   c", "b ee  ffffc", "b ee  c   c", "b ee  ffffc", "aaaaaac   c", "      cfffc", "      c   c", "      cfffc", "      c   c", "      cfffc", "       gcc ")
+                            .aisle("aaaaaaaaaaa", "b ee  c   c", "b ee  ffffc", "b ee  c   c", "b ee  ffffc", "aaaaaac   c", "      cfffc", "      c   c", "      cfffc", "      c   c", "      cfffc", "       ccc ")
+                            .aisle("aaaaaaaaaaa", "bd  d accca", "bd  d ac~ca", "bd  d accca", "bd  d accca", "aaaaaaaccca", "       ccc ", "       ccc ", "       ccc ", "       ccc ", "       ccc ", "           ")
+                            .aisle("aaaaaa     ", "abbbba     ", "abbbba     ", "abbbba     ", "abbbba     ", "aaaaaa     ", "           ", "           ", "           ", "           ", "           ", "           ")
+                            .port('~', StructureModuleKeys.EXT_OUT, BACK)
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('a', blocks(GTBlocks.CASING_HSSE_STURDY.get()))
+                            .wherePart('c', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .setMinGlobalLimited(60)
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('b', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('d', GTOPredicates.frame(GTMaterials.BlueSteel))
+                            .where('e', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .where('f', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('g', abilities(MUFFLER))
+                            .where('A', blocks(GTBlocks.CASING_HSSE_STURDY.get()))
+                            .where('B', blocks(GCYMBlocks.CASING_VIBRATION_SAFE.get()))
+                            .where('C', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('D', blocks(GTBlocks.CASING_GRATE.get()))
+                            .where('E', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('F', GTOPredicates.frame(GTMaterials.HastelloyX))
+                            .where('G', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                            .where('H', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('I', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_MECHANICAL_CASING.get()))
+                            .where('J', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('K', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+                            .where('L', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
+                            .where('M', blocks(GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get()))
+                            .where('N', blocks(GTOBlocks.IRIDIUM_GEARBOX.get()))
+                            .where('O', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                            .where('P', blocks(GTBlocks.CASING_EXTREME_ENGINE_INTAKE.get()))
+                            .where('Q', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('R', blocks(GTBlocks.HERMETIC_CASING_UV.get()))
+                            .where('T', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                                    .or(autoIOAbilities(definition.getRecipeTypes())))
+                            .where('@', any()))
+                    .atPort(StructureModuleKeys.EXT_OUT, Slot.optional(Piece.start(LEFT, UP, FRONT)
+                            .aisle("    AAAAAA     ", "    AGGGGA     ", "    AGGGGA     ", "    AGGGGA     ", "    AGGGGA     ", "    AAAAAA     ", "               ", "               ", "               ", "               ", "               ", "               ")
+                            .aisle("AAAAAAAAAAAAAAA", "ABBAGFFFFFAQQQA", "ABBAG     AQQQA", "ABBAG     AQQQA", "ABBAGFFFFFAQQQA", "ABBAAAAAAAAQQQA", " BB JJJJJJJQQQ ", "    JLLLLJJQQQ ", "    JJJJJJJQQQ ", "           QQQ ", "           QQQ ", "               ")
+                            .aisle("AAAAAAAAAAAAAAA", "BBBBG     QQQQQ", "BDDBIMMMMMIEREQ", "B  BINNNNNIEREQ", "BDDBG     QEREQ", "B  BAAAAAAQEREQ", "BDDBJJJJJJQEREQ", " BB LOOOOOQEREQ", "    JLLLLJQEREQ", "          QEREQ", "          QEREQ", "           QQQ ")
+                            .aisle("AAAAAAAAAAAAAAA", "BBBBG     QQQQQ", "BDDBINNNNNIEREQ", "B  BIMMMMMIEREQ", "BDDBG     QEREQ", "B  BAAAAAAQEREQ", "BDDBJJJJJJQEREQ", " BB LOOOOOQEREQ", "    JLLLLJQEREQ", "          QEREQ", "          QEREQ", "           QQQ ")
+                            .aisle("AAAAAAAAAAAAAAA", "ABBAGFFFFFAQQQA", "ABBAG     AQQQA", "ABBAG     AQQQA", "ABBAGFFFFFAQQQA", "ABBAAAAAAAAQQQA", " BB JJJJJJJQQQ ", "    JLLLLJJQQQ ", "    JJJJJJJQQQ ", "           QQQ ", "           QQQ ", "               ")
+                            .aisle("AAAAAAAAAAAAAAA", " CC AGGGGA CCCT", " CC AGGGGA CCCT", " CC AGGGGA CCCT", " CC AGGGGA CCCT", "AAAAAAAAAAAAAAA", "               ", "               ", "               ", "               ", "               ", "               ")
+                            .aisle("    AHHHHA     ", " CC H    H CCCT", " CC H    H CCCT", " CC H    H CCCT", " CC H    H CCCT", "    AHHHHA     ", "               ", "               ", "               ", "               ", "               ", "               ")
+                            .aisle("AAAA      AAAAA", " CC        CCCT", " CC        CCCT", " CC        CCCT", " CC        CCCT", "AAAA      AAAAA", "               ", "               ", "               ", "               ", "               ", "               ")
+                            .aisle("AAAA           ", "ABBA           ", "ABBA           ", "ABBA           ", "ABBA           ", "ABBA           ", "BBBBKKKKKKK    ", " BB KPPPPKK    ", "BBBBKKKKKKK    ", " BB            ", "               ", "               ")
+                            .aisle("AAAA           ", "BBBB           ", "BEFB           ", "BF B           ", "B EB           ", "B  B           ", "BEFBKKKKKK     ", "B  BEEEEEE     ", "B  BKKKKKK     ", "BBBB           ", "               ", "               ")
+                            .aisle("AAAA           ", "BBBB           ", "BFEB        @  ", "B  B           ", "BEFB           ", "B  B           ", "BFEBKKKKKK     ", "B  BEEEEEE     ", "B  BKKKKKK     ", "BBBB           ", "               ", "               ")
+                            .aisle("AAAA           ", "ABBA           ", "ABBA           ", "ABBA           ", "ABBA           ", "ABBA           ", "BBBBKKKKKKK    ", " BB KPPPPKK    ", "BBBBKKKKKKK    ", " BB            ", "               ", "               ")
+                            .port('@', StructureModuleKeys.EXT_IN, FRONT)
+                            .build(), StructureModuleKeys.EXT_IN).count(IntegratedOreProcessor.EXTENSION))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> DRAGON_EGG_COPIER = multiblock("dragon_egg_copier", "龙蛋复制机", ElectricMultiblockMachine::new)
             .allRotation()
             .recipeTypes(GTORecipeTypes.DRAGON_EGG_COPIER_RECIPES)
@@ -949,6 +1019,32 @@ public final class MultiBlockA {
                             .where('G', abilities(MUFFLER)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/multiblock/steam_grinder"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_CIRCUIT_ASSEMBLER = multiblock("large_steam_circuit_assembler", "大型蒸汽电路组装机", LargeSteamCircuitAssemblerMachine::new)
+            .allRotation()
+            .maxTier(2)
+            .recipeTypes(GTRecipeTypes.CIRCUIT_ASSEMBLER_RECIPES)
+            .block(GTBlocks.CASING_BRONZE_BRICKS)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_steam_circuit_assembler").build())
+                    .symbols(Symbols.create()
+                            .where('S', controller(definition))
+                            .where('A', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                                    .or(abilities(STEAM).setExactLimit(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1))
+                                    .or(machines(GTOMachines.STEAM_VENT_HATCH.get()).setExactLimit(1)))
+                            .where('B', blocks(GTBlocks.CASING_BRONZE_PIPE.get()))
+                            .where('C', blocks(GTOBlocks.STEAM_ASSEMBLY_BLOCK.get()))
+                            .wherePart('D', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                                    .or(abilities(STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(GTOPartAbility.STEAM_IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1))))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GtoceumCore.id("block/multiblock/steam_circuit_assembler"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_MIXER = multiblock("large_steam_mixer", "大型蒸汽搅拌机", LargeSteamMultiblockMachine::new)
@@ -1209,6 +1305,52 @@ public final class MultiBlockA {
                             .where('K', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/multiblock/steam_oven"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LEAP_FORWARD_ONE_BLAST_FURNACE = multiblock("leap_forward_one_blast_furnace", "跃进一号高炉", AdvancedPrimitiveBlastFurnaceMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.PRIMITIVE_BLAST_FURNACE_RECIPES)
+            .block(GTBlocks.CASING_PRIMITIVE_BRICKS)
+            .structure(definition -> {
+                var base = Piece.start(BACK, RIGHT, UP)
+                        .aisle("     AAAAA     ", "  DDDDDDDDDDD  ", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", "  DDDDDDDDDDD  ", "     AAAAA     ")
+                        .aisle("     AAAAA     ", "    DEEEEED    ", "   DEJJJJJED   ", "  DEJJJJJJJED  ", " DEJJJJJJJJJED ", "AEJJJJJJJJJJJEA", "AEJJJJJJJJJJJEA", "GEJJJJJJJJJJJEA", "AEJJJJJJJJJJJEA", "AEJJJJJJJJJJJEA", " DEJJJJJJJJJED ", "  DEJJJJJJJED  ", "   DEJJJJJED   ", "    DEEEEED    ", "     AAAAA     ")
+                        .aisle("     BCCCB     ", "    DJJJJJD    ", "   DJJJJJJJD   ", "  DJJJJJJJJJD  ", " DJJJJJJJJJJJD ", "BJJJJJJJJJJJJJB", "CJJJJJJJJJJJJJC", "CJJJJJJJJJJJJJC", "CJJJJJJJJJJJJJC", "BJJJJJJJJJJJJJB", " DJJJJJJJJJJJD ", "  DJJJJJJJJJD  ", "   DJJJJJJJD   ", "    DJJJJJD    ", "     BCCCB     ")
+                        .aisle("     BCCCB     ", "    DJJJJJD    ", "   DJJJJJJJD   ", "  DJJJJJJJJJD  ", " DJJJJJJJJJJJD ", "BJJJJJJJJJJJJJB", "CJJJJJJJJJJJJJC", "CJJJJJJJJJJJJJC", "CJJJJJJJJJJJJJC", "BJJJJJJJJJJJJJB", " DJJJJJJJJJJJD ", "  DJJJJJJJJJD  ", "   DJJJJJJJD   ", "    DJJJJJD    ", "     BCCCB     ")
+                        .aisle("     DDDDD     ", "    DEEEEED    ", "   DEJJJJJED   ", "  DEJJJJJJJED  ", " DEJJJJJJJJJED ", "DEJJJJJJJJJJJED", "DEJJJJJJJJJJJED", "DEJJJJJJJJJJJED", "DEJJJJJJJJJJJED", "DEJJJJJJJJJJJED", " DEJJJJJJJJJED ", "  DEJJJJJJJED  ", "   DEJJJJJED   ", "    DEEEEED    ", "     DDDDD     ")
+                        .aisle("               ", "     DDDDD     ", "    DDEEEDD    ", "   DEDFFFDED   ", "  DEEDFFFDEED  ", " DDDDDDDDDDDDDD", " DEFFDEJEDFFEDF", " DEFFDJJJDFFEDF", " DEFFDEJEDFFEDF", " DDDDDDDDDDDDDD", "  DEEDFFFDEED  ", "   DEDFFFDED   ", "    DDEEEDD    ", "     DDDDD     ", "               ")
+                        .aisle("               ", "       D       ", "      EDE      ", "    EEJJJEE    ", "   EEJJJJJEE   ", "   EJJJJJJJE   ", "  EJJJJEJJJJE F", " DDJJJEJEJJJDD ", "  EJJJJEJJJJE F", "   EJJJJJJJE   ", "   EEJJJJJEE   ", "    EEJJJEE    ", "      EDE      ", "       D       ", "               ")
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var layer = Piece.start(BACK, RIGHT, UP)
+                        .aisle("               ", "               ", "      EDE      ", "     EJJJE     ", "    EJJJJJE    ", "   EJJJJJJJE   ", "  EJJJJEJJJJE F", "  DJJJEJEJJJD  ", "  EJJJJEJJJJE H", "   EJJJJJJJE   ", "    EJJJJJE    ", "     EJJJE     ", "      EDE      ", "               ", "               ")
+                        .portBefore(PortKey.IN)
+                        .portAfter(PortKey.OUT)
+                        .build();
+                var top = Piece.start(BACK, RIGHT, UP)
+                        .aisle("               ", "               ", "      DDD      ", "     DEEED     ", "    DJJJJJD    ", "   DJJJJJJJD   ", "  DEJJJEJJJED F", "  DEJJEJEJJED  ", "  DEJJJEJJJED F", "   DJJJJJJJD   ", "    DJJJJJD    ", "     DEEED     ", "      DDD      ", "               ", "               ")
+                        .aisle("               ", "               ", "     FFFFF     ", "    FDEDEDF    ", "   FDEEJEEDF   ", "  FDEEJJJEEDF  ", "  FEEJJEJJEEFFF", "  FDJJEJEJJDFJF", "  FEEJJEJJEEFFF", "  FDEEJJJEEDF  ", "   FDEEJEEDF   ", "    FDEDEDF    ", "     FFFFF     ", "               ", "               ")
+                        .aisle("               ", "               ", "               ", "      EDE      ", "     EEEEE     ", "    EEEEEEE    ", "   EEEEEEEEE   ", "   DEEEJEEED   ", "   EEEEEEEEE   ", "    EEEEEEE    ", "     EEEEE     ", "      EDE      ", "               ", "               ", "               ")
+                        .aisle("               ", "               ", "               ", "      EEE      ", "     E   E     ", "    E     E    ", "   E       E   ", "   E       E   ", "   E       E   ", "    E     E    ", "     E   E     ", "      EEE      ", "               ", "               ", "               ")
+                        .portBefore(PortKey.IN)
+                        .build();
+                return Structure.root(base)
+                        .symbols(Symbols.create()
+                                .wherePart('A', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get())
+                                        .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(4, 1))
+                                        .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2, 1)))
+                                .where('B', blocks(GTBlocks.STEEL_HULL.get()))
+                                .where('C', blocks(GTBlocks.FIREBOX_STEEL.get()))
+                                .where('D', blocks(Blocks.STONE_BRICKS))
+                                .where('E', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get()))
+                                .where('F', GTOPredicates.frame(GTMaterials.Steel))
+                                .where('G', controller(definition))
+                                .where('H', blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Steel)))
+                                .where('J', GTOPredicates.recordPosition(GTOPredicates.DataKeys.BLAST_FURNACE_HEAT, air())))
+                        .atPort(PortKey.OUT, Towers.layers(layer, top, AdvancedPrimitiveBlastFurnaceMachine.LAYERS, 2, 32))
+                        .build();
+            })
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_primitive_bricks"), GTCEu.id("block/multiblock/primitive_blast_furnace"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> PETROCHEMICAL_PLANT = multiblock("petrochemical_plant", "石化工厂", CoilCrossRecipeMultiblockMachine::createCoilParallel)

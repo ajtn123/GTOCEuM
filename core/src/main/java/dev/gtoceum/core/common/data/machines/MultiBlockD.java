@@ -200,7 +200,7 @@ public final class MultiBlockD {
                                     .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
                                     .or(abilities(MAINTENANCE).setExactLimit(1)))
                             .where('c', blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
-                            .where('d', machines(GTMachines.ITEM_IMPORT_BUS[0].get()))
+                            .where('d', machines(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(machines(GTMachines.ITEM_IMPORT_BUS[0].get())))
                             .where('e', blocks(GTOBlocks.MACHINE_CASING_CIRCUIT_ASSEMBLY_LINE.get()))
                             .where('f', abilities(EXPORT_ITEMS))
                             .where('g', abilities(IMPORT_FLUIDS_4X)))

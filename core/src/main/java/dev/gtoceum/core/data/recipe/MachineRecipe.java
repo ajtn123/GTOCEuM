@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 16 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 11 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -204,9 +204,13 @@ public final class MachineRecipe {
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("thermal_generator"), new ItemStack(GTOMachines.THERMAL_GENERATOR[0].asItem()), "PVP", "CMC", "WBW", 'M', GTMachines.HULL[0].asItem(), 'P', new MaterialEntry(plate, Steel), 'V', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(wireGtSingle, Lead), 'B', GTMachines.STEAM_SOLID_BOILER.first().asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_wind_mill_turbine"), new ItemStack(GTOMachines.WIND_MILL_TURBINE[0].asItem()), "RGR", "MHM", "WCW", 'H', GTOMachines.THERMAL_GENERATOR[0].asItem(), 'G', new MaterialEntry(gear, Bronze), 'R', new MaterialEntry(rod, WroughtIron), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy), 'M', new MaterialEntry(rod, IronMagnetic));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("lv_wind_mill_turbine"), new ItemStack(GTOMachines.WIND_MILL_TURBINE[1].asItem()), "RGR", "MHM", "WCW", 'H', GTMachines.HULL[1].asItem(), 'G', new MaterialEntry(gear, Steel), 'R', new MaterialEntry(rod, Invar), 'C', CustomTags.LV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, Tin), 'M', GTItems.ELECTRIC_MOTOR_LV.asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("mv_wind_mill_turbine"), new ItemStack(GTOMachines.WIND_MILL_TURBINE[2].asItem()), "RGR", "MHM", "WCW", 'H', GTMachines.HULL[2].asItem(), 'G', new MaterialEntry(gear, Aluminium), 'R', new MaterialEntry(rod, VanadiumSteel), 'C', CustomTags.MV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, Copper), 'M', GTItems.ELECTRIC_MOTOR_MV.asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("hv_wind_mill_turbine"), new ItemStack(GTOMachines.WIND_MILL_TURBINE[3].asItem()), "RGR", "MHM", "WCW", 'H', GTMachines.HULL[3].asItem(), 'G', new MaterialEntry(gear, StainlessSteel), 'R', new MaterialEntry(rod, BlackSteel), 'C', CustomTags.HV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, Gold), 'M', GTItems.ELECTRIC_MOTOR_HV.asItem());
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_loom"), new ItemStack(GTOMachines.ULV_LOOM[0].asItem()), "CWC", "EME", "EWE", 'M', GTMachines.HULL[0].asItem(), 'E', GTOItems.ULV_ELECTRIC_MOTOR.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_packer"), new ItemStack(GTOMachines.ULV_PACKER[0].asItem()), "BCA", "RMV", "WCW", 'M', GTMachines.HULL[0].asItem(), 'R', GTItems.RESISTOR.asItem(), 'V', Tags.Items.CHESTS_WOODEN, 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy), 'B', GTOItems.ULV_ROBOT_ARM.asItem(), 'A', GTOItems.ULV_CONVEYOR_MODULE.asItem());
@@ -276,5 +280,6 @@ public final class MachineRecipe {
                 .duration(800).EUt(VA[ZPM])
                 .save(CoreRecipes.output());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("large_steam_solar_boiler"), new ItemStack(MultiBlockH.LARGE_STEAM_SOLAR_BOILER.asItem()), "AAA", "BCB", "DDD", 'A', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Silver), 'B', GTOItems.PRECISION_STEAM_MECHANISM.asItem(), 'C', GTBlocks.STEEL_HULL.asItem(), 'D', new MaterialEntry(TagPrefix.pipeQuadrupleFluid, GTMaterials.Steel));
     }
 }

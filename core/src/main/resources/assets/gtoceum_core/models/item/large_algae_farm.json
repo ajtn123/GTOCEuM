@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_algae_farm",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/stainless_steel_corrosion_resistant_casing"
+  }
+}

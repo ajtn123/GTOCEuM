@@ -152,6 +152,12 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if helper == 'registerRotor':
+            item_id = string(args[0])
+            ids.append(item_id)
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'dev.gtoceum.core.api.registry.CoreItems.rotor("{item_id}", {args[2]});')
+            continue
         if field == 'AIR_VENT':
             # The vent is a crafting component pending the standalone cover implementation.
             ids.append('air_vent')
@@ -292,6 +298,14 @@ def resources(ids, tags):
         # Reuse vanilla models until the upstream hand-made textures are cleared for distribution.
         drone_icons = {'hv_drone': 'iron_horse_armor', 'ev_drone': 'golden_horse_armor',
                        'iv_drone': 'diamond_horse_armor', 'drone_ultimate_battery': 'redstone'}
+        if item_id.endswith('_kinetic_rotor'):
+            tint = {'wood': 0xB88354, 'iron': 0xEEEEEE, 'steel': 0x95B1C5, 'carbon': 0x555565}[item_id.split('_')[0]]
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
+                     'textures': {'layer0': 'gtceu:item/material_sets/dull/rotor'}})
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
+                                'tints': [{'type': 'minecraft:constant', 'value': tint}]}})
+            continue
         if item_id in drone_icons:
             out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
                      'textures': {'layer0': f'minecraft:item/{drone_icons[item_id]}'}})

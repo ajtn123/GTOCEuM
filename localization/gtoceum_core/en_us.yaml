@@ -196,7 +196,15 @@ gtoceum_core:
       "0": "Ignore fluid sources"
       "1": "Collect fluid sources"
       "2": "Void fluid sources"
+  steam:
+    engraving: "Circuit: %s (%s/16), output ×%s"
   multiblock:
+    integrated_ore_processor:
+      extension:
+        _value: "Ore processing extension"
+        desc: "Install the extension for eight parallel recipe lines"
+        repeat: "Repeated recipes allowed"
+        distinct: "Distinct recipes only"
     compound_extreme_cooling_unit:
       wings:
         _value: "Plasma Condensing Wings"

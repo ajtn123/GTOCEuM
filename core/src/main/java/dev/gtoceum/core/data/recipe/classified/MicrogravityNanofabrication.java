@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/MicrogravityNanofabrication.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,8 +8,9 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
+
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
@@ -91,5 +92,18 @@ public class MicrogravityNanofabrication {
                 .duration(300)
                 .save(CoreRecipes.output());
 
+        MICROGRAVITY_NANOFABRICATION_RECIPES.recipeBuilder(CoreRecipes.id("large_algae_farm"))
+                .inputItems(CustomTags.UHV_CIRCUITS, 8)
+                .inputItems(MultiBlockG.ALGAE_FARM.asItem(), 4)
+                .inputItems(MultiBlockD.INCUBATOR.asItem())
+                .inputItems(GTOItems.SMD_DIODE_OPTICAL, 8)
+                .inputItems(GTOItems.SMD_INDUCTOR_OPTICAL, 16)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.AbyssalAlloy, 16)
+                .outputItems(MultiBlockI.LARGE_ALGAE_FARM)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 6000)
+                .inputFluids(new FluidStack((Fluid) GTOFluids.DEW_OF_THE_VOID.getSource(), (int) (10000)))
+                .EUt(VA[UHV])
+                .duration(200)
+                .save(CoreRecipes.output());
     }
 }

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/GTOItems.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -31,7 +31,6 @@
 //   Item (custom): SHAPE_EXTRUDER_ROD_LONG, PHILOSOPHERS_STONE.
 //   ItemEntry<ComponentItem>[] (custom): MYSTERIOUS_BOOST_DRINK, LARGE_MYSTERIOUS_BOOST_DRINK.
 //   ItemEntry<TarotArcanum>[] (registerTarotArcanum): TAROT_ARCANUM.
-//   KineticRotorItem (registerRotor): WOOD_ROTOR, IRON_ROTOR, STEEL_ROTOR, CARBON_ROTOR.
 //   PlanetDataChipItem: PLANET_DATA_CHIP.
 //   QuestBookItem: QUEST_BOOK.
 //   RandomPositiveFoodItem: RANDOM_POSITIVE_FOOD_1, RANDOM_POSITIVE_FOOD_2, RANDOM_POSITIVE_FOOD_3,
@@ -140,6 +139,10 @@ public final class GTOItems {
     public static final ItemEntry<Item> DATA_CRYSTAL_MK3 = builder("data_crystal_mk3").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> DATA_CRYSTAL_MK4 = builder("data_crystal_mk4").properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<Item> DATA_CRYSTAL_MK5 = builder("data_crystal_mk5").properties(p -> p.stacksTo(1)).register();
+    public static final ItemEntry<ComponentItem> WOOD_ROTOR = dev.gtoceum.core.api.registry.CoreItems.rotor("wood_kinetic_rotor", 2400);
+    public static final ItemEntry<ComponentItem> IRON_ROTOR = dev.gtoceum.core.api.registry.CoreItems.rotor("iron_kinetic_rotor", 14000);
+    public static final ItemEntry<ComponentItem> STEEL_ROTOR = dev.gtoceum.core.api.registry.CoreItems.rotor("steel_kinetic_rotor", 16000);
+    public static final ItemEntry<ComponentItem> CARBON_ROTOR = dev.gtoceum.core.api.registry.CoreItems.rotor("carbon_kinetic_rotor", 24000);
     public static final ItemEntry<Item> BIOWARE_PROCESSOR = item("bioware_processor", () -> TextStyles.darkGreen(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", "ZPM")));
     public static final ItemEntry<Item> BIOWARE_ASSEMBLY = item("bioware_assembly", () -> TextStyles.darkGreen(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", "UV")));
     public static final ItemEntry<Item> BIOWARE_COMPUTER = item("bioware_computer", () -> TextStyles.darkGreen(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", "UHV")));

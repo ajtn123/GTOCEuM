@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockI.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 machines and 1 builder call. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 2 machines and 4 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -20,6 +20,8 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.LargeAlgaeFarm;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -88,6 +90,39 @@ public class MultiBlockI {
             .register();
 
     // 大型藻类养殖中心
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_ALGAE_FARM = multiblock("large_algae_farm", "大型藻类养殖中心", LargeAlgaeFarm::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier()
+            .block(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("large_algae_farm").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('a', fluids(GTOFluids.VAPOR_OF_LEVITY.getSource()))
+                            .wherePart('B', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1)).or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2))
+                                    .or(abilities(IMPORT_FLUIDS))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('C', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get()))
+                            .where('D', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('E', controller(definition))
+                            .where('F', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('G', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('g', glass())
+                            .where('H', GTOPredicates.frame(GTOMaterials.Inconel242))
+                            .where('I', blocks(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get()))
+                            .where('J', GTOPredicates.frame(GTOMaterials.StainlessSteel316))
+                            .where('K', blocks(GTOBlocks.IRIDIUM_PIPE_CASING.get()))
+                            .where('L', blocks(GTOBlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
+                            .where('l', fluids(GTOFluids.NUTRIENT_DISTILLATION.getSource()))
+                            .where('M', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('N', GTOPredicates.frame(GTMaterials.BlueSteel))
+                            .where('w', fluids(Fluids.WATER.getSource())))
+                    .build())
+            .register();
 
     // 虚拟挖币机
 

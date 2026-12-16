@@ -307,9 +307,19 @@ def port(source, index, known):
         text = text.replace('abilities(IMPORT_FLUIDS).excluding(DUAL_INPUT)', 'abilities(IMPORT_FLUIDS)')
         text = text.replace('abilities(EXPORT_ITEMS).addTooltips(Component.translatable("gtceu.multiblock.pattern.location_end"))',
                             'abilities(EXPORT_ITEMS)')
-        # Keep the supported single-slot bus when the optional huge bus is unavailable.
-        text = text.replace("blocks(GTOMachines.HUGE_ITEM_IMPORT_BUS.get()).or(blocks(GTMachines.ITEM_IMPORT_BUS[0].get()))",
-                            "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
+    if source == 'machines/MultiBlockI.java':
+        # Standard item buses carry starter stock, lamps and output. ME buses work through the same abilities.
+        text = text.replace('blocks(GTAEMachines.ALGAE_ACCESS_HATCH.get()).setExactLimit(1)',
+                            'abilities(IMPORT_ITEMS).setMinGlobalLimited(1)).or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1)')
+    if source == 'machines/MultiBlockC.java':
+        text = text.replace('PrimitiveDistillationTowerMachine::new)', 'PrimitiveDistillationTowerMachine::new).distillationLayers()')
+        text = text.replace('blocks(GTOMachines.HEAT_HATCH.get())', 'machines(GTOMachines.HEAT_HATCH.get())')
+        text = text.replace('.setPreviewCount(1)), abilities(HEAT_CONDUCTION))', '.setPreviewCount(1)))')
+    if source == 'GTOMachines.java':
+        text = text.replace('.abilities(PartAbility.IMPORT_ITEMS, GTOPartAbility.ITEMS_INPUT_BUS)',
+                            '.abilities(PartAbility.IMPORT_ITEMS)')
+        text = text.replace('.renderer(() -> new WindMillTurbineRenderer(tier))',
+                            '.overlayTieredHullRenderer("wind_mill_turbine")')
     for access in ('MACHINE_ACCESS_TERMINAL', 'MACHINE_ACCESS_LINK'):
         text = text.replace('blocks(GTOMachines.' + access + '.get())', 'machines(GTOMachines.' + access + ')')
     if source == 'machines/MultiBlockH.java':

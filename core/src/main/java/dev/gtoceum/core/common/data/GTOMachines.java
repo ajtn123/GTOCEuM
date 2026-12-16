@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 36 machines, 94 builder calls and 4 other statements.
+// - Left out until what they use is ported: 34 machines, 100 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -28,6 +28,7 @@ import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 import dev.gtoceum.core.common.machine.electric.VacuumPumpMachine;
 import dev.gtoceum.core.common.machine.electric.beam.*;
 
+import dev.gtoceum.core.common.machine.generator.WindMillTurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.miner.SingleDigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.part.*;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.*;
@@ -175,6 +176,17 @@ public final class GTOMachines {
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
             .register();
+
+    public static final MachineEntry<MachineDefinition>[] WIND_MILL_TURBINE = registerTieredMachines(
+            "wind_mill_turbine", tier -> "%s风力发电机%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]),
+            WindMillTurbineMachine::new,
+            (tier, builder) -> builder
+                    .langValue("%s Wind Mill Turbine%s".formatted(VLVH[tier], VLVT[tier]))
+                    .nonYAxisRotation()
+                    .overlayTieredHullRenderer("wind_mill_turbine")
+                    .hasTESR(true)
+                    .register(),
+            ULV, LV, MV, HV);
 
     public static final MachineEntry<MachineDefinition> HEATER = machine("heater", "加热器", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, GTValues.ULV, dev.gtoceum.core.common.machine.ThermalMachine.Kind.HEATER))
             .tier(GTValues.ULV).nonYAxisRotation().recipeType(GTRecipeTypes.STEAM_BOILER_RECIPES)
@@ -717,6 +729,15 @@ public final class GTOMachines {
             .allRotation()
             .abilities(PartAbility.IMPORT_FLUIDS)
             .overlayTieredHullRenderer("intake_hatch")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> HUGE_ITEM_IMPORT_BUS = machine("huge_item_import_bus", "巨型输入总线", HugeBusPartMachine::new)
+            .tier(MV)
+            .langValue("Huge Input Bus")
+            .allRotation()
+            .abilities(PartAbility.IMPORT_ITEMS)
+            .tooltipBuilder(GTMachineUtils.CHEST_TOOLTIPS)
+            .renderer(() -> new OverlayTieredMachineRenderer(MV, GTCEu.id("block/machine/part/item_bus.import")))
             .register();
 
     public static final MachineEntry<MachineDefinition> VOID_OUTPUT_BUS = machine("void_output_bus", "虚空输出总线", VoidOutputBusPartMachine::new)

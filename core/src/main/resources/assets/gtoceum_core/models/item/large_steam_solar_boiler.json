@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_steam_solar_boiler",
+  "textures": {
+    "particle": "gtceu:block/casings/steam/steel/side"
+  }
+}

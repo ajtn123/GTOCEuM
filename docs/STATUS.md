@@ -16,13 +16,13 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and both staged packs passed 106 GameTests. Core emitted 6,729 recipe IDs. The stable pack retained 6,851 and the Stellaris development profile retained 6,854 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and both staged packs passed 107 GameTests. Core emitted 7,882 recipe IDs. The stable pack retained 8,004 and the Stellaris development profile retained 8,007 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
 ## Remaining work across the project
 
-[Machine coverage](machine-coverage.md) classifies each omitted definition and groups omitted builder calls by method. Check gameplay separately from the generated inventory.
+The [early industry batch](machine-coverage.md#early-industry-and-bulk-processing) adds 12 machines, including four wind turbines. [Machine coverage](machine-coverage.md) classifies each omitted definition and groups omitted builder calls by method. Check gameplay separately from the generated inventory.
 
 The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switches, on-site coolant processing and two separate ME energy networks owned by one player. The dedicated server reopens the same world in a second process and checks ME array reconnection and charge, mixed vault contents and Dyson launch count and damage. It restores a paid AE2 craft with storage disconnected, checks delivery after reconnection and repairs a processing array interrupted after seven ticks and checks that four paid macerations return exactly 32 seeds.
 

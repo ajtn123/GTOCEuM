@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:primitive_distillation_tower",
+  "variants": {
+    "": {
+      "model": "gtceu:block/steel_machine_casing"
+    }
+  }
+}

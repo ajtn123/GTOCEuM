@@ -310,6 +310,11 @@ public final class MultiblockBuilder {
         return this;
     }
 
+    public MultiblockBuilder distillationLayers() {
+        builder.partSorter(java.util.Comparator.comparingInt(part -> part.getBlockPos().getY()));
+        return this;
+    }
+
     /** Keep ordered input consumption aligned with the line, including rotated and flipped structures. */
     public MultiblockBuilder assemblyLine() {
         builder.partSorter(com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::partSorter);

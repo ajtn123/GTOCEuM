@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/carbon_kinetic_rotor",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 5592421
+      }
+    ]
+  }
+}

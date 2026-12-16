@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 52 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 50 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -1980,6 +1980,21 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_integrated_ore_processor"))
+                .inputItems(MultiBlockA.INTEGRATED_ORE_PROCESSOR.asItem(), 16)
+                .inputItems(GCYMBlocks.CRUSHING_WHEELS.asItem(), 64)
+                .inputItems(CustomTags.UIV_CIRCUITS, 32)
+                .inputItems(GTItems.ROBOT_ARM_UIV, 16)
+                .inputItems(GTItems.CONVEYOR_MODULE_UIV, 32)
+                .inputItems(GTItems.ELECTRIC_PUMP_UIV, 8)
+                .inputItems(GTItems.EMITTER_UIV, 8)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Dalisenite, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Dalisenite, 64)
+                .inputFluids(GTOMaterials.Inconel792, 82944)
+                .outputItems(MultiBlockA.ADVANCED_INTEGRATED_ORE_PROCESSOR.asItem())
+                .EUt(7864320)
+                .duration(800)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("naquadah_alloy_casing"))
                 .inputItems(TagPrefix.frameGt, GTMaterials.NaquadahAlloy)
@@ -2706,6 +2721,21 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("integrated_ore_processor"))
+                .inputItems(GCYMMachines.LARGE_MACERATION_TOWER.asItem())
+                .inputItems(GCYMMachines.LARGE_CENTRIFUGE.asItem())
+                .inputItems(GCYMMachines.LARGE_SIFTING_FUNNEL.asItem())
+                .inputItems(GCYMMachines.LARGE_CHEMICAL_BATH.asItem())
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 8)
+                .inputItems(GTItems.ELECTRIC_PUMP_ZPM, 8)
+                .inputItems(GTItems.CONVEYOR_MODULE_ZPM, 8)
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.HSSS, 16)
+                .inputFluids(GTMaterials.Duranium, 2880)
+                .outputItems(MultiBlockA.INTEGRATED_ORE_PROCESSOR.asItem())
+                .EUt(122880)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("low_frequency_laser"))
                 .inputItems(TagPrefix.rod, GTMaterials.GarnetRed)

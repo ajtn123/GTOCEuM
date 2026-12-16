@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/generated/PetrochemRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -23,8 +22,18 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.STEAM_CRACKING_RECIPES
 public final class PetrochemRecipes {
 
     public static void init() {
+        crack(HeavyFuel, SeverelySteamCrackedHeavyFuel, LightlySteamCrackedHeavyFuel);
+        crack(LightFuel, SeverelySteamCrackedLightFuel, LightlySteamCrackedLightFuel);
+        crack(Naphtha, SeverelySteamCrackedNaphtha, LightlySteamCrackedNaphtha);
+        crack(RefineryGas, SeverelySteamCrackedGas, LightlySteamCrackedGas);
     }
 
-    private static void crack(Material... cracked) {
+    private static void crack(com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... cracked) {
+        STEAM_CRACKING_RECIPES.recipeBuilder(CoreRecipes.id("steam_crack_" + cracked[0].get().getName()))
+                .inputFluids(cracked[0], 1000)
+                .outputFluids(cracked[1].getFluid(200), cracked[2].getFluid(200))
+                .duration(200)
+                .EUt(VA[LV])
+                .save(CoreRecipes.output());
     }
 }

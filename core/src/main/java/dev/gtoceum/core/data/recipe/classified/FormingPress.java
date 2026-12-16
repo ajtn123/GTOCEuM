@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/FormingPress.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -75,6 +74,15 @@ final class FormingPress {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("carbon_rotor"))
+                .inputItems(net.minecraft.world.item.Items.IRON_CHAIN)
+                .inputItems(TagPrefix.rod, GTMaterials.Magnalium, 2)
+                .inputItems(TagPrefix.bolt, GTMaterials.Magnalium, 8)
+                .inputItems(GTItems.CARBON_FIBER_PLATE, 18)
+                .outputItems(GTOItems.CARBON_ROTOR)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         FORMING_PRESS_RECIPES.recipeBuilder(CoreRecipes.id("raw_imprinted_resonatic_circuit_board"))
                 .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.SiliconNitrideCeramic)

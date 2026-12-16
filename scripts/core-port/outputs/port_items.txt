@@ -37,6 +37,7 @@ src/main/resources/assets/gtoceum_core/items/bose_einstein_cooling_container.jso
 src/main/resources/assets/gtoceum_core/items/bottom_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/brevibacterium_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/brown_algae.json
+src/main/resources/assets/gtoceum_core/items/carbon_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/cassiterite_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/catalyst_base.json
 src/main/resources/assets/gtoceum_core/items/cerebrum.json
@@ -253,6 +254,7 @@ src/main/resources/assets/gtoceum_core/items/ingot_field_shape.json
 src/main/resources/assets/gtoceum_core/items/insanely_max_battery.json
 src/main/resources/assets/gtoceum_core/items/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/items/inverter.json
+src/main/resources/assets/gtoceum_core/items/iron_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/iron_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/iv_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/iv_drone.json
@@ -512,6 +514,7 @@ src/main/resources/assets/gtoceum_core/items/standard_industrial_components_smal
 src/main/resources/assets/gtoceum_core/items/star_blood_crystal_etched_crystal_plate.json
 src/main/resources/assets/gtoceum_core/items/star_blood_crystal_giant_polycrystal.json
 src/main/resources/assets/gtoceum_core/items/star_debris_sand.json
+src/main/resources/assets/gtoceum_core/items/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/strange_structure_steel_45_plate.json
 src/main/resources/assets/gtoceum_core/items/streptococcus_petri_dish.json
@@ -577,6 +580,7 @@ src/main/resources/assets/gtoceum_core/items/wetware_soc.json
 src/main/resources/assets/gtoceum_core/items/white_dye_masterbatch.json
 src/main/resources/assets/gtoceum_core/items/wilden_slate.json
 src/main/resources/assets/gtoceum_core/items/wither_bone.json
+src/main/resources/assets/gtoceum_core/items/wood_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/woven_kevlar.json
 src/main/resources/assets/gtoceum_core/items/wyvern_core.json
 src/main/resources/assets/gtoceum_core/items/wyvern_energy_core.json
@@ -626,6 +630,7 @@ src/main/resources/assets/gtoceum_core/models/item/bose_einstein_cooling_contain
 src/main/resources/assets/gtoceum_core/models/item/bottom_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/brevibacterium_petri_dish.json
 src/main/resources/assets/gtoceum_core/models/item/brown_algae.json
+src/main/resources/assets/gtoceum_core/models/item/carbon_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/cassiterite_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_base.json
 src/main/resources/assets/gtoceum_core/models/item/cerebrum.json
@@ -836,6 +841,7 @@ src/main/resources/assets/gtoceum_core/models/item/ingot_field_shape.json
 src/main/resources/assets/gtoceum_core/models/item/insanely_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/models/item/inverter.json
+src/main/resources/assets/gtoceum_core/models/item/iron_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/iron_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/iv_drone.json
 src/main/resources/assets/gtoceum_core/models/item/kevlar_fiber.json
@@ -1083,6 +1089,7 @@ src/main/resources/assets/gtoceum_core/models/item/standard_industrial_component
 src/main/resources/assets/gtoceum_core/models/item/star_blood_crystal_etched_crystal_plate.json
 src/main/resources/assets/gtoceum_core/models/item/star_blood_crystal_giant_polycrystal.json
 src/main/resources/assets/gtoceum_core/models/item/star_debris_sand.json
+src/main/resources/assets/gtoceum_core/models/item/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/strange_structure_steel_45_plate.json
 src/main/resources/assets/gtoceum_core/models/item/streptococcus_petri_dish.json
@@ -1138,6 +1145,7 @@ src/main/resources/assets/gtoceum_core/models/item/wetware_soc.json
 src/main/resources/assets/gtoceum_core/models/item/white_dye_masterbatch.json
 src/main/resources/assets/gtoceum_core/models/item/wilden_slate.json
 src/main/resources/assets/gtoceum_core/models/item/wither_bone.json
+src/main/resources/assets/gtoceum_core/models/item/wood_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/woven_kevlar.json
 src/main/resources/assets/gtoceum_core/models/item/wyvern_core.json
 src/main/resources/assets/gtoceum_core/models/item/wyvern_energy_core.json

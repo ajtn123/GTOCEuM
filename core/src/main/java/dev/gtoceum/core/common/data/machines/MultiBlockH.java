@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 2 machines and 28 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 1 machine and 31 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -29,7 +29,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.FastNeutronBreederRea
 import dev.gtoceum.core.common.machine.multiblock.electric.KerrNewmanHomogenizer;
 
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronIrradiationChamber;
-
+import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamSolarBoilerMachine;
 import dev.gtoceum.core.config.GTORules;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -502,6 +502,14 @@ public final class MultiBlockH {
                             .where('b', controller(definition)))
                     .build())
             .hasTESR(true)
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_STEAM_SOLAR_BOILER = multiblock("large_steam_solar_boiler", "大型蒸汽太阳能锅炉", LargeSteamSolarBoilerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.STEEL_HULL)
+            .structure(LargeSteamSolarBoilerMachine::structure)
+            .workableCasingRenderer(GTCEu.id("block/casings/steam/steel/side"), GTCEu.id("block/multiblock/multiblock_tank"))
             .register();
 
     // 地幔粉碎者
