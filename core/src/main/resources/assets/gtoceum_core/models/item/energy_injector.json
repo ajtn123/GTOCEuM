@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/energy_injector",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/nonconducting_casing"
+  }
+}

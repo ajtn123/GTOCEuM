@@ -33,11 +33,11 @@ Run `python scripts/dev/progression.py --check` after staging. Use `--stellaris-
 
 The check starts with the same core environmental sources as the ingredient audit. It also requires a host whose tier can run the recipe, a matching carrier and a recording machine for gated assembly recipes, and a path through the prerequisite tree. The first computation discount can come from scanning an available sample. Later nodes may use the data center. Fusion additionally requires sufficient startup capacity with sixteen power inputs. Every mandatory group needs a witness before an output can supply another recipe. Recipes cannot create their own first ingredient, controller or recording carrier.
 
-| Scenario | Blocked assemblies out of 348 |
+| Scenario | Blocked assemblies out of 349 |
 | --- | ---: |
 | Ingredient-only baseline | 147 |
-| With machine, carrier and prerequisite checks | 238 |
-| Also supply the unstable Gaia soul | 238 |
+| With machine, carrier and prerequisite checks | 239 |
+| Also supply the unstable Gaia soul | 239 |
 | Supply only water from the Well of Wisdom | 151 |
 | Supply both the water and soul | 1 |
 | Supply both plus a Laureril ingot | 0 |

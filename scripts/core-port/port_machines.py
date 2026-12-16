@@ -311,6 +311,22 @@ def port(source, index, known):
         # Standard item buses carry starter stock, lamps and output. ME buses work through the same abilities.
         text = text.replace('blocks(GTAEMachines.ALGAE_ACCESS_HATCH.get()).setExactLimit(1)',
                             'abilities(IMPORT_ITEMS).setMinGlobalLimited(1)).or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1)')
+    if source == 'machines/MultiBlockG.java':
+        text = text.replace('blocks(ANCIENT_REACTOR_CORE.get())', 'blocks(dev.gtoceum.core.ae.CoreAE.ancientReactor())')
+        text = text.replace('VoidTransporterMachine.create(2, 1920, VoidTransporterMachine.teleportToDimension(GTODimensions.THE_NETHER, new BlockPos(0, 63, 0)))',
+                            'VoidTransporterMachine.create(2, 1920)')
+    if source == 'machines/MultiBlockH.java':
+        for block, material in (('gtceu:magnetic_neodymium_block', 'GTMaterials.NeodymiumMagnetic'),
+                                ('gtceu:magnetic_samarium_block', 'GTMaterials.SamariumMagnetic'),
+                                ('gtocore:energetic_netherite_block', 'GTOMaterials.EnergeticNetherite')):
+            text = text.replace(f'RegistriesUtils.getBlock("{block}")',
+                                'com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.getBlock('
+                                f'com.gregtechceu.gtceu.api.data.tag.TagPrefix.block, {material})')
+        text = text.replace('NoRecipeLogicMultiblockMachine::new',
+                            'com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine::new')
+    if source == 'machines/MultiBlockI.java':
+        text = text.replace('MultiBlockFileReader.piece(definition.getName())',
+                            'MultiBlockFileReader.piece(definition.getId().getPath())')
     if source == 'machines/MultiBlockC.java':
         text = text.replace('PrimitiveDistillationTowerMachine::new)', 'PrimitiveDistillationTowerMachine::new).distillationLayers()')
         text = text.replace('blocks(GTOMachines.HEAT_HATCH.get())', 'machines(GTOMachines.HEAT_HATCH.get())')
@@ -343,6 +359,9 @@ def port(source, index, known):
                             'TierCasingCrossRecipeMultiblockMachine.createParallel(m -> m.getHatchParallel(),')
     if source == 'machines/MultiBlockD.java':
         # The normal fusion ring uses the native controller, its own overclock and the two pack casing sets.
+        text = text.replace('FusionCasings.getCasingState(LuV)', 'GTBlocks.FUSION_CASING.get()')
+        text = text.replace('FusionCasings.getFrameState(LuV)', 'GTOPredicates.frame(GTMaterials.NaquadahAlloy)')
+        text = text.replace('FusionCasings.getCompressedCoilState(LuV)', 'GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.get()')
         text = text.replace('FusionCasings.getCasingState(tier)',
                             '(tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get()')
         text = text.replace('FusionCasings.getCoilState(tier)',

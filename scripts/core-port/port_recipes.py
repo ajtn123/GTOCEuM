@@ -472,6 +472,7 @@ def port(source, index, known):
         text = text.replace('for (Material m : extra)', 'for (var m : extra)')
         text = text.replace('c.chancedOutput(TagPrefix.dust, m,', 'c.chancedOutput(TagPrefix.dust, m.get(),')
     text = text.replace('Blocks.CHAIN.asItem()', 'net.minecraft.world.item.Items.IRON_CHAIN')
+    text = text.replace('MultiBlockG.ANCIENT_REACTOR_CORE.asItem()', 'dev.gtoceum.core.ae.CoreAE.ancientReactor().asItem()')
     if source == 'classified/AssemblyLineA.java':
         for hatch in ('AUTO_CONFIGURATION_MAINTENANCE_HATCH', 'ADVANCED_HEAT_HATCH'):
             text = text.replace(f'.inputItems(GTOMachines.{hatch},', f'.inputItems(GTOMachines.{hatch}.asItem(),')

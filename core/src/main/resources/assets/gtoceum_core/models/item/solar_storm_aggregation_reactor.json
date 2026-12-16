@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/solar_storm_aggregation_reactor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/singularity_reinforced_stellar_shielding_casing"
+  }
+}

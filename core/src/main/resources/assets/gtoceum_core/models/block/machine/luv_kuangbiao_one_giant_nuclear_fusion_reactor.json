@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:luv_kuangbiao_one_giant_nuclear_fusion_reactor",
+  "variants": {
+    "": {
+      "model": "gtceu:block/fusion_casing"
+    }
+  }
+}

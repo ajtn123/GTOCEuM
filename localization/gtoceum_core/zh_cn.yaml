@@ -196,6 +196,8 @@ gtoceum_core:
       "0": "忽略流体源"
       "1": "收集流体源"
       "2": "销毁流体源"
+  transport:
+    charge: "传送充能：%s / %s EU"
   mirror:
     recorded: "已记录仓的位置"
     connected: "镜像仓已连接"
@@ -203,6 +205,13 @@ gtoceum_core:
   steam:
     engraving: "电路：%s（%s/16），输出 ×%s"
   multiblock:
+    neutron_vortex:
+      energy_receiver:
+        _value: "能量接收器"
+        desc: "允许使用电能控制中子"
+        locked: "请安装接收器并停止处理后再切换模式"
+        electric: "电能控制中子"
+        kinetic: "动能控制中子"
     integrated_ore_processor:
       extension:
         _value: "矿石处理扩展模块"

@@ -43,6 +43,8 @@ public final class CoreAE {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
     private static final DeferredRegister<Feature<?>> FEATURES =
             DeferredRegister.create(Registries.FEATURE, GtoceumCore.ID);
+    public static net.minecraft.world.level.block.Block ancientReactor() { return REACTOR.get(); }
+
     static final DeferredBlock<AncientWorld.Reactor> REACTOR = BLOCKS.registerBlock("ancient_reactor_core",
             AncientWorld.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 10));
     static final Supplier<AncientWorld.Reactor> RETURN = BLOCKS.registerBlock("ancient_return_anchor",

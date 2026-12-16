@@ -295,6 +295,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_fusion_and_transport"), AdvancedControllerTest::transport);
+            tests.register(GtoceumCore.id("gto_neutron_vortex"), AdvancedControllerTest::check);
             tests.register(GtoceumCore.id("gto_forestry_and_parts"), ForestryAndPartsTest::check);
             tests.register(GtoceumCore.id("gto_industrial_machines"), IndustrialMachineTest::check);
             tests.register(GtoceumCore.id("gto_high_fusion"), MachinePortTest::checkHighFusion);
@@ -3122,7 +3124,8 @@ public final class MachinePortTest {
         }
 
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
-        if ((definition == MultiBlockA.MOLTEN_CORE.get() || definition == MultiBlockD.PCB_FACTORY.get() ||
+        if ((definition == MultiBlockC.NEUTRON_VORTEX.get() || definition == MultiBlockA.MOLTEN_CORE.get() ||
+                definition == MultiBlockD.PCB_FACTORY.get() ||
                 definition == MultiBlockD.NANO_FORGE.get() || definition == MultiBlockD.PROCESSING_PLANT.get() ||
                 definition == MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get() ||
                 definition == GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get()) &&
@@ -3153,6 +3156,9 @@ public final class MachinePortTest {
                 if (dev.gtoceum.core.common.block.BlockMap.HERMETIC_CASING.values().stream().anyMatch(b -> b.get() == block))
                     state = GTBlocks.HERMETIC_CASING_IV.get().defaultBlockState();
             }
+            if ((definition == MultiBlockG.NETHER_REACTOR_CORE.get() || definition == MultiBlockG.VOID_TRANSPORTER.get())
+                    && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
             if (definition == MultiBlockA.FISHING_GROUND.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.HV].get().getBlock().defaultBlockState();

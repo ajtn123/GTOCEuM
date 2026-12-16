@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/neutron_vortex",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/naquadah_reinforced_plant_casing"
+  }
+}

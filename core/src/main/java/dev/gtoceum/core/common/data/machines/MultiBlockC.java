@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 machines and 34 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 1 machine and 37 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -22,6 +22,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.EnergyInjectorMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiochemicalReactionRoomMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiologicalExtractionMachine;
@@ -29,6 +30,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegrate
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesModuleMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.AdvancedInfiniteDrillMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronVortexMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.PrimitiveDistillationTowerMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
@@ -870,6 +872,41 @@ public final class MultiBlockC {
                             .where('P', blocks(GTOBlocks.NAQUADRIATICTARANIUM_COIL_BLOCK.get())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fluid_drilling_rig"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ENERGY_INJECTOR = multiblock("energy_injector", "能量注入仪", EnergyInjectorMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .laserTooltips()
+            .block(GCYMBlocks.CASING_NONCONDUCTING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("energy_injector").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GCYMBlocks.CASING_NONCONDUCTING.get())
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(EXPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(INPUT_ENERGY).setPreviewCount(1))
+                                    .or(abilities(INPUT_LASER).setPreviewCount(1))
+                                    .or(machines(GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get()).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                            .where('C', frames(GTMaterials.HSSG))
+                            .where('D', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
+                            .where('E', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('F', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('G', controller(definition))
+                            .where('H', blocks(GTBlocks.BATTERY_EMPTY_TIER_II.get())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/gcym/nonconducting_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_VORTEX = multiblock("neutron_vortex", "中子旋涡", NeutronVortexMachine::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .recipeTypes(GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES)
+            .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
+            .structure(NeutronVortexMachine::structure)
+            .workableCasingRenderer(GtoceumCore.id("block/casings/naquadah_reinforced_plant_casing"), GtoceumCore.id("block/multiblock/general2"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_COMPRESSOR = multiblock("neutron_compressor", "中子态素压缩机", ElectricMultiblockMachine::new)

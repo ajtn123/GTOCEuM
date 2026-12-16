@@ -41,7 +41,7 @@ public final class PrimitiveDistillationTowerMachine extends DistillationTowerMa
             var job = source.copy();
             job.tickInputs.remove(EURecipeCapability.CAP);
             job.duration = Math.max(1, (int) (speed * job.duration));
-            return job;
+            return job.copy(); // Recompute Modern’s cached EU/t after removing the electrical input.
         };
     }
 

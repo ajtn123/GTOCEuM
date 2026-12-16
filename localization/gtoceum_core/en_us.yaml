@@ -196,6 +196,8 @@ gtoceum_core:
       "0": "Ignore fluid sources"
       "1": "Collect fluid sources"
       "2": "Void fluid sources"
+  transport:
+    charge: "Transport charge: %s / %s EU"
   mirror:
     recorded: "Hatch location recorded"
     connected: "Mirror hatch connected"
@@ -203,6 +205,13 @@ gtoceum_core:
   steam:
     engraving: "Circuit: %s (%s/16), output ×%s"
   multiblock:
+    neutron_vortex:
+      energy_receiver:
+        _value: "Energy receiver"
+        desc: "Enables electric neutron control"
+        locked: "Install the receiver and stop processing to switch modes"
+        electric: "Electric neutron control"
+        kinetic: "Kinetic neutron control"
     integrated_ore_processor:
       extension:
         _value: "Ore processing extension"

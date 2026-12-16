@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 11 machines and 38 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 9 machines and 42 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -31,6 +31,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.TreeGrowthSimulator;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.*;
@@ -302,6 +303,37 @@ public final class MultiBlockG {
                             .where(' ', air()))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> NETHER_REACTOR_CORE = multiblock("nether_reactor_core", "下界反应核", VoidTransporterMachine.create(2, 1920))
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(() -> ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.Soularium))
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("nether_reactor_core").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(Blocks.GOLD_BLOCK)
+                                    .or(abilities(INPUT_ENERGY).setExactLimit(1)))
+                            .where('B', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.Soularium)))
+                            .where('C', controller(definition)))
+                    .build())
+            .workableCasingRenderer(RLUtils.mc("block/gold_block"), GtoceumCore.id("block/multiblock/nether_reactor_core"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> VOID_TRANSPORTER = multiblock("void_transporter", "虚空传送器", VoidTransporterMachine.create(0, 480))
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTOBlocks.REINFORCED_OBSIDIAN)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("void_transporter").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTOBlocks.REINFORCED_OBSIDIAN.get())
+                                    .or(abilities(INPUT_ENERGY).setExactLimit(1)))
+                            .where('B', blocks(dev.gtoceum.core.ae.CoreAE.ancientReactor()))
+                            .where('C', blocks(Blocks.OBSIDIAN).or(blocks(Blocks.CRYING_OBSIDIAN))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/reinforced_obsidian"), GTCEu.id("block/multiblock/implosion_compressor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> DRILLING_CONTROL_CENTER = multiblock("drilling_control_center", "钻井控制中枢", DrillingControlCenterMachine::new)

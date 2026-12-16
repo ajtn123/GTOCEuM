@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/PrecisionAssembler.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -162,6 +162,20 @@ final class PrecisionAssembler {
                 .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("luv_kuangbiao_one_giant_nuclear_fusion_reactor"))
+                .inputItems(GTMultiMachines.FUSION_REACTOR[GTValues.LuV].asItem(), 16)
+                .inputItems(GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.asItem())
+                .inputItems(GTOItems.HUI_CIRCUIT_1, 16)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Osmiridium, 16)
+                .inputFluids(GTMaterials.NiobiumTitanium, 864)
+                .inputFluids(GTOMaterials.Indalloy140, 1152)
+                .inputFluids(GTMaterials.SolderingAlloy, 2304)
+                .inputFluids(GTMaterials.Polybenzimidazole, 2304)
+                .outputItems(MultiBlockD.KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR.asItem())
+                .EUt(30720)
+                .duration(400)
+                .cleanroom(CleanroomType.CLEANROOM)
+                .save(CoreRecipes.output());
 
         PRECISION_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_neutronium_antimatter_fuel_rod"))
                 .inputItems(GTOItems.PELLET_ANTIMATTER, 64)

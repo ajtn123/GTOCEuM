@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 2 machines and 4 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 1 machine and 6 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -22,6 +22,8 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.LargeAlgaeFarm;
+
+import dev.gtoceum.core.common.machine.multiblock.electric.SolarStormAggregationReactor;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -127,4 +129,29 @@ public class MultiBlockI {
     // 虚拟挖币机
 
     // 太阳风暴聚合反应器
+    public static final MachineEntry<MultiblockMachineDefinition> SOLAR_STORM_AGGREGATION_REACTOR = multiblock("solar_storm_aggregation_reactor", "太阳风暴聚合反应器", SolarStormAggregationReactor::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.SOLAR_STORM_AGGREGATION_REACTOR_RECIPES)
+            .block(GTOBlocks.SINGULARITY_REINFORCED_STELLAR_SHIELDING_CASING)
+            .structure(definition -> Structure.root(MultiBlockFileReader.piece(definition.getId().getPath()).build()).symbols(Symbols.create()
+                    .wherePart('A', blocks(GTOBlocks.SINGULARITY_REINFORCED_STELLAR_SHIELDING_CASING.get())
+                            .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                            .or(abilities(MAINTENANCE).setExactLimit(1)))
+                    .where('B', blocks(GTOBlocks.HYPER_MECHANICAL_CASING.get()))
+                    .where('C', blocks(GTOBlocks.STELLAR_ENERGY_SIPHON_CASING.get()))
+                    .where('D', GTOPredicates.frame(GTMaterials.Naquadria))
+                    .where('E', blocks(GTOBlocks.SINGULARITY_REINFORCED_STELLAR_SHIELDING_CASING.get()))
+                    .where('F', blocks(GTOBlocks.EXTREME_DENSITY_CASING.get()))
+                    .where('G', GTOPredicates.frame(GTOMaterials.RadiationShieldingHighDensityTungstenSteel))
+                    .where('H', blocks(GTOBlocks.SUPERCRITICAL_TURBINE_CASING.get()))
+                    .where('I', blocks(GTOBlocks.PLASMA_FIELD_GLASS.get()))
+                    .where('J', blocks(GTOBlocks.NEUTRONIUM_STABLE_CASING.get()))
+                    .where('K', blocks(GTOBlocks.FERMI_ENERGY_GAP_TRANSITION_GLASS.get()))
+                    .where('L', blocks(GTOBlocks.TRANSCENDENTALLY_AMPLIFIED_MAGNETIC_CONFINEMENT_CASING.get()))
+                    .where('M', GTOPredicates.frame(GTOMaterials.HexaphaseCopper))
+                    .where('N', GTOPredicates.frame(GTMaterials.Neutronium))
+                    .where('O', blocks(GTOBlocks.CELESTIAL_MATTER_GUIDANCE_CASING.get()))
+                    .where('P', controller(definition))).build())
+            .hasTESR(true)
+            .register();
 }

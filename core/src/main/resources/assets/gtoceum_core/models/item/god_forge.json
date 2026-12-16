@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/god_forge",
+  "textures": {
+    "particle": "gtoceum_core:block/transcendentally_amplified_magnetic_confinement_casing"
+  }
+}

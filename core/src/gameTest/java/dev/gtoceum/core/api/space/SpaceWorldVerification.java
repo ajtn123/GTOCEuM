@@ -43,6 +43,7 @@ public final class SpaceWorldVerification {
                     GtoceumCore.LOGGER.info("Factory restart passed");
                     return;
                 }
+                server.submit(() -> dev.gtoceum.core.TransportWorldTest.check(server.overworld())).join();
                 server.submit(() -> FactoryRestart.place(server.overworld())).join();
                 server.submit(() -> new dev.gtoceum.core.api.pattern.FactoryLines(server.overworld()).check()).join();
                 int checked = 0;
@@ -107,6 +108,14 @@ public final class SpaceWorldVerification {
                 server.submit(() -> {
                     level.setChunkForced(100, 100, true);
                     level.getChunk(100, 100);
+                }).join();
+                // Initial block placement needs a ticking chunk so AE runs the cell's first-tick callback.
+                long readyBy = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
+                while (!server.submit(() -> level.isPositionEntityTicking(pos)).join()) {
+                    if (System.nanoTime() > readyBy) throw new IllegalStateException("Tower chunk never started ticking");
+                    java.util.concurrent.locks.LockSupport.parkNanos(50_000_000);
+                }
+                server.submit(() -> {
                     if (round == 0 && !MachinePortTest.buildTower(level, pos, owner).isFormed())
                         throw new IllegalStateException("Chunk test tower");
                     if (round == 0) level.setBlockAndUpdate(pos.below(),
@@ -117,10 +126,20 @@ public final class SpaceWorldVerification {
                         com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, pos)).getMainNode().getNode()).join();
                 server.submit(() -> {
                     long now = level.getGameTime();
-                    if (round > 0 && WirelessGrid.transfer(node, GTValues.LV, 1024, false, now) != 1024 ||
-                            WirelessGrid.transfer(null, GTValues.LV, 1, false, now) != 0 ||
-                            WirelessGrid.transfer(node, GTValues.LV, 1024, true, now) != 1024)
-                        throw new IllegalStateException("Tower reconnect " + round);
+                    long withdrawn = round == 0 ? 0 : WirelessGrid.transfer(node, GTValues.LV, 1024, false, now);
+                    long disconnected = WirelessGrid.transfer(null, GTValues.LV, 1, false, now);
+                    long deposited = WirelessGrid.transfer(node, GTValues.LV, 1024, true, now);
+                    if (withdrawn != (round == 0 ? 0 : 1024) || disconnected != 0 || deposited != 1024) {
+                        var tower = (com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine)
+                                com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, pos);
+                        throw new IllegalStateException("Tower reconnect " + round + " draw=" + withdrawn +
+                                " disconnected=" + disconnected + " deposit=" + deposited + " formed=" + tower.isFormed() +
+                                " node=" + (node == null ? "missing" : "active=" + node.isActive() + " powered=" + node.isPowered() +
+                                " connections=" + node.getConnections().size()) +
+                                " exposed=" + appeng.api.networking.GridHelper.getExposedNode(level, pos, net.minecraft.core.Direction.DOWN) +
+                                " supply=" + appeng.api.networking.GridHelper.getExposedNode(level, pos.below(), net.minecraft.core.Direction.UP) +
+                                " block=" + level.getBlockState(pos.below()) + " tick=" + now);
+                    }
                     var data = DysonSphere.get(level);
                     var state = round == 0 ? new DysonSphere.State(DysonSphere.LIMIT, 0) : data.state(level);
                     if (state.launches() != DysonSphere.LIMIT || state.damage() != 0)

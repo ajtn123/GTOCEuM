@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/Scanner.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -29,6 +29,14 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.SCANNER_RECIPES;
 final class Scanner {
 
     public static void init() {
+        SCANNER_RECIPES.recipeBuilder(CoreRecipes.id("nether_reactor_core"))
+                .notConsumable(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, DimensionRecords.stack(Level.NETHER)))
+                .inputItems(dev.gtoceum.core.ae.CoreAE.ancientReactor().asItem())
+                .inputFluids(GTMaterials.Wax, 2304)
+                .outputItems(MultiBlockG.NETHER_REACTOR_CORE.asItem())
+                .EUt(120)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
     }
 }

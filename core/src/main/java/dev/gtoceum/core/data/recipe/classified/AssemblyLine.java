@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 8 recipes and 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -402,6 +402,23 @@ final class AssemblyLine {
                 .addCondition(new ResearchCondition(ResearchNode.require("laser_reaction_adjuster")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("neutron_vortex"))
+                .inputItems(GTOMachines.NEUTRON_ACCELERATOR[UEV].asItem(), 64)
+                .inputItems(TagPrefix.block, GTMaterials.Polonium, 64)
+                .inputItems(TagPrefix.block, GTMaterials.Polonium, 64)
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 64)
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 64)
+                .inputItems(GTOItems.HUI_CIRCUIT_5, 64)
+                .inputItems(GTOItems.UHV_VOLTAGE_COIL, 32)
+                .inputItems(TagPrefix.cableGtSingle, GTOMaterials.TitanSteel, 64)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Neutronium, 32)
+                .outputItems(MultiBlockC.NEUTRON_VORTEX.asItem())
+                .inputFluids(GTOMaterials.Antineutron, 10)
+                .inputFluids(GTOMaterials.Enderite, 2304)
+                .EUt(2097152)
+                .duration(1600)
+                .addCondition(new ResearchCondition(ResearchNode.require("neutron_activator_self_adoption")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("bio_data_access_hatch"))
                 .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.UHV].asItem())

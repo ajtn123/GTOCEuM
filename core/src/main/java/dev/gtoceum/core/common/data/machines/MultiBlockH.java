@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 31 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 31 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -66,6 +66,43 @@ import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 public final class MultiBlockH {
 
     public static void init() {}
+
+    public static final MachineEntry<MultiblockMachineDefinition> LHC = multiblock("lhc", "大型强子对撞机", com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine::new)
+            .nonYAxisRotation()
+            .langValue("Large Hadron Collider")
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.IRIDIUM_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("lhc").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('B', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('C', GTOPredicates.frame(GTMaterials.NaquadahAlloy))
+                            .where('D', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('E', blocks(GTOBlocks.ELECTRON_PERMEABLE_AMPROSIUM_COATED_GLASS.get()))
+                            .where('F', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('G', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('H', blocks(GTBlocks.HERMETIC_CASING_UHV.get()))
+                            .where('I', blocks(GTBlocks.FUSION_CASING.get()))
+                            .where('J', blocks(GTOBlocks.MOLECULAR_COIL.get()))
+                            .where('K', blocks(GTOBlocks.SHIELDED_ACCELERATOR.get()))
+                            .where('L', blocks(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.getBlock(com.gregtechceu.gtceu.api.data.tag.TagPrefix.block, GTMaterials.NeodymiumMagnetic)))
+                            .where('M', blocks(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.getBlock(com.gregtechceu.gtceu.api.data.tag.TagPrefix.block, GTMaterials.SamariumMagnetic)))
+                            .where('N', blocks(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.getBlock(com.gregtechceu.gtceu.api.data.tag.TagPrefix.block, GTOMaterials.EnergeticNetherite)))
+                            .where('O', blocks(GTOBlocks.MAGTECH_CASING.get()))
+                            .where('P', blocks(GTOBlocks.RADIATION_ABSORBENT_CASING.get()))
+                            .where('Q', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('R', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('S', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get()))
+                            .where('T', blocks(GTOBlocks.HOLLOW_CASING.get()))
+                            .where('U', blocks(GCYMBlocks.CASING_ATOMIC.get()))
+                            .where('V', blocks(GTOBlocks.OIL_GAS_TRANSPORTATION_PIPE_CASING.get()))
+                            .where('W', blocks(Blocks.SNOW_BLOCK))
+                            .where('X', blocks(Blocks.LIME_CONCRETE))
+                            .where('Y', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ENCAPSULATOR_EXECUTION_MODULE = multiblock("encapsulator_execution_module", "产线封装者执行模块", EncapsulatorExecutionModuleMachine::new)
             .nonYAxisRotation()

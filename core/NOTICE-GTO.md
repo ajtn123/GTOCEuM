@@ -8,7 +8,7 @@ Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey
 
 Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Noncommercial-1.0.0.txt`, <https://polyformproject.org/licenses/noncommercial/1.0.0>).
 
-- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, base reference revision `66e57625`. Inventory, cutting board and Ultimine integrations use `a5e871ef`.
+- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, base reference revision `66e57625`. Inventory, cutting board, Ultimine and the new machine ports use `a5e871ef`. The flat and void dimensions adapt `data/gtocore/dimension/{flat,void}.json` with the vanilla Overworld height and void biome.
 - Ported so far:
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;

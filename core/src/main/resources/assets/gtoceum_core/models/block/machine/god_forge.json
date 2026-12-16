@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:god_forge",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/transcendentally_amplified_magnetic_confinement_casing"
+    }
+  }
+}

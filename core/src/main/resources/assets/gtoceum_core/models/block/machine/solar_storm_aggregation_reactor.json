@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:solar_storm_aggregation_reactor",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/singularity_reinforced_stellar_shielding_casing"
+    }
+  }
+}

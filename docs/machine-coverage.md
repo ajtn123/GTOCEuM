@@ -32,6 +32,20 @@ The thermal hatches use registered fluid temperatures. They do not simulate heat
 
 The two last hatches have no upstream survival recipe in the reference snapshot. They remain available for creative setups and tests.
 
+## Advanced controllers and travel
+
+| Controller | Behavior |
+| --- | --- |
+| Advanced Fusion Reactor MK-I | The LuV base ring stores 10 million startup EU per energy input. Each of four nested high-energy modules doubles storage. The reactor retains startup heat between jobs and cools by 10,000 EU per idle tick. |
+| Neutron Vortex | The kinetic mode checks the activation window without spending kinetic energy each tick. Build the optional receiver and sneak-use with an empty hand while idle to switch to electrical operation. It runs in one fifth of the normal duration and draws five times the sum of the two MeV limits in EU/t. |
+| Energy Injector | Charges one item per job through normal energy inputs, including ME hatches. The injector respects GregTech battery tiers and the configured FE conversion rate. A partially charged item keeps its other components. |
+| Nether Reactor Core | Supply EV power and use the controller with an empty hand. It stores 409,600 EU per trip and searches for an open landing above the Nether origin. |
+| Void Transporter | Supply HV power and use the obsidian above the controller with empty hands. Crying obsidian selects the flat dimension. Both trips cost 409,600 EU. Use the arrival block with empty hands to return. |
+
+The transporter keeps a per-player return address and uses an open landing column. It never clears a room at the destination. The flat world uses the vanilla void biome with a grass surface at Y=63.
+
+Three upstream controllers currently have limited behavior. The God Forge uses 100 mB of water per second without producing an item. Its client ring animation is pending. The Large Hadron Collider is a structure with no recipe logic. The Solar Storm Aggregation Reactor checks solar surface weather, but the reference defines no aggregation recipes. These controllers do not provide survival production routes.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -46,10 +60,10 @@ The two last hatches have no upstream survival recipe in the reference snapshot.
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
-| Required | `GOD_FORGE`, `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
-| Required | `KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR`, `NEUTRON_VORTEX`, `LHC`, `ADJUSTABLE_SEMI_REFLECTOR`, `RAY_BEAM_POLARIZER`, `BEAM_REDIRECTOR`, `ENERGY_INJECTOR`, `SOLAR_STORM_AGGREGATION_REACTOR` | Review power, fusion and particle processing independently of the native MK IV and V reactors. |
+| Required | `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
+| Required | `ADJUSTABLE_SEMI_REFLECTOR`, `RAY_BEAM_POLARIZER`, `BEAM_REDIRECTOR` | Review power, fusion and particle processing independently of the native MK IV and V reactors. |
 | Required | `CONNECTING_ROD_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
-| Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS`, `VOID_TRANSPORTER`, `NETHER_REACTOR_CORE` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
+| Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
 | Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |
 
 ## Restored production modifiers

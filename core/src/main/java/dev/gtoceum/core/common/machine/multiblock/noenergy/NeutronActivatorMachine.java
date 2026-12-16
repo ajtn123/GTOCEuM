@@ -69,7 +69,7 @@ public class NeutronActivatorMachine extends WorkableMultiblockMachine implement
 
     @SaveField
     protected int eV;
-    private int height;
+    protected int height;
     private final ConditionalSubscriptionHandler neutronEnergySubs;
     @Nullable
     private SensorPartMachine sensorMachine;
