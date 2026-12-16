@@ -15,6 +15,13 @@ class DiagnoseTests(unittest.TestCase):
                         "Recipe gtoceum_core:example is trying to add more inputs than its recipe type can support"):
             self.assertEqual(analyze(problem + "\nBUILD SUCCESSFUL")['status'], 'failed')
 
+    def test_modern_lookup_rejections_survive_successful_reload(self):
+        log = ("Attempted to add GTRecipe: gtceu:mixer/a, without exact duplicate/conflict\n"
+               "Attempted to add GTRecipe: gtceu:mixer/b, which conflicts with gtoceum_core:mixer/c\n")
+        result = analyze(log * 2 + "BUILD SUCCESSFUL")
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['conflicts'], ['gtceu:mixer/a', 'gtceu:mixer/b'])
+
     def test_missing_steam_machine_ingredients_are_regressions(self):
         warning = "Couldn't parse data file 'gtoceum_core:shaped/steam_bath': Missing tag: 'c:screws/rubber'\n"
         self.assertEqual(analyze(warning)['status'], 'failed')

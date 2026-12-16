@@ -297,6 +297,24 @@ public final class PortSmokeTest {
         }
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
+        for (String type : List.of("chemical_reactor", "large_chemical_reactor")) {
+            String path = type + "/acetic_acid_from_methanol";
+            var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path)))
+                    .orElseThrow().value();
+            var selector = recipe.getInputContents(ItemRecipeCapability.CAP).getFirst();
+            var circuit = ItemRecipeCapability.CAP.of(selector.content());
+            helper.assertTrue(selector.chance() == 0 &&
+                    circuit.test(com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(5)) &&
+                    !circuit.test(com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1)) &&
+                    recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("gtceu:" + path))).isEmpty(),
+                    "Both reactors require reusable circuit 5 for " + path);
+        }
+        for (String path : List.of("gtceu:mixer/rocket_fuel_from_oxygen", "gtoceum_core:mixer/rocket_fuel_h8n4c2o4"))
+            helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse(path))).isPresent(),
+                    "Missing fuel route " + path);
+        helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                Identifier.parse("gtceu:mixer/rocket_fuel_from_dinitrogen_tetroxide"))).isEmpty(),
+                "The standard rocket fuel recipe masks the advanced mixture");
         long ported = recipes.getRecipes().stream()
             .filter(holder -> holder.id().identifier().getNamespace().equals(GtoceumCore.ID))
             .count();

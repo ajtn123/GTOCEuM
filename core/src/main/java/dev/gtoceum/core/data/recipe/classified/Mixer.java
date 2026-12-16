@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/Mixer.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -161,7 +161,7 @@ final class Mixer {
                 .duration(320)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_h8n4c2o4")).circuitMeta(1)
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_h8n4c2o4"))
                 .inputFluids(GTMaterials.Dimethylhydrazine, 1000)
                 .inputFluids(GTMaterials.DinitrogenTetroxide, 1000)
                 .outputFluids(GTOMaterials.RocketFuelH8n4c2o4.getFluid(1000))

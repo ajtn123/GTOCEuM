@@ -142,6 +142,8 @@ public final class CoreRecipes {
         replace(removal, "macerator/treated_wood_dust", "macerator/macerate_treated_wood_planks");
         replace(removal, "compressor/netherite_block", "compressor/compress_netherite_to_block");
         replace(removal, "extractor/tin", "extractor/extract_tin_dust");
+        // GTO retains the oxygen route for standard rocket fuel. The other mixture makes the advanced fuel.
+        replace(removal, "mixer/rocket_fuel_h8n4c2o4", "mixer/rocket_fuel_from_dinitrogen_tetroxide");
         // The ported tower separates two solutions. The old third distillery cut reuses circuit one.
         replace(removal, "distillation_tower/naquadria_waste_separation",
                 "distillery/naquadria_waste_separation_to_sulfuric_acid");

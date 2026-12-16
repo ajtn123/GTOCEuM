@@ -30,6 +30,7 @@ public final class CoreGTAddon implements IGTAddon {
     public void addRecipes(RecipeOutput provider, net.minecraft.core.RegistryAccess.Frozen registries) {
         CoreRecipes.add(provider, () -> {
             CoreRecipeLoader.init();
+            dev.gtoceum.core.common.recipe.GregTechOverrides.register();
             dev.gtoceum.core.common.wireless.energy.WirelessReceivers.recipes();
             dev.gtoceum.core.common.recipe.MaterialParts.register();
             dev.gtoceum.core.api.recipe.DimensionRecords.recipes();

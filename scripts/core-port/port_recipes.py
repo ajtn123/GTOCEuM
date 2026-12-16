@@ -738,10 +738,9 @@ def port(source, index, known):
         builder = 'FLUID_SOLIDFICATION_RECIPES.recipeBuilder(CoreRecipes.id("light_concrete_cobblestone"))'
         text = text.replace(builder, builder + '.circuitMeta(1)')
     # Shared inputs also have native recipes. Give the GTO product a selector.
-    for key in ('liquid_sunshine', 'rocket_fuel_h8n4c2o4'):
-        if source in ('classified/Extractor.java', 'classified/Mixer.java'):
-            builder = f'.recipeBuilder(CoreRecipes.id("{key}"))'
-            text = text.replace(builder, builder + '.circuitMeta(1)')
+    if source == 'classified/Extractor.java':
+        builder = '.recipeBuilder(CoreRecipes.id("liquid_sunshine"))'
+        text = text.replace(builder, builder + '.circuitMeta(1)')
     if source == 'generated/WoodRecipes.java':
         builder = 'EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"))'
         text = text.replace(builder, 'var extraction = ' + builder + ';\n'

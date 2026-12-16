@@ -37,7 +37,7 @@ def analyze(text, exit_code=None):
             complete = True
         if 'BUILD SUCCESSFUL' in line:
             complete = True
-        if m := re.search(r'failed to add recipe from staging into lookup DB: (\S+)', line):
+        if m := re.search(r'(?:failed to add recipe from staging into lookup DB|Attempted to add GTRecipe): ([^\s,]+)', line):
             conflicts.add(m[1])
         failed = FAIL.search(line)
         if failed:
