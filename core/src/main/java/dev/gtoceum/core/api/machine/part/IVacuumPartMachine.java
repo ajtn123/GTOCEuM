@@ -23,7 +23,8 @@ public interface IVacuumPartMachine extends IVacuumMachine {
         var level = self().getLevel();
         if (level == null) return 0;
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (MetaMachine.getMachine(level, self().getBlockPos().relative(side)) instanceof IVacuumMachine vacuum &&
+            var pos = self().getBlockPos().relative(side);
+            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof IVacuumMachine vacuum &&
                     !(vacuum instanceof IVacuumPartMachine)) {
                 return vacuum.getVacuumTier();
             }

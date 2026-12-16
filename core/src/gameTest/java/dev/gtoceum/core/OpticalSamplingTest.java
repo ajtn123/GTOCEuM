@@ -45,6 +45,9 @@ final class OpticalSamplingTest {
         var slot = new BlockPos(3, 2, 4);
         helper.setBlock(slot, GTOMachines.ACCELERATE_HATCH[GTValues.IV].get().getBlock());
         var boost = (AccelerateHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(slot));
+        var viewer = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+        helper.assertTrue(dev.gtoceum.core.integration.jade.MachineReadings.read(boost, viewer)
+                .getIntOr("accelerator", 0) == 42, "Jade distinguishes base duration from the recipe's tier penalty");
         var job = GTRecipeBuilder.ofRaw().duration(100).EUt(GTValues.VA[GTValues.LuV]).build();
         helper.assertTrue(boost.modifyRecipe(job).duration == 62 && job.duration == 100, "One tier penalty");
         helper.setBlock(slot, GTOMachines.OVERCLOCK_HATCH[GTValues.UEV].get().getBlock());

@@ -15,6 +15,8 @@ public final class HeatHatchPartMachine extends FluidHatchPartMachine {
         this.limit = limit;
     }
 
+    public int maxTemperature() { return limit; }
+
     public int heatSignal() {
         return Math.ceilDiv(Math.max(0, temperature()) * 15, limit);
     }

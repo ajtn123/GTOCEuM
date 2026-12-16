@@ -43,6 +43,7 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
 
     private final Meter input = new Meter();
     private final Meter output = new Meter();
+    private final Meter requested = new Meter();
 
     /** Last twenty game ticks, including idle ticks. Samples belong to the grid instance, never to a controller. */
     private static final class Meter {
@@ -87,6 +88,27 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
 
     private static WirelessGrid active(@Nullable IGridNode node) {
         return node != null && node.isActive() ? node.getGrid().getService(WirelessGrid.class) : null;
+    }
+
+    /** Aggregates only. Looking at a machine never sends the positions or contents of individual arrays. */
+    public record Totals(int arrays, BigInteger stored, BigInteger capacity, String input, String output, String requested) {}
+
+    public static @Nullable Totals totals(@Nullable IGridNode node) {
+        var service = active(node);
+        if (service == null) return null;
+        int count = 0;
+        var stored = BigInteger.ZERO;
+        var capacity = BigInteger.ZERO;
+        for (var entry : service.towers.entrySet()) {
+            var tower = entry.getValue();
+            if (!entry.getKey().isActive() || !tower.available()) continue;
+            count++;
+            stored = stored.add(tower.stored());
+            capacity = capacity.add(tower.capacity());
+        }
+        long tick = node.getLevel().getGameTime();
+        return new Totals(count, stored, capacity, service.input.total(tick),
+                service.output.total(tick), service.requested.total(tick));
     }
 
     public static GridOverview overview(@Nullable IGridNode node) {
@@ -200,6 +222,7 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
         if (service == null || request <= 0) return 0;
         long direct = 0;
         if (!deposit) {
+            service.requested.record(tick, request);
             for (var offer : service.offers) {
                 if (offer.tier >= tier) direct += offer.draw(request - direct);
                 if (direct == request) return direct;

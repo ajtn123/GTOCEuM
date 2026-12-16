@@ -69,20 +69,27 @@ public final class VacuumCondition extends RecipeCondition<VacuumCondition> {
     @Override
     protected boolean testCondition(@NotNull GTRecipe recipe, @NotNull RecipeLogic recipeLogic) {
         MetaMachine machine = recipeLogic.getMachine();
+        return suppliedTier(machine) >= tier || machine.getLevel() != null &&
+                SpaceEnvironment.vacuum(machine.getLevel(), machine.getBlockPos());
+    }
+
+    /** Shared by recipe checks and the diagnostic overlay. Ambient vacuum satisfies any tier. */
+    public static int suppliedTier(MetaMachine machine) {
+        int best = 0;
         if (machine instanceof MultiblockControllerMachine controller) {
             for (var part : controller.getParts()) {
-                if (part instanceof IVacuumPartMachine vacuum && vacuum.getVacuumTier() >= tier) return true;
+                if (part instanceof IVacuumPartMachine vacuum) best = Math.max(best, vacuum.getVacuumTier());
             }
         }
         var level = machine.getLevel();
-        if (level == null) return false;
+        if (level == null) return best;
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (MetaMachine.getMachine(level, machine.getBlockPos().relative(side)) instanceof IVacuumMachine vacuum &&
-                    vacuum.getVacuumTier() >= tier) {
-                return true;
+            var pos = machine.getBlockPos().relative(side);
+            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof IVacuumMachine vacuum) {
+                best = Math.max(best, vacuum.getVacuumTier());
             }
         }
-        return SpaceEnvironment.vacuum(level, machine.getBlockPos());
+        return best;
     }
 
     @Override

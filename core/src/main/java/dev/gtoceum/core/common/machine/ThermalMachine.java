@@ -53,6 +53,7 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
         if (kind != Kind.HEAT_VALVE) getRecipeLogic().setKeepSubscribing(true);
     }
 
+    public int maxTemperature() { return 293 + kind.limit / kind.capacity; }
     public int temperature() { return 293 + heat / kind.capacity; }
     public int heatSignal() { return kind.limit == 0 ? 0 : Math.ceilDiv(heat * 15, kind.limit); }
 

@@ -152,16 +152,27 @@ public final class WirelessRoutingTest {
         var other = MachinePortTest.buildTower(helper.getLevel(), helper.absolutePos(new BlockPos(10, 2, 5)), owner);
         var isolated = MEGridFixture.node(other);
         helper.assertTrue(WirelessGrid.transfer(isolated, GTValues.LV, 1, true, tick) == 0, "Unpowered ME array");
+        var member = net.neoforged.neoforge.common.util.FakePlayerFactory.get(helper.getLevel(),
+                new com.mojang.authlib.GameProfile(owner, "GridOwner"));
+        var outside = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
         var link = GridHelper.createConnection(main, isolated);
         MEGridFixture.boot(main);
         helper.assertTrue(WirelessGrid.overview(main).towers().size() == 2 &&
                 WirelessGrid.transfer(main, GTValues.LV, 4352, true, tick) == 4352, "Merged tower budgets");
+        var readout = dev.gtoceum.core.integration.jade.MachineReadings.read(tower, member);
+        helper.assertTrue(readout.getIntOr("arrays", 0) == 2 &&
+                readout.getStringOr("stored", "").equals(tower.stored().add(other.stored()).toString()) &&
+                readout.getStringOr("capacity", "").equals(tower.capacity().add(other.capacity()).toString()) &&
+                !dev.gtoceum.core.integration.jade.MachineReadings.read(tower, outside).contains("nodes"),
+                "Only the owner can inspect pooled grid energy");
         link.destroy();
         MEGridFixture.boot(main);
         MEGridFixture.boot(isolated);
         helper.assertTrue(WirelessGrid.overview(main).towers().size() == 1 &&
                 WirelessGrid.transfer(isolated, GTValues.LV, 1, false, tick) == 0 &&
                 WirelessGrid.transfer(main, GTValues.LV, 1, true, tick) == 0, "Split must preserve budgets and cut power");
+        helper.assertTrue(dev.gtoceum.core.integration.jade.MachineReadings.read(tower, member)
+                .getIntOr("arrays", 0) == 1, "The Jade readout follows a split grid");
         var reconnect = GridHelper.createConnection(main, isolated);
         MEGridFixture.boot(main);
         helper.assertTrue(WirelessGrid.transfer(main, GTValues.LV, 4352, false, tick) == 4352,

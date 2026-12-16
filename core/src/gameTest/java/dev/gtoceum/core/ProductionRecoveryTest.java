@@ -136,6 +136,9 @@ final class ProductionRecoveryTest {
                 && player.experienceLevel == 0 && logic.getUpgradeDuration() >= 0.5 && logic.getUpgradeEnergy() == 1,
                 "Only the speed multiplier changes and the level-100 XP budget is spent");
         logic.setUpgrades(0.5, 0.5);
+        var readings = dev.gtoceum.core.integration.jade.MachineReadings.read(machine, player);
+        h.assertTrue(readings.getIntOr("duration", 0) == 50 && readings.getIntOr("energy", 0) == 50
+                && readings.getDoubleOr("amplifier", 0) == 1.5, "Show both installed upgrades and the amplifier");
         player.giveExperiencePoints(30970);
         h.assertTrue(module.getItem().onItemUseFirst(module, context) == InteractionResult.FAIL
                 && player.experienceLevel >= 99 && module.getCount() == 1, "Capped upgrades spend nothing");

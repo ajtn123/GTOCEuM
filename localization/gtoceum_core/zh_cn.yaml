@@ -92,6 +92,19 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  jade:
+    vacuum: "真空等级 %s"
+    vacuum_required: "真空 %s • 需要等级 %s"
+    ambient: "环境真空"
+    temperature: "温度 %s K"
+    temperature_limit: "温度 %s / %s K"
+    coil: "线圈可达温度 %s K"
+    amplifier: "功率放大器 ×%s"
+    accelerator: "基础配方耗时 %s%%"
+    grid: "ME 网络 • %s 个节点 • %s 个储能阵列"
+    stored: "已储存 %s / %s EU"
+    flow: "最近 20 刻 • 输入 %s EU • 输出 %s EU"
+    requested: "最近 20 刻请求输出 %s EU"
   insulation: "每件减少 25% 格雷科技热伤害和 15% 机器热浪伤害。每次防护消耗耐久。"
   utilities:
     air_vent: "此面无遮挡时，每秒收集 200 mB 当前维度的空气。"
@@ -549,3 +562,7 @@ advancement:
       multiblock:
         title: "建筑补给"
         description: "获得砖窑或土高炉控制器，领取物品元件。"
+config:
+  jade:
+    plugin_gtoceum_core:
+      machine_readings: "奥德赛机器与 ME 电网读数"

@@ -45,6 +45,10 @@ public final class HeatNetworkTest {
         helper.runAfterDelay(40, () -> {
             helper.assertTrue(heater.temperature() > 293 && boiler.temperature() == 293 && !valve.contact(Direction.UP),
                     "Powered valve isolates the boiler " + heater.temperature() + "/" + boiler.temperature());
+            var readings = dev.gtoceum.core.integration.jade.MachineReadings.read(heater,
+                    net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel()));
+            helper.assertTrue(readings.getIntOr("temperature", 0) == heater.temperature() &&
+                    readings.getIntOr("limit", 0) == 1200, "Show the live heater temperature and its ceiling");
             helper.setBlock(p.above().east(), Blocks.AIR);
         });
         helper.runAfterDelay(480, () -> {

@@ -676,6 +676,9 @@ public final class MachinePortTest {
         var vacuumHatch = (VacuumHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
                 helper.absolutePos(autoclavePos.east()));
         helper.assertTrue(vacuumHatch.getVacuumTier() == 4, "The vacuum hatch gives vacuum tier 4");
+        helper.assertTrue(dev.gtoceum.core.integration.jade.MachineReadings.read(vacuumHatch,
+                net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel()))
+                .getIntOr("vacuum", -1) == 4, "The overlay reads the same vacuum as the recipe");
         helper.assertTrue(new VacuumCondition(4).check(vacuumRecipe, autoclave.getRecipeLogic()),
                 "A vacuum hatch beside the autoclave meets vacuum tier 4");
         helper.assertFalse(new VacuumCondition(5).check(vacuumRecipe, autoclave.getRecipeLogic()),

@@ -30,6 +30,8 @@ public final class PowerAmplifierCover extends CoverBehavior implements RecipeMo
                 || machine instanceof WorkableElectricMultiblockMachine multi && !multi.isGenerator();
     }
 
+    public double speedFactor() { return 1 + 0.5 * tier; }
+
     @Override public boolean canAttach() {
         return super.canAttach() && supported(coverHolder.getHolder())
                 && coverHolder.getCovers().stream().noneMatch(PowerAmplifierCover.class::isInstance);
@@ -39,7 +41,7 @@ public final class PowerAmplifierCover extends CoverBehavior implements RecipeMo
         if (recipe.duration < 2 || recipe.getInputEUt().isEmpty()) return ModifierFunction.IDENTITY;
         return original -> {
             var demand = original.getInputEUt();
-            int ticks = (int) Math.ceil(original.duration / (1 + 0.5 * tier));
+            int ticks = (int) Math.ceil(original.duration / speedFactor());
             if (ticks >= original.duration) return original;
             long voltage = demand.voltage();
             long whole = voltage / ticks;

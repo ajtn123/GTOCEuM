@@ -92,6 +92,19 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  jade:
+    vacuum: "Vacuum tier %s"
+    vacuum_required: "Vacuum %s • Required tier %s"
+    ambient: "Ambient"
+    temperature: "Temperature %s K"
+    temperature_limit: "Temperature %s / %s K"
+    coil: "Coil heat capacity %s K"
+    amplifier: "Power amplifier ×%s"
+    accelerator: "Base recipe duration %s%%"
+    grid: "ME grid • %s nodes • %s storage arrays"
+    stored: "Stored %s / %s EU"
+    flow: "Last 20 ticks • In %s EU • Out %s EU"
+    requested: "Output requested %s EU over 20 ticks"
   insulation: "Each piece reduces GregTech heat damage by 25% and machine heat wave damage by 15%. Protection costs durability."
   utilities:
     air_vent: "Collects 200 mB of local air each second while this face is unobstructed."
@@ -549,3 +562,7 @@ advancement:
       multiblock:
         title: "Construction supplies"
         description: "Obtain a brick kiln or primitive blast furnace controller to receive an item cell."
+config:
+  jade:
+    plugin_gtoceum_core:
+      machine_readings: "Odyssey machine and ME power readings"
