@@ -236,12 +236,17 @@ def environment(graph, source):
     # is also usable beside a single-block host before any orbital infrastructure is available.
     source('orbit', ['source/zero_gravity'] + [f'vacuum/{i}' for i in range(1, 5)], 'visit/stellaris:earth_orbit')
     source('gravity', ['source/strong_gravity'], 'visit/stellaris_far_orbits:solar_surface')
-    source('pump/steam', ['vacuum/1'], CORE + 'lp_steam_vacuum_pump', GT + 'bronze_huge_fluid_pipe', 'source/steam')
-    source('pump/hp', ['vacuum/1', 'vacuum/2'], CORE + 'hp_steam_vacuum_pump', GT + 'bronze_huge_fluid_pipe', 'source/steam')
+    source('pump/steam', ['vacuum/1', 'source/running_pump'], CORE + 'lp_steam_vacuum_pump', GT + 'bronze_huge_fluid_pipe', 'source/steam')
+    source('pump/hp', ['vacuum/1', 'vacuum/2', 'source/running_pump'], CORE + 'hp_steam_vacuum_pump', GT + 'bronze_huge_fluid_pipe', 'source/steam')
     for tier in range(1, 4):
         prefix = TIERS[tier].lower()
-        source('pump/' + prefix, [f'vacuum/{i}' for i in range(1, tier + 2)],
+        source('pump/' + prefix, ['source/running_pump'] + [f'vacuum/{i}' for i in range(1, tier + 2)],
                CORE + prefix + '_vacuum_pump', GT + prefix + '_fluid_regulator', f'power/{tier}')
+    # RawVacuumTubeHandler consumes one tube per interaction. Orbital vacuum alone cannot seal it.
+    seal = 'controller/seal_vacuum_tube'
+    graph['recipes'].append(dict(path=seal, inputs=[[CORE + 'raw_vacuum_tube']], outputs=[GT + 'vacuum_tube']))
+    graph['stations'][seal] = [['source/running_pump']]
+    graph['craftingYields'][seal] = 1
     # The tested straight beam uses low frequency with selector 2, 128 intensity at 750 nm.
     source('beam', ['source/beam'], CORE + 'beam_access_hatch', CORE + 'uhv_raybeam_generator',
            CORE + 'low_frequency_laser', GT + 'programmed_circuit', 'power/9')
@@ -311,6 +316,10 @@ def research(graph, directory, source):
     def activity(path):
         graph['activities'].add(path)
         return 'activity/' + path
+
+    # Native recipes require a written data item with the corresponding research key, not a blank.
+    for path, records in graph['records'].items():
+        source('record/' + path, records, activity(path))
 
     def powered(name, voltage, outputs, *gates):
         source(name, outputs, 'source/power', *gates)
@@ -503,8 +512,30 @@ def coverage(graph, known, completed):
     }
 
 
+def check_inputs(graph):
+    """Reject unavailable GT ingredients and shared selector settings across the two loaders."""
+    by_input = defaultdict(list)
+    selectors = graph['selectors']
+    for path, req in graph['requirements'].items():
+        if not req['inputs']:
+            continue
+        if any(not row['choices'] for row in req['inputs']):
+            raise ValueError(f'Empty material or tag in {path}')
+        if not req['machine'].startswith(GT):
+            continue
+        # Compare the alternatives after tag expansion. A circuit occupies a slot in both recipes,
+        # but its configured value is part of the machine's lookup key.
+        inputs = tuple(sorted((tuple(row['choices']), row['quantity'], row['chance']) for row in req['inputs']))
+        by_input[req['machine'], inputs, selectors.get(path)].append(path)
+    for paths in by_input.values():
+        if len(paths) > 1 and any(path.startswith(GT) for path in paths) and any(
+                ':' not in path.split('/')[0] for path in paths):
+            raise ValueError(f'Check overlapping core and GT inputs: {paths[:5]}')
+
+
 def verify(graph):
     """Check both the no-grants route and the explicitly separated magic scenario."""
+    check_inputs(graph)
     if len(graph['research']) != 153 or len(graph['crystals']) != 5:
         raise ValueError('Expected 153 normal research nodes and five crystal tiers')
     if len(graph['drives']) != 8 or not graph['destinations']:
@@ -515,17 +546,23 @@ def verify(graph):
         require_keys(name, (k for k in keys if ':' in k and '/' not in k), graph['items'])
     jobs = {edge['path'] for edge in graph['recipes']}
     assemblies = {p for p in jobs if p.startswith(('assembly_line/', 'suprachronal_assembly_line/'))}
-    if not assemblies:
-        raise ValueError('No assembly-line jobs in the staged report')
+    if len(assemblies) < 359:
+        raise ValueError(f'Expected at least 359 core assemblies, found {len(assemblies)}')
     base, completed = solve(graph)
-    if set(MAGIC) & {k for k, v in base.items() if v == 'scenario'} or 'external assumption' in base.values():
+    if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
     require_keys('First production', [CORE + 'nanotube_spool', 'elevator/1', 'source/ae_power',
-                 'source/computation', 'source/upload', 'source/station', 'visit/' + CORE + 'ancient_world',
+                 'source/computation', 'source/upload', 'source/station',
+                 'research/wetware_tech', GT + 'uv_scanner', GT + 'wetware_processor_mainframe', 'visit/' + CORE + 'ancient_world',
                  'visit/stellaris:moon', GT + 'uhv_electric_motor'], base)
     require_keys('Installed worlds', ('visit/' + key for key in graph['destinations']), base)
     require_keys('Before an operating elevator', ['rocket_assembler/orbital_fine_materials_factory',
                  'shaped/rocket_assembler'], completed)
+    # No first UV scanner may require the very technology that needs its scans.
+    wetware = {GT + 'wetware_processor_computer', GT + 'wetware_processor_mainframe'}
+    early = dict(graph, recipes=[e for e in graph['recipes'] if wetware.isdisjoint(e['outputs'])])
+    prereqs, _ = solve(early)
+    require_keys('Before wetware computers', [GT + 'uv_scanner', 'research/wetware_tech'], prereqs)
     # Prove the first spools without relying on the queue order when several producers exist.
     ground = dict(graph, sources={k: v for k, v in graph['sources'].items() if not k.startswith('elevator/')})
     before, _ = solve(ground)
@@ -540,7 +577,7 @@ def verify(graph):
                 known, done = solve(steam, 'LV')
                 if 'source/power' in known:
                     raise ValueError('The steam-only scenario received grid power')
-                require_keys('Steam bootstrap', [GT + 'lv_steam_turbine', GT + 'basic_electronic_circuit'], known)
+                require_keys('Steam bootstrap', [GT + 'lv_steam_turbine', GT + 'basic_electronic_circuit', 'source/running_pump'], known)
             else:
                 known, done = solve(graph, tier, magic)
             previous = (tier, magic)
@@ -557,11 +594,13 @@ def verify(graph):
                 **{k: costs[k] for k in ('baseEU', 'baseTicks', 'peakStartupEU', 'furnaceTicks', 'crystalAssemblerAE')}))
     # Only the final scenario has unrestricted throughput and the nine deferred magic inputs.
     require_keys('Assembly line', assemblies, done)
-    require_keys('Assembly bootstrap', ['assembler/upgrade_uv_scanner', 'fuel_cell_energy_absorption/metallic_hydrogen_charge',
+    require_keys('Native assembly line', (p for p in jobs if p.startswith('gtceu:assembly_line/')), done)
+    require_keys('Assembly bootstrap', ['assembler/upgrade_zpm_scanner', 'assembler/upgrade_uv_scanner',
+                 'fuel_cell_energy_absorption/metallic_hydrogen_charge',
                  'source/holder/optics', 'source/holder/biology', 'source/holder/catalysis',
                  'source/holder/thermodynamics', 'source/holder/interstellar_engineering',
                  'source/holder/computation', 'source/holder/data_storage'], done)
-    require_keys('Crystal processing', graph['activities'], done)
+    require_keys('Crystal processing', (p for p in graph['activities'] if p not in graph['records']), done)
     for prefix in ('research/', 'discovery/'):
         require_keys(prefix, (prefix + node for node in graph['research']), known)
     record['withMagic'] = coverage(graph, known, done)

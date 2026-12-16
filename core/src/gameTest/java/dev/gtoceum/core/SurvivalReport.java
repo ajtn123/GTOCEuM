@@ -5,10 +5,15 @@ import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
+import com.gregtechceu.gtceu.api.recipe.ingredient.IntCircuitIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.api.research.DataCrystal;
@@ -50,6 +55,8 @@ final class SurvivalReport {
     private final Map<String, Map<String, Integer>> coproducts = new TreeMap<>();
     private final Map<String, Integer> furnaceTicks = new TreeMap<>();
     private final Map<String, Long> assemblerEnergy = new TreeMap<>();
+    private final Map<String, Integer> selectors = new TreeMap<>();
+    private final Map<String, Set<String>> records = new TreeMap<>();
     private final Map<String, Integer> temperatures = new TreeMap<>();
 
     private void require(String path, String key) {
@@ -62,14 +69,41 @@ final class SurvivalReport {
         String path = edge.path();
         if (recipe instanceof GTRecipe gt) {
             var dimensions = new TreeSet<String>();
+            for (var input : gt.getInputContents(ItemRecipeCapability.CAP)) {
+                var ingredient = ItemRecipeCapability.CAP.of(input.content());
+                if (SizedIngredientExtensions.getContainedCustom(ingredient) instanceof IntCircuitIngredient)
+                    selectors.put(path, IntCircuitBehaviour.getCircuitConfiguration(SizedIngredientExtensions.getItems(ingredient)[0]));
+            }
+            if (path.startsWith("gtceu:scanner/") || path.startsWith("gtceu:research_station/")) {
+                for (var output : RecipeHelper.getOutputItems(gt)) {
+                    var record = output.get(GTDataComponents.RESEARCH_ITEM);
+                    if (record != null) records.computeIfAbsent(path, ignored -> new TreeSet<>())
+                            .add("record/" + record.researchId() + "/" + item(output));
+                }
+                if (path.startsWith("gtceu:research_station/")) {
+                    require(path, "source/hpca");
+                    require(path, "gtceu:object_holder");
+                }
+            }
             for (var condition : gt.conditions) {
+                if (condition instanceof com.gregtechceu.gtceu.common.recipe.condition.ResearchCondition research) {
+                    require(path, "gtceu:basic_data_access_hatch");
+                    if (path.startsWith("gtceu:assembly_line/")) {
+                        var options = new TreeSet<String>();
+                        for (var record : research.getData())
+                            options.add("record/" + record.researchId() + "/" + item(record.dataItem()));
+                        stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(options);
+                    }
+                }
                 if (condition instanceof DimensionCondition dim && !dim.isReverse())
                     dimensions.add("visit/" + dim.getDimension().identifier());
                 if (condition instanceof GalaxyCondition galaxy && !galaxy.isReverse())
                     require(path, "galaxy/" + galaxy.galaxy().name());
                 if (condition instanceof CleanroomCondition cleanroom && !cleanroom.isReverse()) {
                     require(path, "gtceu:cleanroom");
-                    require(path, cleanroom.getCleanroom() == CleanroomType.STERILE_CLEANROOM ?
+                    if (cleanroom.getCleanroom() == dev.gtoceum.core.common.data.GTOCleanroomTypes.LAW_CLEANROOM)
+                        require(path, "gtoceum_core:law_filter_casing");
+                    else require(path, cleanroom.getCleanroom() == CleanroomType.STERILE_CLEANROOM ?
                             "gtceu:sterilizing_filter_casing" : "gtceu:filter_casing");
                 }
                 if (condition instanceof RestrictedMachineCondition restricted) {
@@ -326,7 +360,7 @@ final class SurvivalReport {
         }
         writeReport("supply-costs.json", Map.of("quantities", quantities, "coproducts", coproducts,
                 "furnaceTicks", furnaceTicks, "assemblerEnergy", assemblerEnergy, "temperatures", temperatures,
-                "coils", coils, "handTools", reusable, "drives", drives));
+                "coils", coils, "handTools", reusable, "drives", drives, "records", records, "selectors", selectors));
         var registry = BuiltInRegistries.ITEM.keySet().stream().map(Identifier::toString).sorted().toList();
         writeReport("supply-survival.json", Map.of("recipes", recipes.stream().sorted(Comparator.comparing(Edge::path)).toList(),
                 "requirements", requirements, "craftingYields", yields, "stations", stations, "tools", tools,

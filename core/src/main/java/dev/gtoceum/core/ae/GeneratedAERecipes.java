@@ -1,4 +1,4 @@
-// Ported from GTOCore-Main at c63ceb70. See scripts/core-port/port_ae.py for source files.
+// Ported from GTOCore-Main at a5e871ef. See scripts/core-port/port_ae.py for source files.
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: normal preset, modern IDs and APIs, optional add-on guards, equivalent network parts.
@@ -34,9 +34,9 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 final class GeneratedAERecipes {
     static void init() {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("matter_condenser"), new ItemStack(AEBlocks.CONDENSER.asItem()),
-                "ABA",
-                "B B",
-                "ABA",
+                "BAB",
+                "A A",
+                "BAB",
                 'A', Items.IRON_INGOT,
                 'B', Items.GLASS);
 

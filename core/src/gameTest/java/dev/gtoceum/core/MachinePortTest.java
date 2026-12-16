@@ -694,7 +694,7 @@ public final class MachinePortTest {
         helper.setBlock(pumpPos, GTOMachines.VACUUM_PUMP[GTValues.LV].get().getBlock());
         helper.assertTrue(MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pumpPos)) instanceof
                 VacuumPumpMachine pump && pump.getVacuumTier() == 0, "An idle vacuum pump gives no vacuum");
-        helper.succeed();
+        FirstCircuitTest.seal(helper);
     }
 
     /**

@@ -141,7 +141,14 @@ public final class CoreRecipes {
         replace(removal, "macerator/wheat_seeds", "macerator/macerate_wheat");
         replace(removal, "macerator/treated_wood_dust", "macerator/macerate_treated_wood_planks");
         replace(removal, "compressor/netherite_block", "compressor/compress_netherite_to_block");
+        replace(removal, "alloy_smelter/netherite_ingot", "alloy_smelter/alloy_smelt_netherite_to_ingot");
+        // GTO's raw tube has the same grid as Modern's finished tube. It must be sealed at a pump.
+        replace(removal, "shaped/raw_vacuum_tube", "shaped/vacuum_tube");
         replace(removal, "extractor/tin", "extractor/extract_tin_dust");
+        replace(removal, "assembly_line/active_transformer", "assembler/active_transformer");
+        // The UHV pair otherwise has a second path using native research instead of Energy I/O IX.
+        replace(removal, "assembly_line/uhv_energy_input_hatch", "assembly_line/energy_hatch_uhv");
+        replace(removal, "assembly_line/uhv_energy_output_hatch", "assembly_line/dynamo_hatch_uhv");
         // GTO retains the oxygen route for standard rocket fuel. The other mixture makes the advanced fuel.
         replace(removal, "mixer/rocket_fuel_h8n4c2o4", "mixer/rocket_fuel_from_dinitrogen_tetroxide");
         // The ported tower separates two solutions. The old third distillery cut reuses circuit one.

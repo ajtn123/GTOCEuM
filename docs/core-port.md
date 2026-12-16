@@ -249,7 +249,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 9,771 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 9,774 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 9,776 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 9,779 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -269,8 +269,9 @@ The normal preset emits 9,771 recipe IDs in the stable staged pack including the
 - The algae access hatch and pigment mixer have no registered outputs yet. The converter lists their recipes as omissions. The port uses GregTech steel blocks and falls back to farmland without rich soil. The rarity forge requires both optional magic blocks and cannot form in survival without them.
 - `TagUtils` maps the tags whose names changed: Forge's `cobblestone` and `stone` are the common `cobblestones` and `stones`, and GregTech Modern 8 names Plutonium `plutonium_239`.
 
-**Not yet ported:**
-- GTOCore's copies of GregTech's loaders (`gtm/`, the `generated/` handlers, `ForEachMaterial`, `GenerateDisassembly`, the lower tiers and MAX batch recipes in `misc/ComponentRecipes`) and `RecipeFilter`. Each copy needs a check for deliberate gameplay changes against GregTech Modern 8's loaders;
+[GregTech recipe parity](recipe-parity.md) describes shared loader coverage, deliberate overrides, crafting collisions, research and material checks.
+
+**Other content:**
 - other mods’ recipes (`magic/`, `mod/`, `builder/`) and the remaining [AE2 variants](core-ae.md#survival-recipes)
 - custom recipe categories and remaining research rewards tied to missing equipment.
 

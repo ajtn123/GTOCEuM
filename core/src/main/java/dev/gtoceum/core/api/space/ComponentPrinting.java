@@ -44,8 +44,9 @@ final class ComponentPrinting {
             var plate = ChemicalHelper.get(TagPrefix.plate, material);
             if (curved.isEmpty() || plate.isEmpty()) continue;
             int mass = (int) Math.max(1, material.getMass());
+            // Modern uses circuit 1 for foil and 2 for dense forms. Keep normal foil recipes available.
             GTORecipeTypes.BENDER_RECIPES.recipeBuilder(CoreRecipes.id(material.getName() + "_curved_plate"))
-                    .inputItems(plate).circuitMeta(1).outputItems(curved).duration(mass).EUt(16).save(CoreRecipes.output());
+                    .inputItems(plate).circuitMeta(3).outputItems(curved).duration(mass).EUt(16).save(CoreRecipes.output());
             if (!material.hasFlag(GTOMaterialFlags.GENERATE_COMPONENT) || material.getFluid() == null) continue;
             for (var shape : shapes) {
                 var prefix = shape.get();

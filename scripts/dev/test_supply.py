@@ -129,5 +129,18 @@ class SupplyTest(unittest.TestCase):
         self.assertEqual(costs['materials']['wood']['quantity'], 6)
         self.assertEqual((costs['furnaceTicks'], costs['crystalAssemblerAE']), (900, 120))
 
+    def test_selector_conflict_after_tag_expansion(self):
+        from survival import check_inputs
+        bend = dict(inputs=[dict(choices=['gtceu:iron_plate'], quantity=1, chance=10000)], machine='gtceu:bender')
+        graph = dict(requirements={'bender/curved': bend, 'gtceu:bender/foil': bend},
+                     selectors={'bender/curved': 3, 'gtceu:bender/foil': 1})
+        check_inputs(graph)
+        graph['selectors']['bender/curved'] = 1
+        with self.assertRaisesRegex(ValueError, 'overlapping'):
+            check_inputs(graph)
+        bend['inputs'][0]['choices'] = []
+        with self.assertRaisesRegex(ValueError, 'Empty material'):
+            check_inputs(graph)
+
     def test_unresolved_empty_tag(self):
         self.assertNotIn('output', source_sets({'output': [('machine', [()])]}, set()))

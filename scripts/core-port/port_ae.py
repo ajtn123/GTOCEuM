@@ -115,6 +115,9 @@ for name in ['ae2/AE2', *extra]:
             remaining.remove(recipe)
         elif 'ManaMachine.' in statement or 'botania:' in statement or recipe == 'quest_ae_detector':
             continue
+        if recipe == 'matter_condenser':
+            # Stellaris' tier-one tank uses the original iron corners. Keep all eight inputs.
+            statement = statement.replace('"ABA"', '"BAB"').replace('"B B"', '"A A"')
         for old, new in aliases.items():
             statement = statement.replace(old, new)
         statement = re.sub(r'\.(inputItems|outputItems)\(("[\w:]+")', r'.\1(RegistriesUtils.getItem(\2)', statement)
@@ -138,4 +141,4 @@ result = port_tag_prefixes(port_crafting(port_recipe_ids(header + '    }\n}\n'))
 result = result.replace('.save();', '.save(CoreRecipes.output());')
 # Keep the original grouping of the grid and ingredient keys after the shared converter flattens arguments.
 result = re.sub(r""", (?='[A-Z]', |"[A-Z ]{1,3}", )""", r',\n                ', result)
-out.write_text(result, encoding='utf-8')
+out.write_text(result, encoding='utf-8', newline='\n')

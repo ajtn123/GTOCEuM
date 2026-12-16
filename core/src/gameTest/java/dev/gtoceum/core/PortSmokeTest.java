@@ -16,6 +16,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -296,8 +300,24 @@ public final class PortSmokeTest {
                     !gt.machines.orderedAssemblyLineFluids, "Staged GregTech recipe, machine and ME settings");
         }
         MaterialLootTest.check(helper);
+        FirstCircuitTest.recipes(helper);
         SupplyAudit.check(helper);
         var recipes = helper.getLevel().getServer().getRecipeManager();
+        for (int from = 2; from <= 8; from++) {
+            for (int to = 1; to < from; to++) {
+                var path = "brewery/water_" + from + "_to_" + to;
+                var job = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE, core(path))).orElseThrow().value();
+                var input = RecipeHelper.getInputFluids(job).getFirst();
+                var output = RecipeHelper.getOutputFluids(job).getFirst();
+                var selector = job.getInputContents(ItemRecipeCapability.CAP).getFirst();
+                helper.assertTrue(input.is(WaterPurificationPlantMachine.grade(from)) && input.getAmount() == 1000 &&
+                        output.is(WaterPurificationPlantMachine.grade(to)) && output.getAmount() == 1000 &&
+                        job.duration == 20 && job.conditions.stream().anyMatch(cond ->
+                            cond instanceof CleanroomCondition room && room.getCleanroom() == CleanroomType.CLEANROOM) &&
+                        selector.chance() == 0 && ItemRecipeCapability.CAP.of(selector.content()).test(
+                            com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(to)), path);
+            }
+        }
         for (String type : List.of("chemical_reactor", "large_chemical_reactor")) {
             String path = type + "/acetic_acid_from_methanol";
             var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path)))
@@ -309,6 +329,26 @@ public final class PortSmokeTest {
                     !circuit.test(com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1)) &&
                     recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("gtceu:" + path))).isEmpty(),
                     "Both reactors require reusable circuit 5 for " + path);
+        }
+        for (var mapping : java.util.Map.of(
+                "active_transformer", "laser_foundations",
+                "crystal_mainframe_uv", "crystal_tech_mainframe",
+                "wetware_super_computer_uv", "wetware_tech",
+                "wetware_mainframe_uhv", "wetware_tech",
+                "uhv_energy_input_hatch", "energy_io9",
+                "uhv_energy_output_hatch", "energy_io9").entrySet()) {
+            var key = mapping.getKey();
+            var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    core("assembly_line/" + key))).orElseThrow().value();
+            var alternate = switch (key) {
+                case "active_transformer" -> "assembler/active_transformer";
+                case "uhv_energy_input_hatch" -> "assembly_line/energy_hatch_uhv";
+                case "uhv_energy_output_hatch" -> "assembly_line/dynamo_hatch_uhv";
+                default -> "assembly_line/" + key;
+            };
+            helper.assertTrue(ResearchTemplate.node(recipe) == dev.gtoceum.core.api.research.ResearchNode.require(mapping.getValue())
+                            && recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("gtceu:" + alternate))).isEmpty(),
+                    "Bypass or missing template for " + key);
         }
         for (int tier = 1; tier <= 5; tier++) {
             var circuit = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
@@ -554,6 +594,7 @@ public final class PortSmokeTest {
                         matches.iterator().next() == recipe;
             }), "All suprachronal templates must resolve to reloaded recipes");
             MaterialLootTest.check(helper);
+            if (ModList.get().isLoaded("curios")) EquippedCells.afterReload(helper);
         });
     }
 

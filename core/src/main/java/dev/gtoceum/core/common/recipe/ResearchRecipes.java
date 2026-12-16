@@ -1,16 +1,20 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/gtm/misc/ComputerRecipes.java
+// src/main/java/com/gtocore/data/recipe/gtm/misc/CircuitRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: port the data bank and scanning station with team conditions and the modern recipe builder.
+// Changes: port the data bank, scanning station and circuit gates with team conditions, add scanner upgrades
+// and complete the normal crystal component chain with the Modern recipe builder.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -32,8 +36,19 @@ public final class ResearchRecipes {
 
     public static void init() {
         crystalComponents();
-        // The advanced center shares the sample upload protocol, so upgrade an existing station.
+        circuitAssemblies();
         var assembler = GTORecipeTypes.ASSEMBLER_RECIPES;
+        // A UV scanner is needed for the first Biology samples, before Wetware Technology.
+        // Pair ZPM instruments with a UV hull while retaining the crystal mainframe prerequisite.
+        assembler.recipeBuilder(CoreRecipes.id("upgrade_zpm_scanner"))
+                .inputItems(GTMachines.SCANNER[GTValues.ZPM].asItem(), 2)
+                .inputItems(GTMachines.HULL[GTValues.UV].asItem())
+                .inputItems(GTItems.SENSOR_ZPM, 2).inputItems(GTItems.EMITTER_ZPM, 2)
+                .inputItems(GTItems.CRYSTAL_MAINFRAME_UV, 8)
+                .inputItems(TagPrefix.cableGtSingle, GTMaterials.YttriumBariumCuprate, 2)
+                .inputFluids(GTOMaterials.Indalloy140, 1152)
+                .outputItems(GTMachines.SCANNER[GTValues.UV].asItem())
+                .duration(1200).EUt(GTValues.VA[GTValues.ZPM]).save(CoreRecipes.output());
         // A first optics or heart-cluster scan exceeds UV. The normal UHV scanner takes UEV
         // circuits whose own research requires those scans. Retain UHV hardware and scan costs.
         assembler.recipeBuilder(CoreRecipes.id("upgrade_uv_scanner"))
@@ -93,6 +108,15 @@ public final class ResearchRecipes {
                 .outputItems(ExResearchMachines.ANALYSIS_AND_RESEARCH_CENTER)
                 .addCondition(new ResearchCondition(ResearchNode.require("scanner_innovation")))
                 .duration(1200).EUt(122880).save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("active_transformer"))
+                .inputItems(GTMachines.POWER_TRANSFORMER[GTValues.LuV].asItem())
+                .inputItems(CustomTags.LuV_CIRCUITS, 2)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.IndiumTinBariumTitaniumCuprate, 8)
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .outputItems(GTMultiMachines.ACTIVE_TRANSFORMER)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_foundations")))
+                .duration(300).EUt(GTValues.VA[GTValues.LuV]).save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("data_bank"))
                 .inputItems(GTBlocks.COMPUTER_CASING.asItem())
                 .inputItems(CustomTags.LuV_CIRCUITS, 8)
@@ -121,6 +145,58 @@ public final class ResearchRecipes {
                 .outputItems(ExResearchMachines.PRIMORDIAL_SCANNING_STATION)
                 .addCondition(new ResearchCondition(ResearchNode.require("scan_station")))
                 .duration(1200).EUt(100000).save(CoreRecipes.output());
+    }
+
+    private static void circuitAssemblies() {
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("crystal_mainframe_uv")).EUt(GTValues.VA[GTValues.LuV]).duration(800)
+                .inputItems(TagPrefix.frameGt, GTMaterials.HSSE, 2)
+                .inputItems(GTItems.CRYSTAL_COMPUTER_ZPM, 2)
+                .inputItems(GTItems.RANDOM_ACCESS_MEMORY, 32)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 2)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.NiobiumTitanium, 8)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 8)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 16)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 8)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(1440))
+                .inputFluids(GTMaterials.Polybenzimidazole.getFluid(576))
+                .inputFluids(GTMaterials.Neon.getFluid(FluidStorageKeys.PLASMA, 1000))
+                .outputItems(GTItems.CRYSTAL_MAINFRAME_UV)
+                .addCondition(new ResearchCondition(ResearchNode.require("crystal_tech_mainframe")))
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("wetware_super_computer_uv")).EUt(38400).duration(400)
+                .inputItems(GTItems.WETWARE_CIRCUIT_BOARD)
+                .inputItems(GTItems.WETWARE_PROCESSOR_ASSEMBLY_ZPM, 3)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 8)
+                .inputItems(GTItems.NOR_MEMORY_CHIP, 16)
+                .inputItems(GTItems.RANDOM_ACCESS_MEMORY, 32)
+                .inputItems(TagPrefix.wireFine, GTMaterials.YttriumBariumCuprate, 24)
+                .inputItems(TagPrefix.foil, GTMaterials.Polybenzimidazole, 32)
+                .inputItems(TagPrefix.plate, GTMaterials.Europium, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .inputFluids(GTMaterials.Polybenzimidazole.getFluid(576))
+                .inputFluids(GTMaterials.Zinc.getFluid(FluidStorageKeys.PLASMA, 144))
+                .outputItems(GTItems.WETWARE_SUPER_COMPUTER_UV)
+                .addCondition(new ResearchCondition(ResearchNode.require("wetware_tech")))
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("wetware_mainframe_uhv"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Tritanium, 2)
+                .inputItems(GTItems.WETWARE_SUPER_COMPUTER_UV, 2)
+                .inputItems(GTItems.ADVANCED_SMD_DIODE, 32)
+                .inputItems(GTItems.ADVANCED_SMD_CAPACITOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_RESISTOR, 32)
+                .inputItems(GTItems.ADVANCED_SMD_INDUCTOR, 32)
+                .inputItems(TagPrefix.foil, GTMaterials.Polybenzimidazole, 64)
+                .inputItems(GTItems.RANDOM_ACCESS_MEMORY, 32)
+                .inputItems(TagPrefix.wireGtDouble, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 16)
+                .inputItems(TagPrefix.plate, GTMaterials.Europium, 8)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(2880))
+                .inputFluids(GTMaterials.Polybenzimidazole.getFluid(1152))
+                .inputFluids(GTMaterials.Titanium.getFluid(FluidStorageKeys.PLASMA, 576))
+                .inputFluids(GTMaterials.Xenon.getFluid(FluidStorageKeys.PLASMA, 576))
+                .outputItems(GTItems.WETWARE_MAINFRAME_UHV)
+                .addCondition(new ResearchCondition(ResearchNode.require("wetware_tech")))
+                .EUt(300000).duration(2000).save(CoreRecipes.output());
     }
 
     // The public loader defines both final assemblies but stops after the MK III circuit.
