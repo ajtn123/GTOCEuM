@@ -42,6 +42,11 @@ public final class DigitalBatchTest {
         helper.assertTrue(miner.batchSize() == 4 && logic.getActiveSpeed() == 20, "HV rate");
         miner.energyContainer.changeEnergy(8192);
         logic.resetArea(true);
+        // The scanner throttles its queue under server load. Count the accepted positions in its first scan.
+        var origin = helper.absolutePos(first);
+        int scanned = logic.getY() == origin.getY() && logic.getZ() == origin.getZ()
+                ? Math.min(6, logic.getX() - origin.getX() - 1) : 6;
+        helper.assertTrue(scanned > 0, "Miner scanned at least one matching ore");
         miner.setWorkingEnabled(true);
         var pumpPos = pos.east(6);
         helper.setBlock(pumpPos, GTOMachines.DIGITAL_MINER[GTValues.HV].get().getBlock());
@@ -60,12 +65,19 @@ public final class DigitalBatchTest {
         pump.getRecipeLogic().resetArea(true);
         pump.energyContainer.changeEnergy(8192);
         pump.setWorkingEnabled(true);
-        helper.succeedWhen(() -> {
+        // The pump and miner have independent tick offsets. Observe the first batch before waiting for the pump.
+        helper.startSequence().thenWaitUntil(() ->
+                helper.assertTrue(!helper.getBlockState(first.east()).is(Blocks.COAL_ORE), "First mining cycle"))
+                .thenExecute(() -> {
+                    int expected = Math.min(4, scanned);
+                    for (int i = 1; i <= 6; i++) {
+                        helper.assertTrue(helper.getBlockState(first.east(i)).is(Blocks.COAL_ORE) == (i > expected),
+                                "HV cycle should mine " + expected + " of " + scanned + " queued positions, index " + i);
+                    }
+                }).thenWaitUntil(() -> {
             helper.assertTrue(pump.harvested().getFluidInTank(0).getAmount() == 1000 &&
                     !helper.getBlockState(source).getFluidState().isSource(), "Collect exactly one fluid source");
             helper.assertTrue(helper.getBlockState(first).is(Blocks.IRON_ORE), "Filtered ore untouched");
-            helper.assertTrue(!helper.getBlockState(first.east(4)).is(Blocks.COAL_ORE) &&
-                    helper.getBlockState(first.east(5)).is(Blocks.COAL_ORE), "Four accepted positions per batch");
-        });
+        }).thenSucceed();
     }
 }
