@@ -8,11 +8,10 @@ This inventory covers the Minecraft 26.1.2 pack. Stages reflect recipe component
 | --- | --- | --- |
 | Starting out | Walking, swimming, boats, horses and minecarts | Vanilla movement and transport, subject to pack recipes. See [surface speeds](#surface-speeds) for roads. |
 | Early exploration | OpenBlocks Elevator | Each white elevator costs eight white wool and one ender pearl. Use aligned blocks for vertical travel. |
-| LV | [Travel Anchor](machine-coverage.md#utilities) | Link two loaded team anchors up to 96 blocks apart with a data stick. |
-| LV onward | Staff of Travelling | Craft with an LV or higher battery. Sneak-use on a team anchor to record it. Use within 192 blocks or sneak-use toward a clear landing up to 24 blocks away. Each successful trip costs 128 EU. |
 | LV | Equipment Foundry, liquid-fuel jetpack | The foundry needs LV robot arms, an LV hull, steel plates and a steel crate. Install the Liquid Fuel Thruster on compatible chest armor and supply fuel. |
 | LV onward | Powered movement upgrades | Motors improve movement, pumps improve swimming and pistons increase step height or jumping. Check the target armor slot in JEI. |
 | MV | Electric jetpack | The Power Thruster takes an MV motor and aluminium even though the assembler draws only 30 EU/t. |
+| HV | [ME Teleportation Endpoint](#me-teleportation) | Connect two team endpoints to the same powered ME network for local or cross-dimensional trips. |
 | EV | Advanced jetpack | The Advanced Power Thruster needs an EV motor, titanium and an EV assembler. |
 | Titanium access | Stellaris Rover | Surface vehicle. The recipe needs four titanium ingots, two iron ingots, a tier 1 cable, a bucket and redstone. |
 | End exploration | Elytra and fireworks | End ships provide the vanilla exploration route. |
@@ -38,6 +37,18 @@ The [GregTech player tick handler](../mods/gregtech-modern/src/main/java/com/gre
 The highest matching tier wins. The modifier clears while crouching, airborne, flying, riding or in water. The [client camera handler](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/client/ClientEventListener.java#L91) excludes the road modifier from FOV changes. On soul sand a temporary movement efficiency modifier cancels vanilla drag while the 60% rule applies. Active Soul Speed retains its vanilla bonus instead.
 
 The [generated GT tags](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/data/tags/BlockTagLoader.java#L24) cover 28 concrete variants and 16 studs. [Runtime tag generation](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/core/MixinHelpers.java#L203) adds frames. Use the linked pack tags to change which surfaces belong to each tier. Run `./dev.ps1 verify-core gto_surface_speed` to check the movement attributes and transitions.
+
+## ME teleportation
+
+Use paths and concrete roads for early factory traffic. At HV, assemble a teleportation endpoint from an HV hull, HV emitter, HV sensor, ME Interface and four Fluix Pearls. Install one at each end and connect both to the same powered ME grid. A Quantum Network Bridge can carry that grid across dimensions. No extra endpoint upgrade is required.
+
+For a bridge pair, build 16 Quantum Rings and two Quantum Link Chambers. The HV survival check models a Matter Condenser with a reusable 64k component and 256,000 cobblestone for one Singularity. Use the AE2 explosion recipe to make the matched pair of Quantum Entangled Singularities.
+
+Use a renamed Name Tag to label a powered endpoint or a blank Name Tag to clear its label. Right-click with an empty hand and select a destination by name, dimension, coordinates and EU price. Both endpoints must be loaded, accessible to your team and connected throughout charging. Leave two air blocks above the destination. Dismount before traveling. Planetary destinations require the team survey and suitable protection for the landing area.
+
+The source draws up to 8,192 EU/t from HV or higher ME energy inputs or storage. Closing the picker cancels travel. Partial charge stays in the source for the next trip. The endpoint debits the fare only on successful arrival.
+
+The fare uses 8 EU per block of straight-line 3D distance, scaled by AE2's wireless terminal drain multiplier and rounded up to at least 1 EU. Across dimensions add 4,096 blocks per [space route unit](../core/src/main/java/dev/gtoceum/core/api/space/SpaceBody.java), with a minimum of one unit. At default settings a 100-block trip costs 800 EU. At matching coordinates an Overworld–Nether trip costs 32,768 EU and an Overworld–Moon trip costs 98,304 EU. These prices apply only to ME passenger trips.
 
 ## Teleports and magic
 
@@ -83,4 +94,4 @@ See [flight and life support](core-port.md#space-progression), [drive recipes](.
 
 ## Open design questions
 
-Decide where magic travel fits in progression. A future AE-managed player transport network could require powered endpoints physically built at both ends so that teams must explore each destination first. Existing wireless terminals provide remote inventory access. No general-purpose AE passenger network has been implemented.
+Decide where magic travel fits in progression.

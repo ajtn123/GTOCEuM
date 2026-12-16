@@ -557,7 +557,6 @@ src/main/resources/assets/gtoceum_core/items/top_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/topaz_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/topological_manipulator_unit.json
 src/main/resources/assets/gtoceum_core/items/transcendent_max_battery.json
-src/main/resources/assets/gtoceum_core/items/travel_staff.json
 src/main/resources/assets/gtoceum_core/items/triplet_neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/items/tungsten_carbide_reactor_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/two_way_foil.json

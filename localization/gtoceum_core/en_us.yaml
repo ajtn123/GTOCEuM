@@ -34,6 +34,7 @@ block:
     me_disk_box: "ME Disk Box"
     me_disk_storage: "ME Disk Storage"
     me_grid_supply: "ME Grid Power Supply"
+    me_teleportation_endpoint: "ME Teleportation Endpoint"
     me_interface_ii: "ME Interface II"
     me_interface_iii: "ME Interface III"
     me_interface_iv: "ME Interface IV"
@@ -127,13 +128,16 @@ gtoceum_core:
     entry: "%s at %s averaged %s µs/t."
   station:
     busy: "Someone else is using this crafting station."
-  anchor:
-    recorded: "Saved travel anchor."
-    linked: "Travel anchor linked. Use with an empty hand to travel."
-    cleared: "Travel link cleared."
-    failed: "No accessible destination. Check the link, range, team and landing space."
-    power: "Travel requires 128 EU."
-    tooltip: "Sneak-use on a team anchor to save it. Use to travel or sneak-use in air to blink."
+  endpoint:
+    title: "ME destinations"
+    route: "%s · %s EU"
+    charging: "Charging %s / %s EU · Close to cancel"
+    empty: "No connected team endpoints. Check ME power and loaded chunks."
+    offline: "Endpoint disconnected or access changed."
+    blocked: "Landing blocked. Leave two clear blocks above the endpoint."
+    busy: "Another traveler is charging this endpoint."
+    survey: "Your team must survey this planet first."
+    hazard: "Unsafe destination. Check your suit, oxygen and environmental protection."
   upgrade:
     amplifier: "Up to %s× speed at proportionally higher EU/t. One per electric machine."
     capped: "This upgrade is at its limit"

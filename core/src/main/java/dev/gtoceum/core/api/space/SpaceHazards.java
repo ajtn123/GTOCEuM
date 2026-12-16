@@ -49,6 +49,16 @@ public final class SpaceHazards {
     }
 
     static boolean protect(ServerPlayer player, Exposure exposure) {
+        return protect(player, exposure, false);
+    }
+
+    public static boolean safeArrival(ServerPlayer player, ServerLevel level, net.minecraft.core.BlockPos feet) {
+        if (player.isCreative() || player.getAbilities().invulnerable) return true;
+        return (OxygenUtils.hasBreathableAtmosphere(level) || OxygenUtils.isOxygenated(level, feet)
+                || Utils.isLivingInSpaceSuit(player)) && protect(player, exposure(level, feet), true);
+    }
+
+    private static boolean protect(ServerPlayer player, Exposure exposure, boolean simulate) {
         if (exposure == Exposure.NONE) return true;
         if (!Utils.isLivingInSpaceSuit(player)) return false;
         if (exposure.cost == 0) return true;
@@ -57,7 +67,7 @@ public final class SpaceHazards {
                 !(exposure == Exposure.RING && chest.is(GTItems.NANO_CHESTPLATE.asItem()))) return false;
         var battery = GTCapabilityHelper.getElectricItem(chest);
         return battery != null && battery.canUse(exposure.cost) &&
-                battery.discharge(exposure.cost, battery.getTier(), true, false, false) == exposure.cost;
+                battery.discharge(exposure.cost, battery.getTier(), true, false, simulate) == exposure.cost;
     }
 
     static void tick(PlayerTickEvent.Post event) {

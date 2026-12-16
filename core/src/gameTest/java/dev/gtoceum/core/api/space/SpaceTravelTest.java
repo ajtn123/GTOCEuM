@@ -200,6 +200,8 @@ final class SpaceTravelTest {
             player.setItemSlot(EquipmentSlot.CHEST, chest);
             var battery = GTCapabilityHelper.getElectricItem(player.getItemBySlot(EquipmentSlot.CHEST));
             battery.charge(risk.cost, battery.getTier(), true, false);
+            if (!SpaceHazards.safeArrival(player, destination, new BlockPos(8, 200, 8)) || battery.getCharge() != risk.cost)
+                throw new IllegalStateException("Checking an endpoint must not consume suit energy");
             if (!SpaceHazards.protect(player, risk) || battery.getCharge() != 0 || SpaceHazards.protect(player, risk))
                 throw new IllegalStateException("Invalid hazard charge debit " + risk);
             if (solarBody && SpaceHazards.exposure(level.getServer().getLevel(body.orbit()), new BlockPos(8, 180, 8)) != risk)

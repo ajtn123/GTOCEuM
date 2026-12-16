@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "": {
-      "type": "gtceu:model",
-      "model": "gtoceum_core:block/machine/travel_anchor"
-    }
-  }
-}

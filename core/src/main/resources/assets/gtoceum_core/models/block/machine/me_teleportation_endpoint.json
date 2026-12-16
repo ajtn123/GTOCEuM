@@ -1,7 +1,7 @@
 {
   "parent": "block/block",
   "loader": "gtceu:machine",
-  "machine": "gtoceum_core:travel_anchor",
+  "machine": "gtoceum_core:me_teleportation_endpoint",
   "replaceable_textures": [
     "bottom",
     "top",
@@ -9,7 +9,7 @@
   ],
   "variants": {
     "": {
-      "model": "gtoceum_core:block/machine/travel_anchor/part_0"
+      "model": "gtoceum_core:block/machine/me_teleportation_endpoint/part_0"
     }
   }
 }

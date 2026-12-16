@@ -35,8 +35,17 @@ public final class WirelessReceivers {
             java.util.stream.IntStream.rangeClosed(GTValues.LV, GTValues.MAX).toArray());
     public static final MachineEntry<MachineDefinition> SUPPLY = MachineRegisterUtils.machine("me_grid_supply", null,
             MEGridSupply::new).tier(GTValues.LV).allRotation().overlayTieredHullRenderer("energy_hatch.input").register();
+    public static final MachineEntry<MachineDefinition> ENDPOINT = MachineRegisterUtils.machine("me_teleportation_endpoint", null,
+            METeleportationEndpointMachine::new).tier(GTValues.HV).noneRotation().register();
 
     public static void recipes() {
+        GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_teleportation_endpoint"))
+                .inputItems(appeng.core.definitions.AEItems.FLUIX_PEARL.asItem(), 4)
+                .inputItems(com.gregtechceu.gtceu.common.data.GTMachines.HULL[GTValues.HV].asItem())
+                .inputItems(appeng.core.definitions.AEBlocks.INTERFACE.asItem())
+                .inputItems(com.gregtechceu.gtceu.common.data.GTItems.EMITTER_HV.asItem())
+                .inputItems(com.gregtechceu.gtceu.common.data.GTItems.SENSOR_HV.asItem())
+                .outputItems(ENDPOINT.asItem()).duration(200).EUt(GTValues.VA[GTValues.HV]).save(CoreRecipes.output());
         for (int tier = GTValues.LV; tier <= GTValues.MAX; tier++) {
             GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_eu_output_" + tier))
                     .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[tier].asItem())

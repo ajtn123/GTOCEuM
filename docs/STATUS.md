@@ -20,13 +20,13 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and both staged packs passed 119 GameTests. Core emitted 10,099 recipe IDs. The stable pack retained 10,334 and the Stellaris development profile retained 10,337 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The two packs also derived 1,883 disassembly recipes each after loading. These are counted separately from core recipe emissions. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and the stable staged pack passed 119 GameTests. Core emitted 10,098 recipe IDs. The stable pack retained 10,333 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The stable pack also derived 1,884 disassembly recipes after loading. These are counted separately from core recipe emissions. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
 ## Remaining work across the project
 
-The [utility machines](machine-coverage.md#utilities) include the monitor, timer, persistent crafting grid, travel anchors, drawer storage and charger. Use an ME connection to charge items in other GT machines. Disconnecting it stops the transfer, even when both grids belong to the same player.
+The [utility machines](machine-coverage.md#utilities) include the monitor, timer, persistent crafting grid, the ME teleportation endpoint, drawer storage and charger. Use an ME connection to charge items in other GT machines. Disconnecting it stops the transfer, even when both grids belong to the same player.
 
 [Production and upgrades](machine-coverage.md#production-and-upgrades) covers the Recycler, Hyper Reactors, muffler byproducts, Rarity Forge, amplifiers and permanent upgrades. The [Bio-Oscillation Generator](machine-coverage.md#mob-processing-and-bio-oscillation) now has a source for its tier 0 heart component. The normal preset restores the original discovery target.
 

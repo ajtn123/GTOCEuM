@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/travel_anchor",
+    "model": "gtoceum_core:item/me_teleportation_endpoint",
     "tints": [
       {
         "type": "gtceu:item_tint",

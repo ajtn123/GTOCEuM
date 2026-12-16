@@ -856,8 +856,9 @@ def port(source, index, known):
     text = re.sub(r'\.save\(\)', '.save(CoreRecipes.output())', text)
     text = port_crafting(text)
     if source == 'classified/Vanilla.java':
-        text = text.replace('Ingredient.merge(Arrays.stream(CustomTags.BATTERIES_ARRAY, GTValues.LV, CustomTags.BATTERIES_ARRAY.length).map(Ingredient::of).toList())',
-                            'net.neoforged.neoforge.common.crafting.CompoundIngredient.of(Arrays.stream(CustomTags.BATTERIES_ARRAY, GTValues.LV, CustomTags.BATTERIES_ARRAY.length).map(com.gregtechceu.gtceu.utils.TagUtil::ingredient).toArray(Ingredient[]::new))')
+        # Keep early travel on roads. The HV endpoint has its own assembler recipe.
+        text = re.sub(r'(?m)^ *Ingredient lvBatteries = [^;]+;\n', '', text)
+        text = re.sub(r'(?m)^ *VanillaRecipeHelper\.addShaped(?:EnergyTransfer)?Recipe\([^;]*?"travel_(?:staff|anchor)"[^;]*;\n', '', text)
         cooking = 'VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("electric_cooking"),'
         pot = 'CoreRecipes.optionalItem("farmersdelight:cooking_pot")'
         text = text.replace(cooking, f'if ({pot} != null) ' + cooking)

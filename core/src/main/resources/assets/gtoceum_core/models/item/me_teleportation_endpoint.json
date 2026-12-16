@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/me_teleportation_endpoint",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

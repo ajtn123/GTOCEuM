@@ -2,16 +2,12 @@
 package dev.gtoceum.core;
 
 import appeng.me.service.TickManagerService;
-import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
-import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.machine.noenergy.CraftingStationMachine;
 import dev.gtoceum.core.common.machine.noenergy.PerformanceMonitorMachine;
 import dev.gtoceum.core.common.machine.noenergy.RedstoneTimerMachine;
-import dev.gtoceum.core.common.machine.noenergy.TravelAnchorMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import java.util.ArrayList;
@@ -20,7 +16,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -49,9 +44,7 @@ final class UtilityMachinesTest {
         var network = (PerformanceMonitorMachine) place(h, GTOMachines.PERFORMANCE_MONITOR.get(), 5, 4);
         network.setFrontFacing(Direction.EAST);
         var station = (CraftingStationMachine) place(h, GTOMachines.CRAFTING_STATION.get(), 7, 4);
-        var start = (TravelAnchorMachine) place(h, GTOMachines.TRAVEL_ANCHOR.get(), 8, 4);
-        var end = (TravelAnchorMachine) place(h, GTOMachines.TRAVEL_ANCHOR.get(), 12, 4);
-        for (var machine : new MetaMachine[] {timer, station, start, end, monitor, network, port}) machine.setOwnerUUID(player.getUUID());
+        for (var machine : new MetaMachine[] {timer, station, monitor, network, port}) machine.setOwnerUUID(player.getUUID());
         var oldMonitoring = TickManagerService.MONITORING_ENABLED;
         h.runAfterDelay(4, () -> {
             MEGridFixture.power(h.getLevel(), port);
@@ -78,7 +71,7 @@ final class UtilityMachinesTest {
             // FastWorkbench schedules a UI update on the next tick. Its recipient needs a headless packet sink.
             station(h, net.neoforged.neoforge.common.util.FakePlayerFactory.get(h.getLevel(),
                     new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Station-Tester")), station);
-            anchors(h, player, start, end);
+            dev.gtoceum.core.common.wireless.energy.EndpointTest.local(h, player);
             if (net.neoforged.fml.ModList.get().isLoaded("ftbessentials"))
                 CommandTravelTest.local(player);
         });
@@ -106,26 +99,5 @@ final class UtilityMachinesTest {
         station.modifyDrops(drops);
         h.assertTrue(drops.stream().filter(s -> s.is(Items.OAK_PLANKS)).mapToInt(ItemStack::getCount).sum() == 7,
                 "A broken station drops its retained stacks once");
-    }
-
-    private static void anchors(GameTestHelper h, ServerPlayer player, TravelAnchorMachine start, TravelAnchorMachine end) {
-        var target = end.getBlockPos();
-        player.setPos(Vec3.atCenterOf(start.getBlockPos().above()));
-        end.setOwnerUUID(UUID.randomUUID());
-        h.assertFalse(start.link(player, target), "No cross-team pairing");
-        end.setOwnerUUID(player.getUUID());
-        h.assertTrue(start.link(player, target), "Pair loaded team anchors");
-        h.getLevel().setBlockAndUpdate(target.above(), Blocks.STONE.defaultBlockState());
-        h.assertFalse(start.travel(player), "Reject obstructed arrivals");
-        h.getLevel().setBlockAndUpdate(target.above(), Blocks.AIR.defaultBlockState());
-        h.assertTrue(start.travel(player) && player.blockPosition().equals(target.above()), "Anchor travel");
-        var staff = GTOItems.TRAVEL_STAFF.asStack();
-        var charge = GTCapabilityHelper.getElectricItem(staff);
-        charge.charge(1000, GTValues.LV, true, false);
-        player.setItemInHand(InteractionHand.MAIN_HAND, staff);
-        h.assertTrue(TravelAnchorMachine.save(player, staff, start), "Store a staff target");
-        staff.getItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
-        h.assertTrue(player.blockPosition().equals(start.getBlockPos().above()) && charge.getCharge() == 872,
-                "Travel staff charges 128 EU on arrival");
     }
 }

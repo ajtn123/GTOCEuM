@@ -676,7 +676,6 @@ src/main/resources/assets/gtoceum_core/blockstates/thermodynamic_data_holder.jso
 src/main/resources/assets/gtoceum_core/blockstates/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/blockstates/tissue_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/transliminal_oasis.json
-src/main/resources/assets/gtoceum_core/blockstates/travel_anchor.json
 src/main/resources/assets/gtoceum_core/blockstates/tree_growth_simulator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_1048576a_laser_target_hatch.json
@@ -1726,7 +1725,6 @@ src/main/resources/assets/gtoceum_core/items/thermodynamic_data_holder.json
 src/main/resources/assets/gtoceum_core/items/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/items/tissue_sensor.json
 src/main/resources/assets/gtoceum_core/items/transliminal_oasis.json
-src/main/resources/assets/gtoceum_core/items/travel_anchor.json
 src/main/resources/assets/gtoceum_core/items/tree_growth_simulator.json
 src/main/resources/assets/gtoceum_core/items/uev_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/items/uev_1048576a_laser_target_hatch.json
@@ -4512,8 +4510,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/transliminal_oasis/p
 src/main/resources/assets/gtoceum_core/models/block/machine/transliminal_oasis/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/transliminal_oasis/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/transliminal_oasis/part_3.json
-src/main/resources/assets/gtoceum_core/models/block/machine/travel_anchor.json
-src/main/resources/assets/gtoceum_core/models/block/machine/travel_anchor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tree_growth_simulator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tree_growth_simulator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tree_growth_simulator/part_1.json
@@ -6253,7 +6249,6 @@ src/main/resources/assets/gtoceum_core/models/item/thermodynamic_data_holder.jso
 src/main/resources/assets/gtoceum_core/models/item/three_dimensional_printer.json
 src/main/resources/assets/gtoceum_core/models/item/tissue_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/transliminal_oasis.json
-src/main/resources/assets/gtoceum_core/models/item/travel_anchor.json
 src/main/resources/assets/gtoceum_core/models/item/tree_growth_simulator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_1048576a_laser_source_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uev_1048576a_laser_target_hatch.json

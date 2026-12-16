@@ -249,13 +249,10 @@ final class Vanilla {
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("reinforced_obsidian"), new ItemStack(GTOBlocks.REINFORCED_OBSIDIAN.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.bolt, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.rod, GTOMaterials.DarkSteel), 'C', new MaterialEntry(TagPrefix.rock, GTMaterials.Obsidian));
 
-        Ingredient lvBatteries = net.neoforged.neoforge.common.crafting.CompoundIngredient.of(Arrays.stream(CustomTags.BATTERIES_ARRAY, GTValues.LV, CustomTags.BATTERIES_ARRAY.length).map(com.gregtechceu.gtceu.utils.TagUtil::ingredient).toArray(Ingredient[]::new));
-        VanillaRecipeHelper.addShapedEnergyTransferRecipe(CoreRecipes.output(), false, false, true, GtoceumCore.id("travel_staff"), lvBatteries, GTOItems.TRAVEL_STAFF.asStack(), " CA", " B ", "B  ", 'A', GTOItems.VIBRANT_CRYSTAL.asItem(), 'B', new MaterialEntry(TagPrefix.rod, GTMaterials.Silver), 'C', lvBatteries);
 
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("me_wireless_machine_configurator"), new ItemStack(dev.gtoceum.core.ae.CoreAE.CONFIGURATOR.get()), " A ", "BCB", " D ", 'A', AEItems.WIRELESS_RECEIVER.asItem(), 'B', new MaterialEntry(TagPrefix.ingot, GTMaterials.Iron), 'C', CustomTags.EV_CIRCUITS, 'D', AEItems.ENGINEERING_PROCESSOR.asItem());
 
-        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("travel_anchor"), new ItemStack(GTOMachines.TRAVEL_ANCHOR.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTOMaterials.DarkSteel), 'B', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'C', GTMachines.HULL[GTValues.LV].asItem());
 
 
 

@@ -218,13 +218,13 @@ SPACE_CONTROLLERS = {
 }
 
 
-def without_space_controllers(text, fields):
+def without_machine_fields(text, fields):
     source = Source(text)
     spans = []
     for field in fields:
         match = re.search(r'\b' + field + r'\s*=', source.masked)
         if not match:
-            raise ValueError(f'Upstream space controller missing: {field}')
+            raise ValueError(f'Upstream machine missing: {field}')
         span, is_field = member_span(source, match.start())
         if not is_field:
             raise ValueError(f'Not a controller declaration: {field}')
@@ -290,7 +290,7 @@ def port(source, index, known):
     text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
     text = recovery(production_modifiers(text))
     if source in SPACE_CONTROLLERS:
-        text = without_space_controllers(text, SPACE_CONTROLLERS[source])
+        text = without_machine_fields(text, SPACE_CONTROLLERS[source])
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     for package, target in WILDCARDS.items():
         text = text.replace(f'import {package}.*;', f'import {target}.*;')
@@ -368,7 +368,7 @@ def port(source, index, known):
                             '.overlayTieredHullRenderer("item_bus.export")')
         text = text.replace('CraftingStationMachine::new)', 'CraftingStationMachine::new).tier(ULV)')
         text = text.replace('.renderer(RedstoneTimerRenderer::new)', '.tier(LV)')
-        text = text.replace('.renderer(TravelAnchorRenderer::new)', '.tier(LV)')
+        text = without_machine_fields(text, ['TRAVEL_ANCHOR'])
         text = pr.add_import(text, 'dev.gtoceum.core.ae.MeWirelessConnectMachine')
         text = pr.add_import(text, 'dev.gtoceum.core.common.machine.noenergy.PlatformDeploymentMachine')
         text = text.replace('MeWirelessConnectMachine::new)', 'MeWirelessConnectMachine::new).tier(EV).overlayTieredHullRenderer("item_bus.import")')

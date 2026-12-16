@@ -710,7 +710,6 @@ public final class GTOItems {
     public static final ItemEntry<Item> CYAN_DYE_MASTERBATCH = item("cyan_dye_masterbatch");
     public static final ItemEntry<Item> BLACK_DYE_MASTERBATCH = item("black_dye_masterbatch");
     public static final ItemEntry<Item> WHITE_DYE_MASTERBATCH = item("white_dye_masterbatch");
-    public static final ItemEntry<ComponentItem> TRAVEL_STAFF = travelStaff("travel_staff");
     public static final ItemEntry<Item>[] SUPRACHRONAL_CIRCUIT = circuits("suprachronal_circuit", GTValues.ULV, GTValues.MAX,
             tier -> TextStyles.whiteBlue(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", GTValues.VN[tier])));
     public static final ItemEntry<Item>[] MAGNETO_RESONATIC_CIRCUIT = circuits("magneto_resonatic_circuit", GTValues.ULV, GTValues.UIV,

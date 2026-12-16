@@ -140,13 +140,6 @@ public final class CoreItems {
                 .register();
     }
 
-    public static ItemEntry<ComponentItem> travelStaff(String id) {
-        return REGISTRATE.item(id, ComponentItem::new).properties(p -> p.stacksTo(1))
-                .onRegister(GTItems.attach(new dev.gtoceum.core.common.item.TravelStaffBehavior()))
-                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.anchor.tooltip")))
-                .register();
-    }
-
     public static ItemEntry<ComponentItem> drone(String id, int tier) {
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(GTItems.attach(new dev.gtoceum.core.common.item.MaintenanceDrone(tier)))

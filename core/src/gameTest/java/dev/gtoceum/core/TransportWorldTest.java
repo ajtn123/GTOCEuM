@@ -18,6 +18,7 @@ public final class TransportWorldTest {
     private TransportWorldTest() {}
 
     public static void check(ServerLevel earth) {
+        dev.gtoceum.core.common.wireless.energy.EndpointTest.dimensions(earth);
         if (net.neoforged.fml.ModList.get().isLoaded("ftbessentials"))
             CommandTravelTest.dimensions(earth);
         var feet = new BlockPos(38, 272, 35);

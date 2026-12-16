@@ -159,8 +159,7 @@ def port():
             declarations.append('    public static final ItemEntry<ComponentItem> WIRELESS_CHARGER_COVER = chargerCover("wireless_charger_cover");')
             continue
         if field == 'TRAVEL_STAFF':
-            ids.append('travel_staff')
-            declarations.append('    public static final ItemEntry<ComponentItem> TRAVEL_STAFF = travelStaff("travel_staff");')
+            # Early-game travel uses roads.
             continue
         if field.endswith('_POWER_AMPLIFIERS'):
             item_id = string(args[0])
@@ -331,9 +330,6 @@ def resources(ids, tags):
             continue
         if item_id == 'wireless_charger_cover':
             out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/mv_voltage_coil'}})
-            continue
-        if item_id == 'travel_staff':
-            out.json(definitions / 'travel_staff.json', {'model': {'type': 'minecraft:model', 'model': 'minecraft:item/breeze_rod'}})
             continue
         if item_id.endswith('_power_amplifiers') or item_id in ('speed_upgrade_module', 'energy_upgrade_module'):
             if item_id.endswith('_power_amplifiers'):

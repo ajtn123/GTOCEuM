@@ -22,7 +22,7 @@ ASSETS = 'assets/gtoceum_core'
 
 
 # Machines that core registers outside the ported definitions and ships hand-written files for: the AE2 integration's
-OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2'}
+OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint'}
 
 
 def machine_names():
@@ -50,8 +50,7 @@ def main():
     outputs = Outputs(CORE, 'copy_machine_models')
     for file in files:
         model = json.loads((GENERATED / file).read_text(encoding='utf-8'))
-        for machine, vanilla in (('redstone_timer', 'repeater'), ('crafting_station', 'crafting_table'),
-                                 ('travel_anchor', 'lodestone')):
+        for machine, vanilla in (('redstone_timer', 'repeater'), ('crafting_station', 'crafting_table')):
             if file.endswith(f'/machine/{machine}/part_0.json'):
                 model = {'parent': f'minecraft:block/{vanilla}'}
         outputs.json(CORE / 'src/main/resources' / file, model)

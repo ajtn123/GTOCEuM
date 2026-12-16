@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 17 machines, 124 builder calls and 4 other statements.
+// - Left out until what they use is ported: 17 machines, 123 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -25,6 +25,7 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 
+import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.data.machines.*;
 
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
@@ -948,12 +949,6 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = machine("industrial_platform_deployment_tools", "工业平台展开工具", PlatformDeploymentMachine::new)
             .nonYAxisRotation()
             .tier(MV).overlayTieredHullRenderer("item_bus.export")
-            .register();
-
-    public static final MachineEntry<MachineDefinition> TRAVEL_ANCHOR = machine("travel_anchor", "旅行锚", TravelAnchorMachine::new)
-            .noneRotation()
-            .tier(LV)
-            .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
     public static final MachineEntry<MachineDefinition> CRAFTING_STATION = machine("crafting_station", "合成站", CraftingStationMachine::new).tier(ULV)
