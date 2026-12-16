@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/Assembler.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 53 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 52 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -908,6 +908,21 @@ final class Assembler {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("fishing_ground"))
+                .inputItems(GTMachines.FISHER[GTValues.LV].asItem())
+                .inputItems(GTMachines.FISHER[GTValues.MV].asItem())
+                .inputItems(GTMachines.FISHER[GTValues.HV].asItem())
+                .inputItems(GTItems.SENSOR_LV)
+                .inputItems(GTItems.SENSOR_MV)
+                .inputItems(GTItems.SENSOR_HV)
+                .inputItems(CustomTags.EV_CIRCUITS, 2)
+                .inputItems(TagPrefix.plate, GTOMaterials.EglinSteel, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.AluminiumBronze, 4)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(MultiBlockA.FISHING_GROUND.asItem())
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hyper_core"))
                 .inputItems(TagPrefix.screw, GTOMaterials.HighDurabilityCompoundSteel, 16)

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblerA.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 26 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 25 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -849,6 +849,21 @@ final class AssemblerA {
                 .duration(420)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("neutron_irradiation_chamber"))
+                .inputItems(GTOMachines.NEUTRON_ACCELERATOR[GTValues.IV].asItem())
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 8)
+                .inputItems(GTItems.EMITTER_LuV, 4)
+                .inputItems(GTOItems.HUI_CIRCUIT_1, 4)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.BabbittAlloy, 4)
+                .inputItems(GTOTagPrefix.TARGET_BASE, GTMaterials.StainlessSteel, 8)
+                .inputItems(GTItems.TOOL_DATA_STICK, 2)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.ReactorSteel, 8)
+                .inputItems(TagPrefix.wireGtQuadruple, GTMaterials.IndiumTinBariumTitaniumCuprate, 8)
+                .outputItems(MultiBlockH.NEUTRON_IRRADIATION_CHAMBER.asItem())
+                .inputFluids(GTMaterials.StainlessSteel, 1296)
+                .EUt(32000)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_cooler"))
                 .inputItems(GTOMachines.COOLER.asItem())

@@ -278,6 +278,12 @@ def port(source, index, known):
                             "machines(GTMachines.ITEM_IMPORT_BUS[0].get())")
     for access in ('MACHINE_ACCESS_TERMINAL', 'MACHINE_ACCESS_LINK'):
         text = text.replace('blocks(GTOMachines.' + access + '.get())', 'machines(GTOMachines.' + access + ')')
+    if source == 'machines/MultiBlockH.java':
+        # The chamber distributes sources from a separate import bus to the processing hatches.
+        text = text.replace('.or(blocks(GTOMachines.NEUTRON_IRRADIATION_HATCH.get()))',
+                            '.or(machines(GTOMachines.NEUTRON_IRRADIATION_HATCH.get()).setMinGlobalLimited(1))\n'
+                            '                                    .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1))')
+        text = text.replace('blocks(GTOMachines.NEUTRON_SENSOR.get())', 'machines(GTOMachines.NEUTRON_SENSOR.get())')
     if source == 'machines/MultiBlockA.java':
         text = text.replace('.renderer(DigitalMinerRenderer::new)',
                             '.workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), '

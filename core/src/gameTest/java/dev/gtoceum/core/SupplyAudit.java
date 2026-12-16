@@ -308,6 +308,13 @@ final class SupplyAudit {
                     hosts.computeIfAbsent(type.id.toString(), ignored -> new TreeMap<>())
                             .put(machine.getId().toString(), machine.getTier());
             });
+            var unhosted = new TreeSet<String>();
+            for (var requirement : requirements.values())
+                if (!hosts.containsKey(requirement.machine)) unhosted.add(requirement.machine);
+            helper.assertTrue(unhosted.isEmpty(), "Loaded GT recipes with no registered host " + unhosted);
+            for (String machine : List.of("stellar_forge", "fishing_ground", "neutron_irradiation_chamber",
+                    "neutron_irradiation_hatch"))
+                helper.assertTrue(supplied.contains("gtoceum_core:" + machine), "No baseline controller route " + machine);
             writeReport("supply-graph.json", Map.of("environment", environment, "roots", roots,
                     "hosts", hosts, "requirements", requirements, "research", research(helper),
                     "recipes", edges.stream().sorted(Comparator.comparing(Edge::path)).toList()));

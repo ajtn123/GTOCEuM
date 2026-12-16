@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/GTOMachines.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 38 machines, 93 builder calls and 4 other statements.
+// - Left out until what they use is ported: 37 machines, 94 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -842,4 +842,11 @@ public final class GTOMachines {
             .tier(UV)
             .register();
 
+    public static final MachineEntry<MachineDefinition> NEUTRON_IRRADIATION_HATCH = machine("neutron_irradiation_hatch", "中子辐照仓", h -> new NeutronIrradiationPartMachine(h, 16))
+            .tier(IV)
+            .notAllowSharedTooltips()
+            .allRotation()
+            .recipeTypes(GTORecipeTypes.NEUTRON_IRRADIATION_RECIPES)
+            .overlayTieredHullRenderer("radiation_hatch")
+            .register();
 }

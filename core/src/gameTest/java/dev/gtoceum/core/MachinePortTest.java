@@ -292,6 +292,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
+            tests.register(GtoceumCore.id("gto_irradiation"), MachinePortTest::checkIrradiation);
+            tests.register(GtoceumCore.id("gto_fishing_ground"), MachinePortTest::checkFishingGround);
             tests.register(GtoceumCore.id("gto_stellar_forge"), MachinePortTest::checkStellarForge);
             tests.register(GtoceumCore.id("gto_plasma_forge"), MachinePortTest::checkPlasmaForge);
             tests.register(GtoceumCore.id("gto_processing_array"), ArrayTest::check);
@@ -2709,6 +2711,82 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static void checkIrradiation(GameTestHelper helper) {
+        var chamber = (dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronIrradiationChamber)
+                form(helper, MultiBlockH.NEUTRON_IRRADIATION_CHAMBER.get(), new BlockPos(30, 5, 30));
+        helper.assertTrue(chamber.isFormed(), "Irradiation chamber " + chamber.getDefaultPatternState().getErrors());
+        var hatch = chamber.getParts().stream()
+                .filter(dev.gtoceum.core.common.machine.multiblock.part.NeutronIrradiationPartMachine.class::isInstance)
+                .map(dev.gtoceum.core.common.machine.multiblock.part.NeutronIrradiationPartMachine.class::cast)
+                .findFirst().orElseThrow();
+        var source = chamber.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).filter(bus -> bus.getInventory().getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().getInventory().storage;
+        var slots = hatch.inventory.storage;
+        var jobs = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.NEUTRON_IRRADIATION_RECIPES.get())
+                .stream().map(holder -> holder.value()).toList();
+        helper.assertTrue(jobs.size() == 8 && slots.getSlots() == 16, "Eight target recipes and sixteen slots");
+        for (int i = 0; i < jobs.size(); i++)
+            slots.setStackInSlot(i, com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputItems(jobs.get(i))
+                    .getFirst().copyWithCount(2));
+        chamber.process(true);
+        helper.assertTrue(hatch.flux() == 0 && hatch.progress(0) == 0, "An empty chamber must wait");
+        source.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.PARTICLE_SOURCE, GTOMaterials.Californium252Source));
+        chamber.process(true);
+        helper.assertTrue(source.getStackInSlot(0).isEmpty() && hatch.flux() == 999984 && hatch.progress(0) == 5,
+                "Charge all eight pairs once, remaining " + hatch.flux());
+        var registry = helper.getLevel().registryAccess();
+        var saved = hatch.getSyncDataHolder().serializeNBT(registry);
+        slots.setStackInSlot(0, new ItemStack(Items.STONE));
+        helper.assertTrue(hatch.progress(0) == 0 && hatch.progress(1) == 5, "Slot replacement resets only its own work");
+        hatch.getSyncDataHolder().deserializeNBT(registry, saved);
+        helper.assertTrue(hatch.progress(0) == 5 && hatch.flux() == 999984, "Restore partially processed targets");
+        for (int tick = 5; tick < 5400; tick += 5) chamber.process(false);
+        for (int i = 0; i < jobs.size(); i++) {
+            var result = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(jobs.get(i)).getFirst();
+            helper.assertTrue(slots.getStackInSlot(i).is(result.getItem()) && slots.getStackInSlot(i).getCount() == 2 &&
+                    hatch.progress(i) == 0, "Finish exactly two targets for " + jobs.get(i).id);
+        }
+        helper.succeed();
+    }
+
+    private static void checkFishingGround(GameTestHelper helper) {
+        var farm = (dev.gtoceum.core.common.machine.multiblock.electric.FishingGroundMachine)
+                form(helper, MultiBlockA.FISHING_GROUND.get(), new BlockPos(30, 5, 30));
+        helper.assertTrue(farm.isFormed(), "Fishing ground " + farm.getDefaultPatternState().getErrors());
+        var bus = farm.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).filter(b -> b.getInventory().getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().getInventory().storage;
+        helper.assertTrue(farm.createCustomRecipe() == null, "Fishing requires a circuit or breeding inputs");
+        for (int circuit = 1; circuit <= 4; circuit++) {
+            bus.setStackInSlot(0, com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(circuit));
+            var catchJob = farm.createCustomRecipe();
+            helper.assertTrue(catchJob != null && catchJob.duration == 20 && catchJob.getInputEUt().getTotalEU() == 480,
+                    "Fishing circuit " + circuit + " at " + farm.getMaxVoltage());
+            var loot = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(catchJob);
+            helper.assertTrue(!loot.isEmpty() && (circuit != 2 || loot.stream().allMatch(stack ->
+                    stack.is(net.minecraft.tags.ItemTags.FISHES))), "Unexpected fishing loot " + loot);
+        }
+        bus.setStackInSlot(0, new ItemStack(Items.COD, 64));
+        bus.setStackInSlot(1, ChemicalHelper.get(TagPrefix.dustTiny, GTMaterials.Meat, 64));
+        for (var part : farm.getParts()) {
+            if (part instanceof com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine hatch)
+                hatch.setMaintenanceProblems((byte) 63);
+        }
+        farm.setOverclockCountLimit(0);
+        farm.getEnergyContainer().changeEnergy(10000);
+        var logic = farm.getRecipeLogic();
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking() && bus.getStackInSlot(0).getCount() == 64 &&
+                bus.getStackInSlot(1).isEmpty(), "Breeding consumes feed only " + logic.getBestFailureReason());
+        logic.onRecipeFinish();
+        helper.assertTrue(farm.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).filter(b -> b.getInventory().getHandlerIO() == IO.OUT)
+                .anyMatch(b -> b.getInventory().storage.getStackInSlot(0).is(Items.COD) &&
+                        b.getInventory().storage.getStackInSlot(0).getCount() == 32), "Expected 32 cod");
+        helper.succeed();
+    }
+
     private static void checkStellarForge(GameTestHelper helper) {
         var forge = (dev.gtoceum.core.common.machine.multiblock.electric.StellarForgeMachine)
                 form(helper, MultiBlockA.STELLAR_FORGE.get(), new BlockPos(35, 5, 35));
@@ -2966,6 +3044,12 @@ public final class MachinePortTest {
                     state = GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get().defaultBlockState();
                 if (dev.gtoceum.core.common.block.BlockMap.HERMETIC_CASING.values().stream().anyMatch(b -> b.get() == block))
                     state = GTBlocks.HERMETIC_CASING_IV.get().defaultBlockState();
+            }
+            if (definition == MultiBlockA.FISHING_GROUND.get()) {
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.HV].get().getBlock().defaultBlockState();
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
             }
             if (definition == MultiBlockA.STELLAR_FORGE.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))

@@ -22,6 +22,8 @@ Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack`
 
 ## P1 integration coverage
 
+- The staged audit requires each tracked GT recipe type to have a registered host. The Fishing Ground runs four breeding recipes without a circuit. Circuits 1–4 select general, fish, junk and treasure loot. The chamber feeds sixteen-slot irradiation hatches from an import bus. A screwdriver switches its sensor between minimum and average readings. `gto_fishing_ground` checks all four loot tables and a breeding batch. `gto_irradiation` checks eight target recipes, concurrent progress, stack replacement, save restoration and output counts.
+
 - The electric Stellar Forge uses the upstream structure and all three containment tiers. The machine halves duration on the Solar Surface and again after a completed batch. `gto_stellar_forge` tests tier rejection, a paid first input and the second batch discount. It forces the finish callback and disables overclocking for the timing comparison. The optional mana outputs and upstream failure effects remain unported.
 
 - [Processing encapsulation](core-port.md#heat-transport-and-processing-encapsulation) uses tool data sticks, ordered terminals and execution modules. `gto_encapsulation` checks module formation, net inputs, repeated catalysts and AE2 encoding. The dedicated server forms a chemical plant, full center and module. It records a running recipe and makes 144 mB of silica sol, including a check that an unpowered center refuses binding. The public source omits GTOLib controller logic.

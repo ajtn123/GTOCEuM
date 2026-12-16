@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/neutron_irradiation_chamber",
+  "textures": {
+    "particle": "gtoceum_core:block/boron_carbide_ceramic_radiation_resistant_mechanical_cube"
+  }
+}

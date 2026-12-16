@@ -118,6 +118,7 @@ src/main/resources/assets/gtoceum_core/blockstates/fiber_extruder.json
 src/main/resources/assets/gtoceum_core/blockstates/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/fishing_ground.json
 src/main/resources/assets/gtoceum_core/blockstates/fission_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/flocculation_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/fluid_vault.json
@@ -467,6 +468,8 @@ src/main/resources/assets/gtoceum_core/blockstates/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_activator.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_forging_anvil.json
+src/main/resources/assets/gtoceum_core/blockstates/neutron_irradiation_chamber.json
+src/main/resources/assets/gtoceum_core/blockstates/neutron_irradiation_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/blockstates/neutronium_wire_cutting.json
 src/main/resources/assets/gtoceum_core/blockstates/nich_bridge_component.json
@@ -1108,6 +1111,7 @@ src/main/resources/assets/gtoceum_core/items/fiber_extruder.json
 src/main/resources/assets/gtoceum_core/items/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/fishing_ground.json
 src/main/resources/assets/gtoceum_core/items/fission_reactor.json
 src/main/resources/assets/gtoceum_core/items/flocculation_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/fluid_vault.json
@@ -1457,6 +1461,8 @@ src/main/resources/assets/gtoceum_core/items/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/items/neutron_activator.json
 src/main/resources/assets/gtoceum_core/items/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/items/neutron_forging_anvil.json
+src/main/resources/assets/gtoceum_core/items/neutron_irradiation_chamber.json
+src/main/resources/assets/gtoceum_core/items/neutron_irradiation_hatch.json
 src/main/resources/assets/gtoceum_core/items/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/items/neutronium_wire_cutting.json
 src/main/resources/assets/gtoceum_core/items/nich_bridge_component.json
@@ -2460,6 +2466,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_b
 src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_bus/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/filter_void_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fishing_ground.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fishing_ground/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fishing_ground/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fishing_ground/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/fishing_ground/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fission_reactor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fission_reactor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/fission_reactor/part_1.json
@@ -3636,6 +3647,13 @@ src/main/resources/assets/gtoceum_core/models/block/machine/neutron_forging_anvi
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_forging_anvil/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_forging_anvil/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_forging_anvil/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_chamber.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_chamber/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_chamber/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_chamber/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_chamber/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/neutron_irradiation_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_sensor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutronium_wire_cutting.json
@@ -5369,6 +5387,7 @@ src/main/resources/assets/gtoceum_core/models/item/fiber_extruder.json
 src/main/resources/assets/gtoceum_core/models/item/field_extruder_factory.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/fishing_ground.json
 src/main/resources/assets/gtoceum_core/models/item/fission_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/flocculation_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/fluid_vault.json
@@ -5718,6 +5737,8 @@ src/main/resources/assets/gtoceum_core/models/item/nano_phagocytosis_plant.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_activator.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_forging_anvil.json
+src/main/resources/assets/gtoceum_core/models/item/neutron_irradiation_chamber.json
+src/main/resources/assets/gtoceum_core/models/item/neutron_irradiation_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_sensor.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_wire_cutting.json
 src/main/resources/assets/gtoceum_core/models/item/nich_bridge_component.json

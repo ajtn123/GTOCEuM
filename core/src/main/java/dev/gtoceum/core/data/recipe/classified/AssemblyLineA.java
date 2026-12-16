@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/AssemblyLineA.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 13 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 12 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -500,6 +500,17 @@ final class AssemblyLineA {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("neutron_irradiation_hatch"))
+                .inputItems(GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].asItem())
+                .inputItems(TagPrefix.block, GTMaterials.Concrete)
+                .inputItems(GTItems.NEUTRON_REFLECTOR, 2)
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .outputItems(GTOMachines.NEUTRON_IRRADIATION_HATCH.asItem())
+                .inputFluids(GTOMaterials.ReactorSteel, 1296)
+                .EUt(8192)
+                .duration(400)
+                .addCondition(new ResearchCondition(ResearchNode.require("nuclear_physics")))
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("engineered_data_module"))
                 .inputItems(RegistriesUtils.getItem("gtceu:data_bank"), 8)
                 .inputItems(RegistriesUtils.getItem("gtceu:network_switch"), 8)

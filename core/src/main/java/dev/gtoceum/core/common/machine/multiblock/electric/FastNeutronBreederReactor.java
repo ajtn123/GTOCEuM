@@ -61,7 +61,7 @@ public final class FastNeutronBreederReactor extends ElectricMultiblockMachine {
         });
     }
 
-    private static int source(ItemStack stack) {
+    public static int source(ItemStack stack) {
         var entry = ChemicalHelper.getMaterialEntry(stack.getItem());
         if (entry == null) return 0;
         if (entry.tagPrefix() == GTOTagPrefix.PARTICLE_SOURCE.get()) {

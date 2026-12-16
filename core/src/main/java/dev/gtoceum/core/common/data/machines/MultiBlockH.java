@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/machines/MultiBlockH.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 machines and 28 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 2 machines and 29 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -25,6 +25,8 @@ import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachin
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
 import dev.gtoceum.core.common.machine.multiblock.electric.FastNeutronBreederReactor;
 import dev.gtoceum.core.common.machine.multiblock.electric.KerrNewmanHomogenizer;
+
+import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronIrradiationChamber;
 
 import dev.gtoceum.core.config.GTORules;
 
@@ -348,6 +350,34 @@ public final class MultiBlockH {
             .register();
 
     // 中子辐照室
+    public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_IRRADIATION_CHAMBER = multiblock("neutron_irradiation_chamber", "中子辐照室", NeutronIrradiationChamber::new)
+            .nonYAxisRotation()
+            .parallelizableTooltips()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .block(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("neutron_irradiation_chamber").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('B', blocks(GTOBlocks.FISSION_REACTOR_CASING.get()))
+                            .wherePart('C', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(machines(GTOMachines.NEUTRON_IRRADIATION_HATCH.get()).setMinGlobalLimited(1))
+                                    .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1))
+                                    .or(machines(GTOMachines.NEUTRON_SENSOR.get()).setMaxGlobalLimited(1).setMinGlobalLimited(0))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('D', blocks(GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get()))
+                            .where('E', blocks(GTOBlocks.STRONTIUM_CARBONATE_CERAMIC_RAY_ABSORBING_MECHANICAL_CUBE.get()))
+                            .where('F', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                            .where('G', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                            .where('H', blocks(GTOBlocks.PBI_RADIATION_RESISTANT_MECHANICAL_ENCLOSURE.get()))
+                            .where('I', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                            .where('J', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('K', GTOPredicates.frame(GTOMaterials.DepletedUraniumAlloy))
+                            .where('L', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/boron_carbide_ceramic_radiation_resistant_mechanical_cube"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+            .register();
 
     // 生命熔炉
     public static final MachineEntry<MultiblockMachineDefinition> LIFE_FORGE = multiblock("life_forge", "生命熔炉", CoilCrossRecipeMultiblockMachine::createCoilParallel)

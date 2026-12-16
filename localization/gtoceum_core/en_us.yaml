@@ -136,6 +136,9 @@ gtoceum_core:
     empty: "No active storage arrays. Look at a connected ME power port."
     flow: "ME grid · last 20 ticks    In %s EU    Out %s EU"
   gui:
+    flux:
+      average: "Report the average hatch flux"
+      minimum: "Report the lowest hatch flux"
     gravity_hatch:
       strong_gravity:
         disabled: "Gravity: Zero (0)"

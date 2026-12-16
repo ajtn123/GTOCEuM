@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/neutron_irradiation_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/iv/side"
+  }
+}

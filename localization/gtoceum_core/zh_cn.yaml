@@ -136,6 +136,9 @@ gtoceum_core:
     empty: "没有可用的能源存储阵列。请看向已连接的 ME 电力接口。"
     flow: "ME 电网 · 最近 20 刻    输入 %s EU    输出 %s EU"
   gui:
+    flux:
+      average: "报告平均仓室通量"
+      minimum: "报告最低仓室通量"
     gravity_hatch:
       strong_gravity:
         disabled: "重力: 无 (0)"

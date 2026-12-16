@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 4 machines, 78 builder calls and 1 other statement.
+// - Left out until what they use is ported: 3 machines, 80 builder calls and 1 other statement.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -25,6 +25,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
 
+import dev.gtoceum.core.common.machine.multiblock.electric.FishingGroundMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.MoltenCoreMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.StellarForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.PrecisionAssemblerMachine;
@@ -592,6 +593,28 @@ public final class MultiBlockA {
                             .where('-', air()))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/oxidation_resistant_hastelloy_n_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> FISHING_GROUND = multiblock("fishing_ground", "渔场", FishingGroundMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.FISHING_GROUND_RECIPES)
+            .parallelizableTooltips()
+            .parallelizableOverclock()
+            .block(GTOBlocks.ALUMINIUM_BRONZE_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("fishing_ground").build())
+                    .symbols(Symbols.create()
+                            .wherePart('A', blocks(GTOBlocks.ALUMINIUM_BRONZE_CASING.get())
+                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', blocks(GTOBlocks.ALUMINIUM_BRONZE_CASING.get()))
+                            .where('C', fluids(Fluids.WATER))
+                            .where('D', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
+                            .where('E', GTOPredicates.frame(GTMaterials.StainlessSteel))
+                            .where('F', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/aluminium_bronze_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LAVA_FURNACE = multiblock("lava_furnace", "熔岩炉", ElectricMultiblockMachine::new)
