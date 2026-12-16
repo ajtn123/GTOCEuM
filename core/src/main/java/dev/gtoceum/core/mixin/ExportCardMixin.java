@@ -5,6 +5,7 @@ import java.util.concurrent.Future;
 
 import appeng.api.networking.IGrid;
 import appeng.api.networking.crafting.ICraftingPlan;
+import appeng.api.networking.crafting.ICraftingService;
 import appeng.api.stacks.AEKey;
 import appeng.api.upgrades.IUpgradeInventory;
 import appeng.helpers.WirelessTerminalMenuHost;
@@ -33,6 +34,20 @@ abstract class ExportCardMixin {
             WirelessTerminalMenuHost<?> host, Operation<Void> original) {
         CardJobs.tick(stack, player.getUUID(), grid, player.level().getServer().getTickCount(),
                 () -> original.call(stack, player, level, grid, host));
+    }
+
+    // getRequestedAmount covers inputs a machine has already accepted. A job queued behind a busy
+    // or unpowered machine has no such inputs yet, but its final output is already on order.
+    @Redirect(method = REQUEST, at = @At(value = "INVOKE",
+            target = "Lappeng/api/networking/crafting/ICraftingService;getRequestedAmount(Lappeng/api/stacks/AEKey;)J"))
+    private long gtoceum$includeQueuedOrders(ICraftingService crafting, AEKey key) {
+        long waiting = crafting.getRequestedAmount(key);
+        if (waiting > 0) return waiting;
+        for (var cpu : crafting.getCpus()) {
+            var job = cpu.getJobStatus();
+            if (job != null && key.equals(job.crafting().what())) return job.crafting().amount();
+        }
+        return 0;
     }
 
     @Redirect(method = REQUEST, at = @At(value = "FIELD", target = JOB, opcode = Opcodes.GETFIELD))

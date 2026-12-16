@@ -39,6 +39,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class CoreAE {
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, GtoceumCore.ID);
+    public static final Supplier<net.minecraft.world.inventory.MenuType<PatternContentMenu>> PREFERENCES =
+            MENUS.register("pattern_content", id -> appeng.menu.implementations.MenuTypeBuilder
+                    .create(PatternContentMenu::new, PatternContentTerminal.class)
+                    .withMenuTitle(PatternContentTerminal::getName).buildUnregistered(id));
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GtoceumCore.ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
     private static final DeferredRegister<Feature<?>> FEATURES =
@@ -72,6 +78,7 @@ public final class CoreAE {
     public static final Supplier<Item> CONFIGURATOR = ITEMS.registerItem("me_wireless_machine_configurator",
             p -> new Item(p.stacksTo(1)));
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
+    public static final List<Supplier<AccelerationCard>> SPEED_CARDS = new ArrayList<>();
     static final List<DeferredBlock<TieredInterface>> INTERFACES = new ArrayList<>();
     private static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
@@ -85,11 +92,14 @@ public final class CoreAE {
     public static final Supplier<NetworkBlock> ACCESS = machine("me_storage_access_hatch");
     public static final Supplier<NetworkBlock> ROUTER = machine("advanced_tesseract");
     public static final Supplier<NetworkBlock> SECURITY = machine("me_wireless_access_control");
+    public static final Supplier<NetworkBlock> QUEST = net.neoforged.fml.ModList.get().isLoaded("ftbquests")
+            ? machine("quest_ae_detector") : null;
     public static final Supplier<NetworkBlock> SUPER = machine("me_super_computer_core");
     public static final Supplier<BlockEntityType<NetworkMachine>> MACHINE = ENTITIES.register("me_machine", () -> {
-        var blocks = new NetworkBlock[] {CPU.get(), DISK.get(), ARRAY.get(), ACCESS.get(), ROUTER.get(),
-                SECURITY.get(), SUPER.get()};
-        var type = new BlockEntityType<>(NetworkMachine::new, blocks);
+        var blocks = new ArrayList<>(List.of(CPU.get(), DISK.get(), ARRAY.get(), ACCESS.get(), ROUTER.get(),
+                SECURITY.get(), SUPER.get()));
+        if (QUEST != null) blocks.add(QUEST.get());
+        var type = new BlockEntityType<>(NetworkMachine::new, blocks.toArray(NetworkBlock[]::new));
         for (var block : blocks) {
             block.setBlockEntity(NetworkMachine.class, type, null, NetworkMachine::tick);
         }
@@ -121,6 +131,7 @@ public final class CoreAE {
         ITEMS.registerSimpleBlockItem(REACTOR);
         for (String suffix : List.of("ii", "iii", "iv", "v")) {
             int index = INTERFACES.size();
+            SPEED_CARDS.add(ITEMS.registerItem("speed_card_" + suffix, p -> new AccelerationCard(p, index + 1)));
             String name = "me_interface_" + suffix;
             var block = BLOCKS.registerBlock(name, p -> new TieredInterface(p, index), BlockBehaviour.Properties::of);
             ITEMS.registerSimpleBlockItem(block);
@@ -148,6 +159,8 @@ public final class CoreAE {
         for (int size : new int[] {1, 4, 16, 64, 256}) {
             ITEMS.registerItem("cell_component_" + size + "m", p -> new StorageComponentItem(p, size * 1024));
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.register(ITEMS);
+        MENUS.register(bus);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);
@@ -156,6 +169,7 @@ public final class CoreAE {
         // AE2 finalizes key bindings before the deferred common setup queue runs.
         appeng.api.features.HotkeyAction.register(PortableSupply::deposit, "gto_cell_deposit");
         bus.addListener(CoreAE::setup);
+        bus.addListener(AccelerationCard::register);
         bus.addListener(CoreAE::capabilities);
         bus.addListener(ExtendedProviders::blocks);
         bus.addListener(ExtendedProviders::parts);

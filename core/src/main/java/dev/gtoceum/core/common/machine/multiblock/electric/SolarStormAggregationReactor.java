@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import dev.gtoceum.core.api.machine.multiblock.CrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
+import dev.gtoceum.core.api.space.SpaceEnvironment;
 
 public final class SolarStormAggregationReactor extends CrossRecipeMultiblockMachine {
     public SolarStormAggregationReactor(BlockEntityCreationInfo info) {
@@ -16,7 +17,7 @@ public final class SolarStormAggregationReactor extends CrossRecipeMultiblockMac
     }
 
     public boolean stormActive() {
-        return getLevel().dimension().identifier().getPath().equals("solar_surface") && getLevel().isRaining();
+        return SpaceEnvironment.solarStorm(getLevel());
     }
 
     @Override public boolean beforeWorking(GTRecipe recipe) { return stormActive() && super.beforeWorking(recipe); }

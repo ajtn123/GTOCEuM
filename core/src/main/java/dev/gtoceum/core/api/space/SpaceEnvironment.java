@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.space;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
@@ -20,6 +21,12 @@ public final class SpaceEnvironment {
 
     public static boolean satisfiesGravity(ResourceKey<Level> dimension, boolean zero) {
         return zero ? SpaceBody.isOrbit(dimension) : dimension == SpaceBody.SOLAR_SURFACE.surface();
+    }
+
+    /** Solar Surface has no skylight. Use the saved storm flag, which also responds immediately to /weather. */
+    public static boolean solarStorm(Level level) {
+        return level instanceof ServerLevel server && level.dimension() == SpaceBody.SOLAR_SURFACE.surface()
+                && server.getWeatherData().isRaining();
     }
 
     public static boolean vacuum(Level level, BlockPos pos) {

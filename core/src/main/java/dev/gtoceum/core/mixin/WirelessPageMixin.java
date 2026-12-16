@@ -43,8 +43,11 @@ abstract class WirelessPageMixin {
         if (gtoceum$checkedStorage == null) {
             gtoceum$checkedStorage = new SupplierStorage(() -> {
                 var node = host.getActionableNode();
-                return node == null || !host.isValid() || !host.getLinkStatus().connected()
-                        ? null : node.getGrid().getStorageService().getInventory();
+                if (node == null || !host.isValid() || !host.getLinkStatus().connected()
+                        || !(host.getPlayer() instanceof ServerPlayer player)) return null;
+                var grid = node.getGrid();
+                var event = NeoForge.EVENT_BUS.post(new WirelessTerminalAccessEvent(player, grid));
+                return event.getDenialReason() == null ? grid.getStorageService().getInventory() : null;
             });
         }
         return gtoceum$checkedStorage;

@@ -30,6 +30,7 @@ public final class PatternPreferences implements IGridService, IGridServiceProvi
     private final Map<IGridNode, ICraftingProvider> providers = new HashMap<>();
     private final Set<IGridNode> joined = new HashSet<>();
     private Map<AEKey, AEKey> choices = Map.of();
+    private Object recipes;
     boolean dirty;
 
     static void install() {
@@ -56,19 +57,28 @@ public final class PatternPreferences implements IGridService, IGridServiceProvi
     }
 
     @Override public void onServerEndTick() {
-        if (!dirty && joined.isEmpty()) return;
         if (dirty) {
             dirty = false;
             Map<AEKey, AEKey> next = new HashMap<>();
+            Set<AEKey> preferred = new HashSet<>();
             terminals.stream().filter(t -> t.getMainNode().isActive())
                     .sorted(java.util.Comparator.comparing((PatternContentTerminal t) -> t.getLevel().dimension().identifier())
                             .thenComparing(t -> t.getBlockEntity().getBlockPos()).thenComparing(t -> t.getSide()))
-                    .forEach(t -> t.collect(next));
+                    .forEach(t -> t.collect(next, preferred));
             if (!next.equals(choices)) {
                 choices = next;
                 joined.addAll(providers.keySet());
             }
         }
+        // Crafting substitutions are only valid against the current recipe and its exact output.
+        if (!choices.isEmpty() && !providers.isEmpty()) {
+            var current = providers.keySet().iterator().next().getLevel().getServer().getRecipeManager().recipeMap();
+            if (current != recipes) {
+                recipes = current;
+                joined.addAll(providers.keySet());
+            }
+        } else recipes = null;
+        if (joined.isEmpty()) return;
         var batch = Set.copyOf(joined);
         joined.clear();
         for (var node : batch) {

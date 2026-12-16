@@ -32,6 +32,13 @@ public final class AEProgression {
     private AEProgression() {}
 
     static void add() {
+        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.recipes();
+        if (CoreAE.QUEST != null) {
+            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("quest_ae_detector"),
+                    new ItemStack(CoreAE.QUEST.get()), "ABA", "CDC", "ABA",
+                    'A', AEParts.LEVEL_EMITTER.asItem(), 'B', CustomTags.LV_CIRCUITS,
+                    'C', AEItems.LOGIC_PROCESSOR.asItem(), 'D', AEBlocks.INTERFACE.asItem());
+        }
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("exchange_storage_monitor"),
                 new ItemStack(CoreAE.MONITOR.get()), "ABA", 'A', CustomTags.MV_CIRCUITS, 'B', AEParts.STORAGE_MONITOR.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("me_pattern_content_sort_machine"),
@@ -40,6 +47,10 @@ public final class AEProgression {
                 'D', AEItems.BLANK_PATTERN.asItem());
         var circuits = java.util.List.of(CustomTags.EV_CIRCUITS, CustomTags.LuV_CIRCUITS, CustomTags.UV_CIRCUITS, CustomTags.UEV_CIRCUITS);
         for (int tier = 0; tier < CoreAE.INTERFACES.size(); tier++) {
+            var card = CoreAE.SPEED_CARDS.get(tier).get();
+            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(),
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(card),
+                    new ItemStack(card), " A ", "ACA", " A ", 'A', AEItems.SPEED_CARD.asItem(), 'C', circuits.get(tier));
             var block = CoreAE.INTERFACES.get(tier);
             var part = CoreAE.INTERFACE_PARTS.get(tier).get();
             VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), block.getId().withSuffix("_part"),

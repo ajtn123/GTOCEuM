@@ -22,6 +22,45 @@ public final class CoreClientEvents {
     private CoreClientEvents() {}
 
     @SubscribeEvent
+    public static void transferCardTiers(net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent event) {
+        if (!GtoceumCore.hasAE2Fork()) return;
+        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) {
+            dev.gtoceum.core.ae.InfinityCells.forEach((cell, block) ->
+                    event.register(cell, (graphics, font, stack, x, y) -> {
+                        graphics.pose().pushMatrix();
+                        graphics.pose().translate(x + 8, y + 8);
+                        graphics.pose().scale(0.5f);
+                        graphics.item(block.getDefaultInstance(), 0, 0);
+                        graphics.pose().popMatrix();
+                        return true;
+                    }));
+        }
+        for (var card : dev.gtoceum.core.ae.CoreAE.SPEED_CARDS) {
+            String number = java.util.List.of("II", "III", "IV", "V").get(card.get().transferTier() - 1);
+            event.register(card.get(), (graphics, font, stack, x, y) -> {
+                graphics.text(font, number, x, y, 0xffffe399, true);
+                return true;
+            });
+        }
+    }
+
+    @SubscribeEvent
+    public static void infinityDrives(net.neoforged.neoforge.client.event.RegisterBlockStateModels event) {
+        if (GtoceumCore.hasAE2Fork() && net.neoforged.fml.ModList.get().isLoaded("extendedae")) {
+            var model = net.minecraft.resources.Identifier.parse("extendedae:block/drive/infinity_cobblestone_cell");
+            dev.gtoceum.core.ae.InfinityCells.forEach((cell, block) ->
+                    appeng.api.client.StorageCellModels.registerModel(cell, model));
+        }
+    }
+
+    @SubscribeEvent
+    public static void patternScreen(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        if (GtoceumCore.hasAE2Fork()) appeng.client.InitScreens.register(event,
+                dev.gtoceum.core.ae.CoreAE.PREFERENCES.get(), PatternContentScreen::new,
+                "/screens/gto_pattern_content.json");
+    }
+
+    @SubscribeEvent
     public static void monitors(appeng.client.api.renderer.parts.RegisterPartRendererEvent event) {
         event.register(dev.gtoceum.core.ae.ExchangeStorageMonitor.class, new appeng.client.renderer.part.MonitorRenderer());
     }
@@ -34,6 +73,7 @@ public final class CoreClientEvents {
     @SubscribeEvent
     public static void mapButton(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post event) {
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) StarMapScreen.addButton(event);
+        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) TagBrowser.install(event);
     }
 
     @SubscribeEvent

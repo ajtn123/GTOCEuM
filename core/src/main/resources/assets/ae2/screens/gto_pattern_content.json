@@ -1,0 +1,11 @@
+{
+  "includes": ["common/common.json"],
+  "generatedBackground": { "width": 210, "height": 232 },
+  "slots": {
+    "PLAYER_INVENTORY": { "left": 24, "bottom": 84, "grid": "BREAK_AFTER_9COLS" },
+    "PLAYER_HOTBAR": { "left": 24, "bottom": 26, "grid": "HORIZONTAL" }
+  },
+  "widgets": {
+    "search": { "left": 8, "top": 19, "width": 123, "height": 16 }
+  }
+}

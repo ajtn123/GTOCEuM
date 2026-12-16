@@ -9,6 +9,7 @@ import appeng.api.networking.GridFlags;
 import appeng.api.networking.crafting.ICraftingCpuProvider;
 import appeng.api.storage.IStorageProvider;
 import appeng.blockentity.grid.AENetworkedBlockEntity;
+import dev.gtoceum.core.api.space.SpaceEnvironment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 public final class NetworkMachine extends AENetworkedBlockEntity {
     final MachineCpus cpus;
     final DiskBay disk;
+    final QuestDetector detector;
     final TargetMarker.Router router;
     UUID owner;
     private boolean shareTeam;
@@ -33,6 +35,7 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
         cpus = state.is(CoreAE.CPU.get()) ? new MachineCpus(this) : null;
         disk = state.is(CoreAE.DISK.get()) || state.is(CoreAE.ACCESS.get()) ? new DiskBay(this) : null;
         router = state.is(CoreAE.ROUTER.get()) ? new TargetMarker.Router(this) : null;
+        detector = CoreAE.QUEST != null && state.is(CoreAE.QUEST.get()) ? new QuestDetector(this) : null;
         var node = getMainNode();
         if (networked()) {
             node.setFlags(GridFlags.REQUIRE_CHANNEL).setIdlePowerUsage(disk != null ? 96 : 2);
@@ -49,7 +52,7 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
     }
 
     boolean networked() {
-        return cpus != null || disk != null || isSecurity();
+        return cpus != null || disk != null || detector != null || isSecurity();
     }
 
     boolean isSecurity() {
@@ -65,12 +68,7 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
     }
 
     static boolean stormBetween(Level here, Level there) {
-        if (here == there) return false;
-        for (var level : List.of(here, there)) {
-            var id = level.dimension().identifier();
-            if (id.getPath().equals("solar_surface") && level.isRaining()) return true;
-        }
-        return false;
+        return here != there && (SpaceEnvironment.solarStorm(here) || SpaceEnvironment.solarStorm(there));
     }
 
     boolean accepts(ItemStack stack) {
@@ -84,7 +82,8 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
             TerminalAction.tell(player, "denied");
             return;
         }
-        if (disk != null) disk.use(player, held);
+        if (detector != null) detector.open(player);
+        else if (disk != null) disk.use(player, held);
         else if (router != null) router.use(player, held);
         else if (cpus != null) cpus.describe(player);
         else if (getBlockState().is(CoreAE.ARRAY.get())) TerminalAction.tell(player, "array");
@@ -100,6 +99,7 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
     }
 
     static void tick(Level level, BlockPos pos, BlockState state, NetworkMachine machine) {
+        if (machine.detector != null && !level.isClientSide()) machine.detector.tick(level.getGameTime());
         if (machine.cpus != null && level.getGameTime() % 20 == 0) machine.cpus.refresh();
         if (machine.disk != null && state.is(CoreAE.ACCESS.get()) && level.getGameTime() % 20 == 0) {
             machine.disk.refreshArray();
@@ -118,6 +118,7 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
         owner = input.read("owner", UUIDUtil.CODEC).orElse(null);
         shareTeam = input.getBooleanOr("team", false);
         teamMember = input.getStringOr("teamMember", "");
+        if (detector != null) detector.load(input);
         if (disk != null) disk.load(input);
         if (cpus != null) cpus.load(input);
         if (router != null) router.load(input);
@@ -129,6 +130,7 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
         if (owner != null) output.store("owner", UUIDUtil.CODEC, owner);
         output.putBoolean("team", shareTeam);
         if (shareTeam) output.putString("teamMember", teamMember);
+        if (detector != null) detector.save(output);
         if (disk != null) disk.save(output);
         if (cpus != null) cpus.save(output);
         if (router != null) router.save(output);

@@ -84,6 +84,7 @@ dependencies {
     compileOnly packPin('just-enough-characters').dependency
     compileOnly packPin('bilingual-tooltips').dependency
     compileOnly packPin('jei').dependency
+    compileOnly packPin('ex-pattern-provider').dependency
     def inventory = packPin('inventory-essentials').dependency
     compileOnly inventory
     gameTestCompileOnly inventory
@@ -93,6 +94,7 @@ dependencies {
     gameTestCompileOnly packPin('farmers-delight-neoforged').dependency
     gameTestCompileOnly packPin('apothic-enchanting').dependency
     gameTestCompileOnly packPin('ex-pattern-provider').dependency
+    gameTestCompileOnly packPin('easy-villagers').dependency
     gameTestCompileOnly packPin('ae2-import-export-card').dependency
     gameTestCompileOnly packPin('glodium').dependency
     gameTestCompileOnly packPin('mouse-tweaks').dependency

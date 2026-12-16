@@ -87,6 +87,7 @@ final class PatternHatches {
     public static final class Buffer extends MEPatternBufferPartMachine {
         private final boolean wildcard;
         private final Map<IPatternDetails, IPatternDetails> sources = new LinkedHashMap<>();
+        private List<IPatternDetails> advertised = List.of();
         private GTRecipeType lastType;
         private Object lastRecipes;
         private boolean modified = true;
@@ -156,7 +157,9 @@ final class PatternHatches {
                 lastType = type;
                 lastRecipes = recipes;
                 sources.clear();
-                for (var pattern : super.getAvailablePatterns()) {
+                // A full hatch can hold 27 copies of the same wildcard. Scan the recipe type once per template.
+                var installed = new java.util.LinkedHashSet<>(super.getAvailablePatterns());
+                for (var pattern : installed) {
                     if (!(pattern instanceof AEProcessingPattern processing)) continue;
                     var inputs = compact(processing.getSparseInputs());
                     var outputs = compact(processing.getSparseOutputs());
@@ -172,8 +175,9 @@ final class PatternHatches {
                         sources.put(pattern, pattern);
                     }
                 }
+                advertised = List.copyOf(sources.keySet());
             }
-            return List.copyOf(sources.keySet());
+            return advertised;
         }
 
         @Override
@@ -209,9 +213,10 @@ final class PatternHatches {
             List<GenericStack> output, CompoundTag excluded) {
         boolean family = input.size() > 1 && startsWildcard(input);
         var inputs = convert(recipe, true, family || isWildcard(input) ? List.of() : input);
+        if (inputs.isEmpty() || inputs.size() > AEProcessingPattern.MAX_INPUT_SLOTS) return null;
+        if (!family && !isWildcard(input) && !input.equals(inputs)) return null;
         var outputs = convert(recipe, false, List.of());
-        if (inputs.isEmpty() || outputs.isEmpty() || inputs.size() > AEProcessingPattern.MAX_INPUT_SLOTS
-                || outputs.size() > AEProcessingPattern.MAX_OUTPUT_SLOTS) return null;
+        if (outputs.isEmpty() || outputs.size() > AEProcessingPattern.MAX_OUTPUT_SLOTS) return null;
         if (family) {
             // The first stack after the wildcard selects the variable material. Every other
             // occurrence must make the same substitution, including liquid forms.
@@ -225,7 +230,6 @@ final class PatternHatches {
         if (!excluded.isEmpty() && java.util.stream.Stream.concat(inputs.stream(), outputs.stream())
                 .map(PatternHatches::material).anyMatch(m -> m != null && excluded.contains(m.getResourceLocation().toString())))
             return null;
-        if (!isWildcard(input) && !input.equals(inputs)) return null;
         if (!isWildcard(output) && !output.equals(outputs)) return null;
         return PatternDetailsHelper.encodeProcessingPattern(inputs, outputs);
     }
