@@ -123,6 +123,8 @@ Passive animals, spawners, raids, summons and scripted encounters keep their nor
 | --- | --- | --- | --- |
 | `misc.enderchest.enabled` | `true` | `false` | Disable the command that opens an Ender Chest from anywhere. |
 
+Core enforces the [same-dimension travel rule and personal home exception](transportation.md#teleports-and-magic). FTB's static dimension blacklists cannot compare the player's dimension with the destination.
+
 ## FTB Library
 
 [Client settings](../pack/config/ftblibrary-client.json5)

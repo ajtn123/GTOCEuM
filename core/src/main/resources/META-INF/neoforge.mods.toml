@@ -46,6 +46,10 @@ requiredMods = ["farmersdelight"]
 config = "gtoceum_core.ftbultimine.mixins.json"
 requiredMods = ["ftbultimine"]
 
+[[mixins]]
+config = "gtoceum_core.ftbessentials.mixins.json"
+requiredMods = ["ftbessentials"]
+
 [[dependencies.gtoceum_core]]
 modId = "minecraft"
 type = "required"

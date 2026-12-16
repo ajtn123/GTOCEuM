@@ -2129,6 +2129,7 @@
   "gtoceum_core.tooltip.item.tier_circuit": "%s级电路",
   "gtoceum_core.tooltip.unknown": "未知",
   "gtoceum_core.transport.charge": "传送充能：%s / %s EU",
+  "gtoceum_core.transport.local_only": "此命令仅限当前维度使用。可使用 /home 跨维度返回自己设置的家。",
   "gtoceum_core.tree.all": "所有科技",
   "gtoceum_core.tree.cancel": "取消任务",
   "gtoceum_core.tree.carrier": "载体 %s",

@@ -41,16 +41,17 @@ The [generated GT tags](../mods/gregtech-modern/src/main/java/com/gregtechceu/gt
 
 ## Teleports and magic
 
-The [pack settings](../pack/config/ftbessentials.json5) leave FTB Essentials teleportation at its generated defaults. Commands are enabled with zero warm-up. Actual access depends on server permissions.
+Survival players can use FTB Essentials travel commands within their current dimension. The one cross-dimension exception is `/home` to a location they previously saved with `/sethome`. A player can return home from the Moon, for example, but cannot use `/back` to return to the Moon. The [pack settings](../pack/config/ftbessentials.json5) retain the default cooldowns and zero warm-up.
 
 | Command | Default cooldown | Behavior |
 | --- | ---: | --- |
-| `/sethome`, `/home` | 10 s for returning home | One saved home |
-| `/back` | 30 s | Ten history entries, including death returns |
-| `/spawn`, `/tpa`, `/warp` | 10 s each | Spawn, player requests or established warps |
+| `/sethome`, `/home` | 10 s for returning home | One personal home in any dimension |
+| `/back` | 30 s | Ten history entries, including death returns. The destination must be local. |
+| `/spawn`, `/playerspawn`, `/warp` | 10 s each | Local spawn points and warps |
+| `/tpa`, `/tpahere` | 10 s | Both players must be in the same dimension when the request is accepted. |
 | `/rtp` | 600 s | Random destination 500–25,000 blocks from spawn. The End is excluded. |
 
-The general source and destination dimension blacklists are empty. Check repeat travel and multiplayer shortcuts into undiscovered destinations before treating rocket requirements as universal access controls.
+[Core](../core/src/main/java/dev/gtoceum/core/mixin/CommandTravelMixin.java) checks the resolved destination before warm-up and again at teleport time. Only the home command can use the exception, even when a warp points to the same block. FTB's administrator exemption applies while `admins_exempt_dimension_blacklists` is enabled. Portals, rockets and magic use separate travel systems.
 
 Ars Nouveau offers Summon Steed, Leap, Launch, Blink and Glide. A [Warp Scroll](../mods/ars-nouveau/src/main/java/com/hollingsworth/arsnouveau/common/items/WarpScroll.java) uses parchment, four lapis and four Source Gems for same-dimension travel. The [stabilized scroll](../mods/ars-nouveau/src/main/java/com/hollingsworth/arsnouveau/common/items/StableWarpScroll.java) adds cross-dimensional travel to a bound location. Warp portals and the Warping ritual provide fixed routes and group transport. Botania offers travel belts and the Flugel Tiara. Their place in pack progression remains undecided.
 
@@ -82,4 +83,4 @@ See [flight and life support](core-port.md#space-progression), [drive recipes](.
 
 ## Open design questions
 
-Decide whether command travel and magic should remain available alongside infrastructure. A future AE-managed player transport network could require powered endpoints physically built at both ends so that teams must explore each destination first. Existing wireless terminals provide remote inventory access. No general-purpose AE passenger network has been implemented.
+Decide where magic travel fits in progression. A future AE-managed player transport network could require powered endpoints physically built at both ends so that teams must explore each destination first. Existing wireless terminals provide remote inventory access. No general-purpose AE passenger network has been implemented.

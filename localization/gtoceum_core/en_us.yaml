@@ -281,6 +281,7 @@ gtoceum_core:
       "2": "Void fluid sources"
   transport:
     charge: "Transport charge: %s / %s EU"
+    local_only: "This command only works within your current dimension. Use /home to return to your own saved home."
   mirror:
     recorded: "Hatch location recorded"
     connected: "Mirror hatch connected"

@@ -79,6 +79,8 @@ final class UtilityMachinesTest {
             station(h, net.neoforged.neoforge.common.util.FakePlayerFactory.get(h.getLevel(),
                     new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Station-Tester")), station);
             anchors(h, player, start, end);
+            if (net.neoforged.fml.ModList.get().isLoaded("ftbessentials"))
+                CommandTravelTest.local(player);
         });
         h.runAfterDelay(50, () -> {
             h.assertTrue(!monitor.sampling() && monitor.results() >= 3 && !network.sampling() && network.results() == 1,

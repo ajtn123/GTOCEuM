@@ -128,7 +128,7 @@ def verify_space(run, dev, seed, start_only=False):
         text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true'], name)
         for line in text.splitlines():
             if any(marker in line for marker in ('Space sample ', 'Space worlds failed', 'Space flight passed',
-                                                  'Starcore ME cell verified', 'Space station and elevator passed')):
+                                                  'Command travel passed', 'Starcore ME cell verified', 'Space station and elevator passed')):
                 print(line.split(']: ')[-1])
         if 'Space worlds passed' not in text:
             raise ValueError(f"World verification did not pass. See local/dev/{name}.log")

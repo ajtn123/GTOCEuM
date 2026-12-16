@@ -281,6 +281,7 @@ gtoceum_core:
       "2": "销毁流体源"
   transport:
     charge: "传送充能：%s / %s EU"
+    local_only: "此命令仅限当前维度使用。可使用 /home 跨维度返回自己设置的家。"
   mirror:
     recorded: "已记录仓的位置"
     connected: "镜像仓已连接"

@@ -18,6 +18,8 @@ public final class TransportWorldTest {
     private TransportWorldTest() {}
 
     public static void check(ServerLevel earth) {
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbessentials"))
+            CommandTravelTest.dimensions(earth);
         var feet = new BlockPos(38, 272, 35);
         earth.setBlockAndUpdate(feet.below(), Blocks.STONE.defaultBlockState());
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Transport-Test"));

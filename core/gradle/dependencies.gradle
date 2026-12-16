@@ -74,7 +74,7 @@ dependencies {
     ftbLibraryMod ftbLibrary.dependency
     compileOnly files(extractJson5)
     gameTestCompileOnly files(extractJson5)
-    ['ftb-ultimine-forge', 'ftb-library-forge', 'ftb-quests-forge'].each { slug ->
+    ['ftb-ultimine-forge', 'ftb-library-forge', 'ftb-quests-forge', 'ftb-essentials'].each { slug ->
         def ftb = packPin(slug).dependency
         compileOnly ftb
         gameTestCompileOnly ftb
