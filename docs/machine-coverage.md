@@ -50,6 +50,16 @@ Three upstream controllers currently have limited behavior. The God Forge uses 1
 
 The Beam Access Hatch follows loaded, axis-aligned paths up to 64 blocks long. Use an empty hand on a redirector or semi-reflector face to select its output. Sneak-use the semi-reflector to move five percentage points of power between the reflected and straight branches. A powered crystal exciter beside an excitation crystal doubles the passing power for 2,048 EU per incident intensity unit. Two receivers behind a splitter share that cost in the same tick. The polarizer uses circuit 1 and a reusable bucket of chloroethoxyethane to rotate linear polarization 45 degrees.
 
+## Automated assembly and building
+
+| Machine | Operation in this port |
+| --- | --- |
+| Molecular Assembly Factory | The integral framework gives one thread at ULV and four per tier from LV. Each tick, one ready hatch can return one queued result stack per thread. The two MV hatches each hold 18 crafting patterns and buffer 18 stacks. The regular hatch accepts AE crafting jobs. Enter a target stock beside a pull pattern to replenish its product every two seconds. Zero turns that slot off. Both pay one EU per primary output item. |
+| ME Wireless Connection Machine | Sneak-use an ME Wireless Machine Configurator on an anchor, then use it normally on a second connector. The endpoints form a real AE cable, including across dimensions. Both must be loaded and on the same team. Sneak-use empty-handed to disconnect. Clearing the anchor invalidates its saved addresses. The storage array has no pairing function. |
+| Industrial Platform Deployment Tools | Sneak-use empty-handed to cycle through 37 layouts. Load standard, extended or special industrial components by hand. Small, medium and large components contribute 200, 1,000 and 5,000 credits. Sneak-use with a matching component to withdraw whole units. Use empty-handed to prepay and build in front of the controller. Use again to pause or resume. Sneak-use during a job to cancel and forfeit its cost. |
+
+Platforms extend from the centre of the near edge at controller height. A job processes up to 128 cells per tick while its operator is in the dimension. An obstacle, unloaded chunk or denied placement pauses the job. The converter keeps the original shapes and author credits and replaces unavailable decorative variants with vanilla blocks. The original editor and export workflow are outside this port.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -64,9 +74,7 @@ The Beam Access Hatch follows loaded, axis-aligned paths up to 64 blocks long. U
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
-| Required | `MOLECULAR_ASSEMBLY_FACTORY` | Compare the upstream factory’s thread scaling and pattern delivery with the existing ME assembly hosts. |
 | Required | `CONNECTING_ROD_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
-| Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
 | Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |
 
 ## Restored production modifiers

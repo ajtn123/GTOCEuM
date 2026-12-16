@@ -27,6 +27,9 @@ block:
     max_me_eu_output: "MAX ME EU 输出接口"
     max_parallel_hatch: "MAX并行控制仓"
     me_catalyst_pattern_buffer_v2: "ME 催化剂样板仓"
+    molecular_assembly_factory_pattern_hatch: "分子装配工厂样板仓"
+    molecular_assembly_factory_pull_pattern_hatch: "分子装配工厂拉取样板仓"
+    me_wireless_connection_machine: "ME无线连接机"
     me_craft_pattern_part_machine: "合成样板仓"
     me_disk_box: "ME 磁盘箱子"
     me_disk_storage: "ME 磁盘存储器"
@@ -82,6 +85,18 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  platform:
+    running: "正在建造 %s。右键暂停或继续，潜行右键取消。"
+    status: "%s（%s）• 标准 %s/%s • 扩展 %s/%s • 特殊 %s/%s"
+    blocked: "已在 %s 暂停。清除障碍或检查权限后右键继续。"
+    finished: "平台已完成"
+  me_link:
+    cleared: "已断开无线连接"
+    recorded: "已记录连接，请对另一台 ME 无线连接机使用配置器"
+    joined: "已加入无线网络"
+    denied: "请检查锚点、所有者和区块加载状态"
+  factory:
+    threshold: "目标库存（0 关闭）"
   ae:
     array: "连接一个 ME 存储访问仓、密封机械方块和输入总线。在总线中放入存储组件。"
     batch: "为每个可见供应器编码一份样板"
@@ -374,6 +389,7 @@ item:
     saturn_ring_data_chip: "土星环数据芯片"
     solar_surface_data_chip: "太阳表面数据芯片"
     sulfur_creeper_sample: "硫磺苦力怕样本"
+    me_wireless_machine_configurator: "ME无线机器配置器"
     tesseract_target_marker: "超立方体目标标记器"
     thermal_radiation_shield: "隔热防辐射护盾"
     titan_data_chip: "土卫六数据芯片"

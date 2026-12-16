@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/industrial_platform_deployment_tools",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/mv/side"
+  }
+}

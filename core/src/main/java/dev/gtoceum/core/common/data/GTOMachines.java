@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 24 machines, 122 builder calls and 4 other statements.
+// - Left out until what they use is ported: 22 machines, 124 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -16,6 +16,10 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
+
+import dev.gtoceum.core.common.machine.noenergy.PlatformDeploymentMachine;
+
+import dev.gtoceum.core.ae.MeWirelessConnectMachine;
 
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
@@ -446,6 +450,10 @@ public final class GTOMachines {
             .tier(MAX)
             .abilities(PartAbility.OUTPUT_ENERGY, PartAbility.OUTPUT_LASER)
             .renderer(() -> new OverlayTieredMachineRenderer(MAX, GTCEu.id("block/machine/part/" + "energy_hatch.output_16a")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ME_WIRELESS_CONNECTION_MACHINE = machine("me_wireless_connection_machine", "ME无线连接机", MeWirelessConnectMachine::new).tier(EV).overlayTieredHullRenderer("item_bus.import")
+            .allRotation()
             .register();
 
     public static final MachineEntry<MachineDefinition>[] NEUTRON_ACCELERATOR = registerTieredMachines("neutron_accelerator", tier -> GTOValues.VNFR[tier] + "中子加速器",
@@ -916,6 +924,11 @@ public final class GTOMachines {
             .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.EXPORT_ITEMS)
             .renderer(() -> new OverlayTieredMachineRenderer(HV, GTCEu.id("block/machine/part/dual_hatch.import")))
             .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineEntry<MachineDefinition> INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = machine("industrial_platform_deployment_tools", "工业平台展开工具", PlatformDeploymentMachine::new)
+            .nonYAxisRotation()
+            .tier(MV).overlayTieredHullRenderer("item_bus.export")
             .register();
 
     private static final VoxelShape SLOT_MACHINE_SHAPE = Shapes.or(

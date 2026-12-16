@@ -62,6 +62,8 @@ public final class CoreAE {
     public static final Supplier<Item> MAGNET = ITEMS.registerItem("cell_magnet_card", Upgrades::createUpgradeCardItem);
     public static final Supplier<Item> RESTOCK = ITEMS.registerItem("cell_restock_card", Upgrades::createUpgradeCardItem);
     public static final Supplier<Item> DEPOSIT = ITEMS.registerItem("cell_deposit_card", Upgrades::createUpgradeCardItem);
+    public static final Supplier<Item> CONFIGURATOR = ITEMS.registerItem("me_wireless_machine_configurator",
+            p -> new Item(p.stacksTo(1)));
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
     static final List<DeferredBlock<TieredInterface>> INTERFACES = new ArrayList<>();
     private static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();

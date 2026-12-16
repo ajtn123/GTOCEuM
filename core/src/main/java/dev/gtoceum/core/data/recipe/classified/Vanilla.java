@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 66 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 63 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -77,6 +77,7 @@ final class Vanilla {
             }
             case 3 -> VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_assembly_block"), new ItemStack(GTOBlocks.STEAM_ASSEMBLY_BLOCK.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Bronze), 'B', GTOItems.PRECISION_STEAM_MECHANISM.asItem(), 'C', new MaterialEntry(TagPrefix.frameGt, GTMaterials.Bronze));
         }
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("me_wireless_connection_machine"), new ItemStack(GTOMachines.ME_WIRELESS_CONNECTION_MACHINE.asItem()), "ABA", "B B", "ABA", 'A', CustomTags.EV_CIRCUITS, 'B', net.neoforged.fml.ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:wireless_connect") : appeng.core.definitions.AEBlocks.WIRELESS_ACCESS_POINT.asItem());
 
 
 
@@ -199,6 +200,7 @@ final class Vanilla {
         if (CoreRecipes.optionalItem("farmersdelight:cooking_pot") != null) VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("electric_cooking"), new ItemStack(MultiBlockG.ELECTRIC_COOKING.asItem()), "ABA", "CDC", "EFE", 'B', GTItems.ELECTRIC_PUMP_HV.asItem(), 'F', GTItems.ELECTRIC_MOTOR_HV.asItem(), 'D', CoreRecipes.optionalItem("farmersdelight:cooking_pot"), 'C', new MaterialEntry(TagPrefix.pipeQuadrupleFluid, GTMaterials.StainlessSteel), 'E', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.StainlessSteel), 'A', CustomTags.HV_CIRCUITS);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("isostatic_press"), new ItemStack(MultiBlockG.ISOSTATIC_PRESS.asItem()), "ABA", "CDC", "EEE", 'B', GTItems.ELECTRIC_PISTON_EV.asItem(), 'D', GTMachines.COMPRESSOR[GTValues.HV].asItem(), 'C', new MaterialEntry(TagPrefix.cableGtQuadruple, GTMaterials.Nichrome), 'E', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Titanium), 'A', new MaterialEntry(TagPrefix.rodLong, GTMaterials.Titanium));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("sintering_furnace"), new ItemStack(MultiBlockG.SINTERING_FURNACE.asItem()), "ABA", "BCB", "DBD", 'B', new MaterialEntry(TagPrefix.cableGtQuadruple, GTMaterials.Kanthal), 'D', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.StainlessSteel), 'C', GTMachines.ELECTRIC_FURNACE[GTValues.HV].asItem(), 'A', CustomTags.HV_CIRCUITS);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("molecular_assembly_factory"), new ItemStack(MultiBlockG.MOLECULAR_ASSEMBLY_FACTORY.asItem()), "ABA", "BCB", "DBD", 'A', CustomTags.HV_CIRCUITS, 'B', net.neoforged.fml.ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_molecular_assembler") : appeng.core.definitions.AEBlocks.MOLECULAR_ASSEMBLER.asItem(), 'C', GTOBlocks.MULTI_FUNCTIONAL_CASING.asItem(), 'D', new MaterialEntry(TagPrefix.gearSmall, GTMaterials.StainlessSteel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("spool_hatch"), new ItemStack(GTOMachines.SPOOL_HATCH.asItem()), "ABA", "BCB", "DBD", 'B', SPOOLS_LARGE.asItem(), 'D', GTItems.ELECTRIC_MOTOR_IV, 'C', GTMachines.HULL[GTValues.IV].asItem(), 'A', CustomTags.IV_CIRCUITS);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("drawing_tower"), new ItemStack(MultiBlockG.DRAWING_TOWER.asItem()), "ANA", "MCM", "DBD", 'B', SPOOLS_LARGE.asItem(), 'M', new MaterialEntry(TagPrefix.spring, GTMaterials.HSLASteel), 'N', new MaterialEntry(TagPrefix.wireGtDouble, GTMaterials.Tungsten), 'D', GTItems.ELECTRIC_MOTOR_IV, 'C', GTMachines.HULL[GTValues.IV].asItem(), 'A', CustomTags.IV_CIRCUITS);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("drilling_control_center"), new ItemStack(MultiBlockG.DRILLING_CONTROL_CENTER.asItem()), "ABA", "B B", "DBD", 'B', GTItems.FIELD_GENERATOR_EV.asItem(), 'D', new MaterialEntry(TagPrefix.wireGtHex, GTMaterials.SamariumIronArsenicOxide), 'A', GTItems.SENSOR_IV.asItem());
@@ -241,6 +243,7 @@ final class Vanilla {
 
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("me_wireless_machine_configurator"), new ItemStack(dev.gtoceum.core.ae.CoreAE.CONFIGURATOR.get()), " A ", "BCB", " D ", 'A', AEItems.WIRELESS_RECEIVER.asItem(), 'B', new MaterialEntry(TagPrefix.ingot, GTMaterials.Iron), 'C', CustomTags.EV_CIRCUITS, 'D', AEItems.ENGINEERING_PROCESSOR.asItem());
 
 
 

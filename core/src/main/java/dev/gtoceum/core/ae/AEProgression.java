@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -45,6 +46,16 @@ public final class AEProgression {
                 'A', AEItems.LOGIC_PROCESSOR.asItem(), 'B', GTItems.SENSOR_HV.asItem(),
                 'C', AEBlocks.WIRELESS_ACCESS_POINT.asItem(), 'D', AEBlocks.INTERFACE.asItem(),
                 'E', CustomTags.HV_CIRCUITS);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("industrial_platform_deployment_tools"),
+                new ItemStack(GTOMachines.INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS.asItem()), "AAA", "ABA", "AAA",
+                'A', AEItems.MATTER_BALL.asItem(), 'B', dev.gtoceum.core.common.data.GTOItems.INDUSTRIAL_COMPONENTS[0][0].asItem());
+        for (boolean pull : new boolean[]{false, true}) {
+            var hatch = pull ? CraftPatternHatch.PULL : CraftPatternHatch.FACTORY;
+            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), hatch.getId(), new ItemStack(hatch.asItem()),
+                    "ABA", "CDE", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.StainlessSteel),
+                    'B', AEBlocks.PATTERN_PROVIDER.asItem(), 'C', (pull ? AEItems.CRAFTING_CARD : AEItems.CAPACITY_CARD).asItem(),
+                    'D', GTMachines.DUAL_IMPORT_HATCH[GTValues.MV].asItem(), 'E', AEItems.SPEED_CARD.asItem());
+        }
         boolean expert = GTORules.RECIPE_TIER.isExpert();
         int tier = expert ? GTValues.EV : GTValues.MV;
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("huge_item_import_bus"))

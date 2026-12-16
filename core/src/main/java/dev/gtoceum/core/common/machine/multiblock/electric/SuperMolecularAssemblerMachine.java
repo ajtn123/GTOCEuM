@@ -8,7 +8,7 @@ package dev.gtoceum.core.common.machine.multiblock.electric;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 
-public final class SuperMolecularAssemblerMachine extends ElectricMultiblockMachine {
+public class SuperMolecularAssemblerMachine extends ElectricMultiblockMachine {
     public SuperMolecularAssemblerMachine(BlockEntityCreationInfo info) { super(info); }
 
     public boolean pay(int items) {

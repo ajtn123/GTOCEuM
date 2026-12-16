@@ -1,0 +1,2745 @@
+[
+  {
+    "name": "high_saturation_chessboard_1_blue_pink",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_chessboard_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:light_blue_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:light_blue_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_chessboard_1_orange_white",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_chessboard_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:orange_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:orange_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_chessboard_1_yellow_lime",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_chessboard_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:lime_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:lime_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_chessboard_3_blue_pink",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_chessboard_3",
+    "cost": [
+      1296,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:light_blue_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:light_blue_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_chessboard_3_orange_white",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_chessboard_3",
+    "cost": [
+      1296,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:orange_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:orange_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_chessboard_3_yellow_lime",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_chessboard_3",
+    "cost": [
+      1296,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:lime_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:lime_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_panel_1_white_pink",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_panel_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_panel_1_black_blue",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_panel_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_panel_3_white_pink",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_panel_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "high_saturation_panel_3_black_blue",
+    "author": "阿龙-还有一件事",
+    "shape": "high_saturation_panel_1",
+    "cost": [
+      144,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "white_floor_with_greenery_and_orange_and_yellow_edges",
+    "author": "阿龙-还有一件事",
+    "shape": "white_floor_with_greenery_and_orange_and_yellow_edges",
+    "cost": [
+      576,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:light_gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:green_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:lime_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:orange_concrete",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "small_plot_stone_foundation",
+    "author": "疏影",
+    "shape": "small_plot_stone_foundation",
+    "cost": [
+      1296,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:smooth_stone",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "Q": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "small_plot_concrete_foundation",
+    "author": "疏影",
+    "shape": "small_plot_concrete_foundation",
+    "cost": [
+      1296,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "medium_sized_plot_stone_foundation",
+    "author": "疏影",
+    "shape": "medium_sized_plot_stone_foundation",
+    "cost": [
+      3600,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:smooth_stone",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "Q": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "medium_sized_plot_concrete_foundation",
+    "author": "疏影",
+    "shape": "medium_sized_plot_concrete_foundation",
+    "cost": [
+      3600,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "large_plot_stone_foundation",
+    "author": "疏影",
+    "shape": "large_plot_stone_foundation",
+    "cost": [
+      7056,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:smooth_stone",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "Q": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "large_plot_concrete_foundation",
+    "author": "疏影",
+    "shape": "large_plot_concrete_foundation",
+    "cost": [
+      7056,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "mixed_use_plot_stone_foundation",
+    "author": "疏影",
+    "shape": "mixed_use_plot_stone_foundation",
+    "cost": [
+      5184,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:smooth_stone",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "Q": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      },
+      "R": {
+        "id": "minecraft:ochre_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "mixed_use_plot_concrete_foundation",
+    "author": "疏影",
+    "shape": "mixed_use_plot_concrete_foundation",
+    "cost": [
+      5184,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:polished_granite",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:bricks",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:grass_block",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:moss_block",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "L": {
+        "id": "minecraft:verdant_froglight",
+        "properties": {}
+      },
+      "M": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "O": {
+        "id": "minecraft:yellow_terracotta",
+        "properties": {}
+      },
+      "P": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {}
+      },
+      "Q": {
+        "id": "minecraft:ochre_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "light_colored_road_floor_1",
+    "author": "神官",
+    "shape": "light_colored_road_floor_1",
+    "cost": [
+      100,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:ochre_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "light_colored_road_floor_2",
+    "author": "神官",
+    "shape": "light_colored_road_floor_2",
+    "cost": [
+      20,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:ochre_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "light_colored_road_floor_3",
+    "author": "神官",
+    "shape": "light_colored_road_floor_3",
+    "cost": [
+      676,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:ochre_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "light_colored_road_floor_4",
+    "author": "神官",
+    "shape": "light_colored_road_floor_4",
+    "cost": [
+      676,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:ochre_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "gray_floor_with_lights_1",
+    "author": "呼",
+    "shape": "gray_floor_with_lights_1",
+    "cost": [
+      0,
+      0,
+      100
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "gtoceum_core:abs_black_casing",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "D": {
+        "id": "gtoceum_core:abs_grey_casing",
+        "properties": {}
+      },
+      "E": {
+        "id": "gtoceum_core:abs_light_grey_casing",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "gray_floor_with_lights_2",
+    "author": "呼",
+    "shape": "gray_floor_with_lights_2",
+    "cost": [
+      0,
+      0,
+      20
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "gtoceum_core:abs_black_casing",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "gray_floor_with_lights_3",
+    "author": "呼",
+    "shape": "gray_floor_with_lights_3",
+    "cost": [
+      0,
+      0,
+      676
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "gtoceum_core:abs_black_casing",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "D": {
+        "id": "gtoceum_core:abs_grey_casing",
+        "properties": {}
+      },
+      "E": {
+        "id": "gtoceum_core:abs_light_grey_casing",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "gray_floor_with_lights_4",
+    "author": "呼",
+    "shape": "gray_floor_with_lights_4",
+    "cost": [
+      0,
+      0,
+      676
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:yellow_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "gtoceum_core:abs_black_casing",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:pearlescent_froglight",
+        "properties": {}
+      },
+      "D": {
+        "id": "gtoceum_core:abs_grey_casing",
+        "properties": {}
+      },
+      "E": {
+        "id": "gtoceum_core:abs_light_grey_casing",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "standard_factory_building",
+    "author": "疏影",
+    "shape": "standard_factory_building",
+    "cost": [
+      400,
+      100,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:quartz_block",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:red_sandstone_wall",
+        "properties": {
+          "east": "none",
+          "north": "none",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "D": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:red_sandstone_wall",
+        "properties": {
+          "east": "tall",
+          "north": "none",
+          "south": "none",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "F": {
+        "id": "minecraft:snow_block",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:red_sandstone_wall",
+        "properties": {
+          "east": "none",
+          "north": "none",
+          "south": "none",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "H": {
+        "id": "minecraft:red_sandstone_wall",
+        "properties": {
+          "east": "none",
+          "north": "tall",
+          "south": "none",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "I": {
+        "id": "minecraft:acacia_fence_gate",
+        "properties": {
+          "facing": "south",
+          "in_wall": "false",
+          "open": "false",
+          "powered": "false"
+        }
+      },
+      "J": {
+        "id": "minecraft:light_gray_concrete",
+        "properties": {}
+      },
+      "K": {
+        "id": "minecraft:acacia_fence_gate",
+        "properties": {
+          "facing": "east",
+          "in_wall": "false",
+          "open": "false",
+          "powered": "false"
+        }
+      },
+      "L": {
+        "id": "minecraft:acacia_fence_gate",
+        "properties": {
+          "facing": "west",
+          "in_wall": "false",
+          "open": "false",
+          "powered": "false"
+        }
+      },
+      "M": {
+        "id": "minecraft:cyan_stained_glass",
+        "properties": {}
+      },
+      "N": {
+        "id": "minecraft:acacia_fence_gate",
+        "properties": {
+          "facing": "north",
+          "in_wall": "false",
+          "open": "false",
+          "powered": "false"
+        }
+      },
+      "O": {
+        "id": "minecraft:polished_diorite_slab",
+        "properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      },
+      "P": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "Q": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "R": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "low",
+          "north": "none",
+          "south": "none",
+          "up": "false",
+          "waterlogged": "false",
+          "west": "low"
+        }
+      },
+      "S": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "none",
+          "north": "low",
+          "south": "low",
+          "up": "false",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      }
+    }
+  },
+  {
+    "name": "long_corridor_factory_building",
+    "author": "疏影",
+    "shape": "long_corridor_factory_building",
+    "cost": [
+      800,
+      800,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:smooth_quartz",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      },
+      "D": {
+        "id": "minecraft:cyan_terracotta",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:smooth_stone",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      },
+      "G": {
+        "id": "minecraft:polished_andesite",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:polished_diorite_slab",
+        "properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      },
+      "I": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "tall",
+          "north": "tall",
+          "south": "tall",
+          "up": "false",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "J": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "tall",
+          "north": "none",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "K": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "tall",
+          "north": "tall",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "L": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "none",
+          "north": "tall",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "M": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "tall",
+          "north": "tall",
+          "south": "none",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "N": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      },
+      "O": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "inner_left",
+          "waterlogged": "false"
+        }
+      },
+      "P": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "Q": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "inner_right",
+          "waterlogged": "false"
+        }
+      },
+      "R": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "inner_right",
+          "waterlogged": "false"
+        }
+      },
+      "S": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "inner_left",
+          "waterlogged": "false"
+        }
+      },
+      "T": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "U": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "V": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "inner_left",
+          "waterlogged": "false"
+        }
+      },
+      "W": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "inner_right",
+          "waterlogged": "false"
+        }
+      },
+      "X": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "inner_right",
+          "waterlogged": "false"
+        }
+      },
+      "Y": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "Z": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "inner_left",
+          "waterlogged": "false"
+        }
+      },
+      "[": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "]": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "^": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "tall",
+          "north": "none",
+          "south": "none",
+          "up": "false",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "_": {
+        "id": "minecraft:cyan_stained_glass",
+        "properties": {}
+      },
+      "a": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "b": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "none",
+          "north": "tall",
+          "south": "tall",
+          "up": "false",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "c": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "d": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "e": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "f": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "g": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "h": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "i": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "j": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "k": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "l": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "m": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "n": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "o": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "p": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "q": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "r": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "s": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "t": {
+        "id": "minecraft:white_concrete",
+        "properties": {}
+      },
+      "u": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "v": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "w": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "x": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "y": {
+        "id": "minecraft:smooth_quartz_slab",
+        "properties": {
+          "type": "double",
+          "waterlogged": "false"
+        }
+      },
+      "z": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "{": {
+        "id": "minecraft:smooth_quartz_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "|": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "true",
+          "north": "false",
+          "south": "false",
+          "waterlogged": "false",
+          "west": "true"
+        }
+      },
+      "}": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "~": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "¡": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "false",
+          "north": "true",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      },
+      "¢": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "false",
+          "north": "true",
+          "south": "false",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      },
+      "£": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "false",
+          "north": "false",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      },
+      "¤": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "west",
+          "half": "bottom",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "¥": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "¦": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "§": {
+        "id": "minecraft:polished_diorite_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "¨": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "©": {
+        "id": "minecraft:glass",
+        "properties": {}
+      },
+      "ª": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "low",
+          "north": "tall",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "«": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "none",
+          "north": "tall",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "low"
+        }
+      },
+      "¬": {
+        "id": "minecraft:iron_trapdoor",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      "®": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "none",
+          "north": "none",
+          "south": "none",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "low"
+        }
+      },
+      "¯": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "low",
+          "north": "none",
+          "south": "none",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "none"
+        }
+      },
+      "°": {
+        "id": "minecraft:diorite_wall",
+        "properties": {
+          "east": "low",
+          "north": "none",
+          "south": "none",
+          "up": "false",
+          "waterlogged": "false",
+          "west": "low"
+        }
+      },
+      "±": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "²": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "³": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "´": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "tall",
+          "north": "tall",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "low"
+        }
+      },
+      "µ": {
+        "id": "minecraft:cobbled_deepslate_wall",
+        "properties": {
+          "east": "low",
+          "north": "tall",
+          "south": "tall",
+          "up": "true",
+          "waterlogged": "false",
+          "west": "tall"
+        }
+      },
+      "¶": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "·": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "¸": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "true",
+          "north": "false",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      },
+      "¹": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "false",
+          "north": "false",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "true"
+        }
+      },
+      "º": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "true",
+          "north": "true",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      },
+      "»": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "false",
+          "north": "true",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "true"
+        }
+      },
+      "¼": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "true",
+          "north": "true",
+          "south": "true",
+          "waterlogged": "false",
+          "west": "true"
+        }
+      },
+      "½": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "true",
+          "north": "true",
+          "south": "false",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      },
+      "¾": {
+        "id": "minecraft:cyan_stained_glass_pane",
+        "properties": {
+          "east": "false",
+          "north": "true",
+          "south": "false",
+          "waterlogged": "false",
+          "west": "true"
+        }
+      },
+      "¿": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "À": {
+        "id": "minecraft:polished_andesite_slab",
+        "properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      },
+      "Á": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "Â": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "Ã": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "Ä": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "Å": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      },
+      "Æ": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "Ç": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "È": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      },
+      "É": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "outer_right",
+          "waterlogged": "false"
+        }
+      },
+      "Ê": {
+        "id": "minecraft:polished_andesite_stairs",
+        "properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "outer_left",
+          "waterlogged": "false"
+        }
+      }
+    }
+  },
+  {
+    "name": "dark_pink_pattern_small_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_pink_pattern_small_platform",
+    "cost": [
+      3600,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_wool",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:purple_wool",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_pink_pattern_3x3_small_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_pink_pattern_3x3_small_platform",
+    "cost": [
+      24336,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_wool",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:purple_wool",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_pink_pattern_3x3_small_platform_framed",
+    "author": "shelwind",
+    "shape": "shelwind/dark_pink_pattern_3x3_small_platform_framed",
+    "cost": [
+      24336,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:purple_wool",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:pink_wool",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_pink_pattern_large_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_pink_pattern_large_platform",
+    "cost": [
+      24336,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:pink_wool",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:purple_wool",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "E": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "F": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "G": {
+        "id": "minecraft:quartz_pillar",
+        "properties": {}
+      },
+      "H": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "I": {
+        "id": "minecraft:polished_diorite",
+        "properties": {}
+      },
+      "J": {
+        "id": "minecraft:polished_deepslate",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_zigzag_chessboard_small_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_zigzag_chessboard_small_platform",
+    "cost": [
+      2304,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_zigzag_chessboard_large_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_zigzag_chessboard_large_platform",
+    "cost": [
+      5184,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_zigzag_chessboard_2x2_large_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_zigzag_chessboard_2x2_large_platform",
+    "cost": [
+      20736,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "name": "dark_zigzag_chessboard_3x3_small_platform",
+    "author": "shelwind",
+    "shape": "shelwind/dark_zigzag_chessboard_3x3_small_platform",
+    "cost": [
+      20736,
+      0,
+      0
+    ],
+    "palette": {
+      " ": {
+        "id": "minecraft:air",
+        "properties": {}
+      },
+      "A": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      },
+      "B": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "C": {
+        "id": "minecraft:black_concrete",
+        "properties": {}
+      },
+      "D": {
+        "id": "minecraft:gray_concrete",
+        "properties": {}
+      }
+    }
+  }
+]

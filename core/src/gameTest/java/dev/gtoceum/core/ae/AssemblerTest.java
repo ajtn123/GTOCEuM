@@ -138,6 +138,94 @@ public final class AssemblerTest {
             });
     }
 
+    public static void factory(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var machine = (dev.gtoceum.core.common.machine.multiblock.electric.MolecularAssemblyFactoryMachine)
+                dev.gtoceum.core.MachinePortTest.form(helper,
+                        dev.gtoceum.core.common.data.machines.MultiBlockG.MOLECULAR_ASSEMBLY_FACTORY.get(),
+                        new BlockPos(30, 12, 30));
+        helper.assertTrue(machine.isFormed() && machine.getThreads() >= 1,
+                "Factory formation " + machine.getDefaultPatternState().getErrors());
+        var regular = (FactoryPatternHatch) machine.getParts().stream()
+                .filter(p -> p.getDefinition() == CraftPatternHatch.FACTORY.get()).findFirst().orElseThrow();
+        var pull = (FactoryPatternHatch) machine.getParts().stream()
+                .filter(p -> p.getDefinition() == CraftPatternHatch.PULL.get()).findFirst().orElseThrow();
+        install(level, regular);
+        install(level, pull);
+        connectDrive(level, pull);
+        var oak = AEItemKey.of(Items.OAK_PLANKS);
+        var table = AEItemKey.of(Items.CRAFTING_TABLE);
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(regular.getTerminalPatternInventory().size() == 18 && pull.getAvailablePatterns().isEmpty()
+                    && regular.getAvailablePatterns().size() == 1, "Only regular slots accept AE jobs");
+            var power = machine.getEnergyContainer();
+            power.changeEnergy(500);
+            long before = power.getEnergyStored();
+            var pattern = regular.getAvailablePatterns().getFirst();
+            var input = new KeyCounter();
+            for (int i = 0; i < 18; i++) {
+                input.add(oak, 4);
+                helper.assertTrue(regular.pushPattern(pattern, new KeyCounter[]{input}) && input.isEmpty(), "Queue paid output " + i);
+            }
+            input.add(oak, 4);
+            helper.assertTrue(regular.isBusy() && !regular.pushPattern(pattern, new KeyCounter[]{input}) && input.get(oak) == 4
+                    && power.getEnergyStored() == before - 18, "No consumption or charge beyond 18 queued slots");
+            connectDrive(level, regular);
+        });
+        helper.runAfterDelay(85, () -> {
+            var stored = regular.getMainNode().getGrid().getStorageService().getInventory().getAvailableStacks();
+            helper.assertTrue(stored.get(table) == 18 && regular.space() == 18, "All 18 paid results delivered exactly once");
+            var inventory = pull.getMainNode().getGrid().getStorageService().getInventory();
+            helper.assertTrue(inventory.insert(oak, 12, appeng.api.config.Actionable.MODULATE,
+                    appeng.api.networking.security.IActionSource.empty()) == 12, "Supply pull pattern");
+            pull.setThreshold(0, (int) inventory.getAvailableStacks().get(table) + 2);
+        });
+        helper.runAfterDelay(220, () -> {
+            var items = pull.getMainNode().getGrid().getStorageService().getInventory().getAvailableStacks();
+            boolean shared = regular.getMainNode().getGrid() == pull.getMainNode().getGrid();
+            helper.assertTrue(items.get(table) == (shared ? 20 : 2) && items.get(oak) == 4,
+                    "Pull hatch stops at target stock. Tables " + items.get(table) + ", planks " + items.get(oak));
+            helper.succeed();
+        });
+    }
+
+    public static void connector(GameTestHelper helper) {
+        var owner = java.util.UUID.randomUUID();
+        var other = java.util.UUID.randomUUID();
+        var tool = new ItemStack(CoreAE.CONFIGURATOR.get());
+        var a = connectorAt(helper, owner, 7);
+        var b = connectorAt(helper, other, 14);
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(a.getMainNode().getGrid() != b.getMainNode().getGrid(), "Unpaired grids must stay separate");
+            helper.assertTrue(!a.configure(other, tool, true) && a.configure(owner, tool, true)
+                    && !b.configure(other, tool, false), "Only a member of both teams can pair");
+            b.setOwnerUUID(owner);
+            helper.assertTrue(a.getMainNode().getGrid() != b.getMainNode().getGrid() && b.configure(owner, tool, false)
+                    && a.getMainNode().getGrid() == b.getMainNode().getGrid(), "Only explicit pairing creates an AE cable");
+            b.setOwnerUUID(other);
+        });
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(a.getMainNode().getGrid() != b.getMainNode().getGrid(), "A change of ownership must revoke membership");
+            b.setOwnerUUID(owner);
+        });
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(a.getMainNode().getGrid() == b.getMainNode().getGrid(), "An authorized saved pair reconnects");
+            helper.assertTrue(a.configure(owner, ItemStack.EMPTY, false) && !b.configure(owner, tool, false)
+                    && a.getMainNode().getGrid() != b.getMainNode().getGrid(), "Clearing the anchor retires its old address");
+            helper.succeed();
+        });
+    }
+
+    private static MeWirelessConnectMachine connectorAt(GameTestHelper helper, java.util.UUID owner, int x) {
+        var pos = new BlockPos(x, 6, 8);
+        helper.setBlock(pos, dev.gtoceum.core.common.data.GTOMachines.ME_WIRELESS_CONNECTION_MACHINE.get().getBlock());
+        helper.setBlock(pos.above(), appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block());
+        var machine = (MeWirelessConnectMachine) com.gregtechceu.gtceu.api.machine.MetaMachine
+                .getMachine(helper.getLevel(), helper.absolutePos(pos));
+        machine.setOwnerUUID(owner);
+        return machine;
+    }
+
     static void check(GameTestHelper helper) {
         var level = helper.getLevel();
         var pos = new BlockPos(2, 2, 2);

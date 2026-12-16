@@ -26,6 +26,7 @@ import textwrap
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import port_recipes as pr  # noqa: E402
+import port_platforms  # noqa: E402
 from java_source import write_changed  # noqa: E402
 from java_structure import Source  # noqa: E402
 
@@ -332,6 +333,12 @@ def port(source, index, known):
         text = text.replace('blocks(GTOMachines.HEAT_HATCH.get())', 'machines(GTOMachines.HEAT_HATCH.get())')
         text = text.replace('.setPreviewCount(1)), abilities(HEAT_CONDUCTION))', '.setPreviewCount(1)))')
     if source == 'GTOMachines.java':
+        text = pr.add_import(text, 'dev.gtoceum.core.ae.MeWirelessConnectMachine')
+        text = pr.add_import(text, 'dev.gtoceum.core.common.machine.noenergy.PlatformDeploymentMachine')
+        text = text.replace('MeWirelessConnectMachine::new)', 'MeWirelessConnectMachine::new).tier(EV).overlayTieredHullRenderer("item_bus.import")')
+        text = text.replace('.renderer(MeWirelessConnectMachineRenderer::new)', '')
+        text = text.replace('.workableManaTieredHullRenderer(2, GTCEu.id("block/multiblock/fusion_reactor"))',
+                            '.tier(MV).overlayTieredHullRenderer("item_bus.export")')
         text = text.replace('.editableUI(SimpleNoEnergyMachine.EDITABLE_UI_CREATOR.apply(GTCEu.id("ray_beam_polarizer"), GTORecipeTypes.BEAM_POLARIZE_RECIPES))',
                             '.ui(GTSingleblockMachinePanels.GENERAL_MACHINE)')
         text = text.replace('ExhaustFanMachine::new)', 'ExhaustFanMachine::new).abilities(PartAbility.MUFFLER)')
@@ -395,6 +402,10 @@ def port(source, index, known):
                             ".where('S', controller(definition))\n"
                             "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))")
     if source == 'machines/MultiBlockG.java':
+        for suffix, hatch in (('', 'FACTORY'), ('PULL_', 'PULL')):
+            field = 'MOLECULAR_ASSEMBLY_FACTORY_' + suffix + 'PATTERN_HATCH'
+            text = re.sub(r'blocks\(GTAEMachines\.' + field + r'\.get\(\),\s*GTAEMachines\.LEGACY_' + field
+                          + r'\.get\(\)\)', 'machines(dev.gtoceum.core.ae.CraftPatternHatch.' + hatch + ').setPreviewCount(1)', text)
         text = text.replace('blocks(GTAEMachines.ME_CRAFT_PATTERN_PART_MACHINE.get(), GTAEMachines.LEGACY_ME_CRAFT_PATTERN_PART_MACHINE.get())',
                             'machines(dev.gtoceum.core.ae.CraftPatternHatch.HATCH).setMinGlobalLimited(1, 1)')
         text = re.sub(r'(multiblock\("super_molecular_assembler".*?abilities\(INPUT_ENERGY\))\.setMaxGlobalLimited\(2\)',
@@ -733,6 +744,7 @@ def report(ported):
 
 def main():
     global MACHINE_FIELDS
+    port_platforms.generate(pr.GTO_ROOT, CORE)
     MACHINE_FIELDS = gto_machine_fields() | gt_machine_fields()
     pr.CLASSPATH = pr.classpath()
     pr.GTOLIB.update(STAND_INS)

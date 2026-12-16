@@ -192,6 +192,7 @@ src/main/resources/assets/gtoceum_core/blockstates/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/hyperdimensional_plasma_fusion_core.json
 src/main/resources/assets/gtoceum_core/blockstates/incubator.json
 src/main/resources/assets/gtoceum_core/blockstates/industrial_flotation_cell.json
+src/main/resources/assets/gtoceum_core/blockstates/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/blockstates/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/infinite_parallel_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/infinite_water_hatch.json
@@ -442,6 +443,7 @@ src/main/resources/assets/gtoceum_core/blockstates/max_wireless_output_hatch_64a
 src/main/resources/assets/gtoceum_core/blockstates/max_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/blockstates/me_craft_pattern_part_machine.json
 src/main/resources/assets/gtoceum_core/blockstates/me_grid_supply.json
+src/main/resources/assets/gtoceum_core/blockstates/me_wireless_connection_machine.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_brewer.json
 src/main/resources/assets/gtoceum_core/blockstates/mega_se_assembler.json
@@ -452,6 +454,9 @@ src/main/resources/assets/gtoceum_core/blockstates/mega_wiremill.json
 src/main/resources/assets/gtoceum_core/blockstates/microorganism_master.json
 src/main/resources/assets/gtoceum_core/blockstates/mirror_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/modular_configuration_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/molecular_assembly_factory.json
+src/main/resources/assets/gtoceum_core/blockstates/molecular_assembly_factory_pattern_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/molecular_assembly_factory_pull_pattern_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/blockstates/molten_core.json
@@ -1226,6 +1231,7 @@ src/main/resources/assets/gtoceum_core/items/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/hyperdimensional_plasma_fusion_core.json
 src/main/resources/assets/gtoceum_core/items/incubator.json
 src/main/resources/assets/gtoceum_core/items/industrial_flotation_cell.json
+src/main/resources/assets/gtoceum_core/items/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/items/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/items/infinite_parallel_hatch.json
 src/main/resources/assets/gtoceum_core/items/infinite_water_hatch.json
@@ -1476,6 +1482,7 @@ src/main/resources/assets/gtoceum_core/items/max_wireless_output_hatch_64a.json
 src/main/resources/assets/gtoceum_core/items/max_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/items/me_craft_pattern_part_machine.json
 src/main/resources/assets/gtoceum_core/items/me_grid_supply.json
+src/main/resources/assets/gtoceum_core/items/me_wireless_connection_machine.json
 src/main/resources/assets/gtoceum_core/items/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/items/mega_brewer.json
 src/main/resources/assets/gtoceum_core/items/mega_se_assembler.json
@@ -1486,6 +1493,9 @@ src/main/resources/assets/gtoceum_core/items/mega_wiremill.json
 src/main/resources/assets/gtoceum_core/items/microorganism_master.json
 src/main/resources/assets/gtoceum_core/items/mirror_hatch.json
 src/main/resources/assets/gtoceum_core/items/modular_configuration_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/items/molecular_assembly_factory.json
+src/main/resources/assets/gtoceum_core/items/molecular_assembly_factory_pattern_hatch.json
+src/main/resources/assets/gtoceum_core/items/molecular_assembly_factory_pull_pattern_hatch.json
 src/main/resources/assets/gtoceum_core/items/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/items/molten_core.json
@@ -2826,6 +2836,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation
 src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation_cell/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation_cell/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation_cell/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_platform_deployment_tools.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_platform_deployment_tools/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinite_intake_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinite_parallel_hatch.json
@@ -3608,6 +3620,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/me_craft_pattern_par
 src/main/resources/assets/gtoceum_core/models/block/machine/me_craft_pattern_part_machine/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/me_grid_supply.json
 src/main/resources/assets/gtoceum_core/models/block/machine/me_grid_supply/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/me_wireless_connection_machine.json
+src/main/resources/assets/gtoceum_core/models/block/machine/me_wireless_connection_machine/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_bath_tank/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mega_bath_tank/part_1.json
@@ -3652,6 +3666,15 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mirror_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mirror_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/modular_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/modular_configuration_maintenance_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory_pattern_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory_pattern_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory_pull_pattern_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/molecular_assembly_factory_pull_pattern_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_oscillation_dehydrator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/molecular_oscillation_dehydrator/part_1.json
@@ -5684,6 +5707,7 @@ src/main/resources/assets/gtoceum_core/models/item/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/hyperdimensional_plasma_fusion_core.json
 src/main/resources/assets/gtoceum_core/models/item/incubator.json
 src/main/resources/assets/gtoceum_core/models/item/industrial_flotation_cell.json
+src/main/resources/assets/gtoceum_core/models/item/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/models/item/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/infinite_parallel_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/infinite_water_hatch.json
@@ -5934,6 +5958,7 @@ src/main/resources/assets/gtoceum_core/models/item/max_wireless_output_hatch_64a
 src/main/resources/assets/gtoceum_core/models/item/max_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/models/item/me_craft_pattern_part_machine.json
 src/main/resources/assets/gtoceum_core/models/item/me_grid_supply.json
+src/main/resources/assets/gtoceum_core/models/item/me_wireless_connection_machine.json
 src/main/resources/assets/gtoceum_core/models/item/mega_bath_tank.json
 src/main/resources/assets/gtoceum_core/models/item/mega_brewer.json
 src/main/resources/assets/gtoceum_core/models/item/mega_se_assembler.json
@@ -5944,6 +5969,9 @@ src/main/resources/assets/gtoceum_core/models/item/mega_wiremill.json
 src/main/resources/assets/gtoceum_core/models/item/microorganism_master.json
 src/main/resources/assets/gtoceum_core/models/item/mirror_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/modular_configuration_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/molecular_assembly_factory.json
+src/main/resources/assets/gtoceum_core/models/item/molecular_assembly_factory_pattern_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/molecular_assembly_factory_pull_pattern_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/molecular_oscillation_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/models/item/molten_core.json

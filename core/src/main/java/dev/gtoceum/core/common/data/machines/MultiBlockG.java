@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 9 machines and 42 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 8 machines and 43 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -25,7 +25,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.MolecularAssemblyFactoryMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.TreeGrowthSimulator;
 
@@ -606,6 +606,29 @@ public final class MultiBlockG {
                             .where('K', blocks(GTOBlocks.EXTREME_DENSITY_CASING.get()))
                             .where('L', controller(definition)))
                     .build())
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> MOLECULAR_ASSEMBLY_FACTORY = multiblock("molecular_assembly_factory", "分子装配工厂", MolecularAssemblyFactoryMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTOBlocks.MULTI_FUNCTIONAL_CASING)
+            .structure(definition -> Structure
+                    .root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("FFF", "FGF", "FFF")
+                            .aisle("FFF", "GMG", "FFF")
+                            .aisle("FFF", "FCF", "FFF")
+                            .build())
+                    .symbols(Symbols.create()
+                            .where('F', blocks(GTOBlocks.MULTI_FUNCTIONAL_CASING.get())
+                                    .setMinGlobalLimited(10)
+                                    .or(machines(dev.gtoceum.core.ae.CraftPatternHatch.FACTORY).setPreviewCount(1).setMaxGlobalLimited(9))
+                                    .or(machines(dev.gtoceum.core.ae.CraftPatternHatch.PULL).setPreviewCount(1).setMaxGlobalLimited(9))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1)))
+                            .where('G', blocks(AEBlocks.QUARTZ_VIBRANT_GLASS.block()))
+                            .where('M', GTOPredicates.integralFramework())
+                            .where('C', controller(definition)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/multi_functional_casing"), GtoceumCore.id("block/multiblock/general1"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> RARITY_FORGE = multiblock("rarity_forge", "珍宝锻炉", CrossRecipeMultiblockMachine::createHatchParallel)

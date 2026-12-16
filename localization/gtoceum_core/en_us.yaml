@@ -27,6 +27,9 @@ block:
     max_me_eu_output: "MAX ME EU Output Interface"
     max_parallel_hatch: "MAX Parallel Control Hatch"
     me_catalyst_pattern_buffer_v2: "ME Catalyst Pattern Buffer"
+    molecular_assembly_factory_pattern_hatch: "Molecular Assembly Factory Pattern Hatch"
+    molecular_assembly_factory_pull_pattern_hatch: "Molecular Assembly Factory Pull Pattern Hatch"
+    me_wireless_connection_machine: "ME Wireless Connection Machine"
     me_craft_pattern_part_machine: "ME Craft Pattern Hatch"
     me_disk_box: "ME Disk Box"
     me_disk_storage: "ME Disk Storage"
@@ -82,6 +85,18 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  platform:
+    running: "Building %s. Use to pause or resume. Sneak-use to cancel."
+    status: "%s by %s • Standard %s/%s • Extended %s/%s • Special %s/%s"
+    blocked: "Paused at %s. Clear the obstruction or check permissions, then use to resume."
+    finished: "Platform complete"
+  me_link:
+    cleared: "Link cleared"
+    recorded: "Link recorded. Use the configurator on another ME connector."
+    joined: "Joined the ME link"
+    denied: "Check the anchor, ownership and loaded chunks"
+  factory:
+    threshold: "Target stock (0 disables)"
   ae:
     array: "Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses."
     batch: "Encode one copy for each visible provider"
@@ -374,6 +389,7 @@ item:
     saturn_ring_data_chip: "Saturn Ring Data Chip"
     solar_surface_data_chip: "Solar Surface Data Chip"
     sulfur_creeper_sample: "Sulfur Creeper Sample"
+    me_wireless_machine_configurator: "ME Wireless Machine Configurator"
     tesseract_target_marker: "Tesseract Target Marker"
     thermal_radiation_shield: "Thermal and Radiation Shield"
     titan_data_chip: "Titan Data Chip"

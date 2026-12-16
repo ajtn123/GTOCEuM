@@ -69,6 +69,11 @@ public final class MultiBlockFileReader {
         return builder -> builder.remap(namespace, anchor, erased);
     }
 
+    /** Deployment layouts use the same format with one row per vertical layer. */
+    public static java.util.List<String[]> platform(String name) {
+        return piece("platforms/" + name).build().aisles;
+    }
+
     public static Piece.Builder piece(String name) {
         String path = "/gtoceum_core/pattern/" + name + ".mbs";
         try (InputStream raw = MultiBlockFileReader.class.getResourceAsStream(path)) {

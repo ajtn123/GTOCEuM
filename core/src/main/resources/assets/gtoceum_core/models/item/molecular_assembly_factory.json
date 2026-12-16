@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/molecular_assembly_factory",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/multi_functional_casing"
+  }
+}

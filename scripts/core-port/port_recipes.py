@@ -461,6 +461,12 @@ def port(source, index, known):
     text = space_recipes(source, text)
     # Same AE2 item and pattern. Carry the inert state through crafting, placement and dismantling.
     if source == 'classified/Vanilla.java':
+        # Keep the ExtendedAE costs in the pack. Core also runs against plain AE2.
+        for old, fallback in [('ex_molecular_assembler', 'MOLECULAR_ASSEMBLER'), ('wireless_connect', 'WIRELESS_ACCESS_POINT')]:
+            text = re.sub(r'RegistriesUtils\.getItem(?:Stack)?\("expatternprovider:' + old + r'"\)',
+                          f'net.neoforged.fml.ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:{old}")'
+                          f' : appeng.core.definitions.AEBlocks.{fallback}.asItem()', text)
+        text = text.replace('GTOItems.ME_WIRELESS_MACHINE_CONFIGURATOR.asItem()', 'dev.gtoceum.core.ae.CoreAE.CONFIGURATOR.get()')
         text = text.replace('new ItemStack(AEBlocks.CREATIVE_ENERGY_CELL.block().asItem())',
                             'dev.gtoceum.core.api.recipe.CoreRecipes.craftedEnergyCell()')
     # The retired Ad Astra duct supplied the pressure line inside the larger stainless pipe.

@@ -23,18 +23,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Craft one AE request atomically. Keep products at the accepting node until its network takes them. */
-public final class CraftPatternHatch extends MEPatternBufferPartMachine {
+public class CraftPatternHatch extends MEPatternBufferPartMachine {
     public static final MachineEntry<MachineDefinition> HATCH =
             MachineRegisterUtils.machine("me_craft_pattern_part_machine", null, CraftPatternHatch::new)
                     .tier(GTValues.ZPM).allRotation().notAllowSharedTooltips()
                     .overlayTieredHullRenderer("item_bus.import").register();
 
+    public static final MachineEntry<MachineDefinition> FACTORY = factory("molecular_assembly_factory_pattern_hatch", false);
+    public static final MachineEntry<MachineDefinition> PULL = factory("molecular_assembly_factory_pull_pattern_hatch", true);
+
+    private static MachineEntry<MachineDefinition> factory(String id, boolean pull) {
+        return MachineRegisterUtils.machine(id, null, info -> new FactoryPatternHatch(info, pull))
+                .tier(GTValues.MV).allRotation().notAllowSharedTooltips()
+                .overlayTieredHullRenderer("item_bus.import").register();
+    }
+
     public static void init() {}
 
-    @SaveField private final CustomItemStackHandler pending = new CustomItemStackHandler(10);
-    private boolean flushing;
+    @SaveField protected final CustomItemStackHandler pending;
+    protected boolean flushing;
 
-    public CraftPatternHatch(BlockEntityCreationInfo info) { super(info); }
+    public CraftPatternHatch(BlockEntityCreationInfo info) { this(info, 10); }
+
+    protected CraftPatternHatch(BlockEntityCreationInfo info, int slots) {
+        super(info);
+        pending = new CustomItemStackHandler(slots);
+    }
 
     @Override public List<IPatternDetails> getAvailablePatterns() {
         return super.getAvailablePatterns().stream().filter(IMolecularAssemblerSupportedPattern.class::isInstance).toList();
@@ -64,33 +78,45 @@ public final class CraftPatternHatch extends MEPatternBufferPartMachine {
         return products;
     }
 
+    protected int space() {
+        int free = 0;
+        for (int i = 0; i < pending.getSlots(); i++) if (pending.getStackInSlot(i).isEmpty()) free++;
+        return free;
+    }
+
     @Override public boolean isBusy() {
-        if (flushing) return true;
-        for (int i = 0; i < pending.getSlots(); i++) if (!pending.getStackInSlot(i).isEmpty()) return true;
-        return false;
+        return flushing || space() < pending.getSlots();
+    }
+
+    protected void store(List<ItemStack> products) {
+        int next = 0;
+        for (int i = 0; i < pending.getSlots() && next < products.size(); i++) {
+            if (pending.getStackInSlot(i).isEmpty()) pending.setStackInSlot(i, products.get(next++));
+        }
+        setChanged();
     }
 
     @Override public boolean pushPattern(IPatternDetails details, KeyCounter[] inputs) {
         if (isBusy() || !getMainNode().isActive() || !isFormed() || !getAvailablePatterns().contains(details)
                 || !(getControllers().first() instanceof SuperMolecularAssemblerMachine machine)) return false;
         var products = plan(getLevel(), details, inputs);
-        if (products.isEmpty() || products.size() > pending.getSlots() || !machine.pay(products.getFirst().getCount()))
+        if (products.isEmpty() || products.size() > space() || !machine.pay(products.getFirst().getCount()))
             return false;
-        for (int i = 0; i < products.size(); i++) pending.setStackInSlot(i, products.get(i));
+        store(products);
         for (var input : inputs) input.clear();
-        setChanged();
-        flush();
+        if (!(this instanceof FactoryPatternHatch)) deliver(pending.getSlots());
         return true;
     }
 
     @Override protected void update() {
         super.update();
-        if (isBusy()) flush();
+        if (!(this instanceof FactoryPatternHatch) && isBusy()) deliver(pending.getSlots());
     }
 
-    private void flush() {
+    public boolean deliver(int threads) {
         var grid = getMainNode().getGrid();
-        if (flushing || grid == null || !getMainNode().isActive()) return;
+        if (flushing || grid == null || !getMainNode().isActive()) return false;
+        boolean movedAny = false;
         flushing = true;
         try {
             var storage = grid.getStorageService().getInventory();
@@ -99,10 +125,13 @@ public final class CraftPatternHatch extends MEPatternBufferPartMachine {
                 if (stack.isEmpty()) continue;
                 long moved = storage.insert(AEItemKey.of(stack), stack.getCount(), Actionable.MODULATE, actionSource);
                 if (moved > 0) {
+                    movedAny = true;
                     pending.setStackInSlot(i, stack.copyWithCount(stack.getCount() - (int) moved));
                     setChanged();
+                    if (--threads == 0) break;
                 }
             }
+            return movedAny;
         } finally {
             flushing = false;
         }
