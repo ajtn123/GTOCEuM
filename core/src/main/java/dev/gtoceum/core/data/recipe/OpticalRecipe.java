@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/OpticalRecipe.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -88,5 +87,11 @@ public class OpticalRecipe {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        BEAM_POLARIZE_RECIPES.recipeBuilder(CoreRecipes.id("45_degree_polarization"))
+                .notConsumableFluid(GTOMaterials.Chloroethoxyethane.getFluid(1000))
+                .circuitMeta(1)
+                .addData(GTORecipeDataKeys.RAY_POLARIZATION, (float) (PI / 4))
+                .duration(200)
+                .save(CoreRecipes.output());
     }
 }

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/adjustable_semi_reflector"
+    }
+  }
+}

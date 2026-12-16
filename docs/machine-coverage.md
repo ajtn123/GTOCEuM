@@ -46,6 +46,10 @@ The transporter keeps a per-player return address and uses an open landing colum
 
 Three upstream controllers currently have limited behavior. The God Forge uses 100 mB of water per second without producing an item. Its client ring animation is pending. The Large Hadron Collider is a structure with no recipe logic. The Solar Storm Aggregation Reactor checks solar surface weather, but the reference defines no aggregation recipes. These controllers do not provide survival production routes.
 
+## Optical paths
+
+The Beam Access Hatch follows loaded, axis-aligned paths up to 64 blocks long. Use an empty hand on a redirector or semi-reflector face to select its output. Sneak-use the semi-reflector to move five percentage points of power between the reflected and straight branches. A powered crystal exciter beside an excitation crystal doubles the passing power for 2,048 EU per incident intensity unit. Two receivers behind a splitter share that cost in the same tick. The polarizer uses circuit 1 and a reusable bucket of chloroethoxyethane to rotate linear polarization 45 degrees.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -60,8 +64,7 @@ Three upstream controllers currently have limited behavior. The God Forge uses 1
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
-| Required | `CRYSTAL_EXCITER`, `MOLECULAR_ASSEMBLY_FACTORY` | Trace initial access separately from the advanced ore processor, existing algae farm and other bulk hosts. |
-| Required | `ADJUSTABLE_SEMI_REFLECTOR`, `RAY_BEAM_POLARIZER`, `BEAM_REDIRECTOR` | Review power, fusion and particle processing independently of the native MK IV and V reactors. |
+| Required | `MOLECULAR_ASSEMBLY_FACTORY` | Compare the upstream factory’s thread scaling and pattern delivery with the existing ME assembly hosts. |
 | Required | `CONNECTING_ROD_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
 | Required | `ME_WIRELESS_CONNECTION_MACHINE`, `INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS` | Verify automation, remote access and destination gates before deciding which controllers to restore. |
 | Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |

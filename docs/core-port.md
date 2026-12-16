@@ -249,7 +249,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 8,016 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 8,019 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 8,027 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for 8,030 IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -358,7 +358,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
-The current inventory counts 989 machines. The [machine report](core-port-machines.md) lists 76 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
+The current inventory counts 1,034 machines. The [machine report](core-port-machines.md) lists 42 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
 GameTests:
 - `gtoceum_core:gto_machines` checks that the ported multiblocks register and that every structure builds;
@@ -701,7 +701,7 @@ The forge produces the Infinity Catalyst from contained exotic matter, essentia 
 
 The UHV and UEV fusion computers use the normal GregTech ring with MK IV and MK V casings and their matching coils. Sixteen input hatches give 1.28 and 2.56 billion EU of startup capacity. `gto_high_fusion` forms both rings, rejects a one-EU shortfall, checks the tier boundary and verifies that a hot ring pays the startup cost once. Taranium-rich helium plasma requires 1.2 billion EU and Infinity requires 2.1 billion.
 
-The Hyperdimensional Plasma Fusion Core runs plasma and stellar recipes. Use a uniform set of Uruium coils for stellar forging or plasma recipes up to 32,000 K. Infinity coils support 36,000 K plasma recipes. Mixing coil types invalidates the structure. The five rechargeable MAX batteries run from UEV through MAX, with a capacity of 9,223,372,038,019,775,807 EU each.
+The Hyperdimensional Plasma Fusion Core runs plasma and stellar recipes. Use a uniform set of Uruium coils for stellar forging or plasma recipes up to 32,000 K. Infinity coils support 36,000 K plasma recipes. Mixing coil types invalidates the structure. The five rechargeable MAX batteries run from UEV through MAX, with a capacity of 9,223,372,038,030,775,807 EU each.
 
 ### Nanite modules
 
@@ -727,6 +727,10 @@ Existing block IDs and the controller's saved EU remain in place. Attach ME cabl
 4. Aim at an owned ME machine for `/gto_grid` or `/gto_grid map`. Empty-hand use of a formed monitor opens the same screen. Refresh for updated controller balances and total EU transferred into and out of the network over the last 20 ticks. Set port order with `/gto_grid priority <0–4>`. Higher numbers run first, with rotation among equals.
 
 #### Energy storage and dispatch
+
+The **ME Energy Storage Array** is the former wireless EU tower. It buffers EU on its attached ME network. It has no transmission range and does not link grids. In test output, “tower reconnect” means the storage controller rejoining its ME grid after a chunk reload.
+
+For example, one LV storage unit holds 9,216,000 EU and contributes 128 EU/t. One LV transfer unit adds 2,048 EU/t. With suitable glass the pair provides 2,176 EU/t of storage throughput at up to MV. Direct transfers between compatible ports have their own limits.
 
 Build a rectangular tower with an odd width of 3–11 blocks, a depth of 3–11 and a height of 3–20. Put the controller at the centre of the bottom front edge, use tower frames for all other edges and tiered glass for the faces. Fill the interior with storage units, transfer units or air. The lowest glass tier limits which units contribute. Each ordinary storage unit adds capacity and 4 A of throughput at its voltage. Transfer units add throughput. Super units multiply storage or transfer. A tower supplies one tier above its highest effective ordinary unit, up to MAX.
 

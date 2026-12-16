@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 11 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -701,6 +701,20 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("wetware_tech")))
                 .duration(400)
                 .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("optical_data_holder"))
+                .inputItems(ExResearchMachines.RESEARCH_HOLDER)
+                .inputItems(GTOMachines.ADJUSTABLE_SEMI_REFLECTOR.asItem())
+                .inputItems(AEBlocks.LIGHT_DETECTOR.asItem())
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 3)
+                .inputItems(TagPrefix.wireFine, GTMaterials.UraniumRhodiumDinaquadide, 4)
+                .inputItems(GTMachines.AIR_SCRUBBER[GTValues.EV].asItem())
+                .inputItems(GTItems.SENSOR_UHV, 2)
+                .outputItems(ExResearchMachines.OPTICAL_DATA_HOLDER)
+                .inputFluids(GTMaterials.PCBCoolant, 1000)
+                .EUt(420)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
+                .duration(400)
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("intelligent_scanning_management_platform"))
                 .inputItems(RegistriesUtils.getItem("gtceu:hpca_bridge_component"))
                 .inputItems(GTOItems.NEURAL_MATRIX, 32)
@@ -732,6 +746,44 @@ final class AssemblyLineA {
                 .EUt(24576)
                 .addCondition(new ResearchCondition(ResearchNode.require("scanner_innovation")))
                 .duration(700)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("adjustable_semi_reflector"))
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_UHV.asItem())
+                .inputItems(TagPrefix.plate, GTMaterials.Germanium, 6)
+                .inputItems(TagPrefix.plate, GTOMaterials.QuartzFiberReinforcedSilica, 6)
+                .inputItems(GTOItems.NON_LINEAR_OPTICAL_LENS, 8)
+                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.NanoScaleSiliconCarbide, 8)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Iridium, 32)
+                .outputItems(GTOMachines.ADJUSTABLE_SEMI_REFLECTOR.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(7680)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
+                .duration(768)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("ray_beam_polarizer"))
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_UHV.asItem())
+                .inputItems(GTItems.FLUID_CELL, 2)
+                .inputItems(GTBlocks.FUSION_GLASS.asItem(), 4)
+                .inputItems(TagPrefix.rotor, GTMaterials.Darmstadtium, 2)
+                .inputItems(TagPrefix.rotor, GTMaterials.Neutronium, 2)
+                .inputItems(GTItems.COVER_FLUID_DETECTOR_ADVANCED, 4)
+                .outputItems(GTOMachines.RAY_BEAM_POLARIZER.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(7680)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
+                .duration(768)
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("beam_redirector"))
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_UHV.asItem())
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV, 2)
+                .inputItems(TagPrefix.spring, GTMaterials.Neutronium)
+                .inputItems(GTItems.SENSOR_UV, 2)
+                .inputItems(GTOItems.HIGHLY_REFLECTIVE_MIRROR, 8)
+                .outputItems(GTOMachines.BEAM_REDIRECTOR.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 1152)
+                .EUt(7680)
+                .addCondition(new ResearchCondition(ResearchNode.require("excitation_crystal_laser")))
+                .duration(768)
                 .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("excitation_crystal"))
                 .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_UHV.asItem())

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/beam_redirector",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

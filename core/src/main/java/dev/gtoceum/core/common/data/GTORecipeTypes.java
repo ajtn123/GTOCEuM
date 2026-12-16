@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/GTORecipeTypes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -974,7 +974,7 @@ public final class GTORecipeTypes {
             .register();
 
     public static final GTRecipeTypeEntry BEAM_POLARIZE_RECIPES = register("beam_polarize", DUMMY)
-            .setMaxIOSize(0, 0, 1, 0)
+            .setMaxIOSize(1, 0, 1, 0)
             .setSound(GTSoundEntries.MOTOR)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .register();

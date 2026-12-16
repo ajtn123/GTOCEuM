@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 72 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 66 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -246,6 +246,12 @@ final class Vanilla {
 
 
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uv_crystal_exciter"), new ItemStack(GTOMachines.CRYSTAL_EXCITER[GTValues.UV].asItem()), "ABA", "CDC", "ABA", 'A', CustomTags.UHV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTMaterials.Glowstone), 'C', GTItems.EMITTER_UV.asItem(), 'D', GTMachines.HULL[GTValues.UV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uhv_crystal_exciter"), new ItemStack(GTOMachines.CRYSTAL_EXCITER[GTValues.UHV].asItem()), "ABA", "CDC", "ABA", 'A', CustomTags.UEV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTMaterials.Iridium), 'C', GTItems.EMITTER_UHV.asItem(), 'D', GTMachines.HULL[GTValues.UHV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uev_crystal_exciter"), new ItemStack(GTOMachines.CRYSTAL_EXCITER[GTValues.UEV].asItem()), "ABA", "CDC", "ABA", 'A', CustomTags.UIV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTMaterials.Neutronium), 'C', GTItems.EMITTER_UEV.asItem(), 'D', GTMachines.HULL[GTValues.UEV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uiv_crystal_exciter"), new ItemStack(GTOMachines.CRYSTAL_EXCITER[GTValues.UIV].asItem()), "ABA", "CDC", "ABA", 'A', CustomTags.UXV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTOMaterials.Enderium), 'C', GTItems.EMITTER_UEV.asItem(), 'D', GTMachines.HULL[GTValues.UIV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uxv_crystal_exciter"), new ItemStack(GTOMachines.CRYSTAL_EXCITER[GTValues.UXV].asItem()), "ABA", "CDC", "ABA", 'A', CustomTags.OpV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTOMaterials.Vibranium), 'C', GTItems.EMITTER_UXV.asItem(), 'D', GTMachines.HULL[GTValues.UXV].asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("opv_crystal_exciter"), new ItemStack(GTOMachines.CRYSTAL_EXCITER[GTValues.OpV].asItem()), "ABA", "CDC", "ABA", 'A', CustomTags.MAX_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTOMaterials.Starmetal), 'C', GTItems.EMITTER_OpV.asItem(), 'D', GTMachines.HULL[GTValues.OpV].asItem());
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("opv_raybeam_generator"), new ItemStack(GTOMachines.BEAM_GENERATOR[GTValues.OpV].asItem()), "ABA", "CDC", "EFE", 'A', CustomTags.MAX_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTOMaterials.Starmetal), 'C', GTItems.EMITTER_OpV.asItem(), 'D', GTMachines.HULL[GTValues.OpV].asItem(), 'E', new MaterialEntry(TagPrefix.plate, GTOMaterials.Draconium), 'F', GTOBlocks.OPTICAL_RESONANCE_CHAMBER.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("uxv_raybeam_generator"), new ItemStack(GTOMachines.BEAM_GENERATOR[GTValues.UXV].asItem()), "ABA", "CDC", "EFE", 'A', CustomTags.OpV_CIRCUITS, 'B', new MaterialEntry(GTOTagPrefix.NANITES, GTOMaterials.Vibranium), 'C', GTItems.EMITTER_UXV.asItem(), 'D', GTMachines.HULL[GTValues.UXV].asItem(), 'E', new MaterialEntry(TagPrefix.plate, GTOMaterials.Vibranium), 'F', GTOBlocks.OPTICAL_RESONANCE_CHAMBER.asItem());

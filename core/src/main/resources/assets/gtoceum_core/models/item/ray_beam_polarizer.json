@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/ray_beam_polarizer",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

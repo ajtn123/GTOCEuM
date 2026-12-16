@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/adjustable_semi_reflector",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uv/side"
+  }
+}

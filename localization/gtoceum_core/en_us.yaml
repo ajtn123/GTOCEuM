@@ -115,6 +115,14 @@ gtoceum_core:
     unavailable: "%s × %s cannot be ordered automatically"
     wildcard: "Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes."
   beam:
+    direction: "Output: %s"
+    split: "Reflected: %s%%, transmitted: %s%%"
+    north: "North"
+    east: "East"
+    south: "South"
+    west: "West"
+    up: "Up"
+    down: "Down"
     required: "Beam %s–%s nm at intensity %s or higher"
   condition:
     galaxy: "Requires %s"

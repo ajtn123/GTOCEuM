@@ -480,6 +480,8 @@ def port(source, index, known):
                         'com.gregtechceu.gtceu.common.data.GTMachines.BUFFER[GTValues.LuV].asItem()')
     if source == 'HatchRecipe.java':
         text = text.replace('GTOMachines.TESSERACT_GENERATOR.asItem()', 'appeng.core.definitions.AEBlocks.INTERFACE.asItem()')
+    if source == 'OpticalRecipe.java':
+        text = text.replace('GTORecipeDataKeys.RAY_POLARIZATION, PI / 4', 'GTORecipeDataKeys.RAY_POLARIZATION, (float) (PI / 4)')
     if source == 'generated/PetrochemRecipes.java':
         text = text.replace('Material... cracked', 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... cracked')
         text = text.replace('cracked[0].getName()', 'cracked[0].get().getName()')

@@ -16,6 +16,10 @@ import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import net.minecraft.world.level.Level;
 import dev.gtoceum.core.common.machine.electric.beam.BeamAccessPartMachine;
+import dev.gtoceum.core.common.machine.electric.beam.AdjustableSemiReflector;
+import dev.gtoceum.core.common.machine.electric.beam.BeamRedirector;
+import dev.gtoceum.core.common.machine.electric.beam.BeamPolarizerMachine;
+import dev.gtoceum.core.common.machine.electric.beam.CrystalExciterMachine;
 import dev.gtoceum.core.common.machine.electric.beam.BeamGeneratorMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.CircuitAssemblyLineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.LaserComputationTestingPlatformMachine;
@@ -72,9 +76,43 @@ final class OpticalSamplingTest {
             helper.assertTrue(port.intensity(749, 751) == 0, "A solid obstruction must block the beam");
             helper.setBlock(origin.east(), GTOMachines.EXCITATION_CRYSTAL.get().getBlock());
             helper.assertTrue(port.intensity(749, 751) == 128, "An excitation crystal must transmit");
-            laser.setFrontFacing(Direction.WEST);
-            helper.assertTrue(port.intensity(749, 751) == 0, "A reversed generator cannot supply the hatch");
-            checkPlatform(helper);
+            var pump = origin.east().above();
+            helper.setBlock(pump, GTOMachines.CRYSTAL_EXCITER[GTValues.UV].get().getBlock());
+            var exciter = (CrystalExciterMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pump));
+            exciter.buffer.addEnergy(128 * 2048L);
+            var split = origin.east(2);
+            var second = split.south(2);
+            helper.setBlock(split, GTOMachines.ADJUSTABLE_SEMI_REFLECTOR.get().getBlock());
+            helper.setBlock(second, GTOMachines.BEAM_ACCESS_HATCH.get().getBlock());
+            var mirror = (AdjustableSemiReflector) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(split));
+            var receiver = (BeamAccessPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(second));
+            mirror.aim(Direction.SOUTH);
+            mirror.setPercent(25);
+            helper.assertTrue(receiver.intensity(749, 751) == 64 && port.intensity(749, 751) == 192 &&
+                    exciter.buffer.getEnergyStored() == 0, "Split one paid crystal pass between two receivers");
+            helper.setBlock(split, GTOMachines.BEAM_REDIRECTOR.get().getBlock());
+            var turn = (BeamRedirector) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(split));
+            turn.aim(Direction.SOUTH);
+            helper.assertTrue(receiver.intensity(749, 751) == 256 && port.intensity(749, 751) == 0,
+                    "Redirect all of the power without passing light ahead");
+            helper.setBlock(split.south(), GTOMachines.RAY_BEAM_POLARIZER.get().getBlock());
+            var polarizer = (BeamPolarizerMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(split.south()));
+            var angles = helper.getLevel().getServer().getRecipeManager().recipeMap()
+                    .byType(GTORecipeTypes.BEAM_POLARIZE_RECIPES.get());
+            helper.assertTrue(!angles.isEmpty(), "Polarizer selector recipe");
+            var angle = angles.iterator().next().value();
+            polarizer.importItems.setStackInSlot(0, IntCircuitBehaviour.stack(1));
+            polarizer.importFluids.setFluidInTank(0,
+                    com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(angle).getFirst().copy());
+            helper.runAfterDelay(6, () -> {
+                var light = receiver.signal(749, 751);
+                helper.assertTrue(light.power() == 128 && Math.abs(light.q()) < 0.001 && Math.abs(light.u() - 128) < 0.001,
+                        "Rotate polarization by 45 degrees without changing power " + light + " " + polarizer.getRecipeLogic().getStatus());
+                helper.setBlock(split, Blocks.AIR);
+                laser.setFrontFacing(Direction.WEST);
+                helper.assertTrue(port.intensity(749, 751) == 0, "A reversed generator cannot supply the hatch");
+                checkPlatform(helper);
+            });
         });
     }
 

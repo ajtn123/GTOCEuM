@@ -115,6 +115,14 @@ gtoceum_core:
     unavailable: "无法自动请求 %s × %s"
     wildcard: "将通配符单独设为处理样板的输入或输出。连接的机器提供匹配配方。"
   beam:
+    direction: "输出方向：%s"
+    split: "反射：%s%%，透射：%s%%"
+    north: "北"
+    east: "东"
+    south: "南"
+    west: "西"
+    up: "上"
+    down: "下"
     required: "光束 %s–%s nm，强度至少 %s"
   condition:
     galaxy: "需要位于%s"

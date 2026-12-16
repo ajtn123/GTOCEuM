@@ -201,6 +201,9 @@ def port():
         if field == 'COSMOS_SIMULATION_RECIPES':
             # Cosmic element plus the Eye's two startup gases.
             calls = [(key, '1, 120, 3, 24' if key == 'setMaxIOSize' else val) for key, val in calls]
+        if field == 'BEAM_POLARIZE_RECIPES':
+            # Modern represents the upstream selector as an item input.
+            calls = [(key, '1, 0, 1, 0' if key == 'setMaxIOSize' else val) for key, val in calls]
         if field == 'WORLD_DATA_SCANNER_RECIPES':
             # Planetary records use distinct selector circuits in addition to the data stick and dust.
             calls = [(key, '3, 1, 2, 0' if key == 'setMaxIOSize' else val) for key, val in calls]

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 28 machines, 114 builder calls and 4 other statements.
+// - Left out until what they use is ported: 24 machines, 122 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -170,12 +170,46 @@ public final class GTOMachines {
                     .register(),
             UV, UHV, UEV, UIV, UXV, OpV);
 
+    public static final MachineEntry<MachineDefinition> ADJUSTABLE_SEMI_REFLECTOR = machine("adjustable_semi_reflector", "可调节半透镜", AdjustableSemiReflector::new)
+            .tier(UV)
+            .recipeType(GTORecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier()
+            .noneRotation()
+            .renderer(() -> new MachineRenderer(GtoceumCore.id("block/semi_reflector")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition> BEAM_REDIRECTOR = machine("beam_redirector", "光束偏向器", BeamRedirector::new)
+            .tier(UV)
+            .recipeType(GTORecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier()
+            .noneRotation()
+            .renderer(() -> new MachineRenderer(GtoceumCore.id("block/redirector")))
+            .register();
+
     public static final MachineEntry<MachineDefinition> EXCITATION_CRYSTAL = machine("excitation_crystal", "激发晶体", ExcitationCrystal::new)
             .tier(UV)
             .recipeType(GTORecipeTypes.DUMMY_RECIPES)
             .noRecipeModifier()
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
+            .register();
+
+    public static final MachineEntry<MachineDefinition>[] CRYSTAL_EXCITER = registerTieredMachines("crystal_exciter", tier -> "%s晶体激发器%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]), CrystalExciterMachine::new,
+            (tier, builder) -> builder
+                    .recipeType(GTORecipeTypes.DUMMY_RECIPES)
+                    .noRecipeModifier()
+                    .noneRotation()
+                    .workableTieredHullRenderer(GtoceumCore.id("block/machines/crystal_exciter"))
+                    .register(),
+            UV, UHV, UEV, UIV, UXV, OpV);
+
+    public static final MachineEntry<MachineDefinition> RAY_BEAM_POLARIZER = machine("ray_beam_polarizer", "光束偏振器", BeamPolarizerMachine::new)
+            .tier(UV)
+            .langValue("Beam Polarizer")
+            .recipeType(GTORecipeTypes.BEAM_POLARIZE_RECIPES)
+            .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
+            .noneRotation()
+            .renderer(() -> new MachineRenderer(GtoceumCore.id("block/polarizer")))
             .register();
 
     public static final MachineEntry<MachineDefinition>[] LIGHTNING_ROD = registerTieredMachines(

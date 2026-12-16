@@ -332,6 +332,8 @@ def port(source, index, known):
         text = text.replace('blocks(GTOMachines.HEAT_HATCH.get())', 'machines(GTOMachines.HEAT_HATCH.get())')
         text = text.replace('.setPreviewCount(1)), abilities(HEAT_CONDUCTION))', '.setPreviewCount(1)))')
     if source == 'GTOMachines.java':
+        text = text.replace('.editableUI(SimpleNoEnergyMachine.EDITABLE_UI_CREATOR.apply(GTCEu.id("ray_beam_polarizer"), GTORecipeTypes.BEAM_POLARIZE_RECIPES))',
+                            '.ui(GTSingleblockMachinePanels.GENERAL_MACHINE)')
         text = text.replace('ExhaustFanMachine::new)', 'ExhaustFanMachine::new).abilities(PartAbility.MUFFLER)')
         text = text.replace('h -> new ParallelHatchPartMachine(h, -1)', 'InfiniteParallelHatch::new')
         text = text.replace('.abilities(PartAbility.IMPORT_ITEMS, GTOPartAbility.ITEMS_INPUT_BUS)',
