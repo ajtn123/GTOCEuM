@@ -60,11 +60,12 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
                 'classified.$ClassifiedRecipe', 'Temporary']
-# Namespaces of mods the pack does not have; statements naming them wait for those mods
-ABSENT_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
+# Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
+PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
+GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
                'farmersdelight', 'farmersrespite', 'sophisticatedbackpacks', 'sophisticatedstorage', 'computercraft',
                'sfm', 'gtmthings', 'torchmaster', 'apotheosis', 'ae2wtlib', 'deeperdarker'}
-ABSENT_RL = {'ad', 'bot', 'exbot', 'ars', 'fd', 'fr', 'sp'}
+GUARDED_RL = {'ad', 'bot', 'exbot', 'ars', 'fd', 'fr', 'sp'}
 # Classes that moved under another name
 RENAMED = {'net.minecraft.resources.ResourceLocation': 'net.minecraft.resources.Identifier'}
 CORE_PREFIXES = set(re.findall(r'public static (?:final )?\w+(?:<[^>]*>)? (\w+)\s*[=;]',
@@ -531,10 +532,13 @@ def port(source, index, known):
                                 f'dev.gtoceum.core.api.registry.CoreItems.{mob.upper()}_SAMPLE.asItem()')
             text = text.replace(f'"{mob}_spawn_egg"', f'"{mob}_sample"')
             text = text.replace(f'.inputItems(Items.{egg}_SPAWN_EGG.asItem())', f'.inputItems(Items.{loot}, 16)')
+    if source in ('classified/Incubator.java', 'classified/BiochemicalExtraction.java'):
+        text = text.replace('GTOOrganItems.tierOrgan(OrganType.HEART, OrganTier.SPROUT)', 'GTOItems.TIER_0_HEART')
     if source == 'classified/Incubator.java':
         text = text.replace('ModFluids.CRYO_FUEL.get()', '(net.minecraft.world.level.material.Fluid) dev.gtoceum.core.common.data.GTOFluids.CRYO_FUEL.getSource()')
     if source == 'classified/BiochemicalExtraction.java':
-        # Keep the guaranteed result and both original tag members. Organ upgrade items are not registered.
+        # Keep the guaranteed result and the heart used by the generator. Omit equipment-only byproducts.
+        text = text.replace('.chancedOutput(GTOItems.TIER_0_HEART,', '.chancedOutput(GTOItems.TIER_0_HEART.asItem(),')
         text = text.replace('Tags.HUMAN_EGG', 'net.minecraft.world.item.crafting.Ingredient.of(Items.VILLAGER_SPAWN_EGG, Items.WITCH_SPAWN_EGG)')
         text = re.sub(r'^ +\.chancedOutput\(GTOOrganItems\.tierOrgan\(.*\n', '', text, flags=re.M)
     if source == 'MachineRecipe.java':
@@ -714,6 +718,35 @@ def port(source, index, known):
     if 'RegistriesUtils.' in text:
         text = add_import(text, 'dev.gtoceum.core.utils.RegistriesUtils')
     text = port_recipe_ids(text)
+    if source in ('classified/RarityForge.java', 'classified/Assembler.java'):
+        # The salvage materials changed IDs. Purity still has six grades, with a distinct floor per gem.
+        materials = ('mysterious_scrap_metal', 'timeworn_fabric', 'luminous_crystal_shard',
+                     'arcane_sands', 'godforged_pearl')
+        for old, new in zip(('common', 'uncommon', 'rare', 'epic', 'mythic'), materials):
+            text = text.replace(f'"apotheosis:{old}_material"', f'"apotheosis:{new}"')
+        for name in (*materials, 'gem_dust', 'gem_fused_slate', 'gem_cutting_table',
+                     'sigil_of_rebirth', 'sigil_of_enhancement'):
+            text = text.replace(f'RegistriesUtils.getItem("apotheosis:{name}")',
+                                f'CoreRecipes.optionalItem("apotheosis:{name}")')
+        enabled = 'CoreRecipes.optionalItem("apotheosis:gem_dust") != null'
+        if source.endswith('/Assembler.java'):
+            text = re.sub(r'(ASSEMBLER_RECIPES\.recipeBuilder\(CoreRecipes\.id\("(?:[a-z]+_power_amplifiers|rarity_forge)"\)\))',
+                          rf'if ({enabled}) \1', text)
+            text = text.replace('RegistriesUtils.getItem("gtceu:double_steel_plate")', 'TagPrefix.plateDouble, GTMaterials.Steel')
+        else:
+            text = text.replace('public static void init() {', 'public static void init() {\n        if (CoreRecipes.optionalItem("apotheosis:gem_dust") == null) return;')
+            for old, new in (('iron', 'Iron'), ('wrought_iron', 'WroughtIron'), ('steel', 'Steel')):
+                text = text.replace(f'RegistriesUtils.getItem("gtceu:small_{old}_dust")', f'TagPrefix.dustSmall, GTMaterials.{new}')
+            text = text[:text.index('        Item[] MATERIAL = {')] + (
+                '        dev.gtoceum.core.api.recipe.GemUpgrades.register(gem);\n    }\n}\n')
+            text = re.sub(r'^import (?:static )?.*(?:PrimordialReconstructor|adventure\.Adventure|GTORecipeCategories).*;\n',
+                          '', text, flags=re.M)
+    if source == 'classified/Compressor.java':
+        # Magmatter disables automatic material recipes. Compact it at the same cost as SpaceTime.
+        compress = re.search(r'        COMPRESSOR_RECIPES\.recipeBuilder\(CoreRecipes\.id\("spacetime_block"\)\).*?\.save\(\);',
+                             text, flags=re.S)[0]
+        text = text.replace(compress, compress + '\n\n' + compress.replace('spacetime_block', 'magmatter_block')
+                            .replace('GTOMaterials.SpaceTime', 'GTOMaterials.Magmatter'))
     if source == 'classified/StellarForge.java':
         builder = 'STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("blazecube_plasma"))'
         gem = 'CoreRecipes.optionalItem("apotheosis:gem_dust")'
@@ -806,9 +839,9 @@ def port(source, index, known):
 def absent_mod(statement):
     """The absent mod a statement names, if any: in an ID, or as a string of its own, such as a mod argument."""
     for ns in re.findall(r'"(\w+)[:"]', statement):
-        if ns in ABSENT_MODS:
+        if ns in GUARDED_MODS:
             return ns
-    if (m := re.search(r'\bRLUtils\.(\w+)\(', statement)) and m.group(1) in ABSENT_RL:
+    if (m := re.search(r'\bRLUtils\.(\w+)\(', statement)) and m.group(1) in GUARDED_RL:
         return {'ad': 'ad_astra', 'bot': 'botania', 'exbot': 'extrabotany', 'ars': 'ars_nouveau',
                 'fd': 'farmersdelight', 'fr': 'farmersrespite', 'sp': 'sophisticatedbackpacks'}[m.group(1)]
     return None
@@ -884,16 +917,18 @@ def outer_ranges(ranges):
 
 
 def remove_absent_mods(ported):
-    """Removes the statements that name mods the pack does not have, innermost first."""
+    """Skip unadapted statements, innermost first. Guarded optional items survive standalone runs."""
     while True:
         source = Source(ported.text)
         hits = []
         for m in re.finditer(r'(?<!CoreRecipes\.optionalItem\()"(\w+)[:"]|\bRLUtils\.(\w+)\(', ported.text):
-            if (m.group(1) or '') in ABSENT_MODS or (m.group(2) or '') in ABSENT_RL:
+            if (m.group(1) or '') in GUARDED_MODS or (m.group(2) or '') in GUARDED_RL:
                 span = source.innermost(m.start())
                 mod = absent_mod(ported.text[span[0]:span[1]]) if span else None
                 if span and mod:
-                    hits.extend((s, f'mod {mod}, not in the pack') for s in removal(source, ported.text, m.start()))
+                    reason = (f'mod {mod}, integration deferred' if mod in PACK_INTEGRATIONS
+                              else f'mod {mod}, not in the pack')
+                    hits.extend((s, reason) for s in removal(source, ported.text, m.start()))
         if not hits:
             return
         spans = outer_ranges([h[0] for h in hits])

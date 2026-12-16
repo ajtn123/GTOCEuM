@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 21 machines, 125 builder calls and 4 other statements.
+// - Left out until what they use is ported: 21 machines, 121 builder calls and 4 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -180,6 +180,7 @@ public final class GTOMachines {
             .noRecipeModifier()
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/semi_reflector")))
+            .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
     public static final MachineEntry<MachineDefinition> BEAM_REDIRECTOR = machine("beam_redirector", "光束偏向器", BeamRedirector::new)
@@ -188,6 +189,7 @@ public final class GTOMachines {
             .noRecipeModifier()
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/redirector")))
+            .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
     public static final MachineEntry<MachineDefinition> EXCITATION_CRYSTAL = machine("excitation_crystal", "激发晶体", ExcitationCrystal::new)
@@ -196,6 +198,7 @@ public final class GTOMachines {
             .noRecipeModifier()
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
+            .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
     public static final MachineEntry<MachineDefinition>[] CRYSTAL_EXCITER = registerTieredMachines("crystal_exciter", tier -> "%s晶体激发器%s".formatted(GTOValues.VLVHCN[tier], VLVT[tier]), CrystalExciterMachine::new,
@@ -214,6 +217,7 @@ public final class GTOMachines {
             .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/polarizer")))
+            .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
     public static final MachineEntry<MachineDefinition>[] LIGHTNING_ROD = registerTieredMachines(

@@ -4,7 +4,9 @@ package dev.gtoceum.core.api.registry;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifierList;
@@ -19,6 +21,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -29,6 +33,7 @@ import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -286,6 +291,15 @@ public final class MultiblockBuilder {
         return this;
     }
 
+    public MultiblockBuilder recoveryStacks(BiFunction<WorkableMultiblockMachine, GTRecipe, ItemStack> recovery) {
+        builder.recipeRecovery(recovery);
+        return this;
+    }
+
+    public MultiblockBuilder recoveryStaticItems(Supplier<? extends ItemLike> item) {
+        return recoveryStacks((controller, recipe) -> new ItemStack(item.get()));
+    }
+
     public MultiblockBuilder noRecipeModifier() {
         noRecipeModifier = true;
         return this;
@@ -367,6 +381,11 @@ public final class MultiblockBuilder {
 
     public MultiblockBuilder appearanceBlock(Supplier<? extends Block> block) {
         return block(block);
+    }
+
+    public MultiblockBuilder blockProp(java.util.function.UnaryOperator<net.minecraft.world.level.block.state.BlockBehaviour.Properties> change) {
+        builder.block().properties(change::apply).register();
+        return this;
     }
 
     public MultiblockBuilder workableCasingRenderer(Identifier casing, Identifier overlay) {

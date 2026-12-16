@@ -7,10 +7,12 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 37 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 1 machine and 36 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
+
+import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -546,6 +548,7 @@ public final class MultiBlockC {
                             .where('R', controller(definition)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/cracking_unit"))
+            .recoveryStacks(MufflerRecovery::tinyDust)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_VAPOR_DEPOSITION = multiblock("chemical_vapor_deposition", "化学气相沉积系统",

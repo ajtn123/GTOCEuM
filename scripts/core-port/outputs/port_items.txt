@@ -163,6 +163,7 @@ src/main/resources/assets/gtoceum_core/items/ender_diamond.json
 src/main/resources/assets/gtoceum_core/items/energy_control_module_mk1.json
 src/main/resources/assets/gtoceum_core/items/energy_control_module_mk2.json
 src/main/resources/assets/gtoceum_core/items/energy_control_module_mk3.json
+src/main/resources/assets/gtoceum_core/items/energy_upgrade_module.json
 src/main/resources/assets/gtoceum_core/items/eschericia_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/essence.json
 src/main/resources/assets/gtoceum_core/items/essence_seed.json
@@ -170,6 +171,7 @@ src/main/resources/assets/gtoceum_core/items/essentia_matter.json
 src/main/resources/assets/gtoceum_core/items/etched_silicon_boule.json
 src/main/resources/assets/gtoceum_core/items/ev_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/ev_drone.json
+src/main/resources/assets/gtoceum_core/items/ev_power_amplifiers.json
 src/main/resources/assets/gtoceum_core/items/ev_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/exotic_chip.json
 src/main/resources/assets/gtoceum_core/items/exotic_circuit_board.json
@@ -234,6 +236,7 @@ src/main/resources/assets/gtoceum_core/items/hui_circuit_4.json
 src/main/resources/assets/gtoceum_core/items/hui_circuit_5.json
 src/main/resources/assets/gtoceum_core/items/hv_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/hv_drone.json
+src/main/resources/assets/gtoceum_core/items/hv_power_amplifiers.json
 src/main/resources/assets/gtoceum_core/items/hv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/hyper_stable_self_healing_adhesive.json
 src/main/resources/assets/gtoceum_core/items/hypercube.json
@@ -258,6 +261,7 @@ src/main/resources/assets/gtoceum_core/items/iron_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/iron_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/iv_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/iv_drone.json
+src/main/resources/assets/gtoceum_core/items/iv_power_amplifiers.json
 src/main/resources/assets/gtoceum_core/items/iv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/kevlar_fiber.json
 src/main/resources/assets/gtoceum_core/items/kinetic_matter.json
@@ -271,8 +275,10 @@ src/main/resources/assets/gtoceum_core/items/lithography_mask.json
 src/main/resources/assets/gtoceum_core/items/low_frequency_laser.json
 src/main/resources/assets/gtoceum_core/items/lubricant_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/luv_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/luv_power_amplifiers.json
 src/main/resources/assets/gtoceum_core/items/luv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/lv_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/lv_power_amplifiers.json
 src/main/resources/assets/gtoceum_core/items/lv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/machining_control_module_mk1.json
 src/main/resources/assets/gtoceum_core/items/machining_control_module_mk2.json
@@ -315,6 +321,7 @@ src/main/resources/assets/gtoceum_core/items/molybdenum_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/monazite_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/mutant_cardiomyocyte_cluster.json
 src/main/resources/assets/gtoceum_core/items/mv_4a_wireless_energy_receive_cover.json
+src/main/resources/assets/gtoceum_core/items/mv_power_amplifiers.json
 src/main/resources/assets/gtoceum_core/items/mv_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/nafion.json
 src/main/resources/assets/gtoceum_core/items/nanotube_spool.json
@@ -499,6 +506,7 @@ src/main/resources/assets/gtoceum_core/items/special_ceramics.json
 src/main/resources/assets/gtoceum_core/items/special_industrial_components_large.json
 src/main/resources/assets/gtoceum_core/items/special_industrial_components_medium.json
 src/main/resources/assets/gtoceum_core/items/special_industrial_components_small.json
+src/main/resources/assets/gtoceum_core/items/speed_upgrade_module.json
 src/main/resources/assets/gtoceum_core/items/spirit_bone.json
 src/main/resources/assets/gtoceum_core/items/spirit_bone_fragment.json
 src/main/resources/assets/gtoceum_core/items/spools_jumbo.json
@@ -533,6 +541,7 @@ src/main/resources/assets/gtoceum_core/items/tcetiedandelions.json
 src/main/resources/assets/gtoceum_core/items/tcetieseaweedextract.json
 src/main/resources/assets/gtoceum_core/items/temporal_matter.json
 src/main/resources/assets/gtoceum_core/items/tetrahedrite_vein_essence.json
+src/main/resources/assets/gtoceum_core/items/tier_0_heart.json
 src/main/resources/assets/gtoceum_core/items/time_dilation_containment_unit.json
 src/main/resources/assets/gtoceum_core/items/timepiece.json
 src/main/resources/assets/gtoceum_core/items/top_quark_releasing_catalyst.json
@@ -1108,6 +1117,7 @@ src/main/resources/assets/gtoceum_core/models/item/tcetiedandelions.json
 src/main/resources/assets/gtoceum_core/models/item/tcetieseaweedextract.json
 src/main/resources/assets/gtoceum_core/models/item/temporal_matter.json
 src/main/resources/assets/gtoceum_core/models/item/tetrahedrite_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/tier_0_heart.json
 src/main/resources/assets/gtoceum_core/models/item/time_dilation_containment_unit.json
 src/main/resources/assets/gtoceum_core/models/item/timepiece.json
 src/main/resources/assets/gtoceum_core/models/item/top_quark_releasing_catalyst.json
@@ -1180,4 +1190,5 @@ src/main/resources/data/gtceu/tags/item/crafting_tools/wire_cutter.json
 src/main/resources/data/gtceu/tags/item/crafting_tools/wrench.json
 src/main/resources/data/gtoceum_core/tags/item/algae.json
 src/main/resources/data/gtoceum_core/tags/item/algae_fiber.json
+src/main/resources/data/gtoceum_core/tags/item/organ_heart.json
 src/main/resources/data/gtoceum_core/tags/item/vein_essence.json

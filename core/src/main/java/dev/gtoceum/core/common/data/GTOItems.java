@@ -15,15 +15,14 @@
 //   AffixCanvas: AFFIX_CANVAS.
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
-//   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, LV_POWER_AMPLIFIERS, MV_POWER_AMPLIFIERS, HV_POWER_AMPLIFIERS,
-//     EV_POWER_AMPLIFIERS, IV_POWER_AMPLIFIERS, LUV_POWER_AMPLIFIERS, CREATIVE_POWER_AMPLIFIER, RAIN_FILM,
-//     HEAT_INTERFACE, HEAT_DETECTOR_COVER, STEAM_PUMP, WIRELESS_CHARGER_COVER, TIME_TWISTER, PATTERN_MODIFIER_PRO,
-//     GRASS_HARVESTER, COORDINATE_CARD, COVER_INSPECTOR, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, WREATH,
-//     PALM_SIZED_BANK, PATTERN_BUFFER_UPGRADER0, PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2,
-//     STORAGE_ACCESSOR_REPLACER0, STORAGE_ACCESSOR_REPLACER1, STORAGE_ACCESSOR_REPLACER2, TRAVEL_STAFF,
-//     DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR, DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER,
-//     STOPGAP_MEASURES, MAGNETIZED_GOLDEN_CARROT, MAGNETIZED_GOLDEN_APPLE, MAGNETIZED_GUANYIN_SOIL,
-//     MAGNETIZED_MANA_COOKIE, MAGNETIZED_ENCHANTED_GOLDEN_APPLE, MAGNETIZED_GOLDEN_MELON_SLICE.
+//   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, HEAT_INTERFACE,
+//     HEAT_DETECTOR_COVER, STEAM_PUMP, WIRELESS_CHARGER_COVER, TIME_TWISTER, PATTERN_MODIFIER_PRO, GRASS_HARVESTER,
+//     COORDINATE_CARD, COVER_INSPECTOR, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, WREATH, PALM_SIZED_BANK,
+//     PATTERN_BUFFER_UPGRADER0, PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0,
+//     STORAGE_ACCESSOR_REPLACER1, STORAGE_ACCESSOR_REPLACER2, TRAVEL_STAFF, DIMENSION_SCEPTER,
+//     ME_WIRELESS_MACHINE_CONFIGURATOR, DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER, STOPGAP_MEASURES,
+//     MAGNETIZED_GOLDEN_CARROT, MAGNETIZED_GOLDEN_APPLE, MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_MANA_COOKIE,
+//     MAGNETIZED_ENCHANTED_GOLDEN_APPLE, MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
 //   HeatInsulationArmorItem: HEAT_INSULATION_HELMET, HEAT_INSULATION_CHESTPLATE, HEAT_INSULATION_LEGGINGS,
@@ -43,7 +42,6 @@
 //     SPACE_QUARKTECH_CHESTPLATE, SPACE_ADVANCED_QUARKTECH_CHESTPLATE.
 //   StorageComponentItem (registerStorageComponentItem): CELL_COMPONENT_1M, CELL_COMPONENT_4M, CELL_COMPONENT_16M,
 //     CELL_COMPONENT_64M, CELL_COMPONENT_256M.
-//   UpgradeModuleItem: SPEED_UPGRADE_MODULE, ENERGY_UPGRADE_MODULE.
 //   WFTMenu.WFTItem: WIRELESS_WFT.
 //   WRTMenu.WRTItem: WIRELESS_WRT.
 //   WardenArmorComponentItem: WARDEN_QUARKTECH_HELMET, WARDEN_QUARKTECH_CHESTPLATE, WARDEN_QUARKTECH_LEGGINGS,
@@ -79,6 +77,7 @@ public final class GTOItems {
 
     public static void init() {}
 
+    public static final ItemEntry<Item> TIER_0_HEART = item("tier_0_heart");
     public static final ItemEntry<Item> REINFORCED_ECHO_SHARD = item("reinforced_echo_shard");
     public static final ItemEntry<Item> PULSATING_CRYSTAL = item("pulsating_crystal");
     public static final ItemEntry<Item> VIBRANT_CRYSTAL = item("vibrant_crystal");
@@ -114,6 +113,12 @@ public final class GTOItems {
     public static final ItemEntry<ComponentItem> ULV_ROBOT_ARM = dev.gtoceum.core.api.registry.CoreItems.ulvCover("ulv_robot_arm");
     public static final ItemEntry<Item> ULV_ELECTRIC_MOTOR = item("ulv_electric_motor");
     public static final ItemEntry<Item> ULV_ELECTRIC_PISTON = item("ulv_electric_piston");
+    public static final ItemEntry<ComponentItem> LV_POWER_AMPLIFIERS = amplifier("lv_power_amplifiers", GTValues.LV);
+    public static final ItemEntry<ComponentItem> MV_POWER_AMPLIFIERS = amplifier("mv_power_amplifiers", GTValues.MV);
+    public static final ItemEntry<ComponentItem> HV_POWER_AMPLIFIERS = amplifier("hv_power_amplifiers", GTValues.HV);
+    public static final ItemEntry<ComponentItem> EV_POWER_AMPLIFIERS = amplifier("ev_power_amplifiers", GTValues.EV);
+    public static final ItemEntry<ComponentItem> IV_POWER_AMPLIFIERS = amplifier("iv_power_amplifiers", GTValues.IV);
+    public static final ItemEntry<ComponentItem> LUV_POWER_AMPLIFIERS = amplifier("luv_power_amplifiers", GTValues.LuV);
     public static final ItemEntry<Item> AIR_VENT = item("air_vent");
     public static final ItemEntry<Item> COMMAND_WAND = builder("command_wand")
             .properties(p -> p.stacksTo(1)).register();
@@ -650,6 +655,8 @@ public final class GTOItems {
     public static final ItemEntry<Item> SPIRIT_BONE = item("spirit_bone");
     public static final ItemEntry<Item> DRAGON_BONE = item("dragon_bone");
     public static final ItemEntry<Item> CHITIN = item("chitin");
+    public static final ItemEntry<Item> SPEED_UPGRADE_MODULE = upgrade("speed_upgrade_module", true);
+    public static final ItemEntry<Item> ENERGY_UPGRADE_MODULE = upgrade("energy_upgrade_module", false);
     public static final ItemEntry<Item> DISPOSABLE_FILE = item("disposable_file");
     public static final ItemEntry<Item> DISPOSABLE_WRENCH = item("disposable_wrench");
     public static final ItemEntry<Item> DISPOSABLE_CROWBAR = item("disposable_crowbar");

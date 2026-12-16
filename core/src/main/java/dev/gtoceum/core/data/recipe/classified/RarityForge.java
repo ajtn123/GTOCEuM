@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/RarityForge.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -38,14 +38,76 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.RARITY_FORGE_RECIPES;
 final class RarityForge {
 
     public static void init() {
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") == null) return;
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("gem_dust"))
+                .inputItems(TagUtils.createCItemTag("flawless_gems"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_fused_slate"), 1)
+                .outputItems(CoreRecipes.optionalItem("apotheosis:gem_dust"), 2)
+                .EUt(32)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("common_material"))
+                .inputItems(TagPrefix.dustSmall, GTMaterials.Iron)
+                .inputItems(TagPrefix.dustSmall, GTMaterials.WroughtIron)
+                .inputItems(TagPrefix.dustSmall, GTMaterials.Steel)
+                .outputItems(CoreRecipes.optionalItem("apotheosis:mysterious_scrap_metal"))
+                .EUt(128)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("uncommon_material"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:mysterious_scrap_metal"), 4)
+                .inputItems(Items.LEATHER.asItem())
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_dust"))
+                .outputItems(CoreRecipes.optionalItem("apotheosis:timeworn_fabric"))
+                .EUt(32)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("rare_material"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:timeworn_fabric"), 4)
+                .inputItems(TagPrefix.gem, GTMaterials.Amethyst)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_dust"))
+                .outputItems(CoreRecipes.optionalItem("apotheosis:luminous_crystal_shard"))
+                .EUt(128)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("epic_material"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:luminous_crystal_shard"), 4)
+                .inputItems(Items.PRISMARINE_CRYSTALS.asItem())
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_dust"))
+                .outputItems(CoreRecipes.optionalItem("apotheosis:arcane_sands"))
+                .EUt(512)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("mythic_material"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:arcane_sands"), 4)
+                .inputItems(AEItems.FLUIX_PEARL.asItem())
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_dust"))
+                .outputItems(CoreRecipes.optionalItem("apotheosis:godforged_pearl"))
+                .EUt(2048)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("speed_upgrade_module"))
+                .inputItems(GTOItems.LV_POWER_AMPLIFIERS)
+                .inputItems(TagPrefix.gem, GTOMaterials.Fluix)
+                .outputItems(GTOItems.SPEED_UPGRADE_MODULE)
+                .EUt(32)
+                .duration(400)
+                .save(CoreRecipes.output());
 
-
-
-
-
-
+        RARITY_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("energy_upgrade_module"))
+                .inputItems(GTOItems.LV_POWER_AMPLIFIERS)
+                .inputItems(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED.asItem())
+                .outputItems(GTOItems.ENERGY_UPGRADE_MODULE)
+                .EUt(32)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         String[] gem = {
                 "core/guardian",
@@ -69,10 +131,6 @@ final class RarityForge {
                 "the_end/mageslayer",
         };
 
-
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < gem.length; j++) {
-            }
-        }
+        dev.gtoceum.core.api.recipe.GemUpgrades.register(gem);
     }
 }

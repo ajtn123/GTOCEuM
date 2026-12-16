@@ -30,6 +30,23 @@ import net.neoforged.neoforge.fluids.FluidStack;
 final class OscillationTest {
     static void check(GameTestHelper helper) {
         var level = helper.getLevel();
+        var inventory = level.getServer().getRecipeManager();
+        var cap = com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability.CAP;
+        for (String id : new String[] {"biochemical_extraction/tier_0_heart", "biochemical_extraction/tier_0_heart1",
+                "incubator/bio_cardiomyocyte_cluster", "compressor/magmatter_block", "assembly_line/bio_oscillation_generator"}) {
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, GtoceumCore.id(id));
+            var recipe = (com.gregtechceu.gtceu.api.recipe.GTRecipe) inventory.byKey(key).orElseThrow(() -> new AssertionError(id)).value();
+            if (id.startsWith("biochemical_extraction")) {
+                helper.assertTrue(RecipeHelper.getOutputItems(recipe).getFirst().is(GTOItems.TIER_0_HEART.asItem())
+                        && recipe.getInputContents(cap).getFirst().chance() == 0, "Reusable spawn egg for " + id);
+            } else if (id.startsWith("incubator")) {
+                helper.assertTrue(RecipeHelper.getInputItems(recipe).stream().anyMatch(stack ->
+                                stack.is(GTOItems.TIER_0_HEART.asItem()) && stack.getCount() == 1024)
+                        && recipe.getOutputContents(cap).getFirst().chance() == 300, "Original first cluster cost and chance");
+            } else if (id.startsWith("compressor")) {
+                helper.assertTrue(RecipeHelper.getInputItems(recipe).getFirst().getCount() == 9, "Nine ingots per block");
+            }
+        }
         var machine = (BioOscillationGenerator) MachinePortTest.form(helper,
                 GeneratorMultiblock.BIO_OSCILLATION_GENERATOR.get(), new BlockPos(30, 6, 27));
         helper.assertTrue(machine.isFormed(), "Generator structure " + machine.getDefaultPatternState().getErrors());

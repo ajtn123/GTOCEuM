@@ -234,6 +234,11 @@ public final class GTOMachineBuilder {
         return this;
     }
 
+    public GTOMachineBuilder blockProp(java.util.function.UnaryOperator<net.minecraft.world.level.block.state.BlockBehaviour.Properties> change) {
+        builder.block().properties(change::apply).register();
+        return this;
+    }
+
     public GTOMachineBuilder workableCasingRenderer(Identifier casing, Identifier overlays) {
         hasModel = true;
         builder.workableCasingModel(casing, overlays);

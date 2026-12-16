@@ -144,6 +144,8 @@ def port():
         tags.setdefault(gt_tags[constant.removeprefix('CustomTags.')], []).append(item_id)
 
     # Deeper and Darker is absent. Preserve the intermediate shared by its replacement recipes.
+    # A normal-preset crafting component. The organ equipment UI is outside this registry.
+    declare('TIER_0_HEART', 'tier_0_heart', 'item("tier_0_heart")')
     declare('REINFORCED_ECHO_SHARD', 'reinforced_echo_shard', 'item("reinforced_echo_shard")')
     for typ, field, init in statements(source):
         if init.startswith('registerTieredCover(') and field.startswith('WIRELESS_ENERGY_RECEIVE_COVER_'):
@@ -152,6 +154,18 @@ def port():
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue
         helper, args, chain = call(init)
+        if field.endswith('_POWER_AMPLIFIERS'):
+            item_id = string(args[0])
+            ids.append(item_id)
+            tier = field.split('_')[0].replace('LUV', 'LuV')
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'amplifier("{item_id}", GTValues.{tier});')
+            continue
+        if typ == 'UpgradeModuleItem':
+            item_id = string(args[0])
+            speed = str(field == 'SPEED_UPGRADE_MODULE').lower()
+            declare(field, item_id, f'upgrade("{item_id}", {speed})')
+            continue
         if helper == 'registerRotor':
             item_id = string(args[0])
             ids.append(item_id)
@@ -284,6 +298,13 @@ def resources(ids, tags):
     out = Outputs(CORE, 'port_items')
     ported = set(ids)
     for item_id in ids:
+        if item_id.endswith('_power_amplifiers') or item_id in ('speed_upgrade_module', 'energy_upgrade_module'):
+            if item_id.endswith('_power_amplifiers'):
+                icon = 'gtceu:item/' + item_id.split('_')[0] + '_voltage_coil'
+            else:
+                icon = 'ae2:item/' + ('speed_card' if item_id.startswith('speed') else 'energy_card')
+            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': icon}})
+            continue
         if item_id == 'reinforced_echo_shard' or item_id in (
                 'ulv_robot_arm', 'ulv_electric_pump', 'ulv_fluid_regulator', 'ulv_conveyor_module',
                 'ulv_electric_motor', 'ulv_electric_piston'):
@@ -332,6 +353,8 @@ def resources(ids, tags):
         if not model.exists():
             continue  # a hand-made GTOCore model, which waits for GTO's answer about its assets
         text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
+        if item_id == 'tier_0_heart':
+            text = text.replace(f'{NS}:item/organ/part/heart/tier0', 'minecraft:item/heart_of_the_sea')
         if item_id == 'optical_data_stick':
             text = text.replace(f'{NS}:item/optical_data_stick', 'gtceu:item/data_stick')
         if item_id == 'data_disc':

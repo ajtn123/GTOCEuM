@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 7 machines and 44 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 7 machines and 43 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -429,6 +429,7 @@ public final class MultiBlockG {
                     .laserTooltips()
                     .upgradable()
                     .block(() -> ProcessingArrayMachine.getCasingState(tier))
+                    .blockProp(p -> p.noOcclusion().isViewBlocking((state, level, pos) -> false))
                     .shape(Shapes.box(0.001, 0.001, 0.001, 0.999, 0.999, 0.999))
                     .structure(definition -> Structure
                             .root(MultiBlockFileReader.piece(definition.getName()).build())

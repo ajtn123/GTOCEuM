@@ -85,6 +85,11 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  upgrade:
+    amplifier: "速度最高提升至 %s 倍，EU/t 按比例提高。每台电力机器限装一个。"
+    capped: "升级已达到上限"
+    levels: "需要 10 级。每次最多消耗 30,970 点经验。"
+    result: "耗时 %s%% • 每刻耗电 %s%%"
   oscillator:
     status: "排出阈值 %s%% • 剩余 %s%% • 点数 %s • 增幅剩余 %s 刻"
     intensity: "电刺激强度 %s%%"

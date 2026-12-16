@@ -7,8 +7,10 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 67 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 62 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
+
+import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -332,6 +334,7 @@ public final class MultiBlockD {
                             .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.COLD_ICE_FREEZER_ATOMIZATION))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/cold_ice_casing"), GTCEu.id("block/multiblock/vacuum_freezer"))
+            .recoveryStacks((m, r) -> ChemicalHelper.get(TagPrefix.dust, GTMaterials.Ice))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BEDROCK_DRILLING_RIG = multiblock("bedrock_drilling_rig", "基岩钻机", BedrockDrillingRigMachine::new)
@@ -489,6 +492,7 @@ public final class MultiBlockD {
                             .where('D', machines(GTOMachines.GRIND_BALL_HATCH.get())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/inconel_625_casing"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .recoveryStacks(MufflerRecovery::first)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_ACTIVATOR = multiblock("neutron_activator", "中子活化器", NeutronActivatorMachine::new)
@@ -737,7 +741,8 @@ public final class MultiBlockD {
                                 .wherePart('D', casing.or(abilities(IMPORT_FLUIDS).setPreviewCount(16))
                                         .or(abilities(EXPORT_FLUIDS).setPreviewCount(16))
                                         .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
-                                        .or(abilities(INPUT_LASER).setMaxGlobalLimited(16, 16)))
+                                        .or(abilities(INPUT_LASER).setMaxGlobalLimited(16, 16))
+                                        .or(abilities(GTOPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1)))
                                 .where('E', casing)
                                 .where('F', GTOPredicates.frame(GTMaterials.NaquadahAlloy))
                                 .where('G', blocks(GTOBlocks.STRENGTHEN_THE_BASE_BLOCK.get()))
@@ -848,7 +853,9 @@ public final class MultiBlockD {
                                 .where(namespace(5, '['), blocks(GTOBlocks.ACCELERATOR_MAGNETIC_CONSTRAINED_RAIL_CASING.get()))
                                 .where(namespace(5, '\\'), blocks(GTOBlocks.RESTRAINT_DEVICE.get()))
                                 .where(namespace(KUANGBIAO_CROSS_RECIPE, 'A'), blocks(GTBlocks.FUSION_CASING.get()))
-                                .where(namespace(KUANGBIAO_CROSS_RECIPE, 'B'), blocks(GTBlocks.FUSION_CASING.get()))
+                                .where(namespace(KUANGBIAO_CROSS_RECIPE, 'B'), blocks(GTBlocks.FUSION_CASING.get())
+                                        .or(abilities(THREAD_HATCH).setMaxGlobalLimited(1))
+                                        .or(abilities(GTOPartAbility.OVERCLOCK_HATCH).setMaxGlobalLimited(1)))
                                 .where(namespace(KUANGBIAO_CROSS_RECIPE, 'C'), blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
                                 .where(namespace(KUANGBIAO_CROSS_RECIPE, 'D'), blocks(GTBlocks.COMPUTER_CASING.get()))
                                 .where(namespace(KUANGBIAO_CROSS_RECIPE, 'E'), blocks(GTOBlocks.MACHINING_CONTROL_CASING_MK2.get()))

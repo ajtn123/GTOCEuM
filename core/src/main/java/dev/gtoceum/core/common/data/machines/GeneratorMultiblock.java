@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 17 builder calls and 4 other statements. docs/core-port-machines.md lists
+// - Left out until what they use is ported: 14 builder calls and 4 other statements. docs/core-port-machines.md lists
 //   them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -328,6 +328,7 @@ public final class GeneratorMultiblock {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.ADVANCED_HYPER_REACTOR_RECIPES)
             .generator()
+            .overclock(ProductionModifiers.HYPER)
             .block(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("advanced_hyper_reactor").build())
@@ -342,11 +343,11 @@ public final class GeneratorMultiblock {
                             .where('G', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
                             .where('H', blocks(GTOBlocks.HYPER_CORE.get()))
                             .wherePart('a', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get())
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1))
+                                    .or(abilities(IMPORT_FLUIDS).setPreviewCount(1).setMaxGlobalLimited(1))
                                     .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1))
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
-                                    .or(abilities(OUTPUT_LASER).setMaxGlobalLimited(1))))
+                                    .or(abilities(OUTPUT_LASER).setPreviewCount(1).setMaxGlobalLimited(1))))
                     .build())
             .hasTESR(true)
             .register();
@@ -355,6 +356,7 @@ public final class GeneratorMultiblock {
             .allRotation()
             .recipeTypes(GTORecipeTypes.HYPER_REACTOR_RECIPES)
             .generator()
+            .overclock(ProductionModifiers.HYPER)
             .block(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING)
             .structure(definition -> Structure
                     .root(Piece.start(RIGHT, UP, BACK)
@@ -392,11 +394,11 @@ public final class GeneratorMultiblock {
                             .where('H', blocks(GTOBlocks.HYPER_CORE.get()))
                             .where('I', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
                             .wherePart('a', blocks(GTOBlocks.ENHANCE_HYPER_MECHANICAL_CASING.get())
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
+                                    .or(abilities(IMPORT_FLUIDS).setPreviewCount(1).setMaxGlobalLimited(2))
                                     .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1))
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
-                                    .or(abilities(OUTPUT_LASER).setMaxGlobalLimited(1))))
+                                    .or(abilities(OUTPUT_LASER).setPreviewCount(1).setMaxGlobalLimited(1))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/enhance_hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
@@ -406,6 +408,7 @@ public final class GeneratorMultiblock {
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .generator()
             .block(GTBlocks.CASING_STEEL_SOLID)
+            .blockProp(p -> p.noOcclusion().isViewBlocking((state, level, pos) -> false))
             .shape(Shapes.box(0.001, 0.001, 0.001, 0.999, 0.999, 0.999))
             .structure(definition -> Structure
                     .root(Piece.start(LEFT, UP, FRONT)

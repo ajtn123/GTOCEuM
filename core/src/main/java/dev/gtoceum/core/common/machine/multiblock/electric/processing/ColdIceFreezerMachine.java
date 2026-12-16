@@ -5,8 +5,7 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's custom parallel multiblock for GregTech Modern
 //   8, with its definition's modifiers (64 parallels at half the duration, GregTech's overclock) in the machine and
-//   a recipe logic that waits while there is too little ice. GTOLib's upgrade and power amplifier modifiers are not
-//   ported.
+//   a recipe logic that waits while there is too little ice. GregTech handles upgrades and power amplifiers.
 // - Atomization condensation requires a formed extension.
 package dev.gtoceum.core.common.machine.multiblock.electric.processing;
 

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/Incubator.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -755,6 +755,16 @@ final class Incubator {
                 .EUt(495000)
                 .duration(1280)
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
+                .save(CoreRecipes.output());
+        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("bio_cardiomyocyte_cluster"))
+                .inputItems(GTItems.STEM_CELLS, 16)
+                .inputItems(GTOItems.BIOLOGICAL_CELLS, 4)
+                .inputItems(GTOItems.TIER_0_HEART, 1024)
+                .chancedOutput(new ItemStack(GTOItems.BIO_CARDIOMYOCYTE_CLUSTER.asItem()), 300)
+                .inputFluids(GTMaterials.Mutagen, 1000)
+                .addData(GTORecipeDataKeys.FILTER_CASING, 2)
+                .EUt(32768)
+                .duration(600)
                 .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("mutant_cardiomyocyte_cluster"))

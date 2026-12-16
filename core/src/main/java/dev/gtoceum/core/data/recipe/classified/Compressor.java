@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/Compressor.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -32,6 +32,13 @@ final class Compressor {
         COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_block"))
                 .inputItems(TagPrefix.ingot, GTOMaterials.SpaceTime, 9)
                 .outputItems(TagPrefix.block, GTOMaterials.SpaceTime)
+                .EUt(2013265920)
+                .duration(3000)
+                .save(CoreRecipes.output());
+
+        COMPRESSOR_RECIPES.recipeBuilder(CoreRecipes.id("magmatter_block"))
+                .inputItems(TagPrefix.ingot, GTOMaterials.Magmatter, 9)
+                .outputItems(TagPrefix.block, GTOMaterials.Magmatter)
                 .EUt(2013265920)
                 .duration(3000)
                 .save(CoreRecipes.output());

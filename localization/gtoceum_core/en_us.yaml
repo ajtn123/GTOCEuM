@@ -85,6 +85,11 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  upgrade:
+    amplifier: "Up to %s× speed at proportionally higher EU/t. One per electric machine."
+    capped: "This upgrade is at its limit"
+    levels: "Requires level 10. Each use spends up to 30,970 XP."
+    result: "Duration %s%% • EU/t %s%%"
   oscillator:
     status: "Drain at %s%% • Remaining %s%% • Points %s • Boost %s ticks"
     intensity: "Stimulation intensity %s%%"

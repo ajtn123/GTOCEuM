@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 49 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 42 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -122,11 +122,65 @@ final class Assembler {
                 .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_power_amplifiers"))
+                .inputItems(TagPrefix.plate, GTMaterials.Iron, 8)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:luminous_crystal_shard"), 16)
+                .inputItems(GTItems.VOLTAGE_COIL_ULV)
+                .outputItems(GTOItems.LV_POWER_AMPLIFIERS)
+                .circuitMeta(14)
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_power_amplifiers"))
+                .inputItems(TagPrefix.plate, GTMaterials.Aluminium, 8)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:arcane_sands"), 16)
+                .inputItems(GTItems.VOLTAGE_COIL_LV)
+                .outputItems(GTOItems.MV_POWER_AMPLIFIERS)
+                .circuitMeta(14)
+                .EUt(120)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_power_amplifiers"))
+                .inputItems(TagPrefix.plate, GTMaterials.StainlessSteel, 8)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:godforged_pearl"), 16)
+                .inputItems(GTItems.VOLTAGE_COIL_MV)
+                .outputItems(GTOItems.HV_POWER_AMPLIFIERS)
+                .circuitMeta(14)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_power_amplifiers"))
+                .inputItems(TagPrefix.plate, GTMaterials.Titanium, 8)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:sigil_of_enhancement"), 16)
+                .inputItems(GTItems.VOLTAGE_COIL_HV)
+                .outputItems(GTOItems.EV_POWER_AMPLIFIERS)
+                .circuitMeta(14)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_power_amplifiers"))
+                .inputItems(TagPrefix.plate, TungstenSteel, 8)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:sigil_of_enhancement"), 32)
+                .inputItems(GTItems.VOLTAGE_COIL_EV)
+                .outputItems(GTOItems.IV_POWER_AMPLIFIERS)
+                .circuitMeta(14)
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("luv_power_amplifiers"))
+                .inputItems(TagPrefix.plate, RhodiumPlatedPalladium, 8)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:sigil_of_enhancement"), 64)
+                .inputItems(GTItems.VOLTAGE_COIL_IV)
+                .outputItems(GTOItems.LUV_POWER_AMPLIFIERS)
+                .circuitMeta(14)
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         // Infinite spray can — unique recipe id / output; no other assembler recipe yields this item.
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("infinite_spray_can"))
@@ -3550,6 +3604,20 @@ final class Assembler {
 
 
 
+        if (CoreRecipes.optionalItem("apotheosis:gem_dust") != null) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("rarity_forge"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:gem_cutting_table"))
+                .inputItems(CoreRecipes.optionalItem("apotheosis:sigil_of_rebirth"), 6)
+                .inputItems(CoreRecipes.optionalItem("apotheosis:sigil_of_enhancement"), 4)
+                .inputItems(TagPrefix.wireGtQuadruple, GTOMaterials.PulsatingAlloy, 16)
+                .inputItems(GTItems.VOLTAGE_COIL_ULV, 8)
+                .inputItems(GTOItems.ULV_CONVEYOR_MODULE, 4)
+                .inputItems(GTOItems.ULV_ROBOT_ARM, 4)
+                .inputItems(CustomTags.ULV_CIRCUITS, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Steel, 8)
+                .outputItems(MultiBlockG.RARITY_FORGE.asItem())
+                .EUt(7)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("wireless_dimension_repeater"))
                 .inputItems(MultiBlockG.WIRELESS_ENERGY_SUBSTATION.asItem())

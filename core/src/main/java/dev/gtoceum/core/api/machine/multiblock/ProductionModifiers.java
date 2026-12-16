@@ -5,10 +5,16 @@
 package dev.gtoceum.core.api.machine.multiblock;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 
@@ -65,6 +71,53 @@ public final class ProductionModifiers {
     }
 
     public static final RecipeModifier SWARM = (machine, recipe) -> duration(0.05);
+
+    public static final RecipeModifier SCANNING = (machine, recipe) -> duration(0.75);
+
+    /** Reserve one extra mB per boosted operation after scaling the base fuel. Never drain a quoted recipe. */
+    public static final RecipeModifier HYPER = (machine, recipe) -> {
+        var controller = (ElectricMultiblockMachine) machine;
+        long rate = recipe.getOutputEUt().getTotalEU();
+        long capacity = controller.getMaxVoltage();
+        if (rate <= 0 || rate > capacity) return ModifierFunction.NULL;
+        boolean advanced = recipe.recipeType == GTORecipeTypes.ADVANCED_HYPER_REACTOR_RECIPES.get();
+        MaterialRegistryEntry plasma = null;
+        int limit = 16;
+        if (advanced) {
+            if (hasPlasma(controller, GTOMaterials.DenseNeutron)) plasma = GTOMaterials.DenseNeutron;
+            else if (hasPlasma(controller, GTOMaterials.Starmetal)) {
+                plasma = GTOMaterials.Starmetal;
+                limit = 8;
+            }
+        } else {
+            var candidate = reactorPlasma(rate);
+            if (candidate != null && hasPlasma(controller, candidate)) plasma = candidate;
+        }
+        if (plasma == null) return ModifierFunction.IDENTITY;
+        var booster = GTRecipeBuilder.ofRaw().inputFluids(plasma.getFluid(FluidStorageKeys.PLASMA, 1)).build();
+        var parallel = IParallelMachine.accurateParallel(Math.min(limit, capacity / rate)).getModifier(machine, recipe);
+        return original -> {
+            var result = parallel.apply(original);
+            if (result == null || result.getOutputEUt().getTotalEU() <= rate) return result;
+            var inputs = new java.util.ArrayList<>(result.getInputContents(FluidRecipeCapability.CAP));
+            inputs.addAll(booster.getInputContents(FluidRecipeCapability.CAP));
+            result.inputs.put(FluidRecipeCapability.CAP, inputs);
+            return result;
+        };
+    };
+
+    public static MaterialRegistryEntry reactorPlasma(long rate) {
+        if (rate == GTValues.V[GTValues.UEV]) return GTOMaterials.Orichalcum;
+        if (rate == GTValues.V[GTValues.UXV]) return GTOMaterials.Enderium;
+        if (rate == GTValues.V[GTValues.OpV]) return GTOMaterials.Infuscolium;
+        if (rate == GTValues.V[GTValues.MAX]) return GTOMaterials.MetastableHassium;
+        return null;
+    }
+
+    private static boolean hasPlasma(ElectricMultiblockMachine machine, MaterialRegistryEntry material) {
+        var request = GTRecipeBuilder.ofRaw().inputFluids(material.getFluid(FluidStorageKeys.PLASMA, 1)).build();
+        return RecipeHelper.matchRecipe(machine, request).isSuccess();
+    }
 
     public static final RecipeModifier GENERATOR = (machine, recipe) -> {
         long rate = recipe.getOutputEUt().getTotalEU();

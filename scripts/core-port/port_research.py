@@ -14,11 +14,9 @@ ROOTS = """DataCenter ScanStation DataStorageIteration ChemicalPlantEnvironmentC
 
 
 def discovery(target):
-    # The normal pack has no organ equipment. Use related, craftable
-    # components for those optional discounts. Keep separate targets for the two bioware nodes.
+    # The normal pack has no wearable organ upgrades. Use a craftable component for the prototype.
     alternatives = {
         'GTOOrganItems.tierOrgan(OrganType.HEART, OrganTier.PROTOTYPE)': 'GTOItems.BIOWARE_PROCESSOR',
-        'GTOItems.BIO_CARDIOMYOCYTE_CLUSTER': 'GTOItems.SMD_CAPACITOR_BIOWARE',
     }
     target = alternatives.get(target, target)
     optional = {

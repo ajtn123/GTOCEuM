@@ -16,11 +16,13 @@ The [flow fuel cell](core-port.md#flow-fuel-cell) charges and discharges six ele
 
 The [normal preset audit](research-audit.md) covers 153 research nodes for machines, components, energy, AE2, nanites, space and base technologies. Use `/gto_research tree` for the team view and `/gto_grid map` while looking at an ME machine for connected arrays and EU throughput. Data centers apply bonuses for slot capacity and distinct stored recipes. Teams can [record regular and suprachronal assembly templates](core-port.md#recording-assembly-line-templates) in an IV Recipe Exporter or a formed data center. Powered optical banks share templates across teams. Scanner backups require a matching blank carrier.
 
-Standalone core and both staged packs passed 113 GameTests. Core emitted 7,911 recipe IDs. The stable pack retained 8,033 and the Stellaris development profile retained 8,036 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
+Standalone core and both staged packs passed 116 GameTests. Core emitted 7,924 recipe IDs. The stable pack retained 8,141 and the Stellaris development profile retained 8,144 across reload. No rejected lookup entries, missing registry references or core recipe slot overflows appeared. The pack retains one known diagnostic for an unnamed mixin refmap. See [framework checks](BLOCKERS.md).
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
 ## Remaining work across the project
+
+[Production and upgrades](machine-coverage.md#production-and-upgrades) covers the Recycler, Hyper Reactors, muffler byproducts, Rarity Forge, amplifiers and permanent upgrades. The [Bio-Oscillation Generator](machine-coverage.md#mob-processing-and-bio-oscillation) now has a source for its tier 0 heart component. The normal preset restores the original discovery target.
 
 The [early industry batch](machine-coverage.md#early-industry-and-bulk-processing) adds 12 machines, including four wind turbines. [Forestry, generators and support parts](machine-coverage.md#forestry-generators-and-support-parts) add nine more. The [advanced controllers and travel](machine-coverage.md#advanced-controllers-and-travel) batch adds eight, including two transporters. The [optics batch](machine-coverage.md#optical-paths) adds six crystal exciter tiers and three routing machines. [Machine coverage](machine-coverage.md) classifies each omitted definition and groups omitted builder calls by method. Check gameplay separately from the generated inventory.
 

@@ -247,7 +247,26 @@ PRODUCTION_MODIFIERS = {
     'VACUUM_DRYING_FURNACE': '.overclock(ProductionModifiers.DRYER)',
     'SWARM_CORE': '.recipeModifier(ProductionModifiers.SWARM).perfectOverclock()',
     'LARGE_NAQUADAH_REACTOR': '.overclock(ProductionModifiers.GENERATOR)',
+    'HYPER_REACTOR': '.overclock(ProductionModifiers.HYPER)',
+    'ADVANCED_HYPER_REACTOR': '.overclock(ProductionModifiers.HYPER)',
+    'INTELLIGENT_SCANNING_MANAGEMENT_PLATFORM': '.recipeModifier(ProductionModifiers.SCANNING)',
 }
+
+
+def recovery(text):
+    text = text.replace('GTMachineModify::tinydustFromDustOutput', 'MufflerRecovery::tinyDust')
+    for field, result in [('ISA_MILL', 'MufflerRecovery::first'),
+                          ('VACUUM_DRYING_FURNACE', 'MufflerRecovery::drying'),
+                          ('COLD_ICE_FREEZER', '(m, r) -> ChemicalHelper.get(TagPrefix.dust, GTMaterials.Ice)')]:
+        start = re.search(r'\b' + field + r'\s*=\s*multiblock\(', text)
+        if not start:
+            continue
+        end = text.index('.register();', start.end())
+        opening = '.recoveryStacks('
+        pos = text.index(opening, start.end(), end)
+        arg = pr.argument(text[pos:], opening)
+        text = text[:pos] + opening + result + text[pos + len(opening) + len(arg):]
+    return text
 
 
 def production_modifiers(text):
@@ -268,7 +287,7 @@ def production_modifiers(text):
 
 def port(source, index, known):
     text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
-    text = production_modifiers(text)
+    text = recovery(production_modifiers(text))
     if source in SPACE_CONTROLLERS:
         text = without_space_controllers(text, SPACE_CONTROLLERS[source])
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
@@ -285,6 +304,8 @@ def port(source, index, known):
             r'import static dev\.gtoceum\.core\.api\.pattern\.GTOPredicates\.(?:\*|blockDirection);', text):
         text = pr.add_import(text, 'dev.gtoceum.core.api.pattern.GTOPredicates.blockDirection', static=True)
     # The mixer uses ordinary electric processing with a perfect overclock. Its colored pools are visual.
+    if source == 'machines/MultiBlockD.java':
+        text = text.replace('.or(Predicates.abilities(', '.or(abilities(')
     if source == 'machines/MultiBlockI.java':
         text = text.replace('PigmentMixer::new', 'dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine::new')
         text = text.replace('.recipeModifier(RecipeModifier.PERFECT_OVERCLOCKING)', '.perfectOverclock()')
@@ -292,6 +313,15 @@ def port(source, index, known):
                   r'.workableCasingRenderer(\1)', text)
     text = re.sub(r'\.renderer\(\(\) -> new ArrayMachineRenderer\(([^\n]+)\)\)',
                   r'.workableCasingRenderer(\1)', text)
+    if source == 'machines/MultiBlockA.java':
+        # CustomRecipeLogic already discards a cached roll after one cycle.
+        start = text.index(' RECYCLER =')
+        end = text.index('.register();', start)
+        body = text[start:end]
+        body = re.sub(r'CustomParallelMultiblockMachine\.createParallel\(m -> [^\n]+',
+                      'dev.gtoceum.core.common.machine.multiblock.electric.RecyclerMachine::new)', body, count=1)
+        body = re.sub(r'\n +\.onWorking\(m -> \{.*?\n +\}\)', '', body, count=1, flags=re.S)
+        text = text[:start] + body + text[end:]
     if source == 'machines/MultiBlockD.java':
         text = text.replace('RegistriesUtils.getBlock("farmersdelight:rich_soil")',
                             'RegistriesUtils.optionalBlock("farmersdelight:rich_soil", net.minecraft.world.level.block.Blocks.FARMLAND)')
@@ -423,6 +453,13 @@ def port(source, index, known):
             text = text.replace(f'RegistriesUtils.getBlock("{block}")',
                                 f'RegistriesUtils.optionalBlock("{block}", net.minecraft.world.level.block.Blocks.{fallback})')
     if source == 'machines/GeneratorMultiblock.java':
+        for reactor in ('HYPER_REACTOR', 'ADVANCED_HYPER_REACTOR'):
+            start = text.index(' ' + reactor + ' =')
+            end = text.index('.register();', start)
+            body = text[start:end]
+            for ability in ('IMPORT_FLUIDS', 'OUTPUT_LASER'):
+                body = body.replace(f'abilities({ability})', f'abilities({ability}).setPreviewCount(1)')
+            text = text[:start] + body + text[end:]
         # Both controllers quote the entire EU/t and duration themselves, including the live rod and boost.
         for controller in ('BioOscillationGenerator', 'BioOscillationElectricStimulator'):
             text = text.replace(controller + '::new)', controller + '::new).noRecipeModifier()')
@@ -583,6 +620,8 @@ def port(source, index, known):
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition')
         text = pr.add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
+    if 'MufflerRecovery::' in text:
+        text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.MufflerRecovery')
     if 'ProductionModifiers.' in text:
         text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.ProductionModifiers')
     return text

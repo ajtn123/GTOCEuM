@@ -35,6 +35,23 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 public final class CoreItems {
     private CoreItems() {}
 
+    public static ItemEntry<ComponentItem> amplifier(String id, int tier) {
+        var cover = REGISTRATE.cover(id, (def, host, side) ->
+                        new dev.gtoceum.core.common.cover.PowerAmplifierCover(def, host, side, tier),
+                () -> () -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
+                        GTCEu.id("block/cover/wireless_transmitter")));
+        return REGISTRATE.item(id, ComponentItem::new)
+                .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover)))
+                .onRegister(value -> ItemTooltips.add(value, () -> Component.translatable(
+                        "gtoceum_core.upgrade.amplifier", 1 + 0.5 * tier))).register();
+    }
+
+    public static ItemEntry<Item> upgrade(String id, boolean speed) {
+        return REGISTRATE.item(id, properties -> (Item) new dev.gtoceum.core.common.item.UpgradeModuleItem(properties, speed))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.upgrade.levels")))
+                .register();
+    }
+
     public static ItemEntry<ComponentItem> ulvCover(String id) {
         // Modern's pump rate formula rounds down to zero at ULV. Use the rates on GTO's component tooltips.
         var cover = REGISTRATE.cover(id, (def, host, side) -> switch (id) {
@@ -51,7 +68,8 @@ public final class CoreItems {
                     GTCEu.id(texture + "_inverted_emissive"));
         });
         return REGISTRATE.item(id, ComponentItem::new)
-                .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover))).register();
+                .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover)))
+                .register();
     }
 
     public static ItemEntry<ComponentItem> battery(String id, int tier) {

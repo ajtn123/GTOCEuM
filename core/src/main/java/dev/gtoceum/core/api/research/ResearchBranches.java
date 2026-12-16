@@ -237,7 +237,7 @@ final class ResearchBranches {
         var DysonSphere = ResearchNode.register("dyson_sphere", 4, 1024 * 20 * 7200L, 0.92f,
                 () -> itemKey(GTOItems.DYSON_SWARM_MODULE.asItem()), ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 256L), DysonSphereSeriesCasing);
         var BioEnergyConversion = ResearchNode.register("bio_energy_conversion", 2, 256 * 20 * 2400L, 0.8f,
-                () -> itemKey(GTOItems.SMD_CAPACITOR_BIOWARE.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L, ResearchTag.ENERGY, 300L), BiowareTech);
+                () -> itemKey(GTOItems.BIO_CARDIOMYOCYTE_CLUSTER.asItem()), ResearchPoints.of(ResearchTag.BIOLOGY, 128L, ResearchTag.ENERGY, 300L), BiowareTech);
         var AnnihilationGenerator = ResearchNode.register("annihilation_generator", 5, 8192 * 20 * 7200L, 0.8f,
                 () -> itemKey(GTOItems.ANNIHILATION_CONSTRAINER.asItem()), ResearchPoints.of(ResearchTag.ENERGY, 16384L), AdvancedMassFabricationTech);
         var QFTSeriesCasing = ResearchNode.register("qft_series_casing", 4, 2048 * 20 * 7200L, 0.92f,

@@ -18,10 +18,10 @@ The 2026-12-16 stable baseline had 551 distinct missing inputs. Classification n
 | 1 | Terrain replacement | The Far Orbits Saturn Ring noise settings and block loot table use its own stone. The staged macerator accepts that drop. |
 | 1 | Expert processing | Hydrogen deuterium is produced by ExpertFluidProcessing, disabled in the normal preset. |
 | 1 | Missing parts process | GTOPartsRecipeHandler returns chromic acid waste when plating turbine rotors. |
-| 1 | Omitted equipment integration | The cardiomyocyte cluster belongs to the omitted upstream equipment chain. |
+| 1 | Equipment component | The generator uses a cluster made from 1,024 tier 0 hearts. The two repeatable recipes use a goat or sheep spawn egg, available through Apothic Spawners. |
 | 1 | Unverified salvage | Packer consumes 64 zero point module fragments. No source is assumed from that recipe. |
 
-The first fixes removed 12 roots. The remaining 539 include the 518 ore variants. The gravity bending device requires Laureril rods from a separate unseeded material cycle. It is absent from this root list because the graph contains conversion recipes for the material.
+The first fixes and the restored heart component removed 13 roots. The remaining 538 include the 518 ore variants. The gravity bending device requires Laureril rods from a separate unseeded material cycle. It is absent from this root list because the graph contains conversion recipes for the material.
 
 ## Evidence limits
 
@@ -33,11 +33,11 @@ Run `python scripts/dev/progression.py --check` after staging. Use `--stellaris-
 
 The check starts with the same core environmental sources as the ingredient audit. It also requires a host whose tier can run the recipe, a matching carrier and a recording machine for gated assembly recipes, and a path through the prerequisite tree. The first computation discount can come from scanning an available sample. Later nodes may use the data center. Fusion additionally requires sufficient startup capacity with sixteen power inputs. Every mandatory group needs a witness before an output can supply another recipe. Recipes cannot create their own first ingredient, controller or recording carrier.
 
-| Scenario | Blocked assemblies out of 353 |
+| Scenario | Blocked assemblies out of 355 |
 | --- | ---: |
 | Ingredient-only baseline | 147 |
-| With machine, carrier and prerequisite checks | 243 |
-| Also supply the unstable Gaia soul | 243 |
+| With machine, carrier and prerequisite checks | 245 |
+| Also supply the unstable Gaia soul | 245 |
 | Supply only water from the Well of Wisdom | 151 |
 | Supply both the water and soul | 1 |
 | Supply both plus a Laureril ingot | 0 |

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/BiochemicalExtraction.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,8 +8,10 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
+
+import net.minecraft.world.item.ItemStack;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
@@ -50,6 +52,7 @@ final class BiochemicalExtraction {
         BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("cerebrum"))
                 .notConsumable(net.minecraft.world.item.crafting.Ingredient.of(Items.VILLAGER_SPAWN_EGG, Items.WITCH_SPAWN_EGG))
                 .outputItems(GTOItems.CEREBRUM)
+                .chancedOutput(new ItemStack(GTOItems.TIER_0_HEART.asItem()), 500)
                 .duration(200)
                 .EUt(30)
                 .save(CoreRecipes.output());
@@ -105,6 +108,18 @@ final class BiochemicalExtraction {
                 .outputItems(Items.FEATHER.asItem(), 4)
                 .EUt(30)
                 .duration(200)
+                .save(CoreRecipes.output());
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("tier_0_heart"))
+                .notConsumable(Items.GOAT_SPAWN_EGG)
+                .outputItems(GTOItems.TIER_0_HEART)
+                .EUt(1920)
+                .duration(400)
+                .save(CoreRecipes.output());
+        BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("tier_0_heart1"))
+                .notConsumable(Items.SHEEP_SPAWN_EGG)
+                .outputItems(GTOItems.TIER_0_HEART)
+                .EUt(1920)
+                .duration(400)
                 .save(CoreRecipes.output());
     }
 }

@@ -72,6 +72,19 @@ Platforms extend from the centre of the near edge at controller height. A job pr
 
 The generator advances its internal clock on completed jobs. Pausing a machine stops fuel aging and preserves active boost time. The original consumes elapsed world time.
 
+## Production and upgrades
+
+The Recycler opens a batch of scrap boxes with one weighted result per box. A blocked output keeps the same roll. Nine controllers recover a product through a muffler after completed work. A machine can return a fixed item, a sample of the primary product or a tiny dust. The vacuum dryer returns salt outside its drying mode.
+
+The Hyper Reactor accepts a voltage-matched plasma for up to 16 parallel operations. The advanced reactor takes dense neutron plasma for up to 16 or starmetal for up to eight. A successful boosted batch spends one extra mB. Fuel and output power still limit the batch.
+
+The Rarity Forge converts Apotheosis salvage and upgrades matching gem pairs one purity at a time. Use the matching circuit, gem dust and three pieces of salvage. The first valid grade depends on the gem. The installed version has five salvage materials and six purity grades.
+
+- Attach one LV through LuV power amplifier to an electric processing machine for 1.5× through 4× speed. It raises EU/t in proportion and rounds up to whole ticks and EU. Removing the cover restores the previous rate for future jobs.
+- Use a speed or energy module on the machine to reduce its duration or EU/t. **Requires level 10 and spends up to 30,970 XP per use.** The random improvement scales with level up to level 100. Each multiplier bottoms out at 50%. Further attempts at the cap leave the item and XP intact.
+
+The standard GregTech recipe logic applies these modifiers after machine-specific overclocking. The original laser-loss overclocking formula is unavailable. The Precision Assembler and Processing Array use GregTech Modern overclocking.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -110,10 +123,11 @@ The table covers every skipped method in the converter report. Method names iden
 
 | Status | Methods | Next check |
 | --- | --- | --- |
-| Optional | `tips`, `tip`, `ruleTooltips`, `moduleTooltips`, `tooltipBuilder`, `addTooltips`, `additionalDisplay`, `renderer` | Restore player guidance and displays with the UI work. |
-| Required | `recipeModifier`, `recipeModifiers`, `onWorking` | Compare throughput, power, heat, maintenance and tick behavior with the current host. |
-| Required | `recoveryStacks`, `recoveryStaticItems` | Check output amounts and recovery on interruption. |
-| Required | `mountedOn`, `or`, `blockProp`, `attribute` | Check placements, module restrictions, interactions and which attributes only describe the machine. |
-| Replaced | `checkPriority` | The old dimension repeater and substation priorities belong to the retired wireless EU system. |
+| Optional | `tips`, `tip`, `attribute`, `ruleTooltips`, `moduleTooltips`, `tooltipBuilder`, `addTooltips`, `additionalDisplay`, `renderer` | These supply descriptions, machine statistics, displays and client models. |
+| Optional | `onWorking` | The lightning rod’s intermittent visual bolt has no production effect. |
+| Replaced | `recipeModifier`, `recipeModifiers` | Eight declarations use native overclocking and the shared upgrades above. The freezer, tree simulator, processing array, PCB factory, circuit assembly line, precision assembler and two electrochemistry machines enforce their own limits. |
+| Replaced | `mountedOn` | The Nanites controller checks its three module positions through its own structure logic. |
+| Replaced | `or` | The algae farm uses ordinary buses. The ME substation uses AE2 storage connections. |
+| Replaced | `checkPriority` | The old dimension repeater and substation priorities belonged to the retired wireless EU system. |
 
-The separate 13 skipped statements include imports, fallback references, helper methods, photovoltaic registrations, storage, mana and test infrastructure. These do not add 13 controllers. Check the corresponding feature before retiring any entry.
+The remaining skipped statements include imports, fallback references, helper methods, photovoltaics, storage, mana and test infrastructure. These do not add additional controllers.

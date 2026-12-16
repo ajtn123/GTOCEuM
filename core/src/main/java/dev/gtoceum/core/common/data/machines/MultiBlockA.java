@@ -7,11 +7,13 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 81 builder calls and 1 other statement. docs/core-port-machines.md lists
+// - Left out until what they use is ported: 75 builder calls and 1 other statement. docs/core-port-machines.md lists
 //   them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
+
+import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -504,7 +506,7 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/data_bank"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> RECYCLER = multiblock("recycler", "回收机", CustomParallelMultiblockMachine.createParallel(m -> 1L << Math.max(0, (2 * (m.getTier() - 4)))))
+    public static final MachineEntry<MultiblockMachineDefinition> RECYCLER = multiblock("recycler", "回收机", dev.gtoceum.core.common.machine.multiblock.electric.RecyclerMachine::new)
             .allRotation()
             .recipeTypes(GTORecipeTypes.RECYCLER_RECIPES)
             .specialParallelizableTooltips()
@@ -639,6 +641,7 @@ public final class MultiBlockA {
                             .where(' ', air()))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/multiblock/steam_oven"))
+            .recoveryStaticItems(() -> ChemicalHelper.get(TagPrefix.dustTiny, GTMaterials.Obsidian).getItem())
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_GAS_COLLECTOR = multiblock("large_gas_collector", "大型集气室", CustomParallelMultiblockMachine.createParallel(m -> 100000))
@@ -860,6 +863,7 @@ public final class MultiBlockA {
                             .build(), StructureModuleKeys.EXT_IN).count(IntegratedOreProcessor.EXTENSION))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .recoveryStacks(MufflerRecovery::tinyDust)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> DRAGON_EGG_COPIER = multiblock("dragon_egg_copier", "龙蛋复制机", ElectricMultiblockMachine::new)
@@ -882,6 +886,7 @@ public final class MultiBlockA {
                             .where('d', abilities(MUFFLER)))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/extreme_strength_tritanium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .recoveryStaticItems(GTOItems.DRACONIUM_DIRT)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_CRACKER = multiblock("large_cracker", "大型裂化机", CoilMultiblockMachine.createCoilMachine(false, false))
@@ -1445,6 +1450,7 @@ public final class MultiBlockA {
                             .where('H', controller(definition)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/pyrolyse_oven"))
+            .recoveryStacks(MufflerRecovery::tinyDust)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> MEGA_WIREMILL = multiblock("mega_wiremill", "特大线材轧机", CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(false))
@@ -1784,6 +1790,7 @@ public final class MultiBlockA {
                             .where(' ', air()))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/red_steel_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .recoveryStacks(MufflerRecovery::drying)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> MOLTEN_CORE = multiblock("molten_core", "熔火之心", MoltenCoreMachine::new)

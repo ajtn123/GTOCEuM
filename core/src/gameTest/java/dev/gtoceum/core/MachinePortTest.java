@@ -268,6 +268,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_drones"), MachinePortTest::checkDrones);
             tests.register(GtoceumCore.id("gto_heat_exchange"), MachinePortTest::checkExchange);
             tests.register(GtoceumCore.id("gto_craft_hatch"), dev.gtoceum.core.ae.AssemblerTest::hatch);
+            tests.register(GtoceumCore.id("gto_production_recovery"), ProductionRecoveryTest::check);
             tests.register(GtoceumCore.id("gto_bio_oscillation"), OscillationTest::check);
             tests.register(GtoceumCore.id("gto_mob_processing"), MobProcessingTest::check);
             tests.register(GtoceumCore.id("gto_platform_deployment"), PlatformTest::check);
@@ -3164,6 +3165,24 @@ public final class MachinePortTest {
             if ((definition == MultiBlockG.NETHER_REACTOR_CORE.get() || definition == MultiBlockG.VOID_TRANSPORTER.get())
                     && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                 state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
+            if (definition == GeneratorMultiblock.ADVANCED_HYPER_REACTOR.get()) {
+                if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.OUTPUT_LASER.isApplicable(state.getBlock()))
+                    state = GTOMachines.LASER_OUTPUT_HATCH_16384[GTValues.UXV].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+            }
+            if (definition == MultiBlockA.RECYCLER.get()) {
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.HV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_EXPORT_BUS[GTValues.UHV].get().getBlock().defaultBlockState();
+            }
             if (definition == GeneratorMultiblock.BIO_OSCILLATION_GENERATOR.get()) {
                 if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()))
                     state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UHV].get().getBlock().defaultBlockState();
