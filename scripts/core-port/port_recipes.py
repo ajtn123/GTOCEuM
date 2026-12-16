@@ -357,6 +357,41 @@ def fuel_cell(text):
 
 def space_recipes(source, text):
     """Bind each gas output to its real dimension and keep drone tier indices from GTO."""
+    if source == 'classified/Vanilla.java':
+        text = text.replace('VanillaRecipeHelper.addShapedRecipe(true, GTOCore.id("rocket_assembler"), MultiBlockG.ROCKET_ASSEMBLER.asItem(),',
+                            'if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) '
+                            'VanillaRecipeHelper.addShapedRecipe(GTOCore.id("rocket_assembler"), MultiBlockG.ROCKET_ASSEMBLER.asStack(),')
+        text = text.replace('VanillaRecipeHelper.addShapedRecipe(true, GTOCore.id("astra_nasa_workbench"),',
+                            'if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) '
+                            'VanillaRecipeHelper.addShapedRecipe(GTOCore.id("stellaris_engineering_station"),')
+        text = text.replace('RegistriesUtils.getItemStack("ad_astra:nasa_workbench")',
+                            'RegistriesUtils.getItem("stellaris:engineering_station")')
+    if source == 'classified/RocketAssembler.java':
+        # Native rocket construction belongs to Stellaris. The orbital machinery still has an
+        # upstream route before the first space elevator can provide its own assembly module.
+        text = add_import(text, 'dev.gtoceum.core.api.space.SpaceInfrastructure')
+        text = add_import(text, 'dev.gtoceum.core.api.space.SpaceTravel')
+        text = text.replace('public static void init() {',
+                            'public static void init() {\n        if (!net.neoforged.fml.ModList.get().isLoaded("stellaris")) return;')
+        text = re.sub(r'\.inputItems\("ad_astra(?:_rocketed)?:tier_(\d+)_rocket"\)',
+                      r'.inputItems(SpaceTravel.drive(\1))', text)
+        text = text.replace('RegistriesUtils.getFluid("ad_astra:cryo_fuel")', 'SpaceTravel.fuelFluid(6)')
+        text = re.sub(r'GTOTagPrefix\.(?=[a-z])', 'TagPrefix.', text)
+        text = text.replace('GCYMMachines.MEGA_ALLOY_BLAST_SMELTER', 'GCYMMachines.BLAST_ALLOY_SMELTER')
+        text = text.replace('GCYMMachines.MEGA_BLAST_FURNACE', 'GCYMMachines.ROTARY_HEARTH_FURNACE')
+        parts = {
+            'SPACE_STATION': 'CORE', 'LARGE_EXPANDABLE_SPACE_STATION_CORE_MODULE': 'LARGE_CORE',
+            'SPACE_STATION_EXTENSION_MODULE': 'EXTENSION', 'SPACE_STATION_DOCKING_MODULE': 'DOCK',
+            'SPACE_STATION_TRANSPARENT_DOCKING_MODULE': 'GLASS_DOCK',
+            'SPACE_STATION_OBSERVATION_DECK_MODULE': 'OBSERVATORY',
+            'SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE': 'ENVIRONMENT',
+            'SPACE_ELEVATOR_CONNECTOR_MODULE': 'CONNECTOR', 'SPACE_STATION_ENERGY_CONVERSION_MODULE': 'CONVERTER',
+            'ORBITAL_SMELTING_FACILITY': 'SMELTER', 'ORBITAL_FINE_MATERIALS_FACTORY': 'FORGE',
+            'ORBITAL_NANOPRECISION_PROCESSING_CHAMBER': 'NANO', 'SPACE_DRONE_DOCK': 'DRONES',
+            'SPACE_BIO_RESEARCH_MODULE': 'BIO', 'PLANETARY_GAS_COLLECTOR': 'COLLECTOR', 'SPACE_3D_PRINTER': 'PRINTER'}
+        text = re.sub(r'SpaceMultiblock\.(\w+)(?:\.asItem\(\))?',
+                      lambda m: f'SpaceInfrastructure.{parts[m[1]]}.asItem()', text)
+        text = text.replace('"yellow_stripes_block_777a"', '"space_station_energy_conversion_module"')
     if source == 'classified/AssemblyLineA.java':
         text = text.replace('MultiBlockB.ROAD_OF_HEAVEN', 'dev.gtoceum.core.api.space.ElevatorMachines.SUPER')
         text = text.replace('MultiBlockD.SPACE_ELEVATOR.asItem(), 64', 'dev.gtoceum.core.api.space.ElevatorMachines.ELEVATOR.asItem(), 64')

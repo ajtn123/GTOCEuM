@@ -22,7 +22,9 @@ import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -143,6 +145,20 @@ public final class SpaceProgressionTest {
         var mods = ModList.get();
         boolean stellaris = mods.isLoaded("stellaris");
         boolean far = mods.isLoaded("stellaris_far_orbits");
+        var assembler = helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
+                dev.gtoceum.core.GtoceumCore.id("shaped/rocket_assembler")));
+        var orbital = recipes.byType(GTORecipeTypes.ROCKET_ASSEMBLER_RECIPES.get());
+        helper.assertTrue(assembler.isPresent() == stellaris && orbital.isEmpty() != stellaris,
+                "Rocket Assembler recipes must follow the installed travel mod");
+        if (stellaris) {
+            var forge = orbital.stream().map(holder -> holder.value()).filter(recipe ->
+                    recipe.id.getPath().endsWith("/orbital_fine_materials_factory")).findFirst().orElseThrow();
+            helper.assertTrue(RecipeHelper.getOutputItems(forge).getFirst().is(SpaceInfrastructure.FORGE.asItem())
+                            && RecipeHelper.getInputItems(forge).stream().anyMatch(stack -> stack.is(SpaceTravel.drive(6)))
+                            && RecipeHelper.getInputFluids(forge).stream().anyMatch(stack ->
+                                    stack.getFluid() == SpaceTravel.fuelFluid(6) && stack.getAmount() == 16000),
+                    "The first fine materials factory must be buildable before the elevator");
+        }
         helper.assertTrue(SpaceBody.EARTH.installed() == stellaris && SpaceBody.IO.installed() == far,
                 "Installed planet records must match the staged mods");
         helper.assertTrue(SpaceBody.of(Level.OVERWORLD) == SpaceBody.EARTH &&

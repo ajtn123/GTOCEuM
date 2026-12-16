@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/RocketAssembler.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 22 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -16,6 +16,10 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 
 import dev.gtoceum.core.api.research.ResearchNode;
+
+import dev.gtoceum.core.api.space.SpaceTravel;
+
+import dev.gtoceum.core.api.space.SpaceInfrastructure;
 
 import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 
@@ -43,22 +47,293 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ROCKET_ASSEMBLER_RECIP
 final class RocketAssembler {
 
     public static void init() {
+        if (!net.neoforged.fml.ModList.get().isLoaded("stellaris")) return;
 
 
 
 
 
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station"))
+                .inputItems(SpaceTravel.drive(1))
+                .inputItems(GTItems.FIELD_GENERATOR_MV)
+                .inputItems(GTItems.SENSOR_HV)
+                .inputItems(CustomTags.IV_CIRCUITS, 4)
+                .inputItems(TagPrefix.wireGtSingle, GTOMaterials.VibrantAlloy, 16)
+                .inputItems(TagPrefix.foil, GTOMaterials.AluminumAlloy7050, 16)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.StainlessSteelGC4, 4)
+                .inputItems(TagPrefix.plate, GTOMaterials.StainlessSteelGC4, 4)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.TitaniumTi64)
+                .outputItems(SpaceInfrastructure.CORE.asItem())
+                .inputFluids(GTMaterials.RocketFuel, 16000)
+                .inputFluids(GTMaterials.Lubricant, 5000)
+                .inputFluids(GTMaterials.SolderingAlloy, 4000)
+                .EUt(500)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("large_expandable_space_station_core_module"))
+                .inputItems(SpaceTravel.drive(5))
+                .inputItems(TagPrefix.foil, GTOMaterials.BerylliumAluminumZ, 32)
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 4)
+                .inputItems(GTItems.SENSOR_IV, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .inputItems(GTOTagPrefix.CURVED_PLATE, GTOMaterials.CarbonFiberPhenolicResinComposite, 4)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.TungstenSteel, 16)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.SamariumIronArsenicOxide, 16)
+                .inputItems(TagPrefix.rodLong, GTOMaterials.CarbonFiberPolyphenyleneSulfideComposite, 4)
+                .outputItems(SpaceInfrastructure.LARGE_CORE.asItem())
+                .inputFluids(GTOMaterials.RocketFuelH8n4c2o4, 16000)
+                .inputFluids(GTMaterials.TungstenSteel, 1440)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station_extension_module"))
+                .inputItems(SpaceTravel.drive(5))
+                .inputItems(GTItems.ROBOT_ARM_IV, 4)
+                .inputItems(GTItems.ELECTRIC_MOTOR_IV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CarbonFiberReinforcedEpoxyComposite, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.StainlessSteel155Ph, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.InconelX750, 16)
+                .inputItems(TagPrefix.pipeLargeRestrictive, GTMaterials.Osmiridium, 4)
+                .inputItems(TagPrefix.pipeLargeFluid, GTMaterials.TungstenSteel, 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .outputItems(SpaceInfrastructure.EXTENSION.asItem())
+                .inputFluids(GTOMaterials.RocketFuelH8n4c2o4, 16000)
+                .inputFluids(GTMaterials.TungstenSteel, 1440)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station_docking_module"))
+                .inputItems(SpaceTravel.drive(5))
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(TagPrefix.plate, GTOMaterials.TungstenAlloyYW3, 16)
+                .inputItems(GTItems.FLUID_REGULATOR_IV, 6)
+                .inputItems(GTItems.ELECTRIC_PUMP_IV, 6)
+                .inputItems(GTItems.CONVEYOR_MODULE_IV, 6)
+                .inputItems(TagPrefix.plate, GTOMaterials.DispersionStrengthenedCopper, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.OxideDispersionStrengthenedNickelBasedAlloy, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.StructuralSteel45, 16)
+                .outputItems(SpaceInfrastructure.DOCK.asItem())
+                .inputFluids(GTOMaterials.RocketFuelH8n4c2o4, 16000)
+                .inputFluids(GTOMaterials.TitaniumTi64, 1440)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station_transparent_docking_module"))
+                .inputItems(SpaceTravel.drive(5))
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(TagPrefix.plate, GTOMaterials.StainlessSteel316, 16)
+                .inputItems(GTItems.FLUID_REGULATOR_IV, 2)
+                .inputItems(GTItems.ELECTRIC_PUMP_IV, 2)
+                .inputItems(GTItems.CONVEYOR_MODULE_IV)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Inconel718, 32)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.StainlessSteelGC4, 4)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.StainlessSteel420, 4)
+                .outputItems(SpaceInfrastructure.GLASS_DOCK.asItem())
+                .inputFluids(GTOMaterials.RocketFuelH8n4c2o4, 16000)
+                .inputFluids(GTMaterials.NiobiumTitanium, 1440)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station_observation_deck_module"))
+                .inputItems(SpaceInfrastructure.GLASS_DOCK.asItem())
+                .inputItems(CustomTags.ZPM_CIRCUITS, 2)
+                .inputItems(GTBlocks.CLEANROOM_GLASS.asItem(), 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Inconel718, 48)
+                .inputItems(TagPrefix.plate, GTOMaterials.StainlessSteel316, 32)
+                .outputItems(SpaceInfrastructure.OBSERVATORY.asItem())
+                .inputFluids(GTMaterials.NiobiumTitanium, 1440)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32000)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station_environmental_maintenance_module"))
+                .inputItems(SpaceTravel.drive(5))
+                .inputItems(CustomTags.ZPM_CIRCUITS)
+                .inputItems(GTBlocks.HERMETIC_CASING_LuV.asItem(), 4)
+                .inputItems(GTItems.ITEM_FILTER, 16)
+                .inputItems(GTItems.ELECTRIC_PUMP_IV, 4)
+                .inputItems(GTItems.ROBOT_ARM_IV, 4)
+                .inputItems(GTBlocks.FILTER_CASING.asItem(), 6)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.StainlessSteelGC4, 32)
+                .inputItems(TagPrefix.pipeNonupleFluid, GTMaterials.Polytetrafluoroethylene, 4)
+                .outputItems(SpaceInfrastructure.ENVIRONMENT.asItem())
+                .inputFluids(GTOMaterials.RocketFuelH8n4c2o4, 16000)
+                .inputFluids(GTMaterials.Polybenzimidazole, 7200)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("orbital_smelting_facility"))
+                .inputItems(SpaceTravel.drive(6))
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GCYMMachines.BLAST_ALLOY_SMELTER.asItem())
+                .inputItems(GCYMMachines.ROTARY_HEARTH_FURNACE.asItem())
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CarbonFiberPolyimideComposite, 16)
+                .inputItems(GTItems.SENSOR_ZPM, 4)
+                .inputItems(GTItems.CONVEYOR_MODULE_ZPM, 4)
+                .inputItems(TagPrefix.plateDense, GTOMaterials.Calorite, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Grcop84, 16)
+                .outputItems(SpaceInfrastructure.SMELTER.asItem())
+                .inputFluids(new FluidStack(SpaceTravel.fuelFluid(6), 16000))
+                .inputFluids(GTOMaterials.ScalmAlloyS, 7200)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(130000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("orbital_fine_materials_factory"))
+                .inputItems(SpaceTravel.drive(6))
+                .inputItems(CustomTags.UV_CIRCUITS)
+                .inputItems(GTItems.SENSOR_ZPM, 4)
+                .inputItems(MultiBlockC.CHEMICAL_VAPOR_DEPOSITION.asItem(), 4)
+                .inputItems(MultiBlockC.PHYSICAL_VAPOR_DEPOSITION.asItem(), 4)
+                .inputItems(MultiBlockC.THREE_DIMENSIONAL_PRINTER.asItem(), 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CarbonFiberPolyimideComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.SiliconCarbideFiberReinforcedTitaniumMatrixComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.BerylliumAluminumF, 32)
+                .outputItems(SpaceInfrastructure.FORGE.asItem())
+                .inputFluids(new FluidStack(SpaceTravel.fuelFluid(6), 16000))
+                .inputFluids(GTOMaterials.Titanium5553, 7200)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(130000)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("orbital_nanoprecision_processing_chamber"))
+                .inputItems(SpaceTravel.drive(7))
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(MultiBlockD.NANO_FORGE.asItem())
+                .inputItems(MultiBlockA.PRECISION_ASSEMBLER.asItem(), 4)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UV)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.StainlessSteelJbk75, 32)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Naquadria, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.BerylliumAluminumZ, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.PlatinumRhodiumAlloy, 32)
+                .outputItems(SpaceInfrastructure.NANO.asItem())
+                .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 16000)
+                .inputFluids(GTOMaterials.UltraLightweightCompositeSteel, 7200)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(524280)
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_drone_dock"))
+                .inputItems(SpaceTravel.drive(6))
+                .inputItems(MultiBlockG.DRONE_CONTROL_CENTER.asItem(), 4)
+                .inputItems(CustomTags.ZPM_CIRCUITS, 4)
+                .inputItems(GTItems.SENSOR_LuV, 6)
+                .inputItems(GTItems.EMITTER_LuV, 6)
+                .inputItems(GTItems.ROBOT_ARM_LuV, 6)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.CarbonFiberPhenolicResinComposite, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.SiliconCarbideFiberReinforcedTitaniumMatrixComposite, 32)
+                .inputItems(TagPrefix.rod, GTOMaterials.SiliconCarbideFiberReinforcedTitaniumMatrixComposite, 64)
+                .outputItems(SpaceInfrastructure.DRONES.asItem())
+                .inputFluids(GTOMaterials.RocketFuelH8n4c2o4, 16000)
+                .inputFluids(GTOMaterials.BerylliumAluminumF, 2880)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(32760)
+                .duration(1000)
+                .save(CoreRecipes.output());
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_station_energy_conversion_module"))
+                .inputItems(SpaceTravel.drive(7))
+                .inputItems(CustomTags.UIV_CIRCUITS, 64)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UHV, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.OdysseyNanoSuperalloy, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.NanoStrengthenedShapeMemoryAlloy, 64)
+                .inputItems(TagPrefix.foil, GTOMaterials.TitaniumDioxideNanotubeReinforcedTitaniumMatrixComposite, 64)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.OxideDispersionStrengthenedNickelBaseSuperalloy, 64)
+                .inputItems(GTOBlocks.UHV_WIRELESS_ENERGY_UNIT.asItem(), 64)
+                .inputItems(GTOItems.UHV_VOLTAGE_COIL, 64)
+                .outputItems(SpaceInfrastructure.CONVERTER.asItem())
+                .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 16000)
+                .inputFluids(GTOMaterials.Enderite, 64000)
+                .inputFluids(GTOMaterials.SuperMutatedLivingSolder, 64000)
+                .EUt(8388608)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_space_engineering")))
+                .duration(1000)
+                .save(CoreRecipes.output());
 
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_elevator_connector_module"))
+                .inputItems(SpaceTravel.drive(7))
+                .inputItems(CustomTags.UHV_CIRCUITS)
+                .inputItems(GTOBlocks.MODULE_CONNECTOR.asItem(), 4)
+                .inputItems(GTOBlocks.HIGH_STRENGTH_SPACE_ELEVATOR_CABLE.asItem(), 32)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UV, 4)
+                .inputItems(GTItems.EMITTER_UV, 16)
+                .inputItems(GTItems.SENSOR_UV, 16)
+                .inputItems(TagPrefix.plate, GTOMaterials.ZirconiaNickelBaseGradedComposite, 32)
+                .inputItems(TagPrefix.plate, GTOMaterials.CFCSIC1500CarbonFiberReinforcedComposite, 32)
+                .outputItems(SpaceInfrastructure.CONNECTOR.asItem())
+                .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 16000)
+                .inputFluids(GTOMaterials.BerylliumAluminumF, 2880)
+                .inputFluids(GTOMaterials.HighDurabilityCompoundSteel, 1296)
+                .EUt(520000)
+                .duration(600)
+                .save(CoreRecipes.output());
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_bio_research_module"))
+                .inputItems(SpaceTravel.drive(6))
+                .inputItems(CustomTags.ZPM_CIRCUITS, 16)
+                .inputItems(GTItems.EMITTER_UV, 4)
+                .inputItems(GTItems.ENERGY_MODULE, 4)
+                .inputItems(MultiBlockD.INCUBATOR.asItem())
+                .inputItems(MultiBlockC.BIOCHEMICAL_REACTION.asItem())
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.TellurateCeramics, 16)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.Titanium3Carbide, 16)
+                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.SilicaCeramic, 16)
+                .outputItems(SpaceInfrastructure.BIO.asItem())
+                .inputFluids(new FluidStack(SpaceTravel.fuelFluid(6), (int) (16000)))
+                .inputFluids(GTMaterials.Polytetrafluoroethylene, 1440)
+                .inputFluids(GTMaterials.Tritanium, 1152)
+                .EUt(520000)
+                .duration(2500)
+                .save(CoreRecipes.output());
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planetary_gas_collector"))
+                .inputItems(SpaceTravel.drive(7))
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.NanoStrengthenedShapeMemoryAlloy, 8)
+                .inputItems(TagPrefix.frameGt, GTOMaterials.RadiationShieldingHighDensityTungstenSteel, 8)
+                .inputItems(TagPrefix.gear, GTOMaterials.OxideDispersionStrengthenedNickelBaseSuperalloy, 8)
+                .inputItems(TagPrefix.gear, GTOMaterials.TitaniumTC21, 8)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UEV, 4)
+                .inputItems(GTMachines.GAS_COLLECTOR[GTValues.UHV].asItem(), 4)
+                .inputItems(MultiBlockA.LARGE_GAS_COLLECTOR.asItem(), 4)
+                .outputItems(SpaceInfrastructure.COLLECTOR.asItem())
+                .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 16000)
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:gelid_cryotheum"), (int) (1296)))
+                .inputFluids(GTMaterials.Naquadria, 576)
+                .EUt(4190000)
+                .duration(1800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_space_engineering")))
+                .save(CoreRecipes.output());
+        ROCKET_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("space_3d_printer"))
+                .inputItems(SpaceTravel.drive(5))
+                .inputItems(MultiBlockC.THREE_DIMENSIONAL_PRINTER.asItem(), 16)
+                .inputItems(GTMachines.FLUID_HEATER[GTValues.UHV].asItem(), 16)
+                .inputItems(TagPrefix.pipeNormalFluid, GTOMaterials.Enderium, 32)
+                .inputItems(TagPrefix.pipeTinyFluid, GTOMaterials.Enderium, 16)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UHV, 4)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.NickelTitaniumTinHeuslerAlloy, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Nitinol50ShapeMemoryAlloy, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Calorite, 32)
+                .outputItems(SpaceInfrastructure.PRINTER.asItem())
+                .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 16000)
+                .inputFluids(GTOMaterials.Titanium5553, 7200)
+                .inputFluids(GTMaterials.Lubricant, 16000)
+                .EUt(880000)
+                .duration(900)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_space_engineering")))
+                .save(CoreRecipes.output());
     }
 }
