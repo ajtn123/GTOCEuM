@@ -57,6 +57,8 @@ public final class GTORules {
     public static final DoubleRule LIGHTNING_ROD_BREAK = new DoubleRule(0.3);
     /** The Wind Mill Turbine's output amperage. Defaults 2, 1 and 1. */
     public static final IntRule WIND_MILL_AMPERAGE = new IntRule(1);
+    /** Normal electrical boost cycle. Easy and expert use 120 and 360 ticks. */
+    public static final IntRule BIO_STIMULATION_DURATION = new IntRule(240);
     /** The field generators a Wireless Charger takes. Defaults 1, 16 and 64. */
     public static final IntRule WIRELESS_CHARGER_AMOUNT = new IntRule(16);
     /** The ME Simple Pattern Buffer's slots; 0 leaves it out. Defaults 9, 0 and 0. */

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 7 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -520,6 +520,47 @@ final class AssemblyLineA {
                 .save(CoreRecipes.output());
 
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("bio_oscillation_generator"))
+                .inputItems(GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT, 64)
+                .inputItems(GTOItems.NM_CHIP, 64)
+                .inputItems(GTOItems.BIOWARE_CHIP, 64)
+                .inputItems(GTOItems.BIO_CARDIOMYOCYTE_CLUSTER, 16)
+                .inputItems(GTOItems.SMD_INDUCTOR_BIOWARE, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Titanium, 64)
+                .inputItems(TagPrefix.wireFine, GTOMaterials.AbyssalAlloy, 64)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.RutheniumTriniumAmericiumNeutronate, 16)
+                .inputItems(GTItems.ULTIMATE_BATTERY, 8)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .inputItems(GTItems.EMITTER_UHV, 8)
+                .inputItems(GTItems.SENSOR_UHV, 8)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_UHV, 4)
+                .outputItems(GeneratorMultiblock.BIO_OSCILLATION_GENERATOR)
+                .inputFluids(GTOMaterials.BiohmediumSterilized, 10000)
+                .inputFluids(GTMaterials.SolderingAlloy, 10000)
+                .inputFluids(GTMaterials.Neutronium, 10000)
+                .inputFluids(GTMaterials.Tritanium, 10000)
+                .EUt(122800)
+                .duration(600)
+                .addCondition(new ResearchCondition(ResearchNode.require("bio_energy_conversion")))
+                .save(CoreRecipes.output());
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("bio_oscillation_electric_stimulator"))
+                .inputItems(TagPrefix.rod, GTOMaterials.DuraniumAlloy, 32)
+                .inputItems(GTItems.EMITTER_UHV, 8)
+                .inputItems(GTItems.SENSOR_UHV, 8)
+                .inputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.NanocrackRegulatedSelfHumidifyingCompositeMaterial, 2)
+                .inputItems(GTItems.FLUID_REGULATOR_UHV, 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Titanium, 64)
+                .inputItems(GTItems.ENGRAVED_LAPOTRON_CHIP, 64)
+                .inputItems(TagPrefix.wireGtHex, GTMaterials.RutheniumTriniumAmericiumNeutronate, 8)
+                .inputItems(CustomTags.UEV_CIRCUITS, 8)
+                .outputItems(GeneratorMultiblock.BIO_OSCILLATION_ELECTRIC_STIMULATOR)
+                .inputFluids(GTOMaterials.BiohmediumSterilized, 10000)
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:dew_of_the_void"), (int) (10000)))
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:vapor_of_levity"), (int) (10000)))
+                .EUt(122800)
+                .addCondition(new ResearchCondition(ResearchNode.require("bio_energy_conversion")))
+                .duration(600)
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("neutron_irradiation_hatch"))
                 .inputItems(GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].asItem())
                 .inputItems(TagPrefix.block, GTMaterials.Concrete)

@@ -22,6 +22,8 @@ src/main/resources/assets/gtoceum_core/blockstates/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/beam_redirector.json
 src/main/resources/assets/gtoceum_core/blockstates/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/blockstates/bio_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/bio_oscillation_electric_stimulator.json
+src/main/resources/assets/gtoceum_core/blockstates/bio_oscillation_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/blockstates/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/blockstates/bioengineering_module.json
@@ -31,6 +33,7 @@ src/main/resources/assets/gtoceum_core/blockstates/blaze_blast_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/block_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/block_conversion_room.json
 src/main/resources/assets/gtoceum_core/blockstates/boiler.json
+src/main/resources/assets/gtoceum_core/blockstates/boss_summoner.json
 src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
@@ -48,6 +51,7 @@ src/main/resources/assets/gtoceum_core/blockstates/compound_distillation_fractio
 src/main/resources/assets/gtoceum_core/blockstates/compound_extreme_cooling_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/blockstates/computational_data_holder.json
+src/main/resources/assets/gtoceum_core/blockstates/connecting_rod_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/cooler.json
 src/main/resources/assets/gtoceum_core/blockstates/cracker_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/creative_radiation_hatch.json
@@ -609,6 +613,7 @@ src/main/resources/assets/gtoceum_core/blockstates/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/blockstates/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sintering_furnace.json
+src/main/resources/assets/gtoceum_core/blockstates/slaughterhouse.json
 src/main/resources/assets/gtoceum_core/blockstates/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/solar_storm_aggregation_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/space_3d_printer.json
@@ -1061,6 +1066,8 @@ src/main/resources/assets/gtoceum_core/items/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/beam_redirector.json
 src/main/resources/assets/gtoceum_core/items/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/items/bio_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/items/bio_oscillation_electric_stimulator.json
+src/main/resources/assets/gtoceum_core/items/bio_oscillation_generator.json
 src/main/resources/assets/gtoceum_core/items/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/items/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/items/bioengineering_module.json
@@ -1070,6 +1077,7 @@ src/main/resources/assets/gtoceum_core/items/blaze_blast_furnace.json
 src/main/resources/assets/gtoceum_core/items/block_bus.json
 src/main/resources/assets/gtoceum_core/items/block_conversion_room.json
 src/main/resources/assets/gtoceum_core/items/boiler.json
+src/main/resources/assets/gtoceum_core/items/boss_summoner.json
 src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
@@ -1087,6 +1095,7 @@ src/main/resources/assets/gtoceum_core/items/compound_distillation_fractionator.
 src/main/resources/assets/gtoceum_core/items/compound_extreme_cooling_unit.json
 src/main/resources/assets/gtoceum_core/items/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/items/computational_data_holder.json
+src/main/resources/assets/gtoceum_core/items/connecting_rod_hatch.json
 src/main/resources/assets/gtoceum_core/items/cooler.json
 src/main/resources/assets/gtoceum_core/items/cracker_hub.json
 src/main/resources/assets/gtoceum_core/items/creative_radiation_hatch.json
@@ -1648,6 +1657,7 @@ src/main/resources/assets/gtoceum_core/items/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/items/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/items/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/sintering_furnace.json
+src/main/resources/assets/gtoceum_core/items/slaughterhouse.json
 src/main/resources/assets/gtoceum_core/items/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/items/solar_storm_aggregation_reactor.json
 src/main/resources/assets/gtoceum_core/items/space_3d_printer.json
@@ -2161,6 +2171,16 @@ src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig
 src/main/resources/assets/gtoceum_core/models/block/machine/bedrock_drilling_rig/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/bio_data_access_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_electric_stimulator.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_electric_stimulator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_electric_stimulator/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_electric_stimulator/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_electric_stimulator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_generator.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_generator/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_generator/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_generator/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/bio_oscillation_generator/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/biochemical_extraction/part_1.json
@@ -2197,6 +2217,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/boiler/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boss_summoner.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boss_summoner/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boss_summoner/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boss_summoner/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/boss_summoner/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_1.json
@@ -2270,6 +2295,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/comprehensive_tombar
 src/main/resources/assets/gtoceum_core/models/block/machine/comprehensive_tombarthite_processing_facility/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/computational_data_holder.json
 src/main/resources/assets/gtoceum_core/models/block/machine/computational_data_holder/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/connecting_rod_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/connecting_rod_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cooler.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_1.json
@@ -4227,6 +4254,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/pa
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/slaughterhouse.json
+src/main/resources/assets/gtoceum_core/models/block/machine/slaughterhouse/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/slaughterhouse/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/slaughterhouse/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/slaughterhouse/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/models/block/machine/smart_siftering_hub/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/smart_siftering_hub/part_1.json
@@ -5537,6 +5569,8 @@ src/main/resources/assets/gtoceum_core/models/item/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/beam_redirector.json
 src/main/resources/assets/gtoceum_core/models/item/bedrock_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/item/bio_data_access_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/bio_oscillation_electric_stimulator.json
+src/main/resources/assets/gtoceum_core/models/item/bio_oscillation_generator.json
 src/main/resources/assets/gtoceum_core/models/item/biochemical_extraction.json
 src/main/resources/assets/gtoceum_core/models/item/biochemical_reaction.json
 src/main/resources/assets/gtoceum_core/models/item/bioengineering_module.json
@@ -5546,6 +5580,7 @@ src/main/resources/assets/gtoceum_core/models/item/blaze_blast_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/block_bus.json
 src/main/resources/assets/gtoceum_core/models/item/block_conversion_room.json
 src/main/resources/assets/gtoceum_core/models/item/boiler.json
+src/main/resources/assets/gtoceum_core/models/item/boss_summoner.json
 src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
@@ -5563,6 +5598,7 @@ src/main/resources/assets/gtoceum_core/models/item/compound_distillation_fractio
 src/main/resources/assets/gtoceum_core/models/item/compound_extreme_cooling_unit.json
 src/main/resources/assets/gtoceum_core/models/item/comprehensive_tombarthite_processing_facility.json
 src/main/resources/assets/gtoceum_core/models/item/computational_data_holder.json
+src/main/resources/assets/gtoceum_core/models/item/connecting_rod_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/cooler.json
 src/main/resources/assets/gtoceum_core/models/item/cracker_hub.json
 src/main/resources/assets/gtoceum_core/models/item/creative_radiation_hatch.json
@@ -6124,6 +6160,7 @@ src/main/resources/assets/gtoceum_core/models/item/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/models/item/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sintering_furnace.json
+src/main/resources/assets/gtoceum_core/models/item/slaughterhouse.json
 src/main/resources/assets/gtoceum_core/models/item/smart_siftering_hub.json
 src/main/resources/assets/gtoceum_core/models/item/solar_storm_aggregation_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/space_3d_printer.json

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/data/recipe/classified/LaserWelder.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -102,5 +101,37 @@ final class LaserWelder {
                 .addCondition(RestrictedMachineCondition.multiblock())
                 .save(CoreRecipes.output());
 
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("magnetic_samarium_connecting_rod"))
+                .inputItems(TagPrefix.block, GTMaterials.SamariumMagnetic, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTMaterials.Neutronium)
+                .outputItems(GTOTagPrefix.CONNECTING_ROD, GTMaterials.SamariumMagnetic)
+                .circuitMeta(6)
+                .EUt(524299)
+                .duration(900)
+                .save(CoreRecipes.output());
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("magnetic_samarium_c3onnecting_rod"))
+                .inputItems(TagPrefix.block, GTOMaterials.EnergeticNetherite, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.PhotonicKristallite)
+                .outputItems(GTOTagPrefix.CONNECTING_ROD, GTOMaterials.EnergeticNetherite)
+                .circuitMeta(6)
+                .EUt(1124299)
+                .duration(900)
+                .save(CoreRecipes.output());
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("attuned_tengam_connecting_rod"))
+                .inputItems(TagPrefix.block, GTOMaterials.AttunedTengam, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Infuscolium)
+                .outputItems(GTOTagPrefix.CONNECTING_ROD, GTOMaterials.AttunedTengam)
+                .circuitMeta(6)
+                .EUt(4444299)
+                .duration(900)
+                .save(CoreRecipes.output());
+        LASER_WELDER_RECIPES.recipeBuilder(CoreRecipes.id("magmatter_connecting_rod"))
+                .inputItems(TagPrefix.block, GTOMaterials.Magmatter, 16)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Eternity)
+                .outputItems(GTOTagPrefix.CONNECTING_ROD, GTOMaterials.Magmatter)
+                .circuitMeta(6)
+                .EUt(4444299777L)
+                .duration(900)
+                .save(CoreRecipes.output());
     }
 }

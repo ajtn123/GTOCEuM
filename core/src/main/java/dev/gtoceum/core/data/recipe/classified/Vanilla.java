@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 63 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 62 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -184,6 +184,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("wireless_energy_substation"), new ItemStack(MultiBlockG.WIRELESS_ENERGY_SUBSTATION.asItem()), "ABA", "CDC", "ABA", 'B', CustomTags.LV_CIRCUITS, 'D', GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.asItem(), 'C', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'A', new MaterialEntry(TagPrefix.plateDense, GTMaterials.Steel));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("wireless_energy_tower_frame"), GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.asStack(2), "PhP", "EFE", "PwP", 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'E', new MaterialEntry(TagPrefix.plate, GTMaterials.EnderPearl), 'F', new MaterialEntry(TagPrefix.frameGt, GTMaterials.Steel));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("boss_summoner"), new ItemStack(MultiBlockG.BOSS_SUMMONER.asItem()), "ABA", "BCB", "DBD", 'B', new MaterialEntry(TagPrefix.wireGtSingle, GTMaterials.Lead), 'D', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Steel), 'C', GTBlocks.MACHINE_CASING_ULV.asItem(), 'A', GTItems.VOLTAGE_COIL_ULV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("tree_growth_simulator"), new ItemStack(MultiBlockG.TREE_GROWTH_SIMULATOR.asItem()), "ABA", "CDC", "EFE", 'B', GTItems.CONVEYOR_MODULE_LV.asItem(), 'F', GTItems.VOLTAGE_COIL_LV.asItem(), 'D', GTMachines.HULL[GTValues.LV].asItem(), 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Magnalium), 'E', GTItems.ROBOT_ARM_LV.asItem(), 'A', new MaterialEntry(TagPrefix.pipeNormalRestrictive, GTMaterials.Brass));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("drone_control_center"), new ItemStack(MultiBlockG.DRONE_CONTROL_CENTER.asItem()), "ABA", "CDC", "EEE", 'B', GTItems.ROBOT_ARM_HV.asItem(), 'D', GTMachines.HULL[GTValues.HV].asItem(), 'C', GTItems.SENSOR_HV.asItem(), 'E', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.StainlessSteel), 'A', GTItems.EMITTER_HV.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("three_dimensional_printer"), new ItemStack(MultiBlockC.THREE_DIMENSIONAL_PRINTER.asItem()), "ABA", "CDC", "EFE", 'B', GTItems.CONVEYOR_MODULE_HV.asItem(), 'F', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Titanium), 'D', GTMachines.HULL[GTValues.HV].asItem(), 'C', GTItems.FLUID_REGULATOR_HV.asItem(), 'E', GTItems.ROBOT_ARM_HV.asItem(), 'A', GTItems.SENSOR_HV.asItem());

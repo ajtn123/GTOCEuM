@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 50 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 49 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -2791,6 +2791,20 @@ final class Assembler {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("slaughterhouse"))
+                .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
+                .inputItems(GTItems.FIELD_GENERATOR_LV)
+                .inputItems(CustomTags.LV_CIRCUITS, 4)
+                .inputItems(TagPrefix.wireGtHex, GTOMaterials.PulsatingAlloy, 2)
+                .inputItems(GTItems.ELECTRIC_MOTOR_LV, 8)
+                .inputItems(GTItems.ROBOT_ARM_LV, 4)
+                .inputItems(TagPrefix.gear, GTMaterials.Invar, 8)
+                .inputItems(GTItems.COMPONENT_GRINDER_DIAMOND, 2)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.Steel, 4)
+                .outputItems(MultiBlockD.SLAUGHTERHOUSE.asItem())
+                .EUt(30)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("smd_transistor_cosmic"))
                 .inputItems(TagPrefix.wireFine, GTOMaterials.HastelloyX78, 8)

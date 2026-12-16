@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 24 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 23 recipes and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -846,6 +846,16 @@ final class AssemblerA {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("connecting_rod_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.ZPM].asItem())
+                .inputItems(GTOItems.SMD_DIODE_BIOWARE, 4)
+                .inputItems(GTOItems.SMD_CAPACITOR_BIOWARE, 4)
+                .inputItems(TagPrefix.frameGt, GTMaterials.Tritanium, 2)
+                .outputItems(GTOMachines.CONNECTING_ROD_HATCH.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 4000)
+                .EUt(420)
+                .duration(420)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("tissue_sensor"))
                 .inputItems(GTMachines.HULL[GTValues.ZPM].asItem())

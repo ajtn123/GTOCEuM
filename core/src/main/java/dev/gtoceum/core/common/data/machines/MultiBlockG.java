@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 8 machines and 43 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 7 machines and 44 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -28,7 +28,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.MolecularAssemblyFactoryMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.TreeGrowthSimulator;
-
+import dev.gtoceum.core.common.machine.multiblock.electric.adventure.BossSummonerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine;
@@ -334,6 +334,22 @@ public final class MultiBlockG {
                             .where('C', blocks(Blocks.OBSIDIAN).or(blocks(Blocks.CRYING_OBSIDIAN))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/reinforced_obsidian"), GTCEu.id("block/multiblock/implosion_compressor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> BOSS_SUMMONER = multiblock("boss_summoner", "BOSS召唤器", BossSummonerMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTBlocks.MACHINE_CASING_ULV)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("boss_summoner").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .where('A', blocks(GTBlocks.MACHINE_CASING_ULV.get()))
+                            .where('a', blocks(GTBlocks.MACHINE_CASING_ULV.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2, 1)))
+                            .where('B', blocks(dev.gtoceum.core.ae.CoreAE.ancientReactor())))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/voltage/ulv/side"), GTCEu.id("block/multiblock/implosion_compressor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> DRILLING_CONTROL_CENTER = multiblock("drilling_control_center", "钻井控制中枢", DrillingControlCenterMachine::new)

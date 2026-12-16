@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/bio_oscillation_electric_stimulator",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/bioactive_mechanical_casing"
+  }
+}

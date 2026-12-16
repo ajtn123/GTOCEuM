@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/boss_summoner",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ulv/side"
+  }
+}

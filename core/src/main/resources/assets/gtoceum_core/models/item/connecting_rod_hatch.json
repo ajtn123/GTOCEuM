@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/connecting_rod_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}

@@ -85,6 +85,12 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  oscillator:
+    status: "排出阈值 %s%% • 剩余 %s%% • 点数 %s • 增幅剩余 %s 刻"
+    intensity: "电刺激强度 %s%%"
+  slaughter:
+    filter: "过滤带有额外数据的掉落物"
+    all: "保留全部掉落物"
   platform:
     running: "正在建造 %s。右键暂停或继续，潜行右键取消。"
     status: "%s（%s）• 标准 %s/%s • 扩展 %s/%s • 特殊 %s/%s"

@@ -82,6 +82,12 @@ dependencies {
     def botania = packPin('botania-revived').dependency
     compileOnly botania
     gameTestCompileOnly botania
+    // Invader selection follows the installed Apotheosis world-tier and dimension rules.
+    ['apotheosis', 'placebo'].each { slug ->
+        def dependency = packPin(slug).dependency
+        compileOnly dependency
+        gameTestCompileOnly dependency
+    }
     compileOnly packPin('xaeros-minimap').dependency
     def claims = packPin('open-parties-and-claims').dependency
     compileOnly claims

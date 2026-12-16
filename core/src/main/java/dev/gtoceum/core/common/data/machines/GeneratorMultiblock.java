@@ -7,8 +7,8 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 2 machines, 15 builder calls and 4 other statements.
-//   docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 17 builder calls and 4 other statements. docs/core-port-machines.md lists
+//   them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -498,4 +498,87 @@ public final class GeneratorMultiblock {
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/processing_array"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> BIO_OSCILLATION_ELECTRIC_STIMULATOR = multiblock("bio_oscillation_electric_stimulator", "生物振荡电刺激器", BioOscillationElectricStimulator::new).noRecipeModifier()
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .block(GTOBlocks.BIOACTIVE_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("bio_oscillation_generator/module").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('B', blocks(GTOBlocks.TITANIUM_ALLOY_PROTECTIVE_MECHANICAL_BLOCK.get()))
+                            .where('C', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get()))
+                            .where('D', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('E', GTOPredicates.frame(GTMaterials.Naquadria))
+                            .wherePart('F', blocks(GTOBlocks.BIOACTIVE_MECHANICAL_CASING.get())
+                                    .or(abilities(INPUT_ENERGY).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('G', blocks(GTOBlocks.AMPROSIUM_ACTIVE_CASING.get()))
+                            .where('H', controller(definition))
+                            .where('I', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('J', blocks(GTOBlocks.AMPROSIUM_CASING.get()))
+                            .where('K', blocks(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get()))
+                            .where('L', blocks(GTOBlocks.LOAD_BEARING_STRUCTURAL_STEEL_MECHANICAL_BLOCK.get()))
+                            .where('M', GTOPredicates.frame(GTOMaterials.StructuralSteel45)))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/bioactive_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> BIO_OSCILLATION_GENERATOR = multiblock("bio_oscillation_generator", "生物振荡发电机", BioOscillationGenerator::new).noRecipeModifier()
+            .nonYAxisRotation()
+            .recipeTypes(DUMMY_RECIPES)
+            .generator()
+            .block(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("bio_oscillation_generator/main").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
+                            .where('B', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get()))
+                            .where('C', blocks(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get()))
+                            .where('D', GTOPredicates.frame(GTMaterials.Naquadria))
+                            .where('E', GTOPredicates.frame(GTOMaterials.StructuralSteel45))
+                            .where('F', blocks(GTOBlocks.PRESSURE_CONTAINMENT_CASING.get()))
+                            .where('G', blocks(GTOBlocks.HIGH_PRESSURE_RESISTANT_CASING.get()))
+                            .where('H', GTOPredicates.frame(GTOMaterials.HastelloyN))
+                            .where('I', blocks(GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get()))
+                            .where('J', blocks(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK.get()))
+                            .wherePart('K', blocks(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get())
+                                    .or(abilities(OUTPUT_ENERGY).setPreviewCount(1).or(abilities(OUTPUT_LASER)))
+                                    .or(abilities(IMPORT_ITEMS).setPreviewCount(1))
+                                    .or(abilities(IMPORT_FLUIDS).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setPreviewCount(1))
+                                    .or(machines(ExResearchMachines.ENERGY_DATA_HOLDER.get()).setMaxGlobalLimited(1))
+                                    .or(machines(GTOMachines.TISSUE_SENSOR.get()).setMaxGlobalLimited(1))
+                                    .or(machines(GTOMachines.CONNECTING_ROD_HATCH.get()).setExactLimit(1)))
+                            .where('L', blocks(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get()))
+                            .where('M', GTOPredicates.tierBlock(BlockMap.MACHINING_CASING, GTORecipeDataKeys.MACHINING_CONTROL_MODULE_TIER))
+                            .where('N', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('O', blocks(GTOBlocks.INDUSTRIAL_FRAMELESS_GLASS.get()))
+                            .where('P', blocks(GTOBlocks.LOAD_BEARING_STRUCTURAL_STEEL_MECHANICAL_BLOCK.get()))
+                            .where('Q', blocks(GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
+                            .where('R', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.CarbonFiberPolyetheretherketoneComposite)))
+                            .where('S', GTOPredicates.frame(GTMaterials.Tritanium))
+                            .where('T', blocks(GTBlocks.FILTER_CASING_STERILE.get()))
+                            .where('U', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('V', blocks(GTOBlocks.HIGH_PRESSURE_PIPE_CASING.get()))
+                            .where('W', blocks(GTOBlocks.COMPRESSOR_CONTROLLER_CASING.get()))
+                            .where('X', blocks(GTOBlocks.MAGTECH_CASING.get()))
+                            .where('Y', GTOPredicates.tierBlock(BlockMap.ENERGY_CASING, GTORecipeDataKeys.ENERGY_CONTROL_MODULE_TIER))
+                            .where('Z', blocks(GTBlocks.HERMETIC_CASING_UHV.get()))
+                            .where('[', blocks(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING.get()))
+                            .where('\\', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.NanocrackRegulatedSelfHumidifyingCompositeMaterial)))
+                            .where(']', blocks(GTOBlocks.COOLANT_PIPE_CASING.get()))
+                            .where('^', blocks(GTOBlocks.AMPROSIUM_PIPE_CASING.get()))
+                            .where('_', blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                            .where('`', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
+                            .where('a', controller(definition))
+                            .where('b', blocks(GTOBlocks.EXTREME_STRENGTH_TRITANIUM_CASING.get()))
+                            .where('c', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.EnergeticNetherite)))
+                            .where('d', GTOPredicates.frame(GTOMaterials.Amprosium))
+                            .where('e', blocks(GTOBlocks.SUPERCRITICAL_TURBINE_CASING.get()))
+                            .where('f', blocks(GTBlocks.FUSION_GLASS.get()))
+                            .where('#', air().or(machines(BIO_OSCILLATION_ELECTRIC_STIMULATOR.get()))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/antifreeze_heatproof_machine_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
 }

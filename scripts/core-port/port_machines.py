@@ -423,6 +423,28 @@ def port(source, index, known):
             text = text.replace(f'RegistriesUtils.getBlock("{block}")',
                                 f'RegistriesUtils.optionalBlock("{block}", net.minecraft.world.level.block.Blocks.{fallback})')
     if source == 'machines/GeneratorMultiblock.java':
+        # Both controllers quote the entire EU/t and duration themselves, including the live rod and boost.
+        for controller in ('BioOscillationGenerator', 'BioOscillationElectricStimulator'):
+            text = text.replace(controller + '::new)', controller + '::new).noRecipeModifier()')
+        text = text.replace(".port('#', GTOMachineProtocols.MODULE_PORT)", '')
+        text = text.replace('            .mountedOn(GTOMachineProtocols.BIO_STIMULATOR)\n', '')
+        text = text.replace(".where('f', blocks(GTBlocks.FUSION_GLASS.get())))\n"
+                            "                    .atPort(GTOMachineProtocols.MODULE_PORT, Slot.machines(GTOMachineProtocols.BIO_STIMULATOR))",
+                            ".where('f', blocks(GTBlocks.FUSION_GLASS.get()))\n"
+                            "                            .where('#', air().or(machines(BIO_OSCILLATION_ELECTRIC_STIMULATOR.get()))))")
+        for field in ['GTOMachines.CONNECTING_ROD_HATCH', 'GTOMachines.TISSUE_SENSOR', 'ExResearchMachines.ENERGY_DATA_HOLDER']:
+            text = text.replace(f'blocks({field}.get())', f'machines({field}.get())')
+        start = text.index(' BIO_OSCILLATION_ELECTRIC_STIMULATOR =')
+        end = text.index('.register();', start)
+        module = text[start:end].replace('            .generator()\n', '').replace('abilities(INPUT_ENERGY)', 'abilities(INPUT_ENERGY).setPreviewCount(1)')
+        text = text[:start] + module + text[end:]
+        start = text.index(' BIO_OSCILLATION_GENERATOR =')
+        end = text.index('.register();', start)
+        body = text[start:end].replace('machines(GTOMachines.CONNECTING_ROD_HATCH.get()).setMaxGlobalLimited(1)',
+                                       'machines(GTOMachines.CONNECTING_ROD_HATCH.get()).setExactLimit(1)')
+        for ability in ('IMPORT_ITEMS', 'IMPORT_FLUIDS', 'EXPORT_FLUIDS', 'OUTPUT_ENERGY'):
+            body = body.replace(f'abilities({ability})', f'abilities({ability}).setPreviewCount(1)')
+        text = text[:start] + body + text[end:]
         text = text.replace('blocks(GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get())',
                             'machines(GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH)')
         text = text.replace('.renderer(AnnihilateGeneratorRenderer::new)',
@@ -745,6 +767,13 @@ def report(ported):
 def main():
     global MACHINE_FIELDS
     port_platforms.generate(pr.GTO_ROOT, CORE)
+    for name in ('main', 'module'):
+        relative = pathlib.Path('pattern/bio_oscillation_generator') / (name + '.mbs')
+        target = CORE / 'src/main/resources/gtoceum_core' / relative
+        raw = (pr.GTO_ROOT / 'src/main/resources' / relative).read_bytes()
+        if not target.exists() or target.read_bytes() != raw:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
     MACHINE_FIELDS = gto_machine_fields() | gt_machine_fields()
     pr.CLASSPATH = pr.classpath()
     pr.GTOLIB.update(STAND_INS)

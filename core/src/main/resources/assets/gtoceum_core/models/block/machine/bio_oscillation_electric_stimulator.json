@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:bio_oscillation_electric_stimulator",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/casings/bioactive_mechanical_casing"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/bio_oscillation_electric_stimulator/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/bio_oscillation_electric_stimulator/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/bio_oscillation_electric_stimulator/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/bio_oscillation_electric_stimulator/part_1"
+    }
+  }
+}

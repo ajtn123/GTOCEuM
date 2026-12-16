@@ -9,7 +9,7 @@
 // - Tooltip lines use plain translatable components in place of GTOLib's Tips formatting; their colours are in the
 //   language files.
 // - Planetary stone prefixes live in PlanetaryOres. Still deferred are other modded stones,
-//   connecting rods (the bio-oscillation generator), the radioactive halo renderer of particle
+//   the radioactive halo renderer of particle
 //   sources, excited targets and breeder rods.
 // - init()'s changes to GregTech's tiny dust, small dust and hot ingot conditions are in modifyGregTechPrefixes(),
 //   which runs in GregTech Modern's PostMaterialEvent, once GregTech's prefixes are registered. needSmall() counts
@@ -34,6 +34,7 @@ import net.minecraft.tags.BlockTags;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.electrochemistry.IonMembrane;
+import dev.gtoceum.core.common.machine.multiblock.part.ConnectingRodHatch;
 import dev.gtoceum.core.api.space.PlanetaryOres;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.NO_SMASHING;
@@ -48,6 +49,15 @@ public final class GTOTagPrefix {
     private static final MaterialIconType ZIRCONIUM_CARBIDE_TARGET_ICON = new MaterialIconType("zirconium_carbide_target");
     private static final MaterialIconType BREEDER_ROD_ICON = new MaterialIconType("breeder_rod");
     private static final MaterialIconType ION_MEMBRANE_ICON = new MaterialIconType("membrane_electrode");
+
+    public static final TagPrefixEntry CONNECTING_ROD = REGISTRATE.tagPrefix("connecting_rod")
+            .idPattern("%s_connecting_rod").defaultTagPath("connecting_rods/%s").unformattedTagPath("connecting_rods")
+            .materialAmount(GTValues.M * 3).materialIconType(MaterialIconType.rodLong)
+            .unificationEnabled(true).generateItem(true).enableRecycling()
+            .generationCondition(material -> ConnectingRodHatch.grade(material) > 0)
+            .itemConstructor((properties, prefix, material) -> new TagPrefixItem(
+                    properties.durability(ConnectingRodHatch.durability(material)), prefix, material))
+            .register();
 
     public static final TagPrefixEntry ION_MEMBRANE = REGISTRATE.tagPrefix("ion_membrane")
             .idPattern("%s_ion_membrane").defaultTagPath("ion_membranes/%s").unformattedTagPath("ion_membranes")

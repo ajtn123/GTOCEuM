@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 65 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 67 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -21,6 +21,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.*;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
+import dev.gtoceum.core.common.machine.multiblock.electric.adventure.SlaughterhouseMachine;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.CircuitAssemblyLineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.IncubatorMachine;
@@ -640,6 +641,29 @@ public final class MultiBlockD {
                             .where('C', air().or(blocks(GTOBlocks.FISSION_FUEL_COMPONENT.get(), GTOBlocks.FISSION_COOLER_COMPONENT.get()).setPreviewCount(1))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/fission_reactor_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> SLAUGHTERHOUSE = multiblock("slaughterhouse", "工业屠宰场", SlaughterhouseMachine::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .block(GTBlocks.CASING_STEEL_SOLID)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("slaughterhouse").build())
+                    .symbols(Symbols.create()
+                            .where('~', controller(definition))
+                            .wherePart('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(4).setPreviewCount(1))
+                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
+                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                            .where('B', GTOPredicates.glass())
+                            .where('C', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
+                            .where('D', blocks(Blocks.IRON_BARS))
+                            .where('E', blocks(GTBlocks.FIREBOX_STEEL.get()))
+                            .where(' ', air()))
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/gcym/large_cutter"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition>[] FUSION_REACTOR = registerTieredMultis("fusion_reactor", tier -> "核聚变反应堆控制电脑 MK-" + FormattingUtil.toRomanNumeral(tier - 5),

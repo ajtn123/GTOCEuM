@@ -60,6 +60,18 @@ The Beam Access Hatch follows loaded, axis-aligned paths up to 64 blocks long. U
 
 Platforms extend from the centre of the near edge at controller height. A job processes up to 128 cells per tick while its operator is in the dimension. An obstacle, unloaded chunk or denied placement pauses the job. The converter keeps the original shapes and author credits and replaces unavailable decorative variants with vanilla blocks. The original editor and export workflow are outside this port.
 
+## Mob processing and bio-oscillation
+
+| Machine | Operation in this port |
+| --- | --- |
+| Boss Summoner | The pedestal spends its input voltage for 400 ticks divided by the tier plus one. It asks Apotheosis for an invader at the owner's world tier, with tier × 4 luck. An offline or off-world owner uses Haven. The machine tries the space above the centre and then one block higher. It stays idle without Apotheosis or on peaceful. |
+| Slaughterhouse | Set circuit 1 for passive mobs or 2 for hostile mobs. Sneak-use a spawn egg or an Apotheosis summoner to select a target. Sneak-use empty-handed to remove it, or to toggle filtering of custom drops when empty. Glass and power limit the number of loot rolls. The machine uses real entity loot tables and sends experience fluid through the output hatch. It leaves live entities alone. Mod-specific bonus drops and jars are outside this implementation. |
+| Bio-Oscillation Generator | Supply one of the five in-game cluster or heart items and a matching or higher medium tier. The generator reserves up to 64 items and one billion mB, then runs 20-tick cycles. The machining tier gates fuel. Energy control tiers 2 and 3 multiply generation by 1.2 and 1.5. Sneak-use empty-handed to change the drain threshold in ten percentage point steps. A blocked outlet retains the spent fluid. |
+| Connecting Rod Hatch | The four laser-welded materials give grades 1–4, with 1,350 to 86,400 uses. One use is charged per accepted cycle. |
+| Bio-Oscillation Electric Stimulator | Mount the optional module at the designated socket. Sneak-use empty-handed to set intensity in ten percentage point steps. Its own power hatch pays for 240 ticks before the module can spend accumulated points and boost the generator. |
+
+The generator advances its internal clock on completed jobs. Pausing a machine stops fuel aging and preserves active boost time. The original consumes elapsed world time.
+
 ## Machine decisions
 
 | Status | Upstream definitions | Evidence or next check |
@@ -74,8 +86,6 @@ Platforms extend from the centre of the near edge at controller height. A job pr
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `CRAFTING_STATION`, `DRAWER_STORAGE`, `PERFORMANCE_MONITOR`, `REDSTONE_TIMER`, `TRADING_STATION`, `TRAVEL_ANCHOR`, `VILLAGE_TRADING_STATION`, `WIRELESS_CHARGER` | Utility and convenience features. Check quest references before excluding any. |
-| Required | `CONNECTING_ROD_HATCH` | Check actual structure predicates and viable alternates for each hatch and support block. |
-| Required | `BIO_OSCILLATION_ELECTRIC_STIMULATOR`, `BIO_OSCILLATION_GENERATOR`, `BOSS_SUMMONER`, `SLAUGHTERHOUSE` | Check resource drops, fuel consumers and corresponding progression decisions. |
 
 ## Restored production modifiers
 

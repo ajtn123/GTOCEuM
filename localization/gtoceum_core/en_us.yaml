@@ -85,6 +85,12 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  oscillator:
+    status: "Drain at %s%% • Remaining %s%% • Points %s • Boost %s ticks"
+    intensity: "Stimulation intensity %s%%"
+  slaughter:
+    filter: "Skip drops with custom data"
+    all: "Keep all drops"
   platform:
     running: "Building %s. Use to pause or resume. Sneak-use to cancel."
     status: "%s by %s • Standard %s/%s • Extended %s/%s • Special %s/%s"

@@ -268,6 +268,8 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_drones"), MachinePortTest::checkDrones);
             tests.register(GtoceumCore.id("gto_heat_exchange"), MachinePortTest::checkExchange);
             tests.register(GtoceumCore.id("gto_craft_hatch"), dev.gtoceum.core.ae.AssemblerTest::hatch);
+            tests.register(GtoceumCore.id("gto_bio_oscillation"), OscillationTest::check);
+            tests.register(GtoceumCore.id("gto_mob_processing"), MobProcessingTest::check);
             tests.register(GtoceumCore.id("gto_platform_deployment"), PlatformTest::check);
             tests.register(GtoceumCore.id("gto_me_connector"), dev.gtoceum.core.ae.AssemblerTest::connector);
             tests.register(GtoceumCore.id("gto_molecular_factory"), dev.gtoceum.core.ae.AssemblerTest::factory);
@@ -3162,7 +3164,27 @@ public final class MachinePortTest {
             if ((definition == MultiBlockG.NETHER_REACTOR_CORE.get() || definition == MultiBlockG.VOID_TRANSPORTER.get())
                     && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                 state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
-            if (definition == MultiBlockA.FISHING_GROUND.get()) {
+            if (definition == GeneratorMultiblock.BIO_OSCILLATION_GENERATOR.get()) {
+                if (PartAbility.OUTPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UHV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
+                    state = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock().defaultBlockState();
+            }
+            if ((definition == GeneratorMultiblock.BIO_OSCILLATION_ELECTRIC_STIMULATOR.get() ||
+                    definition == MultiBlockD.SLAUGHTERHOUSE.get()) && PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+            if (definition == GeneratorMultiblock.BIO_OSCILLATION_ELECTRIC_STIMULATOR.get() &&
+                    PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                state = GTMachines.ENERGY_INPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
+            if (definition == MultiBlockD.SLAUGHTERHOUSE.get() &&
+                    dev.gtoceum.core.common.block.BlockMap.GLASSMAP.values().stream().anyMatch(b -> b.get() == entry.getValue().getBlockState().getBlock()))
+                state = GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.get().defaultBlockState();
+            if (definition == MultiBlockA.FISHING_GROUND.get() || definition == MultiBlockD.SLAUGHTERHOUSE.get() ||
+                    definition == MultiBlockG.BOSS_SUMMONER.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.HV].get().getBlock().defaultBlockState();
                 if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
