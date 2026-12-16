@@ -12,14 +12,23 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.item.behavior.CoatedTurbineRotorBehaviour;
+import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.data.material.MaterialExtras;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.api.electrochemistry.ElectrolyteType;
+import dev.gtoceum.core.api.electrochemistry.HalfReaction;
+import dev.gtoceum.core.api.electrochemistry.IonAmount;
+import dev.gtoceum.core.api.electrochemistry.Ions;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
@@ -50,6 +59,7 @@ public final class MaterialParts {
                 .inputItems(GTOItems.FPGA_WAFER).outputItems(GTOItems.FPGA_CHIP, 6)
                 .duration(900).EUt(GTValues.VA[GTValues.IV]).cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
+        rotorCoatings();
         for (var material : GTRegistries.MATERIALS) {
             String name = material.getName();
             if (material.hasFlag(GTOMaterialFlags.HAS_NANOSCALE_FORM)) {
@@ -58,6 +68,7 @@ public final class MaterialParts {
                         .duration(100).EUt(GTValues.VA[GTValues.UIV]).save(CoreRecipes.output());
             }
             int mass = Math.max(1, (int) material.getMass());
+            if (material.hasFlag(GTOMaterialFlags.GENERATE_CRYSTAL_SEED)) crystallization(material, mass);
             var curved = ChemicalHelper.get(CURVED_PLATE, material);
             if (!curved.isEmpty() && mass < 240 && material.getBlastTemperature() < 3600) {
                 var plate = ChemicalHelper.get(TagPrefix.plate, material);
@@ -81,6 +92,51 @@ public final class MaterialParts {
             if (!ChemicalHelper.get(BRICK, material).isEmpty()) ceramic(material);
             if (material.hasFlag(GTOMaterialFlags.GENERATE_FIBER)) fiber(material, mass);
             if (material.hasFlag(GTOMaterialFlags.GENERATE_MXene)) mxene(material, mass);
+        }
+    }
+
+    private static void crystallization(Material material, int mass) {
+        var gem = ChemicalHelper.get(TagPrefix.gemExquisite, material);
+        var seeds = ChemicalHelper.get(CRYSTAL_SEED, material, 2);
+        if (gem.isEmpty() || seeds.isEmpty()) return;
+        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id(material.getName() + "_seed"))
+                .inputItems(gem).inputFluids(GTMaterials.DistilledWater, 800).outputItems(seeds)
+                .duration(mass * 4).EUt(7).save(CoreRecipes.output());
+        var grown = ChemicalHelper.get(ARTIFICIAL_GEM, material);
+        if (grown.isEmpty()) return;
+        CUTTER_RECIPES.recipeBuilder(CoreRecipes.id(material.getName() + "_gem"))
+                .inputItems(grown).outputItems(gem).outputItems(seeds)
+                .duration(mass * 2).EUt(16).save(CoreRecipes.output());
+    }
+
+    // Modern stores all plain rotors under one ID. Match the full undamaged input, including its material.
+    private static void rotorCoatings() {
+        var materials = GTRegistries.MATERIALS.stream()
+                .filter(m -> m.hasProperty(PropertyKey.ROTOR) && m.hasProperty(PropertyKey.INGOT) &&
+                        m.shouldGenerateRecipesFor(TagPrefix.turbineBlade) &&
+                        !ChemicalHelper.get(TagPrefix.turbineBlade, m).isEmpty()).toList();
+        for (var base : materials) {
+            var plain = GTItems.TURBINE_ROTOR.asStack();
+            TurbineRotorBehaviour.getBehaviour(plain).setPartMaterial(plain, base);
+            for (var coat : materials) {
+                if (coat == base) continue;
+                var plates = ChemicalHelper.get(TagPrefix.plateDouble, coat, 5);
+                if (plates.isEmpty()) continue;
+                var coated = GTItems.COATED_TURBINE_ROTOR.asStack();
+                TurbineRotorBehaviour.getBehaviour(coated).setPartMaterial(coated, base);
+                CoatedTurbineRotorBehaviour.setCoatMaterial(coated, coat);
+                boolean magic = coat.hasFlag(MaterialFlags.MAGICAL);
+                var electrolyte = magic ? GTOMaterials.PhantomicElectrolyteBuffer : GTOMaterials.ChromicAcid;
+                var waste = magic ? GTOMaterials.Aether : GTOMaterials.ChromicAcidWaste;
+                ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id(
+                                "electroplate_" + base.getName() + "_" + coat.getName() + "_turbine_rotor"))
+                        .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.ANIMIUM, 2)))
+                        .inputItems(DataComponentIngredient.of(true, plain)).inputItems(plates)
+                        .inputFluids(GTMaterials.DistilledWater, 1000).inputFluids(electrolyte, 250)
+                        .outputItems(coated).outputFluids(waste.getFluid(1000))
+                        .duration((int) Math.max(1, coat.getMass() * 16 + base.getMass() * 8))
+                        .EUt(480).save(CoreRecipes.output());
+            }
         }
     }
 

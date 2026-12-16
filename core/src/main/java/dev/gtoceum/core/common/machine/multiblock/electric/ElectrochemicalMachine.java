@@ -26,9 +26,7 @@ import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerator;
 import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.crafting.RecipeMap;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -116,8 +114,6 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
 
     static class ReactionLogic extends dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic {
         @Override public boolean threaded() { return false; }
-        private WeakReference<RecipeMap> source = new WeakReference<>(null);
-        private List<Half> halves = List.of();
         private GTRecipe first;
         private GTRecipe second;
         private IonMembrane membrane;
@@ -162,31 +158,30 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
             searchPairs();
         }
 
+        // The material pairs alone account for over a thousand halves. Look up candidates from the
+        // live recipe index before matching quantities, then keep shared-bank pairs in a stable order.
+        private List<Half> candidates(IRecipeCapabilityHolder inputs) {
+            var found = new ArrayList<Half>();
+            var iterator = getRLMachine().getRecipeType().searchRecipe(inputs,
+                    recipe -> recipe.data.contains(HalfReaction.KEY) && matches(inputs, recipe));
+            while (iterator.hasNext()) {
+                var recipe = iterator.next();
+                if (recipe != null) recipe.data.getCompound(HalfReaction.KEY)
+                        .ifPresent(tag -> found.add(new Half(recipe, HalfReaction.decode(tag))));
+            }
+            found.sort(java.util.Comparator.comparing(half -> half.recipe.id));
+            return found;
+        }
+
         protected boolean searchPairs() {
-            var active = getRLMachine().getRecipeType();
             var bath = getMachine() instanceof ElectrochemicalMachine machine ? machine : null;
             var hatch = bath == null ? ((ElectrochemicalWorkstation) getMachine()).hatch() : bath.hatch;
-            if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel level)) return false;
-            var recipes = level.recipeAccess().recipeMap();
-            if (!source.refersTo(recipes)) {
-                var updated = new ArrayList<Half>();
-                for (var holder : recipes.byType(active)) {
-                    var recipe = holder.value();
-                    recipe.data.getCompound(HalfReaction.KEY).ifPresent(tag ->
-                            updated.add(new Half(recipe, HalfReaction.decode(tag))));
-                }
-                // A shared bank can supply either orientation. Keep the pair ID stable across reloads.
-                if (bath == null) updated.sort(java.util.Comparator.comparing(half -> half.recipe.id));
-                halves = List.copyOf(updated);
-                source = new WeakReference<>(recipes);
-            }
-            IRecipeCapabilityHolder right = bath == null ? getRLMachine() : bath.right;
-            var seconds = halves.stream().filter(half -> matches(right, half.recipe)).toList();
+            if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel)) return false;
+            var seconds = candidates(bath == null ? getRLMachine() : bath.right);
             if (seconds.isEmpty()) return false;
-            var firsts = bath == null ? seconds : halves;
+            var firsts = bath == null ? seconds : candidates(bath.left);
             for (int i = 0; i < firsts.size(); i++) {
                 var a = firsts.get(i);
-                if (bath != null && !matches(bath.left, a.recipe)) continue;
                 // Shared inputs make (a,b) and (b,a) the same candidate.
                 for (int j = bath == null ? i + 1 : 0; j < seconds.size(); j++) {
                     if (tryPair(bath, hatch, a, seconds.get(j))) return true;

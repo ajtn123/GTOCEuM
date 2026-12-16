@@ -2078,8 +2078,30 @@ public final class MachinePortTest {
 
     private static void checkElectrochemistry(GameTestHelper helper) {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
-        helper.assertTrue(halves.stream().filter(holder -> holder.value().data.contains(HalfReaction.KEY)).count() == 25,
-                "The normal preset must load all 25 electroplating halves including carbon fiber processing");
+        var coatings = halves.stream().map(holder -> holder.value())
+                .filter(recipe -> recipe.id.getPath().endsWith("_turbine_rotor")).toList();
+        helper.assertTrue(!coatings.isEmpty() && halves.stream().filter(holder ->
+                        holder.value().data.contains(HalfReaction.KEY)).count() == 25 + coatings.size(),
+                "Load 25 standard electroplating halves and every generated rotor coating");
+        var plating = coatings.stream().filter(recipe ->
+                recipe.id.getPath().endsWith("/electroplate_steel_bronze_turbine_rotor")).findFirst().orElseThrow();
+        var plain = GTItems.TURBINE_ROTOR.asStack();
+        var rotor = TurbineRotorBehaviour.getBehaviour(plain);
+        var selector = ItemRecipeCapability.CAP.of(plating.getInputContents(ItemRecipeCapability.CAP).getFirst().content());
+        rotor.setPartMaterial(plain, GTMaterials.Bronze.get());
+        helper.assertTrue(!selector.test(plain), "A different base material cannot substitute for steel");
+        rotor.setPartMaterial(plain, GTMaterials.Steel.get());
+        helper.assertTrue(selector.test(plain), "Missing plain steel rotor input");
+        plain.setDamageValue(1);
+        helper.assertTrue(!selector.test(plain), "Coating must not repair a worn rotor");
+        var coated = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(plating).getFirst();
+        var behavior = com.gregtechceu.gtceu.common.item.behavior.CoatedTurbineRotorBehaviour.getCoatedBehaviour(coated);
+        helper.assertTrue(behavior != null && behavior.getPartMaterial(coated) == GTMaterials.Steel.get() &&
+                        com.gregtechceu.gtceu.common.item.behavior.CoatedTurbineRotorBehaviour.getCoatMaterial(coated)
+                                == GTMaterials.Bronze.get() && behavior.getCoatMaxDamage(coated) > 0 &&
+                        com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(plating).stream().anyMatch(stack ->
+                                stack.getFluid() == GTOMaterials.ChromicAcidWaste.getFluid() && stack.getAmount() == 1000),
+                "Plating must preserve the base, add the selected coating and return chromic acid waste");
         for (var holder : halves) {
             if (holder.value().data.get(HalfReaction.KEY) instanceof net.minecraft.nbt.CompoundTag tag) {
                 var lines = HalfReaction.decode(tag).displayLines();
@@ -2198,6 +2220,30 @@ public final class MachinePortTest {
             logic.onRecipeFinish();
             helper.assertTrue(output.getFluidInTank(0).is(GTMaterials.HydrochloricAcid.getFluid()) &&
                     output.getFluidInTank(0).getAmount() == 2000, "Excess protons and chloride form hydrochloric acid");
+
+            // Run one of the generated half reactions against hydrogen in the other bank. Check
+            // component identity after lookup, balancing and transfer through actual item buses.
+            var buses = bath.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                    .map(ItemBusPartMachine.class::cast).map(ItemBusPartMachine::getInventory).toList();
+            var input = buses.stream().filter(bus -> bus.getHandlerIO() == IO.IN).findFirst().orElseThrow();
+            var result = buses.stream().filter(bus -> bus.getHandlerIO() == IO.OUT).findFirst().orElseThrow();
+            output.setFluidInTank(0, FluidStack.EMPTY);
+            left.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(1000));
+            right.setFluidInTank(0, GTMaterials.DistilledWater.getFluid(1000));
+            extra.setFluidInTank(0, GTOMaterials.ChromicAcid.getFluid(250));
+            plain.setDamageValue(0);
+            input.setStackInSlot(0, plain);
+            input.setStackInSlot(1, ChemicalHelper.get(TagPrefix.plateDouble, GTMaterials.Bronze, 5));
+            inventory.setStackInSlot(0, anion.copy());
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && input.getStackInSlot(0).isEmpty() && input.getStackInSlot(1).isEmpty()
+                            && left.getFluidInTank(0).isEmpty() && right.getFluidInTank(0).isEmpty()
+                            && extra.getFluidInTank(0).isEmpty(), "Rotor plating failed " + logic.getBestFailureReason());
+            logic.onRecipeFinish();
+            helper.assertTrue(ItemStack.isSameItemSameComponents(result.getStackInSlot(0), coated) &&
+                            output.getFluidInTank(0).is(GTOMaterials.ChromicAcidWaste.getFluid()) &&
+                            output.getFluidInTank(0).getAmount() == 1000,
+                    "Expected one bronze-coated steel rotor and 1 B chromic acid waste");
             helper.succeed();
         });
     }
@@ -3387,9 +3433,13 @@ public final class MachinePortTest {
                             state = GTMachines.FLUID_IMPORT_HATCH[GTValues.LV].get().getBlock().defaultBlockState();
                     } else if (delta.getX() == 0 && Math.abs(delta.getZ()) == 1) {
                         state = GTMachines.FLUID_EXPORT_HATCH[GTValues.LV].get().getBlock().defaultBlockState();
+                    } else if (delta.getX() == 1 && Math.abs(delta.getZ()) == 1) {
+                        state = GTMachines.ITEM_IMPORT_BUS[GTValues.LV].get().getBlock().defaultBlockState();
+                    } else if (delta.getX() == 0 && Math.abs(delta.getZ()) == 2) {
+                        state = GTMachines.ITEM_EXPORT_BUS[GTValues.LV].get().getBlock().defaultBlockState();
                     }
                 } else if (delta.getY() == 0 && delta.getZ() == 0 && delta.getX() == 1) {
-                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.MV].get().getBlock().defaultBlockState();
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
                 } else if (delta.getY() == 0 && delta.getZ() == 0 && delta.getX() == -1) {
                     state = com.gregtechceu.gtceu.common.data.machines.GCYMMachines.PARALLEL_HATCH[GTValues.IV]
                             .get().getBlock().defaultBlockState();

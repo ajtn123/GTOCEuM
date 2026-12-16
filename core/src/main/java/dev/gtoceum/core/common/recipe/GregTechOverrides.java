@@ -11,6 +11,9 @@ import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -22,6 +25,15 @@ public final class GregTechOverrides {
 
     public static void register() {
         ExplorationCoins.recipes();
+        var plate = new MaterialEntry(TagPrefix.plate, GTMaterials.WroughtIron);
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreRecipes.id("ulv_super_tank"),
+                GTMachines.SUPER_TANK[GTValues.ULV].asStack(), "ABA", "BCB", "ADA",
+                'A', CustomTags.ULV_CIRCUITS, 'B', plate, 'C', GTOBlocks.HERMETIC_CASING_ULV.asItem(),
+                'D', GTOItems.ULV_ELECTRIC_PUMP.asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreRecipes.id("ulv_super_chest"),
+                GTMachines.SUPER_CHEST[GTValues.ULV].asStack(), "ABA", "BCB", "ABA",
+                'A', CustomTags.ULV_CIRCUITS, 'B', plate,
+                'C', DataComponentIngredient.of(true, GTMachines.BRONZE_CRATE.asStack()));
         // Do not accept filled containers in the shaped recipe.
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreRecipes.id("drawer_storage"),
                 MultiBlockG.DRAWER_STORAGE.asStack(), "PDP", "DCD", "PDP",
