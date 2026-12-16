@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:leather"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.leather.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.leather.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather",
+            "count": {
+              "min": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "gtoceum_core:issue/item"
+    ]
+  },
+  "parent": "gtoceum_core:issue/workbench"
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gtceu:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.bronze.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.bronze.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:bronze_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "gtoceum_core:issue/item"
+    ]
+  },
+  "parent": "gtoceum_core:issue/workbench"
+}

@@ -255,6 +255,7 @@ public final class MachinePortTest {
                     MachinePortTest::checkBrickKiln);
             tests.register(GtoceumCore.id("gto_wireless_energy"), MachinePortTest::checkWirelessEnergy);
             tests.register(GtoceumCore.id("gto_me_power"), WirelessRoutingTest::ports);
+            tests.register(GtoceumCore.id("gto_portable_cells"), PortableCellTest::check);
             tests.register(GtoceumCore.id("gto_research"), MachinePortTest::checkResearch);
             tests.register(GtoceumCore.id("gto_automated_scanning"), MachinePortTest::checkAutomatedScanning);
             tests.register(GtoceumCore.id("gto_supercomputing"), MachinePortTest::checkSupercomputing);

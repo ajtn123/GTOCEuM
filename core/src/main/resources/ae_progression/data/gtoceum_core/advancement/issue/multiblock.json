@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "gtoceum_core:brick_kiln"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.multiblock.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.multiblock.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtoceum_core:brick_kiln",
+              "gtceu:primitive_blast_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "gtoceum_core:issue/item"
+    ]
+  },
+  "parent": "gtoceum_core:issue/workbench"
+}

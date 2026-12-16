@@ -2,39 +2,35 @@
 
 ## Decision and current state
 
-Use AE2 portable cells for personal storage. The pack has removed Sophisticated Backpacks and Sophisticated Core. Sophisticated Storage was already absent. Ordinary AE2 portable cells retain their existing recipes and behavior. **The quest rewards, special cells, extra upgrade cards and automatic building support below are planned.** Until the early quests and their rewards ship, players have no equivalent free starter storage.
+The pack uses AE2 portable cells for personal storage. Five personal advancements issue starter equipment. The built-in AE2 data pack contains the [advancements](../core/src/main/resources/ae_progression/data/gtoceum_core/advancement/issue) and their loot tables. When the FTB quest book is ready, link these milestones from it and keep a single reward source.
 
 Upstream [Stone Age progression](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/StoneageChapter.java#L191) grants a personal backpack after the workbench and four leather. The [backpack chapter](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/BackpackChapter.java) emphasizes carrying construction materials. Preserve those benefits through equipment issued to each player. The GreyTech™ name follows the corporate theme of the upstream [Palm-Sized Bank](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/common/data/translation/GTOItemTooltips.java#L145).
 
-## Proposed early quests
+## Personal rewards
 
-Give each player one reward per milestone, even on a team. The proposed total is four portable item cells and one portable fluid cell before electrical progression.
+Each player earns four portable item cells and one portable fluid cell independently. Obtaining the item triggers the reward. The advancement tree shows the workbench first. The other milestones can be earned in any order.
 
 | Milestone | Personal reward |
 | --- | --- |
 | First workbench | Standard issue portable item cell |
-| Collect four leather | Standard issue portable item cell |
-| First bronze | Standard issue portable item cell |
-| First steam machine | Standard issue portable fluid cell |
-| First multiblock | Standard issue portable item cell |
-
-Use a distinct grey casing with orange accents. Suggested English and Chinese names are **GreyTech™ Standard Issue Portable Storage Cell** and **格雷科技™ 标准配发便携式存储元件**.
-
-> Property of Grey Technology Interstellar Industrial Division. Issued to newly recruited planetary development personnel. Internal power supply included. Unauthorized disassembly voids your employment contract.
+| Hold four leather in one stack | Standard issue portable item cell |
+| First bronze ingot | Standard issue portable item cell |
+| First low-pressure steam machine or boiler | Standard issue portable fluid cell |
+| Brick kiln or primitive blast furnace controller | Standard issue portable item cell |
 
 ## Standard issue cells
 
-- Start with the 1K portable item cell format and 54 distinct item types. Set the fluid capacity after testing early steam logistics.
-- Reuse the AE2 storage screen, search and hotkey. Keep the cells self-contained with no external charging, no upgrade slots and no wireless ME access.
-- Issue them through quests only. Exclude them from crafting and disassembly routes that could yield an ME Chest, Energy Cell, housing or storage component before AE2 progression.
-- Provide a one-way conversion into a normal powered cell after the player supplies the required technology. Preserve contents and filters. Refuse conversion if anything would be lost.
-- Decide how players replace lost equipment and how to handle cell selection when several are carried.
+The two GreyTech™ models use AE2’s 1K housing with an orange screen. Both have 512 usable bytes with an overhead of 8 bytes per type. The item cell stores up to 54 distinct types. The fluid cell stores up to 18. The internal supply powers only the local terminal and transfers. These cells have no upgrade slots, no registered charging capability and no disassembly recipe.
 
-## Powered progression to evaluate
+Use the cell in hand or bind AE2’s portable item and fluid hotkeys. The cells also use AE2’s Curios tag. Check selection with multiple equipped cells in a client. There is no lost-equipment reissue policy yet.
 
-The current [AE2 item definitions](../mods/applied-energistics-2/src/main/java/appeng/core/definitions/AEItems.java) reduce the item-type limit as tiers increase. [PortableCellItem](../mods/applied-energistics-2/src/main/java/appeng/items/tools/powered/PortableCellItem.java) allocates half the nominal bytes. Test both byte limits and distinct-type counts with realistic multiblock inventories. The proposed caps below increase variety as factories grow.
+Craft an issued cell with a pristine matching 1K portable cell to move its contents and filters into a normal powered cell. The recipe consumes both inputs. A used, charged, named, filtered or upgraded destination is rejected if its components differ from a new stack. The new cell needs charging. Craft a powered 256K item cell with a core 1M component, then a 1M cell with a 4M component for the last two tiers. Each upgrade returns the previous component.
 
-| Target stage | Powered item cell | Proposed types | Proposed upgrade slots |
+## Powered progression
+
+The stage labels are balance targets. Powered item cells use half the nominal storage bytes. Above 1K, type overhead uses at most half the available bytes when all types are occupied. The workbench retains 63 filter slots regardless of the storage type limit.
+
+| Target stage | Powered item cell | Types | Upgrade slots |
 | --- | --- | ---: | ---: |
 | LV | 1K | 54 | 2 |
 | MV | 4K | 90 | 3 |
@@ -48,7 +44,7 @@ Reuse GT-integrated storage components. Keep portable cells usable away from a n
 
 ## Construction and verification
 
-1. Implement cell behavior in the AE2 GTO fork. Keep shared recipes and personal rewards in core and the quest data. Test independent copies, opening with no charge infrastructure, saving, relogging and both disassembly paths.
+1. Run `verify-core gto_portable_cells` to check local power, independent copies, serialization, conversion, type limits, powered upgrades and personal rewards. Check relogging, both disassembly gestures and Curios in a client.
 2. Extend the [GregTech automatic builder](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/multiblock/util/AutobuildHelper.java) in its GTO fork. Count and consume player inventory first, carried cells second and permitted ME storage last when enabled. Show combined availability before placement. See upstream [PlayerSupply](https://github.com/GregTech-Odyssey/GregTech-Modern/blob/024293f73/src/main/java/com/gregtechceu/gtceu/api/machine/multiblockpro/PlayerSupply.java).
 3. Verify that a cancelled or failed placement neither duplicates nor loses items. Check disconnected grids, denied ME access, multiple cells, depleted powered cells and a full inventory. Confirm upgrades retain contents, filters and compatible cards.
 4. Run focused GameTests, full pack reload and two-client survival checks. Check quest rewards with teammates and verify the first multiblock can be built using only earlier rewards.

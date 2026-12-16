@@ -373,3 +373,22 @@ recipe_type:
   gtoceum_core:
     encapsulated_job: "Packaged production line"
     extraction_job: "Resource extraction"
+
+advancement:
+  gtoceum_core:
+    issue:
+      workbench:
+        title: "GreyTech™ Standard Issue"
+        description: "Get a crafting table to receive a portable item cell. It needs no charger."
+      leather:
+        title: "Extra pockets"
+        description: "Carry four leather in one stack to receive another item cell."
+      bronze:
+        title: "Bronze Age supplies"
+        description: "Obtain a bronze ingot to receive an item cell."
+      steam:
+        title: "Steam logistics"
+        description: "Obtain a low-pressure steam machine or boiler to receive a portable fluid cell."
+      multiblock:
+        title: "Construction supplies"
+        description: "Obtain a brick kiln or primitive blast furnace controller to receive an item cell."

@@ -373,3 +373,22 @@ recipe_type:
   gtoceum_core:
     encapsulated_job: "封装产线"
     extraction_job: "资源采集作业"
+
+advancement:
+  gtoceum_core:
+    issue:
+      workbench:
+        title: "格雷科技™ 标准配发"
+        description: "获得工作台，领取无需充电的便携式物品元件。"
+      leather:
+        title: "更多口袋"
+        description: "携带一组至少四张皮革，领取额外的物品元件。"
+      bronze:
+        title: "青铜时代补给"
+        description: "获得青铜锭，领取物品元件。"
+      steam:
+        title: "蒸汽物流"
+        description: "获得低压蒸汽机器或锅炉，领取便携式流体元件。"
+      multiblock:
+        title: "建筑补给"
+        description: "获得砖窑或土高炉控制器，领取物品元件。"

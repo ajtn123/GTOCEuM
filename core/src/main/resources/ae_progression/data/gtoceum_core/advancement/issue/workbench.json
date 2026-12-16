@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.workbench.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.workbench.description"
+    },
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:crafting_table"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "gtoceum_core:issue/item"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "gtceu:lp_steam_alloy_smelter"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.steam.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.steam.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:lp_steam_alloy_smelter",
+              "gtceu:lp_steam_compressor",
+              "gtceu:lp_steam_extractor",
+              "gtceu:lp_steam_forge_hammer",
+              "gtceu:lp_steam_furnace",
+              "gtceu:lp_steam_liquid_boiler",
+              "gtceu:lp_steam_macerator",
+              "gtceu:lp_steam_miner",
+              "gtceu:lp_steam_rock_crusher",
+              "gtceu:lp_steam_solar_boiler",
+              "gtceu:lp_steam_solid_boiler"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "gtoceum_core:issue/fluid"
+    ]
+  },
+  "parent": "gtoceum_core:issue/workbench"
+}
