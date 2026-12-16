@@ -5,4 +5,4 @@
 *.png       binary
 *.jar       binary
 
-/pack/** -text
+/pack/**   -text
