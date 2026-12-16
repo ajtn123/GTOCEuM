@@ -42,7 +42,7 @@ public final class AssemblerTest {
         install(level, part(machine));
     }
 
-    private static CraftPatternHatch part(com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine machine) {
+    static CraftPatternHatch part(com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine machine) {
         return machine.getParts().stream().filter(CraftPatternHatch.class::isInstance)
                 .map(CraftPatternHatch.class::cast).findFirst().orElseThrow();
     }
@@ -77,7 +77,7 @@ public final class AssemblerTest {
             throw new IllegalStateException("Expected exactly one craft after restart and storage reconnect");
     }
 
-    private static void connectDrive(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
+    static void connectDrive(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
         var pos = hatch.getBlockPos().relative(hatch.getFrontFacing(), 2);
         level.setBlockAndUpdate(pos, appeng.core.definitions.AEBlocks.DRIVE.block().defaultBlockState());
         var drive = (appeng.blockentity.storage.DriveBlockEntity) level.getBlockEntity(pos);
@@ -96,7 +96,7 @@ public final class AssemblerTest {
         helper.runAfterDelay(30, () -> checkSubmission(helper, machine, hatch));
     }
 
-    private static void install(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
+    static void install(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
         var facing = Arrays.stream(net.minecraft.core.Direction.values())
                 .filter(d -> d.getAxis().isHorizontal() && level.isEmptyBlock(hatch.getBlockPos().relative(d))
                         && level.isEmptyBlock(hatch.getBlockPos().relative(d, 2))).findFirst().orElseThrow();
@@ -284,6 +284,6 @@ public final class AssemblerTest {
         } catch (ReflectiveOperationException ex) {
             throw new AssertionError(ex);
         }
-        helper.succeed();
+        ExtendedTransferTest.assemblers(helper, details);
     }
 }

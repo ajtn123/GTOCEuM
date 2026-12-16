@@ -4,6 +4,11 @@ package dev.gtoceum.core.ae;
 import appeng.api.config.Actionable;
 import appeng.api.config.CondenserOutput;
 import appeng.api.config.Settings;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.integration.modules.curios.CuriosIntegration;
+import appeng.menu.locator.ItemMenuHostLocator;
+import appeng.menu.locator.MenuLocators;
 import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
@@ -12,13 +17,21 @@ import appeng.core.definitions.AEItems;
 import appeng.recipes.transform.TransformCircumstance;
 import appeng.recipes.transform.TransformLogic;
 import com.mojang.authlib.GameProfile;
+import de.mari_023.ae2wtlib.api.AE2wtlibComponents;
+import de.mari_023.ae2wtlib.api.StackWrapper;
+import de.mari_023.ae2wtlib.api.registration.WTDefinition;
+import de.mari_023.ae2wtlib.api.terminal.ItemWT;
+import dev.gtoceum.core.EquippedCells;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.common.wireless.energy.EndpointTest;
 import dev.gtoceum.core.common.wireless.energy.METeleportationEndpointMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -31,6 +44,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
 /** No synthetic grid links or creative AE power. The two bridge structures are the only route. */
 public final class QuantumRouteTest {
@@ -64,6 +78,7 @@ public final class QuantumRouteTest {
         if (level.dimension() == Level.NETHER) {
             level.setBlockAndUpdate(CENTER.west(2), CoreAE.SECURITY.get().defaultBlockState());
             control(level).owner = OWNER;
+            level.setBlockAndUpdate(CENTER.west(3), CoreAE.DISK.get().defaultBlockState());
             level.setBlockAndUpdate(CENTER.above(2), WirelessReceivers.INTERFACE.get().getBlock().defaultBlockState());
         } else level.setBlockAndUpdate(CENTER.west(3), AEBlocks.CONDENSER.block().defaultBlockState());
     }
@@ -139,14 +154,70 @@ public final class QuantumRouteTest {
         control(nether).owner = OWNER;
         control(nether).setChanged();
         connected();
-        removed = chamber(nether).getInternalInventory().extractItem(0, 1, false);
+        removed = chamber(earth).getInternalInventory().extractItem(0, 1, false);
     }
 
     public void reconnect() {
         if (!endpoint(earth).destinations(player).isEmpty() ||
                 endpoint(earth).getMainNode().getGrid() == endpoint(nether).getMainNode().getGrid())
             throw new IllegalStateException("Physical bridge stayed connected without a singularity");
-        insert(nether, removed);
+        testEquippedTerminal();
+        insert(earth, removed);
+    }
+
+    /** Reuse the loose half of the actual pair as a wearable terminal link to the Nether ring. */
+    private void testEquippedTerminal() {
+        var solar = earth.getServer().getLevel(SpaceBody.SOLAR_SURFACE.surface());
+        if (solar == null) throw new IllegalStateException("Missing Solar Surface");
+        var visitor = FakePlayerFactory.get(solar, new GameProfile(UUID.randomUUID(), "Solar-Quantum"));
+        var terminal = WTDefinition.of("pattern_encoding").universalTerminalStack();
+        var item = (ItemWT) terminal.getItem();
+        var card = BuiltInRegistries.ITEM.getOptional(Identifier.parse("ae2wtlib:quantum_bridge_card")).orElseThrow();
+        if (!item.getUpgrades(terminal).addItems(new ItemStack(card)).isEmpty())
+            throw new IllegalStateException("Cannot install quantum bridge card");
+        terminal.set(AE2wtlibComponents.SINGULARITY, new StackWrapper(removed));
+        item.injectAEPower(terminal, Double.MAX_VALUE, Actionable.MODULATE);
+        var worn = EquippedCells.equip(visitor, terminal);
+        var location = new AtomicReference<ItemMenuHostLocator>();
+        CuriosIntegration.forEachStack(visitor, (kind, index, current) -> {
+            if (current == worn) location.set(MenuLocators.forCurioSlot(kind, index));
+        });
+        var disk = (NetworkMachine) nether.getBlockEntity(CENTER.west(3));
+        disk.interact(player, AEItems.CELL_COMPONENT_1K.stack());
+        var key = AEItemKey.of(Items.EMERALD);
+        var source = IActionSource.ofPlayer(visitor);
+        var weather = solar.getWeatherData();
+        boolean rain = weather.isRaining();
+        try {
+            weather.setRaining(false);
+            control(nether).owner = visitor.getUUID();
+            var remote = item.getMenuHost(visitor, java.util.Objects.requireNonNull(location.get()), null);
+            remote.tick();
+            var retained = remote.getInventory();
+            if (remote.getActionableNode() == null || retained.insert(key, 3, Actionable.MODULATE, source) != 3)
+                throw new IllegalStateException("Equipped quantum link failed " + remote.getLinkStatus());
+            weather.setRaining(true);
+            if (!NetworkMachine.stormBetween(solar, nether) || NetworkMachine.stormBetween(nether, earth)
+                    || NetworkMachine.stormBetween(solar, solar)
+                    || retained.extract(key, 3, Actionable.SIMULATE, source) != 0)
+                throw new IllegalStateException("Incorrect solar boundary or stale cached access");
+            remote.tick();
+            if (remote.getLinkStatus().connected() || remote.getActionableNode() != null
+                    || retained.extract(key, 3, Actionable.MODULATE, source) != 0)
+                throw new IllegalStateException("Equipped quantum card bypassed solar storm");
+            weather.setRaining(false);
+            control(nether).owner = OWNER;
+            remote.tick();
+            if (remote.getLinkStatus().connected()) throw new IllegalStateException("Storm recovery bypassed revocation");
+            control(nether).owner = visitor.getUUID();
+            remote.tick();
+            if (retained.extract(key, 3, Actionable.MODULATE, source) != 3)
+                throw new IllegalStateException("Equipped quantum terminal failed to reconnect");
+            GtoceumCore.LOGGER.info("Equipped quantum terminal passed solar storm and revocation checks");
+        } finally {
+            weather.setRaining(rain);
+            control(nether).owner = OWNER;
+        }
     }
 
     public void depart() {

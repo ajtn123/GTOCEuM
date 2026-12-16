@@ -38,7 +38,21 @@ final class TerminalTransferTest {
         drive.getInternalInventory().setItemDirect(1, AEItems.FLUID_CELL_1K.stack());
     }
 
+    static void restock(ServerPlayer player, BlockPos access) {
+        var filters = ConfigInventory.configTypes(18).build();
+        filters.setStack(0, new GenericStack(AEItemKey.of(Items.CRAFTING_TABLE), 1));
+        player.getInventory().setItem(1, ItemStack.EMPTY);
+        player.getInventory().setItem(12, terminal(player, access, filters, true, true));
+    }
+
     private static ItemStack terminal(ServerPlayer player, BlockPos access, ConfigInventory filters, boolean exporting) {
+        var terminal = terminal(player, access, filters, exporting, false);
+        player.setItemInHand(InteractionHand.MAIN_HAND, terminal);
+        return terminal;
+    }
+
+    private static ItemStack terminal(ServerPlayer player, BlockPos access, ConfigInventory filters,
+            boolean exporting, boolean crafting) {
         var item = AEItems.WIRELESS_TERMINAL.get();
         var terminal = item.getDefaultInstance();
         item.injectAEPower(terminal, Double.MAX_VALUE, Actionable.MODULATE);
@@ -49,11 +63,17 @@ final class TerminalTransferTest {
         card.set(ModDataComponents.FILTER_CONFIG, tag.buildResult());
         var slots = new int[41];
         slots[1] = 1;
-        slots[2] = 2;
-        slots[3] = 3;
+        if (crafting) {
+            var upgrades = appeng.api.upgrades.UpgradeInventories.forItem(card, 5, null);
+            if (!upgrades.addItems(AEItems.CRAFTING_CARD.stack()).isEmpty()
+                    || !upgrades.addItems(AEItems.SPEED_CARD.stack()).isEmpty())
+                throw new IllegalStateException("Could not install crafting and acceleration cards");
+        } else {
+            slots[2] = 2;
+            slots[3] = 3;
+        }
         card.set(ModDataComponents.SELECTED_INVENTORY_SLOTS, new IntArrayList(slots));
         if (!item.getUpgrades(terminal).addItems(card).isEmpty()) throw new AssertionError("Card installation failed");
-        player.setItemInHand(InteractionHand.MAIN_HAND, terminal);
         return terminal;
     }
 

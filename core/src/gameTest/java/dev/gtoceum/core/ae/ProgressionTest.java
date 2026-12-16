@@ -3,6 +3,7 @@ package dev.gtoceum.core.ae;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import appeng.api.AECapabilities;
@@ -83,9 +84,13 @@ final class ProgressionTest {
                 }
             }
         }
+        if (CoreAE.QUEST != null) DetectorTest.rollback(helper);
         if (mods.isLoaded("ae2importexportcard")) CardCraftingTest.check(helper);
         if (CoreAE.hasWirelessPages()) WirelessPageTest.check(helper);
-        if (mods.isLoaded("extendedae")) ProviderReturnTest.check(helper, pos);
+        if (mods.isLoaded("extendedae")) {
+            InfinityCellsTest.check(helper);
+            ProviderReturnTest.check(helper, pos);
+        }
         else helper.succeed();
     }
 
@@ -149,6 +154,8 @@ final class ProgressionTest {
             checks.add("assembler/t" + ++tier + "_me_storage_core");
             checks.add("assembler/t" + tier + "_crafting_storage_core");
         }
+        if (CoreAE.QUEST != null) checks.add("shaped/quest_ae_detector");
+        for (String suffix : List.of("ii", "iii", "iv", "v")) checks.add("shaped/speed_card_" + suffix);
         checks.add("shaped/exchange_storage_monitor");
         checks.add("shaped/me_pattern_content_sort_machine");
         for (var block : CoreAE.INTERFACES) {

@@ -77,6 +77,7 @@ final class WirelessPageTest {
             var source = IActionSource.empty();
             helper.assertTrue(inventory.insert(key, 5, Actionable.MODULATE, source) == 5, "Quantum deposit failed");
             control.owner = UUID.randomUUID();
+            helper.assertTrue(inventory.extract(key, 5, Actionable.SIMULATE, source) == 0, "Same-tick cached storage bypass");
             host.tick();
             helper.assertTrue(host.getActionableNode() == null && !host.getLinkStatus().connected(), "Quantum link bypass");
             helper.assertTrue(inventory.extract(key, 5, Actionable.MODULATE, source) == 0, "Cached storage bypass");

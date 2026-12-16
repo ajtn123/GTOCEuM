@@ -1,7 +1,7 @@
 {
   "type": "minecraft:function",
   "environment": "gtoceum_core:reload",
-  "structure": "gtoceum_core:empty",
+  "structure": "gtoceum_core:machine_room",
   "max_ticks": 2400,
   "function": "gtoceum_core:datapack_reload"
 }

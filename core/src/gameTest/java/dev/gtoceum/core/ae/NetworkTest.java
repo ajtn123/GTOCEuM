@@ -92,6 +92,7 @@ public final class NetworkTest {
             tests.register(CoreAE.id("ae_supply"), PortableSupplyTest::check);
             tests.register(CoreAE.id("ae_array"), NetworkTest::array);
             tests.register(CoreAE.id("ae_computer"), NetworkTest::computer);
+            tests.register(CoreAE.id("ae_restock"), LiveCraftingTest::check);
             tests.register(CoreAE.id("ae_routing"), NetworkTest::routing);
             tests.register(CoreAE.id("ae_patterns"), NetworkTest::patterns);
             tests.register(CoreAE.id("ae_interfaces"), NetworkTest::interfaces);
@@ -121,6 +122,9 @@ public final class NetworkTest {
         var oak = AEItemKey.of(Items.OAK_PLANKS);
         var water = AEFluidKey.of(Fluids.WATER);
         TerminalTest.check(helper);
+        TransferSpeedTest.check(helper);
+        boolean extended = net.neoforged.fml.ModList.get().isLoaded("extendedae");
+        if (extended) ExtendedTransferTest.check(helper);
         long[] scale = {4096L, 262144L, 16777216L, 1073741824L};
         for (int i = 0; i < scale.length; i++) {
             var pos = new BlockPos(3 + i * 3, 4, 5);
@@ -166,6 +170,7 @@ public final class NetworkTest {
         helper.runAfterDelay(30, () -> {
             var tile = (TieredInterface.Entity) level.getBlockEntity(helper.absolutePos(new BlockPos(3, 4, 5)));
             helper.assertTrue(tile.getMainNode().isActive(), "Interface joins an AE grid");
+            if (extended) ExtendedTransferTest.active(helper);
             TerminalTest.active(helper);
         });
     }

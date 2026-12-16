@@ -26,6 +26,11 @@ final class CraftingLoadTest {
 
     static void start(GameTestHelper h, CraftPatternHatch hatch, IEnergyContainer energy) {
         var level = h.getLevel();
+        var cpu = computer(level, hatch);
+        run(h, hatch, energy, cpu);
+    }
+
+    static net.minecraft.core.BlockPos computer(net.minecraft.server.level.ServerLevel level, CraftPatternHatch hatch) {
         var face = hatch.getFrontFacing();
         // Drives expose no grid node on their front. Attach to the top on every hatch orientation.
         var cpu = hatch.getBlockPos().relative(face, 2).above();
@@ -34,6 +39,12 @@ final class CraftingLoadTest {
         level.setBlockAndUpdate(controller, CoreAE.SUPER.get().defaultBlockState());
         level.setBlockAndUpdate(controller.above(), CoreAE.CORES.getFirst().get().defaultBlockState());
         level.setBlockAndUpdate(controller.relative(face.getClockWise()), GTOBlocks.BOROSILICATE_GLASS.get().defaultBlockState());
+        return cpu;
+    }
+
+    private static void run(GameTestHelper h, CraftPatternHatch hatch, IEnergyContainer energy,
+            net.minecraft.core.BlockPos cpu) {
+        var level = h.getLevel();
         h.runAfterDelay(45, () -> {
             var grid = hatch.getMainNode().getGrid();
             var crafting = grid.getCraftingService();

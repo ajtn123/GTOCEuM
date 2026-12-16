@@ -129,6 +129,7 @@ final class PortableSupplyTest {
             // Keep the drop in a clear line of sight beneath the newly built furnace.
             player.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(1, 2, 1))));
             cards(h, player);
+            mounted(h, player);
             h.succeed();
         });
     }
@@ -205,6 +206,65 @@ final class PortableSupplyTest {
             if (!upgrades.addItems(new ItemStack(card)).isEmpty()) throw new AssertionError("Unsupported " + card);
         }
         return stack;
+    }
+
+    private static void mounted(GameTestHelper h, ServerPlayer player) {
+        var inv = player.getInventory();
+        inv.clearContent();
+        var item = CoreAE.ISSUE_TERMINAL.get();
+        var terminal = new ItemStack(item);
+        inv.setItem(0, terminal);
+        var locator = appeng.menu.locator.MenuLocators.forInventorySlot(0);
+        var host = item.getMenuHost(player, locator, null);
+        var menu = new appeng.menu.me.items.CraftingTermMenu(5, inv, host);
+        var oldMenu = player.containerMenu;
+        player.containerMenu = menu;
+        try {
+            var bays = menu.getSlots(appeng.menu.SlotSemantics.STORAGE_CELL);
+            var first = equipped(CoreAE.RESTOCK.get(), CoreAE.DEPOSIT.get());
+            fill(first, 1);
+            bays.get(0).set(first);
+            bays.get(3).set(equipped(CoreAE.PICKUP.get(), CoreAE.MAGNET.get()));
+            inv.setItem(1, new ItemStack(Items.STONE, 60));
+            inv.setItem(10, new ItemStack(Items.STONE, 8));
+            h.assertTrue(PortableSupply.deposit(player) && inv.getItem(10).isEmpty(), "Mounted matching deposit");
+            PortableSupply.restock(player);
+            h.assertTrue(inv.getItem(1).getCount() == 64 && count(bays.get(0).getItem()) == 5,
+                    "Mounted restock must spend the deposited stone");
+            var drop = new ItemEntity(h.getLevel(), player.getX(), player.getY(), player.getZ() + 1,
+                    new ItemStack(Items.STONE, 3));
+            drop.setNoPickUpDelay();
+            drop.setDeltaMovement(Vec3.ZERO);
+            h.getLevel().addFreshEntity(drop);
+            PortableSupply.attract(player);
+            h.assertTrue(drop.getDeltaMovement().z < 0, "Mounted magnet");
+            drop.playerTouch(player);
+            h.assertTrue(drop.isRemoved() && count(bays.get(3).getItem()) == 3
+                    && host.getInventory().extract(STONE, 64, Actionable.SIMULATE, SOURCE) == 8,
+                    "Mounted pickup should reach only the upgraded cell");
+            var log = AEItemKey.of(Items.OAK_LOG);
+            h.assertTrue(host.getInventory().insert(log, 3, Actionable.MODULATE, SOURCE) == 3, "Store crafting stock");
+            menu.getCraftingMatrix().setItemDirect(0, new ItemStack(Items.OAK_LOG));
+            menu.slotsChanged(inv);
+            var result = menu.slots.stream().filter(appeng.menu.slot.CraftingTermSlot.class::isInstance)
+                    .findFirst().orElseThrow();
+            var expected = result.getItem().copy();
+            menu.doAction(player, appeng.helpers.InventoryAction.CRAFT_ITEM, result.index, 0);
+            h.assertTrue(!expected.isEmpty() && ItemStack.matches(menu.getCarried(), expected)
+                    && menu.getCraftingMatrix().getStackInSlot(0).is(Items.OAK_LOG)
+                    && host.getInventory().extract(log, 10, Actionable.SIMULATE, SOURCE) == 2,
+                    "Portable craft must consume one log and refill the grid once");
+            inv.setItem(0, terminal.copy());
+            var reopened = item.getMenuHost(player, locator, null);
+            var saved = reopened.getPortableCells();
+            h.assertTrue(count(saved.getStackInSlot(0)) == 5 && count(saved.getStackInSlot(3)) == 3
+                    && AEItems.PORTABLE_ITEM_CELL1K.get().getAECurrentPower(saved.getStackInSlot(0)) < 1000
+                    && AEItems.PORTABLE_ITEM_CELL1K.get().getAECurrentPower(saved.getStackInSlot(3)) < 1000
+                    && reopened.getInventory().extract(log, 10, Actionable.SIMULATE, SOURCE) == 2,
+                    "Reopening the terminal must retain both card inventories, craft and power charges");
+        } finally {
+            player.containerMenu = oldMenu;
+        }
     }
 
     private static void cards(GameTestHelper h, ServerPlayer player) {

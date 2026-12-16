@@ -44,6 +44,7 @@ final class CardCraftingTest {
         final List<CompletableFuture<ICraftingPlan>> jobs = new ArrayList<>();
         final ICraftingService service = stub(ICraftingService.class, (method, args) -> switch (method) {
             case "isCraftable" -> true;
+            case "getCpus" -> com.google.common.collect.ImmutableSet.of();
             case "getRequestedAmount" -> 0L;
             case "beginCraftingCalculation" -> {
                 var future = new CompletableFuture<ICraftingPlan>();

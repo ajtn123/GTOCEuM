@@ -72,6 +72,9 @@ def build(dev=False):
             'cod salmon pufferfish tropical_fish rabbit rabbit_foot', OW)
     vanilla('hostile_drops', 'string bone rotten_flesh gunpowder spider_eye ender_pearl slime_ball '
             'phantom_membrane glow_ink_sac', OW)
+    if 'easy_villagers:villager' in graph['items']:
+        # Easy Villagers lets a player pick up a living, awake villager with an empty hand.
+        source('villager_pickup', ['easy_villagers:villager'], OW)
     source('knife', [CORE + 'plant_fiber'], OW, 'farmersdelight:flint_knife')
     source('wood', [MC + 'oak_log', GT + 'rubber_log', GT + 'rubber_sapling', GT + 'sticky_resin'],
            OW, GT + 'flint_axe')
@@ -438,10 +441,18 @@ def milestones(graph):
                                 CORE + 'precision_steam_mechanism')),
         ('HV / ME', 'HV', False, {**one(GT + 'hv_electric_motor', CORE + 'ancient_reactor_core', MC + 'brush',
                                         *group('ae2:', 'energy_acceptor controller drive fluix_glass_cable inscriber '
-                                               'pattern_provider molecular_assembler crafting_unit')),
+                                               'pattern_provider molecular_assembler crafting_unit item_storage_cell_1k '
+                                               'wireless_access_point wireless_terminal wireless_crafting_terminal'),
+                                        *group(CORE, 'quest_ae_detector exchange_storage_monitor speed_card_ii '
+                                               'me_interface_ii_part'), 'ae2wtlib:quantum_bridge_card',
+                                        *group('ae2importexportcard:', 'import_card export_card'),
+                                        *group('extendedae:', 'tag_storage_bus tag_export_bus precise_export_bus ex_io_port')),
                                 GT + 'steel_block': 4, MC + 'diamond_block': 4,
                                 CORE + 'me_teleportation_endpoint': 2, 'ae2:quantum_ring': 16,
                                 'ae2:quantum_link': 2, 'ae2:quantum_entangled_singularity': 2}),
+        ('ME expansion', 'EV', False, one(*group(CORE, 'speed_card_iii me_interface_iii_part '
+                                            'me_pattern_content_sort_machine infinity_factory_cell '
+                                            'infinity_white_concrete_cell'))),
         ('Moon', 'EV', False, {**one(GT + 'ev_electric_motor', CORE + 'moon_data_chip', CORE + 'rocket_drive_1',
                                     *group('stellaris:', 'engineering_station rocket rocket_launch_pad space_suit_helmet '
                                            'space_suit_chestplate space_suit_leggings space_suit_boots '
@@ -453,7 +464,8 @@ def milestones(graph):
         ('ZPM', 'ZPM', False, one(*group(GT, 'zpm_electric_motor high_performance_computation_array '
                                           'hpca_computation_component hpca_heat_sink_component '
                                           'computation_receiver_hatch computation_transmitter_hatch normal_optical_pipe'),
-                                  *group(CORE, 'data_crystal_mk2 dataunit_scanning_station data_center research_holder hsss_borosilicate_glass'))),
+                                  *group(CORE, 'data_crystal_mk2 dataunit_scanning_station data_center research_holder '
+                                         'hsss_borosilicate_glass speed_card_iv me_interface_iv_part'))),
         ('UV', 'UV', False, one(GT + 'uv_electric_motor', CORE + 'space_elevator',
                                 CORE + 'orbital_fine_materials_factory')),
         ('Lift', 'UHV', False, {GT + 'uhv_electric_motor': 1, CORE + 'nanotube_spool': 256,
@@ -463,7 +475,7 @@ def milestones(graph):
                                  GT + 'hv_input_bus': 1, GT + 'uv_energy_input_hatch': 1}),
         ('UHV', 'UHV', True, one(GT + 'uhv_scanner', CORE + 'data_crystal_mk3', CORE + 'uhv_fusion_reactor',
                                   CORE + 'stellar_forge')),
-        ('UEV', 'UEV', True, one(GT + 'uev_electric_motor')),
+        ('UEV', 'UEV', True, one(GT + 'uev_electric_motor', CORE + 'speed_card_v', CORE + 'me_interface_v_part')),
         ('UIV', 'UIV', True, one(GT + 'uiv_electric_motor', CORE + 'data_crystal_mk4', CORE + 'uev_fusion_reactor',
                                   CORE + 'gravity_bending_device')),
         ('UXV', 'UXV', True, one(GT + 'uxv_electric_motor')),
@@ -569,6 +581,8 @@ def verify(graph):
     require_keys('ME add-ons', [*group('extendedae:', 'silicon_block assembler_matrix_frame assembler_matrix_wall '
                  'assembler_matrix_glass assembler_matrix_pattern assembler_matrix_crafter assembler_matrix_speed '
                  'me_packing_tape pattern_provider_upgrade ex_pattern_provider'), 'merequester:requester'], base)
+    require_keys('ME concrete cells', (CORE + 'infinity_' + color + '_concrete_cell' for color in
+                 'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split()), base)
     require_keys('Before an operating elevator', ['rocket_assembler/orbital_fine_materials_factory',
                  'shaped/rocket_assembler'], completed)
     # No first UV scanner may require the very technology that needs its scans.

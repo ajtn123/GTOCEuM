@@ -1,0 +1,244 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.ae;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+import appeng.api.config.Actionable;
+import appeng.api.config.PowerMultiplier;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.blockentity.misc.InscriberBlockEntity;
+import appeng.blockentity.networking.EnergyCellBlockEntity;
+import appeng.blockentity.storage.DriveBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.mojang.authlib.GameProfile;
+import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Relative;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
+/** Supply the GT workshop and raw parts. Obtain the two presses and sky stone from a generated Ancient World. */
+public final class EarlyStorageTest {
+    private static final BlockPos REACTOR = new BlockPos(104, 206, 104);
+    private final ServerLevel earth, ancient;
+    private final ServerPlayer player;
+    private final Map<Item, ItemStack> finds = new HashMap<>();
+    private final WorkableTieredMachine laser, circuit, assembler;
+    private final InscriberBlockEntity inscriber;
+    private final DriveBlockEntity drive;
+    private final ItemStack brush = new ItemStack(Items.BRUSH);
+    private int brushed, mined;
+
+    public static Runnable prepare(MinecraftServer server) {
+        var run = server.submit(() -> new EarlyStorageTest(server.overworld())).join();
+        // Spread new terrain across server ticks and stop exploring as soon as both presses have dropped.
+        for (int i = 0; i < 144; i++) {
+            int x = i % 12, z = i / 12;
+            if (server.submit(() -> run.excavate(x, z)).join()) break;
+        }
+        server.submit(run::returnHome).join();
+        return run::assemble;
+    }
+
+    private EarlyStorageTest(ServerLevel earth) {
+        this.earth = earth;
+        ancient = earth.getServer().getLevel(AncientWorld.DIMENSION);
+        if (ancient == null) throw new IllegalStateException("Missing Ancient World");
+        earth.setChunkForced(6, 6, true);
+        earth.getChunk(6, 6);
+        player = new FakePlayer(earth, new GameProfile(UUID.randomUUID(), "ME-Explorer")) {
+            @Override public boolean teleportTo(ServerLevel target, double x, double y, double z, Set<Relative> relative,
+                                                float yaw, float pitch, boolean camera) {
+                // NeoForge's fake connection ignores the position packet. Use the coordinates the reactor sent.
+                if (!super.teleportTo(target, x, y, z, relative, yaw, pitch, camera)) return false;
+                if (!relative.isEmpty()) throw new IllegalStateException("Expected absolute reactor coordinates");
+                setPos(x, y, z);
+                return true;
+            }
+        };
+        player.setPos(REACTOR.above().getCenter());
+        var steel = ChemicalHelper.get(TagPrefix.plate, GTMaterials.Steel);
+        var gold = ChemicalHelper.get(TagPrefix.plate, GTMaterials.Gold);
+        var alloy = ChemicalHelper.get(TagPrefix.block, GTOMaterials.PulsatingAlloy);
+        var core = craft(steel, gold, steel, gold, alloy, gold, steel, gold, steel);
+        if (!core.is(CoreAE.REACTOR.get().asItem())) throw new IllegalStateException("Ancient Reactor crafting conflict");
+        earth.setBlockAndUpdate(REACTOR, CoreAE.REACTOR.get().defaultBlockState());
+        if (use(earth, REACTOR) != InteractionResult.FAIL) throw new IllegalStateException("Unformed Ancient Reactor worked");
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+            if (x == 0 && z == 0) continue;
+            var block = x * z == 0 ? ChemicalHelper.getBlockOrThrow(TagPrefix.block, GTMaterials.Steel) : Blocks.DIAMOND_BLOCK;
+            earth.setBlockAndUpdate(REACTOR.offset(x, 0, z), block.defaultBlockState());
+        }
+        laser = machine(REACTOR.north(4), GTMachines.LASER_ENGRAVER[GTValues.LV].get().getBlock());
+        circuit = machine(REACTOR.north(4).east(2), GTMachines.CIRCUIT_ASSEMBLER[GTValues.LV].get().getBlock());
+        assembler = machine(REACTOR.north(4).west(2), GTMachines.ASSEMBLER[GTValues.LV].get().getBlock());
+        var power = REACTOR.south(4);
+        earth.setBlockAndUpdate(power, AEBlocks.ENERGY_CELL.block().defaultBlockState());
+        var cell = (EnergyCellBlockEntity) earth.getBlockEntity(power);
+        cell.injectAEPower(cell.getAEMaxPower(), Actionable.MODULATE);
+        earth.setBlockAndUpdate(power.east(), AEBlocks.INSCRIBER.block().defaultBlockState());
+        inscriber = (InscriberBlockEntity) earth.getBlockEntity(power.east());
+        earth.setBlockAndUpdate(power.west(), AEBlocks.DRIVE.block().defaultBlockState());
+        drive = (DriveBlockEntity) earth.getBlockEntity(power.west());
+        if (!use(earth, REACTOR).consumesAction() || player.level() != ancient
+                || !ancient.getBlockState(player.blockPosition().below()).is(CoreAE.RETURN.get()))
+            throw new IllegalStateException("Ancient World arrival " + player.level().dimension()
+                    + " at " + player.blockPosition() + " over " + player.level().getBlockState(player.blockPosition().below()));
+    }
+
+    private WorkableTieredMachine machine(BlockPos pos, Block block) {
+        earth.setBlockAndUpdate(pos, block.defaultBlockState());
+        return (WorkableTieredMachine) MetaMachine.getMachine(earth, pos);
+    }
+
+    private ItemStack craft(ItemStack... slots) {
+        var grid = CraftingInput.of(3, 3, List.of(slots));
+        return earth.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, earth)
+                .orElseThrow(() -> new IllegalStateException("No recipe for " + grid.items())).value().assemble(grid);
+    }
+
+    private InteractionResult use(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        return ((AncientWorld.Reactor) state.getBlock()).useWithoutItem(state, level, pos, player,
+                new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
+    }
+
+    private boolean excavate(int x, int z) {
+        var chunk = ancient.getChunk(x, z);
+        for (var pos : List.copyOf(chunk.getBlockEntitiesPos())) {
+            if (!chunk.getBlockState(pos).is(AEBlocks.SUSPICIOUS_SKY_STONE.block())) continue;
+            if (!(chunk.getBlockEntity(pos) instanceof BrushableBlockEntity block))
+                throw new IllegalStateException("Naturally generated suspicious stone has no block entity");
+            var now = ancient.getGameTime();
+            block.brush(now, ancient, player, Direction.UP, brush);
+            var loot = block.getItem().copy();
+            for (int i = 1; i < 10; i++) block.brush(now + i * 20L, ancient, player, Direction.UP, brush);
+            var state = ancient.getBlockState(pos);
+            if (loot.isEmpty() || !state.is(AEBlocks.SKY_STONE_BLOCK.block()))
+                throw new IllegalStateException("No brush reward at " + pos + " " + loot + " " + state);
+            finds.putIfAbsent(loot.getItem(), loot);
+            brushed++;
+            if (mined < 3) {
+                var drops = Block.getDrops(state, ancient, pos, null, player, new ItemStack(Items.DIAMOND_PICKAXE));
+                if (!ancient.destroyBlock(pos, false) || drops.size() != 1 || !drops.getFirst().is(AEBlocks.SKY_STONE_BLOCK.asItem()))
+                    throw new IllegalStateException("Brushed sky stone cannot be harvested");
+                mined++;
+            }
+            if (mined == 3 && finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
+                    && finds.containsKey(AEItems.SILICON_PRESS.asItem())) return true;
+        }
+        return false;
+    }
+
+    private void returnHome() {
+        if (mined < 3 || !finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
+                || !finds.containsKey(AEItems.SILICON_PRESS.asItem()))
+            throw new IllegalStateException("Missing press after brushing " + brushed + " stones, found " + finds.keySet());
+        if (!use(ancient, player.blockPosition().below()).consumesAction() || player.level() != earth
+                || !player.blockPosition().equals(REACTOR.above()))
+            throw new IllegalStateException("Ancient return did not find the original reactor");
+    }
+
+    private ItemStack process(WorkableTieredMachine machine, ItemStack... items) {
+        for (int i = 0; i < items.length; i++) machine.importItems.setStackInSlot(i, items[i]);
+        var logic = machine.getRecipeLogic();
+        var power = machine.energyContainer;
+        power.changeEnergy(power.getEnergyCapacity());
+        logic.findAndHandleRecipe();
+        for (int i = 0; i < 300 && machine.exportItems.getStackInSlot(0).isEmpty(); i++) {
+            power.changeEnergy(power.getEnergyCapacity() - power.getEnergyStored());
+            logic.serverTick();
+        }
+        var result = machine.exportItems.extractItem(0, 64, false);
+        if (result.isEmpty()) throw new IllegalStateException("No output from " + machine.getDefinition().getId()
+                + " for " + List.of(items) + ", status " + logic.getStatus() + ", failure " + logic.getBestFailureReason());
+        return result;
+    }
+
+    private ItemStack dust(int upgrades) {
+        var inv = inscriber.getInternalInventory();
+        for (int i = 0; i < upgrades; i++) inscriber.getUpgrades().setItemDirect(i, AEItems.SPEED_CARD.stack());
+        inv.setItemDirect(2, AEBlocks.SKY_STONE_BLOCK.stack());
+        var energy = inscriber.getMainNode().getGrid().getEnergyService();
+        double before = energy.extractAEPower(1e6, Actionable.SIMULATE, PowerMultiplier.CONFIG);
+        int calls = 0;
+        while ((inv.getStackInSlot(3).isEmpty() || inscriber.isSmash()) && calls < 130) {
+            inscriber.tickingRequest(inscriber.getMainNode().getNode(), 1);
+            calls++;
+        }
+        var result = inv.extractItem(3, 64, false);
+        double used = before - energy.extractAEPower(1e6, Actionable.SIMULATE, PowerMultiplier.CONFIG);
+        if (!AEItems.SKY_DUST.is(result) || calls != (upgrades == 0 ? 117 : 21)
+                || Math.abs(used - (upgrades == 0 ? 2020 : 2500)) > 0.01)
+            throw new IllegalStateException("Inscriber " + upgrades + " cards, " + calls + " ticks, " + used + " AE, " + result);
+        return result;
+    }
+
+    private void assemble() {
+        if (!drive.getMainNode().isActive() || !inscriber.getMainNode().isActive())
+            throw new IllegalStateException("Unpowered first ME drive");
+        var logicPrint = process(laser, ChemicalHelper.get(TagPrefix.plate, GTMaterials.Gold),
+                finds.get(AEItems.LOGIC_PROCESSOR_PRESS.asItem()));
+        var recovered = laser.importItems.extractItemInternal(1, 1, false);
+        if (!AEItems.LOGIC_PROCESSOR_PRESS.is(recovered))
+            throw new IllegalStateException("Logic press consumed");
+        var silicon = process(laser, ChemicalHelper.get(TagPrefix.plate, GTMaterials.Silicon),
+                finds.get(AEItems.SILICON_PRESS.asItem()));
+        if (!AEItems.SILICON_PRESS.is(laser.importItems.getStackInSlot(1)))
+            throw new IllegalStateException("Silicon press consumed");
+        circuit.importFluids.fill(GTMaterials.SolderingAlloy.getFluid(144), IFluidHandler.FluidAction.EXECUTE);
+        var processor = process(circuit, logicPrint, silicon, new ItemStack(Items.REDSTONE), GTItems.VACUUM_TUBE.asStack());
+        if (!AEItems.LOGIC_PROCESSOR.is(processor)) throw new IllegalStateException("Missing Logic Processor");
+        var dust = dust(0);
+        dust.grow(dust(0).getCount());
+        assembler.importFluids.fill(GTMaterials.Tin.getFluid(72), IFluidHandler.FluidAction.EXECUTE);
+        var component = process(assembler, GTItems.VACUUM_TUBE.asStack(2),
+                ChemicalHelper.get(TagPrefix.plate, GTMaterials.NetherQuartz, 2), processor,
+                ChemicalHelper.get(TagPrefix.plate, GTMaterials.Redstone, 2), dust,
+                ChemicalHelper.get(TagPrefix.plate, GTMaterials.CertusQuartz, 2));
+        var glass = AEBlocks.QUARTZ_GLASS.stack();
+        var red = new ItemStack(Items.REDSTONE);
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var cell = craft(glass, red, glass, red, component, red, iron, new ItemStack(Items.COPPER_INGOT), iron);
+        if (!AEItems.ITEM_CELL_1K.is(cell)) throw new IllegalStateException("Failed to craft first item cell");
+        drive.getInternalInventory().setItemDirect(0, cell);
+        var inv = drive.getMainNode().getGrid().getStorageService().getInventory();
+        var key = AEItemKey.of(recovered);
+        var source = IActionSource.ofPlayer(player);
+        if (inv.insert(key, 1, Actionable.MODULATE, source) != 1 || inv.extract(key, 1, Actionable.MODULATE, source) != 1)
+            throw new IllegalStateException("First 1k drive could not store the press");
+        // Check the upgraded cycle separately. The first cell needs no acceleration cards.
+        dust(4);
+        GtoceumCore.LOGGER.info("ME bootstrap passed: {} stones brushed, reusable presses, GT processor, 1k storage", brushed);
+        earth.setChunkForced(6, 6, false);
+    }
+}

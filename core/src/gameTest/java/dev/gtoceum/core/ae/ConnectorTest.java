@@ -27,9 +27,17 @@ public final class ConnectorTest {
     private static final BlockPos REMOTE = HOME.east(80);
     private static final AEItemKey KEY = AEItemKey.of(Items.AMETHYST_SHARD);
 
-    public static void place(ServerLevel level) {
+    public static void prepare(ServerLevel level) {
         level.setChunkForced(95, 100, true);
         level.getChunk(95, 100);
+    }
+
+    public static boolean ticking(ServerLevel level) {
+        return level.isPositionEntityTicking(HOME) && level.isPositionEntityTicking(REMOTE);
+    }
+
+    public static void place(ServerLevel level) {
+        if (!ticking(level)) throw new IllegalStateException("Connector chunks must be ticking before placement");
         var block = BuiltInRegistries.BLOCK.getOptional(Identifier.parse("extendedae:wireless_connect")).orElseThrow();
         for (var pos : new BlockPos[]{HOME, REMOTE}) {
             level.setBlockAndUpdate(pos, block.defaultBlockState());
@@ -75,13 +83,15 @@ public final class ConnectorTest {
         }
     }
 
-    private static void transfer(ServerLevel level, int round) {
+    public static void transfer(ServerLevel level, int round) {
         var a = connector(level, HOME);
         var b = connector(level, REMOTE);
         if (!a.isConnected() || !b.isConnected() || !REMOTE.equals(a.getOtherSide()) || !HOME.equals(b.getOtherSide())
                 || a.getGridNode().getGrid() != b.getGridNode().getGrid() || !a.getGridNode().isActive())
             throw new IllegalStateException("ExtendedAE link failed on round " + round + ": " + a.isConnected()
-                    + "/" + b.isConnected() + " peers " + a.getOtherSide() + "/" + b.getOtherSide());
+                    + "/" + b.isConnected() + " peers " + a.getOtherSide() + "/" + b.getOtherSide()
+                    + " nodes " + a.getMainNode().isReady() + "/" + b.getMainNode().isReady()
+                    + " ticking " + ticking(level) + " frequencies " + a.getFrequency() + "/" + b.getFrequency());
         var inventory = a.getGridNode().getGrid().getStorageService().getInventory();
         var source = IActionSource.empty();
         if (inventory.extract(KEY, Long.MAX_VALUE, Actionable.MODULATE, source) != (round == 0 ? 0 : 4096)

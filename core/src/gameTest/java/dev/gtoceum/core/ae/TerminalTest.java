@@ -88,19 +88,31 @@ final class TerminalTest {
         h.setBlock(POS, AEBlocks.CABLE_BUS.block());
         var bus = (CableBusBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(POS));
         bus.addPart(AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT), null, null);
+        var recovery = POS.east(3);
+        h.setBlock(recovery, CoreAE.DISK.get());
+        var bay = (NetworkMachine) h.getLevel().getBlockEntity(h.absolutePos(recovery));
         for (int i = 0; i < 4; i++) {
             var part = bus.addPart(CoreAE.INTERFACE_PARTS.get(i).get(), Direction.UP, null);
             var stock = part.getInterfaceLogic().getStorage();
             h.assertTrue(stock.size() == 36 && stock.getMaxAmount(water) == 4000L * (4096L << (6 * i)), "Part tier " + i);
             player.setShiftKeyDown(true);
-            for (int page = 0; page < 3; page++) part.onUseWithoutItem(player, Vec3.ZERO);
-            h.assertTrue(part.getInterfaceSlotOffset() == 27, "Cable interface page four");
-            stock.setStack(35, new GenericStack(water, 4000));
+            for (int page = 1; page <= 3; page++) {
+                part.onUseWithoutItem(player, Vec3.ZERO);
+                h.assertTrue(part.getInterfaceSlotOffset() == 9 * page, "Cable interface page " + (page + 1));
+            }
+            long items = stock.getMaxAmount(stone);
+            long fluid = stock.getMaxAmount(water);
+            stock.setStack(0, new GenericStack(stone, items));
+            stock.setStack(35, new GenericStack(water, fluid));
             var drops = new java.util.ArrayList<ItemStack>();
             part.addAdditionalDrops(drops, true);
             h.assertTrue(drops.size() == 1 && drops.getFirst().is(CoreAE.DRIVE.get()), "Cable stock recovery");
             part.clearContent();
             bus.removePart(part);
+            bay.interact(player, drops.getFirst());
+            h.assertTrue(bay.disk.extract(stone, Long.MAX_VALUE, Actionable.MODULATE, source) == items
+                    && bay.disk.extract(water, Long.MAX_VALUE, Actionable.MODULATE, source) == fluid
+                    && bay.disk.getAvailableStacks().isEmpty(), "Cable item and fluid refund at tier " + (i + 2));
         }
         var terminalPart = bus.addPart(CoreAE.CONTENT.get(), Direction.UP, null);
         terminalPart.rules.setStack(0, new GenericStack(stone, 1));
@@ -125,10 +137,31 @@ final class TerminalTest {
         h.assertTrue(preferred.getPossibleInputs()[0].what().equals(AEItemKey.of(Items.STONE))
                 && preferred.getMultiplier() == 3 && original.getInputs()[0].getPossibleInputs()[0].what().equals(AEItemKey.of(Items.COBBLESTONE)),
                 "Apply preferred key without rewriting pattern");
-        bus.removePartFromSide(Direction.UP);
-        h.runAfterDelay(5, () -> {
-            h.assertTrue(logic.getAvailablePatterns().getFirst().equals(original), "Removal restores provider inputs");
-            h.succeed();
+        var terminal = (PatternContentTerminal) bus.getPart(Direction.UP);
+        var player = FakePlayerFactory.get(h.getLevel(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Pattern-Editor"));
+        player.setPos(bus.getBlockPos().above().getCenter());
+        var editor = new PatternContentMenu(9, player.getInventory(), terminal);
+        // A competing alias and a cycle must not change the earlier choice.
+        editor.setFilter(9, new ItemStack(Items.DIORITE));
+        editor.setFilter(10, new ItemStack(Items.COBBLESTONE));
+        editor.setFilter(18, new ItemStack(Items.COBBLESTONE));
+        editor.setFilter(19, new ItemStack(Items.STONE));
+        editor.setFilter(279, new ItemStack(Items.REDSTONE));
+        editor.setFilter(287, GenericStack.wrapInItemStack(new GenericStack(AEFluidKey.of(Fluids.WATER), 1000)));
+        player.setPos(bus.getBlockPos().east(30).getCenter());
+        editor.setFilter(0, new ItemStack(Items.BRICKS));
+        h.assertTrue(AEItemKey.of(Items.STONE).equals(editor.key(0)), "Remote edit after leaving terminal");
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(terminal.conflicts == 6 && terminal.mixedTypes == Integer.MIN_VALUE,
+                    "Expected conflict, cycle and fluid warning on row 32");
+            h.assertTrue(logic.getAvailablePatterns().getFirst().getInputs()[0].getPossibleInputs()[0].what()
+                    .equals(AEItemKey.of(Items.STONE)), "Conflicting preferences displaced the first row");
+            bus.removePartFromSide(Direction.UP);
+            h.runAfterDelay(5, () -> {
+                h.assertTrue(logic.getAvailablePatterns().getFirst().equals(original), "Removal restores provider inputs");
+                h.succeed();
+            });
         });
     }
 }

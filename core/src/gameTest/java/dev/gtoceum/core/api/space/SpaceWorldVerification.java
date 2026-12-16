@@ -15,6 +15,7 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.MaterialLootTest;
 import dev.gtoceum.core.ae.QuantumRouteTest;
+import dev.gtoceum.core.ae.EarlyStorageTest;
 import dev.gtoceum.core.ae.ConnectorTest;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -50,9 +51,11 @@ public final class SpaceWorldVerification {
                     return;
                 }
                 server.submit(() -> dev.gtoceum.core.TransportWorldTest.check(server.overworld())).join();
+                var earlyStorage = EarlyStorageTest.prepare(server);
                 server.submit(() -> FactoryRestart.place(server.overworld())).join();
                 server.submit(() -> new dev.gtoceum.core.api.pattern.FactoryLines(server.overworld()).check()).join();
                 waitForGrid(server);
+                server.submit(earlyStorage).join();
                 server.submit(bridge::pair).join();
                 int checked = 0;
                 for (var body : SpaceBody.values()) {
@@ -119,10 +122,12 @@ public final class SpaceWorldVerification {
                 server.submit(() -> {
                     level.setChunkForced(100, 100, true);
                     level.getChunk(100, 100);
+                    if (round == 0 && connectors) ConnectorTest.prepare(level);
                 }).join();
                 // Initial block placement needs a ticking chunk so AE runs the cell's first-tick callback.
                 long readyBy = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
-                while (!server.submit(() -> level.isPositionEntityTicking(pos)).join()) {
+                while (!server.submit(() -> level.isPositionEntityTicking(pos)
+                        && (!connectors || ConnectorTest.ticking(level))).join()) {
                     if (System.nanoTime() > readyBy) throw new IllegalStateException("Tower chunk never started ticking");
                     java.util.concurrent.locks.LockSupport.parkNanos(50_000_000);
                 }
