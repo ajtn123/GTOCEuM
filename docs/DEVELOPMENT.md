@@ -50,6 +50,14 @@ After a staged reload, run `python scripts/dev/supply.py --baseline cosmic_mainf
 .\dev.ps1 verify-pack
 ```
 
+To extend the combined ME and optical workload from 400 to 12,000 game ticks, run the following in PowerShell against a staged pack.
+
+```powershell
+$env:GTO_NETWORK_SOAK = 'true'
+try { ./dev.ps1 verify-pack --reuse gto_optical_grid }
+finally { Remove-Item Env:GTO_NETWORK_SOAK }
+```
+
 Use a test filename without the extension from [test instances](../core/src/gameTest/resources/data/gtoceum_core/test_instance/). Both verification commands accept one test. A full core run builds the jar, checks packaged licenses and runs every test. A full pack run stages mods, runs every test and compares recipe counts before and after reload. Both check the fresh GameTest XML against the requested tests.
 
 Use `verify-pack --build-local` after changing local mods. Use `verify-pack --reuse` only when the current index has already been staged and the jars and configuration are unchanged. The index hash alone cannot detect a rebuilt jar.

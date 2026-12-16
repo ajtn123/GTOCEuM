@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
+import dev.gtoceum.core.ae.CoreAE;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
 import dev.gtoceum.core.api.space.SpaceBody;
@@ -66,7 +67,8 @@ public final class METeleportationEndpointMachine extends MetaMachine implements
 
     boolean near(ServerPlayer player) {
         return player.isAlive() && !player.isPassenger() && !player.isVehicle() && !player.isSpectator()
-                && player.level() == getLevel() && getBlockPos().distSqr(player.blockPosition()) <= 36 && accessible(player);
+                && player.level() == getLevel() && getBlockPos().distSqr(player.blockPosition()) <= 36 && accessible(player)
+                && CoreAE.permitsRemoteAccess(getMainNode().getNode().getGrid(), player);
     }
 
     String address() {
@@ -97,7 +99,7 @@ public final class METeleportationEndpointMachine extends MetaMachine implements
     @Override public InteractionResult onUseWithItem(ExtendedUseOnContext context) {
         var stack = context.getItemInHand();
         if (!stack.is(Items.NAME_TAG)) return super.onUseWithItem(context);
-        if (context.getPlayer() instanceof ServerPlayer player && accessible(player)) {
+        if (context.getPlayer() instanceof ServerPlayer player && near(player)) {
             label = stack.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty()).getString(32);
             setChanged();
             player.sendOverlayMessage(Component.literal(address()));

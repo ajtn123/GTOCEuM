@@ -14,6 +14,8 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.MaterialLootTest;
+import dev.gtoceum.core.ae.QuantumRouteTest;
+import dev.gtoceum.core.ae.ConnectorTest;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
@@ -35,9 +37,12 @@ public final class SpaceWorldVerification {
         Thread.ofPlatform().daemon().name("Space world checks").start(() -> {
             var failures = new ArrayList<String>();
             try {
-                if (Boolean.getBoolean("gtoceum.verify.restart")) {
+                boolean restart = Boolean.getBoolean("gtoceum.verify.restart");
+                var bridge = server.submit(() -> new QuantumRouteTest(server.overworld(), restart)).join();
+                if (restart) {
                     server.submit(() -> FactoryRestart.load(server.overworld())).join();
                     waitForGrid(server);
+                    server.submit(bridge::connected).join();
                     server.submit(() -> FactoryRestart.verify(server.overworld(), true)).join();
                     waitForGrid(server);
                     server.submit(() -> dev.gtoceum.core.ae.AssemblerTest.verifyDelivery(server.overworld())).join();
@@ -47,6 +52,8 @@ public final class SpaceWorldVerification {
                 server.submit(() -> dev.gtoceum.core.TransportWorldTest.check(server.overworld())).join();
                 server.submit(() -> FactoryRestart.place(server.overworld())).join();
                 server.submit(() -> new dev.gtoceum.core.api.pattern.FactoryLines(server.overworld()).check()).join();
+                waitForGrid(server);
+                server.submit(bridge::pair).join();
                 int checked = 0;
                 for (var body : SpaceBody.values()) {
                     if (body == SpaceBody.EARTH || body == SpaceBody.SATURN_RING || !body.installed()) continue;
@@ -67,11 +74,13 @@ public final class SpaceWorldVerification {
                     checked++;
                 }
                 if (checked != (SpaceBody.MARS.installed() ? 13 : 12)) failures.add("Checked " + checked + " worlds");
+                server.submit(bridge::revokeAndDisconnect).join();
                 server.submit(() -> SpaceTravelTest.flight(server.overworld(), server.getLevel(SpaceBody.MOON.surface()))).join();
                 server.submit(() -> StationTest.verify(server.overworld(), server.getLevel(SpaceBody.EARTH.orbit()))).join();
                 var orbit = server.submit(() -> server.getLevel(SpaceBody.EARTH.orbit())).join();
                 var optics = server.submit(() -> OrbitalResearchTest.optics(orbit, java.util.UUID.randomUUID())).join();
                 waitForGrid(server);
+                server.submit(bridge::reconnect).join();
                 server.submit(optics).join();
                 var moon = server.submit(() -> server.getLevel(SpaceBody.MOON.surface())).join();
                 // Allow AE2 to discover the drive, power its grid and tick the bus.
@@ -79,7 +88,9 @@ public final class SpaceWorldVerification {
                     var check = server.submit(() -> StationTest.connectDrive(moon)).join();
                     waitForGrid(server);
                     server.submit(check).join();
+                    server.submit(bridge::depart).join();
                     waitForGrid(server);
+                    server.submit(bridge::arrived).join();
                     server.submit(() -> StationTest.verifyRecovery(moon)).join();
                 } finally {
                     server.submit(() -> moon.setChunkForced(0, 0, false)).join();
@@ -100,8 +111,7 @@ public final class SpaceWorldVerification {
         var level = server.overworld();
         var pos = new BlockPos(1608, 244, 1608);
         var owner = java.util.UUID.randomUUID();
-
-
+        boolean connectors = net.neoforged.fml.ModList.get().isLoaded("extendedae");
         var original = server.submit(() -> DysonSphere.get(level).state(level)).join();
         try {
             for (int cycle = 0; cycle < 3; cycle++) {
@@ -117,12 +127,15 @@ public final class SpaceWorldVerification {
                     java.util.concurrent.locks.LockSupport.parkNanos(50_000_000);
                 }
                 server.submit(() -> {
+                    if (round == 0 && connectors) ConnectorTest.place(level);
                     if (round == 0 && !MachinePortTest.buildTower(level, pos, owner).isFormed())
                         throw new IllegalStateException("Chunk test tower");
                     if (round == 0) level.setBlockAndUpdate(pos.below(),
                             appeng.core.definitions.AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
                 }).join();
                 waitForGrid(server);
+                if (connectors) ConnectorTest.throughput(level, round);
+                var remote = server.submit(() -> connectors ? ConnectorTest.remote(level) : null).join();
                 var node = server.submit(() -> ((com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine)
                         com.gregtechceu.gtceu.api.machine.MetaMachine.getMachine(level, pos)).getMainNode().getNode()).join();
                 server.submit(() -> {
@@ -156,18 +169,23 @@ public final class SpaceWorldVerification {
                     level.setChunkForced(100, 100, false);
                 }).join();
                 long until = System.nanoTime() + 30_000_000_000L;
-                while (server.submit(() -> level.getChunkSource().getChunkNow(100, 100) != null).join()) {
+                // getChunkNow can go null before NeoForge calls onChunkUnloaded on the block entities.
+                while (server.submit(() -> level.getChunkSource().getChunkNow(100, 100) != null
+                        || remote != null && remote.isReady()).join()) {
                     if (System.nanoTime() > until) throw new IllegalStateException("Tower chunk stayed loaded");
                     java.util.concurrent.locks.LockSupport.parkNanos(100_000_000);
                 }
                 server.submit(() -> {
+                    if (connectors) ConnectorTest.disconnected(level);
                     if (WirelessGrid.transfer(node, GTValues.LV, 1, false, level.getGameTime()) != 0)
                         throw new IllegalStateException("Unloaded tower still available");
                 }).join();
             }
             GtoceumCore.LOGGER.info("Three tower unload cycles and 30000 sphere maintenance cycles passed");
+            if (connectors) GtoceumCore.LOGGER.info("ExtendedAE connector passed: 4096 items per tick over three unload cycles");
         } finally {
             server.submit(() -> {
+                if (connectors) level.setChunkForced(95, 100, false);
                 level.setChunkForced(100, 100, false);
                 DysonSphere.get(level).update(level, original);
             }).join();

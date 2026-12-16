@@ -47,7 +47,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Research](research-audit.md) | The normal preset has 153 audited nodes. Extend the GreyTech chapter with guidance for the later unlocks. |
 | [Machine framework](core-port-machines.md) | The [machine review](machine-coverage.md) covers every skipped definition and builder method. Revisit optional trading, arcade games and client displays with the quest and UI work. |
 | [Recipe and content coverage](core-port-recipes.md) | See [recipe parity](recipe-parity.md) and [item behavior](item-coverage.md). Remaining optional content includes the deferred magic routes and unverified salvage sources. |
-| [AE2 and automation](core-ae.md) | Review optional add-on recipes and cable parts. The tiered block interfaces accept long stock quantities. |
+| [AE2 and automation](core-ae.md) | The survival audit covers the eleven optional add-on outputs. Review [three terminal workflows and tiered cable parts](ae-addons.md#remaining-terminal-and-cable-parts), then test client disconnects during live jobs. |
 | [ME power and wireless systems](core-port.md#wireless-energy) | Combine the separate player login, chunk unload and optical load checks in longer release tests. |
 | [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
 | [Pack integrations](mod-integration.md) | Finish cross-mod recipes and replacement behavior. After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |

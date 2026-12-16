@@ -134,14 +134,14 @@ def build(dev=False):
     source('sky_stone', ['ae2:sky_stone_block'], 'visit/' + CORE + 'ancient_world', MC + 'diamond_pickaxe')
     source('vibration', ['source/ae_power'], 'ae2:vibration_chamber', 'source/furnace_fuel')
     source('me_supply', ['source/ae_power'], CORE + 'me_grid_supply', 'source/power')
-    # AE2 condenses items in a block entity, outside the recipe manager. Count one repeatable
-    # input and reserve the condenser and 64k component for the Quantum Bridge's linked pair.
-    condense = 'activity/condense_singularity'
-    graph['recipes'].append(dict(path=condense, inputs=[['ae2:condenser'], ['ae2:cell_component_64k'],
-                                                       [MC + 'cobblestone']], outputs=['ae2:singularity']))
-    graph['tools'][condense] = [0, 1]
-    graph['quantities'][condense] = [1, 1, 256_000]
-    graph['craftingYields'][condense] = 1
+    # The condenser operates outside the recipe manager. Reserve its component for repeat use.
+    for product, size, units in [('singularity', '64k', 256_000), ('matter_ball', '1k', 256)]:
+        condense = 'activity/condense_' + product
+        inputs = [['ae2:condenser'], ['ae2:cell_component_' + size], [MC + 'cobblestone']]
+        graph['recipes'].append(dict(path=condense, inputs=inputs, outputs=['ae2:' + product]))
+        graph['tools'][condense] = [0, 1]
+        graph['quantities'][condense] = [1, 1, units]
+        graph['craftingYields'][condense] = 1
     source('steam', ['fluid/gtceu:steam', 'source/steam'], 'fluid/minecraft:water', 'source/furnace_fuel',
            [GT + 'lp_steam_solid_boiler', GT + 'hp_steam_solid_boiler', GT + 'lp_steam_solar_boiler'])
     source('turbine', ['source/power'], 'source/steam', GT + 'lv_steam_turbine')
@@ -566,6 +566,9 @@ def verify(graph):
                  'research/wetware_tech', GT + 'uv_scanner', GT + 'wetware_processor_mainframe', 'visit/' + CORE + 'ancient_world',
                  'visit/stellaris:moon', GT + 'uhv_electric_motor'], base)
     require_keys('Installed worlds', ('visit/' + key for key in graph['destinations']), base)
+    require_keys('ME add-ons', [*group('extendedae:', 'silicon_block assembler_matrix_frame assembler_matrix_wall '
+                 'assembler_matrix_glass assembler_matrix_pattern assembler_matrix_crafter assembler_matrix_speed '
+                 'me_packing_tape pattern_provider_upgrade ex_pattern_provider'), 'merequester:requester'], base)
     require_keys('Before an operating elevator', ['rocket_assembler/orbital_fine_materials_factory',
                  'shaped/rocket_assembler'], completed)
     # No first UV scanner may require the very technology that needs its scans.

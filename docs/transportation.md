@@ -44,7 +44,7 @@ Use paths and concrete roads for early factory traffic. At HV, assemble a telepo
 
 For a bridge pair, build 16 Quantum Rings and two Quantum Link Chambers. The HV survival check models a Matter Condenser with a reusable 64k component and 256,000 cobblestone for one Singularity. Use the AE2 explosion recipe to make the matched pair of Quantum Entangled Singularities.
 
-Use a renamed Name Tag to label a powered endpoint or a blank Name Tag to clear its label. Right-click with an empty hand and select a destination by name, dimension, coordinates and EU price. Both endpoints must be loaded, accessible to your team and connected throughout charging. Leave two air blocks above the destination. Dismount before traveling. Planetary destinations require the team survey and suitable protection for the landing area.
+Use a renamed Name Tag to label a powered endpoint or a blank Name Tag to clear its label. Right-click with an empty hand and select a destination by name, dimension, coordinates and EU price. Both endpoints must be loaded, accessible to your team and connected throughout charging. Every ME Wireless Access Control block on the joined network must permit the traveler. Leave two air blocks above the destination. Dismount before traveling. Planetary destinations require the team survey and suitable protection for the landing area.
 
 The source draws up to 8,192 EU/t from HV or higher ME energy inputs or storage. Closing the picker cancels travel. Partial charge stays in the source for the next trip. The endpoint debits the fare only on successful arrival.
 

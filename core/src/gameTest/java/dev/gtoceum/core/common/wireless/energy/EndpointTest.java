@@ -34,7 +34,7 @@ public final class EndpointTest {
         return port;
     }
 
-    private static void select(ServerPlayer player, METeleportationEndpointMachine source) {
+    public static void select(ServerPlayer player, METeleportationEndpointMachine source) {
         // NeoForge FakePlayer.openMenu always returns empty. The local test uses a normal server connection.
         if (player instanceof net.neoforged.neoforge.common.util.FakePlayer)
             player.containerMenu = new EndpointMenu(1, player, source, source.destinations(player));

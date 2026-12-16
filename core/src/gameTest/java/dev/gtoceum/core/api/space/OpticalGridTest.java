@@ -29,7 +29,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Exercise the live tick scheduler, including hatch auto-IO and optical allocation reset. */
 public final class OpticalGridTest {
-    private static final int LOAD_TICKS = 400;
+    private static final int LOAD_TICKS = Boolean.parseBoolean(System.getenv("GTO_NETWORK_SOAK")) ? 12000 : 400;
     private static final int CAPACITY = 36 * 49152;
     private static final int LAUNCHES = 40;
     private static final long STARTER = 32L * GTValues.V[GTValues.MAX];
@@ -107,15 +107,19 @@ public final class OpticalGridTest {
                         feeds.forEach(feed -> feed.verify(helper));
                         helper.assertTrue(relayPower.getEnergyStored() > relayPower.getEnergyCapacity() / 2 &&
                                 hubs.stream().allMatch(h -> h.getEnergyStored() > h.getEnergyCapacity() / 2), "Switch recharge failed");
+                        dev.gtoceum.core.GtoceumCore.LOGGER.info("Optical grid passed {} load ticks and {} ME splits",
+                                LOAD_TICKS, LOAD_TICKS / 20);
                         helper.succeed();
                         return;
                     }
                     if (index == 130) {
                         spheres.update(helper.getLevel(), new DysonSphere.State(LAUNCHES, 0));
-                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 240));
+                        int fuel = 6 * (LOAD_TICKS / 20 + 20);
+                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), fuel));
                     }
                     work();
                     index++;
+                    helper.runAfterDelay(1, this::run);
                 } catch (RuntimeException | Error failure) {
                     finished = true;
                     throw failure;
@@ -155,8 +159,8 @@ public final class OpticalGridTest {
                         port.requestCWUt(reserve + 1, true) <= reserve, "Reserve the generating receiver's CWU");
             }
         };
-        // GameTest keys scheduled work by Runnable identity. Give each tick its own callback.
-        for (int tick = 130; tick <= START + LOAD_TICKS; tick++) helper.runAfterDelay(tick, loop::run);
+        // Never run a queued tick against a closed fixture after a failed assertion.
+        helper.runAfterDelay(130, loop);
     }
 
     private static BlockPos connect(GameTestHelper helper, BlockPos parent, Direction front, int height, int rise) {
@@ -306,10 +310,12 @@ public final class OpticalGridTest {
                 mixerPower += transfer(helper, source, mixer.energyContainer, GTValues.V[GTValues.UIV]);
                 pump(helper, reactor, mixer, GTMaterials.PolychlorinatedBiphenyl.getFluid(1000));
                 pump(helper, blender, mixer, GTOMaterials.CoolantLiquid.getFluid(250));
-                var batch = mixer.exportFluids.drain(GTMaterials.PCBCoolant.getFluid(1000), EXECUTE);
+                var batch = mixer.exportFluids.drain(GTMaterials.PCBCoolant.getFluid(1000), IFluidHandler.FluidAction.SIMULATE);
                 if (!batch.isEmpty()) {
-                    helper.assertTrue(tank.tank.fillInternal(batch, EXECUTE) == batch.getAmount(), "Coolant transfer mismatch");
-                    produced += batch.getAmount();
+                    int accepted = tank.tank.fillInternal(batch, EXECUTE);
+                    if (accepted > 0) helper.assertTrue(mixer.exportFluids.drain(batch.copyWithAmount(accepted), EXECUTE)
+                            .getAmount() == accepted, "Coolant transfer mismatch");
+                    produced += accepted;
                 }
             }
             supplied += transfer(helper, source, dynamo.energyContainer, GTValues.V[GTValues.MAX]);

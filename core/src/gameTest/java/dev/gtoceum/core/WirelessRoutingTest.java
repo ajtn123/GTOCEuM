@@ -49,10 +49,13 @@ public final class WirelessRoutingTest {
                 bridge = GridHelper.createConnection(a, remote.getNode());
                 MEGridFixture.boot(a);
             }
-            helper.assertTrue(WirelessGrid.transfer(remote.getNode(), GTValues.LV, 512, true, now) == 512 &&
-                    WirelessGrid.transfer(b, GTValues.LV, 768, true, now) == 768 &&
-                    WirelessGrid.transfer(a, GTValues.LV, 768, false, now) == 512 &&
-                    WirelessGrid.transfer(b, GTValues.LV, 768, false, now) == 768, "ME grid isolation");
+            long inA = WirelessGrid.transfer(remote.getNode(), GTValues.LV, 512, true, now);
+            long inB = WirelessGrid.transfer(b, GTValues.LV, 768, true, now);
+            long outA = WirelessGrid.transfer(a, GTValues.LV, 768, false, now);
+            long outB = WirelessGrid.transfer(b, GTValues.LV, 768, false, now);
+            if (inA != 512 || inB != 768 || outA != 512 || outB != 768)
+                helper.fail("ME isolation tick " + elapsed + " A=" + inA + "/" + outA + " B=" + inB + "/" + outB
+                        + " active " + a.isActive() + "/" + b.isActive() + "/" + remote.isActive());
         }
 
         @Override public void close() { remote.destroy(); }

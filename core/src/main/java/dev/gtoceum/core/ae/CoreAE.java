@@ -212,11 +212,13 @@ public final class CoreAE {
             event.deny(Component.translatable("gtoceum_core.ae.storm"));
             return;
         }
-        for (var machine : grid.getMachines(NetworkMachine.class)) {
-            if (machine.isSecurity() && !machine.authorized(player)) {
-                event.deny(Component.translatable("gtoceum_core.ae.denied"));
-                return;
-            }
-        }
+        if (!permitsRemoteAccess(grid, player)) event.deny(Component.translatable("gtoceum_core.ae.denied"));
+    }
+
+    public static boolean permitsRemoteAccess(appeng.api.networking.IGrid grid,
+                                              net.minecraft.server.level.ServerPlayer player) {
+        for (var machine : grid.getMachines(NetworkMachine.class))
+            if (machine.isSecurity() && !machine.authorized(player)) return false;
+        return true;
     }
 }

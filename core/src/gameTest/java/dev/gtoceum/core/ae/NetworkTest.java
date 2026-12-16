@@ -235,6 +235,8 @@ public final class NetworkTest {
         helper.setBlock(pos.east().above(), CoreAE.CORES.getFirst().get());
         helper.setBlock(pos.east().south(), GTOBlocks.BOROSILICATE_GLASS.get());
         var security = place(helper, pos.west(), CoreAE.SECURITY.get());
+        boolean cards = net.neoforged.fml.ModList.get().isLoaded("ae2importexportcard");
+        if (cards) TerminalTransferTest.place(helper, pos.north());
         helper.setBlock(pos.above(), AEBlocks.WIRELESS_ACCESS_POINT.block().defaultBlockState()
                 .setValue(BlockStateProperties.FACING, Direction.UP));
         security.owner = UUID.randomUUID();
@@ -269,6 +271,7 @@ public final class NetworkTest {
                     .getDenialReason() == null, "Owner denied");
             host.tick();
             helper.assertTrue(host.getActionableNode() != null, "Owner cannot reconnect to facility terminal");
+            if (cards) TerminalTransferTest.check(helper, player, access, security);
             security.owner = UUID.randomUUID();
             host.tick();
             helper.assertTrue(host.getActionableNode() == null, "Access revocation left facility terminal connected");
