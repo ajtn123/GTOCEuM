@@ -2,6 +2,8 @@
 
 Rebuild the deliberate gameplay changes of Ars Nouveau GTO Edition against the standalone `26.1.2` branch. Keep the standalone port's Ars Nouveau 5.4.1 behavior by default. This follows the [GregTech Modern GTO Edition port approach](gregtech-modern-gto.md).
 
+The packaged client merges Lucene service descriptors from the core and sandbox libraries. Both postings formats must survive shading or the guidebook index cannot open. The client now closes the previous reader and rebuilds the localized index in memory. The two-client test checks the index on data reload and searches the guide again on reconnect. This change leaves Source and mana progression unchanged.
+
 ## References
 
 | Revision | Use |

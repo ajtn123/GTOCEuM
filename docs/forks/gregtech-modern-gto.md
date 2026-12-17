@@ -2,6 +2,8 @@
 
 Rebuild the gameplay of GregTech Modern GTO Edition on the `26.1.2-gto` branch of `mods/gregtech-modern`, which starts from `26.1.2` at `91e8efce`. Keep GregTech Modern 8's behavior, and change it only where the GTO edition changed it on purpose for gameplay. The architecture and the implementation are free to differ: the work is written against GregTech Modern 8, not replayed from GTO's 581 commits. [GregTech Modern port](gregtech-modern.md)
 
+GT recipe categories can restrict which controllers JEI lists as catalysts. The three nanite tabs each show the processing center and their matching module while continuing to use one machine recipe type. The Xaero integration also resolves the current session for each temporary waypoint and clears pins on disconnect. See the [integration checks](../upstream-integrations.md).
+
 The miner loop in `9b957147d` checks power and advances the pipe once per tick. `IMiner` selects targets, sets the per-operation batch size and handles non-ore targets. Stock miners default to one ore. The GTOCEuM miners select ore and fluid sources and keep a full tank from deleting a source.
 
 The chemical bath in `a121a60af` has two fluid inputs. The platinum resin recipe needs chloroplatinic acid and hydrogen in separate tanks.

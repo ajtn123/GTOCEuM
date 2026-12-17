@@ -53,7 +53,7 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 | Worldgen and dimensions | 26 worldgen and 21 dimension files, `GTOOres`, `GTOBedrockFluids` | Step 7, with the Stellaris add-on |
 | AE2 integration | 84 AE2 mixins, `integration/ae` | With the AE2 GTO fork's interfaces |
 | Recipe viewer, Jade, FTB Quests integration | `integration/emi` (EMI, replaced by JEI), `integration/jade`, `integration/ftbquests` | With the content they show |
-| Rendering | `client/renderer` (halo and cosmic items need Render Blender), shaders, planet renderers | Later, cosmetic |
+| Rendering | [Native item and material effects](rendering.md), shaders, planet renderers | Core supplies the item animations. Custom world renderers remain separate. |
 | Quests | `data/quest`, `common/quest` | Deferred |
 
 ## Port order
@@ -74,7 +74,7 @@ Ported:
 
 - All 74 elements, as registrate entries.
 - The material flags, plus `NO_ORE_SIFTING` from GTO's GregTech fork.
-- The 25 icon sets, without their custom renderers.
+- The 25 icon sets, including [animated cosmic forms and material halos](rendering.md).
 - The `LEGEND` and `COSMIC` rarities, as NeoForge enum extensions.
 - The three extra fluid storage keys.
 - 1,421 materials from `MagicMaterial`, `MaterialA`, `MaterialB`, `MaterialC`, `MaterialSpaceEra` and `MaterialComposite`, under `gtoceum_core`. None share a name with GregTech Modern 8's 657 materials.
@@ -124,14 +124,14 @@ Not ported yet:
 | --- | --- | --- |
 | `MaterialPostInit` | Layered block icon sets, fiber extrusion temperatures and wire voltages | With the recipes that use them |
 | `MaterialType` | GTOCore's material classification, from its recipe generator | Step 5 |
-| Textures and renderers | GTO's icon set textures, halo and cosmic renderers, and shader models | When GTO answers about textures, and with Render Blender |
+| Upstream art | Original GTO textures and bespoke shader models | Await asset clarification. The local build uses [original sprites and native animations](rendering.md). |
 
 ## Tag prefixes
 
-`GTOTagPrefix` registers 35 of GTOCore's item forms through the core's registrate. Most of GTOCore's builder calls carry over unchanged:
+`GTOTagPrefix` registers 36 of GTOCore's item forms through the core's registrate. Most of GTOCore's builder calls carry over unchanged:
 - catalysts, which last 10,000 uses;
 - ion exchange membranes for 20 materials, nanites and contaminable nanites, milled forms and curved plates
-- the six machine component parts;
+- the six machine component parts and connecting rods for the bio-oscillation generator;
 - rough blanks (a block), bricks, flakes, artificial gems, coins, crystal seeds, superconductor bases, particle sources;
 - the target bases, targets and excited targets, breeder rods and depleted breeder rods;
 - MXenes (named MBorene for boron materials) and their precursors;
@@ -143,19 +143,13 @@ GTOCore's conditions for GregTech's prefixes are ported too:
 - tiny and small dust only for materials that have another property besides dust, or GTOCore's `GENERATE_TINY_DUST` or `GENERATE_SMALL_DUST` flag;
 - no hot ingots for composite materials.
 
-Not ported yet:
+The bio-oscillation generator accepts four grades of connecting rods. Its hatch spends one point of durability per accepted generation cycle. Some nonplanetary stone prefixes still depend on their modded stone blocks.
 
-| Part | When |
-| --- | --- |
-| Remaining nonplanetary modded stone prefixes | Step 7, with the stones |
-| Connecting rods | With the bio-oscillation generator |
-| The radioactive halo on particle sources, excited targets and breeder rods | With the renderers |
-
-The optical data stick uses GregTech's data stick texture. Items that still refer to GTO textures show missing textures until asset permissions are resolved.
+The optical data stick uses GregTech's data stick texture. Core adds a radioactive halo to particle sources, excited targets and active breeder rods. Depleted rods keep their unlit icons.
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 683 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 682 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -166,7 +160,7 @@ The script also writes the GregTech tags that GTOCore names in code, such as cir
 
 The client adds each item's `<description id>.tooltip` text under its name, as GTOCore does, plus the tier lines of GTOCore's circuits. GTOLib's animated text colours are replaced by fixed colours, except the full-colour tier, which cycles its hue.
 
-The [behavior review](item-coverage.md) maps custom items, covers, armor, blocks and information tools to the systems that implement them. The header of `GTOItems` only lists omissions from that converter. Some of those features live in other registries or forks. Hand-made models and textures still await clarification from GTO.
+The [behavior review](item-coverage.md) maps custom items, covers, armor, blocks and information tools to the systems that implement them. The header of `GTOItems` only lists omissions from that converter. Some of those features live in other registries or forks. Core supplies original models and textures for the items that used custom upstream artwork.
 
 `MaterialIgnored` now uses the Neutron Coin, Kevlar fiber and woven Kevlar items.
 
@@ -174,7 +168,7 @@ With the circuit tags filled, GregTech's UHV-and-above machine recipes no longer
 
 ## Blocks
 
-`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 413 blocks, including 40 wireless tower units.
+`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 414 blocks, including 40 tower units for ME energy storage.
 - machine casings in all of GTOCore's forms, glass casings and active casings;
 - the heating coils, which register with GregTech's coils after GregTech's eight;
 - the ULV and UEV to OpV hermetic casings, which complete GregTech Modern 8's LV to UHV set;
@@ -187,7 +181,7 @@ They register through `CoreBlocks`, which replaces GTOLib's block helpers and fo
 
 The script takes blockstates, models and tags from GTOCore's generated resources:
 - Mining tags: GTOCore's pickaxe-and-wrench casings use `gtceu:mineable/pickaxe_or_wrench`, as GregTech Modern 8's casings do. Forge tags become common (`c`) tags.
-- Models: 35 blocks have hand-made models in GTOCore, and those wait for GTO's answer, like the textures. The hermetic casings and coils get models made as GregTech Modern 8 makes its own, from GregTech's model templates.
+- The converter supplies local panel models or vanilla parents for 35 blocks with hand-made upstream models. Hermetic casings and coils use GregTech templates.
 - Loot: GTOCore gives its blocks drop-self loot at runtime, so the script writes drop-self loot tables.
 
 The 26.1 chunk render layer comes from the textures, so GTOCore's render layer settings are dropped. Glass casings are `TransparentBlock`s, as GregTech Modern 8's are.
@@ -249,7 +243,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 10,365 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for three additional IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 10,367 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for three additional IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -357,7 +351,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 - `noneRotation()` also turns extended facing off: GregTech Modern 8's multiblocks allow it by default, and the structure check then reads an upwards facing that a block without rotation does not have.
 - The turbines leave out the expert preset's multiplier regulator, the rotor hatch that refills empty rotor holders, mending coated rotors with XP juice, and GTOCore's extra readouts. The turbine and combustion engine extensions are structure modules, which are not ported yet.
 
-**Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models name core textures, which are not shipped yet. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
+**Models.** GregTech Modern 8 makes machine blockstates and models with its own builders in data runs. Run `./gradlew runData` in `core/`, then `python scripts/core-port/copy_machine_models.py core`. That copies the machines' files into `src/main/resources` and removes the data run's output, which would otherwise be packed next to the script-written files. Two datagen-only mixins let the data run work for the core: `ModelProviderMixin` stops Registrate's model provider from requiring a definition for every core block, as GregTech does for its own, and `ExistingFileHelperMixin` lets models reference core sprites before the artwork task generates them. Multiblocks that GTOCore drew with a renderer of their own look like their casing. The script copies the files of every machine the data run made a model for, and `gen_lang.py` names those machines.
 
 The current inventory counts 1,039 machines. The [machine report](core-port-machines.md) lists 39 omitted definitions. A single definition can produce many machines. For example, 26 wireless hatch arrays register 286 hatches.
 
