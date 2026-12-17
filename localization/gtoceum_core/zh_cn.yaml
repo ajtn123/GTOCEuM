@@ -336,7 +336,7 @@ gtoceum_core:
     array: "ME 储能阵列"
     pin: "标记"
     unpin: "取消标记"
-    count: "%s 座存储阵列    %s / %s"
+    count: "%s 座存储阵列    第 %s / %s 页"
     empty: "没有可用的能源存储阵列。请看向已连接的 ME 电力接口。"
     flow: "ME 电网 · 最近 20 刻    输入 %s EU    输出 %s EU"
   gui:

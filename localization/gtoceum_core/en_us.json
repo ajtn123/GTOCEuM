@@ -1659,7 +1659,7 @@
   "gtoceum_core.gems.exclude": "Exclude matches",
   "gtoceum_core.gems.sample": "Gem type (optional)",
   "gtoceum_core.grid.array": "ME storage array",
-  "gtoceum_core.grid.count": "%s arrays    %s / %s",
+  "gtoceum_core.grid.count": "Arrays %s    Page %s / %s",
   "gtoceum_core.grid.empty": "No active storage arrays. Look at a connected ME power port.",
   "gtoceum_core.grid.facility_hint": "Shift + right-click to toggle the map pin",
   "gtoceum_core.grid.flow": "ME grid · last 20 ticks    In %s EU    Out %s EU",

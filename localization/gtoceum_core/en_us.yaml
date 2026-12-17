@@ -336,7 +336,7 @@ gtoceum_core:
     array: "ME storage array"
     pin: "Pin"
     unpin: "Unpin"
-    count: "%s arrays    %s / %s"
+    count: "Arrays %s    Page %s / %s"
     empty: "No active storage arrays. Look at a connected ME power port."
     flow: "ME grid · last 20 ticks    In %s EU    Out %s EU"
   gui:

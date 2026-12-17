@@ -1659,7 +1659,7 @@
   "gtoceum_core.gems.exclude": "排除匹配项",
   "gtoceum_core.gems.sample": "宝石种类（可选）",
   "gtoceum_core.grid.array": "ME 储能阵列",
-  "gtoceum_core.grid.count": "%s 座存储阵列    %s / %s",
+  "gtoceum_core.grid.count": "%s 座存储阵列    第 %s / %s 页",
   "gtoceum_core.grid.empty": "没有可用的能源存储阵列。请看向已连接的 ME 电力接口。",
   "gtoceum_core.grid.facility_hint": "Shift + 右键切换地图标记",
   "gtoceum_core.grid.flow": "ME 电网 · 最近 20 刻    输入 %s EU    输出 %s EU",

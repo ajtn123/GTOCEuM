@@ -74,7 +74,8 @@ def check_flight(text, name):
                    'Failed to load model gtoceum_core:'):
         if marker in text:
             raise ValueError(f'{marker} in local/dev/{name}.log')
-    for marker in ('Saturn Ring shelter and roof breach verified', 'Survival flight passed'):
+    for marker in ('Saturn Ring shelter and roof breach verified', "Survival grid map showed the pilot's powered storage array",
+                   'Survival flight passed'):
         if marker not in text:
             raise ValueError(f'Missing "{marker}" in local/dev/{name}.log')
 

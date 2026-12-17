@@ -1,16 +1,23 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import appeng.core.definitions.AEBlocks;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.networking.NetworkManager;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.ae.NetworkTest;
 import dev.gtoceum.core.client.StarMapScreen;
+import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.network.chat.Component;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +30,8 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -57,8 +66,10 @@ public final class SurvivalFlight {
                 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SurvivalFlight.class);
         }
     }
-    private enum Phase { TITLE, JOIN, RESEARCH, GRID, STOCK, SAVED, WARNING, ORBIT, HOME, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
+    private enum Phase { TITLE, JOIN, RESEARCH, AIM, GRID, STOCK, SAVED, WARNING, ORBIT, HOME, DISCOVERY, ASCENT, MOON, WALK, RETURN, HOMEWARD, EARTH, DONE }
     private static int overviewTicks;
+    private static BlockPos gridTarget;
+    private static boolean gridReady;
     private static final int FUEL = 2000;
     private static final int AIR = 5000;
     private static boolean braking;
@@ -136,14 +147,19 @@ public final class SurvivalFlight {
                 if (++overviewTicks == 8) capture(mc, research ? "research" : "grid");
                 if (overviewTicks < 12) return;
                 overviewTicks = 0;
+                if (!research && mc.screen.children().stream().filter(AbstractButton.class::isInstance)
+                        .map(AbstractButton.class::cast).noneMatch(b -> b.active && b.visible && b.getMessage().getString()
+                                .equals(Component.translatable("gtoceum_core.grid.pin").getString())))
+                    throw new IllegalStateException("Owned ME array missing from the grid map");
                 mc.screen.onClose();
                 if (research) {
-                    mc.player.connection.sendCommand("gto_grid map");
-                    advance(Phase.GRID);
+                    advance(Phase.AIM);
                 } else {
+                    GtoceumCore.LOGGER.info("Survival grid map showed the pilot's powered storage array");
                     var server = mc.getSingleplayerServer();
                     var id = mc.player.getUUID();
-                    setup = server.submit(() -> dev.gtoceum.core.ae.NetworkTest.stockScreen(server.getPlayerList().getPlayer(id), true));
+                    mc.player.setXRot(0);
+                    setup = server.submit(() -> NetworkTest.stockScreen(server.getPlayerList().getPlayer(id), true));
                     advance(Phase.STOCK);
                 }
                 return;
@@ -166,7 +182,7 @@ public final class SurvivalFlight {
                 var id = mc.player.getUUID();
                 setup = server.submit(() -> {
                     var player = server.getPlayerList().getPlayer(id);
-                    dev.gtoceum.core.ae.NetworkTest.stockScreen(player, false);
+                    NetworkTest.stockScreen(player, false);
                     SatelliteCenterTest.survey(player);
                     equip(player);
                     player.sendOverlayMessage(SpaceTravelTest.checkShelter(server.getLevel(SpaceBody.SATURN_RING.surface())));
@@ -205,11 +221,38 @@ public final class SurvivalFlight {
                     pilot.connection.sendCommand("gto_research tree");
                     var server = mc.getSingleplayerServer();
                     var id = pilot.getUUID();
+                    gridTarget = pilot.blockPosition().above(4);
                     setup = server.submit(() -> {
-                        SatelliteCenterTest.prepareScanner(server.overworld());
-                        dev.gtoceum.core.ae.NetworkTest.prepareStock(server.getPlayerList().getPlayer(id));
+                        var level = server.overworld();
+                        SatelliteCenterTest.prepareScanner(level);
+                        NetworkTest.prepareStock(server.getPlayerList().getPlayer(id));
+                        level.setBlockAndUpdate(gridTarget.below(), Blocks.AIR.defaultBlockState());
+                        var tower = MachinePortTest.buildTower(level, gridTarget, id);
+                        if (!tower.isFormed()) throw new IllegalStateException("ME storage array formation failed");
+                        tower.store(tower.capacity().shiftRight(1));
+                        level.setBlockAndUpdate(gridTarget.relative(tower.getFrontFacing()),
+                                AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
                     });
                     advance(Phase.RESEARCH);
+                }
+                case AIM -> {
+                    // Wait for the real rotation packet and AE pathing before trying the player command.
+                    pilot.lookAt(EntityAnchorArgument.Anchor.EYES, gridTarget.getCenter());
+                    if (gridReady) {
+                        pilot.connection.sendCommand("gto_grid map");
+                        advance(Phase.GRID);
+                        return;
+                    }
+                    var server = mc.getSingleplayerServer();
+                    var id = pilot.getUUID();
+                    setup = server.submit(() -> {
+                        var player = server.getPlayerList().getPlayer(id);
+                        var hit = player.pick(player.blockInteractionRange(), 1, false);
+                        if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK
+                                || !block.getBlockPos().equals(gridTarget)) return;
+                        var node = WirelessGrid.inspect(MetaMachine.getMachine(player.level(), gridTarget), player);
+                        gridReady = node != null && WirelessGrid.overview(node).towers().size() == 1;
+                    });
                 }
                 case DISCOVERY, RETURN -> {
                     if (!(pilot.getVehicle() instanceof RocketEntity rocket) ||

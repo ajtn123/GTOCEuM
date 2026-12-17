@@ -62,14 +62,19 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class NetworkTest {
+    private static BlockPos stockPosition(net.minecraft.server.level.ServerPlayer player) {
+        // Leave the pilot's view of the overhead storage controller clear.
+        return player.blockPosition().above(3).east(2);
+    }
+
     public static void prepareStock(net.minecraft.server.level.ServerPlayer player) {
-        player.level().setBlockAndUpdate(player.blockPosition().above(3),
+        player.level().setBlockAndUpdate(stockPosition(player),
                 CoreAE.INTERFACES.get(3).get().defaultBlockState().setValue(TieredInterface.PAGE, 3));
     }
 
     public static void stockScreen(net.minecraft.server.level.ServerPlayer player, boolean open) {
         var level = player.level();
-        var pos = player.blockPosition().above(3);
+        var pos = stockPosition(player);
         var oak = AEItemKey.of(Items.OAK_PLANKS);
         if (open) {
             var tile = (TieredInterface.Entity) level.getBlockEntity(pos);

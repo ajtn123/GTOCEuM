@@ -8,7 +8,10 @@ from workflow import check_flight, check_verification
 
 class VerificationTests(unittest.TestCase):
     def test_flight(self):
-        success = 'Saturn Ring shelter and roof breach verified\nSurvival flight passed'
+        trip = 'Saturn Ring shelter and roof breach verified\nSurvival flight passed'
+        with self.assertRaisesRegex(ValueError, 'grid map'):
+            check_flight(trip, 'flight')
+        success = "Survival grid map showed the pilot's powered storage array\n" + trip
         check_flight(success, 'flight')
         for warning in ['Failed to load model gtoceum_core:models/item/unit.json',
                         'Received passengers for unknown entity', 'Caught error loading resourcepacks']:
