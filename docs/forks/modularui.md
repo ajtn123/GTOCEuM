@@ -6,7 +6,7 @@ ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The sub
 
 | Check | Result |
 | --- | --- |
-| Compilation and unit tests | Compiles. The 7 unit tests pass. |
+| Compilation and unit tests | Compiles. All 8 unit tests pass, including the GUI atlas resource check. |
 | GameTest server | Boots, and GregTech Modern's 250 GameTests pass with it. |
 | Dedicated server | Loads with GregTech Modern. The client packet handler is initialized on the physical client only. Two clients passed the logout and rejoin check. |
 | Client GUIs | GregTech Modern's machine screens, buttons, slots, and schema page work. |
@@ -16,6 +16,7 @@ ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The sub
 | Area | Change |
 | --- | --- |
 | Rendering | 26.1 GUIs extract render state first and draw later, so `RenderSystem`, `BufferBuilder`, `Tesselator`, and stencil calls no longer work in GUIs. `GuiDraw.submit` records a `MuiRenderState` with the current pose and scissor. `MuiPipelines` registers fan, strip, and triangle pipelines through `RegisterRenderPipelinesEvent`. Shader color and texture are `GuiDraw` state. |
+| GUI atlas | [Explicit sprites](../../mods/modularui/src/main/resources/assets/minecraft/atlases/gui.json) keep ModularUI's shared widgets and animated gradient in the atlas. A directory source for `gui` would also load every mod's backgrounds and entire sheets from resource packs. `GuiDraw.setupTexture` binds unlisted files on demand and keeps their original UVs. |
 | Clipping | `Stencil` uses the GUI scissor stack. Rotated areas and custom shapes clip to their bounding box. A partial `CircularProgressDrawable` over a plain `UITexture` draws as a textured fan. |
 | Poses | The GUI pose is a 2D `Matrix3x2fStack`. ModularUI keeps its 3D viewport matrices and projects them with `MatrixUtils.to2D`. |
 | Screens | Panels are separated with `graphics.nextStratum()`. Container screens draw their background in `extractBackground` and use the vanilla carried-item and snapback hooks. |

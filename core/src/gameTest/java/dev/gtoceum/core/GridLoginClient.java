@@ -34,7 +34,8 @@ public final class GridLoginClient {
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
     private static int skinIndex, skinTicks, deathTicks;
     private static boolean rejoinExpected;
-    private static int hudTicks, originalSlot;
+    private static int hudTicks, originalSlot, machineTicks, machineFrames;
+    private static boolean machineChecked;
 
     private static boolean checkingHud(Minecraft mc) {
         if (attempts != 1 || hudTicks >= 40) return false;
@@ -57,8 +58,34 @@ public final class GridLoginClient {
             throw new AssertionError("Missing survival HUD attributes or GT machine at " + target + " / "
                     + player.getHealth() + ", " + player.getArmorValue() + ", " + player.getAbsorptionAmount());
         capture(mc, "survival-hud");
-        player.getInventory().setSelectedSlot(originalSlot);
         GtoceumCore.LOGGER.info("Survival HUD with extra health, armor, toughness and absorption passed");
+        return true;
+    }
+
+    private static boolean checkingMachine(Minecraft mc) {
+        if (attempts != 1 || machineChecked) return false;
+        if (mc.player == null || mc.gameMode == null) return true;
+        if (++machineTicks == 1) {
+            var pos = new net.minecraft.core.BlockPos(mc.player.getBlockX(), 201, 52);
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(pos.getCenter().add(0, 0, -.5),
+                            net.minecraft.core.Direction.NORTH, pos, false));
+        }
+        if (machineTicks > 120) throw new AssertionError("Macerator did not open: " + mc.screen);
+        if (!(mc.screen instanceof brachy.modularui.screen.ContainerScreenWrapper)) return true;
+        if (++machineFrames == 20) capture(mc, "gt-macerator");
+        if (machineFrames < 26) return true;
+        var sprites = brachy.modularui.drawable.GuiSpriteManager.getAtlas().getTextures();
+        var animated = sprites.get(net.minecraft.resources.Identifier.parse("modularui:icons/animated_gradient"));
+        if (animated == null || !animated.contents().isAnimated()
+                || !sprites.containsKey(net.minecraft.resources.Identifier.parse("modularui:slot/item"))
+                || sprites.containsKey(net.minecraft.resources.Identifier.parse("minecraft:container/generic_54"))
+                || sprites.containsKey(net.minecraft.resources.Identifier.parse("gtceu:base/background")))
+            throw new AssertionError("Unexpected ModularUI atlas contents");
+        mc.screen.onClose();
+        mc.player.getInventory().setSelectedSlot(originalSlot);
+        machineChecked = true;
+        GtoceumCore.LOGGER.info("ModularUI macerator passed with {} GUI sprites", sprites.size());
         return true;
     }
 
@@ -241,7 +268,8 @@ public final class GridLoginClient {
             return;
         }
         deathTicks = 0;
-        if (mc.getOverlay() != null || checkingMenu(mc) || (pauseTicks == 45 && checkingHud(mc)) || checkingSkins(mc)
+        if (mc.getOverlay() != null || checkingMenu(mc) || (pauseTicks == 45 && (checkingHud(mc) || checkingMachine(mc)))
+                || checkingSkins(mc)
                 || (pauseTicks == 45 && (MapScreens.tick(mc, attempts) || ArtworkScreen.tick(mc, attempts)))) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {

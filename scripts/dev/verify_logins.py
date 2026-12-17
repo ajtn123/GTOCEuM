@@ -131,6 +131,8 @@ def main():
                         f'shaderPack={shader.name}\nenableShaders=true\n', encoding='utf-8')
                 if name == 'GridWest':
                     (work / 'config/gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
+                # Exercise the production machine layout without the development widget inspector.
+                (work / 'config/modularui.toml').write_text('[dev]\ndebugUI = false\n')
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
                 scale = (1 if name == 'GridWest' else 2) + (2 if full_hd else 0)
                 size = 'overrideWidth:1920\noverrideHeight:1080\n' if full_hd else ''
@@ -188,7 +190,7 @@ def main():
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
             for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'jei-nanites', 'grid-map',
-                         'item-effects', 'item-effects-next', 'survival-hud',
+                         'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
@@ -206,6 +208,8 @@ def main():
                 shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
             output = LOGS / f'{prefix}-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
+            if 'ModularUI macerator passed' not in text:
+                raise RuntimeError(f'Missing GregTech machine and atlas checks in {output}')
             if 'Three JEI nanite tabs passed' not in text:
                 raise RuntimeError(f'Missing nanite module categories in {output}')
             if 'Survival HUD with extra health, armor, toughness and absorption passed' not in text:
@@ -226,12 +230,12 @@ def main():
             if modern:
                 if 'CozyUI Modern drew a 3-row chest' not in text or 'file/cozyui' in text.lower():
                     raise RuntimeError(f'Expected procedural chest without CozyUI resource packs in {output}')
-                for line in text.splitlines():
-                    if 'minecraft:textures/atlas/gui.png-atlas' in line:
-                        print(name, line.split('Created:')[-1].strip())
             elif ('Loaded 21 container skins' not in text
                   or 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text):
                 raise RuntimeError(f'Missing CozyUI+ rules or Sequent overlay in {output}')
+            for line in text.splitlines():
+                if 'minecraft:textures/atlas/gui.png-atlas' in line:
+                    print(name, line.split('Created:')[-1].strip())
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
             if ('BetterF3, global resources and bilingual Jade and fluid names passed' not in text
                     or 'Patchouli JEI recipe and usage shortcuts passed' not in text):

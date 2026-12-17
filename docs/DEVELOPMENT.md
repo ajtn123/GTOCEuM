@@ -18,7 +18,14 @@ Use `./dev.ps1 verify-logins --1080p` for native 1920 × 1080 screenshots at GUI
 
 For the [CozyUI Modern](../mods/cozyui-modern/README.md) chest prototype, run `.\mods\cozyui-modern\gradlew.bat -p mods/cozyui-modern build`, then `./dev.ps1 verify-logins --1080p --cozyui-modern` against a staged stable pack. Each disposable client loads the local JAR and omits both CozyUI+ and Sequent. The normal profile stays unchanged. Compare `local/dev/GridEast-skin-5-1080p-modern.png` and the GridWest capture at the smaller GUI scale. The test logs the actual atlas dimensions for each client.
 
-Check the `minecraft:textures/atlas/gui.png-atlas` size in the client log when changing UI packs. Both 26.1.2 login clients logged 8192 × 8192 with CozyUI Modern alone and 16384 × 16384 with CozyUI+ no-fonts 1.11 and Sequent. Disabling the bitmap packs removes their sprites from the atlas. Drawing a chest over an enabled pack would still load its sprites. This comparison measures atlas dimensions only. Check actual GPU memory and frame times on lower-end clients before release.
+Both login profiles open an HV macerator and capture `gt-macerator` at each GUI scale. They check the shared slot and animated gradient, and reject accidental stitching of the full chest sheet or GregTech background. Check `minecraft:textures/atlas/gui.png-atlas` in the client log after changing [ModularUI's sprite list](forks/modularui.md) or the enabled packs.
+
+| Minecraft 26.1.2 client | Previous GUI atlas | With explicit ModularUI sprites | RGBA8 allocation |
+| --- | --- | --- | --- |
+| CozyUI+ no-fonts 1.11 and Sequent | 16384 × 16384 | 4096 × 4096 | 1,024 → 64 MiB |
+| CozyUI Modern without either bitmap pack | 8192 × 8192 | 4096 × 2048 | 256 → 32 MiB |
+
+The GUI atlas uses a single RGBA8 level. These figures cover that allocation only. Standalone images can still consume GPU memory when opened, and switching textures can affect draw batching. Measure total GPU memory and frame times separately.
 
 ## Check survival routes
 
