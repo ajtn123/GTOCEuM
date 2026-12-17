@@ -235,7 +235,7 @@ final class SupplyAudit {
                     }
                 }
             } else {
-                if (survival != null) survival.mechanics(id, holder.value());
+                if (survival != null) survival.mechanics(id, holder.value(), helper.getLevel().registryAccess());
                 continue;
             }
             outputs.remove("");

@@ -30,6 +30,7 @@ import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.common.recipe.condition.AdjacentFluidCondition;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
@@ -38,6 +39,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import velrondevs.botania.api.recipe.BotaniaRecipe;
+import velrondevs.botania.api.recipe.ManaInfusionRecipe;
+import velrondevs.botania.api.recipe.PetalApothecaryRecipe;
+import velrondevs.botania.api.recipe.PureDaisyRecipe;
+import velrondevs.botania.api.recipe.RecipeWithReagent;
+import velrondevs.botania.api.recipe.RunicAltarRecipe;
+import velrondevs.botania.api.recipe.TerrestrialAgglomerationRecipe;
 
 import java.util.*;
 
@@ -172,7 +180,7 @@ final class SurvivalReport {
         return items(SizedIngredientExtensions.getItems(ingredient));
     }
 
-    void mechanics(Identifier id, Recipe<?> recipe) {
+    void mechanics(Identifier id, Recipe<?> recipe, HolderLookup.Provider registries) {
         String path = id.getNamespace().equals(GtoceumCore.ID) ? id.getPath() : id.toString();
         var inputs = new ArrayList<Set<String>>();
         ItemStack output;
@@ -251,6 +259,35 @@ final class SurvivalReport {
                 stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(fluids);
             } else return;
             output = transform.result().create();
+        } else if (recipe instanceof PureDaisyRecipe daisy) {
+            inputs.add(items(daisy.getInput().getDisplayedStacks().toArray(ItemStack[]::new)));
+            require(path, "botania:pure_daisy");
+            output = new ItemStack(daisy.getOutputState().getBlock());
+        } else if (recipe instanceof BotaniaRecipe botania && (botania instanceof PetalApothecaryRecipe
+                || botania instanceof ManaInfusionRecipe || botania instanceof RunicAltarRecipe
+                || botania instanceof TerrestrialAgglomerationRecipe)) {
+            output = botania.getResultItem(registries);
+            if (output.isEmpty()) return;
+            botania.getIngredients().forEach(ingredient -> inputs.add(choices(ingredient)));
+            if (botania instanceof RecipeWithReagent reagent) inputs.add(choices(reagent.getReagent()));
+            if (botania instanceof PetalApothecaryRecipe) {
+                require(path, "botania:apothecary_default");
+                require(path, "fluid/minecraft:water");
+            } else {
+                require(path, "source/botania_mana");
+                if (botania instanceof RunicAltarRecipe) {
+                    require(path, "botania:runic_altar");
+                    require(path, "botania:twig_wand");
+                } else if (botania instanceof TerrestrialAgglomerationRecipe) {
+                    require(path, "botania:terra_plate");
+                    require(path, "botania:livingrock");
+                    require(path, "minecraft:lapis_block");
+                    require(path, "botania:spark");
+                } else if (botania instanceof ManaInfusionRecipe infusion && infusion.getRecipeCatalyst() != null) {
+                    stations.computeIfAbsent(path, ignored -> new ArrayList<>())
+                            .add(items(infusion.getRecipeCatalyst().getDisplayedStacks().toArray(ItemStack[]::new)));
+                }
+            }
         } else {
             omitted.merge(recipe.getClass().getName(), 1, Integer::sum);
             return;

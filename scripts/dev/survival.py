@@ -87,6 +87,20 @@ def build(dev=False):
     vanilla('silk_touch', 'ice packed_ice blue_ice grass_block sculk_catalyst sculk sculk_sensor sculk_shrieker', OW, 'source/silk_touch')
     source('enchanting', ['source/silk_touch'], MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'diamond_pickaxe')
     source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
+    if 'botania:fertilizer' in graph['items']:
+        # The recipe export carries the native apothecary, daisy, infusion, altar and terra plate inputs.
+        # Fertilizer and Endoflame fuel are repeatable activities rather than recipe serializers.
+        source('botania_flowers', group('botania:', 'white_mystical_flower brown_mystical_flower '
+               'red_mystical_flower light_gray_mystical_flower'), OW, 'botania:fertilizer')
+        source('botania_endoflame', ['source/botania_mana'], 'botania:endoflame', 'botania:mana_spreader',
+               'botania:mana_pool', 'source/furnace_fuel')
+    if 'masterfulbotany:gjallar_horn_full' in graph['items']:
+        fill = 'activity/fill_gjallar_horn'
+        graph['recipes'].append(dict(path=fill, inputs=[['masterfulbotany:gjallar_horn_empty']],
+                                     outputs=['masterfulbotany:gjallar_horn_full']))
+        graph['stations'][fill] = [['masterfulbotany:yggdrasil_branch'], ['source/botania_mana']]
+        graph['quantities'][fill] = [1]
+        graph['craftingYields'][fill] = 1
     for name in ('water', 'lava'):
         source(name, ['fluid/' + MC + name, MC + name + '_bucket'], OW, MC + 'bucket')
     source('portal', [MC + 'obsidian'], MC + 'diamond_pickaxe', 'fluid/minecraft:water', 'fluid/minecraft:lava')
@@ -578,6 +592,11 @@ def verify(graph):
     base, completed = solve(graph)
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
+    if 'masterfulbotany:gjallar_horn_full' in graph['items']:
+        require_keys('Native Botania and Well of Wisdom', [
+            'source/botania_mana', 'botania:terrasteel_ingot', 'masterfulbotany:yggdrasil_branch',
+            'masterfulbotany:gjallar_horn_full', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom',
+        ], base)
     require_keys('First production', [CORE + 'nanotube_spool', 'elevator/1', 'source/ae_power',
                  'source/computation', 'source/upload', 'source/station',
                  'research/wetware_tech', GT + 'uv_scanner', GT + 'wetware_processor_mainframe', 'visit/' + CORE + 'ancient_world',

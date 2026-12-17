@@ -1,7 +1,7 @@
 """Ports GTOCore's recipe loaders into GTOCEuM Core.
 
 Usage: python port_recipes.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
-JAVA_HOME must point to JDK 25, and GregTech Modern must be published to Maven Local (see docs/core-port.md).
+JAVA_HOME must point to JDK 25, and the workspace dependencies must be published (see docs/core-port.md).
 
 Rewrites the GTOCore recipe sources listed in SOURCES into core/src/main/java/dev/gtoceum/core/data/recipe/:
 - imports point to the classes on core's compile classpath, found by name when a class moved (Forge to NeoForge,
@@ -808,6 +808,13 @@ def port(source, index, known):
         breath = 'CoreRecipes.optionalItem("apothic_enchanting:infused_breath")'
         text = text.replace(builder, f'if ({breath} != null) ' + builder)
         text = text.replace('Ench.Items.INFUSED_BREATH.get()', breath)
+        # Masterful Botany supplies the native way to fill the reusable horn (Yggdrasil Branch).
+        well = 'EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("the_water_from_the_well_of_wisdom"))'
+        text = text.replace('        ' + well, '''        var filledHorn = CoreRecipes.optionalItem("masterfulbotany:gjallar_horn_full");
+        var emptyHorn = CoreRecipes.optionalItem("masterfulbotany:gjallar_horn_empty");
+        if (filledHorn != null && emptyHorn != null) ''' + well)
+        text = text.replace('RegistriesUtils.getItem("mythicbotany:gjallar_horn_full")', 'filledHorn')
+        text = text.replace('RegistriesUtils.getItem("mythicbotany:gjallar_horn_empty")', 'emptyHorn')
     if source == 'HatchRecipe.java':
         # Modern stores registry entries in both arrays. Let the builder resolve them like the 4A hatches.
         text = text.replace('MachineDefinition hatch = GTOMachines.ENERGY_', 'var hatch = GTOMachines.ENERGY_')
@@ -1290,7 +1297,18 @@ def main():
     index = class_index(CLASSPATH)
     known = {fqn for names in index.values() for fqn in names}
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
+    # New compile dependencies also make unrelated recipes compile. Restore them with their gameplay routes.
+    deferred = {
+        'processing/StoneDustProcess.java': ('gaia_core_or1e', 'Mana Infuser and Gaia route deferred'),
+        'classified/Canner.java': ('vanilla_ink_sac3', 'Ars ingredient and survival route deferred'),
+    }
     for p in ported:
+        if p.source in deferred:
+            name, reason = deferred[p.source]
+            match = re.search(r'\b\w+\.recipeBuilder\(CoreRecipes\.id\("' + name + r'"\)\)', p.text)
+            if not match:
+                raise ValueError(f'Missing upstream deferred recipe: {name}')
+            p.remove([Source(p.text).innermost(match.start())], [reason])
         remove_absent_mods(p)
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))

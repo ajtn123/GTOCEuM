@@ -14,15 +14,15 @@ The infrastructure is registered and tested with placed machines. Survival recip
 
 ## The nine scenario inputs
 
-The no-grant route reaches the first operating elevator, 109 of 359 core assembly jobs, 129 research nodes and 84 scan targets. Granting the following nine inputs **only inside the audit** reaches all 359 assembly jobs and 153 research nodes and scan targets. These grants do not satisfy the 189 further magic jobs below.
+The initial audit used nine scenario inputs. Native Botania recipes and the Well of Wisdom route now account for two of them with no grants: Terrasteel and Well of Wisdom water. The current ungranted route reaches 163 of 359 core assembly jobs, 141 research nodes and 111 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 189 further magic jobs blocked.
 
 | Input | Route to verify or port |
 | --- | --- |
 | `gtoceum_core:unstable_gaia_soul` | Alchemy Cauldron (`MagicRecipesA.alchemy_unstable_gaia_soul`). First Gaia spirits must still come from the Guardian. |
-| `fluid/gtoceum_core:the_water_from_the_well_of_wisdom` | Verify Masterful Botany’s filled Gjallar Horn and port its extraction, returning the empty horn. |
+| `fluid/gtoceum_core:the_water_from_the_well_of_wisdom` | Native Mana Pool infusion creates the Gjallar Horn. Place it in a mana-fed Yggdrasil Branch, then use an LV Extractor to obtain 250 mB and recover the empty horn. `well_of_wisdom` GameTests the filling and extraction. |
 | `gtoceum_core:laureril_ingot` | Port the `enchanting_laureril_ingot` multiblock route from `ArsNouveauRecipes`: Runerock plate, Thaumium, White Wax, Infused Gold and Herbs. |
 | `botania:life_essence` | Establish the Gaia Guardian’s survival drop before adding GT production. |
-| `botania:terrasteel_ingot` | Establish native terrestrial agglomeration and its mana supply. |
+| `botania:terrasteel_ingot` | Reachable in the audit through the native apothecary, Pure Daisy, Endoflame, Mana Pool, Runic Altar and Terrestrial Agglomeration Plate chain. |
 | `extrabotany:photonium_ingot` | Verify the installed Extra Botany ID and its native production requirements. |
 | `extrabotany:shadowium_ingot` | Verify the installed Extra Botany ID and its native production requirements. |
 | `masterfulbotany:alfsteel_ingot` | Verify Masterful Botany’s Alfsteel agglomeration and mana supply. |

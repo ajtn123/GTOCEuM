@@ -10,7 +10,7 @@ Both pack profiles passed the [fresh-world crafting check](survival-progression.
 
 The pack now pins [Botania Revived 3.0.3](forks/botania.md) alongside Masterful Botany 1.0.3 and Extra Botany Revived 1.0.4. Standalone core and both staged pack profiles passed 121 GameTests at this baseline, including the staged check for changed flower recipes and add-on recipe registration. The [magic baseline](magic-progression.md) tracks the nine scenario inputs and all 189 additional jobs. `./dev.ps1 build` now publishes the core’s fork dependencies to [workspace Maven](DEVELOPMENT.md#build-the-workspace).
 
-The [mana foundation](magic-progression.md#mana-and-source-infrastructure) now includes 64-bit `MANAt`, Botania and Ars hatches, and 1:1 Mana Generator and Primitive Magic Energy conversions. GregTech passed 252 GameTests; standalone core and both staged pack profiles passed 123 each. The new pack tests verify native sparks and jars, machine capability directions, and a mana–EU round trip. Survival recipes for the new blocks and the Laureril/Well of Wisdom routes are next.
+The [mana foundation](magic-progression.md#mana-and-source-infrastructure) now includes 64-bit `MANAt`, Botania and Ars hatches, and 1:1 Mana Generator and Primitive Magic Energy conversions. GregTech passed 252 GameTests; standalone core and both staged pack profiles passed 123 each. The new pack tests verify native sparks and jars, machine capability directions, and a mana–EU round trip. The Well of Wisdom route now uses Masterful Botany’s native horn filling and a GregTech extractor recipe, covered by a staged GameTest. The survival audit reaches it and Terrasteel without grants.
 
 Five personal advancements award [GreyTech™ standard issue crafting equipment](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
@@ -42,7 +42,7 @@ The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switche
 
 The [P2 survival checks](BLOCKERS.md#p2-survival-progression-checks) cover ULV components, glass, fibers, catalysts, ceramics, superconductor bases, tiered machine crafting and the first Moon launch equipment. The stable audit checks over 33,300 recipes. It found 7,191 without a demonstrated ingredient route, including 147 assemblies. The [535 classified missing inputs](supply-sources.md) include 518 ore variants.
 
-The [survival audit](survival-progression.md#from-steam-to-the-endgame) checks 19 builds using the staged pack's own recipes, world sources, machines, travel requirements, power, scans and research gates. With no grants it reaches the first elevator, 109 of 359 assemblies, 129 nodes, 84 scan targets and every installed destination. Supplying nine deferred magic inputs in the audit reaches all 359 assemblies and 153 technologies and scan targets. Both profiles classify 324 other core jobs with no demonstrated route. No uninterrupted end-to-end playthrough has been performed.
+The [survival audit](survival-progression.md#from-steam-to-the-endgame) checks 19 builds using the staged pack's own recipes, world sources, machines, travel requirements, power, scans and research gates. With no grants it reaches the first elevator, 163 of 359 assemblies, 141 nodes, 111 scan targets and every installed destination. Supplying the remaining seven deferred magic inputs in the audit reaches all 359 assemblies and 153 technologies and scan targets. Both profiles classify 324 other core jobs with no demonstrated route. No uninterrupted end-to-end playthrough has been performed.
 
 Use `/gto_starmap` or the Star map button during flight to see installed destinations, team surveys, research milestones, drive and suit requirements and full-sphere computation demand. Stellaris handles destination selection.
 
@@ -59,7 +59,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Pack integrations](mod-integration.md) | Check the remaining optional recipe paths and releases against the [integration audit](upstream-integrations.md). After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |
 | Player experience | Write the remaining original quest chapters and rewards. Refine shared machine art, specialized multiblock animations and untranslated strings. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
-| [Magic](magic-progression.md) | Add starter machine recipes, restore Laureril and Well of Wisdom water, and implement AE2 mana storage. Then work through the remaining blocked recipes before adding the portal and Magic I/II quests. |
+| [Magic](magic-progression.md) | Add starter machine recipes, restore Laureril, and implement AE2 mana storage. Then work through the remaining blocked recipes before adding the portal and Magic I/II quests. |
 
 ## Development references
 
