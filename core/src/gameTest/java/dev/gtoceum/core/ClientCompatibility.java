@@ -33,6 +33,9 @@ final class ClientCompatibility {
             throw new AssertionError("Missing or locked Patchouli entries " + entries);
 
         var table = TranslationHolder.get();
+        String dodge = "apothic_attributes.subtitle.dodge";
+        if (!net.minecraft.client.resources.language.I18n.exists(dodge) || table.get(dodge) == null)
+            throw new AssertionError("Missing Apothic Attributes dodge subtitle");
         var diamond = Component.translatable("item.minecraft.diamond");
         String other = table.get("item.minecraft.diamond");
         var nested = Component.translatableWithFallback("test.gtoceum_core.mineral", "[%1$s]", diamond)

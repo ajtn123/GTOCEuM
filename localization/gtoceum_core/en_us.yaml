@@ -659,6 +659,9 @@ config:
       wireless_stock: "ME stock through a wireless terminal"
       network_diagnostics: "ME storage mounts and device timing"
       machine_readings: "Odyssey machine and ME power readings"
+apothic_attributes:
+  subtitle:
+    dodge: "Attack dodged"
 affix:
   "gtoceum_core:ultimine":
     _value: "Far-reaching"

@@ -659,6 +659,9 @@ config:
       wireless_stock: "通过无线终端查看 ME 库存"
       network_diagnostics: "ME 存储挂载与设备耗时"
       machine_readings: "奥德赛机器与 ME 电网读数"
+apothic_attributes:
+  subtitle:
+    dodge: "闪避攻击"
 affix:
   "gtoceum_core:ultimine":
     _value: "广域"
