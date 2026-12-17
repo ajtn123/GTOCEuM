@@ -38,7 +38,7 @@ Fluid slots still use NeoForge's deprecated `IFluidTank` and `IFluidHandler` API
 
 ## Local build
 
-With JDK 25, run `gradlew.bat publishToMavenLocal` from the submodule. It publishes `brachy.modularui:modularui-mc26.1.2:3.3.1`, which the GregTech Modern build resolves from `mavenLocal()`. [GregTech Modern port](gregtech-modern.md)
+With JDK 25, run `.\dev.ps1 build-runtime` from the workspace root. This publishes `brachy.modularui:modularui-mc26.1.2:3.3.1` into `local/maven` before building GregTech Modern with the workspace init script. [GregTech Modern port](gregtech-modern.md)
 
 ## License
 

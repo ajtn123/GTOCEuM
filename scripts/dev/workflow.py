@@ -41,28 +41,36 @@ def logged(command, name):
     return text
 
 
+FORK_PUBLICATIONS = ('mods/modularui', 'mods/gregtech-modern', 'mods/applied-energistics-2', 'mods/ars-nouveau')
+
+
+def build_project(path, *tasks):
+    project = ROOT / path
+    if not (project / WRAPPER).is_file():
+        raise ValueError(f'Missing {path}. Run git submodule update --init --recursive.')
+    logged([str(project / WRAPPER), '-p', str(project), '--console=plain', *tasks], 'build-' + project.name)
+
+
+def publish_forks():
+    for path in FORK_PUBLICATIONS:
+        build_project(path, '-I', str(HERE / 'workspace-maven.init.gradle'),
+                      'publishAllPublicationsToWorkspaceRepository')
+
+
 def build_all():
-    # Local Maven publications feed core. Ars Meteorites reads Ars Nouveau's shaded JAR.
+    # Ars Meteorites reads Ars Nouveau's shaded JAR, also produced by publication.
+    publish_forks()
     projects = (
-        ("mods/cozyui-modern", "build"),
-        ("mods/modularui", "publishToMavenLocal"),
-        ("mods/gregtech-modern", "publishToMavenLocal"),
-        ("mods/applied-energistics-2", "jar"),
-        ("mods/betterp2p", "jar"),
-        ("mods/ars-nouveau", "shadowJar"),
-        ("mods/ars-meteorites", "jar"),
-        ("mods/stellaris-far-orbits", "jar"),
-        ("lib", "build"),
-        ("core", "build", "gameTestClasses"),
+        ('mods/cozyui-modern', 'build'),
+        ('mods/betterp2p', 'jar'),
+        ('mods/ars-meteorites', 'jar'),
+        ('mods/stellaris-far-orbits', 'jar'),
+        ('lib', 'build'),
+        ('core', 'build', 'gameTestClasses'),
     )
-    missing = [path for path, *_ in projects if not (ROOT / path / WRAPPER).is_file()]
-    if missing:
-        raise ValueError("Missing wrappers in " + ", ".join(missing) + ". Initialize the submodules first.")
     for path, *tasks in projects:
-        project = ROOT / path
-        logged([str(project / WRAPPER), "-p", str(project), "--console=plain", *tasks],
-               "build-" + project.name)
-    print(f"Built {len(projects)} projects.")
+        build_project(path, *tasks)
+    print(f'Built {len(FORK_PUBLICATIONS) + len(projects)} projects.')
 
 
 def check_flight(text, name):
@@ -192,6 +200,7 @@ def verify(args):
     if selected and (not selected.isidentifier() or not (TESTS / (selected + '.json')).is_file()):
         raise ValueError("Use the name of a core test_instance JSON file without its suffix")
     tasks = ['runGameTestServer']
+    profile_suffix = '-dev' if pack and args.stellaris_dev else ''
     run = CORE / "run"
     if pack:
         digest = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
@@ -204,7 +213,7 @@ def verify(args):
                 stage.append('-StellarisDev')
             if args.build_local:
                 stage.append('-BuildLocalMods')
-            logged(stage, 'stage-pack')
+            logged(stage, 'stage-pack' + profile_suffix)
         if args.command == 'verify-flight':
             return verify_flight(run, args.stellaris_dev)
         if args.command == 'verify-space':
@@ -218,7 +227,7 @@ def verify(args):
         tasks.append('-Pgame_tests=gtoceum_core:' + selected)
     xml = run / 'gameTestServer/gametest-report.xml'
     previous = xml.stat().st_mtime_ns if xml.exists() else None
-    text = logged(GRADLE + tasks, args.command + ('-focused' if selected else ''))
+    text = logged(GRADLE + tasks, args.command + profile_suffix + ('-focused' if selected else ''))
     report = diagnose.analyze(text, 0)
     if not xml.exists() or xml.stat().st_mtime_ns == previous:
         raise ValueError("Missing fresh GameTest report")
@@ -338,8 +347,11 @@ def main():
             targets.add_argument('--server', dest='target', action='store_const', const='server',
                                  help='Build the dedicated server files ZIP')
         return run(parser.parse_args(args))
-    if command == 'build-all':
+    if command in ('build', 'build-all', 'build-runtime'):
         parser.parse_args(args)
+        if command == 'build-runtime':
+            from distribution import build_runtime
+            return build_runtime()
         return build_all()
     if command.startswith('verify-'):
         if command == 'verify-space':

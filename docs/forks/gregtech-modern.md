@@ -43,10 +43,10 @@ The `26.1.2` branch compiles, generates its data, and runs. 71 commits sit on to
 
 ## Local build
 
-Use JDK 25. Gradle 9.9.4, ModDevGradle 2.0.150, and Lombok 1.18.42 come from the build. `mavenLocal()` resolves first, so publish ModularUI before compiling. Registrate `MC26.1-1.5.7` comes from Registrate's own Maven, `maven.gegy.dev/releases`; it is built from `26.1/dev` at `dcc30fa`. [Registrate source](https://github.com/tterrag1098/Registrate/tree/dcc30fa)
+Use JDK 25. Gradle 9.9.4, ModDevGradle 2.0.150, and Lombok 1.18.42 come from the build. The workspace init script makes GregTech resolve ModularUI from `local/maven`. Registrate `MC26.1-1.5.7` comes from Registrate's own Maven, `maven.gegy.dev/releases`; it is built from `26.1/dev` at `dcc30fa`. [Registrate source](https://github.com/tterrag1098/Registrate/tree/dcc30fa)
 
-1. ModularUI: run `gradlew.bat publishToMavenLocal` in `mods/modularui`. [ModularUI port](modularui.md)
-2. GregTech Modern: run `gradlew.bat compileJava` in `mods/gregtech-modern`. `runGameTestServer` runs the GameTests, and `runData` regenerates `src/generated/resources`.
+1. Run `.\dev.ps1 build-runtime` from the workspace root to publish ModularUI and GregTech (and build the other staged mods). [ModularUI port](modularui.md)
+2. GregTech Modern: from `mods/gregtech-modern`, run `.\gradlew.bat -I ../../scripts/dev/workspace-maven.init.gradle runGameTestServer` to test against the workspace ModularUI. Use `runData` instead to regenerate `src/generated/resources`.
 3. Pack: `scripts/stage-pack.ps1 -BuildLocalMods` builds the GregTech Modern JAR and stages it with the pinned mods. LDLib2 and Configuration come from the pack. [Pack smoke test](../../README.md#pack-smoke-test)
 
 ## License and asset terms

@@ -23,8 +23,10 @@ function Find-ProjectPython {
 }
 
 $quick = @('status', 'port-diff', 'refs', 'diagnose', 'check-tools')
-$workflows = @('play', 'pack', 'build-all', 'verify-core', 'verify-pack', 'verify-space', 'verify-flight', 'verify-logins', 'port-lang', 'port-recipes', 'port-machines', 'port-all')
+$workflows = @('play', 'pack', 'build', 'build-all', 'build-runtime', 'verify-core', 'verify-pack', 'verify-space', 'verify-flight', 'verify-logins', 'port-lang', 'port-recipes', 'port-machines', 'port-all')
 $command = $args[0]
+# Keep Gradle's build task available when it is combined with explicit Gradle arguments.
+if ($command -eq 'build' -and $args.Count -gt 1) { $command = $null }
 if ($command -in ($quick + $workflows)) {
     $python = Find-ProjectPython
     $helper = Join-Path $PSScriptRoot 'scripts/dev/workflow.py'

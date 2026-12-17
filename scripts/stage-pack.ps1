@@ -110,6 +110,10 @@ if ($StellarisDev) {
 $localMods = @()
 $replacedPins = @{}
 if (-not $SkipLocalMods) {
+    if ($BuildLocalMods) {
+        & (Join-Path $workspace 'dev.ps1') build-runtime
+        if ($LASTEXITCODE -ne 0) { throw 'Local runtime mod builds failed. See local/dev/build-*.log.' }
+    }
     foreach ($localMod in $localSpecs) {
         if ($localMod.replaces) {
             $pin = $mods | Where-Object Metafile -eq $localMod.replaces
@@ -124,7 +128,7 @@ if (-not $SkipLocalMods) {
         if (-not (Test-Path -LiteralPath (Join-Path $project 'gradlew.bat') -PathType Leaf)) {
             throw "$($localMod.name): $($localMod.project) is not checked out. Run git submodule update --init $($localMod.project)."
         }
-        if ($BuildLocalMods) {
+        if ($BuildLocalMods -and $localMod.project -eq 'local/stellaris-reference') {
             & (Join-Path $project 'gradlew.bat') -p $project $localMod.task
             if ($LASTEXITCODE -ne 0) { throw "$($localMod.name): the $($localMod.task) task failed" }
         }

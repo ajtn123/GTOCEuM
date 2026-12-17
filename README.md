@@ -24,7 +24,7 @@ After initializing the submodules, use `.\dev.ps1 build-all` for the first build
 
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 
-Before building core, run `gradlew publishToMavenLocal` in `mods/modularui` and then in `mods/gregtech-modern`. Run `gradlew jar` in `mods/applied-energistics-2`. Core compiles against those local builds. Pack runs load the staged mods. Staging skips sources and Javadoc JARs. See [AE2 gameplay and controls](docs/core-ae.md).
+Run `.\dev.ps1 build` to publish ModularUI, GregTech Modern, AE2 and Ars Nouveau to the workspace’s `local/maven` and build core. Pack runs load the staged mods. Staging skips sources and Javadoc JARs. See [AE2 gameplay and controls](docs/core-ae.md).
 
 The first build downloads and recompiles Minecraft. If NeoForm reports a write error while compiling `package-info.java` in a sandboxed Windows shell, run the build from a regular PowerShell session.
 
@@ -44,7 +44,7 @@ See [profiles and archive contents](docs/DEVELOPMENT.md#play-and-package) before
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Stellaris Far Orbits, and GTOCEuM Lib. Clients also receive [CozyUI Modern](mods/cozyui-modern/README.md), [Pastoral](https://modrinth.com/resourcepack/pastoral) and [Photon](https://modrinth.com/shader/photon-shader). The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Stellaris Far Orbits, and GTOCEuM Lib. Clients also receive [CozyUI Modern](mods/cozyui-modern/README.md), [Pastoral](https://modrinth.com/resourcepack/pastoral) and [Photon](https://modrinth.com/shader/photon-shader). The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It uses the workspace runtime build, which publishes ModularUI before GregTech and builds the staged JARs using each fork’s wrapper. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1

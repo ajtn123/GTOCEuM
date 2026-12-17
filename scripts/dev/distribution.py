@@ -9,7 +9,7 @@ import tomllib
 from pathlib import Path, PurePosixPath
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from workflow import GRADLE, HERE, ROOT, WRAPPER, check_jar, core_jar, logged
+from workflow import FORK_PUBLICATIONS, GRADLE, HERE, ROOT, build_project, check_jar, core_jar, logged, publish_forks
 
 LOCAL = ROOT / 'local'
 PACK = ROOT / 'pack'
@@ -23,18 +23,11 @@ def digest(path, algorithm='sha256'):
 
 
 def build_runtime():
-    # GregTech embeds ModularUI. Core compiles against both publications and the AE2 fork.
+    publish_forks()
     specs = json.loads((HERE.parent / 'local-mods.json').read_text(encoding='utf-8'))
-    projects = [('mods/modularui', 'publishToMavenLocal')]
     for spec in specs:
-        project = spec['project']
-        task = 'publishToMavenLocal' if project == 'mods/gregtech-modern' else spec['task']
-        projects.append((project, task))
-    for project, task in projects:
-        path = ROOT / project
-        if not (path / WRAPPER).is_file():
-            raise ValueError(f'Missing {project}. Run git submodule update --init --recursive.')
-        logged([str(path / WRAPPER), '-p', str(path), '--console=plain', task], 'build-' + path.name)
+        if spec['project'] not in FORK_PUBLICATIONS:
+            build_project(spec['project'], spec['task'])
 
 
 def stage(directory, package):

@@ -58,7 +58,7 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 
 ## Port order
 
-1. **Foundation.** Done. The core compiles against the GregTech fork from Maven Local, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from Maven Local.
+1. **Foundation.** Done. The core compiles against the GregTech fork from `local/maven`, registers as a GregTech addon (`CoreGTAddon`, `CoreRegistration.REGISTRATE`), and carries the licenses. In pack runs GregTech comes from the staged mods folder; standalone runs take it from `local/maven`.
 2. **Materials.** Mostly done, including GTOCore's edits to GregTech's materials; see [Materials](#materials).
 3. **Tag prefixes.** Mostly done; see [Tag prefixes](#tag-prefixes).
 4. **Items and blocks.** Done for everything without behaviour of its own; see [Items](#items), [Blocks](#blocks) and [Fluids, effects and damage types](#fluids-effects-and-damage-types).
@@ -746,6 +746,6 @@ Rerun it after porting anything with names. GTO's built language file names 76 m
 
 ## Verification
 
-Before building core, run `publishToMavenLocal` in `mods/modularui` and then in `mods/gregtech-modern`. Build the AE2 fork with `jar` in `mods/applied-energistics-2`. Staging skips sources and Javadoc JARs. See [AE2 gameplay and tests](core-ae.md). Gradle extracts the compile-only AE2WTLib API from the staged download cache or fetches the pinned parent JAR from CurseMaven. It verifies the pack hash before extracting the API. Standalone runs retain the native AE2 terminal.
+Run `.\dev.ps1 build` to publish the local forks to `local/maven` and build core. See [the build workflow](DEVELOPMENT.md#build-the-workspace). Staging skips sources and Javadoc JARs. See [AE2 gameplay and tests](core-ae.md). Gradle extracts the compile-only AE2WTLib API from the staged download cache or fetches the pinned parent JAR from CurseMaven. It verifies the pack hash before extracting the API. Standalone runs retain the native AE2 terminal.
 
 The pack smoke test (`scripts/stage-pack.ps1 -BuildLocalMods` with `JAVA_HOME` set to JDK 25, then `dev.ps1 runGameTestServer "-Pgame_run_root=<runRoot>"` in `core/`) runs the core's GameTests in the full pack. Each step adds GameTests for what it ports. `gtoceum_core:gto_materials` checks that every declared material registers, and checks Desh's properties, element, ingot item and Chinese name. `gtoceum_core:gto_tag_prefixes` checks a catalyst's durability, component parts, copper's curved plate and both language files. `gtoceum_core:gto_material_edits` checks the edits to GregTech's materials.

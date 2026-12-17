@@ -10,8 +10,16 @@ repositories {
         content { includeGroup 'curse.maven' }
     }
     mavenCentral()
-    // The GregTech Modern GTO Edition fork and ModularUI: run publishToMavenLocal in mods/gregtech-modern and mods/modularui.
-    mavenLocal()
+    // Use only workspace publications for these mods, even if the same version exists elsewhere.
+    exclusiveContent {
+        forRepository { maven { url = '../local/maven' } }
+        filter {
+            includeModule('com.gregtechceu.gtceu', "gtceu-${minecraft_version}")
+            includeModule('brachy.modularui', "modularui-mc${minecraft_version}")
+            includeModule('org.appliedenergistics', 'appliedenergistics2')
+            includeModule('com.hollingsworth.ars_nouveau', "ars_nouveau-${minecraft_version}")
+        }
+    }
     maven {
         url = 'https://maven.gegy.dev/releases'
         content { includeGroup 'com.tterrag.registrate' }
@@ -117,9 +125,11 @@ dependencies {
     gameTestCompileOnly packPin('ae2-import-export-card').dependency
     gameTestCompileOnly packPin('glodium').dependency
     gameTestCompileOnly packPin('mouse-tweaks').dependency
-    def botania = packPin('botania-revived').dependency
-    compileOnly botania
-    gameTestCompileOnly botania
+    ['botania-revived', 'masterful-botany'].each { slug ->
+        def magic = packPin(slug).dependency
+        compileOnly magic
+        gameTestCompileOnly magic
+    }
     // Invader selection follows the installed Apotheosis world-tier and dimension rules.
     ['apotheosis', 'placebo'].each { slug ->
         def dependency = packPin(slug).dependency
@@ -153,12 +163,14 @@ dependencies {
     wirelessTerminalMod wireless.dependency
     compileOnly files(extractWirelessApi)
     gameTestCompileOnly files(extractWirelessApi)
-    def ae2 = files('../mods/applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar')
+    def ae2 = "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+    def arsNouveau = "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
     compileOnly ae2
     gameTestCompileOnly ae2
+    compileOnly arsNouveau
+    gameTestCompileOnly arsNouveau
     if (standaloneRuns) {
         localRuntime ae2
-        localRuntime 'org.appliedenergistics:guideme:26.1.17-beta'
     }
     compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
