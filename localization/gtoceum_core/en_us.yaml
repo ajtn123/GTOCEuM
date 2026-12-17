@@ -158,6 +158,10 @@ gtoceum_core:
     convertedEnergy: "Converted energy %s EU"
   jade:
     vacuum: "Vacuum tier %s"
+    block_properties: "Hardness %s • Blast resistance %s"
+    unbreakable: "Unbreakable"
+    stock: "ME stock %s"
+    stock_fluid: "ME stock %s mB"
     vacuum_required: "Vacuum %s • Required tier %s"
     ambient: "Ambient"
     temperature: "Temperature %s K"
@@ -643,6 +647,8 @@ advancement:
 config:
   jade:
     plugin_gtoceum_core:
+      block_properties: "Block hardness and blast resistance"
+      wireless_stock: "ME stock through a wireless terminal"
       machine_readings: "Odyssey machine and ME power readings"
 affix:
   "gtoceum_core:ultimine":

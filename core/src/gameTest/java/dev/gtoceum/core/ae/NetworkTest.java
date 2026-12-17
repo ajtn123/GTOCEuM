@@ -277,10 +277,14 @@ public final class NetworkTest {
                     .getDenialReason() == null, "Owner denied");
             host.tick();
             helper.assertTrue(host.getActionableNode() != null, "Owner cannot reconnect to facility terminal");
+            helper.assertTrue(dev.gtoceum.core.integration.jade.WirelessStock.count(player, AEItemKey.of(Items.DIAMOND)) == 0,
+                    "A connected terminal should distinguish zero stock from a denied query");
             if (cards) TerminalTransferTest.check(helper, player, access, security);
             security.owner = UUID.randomUUID();
             host.tick();
             helper.assertTrue(host.getActionableNode() == null, "Access revocation left facility terminal connected");
+            helper.assertTrue(dev.gtoceum.core.integration.jade.WirelessStock.count(player, AEItemKey.of(Items.DIAMOND)) < 0,
+                    "Jade retained a revoked wireless connection");
             helper.setBlock(pos.east().above(), Blocks.AIR);
             cpu.cpus.refresh();
             helper.assertTrue(cpu.cpus.getCraftingCpus().isEmpty(), "Removed core retained idle CPUs");

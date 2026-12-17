@@ -113,6 +113,21 @@ public final class CoreClientEvents {
      * Adds an item's summary line (its {@code <description id>.tooltip} text, as GTOCore does) and the lines in
      * {@link ItemTooltips}.
      */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void secondaryItemName(ItemTooltipEvent event) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("bilingualtooltips") || event.getItemStack().isEmpty()) return;
+        var stack = event.getItemStack();
+        var name = stack.getHoverName();
+        if (!name.getSiblings().isEmpty() || name.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents text
+                && text.getArgs().length > 0) SecondaryNames.add(event.getToolTip(), name, stack.getItem().getDescriptionId());
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void secondaryFluidName(net.neoforged.neoforge.event.entity.player.FluidTooltipEvent event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("bilingualtooltips") && !event.getFluidStack().isEmpty())
+            SecondaryNames.add(event.getToolTip(), event.getFluidStack().getHoverName(), null);
+    }
+
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         var stack = event.getItemStack();

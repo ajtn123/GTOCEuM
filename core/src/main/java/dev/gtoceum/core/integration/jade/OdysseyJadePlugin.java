@@ -24,10 +24,14 @@ public final class OdysseyJadePlugin implements IWailaPlugin {
 
     @Override public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(new Readings(), MetaMachine.class);
+        if (GtoceumCore.hasAE2Fork()) TargetDetails.register(registration);
     }
 
     @Override public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(new Overlay(), MetaMachineBlock.class);
+        if (GtoceumCore.hasAE2Fork()) TargetDetails.client(registration);
+        if (net.neoforged.fml.ModList.get().isLoaded("bilingualtooltips"))
+            SecondaryTitle.register(registration);
     }
 
     private static final class Readings implements IServerDataProvider<BlockAccessor> {

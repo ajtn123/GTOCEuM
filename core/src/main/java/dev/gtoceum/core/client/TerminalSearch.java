@@ -3,7 +3,6 @@ package dev.gtoceum.core.client;
 
 import appeng.client.gui.me.search.ExtraNameSearch;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.neoforged.fml.ModList;
 
 import java.util.Locale;
@@ -23,8 +22,8 @@ final class TerminalSearch {
 
     private static boolean matches(Component name, String term) {
         if (PINYIN && phonetic(name.getString(), term)) return true;
-        if (BILINGUAL && name.getContents() instanceof TranslatableContents text) {
-            String translated = pageqwq.bilingualtooltips.TranslationHolder.get().get(text.getKey());
+        if (BILINGUAL) {
+            String translated = SecondaryNames.translate(name);
             return translated != null && (translated.toLowerCase(Locale.ROOT).contains(term)
                     || PINYIN && phonetic(translated, term));
         }

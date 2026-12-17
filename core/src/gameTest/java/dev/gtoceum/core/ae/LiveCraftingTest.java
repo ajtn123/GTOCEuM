@@ -164,6 +164,11 @@ public final class LiveCraftingTest {
             if (stocks.get(table) != 0 || stocks.get(oak) != 688 || initialEU - energy.getEnergyStored() != 128)
                 throw new IllegalStateException("Restock balance, tables=" + stocks.get(table) + ", planks="
                         + stocks.get(oak) + ", EU=" + energy.getEnergyStored() + ", CPU orders=" + pending());
+            for (var player : List.of(first, second)) {
+                long count = dev.gtoceum.core.integration.jade.WirelessStock.count(player, oak);
+                if (count != 688) throw new AssertionError("Jade count after restock for " + player.getGameProfile().name()
+                        + " expected 688 planks, got " + count);
+            }
             for (int i = 0; i < 8; i++) {
                 var player = i % 2 == 0 ? first : second;
                 var source = IActionSource.ofPlayer(player, hatch);

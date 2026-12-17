@@ -158,6 +158,10 @@ gtoceum_core:
     convertedEnergy: "转换能量 %s EU"
   jade:
     vacuum: "真空等级 %s"
+    block_properties: "硬度 %s • 爆炸抗性 %s"
+    unbreakable: "不可破坏"
+    stock: "ME 库存 %s"
+    stock_fluid: "ME 库存 %s mB"
     vacuum_required: "真空 %s • 需要等级 %s"
     ambient: "环境真空"
     temperature: "温度 %s K"
@@ -643,6 +647,8 @@ advancement:
 config:
   jade:
     plugin_gtoceum_core:
+      block_properties: "方块硬度和爆炸抗性"
+      wireless_stock: "通过无线终端查看 ME 库存"
       machine_readings: "奥德赛机器与 ME 电网读数"
 affix:
   "gtoceum_core:ultimine":
