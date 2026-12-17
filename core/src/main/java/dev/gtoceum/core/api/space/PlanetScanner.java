@@ -36,12 +36,26 @@ public final class PlanetScanner implements GTRecipeType.ICustomRecipeLogic {
 
     static GTRecipe recipe(TeamResearch history, UUID team, SpaceBody body) {
         if (team == null || !body.installed() || PlanetDiscovery.unlocked(history, team, body)) return null;
+        var recipe = chipRecipe(body);
         var scan = new CompoundTag();
         scan.putString("body", body.name());
         scan.putString("team", team.toString());
+        recipe.data.put(SCAN, scan);
+        return recipe;
+    }
+
+    /** The display has no team, completion payload or entry in the machine lookup. */
+    @Override public void buildRepresentativeRecipes() {
+        var type = GTRecipeTypes.SCANNER_RECIPES.get();
+        for (var body : SpaceBody.values()) {
+            if (body != SpaceBody.EARTH && body.installed()) type.addToMainCategory(chipRecipe(body));
+        }
+    }
+
+    private static GTRecipe chipRecipe(SpaceBody body) {
         return GTRecipeTypes.SCANNER_RECIPES.recipeBuilder(GtoceumCore.id("read_" + body.path()))
                 .inputItems(SpaceTravel.chip(body)).outputItems(SpaceTravel.BLANK.get())
-                .EUt(120).duration(600).addData(SCAN, scan).build();
+                .EUt(120).duration(600).addData("survey_body", body.name()).build();
     }
 
     public static void finish(TeamResearch history, CompoundTag scan) {

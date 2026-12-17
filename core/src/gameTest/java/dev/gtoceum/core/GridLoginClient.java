@@ -44,7 +44,7 @@ public final class GridLoginClient {
             if (++skinTicks == 35) {
                 if (mc.getWindow().getGuiScale() != scale || mc.screen.width != mc.getWindow().getGuiScaledWidth())
                     throw new AssertionError("Unexpected recipe screen scale");
-                capture(mc, skinIndex == 3 ? "jei-crafting" : "jei-brewing");
+                capture(mc, skinIndex == 3 ? "jei-crafting" : skinIndex == 4 ? "jei-brewing" : "jei-research");
             }
             if (skinTicks == 40) mc.screen.onClose();
             return true;
@@ -59,10 +59,31 @@ public final class GridLoginClient {
             skinTicks++;
         } else if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
             if (++skinTicks == 15) capture(mc, "skin-" + skinIndex);
-            if ((skinIndex == 3 || skinIndex == 4) && skinTicks == 20) {
+            if (skinIndex >= 3 && skinTicks == 20) {
                 var runtime = appeng.client.integrations.jei.JEIPlugin.instance();
+                var research = dev.gtoceum.core.integration.jei.ResearchJeiPlugin.TYPE;
+                if (skinIndex == 5) {
+                    var manager = runtime.getRecipeManager();
+                    var pages = manager.createRecipeLookup(research).get().toList();
+                    if (pages.size() != dev.gtoceum.core.api.research.ResearchNode.values().size()
+                            || pages.stream().noneMatch(page -> page.hasSample() && page.hasProducts()))
+                        throw new AssertionError("Research guide missing synchronized samples or outputs " + pages.size());
+                    var scanner = com.gregtechceu.gtceu.common.data.GTRecipeTypes.SCANNER_RECIPES.get();
+                    var scans = manager.createRecipeLookup(com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe
+                            .GTRecipeJEICategory.TYPES.apply(scanner.getCategory())).get()
+                            .filter(recipe -> recipe.data.contains("survey_body")).toList();
+                    long expected = java.util.Arrays.stream(dev.gtoceum.core.api.space.SpaceBody.values())
+                            .filter(body -> body.tier() > 0 && body.installed()).count();
+                    if (expected == 0 || scans.size() != expected || scans.stream().anyMatch(recipe ->
+                            recipe.data.contains(dev.gtoceum.core.api.space.PlanetScanner.SCAN) ||
+                                    dev.gtoceum.core.common.recipe.ProcessInformation.lines(recipe).size() < 2))
+                        throw new AssertionError("JEI chip reader displays " + scans.size() + "/" + expected);
+                    GtoceumCore.LOGGER.info("JEI research pages {} with samples {} and gated products {}, surveys {}",
+                            pages.size(), pages.stream().filter(p -> p.hasSample()).count(),
+                            pages.stream().filter(p -> p.hasProducts()).count(), scans.size());
+                }
                 var type = skinIndex == 3 ? mezz.jei.api.constants.RecipeTypes.CRAFTING
-                        : mezz.jei.api.constants.RecipeTypes.BREWING;
+                        : skinIndex == 4 ? mezz.jei.api.constants.RecipeTypes.BREWING : research;
                 runtime.getRecipesGui().showTypes(java.util.List.of(type));
                 return true;
             }
@@ -231,6 +252,18 @@ public final class GridLoginClient {
                     .map(net.minecraft.client.gui.components.Button.class::cast)
                     .noneMatch(button -> button.getMessage().getString().startsWith("› ")))
                 throw new AssertionError("Research search must select the matching row");
+            var templates = net.minecraft.client.resources.language.I18n.get("gtoceum_core.tree.templates");
+            tree.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
+                    .map(net.minecraft.client.gui.components.Button.class::cast)
+                    .filter(button -> button.getMessage().getString().equals(templates)).findFirst().orElseThrow()
+                    .onPress(new net.minecraft.client.input.KeyEvent(257, 0, 0));
+            if (!(mc.screen instanceof dev.gtoceum.core.client.TemplateScreen browser))
+                throw new AssertionError("Research templates did not open");
+            var templateSearch = browser.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
+                    .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow();
+            templateSearch.setValue("COMPONENT_IN_ASSEMBLY_LINE");
+            if (browser.children().size() <= 4) throw new AssertionError("Expected assembly templates");
+            browser.onClose();
             GtoceumCore.LOGGER.info("Research tree search passed");
             cellStep++;
             tree.onClose();

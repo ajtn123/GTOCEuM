@@ -41,11 +41,13 @@ public final class PlanetDiscovery {
         return body == SpaceBody.EARTH || team != null && progress.scanned(team, key(body));
     }
 
+    public static long points(SpaceBody body) { return 1L << body.tier(); }
+
     public static boolean unlock(TeamResearch progress, UUID team, SpaceBody body) {
         if (team == null || unlocked(progress, team, body)) return false;
         progress.recordScan(team, key(body), "planet/" + body.galaxy().name());
         // ExResearchManager.triggerPlanetaryResearch awards 2^tier on the first unlock.
-        progress.credit(team, ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, 1L << body.tier()));
+        progress.credit(team, ResearchPoints.of(ResearchTag.INTERSTELLAR_ENGINEERING, points(body)));
         return true;
     }
 

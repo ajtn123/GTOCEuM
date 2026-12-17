@@ -134,7 +134,7 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing',
+            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):

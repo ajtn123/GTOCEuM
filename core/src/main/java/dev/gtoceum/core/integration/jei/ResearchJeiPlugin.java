@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.integration.jei;
+
+import appeng.menu.me.items.PatternEncodingTermMenu;
+import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.recipe.transfer.IRecipeTransferError;
+import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
+import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeTransferRegistration;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
+
+import java.util.ArrayList;
+import java.util.Optional;
+
+@JeiPlugin
+public final class ResearchJeiPlugin implements IModPlugin {
+    public static final RecipeType<ResearchGuide> TYPE = new RecipeType<>(GtoceumCore.id("research"), ResearchGuide.class);
+
+    @Override public Identifier getPluginUid() { return TYPE.getUid(); }
+
+    @Override public void registerCategories(IRecipeCategoryRegistration registry) {
+        var icon = registry.getJeiHelpers().getGuiHelper().createDrawableItemStack(ExResearchMachines.DATA_CENTER.asStack());
+        registry.addRecipeCategories(new Category(icon));
+    }
+
+    @Override public void registerRecipes(IRecipeRegistration registry) {
+        registry.addRecipes(TYPE, ResearchGuide.collect());
+    }
+
+    @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
+        registry.addRecipeCatalyst(ExResearchMachines.DATA_CENTER.asStack(), TYPE);
+        registry.addRecipeCatalyst(ExResearchMachines.PRIMORDIAL_SCANNING_STATION.asStack(), TYPE);
+    }
+
+    @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registry) {
+        registry.addRecipeTransferHandler(new GuideOnly(registry.getTransferHelper()), TYPE);
+    }
+
+    /** Override AE2's universal processing transfer. A scan unlocks a recipe, it never produces that item. */
+    private record GuideOnly(IRecipeTransferHandlerHelper helper)
+            implements IRecipeTransferHandler<PatternEncodingTermMenu, ResearchGuide> {
+        @Override public Class<PatternEncodingTermMenu> getContainerClass() { return PatternEncodingTermMenu.class; }
+        @Override public Optional<MenuType<PatternEncodingTermMenu>> getMenuType() { return Optional.of(PatternEncodingTermMenu.TYPE); }
+        @Override public RecipeType<ResearchGuide> getRecipeType() { return TYPE; }
+        @Override public IRecipeTransferError transferRecipe(PatternEncodingTermMenu menu, ResearchGuide page,
+                IRecipeSlotsView slots, Player player, boolean max, boolean transfer) {
+            return helper.createInternalError();
+        }
+    }
+
+    private static Component text(String name, Object... args) {
+        return Component.translatable("gtoceum_core.jei." + name, args);
+    }
+
+    private record Category(IDrawable icon) implements IRecipeCategory<ResearchGuide> {
+        @Override public RecipeType<ResearchGuide> getRecipeType() { return TYPE; }
+        @Override public Component getTitle() { return text("research"); }
+        @Override public IDrawable getIcon() { return icon; }
+        @Override public int getWidth() { return 172; }
+        @Override public int getHeight() { return 100; }
+        @Override public Identifier getIdentifier(ResearchGuide page) {
+            return GtoceumCore.id("research/" + page.node.getSerializedName());
+        }
+
+        @Override public void setRecipe(IRecipeLayoutBuilder layout, ResearchGuide page, IFocusGroup focuses) {
+            if (page.hasSample()) {
+                var input = layout.addInputSlot(4, 23).setStandardSlotBackground();
+                if (!page.samples.isEmpty()) input.addItemStacks(page.samples);
+                if (!page.liquids.isEmpty()) input.addIngredients(NeoForgeTypes.FLUID_STACK, page.liquids);
+                input.addRichTooltipCallback((slot, tip) -> tip.add(text("discount")));
+            }
+            if (page.recordsTemplates) {
+                layout.addSlot(RecipeIngredientRole.CRAFTING_STATION, 64, 23).setStandardSlotBackground()
+                        .addItemStack(ResearchTemplate.carrier(page.node))
+                        .addRichTooltipCallback((slot, tip) -> tip.add(text("record")));
+            }
+            if (page.hasProducts()) {
+                var output = layout.addOutputSlot(125, 23).setStandardSlotBackground();
+                if (!page.products.isEmpty()) output.addItemStacks(page.products);
+                if (!page.fluids.isEmpty()) output.addIngredients(NeoForgeTypes.FLUID_STACK, page.fluids);
+                output.addRichTooltipCallback((slot, tip) -> tip.add(text("gated")));
+            }
+        }
+
+        @Override public void createRecipeExtras(IRecipeExtrasBuilder extras, ResearchGuide page, IFocusGroup focuses) {
+            var node = page.node;
+            var details = new ArrayList<Component>();
+            details.add(node.title());
+            for (var parent : node.prerequisites()) details.add(Component.translatable("gtoceum_core.tree.parent", parent.title()));
+            node.requirements().values().forEach((tag, points) -> details.add(
+                    Component.translatable("gtoceum_core.research.tag." + tag.getSerializedName()).append("  " + points)));
+            details.add(Component.translatable("gtoceum_core.tree.scan", node.scanName()));
+            details.add(Component.translatable("gtoceum_core.tree.work", node.requiredWork(false), node.requiredWork(true)));
+            extras.addText(node.title(), 166, 10).setPosition(3, 2).setTooltip(details);
+            extras.addText(text("scan"), 57, 10).setPosition(3, 12).setTooltip(node.scanName());
+            if (page.recordsTemplates) extras.addText(text("carrier"), 56, 10).setPosition(63, 12);
+            if (page.hasProducts()) extras.addText(text("unlocks"), 48, 10).setPosition(123, 12);
+            extras.addText(text("work", node.requiredWork(false), node.requiredWork(true)), 166, 10)
+                    .setPosition(3, 44).setTooltip(details);
+            extras.addText(text("needs", node.prerequisites().size(), node.requirements().values().size()), 166, 10)
+                    .setPosition(3, 57).setTooltip(details);
+            extras.addButton(166, 20, () -> {
+                var player = Minecraft.getInstance().player;
+                if (player != null) player.connection.sendCommand("gto_research tree " + node.getSerializedName());
+            }).setPosition(3, 76).setMessage(text("tree")).setTooltip(details);
+        }
+    }
+}

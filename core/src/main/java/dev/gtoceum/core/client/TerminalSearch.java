@@ -17,6 +17,10 @@ final class TerminalSearch {
         if (PINYIN || BILINGUAL) ExtraNameSearch.setMatcher(TerminalSearch::matches);
     }
 
+    static boolean contains(Component name, String term) {
+        return name.getString().toLowerCase(Locale.ROOT).contains(term) || matches(name, term);
+    }
+
     private static boolean matches(Component name, String term) {
         if (PINYIN && phonetic(name.getString(), term)) return true;
         if (BILINGUAL && name.getContents() instanceof TranslatableContents text) {

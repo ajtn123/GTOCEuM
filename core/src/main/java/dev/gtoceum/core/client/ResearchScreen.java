@@ -76,7 +76,7 @@ public final class ResearchScreen extends Screen {
         String term = query.strip().toLowerCase(java.util.Locale.ROOT);
         return view.nodes().stream().filter(e -> !ready || available(e))
                 .filter(e -> term.isEmpty() || e.node().getSerializedName().contains(term) ||
-                        name(e.node()).getString().toLowerCase(java.util.Locale.ROOT).contains(term)).toList();
+                        TerminalSearch.contains(name(e.node()), term)).toList();
     }
 
     private void select(Entry e) {
@@ -140,7 +140,10 @@ public final class ResearchScreen extends Screen {
             button(start + segment * i, bottom - 73, segment - 1,
                     Component.literal(parent.unlocked() ? "✓ " : "← ").append(name(parent.node())), () -> select(parent));
         }
-        button(start, bottom - 51, end - start, label("details"), () -> {
+        int middle = start + (end - start) / 2;
+        button(middle + 1, bottom - 51, end - middle - 1, label("templates"),
+                () -> minecraft.setScreen(new TemplateScreen(this, view, selected.node())));
+        button(start, bottom - 51, middle - start - 1, label("details"), () -> {
             command("info " + selected.node().getSerializedName());
             onClose();
         });

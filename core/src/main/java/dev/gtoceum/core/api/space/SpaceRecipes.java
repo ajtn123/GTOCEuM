@@ -152,7 +152,7 @@ public final class SpaceRecipes {
                     .inputItems(GTOItems.PLANET_SCAN_SATELLITE)
                     .inputItems(SpaceTravel.BLANK.get()).notConsumable(SpaceTravel.drive(body.tier()))
                     .circuitMeta(body.ordinal()).inputFluids(new FluidStack(SpaceTravel.fuelFluid(body.tier()), 16000))
-                    .outputItems(SpaceTravel.chip(body)).EUt(480).duration(6000).save(CoreRecipes.output());
+                    .addData("survey_body", body.name()).outputItems(SpaceTravel.chip(body)).EUt(480).duration(6000).save(CoreRecipes.output());
         }
     }
 
