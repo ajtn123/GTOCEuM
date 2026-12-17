@@ -36,10 +36,9 @@ From PowerShell 7 with JDK 25 and Python 3.11+, run `git submodule update --init
 | --- | --- |
 | `.\dev.ps1 play` | Launch the full pack in `local/play-modern/client/` |
 | `.\dev.ps1 play --fresh` | Launch a separate clean profile, keeping previous saves |
-| `.\dev.ps1 pack` | Build `pack.zip` for Prism Launcher → Add Instance → Import |
+| `.\dev.ps1 pack` | Build `pack.mrpack` for Prism Launcher → Add Instance → Import |
 | `.\dev.ps1 pack --full` | Build `pack-full.zip` with all client files for manual extraction |
 | `.\dev.ps1 pack --server` | Build `pack-server.zip` for a dedicated server |
-| `.\dev.ps1 pack --modrinth` | Build `pack.mrpack` for launcher import |
 
 See [profiles and archive contents](docs/DEVELOPMENT.md#play-and-package) before sharing a build.
 

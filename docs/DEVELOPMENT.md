@@ -10,10 +10,9 @@ The persistent profile is `local/play-modern/client/`. Each `.\dev.ps1 play --fr
 
 All export commands build from clean staging directories and write to the repository root. They include the compiled core and omit personal saves, logs and settings.
 
-- Import `pack.zip` from `.\dev.ps1 pack` through [Prism Launcher → Add Instance → Import](https://prismlauncher.org/wiki/help-pages/zip-import/). Prism reads `modrinth.index.json` and downloads pinned mods, resource packs and shaders. Review the external download prompt for `edge.forgecdn.net`. The ZIP embeds local builds and pack settings under `overrides/`. Keep the ZIP intact during import.
+- Import `pack.mrpack` from `.\dev.ps1 pack` through [Prism Launcher → Add Instance → Import](https://prismlauncher.org/wiki/help-pages/zip-import/). Prism downloads pinned mods, resource packs and shaders from Modrinth and CurseForge. Review any external download prompt for `edge.forgecdn.net`. The archive includes local builds and settings in shared and side-specific overrides.
 - Extract `.\dev.ps1 pack --full` output `pack-full.zip` into a Minecraft 26.1.2 client instance with NeoForge 26.1.2.130 installed.
 - Extract `.\dev.ps1 pack --server` output `pack-server.zip` into a matching NeoForge server installation. Install the server and handle its EULA separately.
-- Import `pack.mrpack` from `.\dev.ps1 pack --modrinth` into a compatible launcher. The index references pinned Modrinth downloads. Overrides contain local builds, other dependencies and configuration.
 
 These are local builds. Check redistribution permissions for embedded mods and packs before publishing any archive. Build and staging logs live in `local/dev/`.
 

@@ -7,7 +7,6 @@ import subprocess
 import tempfile
 import tomllib
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from workflow import GRADLE, HERE, ROOT, WRAPPER, check_jar, core_jar, logged
@@ -102,18 +101,14 @@ def add(archive, key, src):
     archive.write(src, key, compress_type=compression)
 
 
-def modrinth(archive, directory, *, prism=False):
+def modrinth(archive, directory):
     meta = tomllib.loads((PACK / 'pack.toml').read_text(encoding='utf-8'))
     index = dict(formatVersion=1, game='minecraft', name=meta['name'], versionId=meta['version'],
                  dependencies=meta['versions'], files=[])
-    pins = {}
-    for pin in json.loads((directory / 'downloads.json').read_text(encoding='utf-8')):
-        # Prism accepts external downloads with a trust prompt. Keep the .mrpack Modrinth-only.
-        url = pin['Url']
-        if prism or urlsplit(url).hostname == 'cdn.modrinth.com':
-            pins[pin['Folder'] + '/' + pin['Name']] = url
+    pins = {pin['Folder'] + '/' + pin['Name']: pin['Url']
+            for pin in json.loads((directory / 'downloads.json').read_text(encoding='utf-8'))}
     client = files(directory / 'client')
-    server = {} if prism else files(directory / 'server')
+    server = files(directory / 'server')
     for key in sorted(client.keys() | server.keys()):
         src = client.get(key) or server[key]
         if key in client and key in server and digest(src) != digest(server[key]):
@@ -125,7 +120,7 @@ def modrinth(archive, directory, *, prism=False):
             index['files'].append(dict(path=key, hashes=hashes, env=env,
                                        downloads=[pins[key]], fileSize=src.stat().st_size))
         else:
-            prefix = '' if prism else 'server-' if key not in client else 'client-' if key not in server else ''
+            prefix = 'server-' if key not in client else 'client-' if key not in server else ''
             add(archive, prefix + 'overrides/' + key, src)
     archive.writestr('modrinth.index.json', json.dumps(index, indent=2), compress_type=ZIP_DEFLATED)
 
@@ -136,8 +131,8 @@ def export(directory, output, side):
         pending = Path(stream.name)
     try:
         with ZipFile(pending, 'w') as archive:
-            if side in ('modrinth', 'prism'):
-                modrinth(archive, directory, prism=side == 'prism')
+            if side == 'modrinth':
+                modrinth(archive, directory)
             else:
                 for key, src in files(directory / side).items():
                     add(archive, key, src)
@@ -154,7 +149,7 @@ def run(args):
         stage(directory, args.command == 'pack')
         if args.command == 'pack':
             side = args.target
-            names = {'prism': 'pack.zip', 'client': 'pack-full.zip',
+            names = {'client': 'pack-full.zip',
                      'server': 'pack-server.zip', 'modrinth': 'pack.mrpack'}
             export(directory, ROOT / names[side], side)
             return

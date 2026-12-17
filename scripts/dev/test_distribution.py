@@ -51,28 +51,34 @@ class DistributionTests(unittest.TestCase):
                 distribution.managed_path(Path('client'), key)
 
     def test_launcher_downloads(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            pins = []
-            for name, host in [('a.jar', 'cdn.modrinth.com'), ('b.jar', 'edge.forgecdn.net')]:
-                pins.append(dict(Folder='mods', Name=name, Url=f'https://{host}/{name}'))
-                put(root, 'client/mods/' + name, b'client')
+        pins = [dict(Folder='mods', Name=name, Url=f'https://{host}/{name}')
+                for name, host in [('a.jar', 'cdn.modrinth.com'), ('b.jar', 'edge.forgecdn.net')]]
+
+        def stage(root, package):
+            self.assertTrue(package)
             put(root, 'downloads.json', json.dumps(pins).encode())
+            put(root, 'client/mods/a.jar', b'client')
+            put(root, 'client/mods/b.jar', b'shared')
+            put(root, 'server/mods/b.jar', b'shared')
             put(root, 'client/mods/local.jar', b'local')
             put(root, 'server/mods/server.jar', b'server')
-            for side in ('prism', 'modrinth'):
-                output = root / 'test.zip'
-                distribution.export(root, output, side)
-                with ZipFile(output) as archive:
-                    index = json.loads(archive.read('modrinth.index.json'))
-                    paths = [item['path'] for item in index['files']]
-                    if side == 'prism':
-                        self.assertEqual(paths, ['mods/a.jar', 'mods/b.jar'])
-                        self.assertEqual(set(archive.namelist()), {'modrinth.index.json', 'overrides/mods/local.jar'})
-                    else:
-                        self.assertEqual(paths, ['mods/a.jar'])
-                        self.assertIn('client-overrides/mods/b.jar', archive.namelist())
-                        self.assertIn('server-overrides/mods/server.jar', archive.namelist())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = root / 'pack.mrpack'
+            with patch.object(distribution, 'ROOT', root), patch.object(distribution, 'LOCAL', root), \
+                    patch.object(distribution, 'stage', stage), patch('sys.argv', ['dev.ps1', 'pack']):
+                workflow.main()
+            with ZipFile(output) as archive:
+                index = json.loads(archive.read('modrinth.index.json'))
+                downloads = {item['path']: item for item in index['files']}
+                self.assertEqual(set(downloads), {'mods/a.jar', 'mods/b.jar'})
+                for pin in pins:
+                    self.assertEqual(downloads['mods/' + pin['Name']]['downloads'], [pin['Url']])
+                self.assertEqual(downloads['mods/a.jar']['env']['server'], 'unsupported')
+                self.assertEqual(downloads['mods/b.jar']['env']['server'], 'required')
+                self.assertEqual(set(archive.namelist()), {'modrinth.index.json',
+                                 'client-overrides/mods/local.jar', 'server-overrides/mods/server.jar'})
 
     def test_play_profiles(self):
         def stage(root, package):
