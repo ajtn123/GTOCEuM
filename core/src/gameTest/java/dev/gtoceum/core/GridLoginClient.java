@@ -73,7 +73,16 @@ public final class GridLoginClient {
                     throw new AssertionError("Unexpected recipe screen scale");
                 capture(mc, skinIndex == 3 ? "jei-crafting" : skinIndex == 4 ? "jei-brewing" : "jei-research");
             }
-            if (skinTicks == 40) mc.screen.onClose();
+            if (skinIndex == 5 && skinTicks == 40) {
+                var runtime = appeng.client.integrations.jei.JEIPlugin.instance();
+                ClientCompatibility.nanites(runtime.getRecipeManager());
+                runtime.getRecipesGui().showTypes(java.util.stream.IntStream.rangeClosed(1, 3)
+                        .mapToObj(dev.gtoceum.core.common.recipe.NaniteCategories::forModule)
+                        .map(com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICategory::machineType)
+                        .toList());
+            }
+            if (skinIndex == 5 && skinTicks == 70) capture(mc, "jei-nanites");
+            if (skinTicks == (skinIndex == 5 ? 75 : 40)) mc.screen.onClose();
             return true;
         }
         var pos = SkinFixture.position(mc.getUser().getName().equals("GridEast") ? 48 : 64, skinIndex);

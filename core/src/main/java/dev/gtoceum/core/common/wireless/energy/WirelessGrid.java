@@ -50,6 +50,29 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
     private final Meter output = new Meter();
     private final Meter requested = new Meter();
 
+    // A viewer pays for timing only on the grid being inspected. Multiple viewers share a sample.
+    private long sampleTick = Long.MIN_VALUE;
+    private long sampleNanos;
+    private long nanosPerTick = -1;
+
+    public static long sampleDeviceTime(IGridNode node) {
+        var service = active(node);
+        if (service == null || !(node.getGrid().getTickManager() instanceof appeng.me.service.TickManagerService timer))
+            return -1;
+        long tick = node.getLevel().getGameTime();
+        long nanos = timer.watchTickTime();
+        if (service.sampleTick == Long.MIN_VALUE || tick < service.sampleTick || tick - service.sampleTick > 60) {
+            service.nanosPerTick = -1;
+        } else {
+            long elapsed = tick - service.sampleTick;
+            if (elapsed < 5) return service.nanosPerTick;
+            service.nanosPerTick = (nanos - service.sampleNanos) / elapsed;
+        }
+        service.sampleTick = tick;
+        service.sampleNanos = nanos;
+        return service.nanosPerTick;
+    }
+
     /** Last twenty game ticks, including idle ticks. Samples belong to the grid instance, never to a controller. */
     private static final class Meter {
         private final long[] times = new long[20];

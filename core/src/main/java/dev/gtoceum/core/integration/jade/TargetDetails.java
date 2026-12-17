@@ -30,15 +30,18 @@ import snownee.jade.api.config.IPluginConfig;
 
 final class TargetDetails {
     private static final Identifier BLOCK = GtoceumCore.id("block_properties");
+    private static final Identifier NETWORK = GtoceumCore.id("network_diagnostics");
     private static final Identifier STOCK = GtoceumCore.id("wireless_stock");
 
     static void register(IWailaCommonRegistration registration) {
+        registration.registerBlockDataProvider(new GridData(), net.minecraft.world.level.block.entity.BlockEntity.class);
         registration.registerBlockDataProvider(new StockData<>(), Block.class);
         registration.registerEntityDataProvider(new StockData<>(), ItemEntity.class);
     }
 
     static void client(IWailaClientRegistration registration) {
         registration.registerBlockComponent(new Properties(), Block.class);
+        registration.registerBlockComponent(new GridLine(), Block.class);
         registration.registerBlockComponent(new StockLine<>(), Block.class);
         registration.registerEntityComponent(new StockLine<>(), ItemEntity.class);
     }
@@ -54,6 +57,31 @@ final class TargetDetails {
             tooltip.add(Component.translatable("gtoceum_core.jade.block_properties", hardness < 0
                     ? Component.translatable("gtoceum_core.jade.unbreakable") : Float.toString(hardness),
                     block.getBlock().getExplosionResistance()));
+        }
+    }
+
+    private static final class GridData implements IServerDataProvider<BlockAccessor> {
+        @Override public Identifier getUid() { return NETWORK; }
+        @Override public boolean shouldRequestData(BlockAccessor target) { return target.showDetails(); }
+
+        @Override public void appendServerData(CompoundTag data, BlockAccessor target) {
+            if (!target.showDetails() || !(target.getPlayer() instanceof ServerPlayer viewer)) return;
+            var readings = GridReadings.read(viewer, target.getPosition(), target.getSide());
+            if (!readings.isEmpty()) data.put(NETWORK.toString(), readings);
+        }
+    }
+
+    private static final class GridLine implements IBlockComponentProvider {
+        @Override public Identifier getUid() { return NETWORK; }
+
+        @Override public void appendTooltip(ITooltip tooltip, BlockAccessor target, IPluginConfig config) {
+            if (!target.showDetails() || !(target.getServerData().get(NETWORK.toString()) instanceof CompoundTag data)) return;
+            if (data.contains("nodes"))
+                tooltip.add(Component.translatable("gtoceum_core.jade.nodes", data.getIntOr("nodes", 0)));
+            if (data.contains("mounts")) tooltip.add(Component.translatable("gtoceum_core.jade.mounts",
+                    data.getIntOr("mounts", 0), data.getLongOr("changes", 0L)));
+            if (data.contains("nanos")) tooltip.add(Component.translatable("gtoceum_core.jade.timing",
+                    String.format(java.util.Locale.ROOT, "%.2f", data.getLongOr("nanos", 0L) / 1000.0)));
         }
     }
 

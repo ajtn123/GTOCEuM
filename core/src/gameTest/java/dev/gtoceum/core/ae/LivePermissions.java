@@ -92,7 +92,9 @@ public final class LivePermissions {
 
     private void expect(ServerPlayer guest, boolean allowed) {
         if ((WirelessGrid.inspect(tower, guest) != null) != allowed
-                || MachineReadings.read(tower, guest).contains("nodes") != allowed)
+                || MachineReadings.read(tower, guest).contains("nodes") != allowed
+                || dev.gtoceum.core.integration.jade.GridReadings.read(guest, tower.getBlockPos(),
+                        net.minecraft.core.Direction.UP).contains("mounts") != allowed)
             throw new AssertionError("Incorrect grid map or Jade access, expected " + allowed);
     }
 }

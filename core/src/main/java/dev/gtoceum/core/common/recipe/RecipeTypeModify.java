@@ -36,6 +36,7 @@ public final class RecipeTypeModify {
                 }
             });
         }
+        NaniteCategories.setup();
         ProcessInformation.init();
         SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new CrystalScanner());
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) {

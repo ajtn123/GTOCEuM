@@ -173,7 +173,7 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'grid-map',
+            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'jei-nanites', 'grid-map',
                          'item-effects', 'item-effects-next', 'survival-hud',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
@@ -190,6 +190,8 @@ def main():
                 shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
             output = LOGS / f'{prefix}-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
+            if 'Three JEI nanite tabs passed' not in text:
+                raise RuntimeError(f'Missing nanite module categories in {output}')
             if 'Survival HUD with extra health, armor, toughness and absorption passed' not in text:
                 raise RuntimeError(f'Missing survival HUD checks in {output}')
             if shader and name == 'GridEast':

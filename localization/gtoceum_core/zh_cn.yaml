@@ -162,6 +162,9 @@ gtoceum_core:
     unbreakable: "不可破坏"
     stock: "ME 库存 %s"
     stock_fluid: "ME 库存 %s mB"
+    nodes: "ME 网络 • %s 个节点"
+    mounts: "%s 个挂载存储 • 30 秒内变动 %s 次"
+    timing: "ME 设备 %s 微秒/刻"
     vacuum_required: "真空 %s • 需要等级 %s"
     ambient: "环境真空"
     temperature: "温度 %s K"
@@ -618,6 +621,11 @@ key:
     gto_cell_deposit: "将同类物品存入便携元件"
     wireless_gto_facility_terminal: "打开无线 ME 设施管理终端"
 
+recipe_category:
+  gtoceum_core:
+    nanite_ore_extraction: "纳米集成加工 · 矿石萃取"
+    nanite_bioengineering: "纳米集成加工 · 生物工程"
+    nanite_polymer_twisting: "纳米集成加工 · 聚合物扭曲"
 recipe_type:
   gtoceum_core:
     encapsulated_job: "封装产线"
@@ -649,6 +657,7 @@ config:
     plugin_gtoceum_core:
       block_properties: "方块硬度和爆炸抗性"
       wireless_stock: "通过无线终端查看 ME 库存"
+      network_diagnostics: "ME 存储挂载与设备耗时"
       machine_readings: "奥德赛机器与 ME 电网读数"
 affix:
   "gtoceum_core:ultimine":

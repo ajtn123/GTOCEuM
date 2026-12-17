@@ -2,9 +2,11 @@
 package dev.gtoceum.core.integration.jei;
 
 import appeng.menu.me.items.PatternEncodingTermMenu;
+import com.gregtechceu.gtceu.integration.recipeviewer.CategoryIcon;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import dev.gtoceum.core.common.recipe.NaniteCategories;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -39,6 +41,10 @@ public final class ResearchJeiPlugin implements IModPlugin {
     @Override public Identifier getPluginUid() { return TYPE.getUid(); }
 
     @Override public void registerCategories(IRecipeCategoryRegistration registry) {
+        // Item components are bound by the time JEI starts. Common setup is too early for machine stacks.
+        var modules = NaniteCategories.modules();
+        for (int i = 0; i < modules.size(); i++)
+            NaniteCategories.forModule(i + 1).setIcon(new CategoryIcon(modules.get(i).asStack()));
         var icon = registry.getJeiHelpers().getGuiHelper().createDrawableItemStack(ExResearchMachines.DATA_CENTER.asStack());
         registry.addRecipeCategories(new Category(icon));
     }

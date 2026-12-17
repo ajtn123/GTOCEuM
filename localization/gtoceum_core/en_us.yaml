@@ -162,6 +162,9 @@ gtoceum_core:
     unbreakable: "Unbreakable"
     stock: "ME stock %s"
     stock_fluid: "ME stock %s mB"
+    nodes: "ME grid • %s nodes"
+    mounts: "%s storage mounts • %s changes in 30 s"
+    timing: "ME devices %s µs/t"
     vacuum_required: "Vacuum %s • Required tier %s"
     ambient: "Ambient"
     temperature: "Temperature %s K"
@@ -618,6 +621,11 @@ key:
     gto_cell_deposit: "Deposit matching items into portable cells"
     wireless_gto_facility_terminal: "Open Wireless ME Facility Management Terminal"
 
+recipe_category:
+  gtoceum_core:
+    nanite_ore_extraction: "Nanites · Ore Extraction"
+    nanite_bioengineering: "Nanites · Bioengineering"
+    nanite_polymer_twisting: "Nanites · Polymer Twisting"
 recipe_type:
   gtoceum_core:
     encapsulated_job: "Packaged production line"
@@ -649,6 +657,7 @@ config:
     plugin_gtoceum_core:
       block_properties: "Block hardness and blast resistance"
       wireless_stock: "ME stock through a wireless terminal"
+      network_diagnostics: "ME storage mounts and device timing"
       machine_readings: "Odyssey machine and ME power readings"
 affix:
   "gtoceum_core:ultimine":

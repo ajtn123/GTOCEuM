@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICategory;
+import dev.gtoceum.core.common.recipe.NaniteCategories;
 import dev.gtoceum.core.client.SecondaryNames;
 import dev.gtoceum.core.integration.jade.SecondaryTitle;
 import mezz.jei.api.runtime.IRecipesGui;
@@ -8,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.material.Fluids;
@@ -62,6 +65,24 @@ final class ClientCompatibility {
                 .stream().noneMatch(line -> line.getString().equals(water)))
             throw new AssertionError("Missing fluid secondary translation " + water);
         GtoceumCore.LOGGER.info("BetterF3, global resources and bilingual Jade and fluid names passed, {} book entries", entries);
+    }
+
+    static void nanites(mezz.jei.api.recipe.IRecipeManager manager) {
+        var modules = NaniteCategories.modules();
+        var center = dev.gtoceum.core.common.data.machines.MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.asItem();
+        int total = 0;
+        for (int i = 0; i < modules.size(); i++) {
+            var category = NaniteCategories.forModule(i + 1);
+            var type = GTRecipeJEICategory.TYPES.apply(category);
+            var jobs = manager.createRecipeLookup(type).get().toList();
+            var catalysts = manager.createRecipeCatalystLookup(type).getItemStack().map(ItemStack::getItem).toList();
+            if (jobs.isEmpty() || jobs.stream().anyMatch(job -> job.recipeCategory != category)
+                    || !catalysts.contains(center) || !catalysts.contains(modules.get(i).asItem())
+                    || modules.stream().filter(entry -> catalysts.contains(entry.asItem())).count() != 1)
+                throw new AssertionError("Invalid module tab " + category.id + " jobs=" + jobs.size() + " " + catalysts);
+            total += jobs.size();
+        }
+        GtoceumCore.LOGGER.info("Three JEI nanite tabs passed with {} jobs", total);
     }
 
     static void guidebook() {

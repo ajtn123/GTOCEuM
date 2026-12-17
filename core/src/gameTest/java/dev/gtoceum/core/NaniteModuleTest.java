@@ -19,6 +19,18 @@ import java.util.UUID;
 
 final class NaniteModuleTest {
     static void check(GameTestHelper helper) {
+        var jobs = helper.getLevel().recipeAccess().recipeMap().byType(
+                GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.get());
+        var tabs = new java.util.HashSet<Integer>();
+        for (var holder : jobs) {
+            var job = holder.value();
+            int id = job.data.getIntOr(dev.gtoceum.core.common.data.GTORecipeDataKeys.MODULE, 0);
+            helper.assertTrue(id >= 1 && id <= 3 &&
+                    job.recipeCategory == dev.gtoceum.core.common.recipe.NaniteCategories.forModule(id),
+                    "Mismatched JEI module for " + job.id);
+            tabs.add(id);
+        }
+        helper.assertTrue(tabs.size() == 3, "All three nanite modules need visible jobs");
         var origin = new BlockPos(21, 4, 6);
         var parent = (NanitesIntegratedMachine) MachinePortTest.form(helper,
                 MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get(), origin);

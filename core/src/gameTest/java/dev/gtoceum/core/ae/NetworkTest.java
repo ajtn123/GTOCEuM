@@ -263,6 +263,8 @@ public final class NetworkTest {
             var player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "AE2-Wireless"));
             var access = helper.absolutePos(pos.above());
             player.setPos(Vec3.atCenterOf(access.east()));
+            var radio = (appeng.blockentity.networking.WirelessAccessPointBlockEntity) helper.getLevel().getBlockEntity(access);
+            radio.getMainNode().setOwningPlayer(player);
             var terminal = CoreAE.WIRELESS.get();
             var stack = new ItemStack(terminal);
             terminal.injectAEPower(stack, Double.MAX_VALUE, Actionable.MODULATE);
@@ -279,17 +281,33 @@ public final class NetworkTest {
             helper.assertTrue(host.getActionableNode() != null, "Owner cannot reconnect to facility terminal");
             helper.assertTrue(dev.gtoceum.core.integration.jade.WirelessStock.count(player, AEItemKey.of(Items.DIAMOND)) == 0,
                     "A connected terminal should distinguish zero stock from a denied query");
+            var readings = dev.gtoceum.core.integration.jade.GridReadings.read(player, access, Direction.UP);
+            helper.assertTrue(readings.getIntOr("nodes", 0) == grid.size() && readings.contains("mounts")
+                    && (!cards || readings.getIntOr("mounts", 0) > 0), "Missing authorized ME diagnostics " + readings);
             if (cards) TerminalTransferTest.check(helper, player, access, security);
             security.owner = UUID.randomUUID();
             host.tick();
             helper.assertTrue(host.getActionableNode() == null, "Access revocation left facility terminal connected");
+            helper.assertTrue(dev.gtoceum.core.integration.jade.GridReadings.read(player, access, Direction.UP).isEmpty(),
+                    "Jade retained native grid diagnostics after revocation");
             helper.assertTrue(dev.gtoceum.core.integration.jade.WirelessStock.count(player, AEItemKey.of(Items.DIAMOND)) < 0,
                     "Jade retained a revoked wireless connection");
             helper.setBlock(pos.east().above(), Blocks.AIR);
             cpu.cpus.refresh();
             helper.assertTrue(cpu.cpus.getCraftingCpus().isEmpty(), "Removed core retained idle CPUs");
             helper.assertFalse(service.canOfferCpu(1, source), "Removed core still accepting jobs");
-            helper.succeed();
+            security.owner = player.getUUID();
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            var water = AEFluidKey.of(Fluids.WATER);
+            if (cards) helper.assertTrue(grid.getStorageService().getInventory().insert(
+                    water, 1500, Actionable.MODULATE, source) == 1500, "Missing Jade fluid fixture");
+            helper.runAfterDelay(8, () -> {
+                var sample = dev.gtoceum.core.integration.jade.GridReadings.read(player, access, Direction.UP);
+                helper.assertTrue(sample.getLongOr("nanos", -1L) >= 0, "No device sample after observing a grid");
+                if (cards) helper.assertTrue(dev.gtoceum.core.integration.jade.WirelessStock.count(player, water) == 1500,
+                        "Jade must report the authorized grid's cached fluid volume");
+                helper.succeed();
+            });
         });
     }
 

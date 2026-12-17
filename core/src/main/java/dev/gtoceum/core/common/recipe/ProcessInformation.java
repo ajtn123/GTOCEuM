@@ -51,7 +51,10 @@ public final class ProcessInformation {
             if (recipe.data.contains(TIER)) lines.add(label("drone", recipe.data.getIntOr(TIER, 0)));
         }
         for (var key : PARAMETERS) {
-            if (recipe.data.get(key) instanceof NumericTag value) lines.add(label(key, value.box()));
+            if (!(recipe.data.get(key) instanceof NumericTag value)) continue;
+            if (key.equals(MODULE) && value.intValue() >= 1 && value.intValue() <= 3)
+                lines.add(NaniteCategories.forModule(value.intValue()).getName());
+            else lines.add(label(key, value.box()));
         }
         return lines;
     }

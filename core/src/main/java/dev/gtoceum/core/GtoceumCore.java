@@ -82,6 +82,7 @@ public final class GtoceumCore {
         GTOFluids.init();
         GTOEffects.init(modBus);
         GTORecipeTypes.init();
+        dev.gtoceum.core.common.recipe.NaniteCategories.init();
         GTORecipeConditions.init();
         GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
