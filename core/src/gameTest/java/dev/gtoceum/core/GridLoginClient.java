@@ -32,7 +32,7 @@ public final class GridLoginClient {
     }
     private static int driveTicks, driveReady;
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
-    private static int skinIndex, skinTicks;
+    private static int skinIndex, skinTicks, deathTicks;
     private static boolean rejoinExpected;
 
     private static boolean checkingSkins(Minecraft mc) {
@@ -188,6 +188,14 @@ public final class GridLoginClient {
             mc.stop();
             return;
         }
+        if (mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen && mc.player != null) {
+            if (++deathTicks == 10) {
+                mc.player.respawn();
+                mc.setScreen(null);
+            }
+            return;
+        }
+        deathTicks = 0;
         if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)
                 || (pauseTicks == 45 && MapScreens.tick(mc, attempts))) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {

@@ -37,6 +37,8 @@ public final class GridLoginTest {
     private static MultiplayerFactory factory;
     private static final Map<UUID, AutomationFixture> automation = new LinkedHashMap<>();
     private static int recovered, reading;
+    private static DeathLifecycle deaths;
+    private static dev.gtoceum.core.ae.LivePermissions permissions;
     private static java.util.concurrent.CompletableFuture<Void> reloading;
 
     @SubscribeEvent
@@ -107,7 +109,7 @@ public final class GridLoginTest {
         }
     }
 
-    private static ArrayList<ItemStack> checkEquipped(net.minecraft.world.entity.player.Player player) {
+    static ArrayList<ItemStack> checkEquipped(net.minecraft.world.entity.player.Player player) {
         boolean east = player.getGameProfile().name().equals("GridEast");
         var expected = (east ? AEItems.ISSUE_ITEM_CELL : AEItems.ISSUE_FLUID_CELL).asItem();
         var worn = new ArrayList<ItemStack>();
@@ -163,6 +165,13 @@ public final class GridLoginTest {
     private static void run(net.minecraft.server.MinecraftServer server) {
         if (++ticks > 7200 || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
             server.halt(false);
+            return;
+        }
+        if (deaths != null) {
+            if (deaths.tick(server)) {
+                GtoceumCore.LOGGER.info("Multiplayer grid reconnect passed");
+                server.halt(false);
+            }
             return;
         }
         for (var online : server.getPlayerList().getPlayers()) {
@@ -229,8 +238,9 @@ public final class GridLoginTest {
             throw new IllegalStateException("Lost or duplicated charge after login");
         boolean delivered = crafting.afterRejoin(player, server.getPlayerList().getPlayer(second));
         if (++recovered >= 100 && delivered && screens.get(first) == 5 && factory.verified()) {
-            GtoceumCore.LOGGER.info("Multiplayer grid reconnect passed");
-            server.halt(false);
+            if (permissions == null) permissions = new dev.gtoceum.core.ae.LivePermissions(player,
+                    new BlockPos(21 * 16 + 8, 240, 328));
+            if (permissions.tick(player, server.getPlayerList().getPlayer(second))) deaths = new DeathLifecycle(server);
         }
     }
 }

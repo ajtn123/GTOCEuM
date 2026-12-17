@@ -21,8 +21,14 @@ final class ClaimSpawnTest {
         var chunk = level.getChunkAt(helper.absolutePos(BlockPos.ZERO)).getPos();
         var edge = new BlockPos(chunk.getMaxBlockX(), helper.absolutePos(BlockPos.ZERO).getY(), chunk.getMinBlockZ());
         helper.assertTrue(claims.get(dimension, edge) == null, "Expected unclaimed test chunk");
-        claims.claim(dimension, UUID.randomUUID(), 0, chunk.x(), chunk.z(), false);
+        var owner = UUID.randomUUID();
+        var guest = UUID.randomUUID();
+        var permissions = OpenPACServerAPI.get(level.getServer()).getChunkProtection();
+        claims.claim(dimension, owner, 0, chunk.x(), chunk.z(), false);
         try {
+            helper.assertTrue(permissions.hasChunkAccess(owner, dimension, chunk.x(), chunk.z())
+                    && !permissions.hasChunkAccess(guest, dimension, chunk.x(), chunk.z()),
+                    "A claim grants the owner access and protects against unrelated visitors");
             checkSpawn(helper, edge, EntityType.ZOMBIE, EntitySpawnReason.NATURAL, true);
             checkSpawn(helper, edge.above(50), EntityType.PHANTOM, EntitySpawnReason.NATURAL, true);
             checkSpawn(helper, edge, EntityType.PILLAGER, EntitySpawnReason.PATROL, true);
@@ -34,6 +40,8 @@ final class ClaimSpawnTest {
         } finally {
             claims.unclaim(dimension, chunk.x(), chunk.z());
         }
+        helper.assertTrue(permissions.hasChunkAccess(guest, dimension, chunk.x(), chunk.z()),
+                "An unclaimed chunk must no longer restrict visitors");
         checkSpawn(helper, edge, EntityType.ZOMBIE, EntitySpawnReason.NATURAL, false);
     }
 

@@ -100,6 +100,9 @@ dependencies {
     def inventory = packPin('inventory-essentials').dependency
     compileOnly inventory
     gameTestCompileOnly inventory
+    compileOnly packPin('corpse').dependency
+    gameTestCompileOnly packPin('corpse').dependency
+    gameTestCompileOnly packPin('tool-belt').dependency
     compileOnly packPin('curios').dependency
     gameTestCompileOnly packPin('curios').dependency
     gameTestCompileOnly packPin('jei').dependency
@@ -138,6 +141,7 @@ dependencies {
     }
     // Team progress uses the effective party ID when FTB Teams is installed.
     compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
+    gameTestCompileOnly packPin('ftb-teams-forge').dependency
     wirelessTerminalMod wireless.dependency
     compileOnly files(extractWirelessApi)
     gameTestCompileOnly files(extractWirelessApi)

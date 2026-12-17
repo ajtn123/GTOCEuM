@@ -66,6 +66,12 @@ public final class CoreClientEvents {
     }
 
     @SubscribeEvent
+    public static void leaveLevel(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel().isClientSide() && net.neoforged.fml.ModList.get().isLoaded("corpse"))
+            dev.gtoceum.core.integration.corpse.CorpsePreviews.clear();
+    }
+
+    @SubscribeEvent
     public static void setupSearch(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         if (net.neoforged.fml.ModList.get().isLoaded("ae2")) event.enqueueWork(TerminalSearch::register);
         if (GtoceumCore.hasAE2Fork()) event.enqueueWork(FacilityWaypoints::register);

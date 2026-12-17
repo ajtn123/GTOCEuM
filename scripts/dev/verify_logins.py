@@ -124,6 +124,10 @@ def main():
             raise RuntimeError('Missing optional Better P2P link checks')
         if evidence.count('ME detector consent checks passed') != 2:
             raise RuntimeError('Missing independent detector checks')
+        if 'Team changes, claim access, editor permissions and ME controller revocation passed' not in evidence:
+            raise RuntimeError('Missing multiplayer permission or revocation checks')
+        if 'Both respawns passed with Curios, Tool Belt, inventory and Corpse' not in evidence:
+            raise RuntimeError('Missing real death and equipment checks')
         if 'Multiplayer optical load passed' not in evidence:
             raise RuntimeError('Missing optical load and remote chunk unload')
         if 'Wireless restock and live crafting passed' not in evidence:

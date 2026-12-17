@@ -116,6 +116,7 @@ public final class PortSmokeTest {
         }
 
         checkLegacyData(helper, level);
+        if (ModList.get().isLoaded("corpse")) DeathHistoryTest.check(helper);
         if (ModList.get().isLoaded("inventoryessentials")) IntegrationChecks.inventory(helper);
         if (ModList.get().isLoaded("farmersdelight")) IntegrationChecks.cutting(helper);
         if (ModList.get().isLoaded("ftbultimine")) IntegrationChecks.ultimine(helper);
