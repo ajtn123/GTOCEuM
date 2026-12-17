@@ -68,6 +68,7 @@ public final class CoreClientEvents {
     @SubscribeEvent
     public static void setupSearch(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         if (net.neoforged.fml.ModList.get().isLoaded("ae2")) event.enqueueWork(TerminalSearch::register);
+        if (GtoceumCore.hasAE2Fork()) event.enqueueWork(FacilityWaypoints::register);
     }
 
     @SubscribeEvent

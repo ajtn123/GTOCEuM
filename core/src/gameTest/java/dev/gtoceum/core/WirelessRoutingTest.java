@@ -159,6 +159,8 @@ public final class WirelessRoutingTest {
         MEGridFixture.boot(main);
         helper.assertTrue(WirelessGrid.overview(main).towers().size() == 2 &&
                 WirelessGrid.transfer(main, GTValues.LV, 4352, true, tick) == 4352, "Merged tower budgets");
+        helper.assertTrue(WirelessGrid.inspect(tower, member) == main && WirelessGrid.inspect(tower, outside) == null,
+                "Grid maps must check ownership before disclosing array locations");
         var readout = dev.gtoceum.core.integration.jade.MachineReadings.read(tower, member);
         helper.assertTrue(readout.getIntOr("arrays", 0) == 2 &&
                 readout.getStringOr("stored", "").equals(tower.stored().add(other.stored()).toString()) &&

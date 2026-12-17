@@ -134,7 +134,7 @@ def main():
             raise RuntimeError('Missing equipped shortcut or portable cell reconnect check')
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
-            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research',
+            for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'grid-map',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
@@ -153,6 +153,10 @@ def main():
             if 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text:
                 raise RuntimeError(f'Missing CozyUI Sequent overlay in {output}')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
+            if 'Grid and dimension-aware map pins passed' not in text:
+                raise RuntimeError(f'Missing grid and Xaero check in {output}')
+            if 'Mounted terminal reopened after recipe sync' in text and 'Map session reset passed' not in text:
+                raise RuntimeError(f'Missing Xaero session reset on reconnect in {output}')
             if 'Research tree search passed' not in text:
                 raise RuntimeError(f'Missing research screen check in {output}')
             if 'Portable cell screens passed' not in text:

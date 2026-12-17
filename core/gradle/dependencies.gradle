@@ -25,6 +25,7 @@ repositories {
 configurations {
     wirelessTerminalMod { transitive = false }
     ftbLibraryMod { transitive = false }
+    worldMapMod { transitive = false }
     localRuntime
     runtimeClasspath.extendsFrom localRuntime
 }
@@ -50,6 +51,7 @@ def packPin = { String slug, String artifact = slug ->
 // Compile against the nested API from the exact pack pin.
 def wireless = packPin('applied-energistics-2-wireless-terminals', 'ae2wtlib')
 def ftbLibrary = packPin('ftb-library-forge')
+def worldMap = packPin('xaeros-world-map')
 def extractEmbedded = { String name, def parentJar, String hash, String pattern ->
     tasks.register(name) {
         def apiJar = layout.buildDirectory.file("embedded/${name}.jar")
@@ -67,6 +69,7 @@ def extractEmbedded = { String name, def parentJar, String hash, String pattern 
     }
 }
 def extractWirelessApi = extractEmbedded('extractWirelessApi', configurations.wirelessTerminalMod, wireless.hash, '*ae2wtlib_api-*.jar')
+def extractXaeroLib = extractEmbedded('extractXaeroLib', configurations.worldMapMod, worldMap.hash, 'xaerolib-*.jar')
 def extractJson5 = extractEmbedded('extractJson5', configurations.ftbLibraryMod, ftbLibrary.hash, 'json5-java-*.jar')
 
 // The optional multiplayer check compiles against the exact JAR copied into its temporary worlds.
@@ -116,7 +119,12 @@ dependencies {
         compileOnly dependency
         gameTestCompileOnly dependency
     }
+    worldMapMod worldMap.dependency
+    compileOnly worldMap.dependency
+    compileOnly files(extractXaeroLib)
     compileOnly packPin('xaeros-minimap').dependency
+    gameTestCompileOnly packPin('xaeros-minimap').dependency
+    gameTestCompileOnly files(extractXaeroLib)
     def claims = packPin('open-parties-and-claims').dependency
     compileOnly claims
     gameTestCompileOnly claims

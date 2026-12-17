@@ -4,11 +4,9 @@ package dev.gtoceum.core.common.command;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.gtoceum.core.GtoceumCore;
-import dev.gtoceum.core.common.machine.multiblock.storage.WirelessDimensionRepeaterMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessDispatch;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.commands.Commands;
-import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.BlockHitResult;
@@ -22,14 +20,11 @@ public final class WirelessCommand {
     private static MetaMachine selected(ServerPlayer player) {
         var hit = player.pick(player.blockInteractionRange(), 1, false);
         if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK) return null;
-        var machine = MetaMachine.getMachine(player.level(), block.getBlockPos());
-        return machine != null && WirelessGrid.belongsTo(machine.getOwner(), player.getUUID()) ? machine : null;
+        return MetaMachine.getMachine(player.level(), block.getBlockPos());
     }
 
     private static appeng.api.networking.IGridNode node(ServerPlayer player) {
-        var machine = selected(player);
-        if (machine instanceof WirelessDimensionRepeaterMachine monitor && !monitor.isFormed()) return null;
-        return machine instanceof IGridConnectedMachine port ? port.getMainNode().getNode() : null;
+        return WirelessGrid.inspect(selected(player), player);
     }
 
     @SubscribeEvent
@@ -43,16 +38,24 @@ public final class WirelessCommand {
         });
         command.then(Commands.literal("map").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
-            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
-                    WirelessGrid.overview(node(player)));
+            var node = node(player);
+            if (node == null) {
+                ctx.getSource().sendFailure(Component.translatable("gtoceum_core.grid.no_access"));
+                return 0;
+            }
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, WirelessGrid.overview(node));
             return 1;
         }));
         command.then(Commands.literal("priority").then(Commands.argument("value", IntegerArgumentType.integer(0, 4))
                 .executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     var machine = selected(player);
+                    if (machine == null || !WirelessGrid.belongsTo(machine.getOwner(), player.getUUID())) {
+                        ctx.getSource().sendFailure(Component.translatable("gtoceum_core.grid.no_access"));
+                        return 0;
+                    }
                     WirelessDispatch.Port port = machine instanceof WirelessDispatch.Port hatch ? hatch :
-                            machine == null ? null : machine.getCoverContainer().getCovers().stream()
+                            machine.getCoverContainer().getCovers().stream()
                                     .filter(WirelessDispatch.Port.class::isInstance).map(WirelessDispatch.Port.class::cast)
                                     .findFirst().orElse(null);
                     if (port == null) {

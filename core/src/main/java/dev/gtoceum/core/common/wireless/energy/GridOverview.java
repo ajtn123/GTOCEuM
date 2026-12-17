@@ -4,6 +4,7 @@ package dev.gtoceum.core.common.wireless.energy;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.GtoceumCore;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -11,10 +12,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import java.util.List;
 
 public record GridOverview(String origin, List<Tower> towers, String input, String output) implements CustomPacketPayload {
-    public record Tower(String world, String position, int tier, long throughput, String stored, String capacity) {
+    public record Tower(GlobalPos location, int tier, long throughput, String stored, String capacity) {
+        public String world() { return location.dimension().identifier().toString(); }
+        public String position() { return location.pos().toShortString(); }
+
         static final Codec<Tower> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.STRING.fieldOf("world").forGetter(Tower::world),
-                Codec.STRING.fieldOf("position").forGetter(Tower::position),
+                GlobalPos.CODEC.fieldOf("location").forGetter(Tower::location),
                 Codec.INT.fieldOf("tier").forGetter(Tower::tier),
                 Codec.LONG.fieldOf("throughput").forGetter(Tower::throughput),
                 Codec.STRING.fieldOf("stored").forGetter(Tower::stored),

@@ -28,8 +28,11 @@ public final class WirelessDimensionRepeaterMachine extends MultiblockController
     @Override public InteractionResult onUse(ExtendedUseOnContext context) {
         if (!isFormed() || !context.getItemInHand().isEmpty() || context.getPlayer() == null ||
                 context.getPlayer().isShiftKeyDown()) return super.onUse(context);
-        if (context.getPlayer() instanceof ServerPlayer player && WirelessGrid.belongsTo(getOwner(), player.getUUID()))
-            PacketDistributor.sendToPlayer(player, WirelessGrid.overview(getMainNode().getNode()));
+        if (context.getPlayer() instanceof ServerPlayer player) {
+            var node = WirelessGrid.inspect(this, player);
+            if (node != null) PacketDistributor.sendToPlayer(player, WirelessGrid.overview(node));
+            else player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("gtoceum_core.grid.no_access"));
+        }
         return InteractionResult.SUCCESS;
     }
 

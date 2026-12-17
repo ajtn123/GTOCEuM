@@ -6,6 +6,11 @@ import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridService;
 import appeng.api.networking.IGridServiceProvider;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
+import dev.gtoceum.core.ae.CoreAE;
+import net.minecraft.server.level.ServerPlayer;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
 import com.mojang.serialization.Codec;
@@ -111,13 +116,21 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
                 service.output.total(tick), service.requested.total(tick));
     }
 
+    /** All player-facing grid readouts follow the same ownership, formation and access checks. */
+    public static @Nullable IGridNode inspect(@Nullable MetaMachine machine, ServerPlayer viewer) {
+        if (!(machine instanceof IGridConnectedMachine port) || !belongsTo(machine.getOwner(), viewer.getUUID())
+                || machine instanceof MultiblockControllerMachine controller && !controller.isFormed()) return null;
+        var node = port.getMainNode().getNode();
+        return node != null && node.isActive() && CoreAE.permitsRemoteAccess(node.getGrid(), viewer) ? node : null;
+    }
+
     public static GridOverview overview(@Nullable IGridNode node) {
         var service = active(node);
         var entries = new ArrayList<GridOverview.Tower>();
         if (service != null) service.towers.forEach((source, tower) -> {
             if (source.isActive() && tower.available())
-                entries.add(new GridOverview.Tower(source.getLevel().dimension().identifier().toString(),
-                        tower.position().toShortString(), tower.tier(), tower.throughput(),
+                entries.add(new GridOverview.Tower(net.minecraft.core.GlobalPos.of(source.getLevel().dimension(),
+                        tower.position()), tower.tier(), tower.throughput(),
                         tower.stored().toString(), tower.capacity().toString()));
         });
         long tick = node == null ? 0 : node.getLevel().getGameTime();

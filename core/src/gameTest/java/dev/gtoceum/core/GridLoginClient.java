@@ -188,7 +188,8 @@ public final class GridLoginClient {
             mc.stop();
             return;
         }
-        if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)) return;
+        if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)
+                || (pauseTicks == 45 && MapScreens.tick(mc, attempts))) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {
                 String action = cellStep == 0 ? appeng.api.features.HotkeyAction.PORTABLE_ITEM_CELL

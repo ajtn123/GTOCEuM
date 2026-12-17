@@ -3,10 +3,7 @@ package dev.gtoceum.core.integration.jade;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
-import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
-import dev.gtoceum.core.ae.CoreAE;
 import dev.gtoceum.core.api.machine.feature.IVacuumMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.space.SpaceEnvironment;
@@ -54,20 +51,17 @@ public final class MachineReadings {
             case CoilMultiblockMachine coil when coil.isFormed() -> data.putInt("coil", coil.getTemperature());
             default -> {}
         }
-        if (machine instanceof IGridConnectedMachine port && WirelessGrid.belongsTo(machine.getOwner(), viewer.getUUID())
-                && (!(machine instanceof MultiblockControllerMachine controller) || controller.isFormed())) {
-            var node = port.getMainNode().getNode();
-            if (node != null && node.isActive() && CoreAE.permitsRemoteAccess(node.getGrid(), viewer)) {
-                var totals = WirelessGrid.totals(node);
-                if (totals != null) {
-                    data.putInt("nodes", node.getGrid().size());
-                    data.putInt("arrays", totals.arrays());
-                    data.putString("stored", totals.stored().toString());
-                    data.putString("capacity", totals.capacity().toString());
-                    data.putString("input", totals.input());
-                    data.putString("output", totals.output());
-                    data.putString("requested", totals.requested());
-                }
+        var node = WirelessGrid.inspect(machine, viewer);
+        if (node != null) {
+            var totals = WirelessGrid.totals(node);
+            if (totals != null) {
+                data.putInt("nodes", node.getGrid().size());
+                data.putInt("arrays", totals.arrays());
+                data.putString("stored", totals.stored().toString());
+                data.putString("capacity", totals.capacity().toString());
+                data.putString("input", totals.input());
+                data.putString("output", totals.output());
+                data.putString("requested", totals.requested());
             }
         }
         return data;
