@@ -87,6 +87,8 @@ def build(dev=False):
     vanilla('silk_touch', 'ice packed_ice blue_ice grass_block sculk_catalyst sculk sculk_sensor sculk_shrieker', OW, 'source/silk_touch')
     source('enchanting', ['source/silk_touch'], MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'diamond_pickaxe')
     source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
+    if 'ars_nouveau:blue_archwood_log' in graph['items']:
+        source('archwood', ['ars_nouveau:blue_archwood_log'], OW, GT + 'flint_axe')
     if 'botania:fertilizer' in graph['items']:
         # The recipe export carries the native apothecary, daisy, infusion, altar and terra plate inputs.
         # Fertilizer and Endoflame fuel are repeatable activities rather than recipe serializers.
@@ -592,6 +594,13 @@ def verify(graph):
     base, completed = solve(graph)
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
+    if 'botania:mana_pool' in graph['items']:
+        require_keys('Starter mana infrastructure', group(CORE, 'ulv_mana_generator lv_mana_generator '
+                     'lv_mana_machine_hull lv_mana_input_hatch lv_mana_output_hatch lv_primitive_magic_energy '
+                     'mv_mana_generator mv_mana_input_hatch mv_mana_output_hatch'), base)
+        if 'ars_nouveau:source_jar' in graph['items']:
+            require_keys('Starter Source infrastructure', group('ars_nouveau:', 'source_gem source_jar') + group(
+                         CORE, 'lv_source_input_hatch lv_source_output_hatch mv_source_input_hatch mv_source_output_hatch'), base)
     if 'masterfulbotany:gjallar_horn_full' in graph['items']:
         require_keys('Native Botania and Well of Wisdom', [
             'source/botania_mana', 'botania:terrasteel_ingot', 'masterfulbotany:yggdrasil_branch',
@@ -654,6 +663,11 @@ def verify(graph):
     require_keys('Crystal processing', (p for p in graph['activities'] if p not in graph['records']), done)
     for prefix in ('research/', 'discovery/'):
         require_keys(prefix, (prefix + node for node in graph['research']), known)
+    if 'botania:mana_pool' in graph['items']:
+        require_keys('Later mana infrastructure', group(CORE, 'hv_mana_machine_hull hv_mana_generator '
+                     'hv_mana_input_hatch hv_mana_output_hatch mv_primitive_magic_energy'), known)
+        if 'ars_nouveau:source_jar' in graph['items']:
+            require_keys('Later Source infrastructure', group(CORE, 'hv_source_input_hatch hv_source_output_hatch'), known)
     record['withMagic'] = coverage(graph, known, done)
     record['unresolvedCore'], record['magicRecipeGaps'] = unresolved_core(graph, known, done)
     return record

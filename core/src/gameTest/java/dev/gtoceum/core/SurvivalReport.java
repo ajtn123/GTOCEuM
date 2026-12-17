@@ -259,6 +259,12 @@ final class SurvivalReport {
                 stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(fluids);
             } else return;
             output = transform.result().create();
+        } else if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe imbuement
+                && imbuement.getPedestalItems().isEmpty()) {
+            inputs.add(choices(imbuement.getInput()));
+            require(path, "ars_nouveau:imbuement_chamber");
+            // The chamber slowly accumulates Source while processing even without an external provider.
+            output = imbuement.getOutput();
         } else if (recipe instanceof PureDaisyRecipe daisy) {
             inputs.add(items(daisy.getInput().getDisplayedStacks().toArray(ItemStack[]::new)));
             require(path, "botania:pure_daisy");

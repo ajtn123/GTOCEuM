@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.api.GTValues;
+import dev.gtoceum.core.common.data.machines.MagicPorts;
+import dev.gtoceum.core.common.data.machines.ManaMachine;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -28,6 +31,17 @@ final class BotaniaPackTest {
             flower(helper, "gourmaryllis", "shadow");
             flower(helper, "thermalily", "storm");
             flower(helper, "unactivated_wither_mana_rose", "light", "shadow", "storm");
+            for (int tier = GTValues.ULV; tier <= GTValues.HV; tier++) {
+                crafting(helper, ManaMachine.MANA_HULL[tier].getId());
+                crafting(helper, ManaMachine.MANA_GENERATOR[tier].getId());
+                if (tier == GTValues.ULV) continue;
+                crafting(helper, ManaMachine.MANA_INPUT_HATCH[tier].getId());
+                crafting(helper, ManaMachine.MANA_OUTPUT_HATCH[tier].getId());
+                crafting(helper, MagicPorts.SOURCE_INPUT_HATCH[tier].getId());
+                crafting(helper, MagicPorts.SOURCE_OUTPUT_HATCH[tier].getId());
+            }
+            crafting(helper, ManaMachine.PRIMITIVE_MAGIC_ENERGY[GTValues.LV].getId());
+            crafting(helper, ManaMachine.PRIMITIVE_MAGIC_ENERGY[GTValues.MV].getId());
         }
         helper.succeed();
     }
@@ -43,6 +57,10 @@ final class BotaniaPackTest {
             helper.assertTrue(ingredients.stream().anyMatch(ingredient -> ingredient.test(stack)),
                     flower + " must require " + id);
         }
+    }
+
+    private static void crafting(GameTestHelper helper, Identifier output) {
+        recipe(helper, output.withPrefix("shaped/").toString());
     }
 
     private static Recipe<?> recipe(GameTestHelper helper, String id) {
