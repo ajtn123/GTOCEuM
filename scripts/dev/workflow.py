@@ -44,7 +44,6 @@ def logged(command, name):
 def build_all():
     # Local Maven publications feed core. Ars Meteorites reads Ars Nouveau's shaded JAR.
     projects = (
-        ("mods/container-skins", "build"),
         ("mods/cozyui-modern", "build"),
         ("mods/modularui", "publishToMavenLocal"),
         ("mods/gregtech-modern", "publishToMavenLocal"),
@@ -85,7 +84,7 @@ def verify_flight(run, dev):
     name = 'verify-flight' + ('-dev' if dev else '')
     with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as tmp:
         client = Path(tmp) / 'client'
-        for folder in ('mods', 'config', 'resourcepacks'):
+        for folder in ('mods', 'config', 'resourcepacks', 'shaderpacks'):
             shutil.copytree(run / 'client' / folder, client / folder)
         # Warnings remain in the log. Actual loading errors still stop the client.
         (client / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')

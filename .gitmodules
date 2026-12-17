@@ -29,14 +29,6 @@
 	path = mods/stellaris-far-orbits
 	url = https://github.com/ajtn123/Stellaris-Far-Orbits.git
 	branch = 26.1.2
-[submodule "mods/container-skins"]
-	path = mods/container-skins
-	url = https://github.com/ajtn123/Container-Skins.git
-	branch = 26.1.2
-[submodule "resources/cozyui-sequent"]
-	path = resources/cozyui-sequent
-	url = https://github.com/ajtn123/cozyui-sequent.git
-	branch = 26.1.2
 [submodule "mods/cozyui-modern"]
 	path = mods/cozyui-modern
 	url = https://github.com/ajtn123/cozyui-modern.git

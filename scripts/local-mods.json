@@ -1,9 +1,9 @@
 [
     {
-        "name": "Container Skins",
-        "project": "mods/container-skins",
+        "name": "CozyUI Modern",
+        "project": "mods/cozyui-modern",
         "task": "jar",
-        "jar": "build/libs/container-skins-26.1.2-*.jar",
+        "jar": "build/libs/cozyui-modern-26.1.2-*.jar",
         "side": "client"
     },
     {

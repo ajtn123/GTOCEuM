@@ -30,7 +30,7 @@ The first build downloads and recompiles Minecraft. If NeoForm reports a write e
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Stellaris Far Orbits, and GTOCEuM Lib. Clients also receive [Container Skins](https://github.com/ajtn123/Container-Skins) and the pinned CozyUI+ no-fonts resource pack. The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Stellaris Far Orbits, and GTOCEuM Lib. Clients also receive [CozyUI Modern](mods/cozyui-modern/README.md), [Pastoral](https://modrinth.com/resourcepack/pastoral) and [Photon](https://modrinth.com/shader/photon-shader). The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1
@@ -42,7 +42,7 @@ $runRoot = .\scripts\stage-pack.ps1
 - `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. Files ported from GTOCore keep GTOCore's license, stated in each file. [GTOCore port](docs/core-port.md)
 - `lib/` builds GTOCEuM Lib, the home for ports from GregTech Odyssey's GTOUtils, GTORenders and DataSyncLib. Each file states its license. It is empty until a feature is needed. [Licensing](lib/README.md#licensing)
 - `localization/` holds the language files of everything this repository builds, one folder per namespace. [Localization](localization/README.md)
-- `resources/` holds independently developed resource packs. The [cozyui-sequent](https://github.com/ajtn123/cozyui-sequent) submodule supplies the JEI overlay. Staging builds a client ZIP from its working tree. Third-party pins stay in `pack/resourcepacks/`.
+- `pack/resourcepacks/` and `pack/shaderpacks/` pin the client ZIPs. The procedural chest theme lives in `mods/cozyui-modern/`.
 - `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)
 - `mods/` holds dependency forks as they enter development, and add-ons that may be released on their own, such as Stellaris: Far Orbits (`mods/stellaris-far-orbits`), which adds GTO's destinations to Stellaris.
 - Git ignores `local/`, which holds port plans, workstation tools and reference checkouts under `local/original/`.

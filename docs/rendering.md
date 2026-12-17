@@ -23,7 +23,7 @@ The current build produces 2,981 sprites. The 33 animated item forms and 11 shar
 
 ## Verification
 
-1. Run `./dev.ps1 verify-pack` to stage the current forks. Run `./dev.ps1 verify-logins --1080p` for two real clients with CozyUI+, Sodium and ModernFix.
+1. Run `./dev.ps1 verify-pack` to stage the current forks. Run `./dev.ps1 verify-logins --1080p` for two real clients with Pastoral, CozyUI Modern, Sodium and ModernFix.
 2. To include Iris, add `--shader path/to/pack.zip` with a local shader ZIP whose root contains `shaders/`. Only GridEast receives the ZIP and enables its defaults. GridWest stays unshaded. The fixture uses a low frame cap and short view distance. Use a separate instance for FPS measurements.
 3. Inspect `local/dev/GridEast-survival-hud-1080p-shader.png`, `GridEast-item-effects-1080p-shader.png`, its `item-effects-next` frame and `GridEast-jei-nanites-1080p-shader.png`. Omit `-shader` for the default run. The test resolves sample models in GUI, first-person and dropped contexts, rejects missing core sprites, compares two captured frames and checks both clients through the ME exchange monitor.
 

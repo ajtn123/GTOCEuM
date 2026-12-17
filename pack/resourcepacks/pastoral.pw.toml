@@ -1,0 +1,13 @@
+name = "Pastoral Texturepack"
+filename = "Pastoral Beta 1.6.4.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/I023tLJk/versions/6W31UG4I/Pastoral%20Beta%201.6.4.zip"
+hash-format = "sha512"
+hash = "87c1cff981bcd4ea17d7331c98fd9eecbdfe069ba5c5275d32d22a096815300cd893de1db5d8d98946832de932c88832967febbc0c2e849abd999033b8102c02"
+
+[update]
+[update.modrinth]
+mod-id = "I023tLJk"
+version = "6W31UG4I"

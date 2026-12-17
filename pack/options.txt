@@ -1,4 +1,4 @@
 version:4790
 realmsNotifications:false
 key_key.inventoryessentials.sort_inventory:key.keyboard.unknown
-resourcePacks:["vanilla","mod_resources","file/CozyUI+_v1.11_no-fonts.zip","file/cozyui-sequent.zip"]
+resourcePacks:["vanilla","mod_resources","file/Pastoral Beta 1.6.4.zip"]

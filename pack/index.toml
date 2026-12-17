@@ -69,6 +69,11 @@ file = "config/invtweaks-client.toml"
 hash = "d4c790bc4f25504fd03ce477b8583eac8a2d23b282067c8a300590461322e9c0"
 
 [[files]]
+file = "config/iris.properties"
+hash = "9c2add2ebcc269ef72fbae37c3c56b3178d3d800b0b2301873ec829408526f9d"
+preserve = true
+
+[[files]]
 file = "config/jade/jade.json"
 hash = "e3d98dca69f37f1838f3a3c0c895dade31eb5211fcd931cd5b12786f96dabffb"
 
@@ -709,10 +714,15 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "80e2ea2970389ea71675c3c1a0b76d4c08e72a07cb7df217d7f166e357fff9a6"
+hash = "f6772276ad6390abc0fb6468ed058f866cc87d7ab99d647e66c6bc0ab4a94887"
 preserve = true
 
 [[files]]
-file = "resourcepacks/cozyui-plus.pw.toml"
-hash = "65cb8e6e6fd52acb34ee4b8de0257149788d94e60378d48e8fd01b62c9e72b29"
+file = "resourcepacks/pastoral.pw.toml"
+hash = "71cea22cb4ccaff778136ee3a7d063fa8b78b762a4bac7a6fcf54c9349a618f9"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "1e4109987a9d4b0bab4302601e08b365b0e3d5b3a39b14b7134f8655c29a6bcc"
 metafile = true

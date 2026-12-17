@@ -4,21 +4,21 @@ Run these commands from the repository root in PowerShell 7 on Windows. Helpers 
 
 ## Build the workspace
 
-Run `.\dev.ps1 build-all` or `python3 -B scripts/dev/workflow.py build-all` with JDK 25 and the submodules initialized. Each build uses its own Gradle 9.9.4 wrapper with a pinned distribution checksum. Container Skins pins ModDevGradle 2.0.150 and NeoForge 26.1.2.130 in `build.gradle`. ModularUI and GregTech use `gradle/libs.versions.toml`, and the other projects use `gradle.properties`.
+Run `.\dev.ps1 build-all` or `python3 -B scripts/dev/workflow.py build-all` with JDK 25 and the submodules initialized. Each build uses its own Gradle 9.9.4 wrapper with a pinned distribution checksum. CozyUI Modern pins ModDevGradle 2.0.150 and NeoForge 26.1.2.130 in `build.gradle`. ModularUI and GregTech use `gradle/libs.versions.toml`, and the other projects use `gradle.properties`.
 
-The command tests and builds Container Skins, publishes ModularUI and GregTech to Maven Local, builds AE2, Better P2P, Ars Nouveau, Ars Meteorites and Far Orbits, then builds lib and core including core GameTest classes. Better P2P uses its standalone AE2 dependency. Logs go to `local/dev/build-*.log`. Run `.\dev.ps1 verify-pack` separately to stage and test the pack. The staging list in `scripts/local-mods.json` covers only the mods bundled from local builds.
+The command builds CozyUI Modern, publishes ModularUI and GregTech to Maven Local, builds AE2, Better P2P, Ars Nouveau, Ars Meteorites and Far Orbits, then builds lib and core including core GameTest classes. Better P2P uses its standalone AE2 dependency. Logs go to `local/dev/build-*.log`. Run `.\dev.ps1 verify-pack` separately to stage and test the pack. The staging list in `scripts/local-mods.json` covers only the mods bundled from local builds.
 
-The staging script checks resource pack pins and installs their ZIP files on clients. The login fixture checks CozyUI+ rule loading and opens six containers. Inspect `local/dev/GridEast-skin-0.png` through `-5.png` for the Ender Chest, red and blue shulkers, dispenser, dropper and ordinary chest respectively. Server staging excludes both Container Skins and the resource pack.
+The staging script installs Pastoral, Photon and [CozyUI Modern](../mods/cozyui-modern/README.md) on clients. The login fixture checks the procedural chest and Pastoral selection. Inspect `local/dev/GridEast-skin-0.png` through `-5.png` for the Ender Chest, red and blue shulkers, dispenser, dropper and ordinary chest respectively.
 
 Compare `GridEast-skin-1.png` with `GridEast-jei-search.png` for the same red shulker before and during a diamond search. The blue shulker capture follows clearing the query. Check that JEI retains the search bar and hides the item grid when the query is empty.
 
-Edit the JEI sprites under `resources/cozyui-sequent/assets/jei/textures/gui/sprites/`. Run `./scripts/stage-pack.ps1` after asset edits to rebuild `client/resourcepacks/cozyui-sequent.zip`. Existing clients retain their pack selection. Enable the overlay above CozyUI+ and reload resources with F3+T. The login fixture also captures `jei-crafting` and `jei-brewing` at GUI scales 2 (GridEast) and 1 (GridWest). Run the login fixture separately from other Gradle runs.
-
 Use `./dev.ps1 verify-logins --1080p` for native 1920 × 1080 screenshots at GUI scales 4 (GridEast) and 3 (GridWest). The fixture checks the PNG dimensions and saves these captures with a `-1080p.png` suffix.
 
-For the [CozyUI Modern](../mods/cozyui-modern/README.md) chest prototype, run `.\mods\cozyui-modern\gradlew.bat -p mods/cozyui-modern build`, then `./dev.ps1 verify-logins --1080p --cozyui-modern` against a staged stable pack. Each disposable client loads the local JAR and omits both CozyUI+ and Sequent. The normal profile stays unchanged. Compare `local/dev/GridEast-skin-5-1080p-modern.png` and the GridWest capture at the smaller GUI scale. The test logs the actual atlas dimensions for each client.
+The disposable login clients disable shaders unless `--shader` specifies a ZIP for GridEast. For Photon, pass the staged `client/shaderpacks/photon_v1.4.zip` path. Run this fixture separately from other Gradle runs.
 
 Both login profiles open an HV macerator and capture `gt-macerator` at each GUI scale. They check the shared slot and animated gradient, and reject accidental stitching of the full chest sheet or GregTech background. Check `minecraft:textures/atlas/gui.png-atlas` in the client log after changing [ModularUI's sprite list](forks/modularui.md) or the enabled packs.
+
+Historical measurements before switching to Pastoral and Photon follow.
 
 | Minecraft 26.1.2 client | Previous GUI atlas | With explicit ModularUI sprites | RGBA8 allocation |
 | --- | --- | --- | --- |

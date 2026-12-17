@@ -9,6 +9,7 @@ import struct
 import subprocess
 import tempfile
 import time
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -65,7 +66,6 @@ def main():
     parser = argparse.ArgumentParser(prog='dev.ps1 verify-logins')
     parser.add_argument('--1080p', dest='full_hd', action='store_true', help='Capture 1920×1080 at GUI scales 3 and 4')
     parser.add_argument('--better-p2p', action='store_true', help='Test the optional local Better P2P JAR on both sides')
-    parser.add_argument('--cozyui-modern', action='store_true', help='Use procedural chests without CozyUI+ or Sequent')
     parser.add_argument('--shader', type=Path, help='Use a local shader ZIP at default settings on GridEast only')
     flags = parser.parse_args()
     shader = flags.shader
@@ -75,6 +75,7 @@ def main():
         with zipfile.ZipFile(shader) as archive:
             if not any(path.startswith('shaders/') for path in archive.namelist()):
                 parser.error('Missing shaders/ at the root of the shader pack')
+    pastoral = tomllib.loads((ROOT / 'pack/resourcepacks/pastoral.pw.toml').read_text(encoding='utf-8'))['filename']
     full_hd = flags.full_hd
     addon = None
     if flags.better_p2p:
@@ -84,13 +85,6 @@ def main():
             raise ValueError('Build one Better P2P JAR in mods/betterp2p/build/libs first')
         addon = jars[0]
     prefix = 'login-better-p2p' if addon else 'login'
-    modern = None
-    if flags.cozyui_modern:
-        jars = list((ROOT / 'mods/cozyui-modern/build/libs').glob('cozyui-modern-26.1.2-*.jar'))
-        if len(jars) != 1:
-            parser.error('Build one CozyUI Modern JAR in mods/cozyui-modern first')
-        modern = jars[0]
-        prefix += '-modern'
     profile = ROOT / 'local/pack-runs' / hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
     if 'eula=true' not in eula.read_text().splitlines():
@@ -118,12 +112,9 @@ def main():
                     'level-seed=271828\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\npause-when-empty-seconds=-1\n')
             else:
                 options = (ROOT / 'pack/options.txt').read_text().rstrip()
-                if modern:
-                    shutil.copyfile(modern, work / 'mods' / modern.name)
-                    options = '\n'.join('resourcePacks:["vanilla","mod_resources"]' if line.startswith('resourcePacks:')
-                                        else line for line in options.splitlines())
-                else:
-                    shutil.copytree(profile / 'client/resourcepacks', work / 'resourcepacks')
+                shutil.copytree(profile / 'client/resourcepacks', work / 'resourcepacks')
+                # Keep the control client unshaded even when the staged profile enables Photon.
+                (work / 'config/iris.properties').write_text('enableShaders=false\n')
                 if shader and name == 'GridEast':
                     (work / 'shaderpacks').mkdir(exist_ok=True)
                     shutil.copyfile(shader, work / 'shaderpacks' / shader.name)
@@ -196,8 +187,6 @@ def main():
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
                 suffix = ('-p2p' if addon and menu != 'better-p2p' else '') + ('-1080p' if full_hd else '')
-                if modern:
-                    suffix += '-modern'
                 if shader and name == 'GridEast':
                     suffix += '-shader'
                 if full_hd:
@@ -229,12 +218,8 @@ def main():
                         raise RuntimeError(f'Unexpected Iris error in {output}: {line[:240]}')
             if 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'Resource pack loading failed in {output}')
-            if modern:
-                if 'CozyUI Modern drew a 3-row chest' not in text or 'file/cozyui' in text.lower():
-                    raise RuntimeError(f'Expected procedural chest without CozyUI resource packs in {output}')
-            elif ('Loaded 21 container skins' not in text
-                  or 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text):
-                raise RuntimeError(f'Missing CozyUI+ rules or Sequent overlay in {output}')
+            if 'CozyUI Modern drew a 3-row chest' not in text or f'file/{pastoral}' not in text:
+                raise RuntimeError(f'Missing procedural chest or Pastoral pack in {output}')
             for line in text.splitlines():
                 if 'minecraft:textures/atlas/gui.png-atlas' in line:
                     print(name, line.split('Created:')[-1].strip())

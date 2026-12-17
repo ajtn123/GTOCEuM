@@ -51,7 +51,7 @@ if ($optionsEntry.Success -or (Test-Path -LiteralPath $options)) {
         throw 'Unindexed or modified options.txt. Run packwiz refresh first.'
     }
 }
-$modEntries = [regex]::Matches($index, '(?m)^file = "((?:mods|resourcepacks)/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
+$modEntries = [regex]::Matches($index, '(?m)^file = "((?:mods|resourcepacks|shaderpacks)/[^"/\\]+\.pw\.toml)"\r?\nhash = "([0-9a-f]{64})"\r?\nmetafile = true')
 $mods = foreach ($entry in $modEntries) {
     $entryPath = Join-Path $pack $entry.Groups[1].Value
     $entryHash = (Get-FileHash -LiteralPath $entryPath -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -75,10 +75,10 @@ $mods = foreach ($entry in $modEntries) {
         $url = "https://edge.forgecdn.net/files/$cdnFolder/$subfolder/$([uri]::EscapeDataString($name))"
     }
     if (-not $url) { throw "Missing HTTPS download URL in $entryPath" }
-    if ($folder -eq 'resourcepacks' -and $side -ne 'client') { throw "Expected a client resource pack in $entryPath" }
+    if ($folder -ne 'mods' -and $side -ne 'client') { throw "Expected a client-only pack in $entryPath" }
     [pscustomobject]@{ Folder = $folder; Name = $name; Side = $side; Format = $format; Hash = $hash; Url = $url; Metafile = Split-Path -Leaf $entryPath }
 }
-foreach ($folder in 'mods', 'resourcepacks') {
+foreach ($folder in 'mods', 'resourcepacks', 'shaderpacks') {
     if (@($mods | Where-Object Folder -eq $folder).Count -ne @(Get-ChildItem (Join-Path $pack $folder) -Filter '*.pw.toml' -File -ErrorAction SilentlyContinue).Count) {
         throw "A $folder metafile is missing from the index. Run packwiz refresh first."
     }
@@ -152,33 +152,6 @@ $failures = $activePins | ForEach-Object -Parallel {
 } -ThrottleLimit 8
 if ($failures) { throw ($failures -join [Environment]::NewLine) }
 
-# Package authored resource packs from their working trees, including local artwork edits.
-# Keep Git, development tools and unrelated local files out of the client distribution.
-$localResources = @()
-if (-not $SkipLocalMods) {
-    foreach ($name in @('cozyui-sequent')) {
-        $source = Join-Path $workspace "resources/$name"
-        if (!(Test-Path -LiteralPath "$source/pack.mcmeta" -PathType Leaf)) {
-            throw "Missing resources/$name. Run git submodule update --init resources/$name."
-        }
-        $zip = Join-Path $runRoot "$name.zip"
-        [IO.Directory]::CreateDirectory($runRoot) | Out-Null
-        $stream = [IO.File]::Create($zip)
-        try {
-            $archive = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
-            try {
-                $files = @(Get-ChildItem -Path "$source/*" -Include pack.mcmeta,pack.png,README.md,LICENSE*.txt,NOTICE*.txt -File)
-                $files += Get-ChildItem -LiteralPath "$source/assets" -File -Recurse
-                foreach ($file in $files | Sort-Object FullName) {
-                    $path = [IO.Path]::GetRelativePath($source, $file.FullName).Replace('\', '/')
-                    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $path) | Out-Null
-                }
-            } finally { $archive.Dispose() }
-        } finally { $stream.Dispose() }
-        $localResources += $zip
-    }
-}
-
 foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     $side = if ($run -in @('client', 'data')) { 'client' } else { 'server' }
     $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
@@ -199,10 +172,6 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath $localMod.Path -Destination $destination
     }
-    if ($side -eq 'client' -and $localResources.Count) {
-        $packDir = [IO.Directory]::CreateDirectory((Join-Path $runRoot "$run/resourcepacks"))
-        Copy-Item -LiteralPath $localResources -Destination $packDir.FullName -Force
-    }
     if ($run -eq 'client' -and $optionsEntry.Success) {
         $playerOptions = Join-Path $runRoot 'client/options.txt'
         if (!(Test-Path -LiteralPath $playerOptions)) {
@@ -211,6 +180,9 @@ foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
     }
     foreach ($relative in $configFiles) {
         $target = Join-Path $runRoot "$run/$relative"
+        if ($relative -eq 'config/iris.properties' -and ($side -ne 'client' -or (Test-Path -LiteralPath $target))) {
+            continue
+        }
         [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
         Copy-Item -LiteralPath (Join-Path $pack $relative) -Destination $target
     }

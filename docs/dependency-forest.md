@@ -6,11 +6,11 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `10ab95b6eba6`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
+Last runtime snapshot `10ab95b6eba6`, updated for the CozyUI Modern dependency from its manifest. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
 
 ## Client forest
 
-124 staged JARs · 135 mod IDs including core · 73 required links
+124 staged JARs · 135 mod IDs including core · 74 required links
 
 ```text
 advancementdisable
@@ -56,10 +56,11 @@ clienttweaks
 └── + shogi_api
 clumps
 collective
-container_skins
 controlling
 └── searchables
 corpse
+cozyui_modern
+└── modernui
 craftingtweaks
 └── balm ↗
 cryonicconfig
@@ -140,7 +141,6 @@ masterfulbotany
 merequester
 └── ae2 ↗
 modernfix
-modernui
 moreculling
 └── + conditional_mixin
 mousetweaks
@@ -220,9 +220,9 @@ xaeroworldmap
 | Clumps | `clumps` | — | — | `Clumps-neoforge-26.1.2-26.1.2.1.jar` |
 | Collective | `collective` | — | — | `collective-26.1.2-8.88.jar` |
 | conditional mixin | `conditional_mixin` | — | — | `moreculling-neoforge-26.1.2-1.7.4.jar > conditional-mixin-neoforge-0.6.3.jar` |
-| Container Skins | `container_skins` | — | — | `container-skins-26.1.2-1.0.0.jar` |
 | Controlling | `controlling` | — | — | `Controlling-neoforge-26.1.2-26.1.2.7.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
+| CozyUI Modern | `cozyui_modern` | — | — | `cozyui-modern-26.1.2-0.1.0.jar` |
 | Crafting Tweaks | `craftingtweaks` | — | — | `craftingtweaks-neoforge-26.1.2-26.1.2.4.jar` |
 | CreativeCore | `creativecore` | `solonion` | — | `CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar` |
 | Cryonic Config | `cryonicconfig` | — | — | `cryonicconfig-neoforge-1.0.0+mc26.1.2.jar` |
@@ -282,7 +282,7 @@ xaeroworldmap
 | Masterful Botany | `masterfulbotany` | — | `jei` | `MasterfulBotany-26.1.2-1.0.3-NeoForge.jar` |
 | ME Requester | `merequester` | — | `ae2wtlib` | `merequester-neoforge-26.1.2-1.5.2.jar` |
 | MezzConfig | `mezz_config` | `jei` | — | `mezz_config-26.1.2-neoforge-0.7.1-standalone.jar > mezz_config-26.1.2-neoforge-0.7.1.jar` |
-| Modern UI | `modernui` | — | — | `ModernUI-NeoForge-26.1.2-3.13.0.5-universal.jar` |
+| Modern UI | `modernui` | `cozyui_modern` | — | `ModernUI-NeoForge-26.1.2-3.13.0.5-universal.jar` |
 | ModernFix | `modernfix` | — | `jei` | `modernfix-neoforge-5.27.27+mc26.1.2.jar` |
 | ModularUI | `modularui` | — | `curios`, `jei` | `gtceu-26.1.2-8.0.0.jar > modularui-mc26.1.2-3.3.1.jar` |
 | More Culling | `moreculling` | — | — | `moreculling-neoforge-26.1.2-1.7.4.jar` |

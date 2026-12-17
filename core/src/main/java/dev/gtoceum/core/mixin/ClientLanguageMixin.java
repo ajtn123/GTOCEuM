@@ -26,10 +26,6 @@ abstract class ClientLanguageMixin {
     )
     private static InputStream gtoceum$readLanguageJson(Resource resource, Operation<InputStream> original,
                                                                   @Local(argsOnly = true) String language) throws IOException {
-        // This no-fonts release still prepends private-use icons from its omitted font to enchantment names.
-        if (resource.sourcePackId().equals("file/CozyUI+_v1.11_no-fonts.zip")) {
-            return new ByteArrayInputStream("{}".getBytes(StandardCharsets.UTF_8));
-        }
         InputStream input = original.call(resource);
         if (!resource.sourcePackId().equals("mod/elevatorid") || !(language.equals("cs_cz") || language.equals("en_gb"))) {
             return input;
