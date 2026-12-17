@@ -16,7 +16,9 @@ Edit the JEI sprites under `resources/cozyui-sequent/assets/jei/textures/gui/spr
 
 Use `./dev.ps1 verify-logins --1080p` for native 1920 × 1080 screenshots at GUI scales 4 (GridEast) and 3 (GridWest). The fixture checks the PNG dimensions and saves these captures with a `-1080p.png` suffix.
 
-Check the `minecraft:textures/atlas/gui.png-atlas` size in the client log when changing UI packs. The 26.1.2 menu test logged 8192 × 8192 before CozyUI+ and the login clients logged 16384 × 16384 with no-fonts 1.11. This comparison measures atlas dimensions only. Check actual GPU memory and frame times on lower-end clients before release.
+For the [CozyUI Modern](../mods/cozyui-modern/README.md) chest prototype, run `.\mods\cozyui-modern\gradlew.bat -p mods/cozyui-modern build`, then `./dev.ps1 verify-logins --1080p --cozyui-modern` against a staged stable pack. Each disposable client loads the local JAR and omits both CozyUI+ and Sequent. The normal profile stays unchanged. Compare `local/dev/GridEast-skin-5-1080p-modern.png` and the GridWest capture at the smaller GUI scale. The test logs the actual atlas dimensions for each client.
+
+Check the `minecraft:textures/atlas/gui.png-atlas` size in the client log when changing UI packs. Both 26.1.2 login clients logged 8192 × 8192 with CozyUI Modern alone and 16384 × 16384 with CozyUI+ no-fonts 1.11 and Sequent. Disabling the bitmap packs removes their sprites from the atlas. Drawing a chest over an enabled pack would still load its sprites. This comparison measures atlas dimensions only. Check actual GPU memory and frame times on lower-end clients before release.
 
 ## Check survival routes
 

@@ -65,6 +65,7 @@ def main():
     parser = argparse.ArgumentParser(prog='dev.ps1 verify-logins')
     parser.add_argument('--1080p', dest='full_hd', action='store_true', help='Capture 1920×1080 at GUI scales 3 and 4')
     parser.add_argument('--better-p2p', action='store_true', help='Test the optional local Better P2P JAR on both sides')
+    parser.add_argument('--cozyui-modern', action='store_true', help='Use procedural chests without CozyUI+ or Sequent')
     parser.add_argument('--shader', type=Path, help='Use a local shader ZIP at default settings on GridEast only')
     flags = parser.parse_args()
     shader = flags.shader
@@ -83,6 +84,13 @@ def main():
             raise ValueError('Build one Better P2P JAR in mods/betterp2p/build/libs first')
         addon = jars[0]
     prefix = 'login-better-p2p' if addon else 'login'
+    modern = None
+    if flags.cozyui_modern:
+        jars = list((ROOT / 'mods/cozyui-modern/build/libs').glob('cozyui-modern-26.1.2-*.jar'))
+        if len(jars) != 1:
+            parser.error('Build one CozyUI Modern JAR in mods/cozyui-modern first')
+        modern = jars[0]
+        prefix += '-modern'
     profile = ROOT / 'local/pack-runs' / hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
     if 'eula=true' not in eula.read_text().splitlines():
@@ -109,7 +117,13 @@ def main():
                     f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nenforce-secure-profile=false\n'
                     'level-seed=271828\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\npause-when-empty-seconds=-1\n')
             else:
-                shutil.copytree(profile / 'client/resourcepacks', work / 'resourcepacks')
+                options = (ROOT / 'pack/options.txt').read_text().rstrip()
+                if modern:
+                    shutil.copyfile(modern, work / 'mods' / modern.name)
+                    options = '\n'.join('resourcePacks:["vanilla","mod_resources"]' if line.startswith('resourcePacks:')
+                                        else line for line in options.splitlines())
+                else:
+                    shutil.copytree(profile / 'client/resourcepacks', work / 'resourcepacks')
                 if shader and name == 'GridEast':
                     (work / 'shaderpacks').mkdir(exist_ok=True)
                     shutil.copyfile(shader, work / 'shaderpacks' / shader.name)
@@ -121,7 +135,7 @@ def main():
                 scale = (1 if name == 'GridWest' else 2) + (2 if full_hd else 0)
                 size = 'overrideWidth:1920\noverrideHeight:1080\n' if full_hd else ''
                 (work / 'options.txt').write_text(
-                    (ROOT / 'pack/options.txt').read_text().rstrip() + '\n'
+                    options + '\n'
                     f'{size}guiScale:{scale}\n'
                     'key_key.ae2.portable_item_cell:key.keyboard.f22\n'
                     'key_key.ae2.portable_fluid_cell:key.keyboard.f23\n'
@@ -180,6 +194,8 @@ def main():
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
                 suffix = ('-p2p' if addon and menu != 'better-p2p' else '') + ('-1080p' if full_hd else '')
+                if modern:
+                    suffix += '-modern'
                 if shader and name == 'GridEast':
                     suffix += '-shader'
                 if full_hd:
@@ -205,10 +221,17 @@ def main():
                         print('Iris used the vanilla entity outline pass')
                     else:
                         raise RuntimeError(f'Unexpected Iris error in {output}: {line[:240]}')
-            if 'Loaded 21 container skins' not in text or 'Caught error loading resourcepacks' in text:
-                raise RuntimeError(f'CozyUI+ container rules did not load in {output}')
-            if 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text:
-                raise RuntimeError(f'Missing CozyUI Sequent overlay in {output}')
+            if 'Caught error loading resourcepacks' in text:
+                raise RuntimeError(f'Resource pack loading failed in {output}')
+            if modern:
+                if 'CozyUI Modern drew a 3-row chest' not in text or 'file/cozyui' in text.lower():
+                    raise RuntimeError(f'Expected procedural chest without CozyUI resource packs in {output}')
+                for line in text.splitlines():
+                    if 'minecraft:textures/atlas/gui.png-atlas' in line:
+                        print(name, line.split('Created:')[-1].strip())
+            elif ('Loaded 21 container skins' not in text
+                  or 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text):
+                raise RuntimeError(f'Missing CozyUI+ rules or Sequent overlay in {output}')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
             if ('BetterF3, global resources and bilingual Jade and fluid names passed' not in text
                     or 'Patchouli JEI recipe and usage shortcuts passed' not in text):

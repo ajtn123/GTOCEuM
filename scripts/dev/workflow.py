@@ -45,6 +45,7 @@ def build_all():
     # Local Maven publications feed core. Ars Meteorites reads Ars Nouveau's shaded JAR.
     projects = (
         ("mods/container-skins", "build"),
+        ("mods/cozyui-modern", "build"),
         ("mods/modularui", "publishToMavenLocal"),
         ("mods/gregtech-modern", "publishToMavenLocal"),
         ("mods/applied-energistics-2", "jar"),
