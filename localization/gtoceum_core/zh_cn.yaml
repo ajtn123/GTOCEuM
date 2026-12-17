@@ -92,6 +92,10 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  gems:
+    sample: "宝石种类（可选）"
+    any: "任意纯度"
+    exclude: "排除匹配项"
   jei:
     research: "科技研究"
     tree: "查看团队研究"
@@ -486,6 +490,7 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    gem_item_filter: "神化宝石过滤卡"
     barnarda_c_data_chip: "巴纳德C数据芯片"
     cell_component_16m: "16M ME 存储组件"
     cell_component_1m: "1M ME 存储组件"
@@ -614,3 +619,16 @@ config:
   jade:
     plugin_gtoceum_core:
       machine_readings: "奥德赛机器与 ME 电网读数"
+affix:
+  "gtoceum_core:ultimine":
+    _value: "广域"
+    suffix: "深掘"
+    desc: "连锁挖掘数量上限提高 %s%%，不超过服务器上限。"
+  "gtoceum_core:fluid":
+    _value: "探液"
+    suffix: "储层"
+    desc: "每开采一块矿石，当前区块的基岩流体矿脉恢复 %s 次开采量，上限为初始储量的 %s%%。"
+  "gtoceum_core:ore":
+    _value: "探矿"
+    suffix: "深脉"
+    desc: "每开采一块矿石，当前区块的基岩矿脉恢复 %s 次开采量，上限为初始储量的 %s%%。"

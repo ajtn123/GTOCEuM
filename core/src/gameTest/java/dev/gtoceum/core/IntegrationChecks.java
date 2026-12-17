@@ -53,6 +53,8 @@ final class IntegrationChecks {
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
                 net.minecraft.world.item.Items.IRON_PICKAXE.getDefaultInstance());
         helper.assertTrue(context.maxBlocks() == 16, "Ultimine vanilla tool limit");
+        if (net.neoforged.fml.ModList.get().isLoaded("apotheosis"))
+            dev.gtoceum.core.integration.apotheosis.MiningTest.check(helper, player, context, origin);
         var cable = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
                 net.minecraft.resources.Identifier.parse("ftbultimine:excluded_blocks"));
         helper.assertTrue(appeng.core.definitions.AEBlocks.CABLE_BUS.block().defaultBlockState().is(cable),

@@ -52,6 +52,8 @@ abstract class UltimineLimitMixin {
                 default -> stack.has(DataComponents.TOOL) ? base / 2 : 1;
             };
         }
-        return Math.min(base, maximum);
+        int capped = Math.min(base, maximum);
+        return net.neoforged.fml.ModList.get().isLoaded("apotheosis")
+                ? dev.gtoceum.core.integration.apotheosis.MiningAffix.chainLimit(stack, capped, maximum) : capped;
     }
 }

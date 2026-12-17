@@ -92,6 +92,10 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  gems:
+    sample: "Gem type (optional)"
+    any: "Any purity"
+    exclude: "Exclude matches"
   jei:
     research: "Technology research"
     tree: "View team research"
@@ -486,6 +490,7 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    gem_item_filter: "Apotheosis Gem Filter"
     barnarda_c_data_chip: "Barnarda C Data Chip"
     cell_component_16m: "16M ME Storage Component"
     cell_component_1m: "1M ME Storage Component"
@@ -614,3 +619,16 @@ config:
   jade:
     plugin_gtoceum_core:
       machine_readings: "Odyssey machine and ME power readings"
+affix:
+  "gtoceum_core:ultimine":
+    _value: "Far-reaching"
+    suffix: "of the Deep Cut"
+    desc: "Increases the Ultimine block limit by %s%%, up to the server limit."
+  "gtoceum_core:fluid":
+    _value: "Dowsing"
+    suffix: "of the Reservoir"
+    desc: "Mining ore restores %s operations to this chunk's bedrock fluid deposit, up to %s%% capacity."
+  "gtoceum_core:ore":
+    _value: "Prospecting"
+    suffix: "of the Deep Vein"
+    desc: "Mining ore restores %s operations to this chunk's bedrock ore deposit, up to %s%% capacity."

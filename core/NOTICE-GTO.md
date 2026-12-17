@@ -4,11 +4,13 @@ GTOCEuM Core's own code is licensed under the MIT License (`../LICENSE`, `META-I
 
 ## GTOCore
 
+The mining affixes under `data/gtoceum_core/apotheosis/affixes` adapt the numerical tables from GTOCore-Main `a5e871ef`, `data/apotheosis/affixes/{ftbu,bedrock_ore,bedrock_fluid_ore}.json`. They use the installed rarity names, current StepFunction bounds and a shared Placebo serializer. The GTOCore license and required notice below apply.
+
 Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 
 Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Noncommercial-1.0.0.txt`, <https://polyformproject.org/licenses/noncommercial/1.0.0>).
 
-- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, base reference revision `66e57625`. Inventory, cutting board, Ultimine and the new machine ports use `a5e871ef`. The flat and void dimensions adapt `data/gtocore/dimension/{flat,void}.json` with the vanilla Overworld height and void biome.
+- Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, base reference revision `66e57625`. Inventory, cutting board, Ultimine, Apotheosis mining affixes and gem filter, and the new machine ports use `a5e871ef`. The flat and void dimensions adapt `data/gtocore/dimension/{flat,void}.json` with the vanilla Overworld height and void biome.
 - Ported so far:
   - the elements, material flags, material icon sets, rarities, fluid storage keys, materials and tag prefixes;
   - the edits to GregTech's materials;

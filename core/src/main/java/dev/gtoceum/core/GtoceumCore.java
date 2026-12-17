@@ -70,6 +70,13 @@ public final class GtoceumCore {
         GTOTagPrefix.init();
         GTOCreativeModeTabs.init();
         GTOItems.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("apotheosis")) {
+            dev.gtoceum.core.integration.apotheosis.GemFilter.register(modBus);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,
+                    dev.gtoceum.core.integration.apotheosis.MiningAffix::mined);
+            modBus.addListener(FMLCommonSetupEvent.class, event ->
+                    event.enqueueWork(dev.gtoceum.core.integration.apotheosis.MiningAffix::register));
+        }
         WirelessReceivers.init();
         GTOBlocks.init();
         GTOFluids.init();

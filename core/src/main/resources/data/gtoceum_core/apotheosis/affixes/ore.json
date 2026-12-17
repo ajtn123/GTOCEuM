@@ -1,0 +1,29 @@
+{
+  "type": "gtoceum_core:mining",
+  "effect": "ore",
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 25
+    }
+  },
+  "values": {
+    "apotheosis:rare": {
+      "min": 5,
+      "max": 25,
+      "step": 5
+    },
+    "apotheosis:epic": {
+      "min": 25,
+      "max": 50,
+      "step": 5
+    },
+    "apotheosis:mythic": {
+      "min": 50,
+      "max": 75,
+      "step": 5
+    }
+  }
+}
