@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/isotopes/beryllium_target",
+    "layer1": "gtoceum_core:item/isotopes/beryllium_target_frame"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/isotopes/particle_source",
+    "layer1": "gtoceum_core:item/isotopes/particle_source_frame"
+  }
+}

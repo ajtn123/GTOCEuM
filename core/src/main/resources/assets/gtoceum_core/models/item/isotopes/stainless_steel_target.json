@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/isotopes/stainless_steel_target",
+    "layer1": "gtoceum_core:item/isotopes/stainless_steel_target_frame"
+  }
+}

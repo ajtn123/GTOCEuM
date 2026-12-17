@@ -195,9 +195,16 @@ def main():
             if 'Survival HUD with extra health, armor, toughness and absorption passed' not in text:
                 raise RuntimeError(f'Missing survival HUD checks in {output}')
             if shader and name == 'GridEast':
-                if (f'Using shaderpack: {shader.name}' not in text or 'Creating pipeline for dimension minecraft:overworld' not in text
-                        or any('[Iris/]' in line and '/ERROR]' in line for line in text.splitlines())):
+                if (f'Using shaderpack: {shader.name}' not in text
+                        or 'Creating pipeline for dimension minecraft:overworld' not in text):
                     raise RuntimeError(f'Iris failed to activate {shader.name} in {output}')
+                for line in text.splitlines():
+                    if '[Iris/' not in line or '/ERROR]' not in line:
+                        continue
+                    if 'Missing program minecraft:pipeline/entity_outline_blit in override list' in line:
+                        print('Iris used the vanilla entity outline pass')
+                    else:
+                        raise RuntimeError(f'Unexpected Iris error in {output}: {line[:240]}')
             if 'Loaded 21 container skins' not in text or 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'CozyUI+ container rules did not load in {output}')
             if 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text:

@@ -77,7 +77,8 @@ public final class Artwork {
         var image = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
         var art = new Artwork(image);
         try {
-            if (key.startsWith("item/")) art.part(key.substring(5));
+            if (key.startsWith("item/isotopes/")) art.isotope(key.substring("item/isotopes/".length()));
+            else if (key.startsWith("item/")) art.part(key.substring(5));
             else if (key.contains("/overlay_")) art.overlay(key);
             else art.panel(key);
         } finally {
@@ -114,6 +115,58 @@ public final class Artwork {
         box(blend(color, LIGHT, .35), x + 1, y + 1, w - 2, h - 2);
         box(blend(color, DARK, .65), x + 2, y + 2, w - 3, h - 3);
         box(color, x + 2, y + 2, w - 4, h - 4);
+    }
+
+    /** The neutral hardware uses its own layer, so a dark isotope cannot hide the rod ends or alignment marks. */
+    private void isotope(String name) {
+        boolean hardware = name.endsWith("_frame");
+        if (hardware) name = name.substring(0, name.length() - 6);
+        if (name.equals("breeder_rod")) {
+            g.rotate(-PI / 4, 16, 16);
+            if (!hardware) {
+                box(0x454545, 3, 12, 26, 8);
+                box(0xeeeeee, 4, 13, 24, 5);
+                box(0xffffff, 4, 13, 24, 2);
+            } else {
+                for (int x : new int[]{2, 24}) {
+                    frame(x, 11, 6, 10, STEEL);
+                    box(LIGHT, x + 1, 12, 4, 3);
+                }
+                box(0x94bfca, 8, 12, 16, 1);
+                box(0x57818f, 8, 19, 16, 1);
+            }
+            return;
+        }
+        if (!hardware) {
+            circle(0x737373, 16, 16, 9);
+            circle(0xfefefe, 16, 15, 8);
+            circle(0xffffff, 14, 13, 3);
+            return;
+        }
+        int frame = switch (name) {
+            case "beryllium_target" -> 0x87dfca;
+            case "stainless_steel_target" -> 0xbfd4e2;
+            case "zirconium_carbide_target" -> 0xf3af6d;
+            case "particle_source" -> 0xf9d357;
+            default -> throw new IllegalArgumentException(name);
+        };
+        if (name.equals("beryllium_target")) {
+            polygon(EDGE, 5, 10, 16, 3, 27, 10, 27, 22, 16, 29, 5, 22);
+            polygon(frame, 7, 11, 16, 5, 25, 11, 25, 21, 16, 27, 7, 21);
+        } else if (name.equals("stainless_steel_target")) {
+            frame(6, 6, 20, 20, frame);
+        } else if (name.equals("zirconium_carbide_target")) {
+            polygon(EDGE, 16, 2, 30, 16, 16, 30, 2, 16);
+            polygon(frame, 16, 4, 28, 16, 16, 28, 4, 16);
+        } else {
+            circle(EDGE, 16, 16, 11);
+            circle(frame, 16, 16, 10);
+            box(DARK, 3, 13, 26, 6);
+            box(LIGHT, 4, 14, 24, 2);
+        }
+        circle(DARK, 16, 16, 8);
+        g.setComposite(java.awt.AlphaComposite.Clear);
+        g.fillOval(10, 10, 12, 12);
     }
 
     private int accent(String id) {

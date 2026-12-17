@@ -337,10 +337,10 @@ def resources(ids, tags):
     # Preserve tint layers using the nearest installed material shapes.
     forms = {
         'gem': 'artificial_gem', 'gem_chipped': 'crystal_seed', 'gem_flawed': 'catalyst',
-        'plate': 'beryllium_target stainless_steel_target zirconium_carbide_target mxene',
+        'plate': 'mxene',
         'plate_double': 'carbon_fiber_mesh membrane_electrode', 'plate_dense': 'field_generator_casing',
         'ingot': 'motor_enclosure', 'ingot_double': 'piston_housing', 'rod': 'carbon_fiber',
-        'rod_long': 'breeder_rod', 'wire_fine': 'carbon_fibres', 'round': 'coin particle_source',
+        'wire_fine': 'carbon_fibres', 'round': 'coin',
         'lens': 'emitter_base sensor_casing', 'ring': 'pump_barrel', 'foil': 'curved_plate flake',
         'dust': 'milled', 'dust_small': 'nanites', 'dust_pure': 'mxene_precursor',
         'gear_small': 'superconductor_base', 'gear': 'target_base',
@@ -349,6 +349,12 @@ def resources(ids, tags):
         for name in names.split():
             out.json(RESOURCES / 'assets/gtceu/models/item/material_sets/dull' / f'{name}.json',
                      {'parent': f'gtceu:item/material_sets/dull/{parent}'})
+    # Keep the isotope tint on the payload, with an independent casing for each target material.
+    for name in ('beryllium_target', 'stainless_steel_target', 'zirconium_carbide_target', 'particle_source', 'breeder_rod'):
+        out.json(RESOURCES / 'assets/gtceu/models/item/material_sets/dull' / f'{name}.json',
+                 {'parent': f'{NS}:item/isotopes/{name}'})
+        out.json(models / 'isotopes' / f'{name}.json', {'parent': 'minecraft:item/generated',
+                 'textures': {'layer0': f'{NS}:item/isotopes/{name}', 'layer1': f'{NS}:item/isotopes/{name}_frame'}})
     # Keep established icons for utilities with a direct vanilla or GT equivalent.
     utilities = {'air_vent': 'minecraft:block/iron_trapdoor_bottom', 'steam_pump': 'gtceu:item/lv_electric_pump',
                  'heat_interface': 'minecraft:item/copper_ingot', 'heat_detector_cover': 'minecraft:item/comparator',

@@ -244,9 +244,19 @@ def check_jar():
     with ZipFile(jar) as artifact:
         required = {'META-INF/LICENSE', 'META-INF/NOTICE-GTO.md'}
         required.update('META-INF/LICENSES/' + p.name for p in (CORE / 'LICENSES').glob('*.txt'))
-        missing = required.difference(artifact.namelist())
+        entries = set(artifact.namelist())
+        missing = required - entries
         if missing:
             raise ValueError(f'Missing license files in {jar.name}: {sorted(missing)}')
+        if any(entry.startswith("dev/gtoceum/artwork/") for entry in entries):
+            raise ValueError("Build-only artwork classes leaked into the runtime JAR")
+        with ZipFile(CORE / 'build/generated/artwork/odyssey.zip') as art:
+            sprites = {name for name in art.namelist() if name.endswith('.png')}
+            animations = {name for name in art.namelist() if name.endswith('.png.mcmeta')}
+            missing = (sprites | animations) - entries
+            if not sprites or not animations or missing:
+                raise ValueError(f'Incomplete generated art in {jar.name}: {sorted(missing)[:5]}')
+            print(f'Packaged {len(sprites)} generated sprites and {len(animations)} animation definitions')
 
 
 def check_verification(report, xml, selected, pack):

@@ -4,6 +4,8 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.item.TagPrefixItem;
+import com.gregtechceu.gtceu.client.color.GTItemTints;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
@@ -42,11 +44,11 @@ final class ArtworkScreen extends Screen {
                 TagPrefix.dustSmall, TagPrefix.dustTiny)) stacks.add(ChemicalHelper.get(prefix, GTOMaterials.Cosmic));
         add("microcosm");
         add("atomic_archives");
-        stacks.add(ChemicalHelper.get(GTOTagPrefix.PARTICLE_SOURCE, GTOMaterials.Californium252Source));
+        addIsotope(ChemicalHelper.get(GTOTagPrefix.PARTICLE_SOURCE, GTOMaterials.Californium252Source));
         for (var prefix : List.of(GTOTagPrefix.EXCITED_BERYLLIUM_TARGET, GTOTagPrefix.EXCITED_STAINLESS_STEEL_TARGET,
-                GTOTagPrefix.EXCITED_ZIRCONIUM_CARBIDE_TARGET)) stacks.add(ChemicalHelper.get(prefix, GTMaterials.Uranium235));
-        stacks.add(ChemicalHelper.get(GTOTagPrefix.BREEDER_ROD, GTMaterials.Thorium));
-        stacks.add(ChemicalHelper.get(GTOTagPrefix.DEPLETED_BREEDER_ROD, GTMaterials.Thorium));
+                GTOTagPrefix.EXCITED_ZIRCONIUM_CARBIDE_TARGET)) addIsotope(ChemicalHelper.get(prefix, GTMaterials.Uranium235));
+        addIsotope(ChemicalHelper.get(GTOTagPrefix.BREEDER_ROD, GTMaterials.Thorium));
+        addIsotope(ChemicalHelper.get(GTOTagPrefix.DEPLETED_BREEDER_ROD, GTMaterials.Thorium));
         for (var id : List.of("bioware_processor", "optical_assembly", "cosmic_computer", "supracausal_mainframe",
                 "advanced_fusion_coil", "fission_fuel_component")) add(id);
         stacks.add(ChemicalHelper.get(TagPrefix.ingot, GTOMaterials.Infinity));
@@ -71,6 +73,14 @@ final class ArtworkScreen extends Screen {
             }
         }
         GtoceumCore.LOGGER.info("All 33 effects and machine models resolved in three display contexts");
+    }
+
+    private void addIsotope(ItemStack stack) {
+        var tint = GTItemTints.get(stack.getItem());
+        if (!(stack.getItem() instanceof TagPrefixItem item) || tint == null
+                || tint.getColor(stack, 0) != item.material.getLayerARGB(0) || tint.getColor(stack, 1) != -1)
+            throw new AssertionError("Expected a tinted isotope and uncolored housing for " + stack);
+        stacks.add(stack);
     }
 
     private void add(String id) {

@@ -1049,6 +1049,11 @@ src/main/resources/assets/gtoceum_core/models/item/insulation_wire_assembly.json
 src/main/resources/assets/gtoceum_core/models/item/inverter.json
 src/main/resources/assets/gtoceum_core/models/item/iron_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/iron_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/isotopes/beryllium_target.json
+src/main/resources/assets/gtoceum_core/models/item/isotopes/breeder_rod.json
+src/main/resources/assets/gtoceum_core/models/item/isotopes/particle_source.json
+src/main/resources/assets/gtoceum_core/models/item/isotopes/stainless_steel_target.json
+src/main/resources/assets/gtoceum_core/models/item/isotopes/zirconium_carbide_target.json
 src/main/resources/assets/gtoceum_core/models/item/iv_drone.json
 src/main/resources/assets/gtoceum_core/models/item/kevlar_fiber.json
 src/main/resources/assets/gtoceum_core/models/item/kinetic_matter.json
