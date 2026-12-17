@@ -9,9 +9,11 @@ import struct
 import subprocess
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 from workflow import GRADLE, LOGS, ROOT
+from compat_packs import prepare as prepare_compat_packs
 
 
 def detector_chapter(work):
@@ -63,7 +65,15 @@ def main():
     parser = argparse.ArgumentParser(prog='dev.ps1 verify-logins')
     parser.add_argument('--1080p', dest='full_hd', action='store_true', help='Capture 1920×1080 at GUI scales 3 and 4')
     parser.add_argument('--better-p2p', action='store_true', help='Test the optional local Better P2P JAR on both sides')
+    parser.add_argument('--shader', type=Path, help='Use a local shader ZIP at default settings on GridEast only')
     flags = parser.parse_args()
+    shader = flags.shader
+    if shader:
+        if not shader.is_file() or shader.suffix.lower() != '.zip':
+            parser.error('--shader needs a local shader pack ZIP')
+        with zipfile.ZipFile(shader) as archive:
+            if not any(path.startswith('shaders/') for path in archive.namelist()):
+                parser.error('Missing shaders/ at the root of the shader pack')
     full_hd = flags.full_hd
     addon = None
     if flags.better_p2p:
@@ -88,6 +98,7 @@ def main():
             work = root / name / kind
             for folder in ('mods', 'config'):
                 shutil.copytree(profile / kind / folder, work / folder)
+            prepare_compat_packs(work, kind)
             if addon:
                 shutil.copyfile(addon, work / 'mods' / addon.name)
                 args = [*args, f'-PbetterP2pTestJar={addon}']
@@ -99,6 +110,11 @@ def main():
                     'level-seed=271828\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\npause-when-empty-seconds=-1\n')
             else:
                 shutil.copytree(profile / 'client/resourcepacks', work / 'resourcepacks')
+                if shader and name == 'GridEast':
+                    (work / 'shaderpacks').mkdir(exist_ok=True)
+                    shutil.copyfile(shader, work / 'shaderpacks' / shader.name)
+                    (work / 'config/iris.properties').write_text(
+                        f'shaderPack={shader.name}\nenableShaders=true\n', encoding='utf-8')
                 if name == 'GridWest':
                     (work / 'config/gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
                 (work / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
@@ -158,11 +174,14 @@ def main():
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
             for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'grid-map',
+                         'item-effects', 'item-effects-next', 'survival-hud',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
                 suffix = ('-p2p' if addon and menu != 'better-p2p' else '') + ('-1080p' if full_hd else '')
+                if shader and name == 'GridEast':
+                    suffix += '-shader'
                 if full_hd:
                     with capture.open('rb') as png:
                         width, height = struct.unpack('>II', png.read(24)[16:24])
@@ -171,11 +190,25 @@ def main():
                 shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
             output = LOGS / f'{prefix}-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
+            if 'Survival HUD with extra health, armor, toughness and absorption passed' not in text:
+                raise RuntimeError(f'Missing survival HUD checks in {output}')
+            if shader and name == 'GridEast':
+                if (f'Using shaderpack: {shader.name}' not in text or 'Creating pipeline for dimension minecraft:overworld' not in text
+                        or any('[Iris/]' in line and '/ERROR]' in line for line in text.splitlines())):
+                    raise RuntimeError(f'Iris failed to activate {shader.name} in {output}')
             if 'Loaded 21 container skins' not in text or 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'CozyUI+ container rules did not load in {output}')
             if 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text:
                 raise RuntimeError(f'Missing CozyUI Sequent overlay in {output}')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
+            if ('BetterF3, global resources and bilingual Jade and fluid names passed' not in text
+                    or 'Patchouli JEI recipe and usage shortcuts passed' not in text):
+                raise RuntimeError(f'Missing compatibility checks in {output}')
+            if 'All 33 effects and machine models resolved in three display contexts' not in text:
+                raise RuntimeError(f'Missing item render checks in {output}')
+            if (root / name / 'client/screenshots/item-effects.png').read_bytes() == (
+                    root / name / 'client/screenshots/item-effects-next.png').read_bytes():
+                raise RuntimeError(f'Animated items did not advance in {output}')
             if 'JEI quest input and output link passed' not in text:
                 raise RuntimeError(f'Missing JEI quest link check in {output}')
             if 'Grid and dimension-aware map pins passed' not in text:

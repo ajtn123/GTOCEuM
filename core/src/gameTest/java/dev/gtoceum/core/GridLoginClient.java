@@ -34,6 +34,28 @@ public final class GridLoginClient {
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
     private static int skinIndex, skinTicks, deathTicks;
     private static boolean rejoinExpected;
+    private static int hudTicks;
+
+    private static boolean checkingHud(Minecraft mc) {
+        if (attempts != 1 || hudTicks >= 40) return false;
+        if (mc.screen != null || mc.player == null || mc.level == null) return true;
+        var player = mc.player;
+        player.setYRot(0);
+        player.setXRot(2);
+        if (++hudTicks < 40) return true;
+        var target = new net.minecraft.core.BlockPos(player.getBlockX(), 201, 52);
+        if (player.isCreative() || player.isSpectator() || player.getHealth() <= 40 || player.getArmorValue() != 28
+                || player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS) != 16
+                || player.getAbsorptionAmount() != 26 || !net.neoforged.fml.ModList.get().isLoaded("overflowingbars")
+                || !mc.level.getBlockState(target).is(com.gregtechceu.gtceu.common.data.GTMachines.MACERATOR[
+                        com.gregtechceu.gtceu.api.GTValues.HV].get().getBlock()))
+            throw new AssertionError("Missing survival HUD attributes or GT machine at " + target + " / "
+                    + player.getHealth() + ", " + player.getArmorValue() + ", " + player.getAbsorptionAmount());
+        capture(mc, "survival-hud");
+        GtoceumCore.LOGGER.info("Survival HUD with extra health, armor, toughness and absorption passed");
+        return true;
+    }
+
 
     private static boolean checkingSkins(Minecraft mc) {
         if (attempts != 1 || pauseTicks < 45 || skinIndex >= SkinFixture.BLOCKS.size()) return false;
@@ -205,8 +227,8 @@ public final class GridLoginClient {
             return;
         }
         deathTicks = 0;
-        if (mc.getOverlay() != null || checkingMenu(mc) || checkingSkins(mc)
-                || (pauseTicks == 45 && MapScreens.tick(mc, attempts))) return;
+        if (mc.getOverlay() != null || checkingMenu(mc) || (pauseTicks == 45 && checkingHud(mc)) || checkingSkins(mc)
+                || (pauseTicks == 45 && (MapScreens.tick(mc, attempts) || ArtworkScreen.tick(mc, attempts)))) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {
                 String action = cellStep == 0 ? appeng.api.features.HotkeyAction.PORTABLE_ITEM_CELL

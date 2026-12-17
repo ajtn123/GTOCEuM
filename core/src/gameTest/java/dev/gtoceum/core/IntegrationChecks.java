@@ -43,6 +43,31 @@ final class IntegrationChecks {
                 && board.getStoredItem().isEmpty(), "Cutting did not consume onion");
     }
 
+    static void cooking(GameTestHelper helper) {
+        var pos = new BlockPos(2, 2, 1);
+        var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var level = helper.getLevel();
+        helper.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
+        helper.setBlock(pos, net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                net.minecraft.resources.Identifier.parse("farmersdelight:cooking_pot")));
+        var pot = (vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity)
+                level.getBlockEntity(helper.absolutePos(pos));
+        var rice = items.getValue(net.minecraft.resources.Identifier.parse("farmersdelight:rice"));
+        var cooked = items.getValue(net.minecraft.resources.Identifier.parse("farmersdelight:cooked_rice"));
+        var inventory = pot.getInventory();
+        inventory.set(0, net.neoforged.neoforge.transfer.item.ItemResource.of(rice.getDefaultInstance()), 1);
+        inventory.set(7, net.neoforged.neoforge.transfer.item.ItemResource.of(
+                net.minecraft.world.item.Items.BOWL.getDefaultInstance()), 1);
+        for (int tick = 0; tick < 101; tick++) {
+            vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity.cookingTick(
+                    level, pot.getBlockPos(), pot.getBlockState(), pot);
+        }
+        helper.assertTrue(inventory.getAmountAsInt(0) == 0 && inventory.getAmountAsInt(8) == 1
+                && inventory.getResource(8).toStack(1).is(cooked), "Rice did not cook and serve in a heated cooking pot");
+        pot.clearContent();
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+    }
+
     static void ultimine(GameTestHelper helper) {
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(helper.getLevel(),
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Area-Tester"));

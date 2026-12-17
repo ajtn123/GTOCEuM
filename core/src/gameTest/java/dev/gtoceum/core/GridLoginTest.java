@@ -38,6 +38,7 @@ public final class GridLoginTest {
     private static final Map<UUID, AutomationFixture> automation = new LinkedHashMap<>();
     private static int recovered, reading;
     private static DeathLifecycle deaths;
+    private static final java.util.Map<java.util.UUID, HudFixture> hud = new java.util.HashMap<>();
     private static dev.gtoceum.core.ae.LivePermissions permissions;
     private static java.util.concurrent.CompletableFuture<Void> reloading;
 
@@ -45,6 +46,7 @@ public final class GridLoginTest {
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (!Boolean.getBoolean("gtoceum.verify.logins")) return;
         var player = event.getEntity();
+        ExternalPacks.server(player.level().getServer());
         screens.put(player.getUUID(), 0);
         int count = visits.merge(player.getUUID(), 1, Integer::sum);
         GtoceumCore.LOGGER.info("Grid login {} visit {}", player.getUUID(), count);
@@ -86,6 +88,7 @@ public final class GridLoginTest {
                 }
             }
             player.teleportTo(base + .5, 200, 48.5);
+            hud.put(player.getUUID(), HudFixture.setup(level, player, base));
             automation.put(player.getUUID(), new AutomationFixture((net.minecraft.server.level.ServerPlayer) player, base));
             int x = 20 + visits.size();
             level.setChunkForced(x, 20, true);
@@ -135,6 +138,8 @@ public final class GridLoginTest {
                 instanceof appeng.menu.me.common.MEStorageMenu menu)) return;
         var player = event.getEntity();
         var id = player.getUUID();
+        var restore = hud.remove(id);
+        if (restore != null) restore.apply(player);
         if (menu.getType() == appeng.menu.me.items.CraftingTermMenu.TYPE) {
             if (!screens.replace(id, 3, 4)) screens.replace(id, 6, 7);
             return;

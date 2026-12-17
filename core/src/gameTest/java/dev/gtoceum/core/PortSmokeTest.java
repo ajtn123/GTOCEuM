@@ -116,6 +116,8 @@ public final class PortSmokeTest {
         }
 
         checkLegacyData(helper, level);
+        if (ModList.get().isLoaded("ftbfiltersystem") && ModList.get().isLoaded("ftbquests"))
+            SmartFilterCheck.check(helper);
         if (ModList.get().isLoaded("corpse")) DeathHistoryTest.check(helper);
         if (ModList.get().isLoaded("inventoryessentials")) IntegrationChecks.inventory(helper);
         if (ModList.get().isLoaded("farmersdelight")) IntegrationChecks.cutting(helper);
@@ -575,6 +577,7 @@ public final class PortSmokeTest {
     // The pinned mods' pre-26.1 data files that LegacyDataFixes upgrades.
     private static void checkLegacyData(GameTestHelper helper, ServerLevel level) {
         var server = level.getServer();
+        ReplacementRecipes.check(helper);
         if (ModList.get().isLoaded("world_of_silence")) {
             var recipes = server.getRecipeManager();
             helper.assertFalse(recipes.byKey(ResourceKey.create(Registries.RECIPE,

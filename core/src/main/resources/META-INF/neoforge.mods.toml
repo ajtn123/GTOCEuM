@@ -15,6 +15,18 @@ config = "gtoceum_core.jei.mixins.json"
 requiredMods = ["jei"]
 
 [[mixins]]
+config = "gtoceum_core.iris.mixins.json"
+requiredMods = ["iris"]
+
+[[mixins]]
+config = "gtoceum_core.betterf3.mixins.json"
+requiredMods = ["betterf3"]
+
+[[mixins]]
+config = "gtoceum_core.patchouli.mixins.json"
+requiredMods = ["patchouli", "jei"]
+
+[[mixins]]
 config = "gtoceum_core.space.mixins.json"
 requiredMods = ["stellaris"]
 

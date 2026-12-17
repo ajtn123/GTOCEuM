@@ -36,6 +36,7 @@ final class DeathLifecycle {
         previousKeep = player.level().getGameRules().get(GameRules.KEEP_INVENTORY);
         belt.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(Items.IRON_PICKAXE.getDefaultInstance())));
         BeltAttachment.get(player).setContents(belt.copy());
+        FoodLifecycle.eat(player);
         expected = equipment(player);
         verifyEquipment(player);
         die(player);
@@ -110,6 +111,7 @@ final class DeathLifecycle {
             die(player);
             return false;
         }
+        FoodLifecycle.respawn(player);
         if (!equipment(player).isEmpty()) throw new AssertionError("Duplicated equipment on respawn");
         player.level().getGameRules().set(GameRules.KEEP_INVENTORY, previousKeep, server);
         GtoceumCore.LOGGER.info("Both respawns passed with Curios, Tool Belt, inventory and Corpse");
