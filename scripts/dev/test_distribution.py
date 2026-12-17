@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
+import json
 from pathlib import Path
+from zipfile import ZipFile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -47,6 +49,30 @@ class DistributionTests(unittest.TestCase):
         for key in ('mods/../saves/world', 'saves/world', '/mods/test.jar', 'mods/C:/file'):
             with self.assertRaises(ValueError):
                 distribution.managed_path(Path('client'), key)
+
+    def test_launcher_downloads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pins = []
+            for name, host in [('a.jar', 'cdn.modrinth.com'), ('b.jar', 'edge.forgecdn.net')]:
+                pins.append(dict(Folder='mods', Name=name, Url=f'https://{host}/{name}'))
+                put(root, 'client/mods/' + name, b'client')
+            put(root, 'downloads.json', json.dumps(pins).encode())
+            put(root, 'client/mods/local.jar', b'local')
+            put(root, 'server/mods/server.jar', b'server')
+            for side in ('prism', 'modrinth'):
+                output = root / 'test.zip'
+                distribution.export(root, output, side)
+                with ZipFile(output) as archive:
+                    index = json.loads(archive.read('modrinth.index.json'))
+                    paths = [item['path'] for item in index['files']]
+                    if side == 'prism':
+                        self.assertEqual(paths, ['mods/a.jar', 'mods/b.jar'])
+                        self.assertEqual(set(archive.namelist()), {'modrinth.index.json', 'overrides/mods/local.jar'})
+                    else:
+                        self.assertEqual(paths, ['mods/a.jar'])
+                        self.assertIn('client-overrides/mods/b.jar', archive.namelist())
+                        self.assertIn('server-overrides/mods/server.jar', archive.namelist())
 
     def test_play_profiles(self):
         def stage(root, package):

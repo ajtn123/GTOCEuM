@@ -139,6 +139,10 @@ if (-not $SkipLocalMods) {
 }
 
 $activePins = $mods | Where-Object { -not $replacedPins.ContainsKey($_.Metafile) }
+if ($CleanRoot) {
+    # Keep verified source URLs outside the game directories for launcher exports.
+    ConvertTo-Json -InputObject @($activePins) | Set-Content -LiteralPath (Join-Path $runRoot 'downloads.json') -Encoding utf8
+}
 $failures = $activePins | ForEach-Object -Parallel {
     $mod = $_
     $target = Join-Path $using:cache $mod.Hash

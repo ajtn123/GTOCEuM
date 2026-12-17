@@ -102,18 +102,18 @@ def add(archive, key, src):
     archive.write(src, key, compress_type=compression)
 
 
-def modrinth(archive, directory):
+def modrinth(archive, directory, *, prism=False):
     meta = tomllib.loads((PACK / 'pack.toml').read_text(encoding='utf-8'))
     index = dict(formatVersion=1, game='minecraft', name=meta['name'], versionId=meta['version'],
                  dependencies=meta['versions'], files=[])
     pins = {}
-    for folder in sorted(BINARY_DIRS):
-        for pin in (PACK / folder).glob('*.pw.toml'):
-            spec = tomllib.loads(pin.read_text(encoding='utf-8'))
-            url = spec['download'].get('url', '')
-            if urlsplit(url).hostname == 'cdn.modrinth.com' and url.startswith('https://'):
-                pins[folder + '/' + spec['filename']] = url
-    client, server = files(directory / 'client'), files(directory / 'server')
+    for pin in json.loads((directory / 'downloads.json').read_text(encoding='utf-8')):
+        # Prism accepts external downloads with a trust prompt. Keep the .mrpack Modrinth-only.
+        url = pin['Url']
+        if prism or urlsplit(url).hostname == 'cdn.modrinth.com':
+            pins[pin['Folder'] + '/' + pin['Name']] = url
+    client = files(directory / 'client')
+    server = {} if prism else files(directory / 'server')
     for key in sorted(client.keys() | server.keys()):
         src = client.get(key) or server[key]
         if key in client and key in server and digest(src) != digest(server[key]):
@@ -125,8 +125,7 @@ def modrinth(archive, directory):
             index['files'].append(dict(path=key, hashes=hashes, env=env,
                                        downloads=[pins[key]], fileSize=src.stat().st_size))
         else:
-            # Local builds and non-Modrinth files stay in the personal archive.
-            prefix = 'server-' if key not in client else 'client-' if key not in server else ''
+            prefix = '' if prism else 'server-' if key not in client else 'client-' if key not in server else ''
             add(archive, prefix + 'overrides/' + key, src)
     archive.writestr('modrinth.index.json', json.dumps(index, indent=2), compress_type=ZIP_DEFLATED)
 
@@ -137,8 +136,8 @@ def export(directory, output, side):
         pending = Path(stream.name)
     try:
         with ZipFile(pending, 'w') as archive:
-            if side == 'modrinth':
-                modrinth(archive, directory)
+            if side in ('modrinth', 'prism'):
+                modrinth(archive, directory, prism=side == 'prism')
             else:
                 for key, src in files(directory / side).items():
                     add(archive, key, src)
@@ -154,8 +153,9 @@ def run(args):
         directory = Path(tmp) / 'run'
         stage(directory, args.command == 'pack')
         if args.command == 'pack':
-            side = 'modrinth' if args.modrinth else 'server' if args.server else 'client'
-            names = {'client': 'pack.zip', 'server': 'pack-server.zip', 'modrinth': 'pack.mrpack'}
+            side = args.target
+            names = {'prism': 'pack.zip', 'client': 'pack-full.zip',
+                     'server': 'pack-server.zip', 'modrinth': 'pack.mrpack'}
             export(directory, ROOT / names[side], side)
             return
         profile = Path(tempfile.mkdtemp(prefix='play-fresh-', dir=LOCAL)) if args.fresh else LOCAL / 'play-modern'

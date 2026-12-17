@@ -8,9 +8,10 @@ Run `.\dev.ps1 play` to refresh the local runtime mods and launch Gradle's `runC
 
 The persistent profile is `local/play-modern/client/`. Each `.\dev.ps1 play --fresh` creates a new `local/play-fresh-*/client/` and prints the path. Saves stay in their original profiles, including older `local/pack-runs/` instances. Existing options and Iris settings are preserved. Other defaults update only while they match the previous managed copy. The launcher refreshes pack binaries at their managed paths and removes obsolete managed binaries only if unchanged.
 
-All three export commands build from clean staging directories and write to the repository root. They include the compiled core and omit personal saves, logs and settings.
+All export commands build from clean staging directories and write to the repository root. They include the compiled core and omit personal saves, logs and settings.
 
-- Extract `.\dev.ps1 pack` output `pack.zip` into a Minecraft 26.1.2 client instance with NeoForge 26.1.2.130 installed.
+- Import `pack.zip` from `.\dev.ps1 pack` through [Prism Launcher → Add Instance → Import](https://prismlauncher.org/wiki/help-pages/zip-import/). Prism reads `modrinth.index.json` and downloads pinned mods, resource packs and shaders. Review the external download prompt for `edge.forgecdn.net`. The ZIP embeds local builds and pack settings under `overrides/`. Keep the ZIP intact during import.
+- Extract `.\dev.ps1 pack --full` output `pack-full.zip` into a Minecraft 26.1.2 client instance with NeoForge 26.1.2.130 installed.
 - Extract `.\dev.ps1 pack --server` output `pack-server.zip` into a matching NeoForge server installation. Install the server and handle its EULA separately.
 - Import `pack.mrpack` from `.\dev.ps1 pack --modrinth` into a compatible launcher. The index references pinned Modrinth downloads. Overrides contain local builds, other dependencies and configuration.
 

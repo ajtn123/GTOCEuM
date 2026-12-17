@@ -331,8 +331,14 @@ def main():
             parser.add_argument('--fresh', action='store_true', help='Create a separate clean profile, keeping existing saves')
         else:
             targets = parser.add_mutually_exclusive_group()
-            targets.add_argument('--server', action='store_true', help='Build the dedicated server files ZIP')
-            targets.add_argument('--modrinth', action='store_true', help='Build the launcher-importable .mrpack')
+            parser.set_defaults(target='prism')
+            parser.description = 'Build pack.zip for Prism Launcher import by default.'
+            targets.add_argument('--full', dest='target', action='store_const', const='client',
+                                 help='Include downloadable client files in pack-full.zip')
+            targets.add_argument('--server', dest='target', action='store_const', const='server',
+                                 help='Build the dedicated server files ZIP')
+            targets.add_argument('--modrinth', dest='target', action='store_const', const='modrinth',
+                                 help='Build the launcher-importable .mrpack')
         return run(parser.parse_args(args))
     if command == 'build-all':
         parser.parse_args(args)
