@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/magic_core"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/magic_core_active"
+    }
+  }
+}

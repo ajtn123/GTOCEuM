@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/fission_cooler_component"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/fission_cooler_component_active"
+    }
+  }
+}

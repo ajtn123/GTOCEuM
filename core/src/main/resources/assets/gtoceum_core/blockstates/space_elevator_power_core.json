@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/space_elevator_power_core"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/space_elevator_power_core_active"
+    }
+  }
+}

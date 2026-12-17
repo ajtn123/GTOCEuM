@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/cube_2_layer/all",
+  "textures": {
+    "bot_all": "gtoceum_core:block/panels/space_elevator_power_module_5",
+    "top_all": "gtoceum_core:block/panels/space_elevator_power_module_5_bloom"
+  }
+}

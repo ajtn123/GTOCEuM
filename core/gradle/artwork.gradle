@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: MIT
+// Generate the original sprite set at build time, without shipping an image library or client renderer.
+sourceSets { artwork }
+def root = file('src/main/resources/assets/gtoceum_core')
+def models = fileTree(root) { include 'models/**/*.json' }
+def fluids = file('src/artwork/fluids.txt')
+def sprites = layout.buildDirectory.file('generated/artwork/odyssey.zip')
+def artworkTask = tasks.register('generateArtwork', JavaExec) {
+    classpath = sourceSets.artwork.runtimeClasspath
+    mainClass = 'dev.gtoceum.artwork.Artwork'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    jvmArgs '-Djava.awt.headless=true'
+    inputs.file(fluids)
+    inputs.files(models, fileTree(root) { include 'textures/**/*.png' }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(sprites)
+    doFirst {
+        def index = new TreeSet<String>()
+        def parser = new groovy.json.JsonSlurper()
+        models.each { file ->
+            def model = parser.parse(file)
+            for (map in [model.textures, model.texture_overrides]) {
+                map?.values()?.each { value ->
+                    if (value instanceof String && value.startsWith('gtoceum_core:')) {
+                        def path = value.substring('gtoceum_core:'.length())
+                        index.add(path)
+                    }
+                }
+            }
+        }
+        // The fluid registry requests flowing textures and material sprites without item model entries.
+        def stills = index.findAll { it.startsWith('block/fluid/') }
+        stills.each { name ->
+            index.add(name.endsWith('_still') ? name.replaceFirst(/_still$/, '_flowing') : name + '_flow')
+        }
+        index.addAll(fluids.readLines('UTF-8'))
+        // A checked-in sprite always wins. Higher-priority player resource packs still work.
+        index.removeIf { new File(root, "textures/${it}.png").isFile() }
+        def manifest = new File(temporaryDir, 'textures.txt')
+        manifest.setText(index.join('\n'), 'UTF-8')
+        args manifest.absolutePath, sprites.get().asFile.absolutePath
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn artworkTask
+    from(sprites.map { zipTree(it) })
+}

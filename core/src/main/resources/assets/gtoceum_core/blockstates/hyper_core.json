@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/hyper_core"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/hyper_core_active"
+    }
+  }
+}

@@ -124,6 +124,8 @@ def add_import(text, line):
 
 
 def port_material_file(text):
+    # Preserve the dark material color without applying it twice to the cosmic star overlay.
+    text = text.replace('.iconSet(COSMIC)', '.secondaryColor(0xfefeff)\n                .iconSet(COSMIC)')
     text = text.replace('GTToolType.BUZZSAW,', 'GTToolType.BUZZSAW_LV,')
     # Outside comments only
     text = re.sub(r'^((?:(?!//).)*)\.iconSet\(new MaterialIconSet\("(\w+)"\)\)',
@@ -168,6 +170,7 @@ def port_material_file(text):
 
 
 def main():
+    fluids = set()
     for path, changes in FILES.items():
         text = (GTO / path).read_text(encoding='utf-8').replace('\r\n', '\n')
         text = port_common(text)
@@ -179,10 +182,16 @@ def main():
             text = port_materials_index(text)
         elif '/material/Material' in path or path.endswith('MagicMaterial.java'):
             text = port_material_file(text)
+            for name, body in re.findall(r'\bmaterial\("([^"]+)"([^;]*?\.customStill\(\))', text):
+                suffix = '_plasma' if '.plasma(' in body else ''
+                fluids.add(f'block/fluids/fluid.{name}{suffix}')
         out = OUT / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(header(path, changes) + text, encoding='utf-8', newline='\n')
         print(out)
+    manifest = pathlib.Path(sys.argv[2]) / 'src/artwork/fluids.txt'
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(''.join(f'{name}\n' for name in sorted(fluids)), encoding='utf-8', newline='\n')
 
 
 main()

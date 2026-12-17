@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/effects/cosmic_base/rod",
+    "layer1": "gtoceum_core:item/effects/cosmic/rod"
+  }
+}

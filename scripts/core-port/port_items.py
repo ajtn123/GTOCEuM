@@ -313,7 +313,36 @@ def resources(ids, tags):
     definitions = RESOURCES / 'assets' / NS / 'items'
     out = Outputs(CORE, 'port_items')
     ported = set(ids)
-    # Temporary icons until upstream texture permissions are settled.
+    # The sprite compiler draws these in-house. Keep definitions here with the other generated items.
+    effects = {'neutron_coin', 'cosmic_singularity', 'entangled_singularity',
+               'eternity_catalyst', 'infinity_catalyst', 'spacetime_catalyst'}
+    effects.update(f'combined_singularity_{index}' for index in range(16))
+    if effects - ported:
+        raise ValueError(f'Unregistered effect items: {sorted(effects - ported)}')
+    # GT resolves the material family before its parent and supplies material tint on layer zero.
+    for form in ('dust', 'dust_small', 'dust_tiny', 'ingot', 'foil', 'nugget', 'plate', 'plate_double',
+                 'rod', 'rod_long', 'wire_fine'):
+        out.json(models / 'material_sets/cosmic' / f'{form}.json', {
+            'parent': 'minecraft:item/generated', 'textures': {
+                'layer0': f'{NS}:item/effects/cosmic_base/{form}',
+                'layer1': f'{NS}:item/effects/cosmic/{form}'}})
+    # GT resolves a prefix not supplied by its material family against the root dull icon set.
+    # Preserve tint layers using the nearest installed material shapes.
+    forms = {
+        'gem': 'artificial_gem', 'gem_chipped': 'crystal_seed', 'gem_flawed': 'catalyst',
+        'plate': 'beryllium_target stainless_steel_target zirconium_carbide_target mxene',
+        'plate_double': 'carbon_fiber_mesh membrane_electrode', 'plate_dense': 'field_generator_casing',
+        'ingot': 'motor_enclosure', 'ingot_double': 'piston_housing', 'rod': 'carbon_fiber',
+        'rod_long': 'breeder_rod', 'wire_fine': 'carbon_fibres', 'round': 'coin particle_source',
+        'lens': 'emitter_base sensor_casing', 'ring': 'pump_barrel', 'foil': 'curved_plate flake',
+        'dust': 'milled', 'dust_small': 'nanites', 'dust_pure': 'mxene_precursor',
+        'gear_small': 'superconductor_base', 'gear': 'target_base',
+    }
+    for parent, names in forms.items():
+        for name in names.split():
+            out.json(RESOURCES / 'assets/gtceu/models/item/material_sets/dull' / f'{name}.json',
+                     {'parent': f'gtceu:item/material_sets/dull/{parent}'})
+    # Keep established icons for utilities with a direct vanilla or GT equivalent.
     utilities = {'air_vent': 'minecraft:block/iron_trapdoor_bottom', 'steam_pump': 'gtceu:item/lv_electric_pump',
                  'heat_interface': 'minecraft:item/copper_ingot', 'heat_detector_cover': 'minecraft:item/comparator',
                  'grass_harvester': 'minecraft:item/iron_hoe', 'cover_inspector': 'minecraft:item/spyglass'}
@@ -366,10 +395,11 @@ def resources(ids, tags):
             out.json(definitions / f'{item_id}.json',
                      {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
             continue
-        if item_id in ('infinity_catalyst', 'infinity_singularity'):
-            icon = 'nether_star' if item_id == 'infinity_catalyst' else 'ender_eye'
+        if item_id in effects:
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
+                     'textures': {'layer0': f'{NS}:item/effects/{item_id}'}})
             out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'minecraft:item/{icon}'}})
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
             continue
         if '_industrial_components_' in item_id:
             kind, size = item_id.split('_industrial_components_')
@@ -384,7 +414,12 @@ def resources(ids, tags):
             continue
         model = GTO_GENERATED / 'assets/gtocore/models/item' / f'{item_id}.json'
         if not model.exists():
-            continue  # a hand-made GTOCore model, which waits for GTO's answer about its assets
+            # No upstream hand-authored model or art is needed for a local inventory sprite.
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
+                     'textures': {'layer0': f'{NS}:item/{item_id}'}})
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
+            continue
         text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
         if item_id == 'tier_0_heart':
             text = text.replace(f'{NS}:item/organ/part/heart/tier0', 'minecraft:item/heart_of_the_sea')

@@ -18,6 +18,7 @@ sourceSets {
 }
 
 apply from: 'gradle/dependencies.gradle'
+apply from: 'gradle/artwork.gradle'
 
 neoForge {
     version = neo_version

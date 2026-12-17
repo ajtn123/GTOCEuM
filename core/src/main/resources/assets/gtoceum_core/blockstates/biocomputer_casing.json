@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/biocomputer_casing"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/biocomputer_casing_active"
+    }
+  }
+}

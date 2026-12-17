@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/spacetime_continuum_ripper"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/spacetime_continuum_ripper_active"
+    }
+  }
+}

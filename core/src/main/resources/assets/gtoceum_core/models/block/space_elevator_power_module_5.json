@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtoceum_core:block/panels/space_elevator_power_module_5"
+  }
+}

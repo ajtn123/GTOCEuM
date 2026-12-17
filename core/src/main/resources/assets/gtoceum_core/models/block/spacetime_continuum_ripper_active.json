@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/cube_2_layer/all",
+  "textures": {
+    "bot_all": "gtoceum_core:block/panels/spacetime_continuum_ripper",
+    "top_all": "gtoceum_core:block/panels/spacetime_continuum_ripper_bloom"
+  }
+}

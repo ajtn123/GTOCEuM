@@ -6,8 +6,7 @@
 // - Moved from com.gtocore to dev.gtoceum.core.
 // - Icon sets are registered through GTOCEuM Core's registrate. GTOCore's names, including their spelling, are kept.
 // - Declares spacetime and bedrockium, which GTOCore's MaterialA creates inline.
-// - The custom item renderers (halo, cosmic, stereoscopic, translucent, spin) and the shader item models of cruptix
-//   and enderite are left out until the renderers are ported.
+// - Cosmic forms use native animated layers. Sets without original artwork inherit a GT material template.
 package dev.gtoceum.core.api.data.material;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
@@ -25,14 +24,14 @@ public final class GTOMaterialIconSet {
     public static final Holder<MaterialIconSet> CHAOS_INFINITY = REGISTRATE.materialIconSet("chaos_infinity_old", METALLIC);
     public static final Holder<MaterialIconSet> NEUTRONIUM = REGISTRATE.materialIconSet("neutronium", METALLIC);
     public static final Holder<MaterialIconSet> COSMIC_NEUTRONIUM = REGISTRATE.materialIconSet("cosmic_neutronium", METALLIC);
-    public static final Holder<MaterialIconSet> MAGNETOHYDRODYNAMICALLY_CONSTRAINED_STAR_MATTER = REGISTRATE.materialIconSet("magnetohydrodynamically_constrained_star_matter", null);
-    public static final Holder<MaterialIconSet> INFINITY = REGISTRATE.materialIconSet("infinity", null);
-    public static final Holder<MaterialIconSet> ETERNITY = REGISTRATE.materialIconSet("eternity", null);
-    public static final Holder<MaterialIconSet> MAGMATTER = REGISTRATE.materialIconSet("magmatter", null);
-    public static final Holder<MaterialIconSet> WHITE_DWARF_MATTER = REGISTRATE.materialIconSet("white_dwarf_mtter", null);
-    public static final Holder<MaterialIconSet> BLACK_DWARF_MATTER = REGISTRATE.materialIconSet("black_dwarf_mtter", null);
+    public static final Holder<MaterialIconSet> MAGNETOHYDRODYNAMICALLY_CONSTRAINED_STAR_MATTER = REGISTRATE.materialIconSet("magnetohydrodynamically_constrained_star_matter", METALLIC);
+    public static final Holder<MaterialIconSet> INFINITY = REGISTRATE.materialIconSet("infinity", METALLIC);
+    public static final Holder<MaterialIconSet> ETERNITY = REGISTRATE.materialIconSet("eternity", METALLIC);
+    public static final Holder<MaterialIconSet> MAGMATTER = REGISTRATE.materialIconSet("magmatter", METALLIC);
+    public static final Holder<MaterialIconSet> WHITE_DWARF_MATTER = REGISTRATE.materialIconSet("white_dwarf_mtter", METALLIC);
+    public static final Holder<MaterialIconSet> BLACK_DWARF_MATTER = REGISTRATE.materialIconSet("black_dwarf_mtter", METALLIC);
     public static final Holder<MaterialIconSet> WROUGHT_IRON = REGISTRATE.materialIconSet("wrought_iron", METALLIC);
-    public static final Holder<MaterialIconSet> PARTICLE_EMITTER = REGISTRATE.materialIconSet("particle_emitter", null);
+    public static final Holder<MaterialIconSet> PARTICLE_EMITTER = REGISTRATE.materialIconSet("particle_emitter", METALLIC);
     public static final Holder<MaterialIconSet> LIMPID = REGISTRATE.materialIconSet("limpid", DULL);
     public static final Holder<MaterialIconSet> INFINITY_CHAOS = REGISTRATE.materialIconSet("chaos_infinity", METALLIC);
     public static final Holder<MaterialIconSet> TRANSLUCENT = REGISTRATE.materialIconSet("translucent", SHINY);

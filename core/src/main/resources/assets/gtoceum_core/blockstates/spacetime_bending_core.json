@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/spacetime_bending_core"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/spacetime_bending_core_active"
+    }
+  }
+}

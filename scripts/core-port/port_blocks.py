@@ -5,9 +5,8 @@ Usage: python port_blocks.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
 Writes:
 - core/src/main/java/dev/gtoceum/core/common/data/GTOBlocks.java, with the blocks that need no block class or
   behaviour of their own. The others are listed in its header and wait for the features that use them.
-- Blockstates and models, copied from GTOCore's generated resources, with the 26.1 client item definitions. Blocks whose
-  models GTOCore made by hand get none, until GTO answers about its assets; the hermetic casings and coils get models
-  and the cleanroom filters get models made the way GregTech Modern 8 makes its own.
+- Blockstates, models and 26.1 client item definitions. Use in-house panel sprites when no generated model exists.
+  Hermetic casings, coils and cleanroom filters use GregTech Modern 8 templates.
 - Loot tables that drop the block itself, as GTOCore's default block loot does.
 - Block tags, copied from GTOCore's generated data. GTOCore's pickaxe-and-wrench casings use GregTech Modern 8's
   gtceu:mineable/pickaxe_or_wrench, as GregTech's own casings do, and Forge tags become common (c) tags.
@@ -104,7 +103,7 @@ def port():
     declarations, left_out, blocks = [], {}, {}
 
     def declare(typ, field, block_id, expr, kind='generated'):
-        blocks[block_id] = kind
+        blocks[block_id] = "active" if typ == "ActiveBlock" else kind
         declarations.append(f'    public static final BlockEntry<{typ}> {field} = {expr};')
 
     # Copper pipes are passive conductors. Thermal endpoints traverse loaded neighbors on demand.
@@ -239,7 +238,12 @@ def resources(blocks, out):
         })
         models = {}
         item_model = f'{NS}:block/{block_id}'
-        if kind == 'heat_pipe':
+        natural = {'barnarda_c_leaves': 'azalea_leaves', 'barnarda_c_log': 'warped_stem',
+                   'variation_wood': 'stripped_crimson_hyphae'}
+        if block_id in natural:
+            blockstate = {'variants': {'': {'model': item_model}}}
+            models[item_model] = {'parent': 'minecraft:block/' + natural[block_id]}
+        elif kind == 'heat_pipe':
             blockstate = {'variants': {'': {'model': item_model}}}
             models[item_model] = {'parent': 'minecraft:block/cube_bottom_top', 'textures': {
                 'side': 'minecraft:block/copper_block', 'top': 'minecraft:block/chiseled_copper',
@@ -259,7 +263,7 @@ def resources(blocks, out):
             models[f'{NS}:block/{block_id}'] = {
                 'parent': 'minecraft:block/cube_all',
                 'textures': {'all': f'{NS}:block/casings/cleanroom/{block_id}'}}
-        elif kind != 'generated':
+        elif isinstance(kind, tuple) and kind[0] == 'hermetic':
             # GregTech Modern 8's createHermeticCasingModel
             voltage = f'gtceu:block/casings/voltage/{kind[1]}/'
             blockstate = {'variants': {'': {'model': f'{NS}:block/{block_id}'}}}
@@ -271,11 +275,20 @@ def resources(blocks, out):
             blockstate = gto_json(state_file) if state_file.exists() else None
             if blockstate is None or not all(generated_models(m, models) for m in models_of(blockstate)):
                 hand_made.append(block_id)
-                continue
-            item_model = models_of(blockstate)[0]
-            gto_item = GTO_GENERATED / 'assets/gtocore/models/item' / f'{block_id}.json'
-            if gto_item.exists() and generated_models(f'{NS}:item/{block_id}', models):
-                item_model = f'{NS}:item/{block_id}'
+                texture = f'{NS}:block/panels/{block_id}'
+                models = {item_model: {'parent': 'minecraft:block/cube_all', 'textures': {'all': texture}}}
+                if kind == 'active':
+                    active = item_model + '_active'
+                    blockstate = {'variants': {'active=false': {'model': item_model}, 'active=true': {'model': active}}}
+                    models[active] = {'parent': 'gtceu:block/cube_2_layer/all',
+                                      'textures': {'bot_all': texture, 'top_all': texture + '_bloom'}}
+                else:
+                    blockstate = {'variants': {'': {'model': item_model}}}
+            else:
+                item_model = models_of(blockstate)[0]
+                gto_item = GTO_GENERATED / 'assets/gtocore/models/item' / f'{block_id}.json'
+                if gto_item.exists() and generated_models(f'{NS}:item/{block_id}', models):
+                    item_model = f'{NS}:item/{block_id}'
         out.json(RESOURCES / 'assets' / NS / 'blockstates' / f'{block_id}.json', blockstate)
         for model_id, model in models.items():
             out.json(model_file(model_id), model)
@@ -324,7 +337,7 @@ def main():
     hand_made = resources(blocks, out)
     tagged = tags(blocks, out)
     out.close()
-    print(f'{len(blocks)} blocks, {len(hand_made)} with hand-made models: {" ".join(hand_made)}')
+    print(f'{len(blocks)} blocks, {len(hand_made)} with local panel models: {" ".join(hand_made)}')
     print(f'{sum(len(v) for v in tagged.values())} tag entries in {len(tagged)} tags: {" ".join(sorted(tagged))}')
 
 

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/compressed_fusion_coil_mk2_prototype"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/compressed_fusion_coil_mk2_prototype_active"
+    }
+  }
+}

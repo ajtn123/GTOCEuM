@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "world_of_silence:item/sculk_slime_big_spawn_egg_generated"
+  }
+}

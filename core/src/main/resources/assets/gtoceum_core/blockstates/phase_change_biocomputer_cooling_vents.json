@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gtoceum_core:block/phase_change_biocomputer_cooling_vents"
+    },
+    "active=true": {
+      "model": "gtoceum_core:block/phase_change_biocomputer_cooling_vents_active"
+    }
+  }
+}

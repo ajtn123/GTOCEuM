@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at d34d1408:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/material/MaterialA.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -370,6 +370,7 @@ public final class MaterialA {
                 .rarity(GTORarities.COSMIC)
                 .ingot()
                 .color(0x2d3e5e)
+                .secondaryColor(0xfefeff)
                 .iconSet(COSMIC)
                 .flags(GENERATE_FINE_WIRE, GENERATE_LONG_ROD));
 
