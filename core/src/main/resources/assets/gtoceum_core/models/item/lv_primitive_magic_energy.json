@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/lv_primitive_magic_energy",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

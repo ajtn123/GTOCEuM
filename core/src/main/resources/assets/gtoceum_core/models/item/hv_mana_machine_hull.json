@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/hv_mana_machine_hull",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

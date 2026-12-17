@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.integration.magic;
+
+import com.gregtechceu.gtceu.api.capability.IControllable;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.trait.MachineTrait;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableManaContainer;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import velrondevs.botania.api.BotaniaCapabilities;
+import velrondevs.botania.api.mana.ManaPool;
+
+/** Loaded only with Botania installed. Each machine uses the same port for its whole loaded lifetime. */
+public final class BotaniaHatches extends MachineTrait {
+    private final NotifiableManaContainer mana;
+    private final long rate;
+    private BotaniaManaPort port;
+
+    private BotaniaHatches(NotifiableManaContainer mana, long rate) {
+        this.mana = mana;
+        this.rate = rate;
+    }
+
+    public static void attach(MetaMachine machine, NotifiableManaContainer mana, long rate) {
+        machine.attachTrait(new BotaniaHatches(mana, rate));
+    }
+
+    public static void register(RegisterCapabilitiesEvent event, Block... blocks) {
+        event.registerBlock(BotaniaCapabilities.MANA_RECEIVER, (level, pos, state, entity, side) ->
+                entity instanceof MetaMachine machine ? machine.getTraitOrThrow(BotaniaHatches.class).port() : null, blocks);
+        event.registerBlock(BotaniaCapabilities.SPARK_ATTACHABLE, (level, pos, state, entity, side) ->
+                (side == null || side == Direction.UP) && entity instanceof MetaMachine machine
+                        ? machine.getTraitOrThrow(BotaniaHatches.class).port() : null, blocks);
+    }
+
+    private BotaniaManaPort port() {
+        if (port == null) port = new BotaniaManaPort(mana, getLevel(), getBlockPos());
+        return port;
+    }
+
+    @Override
+    public void onMachineLoad() {
+        port().addToNetwork();
+        if (!isRemote() && mana.getHandlerIO() == IO.OUT) subscribeServerTick(null, this::pushMana);
+    }
+
+    @Override
+    public void onMachineUnload() {
+        if (port != null) {
+            port.removeFromNetwork();
+            port = null;
+        }
+    }
+
+    private void pushMana() {
+        if (mana.getStored() == 0 || getMachine() instanceof IControllable control && !control.isWorkingEnabled()) return;
+        var side = getMachine().getFrontFacing();
+        var target = getBlockPos().relative(side);
+        if (!getLevel().hasChunkAt(target)) return;
+        var receiver = getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, target, side.getOpposite());
+        if (!(receiver instanceof ManaPool pool) || pool.isFull()) return;
+        var sparkTarget = getLevel().getCapability(BotaniaCapabilities.SPARK_ATTACHABLE, target, Direction.UP);
+        long space = sparkTarget != null ? sparkTarget.getAvailableSpaceForMana() :
+                Math.max(0L, (long) pool.getMaxMana() - pool.getCurrentMana());
+        int moved = (int) mana.extract(Math.min(rate, Math.min(space, Integer.MAX_VALUE)), false);
+        if (moved > 0) pool.receiveMana(moved);
+    }
+}

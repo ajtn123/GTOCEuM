@@ -92,6 +92,14 @@ public final class PortSmokeTest {
         event.register(Registries.TEST_FUNCTION, tests -> {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "core_loaded"), PortSmokeTest::checkProfile);
             tests.register(GtoceumCore.id("botania_pack"), BotaniaPackTest::check);
+            tests.register(GtoceumCore.id("mana_ports"), helper -> {
+                if (Boolean.getBoolean("gtoceum.smoke.reload")) ManaPortTest.check(helper);
+                else helper.succeed();
+            });
+            tests.register(GtoceumCore.id("mana_conversion"), helper -> {
+                if (Boolean.getBoolean("gtoceum.smoke.reload")) ManaPortTest.conversion(helper);
+                else helper.succeed();
+            });
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "datapack_reload"), PortSmokeTest::checkReload);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_materials"), PortSmokeTest::checkMaterials);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_tag_prefixes"), PortSmokeTest::checkTagPrefixes);

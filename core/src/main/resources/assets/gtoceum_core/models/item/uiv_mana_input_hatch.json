@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uiv_mana_input_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uiv/side"
+  }
+}

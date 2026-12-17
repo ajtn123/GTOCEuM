@@ -3,9 +3,20 @@ import unittest
 
 from supply import source_sets
 from progression import CORE, bill, resolve
+from survival import unresolved_core
 
 
 class SupplyTest(unittest.TestCase):
+    def test_magic_gaps_group_only_unsatisfied_inputs(self):
+        gear = CORE + 'gaiasteel_gear'
+        glass = 'fluid/' + CORE + 'elf_glass'
+        graph = dict(recipes=[dict(path='blocked', inputs=[[gear], [glass]]),
+                              dict(path='alternative', inputs=[[gear, 'minecraft:iron_ingot'], [glass]]),
+                              dict(path='complete', inputs=[[gear]])], requirements={})
+        groups, gaps = unresolved_core(graph, {'minecraft:iron_ingot': 'source'}, {'complete'})
+        self.assertEqual(groups, {'magic': ['alternative', 'blocked']})
+        self.assertEqual(gaps, {gear: ['blocked'], glass: ['alternative', 'blocked']})
+
     def test_batch_costs_and_coproducts(self):
         def amount(key, n, chance=10000):
             return dict(choices=[key], quantity=n, chance=chance, maxChance=10000)

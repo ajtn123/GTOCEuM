@@ -1,0 +1,320 @@
+# Magic progression baseline
+
+Botania Revived 3.0.3, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit does not simulate native rituals, boss fights, mana generation or Alfheim entry. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
+
+## Mana and Source infrastructure
+
+GregTech's `gtceu:mana` recipe capability uses signed 64-bit rates: `MANAt(n)` consumes `n` mana per tick for positive `n`, and produces `-n` for negative `n`. The amount is clamped to Botania's `int` range only at the Botania capability boundary. Source hatches use the same recipe capability at 1 Source per mana; there is no separate GT Source balance.
+
+- A Botania mana input hatch accepts bursts and can receive mana from a dominant spark. Use a normal spark on the donor pool. The input hatch advertises **zero withdrawable mana** to Botania: sparks credit their destination based on this value without checking how much the donor actually lost. Recipe logic still sees the full buffer. An output hatch can supply sparks and pushes mana into an adjacent pool or input in front of it.
+- Source hatches expose Ars Nouveau's `ISourceCap`. Source jars and relays can feed the input; the output supplies Source and pushes to an adjacent Source receiver in front of it. These are one-way recipe hatches, not automatically balanced tanks.
+- The ULV–HV Mana Generator accepts EU away from its front and converts 1 EU into 1 mana. The LV/MV Primitive Magic Energy absorber is the reverse route. It starts disabled, can be toggled with a soft mallet, and needs an End Crystal above it (place the crystal on obsidian directly above the absorber). It outputs EU from the front. Missing fuel or a full output stalls conversion rather than causing an explosion.
+
+The infrastructure is registered and tested with placed machines. Survival recipes and the consuming magic multiblocks are still pending; the new blocks alone do not unlock any of the nine scenario inputs. `verify-pack mana_ports` covers native Botania sparks, Mana Pools, and Ars Source Jars; `verify-pack mana_conversion` checks the pool → absorber → generator → pool round trip. Run these against the staged pack, since standalone core omits the two magic mods.
+
+## The nine scenario inputs
+
+The no-grant route reaches the first operating elevator, 109 of 359 core assembly jobs, 129 research nodes and 84 scan targets. Granting the following nine inputs **only inside the audit** reaches all 359 assembly jobs and 153 research nodes and scan targets. These grants do not satisfy the 189 further magic jobs below.
+
+| Input | Route to verify or port |
+| --- | --- |
+| `gtoceum_core:unstable_gaia_soul` | Alchemy Cauldron (`MagicRecipesA.alchemy_unstable_gaia_soul`). First Gaia spirits must still come from the Guardian. |
+| `fluid/gtoceum_core:the_water_from_the_well_of_wisdom` | Verify Masterful Botany’s filled Gjallar Horn and port its extraction, returning the empty horn. |
+| `gtoceum_core:laureril_ingot` | Port the `enchanting_laureril_ingot` multiblock route from `ArsNouveauRecipes`: Runerock plate, Thaumium, White Wax, Infused Gold and Herbs. |
+| `botania:life_essence` | Establish the Gaia Guardian’s survival drop before adding GT production. |
+| `botania:terrasteel_ingot` | Establish native terrestrial agglomeration and its mana supply. |
+| `extrabotany:photonium_ingot` | Verify the installed Extra Botany ID and its native production requirements. |
+| `extrabotany:shadowium_ingot` | Verify the installed Extra Botany ID and its native production requirements. |
+| `masterfulbotany:alfsteel_ingot` | Verify Masterful Botany’s Alfsteel agglomeration and mana supply. |
+| `gtoceum_core:source_energy_catalyst_crystal` | Port `MagicRecipesB`'s Source Energy Catalyst Embryo and Dehydrator chain; the final job also requires Well of Wisdom water and mana. |
+
+## Other magic jobs
+
+The table maps immediate missing inputs to candidate routes from GTOCore-Main `a5e871ef`. A job can have multiple missing inputs, so the counts in the table overlap. The [job list](#job-list-by-missing-input-set) counts each job once. Restoring one classified input is not proof that the job has no other blockers.
+
+| Immediate missing input (`gtoceum_core`, `fluid/` for fluids) | Jobs | Route to verify or port |
+| --- | ---: | --- |
+| `fluid/bifrost_perm` | 1 | Bifrost from Alfglass and the Rod of the Bifrost, then extract the GT fluid. Verify the Mana Infuser route. |
+| `fluid/elf_glass`, `elf_glass_lens` | 1 each | Native Alfglass elven trade; port the GT fluid and lens forms. |
+| `fluid/flowing_ciphers` | 2 | Alchemy Cauldron with Well of Wisdom water, Runerock, Animium and a Fimbultyr Tablet. |
+| `fluid/gaiasteel`, `gaiasteel_gear`, `gaiasteel_plate`, `double_gaiasteel_plate` | 7 / 1 / 2 / 39 | Terra Plate recipe with Alfsteel, Runerock and realm runes, then GT material processing. |
+| `fluid/orichalcos`, `orichalcos_plate`, `double_orichalcos_plate` | 7 / 1 / 39 | Industrial Altar route with the Gaia spirit and Extra Botany inputs, then GT material processing. |
+| `fluid/phantomic_electrolyte_buffer` | 159 | Alchemy Cauldron recipes using either Cycle of Blossoms Solvent or Gaia Solvent. Verify random yields and mana supply. |
+| `fluid/superconducting_ion_energy_release`, `fluid/superconducting_ion_energy_storage` | 1 each | Seed the flow electrolyte in the Large Chemical Reactor from Phantomic Electrolyte Buffer; use the flow fuel cell to charge it. |
+| `aerialite_plate` | 2 | Check the first Aerialite source before porting GT Terra Plate or Mana Condenser production; the reference recipes require Aerialite fluid as a catalyst. |
+| `chaos_infinity_glass` | 1 | Dimensionally Transcendent Plasma Forge recipe consumes Alfglass fluid. |
+| `colorful_mystical_flower` | 1 | Port a GTO-exclusive GT petal crafting route, using the reference apothecary/industrial altar inputs. |
+| `diamond_crystal_circuit` | 1 | Laser Engraver recipe requires the Alfglass lens. |
+| `fibrillation_magebloom_carbon_fiber` | 1 | Trace Ars Magebloom-to-fiber processing and seed the GT carbon-fiber form before the Loom recipe. |
+| `mana_glass_lens` | 1 | Verify native Managlass production, then port the GT lens form. |
+
+## Job list by missing input set
+
+Refresh the normal-preset staged graphs with `./dev.ps1 verify-pack`, then run `python scripts/dev/survival.py --check --json`. `unresolvedCore.magic` lists the unique jobs still blocked *after* the scenario inputs. `magicRecipeGaps` groups the same jobs by immediate input ID. The list below combines identical sets of these classified inputs. Core recipe IDs use the `gtoceum_core` namespace.
+
+`aerialite_plate`:
+
+- `bender/aerialite_curved_plate`
+- `shaped/curved_plate_aerialite`
+
+`chaos_infinity_glass`:
+
+- `dimensionally_transcendent_plasma_forge/eternity_glass`
+
+`colorful_mystical_flower`:
+
+- `electrochemical_deposition/cycle_of_blossoms_solvent`
+
+`diamond_crystal_circuit`:
+
+- `forming_press/crystal_central_processing_unit`
+
+`elf_glass_lens`:
+
+- `laser_engraver/diamond_crystal_circuit`
+
+`fibrillation_magebloom_carbon_fiber`:
+
+- `loom/fiber_mesh_fibrillation_magebloom_from_fiber`
+
+`fluid/bifrost_perm`:
+
+- `assembler/infinite_spray_can`
+
+`fluid/elf_glass`:
+
+- `dimensionally_transcendent_plasma_forge/chaos_infinity_glass`
+
+`fluid/flowing_ciphers`:
+
+- `integrated_ore_processor/processor_5_gaia_core`
+- `integrated_ore_processor/processor_6_gaia_core`
+
+`fluid/gaiasteel`:
+
+- `three_dimensional_printer/gaiasteel_to_disposable_crowbar`
+- `three_dimensional_printer/gaiasteel_to_disposable_file`
+- `three_dimensional_printer/gaiasteel_to_disposable_hammer`
+- `three_dimensional_printer/gaiasteel_to_disposable_saw`
+- `three_dimensional_printer/gaiasteel_to_disposable_screwdriver`
+- `three_dimensional_printer/gaiasteel_to_disposable_wire_cutter`
+- `three_dimensional_printer/gaiasteel_to_disposable_wrench`
+
+`fluid/orichalcos`:
+
+- `three_dimensional_printer/orichalcos_to_disposable_crowbar`
+- `three_dimensional_printer/orichalcos_to_disposable_file`
+- `three_dimensional_printer/orichalcos_to_disposable_hammer`
+- `three_dimensional_printer/orichalcos_to_disposable_saw`
+- `three_dimensional_printer/orichalcos_to_disposable_screwdriver`
+- `three_dimensional_printer/orichalcos_to_disposable_wire_cutter`
+- `three_dimensional_printer/orichalcos_to_disposable_wrench`
+
+<details>
+<summary>80 jobs: fluid/phantomic_electrolyte_buffer</summary>
+
+```text
+electrochemical_deposition/electroplate_aluminium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_aluminium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_amprosium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_amprosium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_bismuth_bronze_elementium_turbine_rotor
+electrochemical_deposition/electroplate_bismuth_bronze_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_black_bronze_elementium_turbine_rotor
+electrochemical_deposition/electroplate_black_bronze_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_brass_elementium_turbine_rotor
+electrochemical_deposition/electroplate_brass_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_bronze_elementium_turbine_rotor
+electrochemical_deposition/electroplate_bronze_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_chromium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_chromium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_cobalt_brass_elementium_turbine_rotor
+electrochemical_deposition/electroplate_cobalt_brass_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_elementium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_gaiasteel_elementium_turbine_rotor
+electrochemical_deposition/electroplate_gaiasteel_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_hsse_elementium_turbine_rotor
+electrochemical_deposition/electroplate_hsse_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_hssg_elementium_turbine_rotor
+electrochemical_deposition/electroplate_hssg_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_hsss_elementium_turbine_rotor
+electrochemical_deposition/electroplate_hsss_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_invar_elementium_turbine_rotor
+electrochemical_deposition/electroplate_invar_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_iridium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_iridium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_iron_elementium_turbine_rotor
+electrochemical_deposition/electroplate_iron_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_magnalium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_magnalium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_manasteel_elementium_turbine_rotor
+electrochemical_deposition/electroplate_manganese_elementium_turbine_rotor
+electrochemical_deposition/electroplate_manganese_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_molybdenum_elementium_turbine_rotor
+electrochemical_deposition/electroplate_molybdenum_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_alloy_elementium_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_alloy_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_elementium_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_neodymium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_neodymium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_neutronium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_neutronium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_orichalcos_elementium_turbine_rotor
+electrochemical_deposition/electroplate_orichalcos_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_osmiridium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_osmiridium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_osmium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_osmium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_rhodium_plated_palladium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_rhodium_plated_palladium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_rose_gold_elementium_turbine_rotor
+electrochemical_deposition/electroplate_rose_gold_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_stainless_steel_elementium_turbine_rotor
+electrochemical_deposition/electroplate_stainless_steel_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_steel_elementium_turbine_rotor
+electrochemical_deposition/electroplate_steel_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_sterling_silver_elementium_turbine_rotor
+electrochemical_deposition/electroplate_sterling_silver_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_titanium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_titanium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_tritanium_elementium_turbine_rotor
+electrochemical_deposition/electroplate_tritanium_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_carbide_elementium_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_carbide_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_elementium_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_steel_elementium_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_steel_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_ultimet_elementium_turbine_rotor
+electrochemical_deposition/electroplate_ultimet_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_vanadium_steel_elementium_turbine_rotor
+electrochemical_deposition/electroplate_vanadium_steel_manasteel_turbine_rotor
+electrochemical_deposition/electroplate_wrought_iron_elementium_turbine_rotor
+electrochemical_deposition/electroplate_wrought_iron_manasteel_turbine_rotor
+large_chemical_reactor/superconducting_ion_energy_release_anode
+large_chemical_reactor/superconducting_ion_energy_release_cathode
+```
+
+</details>
+
+
+<details>
+<summary>39 jobs: fluid/phantomic_electrolyte_buffer, double_gaiasteel_plate</summary>
+
+```text
+electrochemical_deposition/electroplate_aluminium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_amprosium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_bismuth_bronze_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_black_bronze_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_brass_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_bronze_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_chromium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_cobalt_brass_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_elementium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_hsse_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_hssg_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_hsss_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_invar_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_iridium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_iron_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_magnalium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_manasteel_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_manganese_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_molybdenum_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_alloy_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_neodymium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_neutronium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_orichalcos_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_osmiridium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_osmium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_rhodium_plated_palladium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_rose_gold_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_stainless_steel_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_steel_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_sterling_silver_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_titanium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_tritanium_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_carbide_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_steel_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_ultimet_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_vanadium_steel_gaiasteel_turbine_rotor
+electrochemical_deposition/electroplate_wrought_iron_gaiasteel_turbine_rotor
+```
+
+</details>
+
+
+<details>
+<summary>39 jobs: fluid/phantomic_electrolyte_buffer, double_orichalcos_plate</summary>
+
+```text
+electrochemical_deposition/electroplate_aluminium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_amprosium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_bismuth_bronze_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_black_bronze_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_brass_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_bronze_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_chromium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_cobalt_brass_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_elementium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_gaiasteel_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_hsse_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_hssg_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_hsss_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_invar_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_iridium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_iron_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_magnalium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_manasteel_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_manganese_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_molybdenum_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_alloy_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_naquadah_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_neodymium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_neutronium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_osmiridium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_osmium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_rhodium_plated_palladium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_rose_gold_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_stainless_steel_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_steel_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_sterling_silver_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_titanium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_tritanium_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_carbide_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_tungsten_steel_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_ultimet_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_vanadium_steel_orichalcos_turbine_rotor
+electrochemical_deposition/electroplate_wrought_iron_orichalcos_turbine_rotor
+```
+
+</details>
+
+
+`fluid/phantomic_electrolyte_buffer`, `mana_glass_lens`:
+
+- `nano_forge/runerock_nanites`
+
+`fluid/superconducting_ion_energy_release`:
+
+- `fuel_cell_energy_absorption/superconducting_ion_charge`
+
+`fluid/superconducting_ion_energy_storage`:
+
+- `fuel_cell_energy_release/superconducting_ion_release`
+
+`gaiasteel_gear`, `gaiasteel_plate`:
+
+- `assembler/integral_framework_uev`
+
+`gaiasteel_plate`:
+
+- `bender/gaiasteel_curved_plate`
+
+`orichalcos_plate`:
+
+- `bender/orichalcos_curved_plate`

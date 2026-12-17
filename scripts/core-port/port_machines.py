@@ -1,7 +1,7 @@
 """Ports GTOCore's machine definitions into GTOCEuM Core.
 
 Usage: python port_machines.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
-JAVA_HOME must point to JDK 25, and GregTech Modern must be published to Maven Local (see docs/core-port.md).
+JAVA_HOME must point to JDK 25, and the workspace dependencies must be published (see docs/core-port.md).
 
 Rewrites the GTOCore machine definition sources listed in SOURCES into core/src/main/java/dev/gtoceum/core/common/data/:
 - imports point to the classes on core's compile classpath, as port_recipes.py does. GTOCore's GregTech fork's
@@ -36,14 +36,18 @@ CORE_JAVA = pr.CORE_JAVA
 OUT = CORE_JAVA / 'dev/gtoceum/core/common/data'
 REPORT = CORE.parent / 'docs/core-port-machines.md'
 
-# GTOCore's machine definitions, under common/data/. Not yet: the mana machines (Botania is not in the pack), the AE2
+# GTOCore's machine definitions, under common/data/. Not yet: most mana machines (see MANA_BASELINE), the AE2
 # machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (GCYMMachines,
 # GTMachineModify), which need each change checked against GregTech Modern 8, and the space station protocols and
 # modules (StationModules, Towers, GTOMachineProtocols).
 SOURCES = ['GTOMachines.java'] + [f'machines/{name}.java' for name in [
     'MultiBlockA', 'MultiBlockB', 'MultiBlockC', 'MultiBlockD', 'MultiBlockE', 'MultiBlockF', 'MultiBlockG',
     'MultiBlockH', 'MultiBlockI', 'GeneratorMultiblock', 'GeneratorMultiblockRegisters', 'SpaceMultiblock',
-    'ExResearchMachines', 'OptionalMachine']]
+    'ExResearchMachines', 'OptionalMachine', 'ManaMachine']]
+
+MANA_BASELINE = {
+    'MANA_HULL', 'MANA_INPUT_HATCH', 'MANA_OUTPUT_HATCH', 'MANA_GENERATOR', 'PRIMITIVE_MAGIC_ENERGY',
+}
 
 STAND_INS = {
     'com.gregtechceu.gtceu.api.pattern.Predicates': 'com.gregtechceu.gtceu.api.multiblock.Predicates',
@@ -286,8 +290,56 @@ def production_modifiers(text):
     return text
 
 
+def mana_baseline(text):
+    """Keep only the first wave of magic machines; the rest depend on unported controllers."""
+    fields = set(re.findall(r'\bMachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=', Source(text).masked))
+    if not MANA_BASELINE <= fields:
+        raise ValueError(f'Missing upstream mana definitions: {MANA_BASELINE - fields}')
+    text = without_machine_fields(text, fields - MANA_BASELINE)
+    # The trailing station section contains a registration helper and comments for unported machines.
+    station = re.search(r'    /{10,}\n    // \*+ 魔法站点单方块', text)
+    if not station:
+        raise ValueError('Missing upstream mana station section')
+    text = text[:station.start()].rstrip() + '\n}\n'
+    text = text.replace('        ManaMultiBlock.init();\n', '')
+    text = text.replace('registerTieredManaMachines(', 'registerTieredMachines(')
+    text = text.replace('MANACN[tier]', 'GTOValues.VLVHCN[tier]').replace('MANAN[tier]', 'VN[tier]')
+    text = re.sub(r'^import static com\.gtolib\.api\.GTOValues\.MANA(?:CN|N);\n', '', text, flags=re.M)
+    text = text.replace('new ManaHatchPartMachine(holder, tier, IO.IN, 1)',
+                        'new ManaHatchPartMachine(holder, tier, IO.IN, false)')
+    text = text.replace('new ManaHatchPartMachine(holder, tier, IO.OUT, 1)',
+                        'new ManaHatchPartMachine(holder, tier, IO.OUT, false)')
+    text = text.replace('MagicEnergyMachine::new', '(info, tier) -> new ManaEnergyConverter(info, tier, false)')
+    text = text.replace('ManaGeneratorMachine::new', '(info, tier) -> new ManaEnergyConverter(info, tier, true)')
+    # Drop old conversion rates, overflow explosions and renderer references; supply the new contract instead.
+    for field, tooltip in {
+            'MANA_INPUT_HATCH': 'Receives Botania mana for multiblock recipes',
+            'MANA_OUTPUT_HATCH': 'Sends multiblock recipe mana to Botania',
+            'MANA_GENERATOR': 'Converts 1 EU into 1 mana',
+            'PRIMITIVE_MAGIC_ENERGY': 'Converts 1 mana into 1 EU while enabled with an End Crystal above',
+    }.items():
+        start = text.index(f' {field} =')
+        end = text.index('.register(),', start)
+        body = text[start:end].rstrip()
+        body = re.sub(r'\n +\.(?:tips?|renderer|workableManaTieredHullRenderer)\(.*?(?=\n +\.|$)', '', body, flags=re.S)
+        overlay = {'MANA_INPUT_HATCH': 'energy_hatch.input_64a', 'MANA_OUTPUT_HATCH': 'energy_hatch.output_64a',
+                   'MANA_GENERATOR': 'energy_hatch.output_64a', 'PRIMITIVE_MAGIC_ENERGY': 'energy_hatch.input_64a'}[field]
+        body = body.rstrip() + f'\n                    .overlayTieredHullRenderer("{overlay}")' + \
+            f'\n                    .tooltips(Component.literal("{tooltip}"))\n                    '
+        text = text[:start] + body + text[end:]
+    text = text.replace('.renderer(() -> new OverlayManaTieredMachineRenderer(tier, GTCEu.id("block/machine/part/hull")))',
+                        '.overlayTieredHullRenderer("hull")')
+    text = text.replace('.tips(Tips.lore(Component.translatable("gtceu.machine.hull.tooltip")))',
+                        '.tooltips(Component.translatable("gtceu.machine.hull.tooltip"))')
+    for name in ('ManaEnergyConverter', 'ManaHatchPartMachine'):
+        text = pr.add_import(text, f'dev.gtoceum.core.common.machine.mana.{name}')
+    return text
+
+
 def port(source, index, known):
     text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
+    if source == 'machines/ManaMachine.java':
+        text = mana_baseline(text)
     text = recovery(production_modifiers(text))
     if source in SPACE_CONTROLLERS:
         text = without_machine_fields(text, SPACE_CONTROLLERS[source])

@@ -87,6 +87,7 @@ public final class GtoceumCore {
         GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
+        dev.gtoceum.core.common.data.machines.MagicPorts.init(modBus);
         FusionReactorMachine.registerFusionTier(GTValues.UHV, "MKIV");
         FusionReactorMachine.registerFusionTier(GTValues.UEV, "MKV");
         dev.gtoceum.core.common.data.AdvancedParallelHatches.init();

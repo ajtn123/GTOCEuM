@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mv_primitive_magic_energy",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/mv/side"
+  }
+}

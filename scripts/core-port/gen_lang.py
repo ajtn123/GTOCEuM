@@ -123,6 +123,12 @@ def machines(en, zh, generated):
             zh[key], en[key] = generated[gto_key]
         elif name in chinese:
             zh[key], en[key] = java_string(chinese[name]), english(name)
+        elif source_hatch := re.fullmatch(r'(lv|mv|hv|ev|iv|luv|zpm|uv|uhv|uev|uiv|uxv|opv)_source_(input|output)_hatch', name):
+            # Pack-specific Source variants share the mana abilities but are not named in GTOCore.
+            tier, direction = source_hatch.groups()
+            tier = {'luv': 'LuV', 'opv': 'OpV'}.get(tier, tier.upper())
+            en[key] = f'{tier} Source {direction.title()} Hatch'
+            zh[key] = f'{tier} 魔源{"输入" if direction == "input" else "输出"}仓'
         else:
             raise KeyError(f'GTOCore names no machine {name}')
 

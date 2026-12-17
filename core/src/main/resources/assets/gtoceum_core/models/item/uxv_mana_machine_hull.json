@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/uxv_mana_machine_hull",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uxv/side"
+  }
+}

@@ -507,6 +507,7 @@ def unresolved_core(graph, known, done):
         'expert': {'fluid/' + CORE + 'hydrogen_deuterium'},
     }
     groups = defaultdict(list)
+    magic_gaps = defaultdict(list)
     for edge in graph['recipes']:
         path = edge['path']
         if ':' in path.split('/')[0] or path in done:
@@ -521,7 +522,11 @@ def unresolved_core(graph, known, done):
         if not reason:
             raise ValueError(f'Unclassified blocked core recipe {path}, missing {sorted(absent)[:5]}')
         groups[reason].append(path)
-    return {name: sorted(paths) for name, paths in sorted(groups.items())}
+        if reason == 'magic':
+            for key in classes['magic'] & absent:
+                magic_gaps[key].append(path)
+    return ({name: sorted(paths) for name, paths in sorted(groups.items())},
+            {key: sorted(paths) for key, paths in sorted(magic_gaps.items())})
 
 
 def coverage(graph, known, completed):
@@ -594,8 +599,8 @@ def verify(graph):
     ground = dict(graph, sources={k: v for k, v in graph['sources'].items() if not k.startswith('elevator/')})
     before, _ = solve(ground)
     require_keys('Without an elevator', [CORE + 'nanotube_spool', CORE + 'orbital_fine_materials_factory'], before)
-    record = {'loaded': len(jobs), 'survival': coverage(graph, base, completed),
-              'magicInputs': MAGIC, 'milestones': []}
+    record = {'loaded': len(jobs), 'survival': coverage(graph, base, completed), 'magicInputs': MAGIC,
+              'missingMagicInputs': [key for key in MAGIC if key not in base], 'milestones': []}
     previous = None
     for name, tier, magic, items in milestones(graph):
         if previous != (tier, magic):
@@ -631,7 +636,7 @@ def verify(graph):
     for prefix in ('research/', 'discovery/'):
         require_keys(prefix, (prefix + node for node in graph['research']), known)
     record['withMagic'] = coverage(graph, known, done)
-    record['unresolvedCore'] = unresolved_core(graph, known, done)
+    record['unresolvedCore'], record['magicRecipeGaps'] = unresolved_core(graph, known, done)
     return record
 
 

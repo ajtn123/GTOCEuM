@@ -8,6 +8,10 @@ The [survival route](survival-progression.md) separates fresh-world checks from 
 
 Both pack profiles passed the [fresh-world crafting check](survival-progression.md) on seeds 271828 and 314159.
 
+The pack now pins [Botania Revived 3.0.3](forks/botania.md) alongside Masterful Botany 1.0.3 and Extra Botany Revived 1.0.4. Standalone core and both staged pack profiles passed 121 GameTests at this baseline, including the staged check for changed flower recipes and add-on recipe registration. The [magic baseline](magic-progression.md) tracks the nine scenario inputs and all 189 additional jobs. `./dev.ps1 build` now publishes the core’s fork dependencies to [workspace Maven](DEVELOPMENT.md#build-the-workspace).
+
+The [mana foundation](magic-progression.md#mana-and-source-infrastructure) now includes 64-bit `MANAt`, Botania and Ars hatches, and 1:1 Mana Generator and Primitive Magic Energy conversions. GregTech passed 252 GameTests; standalone core and both staged pack profiles passed 123 each. The new pack tests verify native sparks and jars, machine capability directions, and a mana–EU round trip. Survival recipes for the new blocks and the Laureril/Well of Wisdom routes are next.
+
 Five personal advancements award [GreyTech™ standard issue crafting equipment](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
@@ -55,7 +59,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Pack integrations](mod-integration.md) | Check the remaining optional recipe paths and releases against the [integration audit](upstream-integrations.md). After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |
 | Player experience | Write the remaining original quest chapters and rewards. Refine shared machine art, specialized multiblock animations and untranslated strings. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
-| Magic (last) | Reconcile Botania progression, mana and Ars Source transfers with GT and AE2. |
+| [Magic](magic-progression.md) | Add starter machine recipes, restore Laureril and Well of Wisdom water, and implement AE2 mana storage. Then work through the remaining blocked recipes before adding the portal and Magic I/II quests. |
 
 ## Development references
 
