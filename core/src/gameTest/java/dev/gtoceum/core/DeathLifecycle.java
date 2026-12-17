@@ -48,6 +48,7 @@ final class DeathLifecycle {
         level.getGameRules().set(GameRules.KEEP_INVENTORY, keep, level.getServer());
         player.kill(level);
         if (player.isAlive()) throw new AssertionError("Expected a survival death");
+        dev.gtoceum.core.integration.ftb.QuestLogin.claimWhileDead(player);
         if (!keep) {
             var bodies = level.getEntitiesOfClass(CorpseEntity.class, player.getBoundingBox().inflate(5),
                     corpse -> subject.equals(corpse.getPlayerUuid()) && !corpse.getDeath().getAllItems().isEmpty());
@@ -102,6 +103,7 @@ final class DeathLifecycle {
         var player = server.getPlayerList().getPlayer(subject);
         if (player == null || player == original || !player.isAlive() || player.tickCount < 30
                 || !player.connection.hasClientLoaded()) return false;
+        dev.gtoceum.core.integration.ftb.QuestLogin.checkDelivery(player);
         if (keep) {
             verifyEquipment(player);
             keep = false;

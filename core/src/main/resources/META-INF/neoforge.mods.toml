@@ -51,6 +51,10 @@ config = "gtoceum_core.corpse.mixins.json"
 requiredMods = ["corpse"]
 
 [[mixins]]
+config = "gtoceum_core.ftbquests.mixins.json"
+requiredMods = ["ftbquests"]
+
+[[mixins]]
 config = "gtoceum_core.ftbessentials.mixins.json"
 requiredMods = ["ftbessentials"]
 

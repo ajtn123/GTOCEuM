@@ -84,6 +84,23 @@ fluid:
 ftbquests:
   task:
     gtoceum_core:
+      scheduled: "Repeat timer"
+      scheduled.interval_seconds: "Interval in seconds"
+      scheduled.in_game_time: "Count time while the world runs"
+      scheduled.fixed_boundary: "Reset at the next interval boundary"
+      scheduled.game: "Wait %s seconds of world time"
+      scheduled.wall: "Wait %s real seconds"
+      scheduled.game_fixed: "Every %s seconds of world time"
+      scheduled.wall_fixed: "Every %s real seconds"
+      mod: "Installed mod"
+      mod.mod_id: "Required mod ID"
+      mod.requires: "Requires %s"
+      difficulty: "Pack preset"
+      difficulty.preset: "Required preset"
+      difficulty.normal: "Normal preset"
+      difficulty.any: "Any preset"
+      difficulty.easy: "Easy preset"
+      difficulty.expert: "Expert preset"
       research: "Research technology"
 
 ftbultimine:

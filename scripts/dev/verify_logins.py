@@ -30,6 +30,21 @@ def detector_chapter(work):
         quests.append({'id': f'480000000000010{index}', 'x': index * 1.5, 'y': 0.0,
                        'can_repeat': index == 3, 'repeat_cooldown': 300,
                        'tasks': [{'id': f'480000000000020{index}', **task}]})
+    # A temporary gated turn-in with one visible reward exercises both FTB and its native JEI plugin.
+    quests.extend([
+        {'id': '4800000000000108', 'x': 0.0, 'y': 2.0, 'tasks': [
+            {'id': '4800000000000208', 'type': 'gtoceum_core:mod', 'mod_id': 'gtceu'},
+            {'id': '4800000000000209', 'type': 'gtoceum_core:difficulty', 'preset': 'normal'},
+            {'id': '480000000000020A', 'type': 'gtoceum_core:scheduled', 'interval_seconds': 3600,
+             'in_game_time': True},
+        ]},
+        {'id': '4800000000000109', 'x': 2.0, 'y': 2.0, 'dependencies': ['4800000000000108'],
+         'progression_mode': 'linear', 'disable_recipe_mod': False,
+         'tasks': [{'id': '480000000000020B', 'type': 'item', 'consume_items': True, 'count': 3,
+                    'item': {'id': 'minecraft:prismarine_shard', 'count': 1}}],
+         'rewards': [{'id': '4800000000000301', 'type': 'item', 'auto': 'disabled', 'count': 67,
+                      'item': {'id': 'minecraft:prismarine_crystals', 'count': 1}}]},
+    ])
     chapter = {'id': '4800000000000001', 'group': '', 'filename': 'detector', 'order_index': 1, 'quests': quests}
     (work / 'config/ftbquests/quests/chapters/detector.json5').write_text(json.dumps(chapter), encoding='utf-8')
 
@@ -124,6 +139,10 @@ def main():
             raise RuntimeError('Missing optional Better P2P link checks')
         if evidence.count('ME detector consent checks passed') != 2:
             raise RuntimeError('Missing independent detector checks')
+        if evidence.count('Scheduled quest, mod, preset and gated turn-in passed') != 2:
+            raise RuntimeError('Missing independent quest gate or exchange checks')
+        if evidence.count('Deferred FTB item reward delivered exactly once') != 2:
+            raise RuntimeError('Missing deferred reward checks')
         if 'Team changes, claim access, editor permissions and ME controller revocation passed' not in evidence:
             raise RuntimeError('Missing multiplayer permission or revocation checks')
         if 'Both respawns passed with Curios, Tool Belt, inventory and Corpse' not in evidence:
@@ -157,6 +176,8 @@ def main():
             if 'file/CozyUI+_v1.11_no-fonts.zip, file/cozyui-sequent.zip' not in text:
                 raise RuntimeError(f'Missing CozyUI Sequent overlay in {output}')
             options = (root / name / 'client/options.txt').read_text(encoding='utf-8').splitlines()
+            if 'JEI quest input and output link passed' not in text:
+                raise RuntimeError(f'Missing JEI quest link check in {output}')
             if 'Grid and dimension-aware map pins passed' not in text:
                 raise RuntimeError(f'Missing grid and Xaero check in {output}')
             if 'Mounted terminal reopened after recipe sync' in text and 'Map session reset passed' not in text:

@@ -25,6 +25,7 @@ final class ResearchQuestTest {
         var level = h.getLevel();
         var file = ServerQuestFile.getInstance();
         h.assertTrue(file != null, "Quest file not initialized");
+        dev.gtoceum.core.integration.ftb.QuestTasksTest.check(h);
         var translations = file.getTranslationManager();
         for (var language : List.of("en_us", "zh_cn")) {
             h.assertTrue(translations.getStringTranslation(file.getChapter(0x4700000000000001L),

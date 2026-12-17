@@ -101,7 +101,35 @@ def verify_flight(run, dev):
         print('Survival flight passed')
 
 
-def verify_space(run, dev, seed, start_only=False):
+def restore_factory_backup(server, restored, log):
+    """Extract a disposable FTB archive into a separate, initially empty server."""
+    match = re.search(r'Scheduled factory backup ([0-9-]+\.zip)', log)
+    if not match:
+        raise ValueError('FTB Backups did not archive the completed factory')
+    archive = server / 'ftbbackups3' / match[1]
+    for folder in ('mods', 'config'):
+        shutil.copytree(server / folder, restored / folder)
+    for name in ('eula.txt', 'server.properties'):
+        shutil.copyfile(server / name, restored / name)
+    world = restored / 'world'
+    world.mkdir()
+    with ZipFile(archive) as backup:
+        for entry in backup.infolist():
+            # The Windows archiver can use backslashes for entry separators.
+            name = entry.filename.replace('\\', '/')
+            if not name.startswith('world/') or name.endswith('/'):
+                continue
+            path = (restored / name).resolve()
+            if not path.is_relative_to(world.resolve()):
+                raise ValueError(f'Unexpected backup path {name}')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with backup.open(entry) as source, path.open('xb') as target:
+                shutil.copyfileobj(source, target)
+    if not (world / 'level.dat').is_file() or (world / 'gtoceum-factory-ready.txt').read_text() != 'ready':
+        raise ValueError('Backup is missing level metadata or the final factory checkpoint')
+
+
+def verify_space(run, dev, seed, start_only=False, restore_backup=False):
     if not -(1 << 63) <= seed < (1 << 63):
         raise ValueError("World seed must fit a signed 64-bit integer")
     name = ('verify-start' if start_only else 'verify-space') + ('-dev' if dev else '')
@@ -126,7 +154,12 @@ def verify_space(run, dev, seed, start_only=False):
             if 'Survival start passed' not in text:
                 raise ValueError(f'Survival start failed. See local/dev/{name}.log')
             return
-        text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true'], name)
+        if restore_backup:
+            # Shorten the interval only in this empty, loopback-only test server.
+            (server / 'config/ftbbackups3-server.json5').write_text(
+                '{auto: true, backup_timer: 1, only_if_players_online: false, notify_admins_only: true}\n')
+        text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true',
+                                f'-Pverify_backup={str(restore_backup).lower()}'], name)
         for line in text.splitlines():
             if any(marker in line for marker in ('Space sample ', 'Space worlds failed', 'Space flight passed',
                                                   'Command travel passed', 'ME endpoint passed', 'Physical Quantum Bridge passed',
@@ -142,6 +175,14 @@ def verify_space(run, dev, seed, start_only=False):
         if 'Factory restart passed' not in restart:
             raise ValueError(f"Factory restart failed. See local/dev/{name}-restart.log")
         print('Factory restart passed')
+        if restore_backup:
+            fresh = Path(tmp) / 'restored'
+            restore_factory_backup(server, fresh / 'server', text)
+            recovered = logged(GRADLE + ['runServer', f'-Pgame_run_root={fresh}', '-Pverify_space=true',
+                                         '-Pverify_restart=true'], name + '-restored')
+            if 'Factory restart passed' not in recovered:
+                raise ValueError(f'Factory restore failed. See local/dev/{name}-restored.log')
+            print('Scheduled FTB backup restored and factory checks passed')
 
 
 def verify(args):
@@ -166,7 +207,7 @@ def verify(args):
         if args.command == 'verify-flight':
             return verify_flight(run, args.stellaris_dev)
         if args.command == 'verify-space':
-            return verify_space(run, args.stellaris_dev, args.seed, args.start_only)
+            return verify_space(run, args.stellaris_dev, args.seed, args.start_only, args.restore_backup)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
             raise ValueError("No staged mods for the current pack index. Run verify-pack without --reuse.")
         tasks.extend([f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true'])
@@ -274,7 +315,9 @@ def main():
         return build_all()
     if command.startswith('verify-'):
         if command == 'verify-space':
-            parser.add_argument('--start-only', action='store_true', help='Check fresh Overworld progression only')
+            scope = parser.add_mutually_exclusive_group()
+            scope.add_argument('--start-only', action='store_true', help='Check fresh Overworld progression only')
+            scope.add_argument('--restore-backup', action='store_true', help='Restore a scheduled factory backup in another server')
             parser.add_argument('--seed', type=int, default=271828, help='dedicated world seed (default 271828)')
         if command not in ('verify-space', 'verify-flight'):
             parser.add_argument('test', nargs='?', help='exact test ID without namespace')

@@ -38,6 +38,8 @@ public final class LivePermissions {
         if (controller.getMainNode().getNode() == null || !controller.getMainNode().isActive()) return false;
         var own = WirelessGrid.inspect(tower, owner);
         if (own == null || own.getGrid() != controller.getMainNode().getGrid()) return false;
+        dev.gtoceum.core.integration.ftb.QuestLogin.trade(owner);
+        dev.gtoceum.core.integration.ftb.QuestLogin.trade(guest);
         if (PermissionsHelper.hasEditorPermission(owner) || PermissionsHelper.canPlayerEdit(guest))
             throw new AssertionError("Ordinary players can edit the quest book");
         var level = owner.level();
@@ -59,8 +61,8 @@ public final class LivePermissions {
             if (!TeamResearch.team(owner.getUUID()).equals(TeamResearch.team(guest.getUUID()))
                     || !WirelessGrid.belongsTo(tower.getOwner(), guest.getUUID()))
                 throw new AssertionError("Team research or machine membership did not follow the party");
-            GtoceumCore.LOGGER.info("Claim access after joining FTB party {}",
-                    api.getChunkProtection().hasChunkAccess(guest, dim, chunk.x(), chunk.z()));
+            if (!api.getChunkProtection().hasChunkAccess(guest, dim, chunk.x(), chunk.z()))
+                throw new AssertionError("Joining the party did not grant access to the claim");
             expect(guest, false);
             board.addPlayerToTeam(owner.getScoreboardName(), team);
             board.addPlayerToTeam(guest.getScoreboardName(), team);

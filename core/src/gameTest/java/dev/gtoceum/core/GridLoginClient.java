@@ -64,6 +64,15 @@ public final class GridLoginClient {
                 var research = dev.gtoceum.core.integration.jei.ResearchJeiPlugin.TYPE;
                 if (skinIndex == 5) {
                     var manager = runtime.getRecipeManager();
+                    var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(
+                            mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                            net.minecraft.world.item.Items.PRISMARINE_CRYSTALS.getDefaultInstance());
+                    var trades = manager.createRecipeLookup(dev.ftb.mods.ftbxmodcompat.ftbquests.jei.JEIRecipeTypes.QUEST)
+                            .limitFocus(java.util.List.of(focus)).get().toList();
+                    if (trades.stream().noneMatch(trade -> trade.quest.id == dev.gtoceum.core.integration.ftb.QuestLogin.TRADE
+                            && trade.hasInput(net.minecraft.world.item.Items.PRISMARINE_SHARD.getDefaultInstance())))
+                        throw new AssertionError("Quest reward missing from JEI " + trades.size());
+                    GtoceumCore.LOGGER.info("JEI quest input and output link passed");
                     var pages = manager.createRecipeLookup(research).get().toList();
                     if (pages.size() != dev.gtoceum.core.api.research.ResearchNode.values().size()
                             || pages.stream().noneMatch(page -> page.hasSample() && page.hasProducts()))

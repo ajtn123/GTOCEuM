@@ -142,6 +142,7 @@ dependencies {
     // Team progress uses the effective party ID when FTB Teams is installed.
     compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
     gameTestCompileOnly packPin('ftb-teams-forge').dependency
+    gameTestCompileOnly packPin('ftb-xmod-compat').dependency
     wirelessTerminalMod wireless.dependency
     compileOnly files(extractWirelessApi)
     gameTestCompileOnly files(extractWirelessApi)

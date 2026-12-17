@@ -47,6 +47,7 @@ neoForge {
             programArgument '--nogui'
             systemProperty 'gtoceum.verify.start', providers.gradleProperty('verify_start').getOrElse('false')
             systemProperty 'gtoceum.verify.space', providers.gradleProperty('verify_space').getOrElse('false')
+            systemProperty 'gtoceum.verify.backup', providers.gradleProperty('verify_backup').getOrElse('false')
             systemProperty 'gtoceum.verify.logins', providers.gradleProperty('verify_logins').getOrElse('false')
             systemProperty 'gtoceum.verify.restart', providers.gradleProperty('verify_restart').getOrElse('false')
         }

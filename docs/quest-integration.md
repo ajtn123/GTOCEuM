@@ -1,0 +1,34 @@
+# Quest integrations
+
+The [GreyTech chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
+
+## Authoring tasks
+
+Use these task types in FTB Quests JSON5. Each task also needs a unique hexadecimal id. The installed mod and preset checks run on the server. A client-only mod cannot satisfy a dedicated server check.
+
+| Task type | Fields | Completion rule |
+| --- | --- | --- |
+| gtoceum_core:research | node | The effective team has unlocked the named research node. Clicking the task opens the team tree. |
+| gtoceum_core:mod | mod_id | The server has loaded that mod. A blank or unknown ID stays locked. |
+| gtoceum_core:difficulty | preset | The pack supports normal. Use any to accept every preset. Easy, expert and unknown values stay locked. This is independent of vanilla world difficulty. |
+| gtoceum_core:scheduled | interval_seconds, in_game_time, fixed_boundary | A positive interval allows the first completion immediately. Later runs use the last completion of this quest by this team. Set the quest itself to repeatable. |
+
+For example, a daily check-in can use interval_seconds = 86400 with fixed_boundary enabled. Wall time is the default. Fixed wall-clock boundaries count from the Unix epoch, so the daily reset is midnight UTC. In game time the clock counts overworld ticks at 20 ticks per second and stops while the server is offline. Without fixed boundaries a full interval must pass after completion. Expiring the timer never spends the next interval on its own. FTB's own repeat cooldown and task ordering also apply.
+
+## Exchanges and recipe links
+
+Use linear progression and a prerequisite quest ID for a gated exchange. Use an item task with consume_items enabled for payment and an item reward for delivery. Set team_reward explicitly to choose between one payout for the team and one payout for each player. The [ME Quest Detector](core-ae.md) requires separate consent before spending items. The [multiplayer fixture](../scripts/dev/verify_logins.py) has a working example with three prismarine shards and a 67-item reward. It is absent from player worlds. The separate arcade currency and Trading Station remain outside this framework.
+
+FTB XMod Compat links the available quest to JEI through its input and reward. The quest must be searchable, available to the team, and enabled for the recipe viewer. Give it a visible reward with an ingredient icon. Advancement-only links with no item reward remain in the book.
+
+## Permissions and delivery
+
+FTB checks editor permission and editing mode. Ordinary players cannot edit the book. Operators keep access to the native editor. Chapter names have no effect on permissions.
+
+When a player claims an item reward during death, FTB still checks eligibility, computes random bonuses and splits large counts. The server queues the resulting stacks for that player and delivers them after respawn or login. Pending items count toward the single-copy option. Full inventories use Minecraft’s normal overflow behavior. Machine claims keep FTB's own inventory destination.
+
+## Checks
+
+- Run `./dev.ps1 verify-pack --reuse gto_recipes` to check the GreyTech links, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
+- Run `./dev.ps1 verify-logins --1080p` to exercise two independent teams, a gated exchange, JEI lookup, changes in membership and one-time reward delivery through both respawn modes.
+- Run `./dev.ps1 verify-space --reuse --restore-backup` to reopen the saved timers and pending items on disk and in a scheduled FTB archive.

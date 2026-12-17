@@ -110,7 +110,11 @@ public final class GtoceumCore {
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(RecipeTypeModify::init));
         if (net.neoforged.fml.ModList.get().isLoaded("ftbquests"))
             modBus.addListener(FMLCommonSetupEvent.class, event ->
-                    event.enqueueWork(dev.gtoceum.core.integration.ftb.ResearchTask::register));
+                    event.enqueueWork(() -> {
+                        dev.gtoceum.core.integration.ftb.ResearchTask.register();
+                        dev.gtoceum.core.integration.ftb.QuestTasks.register();
+                        dev.gtoceum.core.integration.ftb.PendingRewards.register();
+                    }));
         LOGGER.info("GTOCEuM Core initialized");
     }
 

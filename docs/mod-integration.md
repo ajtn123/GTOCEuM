@@ -32,8 +32,8 @@ GTOCEuM targets Minecraft 26.1.2 and NeoForge 26.1.2.130. The default developmen
 | Deeper and Darker | [World of Silence](../pack/mods/world-of-silence.pw.toml) | Two [progression recipes](#world-of-silence) need its materials. |
 | EMI | [JEI](../pack/mods/jei.pw.toml) | Client login checks GregTech recipe registration. Specialized categories and transfer behavior remain in the [integration audit](upstream-integrations.md). |
 | MoreMoreLang | [Bilingual Tooltips](../pack/mods/bilingual-tooltips.pw.toml) | Secondary translations support AE2 searches. Check fluid and Jade coverage. |
-| Item Filters | [FTB Filter System](../pack/mods/ftb-filter-system.pw.toml) | Verify legacy filters and quest turn-ins when quests are ready. |
-| Advanced Backups | [FTB Backups 3](../pack/mods/ftb-backups-3.pw.toml) | Test scheduled backups and restore on a disposable server. |
+| Item Filters | [FTB Filter System](../pack/mods/ftb-filter-system.pw.toml) | The [quest fixture](quest-integration.md) tests an item turn-in and reward in JEI and with two players. Legacy filters still need review. |
+| Advanced Backups | [FTB Backups 3](../pack/mods/ftb-backups-3.pw.toml) | The dedicated [restore check](DEVELOPMENT.md) loads a scheduled archive into a separate server and verifies the Quantum Bridge, factory inventories, stored EU, Dyson state, quest timers and undelivered rewards. |
 | AdvancementNoMore | [Advancement Disable](../pack/mods/advancementdisable.pw.toml) | Check namespace rules against the finished progression. |
 | Armor Points ++ | [Overflowing Bars](../pack/mods/overflowing-bars.pw.toml) | Check stacked health, armor, toughness and absorption. |
 | NaN Health Fixer | [NaNny](../pack/mods/nanny.pw.toml) | A scoped [FML override](../pack/config/fml.toml) corrects its version range. GameTests cover NaN damage, healing and absorption. |

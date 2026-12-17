@@ -43,6 +43,7 @@ final class FactoryRestart {
     }
 
     static void verify(ServerLevel level, boolean restart) {
+        dev.gtoceum.core.integration.ftb.QuestPersistence.verify(level, restart);
         dev.gtoceum.core.ae.AssemblerTest.restart(level, restart);
         dev.gtoceum.core.ArrayTest.restart(level, restart);
         var sphere = DysonSphere.get(level);

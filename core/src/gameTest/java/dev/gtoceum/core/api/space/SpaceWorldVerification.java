@@ -100,6 +100,7 @@ public final class SpaceWorldVerification {
                 }
                 verifyChunkCycles(server);
                 server.submit(() -> FactoryRestart.verify(server.overworld(), false)).join();
+                if (failures.isEmpty()) ScheduledBackup.await(server);
                 if (failures.isEmpty()) GtoceumCore.LOGGER.info("Space worlds passed");
                 else GtoceumCore.LOGGER.error("Space worlds failed {}", failures);
             } catch (RuntimeException ex) {

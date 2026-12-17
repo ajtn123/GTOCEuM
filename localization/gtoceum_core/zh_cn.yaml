@@ -84,6 +84,23 @@ fluid:
 ftbquests:
   task:
     gtoceum_core:
+      scheduled: "重复计时"
+      scheduled.interval_seconds: "间隔秒数"
+      scheduled.in_game_time: "按世界运行时间计时"
+      scheduled.fixed_boundary: "到达下个固定时间点时重置"
+      scheduled.game: "等待 %s 秒世界运行时间"
+      scheduled.wall: "等待 %s 秒现实时间"
+      scheduled.game_fixed: "每 %s 秒世界运行时间重置"
+      scheduled.wall_fixed: "每 %s 秒现实时间重置"
+      mod: "已安装模组"
+      mod.mod_id: "所需模组 ID"
+      mod.requires: "需要 %s"
+      difficulty: "整合包预设"
+      difficulty.preset: "所需预设"
+      difficulty.normal: "普通预设"
+      difficulty.any: "任意预设"
+      difficulty.easy: "简单预设"
+      difficulty.expert: "专家预设"
       research: "研究科技"
 
 ftbultimine:
