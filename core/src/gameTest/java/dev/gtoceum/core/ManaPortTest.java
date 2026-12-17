@@ -22,9 +22,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import velrondevs.botania.api.BotaniaAPI;
 import velrondevs.botania.api.BotaniaCapabilities;
 import velrondevs.botania.api.mana.spark.SparkUpgradeType;
+import velrondevs.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity;
 import velrondevs.botania.registry.BotaniaEntities;
 
 import java.util.List;
@@ -85,14 +87,18 @@ final class ManaPortTest {
         var attachable = level.getCapability(BotaniaCapabilities.SPARK_ATTACHABLE, pos.east(), Direction.UP);
         helper.assertTrue(inlet != null && inlet == attachable, "The hatch exposes both Botania capabilities");
         var network = BotaniaAPI.instance().getManaNetworkInstance();
+        var outlet = level.getCapability(BotaniaCapabilities.MANA_RECEIVER, pos.west(), Direction.UP);
         var poolSpark = helper.spawn(BotaniaEntities.SPARK, 2.5f, 2.25f, 1.5f);
         var hatchSpark = helper.spawn(BotaniaEntities.SPARK, 3.5f, 2.25f, 1.5f);
         helper.runAfterDelay(3, () -> {
             receiver.receiveMana(500);
             hatchSpark.setUpgrade(SparkUpgradeType.DOMINANT);
         });
-        helper.runAfterDelay(25, () -> {
-            helper.assertTrue(network.getAllPoolsInWorld(level).contains(inlet), "The loaded hatch joins the network");
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(poolSpark.isAlive() && poolSpark.getAttachedManaReceiver() == receiver,
+                    "The native donor spark is attached to the pool");
+            helper.assertFalse(network.getAllPoolsInWorld(level).contains(inlet), "Functional flowers must not bind to a sink");
+            helper.assertTrue(network.getAllPoolsInWorld(level).contains(outlet), "The output is discoverable by functional flowers");
             helper.assertTrue(hatchSpark.getAttachedManaReceiver() == inlet, "The spark attaches to the registered port");
             helper.assertValueEqual(in.getStored(), 500L, "A dominant spark fills the input hatch from the native pool");
             inlet.receiveMana(-17);
@@ -100,14 +106,18 @@ final class ManaPortTest {
             hatchSpark.setUpgrade(SparkUpgradeType.NONE);
             poolSpark.setUpgrade(SparkUpgradeType.DOMINANT);
         });
-        helper.runAfterDelay(40, () -> {
+        helper.runAfterDelay(65, () -> {
             helper.assertValueEqual(receiver.getCurrentMana(), 0, "A dominant spark cannot duplicate mana from the input");
             helper.assertTrue(in.handleRecipeInner(IO.IN, null, List.of(500L), false).isEmpty(), "Recipe consumes mana");
             helper.assertTrue(out.handleRecipeInner(IO.OUT, null, List.of(500L), false).isEmpty(), "Recipe produces mana");
-            var outlet = level.getCapability(BotaniaCapabilities.MANA_RECEIVER, pos.west(), Direction.UP);
             outlet.receiveMana(17);
+            var saved = output.saveWithFullMetadata(level.registryAccess());
+            var restored = (MetaMachine) BlockEntity.loadStatic(output.getBlockPos(), output.getBlockState(),
+                    saved, level.registryAccess());
+            helper.assertTrue(restored != null, "GregTech loads the saved hatch block entity");
+            helper.assertValueEqual(restored.getTraitOrThrow(NotifiableManaContainer.class).getStored(), 500L,
+                    "Saved hatch retains the exact buffer balance without accepting the extra 17");
             level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());
-            helper.assertFalse(network.getAllPoolsInWorld(level).contains(inlet), "Removed hatch leaves the network");
             var large = new NotifiableManaContainer(IO.OUT, Long.MAX_VALUE);
             var largeOutlet = new BotaniaManaPort(large, level, pos.west());
             large.insert(Integer.MAX_VALUE + 7L, false);
@@ -115,9 +125,11 @@ final class ManaPortTest {
             largeOutlet.receiveMana(Integer.MIN_VALUE);
             helper.assertValueEqual(large.getStored(), 6L, "Signed int extraction widens before negation");
         });
-        helper.runAfterDelay(60, () -> {
+        helper.runAfterDelay(85, () -> {
             helper.assertValueEqual(out.getStored(), 0L, "The output hatch empties into its adjacent pool");
             helper.assertValueEqual(receiver.getCurrentMana(), 500, "The Botania round trip conserves mana");
+            level.setBlockAndUpdate(pos.west(), Blocks.AIR.defaultBlockState());
+            helper.assertFalse(network.getAllPoolsInWorld(level).contains(outlet), "Removed output hatch leaves the network");
             poolSpark.discard();
             if (!hatchSpark.isRemoved()) hatchSpark.discard();
             helper.succeed();
@@ -131,25 +143,30 @@ final class ManaPortTest {
         var generator = place(helper, pos.south(), ManaMachine.MANA_GENERATOR[GTValues.LV].getBlock(), Direction.NORTH);
         var absorber = (ManaEnergyConverter) place(helper, pos.south(2),
                 ManaMachine.PRIMITIVE_MAGIC_ENERGY[GTValues.LV].getBlock(), Direction.NORTH);
-        var intake = level.getCapability(BotaniaCapabilities.MANA_RECEIVER, absorber.getBlockPos(), Direction.UP);
+        var spreaderPos = absorber.getBlockPos().west();
+        var donor = pool(helper, spreaderPos.south());
+        var spreaderBlock = BuiltInRegistries.BLOCK.getOptional(Identifier.parse("botania:mana_spreader")).orElseThrow();
+        level.setBlockAndUpdate(spreaderPos, spreaderBlock.defaultBlockState());
+        var spreader = (ManaSpreaderBlockEntity) level.getBlockEntity(spreaderPos);
+        spreader.setRotationX(180); // Botania rotation: east, toward the absorber.
+        spreader.setRotationY(0);
         var charge = generator.getTraitOrThrow(NotifiableEnergyContainer.class);
         var absorberMana = absorber.getTraitOrThrow(NotifiableManaContainer.class);
         var absorberEnergy = absorber.getTraitOrThrow(NotifiableEnergyContainer.class);
-        long roundTrip = 3 * GTValues.V[GTValues.LV];
-        charge.addEnergy(roundTrip);
-        helper.runAfterDelay(10, () -> {
-            helper.assertValueEqual(receiver.getCurrentMana(), (int) roundTrip, "EU becomes the same quantity of mana");
-            receiver.receiveMana(-(int) roundTrip);
-            intake.receiveMana((int) roundTrip);
+        long roundTrip = 160L; // A normal native Mana Spreader fires one 160-mana burst.
+        helper.runAfterDelay(3, () -> donor.receiveMana((int) roundTrip));
+        helper.runAfterDelay(15, () -> {
+            helper.assertValueEqual(donor.getCurrentMana(), 0, "Spreader draws its burst from the donor pool");
+            helper.assertValueEqual(absorberMana.getStored(), roundTrip, "Absorber receives the full native mana burst");
             absorber.setWorkingEnabled(true);
         });
-        helper.runAfterDelay(15, () -> {
+        helper.runAfterDelay(20, () -> {
             helper.assertValueEqual(absorberMana.getStored(), roundTrip, "No conversion without the End Crystal catalyst");
             helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No EU without the catalyst");
             helper.setBlock(new BlockPos(2, 2, 3), Blocks.OBSIDIAN);
             helper.spawn(EntityType.END_CRYSTAL, 2.5f, 3f, 3.5f);
         });
-        helper.runAfterDelay(32, () -> {
+        helper.runAfterDelay(45, () -> {
             helper.assertValueEqual(receiver.getCurrentMana(), (int) roundTrip, "Mana to EU and back conserves the balance");
             helper.assertValueEqual(charge.getEnergyStored(), 0L, "No stray EU in the generator");
             helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No stray EU in the absorber");

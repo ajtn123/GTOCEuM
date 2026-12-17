@@ -109,6 +109,11 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  magic:
+    mana_input_hatch: "Receives Botania mana for multiblock recipes"
+    mana_output_hatch: "Sends multiblock recipe mana to Botania"
+    mana_generator: "Converts 1 EU into 1 mana"
+    primitive_magic_energy: "Converts 1 mana into 1 EU while enabled with an End Crystal above"
   gems:
     sample: "Gem type (optional)"
     any: "Any purity"

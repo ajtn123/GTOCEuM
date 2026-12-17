@@ -312,20 +312,18 @@ def mana_baseline(text):
     text = text.replace('MagicEnergyMachine::new', '(info, tier) -> new ManaEnergyConverter(info, tier, false)')
     text = text.replace('ManaGeneratorMachine::new', '(info, tier) -> new ManaEnergyConverter(info, tier, true)')
     # Drop old conversion rates, overflow explosions and renderer references; supply the new contract instead.
-    for field, tooltip in {
-            'MANA_INPUT_HATCH': 'Receives Botania mana for multiblock recipes',
-            'MANA_OUTPUT_HATCH': 'Sends multiblock recipe mana to Botania',
-            'MANA_GENERATOR': 'Converts 1 EU into 1 mana',
-            'PRIMITIVE_MAGIC_ENERGY': 'Converts 1 mana into 1 EU while enabled with an End Crystal above',
+    for field, overlay in {
+            'MANA_INPUT_HATCH': 'energy_hatch.input_64a',
+            'MANA_OUTPUT_HATCH': 'energy_hatch.output_64a',
+            'MANA_GENERATOR': 'energy_hatch.output_64a',
+            'PRIMITIVE_MAGIC_ENERGY': 'energy_hatch.input_64a',
     }.items():
         start = text.index(f' {field} =')
         end = text.index('.register(),', start)
         body = text[start:end].rstrip()
         body = re.sub(r'\n +\.(?:tips?|renderer|workableManaTieredHullRenderer)\(.*?(?=\n +\.|$)', '', body, flags=re.S)
-        overlay = {'MANA_INPUT_HATCH': 'energy_hatch.input_64a', 'MANA_OUTPUT_HATCH': 'energy_hatch.output_64a',
-                   'MANA_GENERATOR': 'energy_hatch.output_64a', 'PRIMITIVE_MAGIC_ENERGY': 'energy_hatch.input_64a'}[field]
         body = body.rstrip() + f'\n                    .overlayTieredHullRenderer("{overlay}")' + \
-            f'\n                    .tooltips(Component.literal("{tooltip}"))\n                    '
+            f'\n                    .tooltips(Component.translatable("gtoceum_core.magic.{field.lower()}"))\n                    '
         text = text[:start] + body + text[end:]
     text = text.replace('.renderer(() -> new OverlayManaTieredMachineRenderer(tier, GTCEu.id("block/machine/part/hull")))',
                         '.overlayTieredHullRenderer("hull")')

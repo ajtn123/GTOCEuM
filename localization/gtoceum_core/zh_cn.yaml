@@ -109,6 +109,11 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  magic:
+    mana_input_hatch: "接收植物魔法的魔力，供多方块配方使用"
+    mana_output_hatch: "将多方块配方产出的魔力输送至植物魔法设备"
+    mana_generator: "将 1 EU 转化为 1 点魔力"
+    primitive_magic_energy: "启用且上方有末地水晶时，将 1 点魔力转化为 1 EU"
   gems:
     sample: "宝石种类（可选）"
     any: "任意纯度"

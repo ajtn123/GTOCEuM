@@ -70,7 +70,7 @@ public final class ManaMachine {
                     .langValue("%s Primitive Magic Energy%s".formatted(VLVH[tier], VLVT[tier]))
                     .nonYAxisRotation()
                     .overlayTieredHullRenderer("energy_hatch.input_64a")
-                    .tooltips(Component.literal("Converts 1 mana into 1 EU while enabled with an End Crystal above"))
+                    .tooltips(Component.translatable("gtoceum_core.magic.primitive_magic_energy"))
                     .register(),
             LV, MV);
 
@@ -81,7 +81,7 @@ public final class ManaMachine {
                     .langValue(VN[tier] + " Mana Generator")
                     .allRotation()
                     .overlayTieredHullRenderer("energy_hatch.output_64a")
-                    .tooltips(Component.literal("Converts 1 EU into 1 mana"))
+                    .tooltips(Component.translatable("gtoceum_core.magic.mana_generator"))
                     .register(),
             ULV, LV, MV, HV);
 
@@ -92,7 +92,7 @@ public final class ManaMachine {
                     .allRotation()
                     .abilities(GTOPartAbility.INPUT_MANA)
                     .overlayTieredHullRenderer("energy_hatch.input_64a")
-                    .tooltips(Component.literal("Receives Botania mana for multiblock recipes"))
+                    .tooltips(Component.translatable("gtoceum_core.magic.mana_input_hatch"))
                     .register(),
             GTMachineUtils.ELECTRIC_TIERS);
 
@@ -103,7 +103,7 @@ public final class ManaMachine {
                     .allRotation()
                     .abilities(GTOPartAbility.OUTPUT_MANA)
                     .overlayTieredHullRenderer("energy_hatch.output_64a")
-                    .tooltips(Component.literal("Sends multiblock recipe mana to Botania"))
+                    .tooltips(Component.translatable("gtoceum_core.magic.mana_output_hatch"))
                     .register(),
             GTMachineUtils.ELECTRIC_TIERS);
 }

@@ -42,16 +42,18 @@ public final class BotaniaHatches extends MachineTrait {
 
     @Override
     public void onMachineLoad() {
-        port().addToNetwork();
-        if (!isRemote() && mana.getHandlerIO() == IO.OUT) subscribeServerTick(null, this::pushMana);
+        // Functional flowers bind to nearby pools without checking whether those pools can be drained.
+        // Inputs still expose their receiver and spark capabilities, but must not advertise themselves as donors.
+        if (!isRemote() && mana.getHandlerIO() == IO.OUT) {
+            port().addToNetwork();
+            subscribeServerTick(null, this::pushMana);
+        }
     }
 
     @Override
     public void onMachineUnload() {
-        if (port != null) {
-            port.removeFromNetwork();
-            port = null;
-        }
+        if (port != null && mana.getHandlerIO() == IO.OUT) port.removeFromNetwork();
+        port = null;
     }
 
     private void pushMana() {

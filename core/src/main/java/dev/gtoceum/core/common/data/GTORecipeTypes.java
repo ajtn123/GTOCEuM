@@ -65,6 +65,7 @@ package dev.gtoceum.core.common.data;
 import brachy.modularui.drawable.progress.CircularProgressDrawable;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.GTRecipeTypeBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GCYMRecipeTypes;
@@ -1022,6 +1023,7 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry ALCHEMY_CAULDRON_RECIPES = register("alchemy_cauldron", MAGIC)
             .setMaxIOSize(6, 6, 3, 3)
             .setSound(GTSoundEntries.COOLING)
+            .setMaxSize(IO.IN, ManaRecipeCapability.CAP, 1)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
             .register();
 
@@ -1039,6 +1041,7 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry MANA_INFUSER_RECIPES = register("mana_infuser", MAGIC)
             .setMaxIOSize(3, 1, 0, 0)
             .setSound(GTSoundEntries.BATH)
+            .setMaxSize(IO.IN, ManaRecipeCapability.CAP, 1)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
             .register();
 
@@ -1077,6 +1080,7 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry INFUSER_CORE_RECIPES = register("infuser_core", MAGIC)
             .setMaxIOSize(18, 1, 3, 0)
             .setSound(GTSoundEntries.BATH)
+            .setMaxSize(IO.IN, ManaRecipeCapability.CAP, 1)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
             .register();
 
