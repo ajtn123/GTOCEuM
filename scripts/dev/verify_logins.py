@@ -190,7 +190,7 @@ def main():
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
             for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'jei-nanites', 'grid-map',
-                         'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator',
+                         'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator', 'inventory', 'creative-inventory',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
@@ -208,6 +208,8 @@ def main():
                 shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
             output = LOGS / f'{prefix}-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
+            if 'Survival and creative inventory screens passed' not in text:
+                raise RuntimeError(f'Missing player inventory checks in {output}')
             if 'ModularUI macerator passed' not in text:
                 raise RuntimeError(f'Missing GregTech machine and atlas checks in {output}')
             if 'Three JEI nanite tabs passed' not in text:

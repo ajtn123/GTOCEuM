@@ -89,6 +89,47 @@ public final class GridLoginClient {
         return true;
     }
 
+    private static int inventoryTicks;
+    private static net.minecraft.world.level.GameType previousMode;
+
+    private static boolean checkingInventoryScreens(Minecraft mc) {
+        if (attempts != 1 || inventoryTicks >= 36) return false;
+        if (mc.player == null || mc.gameMode == null) return true;
+        if (inventoryTicks == 0 && mc.screen != null) return true;
+        // Use the normal inventory entry point. Only the disposable client switches UI mode.
+        switch (++inventoryTicks) {
+            case 1 -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+            case 10 -> {
+                if (!(mc.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen))
+                    throw new AssertionError("Missing survival inventory");
+                capture(mc, "inventory");
+            }
+            case 15 -> mc.screen.onClose();
+            case 19 -> {
+                previousMode = mc.gameMode.getPreviousPlayerMode();
+                mc.gameMode.setLocalMode(net.minecraft.world.level.GameType.CREATIVE);
+                mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+            }
+            case 30 -> {
+                if (!(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen))
+                    throw new AssertionError("Missing creative inventory");
+                var pearl = dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.get();
+                for (var tab : java.util.List.of(dev.gtoceum.core.common.data.GTOCreativeModeTabs.ITEM.get(),
+                        net.minecraft.world.item.CreativeModeTabs.searchTab())) {
+                    if (tab.getDisplayItems().stream().filter(stack -> stack.is(pearl)).count() != 1)
+                        throw new AssertionError("Expected one frozen pearl in " + tab.getDisplayName());
+                }
+                capture(mc, "creative-inventory");
+            }
+            case 36 -> {
+                mc.screen.onClose();
+                mc.gameMode.setLocalMode(net.minecraft.world.level.GameType.SURVIVAL, previousMode);
+                GtoceumCore.LOGGER.info("Survival and creative inventory screens passed");
+            }
+        }
+        return true;
+    }
+
     private static boolean checkingSkins(Minecraft mc) {
         if (attempts != 1 || pauseTicks < 45 || skinIndex >= SkinFixture.BLOCKS.size()) return false;
         if (mc.player == null || mc.level == null || mc.gameMode == null) return true;
@@ -269,7 +310,7 @@ public final class GridLoginClient {
         }
         deathTicks = 0;
         if (mc.getOverlay() != null || checkingMenu(mc) || (pauseTicks == 45 && (checkingHud(mc) || checkingMachine(mc)))
-                || checkingSkins(mc)
+                || (pauseTicks == 45 && checkingInventoryScreens(mc)) || checkingSkins(mc)
                 || (pauseTicks == 45 && (MapScreens.tick(mc, attempts) || ArtworkScreen.tick(mc, attempts)))) return;
         if (mc.player != null && mc.player.tickCount >= 12 && cellStep < 4) {
             if (cellStep % 2 == 0 && mc.screen == null) {
