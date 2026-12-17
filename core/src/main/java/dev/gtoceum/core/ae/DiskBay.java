@@ -186,12 +186,12 @@ public final class DiskBay implements IStorageProvider, MEStorage {
 
     void load(ValueInput in) {
         id = in.read("disk", UUIDUtil.CODEC).orElse(null);
-        components = in.read("components", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        components = in.read("storage_components", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         cached = null;
     }
 
     void save(ValueOutput out) {
         if (id != null) out.store("disk", UUIDUtil.CODEC, id);
-        if (!components.isEmpty()) out.store("components", ItemStack.CODEC, components);
+        if (!components.isEmpty()) out.store("storage_components", ItemStack.CODEC, components);
     }
 }

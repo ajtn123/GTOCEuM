@@ -62,6 +62,11 @@ public final class QuantumRouteTest {
             level.getChunk(48, 48);
             if (!restart) build(level);
         }
+        if (restart) {
+            var bay = (NetworkMachine) nether.getBlockEntity(CENTER.west(3));
+            if (bay == null || bay.disk.capacity() != 2048)
+                throw new IllegalStateException("Nether disk bay lost its installed 1K component on restart");
+        }
         player = FakePlayerFactory.get(earth, new GameProfile(OWNER, "Bridge-Tester"));
         player.setPos(Vec3.atCenterOf(CENTER.east(2).above()));
     }
