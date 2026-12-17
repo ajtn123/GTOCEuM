@@ -2,6 +2,20 @@
 
 Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+. Localization also uses uv to run the pinned YAML parser. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
 
+## Play and package
+
+Run `.\dev.ps1 play` to refresh the local runtime mods and launch Gradle's `runClient` with the full pack. Plain `.\dev.ps1 runClient` uses the core development profile. Close the game before refreshing the same profile.
+
+The persistent profile is `local/play-modern/client/`. Each `.\dev.ps1 play --fresh` creates a new `local/play-fresh-*/client/` and prints the path. Saves stay in their original profiles, including older `local/pack-runs/` instances. Existing options and Iris settings are preserved. Other defaults update only while they match the previous managed copy. The launcher refreshes pack binaries at their managed paths and removes obsolete managed binaries only if unchanged.
+
+All three export commands build from clean staging directories and write to the repository root. They include the compiled core and omit personal saves, logs and settings.
+
+- Extract `.\dev.ps1 pack` output `pack.zip` into a Minecraft 26.1.2 client instance with NeoForge 26.1.2.130 installed.
+- Extract `.\dev.ps1 pack --server` output `pack-server.zip` into a matching NeoForge server installation. Install the server and handle its EULA separately.
+- Import `pack.mrpack` from `.\dev.ps1 pack --modrinth` into a compatible launcher. The index references pinned Modrinth downloads. Overrides contain local builds, other dependencies and configuration.
+
+These are local builds. Check redistribution permissions for embedded mods and packs before publishing any archive. Build and staging logs live in `local/dev/`.
+
 ## Build the workspace
 
 Run `.\dev.ps1 build-all` or `python3 -B scripts/dev/workflow.py build-all` with JDK 25 and the submodules initialized. Each build uses its own Gradle 9.9.4 wrapper with a pinned distribution checksum. CozyUI Modern pins ModDevGradle 2.0.150 and NeoForge 26.1.2.130 in `build.gradle`. ModularUI and GregTech use `gradle/libs.versions.toml`, and the other projects use `gradle.properties`.

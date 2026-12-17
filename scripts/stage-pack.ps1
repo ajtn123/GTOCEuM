@@ -5,7 +5,9 @@ param(
     # Use the 26.1-dev NeoForge build in an isolated run directory.
     [switch] $StellarisDev,
     # Stage only the pinned mods.
-    [switch] $SkipLocalMods
+    [switch] $SkipLocalMods,
+    # A new, empty staging tree for playing or packaging. Never use a player's instance as input.
+    [string] $CleanRoot
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,6 +23,12 @@ $runRoot = Join-Path $workspace "local/pack-runs/$indexHash"
 if ($StellarisDev) {
     if ($SkipLocalMods) { throw 'StellarisDev requires local mods.' }
     $runRoot += '-stellaris-dev'
+}
+$runs = @('client', 'data', 'server', 'gameTestServer')
+if ($CleanRoot) {
+    if (Test-Path -LiteralPath $CleanRoot) { throw "Clean staging directory already exists: $CleanRoot" }
+    $runRoot = (New-Item -ItemType Directory -Path $CleanRoot).FullName
+    $runs = @('client', 'server')
 }
 $cache = (New-Item -ItemType Directory -Force (Join-Path $workspace 'local/pack-downloads')).FullName
 $index = Get-Content -LiteralPath (Join-Path $pack 'index.toml') -Raw
@@ -152,7 +160,7 @@ $failures = $activePins | ForEach-Object -Parallel {
 } -ThrottleLimit 8
 if ($failures) { throw ($failures -join [Environment]::NewLine) }
 
-foreach ($run in @('client', 'data', 'server', 'gameTestServer')) {
+foreach ($run in $runs) {
     $side = if ($run -in @('client', 'data')) { 'client' } else { 'server' }
     $destination = (New-Item -ItemType Directory -Force (Join-Path $runRoot "$run/mods")).FullName
     # Reusing a run directory may leave old fork builds or the pin that a fork replaces.

@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import distribution
+import workflow
+
+
+def put(folder, key, value):
+    target = folder / key
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(value)
+
+
+class DistributionTests(unittest.TestCase):
+    def test_refresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'staged'
+            profile = Path(tmp) / 'profile'
+            client = profile / 'client'
+            for key in ('config/default.toml', 'config/personal.toml', 'options.txt',
+                        'config/iris.properties', 'mods/old.jar', 'mods/changed.jar'):
+                put(source, key, b'old')
+            put(client, 'saves/world/level.dat', b'save')
+            put(client, 'mods/extra.jar', b'extra')
+            distribution.sync_client(source, profile)
+            for key in ('config/personal.toml', 'mods/changed.jar'):
+                put(client, key, b'edited')
+            for key in ('config/default.toml', 'config/personal.toml', 'options.txt',
+                        'config/iris.properties', 'mods/new.jar'):
+                put(source, key, b'new')
+            for key in ('mods/old.jar', 'mods/changed.jar'):
+                (source / key).unlink()
+            distribution.sync_client(source, profile)
+            self.assertFalse((client / 'mods/old.jar').exists())
+            for key, expected in {
+                'saves/world/level.dat': b'save', 'mods/extra.jar': b'extra',
+                'mods/changed.jar': b'edited', 'mods/new.jar': b'new',
+                'config/personal.toml': b'edited', 'config/default.toml': b'new',
+                'options.txt': b'old', 'config/iris.properties': b'old',
+            }.items():
+                self.assertEqual((client / key).read_bytes(), expected, key)
+
+    def test_reject_unsafe_keys(self):
+        for key in ('mods/../saves/world', 'saves/world', '/mods/test.jar', 'mods/C:/file'):
+            with self.assertRaises(ValueError):
+                distribution.managed_path(Path('client'), key)
+
+    def test_play_profiles(self):
+        def stage(root, package):
+            self.assertFalse(package)
+            put(root / 'client', 'mods/test.jar', b'mod')
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(distribution, 'LOCAL', Path(tmp)), \
+                patch.object(distribution, 'stage', stage), patch('subprocess.call', return_value=0) as launch:
+            profiles = []
+            for args in ([], [], ['--fresh'], ['--fresh']):
+                with patch('sys.argv', ['dev.ps1', 'play', *args]):
+                    self.assertEqual(workflow.main(), 0)
+                command = launch.call_args.args[0]
+                self.assertEqual(command[-2], 'runClient')
+                profile = Path(command[-1].removeprefix('-Pgame_run_root='))
+                self.assertTrue((profile / 'client/mods/test.jar').is_file())
+                profiles.append(profile)
+            self.assertEqual(profiles[:2], [Path(tmp) / 'play-modern'] * 2)
+            self.assertEqual(len(set(profiles)), 3)

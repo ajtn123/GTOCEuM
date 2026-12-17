@@ -8,3 +8,6 @@ local/
 **/.cache/
 **/node_modules/
 **/.kotlin/
+
+*.zip
+*.mrpack

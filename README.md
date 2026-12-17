@@ -28,6 +28,20 @@ Before building core, run `gradlew publishToMavenLocal` in `mods/modularui` and 
 
 The first build downloads and recompiles Minecraft. If NeoForm reports a write error while compiling `package-info.java` in a sandboxed Windows shell, run the build from a regular PowerShell session.
 
+## Play and package
+
+From PowerShell 7 with JDK 25 and Python 3.11+, run `git submodule update --init --recursive` once. These commands refresh the required local builds automatically.
+
+| Command | Result |
+| --- | --- |
+| `.\dev.ps1 play` | Launch the full pack in `local/play-modern/client/` |
+| `.\dev.ps1 play --fresh` | Launch a separate clean profile, keeping previous saves |
+| `.\dev.ps1 pack` | Build `pack.zip` for a NeoForge client |
+| `.\dev.ps1 pack --server` | Build `pack-server.zip` for a dedicated server |
+| `.\dev.ps1 pack --modrinth` | Build `pack.mrpack` for launcher import |
+
+See [profiles and archive contents](docs/DEVELOPMENT.md#play-and-package) before sharing a build.
+
 ## Pack smoke test
 
 In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Stellaris Far Orbits, and GTOCEuM Lib. Clients also receive [CozyUI Modern](mods/cozyui-modern/README.md), [Pastoral](https://modrinth.com/resourcepack/pastoral) and [Photon](https://modrinth.com/shader/photon-shader). The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It runs each fork's Gradle wrapper, so set `JAVA_HOME` to JDK 25 first. The GregTech build needs ModularUI in Maven Local. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.

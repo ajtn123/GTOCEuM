@@ -236,12 +236,16 @@ def verify(args):
     diagnose.display(report)
 
 
-def check_jar():
+def core_jar():
     props = (CORE / 'gradle.properties').read_text(encoding='utf-8')
     version = re.search(r'^mod_version\s*=\s*(\S+)', props, re.M)
     if not version:
         raise ValueError('Missing core mod_version')
-    jar = CORE / 'build/libs' / f'gtoceum-core-{version[1]}.jar'
+    return CORE / 'build/libs' / f'gtoceum-core-{version[1]}.jar'
+
+
+def check_jar():
+    jar = core_jar()
     with ZipFile(jar) as artifact:
         required = {'META-INF/LICENSE', 'META-INF/NOTICE-GTO.md'}
         required.update('META-INF/LICENSES/' + p.name for p in (CORE / 'LICENSES').glob('*.txt'))
@@ -321,6 +325,15 @@ def main():
         return subprocess.call(PYTHON + [str(HERE / 'report.py'), command, *args], cwd=ROOT)
     parser = argparse.ArgumentParser(prog=f'dev.ps1 {command}')
     parser.set_defaults(command=command)
+    if command in ('play', 'pack'):
+        from distribution import run
+        if command == 'play':
+            parser.add_argument('--fresh', action='store_true', help='Create a separate clean profile, keeping existing saves')
+        else:
+            targets = parser.add_mutually_exclusive_group()
+            targets.add_argument('--server', action='store_true', help='Build the dedicated server files ZIP')
+            targets.add_argument('--modrinth', action='store_true', help='Build the launcher-importable .mrpack')
+        return run(parser.parse_args(args))
     if command == 'build-all':
         parser.parse_args(args)
         return build_all()
