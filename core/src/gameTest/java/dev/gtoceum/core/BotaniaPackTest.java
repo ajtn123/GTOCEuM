@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
+import net.neoforged.fml.ModList;
+import velrondevs.botania.api.recipe.PetalApothecaryRecipe;
+
+final class BotaniaPackTest {
+    static void check(GameTestHelper helper) {
+        // The standalone core profile does not load the Botania stack.
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            for (var id : new String[] { "botania", "extrabotany", "masterfulbotany" }) {
+                helper.assertTrue(ModList.get().isLoaded(id), "Missing staged mod " + id);
+            }
+            helper.assertTrue(BuiltInRegistries.BLOCK.containsKey(Identifier.parse("botania:mana_pool")),
+                    "Missing mana pool");
+            recipe(helper, "extrabotany:aerialite_hammer");
+            recipe(helper, "masterfulbotany:kvasir_mead");
+            recipe(helper, "masterfulbotany:masterfulbotany_rune_rituals/mjoellnir");
+            recipe(helper, "botania:runic_altar/wither_mana_rose");
+            flower(helper, "munchdew", "light");
+            flower(helper, "gourmaryllis", "shadow");
+            flower(helper, "thermalily", "storm");
+            flower(helper, "unactivated_wither_mana_rose", "light", "shadow", "storm");
+        }
+        helper.succeed();
+    }
+
+    private static void flower(GameTestHelper helper, String flower, String... runes) {
+        var recipe = recipe(helper, "botania:petal_apothecary/" + flower);
+        helper.assertTrue(recipe instanceof PetalApothecaryRecipe, "Expected apothecary recipe for " + flower);
+        var ingredients = ((PetalApothecaryRecipe) recipe).getIngredients();
+        for (var rune : runes) {
+            var id = Identifier.parse("botania:rune_" + rune);
+            helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "Missing rune " + id);
+            var stack = new ItemStack(BuiltInRegistries.ITEM.getValue(id));
+            helper.assertTrue(ingredients.stream().anyMatch(ingredient -> ingredient.test(stack)),
+                    flower + " must require " + id);
+        }
+    }
+
+    private static Recipe<?> recipe(GameTestHelper helper, String id) {
+        var key = ResourceKey.create(Registries.RECIPE, Identifier.parse(id));
+        var loaded = helper.getLevel().getServer().getRecipeManager().byKey(key);
+        helper.assertTrue(loaded.isPresent(), "Missing recipe " + id);
+        return loaded.orElseThrow().value();
+    }
+}
