@@ -204,6 +204,15 @@ def main():
             if ('BetterF3, global resources and bilingual Jade and fluid names passed' not in text
                     or 'Patchouli JEI recipe and usage shortcuts passed' not in text):
                 raise RuntimeError(f'Missing compatibility checks in {output}')
+            if (text.count('guidebook documents') < 2 or 'Ars guidebook search passed' not in text
+                    or 'LockObtainFailedException' in text or 'Failed to build the guidebook search index' in text):
+                raise RuntimeError(f'Ars guidebook index failed after reload in {output}')
+            if ('Missing block model: world_of_silence:item/sculk_slime_' in text
+                    or 'Missing textures in model gtoceum_core:' in text
+                    or 'Missing block model: gtoceum_core:' in text
+                    or 'Missing item model for location gtoceum_core:' in text
+                    or "Missing model for variant: 'Block{gtoceum_core:" in text):
+                raise RuntimeError(f'Missing pack textures or models in {output}')
             if 'All 33 effects and machine models resolved in three display contexts' not in text:
                 raise RuntimeError(f'Missing item render checks in {output}')
             if (root / name / 'client/screenshots/item-effects.png').read_bytes() == (

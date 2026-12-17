@@ -43,12 +43,37 @@ final class ClientCompatibility {
         SecondaryTitle.append(tip, null);
         SecondaryTitle.append(tip, null);
         if (tip.size() != 2) throw new AssertionError("Missing or duplicate Jade secondary name " + tip.size());
+        var pos = new net.minecraft.core.BlockPos(mc.player.getBlockX(), 201, 52);
+        var hit = new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), net.minecraft.core.Direction.NORTH, pos, false);
+        var machine = snownee.jade.impl.WailaClientRegistration.instance().blockAccessor().hit(hit)
+                .blockState(mc.level.getBlockState(pos)).blockEntity(mc.level.getBlockEntity(pos)).build();
+        var flattened = new Tooltip();
+        flattened.add(Component.literal(net.minecraft.ChatFormatting.stripFormatting(machine.getBlock().getName().getString())),
+                JadeIds.CORE_OBJECT_NAME);
+        SecondaryTitle.append(flattened, machine);
+        if (flattened.size() != 2) throw new AssertionError("Missing flattened machine title translation");
+        var renamed = new Tooltip();
+        renamed.add(Component.literal("My custom machine"), JadeIds.CORE_OBJECT_NAME);
+        SecondaryTitle.append(renamed, machine);
+        if (renamed.size() != 1) throw new AssertionError("A renamed machine exposed another title");
         var fluid = new FluidStack(Fluids.WATER, 1000);
         var water = SecondaryNames.translate(fluid.getHoverName());
         if (water == null || fluid.getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, TooltipFlag.NORMAL)
                 .stream().noneMatch(line -> line.getString().equals(water)))
             throw new AssertionError("Missing fluid secondary translation " + water);
         GtoceumCore.LOGGER.info("BetterF3, global resources and bilingual Jade and fluid names passed, {} book entries", entries);
+    }
+
+    static void guidebook() {
+        try {
+            // Exercise the actual shaded client JAR, which is built independently of the core compile classpath.
+            var type = Class.forName("com.hollingsworth.arsnouveau.api.documentation.search.Search");
+            var results = (java.util.List<?>) type.getMethod("search", String.class).invoke(null, "mana");
+            if (results.isEmpty()) throw new AssertionError("Ars guidebook search returned no entries");
+            GtoceumCore.LOGGER.info("Ars guidebook search passed with {} results", results.size());
+        } catch (ReflectiveOperationException failure) {
+            throw new AssertionError("Ars guidebook search unavailable", failure);
+        }
     }
 
     static void bookKeys(Minecraft mc) {

@@ -8,9 +8,8 @@
 //   Modern 8's tag prefix builder offers in their place.
 // - Tooltip lines use plain translatable components in place of GTOLib's Tips formatting; their colours are in the
 //   language files.
-// - Planetary stone prefixes live in PlanetaryOres. Still deferred are other modded stones,
-//   the radioactive halo renderer of particle
-//   sources, excited targets and breeder rods.
+// - Planetary stone prefixes live in PlanetaryOres. Other modded stones are deferred.
+// - MaterialHalos supplies the radioactive effect for sources, excited targets and active breeder rods.
 // - init()'s changes to GregTech's tiny dust, small dust and hot ingot conditions are in modifyGregTechPrefixes(),
 //   which runs in GregTech Modern's PostMaterialEvent, once GregTech's prefixes are registered. needSmall() counts
 //   GregTech Modern 8's property keys, as MaterialProperties does not expose its map; GTOLib's keys do not exist here.

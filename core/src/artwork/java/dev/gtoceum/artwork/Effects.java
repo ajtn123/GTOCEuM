@@ -40,6 +40,7 @@ final class Effects {
     private static int halo(String name, int variant, double x, double y, double t) {
         double r = hypot(x, y);
         double a = atan2(y, x);
+        if (name.startsWith("halo_")) return rim(name, r, a, t);
         double ramp = .5 + .5 * cos(2 * a - t);
         int base = switch (name) {
             case "neutron_coin" -> SUN;
@@ -98,6 +99,35 @@ final class Effects {
         double energy = max(max(streak, arc), max(core, halo));
         if (energy < .10) return 0;
         return alpha(blend(base, WHITE, max(core, max(streak * .86, arc * .84))), min(1, energy * 1.55));
+    }
+
+    /** Keep the material visible. The trefoil sectors distinguish active nuclear items even without color. */
+    private static int rim(String name, double r, double a, double t) {
+        if (r > .99 || r < .65) return 0;
+        int base = switch (name) {
+            case "halo_white" -> WHITE;
+            case "halo_quantum" -> hue(t / TAU + a / TAU, .71, 1);
+            case "halo_cosmic" -> 0x628aff;
+            case "halo_chaos" -> 0xcf42f0;
+            case "halo_neutron" -> 0xb6d7ef;
+            case "halo_star" -> 0xff572c;
+            case "halo_infinite" -> 0x7b62f5;
+            case "halo_magmatter" -> 0xffac33;
+            case "halo_astral" -> blend(0xee595a, 0x31bad5, .5 + .5 * cos(t));
+            case "halo_asteroid" -> blend(0xd39632, 0xe6af5b, .5 + .5 * sin(t));
+            case "halo_radioactive" -> 0x68f363;
+            default -> throw new IllegalArgumentException(name);
+        };
+        double pulse = .5 + .5 * cos(t * 2 - a * 3);
+        double radius = .83 + .025 * sin(3 * a + t);
+        double brightness = exp(-pow((r - radius) / .104, 2)) * (.44 + pulse * .49);
+        if (name.equals("halo_radioactive")) {
+            if (sin(3 * a) > .48 && r >= .77 && r <= .944) brightness = .85 + pulse * .15;
+            else brightness *= .55;
+        } else if (abs(r - radius) < .026 && cos(2 * a - t) > .15) {
+            brightness = 1;
+        }
+        return brightness < .18 ? 0 : alpha(blend(base, WHITE, brightness * brightness * .64), brightness);
     }
 
     private static int opaque(int rgb) { return 0xff000000 | rgb; }

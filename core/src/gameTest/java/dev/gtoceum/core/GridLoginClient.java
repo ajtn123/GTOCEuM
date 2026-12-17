@@ -34,12 +34,17 @@ public final class GridLoginClient {
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
     private static int skinIndex, skinTicks, deathTicks;
     private static boolean rejoinExpected;
-    private static int hudTicks;
+    private static int hudTicks, originalSlot;
 
     private static boolean checkingHud(Minecraft mc) {
         if (attempts != 1 || hudTicks >= 40) return false;
         if (mc.screen != null || mc.player == null || mc.level == null) return true;
         var player = mc.player;
+        if (hudTicks == 0) {
+            originalSlot = player.getInventory().getSelectedSlot();
+            player.getInventory().setSelectedSlot(4);
+        }
+        mc.gui.setOverlayMessage(net.minecraft.network.chat.Component.empty(), false);
         player.setYRot(0);
         player.setXRot(2);
         if (++hudTicks < 40) return true;
@@ -52,10 +57,10 @@ public final class GridLoginClient {
             throw new AssertionError("Missing survival HUD attributes or GT machine at " + target + " / "
                     + player.getHealth() + ", " + player.getArmorValue() + ", " + player.getAbsorptionAmount());
         capture(mc, "survival-hud");
+        player.getInventory().setSelectedSlot(originalSlot);
         GtoceumCore.LOGGER.info("Survival HUD with extra health, armor, toughness and absorption passed");
         return true;
     }
-
 
     private static boolean checkingSkins(Minecraft mc) {
         if (attempts != 1 || pauseTicks < 45 || skinIndex >= SkinFixture.BLOCKS.size()) return false;
@@ -277,6 +282,7 @@ public final class GridLoginClient {
             task.client().onButtonClicked(task, null, true);
             cellStep++;
         } else if (cellStep == 6 && mc.screen instanceof dev.gtoceum.core.client.ResearchScreen tree) {
+            ClientCompatibility.guidebook();
             var search = tree.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
                     .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow();
             String database = dev.gtoceum.core.api.research.ResearchNode.require("data_base").title().getString();

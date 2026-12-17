@@ -319,6 +319,13 @@ def resources(ids, tags):
     effects.update(f'combined_singularity_{index}' for index in range(16))
     if effects - ported:
         raise ValueError(f'Unregistered effect items: {sorted(effects - ported)}')
+    # Extra client models are composited behind the existing GT forms when models are baked.
+    for glow in ('white', 'quantum', 'cosmic', 'chaos', 'neutron', 'star', 'infinite', 'magmatter',
+                 'astral', 'asteroid', 'radioactive'):
+        key = 'halo/' + glow
+        out.json(models / f'{key}.json', {'parent': 'minecraft:item/generated',
+                 'textures': {'layer0': f'{NS}:item/effects/halo_{glow}'}})
+        out.json(definitions / f'{key}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{key}'}})
     # GT resolves the material family before its parent and supplies material tint on layer zero.
     for form in ('dust', 'dust_small', 'dust_tiny', 'ingot', 'foil', 'nugget', 'plate', 'plate_double',
                  'rod', 'rod_long', 'wire_fine'):
