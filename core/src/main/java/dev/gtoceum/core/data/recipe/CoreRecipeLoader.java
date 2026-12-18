@@ -26,6 +26,7 @@ import dev.gtoceum.core.data.recipe.generated.DyeRecipes;
 import dev.gtoceum.core.data.recipe.generated.WoodRecipes;
 import dev.gtoceum.core.data.recipe.classified.$ClassifiedRecipe;
 import dev.gtoceum.core.data.recipe.magic.LaurerilRecipes;
+import dev.gtoceum.core.data.recipe.magic.IndustrialAltarRecipes;
 
 public final class CoreRecipeLoader {
 
@@ -59,5 +60,6 @@ public final class CoreRecipeLoader {
         $ClassifiedRecipe.init();
         Temporary.init();
         LaurerilRecipes.init();
+        IndustrialAltarRecipes.init();
     }
 }

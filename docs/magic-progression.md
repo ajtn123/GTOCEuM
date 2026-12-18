@@ -50,6 +50,10 @@ Neither compact magic controller accepts the Overclock or Acceleration Hatch. Be
 
 Open the native gateway with a Wand of the Forest, two Natura Pylons and mana pools. Trade through the gate for Elementium, Dragonstone and Pixie Dust. Throwing items through the gate does not take the player to Alfheim or bypass its future entry checks. Extra Botany's pedestal smashes Gilded Potatoes and Spirit Fuel; Nightmare Fuel left on a pedestal turns into Spirit Fuel after 6,000 daytime ticks. Native recipes remain intact.
 
+### Industrial Altar automation
+
+After native elven trade and Runerock production, craft the Industrial Altar in an HV Assembler. Its compact Manasteel structure uses an MV Mana Input Hatch and GT item buses; it accepts neither acceleration nor overclock hatches. The controller keeps the HV mana hull, MV field generators and native altar, apothecary and brewery from the reference, but uses Elementium ingots in place of gears and molten Elementium and does not need a mana-capable assembler. The reference batch recipes use circuit **1**: Gilded Potato consumes 16 mana/t; Photonium and Shadowium consume **84 mana/t for 300 ticks** and produce eight ingots. These are parallel to the native routes, not replacements.
+
 ## The nine scenario inputs
 
 The initial audit used nine scenario inputs. Seven now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium and Alfsteel. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 186 further magic jobs blocked.
@@ -64,7 +68,7 @@ The initial audit used nine scenario inputs. Seven now have modeled routes with 
 | `extrabotany:photonium_ingot` | Use the native Runic Altar with Elementium, Mashed Gilded Potato and three Spirit Fragments. |
 | `extrabotany:shadowium_ingot` | Use the native Runic Altar with Elementium, Mashed Gilded Potato and three Nightmare Fuel. |
 | `masterfulbotany:alfsteel_ingot` | Use the native Masterful Botany Mana Infuser with Elementium, Dragonstone and Pixie Dust; the Shimmerrock and gold platform uses sparks to draw 1,500,000 mana. |
-| `gtoceum_core:source_energy_catalyst_crystal` | Port `MagicRecipesB`'s Source Energy Catalyst Embryo and Dehydrator chain; the final job also requires Well of Wisdom water and mana. |
+| `gtoceum_core:source_energy_catalyst_crystal` | Port `MagicRecipesB`'s Source Energy Extract, Embryo and Dehydrator chain. First establish world sources and washing/separation for Origin Core Crystal and Star Blood Crystal, and the Mana Crystal precursor. The final job also requires Well of Wisdom water and mana. |
 
 ## Other magic jobs
 

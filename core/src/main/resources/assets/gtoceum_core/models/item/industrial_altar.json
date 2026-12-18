@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/industrial_altar",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/manasteel_casing"
+  }
+}

@@ -35,6 +35,10 @@ public final class MagicMultiblocks {
             "large_perfusion_device", "Large Perfusion Device", GTORecipeTypes.INFUSER_CORE_RECIPES,
             GTOBlocks.SOURCE_STONE_CASING, "source_stone_casing");
 
+    public static final MachineEntry<MultiblockMachineDefinition> INDUSTRIAL_ALTAR = register(
+            "industrial_altar", "Industrial Altar", GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES,
+            GTOBlocks.MANASTEEL_CASING, "manasteel_casing");
+
     private MagicMultiblocks() {}
 
     public static void init() {}

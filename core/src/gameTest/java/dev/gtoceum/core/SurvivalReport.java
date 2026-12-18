@@ -152,6 +152,13 @@ final class SurvivalReport {
                 require(path, "gtoceum_core:component_assembly_line_casing_" + tier);
             }
             var type = gt.getType();
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES.get()) {
+                require(path, "source/botania_mana");
+                require(path, "gtoceum_core:mv_mana_input_hatch");
+                require(path, "gtceu:mv_input_bus");
+                require(path, "gtceu:lv_output_bus");
+                require(path, "gtoceum_core:manasteel_casing");
+            }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.MANA_INFUSER_RECIPES.get() ||
                     type == dev.gtoceum.core.common.data.GTORecipeTypes.INFUSER_CORE_RECIPES.get()) {
                 require(path, "source/botania_mana");
