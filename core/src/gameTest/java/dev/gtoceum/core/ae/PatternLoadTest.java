@@ -42,8 +42,15 @@ public final class PatternLoadTest {
         var unique = new HashSet<IPatternDetails>(before);
         return () -> {
             var after = hatch.getAvailablePatterns();
-            h.assertTrue(after != before && unique.equals(new HashSet<>(after)) && after.size() == unique.size(),
-                    "Wildcard reload lost or duplicated patterns: " + before.size() + " -> " + after.size());
+            h.assertFalse(after == before, "Wildcard reload did not rebuild the advertised list");
+            var reloaded = new HashSet<>(after);
+            h.assertValueEqual(after.size(), reloaded.size(), "Wildcard reload contains no duplicate patterns");
+            if (!unique.equals(reloaded)) {
+                var missing = unique.stream().filter(pattern -> !reloaded.contains(pattern)).findFirst();
+                var added = reloaded.stream().filter(pattern -> !unique.contains(pattern)).findFirst();
+                h.fail("Wildcard reload changed recipes: missing " + missing.map(PatternLoadTest::describe).orElse("none")
+                        + "; added " + added.map(PatternLoadTest::describe).orElse("none"));
+            }
             for (int i = 1; i < slots.getSlots(); i++) {
                 slots.setStackInSlot(i, net.minecraft.world.item.ItemStack.EMPTY);
                 hatch.onPatternChange(i);
@@ -56,5 +63,12 @@ public final class PatternLoadTest {
             GtoceumCore.LOGGER.info("Wildcard reload passed: {} overlapping slots, {} unique patterns",
                     slots.getSlots(), unique.size());
         };
+    }
+
+    private static String describe(IPatternDetails pattern) {
+        if (pattern instanceof appeng.crafting.pattern.AEProcessingPattern processing) {
+            return processing.getSparseInputs() + " -> " + processing.getSparseOutputs();
+        }
+        return pattern.getDefinition().toString();
     }
 }
