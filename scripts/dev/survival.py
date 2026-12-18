@@ -105,9 +105,17 @@ def build(dev=False):
         # This is the player fight, not a recipe or a scenario grant. Keep the beacon base and combat gate.
         source('gaia_guardian', ['botania:life_essence'], OW, 'minecraft:beacon', 'minecraft:iron_block',
                'botania:gaia_pylon', 'botania:terrasteel_ingot', 'minecraft:diamond_sword', 'minecraft:diamond_chestplate')
+        # Botania fills a glass bottle with Ender Air in the End, as with dragon's breath.
+        source('ender_air', ['botania:ender_air_bottle'], END, MC + 'glass_bottle')
     if 'extrabotany:spirit_fuel' in graph['items']:
         source('convert_nightmare_fuel', ['extrabotany:spirit_fuel'], OW, 'extrabotany:nightmare_fuel',
                ['extrabotany:pedestal_livingrock', 'extrabotany:pedestal_calcite'])
+        # The Ego fight uses the Gaia arena. A Pedestal ringed by four Natura Pylons charges the Nature Orb's
+        # 200,000 energy for the summon. The fight always drops a Pandora's Box, which always holds a Hero Medal.
+        source('ego', ['extrabotany:pandoras_box'], OW, 'minecraft:beacon', 'minecraft:iron_block', 'botania:gaia_pylon',
+               'extrabotany:nature_orb', ['extrabotany:pedestal_livingrock', 'extrabotany:pedestal_calcite'],
+               'botania:natura_pylon', 'minecraft:diamond_sword', 'minecraft:diamond_chestplate')
+        source('open_pandoras_box', ['extrabotany:hero_medal'], 'extrabotany:pandoras_box')
     if 'masterfulbotany:gjallar_horn_full' in graph['items']:
         fill = 'activity/fill_gjallar_horn'
         graph['recipes'].append(dict(path=fill, inputs=[['masterfulbotany:gjallar_horn_empty']],
@@ -614,6 +622,8 @@ def verify(graph):
                      'botania:life_essence'], base)
         if 'extrabotany:spirit_fuel' in graph['items']:
             require_keys('Native Extra Botany alloys', group('extrabotany:', 'photonium_ingot shadowium_ingot'), base)
+            require_keys('Ego, Orichalcos and Aerialite', group('extrabotany:', 'hero_medal orichalcos_ingot aerialite_ingot')
+                         + group(CORE, 'double_orichalcos_plate aerialite_plate') + ['fluid/' + CORE + 'orichalcos'], base)
         if 'masterfulbotany:mana_infuser' in graph['items']:
             require_keys('Native Masterful Botany Alfsteel', ['masterfulbotany:alfsteel_ingot'], base)
         if 'extrabotany:spirit_fuel' in graph['items']:

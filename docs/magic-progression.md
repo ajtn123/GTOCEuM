@@ -85,9 +85,19 @@ These chains use the [leyline ores](#source-energy-catalyst-crystal), their bath
 
 With the Mana Glass Lens, Source Energy Catalyst Crystals and Phantomic Electrolyte Buffer, both no-grant audits now reach `nano_forge/runerock_nanites`. The shard, waste-fluid and inactive-dust recycling recipes are not ported, because only upstream's later leyline refining line produces those inputs. The upstream Arc Generator recipe keeps its duplicate name, `star_vein_fusion`; its recipe type keeps the ID distinct.
 
+## Ego, Orichalcos and Aerialite
+
+Both are native Extra Botany ingots that GregTech then processes into plates and fluids. The audit models these encounters and world actions; it does not play them.
+
+1. **Ego.** Charge an Extra Botany Nature Orb (Terrasteel, Dragonstone and a Mana Pearl) on a Pedestal surrounded by four Natura Pylons; this tier charges 4 energy per tick. Sneak-use the orb with 200,000 energy on the beacon of a Gaia ritual arena. Ego has 600 health per player and 20 armor, and drops loot only when defeated in its last stage. Its Pandora's Box always contains a **Hero Medal**.
+2. **Orichalcos.** The native Runic Altar combines the Hero Medal, Mashed Gilded Potato, two Gaia ingots and four Gaia Spirits (150,000 mana). This keeps Orichalcos behind the Guardian and Ego.
+3. **Aerialite.** Use a glass bottle in the End, away from dragon's breath, to collect Ender Air. The native Terrestrial Agglomeration Plate combines it with Dragonstone and a Phantom Membrane (500,000 mana).
+
+Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates. The remaining 51 magic jobs wait on Gaiasteel, Flowing Ciphers or the Magebloom carbon fiber.
+
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report 100 other blocked magic jobs, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report 51 other blocked magic jobs, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
