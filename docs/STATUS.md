@@ -59,7 +59,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Pack integrations](mod-integration.md) | Check the remaining optional recipe paths and releases against the [integration audit](upstream-integrations.md). After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |
 | Player experience | Write the remaining original quest chapters and rewards. Refine shared machine art, specialized multiblock animations and untranslated strings. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
-| [Magic](magic-progression.md) | Add the dedicated Mana→Source converter and implement AE2 mana storage. Work through the remaining blocked recipes before adding the portal and Magic I/II quests. |
+| [Magic](magic-progression.md) | Implement AE2 mana storage. Work through the remaining blocked recipes before adding the portal and Magic I/II quests. |
 
 ## Development references
 

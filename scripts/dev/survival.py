@@ -600,7 +600,8 @@ def verify(graph):
                      'mv_mana_generator mv_mana_input_hatch mv_mana_output_hatch'), base)
         if 'ars_nouveau:source_jar' in graph['items']:
             require_keys('Starter Source infrastructure', group('ars_nouveau:', 'source_gem source_jar') + group(
-                         CORE, 'lv_source_input_hatch lv_source_output_hatch mv_source_input_hatch mv_source_output_hatch'), base)
+                         CORE, 'lv_source_input_hatch lv_source_output_hatch mv_source_input_hatch mv_source_output_hatch '
+                               'mana_to_source_converter'), base)
     if 'masterfulbotany:gjallar_horn_full' in graph['items']:
         require_keys('Native Botania and Well of Wisdom', [
             'source/botania_mana', 'botania:terrasteel_ingot', 'masterfulbotany:yggdrasil_branch',

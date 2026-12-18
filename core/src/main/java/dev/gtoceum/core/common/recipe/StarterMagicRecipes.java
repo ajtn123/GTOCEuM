@@ -56,6 +56,11 @@ public final class StarterMagicRecipes {
                         'H', ManaMachine.MANA_OUTPUT_HATCH[tier].asItem(), 'G', sourceGem, 'J', sourceJar);
             }
         }
+        if (sourceJar != null && sourceGem != null) {
+            shaped(MagicPorts.MANA_TO_SOURCE_CONVERTER, " G ", "IHO", " J ",
+                    'G', sourceGem, 'I', ManaMachine.MANA_INPUT_HATCH[LV].asItem(),
+                    'H', ManaMachine.MANA_HULL[LV].asItem(), 'O', MagicPorts.SOURCE_OUTPUT_HATCH[LV].asItem(), 'J', sourceJar);
+        }
         shaped(ManaMachine.PRIMITIVE_MAGIC_ENERGY[LV], "ABA", "BCB", "DBD",
                 'A', CoreRecipes.optionalItem("botania:mana_glass"), 'B', CoreRecipes.optionalItem("botania:rune_mana"),
                 'C', GTOMachines.THERMAL_GENERATOR[LV].asItem(), 'D', CoreRecipes.optionalItem("botania:lens_bounce"));

@@ -11,6 +11,7 @@ _templates:
 
 block:
   gtoceum_core:
+    mana_to_source_converter: "Mana-to-Source Converter"
     advanced_tesseract: "Advanced Tesseract"
     ancient_reactor_core: "Ancient Reactor Core"
     ancient_return_anchor: "Return to the Overworld"
@@ -110,6 +111,7 @@ ftbultimine:
 
 gtoceum_core:
   magic:
+    mana_to_source_converter: "Converts Botania mana to Ars Source 1:1 and outputs Source from the front"
     mana_input_hatch: "Receives Botania mana for multiblock recipes"
     mana_output_hatch: "Sends multiblock recipe mana to Botania"
     mana_generator: "Converts 1 EU into 1 mana"

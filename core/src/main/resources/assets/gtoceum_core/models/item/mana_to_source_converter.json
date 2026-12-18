@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mana_to_source_converter",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

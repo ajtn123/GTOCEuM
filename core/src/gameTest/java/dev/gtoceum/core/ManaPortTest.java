@@ -34,6 +34,7 @@ import java.util.List;
 final class ManaPortTest {
     static void check(GameTestHelper helper) {
         source(helper);
+        manaToSource(helper);
         botania(helper);
     }
 
@@ -73,6 +74,32 @@ final class ManaPortTest {
         helper.assertValueEqual(ManaUnification.transferSource(largeOutlet, jar, 63, false), 0L, "blocked output");
         helper.assertValueEqual(largeOutlet.getSourceLong(), Integer.MAX_VALUE + 7L, "blocked output retains 64-bit balance");
         helper.assertValueEqual(largeOutlet.getSource(), Integer.MAX_VALUE, "legacy Ars read is clamped");
+    }
+
+    private static void manaToSource(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(3, 1, 4));
+        place(helper, pos, MagicPorts.MANA_TO_SOURCE_CONVERTER.getBlock(), Direction.EAST);
+        var jarPos = pos.east();
+        level.setBlockAndUpdate(jarPos, BlockRegistry.SOURCE_JAR.get().defaultBlockState());
+        var jar = level.getCapability(CapabilityRegistry.SOURCE_CAPABILITY, jarPos, Direction.WEST);
+        var output = level.getCapability(CapabilityRegistry.SOURCE_CAPABILITY, pos, Direction.EAST);
+        var input = level.getCapability(BotaniaCapabilities.MANA_RECEIVER, pos, Direction.UP);
+        helper.assertTrue(jar != null && output != null && input != null, "Converter connects both native capabilities");
+        long capacity = jar.getSourceCapacityLong();
+        jar.setSource(capacity - 7);
+        helper.assertValueEqual(output.receiveSource(64L, false), 0L, "The converter does not accept Source");
+        input.receiveMana(64);
+        helper.runAfterDelay(8, () -> {
+            helper.assertValueEqual(jar.getSourceLong(), capacity, "The jar accepts only its remaining seven Source");
+            helper.assertValueEqual(output.getSourceLong(), 57L, "The converter retains all Source blocked by the full jar");
+            jar.setSource(0);
+        });
+        helper.runAfterDelay(16, () -> {
+            helper.assertValueEqual(jar.getSourceLong(), 57L, "The converter sends its remaining Source to the jar");
+            helper.assertValueEqual(output.getSourceLong(), 0L, "The original 64 mana yields exactly 64 Source");
+            helper.assertValueEqual(input.getCurrentMana(), 0, "Botania cannot drain the converter input");
+        });
     }
 
     private static void botania(GameTestHelper helper) {
