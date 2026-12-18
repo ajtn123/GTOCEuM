@@ -87,9 +87,9 @@ final class LaurerilTest {
     }
 
     private static void checkDurationModifiers(GameTestHelper helper, MetaMachine machine) {
-        var builder = GTORecipeTypes.INFUSER_CORE_RECIPES.recipeBuilder(GtoceumCore.id("mana_duration_test"));
-        var ordinary = builder.duration(100).build();
-        var magic = builder.MANAt(400).MANAt(-17).build();
+        var type = GTORecipeTypes.INFUSER_CORE_RECIPES;
+        var ordinary = type.recipeBuilder(GtoceumCore.id("ordinary_duration_test")).duration(100).build();
+        var magic = type.recipeBuilder(GtoceumCore.id("mana_duration_test")).duration(100).MANAt(400).MANAt(-17).build();
         helper.assertValueEqual(ProductionModifiers.SWARM.getModifier(machine, ordinary).apply(ordinary).duration,
                 5, "Production modifier still speeds up ordinary recipes");
         helper.assertValueEqual(ProductionModifiers.SWARM.getModifier(machine, magic).apply(magic).duration,
