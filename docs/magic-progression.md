@@ -36,6 +36,8 @@ For direct conversion, craft the LV **Mana-to-Source Converter** from a Mana Hul
 
 `verify-pack laureril_infusion` forms the real Large Perfusion Device, verifies that 399 mana cannot start it, and checks the per-tick debit and the exact 10,000 mana total. `survival.py --check --json` verifies the ingot, rod, and water routes without diagnostic grants.
 
+Neither compact magic controller accepts the Overclock or Acceleration Hatch. Before enabling either hatch on a mana-capable controller, guard `OverclockPartMachine` and `AccelerateHatchPartMachine` with `ManaRecipeCapability.hasTickMana`, as in `ProductionModifiers`, so changing duration cannot change the integral tick-mana cost or yield.
+
 ## The nine scenario inputs
 
 The initial audit used nine scenario inputs. Three now have demonstrated routes with no grants: Terrasteel, Well of Wisdom water and Laureril. The current ungranted route reaches 163 of 359 core assembly jobs, 141 research nodes and 111 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 189 further magic jobs blocked.
