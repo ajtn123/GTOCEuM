@@ -30,7 +30,9 @@ final class AutomationScreens {
     private static int phase, ticks;
 
     static boolean tick(Minecraft mc) {
-        if (phase == 13) return false;
+        if (phase == 13) return ManaMenuScreens.tick(mc);
+        // The server can open the mana bus before the monitor has rendered its rate.
+        if (phase == 12 && ManaMenuScreens.started(mc) && ManaMenuScreens.tick(mc)) return true;
         if (mc.player == null) return true;
         if (++ticks > 180) throw new AssertionError("Automation phase " + phase + " stalled on " + mc.screen);
         if (ticks < 10) return true;

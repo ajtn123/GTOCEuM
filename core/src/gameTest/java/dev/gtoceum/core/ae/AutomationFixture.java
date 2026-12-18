@@ -40,6 +40,7 @@ public final class AutomationFixture {
     private final ExchangeStorageMonitor monitor;
     private final NetworkMachine detector;
     private final TunnelPair tunnels;
+    private final ManaMenuFixture manaMenus;
     private final AEItemKey emerald = AEItemKey.of(Items.EMERALD);
     private final AEFluidKey water = AEFluidKey.of(Fluids.WATER);
     private final AEItemKey iron = AEItemKey.of(Items.IRON_INGOT);
@@ -59,6 +60,7 @@ public final class AutomationFixture {
         detector = (NetworkMachine) level.getBlockEntity(pos.below().north());
         level.setBlockAndUpdate(pos, AEBlocks.CABLE_BUS.block().defaultBlockState());
         var cable = (CableBusBlockEntity) level.getBlockEntity(pos);
+        manaMenus = new ManaMenuFixture(player, pos.above().west());
         cable.addPart(AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT), null, null);
         preferences = cable.addPart(CoreAE.CONTENT.get(), Direction.UP, player);
         part = cable.addPart(CoreAE.INTERFACE_PARTS.get(3).get(), Direction.EAST, player);
@@ -123,6 +125,7 @@ public final class AutomationFixture {
                 throw new IllegalStateException("Live monitor rate " + monitor.getRateText().getString());
             GtoceumCore.LOGGER.info("Pattern, cable stock, tag buses and monitor passed for {}", player.getGameProfile().name());
         } else if (phase == 5) {
+            if (!manaMenus.tick(player)) return false;
             if (!done(player, 1)) return false;
             if (done(player, 2) || done(player, 3) || done(player, 7) || count(emerald) != 16 || count(water) != 3000)
                 throw new IllegalStateException("Detector consumed resources without consent");

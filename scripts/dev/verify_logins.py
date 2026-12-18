@@ -160,6 +160,8 @@ def main():
         evidence = log.read_text(encoding='utf-8', errors='replace')
         if addon and evidence.count('Better P2P pair linked and named') != 2:
             raise RuntimeError('Missing optional Better P2P link checks')
+        if evidence.count('Mana bus, interface and processing pattern menus passed') != 2:
+            raise RuntimeError('Both clients must set mana filters and encode a mana processing pattern')
         if evidence.count('ME detector consent checks passed') != 2:
             raise RuntimeError('Missing independent detector checks')
         if evidence.count('Scheduled quest, mod, preset and gated turn-in passed') != 2:
