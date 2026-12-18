@@ -627,6 +627,10 @@ def verify(graph):
             require_keys('Starter Source infrastructure', group('ars_nouveau:', 'source_gem source_jar') + group(
                          CORE, 'lv_source_input_hatch lv_source_output_hatch mv_source_input_hatch mv_source_output_hatch '
                                'mana_to_source_converter'), base)
+        require_keys('Later mana infrastructure', group(CORE, 'hv_mana_machine_hull hv_mana_generator '
+                     'hv_mana_input_hatch hv_mana_output_hatch mv_primitive_magic_energy'), base)
+        if 'ars_nouveau:source_jar' in graph['items']:
+            require_keys('Later Source infrastructure', group(CORE, 'hv_source_input_hatch hv_source_output_hatch'), base)
     if 'masterfulbotany:gjallar_horn_full' in graph['items']:
         require_keys('Native Botania and Well of Wisdom', [
             'source/botania_mana', 'botania:terrasteel_ingot', 'masterfulbotany:yggdrasil_branch',
@@ -694,11 +698,6 @@ def verify(graph):
     require_keys('Crystal processing', (p for p in graph['activities'] if p not in graph['records']), done)
     for prefix in ('research/', 'discovery/'):
         require_keys(prefix, (prefix + node for node in graph['research']), known)
-    if 'botania:mana_pool' in graph['items']:
-        require_keys('Later mana infrastructure', group(CORE, 'hv_mana_machine_hull hv_mana_generator '
-                     'hv_mana_input_hatch hv_mana_output_hatch mv_primitive_magic_energy'), known)
-        if 'ars_nouveau:source_jar' in graph['items']:
-            require_keys('Later Source infrastructure', group(CORE, 'hv_source_input_hatch hv_source_output_hatch'), known)
     record['withMagic'] = coverage(graph, known, done)
     record['unresolvedCore'], record['magicRecipeGaps'] = unresolved_core(graph, known, done)
     return record
