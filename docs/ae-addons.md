@@ -65,7 +65,7 @@ The tag storage and export buses have a **#** button. Browse all item and fluid 
 
 The pattern screen shows five rows at a time. Search by name, `@mod`, `#tag`, `*id` or `$tooltip`. Drop a JEI ingredient into a slot to copy the resource. The leftmost filled slot is highlighted. A warning marks a mixed item and fluid row or an overlapping preference. The first valid mapping wins. The network visits terminals in dimension, position and face order and reads rows from top to bottom. It rejects cycles.
 
-The survival graph finds routes to the monitor, pattern terminal, tier II–IV cards and parts and Vacuum Interface. Tier V still needs a UEV circuit. The graph reaches it with the deferred magic inputs supplied.
+The survival graph finds routes to the monitor, pattern terminal, tier II–V cards, tier II–IV parts and Vacuum Interface. The Tier V card still needs a UEV circuit; both pack profiles reach it without any scenario grants.
 
 The pattern terminal changes the inputs advertised by AE2 pattern providers and GregTech pattern buffers on the same active grid. It leaves the encoded items intact. A crafting substitution must match the original recipe and output. For processing patterns, choose interchangeable inputs yourself. The terminal cannot verify what an external machine accepts. Remove the rule or disconnect the terminal to restore the original inputs.
 
