@@ -2,7 +2,9 @@
 package dev.gtoceum.core.ae;
 
 import appeng.api.behaviors.ContainerItemStrategies;
+import appeng.api.config.AccessRestriction;
 import appeng.api.config.Actionable;
+import appeng.api.config.Settings;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.networking.crafting.CalculationStrategy;
 import appeng.api.networking.crafting.ICraftingPlan;
@@ -144,6 +146,13 @@ public final class ManaAETest {
                     helper.assertValueEqual(store.insert(KEY, 101, Actionable.MODULATE, ACTION), 101L,
                             "Return the withdrawn amount to the mounted pool");
                     helper.assertValueEqual(pool.getCurrentMana(), 731, "Returning the mana restores the pool");
+                    a.getConfigManager().putSetting(Settings.ACCESS, AccessRestriction.WRITE);
+                }).thenWaitUntil(() -> helper.assertValueEqual(b.getInternalHandler().getAvailableStacks().get(KEY), 731L,
+                        "A readable bus wins over an otherwise eligible write-only face"))
+                .thenExecute(() -> {
+                    var store = drive.getMainNode().getGrid().getStorageService().getInventory();
+                    helper.assertValueEqual(store.getAvailableStacks().get(KEY), 731L, "Write-only access does not hide the pool");
+                    a.getConfigManager().putSetting(Settings.ACCESS, AccessRestriction.READ_WRITE);
                     a.getConfig().setStack(0, new GenericStack(result, 1));
                 }).thenWaitUntil(() -> helper.assertValueEqual(b.getInternalHandler().getAvailableStacks().get(KEY), 731L,
                         "A bus excluding mana lets the other face take over the pool"))

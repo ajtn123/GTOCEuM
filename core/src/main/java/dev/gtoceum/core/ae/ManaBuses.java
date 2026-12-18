@@ -6,6 +6,7 @@ import appeng.api.behaviors.StackExportStrategy;
 import appeng.api.behaviors.StackImportStrategy;
 import appeng.api.behaviors.StackTransferContext;
 import appeng.api.config.Actionable;
+import appeng.api.config.Settings;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.parts.IPart;
@@ -53,13 +54,17 @@ record ManaBuses(ServerLevel level, BlockPos target, Direction face)
     /** A sided view of a physical pool is not another inventory. Choose one active mount per grid. */
     private @Nullable Direction storageFace(@Nullable IGrid grid) {
         if (grid == null) return null;
+        Direction writeOnly = null;
         for (var side : Direction.values()) {
             if (part(side) instanceof StorageBusPart bus && bus.isActive() && bus.partitionAllows(KEY)) {
                 var node = bus.getGridNode();
-                if (node != null && node.getGrid() == grid) return side;
+                if (node == null || node.getGrid() != grid) continue;
+                var access = bus.getConfigManager().getSetting(Settings.ACCESS);
+                if (access.isAllowExtraction()) return side;
+                if (writeOnly == null && access.isAllowInsertion()) writeOnly = side;
             }
         }
-        return null;
+        return writeOnly;
     }
 
     @Override
