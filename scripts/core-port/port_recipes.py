@@ -45,6 +45,8 @@ SCRIPT = pathlib.Path(__file__).parent
 # Modern 8, and the broad loaders for other mods (magic/, mod/, ae2/, builder/).
 ALTAR = 'magic/IndustrialAltarRecipes.java'
 LEYLINE = 'magic/LeylineProcessingRecipes.java'
+MANA_CRYSTAL = 'magic/ManaCrystalRecipes.java'
+SOURCE_CATALYST = 'magic/SourceCatalystRecipes.java'
 LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
     [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
@@ -63,7 +65,7 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
                 'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes',
-                'magic.LeylineProcessingRecipes']
+                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
@@ -1232,6 +1234,52 @@ public final class GTORecipeDataKeys {{
 
 # Output ------------------------------------------------------------------------------------------------------------
 
+def magic_recipe_slice(source, names):
+    recipes = []
+    for name in names:
+        regex = rf'^ +(\w+_RECIPES)\.recipeBuilder\("{name}"\)(.*?)\.save\(\);'
+        matches = re.findall(regex, source, re.M | re.S)
+        if len(matches) != 1:
+            raise ValueError(f'Expected one upstream magic recipe: {name}')
+        recipe_type, body = matches[0]
+        calls = ['                ' + line.strip() for line in body.splitlines() if line.strip()]
+        recipes.append(f'        {recipe_type}.recipeBuilder(CoreRecipes.id("{name}"))\n'
+                       + '\n'.join(calls) + '\n                .save(CoreRecipes.output());')
+    return '\n\n'.join(recipes)
+
+
+def mana_crystal_recipes():
+    source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
+    recipes = magic_recipe_slice(source, ('vacuum_mana_liquid', 'mana_crystal_seed', 'mana_crystal',
+                                         'mana_crystal_to_mana_crystal_seed'))
+    recipes, heat_checks = re.subn(r'(\.blastFurnaceTemp\(\d+\))',
+                                   r'\1\n                .addData(REQUIRE_COIL_HEAT, true)', recipes)
+    if heat_checks != 1:
+        raise ValueError('Review changed Mana Crystal coil heat requirement')
+    archwood = (GTO / 'data/recipe/magic/MagicRecipesC.java').read_text(encoding='utf-8')
+    species = re.findall(r'archwoodDistillationRecipe\("(\w+)", getArchwoodIngredient\("\1"\), (\w+)\);', archwood)
+    batches = re.findall(r'WOOD_DISTILLATION_RECIPES\.builder\(name \+ "([^"]+)"\)(.*?)\.save\(\);', archwood, re.S)
+    if len(species) != 4 or len(batches) != 3:
+        raise ValueError('Review changed upstream archwood distillation variants')
+    conversions = '\n'.join(f'        archwoodDistillationRecipe("{wood}", {element}.get());' for wood, element in species)
+    distillation = []
+    for suffix, body in batches:
+        distillation.append(f'        WOOD_DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id(name + "{suffix}"))'
+                            + body.replace('TagPrefix.dust', 'dust').rstrip()
+                            + '\n                .save(CoreRecipes.output());')
+    template = (SCRIPT / 'templates/mana_crystal.java.in').read_text(encoding='utf-8')
+    return (template.replace('@REVISION@', REVISION).replace('@ARCHWOODS@', conversions)
+            .replace('@DISTILLATION_RECIPES@', '\n\n'.join(distillation)).replace('@CRYSTAL_RECIPES@', recipes))
+
+
+def source_catalyst_recipes():
+    source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
+    recipes = magic_recipe_slice(source, ('source_energy_extract', 'origin_core_energy_body',
+                                         'source_energy_catalyst_embryo', 'source_energy_catalyst_crystal'))
+    template = (SCRIPT / 'templates/source_catalyst.java.in').read_text(encoding='utf-8')
+    return template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes)
+
+
 def leyline_processing_recipes():
     source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
     recipes = []
@@ -1342,7 +1390,7 @@ public final class CoreRecipeLoader {{
 
 
 def finish(p):
-    if p.source in (LAURERIL, ALTAR, LEYLINE):
+    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST):
         write_changed(p.path, p.text)  # Curated templates credit their upstream sources.
         return
     removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
@@ -1375,6 +1423,8 @@ def report(ported):
              'The curated Laureril slice of `ArsNouveauRecipes`, `BotaniaRecipes` and `MagicRecipesA` is emitted as '
              '`magic/LaurerilRecipes.java`. Three Industrial Altar batches are emitted as `magic/IndustrialAltarRecipes.java`. '
              'Eight ore-processing recipes from `MagicRecipesB` are emitted as `magic/LeylineProcessingRecipes.java`.',
+             'The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic/ManaCrystalRecipes.java` '
+             'and `magic/SourceCatalystRecipes.java`.',
              'Unported magic loaders are not counted below.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
     for why, items in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
@@ -1416,6 +1466,9 @@ def main():
     ported.append(altar)
     leyline = Ported(LEYLINE, leyline_processing_recipes())
     ported.append(leyline)
+    mana_crystal = Ported(MANA_CRYSTAL, mana_crystal_recipes())
+    source_catalyst = Ported(SOURCE_CATALYST, source_catalyst_recipes())
+    ported.extend((mana_crystal, source_catalyst))
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
@@ -1425,6 +1478,9 @@ def main():
         raise ValueError(f'A required Industrial Altar recipe failed to compile: {altar.removed}')
     if leyline.removed:
         raise ValueError(f'A required leyline recipe failed to compile: {leyline.removed}')
+    for required in (mana_crystal, source_catalyst):
+        if required.removed:
+            raise ValueError(f'A required recipe in {required.source} failed to compile: {required.removed}')
     current = {p.path for p in ported}
     for old in OUT.rglob('*.java'):
         if old not in current:

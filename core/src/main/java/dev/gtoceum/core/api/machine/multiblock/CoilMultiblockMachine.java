@@ -24,6 +24,9 @@ import java.util.function.ToLongFunction;
  */
 public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine implements IParallelMachine {
 
+    /** Require the recipe's declared furnace temperature from the coils alone. */
+    public static final String REQUIRE_COIL_HEAT = "require_coil_heat";
+
     // GTO adds tiers 8 through 15. Its cracker discount stops at tier 8.
     public static double crackerEnergyFactor(int tier) {
         return Math.max(0.2, 1.0 - tier * 0.1);
@@ -95,7 +98,9 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
 
     @Override
     public @Nullable Component rejectRecipe(GTRecipe recipe) {
-        if (checkTemperature && recipe.data.getIntOr("ebf_temp", 0) > getTemperature()) {
+        int required = recipe.data.getIntOr("ebf_temp", 0);
+        boolean coilOnly = recipe.data.getBooleanOr(REQUIRE_COIL_HEAT, false);
+        if ((coilOnly || checkTemperature) && required > (coilOnly ? getCoilType().getCoilTemperature() : getTemperature())) {
             return Component.translatable("gtceu.recipe_modifier.coil_temperature_too_low");
         }
         return null;

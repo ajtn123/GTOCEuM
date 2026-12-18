@@ -5,6 +5,7 @@ import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
+import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -18,6 +19,7 @@ import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.ae.AncientWorld;
+import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
 import dev.gtoceum.core.api.space.PlanetaryOres;
@@ -147,12 +149,27 @@ final class SurvivalReport {
             }
             int heat = gt.data.getIntOr("ebf_temp", 0);
             if (heat > 0) temperatures.put(path, heat);
+            if (heat > 0 && gt.data.getBooleanOr(CoilMultiblockMachine.REQUIRE_COIL_HEAT, false)) {
+                var coils = new TreeSet<String>();
+                GTCEuAPI.HEATING_COILS.forEach((coil, block) -> {
+                    if (coil.getCoilTemperature() >= heat) coils.add(item(new ItemStack(block.get())));
+                });
+                stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(coils);
+            }
             int casing = gt.data.getIntOr(dev.gtoceum.core.common.data.GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER, 0);
             if (casing > 0) {
                 String tier = com.gregtechceu.gtceu.api.GTValues.VNL[casing];
                 require(path, "gtoceum_core:component_assembly_line_casing_" + tier);
             }
             var type = gt.getType();
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.WOOD_DISTILLATION_RECIPES.get() &&
+                    gt.id.getPath().contains("_archwood_distillation_with_")) {
+                require(path, "gtceu:iv_output_hatch_9x");
+                require(path, "gtceu:zpm_hermetic_casing");
+                require(path, "gtceu:fusion_glass");
+            }
+            if (gt.id.equals(GtoceumCore.id("vacuum_freezer/vacuum_mana_liquid")))
+                require(path, "gtceu:ev_input_hatch"); // One hatch with room for the 100,000 mB batch.
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES.get()) {
                 require(path, "source/botania_mana");
                 require(path, "gtoceum_core:mv_mana_input_hatch");

@@ -28,6 +28,8 @@ import dev.gtoceum.core.data.recipe.classified.$ClassifiedRecipe;
 import dev.gtoceum.core.data.recipe.magic.LaurerilRecipes;
 import dev.gtoceum.core.data.recipe.magic.IndustrialAltarRecipes;
 import dev.gtoceum.core.data.recipe.magic.LeylineProcessingRecipes;
+import dev.gtoceum.core.data.recipe.magic.ManaCrystalRecipes;
+import dev.gtoceum.core.data.recipe.magic.SourceCatalystRecipes;
 
 public final class CoreRecipeLoader {
 
@@ -63,5 +65,7 @@ public final class CoreRecipeLoader {
         LaurerilRecipes.init();
         IndustrialAltarRecipes.init();
         LeylineProcessingRecipes.init();
+        ManaCrystalRecipes.init();
+        SourceCatalystRecipes.init();
     }
 }

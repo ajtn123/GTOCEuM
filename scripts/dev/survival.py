@@ -88,7 +88,9 @@ def build(dev=False):
     source('enchanting', ['source/silk_touch'], MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'diamond_pickaxe')
     source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
     if 'ars_nouveau:blue_archwood_log' in graph['items']:
-        source('archwood', ['ars_nouveau:blue_archwood_log'], OW, GT + 'flint_axe')
+        # Ars adds a mixed archwood feature to Overworld biomes. A log from each tree is enough.
+        source('archwood', group('ars_nouveau:', 'blue_archwood_log green_archwood_log red_archwood_log '
+                     'purple_archwood_log'), OW, GT + 'flint_axe')
     if 'botania:fertilizer' in graph['items']:
         # The recipe export carries the native apothecary, daisy, infusion, altar and terra plate inputs.
         # Fertilizer and Endoflame fuel are repeatable activities rather than recipe serializers.
@@ -622,6 +624,14 @@ def verify(graph):
             require_keys('Ancient World leyline byproducts', group(CORE, 'source_spirit_debris holy_root_mycelium '
                          'star_debris_sand vein_blood_mucus soul_shadow_dust consciousness_thread '
                          'bone_ash_granule spirit_bone_fragment'), base)
+        if 'ars_nouveau:blue_archwood_log' in graph['items']:
+            require_keys('Source Energy Catalyst Crystal route', group(CORE,
+                         'exquisite_mana_diamond_gem exquisite_sourcegem_gem mana_crystal '
+                         'origin_core_energy_body source_energy_catalyst_embryo source_energy_catalyst_crystal'), base)
+            require_keys('Mana distillation and crystallization', [
+                'wood_distillation/blue_archwood_distillation_with_water', 'vacuum_freezer/vacuum_mana_liquid',
+                'autoclave/mana_crystal_seed', 'crystallization/mana_crystal', 'mixer/source_energy_extract',
+                'dehydrator/source_energy_catalyst_crystal'], completed)
         require_keys('ME mana storage', ['source/me_mana'], base)
         require_keys('Fifth-tier acceleration card', [CORE + 'speed_card_v'], base)
         require_keys('Starter mana infrastructure', group(CORE, 'ulv_mana_generator lv_mana_generator '

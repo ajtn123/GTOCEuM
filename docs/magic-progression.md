@@ -54,9 +54,17 @@ Open the native gateway with a Wand of the Forest, two Natura Pylons and mana po
 
 After native elven trade and Runerock production, craft the Industrial Altar in an HV Assembler. Its compact Manasteel structure uses an MV Mana Input Hatch and GT item buses; it accepts neither acceleration nor overclock hatches. The controller keeps the HV mana hull, MV field generators and native altar, apothecary and brewery from the reference, but uses Elementium ingots in place of gears and molten Elementium and does not need a mana-capable assembler. The reference batch recipes use circuit **1**: Gilded Potato consumes 16 mana/t; Photonium and Shadowium consume **84 mana/t for 300 ticks** and produce eight ingots. These are parallel to the native routes, not replacements.
 
+## Source Energy Catalyst Crystal
+
+1. Enter the **Ancient World** through the Ancient Reactor and look for the Anima Tree Leyline in newly generated chunks. Its stone and deepslate dike contains Origin Core Crystal, Star Blood Crystal, Soul Jade Crystal and Remnant Spirit Stone. The deposit ports `GTOOres.ANIMA_TREE_LEYLINE` for the Ancient World only; it does not require Alfheim travel. The dedicated world check found all four ores in generated terrain.
+2. Crush and wash the ores in a Chemical Bath using **1,000 mB of Well of Wisdom water per ore**. The bath's special byproducts have a 50% base chance: Origin Core Crystal gives Source Spirit Debris and Star Blood Crystal gives Star Debris Sand. Macerate the purified Origin Core Crystal and process its pure dust in an Electromagnetic Separator for Holy Root Mycelium (10% base chance). Repeat batches for the byproducts; Modern does not add the reference's voltage-based chance boost.
+3. Use the **Wood Distillation** multiblock (ZPM controller) on Ars archwood. A batch of 16 yields 64 mB of gaseous mana. Circuits 4, 5 and 6 choose nitrogen, steam and water respectively; reserve enough output tanks for the coproducts. A Vacuum Freezer liquefies **100,000 mB gas → 1,000 mB liquid** (one EV input hatch can hold the full charge). These are GT fluids used as reagents, separate from Botania mana, Ars Source and EU.
+4. For the Mana Crystal, use the normal GT white-lens Laser Engraver upgrades on native Mana Diamonds and Source Gems. Autoclave one exquisite gem of each with 500 mB liquid mana for 64 Mana Crystal Seeds. The Crystallization Chamber uses a seed and 500 mB Well of Wisdom water to make a Mana Crystal; it needs 3,200 K coils (Nichrome or better).
+5. In a Mixer, make **Source Energy Extract** from Origin Core Crystal dust, Star Debris Sand, Well of Wisdom water and liquid mana. A separate Mixer recipe uses Origin Core Crystal dust, Source Spirit Debris, a Mana Crystal and Well of Wisdom water for the **Origin Core Energy Body**. An EV Autoclave combines that body with Holy Root Mycelium and 300 mB extract into the **embryo**. The MV Dehydrator uses the embryo, 500 mB Well of Wisdom water and 500 mB liquid mana for one **Source Energy Catalyst Crystal**. The shard recycling routes still await their consumers.
+
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Seven now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium and Alfsteel. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 186 further magic jobs blocked.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 186 further magic jobs blocked.
 
 | Input | Route to verify or port |
 | --- | --- |
@@ -68,7 +76,7 @@ The initial audit used nine scenario inputs. Seven now have modeled routes with 
 | `extrabotany:photonium_ingot` | Use the native Runic Altar with Elementium, Mashed Gilded Potato and three Spirit Fragments. |
 | `extrabotany:shadowium_ingot` | Use the native Runic Altar with Elementium, Mashed Gilded Potato and three Nightmare Fuel. |
 | `masterfulbotany:alfsteel_ingot` | Use the native Masterful Botany Mana Infuser with Elementium, Dragonstone and Pixie Dust; the Shimmerrock and gold platform uses sparks to draw 1,500,000 mana. |
-| `gtoceum_core:source_energy_catalyst_crystal` | Port `MagicRecipesB`'s Source Energy Extract, Embryo and Dehydrator chain. First port `GTOOres.ANIMA_TREE_LEYLINE` (the reference includes the Ancient World, so the initial ore supply need not wait for Alfheim travel). Verify the Well of Wisdom washing and electromagnetic separation byproducts, and the Mana Crystal precursor. The final job also requires Well of Wisdom water and mana. |
+| `gtoceum_core:source_energy_catalyst_crystal` | Use the [Ancient World leyline, Mana Crystal and GT catalyst chain](#source-energy-catalyst-crystal). |
 
 ## Other magic jobs
 
