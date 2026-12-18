@@ -20,6 +20,8 @@ The next Stage 4 slice ports the [Ancient World leyline and Source Energy Cataly
 
 The [Alchemy Cauldron slice](magic-progression.md#alchemy-and-phantomic-electrolyte-buffer) adds native flower trade, both flower solvents, Animium and Phantomic Electrolyte Buffer. A formed Cauldron pauses when its heat bath is removed and spends 19,200 mana for a full 1,200 K buffer batch. Both no-grant audits reach the buffer and both states of the existing superconducting-ion flow electrolyte. Both profiles now report 103 diagnostic magic gaps (down from 186 in stable); Runerock Nanites still need a Mana Glass Lens. Standalone and both staged suites passed 130 GameTests each. The staged packs held 10,447 stable and 10,450 Stellaris-dev recipe IDs across reload. Gaia Solvent, Gaia automation and portal travel remain open.
 
+GregTech Lathes now make [Mana Glass, Elf Glass and Bifrost lenses](magic-progression.md#glass-lenses) from plates, as GTOCore does. Both no-grant audits reach the Diamond Crystal Circuit; Runerock Nanites wait on the leyline catalyst chain. Both profiles report 101 diagnostic magic gaps. Standalone and both staged suites passed 130 GameTests each; the staged packs held 10,450 stable and 10,453 Stellaris-dev recipe IDs across reload.
+
 Five personal advancements award [GreyTech™ standard issue crafting equipment](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.

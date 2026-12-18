@@ -6,6 +6,7 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Resolve registered parts on reload. Reserve circuit 5 for bases alongside Modern's wire recipes.
+// Lathe gem-less lens materials, as GTO does, since Modern only lathes gems.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -96,6 +97,7 @@ public final class MaterialParts {
                     .inputItems(GTOItems.CATALYST_BASE).inputItems(TagPrefix.dust, material, 16)
                     .outputItems(catalyst).duration(mass * 4).EUt(120).cleanroom(CleanroomType.CLEANROOM)
                     .save(CoreRecipes.output());
+            if (!material.hasProperty(PropertyKey.GEM)) lens(material);
             if (!ChemicalHelper.get(BRICK, material).isEmpty()) ceramic(material);
             if (material.hasFlag(GTOMaterialFlags.GENERATE_FIBER)) fiber(material, mass);
             if (material.hasFlag(GTOMaterialFlags.GENERATE_MXene)) mxene(material, mass);
@@ -181,6 +183,18 @@ public final class MaterialParts {
                 .inputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride, 8).outputItems(MXENE, material)
                 .inputFluids(GTMaterials.HydrofluoricAcid, 13000).outputFluids(GTOMaterials.DiluteHydrofluoricAcid.getFluid(13000))
                 .EUt(555).blastFurnaceTemp(temp - 2000).duration(20 * mass + 10).save(CoreRecipes.output());
+    }
+
+    // Modern lathes only gems into lenses. GTO also turns the plates of gem-less glasses into lenses.
+    private static void lens(Material material) {
+        var lens = ChemicalHelper.get(TagPrefix.lens, material);
+        if (lens.isEmpty() || !material.shouldGenerateRecipesFor(TagPrefix.lens) ||
+                ChemicalHelper.get(TagPrefix.plate, material).isEmpty()) return;
+        var builder = LATHE_RECIPES.recipeBuilder(CoreRecipes.id("lathe_" + material.getName() + "_plate_to_lens"))
+                .inputItems(TagPrefix.plate, material).outputItems(lens);
+        var dust = ChemicalHelper.get(TagPrefix.dustSmall, material);
+        if (!dust.isEmpty()) builder.outputItems(dust);
+        builder.duration(1200).EUt(120).save(CoreRecipes.output());
     }
 
     private static void ceramic(Material material) {

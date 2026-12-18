@@ -419,6 +419,21 @@ public final class PortSmokeTest {
         helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE,
                 Identifier.parse("gtceu:mixer/rocket_fuel_from_dinitrogen_tetroxide"))).isEmpty(),
                 "The standard rocket fuel recipe masks the advanced mixture");
+        // GTO lathes the plates of gem-less glasses into lenses; GregTech keeps its own gem recipes.
+        for (var glass : List.of(GTOMaterials.ManaGlass, GTOMaterials.ElfGlass, GTOMaterials.BifrostPerm)) {
+            var material = glass.get();
+            var job = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    core("lathe/lathe_" + material.getName() + "_plate_to_lens"))).orElseThrow().value();
+            var input = ItemRecipeCapability.CAP.of(job.getInputContents(ItemRecipeCapability.CAP).getFirst().content());
+            var outputs = RecipeHelper.getOutputItems(job);
+            helper.assertTrue(input.test(ChemicalHelper.get(TagPrefix.plate, material)) && outputs.size() == 2 &&
+                    ItemStack.isSameItemSameComponents(outputs.getFirst(), ChemicalHelper.get(TagPrefix.lens, material)) &&
+                    ItemStack.isSameItemSameComponents(outputs.get(1), ChemicalHelper.get(TagPrefix.dustSmall, material)) &&
+                    job.duration == 1200 && job.getInputEUt().getTotalEU() == 120, "Lathe lens for " + material.getName());
+        }
+        helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id("lathe/lathe_diamond_plate_to_lens"))).isPresent() &&
+                recipes.byKey(ResourceKey.create(Registries.RECIPE, core("lathe/lathe_diamond_plate_to_lens"))).isEmpty(),
+                "Gem lenses keep GregTech's lathe recipe");
         long ported = recipes.getRecipes().stream()
             .filter(holder -> holder.id().identifier().getNamespace().equals(GtoceumCore.ID))
             .count();

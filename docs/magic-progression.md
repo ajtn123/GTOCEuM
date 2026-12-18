@@ -69,11 +69,15 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
 3. Combine Colorful Mystical Flower and water into **Fractal Petal Solvent**, then mix that solvent with more flowers, Runerock, Dragonstone, Shimmerwood, Shimmerrock, Bifrost and ethanol to make **Cycle of Blossoms Solvent**. This port uses the fully tuned yields: 1,000 mB Cycle of Blossoms Solvent plus 250 mB recovered Fractal Petal Solvent. It does not reproduce the upstream parameter-tuning mechanic.
 4. Make **Animium** from an Extra Botany Spirit Fragment, XP Juice and Well of Wisdom water. Use EDTA dust, four Phantom Membranes, 500 mB Cycle of Blossoms Solvent and up to 1,000 mB Animium for the **Phantomic Electrolyte Buffer** batch. It runs at **32 mana/t for 600 ticks** (19,200 mana); the base rolls are 50% for 300 mB buffer, 5% for 50 mB Ethylenediamine and 5% to consume Animium. No voltage-based chance boost or acceleration hatch applies. The Gaia Solvent variant is not part of this route.
 
-Both no-grant audits now reach the buffer and the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes. Runerock Nanites still need the missing Mana Glass Lens route. The early Laureril Herbs recipe remains in the Mana Infuser for now.
+Both no-grant audits now reach the buffer and the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes. The early Laureril Herbs recipe remains in the Mana Infuser for now.
+
+## Glass lenses
+
+Macerate native Managlass or Alfglass, compress the dust into plates (or cut the blocks), then turn a plate into a lens in a GregTech **Lathe** (1,200 ticks at 120 EU/t, with a small pile of dust). This follows GTOCore, which lathes these gem-less glasses; GregTech's own lens recipes still cover gem materials. Bifrost lenses use the same route. The Elf Glass Lens unlocks the Diamond Crystal Circuit engraving in both no-grant audits. Runerock Nanites have their Mana Glass Lens but still wait on three inputs from the unported leyline catalyst chain: Remnant Erosion Catalyst Embryo, Soul Thought Catalyst Core and Star Vein Catalyst.
 
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. The stable audit now reports 103 other blocked magic jobs, down from 186 before the alchemy slice.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report 101 other blocked magic jobs, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
