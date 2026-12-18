@@ -40,7 +40,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
 import velrondevs.botania.api.recipe.BotaniaRecipe;
+import velrondevs.botania.api.recipe.ElvenTradeRecipe;
+import velrondevs.extrabotany.api.recipe.PedestalRecipe;
+import velrondevs.masterfulbotany.common.crafting.InfuserRecipe;
 import velrondevs.botania.api.recipe.ManaInfusionRecipe;
 import velrondevs.botania.api.recipe.PetalApothecaryRecipe;
 import velrondevs.botania.api.recipe.PureDaisyRecipe;
@@ -285,6 +289,26 @@ final class SurvivalReport {
             }
             // The chamber slowly accumulates Source while processing even without an external provider.
             output = imbuement.getOutput();
+        } else if (ModList.get().isLoaded("botania") && recipe instanceof ElvenTradeRecipe trade) {
+            if (trade.isReturnRecipe() || trade.getOutputs().size() != 1) return;
+            trade.getIngredients().forEach(ingredient -> inputs.add(choices(ingredient)));
+            require(path, "source/elven_trade");
+            output = trade.getOutputs().getFirst();
+        } else if (ModList.get().isLoaded("masterfulbotany") && recipe instanceof InfuserRecipe infuser) {
+            infuser.getIngredients().forEach(ingredient -> inputs.add(choices(ingredient)));
+            require(path, "masterfulbotany:mana_infuser");
+            require(path, "botania:shimmerrock");
+            require(path, "minecraft:gold_block");
+            require(path, "botania:spark");
+            require(path, "source/botania_mana");
+            output = infuser.getResultItem();
+        } else if (ModList.get().isLoaded("extrabotany") && recipe instanceof PedestalRecipe smash) {
+            inputs.add(choices(smash.getInput()));
+            inputs.add(choices(smash.getSmashTools()));
+            tools.put(path, List.of(1));
+            stations.computeIfAbsent(path, ignored -> new ArrayList<>())
+                    .add(Set.of("extrabotany:pedestal_livingrock", "extrabotany:pedestal_calcite"));
+            output = smash.getOutput();
         } else if (recipe instanceof PureDaisyRecipe daisy) {
             inputs.add(items(daisy.getInput().getDisplayedStacks().toArray(ItemStack[]::new)));
             require(path, "botania:pure_daisy");

@@ -96,6 +96,16 @@ def build(dev=False):
                'red_mystical_flower light_gray_mystical_flower'), OW, 'botania:fertilizer')
         source('botania_endoflame', ['source/botania_mana'], 'botania:endoflame', 'botania:mana_spreader',
                'botania:mana_pool', 'source/furnace_fuel')
+        # Throwing items through the native gateway does not travel to the Alfheim dimension.
+        source('elven_trade', ['source/elven_trade'], OW, 'source/botania_mana', 'botania:twig_wand',
+               'botania:alfheim_portal', 'botania:glimmering_livingwood_log', 'botania:livingwood_log',
+               'botania:natura_pylon')
+        # This is the player fight, not a recipe or a scenario grant. Keep the beacon base and combat gate.
+        source('gaia_guardian', ['botania:life_essence'], OW, 'minecraft:beacon', 'minecraft:iron_block',
+               'botania:gaia_pylon', 'botania:terrasteel_ingot', 'minecraft:diamond_sword', 'minecraft:diamond_chestplate')
+    if 'extrabotany:spirit_fuel' in graph['items']:
+        source('convert_nightmare_fuel', ['extrabotany:spirit_fuel'], OW, 'extrabotany:nightmare_fuel',
+               ['extrabotany:pedestal_livingrock', 'extrabotany:pedestal_calcite'])
     if 'masterfulbotany:gjallar_horn_full' in graph['items']:
         fill = 'activity/fill_gjallar_horn'
         graph['recipes'].append(dict(path=fill, inputs=[['masterfulbotany:gjallar_horn_empty']],
@@ -598,6 +608,12 @@ def verify(graph):
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
     if 'botania:mana_pool' in graph['items']:
+        require_keys('Native elven trade and Gaia Guardian', ['source/elven_trade', 'botania:elementium_ingot',
+                     'botania:life_essence'], base)
+        if 'extrabotany:spirit_fuel' in graph['items']:
+            require_keys('Native Extra Botany alloys', group('extrabotany:', 'photonium_ingot shadowium_ingot'), base)
+        if 'masterfulbotany:mana_infuser' in graph['items']:
+            require_keys('Native Masterful Botany Alfsteel', ['masterfulbotany:alfsteel_ingot'], base)
         require_keys('ME mana storage', ['source/me_mana'], base)
         require_keys('Fifth-tier acceleration card', [CORE + 'speed_card_v'], base)
         require_keys('Starter mana infrastructure', group(CORE, 'ulv_mana_generator lv_mana_generator '

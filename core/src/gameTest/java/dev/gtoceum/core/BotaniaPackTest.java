@@ -27,6 +27,16 @@ final class BotaniaPackTest {
             recipe(helper, "masterfulbotany:kvasir_mead");
             recipe(helper, "masterfulbotany:masterfulbotany_rune_rituals/mjoellnir");
             recipe(helper, "botania:runic_altar/wither_mana_rose");
+            var trade = (velrondevs.botania.api.recipe.ElvenTradeRecipe) recipe(helper, "botania:elven_trade/elementium");
+            helper.assertTrue(trade.match(java.util.List.of(item("botania:manasteel_ingot"), item("botania:manasteel_ingot"))).isPresent(),
+                    "Native elven trade accepts two Manasteel for Elementium");
+            var alfsteel = (velrondevs.masterfulbotany.common.crafting.InfuserRecipe) recipe(helper,
+                    "masterfulbotany:masterfulbotany_infusion/alfsteel_ingot");
+            helper.assertValueEqual(alfsteel.getManaUsage(), 1_500_000, "Native Alfsteel retains its full infusion cost");
+            recipe(helper, "extrabotany:runic_altar/photonium_ingot");
+            recipe(helper, "extrabotany:runic_altar/shadowium_ingot");
+            recipe(helper, "extrabotany:pedestal_smash/spirit_fragment");
+            recipe(helper, "extrabotany:pedestal_smash/gilded_potato_mashed");
             flower(helper, "munchdew", "light");
             flower(helper, "gourmaryllis", "shadow");
             flower(helper, "thermalily", "storm");
@@ -57,6 +67,10 @@ final class BotaniaPackTest {
             helper.assertTrue(ingredients.stream().anyMatch(ingredient -> ingredient.test(stack)),
                     flower + " must require " + id);
         }
+    }
+
+    private static ItemStack item(String id) {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).orElseThrow().getDefaultInstance();
     }
 
     private static void crafting(GameTestHelper helper, Identifier output) {

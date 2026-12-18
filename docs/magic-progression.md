@@ -1,6 +1,6 @@
 # Magic progression baseline
 
-Botania Revived 3.0.3, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit does not simulate native rituals, boss fights, mana generation or Alfheim entry. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
+Botania Revived 3.0.3, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them or enter Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
 
 ## Mana and Source infrastructure
 
@@ -46,20 +46,24 @@ Neither compact magic controller accepts the Overclock or Acceleration Hatch. Be
 - An AE2 **processing** pattern can use the Mana key as an input. A Pattern Provider facing a GT Mana Input Hatch can dispatch that input from the cell. Supply other ingredients to the machine separately; the mana hatch itself only accepts mana. This is not a shapeless/crafting-table pattern and does not grant free mana to AE2.
 - The existing **Acceleration Card (V)** uses four ordinary Acceleration Cards and a UEV circuit, as in the reference. It does not consume mana. The no-grant route uses the **Bioware Mainframe** as its UEV circuit (or packs it into a UEV Universal Circuit). Its Circuit Assembly Line needs Fluxed Electrum, made with Astral Silver; the Well of Wisdom water extraction added in `cc607f6c` unlocks that Astral Silver. Laureril and ME mana storage are not prerequisites for the card.
 
+## Elven trade and the first Gaia spirits
+
+Open the native gateway with a Wand of the Forest, two Natura Pylons and mana pools. Trade through the gate for Elementium, Dragonstone and Pixie Dust. Throwing items through the gate does not take the player to Alfheim or bypass its future entry checks. Extra Botany's pedestal smashes Gilded Potatoes and Spirit Fuel; Nightmare Fuel left on a pedestal turns into Spirit Fuel after 6,000 daytime ticks. Native recipes remain intact.
+
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Three now have demonstrated routes with no grants: Terrasteel, Well of Wisdom water and Laureril. The current ungranted route reaches 163 of 359 core assembly jobs, 141 research nodes and 111 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 189 further magic jobs blocked.
+The initial audit used nine scenario inputs. Seven now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium and Alfsteel. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 186 further magic jobs blocked.
 
 | Input | Route to verify or port |
 | --- | --- |
 | `gtoceum_core:unstable_gaia_soul` | Alchemy Cauldron (`MagicRecipesA.alchemy_unstable_gaia_soul`). First Gaia spirits must still come from the Guardian. |
 | `fluid/gtoceum_core:the_water_from_the_well_of_wisdom` | Native Mana Pool infusion creates the Gjallar Horn. Place it in a mana-fed Yggdrasil Branch, then use an LV Extractor to obtain 250 mB and recover the empty horn. `well_of_wisdom` GameTests the filling and extraction. |
 | `gtoceum_core:laureril_ingot` | Reachable through the [Large Perfusion Device](#laureril-and-well-of-wisdom); GregTech can then turn the ingot into a rod. |
-| `botania:life_essence` | Establish the Gaia Guardian’s survival drop before adding GT production. |
+| `botania:life_essence` | Defeat the native Gaia Guardian at a beacon with four Gaia Pylons, using Terrasteel to start the fight. The audit models that encounter; there is no GT recipe for the first spirits. |
 | `botania:terrasteel_ingot` | Reachable in the audit through the native apothecary, Pure Daisy, Endoflame, Mana Pool, Runic Altar and Terrestrial Agglomeration Plate chain. |
-| `extrabotany:photonium_ingot` | Verify the installed Extra Botany ID and its native production requirements. |
-| `extrabotany:shadowium_ingot` | Verify the installed Extra Botany ID and its native production requirements. |
-| `masterfulbotany:alfsteel_ingot` | Verify Masterful Botany’s Alfsteel agglomeration and mana supply. |
+| `extrabotany:photonium_ingot` | Use the native Runic Altar with Elementium, Mashed Gilded Potato and three Spirit Fragments. |
+| `extrabotany:shadowium_ingot` | Use the native Runic Altar with Elementium, Mashed Gilded Potato and three Nightmare Fuel. |
+| `masterfulbotany:alfsteel_ingot` | Use the native Masterful Botany Mana Infuser with Elementium, Dragonstone and Pixie Dust; the Shimmerrock and gold platform uses sparks to draw 1,500,000 mana. |
 | `gtoceum_core:source_energy_catalyst_crystal` | Port `MagicRecipesB`'s Source Energy Catalyst Embryo and Dehydrator chain; the final job also requires Well of Wisdom water and mana. |
 
 ## Other magic jobs

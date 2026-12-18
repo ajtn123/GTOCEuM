@@ -125,6 +125,7 @@ dependencies {
     gameTestCompileOnly packPin('ae2-import-export-card').dependency
     gameTestCompileOnly packPin('glodium').dependency
     gameTestCompileOnly packPin('mouse-tweaks').dependency
+    gameTestCompileOnly packPin('extra-botany-revived').dependency
     ['botania-revived', 'masterful-botany'].each { slug ->
         def magic = packPin(slug).dependency
         compileOnly magic
