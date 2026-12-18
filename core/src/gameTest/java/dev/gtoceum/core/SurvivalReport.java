@@ -190,6 +190,19 @@ final class SurvivalReport {
                 require(path, "gtceu:lv_output_bus");
                 require(path, "gtoceum_core:manasteel_casing");
             }
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.MANA_CONDENSER_RECIPES.get()) {
+                // The standard form, which works outside Alfheim.
+                require(path, "source/botania_mana");
+                require(path, "gtoceum_core:mv_mana_input_hatch");
+                require(path, "gtceu:mv_input_bus");
+                require(path, "gtceu:lv_output_bus");
+                if (!gt.getInputContents(FluidRecipeCapability.CAP).isEmpty()) require(path, "gtceu:lv_input_hatch");
+                for (String block : List.of("gtoceum_core:manasteel_casing", "gtoceum_core:elementium_casing",
+                        "botania:elf_glass", "botania:glimmering_livingwood", "botania:glimmering_dreamwood",
+                        "botania:natura_pylon", "botania:mana_pylon", "botania:apothecary_livingrock",
+                        "botania:livingrock", "minecraft:lapis_block", "botania:corporea_index", "botania:runic_altar",
+                        "botania:terra_plate")) require(path, block);
+            }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.MANA_INFUSER_RECIPES.get() ||
                     type == dev.gtoceum.core.common.data.GTORecipeTypes.INFUSER_CORE_RECIPES.get()) {
                 require(path, "source/botania_mana");

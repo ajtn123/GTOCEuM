@@ -633,6 +633,13 @@ def verify(graph):
             require_keys('Industrial Altar controller', [CORE + 'industrial_altar'], base)
             require_keys('Industrial Altar batches', ['industrial_altar/' + item for item in
                          ('gilded_potato', 'photonium_ingot', 'shadowium_ingot')], completed)
+            # The standard form outside Alfheim. Gaia ingots still wait for Life Essence from the Guardian.
+            require_keys('Mana Condenser controller', group(CORE, 'mana_condenser elementium_casing iv_mana_machine_hull'),
+                         base)
+            require_keys('Mana Condenser jobs', ['mana_condenser/' + job for job in (
+                'terrasteel_ingot alfsteel_ingot gaiasteel_ingot gaia_ingot aerialite_ingot thaumium_ingot nether_star '
+                'the_universe enriched_naquadah_trinium_europium_duranide ruthenium_trinium_americium_neutronate '
+                'black_eye nether_eye old_eye rogue_eye cursed_eye guardian_eye magical_eye').split()], completed)
         if CORE + 'ancient_reactor_core' in graph['items']:
             require_keys('Ancient World leyline byproducts', group(CORE, 'source_spirit_debris holy_root_mycelium '
                          'star_debris_sand vein_blood_mucus soul_shadow_dust consciousness_thread '

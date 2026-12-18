@@ -209,6 +209,7 @@ src/main/resources/assets/gtoceum_core/blockstates/hv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/hyperdimensional_plasma_fusion_core.json
 src/main/resources/assets/gtoceum_core/blockstates/incubator.json
+src/main/resources/assets/gtoceum_core/blockstates/industrial_altar.json
 src/main/resources/assets/gtoceum_core/blockstates/industrial_flotation_cell.json
 src/main/resources/assets/gtoceum_core/blockstates/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/blockstates/infinite_intake_hatch.json
@@ -428,6 +429,7 @@ src/main/resources/assets/gtoceum_core/blockstates/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_infuser.json
 src/main/resources/assets/gtoceum_core/blockstates/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/blockstates/mass_fabricator.json
@@ -1333,6 +1335,7 @@ src/main/resources/assets/gtoceum_core/items/hv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/hyperdimensional_plasma_fusion_core.json
 src/main/resources/assets/gtoceum_core/items/incubator.json
+src/main/resources/assets/gtoceum_core/items/industrial_altar.json
 src/main/resources/assets/gtoceum_core/items/industrial_flotation_cell.json
 src/main/resources/assets/gtoceum_core/items/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/items/infinite_intake_hatch.json
@@ -1552,6 +1555,7 @@ src/main/resources/assets/gtoceum_core/items/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/items/mana_condenser.json
 src/main/resources/assets/gtoceum_core/items/mana_infuser.json
 src/main/resources/assets/gtoceum_core/items/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/items/mass_fabricator.json
@@ -3052,6 +3056,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/incubator/part_0.jso
 src/main/resources/assets/gtoceum_core/models/block/machine/incubator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/incubator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/incubator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_altar.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_altar/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_altar/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_altar/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/industrial_altar/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation_cell.json
 src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation_cell/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/industrial_flotation_cell/part_1.json
@@ -3754,6 +3763,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_gener
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_1.json
@@ -6091,6 +6105,7 @@ src/main/resources/assets/gtoceum_core/models/item/hv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/hyperdimensional_plasma_fusion_core.json
 src/main/resources/assets/gtoceum_core/models/item/incubator.json
+src/main/resources/assets/gtoceum_core/models/item/industrial_altar.json
 src/main/resources/assets/gtoceum_core/models/item/industrial_flotation_cell.json
 src/main/resources/assets/gtoceum_core/models/item/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/models/item/infinite_intake_hatch.json
@@ -6310,6 +6325,7 @@ src/main/resources/assets/gtoceum_core/models/item/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/models/item/mana_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/mana_infuser.json
 src/main/resources/assets/gtoceum_core/models/item/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/models/item/mass_fabricator.json

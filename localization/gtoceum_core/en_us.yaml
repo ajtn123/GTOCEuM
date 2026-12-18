@@ -401,6 +401,11 @@ gtoceum_core:
     recorded: "Recorded %s"
     unavailable: "Check the team, active recipe, structure and data stick"
   machine:
+    mana_condenser:
+      tooltip:
+        "0": "Only specific structure forms can work in specific environments"
+        "1": "Dimensions other than Alfheim use the standard form; Alfheim uses the Alfheim form"
+        "2": "If the array form does not match the current dimension, the machine forms but does not work"
     sensor:
       invert:
         disabled: "Normal redstone control"
@@ -420,6 +425,13 @@ gtoceum_core:
   steam:
     engraving: "Circuit: %s (%s/16), output ×%s"
   multiblock:
+    mana_condenser:
+      standard_form:
+        _value: "Standard form"
+        desc: "Works in every dimension except Alfheim"
+      alfheim_form:
+        _value: "Alfheim form"
+        desc: "Works only in Alfheim"
     neutron_vortex:
       energy_receiver:
         _value: "Energy receiver"

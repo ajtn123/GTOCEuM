@@ -95,6 +95,7 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("leyline_processing"), LeylineProcessingTest::check);
             tests.register(GtoceumCore.id("source_catalyst"), SourceCatalystTest::check);
             tests.register(GtoceumCore.id("alchemy_cauldron"), AlchemyTest::check);
+            tests.register(GtoceumCore.id("mana_condenser"), ManaCondenserTest::check);
             tests.register(GtoceumCore.id("botania_pack"), BotaniaPackTest::check);
             tests.register(GtoceumCore.id("laureril_infusion"), LaurerilTest::check);
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {

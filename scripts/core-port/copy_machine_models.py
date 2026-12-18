@@ -21,8 +21,10 @@ GENERATED = CORE / 'src/generated/resources'
 ASSETS = 'assets/gtoceum_core'
 
 
-# Machines that core registers outside the ported definitions and ships hand-written files for: the AE2 integration's
-OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint'}
+# Machines that core registers outside the ported definitions and ships hand-written files for: the AE2 integration's,
+# and the Mana-to-Source Converter, which reuses the Source hatch's overlay.
+OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint',
+                   'mana_to_source_converter'}
 
 
 def machine_names():

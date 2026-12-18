@@ -3197,7 +3197,8 @@ public final class MachinePortTest {
                 definition == MultiBlockD.PCB_FACTORY.get() ||
                 definition == MultiBlockD.NANO_FORGE.get() || definition == MultiBlockD.PROCESSING_PLANT.get() ||
                 definition == MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get() ||
-                definition == GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get()) &&
+                definition == GeneratorMultiblock.MAGNETIC_FLUID_GENERATOR.get() ||
+                definition == dev.gtoceum.core.common.data.machines.MagicMultiblocks.MANA_CONDENSER.get()) &&
                 pattern instanceof dev.gtoceum.core.api.pattern.OptionalPattern optional)
             pattern = optional.expanded();
         var slices = new Int2IntArrayMap();

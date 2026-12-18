@@ -401,6 +401,11 @@ gtoceum_core:
     recorded: "已记录 %s"
     unavailable: "请检查队伍、运行中的配方、结构和数据棒"
   machine:
+    mana_condenser:
+      tooltip:
+        "0": "在特定环境下只有特定的结构能够工作"
+        "1": "亚尔夫海姆以外的维度使用常规形态，亚尔夫海姆使用亚尔夫海姆形态"
+        "2": "阵列形态与所在维度不符时，机器可以成型但不会工作"
     sensor:
       invert:
         disabled: "正常红石控制"
@@ -420,6 +425,13 @@ gtoceum_core:
   steam:
     engraving: "电路：%s（%s/16），输出 ×%s"
   multiblock:
+    mana_condenser:
+      standard_form:
+        _value: "常规形态"
+        desc: "用于亚尔夫海姆以外的维度"
+      alfheim_form:
+        _value: "亚尔夫海姆形态"
+        desc: "仅用于亚尔夫海姆"
     neutron_vortex:
       energy_receiver:
         _value: "能量接收器"

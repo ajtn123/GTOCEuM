@@ -33,13 +33,16 @@ public final class StarterMagicRecipes {
         var spreader = CoreRecipes.optionalItem("botania:mana_spreader");
         var sourceJar = CoreRecipes.optionalItem("ars_nouveau:source_jar");
         var sourceGem = CoreRecipes.optionalItem("ars_nouveau:source_gem");
+        // GTOCore's hull metals. The EV and IV hulls lead to the Mana Condenser; their generators and hatches are not
+        // ported yet.
         var materials = List.of(GTMaterials.Bronze, GTOMaterials.Manasteel, GTOMaterials.Terrasteel,
-                GTOMaterials.Elementium);
-        for (int tier = ULV; tier <= HV; tier++) {
+                GTOMaterials.Elementium, GTOMaterials.Alfsteel, GTOMaterials.Gaiasteel);
+        for (int tier = ULV; tier <= IV; tier++) {
             var hull = ManaMachine.MANA_HULL[tier].asItem();
             var shell = new MaterialEntry(plate, materials.get(tier));
             shaped(ManaMachine.MANA_HULL[tier], "CBC", "BAB", "CBC",
                     'A', GTMachines.HULL[tier].asItem(), 'B', shell, 'C', new MaterialEntry(rod, materials.get(tier)));
+            if (tier > HV) continue;
             shaped(ManaMachine.MANA_GENERATOR[tier], "ABA", "CHC", "ABA",
                     'A', shell, 'B', endoflame, 'C', CustomTags.CIRCUITS_ARRAY[tier], 'H', hull);
             if (tier == ULV) continue;

@@ -48,6 +48,7 @@ LEYLINE = 'magic/LeylineProcessingRecipes.java'
 MANA_CRYSTAL = 'magic/ManaCrystalRecipes.java'
 SOURCE_CATALYST = 'magic/SourceCatalystRecipes.java'
 LEYLINE_CATALYST = 'magic/LeylineCatalystRecipes.java'
+MANA_CONDENSER = 'magic/ManaCondenserRecipes.java'
 ALCHEMY = 'magic/AlchemyRecipes.java'
 LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
@@ -67,7 +68,7 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
                 'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes',
-                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes', 'magic.LeylineCatalystRecipes',
+                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes', 'magic.LeylineCatalystRecipes', 'magic.ManaCondenserRecipes',
                 'magic.AlchemyRecipes']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
@@ -1242,7 +1243,7 @@ def magic_recipe_slice(source, names):
     recipes = []
     for name in names:
         recipe_type, _, name = name.rpartition(':')
-        regex = rf'^ +({recipe_type or r"\w+"}_RECIPES)\.recipeBuilder\("{name}"\)(.*?)\.save\(\);'
+        regex = rf'^ +({recipe_type or r"\w+"}_RECIPES)\.(?:recipeBuilder|builder)\("{name}"\)(.*?)\.save\(\);'
         matches = re.findall(regex, source, re.M | re.S)
         if len(matches) != 1:
             raise ValueError(f'Expected one upstream magic recipe: {name}')
@@ -1361,6 +1362,68 @@ def leyline_catalyst_recipes():
     return template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes)
 
 
+def mana_condenser_recipes():
+    """GTOCore's Mana Condenser recipes and controller. Gaia ingots still need Life Essence from the Guardian."""
+    botania = (GTO / 'data/recipe/magic/BotaniaRecipes.java').read_text(encoding='utf-8')
+    items = {
+        'BotaniaItems.elfQuartz': 'botania:quartz_elven', 'BotaniaItems.elementium': 'botania:elementium_ingot',
+        'BotaniaItems.pixieDust': 'botania:pixie_dust', 'BotaniaItems.dragonstone': 'botania:dragonstone',
+        'BotaniaItems.lifeEssence': 'botania:life_essence', 'BotaniaItems.enderAirBottle': 'botania:ender_air_bottle',
+        'ItemsRegistry.SOURCE_GEM': 'ars_nouveau:source_gem',
+        'ItemsRegistry.MANIPULATION_ESSENCE': 'ars_nouveau:manipulation_essence',
+    }
+
+    def adapt(text):
+        text = re.sub(r'\.inputItems\("(?:mythicbotany|botania)(:[a-z_]+)"', lambda m: '.inputItems(item("'
+                      + ('masterfulbotany' if 'mythic' in m[0] else 'botania') + m[1] + '")', text)
+        text = re.sub(r'ModItems\.(\w+)Rune\b', lambda m: f'item("masterfulbotany:{m[1]}_rune")', text)
+        text = re.sub(r'ExtraBotanyItems\.the([A-Z]\w*)', lambda m: f'item("extrabotany:the_{m[1].lower()}")', text)
+        for field, id in items.items():
+            text = text.replace(field, f'item("{id}")')
+        # Mana recipes do not overclock here, so the Helheim rune's per-overclock saving has nothing to act on.
+        text = re.sub(r'\.chancedInput\((item\("[a-z_:]+"\)), Chance\.of\((\d+)\)\.dropPerOverclock\(\d+\)\)',
+                      r'.chancedInput(new ItemStack(\1), \2)', text)
+        text = re.sub(r'\.notConsumableFluid\((\w+(?:\.\w+)?), (\d+)\)', r'.notConsumableFluid(\1.getFluid(\2))', text)
+        if re.search(r'\b(?:BotaniaItems|ModItems|ExtraBotanyItems|ItemsRegistry|Chance)\b|"[a-z_]+:[a-z_]+"(?!\))', text):
+            raise ValueError('Review unmapped upstream Mana Condenser input')
+        return text
+
+    def indent(text):
+        return '\n'.join('    ' + line for line in text.splitlines())
+
+    recipes = adapt(magic_recipe_slice(botania, ['MANA_CONDENSER:' + name for name in (
+        'enriched_naquadah_trinium_europium_duranide', 'ruthenium_trinium_americium_neutronate', 'nether_star',
+        'terrasteel_ingot', 'alfsteel_ingot', 'gaiasteel_ingot', 'gaia_ingot', 'aerialite_ingot', 'the_universe')]))
+    ars = adapt(magic_recipe_slice(botania, ['MANA_CONDENSER:thaumium_ingot']))
+    # The controller and the Elementium Casing its structure needs, made with as much EU as GTOCore spends mana.
+    controller = magic_recipe_slice((GTO / 'data/recipe/magic/MagicRecipesA.java').read_text(encoding='utf-8'),
+                                    ['ASSEMBLER:mana_condenser', 'ASSEMBLER:elementium_casing'])
+    controller = adapt(controller.replace('ManaMultiBlock.MANA_CONDENSER', 'MagicMultiblocks.MANA_CONDENSER')
+                       .replace('ManaMachine.MANA_HULL[GTValues.IV]', 'ManaMachine.MANA_HULL[IV]'))
+    if controller.count('.MANAt(128)') != 1 or controller.count('.MANAt(16)') != 1:
+        raise ValueError('Review the upstream Mana Condenser controller and casing costs')
+    controller = controller.replace('.MANAt(128)', '.EUt(VA[HV])').replace('.MANAt(16)', '.EUt(16)')
+
+    eyes = re.search(r'String\[\] EndremEyes = \{(.*?)\};\s*String\[\] EndremEyes_input = \{(.*?)\};\s*'
+                     r'for \(int i = 0; i < EndremEyes\.length; i\+\+\) \{\s*MANA_CONDENSER_RECIPES\.builder\(EndremEyes\[i\]\)\s*'
+                     r'\.inputItems\(GTItems\.QUANTUM_EYE\)\s*\.inputItems\(EndremEyes_input\[i\]\)\s*'
+                     r'\.outputItems\("endrem:" \+ EndremEyes\[i\]\)\s*\.duration\((\d+)\)\s*\.MANAt\((\d+)\)', botania, re.S)
+    if not eyes:
+        raise ValueError('Review the upstream End Remastered eye recipes')
+    names, inputs = (re.findall(r'"([a-z_:]+)"', eyes[i]) for i in (1, 2))
+    if len(names) != len(inputs) or dict(zip(names, inputs)).get('cold_eye') != 'ad_astra:ice_shard':
+        raise ValueError('Review the upstream End Remastered eye inputs')
+    eye_recipes = '\n'.join(
+        f'            MANA_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("{name}"))\n'
+        f'                    .inputItems(GTItems.QUANTUM_EYE).inputItems(item("{input}"))\n'
+        f'                    .outputItems(item("endrem:{name}")).duration({eyes[3]}).MANAt({eyes[4]})'
+        f'.save(CoreRecipes.output());'
+        for name, input in zip(names, inputs) if not input.startswith('ad_astra:'))
+    template = (SCRIPT / 'templates/mana_condenser.java.in').read_text(encoding='utf-8')
+    return (template.replace('@REVISION@', REVISION).replace('@RECIPES@', controller + '\n\n' + recipes)
+            .replace('@ARS@', indent(ars)).replace('@EYES@', eye_recipes))
+
+
 def leyline_processing_recipes():
     source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
     recipes = []
@@ -1471,7 +1534,7 @@ public final class CoreRecipeLoader {{
 
 
 def finish(p):
-    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST, LEYLINE_CATALYST, ALCHEMY):
+    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST, LEYLINE_CATALYST, MANA_CONDENSER, ALCHEMY):
         write_changed(p.path, p.text)  # Curated templates credit their upstream sources.
         return
     removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
@@ -1506,7 +1569,8 @@ def report(ported):
              'Eight ore-processing recipes from `MagicRecipesB` are emitted as `magic/LeylineProcessingRecipes.java`.',
              'The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic/ManaCrystalRecipes.java` '
              'and `magic/SourceCatalystRecipes.java`. The star vein, soul thought and remnant erosion catalysts are '
-             'emitted as `magic/LeylineCatalystRecipes.java`.',
+             'emitted as `magic/LeylineCatalystRecipes.java`. The Mana Condenser and its recipes are emitted as '
+             '`magic/ManaCondenserRecipes.java`.',
              'The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.',
              'Unported magic loaders are not counted below.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
@@ -1552,8 +1616,9 @@ def main():
     mana_crystal = Ported(MANA_CRYSTAL, mana_crystal_recipes())
     source_catalyst = Ported(SOURCE_CATALYST, source_catalyst_recipes())
     leyline_catalyst = Ported(LEYLINE_CATALYST, leyline_catalyst_recipes())
+    mana_condenser = Ported(MANA_CONDENSER, mana_condenser_recipes())
     alchemy = Ported(ALCHEMY, alchemy_recipes())
-    ported.extend((mana_crystal, source_catalyst, leyline_catalyst, alchemy))
+    ported.extend((mana_crystal, source_catalyst, leyline_catalyst, mana_condenser, alchemy))
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
@@ -1563,7 +1628,7 @@ def main():
         raise ValueError(f'A required Industrial Altar recipe failed to compile: {altar.removed}')
     if leyline.removed:
         raise ValueError(f'A required leyline recipe failed to compile: {leyline.removed}')
-    for required in (mana_crystal, source_catalyst, leyline_catalyst, alchemy):
+    for required in (mana_crystal, source_catalyst, leyline_catalyst, mana_condenser, alchemy):
         if required.removed:
             raise ValueError(f'A required recipe in {required.source} failed to compile: {required.removed}')
     current = {p.path for p in ported}

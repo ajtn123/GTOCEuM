@@ -17,6 +17,8 @@ import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -63,6 +65,23 @@ public final class MagicMultiblocks {
                             .build())
                     .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
                             GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+                    .register();
+
+    // GTOCore's full structure: the standard form outside Alfheim and the Alfheim form within it. Mana recipes do not
+    // overclock, so the controller takes only a Parallel Hatch.
+    public static final MachineEntry<MultiblockMachineDefinition> MANA_CONDENSER =
+            multiblock("mana_condenser", "魔力凝聚器", ManaCondenserMachine::new)
+                    .langValue("Mana Condenser")
+                    .nonYAxisRotation()
+                    .parallelizableManaOverclock()
+                    .tips(Component.translatable("gtoceum_core.machine.mana_condenser.tooltip.0"),
+                            Component.translatable("gtoceum_core.machine.mana_condenser.tooltip.1"),
+                            Component.translatable("gtoceum_core.machine.mana_condenser.tooltip.2"))
+                    .recipeTypes(GTORecipeTypes.MANA_CONDENSER_RECIPES)
+                    .block(GTOBlocks.MANASTEEL_CASING)
+                    .structure(ManaCondenserMachine::structure)
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
+                            GTCEu.id("block/multiblock/gcym/large_mixer"))
                     .register();
 
     private MagicMultiblocks() {}
