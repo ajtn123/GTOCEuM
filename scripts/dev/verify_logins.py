@@ -186,6 +186,7 @@ def main():
                          'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator', 'inventory', 'creative-inventory',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
+                         'mana-export', 'mana-interface', 'mana-processing', 'mana-encoded',
                          *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
                 suffix = ('-p2p' if addon and menu != 'better-p2p' else '') + ('-1080p' if full_hd else '')
