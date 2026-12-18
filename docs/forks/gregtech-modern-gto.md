@@ -8,6 +8,8 @@ The miner loop in `9b957147d` checks power and advances the pipe once per tick. 
 
 The chemical bath in `a121a60af` has two fluid inputs. The platinum resin recipe needs chloroplatinic acid and hydrogen in separate tanks.
 
+The mana capability in `02ac0524` adds signed `MANAt(long)` rates for Java and KubeJS, persistent directional mana storage, and recipe viewer text. `74ad80ae` disables voltage overclocking for tick-mana recipes to preserve their total mana per operation and bounds parallelism by available input mana and output space.
+
 ## References
 
 Use the latest revision of each source. Check for newer ones before each phase.
