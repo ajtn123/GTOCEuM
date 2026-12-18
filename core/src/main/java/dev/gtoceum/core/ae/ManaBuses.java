@@ -128,6 +128,8 @@ record ManaBuses(ServerLevel level, BlockPos target, Direction face)
                 return moved;
             }
 
+            @Override public boolean requiresLiveAvailability() { return true; }
+
             @Override public void getAvailableStacks(KeyCounter out) {
                 var from = mounted();
                 if (from == null) return;
