@@ -20,7 +20,7 @@ import net.minecraft.world.item.Items;
 /** Pick up a real tablet, right-click each phantom slot, then encode and read the resulting pattern. */
 final class ManaMenuScreens {
     private static final Identifier TABLET = Identifier.parse("botania:mana_tablet");
-    private static int phase, step, ticks;
+    private static int phase, step, ticks, visibleTicks;
 
     static boolean started(Minecraft mc) {
         return step != 0 || phase != 0 || mc.screen instanceof appeng.client.gui.implementations.IOBusScreen;
@@ -47,6 +47,7 @@ final class ManaMenuScreens {
         } else if (step == 1 && TABLET.equals(BuiltInRegistries.ITEM.getKey(held.getItem()))) {
             click(screen, target, 1);
         } else if (step == 2 && mana(target) != null) {
+            if (!awaitCapture()) return true;
             if (phase == 1) {
                 var manager = appeng.client.integrations.jei.JEIPlugin.instance().getIngredientManager();
                 var typed = appeng.client.integrations.jei.GenericEntryStackHelper.stackToIngredient(manager, mana(target));
@@ -79,12 +80,20 @@ final class ManaMenuScreens {
         } else if (step == 5 && ((PatternEncodingTermMenu) menu).getProcessingOutputSlots()[0].hasItem()) {
             ((PatternEncodingTermMenu) menu).encode();
         } else if (step == 6 && menu.getSlots(SlotSemantics.ENCODED_PATTERN).getFirst().hasItem()) {
+            if (!awaitCapture()) return true;
             GridLoginClient.capture(mc, "mana-encoded");
             screen.onClose();
             phase++;
         } else return true;
         step++;
         ticks = 0;
+        return true;
+    }
+
+    private static boolean awaitCapture() {
+        // Screenshots read the last rendered frame, not this tick's synchronized slot state.
+        if (++visibleTicks < 6) return false;
+        visibleTicks = 0;
         return true;
     }
 
