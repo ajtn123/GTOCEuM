@@ -254,6 +254,7 @@ gtoceum_core:
   factory:
     threshold: "目标库存（0 关闭）"
   ae:
+    mana: "魔力"
     array: "连接一个 ME 存储访问仓、密封机械方块和输入总线。在总线中放入存储组件。"
     batch: "为每个可见供应器编码一份样板"
     catalyst: "将可重复使用的催化剂放入共享槽，不要将其编码为样板输入。"
@@ -564,6 +565,11 @@ item:
     greytech_terminal: "格雷科技™ 标准配发合成终端"
     speed_card_ii: "加速卡（II）"
     speed_card_iii: "加速卡（III）"
+    mana_storage_cell_1k: "1K 魔力存储元件"
+    mana_storage_cell_4k: "4K 魔力存储元件"
+    mana_storage_cell_16k: "16K 魔力存储元件"
+    mana_storage_cell_64k: "64K 魔力存储元件"
+    mana_storage_cell_256k: "256K 魔力存储元件"
     speed_card_iv: "加速卡（IV）"
     speed_card_v: "加速卡（V）"
     exchange_storage_monitor: "ME 交换存储监控器"

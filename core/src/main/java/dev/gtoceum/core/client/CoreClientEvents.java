@@ -46,6 +46,7 @@ public final class CoreClientEvents {
 
     @SubscribeEvent
     public static void infinityDrives(net.neoforged.neoforge.client.event.RegisterBlockStateModels event) {
+        if (GtoceumCore.hasAE2Fork()) ManaKeyRenderer.registerCells();
         if (GtoceumCore.hasAE2Fork() && net.neoforged.fml.ModList.get().isLoaded("extendedae")) {
             var model = net.minecraft.resources.Identifier.parse("extendedae:block/drive/infinity_cobblestone_cell");
             dev.gtoceum.core.ae.InfinityCells.forEach((cell, block) ->
@@ -74,7 +75,10 @@ public final class CoreClientEvents {
     @SubscribeEvent
     public static void setupSearch(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         if (net.neoforged.fml.ModList.get().isLoaded("ae2")) event.enqueueWork(TerminalSearch::register);
-        if (GtoceumCore.hasAE2Fork()) event.enqueueWork(FacilityWaypoints::register);
+        if (GtoceumCore.hasAE2Fork()) event.enqueueWork(() -> {
+            FacilityWaypoints.register();
+            ManaKeyRenderer.register();
+        });
     }
 
     @SubscribeEvent

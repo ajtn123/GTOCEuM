@@ -94,6 +94,7 @@ public final class NetworkTest {
     public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, tests -> {
             tests.register(CoreAE.id("ae_storage"), NetworkTest::disk);
+            tests.register(CoreAE.id("ae_mana"), ManaAETest::check);
             tests.register(CoreAE.id("ae_supply"), PortableSupplyTest::check);
             tests.register(CoreAE.id("ae_array"), NetworkTest::array);
             tests.register(CoreAE.id("ae_computer"), NetworkTest::computer);

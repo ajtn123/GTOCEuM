@@ -80,7 +80,7 @@ public final class CoreAE {
     public static final Supplier<Item> WILDCARD = ITEMS.registerSimpleItem("pattern_wildcard");
     public static final List<Supplier<AccelerationCard>> SPEED_CARDS = new ArrayList<>();
     static final List<DeferredBlock<TieredInterface>> INTERFACES = new ArrayList<>();
-    private static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();
+    static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> STORAGE = new ArrayList<>();
     public static final Supplier<Item> MARKER = ITEMS.registerItem("tesseract_target_marker",
@@ -161,6 +161,7 @@ public final class CoreAE {
         }
         if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.register(ITEMS);
         MENUS.register(bus);
+        ManaAE.register(bus, ITEMS);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);

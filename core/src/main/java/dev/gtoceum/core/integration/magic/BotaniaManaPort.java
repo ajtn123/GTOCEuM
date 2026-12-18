@@ -72,6 +72,20 @@ public final class BotaniaManaPort implements ManaPool, SparkAttachable {
         return sparks.size() == 1 ? (ManaSpark) sparks.getFirst() : null;
     }
 
+    /** Directional, simulated 64-bit access for automation. Botania itself still sees the int view. */
+    public long insertMana(long amount, boolean simulate) {
+        return isOutputtingPower() ? 0 : mana.insert(amount, simulate);
+    }
+
+    public long extractMana(long amount, boolean simulate) {
+        return isOutputtingPower() ? mana.extract(amount, simulate) : 0;
+    }
+
+    /** Undo a debit that the destination could not commit. Not an insertion path for automation. */
+    public void refundMana(long amount) {
+        if (isOutputtingPower()) mana.insert(amount, false);
+    }
+
     private static int clamp(long amount) {
         return (int) Math.min(Integer.MAX_VALUE, amount);
     }

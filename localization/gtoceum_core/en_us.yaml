@@ -254,6 +254,7 @@ gtoceum_core:
   factory:
     threshold: "Target stock (0 disables)"
   ae:
+    mana: "Mana"
     array: "Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses."
     batch: "Encode one copy for each visible provider"
     catalyst: "Place reusable catalysts in the shared slots. Leave them out of the encoded inputs."
@@ -564,6 +565,11 @@ item:
     greytech_terminal: "GreyTech™ Standard Issue Crafting Terminal"
     speed_card_ii: "Acceleration Card (II)"
     speed_card_iii: "Acceleration Card (III)"
+    mana_storage_cell_1k: "1K Mana Storage Cell"
+    mana_storage_cell_4k: "4K Mana Storage Cell"
+    mana_storage_cell_16k: "16K Mana Storage Cell"
+    mana_storage_cell_64k: "64K Mana Storage Cell"
+    mana_storage_cell_256k: "256K Mana Storage Cell"
     speed_card_iv: "Acceleration Card (IV)"
     speed_card_v: "Acceleration Card (V)"
     exchange_storage_monitor: "ME Exchange Storage Monitor"

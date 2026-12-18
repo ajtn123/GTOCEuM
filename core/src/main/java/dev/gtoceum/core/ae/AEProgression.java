@@ -32,6 +32,7 @@ public final class AEProgression {
     private AEProgression() {}
 
     static void add() {
+        ManaAE.recipes();
         if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.recipes();
         if (CoreAE.QUEST != null) {
             VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("quest_ae_detector"),
