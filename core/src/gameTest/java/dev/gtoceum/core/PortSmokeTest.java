@@ -92,6 +92,7 @@ public final class PortSmokeTest {
         event.register(Registries.TEST_FUNCTION, tests -> {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "core_loaded"), PortSmokeTest::checkProfile);
             tests.register(GtoceumCore.id("industrial_altar"), IndustrialAltarTest::check);
+            tests.register(GtoceumCore.id("leyline_processing"), LeylineProcessingTest::check);
             tests.register(GtoceumCore.id("botania_pack"), BotaniaPackTest::check);
             tests.register(GtoceumCore.id("laureril_infusion"), LaurerilTest::check);
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {

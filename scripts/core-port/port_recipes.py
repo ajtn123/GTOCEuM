@@ -44,6 +44,7 @@ SCRIPT = pathlib.Path(__file__).parent
 # generated/ handlers, low tier ComponentRecipes and RecipeFilter), which need each change checked against GregTech
 # Modern 8, and the broad loaders for other mods (magic/, mod/, ae2/, builder/).
 ALTAR = 'magic/IndustrialAltarRecipes.java'
+LEYLINE = 'magic/LeylineProcessingRecipes.java'
 LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
     [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
@@ -61,7 +62,8 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.CompositeMaterialsProcessing', 'generated.ElementCopying', 'processing.StoneDustProcess',
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
-                'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes']
+                'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes',
+                'magic.LeylineProcessingRecipes']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
@@ -1230,6 +1232,27 @@ public final class GTORecipeDataKeys {{
 
 # Output ------------------------------------------------------------------------------------------------------------
 
+def leyline_processing_recipes():
+    source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
+    recipes = []
+    for material in ('origin_core_crystal', 'star_blood_crystal', 'soul_jade_crystal', 'remnant_spirit_stone'):
+        for recipe_type, suffix in (('CHEMICAL_BATH', 'crushed_ore_to_purified_ore'),
+                                    ('ELECTROMAGNETIC_SEPARATOR', 'pure_dust_to_dust')):
+            name = material + '_' + suffix
+            start = f'{recipe_type}_RECIPES.recipeBuilder("{name}")'
+            match = re.search(re.escape(start) + r'.*?\.save\(\);', source, re.S)
+            if not match:
+                raise ValueError(f'Missing upstream leyline recipe: {name}')
+            recipe = '\n'.join('        ' + line[16:] if i else '        ' + line
+                               for i, line in enumerate(match[0].splitlines()))
+            recipe = recipe.replace(f'"{name}"', f'CoreRecipes.id("{name}")', 1)
+            recipe = re.sub(r'Chance\.of\((\d+)\)(?:\.risePerOverclock\(\d+\))?', r'\1', recipe)
+            recipe = re.sub(r'(\.chancedOutput\()(\w+\.asItem\(\))', r'\1new ItemStack(\2)', recipe)
+            recipes.append(recipe.replace('.save();', '.save(CoreRecipes.output());'))
+    template = (SCRIPT / 'templates/leyline_processing.java.in').read_text(encoding='utf-8')
+    return template.replace('@REVISION@', REVISION).replace('@RECIPES@', '\n\n'.join(recipes))
+
+
 def industrial_altar_recipes():
     source = (GTO / 'data/recipe/magic/BotaniaRecipes.java').read_text(encoding='utf-8')
     inputs = {
@@ -1319,7 +1342,7 @@ public final class CoreRecipeLoader {{
 
 
 def finish(p):
-    if p.source in (LAURERIL, ALTAR):
+    if p.source in (LAURERIL, ALTAR, LEYLINE):
         write_changed(p.path, p.text)  # Curated templates credit their upstream sources.
         return
     removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
@@ -1351,6 +1374,7 @@ def report(ported):
              'until what they use is ported. Rerunning the script after a port brings back what now compiles.', '',
              'The curated Laureril slice of `ArsNouveauRecipes`, `BotaniaRecipes` and `MagicRecipesA` is emitted as '
              '`magic/LaurerilRecipes.java`. Three Industrial Altar batches are emitted as `magic/IndustrialAltarRecipes.java`. '
+             'Eight ore-processing recipes from `MagicRecipesB` are emitted as `magic/LeylineProcessingRecipes.java`.',
              'Unported magic loaders are not counted below.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
     for why, items in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
@@ -1390,6 +1414,8 @@ def main():
     ported.append(laureril)  # Already guarded with runtime registry checks for the three magic mods.
     altar = Ported(ALTAR, industrial_altar_recipes())
     ported.append(altar)
+    leyline = Ported(LEYLINE, leyline_processing_recipes())
+    ported.append(leyline)
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
@@ -1397,6 +1423,8 @@ def main():
         raise ValueError(f'A required Laureril recipe failed to compile: {laureril.removed}')
     if altar.removed:
         raise ValueError(f'A required Industrial Altar recipe failed to compile: {altar.removed}')
+    if leyline.removed:
+        raise ValueError(f'A required leyline recipe failed to compile: {leyline.removed}')
     current = {p.path for p in ported}
     for old in OUT.rglob('*.java'):
         if old not in current:

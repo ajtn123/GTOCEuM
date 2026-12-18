@@ -618,6 +618,10 @@ def verify(graph):
             require_keys('Industrial Altar controller', [CORE + 'industrial_altar'], base)
             require_keys('Industrial Altar batches', ['industrial_altar/' + item for item in
                          ('gilded_potato', 'photonium_ingot', 'shadowium_ingot')], completed)
+        if CORE + 'ancient_reactor_core' in graph['items']:
+            require_keys('Ancient World leyline byproducts', group(CORE, 'source_spirit_debris holy_root_mycelium '
+                         'star_debris_sand vein_blood_mucus soul_shadow_dust consciousness_thread '
+                         'bone_ash_granule spirit_bone_fragment'), base)
         require_keys('ME mana storage', ['source/me_mana'], base)
         require_keys('Fifth-tier acceleration card', [CORE + 'speed_card_v'], base)
         require_keys('Starter mana infrastructure', group(CORE, 'ulv_mana_generator lv_mana_generator '
