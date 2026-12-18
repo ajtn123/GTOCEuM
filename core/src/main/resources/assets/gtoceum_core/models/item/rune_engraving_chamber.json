@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/rune_engraving_chamber",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/spell_prism_casing"
+  }
+}

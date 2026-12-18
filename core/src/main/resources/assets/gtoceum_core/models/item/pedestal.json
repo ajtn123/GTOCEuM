@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/pedestal",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/mv/side"
+  }
+}

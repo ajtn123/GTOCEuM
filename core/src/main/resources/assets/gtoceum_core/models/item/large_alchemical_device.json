@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_alchemical_device",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/corrosion_proof_casing"
+  }
+}

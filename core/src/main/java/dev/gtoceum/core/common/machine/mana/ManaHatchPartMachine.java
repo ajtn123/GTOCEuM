@@ -11,12 +11,15 @@ import dev.gtoceum.core.integration.magic.SourceHatches;
 import net.neoforged.fml.ModList;
 
 public final class ManaHatchPartMachine extends MultiblockPartMachine {
+    /** How many ticks of its own rate a hatch holds. */
+    static final int BUFFER_TICKS = 256;
+
     private final NotifiableManaContainer mana;
 
     public ManaHatchPartMachine(BlockEntityCreationInfo info, int tier, IO io, boolean source) {
         super(info);
         long rate = GTValues.V[tier];
-        mana = new NotifiableManaContainer(io, 256 * rate);
+        mana = new NotifiableManaContainer(io, BUFFER_TICKS * rate);
         attachPersistentTrait("mana", mana);
         if (source && ModList.get().isLoaded("ars_nouveau")) {
             SourceHatches.attach(this, mana, rate);

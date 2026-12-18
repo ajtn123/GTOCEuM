@@ -352,7 +352,7 @@ public final class MultiblockBuilder {
         return perfectOverclock();
     }
 
-    /** Mana is not ported: the machine overclocks as {@link #parallelizableOverclock()}. */
+    /** Recipes that use mana run in parallel but do not overclock, which the fork's overclocking sees to. */
     public MultiblockBuilder parallelizableManaOverclock() {
         return parallelizableOverclock();
     }

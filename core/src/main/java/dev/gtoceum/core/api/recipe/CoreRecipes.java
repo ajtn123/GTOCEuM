@@ -5,14 +5,17 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.TagUtil;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -49,6 +52,9 @@ public final class CoreRecipes {
     }
 
 
+    /** The magic mods' IDs, for shared recipe helpers that take one. */
+    public static final String BOTANIA = "botania", ARS_NOUVEAU = "ars_nouveau";
+
     private static final Pattern INVALID = Pattern.compile("[^a-z0-9/._-]");
 
     /** The IDs of the recipes saved by the latest {@link #add}. */
@@ -66,6 +72,32 @@ public final class CoreRecipes {
 
     public static @Nullable Item optionalItem(String id) {
         return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).orElse(null);
+    }
+
+    /** Whether every named mod is installed. The loaders for optional mods' items run only when it is. */
+    public static boolean hasMods(String... ids) {
+        return Arrays.stream(ids).allMatch(net.neoforged.fml.ModList.get()::isLoaded);
+    }
+
+    /** Another mod's item, for a loader that {@link #hasMods} guards. */
+    public static Item modItem(String id) {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id))
+                .orElseThrow(() -> new IllegalStateException("Missing item " + id));
+    }
+
+    /** A shared recipe helper's ingredient: an item, an item stack or an item tag. */
+    @SuppressWarnings("unchecked")
+    public static Ingredient ingredient(Object value) {
+        return switch (value) {
+            case TagKey<?> tag -> TagUtil.ingredient((TagKey<Item>) tag);
+            case ItemStack stack -> Ingredient.of(stack.getItem());
+            case ItemLike item -> Ingredient.of(item);
+            default -> throw new IllegalArgumentException("Not an ingredient: " + value);
+        };
+    }
+
+    public static String modPath(Item item) {
+        return BuiltInRegistries.ITEM.getKey(item).getPath();
     }
 
     public static @Nullable Item soulShelf() {

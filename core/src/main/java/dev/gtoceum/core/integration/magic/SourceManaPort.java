@@ -8,16 +8,24 @@ import com.hollingsworth.arsnouveau.api.source.ISourceCap;
 /** Presents the recipe buffer to Ars Nouveau in the opposite direction, at one Source per mana. */
 public final class SourceManaPort implements ISourceCap {
     private final NotifiableManaContainer mana;
+    private final boolean accepts, provides;
 
     public SourceManaPort(NotifiableManaContainer mana) {
+        this(mana, false);
+    }
+
+    /** A {@code tank} both takes and gives Source; other buffers work in their recipe direction. */
+    public SourceManaPort(NotifiableManaContainer mana, boolean tank) {
         this.mana = mana;
+        this.accepts = tank || mana.getHandlerIO() == IO.IN;
+        this.provides = tank || mana.getHandlerIO() == IO.OUT;
     }
 
     @Override public Object storageIdentity() { return mana; }
     @Override public long getSourceLong() { return mana.getStored(); }
     @Override public long getSourceCapacityLong() { return mana.getCapacity(); }
-    @Override public long getMaxReceiveLong() { return mana.getHandlerIO() == IO.IN ? mana.getCapacity() : 0; }
-    @Override public long getMaxExtractLong() { return mana.getHandlerIO() == IO.OUT ? mana.getCapacity() : 0; }
+    @Override public long getMaxReceiveLong() { return accepts ? mana.getCapacity() : 0; }
+    @Override public long getMaxExtractLong() { return provides ? mana.getCapacity() : 0; }
     @Override public int getSource() { return ISourceCap.clampToInt(getSourceLong()); }
     @Override public int getSourceCapacity() { return ISourceCap.clampToInt(getSourceCapacityLong()); }
     @Override public int getMaxReceive() { return ISourceCap.clampToInt(getMaxReceiveLong()); }
@@ -35,18 +43,18 @@ public final class SourceManaPort implements ISourceCap {
 
     @Override
     public long receiveSource(long amount, boolean simulate) {
-        return mana.getHandlerIO() == IO.IN ? mana.insert(amount, simulate) : 0;
+        return accepts ? mana.insert(amount, simulate) : 0;
     }
 
     @Override
     public long extractSource(long amount, boolean simulate) {
-        return mana.getHandlerIO() == IO.OUT ? mana.extract(amount, simulate) : 0;
+        return provides ? mana.extract(amount, simulate) : 0;
     }
 
     @Override
     public long refundSource(long amount) {
         // Ars may roll back a partial withdrawal. This is not an ordinary insertion into an output hatch.
-        return mana.getHandlerIO() == IO.OUT ? mana.insert(amount, false) : 0;
+        return provides ? mana.insert(amount, false) : 0;
     }
 
     @Override

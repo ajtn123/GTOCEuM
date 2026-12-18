@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/pure_daisy",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/lv/side"
+  }
+}

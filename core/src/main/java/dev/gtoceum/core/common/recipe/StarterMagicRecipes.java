@@ -33,11 +33,12 @@ public final class StarterMagicRecipes {
         var spreader = CoreRecipes.optionalItem("botania:mana_spreader");
         var sourceJar = CoreRecipes.optionalItem("ars_nouveau:source_jar");
         var sourceGem = CoreRecipes.optionalItem("ars_nouveau:source_gem");
-        // GTOCore's hull metals. The EV and IV hulls lead to the Mana Condenser; their generators and hatches are not
-        // ported yet.
+        // GTOCore's hull metals, with Naquadah standing in at ZPM as it does there. Generators stop at HV, and the
+        // magic loaders make the hatches above it.
         var materials = List.of(GTMaterials.Bronze, GTOMaterials.Manasteel, GTOMaterials.Terrasteel,
-                GTOMaterials.Elementium, GTOMaterials.Alfsteel, GTOMaterials.Gaiasteel);
-        for (int tier = ULV; tier <= IV; tier++) {
+                GTOMaterials.Elementium, GTOMaterials.Alfsteel, GTOMaterials.Gaiasteel, GTOMaterials.Orichalcos,
+                GTMaterials.Naquadah);
+        for (int tier = ULV; tier <= ZPM; tier++) {
             var hull = ManaMachine.MANA_HULL[tier].asItem();
             var shell = new MaterialEntry(plate, materials.get(tier));
             shaped(ManaMachine.MANA_HULL[tier], "CBC", "BAB", "CBC",

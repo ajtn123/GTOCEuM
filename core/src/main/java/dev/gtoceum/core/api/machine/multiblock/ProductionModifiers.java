@@ -76,6 +76,9 @@ public final class ProductionModifiers {
 
     public static final RecipeModifier SWARM = (machine, recipe) -> duration(recipe, 0.05);
 
+    /** GTOLib's overclocking(0.5, 1, 0.5): half the duration before the ordinary overclock. */
+    public static final RecipeModifier HALF_DURATION = (machine, recipe) -> duration(recipe, 0.5);
+
     public static final RecipeModifier SCANNING = (machine, recipe) -> duration(recipe, 0.75);
 
     /** Reserve one extra mB per boosted operation after scaling the base fuel. Never drain a quoted recipe. */

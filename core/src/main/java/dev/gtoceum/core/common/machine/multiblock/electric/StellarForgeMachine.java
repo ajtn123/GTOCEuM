@@ -35,7 +35,8 @@ public final class StellarForgeMachine extends TierCasingMultiblockMachine {
     @Override
     public @Nullable GTRecipe doModifyRecipe(GTRecipe recipe) {
         var job = super.doModifyRecipe(recipe);
-        if (job == null) return null;
+        // A shorter recipe would make less mana.
+        if (job == null || com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability.hasTickMana(job)) return job;
         int shift = getRecipeLogic().getConsecutiveRecipes() > 0 ? 1 : 0;
         if (getLevel() != null && getLevel().dimension().equals(SpaceBody.SOLAR_SURFACE.surface())) shift++;
         if (shift == 0) return job;

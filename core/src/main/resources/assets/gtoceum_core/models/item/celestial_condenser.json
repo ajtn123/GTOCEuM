@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/celestial_condenser",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

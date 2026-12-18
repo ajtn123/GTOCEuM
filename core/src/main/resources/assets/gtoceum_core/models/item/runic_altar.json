@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/runic_altar",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/hv/side"
+  }
+}

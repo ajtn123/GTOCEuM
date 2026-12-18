@@ -36,10 +36,11 @@ CORE_JAVA = pr.CORE_JAVA
 OUT = CORE_JAVA / 'dev/gtoceum/core/common/data'
 REPORT = CORE.parent / 'docs/core-port-machines.md'
 
-# GTOCore's machine definitions, under common/data/. Not yet: most mana machines (see MANA_BASELINE), the AE2
-# machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (GCYMMachines,
-# GTMachineModify), which need each change checked against GregTech Modern 8, and the space station protocols and
-# modules (StationModules, Towers, GTOMachineProtocols).
+# GTOCore's machine definitions, under common/data/. Not here: most mana machines, which are
+# in MagicMultiblocks and MagicPorts (see MANA_BASELINE). Not yet: the AE2
+# machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (GCYMMachines, apart from
+# the Large Crusher in MagicMultiblocks, and GTMachineModify), which need each change checked against GregTech
+# Modern 8, and the space station protocols and modules (StationModules, Towers, GTOMachineProtocols).
 SOURCES = ['GTOMachines.java'] + [f'machines/{name}.java' for name in [
     'MultiBlockA', 'MultiBlockB', 'MultiBlockC', 'MultiBlockD', 'MultiBlockE', 'MultiBlockF', 'MultiBlockG',
     'MultiBlockH', 'MultiBlockI', 'GeneratorMultiblock', 'GeneratorMultiblockRegisters', 'SpaceMultiblock',

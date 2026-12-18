@@ -23,10 +23,18 @@ public final class BotaniaManaPort implements ManaPool, SparkAttachable {
     private final NotifiableManaContainer mana;
     private final Level level;
     private final BlockPos pos;
+    private final boolean accepts, provides;
     private Optional<DyeColor> color = Optional.empty();
 
     public BotaniaManaPort(NotifiableManaContainer mana, Level level, BlockPos pos) {
+        this(mana, level, pos, false);
+    }
+
+    /** A {@code tank} both takes and gives mana; other buffers work in their recipe direction. */
+    public BotaniaManaPort(NotifiableManaContainer mana, Level level, BlockPos pos, boolean tank) {
         this.mana = mana;
+        this.accepts = tank || mana.getHandlerIO() == IO.IN;
+        this.provides = tank || mana.getHandlerIO() == IO.OUT;
         this.level = level;
         this.pos = pos.immutable();
     }
@@ -46,8 +54,8 @@ public final class BotaniaManaPort implements ManaPool, SparkAttachable {
     // if the donor ignores receiveMana(-amount), so an insert-only hatch must advertise zero here.
     @Override public int getCurrentMana() { return isOutputtingPower() ? clamp(mana.getStored()) : 0; }
     @Override public int getMaxMana() { return clamp(mana.getCapacity()); }
-    @Override public boolean isOutputtingPower() { return mana.getHandlerIO() == IO.OUT; }
-    @Override public boolean canReceiveManaFromBursts() { return !isOutputtingPower(); }
+    @Override public boolean isOutputtingPower() { return provides; }
+    @Override public boolean canReceiveManaFromBursts() { return accepts; }
     @Override public boolean isFull() { return getAvailableSpaceForMana() == 0; }
     @Override public Optional<DyeColor> getColor() { return color; }
     @Override public void setColor(Optional<DyeColor> color) { this.color = color; }
@@ -57,13 +65,13 @@ public final class BotaniaManaPort implements ManaPool, SparkAttachable {
     @Override
     public void receiveMana(int amount) {
         if (level.isClientSide()) return;
-        if (amount > 0 && !isOutputtingPower()) mana.insert(amount, false);
+        if (amount > 0 && accepts) mana.insert(amount, false);
         else if (amount < 0 && isOutputtingPower()) mana.extract(-(long) amount, false);
     }
 
     @Override
     public int getAvailableSpaceForMana() {
-        return isOutputtingPower() ? 0 : clamp(mana.getCapacity() - mana.getStored());
+        return accepts ? clamp(mana.getCapacity() - mana.getStored()) : 0;
     }
 
     @Override
@@ -74,7 +82,7 @@ public final class BotaniaManaPort implements ManaPool, SparkAttachable {
 
     /** Directional, simulated 64-bit access for automation. Botania itself still sees the int view. */
     public long insertMana(long amount, boolean simulate) {
-        return isOutputtingPower() ? 0 : mana.insert(amount, simulate);
+        return accepts ? mana.insert(amount, simulate) : 0;
     }
 
     public long extractMana(long amount, boolean simulate) {

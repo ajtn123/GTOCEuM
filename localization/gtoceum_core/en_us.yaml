@@ -14,6 +14,14 @@ block:
     alchemy_cauldron: "Alchemy Cauldron"
     industrial_altar: "Industrial Altar"
     mana_to_source_converter: "Mana-to-Source Converter"
+    pure_daisy: "Pure Daisy Station"
+    mana_pool: "Mana Pool Station"
+    petal_apothecary: "Petal Apothecary Station"
+    runic_altar: "Runic Altar Station"
+    terra_plate: "Terrestrial Agglomeration Plate Station"
+    pedestal: "Pedestal Station"
+    imbuement_chamber: "Imbuement Chamber Station"
+    enchanting_apparatus: "Enchanting Apparatus Station"
     advanced_tesseract: "Advanced Tesseract"
     ancient_reactor_core: "Ancient Reactor Core"
     ancient_return_anchor: "Return to the Overworld"
@@ -116,6 +124,12 @@ gtoceum_core:
     mana_to_source_converter: "Converts Botania mana to Ars Source 1:1 and outputs Source from the front"
     mana_input_hatch: "Receives Botania mana for multiblock recipes"
     mana_output_hatch: "Sends multiblock recipe mana to Botania"
+    mana_extract_hatch: "Pulls up to %s mana per tick from the mana pool, Source Jar or other mana store in front of it"
+    super_mana_tank:
+      "0": "Stores any amount of mana and keeps it when broken"
+      "1": "Takes Botania mana and Ars Source, and fills mana and Source users next to it"
+    stored_mana: "Stored mana: %s"
+    mana_station: "Runs on Botania mana instead of energy and does not overclock"
     mana_generator: "Converts 1 EU into 1 mana"
     primitive_magic_energy: "Converts 1 mana into 1 EU while enabled with an End Crystal above"
   gems:
@@ -401,6 +415,34 @@ gtoceum_core:
     recorded: "Recorded %s"
     unavailable: "Check the team, active recipe, structure and data stick"
   machine:
+    mana_alloy_blast_smelter:
+      no_mana: "Needs %s mana per tick"
+      tooltip:
+        "0": "Halves recipe duration and runs up to 16 recipes in parallel"
+        "1": "Uses 2^(machine tier) mana per tick on top of the recipe's energy"
+        "2": "Asks for a rune after every 60 seconds of work. Each rune not supplied within 10 seconds makes mana use 4 times higher until one is"
+        "3": "Emits a redstone signal for the rune: 1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter"
+    large_alchemical_device:
+      tooltip:
+        "0": "Runs Alchemy Cauldron recipes without outside heat, at 40%% of the duration and the same total mana"
+        "1": "The extension module shortens them to 1%% of the duration"
+    mana_greenhouse:
+      tooltip: "Runs Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches speed it up at the same total cost"
+      rate: "Needs %s mana per tick; the mana hatches are rated for %s"
+    mana_garden:
+      tooltip:
+        "0": "Feeds generating flowers for 8 times their native mana, at 120 EU/t"
+        "1": "Takes a Parallel Hatch. Does not overclock"
+    mana_distributor:
+      tooltip: "Supplies mana to the nearest %s mana hatches and stations within %s blocks"
+    celestial_condenser:
+      tooltip:
+        "0": "Gathers sunlight by day, moonlight by night and void flux in the End. It needs a clear sky above"
+        "1": "Gathers twice as fast in Alfheim"
+      short:
+        solaris: "Not enough sunlight: %s / %s"
+        lunara: "Not enough moonlight: %s / %s"
+        voidflux: "Not enough void flux: %s / %s"
     mana_condenser:
       tooltip:
         "0": "Only specific structure forms can work in specific environments"
@@ -425,6 +467,10 @@ gtoceum_core:
   steam:
     engraving: "Circuit: %s (%s/16), output ×%s"
   multiblock:
+    large_alchemical_device:
+      extension:
+        _value: "Extension module"
+        desc: "Shortens recipes to 1%% of their duration"
     mana_condenser:
       standard_form:
         _value: "Standard form"

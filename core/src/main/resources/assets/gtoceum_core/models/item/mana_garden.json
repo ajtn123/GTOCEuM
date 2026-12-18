@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mana_garden",
+  "textures": {
+    "particle": "botania:block/livingrock"
+  }
+}

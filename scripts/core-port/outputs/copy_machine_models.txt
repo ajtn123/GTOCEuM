@@ -7,6 +7,7 @@ src/main/resources/assets/gtoceum_core/blockstates/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_infinite_driller.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_processor.json
+src/main/resources/assets/gtoceum_core/blockstates/advanced_mana_distributor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_sps_crafting.json
@@ -19,6 +20,7 @@ src/main/resources/assets/gtoceum_core/blockstates/assembler_module.json
 src/main/resources/assets/gtoceum_core/blockstates/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/atomizing_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/auto_configuration_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/base_mana_distributor.json
 src/main/resources/assets/gtoceum_core/blockstates/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/beam_redirector.json
 src/main/resources/assets/gtoceum_core/blockstates/bedrock_drilling_rig.json
@@ -38,6 +40,7 @@ src/main/resources/assets/gtoceum_core/blockstates/boss_summoner.json
 src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_energy_devourer.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_plant.json
@@ -87,6 +90,7 @@ src/main/resources/assets/gtoceum_core/blockstates/electric_implosion_compressor
 src/main/resources/assets/gtoceum_core/blockstates/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/blockstates/element_copying.json
 src/main/resources/assets/gtoceum_core/blockstates/encapsulator_execution_module.json
+src/main/resources/assets/gtoceum_core/blockstates/enchanting_apparatus.json
 src/main/resources/assets/gtoceum_core/blockstates/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/energetic_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/blockstates/energy_data_holder.json
@@ -103,6 +107,7 @@ src/main/resources/assets/gtoceum_core/blockstates/ev_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_lightning_rod.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/ev_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_mana_output_hatch.json
@@ -185,6 +190,7 @@ src/main/resources/assets/gtoceum_core/blockstates/hv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/blockstates/hv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/hv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_mana_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_mana_machine_hull.json
@@ -208,6 +214,7 @@ src/main/resources/assets/gtoceum_core/blockstates/hv_wireless_output_hatch_4a.j
 src/main/resources/assets/gtoceum_core/blockstates/hv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/hyperdimensional_plasma_fusion_core.json
+src/main/resources/assets/gtoceum_core/blockstates/imbuement_chamber.json
 src/main/resources/assets/gtoceum_core/blockstates/incubator.json
 src/main/resources/assets/gtoceum_core/blockstates/industrial_altar.json
 src/main/resources/assets/gtoceum_core/blockstates/industrial_flotation_cell.json
@@ -247,6 +254,7 @@ src/main/resources/assets/gtoceum_core/blockstates/iv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_lightning_rod.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/iv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_mana_output_hatch.json
@@ -288,10 +296,12 @@ src/main/resources/assets/gtoceum_core/blockstates/iv_wireless_output_hatch_64a.
 src/main/resources/assets/gtoceum_core/blockstates/iv_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/blockstates/large_alchemical_device.json
 src/main/resources/assets/gtoceum_core/blockstates/large_algae_farm.json
 src/main/resources/assets/gtoceum_core/blockstates/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/blockstates/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/blockstates/large_cracker.json
+src/main/resources/assets/gtoceum_core/blockstates/large_crusher.json
 src/main/resources/assets/gtoceum_core/blockstates/large_crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/blockstates/large_expandable_space_station_core_module.json
 src/main/resources/assets/gtoceum_core/blockstates/large_gas_collector.json
@@ -348,6 +358,7 @@ src/main/resources/assets/gtoceum_core/blockstates/luv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_lightning_rod.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/luv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_mana_output_hatch.json
@@ -400,6 +411,7 @@ src/main/resources/assets/gtoceum_core/blockstates/lv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/blockstates/lv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/lv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_mana_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_mana_machine_hull.json
@@ -429,8 +441,12 @@ src/main/resources/assets/gtoceum_core/blockstates/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_alloy_blast_smelter.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_condenser.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_garden.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_greenhouse.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_infuser.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_pool.json
 src/main/resources/assets/gtoceum_core/blockstates/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/blockstates/mass_fabricator.json
 src/main/resources/assets/gtoceum_core/blockstates/matter_fabricator.json
@@ -511,6 +527,7 @@ src/main/resources/assets/gtoceum_core/blockstates/mv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/blockstates/mv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/mv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_mana_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_mana_machine_hull.json
@@ -573,6 +590,7 @@ src/main/resources/assets/gtoceum_core/blockstates/opv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/opv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/opv_mana_output_hatch.json
@@ -621,7 +639,9 @@ src/main/resources/assets/gtoceum_core/blockstates/ore_extraction_module.json
 src/main/resources/assets/gtoceum_core/blockstates/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/blockstates/pcb_factory.json
+src/main/resources/assets/gtoceum_core/blockstates/pedestal.json
 src/main/resources/assets/gtoceum_core/blockstates/performance_monitor.json
+src/main/resources/assets/gtoceum_core/blockstates/petal_apothecary.json
 src/main/resources/assets/gtoceum_core/blockstates/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/ph_sensor.json
@@ -643,6 +663,7 @@ src/main/resources/assets/gtoceum_core/blockstates/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/blockstates/processing_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/blockstates/pure_daisy.json
 src/main/resources/assets/gtoceum_core/blockstates/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/blockstates/radiation_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/rare_earth_centrifugal.json
@@ -659,6 +680,8 @@ src/main/resources/assets/gtoceum_core/blockstates/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_large_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/blockstates/rotor_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/rune_engraving_chamber.json
+src/main/resources/assets/gtoceum_core/blockstates/runic_altar.json
 src/main/resources/assets/gtoceum_core/blockstates/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/blockstates/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sintering_furnace.json
@@ -702,6 +725,7 @@ src/main/resources/assets/gtoceum_core/blockstates/sterile_cleaning_maintenance_
 src/main/resources/assets/gtoceum_core/blockstates/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/storage_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/super_blast_smelter.json
+src/main/resources/assets/gtoceum_core/blockstates/super_mana_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/super_molecular_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/blockstates/supercomputing_center.json
@@ -713,6 +737,7 @@ src/main/resources/assets/gtoceum_core/blockstates/supercritical_steam_turbine.j
 src/main/resources/assets/gtoceum_core/blockstates/swarm_core.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/terra_plate.json
 src/main/resources/assets/gtoceum_core/blockstates/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/thermo_press.json
@@ -743,6 +768,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uev_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/uev_mana_output_hatch.json
@@ -805,6 +831,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uhv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/uhv_mana_output_hatch.json
@@ -866,6 +893,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uiv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uiv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/uiv_mana_output_hatch.json
@@ -941,6 +969,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_mana_output_hatch.json
@@ -1001,6 +1030,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uxv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/uxv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/uxv_mana_output_hatch.json
@@ -1086,6 +1116,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_laminator.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_laser_welder.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_loom.json
+src/main/resources/assets/gtoceum_core/blockstates/zpm_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_mana_output_hatch.json
@@ -1133,6 +1164,7 @@ src/main/resources/assets/gtoceum_core/items/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/advanced_infinite_driller.json
 src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.json
+src/main/resources/assets/gtoceum_core/items/advanced_mana_distributor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/items/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_sps_crafting.json
@@ -1145,6 +1177,7 @@ src/main/resources/assets/gtoceum_core/items/assembler_module.json
 src/main/resources/assets/gtoceum_core/items/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/items/atomizing_condenser.json
 src/main/resources/assets/gtoceum_core/items/auto_configuration_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/items/base_mana_distributor.json
 src/main/resources/assets/gtoceum_core/items/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/beam_redirector.json
 src/main/resources/assets/gtoceum_core/items/bedrock_drilling_rig.json
@@ -1164,6 +1197,7 @@ src/main/resources/assets/gtoceum_core/items/boss_summoner.json
 src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/items/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
 src/main/resources/assets/gtoceum_core/items/chemical_energy_devourer.json
 src/main/resources/assets/gtoceum_core/items/chemical_plant.json
@@ -1213,6 +1247,7 @@ src/main/resources/assets/gtoceum_core/items/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/items/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/items/element_copying.json
 src/main/resources/assets/gtoceum_core/items/encapsulator_execution_module.json
+src/main/resources/assets/gtoceum_core/items/enchanting_apparatus.json
 src/main/resources/assets/gtoceum_core/items/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/energetic_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/items/energy_data_holder.json
@@ -1229,6 +1264,7 @@ src/main/resources/assets/gtoceum_core/items/ev_laminator.json
 src/main/resources/assets/gtoceum_core/items/ev_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/ev_lightning_rod.json
 src/main/resources/assets/gtoceum_core/items/ev_loom.json
+src/main/resources/assets/gtoceum_core/items/ev_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/ev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/ev_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/ev_mana_output_hatch.json
@@ -1311,6 +1347,7 @@ src/main/resources/assets/gtoceum_core/items/hv_energy_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/hv_laminator.json
 src/main/resources/assets/gtoceum_core/items/hv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/hv_loom.json
+src/main/resources/assets/gtoceum_core/items/hv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/hv_mana_generator.json
 src/main/resources/assets/gtoceum_core/items/hv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/hv_mana_machine_hull.json
@@ -1334,6 +1371,7 @@ src/main/resources/assets/gtoceum_core/items/hv_wireless_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/hv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/items/hyperdimensional_plasma_fusion_core.json
+src/main/resources/assets/gtoceum_core/items/imbuement_chamber.json
 src/main/resources/assets/gtoceum_core/items/incubator.json
 src/main/resources/assets/gtoceum_core/items/industrial_altar.json
 src/main/resources/assets/gtoceum_core/items/industrial_flotation_cell.json
@@ -1373,6 +1411,7 @@ src/main/resources/assets/gtoceum_core/items/iv_laminator.json
 src/main/resources/assets/gtoceum_core/items/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/iv_lightning_rod.json
 src/main/resources/assets/gtoceum_core/items/iv_loom.json
+src/main/resources/assets/gtoceum_core/items/iv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/iv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/iv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/iv_mana_output_hatch.json
@@ -1414,10 +1453,12 @@ src/main/resources/assets/gtoceum_core/items/iv_wireless_output_hatch_64a.json
 src/main/resources/assets/gtoceum_core/items/iv_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/items/iv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/items/large_alchemical_device.json
 src/main/resources/assets/gtoceum_core/items/large_algae_farm.json
 src/main/resources/assets/gtoceum_core/items/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/items/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/items/large_cracker.json
+src/main/resources/assets/gtoceum_core/items/large_crusher.json
 src/main/resources/assets/gtoceum_core/items/large_crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/items/large_expandable_space_station_core_module.json
 src/main/resources/assets/gtoceum_core/items/large_gas_collector.json
@@ -1474,6 +1515,7 @@ src/main/resources/assets/gtoceum_core/items/luv_laminator.json
 src/main/resources/assets/gtoceum_core/items/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/luv_lightning_rod.json
 src/main/resources/assets/gtoceum_core/items/luv_loom.json
+src/main/resources/assets/gtoceum_core/items/luv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/luv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/luv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/luv_mana_output_hatch.json
@@ -1526,6 +1568,7 @@ src/main/resources/assets/gtoceum_core/items/lv_energy_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/lv_laminator.json
 src/main/resources/assets/gtoceum_core/items/lv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/lv_loom.json
+src/main/resources/assets/gtoceum_core/items/lv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/lv_mana_generator.json
 src/main/resources/assets/gtoceum_core/items/lv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/lv_mana_machine_hull.json
@@ -1555,8 +1598,12 @@ src/main/resources/assets/gtoceum_core/items/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/items/mana_alloy_blast_smelter.json
 src/main/resources/assets/gtoceum_core/items/mana_condenser.json
+src/main/resources/assets/gtoceum_core/items/mana_garden.json
+src/main/resources/assets/gtoceum_core/items/mana_greenhouse.json
 src/main/resources/assets/gtoceum_core/items/mana_infuser.json
+src/main/resources/assets/gtoceum_core/items/mana_pool.json
 src/main/resources/assets/gtoceum_core/items/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/items/mass_fabricator.json
 src/main/resources/assets/gtoceum_core/items/matter_fabricator.json
@@ -1637,6 +1684,7 @@ src/main/resources/assets/gtoceum_core/items/mv_energy_output_hatch_4a.json
 src/main/resources/assets/gtoceum_core/items/mv_laminator.json
 src/main/resources/assets/gtoceum_core/items/mv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/mv_loom.json
+src/main/resources/assets/gtoceum_core/items/mv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/mv_mana_generator.json
 src/main/resources/assets/gtoceum_core/items/mv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/mv_mana_machine_hull.json
@@ -1699,6 +1747,7 @@ src/main/resources/assets/gtoceum_core/items/opv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/opv_laminator.json
 src/main/resources/assets/gtoceum_core/items/opv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/opv_loom.json
+src/main/resources/assets/gtoceum_core/items/opv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/opv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/opv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/opv_mana_output_hatch.json
@@ -1747,7 +1796,9 @@ src/main/resources/assets/gtoceum_core/items/ore_extraction_module.json
 src/main/resources/assets/gtoceum_core/items/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/items/pcb_factory.json
+src/main/resources/assets/gtoceum_core/items/pedestal.json
 src/main/resources/assets/gtoceum_core/items/performance_monitor.json
+src/main/resources/assets/gtoceum_core/items/petal_apothecary.json
 src/main/resources/assets/gtoceum_core/items/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/items/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/ph_sensor.json
@@ -1769,6 +1820,7 @@ src/main/resources/assets/gtoceum_core/items/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/items/processing_plant.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/items/pure_daisy.json
 src/main/resources/assets/gtoceum_core/items/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/items/radiation_hatch.json
 src/main/resources/assets/gtoceum_core/items/rare_earth_centrifugal.json
@@ -1785,6 +1837,8 @@ src/main/resources/assets/gtoceum_core/items/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/items/rocket_large_turbine.json
 src/main/resources/assets/gtoceum_core/items/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/items/rotor_hatch.json
+src/main/resources/assets/gtoceum_core/items/rune_engraving_chamber.json
+src/main/resources/assets/gtoceum_core/items/runic_altar.json
 src/main/resources/assets/gtoceum_core/items/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/items/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/sintering_furnace.json
@@ -1828,6 +1882,7 @@ src/main/resources/assets/gtoceum_core/items/sterile_cleaning_maintenance_hatch.
 src/main/resources/assets/gtoceum_core/items/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/items/storage_data_holder.json
 src/main/resources/assets/gtoceum_core/items/super_blast_smelter.json
+src/main/resources/assets/gtoceum_core/items/super_mana_tank.json
 src/main/resources/assets/gtoceum_core/items/super_molecular_assembler.json
 src/main/resources/assets/gtoceum_core/items/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/items/supercomputing_center.json
@@ -1839,6 +1894,7 @@ src/main/resources/assets/gtoceum_core/items/supercritical_steam_turbine.json
 src/main/resources/assets/gtoceum_core/items/swarm_core.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/terra_plate.json
 src/main/resources/assets/gtoceum_core/items/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/items/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/items/thermo_press.json
@@ -1869,6 +1925,7 @@ src/main/resources/assets/gtoceum_core/items/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/items/uev_laminator.json
 src/main/resources/assets/gtoceum_core/items/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uev_loom.json
+src/main/resources/assets/gtoceum_core/items/uev_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/uev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uev_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/uev_mana_output_hatch.json
@@ -1931,6 +1988,7 @@ src/main/resources/assets/gtoceum_core/items/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/items/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uhv_loom.json
+src/main/resources/assets/gtoceum_core/items/uhv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/uhv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uhv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/uhv_mana_output_hatch.json
@@ -1992,6 +2050,7 @@ src/main/resources/assets/gtoceum_core/items/uiv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uiv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uiv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uiv_loom.json
+src/main/resources/assets/gtoceum_core/items/uiv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/uiv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uiv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/uiv_mana_output_hatch.json
@@ -2067,6 +2126,7 @@ src/main/resources/assets/gtoceum_core/items/uv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uv_loom.json
+src/main/resources/assets/gtoceum_core/items/uv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/uv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/uv_mana_output_hatch.json
@@ -2127,6 +2187,7 @@ src/main/resources/assets/gtoceum_core/items/uxv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/uxv_laminator.json
 src/main/resources/assets/gtoceum_core/items/uxv_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/uxv_loom.json
+src/main/resources/assets/gtoceum_core/items/uxv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/uxv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uxv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/uxv_mana_output_hatch.json
@@ -2212,6 +2273,7 @@ src/main/resources/assets/gtoceum_core/items/zpm_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/zpm_laminator.json
 src/main/resources/assets/gtoceum_core/items/zpm_laser_welder.json
 src/main/resources/assets/gtoceum_core/items/zpm_loom.json
+src/main/resources/assets/gtoceum_core/items/zpm_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/items/zpm_mana_output_hatch.json
@@ -2278,6 +2340,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_integrated_ore_processor/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mana_distributor.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mana_distributor/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mana_distributor/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mana_distributor/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mana_distributor/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_1.json
@@ -2329,6 +2396,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/atomizing_condenser/
 src/main/resources/assets/gtoceum_core/models/block/machine/atomizing_condenser/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/auto_configuration_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/auto_configuration_maintenance_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/base_mana_distributor.json
+src/main/resources/assets/gtoceum_core/models/block/machine/base_mana_distributor/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/base_mana_distributor/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/base_mana_distributor/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/base_mana_distributor/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/beam_access_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/beam_redirector.json
@@ -2400,6 +2472,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/catalysis_data_holde
 src/main/resources/assets/gtoceum_core/models/block/machine/catalysis_data_holder/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser.json
+src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/chemical_complex/part_1.json
@@ -2617,6 +2694,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_executi
 src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/enchanting_apparatus.json
+src/main/resources/assets/gtoceum_core/models/block/machine/enchanting_apparatus/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/enchanting_apparatus/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/enchanting_apparatus/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/enchanting_apparatus/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/block/machine/energetic_photovoltaic_power_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/energetic_photovoltaic_power_station/part_1.json
@@ -2691,6 +2773,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ev_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ev_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_mana_machine_hull.json
@@ -2988,6 +3072,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/hv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/hv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_mana_generator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_mana_generator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_mana_input_hatch.json
@@ -3051,6 +3137,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/hyper_reactor/part_1
 src/main/resources/assets/gtoceum_core/models/block/machine/hyper_reactor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hyper_reactor/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hyperdimensional_plasma_fusion_core.json
+src/main/resources/assets/gtoceum_core/models/block/machine/imbuement_chamber.json
+src/main/resources/assets/gtoceum_core/models/block/machine/imbuement_chamber/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/imbuement_chamber/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/imbuement_chamber/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/imbuement_chamber/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/incubator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/incubator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/incubator/part_1.json
@@ -3189,6 +3280,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_mana_machine_hull.json
@@ -3288,6 +3381,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/iv_world_data_scanne
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_world_data_scanner/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_alchemical_device.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_alchemical_device/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_alchemical_device/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_alchemical_device/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_alchemical_device/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_algae_farm.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_block_conversion_room/part_0.json
@@ -3304,6 +3402,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/large_cracker/part_0
 src/main/resources/assets/gtoceum_core/models/block/machine/large_cracker/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_cracker/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_cracker/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_crusher.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_crusher/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_crusher/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_crusher/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_crusher/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_crystallization_chamber/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_crystallization_chamber/part_1.json
@@ -3529,6 +3632,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_mana_machine_hull.json
@@ -3675,6 +3780,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_mana_generator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_mana_generator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_mana_input_hatch.json
@@ -3763,16 +3870,36 @@ src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_gener
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_garden.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_garden/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_garden/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_garden/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_garden/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_greenhouse.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_greenhouse/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_greenhouse/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_greenhouse/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_greenhouse/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_pool.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_pool/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_pool/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_pool/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_pool/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mantle_crusher/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mantle_crusher/part_1.json
@@ -4017,6 +4144,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_mana_generator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_mana_generator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_mana_input_hatch.json
@@ -4219,6 +4348,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/opv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/opv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/opv_mana_machine_hull.json
@@ -4357,8 +4488,18 @@ src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_0.j
 src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pcb_factory/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pedestal.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pedestal/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pedestal/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pedestal/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pedestal/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/performance_monitor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/performance_monitor/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/petal_apothecary.json
+src/main/resources/assets/gtoceum_core/models/block/machine/petal_apothecary/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/petal_apothecary/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/petal_apothecary/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/petal_apothecary/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/petrochemical_plant/part_1.json
@@ -4457,6 +4598,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovolta
 src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovoltaic_sail_controller/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovoltaic_sail_controller/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovoltaic_sail_controller/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/quantum_force_transformer/part_1.json
@@ -4522,6 +4668,16 @@ src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/
 src/main/resources/assets/gtoceum_core/models/block/machine/rocket_mega_turbine/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/rotor_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rune_engraving_chamber.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rune_engraving_chamber/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rune_engraving_chamber/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rune_engraving_chamber/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/rune_engraving_chamber/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/runic_altar.json
+src/main/resources/assets/gtoceum_core/models/block/machine/runic_altar/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/runic_altar/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/runic_altar/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/runic_altar/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_center/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_center/part_1.json
@@ -4696,6 +4852,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter/
 src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_blast_smelter/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/super_mana_tank.json
+src/main/resources/assets/gtoceum_core/models/block/machine/super_mana_tank/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_molecular_assembler.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/models/block/machine/super_particle_collider/part_0.json
@@ -4738,6 +4896,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_outp
 src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_output_bus/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/tag_filter_void_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate.json
+src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermal_conductor_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump.json
@@ -4839,6 +5002,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uev_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uev_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uev_mana_machine_hull.json
@@ -5007,6 +5172,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uhv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uhv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uhv_mana_machine_hull.json
@@ -5174,6 +5341,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uiv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uiv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uiv_mana_machine_hull.json
@@ -5399,6 +5568,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_mana_machine_hull.json
@@ -5561,6 +5732,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uxv_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uxv_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uxv_mana_machine_hull.json
@@ -5806,6 +5979,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_loom/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/zpm_mana_extract_hatch.json
+src/main/resources/assets/gtoceum_core/models/block/machine/zpm_mana_extract_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_mana_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_mana_machine_hull.json
@@ -5903,6 +6078,7 @@ src/main/resources/assets/gtoceum_core/models/item/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_infinite_driller.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_processor.json
+src/main/resources/assets/gtoceum_core/models/item/advanced_mana_distributor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_sps_crafting.json
@@ -5915,6 +6091,7 @@ src/main/resources/assets/gtoceum_core/models/item/assembler_module.json
 src/main/resources/assets/gtoceum_core/models/item/atomic_energy_excitation_plant.json
 src/main/resources/assets/gtoceum_core/models/item/atomizing_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/auto_configuration_maintenance_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/base_mana_distributor.json
 src/main/resources/assets/gtoceum_core/models/item/beam_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/beam_redirector.json
 src/main/resources/assets/gtoceum_core/models/item/bedrock_drilling_rig.json
@@ -5934,6 +6111,7 @@ src/main/resources/assets/gtoceum_core/models/item/boss_summoner.json
 src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_energy_devourer.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_plant.json
@@ -5983,6 +6161,7 @@ src/main/resources/assets/gtoceum_core/models/item/electric_implosion_compressor
 src/main/resources/assets/gtoceum_core/models/item/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/models/item/element_copying.json
 src/main/resources/assets/gtoceum_core/models/item/encapsulator_execution_module.json
+src/main/resources/assets/gtoceum_core/models/item/enchanting_apparatus.json
 src/main/resources/assets/gtoceum_core/models/item/energetic_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/energetic_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/models/item/energy_data_holder.json
@@ -5999,6 +6178,7 @@ src/main/resources/assets/gtoceum_core/models/item/ev_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/ev_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/ev_lightning_rod.json
 src/main/resources/assets/gtoceum_core/models/item/ev_loom.json
+src/main/resources/assets/gtoceum_core/models/item/ev_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/ev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/ev_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/ev_mana_output_hatch.json
@@ -6081,6 +6261,7 @@ src/main/resources/assets/gtoceum_core/models/item/hv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/models/item/hv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/hv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/hv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/hv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/hv_mana_generator.json
 src/main/resources/assets/gtoceum_core/models/item/hv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/hv_mana_machine_hull.json
@@ -6104,6 +6285,7 @@ src/main/resources/assets/gtoceum_core/models/item/hv_wireless_output_hatch_4a.j
 src/main/resources/assets/gtoceum_core/models/item/hv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/hyper_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/hyperdimensional_plasma_fusion_core.json
+src/main/resources/assets/gtoceum_core/models/item/imbuement_chamber.json
 src/main/resources/assets/gtoceum_core/models/item/incubator.json
 src/main/resources/assets/gtoceum_core/models/item/industrial_altar.json
 src/main/resources/assets/gtoceum_core/models/item/industrial_flotation_cell.json
@@ -6143,6 +6325,7 @@ src/main/resources/assets/gtoceum_core/models/item/iv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/iv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/iv_lightning_rod.json
 src/main/resources/assets/gtoceum_core/models/item/iv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/iv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/iv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/iv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/iv_mana_output_hatch.json
@@ -6184,10 +6367,12 @@ src/main/resources/assets/gtoceum_core/models/item/iv_wireless_output_hatch_64a.
 src/main/resources/assets/gtoceum_core/models/item/iv_wireless_output_hatch_65536a.json
 src/main/resources/assets/gtoceum_core/models/item/iv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/kerr_newman_homogenizer.json
+src/main/resources/assets/gtoceum_core/models/item/large_alchemical_device.json
 src/main/resources/assets/gtoceum_core/models/item/large_algae_farm.json
 src/main/resources/assets/gtoceum_core/models/item/large_block_conversion_room.json
 src/main/resources/assets/gtoceum_core/models/item/large_coke_oven.json
 src/main/resources/assets/gtoceum_core/models/item/large_cracker.json
+src/main/resources/assets/gtoceum_core/models/item/large_crusher.json
 src/main/resources/assets/gtoceum_core/models/item/large_crystallization_chamber.json
 src/main/resources/assets/gtoceum_core/models/item/large_expandable_space_station_core_module.json
 src/main/resources/assets/gtoceum_core/models/item/large_gas_collector.json
@@ -6244,6 +6429,7 @@ src/main/resources/assets/gtoceum_core/models/item/luv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/luv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/luv_lightning_rod.json
 src/main/resources/assets/gtoceum_core/models/item/luv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/luv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/luv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/luv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/luv_mana_output_hatch.json
@@ -6296,6 +6482,7 @@ src/main/resources/assets/gtoceum_core/models/item/lv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/models/item/lv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/lv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/lv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/lv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lv_mana_generator.json
 src/main/resources/assets/gtoceum_core/models/item/lv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lv_mana_machine_hull.json
@@ -6325,8 +6512,12 @@ src/main/resources/assets/gtoceum_core/models/item/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/models/item/mana_alloy_blast_smelter.json
 src/main/resources/assets/gtoceum_core/models/item/mana_condenser.json
+src/main/resources/assets/gtoceum_core/models/item/mana_garden.json
+src/main/resources/assets/gtoceum_core/models/item/mana_greenhouse.json
 src/main/resources/assets/gtoceum_core/models/item/mana_infuser.json
+src/main/resources/assets/gtoceum_core/models/item/mana_pool.json
 src/main/resources/assets/gtoceum_core/models/item/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/models/item/mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/item/matter_fabricator.json
@@ -6407,6 +6598,7 @@ src/main/resources/assets/gtoceum_core/models/item/mv_energy_output_hatch_4a.jso
 src/main/resources/assets/gtoceum_core/models/item/mv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/mv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/mv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/mv_mana_generator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/mv_mana_machine_hull.json
@@ -6469,6 +6661,7 @@ src/main/resources/assets/gtoceum_core/models/item/opv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/opv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/opv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/opv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/opv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/opv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/opv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/opv_mana_output_hatch.json
@@ -6517,7 +6710,9 @@ src/main/resources/assets/gtoceum_core/models/item/ore_extraction_module.json
 src/main/resources/assets/gtoceum_core/models/item/ozonation_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/particle_stream_matrix_filling_machine.json
 src/main/resources/assets/gtoceum_core/models/item/pcb_factory.json
+src/main/resources/assets/gtoceum_core/models/item/pedestal.json
 src/main/resources/assets/gtoceum_core/models/item/performance_monitor.json
+src/main/resources/assets/gtoceum_core/models/item/petal_apothecary.json
 src/main/resources/assets/gtoceum_core/models/item/petrochemical_plant.json
 src/main/resources/assets/gtoceum_core/models/item/ph_neutralization_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/ph_sensor.json
@@ -6539,6 +6734,7 @@ src/main/resources/assets/gtoceum_core/models/item/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/models/item/processing_plant.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/models/item/pure_daisy.json
 src/main/resources/assets/gtoceum_core/models/item/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/models/item/radiation_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/rare_earth_centrifugal.json
@@ -6555,6 +6751,8 @@ src/main/resources/assets/gtoceum_core/models/item/rocket_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_large_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_mega_turbine.json
 src/main/resources/assets/gtoceum_core/models/item/rotor_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/rune_engraving_chamber.json
+src/main/resources/assets/gtoceum_core/models/item/runic_altar.json
 src/main/resources/assets/gtoceum_core/models/item/satellite_control_center.json
 src/main/resources/assets/gtoceum_core/models/item/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sintering_furnace.json
@@ -6598,6 +6796,7 @@ src/main/resources/assets/gtoceum_core/models/item/sterile_cleaning_maintenance_
 src/main/resources/assets/gtoceum_core/models/item/sterile_configuration_cleaning_maintenance_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/storage_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/super_blast_smelter.json
+src/main/resources/assets/gtoceum_core/models/item/super_mana_tank.json
 src/main/resources/assets/gtoceum_core/models/item/super_molecular_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/super_particle_collider.json
 src/main/resources/assets/gtoceum_core/models/item/supercomputing_center.json
@@ -6609,6 +6808,7 @@ src/main/resources/assets/gtoceum_core/models/item/supercritical_steam_turbine.j
 src/main/resources/assets/gtoceum_core/models/item/swarm_core.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/terra_plate.json
 src/main/resources/assets/gtoceum_core/models/item/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/models/item/thermo_press.json
@@ -6639,6 +6839,7 @@ src/main/resources/assets/gtoceum_core/models/item/uev_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/uev_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uev_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uev_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uev_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uev_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uev_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/uev_mana_output_hatch.json
@@ -6701,6 +6902,7 @@ src/main/resources/assets/gtoceum_core/models/item/uhv_fusion_reactor.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uhv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/uhv_mana_output_hatch.json
@@ -6762,6 +6964,7 @@ src/main/resources/assets/gtoceum_core/models/item/uiv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uiv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/uiv_mana_output_hatch.json
@@ -6837,6 +7040,7 @@ src/main/resources/assets/gtoceum_core/models/item/uv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/uv_mana_output_hatch.json
@@ -6897,6 +7101,7 @@ src/main/resources/assets/gtoceum_core/models/item/uxv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_loom.json
+src/main/resources/assets/gtoceum_core/models/item/uxv_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/uxv_mana_output_hatch.json
@@ -6982,6 +7187,7 @@ src/main/resources/assets/gtoceum_core/models/item/zpm_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_laminator.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_laser_welder.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_loom.json
+src/main/resources/assets/gtoceum_core/models/item/zpm_mana_extract_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_mana_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_mana_machine_hull.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_mana_output_hatch.json

@@ -19,6 +19,10 @@ import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 import dev.gtoceum.core.api.electrochemistry.HalfReaction;
 import brachy.modularui.api.drawable.Text;
 
+import com.gregtechceu.gtceu.api.GTValues;
+import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.data.recipe.classified.ManaSimulator;
+
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class RecipeTypeModify {
@@ -36,6 +40,7 @@ public final class RecipeTypeModify {
                 }
             });
         }
+        if (CoreRecipes.hasMods("botania")) gardenFuels();
         NaniteCategories.setup();
         ProcessInformation.init();
         SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new CrystalScanner());
@@ -57,8 +62,30 @@ public final class RecipeTypeModify {
         CENTRIFUGE_RECIPES.get().maxOutputs.mergeInt(ItemRecipeCapability.CAP, 7, Math::max);
         // The Star Vein Catalyst mixes its precursor with Well of Wisdom water and liquid mana.
         MIXER_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 3, Math::max);
+        // All sixteen petals, seeds and a circuit for the Colorful Mystical Flower.
+        PETAL_APOTHECARY_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 18, Math::max);
+        // Regenerated Star Vein Active.
+        DIGESTION_TREATMENT_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
+        DIGESTION_TREATMENT_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 3, Math::max);
         ARC_GENERATOR_RECIPES.get().maxOutputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
+    }
+
+    /** The Mana Garden's Endoflames burn every boiler fuel. */
+    private static void gardenFuels() {
+        var boiler = STEAM_BOILER_RECIPES.get().getRecipeBuilder();
+        var previous = boiler.onSave;
+        boiler.onSave((builder, output) -> {
+            if (previous != null) previous.accept(builder, output);
+            // The core's own lava and creosote recipes replace GregTech's.
+            if (!builder.id.getNamespace().equals(dev.gtoceum.core.GtoceumCore.ID)) return;
+            MANA_GARDEN_FUEL.get().copyFrom(builder)
+                    .notConsumable(CoreRecipes.modItem("botania:endoflame"))
+                    .MANAt(-(long) (1.5 * ManaSimulator.BUFF_FACTOR))
+                    .EUt(GTValues.VA[GTValues.MV])
+                    .duration(Math.max(1, builder.duration / 2))
+                    .save(output);
+        });
     }
 
     /** GTOLib's setMaxIOSize: item inputs, item outputs, fluid inputs, fluid outputs. */

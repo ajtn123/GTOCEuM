@@ -2,7 +2,8 @@
 // Source: src/main/java/com/gtocore/common/recipe/condition/HeatCondition.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use Modern coil temperatures and fluid-conditioned thermal contacts.
+// Changes: Use Modern coil temperatures and fluid-conditioned thermal contacts. The Large Alchemical Device always
+// has the heat it needs, as in GTOCore.
 package dev.gtoceum.core.common.recipe.condition;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -16,6 +17,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
+import dev.gtoceum.core.common.machine.mana.LargeAlchemicalDeviceMachine;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
@@ -45,6 +47,7 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
     @Override
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         var machine = logic.getMachine();
+        if (machine instanceof LargeAlchemicalDeviceMachine) return true; // It heats itself.
         int hottest = machine instanceof CoilMultiblockMachine coil ? coil.getTemperature() : -1;
         var contact = HeatInterfaceCover.find(machine);
         if (contact != null) hottest = Math.max(hottest, contact.temperature());
