@@ -626,6 +626,9 @@ def verify(graph):
                          + group(CORE, 'double_orichalcos_plate aerialite_plate') + ['fluid/' + CORE + 'orichalcos'], base)
         if 'masterfulbotany:mana_infuser' in graph['items']:
             require_keys('Native Masterful Botany Alfsteel', ['masterfulbotany:alfsteel_ingot'], base)
+            # The native plate seeds Gaiasteel for its GregTech forms and the Mana Condenser catalyst.
+            require_keys('Native Gaiasteel', group(CORE, 'gaiasteel_ingot double_gaiasteel_plate gaiasteel_gear')
+                         + ['fluid/' + CORE + 'gaiasteel'], base)
         if 'extrabotany:spirit_fuel' in graph['items']:
             require_keys('Industrial Altar controller', [CORE + 'industrial_altar'], base)
             require_keys('Industrial Altar batches', ['industrial_altar/' + item for item in

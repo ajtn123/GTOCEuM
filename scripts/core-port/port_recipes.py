@@ -1272,18 +1272,45 @@ def alchemy_recipes():
             .replace('@ANIMIUM@', '\n'.join('    ' + line for line in animium.splitlines())))
 
 
-def colorful_flower_trade():
+def native_magic_recipes():
+    """Emit the upstream recipes that run in native Botania blocks, guarded by the mods they use."""
     source = (GTO / 'data/recipe/magic/BotaniaRecipes.java').read_text(encoding='utf-8')
+    out = Outputs(CORE, 'port_magic_native')
+    recipes = CORE / 'src/main/resources/data/gtoceum_core/recipe'
     match = re.search(r'ElfExchangeRecipe\("colorful_mystical_flower", new ItemStack\(BotaniaItems.fertilizer, (\d+)\), '
                       r'new ItemStack\(COLORFUL_MYSTICAL_FLOWER, (\d+)\)\);', source)
     if not match:
         raise ValueError('Missing upstream Colorful Mystical Flower elven trade')
-    out = Outputs(CORE, 'port_magic_trades')
-    out.json(CORE / 'src/main/resources/data/gtoceum_core/recipe/elven_trade/colorful_mystical_flower.json', {
+    out.json(recipes / 'elven_trade/colorful_mystical_flower.json', {
         'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'botania'}],
         'type': 'botania:elven_trade',
         'ingredients': ['botania:fertilizer'] * int(match[1]),
         'output': [{'id': 'gtoceum_core:colorful_mystical_flower', 'count': int(match[2])}],
+    })
+    # The first Gaiasteel comes from the native plate, so that the Mana Condenser has its catalyst fluid.
+    match = re.search(r'TAgglomerationRecipe\("gaiasteel_ingot", (\d+), new ItemStack\(ChemicalHelper\.getItem\(ingot, '
+                      r'Gaiasteel\), (\d+)\),\s*new Ingredient\[\] \{(.*?)\}\);', source, re.S)
+    if not match:
+        raise ValueError('Missing upstream Gaiasteel Terrestrial Agglomeration recipe')
+    ingredients = []
+    tokens = re.findall(r'Ingredient\.of\((ModItems\.\w+|ChemicalHelper\.getItem\(ingot, \w+\))\)', match[3])
+    if len(tokens) != match[3].count('Ingredient.of('):
+        raise ValueError('Review changed Gaiasteel ingredient forms')
+    for token in tokens:
+        if rune := re.fullmatch(r'ModItems\.(\w+)Rune', token):
+            ingredients.append(f'masterfulbotany:{rune[1]}_rune')  # Mythic Botany's realm runes
+        elif metal := re.fullmatch(r'ChemicalHelper\.getItem\(ingot, (Alfsteel|Runerock)\)', token):
+            ingredients.append({'Alfsteel': 'masterfulbotany:alfsteel_ingot', 'Runerock': 'gtoceum_core:runerock_ingot'}[metal[1]])
+        else:
+            raise ValueError(f'Unmapped Gaiasteel ingredient: {token}')
+    if len(ingredients) != 15:
+        raise ValueError(f'Review changed Gaiasteel ingredients: {ingredients}')
+    out.json(recipes / 'terra_plate/gaiasteel_ingot.json', {
+        'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': mod} for mod in ('botania', 'masterfulbotany')],
+        'type': 'botania:terra_plate',
+        'mana': int(match[1]),
+        'ingredients': ingredients,
+        'result': {'id': 'gtoceum_core:gaiasteel_ingot', 'count': int(match[2])},
     })
     out.close()
 
@@ -1549,7 +1576,7 @@ def main():
     write_changed(loader_path, loader_port.text)
     for p in ported:
         finish(p)
-    colorful_flower_trade()
+    native_magic_recipes()
     report(ported)
     recipes = sum(1 for p in ported for _, d in p.removed if d.startswith('recipe '))
     print(f'{len(ported)} files; {recipes} recipes and '

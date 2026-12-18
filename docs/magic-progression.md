@@ -93,11 +93,17 @@ Both are native Extra Botany ingots that GregTech then processes into plates and
 2. **Orichalcos.** The native Runic Altar combines the Hero Medal, Mashed Gilded Potato, two Gaia ingots and four Gaia Spirits (150,000 mana). This keeps Orichalcos behind the Guardian and Ego.
 3. **Aerialite.** Use a glass bottle in the End, away from dragon's breath, to collect Ender Air. The native Terrestrial Agglomeration Plate combines it with Dragonstone and a Phantom Membrane (500,000 mana).
 
-Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates. The remaining 51 magic jobs wait on Gaiasteel, Flowing Ciphers or the Magebloom carbon fiber. Flowing Ciphers needs a 1,600 K Alchemy Cauldron, hotter than the lava bath, and feeds only the Gaia-core ore processors; it belongs with the Stage 5 heat work. Nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes, so that gap is an upstream dead end.
+Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates.
+
+## Gaiasteel
+
+Gaiasteel is GTOCore's own alloy. Its first ingots come from the native **Terrestrial Agglomeration Plate**: the nine Masterful Botany realm runes, three Alfsteel ingots and three Runerock ingots make three Gaiasteel for 2,500,000 mana. This is the one GTOCore-only material with a native recipe, by decision, so that the Mana Condenser has its non-consumed Gaiasteel catalyst fluid when it is ported. GregTech then makes the plates, gears and fluid. Gaia ingots still need Gaia Spirits from the Guardian.
+
+Both no-grant audits now reach Gaiasteel and its GregTech forms. Three magic jobs remain. Flowing Ciphers needs a 1,600 K Alchemy Cauldron, hotter than the lava bath, and feeds only the Gaia-core ore processors; it belongs with the Stage 5 heat work. Nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes, so that gap is an upstream dead end.
 
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report 51 other blocked magic jobs, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report three other blocked magic jobs, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |

@@ -24,7 +24,7 @@ GregTech Lathes now make [Mana Glass, Elf Glass and Bifrost lenses](magic-progre
 
 The [leyline catalyst slice](magic-progression.md#leyline-catalysts-and-runerock-nanites) adds the Star Vein, Soul Thought and Remnant Erosion catalysts. Both no-grant audits now reach Runerock Nanites. GregTech Mixers gain a third fluid tank for the Star Vein Catalyst. The catalyst recycling waits for the leyline refining line. Standalone and both staged suites passed 130 GameTests each; the staged packs held 10,465 stable and 10,468 Stellaris-dev recipe IDs across reload.
 
-The audit now models the [Extra Botany Ego fight, Hero Medal and Ender Air](magic-progression.md#ego-orichalcos-and-aerialite), so both profiles reach native Orichalcos and Aerialite and their GregTech plates. Both report 51 diagnostic magic gaps, almost all of them Gaiasteel.
+The audit now models the [Extra Botany Ego fight, Hero Medal and Ender Air](magic-progression.md#ego-orichalcos-and-aerialite), so both profiles reach native Orichalcos and Aerialite and their GregTech plates. A native [Terrestrial Agglomeration Plate recipe](magic-progression.md#gaiasteel) now makes the first Gaiasteel. Both profiles report three diagnostic magic gaps: Flowing Ciphers, which needs Stage 5 heat, and an upstream dead-end Magebloom mesh. The staged packs passed 130 GameTests and held 10,465 stable and 10,468 Stellaris-dev recipe IDs across reload.
 
 Five personal advancements award [GreyTech™ standard issue crafting equipment](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 

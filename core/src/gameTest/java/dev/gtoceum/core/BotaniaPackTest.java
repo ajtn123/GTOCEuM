@@ -41,6 +41,18 @@ final class BotaniaPackTest {
             var alfsteel = (velrondevs.masterfulbotany.common.crafting.InfuserRecipe) recipe(helper,
                     "masterfulbotany:masterfulbotany_infusion/alfsteel_ingot");
             helper.assertValueEqual(alfsteel.getManaUsage(), 1_500_000, "Native Alfsteel retains its full infusion cost");
+            // The native plate makes the first Gaiasteel; the Mana Condenser needs its fluid as a catalyst.
+            var gaiasteel = (velrondevs.botania.common.crafting.RecipeTerraPlate) recipe(helper,
+                    "gtoceum_core:terra_plate/gaiasteel_ingot");
+            var ingredients = gaiasteel.getIngredients();
+            var result = gaiasteel.getResultItem(helper.getLevel().registryAccess());
+            helper.assertTrue(gaiasteel.getMana() == 2_500_000 && ingredients.size() == 15 &&
+                    result.is(item("gtoceum_core:gaiasteel_ingot").getItem()) &&
+                    result.getCount() == 3 &&
+                    ingredients.stream().filter(i -> i.test(item("masterfulbotany:alfsteel_ingot"))).count() == 3 &&
+                    ingredients.stream().filter(i -> i.test(item("gtoceum_core:runerock_ingot"))).count() == 3 &&
+                    ingredients.stream().anyMatch(i -> i.test(item("masterfulbotany:helheim_rune"))),
+                    "Native Gaiasteel takes nine realm runes, three Alfsteel and three Runerock for three ingots");
             recipe(helper, "extrabotany:runic_altar/photonium_ingot");
             recipe(helper, "extrabotany:runic_altar/shadowium_ingot");
             recipe(helper, "extrabotany:pedestal_smash/spirit_fragment");
