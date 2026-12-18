@@ -30,6 +30,7 @@ import dev.gtoceum.core.data.recipe.magic.IndustrialAltarRecipes;
 import dev.gtoceum.core.data.recipe.magic.LeylineProcessingRecipes;
 import dev.gtoceum.core.data.recipe.magic.ManaCrystalRecipes;
 import dev.gtoceum.core.data.recipe.magic.SourceCatalystRecipes;
+import dev.gtoceum.core.data.recipe.magic.LeylineCatalystRecipes;
 import dev.gtoceum.core.data.recipe.magic.AlchemyRecipes;
 
 public final class CoreRecipeLoader {
@@ -68,6 +69,7 @@ public final class CoreRecipeLoader {
         LeylineProcessingRecipes.init();
         ManaCrystalRecipes.init();
         SourceCatalystRecipes.init();
+        LeylineCatalystRecipes.init();
         AlchemyRecipes.init();
     }
 }

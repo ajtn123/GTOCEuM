@@ -523,6 +523,8 @@ public final class PortSmokeTest {
                 && arcGenerator.getMaxOutputs(FluidRecipeCapability.CAP) == 2,
             "Arc generator must fit both nitric oxide fluid outputs");
         helper.assertTrue(arcGenerator.group.equals(GTRecipeTypes.ELECTRIC), "Arc generator must be electric");
+        helper.assertTrue(GTRecipeTypes.MIXER_RECIPES.get().getMaxInputs(FluidRecipeCapability.CAP) == 3,
+            "Mixers need a third tank for the Star Vein Catalyst");
         helper.assertTrue(GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get().group.equals(GTORecipeTypes.MAGIC),
             "Alchemy cauldron must be in the magic group");
         helper.assertTrue(GTRegistries.RECIPE_CATEGORIES.containsKey(core("arc_generator")),

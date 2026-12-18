@@ -47,6 +47,7 @@ ALTAR = 'magic/IndustrialAltarRecipes.java'
 LEYLINE = 'magic/LeylineProcessingRecipes.java'
 MANA_CRYSTAL = 'magic/ManaCrystalRecipes.java'
 SOURCE_CATALYST = 'magic/SourceCatalystRecipes.java'
+LEYLINE_CATALYST = 'magic/LeylineCatalystRecipes.java'
 ALCHEMY = 'magic/AlchemyRecipes.java'
 LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
@@ -66,7 +67,8 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
                 'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes',
-                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes', 'magic.AlchemyRecipes']
+                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes', 'magic.LeylineCatalystRecipes',
+                'magic.AlchemyRecipes']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
@@ -1236,9 +1238,11 @@ public final class GTORecipeDataKeys {{
 # Output ------------------------------------------------------------------------------------------------------------
 
 def magic_recipe_slice(source, names):
+    """Copy named upstream recipes. Qualify a name as TYPE:name when two recipe types reuse it."""
     recipes = []
     for name in names:
-        regex = rf'^ +(\w+_RECIPES)\.recipeBuilder\("{name}"\)(.*?)\.save\(\);'
+        recipe_type, _, name = name.rpartition(':')
+        regex = rf'^ +({recipe_type or r"\w+"}_RECIPES)\.recipeBuilder\("{name}"\)(.*?)\.save\(\);'
         matches = re.findall(regex, source, re.M | re.S)
         if len(matches) != 1:
             raise ValueError(f'Expected one upstream magic recipe: {name}')
@@ -1313,6 +1317,20 @@ def source_catalyst_recipes():
     recipes = magic_recipe_slice(source, ('source_energy_extract', 'origin_core_energy_body',
                                          'source_energy_catalyst_embryo', 'source_energy_catalyst_crystal'))
     template = (SCRIPT / 'templates/source_catalyst.java.in').read_text(encoding='utf-8')
+    return template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes)
+
+
+def leyline_catalyst_recipes():
+    """The forward routes to the star vein, soul thought and remnant erosion catalysts that Runerock Nanites use.
+
+    Their shard, waste and inactive-dust recycling waits for the refining line that produces those inputs."""
+    source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
+    recipes = magic_recipe_slice(source, (
+        'REACTION_FURNACE:star_vein_fusion', 'ARC_GENERATOR:star_vein_fusion', 'remnant_erosion_activate',
+        'star_vein_base', 'star_vein_active', 'star_vein_catalyst_precursor', 'star_vein_catalyst',
+        'soul_thought_condensate', 'anchored_soul_core', 'soul_thought_catalyst_embryo', 'soul_thought_catalyst_core',
+        'remnant_energy_adsorber', 'remnant_erosion_catalyst_embryo'))
+    template = (SCRIPT / 'templates/leyline_catalyst.java.in').read_text(encoding='utf-8')
     return template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes)
 
 
@@ -1426,7 +1444,7 @@ public final class CoreRecipeLoader {{
 
 
 def finish(p):
-    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST, ALCHEMY):
+    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST, LEYLINE_CATALYST, ALCHEMY):
         write_changed(p.path, p.text)  # Curated templates credit their upstream sources.
         return
     removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
@@ -1460,7 +1478,8 @@ def report(ported):
              '`magic/LaurerilRecipes.java`. Three Industrial Altar batches are emitted as `magic/IndustrialAltarRecipes.java`. '
              'Eight ore-processing recipes from `MagicRecipesB` are emitted as `magic/LeylineProcessingRecipes.java`.',
              'The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic/ManaCrystalRecipes.java` '
-             'and `magic/SourceCatalystRecipes.java`.',
+             'and `magic/SourceCatalystRecipes.java`. The star vein, soul thought and remnant erosion catalysts are '
+             'emitted as `magic/LeylineCatalystRecipes.java`.',
              'The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.',
              'Unported magic loaders are not counted below.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
@@ -1505,8 +1524,9 @@ def main():
     ported.append(leyline)
     mana_crystal = Ported(MANA_CRYSTAL, mana_crystal_recipes())
     source_catalyst = Ported(SOURCE_CATALYST, source_catalyst_recipes())
+    leyline_catalyst = Ported(LEYLINE_CATALYST, leyline_catalyst_recipes())
     alchemy = Ported(ALCHEMY, alchemy_recipes())
-    ported.extend((mana_crystal, source_catalyst, alchemy))
+    ported.extend((mana_crystal, source_catalyst, leyline_catalyst, alchemy))
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
@@ -1516,7 +1536,7 @@ def main():
         raise ValueError(f'A required Industrial Altar recipe failed to compile: {altar.removed}')
     if leyline.removed:
         raise ValueError(f'A required leyline recipe failed to compile: {leyline.removed}')
-    for required in (mana_crystal, source_catalyst, alchemy):
+    for required in (mana_crystal, source_catalyst, leyline_catalyst, alchemy):
         if required.removed:
             raise ValueError(f'A required recipe in {required.source} failed to compile: {required.removed}')
     current = {p.path for p in ported}

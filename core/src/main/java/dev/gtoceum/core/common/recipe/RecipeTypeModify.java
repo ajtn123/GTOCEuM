@@ -55,6 +55,8 @@ public final class RecipeTypeModify {
         CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
         CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
         CENTRIFUGE_RECIPES.get().maxOutputs.mergeInt(ItemRecipeCapability.CAP, 7, Math::max);
+        // The Star Vein Catalyst mixes its precursor with Well of Wisdom water and liquid mana.
+        MIXER_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 3, Math::max);
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 3, Math::max);
         ARC_GENERATOR_RECIPES.get().maxOutputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
     }

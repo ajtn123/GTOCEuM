@@ -73,11 +73,21 @@ Both no-grant audits now reach the buffer and the existing superconducting-ion e
 
 ## Glass lenses
 
-Macerate native Managlass or Alfglass, compress the dust into plates (or cut the blocks), then turn a plate into a lens in a GregTech **Lathe** (1,200 ticks at 120 EU/t, with a small pile of dust). This follows GTOCore, which lathes these gem-less glasses; GregTech's own lens recipes still cover gem materials. Bifrost lenses use the same route. The Elf Glass Lens unlocks the Diamond Crystal Circuit engraving in both no-grant audits. Runerock Nanites have their Mana Glass Lens but still wait on three inputs from the unported leyline catalyst chain: Remnant Erosion Catalyst Embryo, Soul Thought Catalyst Core and Star Vein Catalyst.
+Macerate native Managlass or Alfglass, compress the dust into plates (or cut the blocks), then turn a plate into a lens in a GregTech **Lathe** (1,200 ticks at 120 EU/t, with a small pile of dust). This follows GTOCore, which lathes these gem-less glasses; GregTech's own lens recipes still cover gem materials. Bifrost lenses use the same route. The Elf Glass Lens unlocks the Diamond Crystal Circuit engraving in both no-grant audits. Runerock Nanites also need the [leyline catalysts](#leyline-catalysts-and-runerock-nanites).
+
+## Leyline catalysts and Runerock Nanites
+
+These chains use the [leyline ores](#source-energy-catalyst-crystal), their bath and separator byproducts, Mana Crystals, Well of Wisdom water and liquid mana.
+
+1. **Star Vein Catalyst.** A Reaction Furnace makes Star Vein Base at 3,800 K and Star Vein Fusion at 4,200 K. A Digestion Tank turns the base and Vein Blood Mucus into Star Vein Active at 4,200 K. An IV Chemical Reactor combines Active, Fusion and a Mana Crystal into the precursor. A Mixer then adds a Mana Crystal, 300 mB Well of Wisdom water and 500 mB liquid mana for 1,600 mB Star Vein Catalyst. GregTech Mixers now have a third fluid tank for this recipe.
+2. **Soul Thought Catalyst Core.** The Lightning Rod (Arc Generator) makes Soul Thought Harmony from Soul Jade Crystal dust and Bone Ash Granule. Autoclave Soul Jade Crystal dust and Soul Shadow Dust into Soul Thought Condensate. Alloy it with Consciousness Thread into an Anchored Soul Core. An Arc Furnace and Soul Thought Harmony make the embryo, and an Isostatic Press with Star Debris Sand, Well of Wisdom water and liquid mana makes the core.
+3. **Remnant Erosion Catalyst Embryo.** The Microorganism Master (Incubator) makes Remnant Erosion Activate from Remnant Spirit Stone dust, Source Spirit Debris and a Mana Crystal. Mix Remnant Spirit Stone dust, Bone Ash Granule and Well of Wisdom water into a Remnant Energy Adsorber. An EV Chemical Reactor adds Spirit Bone Fragment, Activate, Well of Wisdom water and liquid mana to make the embryo.
+
+With the Mana Glass Lens, Source Energy Catalyst Crystals and Phantomic Electrolyte Buffer, both no-grant audits now reach `nano_forge/runerock_nanites`. The shard, waste-fluid and inactive-dust recycling recipes are not ported, because only upstream's later leyline refining line produces those inputs. The upstream Arc Generator recipe keeps its duplicate name, `star_vein_fusion`; its recipe type keeps the ID distinct.
 
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report 101 other blocked magic jobs, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report 100 other blocked magic jobs, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
