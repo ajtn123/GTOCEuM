@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.ae;
 
+import appeng.api.behaviors.ContainerItemStrategy;
 import appeng.api.behaviors.ExternalStorageStrategy;
 import appeng.api.behaviors.GenericSlotCapacities;
 import appeng.api.behaviors.StackExportStrategy;
@@ -40,6 +41,7 @@ public final class ManaAE {
         bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
             GenericSlotCapacities.register(ManaKey.TYPE, 10_000L);
             if (ModList.get().isLoaded("botania")) {
+                ContainerItemStrategy.register(ManaKey.TYPE, ManaKey.class, new ManaContainerItems());
                 StackImportStrategy.register(ManaKey.TYPE, ManaBuses::new);
                 StackExportStrategy.register(ManaKey.TYPE, ManaBuses::new);
                 ExternalStorageStrategy.register(ManaKey.TYPE, ManaBuses::new);
