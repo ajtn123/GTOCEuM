@@ -119,11 +119,15 @@ final class ManaPortTest {
         var outlet = level.getCapability(BotaniaCapabilities.MANA_RECEIVER, pos.west(), Direction.UP);
         var poolSpark = helper.spawn(BotaniaEntities.SPARK, 2.5f, 2.25f, 1.5f);
         var hatchSpark = helper.spawn(BotaniaEntities.SPARK, 3.5f, 2.25f, 1.5f);
-        helper.runAfterDelay(3, () -> {
+        // GameTests run far from spawn, where a chunk can take a while to start ticking entities after generation.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(
+                level.isPositionEntityTicking(poolSpark.blockPosition()) &&
+                        level.isPositionEntityTicking(hatchSpark.blockPosition()), "The sparks tick"))
+        .thenIdle(3).thenExecute(() -> {
             receiver.receiveMana(500);
             hatchSpark.setUpgrade(SparkUpgradeType.DOMINANT);
-        });
-        helper.runAfterDelay(40, () -> {
+        })
+        .thenIdle(37).thenExecute(() -> {
             helper.assertTrue(poolSpark.isAlive() && poolSpark.getAttachedManaReceiver() == receiver,
                     "The native donor spark is attached to the pool");
             helper.assertFalse(network.getAllPoolsInWorld(level).contains(inlet), "Functional flowers must not bind to a sink");
@@ -134,8 +138,8 @@ final class ManaPortTest {
             helper.assertValueEqual(in.getStored(), 500L, "Botania cannot drain a recipe input");
             hatchSpark.setUpgrade(SparkUpgradeType.NONE);
             poolSpark.setUpgrade(SparkUpgradeType.DOMINANT);
-        });
-        helper.runAfterDelay(65, () -> {
+        })
+        .thenIdle(25).thenExecute(() -> {
             helper.assertValueEqual(receiver.getCurrentMana(), 0, "A dominant spark cannot duplicate mana from the input");
             helper.assertTrue(in.handleRecipeInner(IO.IN, null, List.of(500L), false).isEmpty(), "Recipe consumes mana");
             helper.assertTrue(out.handleRecipeInner(IO.OUT, null, List.of(500L), false).isEmpty(), "Recipe produces mana");
@@ -153,16 +157,15 @@ final class ManaPortTest {
             helper.assertValueEqual(largeOutlet.getCurrentMana(), Integer.MAX_VALUE, "Botania read cannot wrap negative");
             largeOutlet.receiveMana(Integer.MIN_VALUE);
             helper.assertValueEqual(large.getStored(), 6L, "Signed int extraction widens before negation");
-        });
-        helper.runAfterDelay(85, () -> {
+        })
+        .thenIdle(20).thenExecute(() -> {
             helper.assertValueEqual(out.getStored(), 0L, "The output hatch empties into its adjacent pool");
             helper.assertValueEqual(receiver.getCurrentMana(), 500, "The Botania round trip conserves mana");
             level.setBlockAndUpdate(pos.west(), Blocks.AIR.defaultBlockState());
             helper.assertFalse(network.getAllPoolsInWorld(level).contains(outlet), "Removed output hatch leaves the network");
             poolSpark.discard();
             if (!hatchSpark.isRemoved()) hatchSpark.discard();
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     static void conversion(GameTestHelper helper) {
