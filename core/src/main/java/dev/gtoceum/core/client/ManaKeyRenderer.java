@@ -32,7 +32,7 @@ final class ManaKeyRenderer implements AEKeyRenderer<ManaKey, ItemStackRenderSta
                 Identifier.parse("ae2:block/drive_" + tier + "_fluid_cell")));
     }
 
-    private static AEItemKey iconKey() {
+    static AEItemKey iconKey() {
         var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse("botania:mana_powder"))
                 .orElseGet(appeng.core.definitions.AEItems.FLUIX_DUST::asItem);
         return AEItemKey.of(item);
