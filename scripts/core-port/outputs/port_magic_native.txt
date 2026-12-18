@@ -1,2 +1,3 @@
+src/main/resources/data/gtoceum_core/recipe/assembler/heretical_mechanical_casing.json
 src/main/resources/data/gtoceum_core/recipe/elven_trade/colorful_mystical_flower.json
-src/main/resources/data/gtoceum_core/recipe/terra_plate/gaiasteel_ingot.json
+src/main/resources/data/gtoceum_core/recipe/terrestrial_agglomeration/gaiasteel_ingot.json

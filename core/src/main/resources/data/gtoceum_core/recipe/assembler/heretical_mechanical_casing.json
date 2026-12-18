@@ -1,0 +1,153 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apothic_enchanting"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "gtceu:assembler",
+  "duration": 200,
+  "inputs": {
+    "gtceu:item": [
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "apothic_enchanting:berserkers_fury": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "apothic_enchanting:worker_exploitation": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "apothic_enchanting:life_mending": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "apothic_enchanting:tempting": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "farmersdelight:backstabbing": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "minecraft:binding_curse": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "minecraft:thorns": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "minecraft:enchanted_book",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "minecraft:vanishing_curse": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "ingredient": "gtoceum_core:original_bronze_casing",
+          "count": 4
+        }
+      }
+    ],
+    "gtceu:fluid": [
+      {
+        "content": {
+          "ingredient": "gtoceum_core:liquid_aether",
+          "amount": 1000
+        }
+      }
+    ]
+  },
+  "outputs": {
+    "gtceu:item": [
+      {
+        "content": {
+          "ingredient": "gtoceum_core:heretical_mechanical_casing",
+          "count": 4
+        }
+      }
+    ]
+  },
+  "tickInputs": {
+    "gtceu:eu": [
+      {
+        "content": 32
+      }
+    ]
+  }
+}

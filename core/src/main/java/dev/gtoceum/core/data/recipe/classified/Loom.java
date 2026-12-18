@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -104,5 +103,11 @@ final class Loom {
                 .duration(5)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("ars_nouveau")) LOOM_RECIPES.recipeBuilder(CoreRecipes.id("magebloom_fiber"))
+                .inputItems(CoreRecipes.modItem("ars_nouveau:magebloom"))
+                .outputItems(CoreRecipes.modItem("ars_nouveau:magebloom_fiber"), 16)
+                .EUt(30)
+                .duration(200)
+                .save(CoreRecipes.output());
     }
 }

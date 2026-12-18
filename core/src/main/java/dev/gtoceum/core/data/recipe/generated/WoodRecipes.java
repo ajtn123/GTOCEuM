@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 15 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 10 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -293,6 +293,18 @@ public final class WoodRecipes {
                 .material(GTMaterials.TreatedWood.get())
                 .generateLogToPlankRecipe(false)
                 .build());
+        if (CoreRecipes.hasMods("ars_nouveau")) entries.add(new WoodTypeEntry.Builder(CoreRecipes.ARS_NOUVEAU, "archwood")
+                .planks(CoreRecipes.modItem("ars_nouveau:archwood_planks"), "archwood_planks")
+                .logTag(TagUtil.createItemTag("logs/archwood"))
+                .door(CoreRecipes.modItem("ars_nouveau:archwood_door"), "archwood_door")
+                .trapdoor(CoreRecipes.modItem("ars_nouveau:archwood_trapdoor"), "archwood_trapdoor")
+                .slab(CoreRecipes.modItem("ars_nouveau:archwood_slab"), "archwood_slab")
+                .fence(CoreRecipes.modItem("ars_nouveau:archwood_fence"), "archwood_fence")
+                .fenceGate(CoreRecipes.modItem("ars_nouveau:archwood_fence_gate"), "archwood_fence_gate")
+                .stairs(CoreRecipes.modItem("ars_nouveau:archwood_stairs"), "archwood_stairs")
+                .button(CoreRecipes.modItem("ars_nouveau:archwood_button"), "archwood_button")
+                .pressurePlate(CoreRecipes.modItem("ars_nouveau:archwood_pressure_plate"), "archwood_pressure_plate")
+                .build());
         return entries;
     }
 
@@ -326,6 +338,10 @@ public final class WoodRecipes {
 
         add("gtceu", "rubber", "sticky_resin");
 
+        if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "blue_archwood", "frostaya_pod");
+        if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "red_archwood", "bombegranate_pod");
+        if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "purple_archwood", "bastion_pod");
+        if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "green_archwood", "mendosteen_pod");
 
 
     }

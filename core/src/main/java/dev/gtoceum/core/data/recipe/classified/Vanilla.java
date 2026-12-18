@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 48 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 37 recipes and 10 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -234,6 +234,7 @@ final class Vanilla {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("fluid_cell"), new ItemStack(GTItems.FLUID_CELL.asItem()), " Ah", "CDC", "hA ", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Tin), 'C', new MaterialEntry(GTOTagPrefix.CURVED_PLATE, GTMaterials.Tin), 'D', new ItemStack(Items.GLASS_PANE.asItem()));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("steam_vent_hatch"), new ItemStack(GTOMachines.STEAM_VENT_HATCH.asItem()), "ABA", "ACA", "ABA", 'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'B', new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Bronze), 'C', new MaterialEntry(TagPrefix.rotor, GTMaterials.Bronze));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_crystallization_chamber"), new ItemStack(MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.asItem()), "ABA", "CDC", "EBE", 'A', CustomTags.UV_CIRCUITS, 'B', new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah), 'C', GTItems.FIELD_GENERATOR_LuV.asItem(), 'D', MultiBlockG.CRYSTALLIZATION_CHAMBER.asItem(), 'E', GTItems.SENSOR_LuV.asItem());
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_alchemical_device"), new ItemStack(dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_ALCHEMICAL_DEVICE.asItem()), "AAA", "ABA", "ACA", 'A', new MaterialEntry(TagPrefix.plate, GTOMaterials.Herbs), 'B', dev.gtoceum.core.common.data.machines.MagicMultiblocks.ALCHEMY_CAULDRON.asItem(), 'C', GCYMMachines.LARGE_BREWER.asItem());
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("solar_heat_collector"), new ItemStack(GTOBlocks.SOLAR_HEAT_COLLECTOR_PIPE_CASING.asItem()), "AAA", "BBB", "CCC", 'A', new ItemStack(Items.TINTED_GLASS.asItem()), 'B', new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Steel), 'C', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Silver));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("digital_miner"), new ItemStack(MultiBlockA.DIGITAL_MINER.asItem()), "ABA", "CDC", "EFE", 'A', GTOItems.ULV_ROBOT_ARM.asItem(), 'C', CustomTags.LV_CIRCUITS, 'B', new MaterialEntry(TagPrefix.wireFine, GTMaterials.Zinc), 'D', GTBlocks.CASING_STEEL_SOLID.asItem(), 'E', new MaterialEntry(TagPrefix.pipeHugeRestrictive, GTMaterials.CobaltBrass), 'F', new MaterialEntry(TagPrefix.toolHeadDrill, GTMaterials.Steel));
 

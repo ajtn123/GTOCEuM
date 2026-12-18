@@ -27,6 +27,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import Outputs, argument, split_args, write_changed  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
+import port_magic  # noqa: E402
 import port_research  # noqa: E402
 
 from upstream import revision
@@ -52,7 +53,8 @@ MANA_CONDENSER = 'magic/ManaCondenserRecipes.java'
 ALCHEMY = 'magic/AlchemyRecipes.java'
 LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
-    [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
+    [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')
+     if f'classified/{p.name}' not in port_magic.SOURCES]
     + [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/processing').glob('*.java')]
     + [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/research').glob('*.java')]
     + ['generated/DyeRecipes.java', 'generated/ElementCopying.java', 'generated/GlassRecipe.java',
@@ -69,7 +71,8 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
                 'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes',
                 'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes', 'magic.LeylineCatalystRecipes', 'magic.ManaCondenserRecipes',
-                'magic.AlchemyRecipes']
+                'magic.AlchemyRecipes', 'magic.BotaniaRecipes', 'magic.ArsNouveauRecipes', 'magic.MagicRecipesA',
+                'magic.MagicRecipesB']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
@@ -134,7 +137,7 @@ def class_index(jars):
     for path in CORE_JAVA.rglob('*.java'):
         fqn = path.relative_to(CORE_JAVA).with_suffix('').as_posix().replace('/', '.')
         index[fqn.rsplit('.', 1)[1]].add(fqn)
-    for source in SOURCES:
+    for source in SOURCES + port_magic.SOURCES:
         fqn = target_class(source)
         index[fqn.rsplit('.', 1)[1]].add(fqn)
     return index
@@ -495,6 +498,8 @@ def space_recipes(source, text):
 
 def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
+    if source in port_magic.SOURCES:
+        text = port_magic.prepare(source, text)
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
     if 'GCYMMachines.' in text:
@@ -514,6 +519,8 @@ def port(source, index, known):
                           f'net.neoforged.fml.ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:{old}")'
                           f' : appeng.core.definitions.AEBlocks.{fallback}.asItem()', text)
         text = text.replace('GTOItems.ME_WIRELESS_MACHINE_CONFIGURATOR.asItem()', 'dev.gtoceum.core.ae.CoreAE.CONFIGURATOR.get()')
+        for old, controller in [('ManaMultiBlock', 'LARGE_ALCHEMICAL_DEVICE'), ('ManaMachine', 'ALCHEMY_CAULDRON')]:
+            text = text.replace(f'{old}.{controller}.', f'dev.gtoceum.core.common.data.machines.MagicMultiblocks.{controller}.')
         text = text.replace('new ItemStack(AEBlocks.CREATIVE_ENERGY_CELL.block().asItem())',
                             'dev.gtoceum.core.api.recipe.CoreRecipes.craftedEnergyCell()')
     # The retired Ad Astra duct supplied the pressure line inside the larger stainless pipe.
@@ -588,6 +595,9 @@ def port(source, index, known):
         text = text.replace('Tags.HUMAN_EGG', 'net.minecraft.world.item.crafting.Ingredient.of(Items.VILLAGER_SPAWN_EGG, Items.WITCH_SPAWN_EGG)')
         text = re.sub(r'^ +\.chancedOutput\(GTOOrganItems\.tierOrgan\(.*\n', '', text, flags=re.M)
     if source == 'MachineRecipe.java':
+        # The leyline crystals need GTOCore's electric crusher. GregTech Modern has no such machine, so core does.
+        text = text.replace('GCYMMachines.LARGE_CRUSHER.',
+                            'dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_CRUSHER.')
         # Modern's voltage coils stop at UV and MAX sensor defaults to LV. Resolve GTO's high tiers explicitly.
         def speed_hatch(match):
             name = match[1]
@@ -813,6 +823,7 @@ def port(source, index, known):
         text = text.replace(builder, f'if ({gem} != null) ' + builder)
         text = text.replace('RegistriesUtils.getItem("apotheosis:gem_dust")', gem)
         text = text.replace('RegistriesUtils.getItem("deeperdarker:sculk_bone")', 'Items.SCULK_CATALYST')
+    text = port_magic.scattered(source, text)
     if source == 'classified/Extractor.java':
         builder = 'EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("dragon_breath"))'
         breath = 'CoreRecipes.optionalItem("apothic_enchanting:infused_breath")'
@@ -908,6 +919,7 @@ def port(source, index, known):
 
 def absent_mod(statement):
     """The absent mod a statement names, if any: in an ID, or as a string of its own, such as a mod argument."""
+    statement = re.sub(r'\bCoreRecipes\.(?:optionalItem|modItem|hasMods)\([^()]*\)', '', statement)
     for ns in re.findall(r'"(\w+)[:"]', statement):
         if ns in GUARDED_MODS:
             return ns
@@ -938,7 +950,8 @@ class Ported:
 
 
 def describe(statement):
-    ids = re.findall(r'CoreRecipes\.id\(("[^"]*"[^()]*)\)', statement)
+    ids = re.findall(r'CoreRecipes\.id\(("[^"]*"[^()]*)\)', statement) or re.findall(
+        r'\baddShape\w+\([^\n]*?\bid\(("[^"]*"|[^()]*"[^"]*")\)', statement)
     if ids:
         return 'recipe ' + ', '.join(i.replace('"', '') for i in ids)
     head = re.sub(r'\s+', ' ', statement).strip()
@@ -991,7 +1004,7 @@ def remove_absent_mods(ported):
     while True:
         source = Source(ported.text)
         hits = []
-        for m in re.finditer(r'(?<!CoreRecipes\.optionalItem\()"(\w+)[:"]|\bRLUtils\.(\w+)\(', ported.text):
+        for m in re.finditer(r'(?<!CoreRecipes\.optionalItem\()(?<!CoreRecipes\.modItem\()(?<!CoreRecipes\.hasMods\()"(\w+)[:"]|\bRLUtils\.(\w+)\(', ported.text):
             if (m.group(1) or '') in GUARDED_MODS or (m.group(2) or '') in GUARDED_RL:
                 span = source.innermost(m.start())
                 mod = absent_mod(ported.text[span[0]:span[1]]) if span else None
@@ -1357,12 +1370,38 @@ def native_magic_recipes():
             raise ValueError(f'Unmapped Gaiasteel ingredient: {token}')
     if len(ingredients) != 15:
         raise ValueError(f'Review changed Gaiasteel ingredients: {ingredients}')
-    out.json(recipes / 'terra_plate/gaiasteel_ingot.json', {
+    # The station's GregTech recipe is terra_plate/gaiasteel_ingot, and would replace a native one of that name.
+    out.json(recipes / 'terrestrial_agglomeration/gaiasteel_ingot.json', {
         'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': mod} for mod in ('botania', 'masterfulbotany')],
         'type': 'botania:terra_plate',
         'mana': int(match[1]),
         'ingredients': ingredients,
         'result': {'id': 'gtoceum_core:gaiasteel_ingot', 'count': int(match[2])},
+    })
+    # Enchantments are data, so only a JSON recipe can ask for enchanted books.
+    source = (GTO / 'data/recipe/magic/MagicRecipesA.java').read_text(encoding='utf-8')
+    match = re.search(r'ASSEMBLER_RECIPES\.builder\("heretical_mechanical_casing"\)(.*?)\.save\(\)', source, re.S)
+    enchantments = re.findall(r'getEnchantedBookByEnchantmentId\("([a-z_:]+)", 1\)', match[1])
+    casing = re.search(r'ORIGINAL_BRONZE_CASING, (\d+)\).*HERETICAL_MECHANICAL_CASING, (\d+)\).*Aether\.getFluid\(LIQUID, (\d+)\)\)'
+                       r'\s*\.duration\((\d+)\)\s*\.MANAt\((\d+)\)', match[1], re.S)
+    if len(enchantments) != 8 or not casing:
+        raise ValueError('Review changed Heretical Mechanical Casing recipe')
+    bronze, made, aether, duration, power = map(int, casing.groups())
+    books = [re.sub('^apotheosis:', 'apothic_enchanting:', name).replace(':exploitation', ':worker_exploitation')
+             for name in enchantments]
+    out.json(recipes / 'assembler/heretical_mechanical_casing.json', {
+        'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': mod} for mod in ('apothic_enchanting', 'farmersdelight')],
+        'type': 'gtceu:assembler',
+        'duration': duration,
+        'inputs': {
+            'gtceu:item': [{'content': {'ingredient': {
+                'neoforge:ingredient_type': 'neoforge:components', 'items': 'minecraft:enchanted_book',
+                'components': {'minecraft:stored_enchantments': {book: 1}}}}} for book in books] + [
+                {'content': {'ingredient': 'gtoceum_core:original_bronze_casing', 'count': bronze}}],
+            'gtceu:fluid': [{'content': {'ingredient': 'gtoceum_core:liquid_aether', 'amount': aether}}],
+        },
+        'outputs': {'gtceu:item': [{'content': {'ingredient': 'gtoceum_core:heretical_mechanical_casing', 'count': made}}]},
+        'tickInputs': {'gtceu:eu': [{'content': power}]},
     })
     out.close()
 
@@ -1623,7 +1662,9 @@ def report(ported):
              'emitted as `magic/LeylineCatalystRecipes.java`. The Mana Condenser and its recipes are emitted as '
              '`magic/ManaCondenserRecipes.java`.',
              'The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.',
-             'Unported magic loaders are not counted below.', '',
+             '`ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any '
+             'other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical '
+             'Mechanical Casings, because only JSON can name enchanted books.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
     for why, items in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         lines.append(f'## {why}')
@@ -1647,8 +1688,7 @@ def main():
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
     # New compile dependencies also make unrelated recipes compile. Restore them with their gameplay routes.
     deferred = {
-        'processing/StoneDustProcess.java': ('gaia_core_or1e', 'Mana Infuser and Gaia route deferred'),
-        'classified/Canner.java': ('vanilla_ink_sac3', 'Ars ingredient and survival route deferred'),
+        'classified/NanitesIntegratedProcessingCenter.java': ('contaminable_runerock_nanites', 'deferred with Gaia mass production'),
     }
     for p in ported:
         if p.source in deferred:
@@ -1670,9 +1710,15 @@ def main():
     mana_condenser = Ported(MANA_CONDENSER, mana_condenser_recipes())
     alchemy = Ported(ALCHEMY, alchemy_recipes())
     ported.extend((mana_crystal, source_catalyst, leyline_catalyst, mana_condenser, alchemy))
+    curated = {key for p in ported if p.source.startswith('magic/')
+               for key in re.findall(r'\b([A-Z_]+)_RECIPES\.recipeBuilder\(CoreRecipes\.id\("(\w+)"\)', p.text)}
+    magic = [port_magic.leave_out(Ported(source, port(source, index, known)), curated) for source in port_magic.SOURCES]
+    ported.extend(magic)
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
+    for p in magic:
+        p.text = port_magic.guard(p.text)
     if laureril.removed:
         raise ValueError(f'A required Laureril recipe failed to compile: {laureril.removed}')
     if altar.removed:

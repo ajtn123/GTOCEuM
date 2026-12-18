@@ -53,7 +53,8 @@ final class ManaCondenserTest {
         level.setBlockAndUpdate(manaPos, ManaMachine.MANA_INPUT_HATCH[HV].getBlock().defaultBlockState());
         var inputPos = bus(condenser, IO.IN).getBlockPos();
         level.setBlockAndUpdate(inputPos, GTMachines.ITEM_IMPORT_BUS[HV].getBlock().defaultBlockState());
-        // The structure is too tall for the test's own chunk to hold; tick the controller's chunk while it works.
+        // The structure is too tall for the test's own chunk to hold, so tick the controller's. The runner releases it
+        // after the batch; releasing it here would stop neighbouring tests in the same chunk.
         int chunkX = condenser.getBlockPos().getX() >> 4, chunkZ = condenser.getBlockPos().getZ() >> 4;
         level.setChunkForced(chunkX, chunkZ, true);
         helper.startSequence().thenIdle(3).thenExecute(() -> {
@@ -74,7 +75,7 @@ final class ManaCondenserTest {
             helper.assertValueEqual(mana(condenser).getStored(), 0L, "The batch consumes exactly 51,200 mana");
             helper.assertValueEqual(catalyst(condenser).tank.getFluidInTank(0).getAmount(), 144,
                     "The Aerialite fluid is a catalyst and stays in the hatch");
-        }).thenExecute(() -> level.setChunkForced(chunkX, chunkZ, false)).thenSucceed();
+        }).thenSucceed();
     }
 
     private static ItemBusPartMachine bus(ManaCondenserMachine machine, IO io) {

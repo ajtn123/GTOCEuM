@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 4 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -58,5 +58,11 @@ public final class DyeRecipes {
     }
 
     private static void addBotDye(String dye) {
+        if (CoreRecipes.hasMods("botania")) EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(dye + "_petals"))
+                .inputItems(net.minecraft.tags.ItemTags.create(net.minecraft.resources.Identifier.fromNamespaceAndPath(CoreRecipes.BOTANIA, "petals/" + dye)))
+                .outputItems(CoreRecipes.modItem("minecraft:" + dye + "_dye"))
+                .duration(400)
+                .EUt(2)
+                .save(CoreRecipes.output());
     }
 }

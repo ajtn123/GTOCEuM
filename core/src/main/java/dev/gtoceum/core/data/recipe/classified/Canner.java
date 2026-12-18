@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -40,6 +40,13 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.CANNER_RECIPES;
 final class Canner {
 
     public static void init() {
+        if (CoreRecipes.hasMods("botania")) CANNER_RECIPES.recipeBuilder(CoreRecipes.id("ender_air"))
+                .inputItems(Items.GLASS_BOTTLE.asItem())
+                .inputFluids(GTMaterials.EnderAir, 1000)
+                .outputItems(CoreRecipes.modItem("botania:ender_air_bottle"))
+                .EUt(30)
+                .duration(60)
+                .save(CoreRecipes.output());
 
         CANNER_RECIPES.recipeBuilder(CoreRecipes.id("reactor_uranium_simple"))
                 .inputItems(GTOItems.REACTOR_FUEL_ROD)
@@ -199,6 +206,13 @@ final class Canner {
                 .duration(100)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("ars_nouveau")) CANNER_RECIPES.recipeBuilder(CoreRecipes.id("vanilla_ink_sac3"))
+                .inputItems(CoreRecipes.modItem("ars_nouveau:wilden_wing"))
+                .inputFluids(GTMaterials.DyeBlack, 144)
+                .outputItems(Items.INK_SAC)
+                .EUt(30)
+                .duration(100)
+                .save(CoreRecipes.output());
 
         CANNER_RECIPES.recipeBuilder(CoreRecipes.id("thorium_breeder_rod"))
                 .inputItems(GTOItems.TUNGSTEN_CARBIDE_REACTOR_FUEL_ROD)
@@ -290,5 +304,12 @@ final class Canner {
                 .duration(160)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("botania")) CANNER_RECIPES.recipeBuilder(CoreRecipes.id("cacophonium_block"))
+                .inputItems(Items.NOTE_BLOCK)
+                .inputItems(CoreRecipes.modItem("botania:cacophonium"))
+                .outputItems(CoreRecipes.modItem("botania:cacophonium_block"))
+                .EUt(7)
+                .duration(100)
+                .save(CoreRecipes.output());
     }
 }

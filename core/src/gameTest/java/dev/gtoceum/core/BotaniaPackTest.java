@@ -43,7 +43,7 @@ final class BotaniaPackTest {
             helper.assertValueEqual(alfsteel.getManaUsage(), 1_500_000, "Native Alfsteel retains its full infusion cost");
             // The native plate makes the first Gaiasteel; the Mana Condenser needs its fluid as a catalyst.
             var gaiasteel = (velrondevs.botania.common.crafting.RecipeTerraPlate) recipe(helper,
-                    "gtoceum_core:terra_plate/gaiasteel_ingot");
+                    "gtoceum_core:terrestrial_agglomeration/gaiasteel_ingot");
             var ingredients = gaiasteel.getIngredients();
             var result = gaiasteel.getResultItem(helper.getLevel().registryAccess());
             helper.assertTrue(gaiasteel.getMana() == 2_500_000 && ingredients.size() == 15 &&

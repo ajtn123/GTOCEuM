@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -370,6 +370,14 @@ public final class StoneDustProcess {
                 .outputItems(TagPrefix.dust, GTMaterials.Stone)
                 .EUt(1536)
                 .duration(520)
+                .save(CoreRecipes.output());
+        MANA_INFUSER_RECIPES.recipeBuilder(CoreRecipes.id("gaia_core_or1e"))
+                .notConsumable(TagPrefix.block, GTOMaterials.Livingrock)
+                .inputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment, 4)
+                .outputItems(TagPrefix.ore, GTOMaterials.GaiaCore)
+                .circuitMeta(1)
+                .duration(50)
+                .MANAt(512)
                 .save(CoreRecipes.output());
     }
 }

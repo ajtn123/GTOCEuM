@@ -104,9 +104,22 @@ final class ManaPortTest {
         });
     }
 
+    /**
+     * Makes entities tick around a test. The runner only does that for the chunks under the 3x3 structure, and a test
+     * that reaches past it can cross into the next chunk. The runner releases these chunks after the batch.
+     */
+    private static void tickEntities(GameTestHelper helper, BlockPos center) {
+        for (int x = (center.getX() - 4) >> 4; x <= (center.getX() + 4) >> 4; x++) {
+            for (int z = (center.getZ() - 4) >> 4; z <= (center.getZ() + 4) >> 4; z++) {
+                helper.getLevel().setChunkForced(x, z, true);
+            }
+        }
+    }
+
     private static void botania(GameTestHelper helper) {
         var level = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(2, 1, 1));
+        tickEntities(helper, pos);
         var receiver = pool(helper, pos);
         var input = place(helper, pos.east(), ManaMachine.MANA_INPUT_HATCH[GTValues.LV].getBlock(), Direction.NORTH);
         var output = place(helper, pos.west(), ManaMachine.MANA_OUTPUT_HATCH[GTValues.LV].getBlock(), Direction.EAST);
@@ -177,6 +190,7 @@ final class ManaPortTest {
                 ManaMachine.PRIMITIVE_MAGIC_ENERGY[GTValues.LV].getBlock(), Direction.NORTH);
         // Aim down so the projectile never crosses a chunk boundary in randomly placed GameTests.
         var spreaderPos = absorber.getBlockPos().above();
+        tickEntities(helper, spreaderPos);
         var donor = pool(helper, spreaderPos.south());
         var spreaderBlock = BuiltInRegistries.BLOCK.getOptional(Identifier.parse("botania:mana_spreader")).orElseThrow();
         level.setBlockAndUpdate(spreaderPos, spreaderBlock.defaultBlockState());
@@ -188,11 +202,15 @@ final class ManaPortTest {
         long roundTrip = 160L; // A normal native Mana Spreader fires one 160-mana burst.
         var crystal = new AtomicReference<EndCrystal>();
         helper.startSequence()
+                // The burst is an entity, so it waits for its chunk as the sparks do.
+                .thenWaitUntil(() -> helper.assertTrue(level.isPositionEntityTicking(spreaderPos), "The burst ticks"))
                 .thenIdle(3)
                 .thenExecute(() -> donor.receiveMana((int) roundTrip))
                 .thenWaitUntil(() -> helper.assertValueEqual(absorberMana.getStored(), roundTrip,
                         "Absorber receives the full native mana burst (pool=" + donor.getCurrentMana()
-                                + ", spreader=" + spreader.getCurrentMana() + ")"))
+                                + ", spreader=" + spreader.getCurrentMana() + ", ticking="
+                                + level.isPositionEntityTicking(spreaderPos) + ", near=" + level.getEntities((net.minecraft.world.entity.Entity) null,
+                                        new net.minecraft.world.phys.AABB(spreaderPos).inflate(16)) + ")"))
                 .thenExecute(() -> {
                     helper.assertValueEqual(donor.getCurrentMana(), 0, "Spreader draws its burst from the donor pool");
                     absorber.setWorkingEnabled(true);

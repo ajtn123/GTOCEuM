@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -481,5 +480,44 @@ final class StellarForge {
     }
 
     private static void addManaProducingRecipe() {
+        if (CoreRecipes.hasMods("botania")) STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("mana1"))
+                .notConsumable(new net.minecraft.world.item.ItemStack(CoreRecipes.modItem("botania:entropinnyum"), 64))
+                .inputItems(GTOBlocks.NAQUADRIA_CHARGE.asItem(), 16)
+                .chancedOutput(GTOMaterials.Mana.getFluid(LIQUID, 14400), 7000)
+                .circuitMeta(1)
+                .MANAt(-150_000_000)
+                .EUt(31457280)
+                .duration(80)
+                .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 1)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("botania")) STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("mana2"))
+                .notConsumable(new net.minecraft.world.item.ItemStack(CoreRecipes.modItem("botania:entropinnyum"), 64))
+                .inputItems(GTOBlocks.LEPTONIC_CHARGE.asItem(), 16)
+                .chancedOutput(GTOMaterials.Mana.getFluid(LIQUID, 57600), 7000)
+                .circuitMeta(2)
+                .MANAt(-1_200_000_000)
+                .EUt(31457280)
+                .duration(80)
+                .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 2)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("botania")) STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("mana3"))
+                .notConsumable(new net.minecraft.world.item.ItemStack(CoreRecipes.modItem("botania:entropinnyum"), 64))
+                .inputItems(GTOBlocks.QUANTUM_CHROMODYNAMIC_CHARGE.asItem(), 16)
+                .chancedOutput(GTOMaterials.Mana.getFluid(LIQUID, 307200), 7000)
+                .circuitMeta(3)
+                .MANAt(-14_400_000_000L)
+                .EUt(31457280)
+                .duration(80)
+                .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 3)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("botania")) STELLAR_FORGE_RECIPES.recipeBuilder(CoreRecipes.id("mana4"))
+                .notConsumable(new net.minecraft.world.item.ItemStack(CoreRecipes.modItem("botania:entropinnyum"), 4))
+                .notConsumable(CoreRecipes.modItem("botania:alfheim_portal"))
+                .inputItems(Items.BREAD.asItem())
+                .chancedOutput(GTOMaterials.Mana.getFluid(LIQUID, 7200), 7000)
+                .EUt(69)
+                .MANAt(-420)
+                .addData(GTORecipeDataKeys.STELLAR_CONTAINMENT_TIER, 1)
+                .save(CoreRecipes.output());
     }
 }

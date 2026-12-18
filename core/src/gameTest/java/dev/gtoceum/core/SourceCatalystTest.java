@@ -102,11 +102,12 @@ final class SourceCatalystTest {
         assertFluid(helper, RecipeHelper.getInputFluids(embryo), RemnantErosionActivate.getFluid(), 500);
         helper.assertTrue(RecipeHelper.getOutputItems(embryo).getFirst().is(REMNANT_EROSION_CATALYST_EMBRYO.asItem()),
                 "The chemical reactor makes the Remnant Erosion Catalyst Embryo");
+        boolean refining = dev.gtoceum.core.api.recipe.CoreRecipes.hasMods("botania", "masterfulbotany");
         for (String path : List.of("isostatic_pressing/recycle_soul_thought_catalyst_core",
                 "mixer/recycle_star_vein_catalyst", "chemical_reactor/recycle_remnant_erosion_catalyst"))
-            helper.assertTrue(helper.getLevel().getServer().getRecipeManager()
-                    .byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path))).isEmpty(),
-                    "Recycling waits for the refining line that yields its inputs: " + path);
+            helper.assertValueEqual(helper.getLevel().getServer().getRecipeManager()
+                    .byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path))).isPresent(), refining,
+                    "Recycling comes with the refining line that yields its inputs: " + path);
     }
 
     private static GTRecipe recipe(GameTestHelper helper, String path) {

@@ -80,6 +80,7 @@ import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.machine.mana.MagicMachinesTest;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class PortSmokeTest {
@@ -97,6 +98,15 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("alchemy_cauldron"), AlchemyTest::check);
             tests.register(GtoceumCore.id("mana_condenser"), ManaCondenserTest::check);
             tests.register(GtoceumCore.id("botania_pack"), BotaniaPackTest::check);
+            tests.register(GtoceumCore.id("magic_smelter"), packOnly(MagicMachinesTest::smelter));
+            tests.register(GtoceumCore.id("magic_alchemy"), packOnly(MagicMachinesTest::alchemy));
+            tests.register(GtoceumCore.id("magic_distributor"), packOnly(MagicMachinesTest::distributor));
+            tests.register(GtoceumCore.id("magic_tank"), packOnly(MagicMachinesTest::tank));
+            tests.register(GtoceumCore.id("magic_greenhouse"), packOnly(MagicMachinesTest::greenhouse));
+            tests.register(GtoceumCore.id("magic_garden"), packOnly(MagicMachinesTest::garden));
+            tests.register(GtoceumCore.id("magic_stations"), packOnly(MagicMachinesTest::stations));
+            tests.register(GtoceumCore.id("magic_crusher"), packOnly(MagicMachinesTest::crusher));
+            tests.register(GtoceumCore.id("magic_chamber"), packOnly(MagicMachinesTest::chamber));
             tests.register(GtoceumCore.id("laureril_infusion"), LaurerilTest::check);
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {
                 if (Boolean.getBoolean("gtoceum.smoke.reload")) WellOfWisdomTest.check(helper);
@@ -121,6 +131,13 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipe_types"), PortSmokeTest::checkRecipeTypes);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipes"), PortSmokeTest::checkRecipes);
         });
+    }
+
+    private static java.util.function.Consumer<GameTestHelper> packOnly(java.util.function.Consumer<GameTestHelper> test) {
+        return helper -> {
+            if (Boolean.getBoolean("gtoceum.smoke.reload")) test.accept(helper);
+            else helper.succeed();
+        };
     }
 
     private static void checkProfile(GameTestHelper helper) {

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 41 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 40 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -3372,6 +3372,16 @@ final class Assembler {
                 .EUt(480)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("botania")) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lens_housing"))
+                .inputItems(GTMachines.HULL[GTValues.EV].asItem())
+                .inputItems(CoreRecipes.modItem("botania:clip"), 8)
+                .inputItems(GTItems.COVER_ACTIVITY_DETECTOR_ADVANCED)
+                .inputItems(GTItems.ROBOT_ARM_IV, 4)
+                .outputItems(GTOMachines.LENS_HOUSING.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .duration(200)
+                .EUt(1920)
+                .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ph_sensor"))
                 .inputItems(GTMachines.HULL[GTValues.EV].asItem())

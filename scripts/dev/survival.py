@@ -66,7 +66,9 @@ def build(dev=False):
     source('logs', [MC + tree + '_log' for tree in trees], OW, GT + 'flint_axe')
     vanilla('bees', 'honey_bottle', OW, MC + 'glass_bottle')
     vanilla('farming', 'wheat carrot potato beetroot beetroot_seeds melon_slice egg', OW)
-    vanilla('shearing', 'honeycomb vine fern large_fern tall_grass', OW, MC + 'shears')
+    vanilla('shearing', 'honeycomb vine fern large_fern tall_grass azalea_leaves flowering_azalea_leaves mangrove_leaves', OW, MC + 'shears')
+    vanilla('lush_caves', 'big_dripleaf', OW)
+    vanilla('frogs', 'ochre_froglight verdant_froglight pearlescent_froglight', OW, NETHER)
     vanilla('snow', 'snowball', OW, GT + 'flint_shovel')
     vanilla('animals', 'feather leather rabbit_hide white_wool ink_sac chicken beef porkchop mutton '
             'cod salmon pufferfish tropical_fish rabbit rabbit_foot', OW)
@@ -84,8 +86,11 @@ def build(dev=False):
     vanilla('deep_mining', 'raw_gold redstone lapis_lazuli diamond emerald', OW, MC + 'iron_pickaxe')
     source('chests', [GT + 'copper_coin'], OW)
     vanilla('ancient_city', 'echo_shard', OW, MC + 'iron_pickaxe')
-    vanilla('silk_touch', 'ice packed_ice blue_ice grass_block sculk_catalyst sculk sculk_sensor sculk_shrieker', OW, 'source/silk_touch')
+    vanilla('silk_touch', 'ice packed_ice blue_ice grass_block iron_ore sculk_catalyst sculk sculk_sensor sculk_shrieker', OW, 'source/silk_touch')
     source('enchanting', ['source/silk_touch'], MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'diamond_pickaxe')
+    # Table enchantments go on books, and Overworld loot holds the two vanilla curses. Ingredients that ask for one
+    # enchantment share this item ID.
+    source('enchanted_books', [MC + 'enchanted_book'], OW, MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'book')
     source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
     if 'ars_nouveau:blue_archwood_log' in graph['items']:
         # Ars adds a mixed archwood feature to Overworld biomes. A log from each tree is enough.
@@ -93,13 +98,32 @@ def build(dev=False):
         # Guardian drops its horn, wing or spike.
         source('sourceberry', ['ars_nouveau:sourceberry_bush'], OW)
         source('wilden_dens', group('ars_nouveau:', 'wilden_horn wilden_wing wilden_spike'), OW, GT + 'flint_sword')
+        # The Summon Wilden ritual calls the Chimera when fed one of each drop. The Chimera always drops its tribute.
+        source('wilden_chimera', ['ars_nouveau:wilden_tribute'], OW, 'ars_nouveau:ritual_brazier',
+               'ars_nouveau:ritual_wilden_summon', *group('ars_nouveau:', 'wilden_horn wilden_wing wilden_spike'),
+               MC + 'diamond_sword', MC + 'diamond_chestplate')
+        # Wild creatures leave their shards for a gold nugget, a Wilden drop or a tree grown beside them. A Shady
+        # Wizard sells Wixie Shards, which a dispelled Witch leaves too.
+        source('starbuncle', ['ars_nouveau:starbuncle_shards'], OW, MC + 'gold_nugget')
+        source('drygmy', ['ars_nouveau:drygmy_shard'], OW, 'ars_nouveau:wilden_horn')
+        source('whirlisprig', ['ars_nouveau:whirlisprig_shards'], OW, MC + 'oak_sapling')
+        source('shady_wizard', ['ars_nouveau:wixie_shards'], OW, MC + 'emerald')
+        source('disintegration', group('ars_nouveau:', 'experience_gem greater_experience_gem'), OW,
+               'ars_nouveau:ritual_brazier', 'ars_nouveau:ritual_disintegration')
+        archwood = ['ars_nouveau:' + color + '_archwood_' for color in 'blue green red purple'.split()]
+        source('archwood_leaves', [tree + part for tree in archwood for part in ('leaves', 'sapling')], OW, MC + 'shears')
         source('archwood', group('ars_nouveau:', 'blue_archwood_log green_archwood_log red_archwood_log '
                      'purple_archwood_log'), OW, GT + 'flint_axe')
     if 'botania:fertilizer' in graph['items']:
         # The recipe export carries the native apothecary, daisy, infusion, altar and terra plate inputs.
         # Fertilizer and Endoflame fuel are repeatable activities rather than recipe serializers.
-        source('botania_flowers', group('botania:', 'white_mystical_flower brown_mystical_flower '
-               'red_mystical_flower light_gray_mystical_flower'), OW, 'botania:fertilizer')
+        # Floral Fertilizer grows a random colour out of all sixteen.
+        source('botania_flowers', ['botania:' + color + '_mystical_flower' for color in
+               'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red '
+               'black'.split()], OW, 'botania:fertilizer')
+        source('tall_flowers', ['botania:' + color + '_double_flower' for color in
+               'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red '
+               'black'.split()], 'botania:white_mystical_flower', MC + 'bone_meal')
         source('botania_endoflame', ['source/botania_mana'], 'botania:endoflame', 'botania:mana_spreader',
                'botania:mana_pool', 'source/furnace_fuel')
         # Throwing items through the native gateway does not travel to the Alfheim dimension.
@@ -127,6 +151,11 @@ def build(dev=False):
         graph['stations'][fill] = [['masterfulbotany:yggdrasil_branch'], ['source/botania_mana']]
         graph['quantities'][fill] = [1]
         graph['craftingYields'][fill] = 1
+        # A Wither Aconite drains the star it is fed. Gaia II drops the tablet for a player who drank from the horn.
+        source('wither_aconite', ['masterfulbotany:faded_nether_star'], 'masterfulbotany:wither_aconite', MC + 'nether_star')
+        source('gaia_guardian_ii', ['masterfulbotany:fimbultyr_tablet'], OW, 'masterfulbotany:gjallar_horn_full',
+               'botania:gaia_ingot', MC + 'beacon', MC + 'iron_block', 'botania:gaia_pylon', MC + 'diamond_sword',
+               MC + 'diamond_chestplate')
     for name in ('water', 'lava'):
         source(name, ['fluid/' + MC + name, MC + name + '_bucket'], OW, MC + 'bucket')
     source('portal', [MC + 'obsidian'], MC + 'diamond_pickaxe', 'fluid/minecraft:water', 'fluid/minecraft:lava')
@@ -164,8 +193,11 @@ def build(dev=False):
     # Apothic Spawners' Capturing enchantment. Limit the source to the ordinary Overworld mobs
     # named by extraction and heart recipes, excluding bosses and blacklisted species.
     source('capturing', [MC + mob + '_spawn_egg' for mob in
-                         'chicken cow goat parrot phantom sheep witch'.split()],
+                         'bee chicken cow goat parrot phantom sheep witch'.split()],
            OW, MC + 'enchanting_table', MC + 'lapis_lazuli')
+    if 'ars_nouveau:wilden_hunter_se' in graph['items']:
+        source('capturing_wilden', group('ars_nouveau:', 'wilden_hunter_se wilden_guardian_se wilden_stalker_se'),
+               'ars_nouveau:wilden_horn', MC + 'enchanting_table', MC + 'lapis_lazuli')
     # Natural Overworld meteorites are disabled. The seven brush rewards are alternatives in a
     # repeatable Ancient World loot table. Access requires the complete 3x3 reactor.
     source('ancient', ['visit/' + CORE + 'ancient_world'], OW, CORE + 'ancient_reactor_core',
@@ -644,6 +676,18 @@ def verify(graph):
                 'terrasteel_ingot alfsteel_ingot gaiasteel_ingot gaia_ingot aerialite_ingot thaumium_ingot nether_star '
                 'the_universe enriched_naquadah_trinium_europium_duranide ruthenium_trinium_americium_neutronate '
                 'black_eye nether_eye old_eye rogue_eye cursed_eye guardian_eye magical_eye').split()], completed)
+        if {'ars_nouveau:source_jar', 'extrabotany:spirit_fuel', 'masterfulbotany:mana_infuser'} <= graph['items']:
+            require_keys('Magic inputs', [key for key in MAGIC if key != CORE + 'unstable_gaia_soul'], base)
+            require_keys('Larger mana machines', group(CORE, 'mana_alloy_blast_smelter rune_engraving_chamber '
+                         'large_alchemical_device base_mana_distributor advanced_mana_distributor mana_greenhouse '
+                         'mana_garden super_mana_tank celestial_condenser lv_mana_extract_hatch luv_mana_extract_hatch '
+                         'luv_mana_input_hatch luv_mana_output_hatch zpm_mana_machine_hull large_crusher '
+                         'heretical_mechanical_casing'), base)
+            require_keys('Mana stations', group(CORE, 'pure_daisy mana_pool petal_apothecary runic_altar terra_plate '
+                         'pedestal imbuement_chamber enchanting_apparatus'), base)
+            require_keys('Mana station jobs', ['mana_pool/mana_quartz', 'mana_pool/quartz_dupe', 'terra_plate/gaiasteel_ingot',
+                         'petal_apothecary/colorful_mystical_flower', 'digestion_treatment/regenerated_star_vein_active'],
+                         completed)
         if CORE + 'ancient_reactor_core' in graph['items']:
             require_keys('Ancient World leyline byproducts', group(CORE, 'source_spirit_debris holy_root_mycelium '
                          'star_debris_sand vein_blood_mucus soul_shadow_dust consciousness_thread '

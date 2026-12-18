@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -733,6 +733,17 @@ final class Incubator {
                 .EUt(480)
                 .duration(200)
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("botania")) INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("spider_eye"))
+                .chancedInput(new ItemStack(Items.SPIDER_EYE.asItem()), 4000)
+                .inputItems(GTItems.STEM_CELLS)
+                .inputItems(CoreRecipes.modItem("botania:mutated_seeds"), 4)
+                .outputItems(Items.SPIDER_EYE.asItem(), 64)
+                .inputFluids(GTOMaterials.BiohmediumSterilized, 50)
+                .inputFluids(GTOMaterials.BloodCells, 100)
+                .outputFluids(GTOMaterials.AnimalCells.getFluid(400))
+                .EUt(1920)
+                .duration(400)
                 .save(CoreRecipes.output());
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("dopamine"))
                 .chance(2000).inputItems(GTOItems.CEREBRUM.asItem(), 32).chance(ChanceLogic.getMaxChancedValue())

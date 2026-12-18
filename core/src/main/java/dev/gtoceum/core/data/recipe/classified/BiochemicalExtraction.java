@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -93,8 +92,26 @@ final class BiochemicalExtraction {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("ars_nouveau")) BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("wilden_horn"))
+                .notConsumable(CoreRecipes.modItem("ars_nouveau:wilden_hunter_se"))
+                .outputItems(CoreRecipes.modItem("ars_nouveau:wilden_horn"))
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("ars_nouveau")) BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("wilden_spike"))
+                .notConsumable(CoreRecipes.modItem("ars_nouveau:wilden_guardian_se"))
+                .outputItems(CoreRecipes.modItem("ars_nouveau:wilden_spike"))
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("ars_nouveau")) BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("wilden_wing"))
+                .notConsumable(CoreRecipes.modItem("ars_nouveau:wilden_stalker_se"))
+                .outputItems(CoreRecipes.modItem("ars_nouveau:wilden_wing"))
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         BIOCHEMICAL_EXTRACTION_RECIPES.recipeBuilder(CoreRecipes.id("egg"))
                 .notConsumable(Items.CHICKEN_SPAWN_EGG.asItem())

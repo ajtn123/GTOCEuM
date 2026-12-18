@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 16 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 8 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -816,13 +816,32 @@ final class Greenhouse {
 
 
 
+        if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "sourceberry_bush", null, 8);
+        if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "magebloom", "magebloom_crop", 4);
     }
 
     private static void add(String mod, String output, @Nullable String input, int count) {
         ItemStack stack1 = new ItemStack(RegistriesUtils.getItem(mod, output), count);
         ItemStack stack2 = input == null ? stack1.copyWithCount(1) : new ItemStack(RegistriesUtils.getItem(mod, input));
+        GTRecipeBuilder builder = GREENHOUSE_RECIPES.recipeBuilder(CoreRecipes.id(output))
+                .notConsumable(stack2)
+                .circuitMeta(1)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputItems(stack1)
+                .duration(1200);
 
+        builder.EUt(30);
+        builder.save(CoreRecipes.output());
 
+        builder = GREENHOUSE_RECIPES.recipeBuilder(CoreRecipes.id(output + "_fertilizer"))
+                .notConsumable(stack2)
+                .inputItems(GTItems.FERTILIZER, 4)
+                .circuitMeta(2)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputItems(stack1.copyWithCount(count << 1))
+                .duration(400);
 
+        builder.EUt(60);
+        builder.save(CoreRecipes.output());
     }
 }

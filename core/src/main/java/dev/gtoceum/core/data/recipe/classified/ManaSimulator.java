@@ -8,10 +8,10 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 10 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
 
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -34,14 +34,85 @@ public final class ManaSimulator {
     public static final int BUFF_FACTOR = 8;
 
     public static void init() {
+        if (!CoreRecipes.hasMods("botania", "masterfulbotany")) return;
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("thermalily"))
+                .notConsumable(CoreRecipes.modItem("botania:thermalily"))
+                .inputFluids(new FluidStack(Fluids.LAVA, 1000))
+                .duration(900)
+                .EUt(VA[MV])
+                .MANAt(-20 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("rosa_arcana"))
+                .notConsumable(CoreRecipes.modItem("botania:rosa_arcana"))
+                .inputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 1000))
+                .EUt(VA[MV])
+                .duration(1000)
+                .MANAt(-50 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("munchdew"))
+                .notConsumable(CoreRecipes.modItem("botania:munchdew"))
+                .inputItems(LEAVES, 4)
+                .EUt(VA[MV])
+                .duration(20)
+                .MANAt(-32 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("wither_aconite_nether_star"))
+                .notConsumable(CoreRecipes.modItem("masterfulbotany:wither_aconite"))
+                .inputItems(Items.NETHER_STAR, 1)
+                .EUt(VA[MV])
+                .duration(500)
+                .MANAt(-2500 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("wither_aconite_quantum_star"))
+                .notConsumable(CoreRecipes.modItem("masterfulbotany:wither_aconite"))
+                .inputItems(GTItems.QUANTUM_STAR, 1)
+                .EUt(VA[MV])
+                .duration(500)
+                .MANAt(-5000 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("wither_aconite_gravi_star"))
+                .notConsumable(CoreRecipes.modItem("masterfulbotany:wither_aconite"))
+                .inputItems(GTItems.GRAVI_STAR, 1)
+                .EUt(VA[MV])
+                .duration(1000)
+                .MANAt(-50000 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("wither_aconite_unstable_star"))
+                .notConsumable(CoreRecipes.modItem("masterfulbotany:wither_aconite"))
+                .inputItems(GTOItems.UNSTABLE_STAR, 1)
+                .EUt(VA[MV])
+                .duration(1500)
+                .MANAt(-2500000 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("wither_aconite_nuclear_star"))
+                .notConsumable(CoreRecipes.modItem("masterfulbotany:wither_aconite"))
+                .inputItems(GTOItems.NUCLEAR_STAR, 1)
+                .EUt(VA[MV])
+                .duration(6000)
+                .MANAt(-50000000 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("kekimurus_cake"))
+                .notConsumable(CoreRecipes.modItem("botania:kekimurus"))
+                .inputItems(Items.CAKE, 1)
+                .EUt(VA[MV])
+                .duration(70)
+                .MANAt(-100 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
 
+        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("kekimurus_pies"))
+                .notConsumable(CoreRecipes.modItem("botania:kekimurus"))
+                .inputItems(net.minecraft.tags.ItemTags.create(net.minecraft.resources.Identifier.parse("farmersdelight:pies")))
+                .EUt(VA[MV])
+                .duration(40)
+                .MANAt(-100 * BUFF_FACTOR)
+                .save(CoreRecipes.output());
     }
 }

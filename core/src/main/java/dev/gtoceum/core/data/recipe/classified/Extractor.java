@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -159,6 +159,18 @@ final class Extractor {
                 .save(CoreRecipes.output());
 
 
+        if (CoreRecipes.hasMods("ars_nouveau")) EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("xp_jueice"))
+                .inputItems(CoreRecipes.modItem("ars_nouveau:experience_gem"))
+                .outputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:xp_juice"), (int) (60)))
+                .EUt(12)
+                .duration(30)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("ars_nouveau")) EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("xp_juice1e"))
+                .inputItems(CoreRecipes.modItem("ars_nouveau:greater_experience_gem"))
+                .outputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:xp_juice"), (int) (240)))
+                .EUt(12)
+                .duration(120)
+                .save(CoreRecipes.output());
     }
 }

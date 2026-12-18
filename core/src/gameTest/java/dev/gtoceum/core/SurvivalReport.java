@@ -61,6 +61,9 @@ import static dev.gtoceum.core.SupplyAudit.*;
 
 /** Supplement the core-only regression report with actual native producers and world-specific gates. */
 final class SurvivalReport {
+    /** The recipe types that only single-block mana stations run. */
+    private static final Set<String> STATIONS = Set.of("pure_daisy", "mana_pool", "petal_apothecary", "runic_altar",
+            "terra_plate", "pedestal", "imbuement_chamber", "enchanting_apparatus");
     private final List<Edge> recipes = new ArrayList<>();
     private final Map<String, Requirements> requirements = new TreeMap<>();
     private final Map<String, Integer> yields = new TreeMap<>();
@@ -144,10 +147,18 @@ final class SurvivalReport {
                 if (condition instanceof HeatCondition hot) {
                     if (hot.isReverse()) require(path, "source/cold_contact");
                     else if (gt.getType() == dev.gtoceum.core.common.data.GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get()) {
-                        require(path, "fluid/minecraft:lava");
-                        if (hot.threshold() > 850) require(path, "gtoceum_core:advanced_heat_hatch");
-                        else stations.computeIfAbsent(path, ignored -> new ArrayList<>())
-                                .add(Set.of("gtoceum_core:heat_hatch", "gtoceum_core:advanced_heat_hatch"));
+                        // A bath of any fluid hot enough heats the hatch. The Large Alchemical Device heats itself.
+                        var baths = new TreeSet<String>(Set.of("gtoceum_core:large_alchemical_device"));
+                        for (var fluid : BuiltInRegistries.FLUID) {
+                            if (fluid.getFluidType().getTemperature() >= hot.threshold() && fluid.isSource(fluid.defaultFluidState()))
+                                baths.add("fluid/" + BuiltInRegistries.FLUID.getKey(fluid));
+                        }
+                        var hatches = new TreeSet<String>(Set.of("gtoceum_core:advanced_heat_hatch",
+                                "gtoceum_core:large_alchemical_device"));
+                        if (hot.threshold() <= 850) hatches.add("gtoceum_core:heat_hatch");
+                        var needs = stations.computeIfAbsent(path, ignored -> new ArrayList<>());
+                        needs.add(baths);
+                        needs.add(hatches);
                     } else require(path, hot.threshold() > 800 ? "source/electric_heater" : "source/heater");
                 }
                 if (condition instanceof BeamCondition && !condition.isReverse()) require(path, "source/beam");
@@ -183,6 +194,25 @@ final class SurvivalReport {
                 require(path, "gtceu:lv_output_hatch");
                 if (!gt.getOutputContents(ItemRecipeCapability.CAP).isEmpty()) require(path, "gtceu:lv_output_bus");
                 require(path, "gtoceum_core:manasteel_casing");
+            }
+            if (STATIONS.contains(path.substring(path.indexOf(':') + 1, path.indexOf('/')))) require(path, "source/botania_mana");
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.RUNE_ENGRAVING_RECIPES.get()) {
+                require(path, "source/botania_mana");
+                require(path, "gtoceum_core:mv_mana_input_hatch");
+                require(path, "gtceu:mv_input_bus");
+                require(path, "gtceu:lv_input_hatch");
+                require(path, "gtceu:lv_output_bus");
+                for (String block : List.of("gtoceum_core:alfsteel_casing", "gtoceum_core:spell_prism_casing",
+                        "gtoceum_core:original_bronze_casing", "gtoceum_core:source_fiber_mechanical_casing",
+                        "gtoceum_core:infused_gold_casing", "botania:corporea_block", "gtceu:opal_block",
+                        "botania:mana_glass", "ars_nouveau:source_gem_block", "gtceu:olivine_block", "botania:elf_glass",
+                        "botania:bifrost_perm")) require(path, block);
+            }
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.CELESTIAL_CONDENSER_RECIPES.get()) {
+                for (String light : List.of("solaris", "lunara")) {
+                    if (gt.data.getIntOr(light, 0) > 0) require(path, "visit/minecraft:overworld");
+                }
+                if (gt.data.getIntOr("voidflux", 0) > 0) require(path, "visit/minecraft:the_end");
             }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES.get()) {
                 require(path, "source/botania_mana");
