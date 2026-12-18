@@ -160,17 +160,30 @@ final class ManaPortTest {
             helper.assertValueEqual(absorberMana.getStored(), roundTrip, "Absorber receives the full native mana burst");
             absorber.setWorkingEnabled(true);
         });
+        var crystals = new java.util.ArrayList<net.minecraft.world.entity.boss.enderdragon.EndCrystal>(1);
         helper.runAfterDelay(20, () -> {
             helper.assertValueEqual(absorberMana.getStored(), roundTrip, "No conversion without the End Crystal catalyst");
             helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No EU without the catalyst");
             helper.setBlock(new BlockPos(2, 2, 3), Blocks.OBSIDIAN);
-            helper.spawn(EntityType.END_CRYSTAL, 2.5f, 3f, 3.5f);
+            crystals.add(helper.spawn(EntityType.END_CRYSTAL, 2.5f, 3f, 3.5f));
         });
         helper.runAfterDelay(45, () -> {
             helper.assertValueEqual(receiver.getCurrentMana(), (int) roundTrip, "Mana to EU and back conserves the balance");
             helper.assertValueEqual(charge.getEnergyStored(), 0L, "No stray EU in the generator");
             helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No stray EU in the absorber");
             helper.assertValueEqual(absorberMana.getStored(), 0L, "No stray mana in the absorber");
+            level.setBlockAndUpdate(generator.getBlockPos(), Blocks.AIR.defaultBlockState());
+            absorberMana.insert(roundTrip, false);
+        });
+        helper.runAfterDelay(52, () -> {
+            helper.assertValueEqual(absorberMana.getStored(), 0L, "Absorber consumes the isolated 160-mana charge");
+            helper.assertValueEqual(absorberEnergy.getEnergyStored(), roundTrip, "160 mana alone yields exactly 160 EU");
+            crystals.getFirst().discard();
+            absorberMana.insert(32, false);
+        });
+        helper.runAfterDelay(56, () -> {
+            helper.assertValueEqual(absorberMana.getStored(), 32L, "A discarded crystal cannot fuel the cached absorber");
+            helper.assertValueEqual(absorberEnergy.getEnergyStored(), roundTrip, "No EU after removing the crystal");
             helper.succeed();
         });
     }

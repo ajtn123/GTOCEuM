@@ -16,11 +16,14 @@ import net.neoforged.fml.ModList;
 
 /** Fixed 1:1 transfer; there is no voltage overclock or rounding on a partial fill. */
 public final class ManaEnergyConverter extends TieredMachine implements IControllable {
+    private static final int CRYSTAL_CHECK_INTERVAL = 20;
     private final boolean generatesMana;
     private final long rate;
     private final NotifiableEnergyContainer energy;
     private final NotifiableManaContainer mana;
     @SaveField private boolean enabled;
+    private long nextCrystalCheck;
+    private EndCrystal crystal;
 
     public ManaEnergyConverter(BlockEntityCreationInfo info, int tier, boolean generatesMana) {
         super(info, tier);
@@ -48,17 +51,31 @@ public final class ManaEnergyConverter extends TieredMachine implements IControl
         if (generatesMana) {
             long accepted = mana.insert(Math.min(rate, energy.getEnergyStored()), true);
             mana.insert(energy.removeEnergy(accepted), false);
-        } else if (!getLevel().getEntitiesOfClass(EndCrystal.class,
-                new AABB(getBlockPos().above()).expandTowards(0, 1, 0)).isEmpty()) {
+        } else if (mana.getStored() > 0 && energy.getEnergyCanBeInserted() > 0 && hasCrystal()) {
             long withdrawn = mana.extract(Math.min(rate, energy.getEnergyCanBeInserted()), false);
             energy.addEnergy(withdrawn);
         }
+    }
+
+    private boolean hasCrystal() {
+        var level = getLevel();
+        long tick = level.getGameTime();
+        var area = new AABB(getBlockPos().above()).expandTowards(0, 1, 0);
+        if (tick >= nextCrystalCheck) {
+            nextCrystalCheck = tick + CRYSTAL_CHECK_INTERVAL;
+            crystal = level.getEntitiesOfClass(EndCrystal.class, area).stream().findFirst().orElse(null);
+        }
+        return crystal != null && crystal.isAlive() && crystal.getBoundingBox().intersects(area);
     }
 
     @Override public boolean isWorkingEnabled() { return enabled; }
 
     @Override
     public void setWorkingEnabled(boolean enabled) {
+        if (enabled != this.enabled) {
+            nextCrystalCheck = 0;
+            crystal = null;
+        }
         this.enabled = enabled;
         setChanged();
     }
