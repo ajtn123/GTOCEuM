@@ -93,7 +93,7 @@ Both are native Extra Botany ingots that GregTech then processes into plates and
 2. **Orichalcos.** The native Runic Altar combines the Hero Medal, Mashed Gilded Potato, two Gaia ingots and four Gaia Spirits (150,000 mana). This keeps Orichalcos behind the Guardian and Ego.
 3. **Aerialite.** Use a glass bottle in the End, away from dragon's breath, to collect Ender Air. The native Terrestrial Agglomeration Plate combines it with Dragonstone and a Phantom Membrane (500,000 mana).
 
-Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates. The remaining 51 magic jobs wait on Gaiasteel, Flowing Ciphers or the Magebloom carbon fiber.
+Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates. The remaining 51 magic jobs wait on Gaiasteel, Flowing Ciphers or the Magebloom carbon fiber. Flowing Ciphers needs a 1,600 K Alchemy Cauldron, hotter than the lava bath, and feeds only the Gaia-core ore processors; it belongs with the Stage 5 heat work. Nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes, so that gap is an upstream dead end.
 
 ## The nine scenario inputs
 
