@@ -38,6 +38,14 @@ For direct conversion, craft the LV **Mana-to-Source Converter** from a Mana Hul
 
 Neither compact magic controller accepts the Overclock or Acceleration Hatch. Before enabling either hatch on a mana-capable controller, guard `OverclockPartMachine` and `AccelerateHatchPartMachine` with `ManaRecipeCapability.hasTickMana`, as in `ProductionModifiers`, so changing duration cannot change the integral tick-mana cost or yield.
 
+## AE2 mana storage and processing
+
+- Craft a **Mana Storage Cell** (1k–256k) with the matching AE2 storage component, Mana Powder, glass, redstone and iron. Mana is a single AE2 key, `gtoceum_core:mana`, at 500 mana per byte. The 1k cell holds 511,500 mana after its one byte of type overhead. It does not store Source or items.
+- An ME Import Bus can drain a native Botania Mana Pool or a GT Mana Output Hatch; an Export Bus can fill a pool or a GT Mana Input Hatch. Set the filter to Mana, not Mana Powder. A Storage Bus on a pool makes its existing balance available without copying it to a cell. If two Storage Buses on one grid face the same pool or hatch, only one active face mounts its mana. Use either a Storage Bus or an Import/Export Bus to exchange mana with that block on the same grid, not both.
+- A standard or tiered ME Interface (block or part) accepts Botania mana into its slots, then forwards unconfigured stock to the grid. Configure Mana stock to make stored mana available to Botania receivers that can pull from a nearby pool, such as spreaders. A GT Mana Output Hatch facing the interface can also fill it directly. There is no separate wireless ME Mana Interface in this stage.
+- An AE2 **processing** pattern can use the Mana key as an input. A Pattern Provider facing a GT Mana Input Hatch can dispatch that input from the cell. Supply other ingredients to the machine separately; the mana hatch itself only accepts mana. This is not a shapeless/crafting-table pattern and does not grant free mana to AE2.
+- The existing **Acceleration Card (V)** uses four ordinary Acceleration Cards and a UEV circuit, as in the reference. It does not consume mana. The no-grant survival check verifies both this card and the starter ME mana network independently of the deferred Gaia and Alfheim routes.
+
 ## The nine scenario inputs
 
 The initial audit used nine scenario inputs. Three now have demonstrated routes with no grants: Terrasteel, Well of Wisdom water and Laureril. The current ungranted route reaches 163 of 359 core assembly jobs, 141 research nodes and 111 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 189 further magic jobs blocked.

@@ -153,6 +153,9 @@ def build(dev=False):
     source('sky_stone', ['ae2:sky_stone_block'], 'visit/' + CORE + 'ancient_world', MC + 'diamond_pickaxe')
     source('vibration', ['source/ae_power'], 'ae2:vibration_chamber', 'source/furnace_fuel')
     source('me_supply', ['source/ae_power'], CORE + 'me_grid_supply', 'source/power')
+    if 'botania:mana_pool' in graph['items']:
+        source('me_mana_storage', ['source/me_mana'], 'source/botania_mana', 'source/ae_power',
+               'ae2:drive', 'ae2:import_bus', 'ae2:export_bus', 'ae2:storage_bus', CORE + 'mana_storage_cell_1k')
     # The condenser operates outside the recipe manager. Reserve its component for repeat use.
     for product, size, units in [('singularity', '64k', 256_000), ('matter_ball', '1k', 256)]:
         condense = 'activity/condense_' + product
@@ -595,6 +598,8 @@ def verify(graph):
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
     if 'botania:mana_pool' in graph['items']:
+        require_keys('ME mana storage', ['source/me_mana'], base)
+        require_keys('Fifth-tier acceleration card', [CORE + 'speed_card_v'], base)
         require_keys('Starter mana infrastructure', group(CORE, 'ulv_mana_generator lv_mana_generator '
                      'lv_mana_machine_hull lv_mana_input_hatch lv_mana_output_hatch lv_primitive_magic_energy '
                      'mv_mana_generator mv_mana_input_hatch mv_mana_output_hatch'), base)
