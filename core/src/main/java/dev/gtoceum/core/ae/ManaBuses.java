@@ -21,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.LoggerFactory;
 import velrondevs.botania.api.BotaniaCapabilities;
 import velrondevs.botania.api.mana.ManaReceiver;
 import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
@@ -28,6 +29,7 @@ import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 /** Bridges only receivers whose exact debit and credit semantics are known. */
 record ManaBuses(ServerLevel level, BlockPos target, Direction face)
         implements StackImportStrategy, StackExportStrategy, ExternalStorageStrategy {
+    private static final org.slf4j.Logger LOG = LoggerFactory.getLogger(ManaBuses.class);
     private static final ManaKey KEY = ManaKey.INSTANCE;
 
     private @Nullable ManaReceiver receiver() {
@@ -52,7 +54,7 @@ record ManaBuses(ServerLevel level, BlockPos target, Direction face)
     private @Nullable Direction storageFace(@Nullable IGrid grid) {
         if (grid == null) return null;
         for (var side : Direction.values()) {
-            if (part(side) instanceof StorageBusPart bus && bus.isActive()) {
+            if (part(side) instanceof StorageBusPart bus && bus.isActive() && bus.partitionAllows(KEY)) {
                 var node = bus.getGridNode();
                 if (node != null && node.getGrid() == grid) return side;
             }
@@ -94,7 +96,14 @@ record ManaBuses(ServerLevel level, BlockPos target, Direction face)
         if (fit == 0) return 0;
         long debited = StorageHelper.poweredExtraction(context.getEnergySource(), inventory, key, fit, source);
         long inserted = insert(to, debited, false);
-        if (inserted < debited) inventory.insert(key, debited - inserted, Actionable.MODULATE, source);
+        if (inserted < debited) {
+            long leftover = debited - inserted;
+            leftover -= inventory.insert(key, leftover, Actionable.MODULATE, source);
+            if (leftover > 0) {
+                LOG.error("Mana export to {} in {}: target refused transfer and network refund failed for {} mana",
+                        target, level.dimension().identifier(), leftover);
+            }
+        }
         return inserted;
     }
 
