@@ -2,6 +2,7 @@
 package dev.gtoceum.core.ae;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,7 +18,9 @@ import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
@@ -57,10 +60,12 @@ public final class EarlyStorageTest {
     private final DriveBlockEntity drive;
     private final ItemStack brush = new ItemStack(Items.BRUSH);
     private int brushed, mined;
+    private final Set<Material> missingLeylineOres = new HashSet<>(Set.of(GTOMaterials.OriginCoreCrystal.get(),
+            GTOMaterials.StarBloodCrystal.get(), GTOMaterials.SoulJadeCrystal.get(), GTOMaterials.RemnantSpiritStone.get()));
 
     public static Runnable prepare(MinecraftServer server) {
         var run = server.submit(() -> new EarlyStorageTest(server.overworld())).join();
-        // Spread new terrain across server ticks and stop exploring as soon as both presses have dropped.
+        // Spread new terrain across server ticks and stop exploring once both presses and all four leyline ores are found.
         for (int i = 0; i < 144; i++) {
             int x = i % 12, z = i / 12;
             if (server.submit(() -> run.excavate(x, z)).join()) break;
@@ -134,6 +139,12 @@ public final class EarlyStorageTest {
 
     private boolean excavate(int x, int z) {
         var chunk = ancient.getChunk(x, z);
+        if (!missingLeylineOres.isEmpty()) {
+            chunk.findBlocks(state -> state.getBlock() instanceof OreBlock ore && missingLeylineOres.contains(ore.material),
+                    (pos, state) -> missingLeylineOres.remove(((OreBlock) state.getBlock()).material));
+        }
+        if (mined == 3 && finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
+                && finds.containsKey(AEItems.SILICON_PRESS.asItem())) return missingLeylineOres.isEmpty();
         for (var pos : List.copyOf(chunk.getBlockEntitiesPos())) {
             if (!chunk.getBlockState(pos).is(AEBlocks.SUSPICIOUS_SKY_STONE.block())) continue;
             if (!(chunk.getBlockEntity(pos) instanceof BrushableBlockEntity block))
@@ -154,12 +165,15 @@ public final class EarlyStorageTest {
                 mined++;
             }
             if (mined == 3 && finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
-                    && finds.containsKey(AEItems.SILICON_PRESS.asItem())) return true;
+                    && finds.containsKey(AEItems.SILICON_PRESS.asItem())) return missingLeylineOres.isEmpty();
         }
         return false;
     }
 
     private void returnHome() {
+        if (!missingLeylineOres.isEmpty())
+            throw new IllegalStateException("Missing natural Ancient World leyline ores: " + missingLeylineOres);
+        GtoceumCore.LOGGER.info("Ancient World leyline generated all four materials");
         if (mined < 3 || !finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
                 || !finds.containsKey(AEItems.SILICON_PRESS.asItem()))
             throw new IllegalStateException("Missing press after brushing " + brushed + " stones, found " + finds.keySet());

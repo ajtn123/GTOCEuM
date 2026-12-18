@@ -7,7 +7,7 @@ import sys
 
 from upstream import revision
 from java_source import Outputs
-from space_veins import emit
+from space_veins import data_for_vein, emit
 
 
 def main(source, core):
@@ -17,8 +17,19 @@ def main(source, core):
     hosts = set(re.findall(r'TagPrefix (\w+)_STONE = ore\(', prefix)) - {'SCULK', 'LIVING'}
     ores = defaultdict(set)
     out = Outputs(core, 'port_space_ores')
+    found_leyline = False
+    resources = core / 'src/main/resources'
     for vein in text.split('private static final GTOreDefinition ')[1:]:
         dimensions = re.search(r'dimensionFilter\(dimensions\((.*?)\)\)', vein)
+        if vein.startswith('ANIMA_TREE_LEYLINE '):
+            found_leyline = True
+            if 'ANCIENT_WORLD' not in dimensions[1].split(', '):
+                raise ValueError('Review changed Ancient World leyline dimensions')
+            leyline = re.sub(r'(?<=DikeBlockDefinition\()\w+|(?<=surfaceRock\()\w+',
+                             lambda m: 'GTOMaterials.' + m[0], vein.split(';')[0])
+            dimension = 'gtoceum_core:ancient_world'
+            name, data = data_for_vein(leyline, dimension, dimension)
+            out.json(resources / 'ae_progression/data/gtoceum_core/gtceu/ore_vein/ancient_world' / (name + '.json'), data)
         bodies = set(dimensions[1].split(', ')) & hosts
         # The cheese vein uses Ad Astra blocks directly and has no material ore variants.
         targets = bodies | (set(dimensions[1].split(', ')) & {'BARNARDA_C'})
@@ -33,8 +44,10 @@ def main(source, core):
     if hosts != set(ores):
         raise ValueError(f'Missing planetary ore sets: {hosts - set(ores)}')
 
+    if not found_leyline:
+        raise ValueError('Missing upstream Anima Tree Leyline')
     out.close()
-    print(f'{len(out.written)} planetary vein entries')
+    print(f'{len(out.written) - 1} planetary vein entries and one Ancient World leyline')
     cases = []
     for body, values in sorted(ores.items()):
         names = sorted(values)

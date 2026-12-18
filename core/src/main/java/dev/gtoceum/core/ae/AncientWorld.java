@@ -6,7 +6,10 @@ import java.util.Set;
 import appeng.core.definitions.AEBlocks;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import dev.gtoceum.core.CoreRegistration;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -14,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -24,11 +28,19 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Ancient World deposits. Keep the placement frequency and height in the placed features. */
 public final class AncientWorld extends Feature<NoneFeatureConfiguration> {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("ancient_world"));
+    public static void registerOreLayer() {
+        var id = DIMENSION.identifier();
+        CoreRegistration.REGISTRATE.simple(id.getPath(), GTRegistries.Keys.WORLD_GEN_LAYER,
+                () -> new SimpleWorldGenLayer(id, () -> new TagMatchTest(TagKey.create(Registries.BLOCK,
+                        GtoceumCore.id("ancient_ore_replaceables"))), Set.of(DIMENSION)));
+    }
+
     private final boolean certus;
 
     public AncientWorld(boolean certus) {

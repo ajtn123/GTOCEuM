@@ -51,7 +51,7 @@ def generator(source, low, high):
     return data
 
 
-def emit(out, root, source, bodies):
+def data_for_vein(source, layer, dimension):
     name = re.search(r'create\("(\w+)"', source)[1]
     a, b, density, weight = re.search(
         r'clusterSize\(UniformInt.of\((\d+), (\d+)\)\).density\(([\d.]+)f\).weight\((\d+)\)', source).groups()
@@ -68,12 +68,16 @@ def emit(out, root, source, bodies):
                            'density': float(chance[1]) if chance else 0.2, 'radius': int(radius[1]) if radius else 5,
                            'placement': placement[1].lower() if placement else 'surface'})
     vein = generator(source, int(low), int(high))
+    return name, {'cluster_size': {'type': 'minecraft:uniform', 'min_inclusive': int(a), 'max_inclusive': int(b)},
+                  'density': float(density), 'weight': int(weight), 'discard_chance_on_air_exposure': 0.0,
+                  'layer': layer, 'dimension_filter': [dimension], 'height_range': {'height': height},
+                  'generator': vein, 'indicators': indicators}
+
+
+def emit(out, root, source, bodies):
     for body in sorted(bodies):
         planet = body.lower()
         namespace = 'stellaris' if planet in ('moon', 'mars') else 'stellaris_far_orbits'
         profile = 'mars' if planet == 'mars' else namespace
-        data = {'cluster_size': {'type': 'minecraft:uniform', 'min_inclusive': int(a), 'max_inclusive': int(b)},
-                'density': float(density), 'weight': int(weight), 'discard_chance_on_air_exposure': 0.0,
-                'layer': 'gtoceum_core:' + planet, 'dimension_filter': [namespace + ':' + planet],
-                'height_range': {'height': height}, 'generator': vein, 'indicators': indicators}
+        name, data = data_for_vein(source, 'gtoceum_core:' + planet, namespace + ':' + planet)
         out.json(root / profile / 'data/gtoceum_core/gtceu/ore_vein' / planet / (name + '.json'), data)

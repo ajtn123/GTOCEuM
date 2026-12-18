@@ -252,6 +252,7 @@ public final class GTOTagPrefix {
 
     public static void init() {
         PlanetaryOres.init();
+        dev.gtoceum.core.ae.AncientWorld.registerOreLayer();
     }
 
     /**
