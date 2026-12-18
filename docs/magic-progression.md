@@ -18,7 +18,7 @@ For direct conversion, craft the LV **Mana-to-Source Converter** from a Mana Hul
 
 `verify-pack mana_ports` covers native Botania sparks, Mana Pools, Ars Source Jars, the Mana-to-Source Converter and a block-entity save/load of a charged hatch; `verify-pack mana_conversion` checks the pool → native Mana Spreader → absorber → generator → pool round trip. Run these against the staged pack, since standalone core omits the two magic mods.
 
-**Absorber measurement:** the staged LV test uses a native 160-mana burst to verify the full mana → EU → mana round trip. With the generator disconnected, a separate 160-mana charge yields exactly **160 EU** in the absorber, and removing the crystal stops conversion immediately. The absorber searches for crystals at most once every 20 ticks while it can convert. The upstream `MagicEnergyMachine` credits `tierMana × 20` when `removeMana(tierMana, 20, false)` returns `tierMana`; this suggests a nominal 20:1 ratio, but the actual debit of the pinned GTOLib implementation was not measured in-game.
+**Absorber measurement:** the staged LV test uses a native 160-mana burst to verify the full mana → EU → mana round trip. With the generator disconnected, a separate 160-mana charge yields exactly **160 EU** in the absorber, and removing the crystal stops conversion immediately. The absorber searches for crystals at most once every 20 ticks while it can convert. The 1:1 ratio is intentional: the Mana Generator spends 1 EU per mana, so matching it in the reverse direction prevents the loop from producing extra energy.
 
 ## Laureril and Well of Wisdom
 
