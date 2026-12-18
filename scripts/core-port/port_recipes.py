@@ -1301,6 +1301,12 @@ def finish(p):
                             f'{n} other statement{"s" if n != 1 else ""}' for kind, n in sorted(removed.items(),
                                                                                                   reverse=True))
         header += LEFT_OUT.format(what=what)
+    # Ars imports can outlive recipes removed during the compile-and-prune pass.
+    for registry in ('ItemsRegistry', 'BlockRegistry'):
+        pattern = rf'^import com\.hollingsworth\.arsnouveau\.setup\.registry\.{registry};\n'
+        body = re.sub(pattern, '', p.text, flags=re.M)
+        if body != p.text and not re.search(rf'\b{registry}\b', Source(body).masked):
+            p.text = body
     p.text = header + p.text
     write_changed(p.path, p.text)
 

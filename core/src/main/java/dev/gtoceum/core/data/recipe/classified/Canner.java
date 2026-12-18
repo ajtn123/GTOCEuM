@@ -33,7 +33,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry;
 
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.CANNER_RECIPES;
