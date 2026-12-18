@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.ae;
 
+import appeng.api.behaviors.ContainerItemStrategies;
 import appeng.api.config.Actionable;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.networking.crafting.CalculationStrategy;
@@ -100,7 +101,27 @@ public final class ManaAETest {
 
         var result = AEItemKey.of(Items.STONE);
         var plan = new AtomicReference<Future<ICraftingPlan>>();
-        var requester = IActionSource.ofPlayer(FakePlayerFactory.getMinecraft(level), drive);
+        var player = FakePlayerFactory.getMinecraft(level);
+        var requester = IActionSource.ofPlayer(player, drive);
+        var tablet = BuiltInRegistries.ITEM.getOptional(Identifier.parse("botania:mana_tablet")).orElseThrow()
+                .getDefaultInstance();
+        var emptying = ContainerItemStrategies.getEmptyingAction(tablet);
+        helper.assertTrue(emptying != null && emptying.what() == KEY && emptying.maxAmount() == 0,
+                "An empty mana tablet can set a mana filter through AE2's phantom slots");
+        var manaFilter = new GenericStack(emptying.what(), 1);
+        player.containerMenu.setCarried(tablet);
+        var tabletContext = ContainerItemStrategies.findCarriedContextForKey(KEY, player, player.containerMenu);
+        helper.assertValueEqual(tabletContext.insert(KEY, 29, Actionable.SIMULATE), 29L, "Tablet can simulate filling");
+        helper.assertValueEqual(tablet.getCapability(BotaniaCapabilities.MANA_ITEM).getMana(), 0,
+                "Simulated filling does not modify the tablet");
+        helper.assertValueEqual(tabletContext.insert(KEY, 29, Actionable.MODULATE), 29L, "Tablet fills with exact mana");
+        var patternInput = ContainerItemStrategies.getContainedStack(player.containerMenu.getCarried());
+        helper.assertTrue(patternInput != null && patternInput.what() == KEY && patternInput.amount() == 29,
+                "A charged tablet specifies both the mana key and amount in a processing pattern");
+        helper.assertValueEqual(tabletContext.extract(KEY, 29, Actionable.MODULATE), 29L, "Tablet drains exact mana");
+        helper.assertValueEqual(ContainerItemStrategies.getContainedStack(player.containerMenu.getCarried()).amount(),
+                0L, "Tablet drained to zero");
+        player.containerMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);
         helper.startSequence()
                 .thenIdle(3)
                 .thenExecute(() -> pool.receiveMana(731))
@@ -115,24 +136,36 @@ public final class ManaAETest {
                     helper.assertValueEqual(store.extract(KEY, 2_000L, Actionable.SIMULATE, ACTION), 731L,
                             "Two buses must not simulate two withdrawals from one pool");
                     helper.assertValueEqual(pool.getCurrentMana(), 731, "Scanning and simulation do not debit the pool");
-                    north.removePartFromSide(Direction.SOUTH);
+                    helper.assertValueEqual(store.extract(KEY, 101, Actionable.MODULATE, ACTION), 101L,
+                            "A real storage bus withdrawal returns the requested mana once");
+                    helper.assertValueEqual(pool.getCurrentMana(), 630, "The real withdrawal debits the native pool");
+                    helper.assertValueEqual(store.getAvailableStacks().get(KEY), 630L,
+                            "The network immediately sees the same remaining balance");
+                    helper.assertValueEqual(store.insert(KEY, 101, Actionable.MODULATE, ACTION), 101L,
+                            "Return the withdrawn amount to the mounted pool");
+                    helper.assertValueEqual(pool.getCurrentMana(), 731, "Returning the mana restores the pool");
+                    a.getConfig().setStack(0, new GenericStack(result, 1));
                 }).thenWaitUntil(() -> helper.assertValueEqual(b.getInternalHandler().getAvailableStacks().get(KEY), 731L,
-                        "The remaining bus takes over the same pool"))
+                        "A bus excluding mana lets the other face take over the pool"))
                 .thenExecute(() -> {
-                    bend.removePartFromSide(Direction.EAST);
-                    var importer = north.addPart(AEParts.IMPORT_BUS.get(), Direction.SOUTH, null);
-                    importer.getConfig().setStack(0, new GenericStack(KEY, 1));
+                    north.removePartFromSide(Direction.SOUTH);
+                    north.addPart(AEParts.IMPORT_BUS.get(), Direction.SOUTH, null);
+                }).thenIdle(50)
+                .thenExecute(() -> {
+                    helper.assertValueEqual(pool.getCurrentMana(), 731,
+                            "An unfiltered import bus must not drain its own network's mounted pool");
+                    b.getConfig().setStack(0, new GenericStack(result, 1));
                 }).thenWaitUntil(() -> {
                     var store = drive.getMainNode().getGrid().getStorageService().getInventory();
                     helper.assertTrue(pool.getCurrentMana() == 0 && store.getAvailableStacks().get(KEY) == 731L,
                             "Import bus moves the pool's exact balance into the cell");
-                }).thenExecute(() -> exporter.getConfig().setStack(0, new GenericStack(KEY, 1)))
+                }).thenExecute(() -> exporter.getConfig().setStack(0, manaFilter))
                 .thenWaitUntil(() -> helper.assertValueEqual(hatch.getStored(), 731L, "Export bus fills a real GT input hatch"))
                 .thenExecute(() -> {
                     var store = drive.getMainNode().getGrid().getStorageService().getInventory();
                     helper.assertValueEqual(store.getAvailableStacks().get(KEY), 0L, "The exported balance leaves the cell");
                     exporter.getConfig().setStack(0, null);
-                    var pattern = PatternDetailsHelper.encodeProcessingPattern(List.of(new GenericStack(KEY, 29)),
+                    var pattern = PatternDetailsHelper.encodeProcessingPattern(List.of(patternInput),
                             List.of(new GenericStack(result, 1)));
                     helper.assertTrue(PatternDetailsHelper.decodePattern(pattern, level) != null, "AE2 encodes mana as a processing input");
                     // A processing provider facing the hatch uses the external storage strategy too.
@@ -172,7 +205,7 @@ public final class ManaAETest {
                             "The processor returns the crafted item to the grid");
                 }).thenWaitUntil(() -> helper.assertFalse(drive.getMainNode().getGrid().getCraftingService().isRequesting(result),
                         "The processing job receives its requested output"))
-                .thenExecute(() -> iface.getConfig().setStack(0, new GenericStack(KEY, 117)))
+                .thenExecute(() -> iface.getConfig().setStack(0, new GenericStack(manaFilter.what(), 117)))
                 .thenWaitUntil(() -> helper.assertValueEqual(ifaceMana.getCurrentMana(), 117, "Configured ME Interface stocks mana"))
                 .thenExecute(() -> {
                     var store = drive.getMainNode().getGrid().getStorageService().getInventory();
@@ -185,7 +218,7 @@ public final class ManaAETest {
                     level.setBlockAndUpdate(outputPos, poolBlock.defaultBlockState());
                     exportHost.removePartFromSide(Direction.SOUTH);
                     var exportToPool = exportHost.addPart(AEParts.EXPORT_BUS.get(), Direction.SOUTH, null);
-                    exportToPool.getConfig().setStack(0, new GenericStack(KEY, 1));
+                    exportToPool.getConfig().setStack(0, manaFilter);
                     MetaMachine.getMachine(level, poolPos).getTraitOrThrow(NotifiableManaContainer.class).insert(53, false);
                 }).thenWaitUntil(() -> {
                     var receiver = level.getCapability(BotaniaCapabilities.MANA_RECEIVER, outputPos, Direction.UP);
