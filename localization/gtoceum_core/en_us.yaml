@@ -11,6 +11,7 @@ _templates:
 
 block:
   gtoceum_core:
+    alchemy_cauldron: "Alchemy Cauldron"
     industrial_altar: "Industrial Altar"
     mana_to_source_converter: "Mana-to-Source Converter"
     advanced_tesseract: "Advanced Tesseract"

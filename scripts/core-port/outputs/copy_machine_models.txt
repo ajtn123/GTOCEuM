@@ -10,6 +10,7 @@ src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_proce
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_sps_crafting.json
+src/main/resources/assets/gtoceum_core/blockstates/alchemy_cauldron.json
 src/main/resources/assets/gtoceum_core/blockstates/algae_farm.json
 src/main/resources/assets/gtoceum_core/blockstates/analysis_and_research_center.json
 src/main/resources/assets/gtoceum_core/blockstates/analyze_holder.json
@@ -1133,6 +1134,7 @@ src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.j
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/items/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_sps_crafting.json
+src/main/resources/assets/gtoceum_core/items/alchemy_cauldron.json
 src/main/resources/assets/gtoceum_core/items/algae_farm.json
 src/main/resources/assets/gtoceum_core/items/analysis_and_research_center.json
 src/main/resources/assets/gtoceum_core/items/analyze_holder.json
@@ -2284,6 +2286,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_craftin
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/alchemy_cauldron.json
+src/main/resources/assets/gtoceum_core/models/block/machine/alchemy_cauldron/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/alchemy_cauldron/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/alchemy_cauldron/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/alchemy_cauldron/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm.json
 src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/algae_farm/part_1.json
@@ -5885,6 +5892,7 @@ src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_proce
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_sps_crafting.json
+src/main/resources/assets/gtoceum_core/models/item/alchemy_cauldron.json
 src/main/resources/assets/gtoceum_core/models/item/algae_farm.json
 src/main/resources/assets/gtoceum_core/models/item/analysis_and_research_center.json
 src/main/resources/assets/gtoceum_core/models/item/analyze_holder.json

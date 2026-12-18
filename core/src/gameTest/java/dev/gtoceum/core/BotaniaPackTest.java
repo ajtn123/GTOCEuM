@@ -30,6 +30,14 @@ final class BotaniaPackTest {
             var trade = (velrondevs.botania.api.recipe.ElvenTradeRecipe) recipe(helper, "botania:elven_trade/elementium");
             helper.assertTrue(trade.match(java.util.List.of(item("botania:manasteel_ingot"), item("botania:manasteel_ingot"))).isPresent(),
                     "Native elven trade accepts two Manasteel for Elementium");
+            var flowerTrade = (velrondevs.botania.api.recipe.ElvenTradeRecipe) recipe(helper,
+                    "gtoceum_core:elven_trade/colorful_mystical_flower");
+            var fertilizer = java.util.stream.IntStream.range(0, 4).mapToObj(i -> item("botania:fertilizer")).toList();
+            helper.assertTrue(flowerTrade.match(fertilizer.subList(0, 3)).isEmpty() && flowerTrade.match(fertilizer).isPresent(),
+                    "Elven trade requires all four Floral Fertilizer items");
+            var flowers = flowerTrade.getOutputs().getFirst();
+            helper.assertTrue(flowers.is(dev.gtoceum.core.common.data.GTOItems.COLORFUL_MYSTICAL_FLOWER.asItem()) &&
+                    flowers.getCount() == 16, "Elven trade yields sixteen Colorful Mystical Flowers");
             var alfsteel = (velrondevs.masterfulbotany.common.crafting.InfuserRecipe) recipe(helper,
                     "masterfulbotany:masterfulbotany_infusion/alfsteel_ingot");
             helper.assertValueEqual(alfsteel.getManaUsage(), 1_500_000, "Native Alfsteel retains its full infusion cost");

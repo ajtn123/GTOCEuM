@@ -1,5 +1,5 @@
 // Adapted from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
-// src/main/java/com/gtocore/common/data/machines/ManaMultiBlock.java
+// src/main/java/com/gtocore/common/data/machines/{ManaMultiBlock,ManaMachine}.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package dev.gtoceum.core.common.data.machines;
@@ -15,6 +15,7 @@ import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -38,6 +39,31 @@ public final class MagicMultiblocks {
     public static final MachineEntry<MultiblockMachineDefinition> INDUSTRIAL_ALTAR = register(
             "industrial_altar", "Industrial Altar", GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES,
             GTOBlocks.MANASTEEL_CASING, "manasteel_casing");
+
+    public static final MachineEntry<MultiblockMachineDefinition> ALCHEMY_CAULDRON =
+            multiblock("alchemy_cauldron", "Alchemy Cauldron", NoEnergyMultiblockMachine::new)
+                    .noRecipeModifier()
+                    .regressWhenWaiting(false)
+                    .recipeTypes(GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES)
+                    .block(GTOBlocks.MANASTEEL_CASING)
+                    .structure(def -> Structure.root(Piece.start(LEFT, UP, FRONT)
+                                    .aisle("CCC", "PSP", "CCC")
+                                    .aisle("CPC", "PAP", "CPC")
+                                    .aisle("CCC", "PHP", "CCC").build())
+                            .symbols(Symbols.create()
+                                    .where('S', controller(def))
+                                    .where('C', blocks(GTOBlocks.MANASTEEL_CASING.get()))
+                                    .where('A', blocks(Blocks.AIR))
+                                    .wherePart('H', machines(GTOMachines.HEAT_HATCH.get(), GTOMachines.ADVANCED_HEAT_HATCH.get()))
+                                    .wherePart('P', blocks(GTOBlocks.MANASTEEL_CASING.get())
+                                            .or(abilities(GTOPartAbility.INPUT_MANA).setExactLimit(1))
+                                            .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
+                                            .or(abilities(IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))
+                                            .or(abilities(EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))))
+                            .build())
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
+                            GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+                    .register();
 
     private MagicMultiblocks() {}
 

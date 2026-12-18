@@ -11,6 +11,7 @@ _templates:
 
 block:
   gtoceum_core:
+    alchemy_cauldron: "炼金坩埚"
     industrial_altar: "工业祭坛"
     mana_to_source_converter: "魔力转源质转换器"
     advanced_tesseract: "高级超立方体"

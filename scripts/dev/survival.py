@@ -632,6 +632,16 @@ def verify(graph):
                 'wood_distillation/blue_archwood_distillation_with_water', 'vacuum_freezer/vacuum_mana_liquid',
                 'autoclave/mana_crystal_seed', 'crystallization/mana_crystal', 'mixer/source_energy_extract',
                 'dehydrator/source_energy_catalyst_crystal'], completed)
+        if {'extrabotany:spirit_fragment', 'masterfulbotany:gjallar_horn_full'} <= graph['items']:
+            require_keys('Phantomic electrolyte chain', [CORE + 'colorful_mystical_flower',
+                         *group('fluid/' + CORE, 'fractal_petal_solvent cycle_of_blossoms_solvent animium '
+                                'phantomic_electrolyte_buffer superconducting_ion_energy_release '
+                                'superconducting_ion_energy_storage')], base)
+            require_keys('Superconducting-ion flow-cell cycle', [
+                'large_chemical_reactor/superconducting_ion_energy_release_anode',
+                'large_chemical_reactor/superconducting_ion_energy_release_cathode',
+                'fuel_cell_energy_absorption/superconducting_ion_charge',
+                'fuel_cell_energy_release/superconducting_ion_release'], completed)
         require_keys('ME mana storage', ['source/me_mana'], base)
         require_keys('Fifth-tier acceleration card', [CORE + 'speed_card_v'], base)
         require_keys('Starter mana infrastructure', group(CORE, 'ulv_mana_generator lv_mana_generator '

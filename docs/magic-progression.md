@@ -62,9 +62,18 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
 4. For the Mana Crystal, use the normal GT white-lens Laser Engraver upgrades on native Mana Diamonds and Source Gems. Autoclave one exquisite gem of each with 500 mB liquid mana for 64 Mana Crystal Seeds. The Crystallization Chamber uses a seed and 500 mB Well of Wisdom water to make a Mana Crystal; it needs 3,200 K coils (Nichrome or better).
 5. In a Mixer, make **Source Energy Extract** from Origin Core Crystal dust, Star Debris Sand, Well of Wisdom water and liquid mana. A separate Mixer recipe uses Origin Core Crystal dust, Source Spirit Debris, a Mana Crystal and Well of Wisdom water for the **Origin Core Energy Body**. An EV Autoclave combines that body with Holy Root Mycelium and 300 mB extract into the **embryo**. The MV Dehydrator uses the embryo, 500 mB Well of Wisdom water and 500 mB liquid mana for one **Source Energy Catalyst Crystal**. The shard recycling routes still await their consumers.
 
+## Alchemy and Phantomic Electrolyte Buffer
+
+1. Trade **four Floral Fertilizer for sixteen Colorful Mystical Flowers** through the native elven gateway. This is the GTOCore trade in Botania Revived's recipe format and does not require traveling to Alfheim. Use ordinary elven materials to craft Bifrost and the shimmering blocks, then mill them to dust in GregTech.
+2. Craft the **Alchemy Cauldron** from steel plates, steel rods and a vanilla Cauldron. The compact Manasteel structure has a dedicated Heat Hatch, an input bus, fluid input/output hatches and a Mana Input Hatch. For the 500 K solvent jobs, a regular Heat Hatch with one bucket of lava suffices. Use an **Advanced Heat Hatch** for the 1,200 K jobs; lava supplies 1,300 K. The heat bath is not a recipe reagent. Use separate import tanks for the liquid reagents and separate output tanks for the two possible buffer-recipe products.
+3. Combine Colorful Mystical Flower and water into **Fractal Petal Solvent**, then mix that solvent with more flowers, Runerock, Dragonstone, Shimmerwood, Shimmerrock, Bifrost and ethanol to make **Cycle of Blossoms Solvent**. This port uses the fully tuned yields: 1,000 mB Cycle of Blossoms Solvent plus 250 mB recovered Fractal Petal Solvent. It does not reproduce the upstream parameter-tuning mechanic.
+4. Make **Animium** from an Extra Botany Spirit Fragment, XP Juice and Well of Wisdom water. Use EDTA dust, four Phantom Membranes, 500 mB Cycle of Blossoms Solvent and up to 1,000 mB Animium for the **Phantomic Electrolyte Buffer** batch. It runs at **32 mana/t for 600 ticks** (19,200 mana); the base rolls are 50% for 300 mB buffer, 5% for 50 mB Ethylenediamine and 5% to consume Animium. No voltage-based chance boost or acceleration hatch applies. The Gaia Solvent variant is not part of this route.
+
+Both no-grant audits now reach the buffer and the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes. Runerock Nanites still need the missing Mana Glass Lens route. The early Laureril Herbs recipe remains in the Mana Infuser for now.
+
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets, with 186 further magic jobs blocked.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. The stable audit now reports 103 other blocked magic jobs, down from 186 before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
@@ -78,9 +87,9 @@ The initial audit used nine scenario inputs. Eight now have modeled routes with 
 | `masterfulbotany:alfsteel_ingot` | Use the native Masterful Botany Mana Infuser with Elementium, Dragonstone and Pixie Dust; the Shimmerrock and gold platform uses sparks to draw 1,500,000 mana. |
 | `gtoceum_core:source_energy_catalyst_crystal` | Use the [Ancient World leyline, Mana Crystal and GT catalyst chain](#source-energy-catalyst-crystal). |
 
-## Other magic jobs
+## Original audit of other magic jobs
 
-The table maps immediate missing inputs to candidate routes from GTOCore-Main `a5e871ef`. A job can have multiple missing inputs, so the counts in the table overlap. The [job list](#job-list-by-missing-input-set) counts each job once. Restoring one classified input is not proof that the job has no other blockers.
+This is the baseline checklist, not the current blockers. The table maps immediate missing inputs to candidate routes from GTOCore-Main `a5e871ef`. A job can have multiple missing inputs, so the counts in the table overlap. The [job list](#job-list-by-missing-input-set) counts each job once. Restoring one classified input is not proof that the job has no other blockers.
 
 | Immediate missing input (`gtoceum_core`, `fluid/` for fluids) | Jobs | Route to verify or port |
 | --- | ---: | --- |
@@ -100,7 +109,7 @@ The table maps immediate missing inputs to candidate routes from GTOCore-Main `a
 
 ## Job list by missing input set
 
-Refresh the normal-preset staged graphs with `./dev.ps1 verify-pack`, then run `python scripts/dev/survival.py --check --json`. `unresolvedCore.magic` lists the unique jobs still blocked *after* the scenario inputs. `magicRecipeGaps` groups the same jobs by immediate input ID. The list below combines identical sets of these classified inputs. Core recipe IDs use the `gtoceum_core` namespace.
+Refresh the normal-preset staged graphs with `./dev.ps1 verify-pack`, then run `python scripts/dev/survival.py --check --json`. `unresolvedCore.magic` lists the unique jobs still blocked *after* the scenario inputs. `magicRecipeGaps` groups the same jobs by immediate input ID. The historical list below combines identical sets of the baseline inputs. Core recipe IDs use the `gtoceum_core` namespace.
 
 `aerialite_plate`:
 

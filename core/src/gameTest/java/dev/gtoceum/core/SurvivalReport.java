@@ -143,7 +143,12 @@ final class SurvivalReport {
                     require(path, "vacuum/" + vacuum.getTier());
                 if (condition instanceof HeatCondition hot) {
                     if (hot.isReverse()) require(path, "source/cold_contact");
-                    else require(path, hot.threshold() > 800 ? "source/electric_heater" : "source/heater");
+                    else if (gt.getType() == dev.gtoceum.core.common.data.GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get()) {
+                        require(path, "fluid/minecraft:lava");
+                        if (hot.threshold() > 850) require(path, "gtoceum_core:advanced_heat_hatch");
+                        else stations.computeIfAbsent(path, ignored -> new ArrayList<>())
+                                .add(Set.of("gtoceum_core:heat_hatch", "gtoceum_core:advanced_heat_hatch"));
+                    } else require(path, hot.threshold() > 800 ? "source/electric_heater" : "source/heater");
                 }
                 if (condition instanceof BeamCondition && !condition.isReverse()) require(path, "source/beam");
             }
@@ -170,6 +175,14 @@ final class SurvivalReport {
             }
             if (gt.id.equals(GtoceumCore.id("vacuum_freezer/vacuum_mana_liquid")))
                 require(path, "gtceu:ev_input_hatch"); // One hatch with room for the 100,000 mB batch.
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get()) {
+                require(path, "source/botania_mana");
+                require(path, "gtoceum_core:mv_mana_input_hatch");
+                require(path, "gtceu:mv_input_bus");
+                require(path, "gtceu:lv_input_hatch");
+                require(path, "gtceu:lv_output_hatch");
+                require(path, "gtoceum_core:manasteel_casing");
+            }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES.get()) {
                 require(path, "source/botania_mana");
                 require(path, "gtoceum_core:mv_mana_input_hatch");

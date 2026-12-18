@@ -300,6 +300,12 @@ public final class MultiblockBuilder {
         return recoveryStacks((controller, recipe) -> new ItemStack(item.get()));
     }
 
+    /** Keep recipe progress when the machine is waiting for a condition or a tick input. */
+    public MultiblockBuilder regressWhenWaiting(boolean regress) {
+        builder.regressWhenWaiting(regress);
+        return this;
+    }
+
     public MultiblockBuilder noRecipeModifier() {
         noRecipeModifier = true;
         return this;

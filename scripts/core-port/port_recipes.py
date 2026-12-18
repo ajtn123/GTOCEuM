@@ -25,7 +25,7 @@ import zipfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from java_source import argument, split_args, write_changed  # noqa: E402
+from java_source import Outputs, argument, split_args, write_changed  # noqa: E402
 from java_structure import Source, mask  # noqa: E402
 import port_research  # noqa: E402
 
@@ -47,6 +47,7 @@ ALTAR = 'magic/IndustrialAltarRecipes.java'
 LEYLINE = 'magic/LeylineProcessingRecipes.java'
 MANA_CRYSTAL = 'magic/ManaCrystalRecipes.java'
 SOURCE_CATALYST = 'magic/SourceCatalystRecipes.java'
+ALCHEMY = 'magic/AlchemyRecipes.java'
 LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
     [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
@@ -65,7 +66,7 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
                 'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes', 'magic.IndustrialAltarRecipes',
-                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes']
+                'magic.LeylineProcessingRecipes', 'magic.ManaCrystalRecipes', 'magic.SourceCatalystRecipes', 'magic.AlchemyRecipes']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
@@ -1248,6 +1249,41 @@ def magic_recipe_slice(source, names):
     return '\n\n'.join(recipes)
 
 
+def alchemy_recipes():
+    source = (GTO / 'data/recipe/magic/MagicRecipesA.java').read_text(encoding='utf-8')
+
+    def adapt(names):
+        recipes = magic_recipe_slice(source, names)
+        recipes = re.sub(r'\.temperature\((\d+)\)', r'.addCondition(new HeatCondition(false, \1))', recipes)
+        recipes = re.sub(r' +\.addData\(GTORecipeDataKeys\.PARAM[123], \d+\)\n', '', recipes)
+        return re.sub(r'Chance\.of\((\d+)\)(?:\.risePerOverclock\(\d+\))?', r'\1', recipes)
+
+    recipes = adapt(('fractal_petal_solvent_slow', 'cycle_of_blossoms_solvent', 'phantomic_electrolyte_buffer'))
+    # The upstream tuning machine replaces both the 10 and 1 placeholders with 10000 at exact match.
+    recipes = re.sub(r'\.chancedOutput\((FractalPetalSolvent|CycleofBlossomsSolvent)\.getFluid\((\d+)\), (?:10|1)\)',
+                     r'.outputFluids(\1, \2)', recipes)
+    animium = adapt(('spirit_fragment',)).replace('ExtraBotanyItems.spiritFragment', 'spiritFragment')
+    template = (SCRIPT / 'templates/alchemy.java.in').read_text(encoding='utf-8')
+    return (template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes)
+            .replace('@ANIMIUM@', '\n'.join('    ' + line for line in animium.splitlines())))
+
+
+def colorful_flower_trade():
+    source = (GTO / 'data/recipe/magic/BotaniaRecipes.java').read_text(encoding='utf-8')
+    match = re.search(r'ElfExchangeRecipe\("colorful_mystical_flower", new ItemStack\(BotaniaItems.fertilizer, (\d+)\), '
+                      r'new ItemStack\(COLORFUL_MYSTICAL_FLOWER, (\d+)\)\);', source)
+    if not match:
+        raise ValueError('Missing upstream Colorful Mystical Flower elven trade')
+    out = Outputs(CORE, 'port_magic_trades')
+    out.json(CORE / 'src/main/resources/data/gtoceum_core/recipe/elven_trade/colorful_mystical_flower.json', {
+        'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'botania'}],
+        'type': 'botania:elven_trade',
+        'ingredients': ['botania:fertilizer'] * int(match[1]),
+        'output': [{'id': 'gtoceum_core:colorful_mystical_flower', 'count': int(match[2])}],
+    })
+    out.close()
+
+
 def mana_crystal_recipes():
     source = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
     recipes = magic_recipe_slice(source, ('vacuum_mana_liquid', 'mana_crystal_seed', 'mana_crystal',
@@ -1390,7 +1426,7 @@ public final class CoreRecipeLoader {{
 
 
 def finish(p):
-    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST):
+    if p.source in (LAURERIL, ALTAR, LEYLINE, MANA_CRYSTAL, SOURCE_CATALYST, ALCHEMY):
         write_changed(p.path, p.text)  # Curated templates credit their upstream sources.
         return
     removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
@@ -1425,6 +1461,7 @@ def report(ported):
              'Eight ore-processing recipes from `MagicRecipesB` are emitted as `magic/LeylineProcessingRecipes.java`.',
              'The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic/ManaCrystalRecipes.java` '
              'and `magic/SourceCatalystRecipes.java`.',
+             'The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.',
              'Unported magic loaders are not counted below.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
     for why, items in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
@@ -1468,7 +1505,8 @@ def main():
     ported.append(leyline)
     mana_crystal = Ported(MANA_CRYSTAL, mana_crystal_recipes())
     source_catalyst = Ported(SOURCE_CATALYST, source_catalyst_recipes())
-    ported.extend((mana_crystal, source_catalyst))
+    alchemy = Ported(ALCHEMY, alchemy_recipes())
+    ported.extend((mana_crystal, source_catalyst, alchemy))
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
@@ -1478,7 +1516,7 @@ def main():
         raise ValueError(f'A required Industrial Altar recipe failed to compile: {altar.removed}')
     if leyline.removed:
         raise ValueError(f'A required leyline recipe failed to compile: {leyline.removed}')
-    for required in (mana_crystal, source_catalyst):
+    for required in (mana_crystal, source_catalyst, alchemy):
         if required.removed:
             raise ValueError(f'A required recipe in {required.source} failed to compile: {required.removed}')
     current = {p.path for p in ported}
@@ -1491,6 +1529,7 @@ def main():
     write_changed(loader_path, loader_port.text)
     for p in ported:
         finish(p)
+    colorful_flower_trade()
     report(ported)
     recipes = sum(1 for p in ported for _, d in p.removed if d.startswith('recipe '))
     print(f'{len(ported)} files; {recipes} recipes and '
