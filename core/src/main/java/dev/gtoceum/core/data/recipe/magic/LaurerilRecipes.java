@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Rendered by scripts/core-port/port_recipes.py from templates/laureril.java.in.
 // The converter extracts the Thaumium and final Laureril infusion recipes from the reference.
-// All other recipes here are hand-authored adaptations in the template for the pre-Alfheim route.
+// All other recipes here are hand-authored adaptations in the template. Herbs comes from the Alchemy Cauldron.
 package dev.gtoceum.core.data.recipe.magic;
 
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -88,15 +88,6 @@ public final class LaurerilRecipes {
                 .MANAt(500)
                 .duration(500000 / 500)
                 .save(CoreRecipes.output());
-
-        // The reference solvent needs Alfheim materials. For the starter route, use Well of Wisdom water
-        // and the four corresponding elemental runes in place of its solvent and elemental crystal dusts.
-        MANA_INFUSER_RECIPES.recipeBuilder(CoreRecipes.id("alchemy_herbs_ingot"))
-                .inputItems(required("botania:terrasteel_ingot"))
-                .inputItems(required("botania:rune_earth")).inputItems(required("botania:rune_air"))
-                .inputItems(required("botania:rune_water")).inputItems(required("botania:rune_fire"))
-                .notConsumable(manipulation).inputFluids(GTOMaterials.TheWaterFromTheWellOfWisdom, 500)
-                .outputItems(ingot, GTOMaterials.Herbs).duration(600).MANAt(8).save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("source_stone_casing"))
                 .inputItems(sourceGem).inputItems(required("ars_nouveau:smooth_sourcestone"), 4)
