@@ -20,6 +20,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -30,6 +31,7 @@ import velrondevs.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity
 import velrondevs.botania.registry.BotaniaEntities;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 final class ManaPortTest {
     static void check(GameTestHelper helper) {
@@ -181,38 +183,45 @@ final class ManaPortTest {
         var absorberMana = absorber.getTraitOrThrow(NotifiableManaContainer.class);
         var absorberEnergy = absorber.getTraitOrThrow(NotifiableEnergyContainer.class);
         long roundTrip = 160L; // A normal native Mana Spreader fires one 160-mana burst.
-        helper.runAfterDelay(3, () -> donor.receiveMana((int) roundTrip));
-        helper.runAfterDelay(15, () -> {
-            helper.assertValueEqual(donor.getCurrentMana(), 0, "Spreader draws its burst from the donor pool");
-            helper.assertValueEqual(absorberMana.getStored(), roundTrip, "Absorber receives the full native mana burst");
-            absorber.setWorkingEnabled(true);
-        });
-        var crystals = new java.util.ArrayList<net.minecraft.world.entity.boss.enderdragon.EndCrystal>(1);
-        helper.runAfterDelay(20, () -> {
-            helper.assertValueEqual(absorberMana.getStored(), roundTrip, "No conversion without the End Crystal catalyst");
-            helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No EU without the catalyst");
-            helper.setBlock(new BlockPos(2, 2, 3), Blocks.OBSIDIAN);
-            crystals.add(helper.spawn(EntityType.END_CRYSTAL, 2.5f, 3f, 3.5f));
-        });
-        helper.runAfterDelay(45, () -> {
-            helper.assertValueEqual(receiver.getCurrentMana(), (int) roundTrip, "Mana to EU and back conserves the balance");
-            helper.assertValueEqual(charge.getEnergyStored(), 0L, "No stray EU in the generator");
-            helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No stray EU in the absorber");
-            helper.assertValueEqual(absorberMana.getStored(), 0L, "No stray mana in the absorber");
-            level.setBlockAndUpdate(generator.getBlockPos(), Blocks.AIR.defaultBlockState());
-            absorberMana.insert(roundTrip, false);
-        });
-        helper.runAfterDelay(52, () -> {
-            helper.assertValueEqual(absorberMana.getStored(), 0L, "Absorber consumes the isolated 160-mana charge");
-            helper.assertValueEqual(absorberEnergy.getEnergyStored(), roundTrip, "160 mana alone yields exactly 160 EU");
-            crystals.getFirst().discard();
-            absorberMana.insert(32, false);
-        });
-        helper.runAfterDelay(56, () -> {
-            helper.assertValueEqual(absorberMana.getStored(), 32L, "A discarded crystal cannot fuel the cached absorber");
-            helper.assertValueEqual(absorberEnergy.getEnergyStored(), roundTrip, "No EU after removing the crystal");
-            helper.succeed();
-        });
+        var crystal = new AtomicReference<EndCrystal>();
+        helper.startSequence()
+                .thenIdle(3)
+                .thenExecute(() -> donor.receiveMana((int) roundTrip))
+                .thenWaitUntil(() -> helper.assertValueEqual(absorberMana.getStored(), roundTrip,
+                        "Absorber receives the full native mana burst"))
+                .thenExecute(() -> {
+                    helper.assertValueEqual(donor.getCurrentMana(), 0, "Spreader draws its burst from the donor pool");
+                    absorber.setWorkingEnabled(true);
+                })
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    helper.assertValueEqual(absorberMana.getStored(), roundTrip, "No conversion without the End Crystal catalyst");
+                    helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No EU without the catalyst");
+                    helper.setBlock(new BlockPos(2, 2, 3), Blocks.OBSIDIAN);
+                    crystal.set(helper.spawn(EntityType.END_CRYSTAL, 2.5f, 3f, 3.5f));
+                })
+                .thenWaitUntil(() -> helper.assertValueEqual(receiver.getCurrentMana(), (int) roundTrip,
+                        "Mana to EU and back conserves the balance"))
+                .thenExecute(() -> {
+                    helper.assertValueEqual(charge.getEnergyStored(), 0L, "No stray EU in the generator");
+                    helper.assertValueEqual(absorberEnergy.getEnergyStored(), 0L, "No stray EU in the absorber");
+                    helper.assertValueEqual(absorberMana.getStored(), 0L, "No stray mana in the absorber");
+                    level.setBlockAndUpdate(generator.getBlockPos(), Blocks.AIR.defaultBlockState());
+                    absorberMana.insert(roundTrip, false);
+                })
+                .thenWaitUntil(() -> helper.assertValueEqual(absorberEnergy.getEnergyStored(), roundTrip,
+                        "160 mana alone yields exactly 160 EU"))
+                .thenExecute(() -> {
+                    helper.assertValueEqual(absorberMana.getStored(), 0L, "Absorber consumes the isolated 160-mana charge");
+                    crystal.get().discard();
+                    absorberMana.insert(32, false);
+                })
+                .thenIdle(4)
+                .thenExecute(() -> {
+                    helper.assertValueEqual(absorberMana.getStored(), 32L, "A discarded crystal cannot fuel the cached absorber");
+                    helper.assertValueEqual(absorberEnergy.getEnergyStored(), roundTrip, "No EU after removing the crystal");
+                })
+                .thenSucceed();
     }
 
     private static MetaMachine place(GameTestHelper helper, BlockPos pos, Block block, Direction front) {
