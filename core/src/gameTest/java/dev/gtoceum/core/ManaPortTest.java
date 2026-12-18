@@ -172,13 +172,13 @@ final class ManaPortTest {
         var generator = place(helper, pos.south(), ManaMachine.MANA_GENERATOR[GTValues.LV].getBlock(), Direction.NORTH);
         var absorber = (ManaEnergyConverter) place(helper, pos.south(2),
                 ManaMachine.PRIMITIVE_MAGIC_ENERGY[GTValues.LV].getBlock(), Direction.NORTH);
-        var spreaderPos = absorber.getBlockPos().west();
+        // Aim down so the projectile never crosses a chunk boundary in randomly placed GameTests.
+        var spreaderPos = absorber.getBlockPos().above();
         var donor = pool(helper, spreaderPos.south());
         var spreaderBlock = BuiltInRegistries.BLOCK.getOptional(Identifier.parse("botania:mana_spreader")).orElseThrow();
         level.setBlockAndUpdate(spreaderPos, spreaderBlock.defaultBlockState());
         var spreader = (ManaSpreaderBlockEntity) level.getBlockEntity(spreaderPos);
-        spreader.setRotationX(180); // Botania rotation: east, toward the absorber.
-        spreader.setRotationY(0);
+        spreader.setRotationY(-90);
         var charge = generator.getTraitOrThrow(NotifiableEnergyContainer.class);
         var absorberMana = absorber.getTraitOrThrow(NotifiableManaContainer.class);
         var absorberEnergy = absorber.getTraitOrThrow(NotifiableEnergyContainer.class);
@@ -188,7 +188,8 @@ final class ManaPortTest {
                 .thenIdle(3)
                 .thenExecute(() -> donor.receiveMana((int) roundTrip))
                 .thenWaitUntil(() -> helper.assertValueEqual(absorberMana.getStored(), roundTrip,
-                        "Absorber receives the full native mana burst"))
+                        "Absorber receives the full native mana burst (pool=" + donor.getCurrentMana()
+                                + ", spreader=" + spreader.getCurrentMana() + ")"))
                 .thenExecute(() -> {
                     helper.assertValueEqual(donor.getCurrentMana(), 0, "Spreader draws its burst from the donor pool");
                     absorber.setWorkingEnabled(true);
