@@ -68,7 +68,6 @@ package dev.gtoceum.core.common.data;
 import brachy.modularui.drawable.progress.CircularProgressDrawable;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.GTRecipeTypeBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GCYMRecipeTypes;
@@ -233,9 +232,6 @@ def port():
                 ui.extend(overlay(arg, sizes, field, left_out))
             else:
                 left_out.setdefault(method, []).append(field)
-        # GT's recipe viewer creates a mana row only when the type declares the corresponding slot.
-        if field in {'ALCHEMY_CAULDRON_RECIPES', 'MANA_INFUSER_RECIPES', 'INFUSER_CORE_RECIPES'}:
-            builder.append('.setMaxSize(IO.IN, ManaRecipeCapability.CAP, 1)')
         if ui:
             builder.append('.UI(b -> b' + ''.join(ui) + ')')
         body = ''.join(f'\n            {line}' for line in builder)
