@@ -5,6 +5,7 @@ import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -147,6 +148,16 @@ final class SurvivalReport {
                 require(path, "gtoceum_core:component_assembly_line_casing_" + tier);
             }
             var type = gt.getType();
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.MANA_INFUSER_RECIPES.get() ||
+                    type == dev.gtoceum.core.common.data.GTORecipeTypes.INFUSER_CORE_RECIPES.get()) {
+                require(path, "source/botania_mana");
+                require(path, "gtoceum_core:mv_mana_input_hatch");
+                require(path, "gtceu:mv_input_bus");
+                require(path, "gtceu:lv_output_bus");
+                require(path, type == dev.gtoceum.core.common.data.GTORecipeTypes.MANA_INFUSER_RECIPES.get()
+                        ? "gtoceum_core:manasteel_casing" : "gtoceum_core:source_stone_casing");
+                if (!gt.getInputContents(FluidRecipeCapability.CAP).isEmpty()) require(path, "gtceu:lv_input_hatch");
+            }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.get() ||
                     type == dev.gtoceum.core.common.data.GTORecipeTypes.MINER_MODULE_RECIPES.get() ||
                     type == dev.gtoceum.core.common.data.GTORecipeTypes.DRILLING_MODULE_RECIPES.get()) {
@@ -260,9 +271,18 @@ final class SurvivalReport {
             } else return;
             output = transform.result().create();
         } else if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe imbuement
-                && imbuement.getPedestalItems().isEmpty()) {
+                && (imbuement.getPedestalItems().isEmpty() || id.toString().equals("ars_nouveau:imbuement_manipulation_essence"))) {
             inputs.add(choices(imbuement.getInput()));
             require(path, "ars_nouveau:imbuement_chamber");
+            if (!imbuement.getPedestalItems().isEmpty()) {
+                require(path, "ars_nouveau:arcane_pedestal");
+                var catalysts = new ArrayList<Integer>();
+                for (var reagent : imbuement.getPedestalItems()) {
+                    catalysts.add(inputs.size());
+                    inputs.add(choices(reagent));
+                }
+                tools.put(path, catalysts);
+            }
             // The chamber slowly accumulates Source while processing even without an external provider.
             output = imbuement.getOutput();
         } else if (recipe instanceof PureDaisyRecipe daisy) {

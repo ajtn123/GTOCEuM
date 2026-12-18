@@ -212,6 +212,9 @@ def port():
             # The target circuit is a fourth item input. Surveys are visible in the recipe viewer.
             calls = [(key, '4, 1, 1, 0' if key == 'setMaxIOSize' else val)
                      for key, val in calls if key != 'setXEIVisible']
+        if field == 'MANA_INFUSER_RECIPES':
+            # Laureril's precursor automation includes the sixteen-rune Runerock recipe and the Herbs solvent.
+            calls = [(key, '18, 1, 1, 0' if key == 'setMaxIOSize' else val) for key, val in calls]
         sizes = [0, 0, 0, 0]
         for method, arg in calls:
             if method == 'setMaxIOSize':

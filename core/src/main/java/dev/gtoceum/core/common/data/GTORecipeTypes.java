@@ -1039,7 +1039,7 @@ public final class GTORecipeTypes {
             .register();
 
     public static final GTRecipeTypeEntry MANA_INFUSER_RECIPES = register("mana_infuser", MAGIC)
-            .setMaxIOSize(3, 1, 0, 0)
+            .setMaxIOSize(18, 1, 1, 0)
             .setSound(GTSoundEntries.BATH)
             .setMaxSize(IO.IN, ManaRecipeCapability.CAP, 1)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))

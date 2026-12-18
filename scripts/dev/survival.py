@@ -606,6 +606,11 @@ def verify(graph):
             'source/botania_mana', 'botania:terrasteel_ingot', 'masterfulbotany:yggdrasil_branch',
             'masterfulbotany:gjallar_horn_full', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom',
         ], base)
+        if 'ars_nouveau:source_jar' in graph['items']:
+            require_keys('Pre-Alfheim Laureril', group(CORE, 'mana_infuser large_perfusion_device runerock_plate '
+                         'thaumium_ingot white_wax_ingot infused_gold_ingot herbs_ingot laureril_ingot laureril_rod'), base)
+            require_keys('Laureril process and frozen pearl automation', ['infuser_core/enchanting_laureril_ingot',
+                         'mana_infuser/mana_pearl', 'mana_infuser/alchemy_herbs_ingot'], completed)
     require_keys('First production', [CORE + 'nanotube_spool', 'elevator/1', 'source/ae_power',
                  'source/computation', 'source/upload', 'source/station',
                  'research/wetware_tech', GT + 'uv_scanner', GT + 'wetware_processor_mainframe', 'visit/' + CORE + 'ancient_world',

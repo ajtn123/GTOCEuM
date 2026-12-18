@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mana_infuser",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/manasteel_casing"
+  }
+}

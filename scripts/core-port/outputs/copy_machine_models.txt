@@ -296,6 +296,7 @@ src/main/resources/assets/gtoceum_core/blockstates/large_gas_collector.json
 src/main/resources/assets/gtoceum_core/blockstates/large_greenhouse.json
 src/main/resources/assets/gtoceum_core/blockstates/large_incubator.json
 src/main/resources/assets/gtoceum_core/blockstates/large_naquadah_reactor.json
+src/main/resources/assets/gtoceum_core/blockstates/large_perfusion_device.json
 src/main/resources/assets/gtoceum_core/blockstates/large_pyrolyse_oven.json
 src/main/resources/assets/gtoceum_core/blockstates/large_semi_fluid_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_bath.json
@@ -426,6 +427,7 @@ src/main/resources/assets/gtoceum_core/blockstates/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_infuser.json
 src/main/resources/assets/gtoceum_core/blockstates/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/blockstates/mass_fabricator.json
 src/main/resources/assets/gtoceum_core/blockstates/matter_fabricator.json
@@ -1417,6 +1419,7 @@ src/main/resources/assets/gtoceum_core/items/large_gas_collector.json
 src/main/resources/assets/gtoceum_core/items/large_greenhouse.json
 src/main/resources/assets/gtoceum_core/items/large_incubator.json
 src/main/resources/assets/gtoceum_core/items/large_naquadah_reactor.json
+src/main/resources/assets/gtoceum_core/items/large_perfusion_device.json
 src/main/resources/assets/gtoceum_core/items/large_pyrolyse_oven.json
 src/main/resources/assets/gtoceum_core/items/large_semi_fluid_generator.json
 src/main/resources/assets/gtoceum_core/items/large_steam_bath.json
@@ -1547,6 +1550,7 @@ src/main/resources/assets/gtoceum_core/items/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/items/mana_infuser.json
 src/main/resources/assets/gtoceum_core/items/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/items/mass_fabricator.json
 src/main/resources/assets/gtoceum_core/items/matter_fabricator.json
@@ -3314,6 +3318,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_react
 src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_reactor/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_reactor/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_naquadah_reactor/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_perfusion_device.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_perfusion_device/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_perfusion_device/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_perfusion_device/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_perfusion_device/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_pyrolyse_oven.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_pyrolyse_oven/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_pyrolyse_oven/part_1.json
@@ -3738,6 +3747,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_gener
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_fluid_generator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_infuser/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mantle_crusher/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mantle_crusher/part_1.json
@@ -6157,6 +6171,7 @@ src/main/resources/assets/gtoceum_core/models/item/large_gas_collector.json
 src/main/resources/assets/gtoceum_core/models/item/large_greenhouse.json
 src/main/resources/assets/gtoceum_core/models/item/large_incubator.json
 src/main/resources/assets/gtoceum_core/models/item/large_naquadah_reactor.json
+src/main/resources/assets/gtoceum_core/models/item/large_perfusion_device.json
 src/main/resources/assets/gtoceum_core/models/item/large_pyrolyse_oven.json
 src/main/resources/assets/gtoceum_core/models/item/large_semi_fluid_generator.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_bath.json
@@ -6287,6 +6302,7 @@ src/main/resources/assets/gtoceum_core/models/item/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_fluid_generator.json
+src/main/resources/assets/gtoceum_core/models/item/mana_infuser.json
 src/main/resources/assets/gtoceum_core/models/item/mantle_crusher.json
 src/main/resources/assets/gtoceum_core/models/item/mass_fabricator.json
 src/main/resources/assets/gtoceum_core/models/item/matter_fabricator.json

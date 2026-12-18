@@ -42,7 +42,8 @@ SCRIPT = pathlib.Path(__file__).parent
 
 # GTOCore's own recipe loaders, under data/recipe/. Not yet: GTOCore's copies of GregTech's loaders (gtm/, the
 # generated/ handlers, low tier ComponentRecipes and RecipeFilter), which need each change checked against GregTech
-# Modern 8, and the loaders for other mods (magic/, mod/, ae2/, builder/).
+# Modern 8, and the broad loaders for other mods (magic/, mod/, ae2/, builder/).
+LAURERIL = 'magic/LaurerilRecipes.java'  # Curated slice of three upstream magic loaders.
 SOURCES = sorted(
     [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/classified').glob('*.java')]
     + [p.relative_to(GTO / 'data/recipe').as_posix() for p in (GTO / 'data/recipe/processing').glob('*.java')]
@@ -59,7 +60,7 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'processing.CompositeMaterialsProcessing', 'generated.ElementCopying', 'processing.StoneDustProcess',
                 'processing.Lanthanidetreatment', 'processing.NewResearchSystem', 'generated.RadiationHatchRecipes',
                 'generated.PetrochemRecipes', 'generated.GlassRecipe', 'generated.DyeRecipes', 'generated.WoodRecipes',
-                'classified.$ClassifiedRecipe', 'Temporary']
+                'classified.$ClassifiedRecipe', 'Temporary', 'magic.LaurerilRecipes']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
 PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
@@ -1228,6 +1229,41 @@ public final class GTORecipeDataKeys {{
 
 # Output ------------------------------------------------------------------------------------------------------------
 
+def laureril_recipes():
+    # Reuse the reference Terra Plate conversion. The GT infuser handles it until a separate plate is ported.
+    botania = (GTO / 'data/recipe/magic/BotaniaRecipes.java').read_text(encoding='utf-8')
+    match = re.search(r'^            TERRA_PLATE_RECIPES\.builder\("thaumium_ingot"\).*?\.save\(\);', botania, re.M | re.S)
+    if not match:
+        raise ValueError('Missing upstream Thaumium recipe')
+    thaumium = '\n'.join(line[4:] for line in match[0].splitlines())
+    thaumium = (thaumium.replace('TERRA_PLATE_RECIPES.builder("thaumium_ingot")',
+                                'MANA_INFUSER_RECIPES.recipeBuilder(CoreRecipes.id("thaumium_ingot"))')
+                .replace('ingot, Livingsteel', 'ingot, GTOMaterials.Livingsteel')
+                .replace('ingot, OriginalBronze', 'ingot, GTOMaterials.OriginalBronze')
+                .replace('ItemsRegistry.SOURCE_GEM', 'sourceGem')
+                .replace('ItemsRegistry.MANIPULATION_ESSENCE', 'manipulation')
+                .replace('.save();', '.save(CoreRecipes.output());'))
+    ars = (GTO / 'data/recipe/magic/ArsNouveauRecipes.java').read_text(encoding='utf-8')
+    match = re.search(r'MultiblockImbuementRecipe\((\d+, true, "enchanting_laureril_ingot",.*?)\);', ars, re.S)
+    if not match:
+        raise ValueError('Missing upstream Laureril perfusion recipe')
+    circuit, _, name, reagent, result, cost, pedestals, fluids = split_args(match[1])
+    pattern = r'ChemicalHelper\.getItem\((plate|ingot), (?:GTOMaterials\.)?(\w+)\)'
+    materials = re.findall(pattern, reagent + pedestals)
+    result_material = re.search(pattern, result)
+    if len(materials) != 5 or result_material is None or fluids.strip() != 'new FluidStack[0]' or int(cost) % 25:
+        raise ValueError('Upstream Laureril perfusion recipe changed; review its port')
+    output_prefix, output_material = result_material.groups()
+    perfusion = '\n'.join([
+        f'        INFUSER_CORE_RECIPES.recipeBuilder(CoreRecipes.id({name}))',
+        *(f'                .inputItems({prefix}, GTOMaterials.{material})' for prefix, material in materials),
+        f'                .circuitMeta({circuit}).outputItems({output_prefix}, GTOMaterials.{output_material})',
+        f'                .duration(25).MANAt({int(cost) // 25}).save(CoreRecipes.output());',
+    ])
+    template = (SCRIPT / 'templates/laureril.java.in').read_text(encoding='utf-8')
+    return template.replace('@REVISION@', REVISION).replace('@THAUMIUM@', thaumium).replace('@PERFUSION@', perfusion)
+
+
 def loader(known):
     calls = '\n'.join(f'        {target_class(e.replace(".", "/") + ".java").rsplit(".", 1)[1]}.init();'
                       for e in ENTRY_POINTS)
@@ -1255,6 +1291,9 @@ public final class CoreRecipeLoader {{
 
 
 def finish(p):
+    if p.source == LAURERIL:
+        write_changed(p.path, p.text)  # This template credits all three upstream sources itself.
+        return
     removed = collections.Counter('recipe' if d.startswith('recipe ') else 'other' for _, d in p.removed)
     header = HEADER.format(revision=REVISION, source=p.source)
     if p.removed:
@@ -1276,6 +1315,8 @@ def report(ported):
     lines = ['# GTOCore recipes left out', '',
              'Generated by `scripts/core-port/port_recipes.py`. Its ported loaders leave out the statements below, '
              'until what they use is ported. Rerunning the script after a port brings back what now compiles.', '',
+             'The curated Laureril slice of `ArsNouveauRecipes`, `BotaniaRecipes` and `MagicRecipesA` is emitted as '
+             '`magic/LaurerilRecipes.java`, including the per-tick mana costs. Unported magic loaders are not counted below.', '',
              f'{recipes} recipes and {total - recipes} other statements are left out, by what they are missing:', '']
     for why, items in sorted(by_reason.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         lines.append(f'## {why}')
@@ -1310,9 +1351,13 @@ def main():
                 raise ValueError(f'Missing upstream deferred recipe: {name}')
             p.remove([Source(p.text).innermost(match.start())], [reason])
         remove_absent_mods(p)
+    laureril = Ported(LAURERIL, laureril_recipes())
+    ported.append(laureril)  # Already guarded with runtime registry checks for the three magic mods.
     loader_path = OUT / 'CoreRecipeLoader.java'
     ported.append(Ported('CoreRecipeLoader.java', loader(known)))
     compile_and_remove(ported)
+    if laureril.removed:
+        raise ValueError(f'A required Laureril recipe failed to compile: {laureril.removed}')
     current = {p.path for p in ported}
     for old in OUT.rglob('*.java'):
         if old not in current:
