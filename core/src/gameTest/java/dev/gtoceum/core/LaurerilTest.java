@@ -9,10 +9,14 @@ import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableManaContaine
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
+import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MagicMultiblocks;
 import dev.gtoceum.core.common.data.machines.ManaMachine;
 import dev.gtoceum.core.common.machine.mana.ManaHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -29,6 +33,7 @@ final class LaurerilTest {
         var machine = (WorkableMultiblockMachine) MachinePortTest.form(helper,
                 MagicMultiblocks.LARGE_PERFUSION_DEVICE.get(), new BlockPos(2, 2, 2));
         helper.assertTrue(machine.isFormed(), "The Large Perfusion Device must form from its actual structure");
+        checkDurationModifiers(helper, machine);
         if (!Boolean.getBoolean("gtoceum.smoke.reload")) {
             helper.succeed();
             return;
@@ -79,5 +84,23 @@ final class LaurerilTest {
                 }
             });
         });
+    }
+
+    private static void checkDurationModifiers(GameTestHelper helper, MetaMachine machine) {
+        var builder = GTORecipeTypes.INFUSER_CORE_RECIPES.recipeBuilder(GtoceumCore.id("mana_duration_test"));
+        var ordinary = builder.duration(100).build();
+        var magic = builder.MANAt(400).MANAt(-17).build();
+        helper.assertValueEqual(ProductionModifiers.SWARM.getModifier(machine, ordinary).apply(ordinary).duration,
+                5, "Production modifier still speeds up ordinary recipes");
+        helper.assertValueEqual(ProductionModifiers.SWARM.getModifier(machine, magic).apply(magic).duration,
+                100, "Production modifier preserves the duration of recipes with tick mana");
+
+        var pos = helper.absolutePos(new BlockPos(0, 1, 0));
+        helper.getLevel().setBlockAndUpdate(pos, GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.getBlock().defaultBlockState());
+        var hatch = (ACMHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), pos);
+        hatch.setDurationMultiplier(ACMHatchPartMachine.minMultiplier());
+        helper.assertValueEqual(hatch.modifyRecipe(ordinary).duration, Math.round(100 * hatch.getDurationMultiplier()),
+                "ACM still applies its duration setting to an ordinary recipe");
+        helper.assertValueEqual(hatch.modifyRecipe(magic).duration, 100, "ACM preserves the tick-mana budget");
     }
 }

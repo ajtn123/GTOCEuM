@@ -16,6 +16,7 @@ import dev.gtoceum.core.config.GTORules;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -110,7 +111,7 @@ public class ACMHatchPartMachine extends MaintenanceHatchPartMachine {
     @Override
     public @Nullable GTRecipe modifyRecipe(GTRecipe recipe) {
         float multiplier = getDurationMultiplier();
-        if (multiplier != 1) {
+        if (multiplier != 1 && !ManaRecipeCapability.hasTickMana(recipe)) {
             recipe = recipe.copy();
             recipe.duration = Math.max(1, Math.round(recipe.duration * multiplier));
         }
