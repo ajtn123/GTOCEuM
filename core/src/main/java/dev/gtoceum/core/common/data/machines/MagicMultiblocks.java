@@ -61,7 +61,9 @@ public final class MagicMultiblocks {
                                             .or(abilities(GTOPartAbility.INPUT_MANA).setExactLimit(1))
                                             .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                                             .or(abilities(IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))
-                                            .or(abilities(EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))))
+                                            .or(abilities(EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))
+                                            // GTOCore's cauldron also makes items: ingots, dusts, eyes and rods.
+                                            .or(abilities(EXPORT_ITEMS).setPreviewCount(1))))
                             .build())
                     .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
                             GTCEu.id("block/multiblock/gcym/large_chemical_bath"))

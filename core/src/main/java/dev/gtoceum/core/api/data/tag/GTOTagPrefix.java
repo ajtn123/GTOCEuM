@@ -9,6 +9,7 @@
 // - Tooltip lines use plain translatable components in place of GTOLib's Tips formatting; their colours are in the
 //   language files.
 // - Planetary stone prefixes live in PlanetaryOres. Other modded stones are deferred.
+// - init() also registers an Overworld layer over stone and deepslate for the elemental crystal dikes.
 // - MaterialHalos supplies the radioactive effect for sources, excited targets and active breeder rods.
 // - init()'s changes to GregTech's tiny dust, small dust and hot ingot conditions are in modifyGregTechPrefixes(),
 //   which runs in GregTech Modern's PostMaterialEvent, once GregTech's prefixes are registered. needSmall() counts
@@ -27,6 +28,14 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.item.TagPrefixItem;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
+import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import dev.gtoceum.core.GtoceumCore;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import java.util.Set;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
@@ -253,6 +262,10 @@ public final class GTOTagPrefix {
     public static void init() {
         PlanetaryOres.init();
         dev.gtoceum.core.ae.AncientWorld.registerOreLayer();
+        // GTOCore's elemental crystal dikes span stone and deepslate, like its all-host Overworld layer.
+        REGISTRATE.simple("overworld", GTRegistries.Keys.WORLD_GEN_LAYER,
+                () -> new SimpleWorldGenLayer(GtoceumCore.id("overworld"), () -> new TagMatchTest(TagKey.create(
+                        Registries.BLOCK, GtoceumCore.id("overworld_ore_replaceables"))), Set.of(Level.OVERWORLD)));
     }
 
     /**

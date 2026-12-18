@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableManaContainer;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
@@ -23,15 +24,20 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
+import static com.gregtechceu.gtceu.api.GTValues.L;
 import static com.gregtechceu.gtceu.api.GTValues.MV;
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust;
+import static com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.GAS;
 import static dev.gtoceum.core.common.data.GTOMaterials.*;
 
 final class AlchemyTest {
@@ -60,6 +66,7 @@ final class AlchemyTest {
         assertChance(helper, job, IO.IN, Animium.getFluid(), 1000, 500);
         assertChance(helper, job, IO.OUT, PhantomicElectrolyteBuffer.getFluid(), 300, 5000);
         assertChance(helper, job, IO.OUT, Ethylenediamine.getFluid(), 50, 500);
+        lavaHeatRecipes(helper, cauldron);
         var work = cauldron.getRecipeLogic();
         helper.startSequence().thenIdle(3).thenExecute(() -> {
             cauldron.checkAndFormStructure();
@@ -97,6 +104,36 @@ final class AlchemyTest {
                             .filter(fluid -> fluid.is(PhantomicElectrolyteBuffer.getFluid())).mapToInt(FluidStack::getAmount).sum();
                     helper.assertTrue(amount == 0 || amount == 300, "A single chance roll yields either zero or 300 mB");
                 }).thenSucceed();
+    }
+
+    // The recipes a lava bath can heat. Tuned placeholders are fixed yields; real chances keep their base values.
+    private static void lavaHeatRecipes(GameTestHelper helper, WorkableMultiblockMachine cauldron) {
+        helper.assertTrue(cauldron.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .anyMatch(bus -> ((ItemBusPartMachine) bus).getInventory().getHandlerIO() == IO.OUT),
+                "The cauldron takes an item output bus for its ingot, dust and eye recipes");
+        var gas = recipe(helper, "alchemy_salamander4_gas");
+        assertChance(helper, gas, IO.OUT, Salamander.getFluid(GAS), 8 * L, 10000);
+        assertChance(helper, gas, IO.OUT, CycleofBlossomsSolvent.getFluid(), 900, 9500);
+        var gaiaBuffer = recipe(helper, "phantomic_electrolyte_buffer1");
+        assertChance(helper, gaiaBuffer, IO.IN, Animium.getFluid(), 40_000, 1);
+        assertChance(helper, gaiaBuffer, IO.OUT, PhantomicElectrolyteBuffer.getFluid(), 4_500, 10000);
+        assertChance(helper, recipe(helper, "gaia_solvent_slow"), IO.OUT, GaiaSolvent.getFluid(), 1000, 10000);
+        for (String name : List.of("alchemy1", "alchemy8", "final_purifier")) recipe(helper, name);
+        // The elemental crystal dikes replace both Overworld stone and deepslate.
+        var random = helper.getLevel().getRandom();
+        for (String name : List.of("crystal_vein_water_fire", "crystal_vein_earth_wind")) {
+            var vein = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN)
+                    .getValue(GtoceumCore.id("overworld/" + name));
+            helper.assertTrue(vein != null && vein.dimensionFilter().equals(Set.of(Level.OVERWORLD)) &&
+                    vein.layer().getTarget().test(Blocks.STONE.defaultBlockState(), random) &&
+                    vein.layer().getTarget().test(Blocks.DEEPSLATE.defaultBlockState(), random) &&
+                    !vein.veinGenerator().getAllEntries().isEmpty(), "The Overworld has the " + name);
+        }
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            for (String name : List.of("alchemy_herbs_ingot", "wilden_essence_1", "blaze_rod", "alchemy_ender_eye")) {
+                recipe(helper, name);
+            }
+        }
     }
 
     private static GTRecipe recipe(GameTestHelper helper, String name) {

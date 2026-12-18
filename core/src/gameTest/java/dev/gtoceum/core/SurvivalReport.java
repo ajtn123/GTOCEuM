@@ -181,6 +181,7 @@ final class SurvivalReport {
                 require(path, "gtceu:mv_input_bus");
                 require(path, "gtceu:lv_input_hatch");
                 require(path, "gtceu:lv_output_hatch");
+                if (!gt.getOutputContents(ItemRecipeCapability.CAP).isEmpty()) require(path, "gtceu:lv_output_bus");
                 require(path, "gtoceum_core:manasteel_casing");
             }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES.get()) {
@@ -325,8 +326,7 @@ final class SurvivalReport {
                 stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(fluids);
             } else return;
             output = transform.result().create();
-        } else if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe imbuement
-                && (imbuement.getPedestalItems().isEmpty() || id.toString().equals("ars_nouveau:imbuement_manipulation_essence"))) {
+        } else if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe imbuement) {
             inputs.add(choices(imbuement.getInput()));
             require(path, "ars_nouveau:imbuement_chamber");
             if (!imbuement.getPedestalItems().isEmpty()) {

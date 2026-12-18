@@ -18,6 +18,7 @@ def main(source, core):
     ores = defaultdict(set)
     out = Outputs(core, 'port_space_ores')
     found_leyline = False
+    crystal_veins = set()
     resources = core / 'src/main/resources'
     for vein in text.split('private static final GTOreDefinition ')[1:]:
         dimensions = re.search(r'dimensionFilter\(dimensions\((.*?)\)\)', vein)
@@ -30,6 +31,18 @@ def main(source, core):
             dimension = 'gtoceum_core:ancient_world'
             name, data = data_for_vein(leyline, dimension, dimension)
             out.json(resources / 'ae_progression/data/gtoceum_core/gtceu/ore_vein/ancient_world' / (name + '.json'), data)
+        if vein.startswith(('CRYSTAL_VEIN_WATER_FIRE ', 'CRYSTAL_VEIN_EARTH_WIND ')):
+            # The elemental crystal dikes feed the Alchemy Cauldron. GregTech Modern's own veins stay in the Overworld,
+            # so only these magic dikes join them. Alfheim's livingrock and the Otherside's sculkstone have no ore
+            # variants yet.
+            if not {'OVERWORLD', 'ALFHEIM', 'OTHERSIDE'} <= set(dimensions[1].split(', ')):
+                raise ValueError('Review changed elemental crystal vein dimensions')
+            crystal = re.sub(r'(?<=DikeBlockDefinition\()\w+|(?<=surfaceRock\()\w+',
+                             lambda m: 'GTOMaterials.' + m[0], vein.split(';')[0])
+            name, data = data_for_vein(crystal, 'gtoceum_core:overworld', 'minecraft:overworld')
+            out.json(resources / 'data/gtoceum_core/gtceu/ore_vein/overworld' / (name + '.json'), data)
+            crystal_veins.add(name)
+            continue
         bodies = set(dimensions[1].split(', ')) & hosts
         # The cheese vein uses Ad Astra blocks directly and has no material ore variants.
         targets = bodies | (set(dimensions[1].split(', ')) & {'BARNARDA_C'})
@@ -46,8 +59,10 @@ def main(source, core):
 
     if not found_leyline:
         raise ValueError('Missing upstream Anima Tree Leyline')
+    if len(crystal_veins) != 2:
+        raise ValueError(f'Missing upstream elemental crystal veins: {crystal_veins}')
     out.close()
-    print(f'{len(out.written) - 1} planetary vein entries and one Ancient World leyline')
+    print(f'{len(out.written) - 3} planetary vein entries, one Ancient World leyline and two Overworld crystal dikes')
     cases = []
     for body, values in sorted(ores.items()):
         names = sorted(values)

@@ -194,7 +194,8 @@ public final class SpaceProgressionTest {
         }
         var veins = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
                 .filter(entry -> entry.key().identifier().getNamespace().equals("gtoceum_core") &&
-                        !entry.key().identifier().getPath().startsWith("ancient_world/")).toList();
+                        !entry.key().identifier().getPath().startsWith("ancient_world/") &&
+                        !entry.key().identifier().getPath().startsWith("overworld/")).toList();
         int expectedVeins = (stellaris ? 7 : 0) + (SpaceBody.MARS.installed() ? 12 : 0) + (far ? 85 : 0);
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
         for (var entry : veins) {

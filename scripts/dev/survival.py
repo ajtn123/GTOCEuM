@@ -89,6 +89,10 @@ def build(dev=False):
     source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
     if 'ars_nouveau:blue_archwood_log' in graph['items']:
         # Ars adds a mixed archwood feature to Overworld biomes. A log from each tree is enough.
+        # Ars places Sourceberry patches in taiga biomes and Wilden Dens in forests. Each den's Hunter, Stalker or
+        # Guardian drops its horn, wing or spike.
+        source('sourceberry', ['ars_nouveau:sourceberry_bush'], OW)
+        source('wilden_dens', group('ars_nouveau:', 'wilden_horn wilden_wing wilden_spike'), OW, GT + 'flint_sword')
         source('archwood', group('ars_nouveau:', 'blue_archwood_log green_archwood_log red_archwood_log '
                      'purple_archwood_log'), OW, GT + 'flint_axe')
     if 'botania:fertilizer' in graph['items']:
@@ -652,6 +656,13 @@ def verify(graph):
                 'wood_distillation/blue_archwood_distillation_with_water', 'vacuum_freezer/vacuum_mana_liquid',
                 'autoclave/mana_crystal_seed', 'crystallization/mana_crystal', 'mixer/source_energy_extract',
                 'dehydrator/source_energy_catalyst_crystal'], completed)
+            # Every Alchemy Cauldron recipe a lava bath heats, including the Wilden and Herbs reactions.
+            require_keys('Lava-heated alchemy', ['alchemy_cauldron/' + job for job in (
+                'gaia_solvent_slow phantomic_electrolyte_buffer1 alchemy_aether_1_gas alchemy_aether_2_gas '
+                'alchemy1 alchemy2 alchemy3 alchemy4 alchemy5 alchemy6 alchemy7 alchemy8 final_purifier '
+                'wilden_essence_1 blaze_rod alchemy_herbs_ingot alchemy_ender_eye').split()]
+                         + ['alchemy_cauldron/alchemy_' + element + tier + '_gas' for element in
+                            ('gnome', 'sylph', 'undine', 'salamander') for tier in ('', '4')], completed)
         if {'extrabotany:spirit_fragment', 'masterfulbotany:gjallar_horn_full'} <= graph['items']:
             require_keys('Phantomic electrolyte chain', [CORE + 'colorful_mystical_flower',
                          *group('fluid/' + CORE, 'fractal_petal_solvent cycle_of_blossoms_solvent animium '

@@ -1254,22 +1254,73 @@ def magic_recipe_slice(source, names):
     return '\n\n'.join(recipes)
 
 
-def alchemy_recipes():
-    source = (GTO / 'data/recipe/magic/MagicRecipesA.java').read_text(encoding='utf-8')
+def alchemy_loop(source):
+    """Unroll GTOCore's four elemental gas recipe pairs into named recipes."""
+    match = re.search(r'String\[\] names = \{(.*?)\};\s*Material\[\] Elements = \{(.*?)\};\s*'
+                      r'Material\[\] Crystals = \{(.*?)\};\s*int\[\]\[\] param = .*?;\s*'
+                      r'for \(int i = 0; i < 4; i\+\+\) \{\n(.*?)\n            \}', source, re.S)
+    if not match:
+        raise ValueError('Review the upstream elemental gas recipes')
+    names = re.findall(r'"(\w+)"', match[1])
+    elements, crystals = (re.findall(r'\w+', match[i]) for i in (2, 3))
+    recipes = []
+    for i, (name, element, crystal) in enumerate(zip(names, elements, crystals)):
+        body = (match[4].replace('" + names[i] + 4 + "', name + '4').replace('" + names[i] + "', name)
+                .replace('Elements[i]', element).replace('Crystals[i]', crystal))
+        body = re.sub(r'circuitMeta\(i \+ (\d+)\)', lambda m: f'circuitMeta({i + int(m[1])})', body)
+        if re.search(r'\[i\]|\bi\b', re.sub(r'param\[i\]\[\d\]', '', body)):
+            raise ValueError('Review the unrolled elemental gas recipes')
+        recipes.append(body)
+    return '\n'.join(recipes)
 
-    def adapt(names):
+
+def alchemy_recipes():
+    """The Alchemy Cauldron's recipes that a lava bath can heat (1,300 K at most), with fully tuned yields."""
+    source_a = (GTO / 'data/recipe/magic/MagicRecipesA.java').read_text(encoding='utf-8')
+    source_b = (GTO / 'data/recipe/magic/MagicRecipesB.java').read_text(encoding='utf-8')
+    items = {
+        'BlockRegistry.SOURCEBERRY_BUSH': 'item("ars_nouveau:sourceberry_bush")',
+        'ItemsRegistry.WILDEN_HORN': 'item("ars_nouveau:wilden_horn")',
+        'ItemsRegistry.WILDEN_SPIKE': 'item("ars_nouveau:wilden_spike")',
+        'ItemsRegistry.WILDEN_WING': 'item("ars_nouveau:wilden_wing")',
+        'ItemsRegistry.MANIPULATION_ESSENCE': 'item("ars_nouveau:manipulation_essence")',
+        '"ars_nouveau:fire_essence"': 'item("ars_nouveau:fire_essence")',
+        '"mythicbotany:muspelheim_rune"': 'item("masterfulbotany:muspelheim_rune")',
+        '"torchmaster:frozen_pearl"': 'CoreItems.FROZEN_PEARL.asItem()',
+        'BotaniaItems.terrasteel': 'item("botania:terrasteel_ingot")',
+    }
+
+    def adapt(source, names, indent=''):
         recipes = magic_recipe_slice(source, names)
         recipes = re.sub(r'\.temperature\((\d+)\)', r'.addCondition(new HeatCondition(false, \1))', recipes)
-        recipes = re.sub(r' +\.addData\(GTORecipeDataKeys\.PARAM[123], \d+\)\n', '', recipes)
-        return re.sub(r'Chance\.of\((\d+)\)(?:\.risePerOverclock\(\d+\))?', r'\1', recipes)
+        recipes = re.sub(r' +\.addData\(GTORecipeDataKeys\.PARAM[123], [^\n]+\)\n', '', recipes)
+        recipes = re.sub(r'Chance\.of\((\d+)\)(?:\.risePerOverclock\(\d+\))?', r'\1', recipes)
+        # The upstream cauldron raises output chances below 11 to its tuning match rate, 10000 at an exact match.
+        recipes = re.sub(r'\.chancedOutput\((.*\.getFluid\(.*\)), (?:[1-9]|10)\)$', r'.outputFluids(\1)', recipes,
+                         flags=re.M)
+        for field, replacement in items.items():
+            recipes = recipes.replace(field, replacement)
+        if re.search(r'\b(?:BlockRegistry|ItemsRegistry|BotaniaItems|GTORecipeDataKeys|Chance)\b|(?<!item)\("[a-z_]+:', recipes):
+            raise ValueError('Review unmapped upstream Alchemy Cauldron input')
+        return '\n'.join(indent + line if line else line for line in recipes.splitlines())
 
-    recipes = adapt(('fractal_petal_solvent_slow', 'cycle_of_blossoms_solvent', 'phantomic_electrolyte_buffer'))
-    # The upstream tuning machine replaces both the 10 and 1 placeholders with 10000 at exact match.
-    recipes = re.sub(r'\.chancedOutput\((FractalPetalSolvent|CycleofBlossomsSolvent)\.getFluid\((\d+)\), (?:10|1)\)',
-                     r'.outputFluids(\1, \2)', recipes)
-    animium = adapt(('spirit_fragment',)).replace('ExtraBotanyItems.spiritFragment', 'spiritFragment')
+    gases = alchemy_loop(source_a)
+    recipes = '\n\n'.join((
+        adapt(source_a, ('fractal_petal_solvent_slow', 'cycle_of_blossoms_solvent', 'phantomic_electrolyte_buffer',
+                         'phantomic_electrolyte_buffer1', 'gaia_solvent_slow', 'alchemy_aether_1_gas',
+                         'alchemy_aether_2_gas', *(f'alchemy{i}' for i in range(1, 9)))),
+        adapt(gases, [f'alchemy_{name}{tier}_gas' for name in ('gnome', 'sylph', 'undine', 'salamander')
+                      for tier in ('', '4')]),
+        # The fast Cycle of Blossoms Solvent waits for Star Stone blocks, and Soul Jade infiltration for the
+        # refining line that purifies its dust.
+        adapt(source_b, ('final_purifier',))))
+    ars = adapt(source_a, ('wilden_essence_1', 'blaze_rod'), '    ')
+    herbs = adapt(source_a, ('alchemy_herbs_ingot',), '    ')
+    eye = adapt(source_a, ('alchemy_ender_eye',), '    ')
+    animium = adapt(source_a, ('spirit_fragment',)).replace('ExtraBotanyItems.spiritFragment', 'spiritFragment')
     template = (SCRIPT / 'templates/alchemy.java.in').read_text(encoding='utf-8')
-    return (template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes)
+    return (template.replace('@REVISION@', REVISION).replace('@RECIPES@', recipes).replace('@ARS@', ars)
+            .replace('@HERBS@', herbs).replace('@EYE@', eye)
             .replace('@ANIMIUM@', '\n'.join('    ' + line for line in animium.splitlines())))
 
 
