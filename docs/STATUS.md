@@ -28,6 +28,8 @@ The audit now models the [Extra Botany Ego fight, Hero Medal and Ender Air](magi
 
 The Alchemy Cauldron now runs all 25 of its [lava-heated GTOCore recipes](magic-progression.md#alchemy-and-phantomic-electrolyte-buffer), including elemental crystal conversions and gases, Gaia Solvent, Final Purifier, Wilden Essence, Blaze Rods, Herbs and Eyes of Ender. GTOCore's two elemental crystal dikes now generate in the Overworld, and the audit models Sourceberry patches and Wilden Den drops. The Cauldron takes an optional output bus. Both no-grant audits reach every pinned job. Standalone and both staged suites passed 131 GameTests; the staged packs held 10,511 stable and 10,514 Stellaris-dev recipe IDs across reload.
 
+The [larger mana machines](magic-progression.md#larger-mana-machines) and GTOCore's remaining Ars, Botania and GregTech magic recipes are now in place, apart from the [deliberate omissions](magic-progression.md#left-out-on-purpose). Of the original nine scenario inputs, only the Unstable Gaia Soul still lacks a route. One magic recipe stays blocked, a Magebloom mesh that nothing uses and that has no source in GTOCore either. Standalone and both staged suites passed 140 GameTests; the staged packs held 11,605 stable and 11,608 Stellaris-dev recipe IDs across reload.
+
 Five personal advancements award [GreyTech™ standard issue crafting equipment](portable-cells.md). Powered item cells now scale from 54 types at 1K to 1,024 at 4M. The GT terminal draws from inventory, carried cells and permitted ME storage in order. Powered item cells accept pickup, magnet, restock and deposit cards.
 
 [Player transportation](transportation.md) covers roads, armor upgrades, teleportation, dimension access and flight progression.
@@ -58,7 +60,7 @@ The 36-array grid sustains Pluto-scale computation for 400 ticks with 27 switche
 
 The [P2 survival checks](BLOCKERS.md#p2-survival-progression-checks) cover ULV components, glass, fibers, catalysts, ceramics, superconductor bases, tiered machine crafting and the first Moon launch equipment. The stable audit checks over 33,300 recipes. It found 7,191 without a demonstrated ingredient route, including 147 assemblies. The [535 classified missing inputs](supply-sources.md) include 518 ore variants.
 
-The [survival audit](survival-progression.md#from-steam-to-the-endgame) checks 19 builds using the staged pack's own recipes, world sources, machines, travel requirements, power, scans and research gates. With no grants it reaches the first elevator, 163 of 359 assemblies, 141 nodes, 111 scan targets and every installed destination. The diagnostic magic scenario reaches all 359 assemblies and 153 technologies and scan targets. Six of its original nine inputs are still missing without grants, and both profiles classify 320 other core jobs with no demonstrated route after the scenario. No uninterrupted end-to-end playthrough has been performed.
+The [survival audit](survival-progression.md#from-steam-to-the-endgame) checks 19 builds using the staged pack's own recipes, world sources, machines, travel requirements, power, scans and research gates. With no grants it reaches the first elevator, 206 of 359 assemblies, 152 nodes, 116 scan targets and every installed destination. The diagnostic magic scenario reaches all 359 assemblies and 153 technologies and scan targets. One of its original nine inputs is still missing without grants, and both profiles classify 105 core jobs with no demonstrated route after the scenario. No uninterrupted end-to-end playthrough has been performed.
 
 Use `/gto_starmap` or the Star map button during flight to see installed destinations, team surveys, research milestones, drive and suit requirements and full-sphere computation demand. Stellaris handles destination selection.
 
@@ -75,7 +77,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Pack integrations](mod-integration.md) | Check the remaining optional recipe paths and releases against the [integration audit](upstream-integrations.md). After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |
 | Player experience | Write the remaining original quest chapters and rewards. Refine shared machine art, specialized multiblock animations and untranslated strings. Port shared library features under their original licenses as needed. |
 | Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
-| [Magic](magic-progression.md) | ME mana storage is in place. Continue with the remaining Ars and Gaia recipes, the Alfheim portal and Magic I/II quests. |
+| [Magic](magic-progression.md) | ME mana storage, the mana machines and the Ars, Botania and GregTech recipe loaders are in place. Continue with the Unstable Gaia Soul, Gaia Spirit mass production, the GT Alfheim portal and Magic I/II quests. |
 
 ## Development references
 

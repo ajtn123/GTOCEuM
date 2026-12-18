@@ -266,7 +266,7 @@ The normal preset emits 10,367 recipe IDs in the stable staged pack including th
 [GregTech recipe parity](recipe-parity.md) describes shared loader coverage, deliberate overrides, crafting collisions, research and material checks.
 
 **Other content:**
-- other mods’ recipes (`magic/`, `mod/`, `builder/`) and the remaining [AE2 variants](core-ae.md#survival-recipes)
+- other mods’ recipes (`mod/`, `builder/`); `magic/` is ported through `scripts/core-port/port_magic.py` and the remaining [AE2 variants](core-ae.md#survival-recipes)
 - custom recipe categories and remaining research rewards tied to missing equipment.
 
 GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few recipes the adaptations above recover, and that GregTech's `plasma_generator/tin` is replaced.
@@ -275,7 +275,7 @@ GameTest `gtoceum_core:gto_recipes` checks the number of ported recipes, a few r
 
 `scripts/core-port/port_machines.py` ports GTOCore's machine definitions (`common/data/GTOMachines.java` and `common/data/machines/`) into `dev.gtoceum.core.common.data`. `GtoceumCore` runs `GTOMachines.init()` after the recipe types, with the core's machine creative tab selected. The script reuses `port_recipes.py`'s import mapping and compile loop. At each compile error it leaves out the innermost builder call that only adds to a machine, such as a tooltip, a renderer, a part option or a structure module. Otherwise it leaves out the whole definition. [`core-port-machines.md`](core-port-machines.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those machines back.
 
-Remaining work includes the mana machines that depend on Botania, additional AE2 machines beyond the [core integration](core-ae.md), GTOCore's copies and changes of GregTech's machines (`GCYMMachines`, `GTMachineModify`), and the remaining space station protocols and modules (`StationModules`, `Towers`, `GTOMachineProtocols`).
+The mana machines that depend on Botania are written by hand in `MagicMultiblocks` and `MagicPorts`, with the Large Crusher that the leyline crystals need; see [the magic routes](magic-progression.md#larger-mana-machines). Remaining work includes additional AE2 machines beyond the [core integration](core-ae.md), GTOCore's copies and changes of GregTech's machines (`GCYMMachines`, `GTMachineModify`), and the remaining space station protocols and modules (`StationModules`, `Towers`, `GTOMachineProtocols`).
 
 **Stand-ins.** GTOLib is closed, and GTOCore's GregTech fork's structure API is not in GregTech Modern 8, so the core has stand-ins named as GTOCore uses them, written from that usage:
 - `api.pattern`: `Structure`, `Piece`, `Symbols`, `Slot`, `PortKey`, `ParamKey` and `MultiBlockFileReader` build GregTech Modern 8 patterns from GTOCore's structures. A piece's aisles become the pattern's slices. `MultiBlockFileReader` reads GTOCore's 234 `.mbs` structure files, which the core ships in `gtoceum_core/pattern/`. `GTOPredicates` and `StructureModuleKeys` are ported;

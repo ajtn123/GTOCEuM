@@ -144,4 +144,4 @@ The table covers every skipped method in the converter report. Method names iden
 | Replaced | `or` | The algae farm uses ordinary buses. The ME substation uses AE2 storage connections. |
 | Replaced | `checkPriority` | The old dimension repeater and substation priorities belonged to the retired wireless EU system. |
 
-The remaining skipped statements include imports, fallback references, helper methods, photovoltaics, storage, mana and test infrastructure. These do not add additional controllers.
+The remaining skipped statements include imports, fallback references, helper methods, photovoltaics, storage and test infrastructure. These do not add additional controllers.

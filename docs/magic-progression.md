@@ -59,7 +59,7 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
 2. Crush and wash the ores in a Chemical Bath using **1,000 mB of Well of Wisdom water per ore**. The bath's special byproducts have a 50% base chance: Origin Core Crystal gives Source Spirit Debris and Star Blood Crystal gives Star Debris Sand. Macerate the purified Origin Core Crystal and process its pure dust in an Electromagnetic Separator for Holy Root Mycelium (10% base chance). Repeat batches for the byproducts; Modern does not add the reference's voltage-based chance boost.
 3. Use the **Wood Distillation** multiblock (ZPM controller) on Ars archwood. A batch of 16 yields 64 mB of gaseous mana. Circuits 4, 5 and 6 choose nitrogen, steam and water respectively; reserve enough output tanks for the coproducts. A Vacuum Freezer liquefies **100,000 mB gas → 1,000 mB liquid** (one EV input hatch can hold the full charge). These are GT fluids used as reagents, separate from Botania mana, Ars Source and EU.
 4. For the Mana Crystal, use the normal GT white-lens Laser Engraver upgrades on native Mana Diamonds and Source Gems. Autoclave one exquisite gem of each with 500 mB liquid mana for 64 Mana Crystal Seeds. The Crystallization Chamber uses a seed and 500 mB Well of Wisdom water to make a Mana Crystal; it needs 3,200 K coils (Nichrome or better).
-5. In a Mixer, make **Source Energy Extract** from Origin Core Crystal dust, Star Debris Sand, Well of Wisdom water and liquid mana. A separate Mixer recipe uses Origin Core Crystal dust, Source Spirit Debris, a Mana Crystal and Well of Wisdom water for the **Origin Core Energy Body**. An EV Autoclave combines that body with Holy Root Mycelium and 300 mB extract into the **embryo**. The MV Dehydrator uses the embryo, 500 mB Well of Wisdom water and 500 mB liquid mana for one **Source Energy Catalyst Crystal**. The shard recycling routes still await their consumers.
+5. In a Mixer, make **Source Energy Extract** from Origin Core Crystal dust, Star Debris Sand, Well of Wisdom water and liquid mana. A separate Mixer recipe uses Origin Core Crystal dust, Source Spirit Debris, a Mana Crystal and Well of Wisdom water for the **Origin Core Energy Body**. An EV Autoclave combines that body with Holy Root Mycelium and 300 mB extract into the **embryo**. The MV Dehydrator uses the embryo, 500 mB Well of Wisdom water and 500 mB liquid mana for one **Source Energy Catalyst Crystal**. The shard recycling routes run in the [leyline refining line](#larger-mana-machines).
 
 ## Alchemy and Phantomic Electrolyte Buffer
 
@@ -77,7 +77,7 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
    - With Ars Nouveau: **Wilden Essence** at 1,200 K from Source Gem dust, Sourceberry Bushes and one Wilden horn, spike and wing. Sourceberry patches grow in taiga, and each Wilden Den's Hunter, Stalker or Guardian drops one of the parts. **Blaze Rods** from wood rods, Blaze dust and Salamander gas at 400 K, with a reusable Fire Essence.
    - With Botania and Ars Nouveau: the reference **Herbs** ingot at 1,200 K. With Masterful Botany: an **Eye of Ender** from a Frozen Pearl, a Muspelheim Rune and 8,000 mB Salamander gas at 800 K.
 
-   Outputs that GTOCore's parameter tuning raises use their fully tuned yields. The fast Cycle of Blossoms Solvent waits for Star Stone blocks, and Soul Jade infiltration for the refining line that purifies its dust.
+   Outputs that GTOCore's parameter tuning raises use their fully tuned yields. The fast Cycle of Blossoms Solvent waits for Star Stone blocks, and Soul Jade infiltration now has the dust its refining line purifies.
 
 Both no-grant audits now reach the buffer, the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes, and all 25 lava-heated Cauldron jobs above.
 
@@ -93,7 +93,7 @@ These chains use the [leyline ores](#source-energy-catalyst-crystal), their bath
 2. **Soul Thought Catalyst Core.** The Lightning Rod (Arc Generator) makes Soul Thought Harmony from Soul Jade Crystal dust and Bone Ash Granule. Autoclave Soul Jade Crystal dust and Soul Shadow Dust into Soul Thought Condensate. Alloy it with Consciousness Thread into an Anchored Soul Core. An Arc Furnace and Soul Thought Harmony make the embryo, and an Isostatic Press with Star Debris Sand, Well of Wisdom water and liquid mana makes the core.
 3. **Remnant Erosion Catalyst Embryo.** The Microorganism Master (Incubator) makes Remnant Erosion Activate from Remnant Spirit Stone dust, Source Spirit Debris and a Mana Crystal. Mix Remnant Spirit Stone dust, Bone Ash Granule and Well of Wisdom water into a Remnant Energy Adsorber. An EV Chemical Reactor adds Spirit Bone Fragment, Activate, Well of Wisdom water and liquid mana to make the embryo.
 
-With the Mana Glass Lens, Source Energy Catalyst Crystals and Phantomic Electrolyte Buffer, both no-grant audits now reach `nano_forge/runerock_nanites`. The shard, waste-fluid and inactive-dust recycling recipes are not ported, because only upstream's later leyline refining line produces those inputs. The upstream Arc Generator recipe keeps its duplicate name, `star_vein_fusion`; its recipe type keeps the ID distinct.
+With the Mana Glass Lens, Source Energy Catalyst Crystals and Phantomic Electrolyte Buffer, both no-grant audits now reach `nano_forge/runerock_nanites`. The shard, waste-fluid and inactive-dust recycling recipes came with the [leyline refining line](#larger-mana-machines), which produces their inputs. The upstream Arc Generator recipe keeps its duplicate name, `star_vein_fusion`; its recipe type keeps the ID distinct.
 
 ## Ego, Orichalcos and Aerialite
 
@@ -107,21 +107,54 @@ Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates.
 
 ## Gaiasteel
 
-Gaiasteel is GTOCore's own alloy. Its first ingots come from the native **Terrestrial Agglomeration Plate**: the nine Masterful Botany realm runes, three Alfsteel ingots and three Runerock ingots make three Gaiasteel for 2,500,000 mana. This is the one GTOCore-only material with a native recipe, by decision, so that the Mana Condenser has its non-consumed Gaiasteel catalyst fluid when it is ported. GregTech then makes the plates, gears and fluid. Gaia ingots still need Gaia Spirits from the Guardian.
+Gaiasteel is GTOCore's own alloy. Its first ingots come from the native **Terrestrial Agglomeration Plate**: the nine Masterful Botany realm runes, three Alfsteel ingots and three Runerock ingots make three Gaiasteel for 2,500,000 mana. This is the one GTOCore-only material with a native recipe, by decision, so that the Mana Condenser has its non-consumed Gaiasteel catalyst fluid. GregTech then makes the plates, gears and fluid. Gaia ingots still need Gaia Spirits from the Guardian.
 
-Both no-grant audits now reach Gaiasteel and its GregTech forms. Three magic jobs remain. Flowing Ciphers needs a 1,600 K Alchemy Cauldron, hotter than the lava bath, and feeds only the Gaia-core ore processors; it belongs with the Stage 5 heat work. Nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes, so that gap is an upstream dead end.
+Both no-grant audits now reach Gaiasteel and its GregTech forms. They also reach Flowing Ciphers, which needs molten metal in an Advanced Heat Hatch and the Rune Tablet of Fimbultyr. The hard-mode Guardian of Gaia drops that tablet for a player who has drunk from the Gjallar Horn. One magic job remains: nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes.
 
 ## Mana Condenser
 
-Shape an EV or IV **Mana Machine Hull** from a GT hull with Alfsteel or Gaiasteel plates and rods, as for the lower tiers. Assemble the condenser from the IV hull in an HV GT Assembler, with 288 mB of molten Gaiasteel; the native Gaiasteel ingots supply it. The Assembler spends 480 EU/t in place of GTOCore's 128 mana/t; the Elementium Casings likewise cost 16 EU/t instead of 16 mana/t.
+Shape an EV or IV **Mana Machine Hull** from a GT hull with Alfsteel or Gaiasteel plates and rods, as for the lower tiers. LuV and ZPM hulls use Orichalcos and Naquadah. Assemble the condenser from the IV hull in an HV GT Assembler, with 288 mB of molten Gaiasteel; the native Gaiasteel ingots supply it. The Assembler spends 480 EU/t in place of GTOCore's 128 mana/t; the Elementium Casings likewise cost 16 EU/t instead of 16 mana/t.
 
 The condenser keeps GTOCore's full structure. Its root uses Manasteel and Elementium Casings, Elf Glass, glimmering Livingwood and Dreamwood, Natura and Mana Pylons, a Petal Apothecary, Livingrock, Lapis, a Corporea Index, a Runic Altar and a Terrestrial Agglomeration Plate. Two forms attach behind the controller. The **standard form** works in every dimension except Alfheim. The **Alfheim form** adds Gaiasteel Casings, Bifrost, Shimmerrock, gold, Alfsteel blocks and pylons and Masterful Botany's Mana Infuser, and it works only in Masterful Botany's Alfheim. A condenser with the wrong form, or none, forms but rejects every recipe. The standard form takes up to 16 Mana Input Hatches and the Alfheim form up to 32. Each also takes a Parallel Hatch. Mana recipes do not overclock.
 
 The condenser runs GTOCore's recipes. Terrasteel, Alfsteel, Gaiasteel, Gaia, Aerialite and Thaumium each need their own molten metal as a catalyst that is not consumed. Gaiasteel makes nine ingots from twice the native plate's runes, Alfsteel and Runerock. Gaia ingots still need Life Essence from the Guardian. The other recipes make Nether Stars, the Universe, two superconductor wires and seven End Remastered eyes. The Cold Eye recipe needs Ad Astra's ice shard, which has no counterpart here, so that eye comes only from End Remastered loot. Both no-grant audits reach the controller and all seventeen jobs in the standard form. The staged GameTest forms the standard form, runs an Aerialite batch for exactly 51,200 mana and keeps the 144 mB catalyst.
 
+## Larger mana machines
+
+These keep GTOCore's structures. Their controllers, casings and hatches are made in GregTech Assemblers: upstream's mana-powered assembler is not ported, and its recipes cost 1 EU for each mana instead.
+
+- The **Mana Alloy Blast Smelter** runs Alloy Blast Smelter recipes on EU in half the time, up to 16 in parallel. It also uses 2^(machine tier) mana per tick. After every minute of work it asks for one basic rune by redstone signal (1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter). Each rune not supplied within ten seconds multiplies mana use by four until one is.
+- The **Rune Engraving Chamber** copies any of the sixteen Botania runes or nine realm runes: one Livingrock, Animium and Well of Wisdom water make nine, and the original is not consumed.
+- The **Large Alchemical Device** runs every Alchemy Cauldron recipe without outside heat and takes a Parallel Hatch. It needs 40% of the time, or 1% with its extension module, and the same total mana: the mana of each tick rises as the recipe shortens, rounded up. Upstream keeps the mana per tick, which would make the recipes cheaper. The extension's Transmutation Catalyst needs a Philosopher's Stone, so it waits for the Stage 5 portal trades.
+- **Mana Distributors** supply the nearest mana hatches and stations in loaded chunks from their own Mana Input or Extract Hatches: 16 within 32 blocks, or 64 within 128. GTOLib's distributor is private, so this one follows its tooltips.
+- A **Mana Extract Hatch** (LV–LuV recipes) draws mana or Source from the pool, jar or tank in front of it, up to four times its tier's voltage each tick. The **Super Mana Tank** stores a 64-bit amount, keeps it as an item, accepts Botania mana and Source, and fills the mana and Source users around it.
+- Single-block **stations** run the Pure Daisy, Mana Pool, Petal Apothecary, Runic Altar, Terrestrial Agglomeration Plate, Pedestal, Imbuement Chamber and Enchanting Apparatus recipes on mana alone. They do not overclock. The native blocks keep their own recipes, and the GregTech ones are parallel routes at GTOCore's costs. The elven portal station waits for the GT portal.
+- The **Mana Greenhouse** runs GregTech Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches shorten the recipe at the same total cost. It holds no EU, so nothing can be drawn back out.
+- The **Mana Garden** makes eight times a generating flower's native mana for 120 EU/t. It takes a Parallel Hatch and does not overclock. These are GTOCore's numbers, kept by decision. Some recipes return more than their EU: 1,000 mB of lava makes 144,000 mana for 108,000 EU, and a cake 56,000 mana for 8,400 EU. Every recipe burns an item or fluid, and only the LV and MV absorbers turn mana back into EU, at 32 and 128 EU/t. Its Endoflames burn every boiler fuel at 12 mana/t, for less mana than the EU they cost.
+- The **Celestial Condenser** gathers sunlight by day, moonlight by night and void flux in the End under an open sky, twice as fast in Alfheim, and spends it on Astral Silver, Helio Coal, Ender Diamond, Nether Stars and the Solaris Lens. Upstream also charges Mana Tablets in it; that would make mana from nothing, so it is left out.
+
+An Advanced Heat Hatch takes any fluid's own temperature up to 3,600 K. Molten metals therefore heat the Cauldron recipes between 1,400 K and 2,400 K, and the Mana Heater is not needed.
+
+Upstream's recipe costs are kept as they are. Some Mana Infuser and Industrial Altar batches cost more or less mana than the native block for the same item. The 1:1 rule covers conversions between mana, Source and EU, not recipes.
+
+The leyline refining line now runs its simple and standard branches, with the catalyst recycling recipes. Its coarse grinding needs an electric crusher, so GTOCore's **Large Crusher** is ported with GregTech's ordinary parallel and overclocking rules. The boost branch needs the Resonance Flower, which is not ported.
+
+### Left out on purpose
+
+- **Stage 5:** the Transmutation Catalyst and slot enhancer, which need a Philosopher's Stone, the elven portal station, Elf Exchange and its reward bags, Unstable Gaia Soul and the mass production of Gaia Spirits.
+- **Stage 6:** Laureril mana pools and source jars.
+- **Replaced in this pack:** wireless, amplifier and ME mana hatches (use Mana Distributors and the [ME mana key](#ae2-mana-storage-and-processing)), the mana-powered assemblers, the Mana Heater (molten metal in an Advanced Heat Hatch) and the older Tesseract Generator.
+- **Other systems:** the Resonance Flower and its boost line, the Celestial Spire, the Primordial Reconstructor, Star Stone, the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie, the Manasteel wing, and the recipes that use Apotheosis gems, affixes or enchantment essences. Those include the three Hero fluids and the Alchemy Cauldron's Hero Medal; Extra Botany still gives the medal. Without the essences, one JSON recipe makes Heretical Mechanical Casings from enchanted books.
+- **Native recipes:** GTOCore's additions to Botania's and Ars Nouveau's own crafting blocks. Those mods keep their recipes as shipped, apart from the two native routes described above.
+- **Upstream's stopgap recipes** for ZPM and higher mana hatches, which need an item that is not ported.
+
+### Open decisions
+
+- **Mana pipes.** Upstream has six tiers (`ManaPipeType`). Sparks, spreaders and Mana Distributors cover the same job, and the pipes would need their own network code.
+
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report three other blocked magic jobs, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
