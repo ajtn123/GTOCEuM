@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 9 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 9 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -85,6 +85,14 @@ public class ExpertFluidProcessing {
                 .outputFluids(RetortedShaleOil.getFluid(1000))
                 .EUt(120)
                 .duration(700)
+                .save(CoreRecipes.output());
+        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("asphalt_residual_oil"))
+                .inputFluids(RetortedShaleOil, 8000)
+                .outputFluids(ResidualOilMixture.getFluid(500))
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Oil.getFluid(6800))
+                .outputFluids(ShaleGas.getFluid(700))
+                .EUt(240)
+                .duration(1200)
                 .save(CoreRecipes.output());
         DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("helium_31"))
                 .inputFluids(ShaleGas, 6000)
@@ -436,6 +444,19 @@ public class ExpertFluidProcessing {
                 .outputItems(TagPrefix.dust, GTOMaterials.HeavyFerromagneticResidues)
                 .EUt(120)
                 .duration(3000)
+                .save(CoreRecipes.output());
+        PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("salt21_water"))
+                .inputFluids(GTOMaterials.ResidualOilMixture, 1000)
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(37500 / 8))
+                .outputFluids(GTMaterials.SaltWater.getFluid(1000 / 8))
+                .outputFluids(GTMaterials.Naphthalene.getFluid(840 / 8))
+                .outputFluids(GTMaterials.Phenol.getFluid(960 / 8))
+                .outputFluids(GTMaterials.Octane.getFluid(600 / 8))
+                .outputFluids(GTOMaterials.Dimethylnaphthalene.getFluid(600 / 8))
+                .outputFluids(GTOMaterials.Cetane.getFluid(840 / 8))
+                .outputFluids(GTMaterials.HeavyOil.getFluid(1800 / 8))
+                .EUt(1920)
+                .duration(600)
                 .save(CoreRecipes.output());
     }
 

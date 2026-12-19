@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -314,6 +313,14 @@ final class Centrifuge {
                 .duration(350)
                 .save(CoreRecipes.output());
 
+        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("water_gas"))
+                .inputFluids(GTOMaterials.WaterGas, 1000)
+                .outputFluids(GTMaterials.Hydrogen.getFluid(900))
+                .outputFluids(GTMaterials.CarbonMonoxide.getFluid(800))
+                .outputFluids(GTMaterials.CoalGas.getFluid(10))
+                .EUt(7)
+                .duration(380)
+                .save(CoreRecipes.output());
 
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("blood"))
                 .inputFluids(GTOMaterials.Blood, 1000)

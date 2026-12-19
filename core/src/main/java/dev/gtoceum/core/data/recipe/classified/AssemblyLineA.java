@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 5 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 recipes and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -141,6 +141,24 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("high_energy_bio_engineering")))
                 .save(CoreRecipes.output());
 
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("neutron_forging_anvil"))
+                .inputItems(CustomTags.UIV_CIRCUITS, 32)
+                .inputItems(MultiBlockG.ISOSTATIC_PRESS.asItem(), 64)
+                .inputItems(GCYMMachines.LARGE_MATERIAL_PRESS.asItem(), 64)
+                .inputItems(GTItems.ELECTRIC_PISTON_UEV, 64)
+                .inputItems(GTItems.ELECTRIC_PISTON_UEV, 32)
+                .inputItems(GTOItems.NEUTRON_PILE, 16)
+                .inputItems(TagPrefix.ring, GTOMaterials.Adamantium, 16)
+                .inputItems(TagPrefix.ring, GTOMaterials.Quantanium, 16)
+                .inputItems(TagPrefix.gearSmall, GTOMaterials.Quantanium, 8)
+                .outputItems(MultiBlockH.NEUTRON_FORGING_ANVIL.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 10000)
+                .inputFluids(GTMaterials.ReinforcedEpoxyResin, 1000)
+                .inputFluids(GTOMaterials.CarbonNanotubes, 2304)
+                .EUt(16777215)
+                .duration(720)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_rolling_pressing")))
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("flotation_cell_regulator_mega"))
                 .inputItems(GTMachines.HULL[GTValues.UEV].asItem())
                 .inputItems(MultiBlockA.INDUSTRIAL_FLOTATION_CELL.asItem(), 16)
@@ -184,6 +202,26 @@ final class AssemblyLineA {
                 .addCondition(new ResearchCondition(ResearchNode.require("energy_injected_fission_tech")))
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("transliminal_oasis"))
+                .inputItems(CustomTags.UIV_CIRCUITS, 64)
+                .inputItems(GTItems.EMITTER_UEV, 32)
+                .inputItems(GTItems.SENSOR_UEV, 32)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV, 64)
+                .inputItems(GTItems.FLUID_REGULATOR_UEV, 16)
+                .inputItems(TagPrefix.frameGt, GTMaterials.Duranium, 16)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Alfsteel, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Gaia, 32)
+                .inputItems(TagPrefix.plateDouble, GTOMaterials.Orichalcos, 32)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rich_soil"), 64)
+                .inputItems(GTOItems.SOLAR_LIGHT_SPLITTER, 64)
+                .outputItems(MultiBlockH.TRANSLIMINAL_OASIS.asItem())
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 10000)
+                .inputFluids(GTMaterials.Naquadria, 11000)
+                .inputFluids(new FluidStack((Fluid) GTOFluids.LIQUID_SUNSHINE.getSource(), 20000))
+                .EUt(16777215)
+                .duration(720)
+                .addCondition(new ResearchCondition(ResearchNode.require("high_energy_bio_engineering")))
+                .save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("dissolution_core"))
                 .inputItems(CustomTags.UIV_CIRCUITS, 16)
                 .inputItems(MultiBlockD.DISSOLVING_TANK.asItem(), 64)
@@ -390,6 +428,31 @@ final class AssemblyLineA {
                 .duration(800)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone") != null) ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("laserdrill"))
+                .inputItems(CustomTags.UEV_CIRCUITS, 32)
+                .inputItems(GTItems.ELECTRIC_MOTOR_UHV, 64)
+                .inputItems(TagPrefix.toolHeadBuzzSaw, GTMaterials.TungstenSteel, 16)
+                .inputItems(TagPrefix.gear, GTMaterials.HSSE, 16)
+                .inputItems(dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_CRUSHER.asItem(), 16)
+                .inputItems(dev.gtoceum.core.common.data.machines.LargeMachines.LARGE_ROCK_CRUSHER.asItem(), 16)
+                .inputItems(GTMachines.ROCK_CRUSHER[GTValues.UHV].asItem(), 16)
+                .inputItems(CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone"), 64)
+                .inputItems(GTItems.COMPONENT_GRINDER_TUNGSTEN, 6)
+                .inputItems(TagPrefix.rod, GTMaterials.SterlingSilver, 8)
+                .inputItems(TagPrefix.rod, GTMaterials.NaquadahAlloy, 8)
+                .inputItems(TagPrefix.toolHeadDrill, GTMaterials.TungstenSteel, 16)
+                .inputItems(TagPrefix.toolHeadDrill, GTMaterials.HSSE, 16)
+                .inputItems(TagPrefix.toolHeadDrill, GTMaterials.VanadiumSteel, 16)
+                .inputItems(TagPrefix.toolHeadDrill, GTMaterials.Neutronium, 16)
+                .outputItems(MultiBlockH.MANTLE_CRUSHER.asItem())
+                .inputFluids(GTMaterials.Neutronium, 5288)
+                .inputFluids(GTMaterials.Lava, 20000)
+                .inputFluids(GTMaterials.Water, 20250)
+                .inputFluids(GTMaterials.Osmiridium, 15440)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(800)
+                .addCondition(new ResearchCondition(ResearchNode.require("laser_crushing_rotating")))
+                .save(CoreRecipes.output());
 
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("sintering_furnace"))
                 .inputItems(CustomTags.UEV_CIRCUITS, 16)

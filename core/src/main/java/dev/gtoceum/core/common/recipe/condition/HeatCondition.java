@@ -3,7 +3,7 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use Modern coil temperatures and fluid-conditioned thermal contacts. The Large Alchemical Device always
-// has the heat it needs, as in GTOCore.
+// has the heat it needs, as in GTOCore. Large boilers give their own temperature, as GTOCore's boiler mixin did.
 package dev.gtoceum.core.common.recipe.condition;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
+import com.gregtechceu.gtceu.common.machine.multiblock.steam.LargeBoilerMachine;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -49,6 +50,7 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
         var machine = logic.getMachine();
         if (machine instanceof LargeAlchemicalDeviceMachine) return true; // It heats itself.
         int hottest = machine instanceof CoilMultiblockMachine coil ? coil.getTemperature() : -1;
+        if (machine instanceof LargeBoilerMachine boiler) hottest = boiler.getCurrentTemperature() + 274;
         var contact = HeatInterfaceCover.find(machine);
         if (contact != null) hottest = Math.max(hottest, contact.temperature());
         if (machine instanceof MultiblockControllerMachine controller) {

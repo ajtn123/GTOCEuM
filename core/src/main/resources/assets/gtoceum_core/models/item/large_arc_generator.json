@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_arc_generator",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/nonconducting_casing"
+  }
+}

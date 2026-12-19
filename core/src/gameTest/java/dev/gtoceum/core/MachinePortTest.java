@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 
 import com.gregtechceu.gtceu.api.GTCEuAPI;
@@ -184,7 +185,7 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerM
 public final class MachinePortTest {
 
     /** The multiblocks the converter keeps at GTOCore c63ceb70; docs/core-port-machines.md lists the rest. */
-    private static final int MIN_PORTED_MULTIBLOCKS = 156;
+    private static final int MIN_PORTED_MULTIBLOCKS = 161;
     /** The single-block machines the converter keeps at GTOCore c63ceb70, one per tier. */
     private static final int MIN_PORTED_SINGLE_BLOCKS = 626;
 
@@ -2084,9 +2085,11 @@ public final class MachinePortTest {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
         var coatings = halves.stream().map(holder -> holder.value())
                 .filter(recipe -> recipe.id.getPath().endsWith("_turbine_rotor")).toList();
+        // Animium starts from Extra Botany's Spirit Fragment.
+        int standard = CoreRecipes.optionalItem("extrabotany:spirit_fragment") != null ? 26 : 25;
         helper.assertTrue(!coatings.isEmpty() && halves.stream().filter(holder ->
-                        holder.value().data.contains(HalfReaction.KEY)).count() == 25 + coatings.size(),
-                "Load 25 standard electroplating halves and every generated rotor coating");
+                        holder.value().data.contains(HalfReaction.KEY)).count() == standard + coatings.size(),
+                "Load " + standard + " standard electroplating halves and every generated rotor coating");
         var plating = coatings.stream().filter(recipe ->
                 recipe.id.getPath().endsWith("/electroplate_steel_bronze_turbine_rotor")).findFirst().orElseThrow();
         var plain = GTItems.TURBINE_ROTOR.asStack();

@@ -8,6 +8,8 @@ def snake(name):
 
 
 def material(name):
+    if name == 'GTOMaterials.SourceGem':
+        return 'gtoceum_core:sourcegem'
     aliases = {'GarnetRed': 'red_garnet', 'GarnetYellow': 'yellow_garnet', 'Plutonium239': 'plutonium_239'}
     if name.startswith('GTOMaterials.'):
         return 'gtoceum_core:' + snake(name.split('.')[1])
@@ -54,7 +56,7 @@ def generator(source, low, high):
 def data_for_vein(source, layer, dimension):
     name = re.search(r'create\("(\w+)"', source)[1]
     a, b, density, weight = re.search(
-        r'clusterSize\(UniformInt.of\((\d+), (\d+)\)\).density\(([\d.]+)f\).weight\((\d+)\)', source).groups()
+        r'clusterSize\(UniformInt.of\((\d+), (\d+)\)\).density\(([\d.]+)[fF]\).weight\((\d+)\)', source).groups()
     shape, low, high = re.search(r'heightRange(Uniform|Triangle)\((-?\d+), (-?\d+)\)', source).groups()
     height = {'type': 'minecraft:uniform' if shape == 'Uniform' else 'minecraft:trapezoid',
               'min_inclusive': {'absolute': int(low)}, 'max_inclusive': {'absolute': int(high)}}

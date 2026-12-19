@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -237,6 +236,19 @@ public class ElectroPlating {
                 .outputFluids(GTOMaterials.CycleofBlossomsSolvent.getFluid(1000))
                 .chancedOutput(GTOMaterials.FractalPetalSolvent.getFluid(250), 9000)
                 .EUt(120)
+                .duration(3264)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.optionalItem("extrabotany:spirit_fragment") != null) ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("animium"))
+                .addData(HalfReaction.KEY, HalfReaction.encode(
+                        HalfReaction.builder(ElectrolyteType.WATER)
+                                .requiredIons(new IonAmount(Ions.ANIMIUM, 4L))
+                                .build()))
+                .inputItems(CoreRecipes.optionalItem("extrabotany:spirit_fragment"))
+                .inputFluids(GTMaterials.SulfuricAcid, 1000)
+                .inputFluids(GTOMaterials.TheWaterFromTheWellOfWisdom, 250)
+                .outputFluids(GTOMaterials.Animium.getFluid(1000))
+                .chancedOutput(GTOMaterials.TheWaterFromTheWellOfWisdom.getFluid(250), 9000)
+                .EUt(120L)
                 .duration(3264)
                 .save(CoreRecipes.output());
     }

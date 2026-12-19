@@ -1,6 +1,12 @@
 src/main/resources/ae_progression/data/gtoceum_core/gtceu/ore_vein/ancient_world/anima_tree_leyline.json
 src/main/resources/data/gtoceum_core/gtceu/ore_vein/overworld/crystal_vein_earth_wind.json
 src/main/resources/data/gtoceum_core/gtceu/ore_vein/overworld/crystal_vein_water_fire.json
+src/main/resources/magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim/anima_tree_leyline.json
+src/main/resources/magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim/crystal_vein_earth_wind.json
+src/main/resources/magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim/crystal_vein_water_fire.json
+src/main/resources/magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim/elementium_vein.json
+src/main/resources/magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim/gaia_core_vein.json
+src/main/resources/magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim/mana_steel_vein.json
 src/main/resources/space/mars/data/gtoceum_core/gtceu/ore_vein/mars/apatite_vein.json
 src/main/resources/space/mars/data/gtoceum_core/gtceu/ore_vein/mars/borax_vein.json
 src/main/resources/space/mars/data/gtoceum_core/gtceu/ore_vein/mars/copper_vein.json

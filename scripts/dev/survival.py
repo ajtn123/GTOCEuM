@@ -92,6 +92,12 @@ def build(dev=False):
     # enchantment share this item ID.
     source('enchanted_books', [MC + 'enchanted_book'], OW, MC + 'enchanting_table', MC + 'lapis_lazuli', MC + 'book')
     source('furnace_fuel', ['source/furnace_fuel'], [MC + 'oak_planks', MC + 'coal'])
+    if 'farmersdelight:wild_cabbages' in graph['items']:
+        # Wild crops grow in the Overworld. Planted rice ripens into panicles. A knife cuts ham from pigs, smoked if
+        # the pig burns.
+        source('wild_crops', group('farmersdelight:', 'cabbage cabbage_seeds onion tomato tomato_seeds rice'), OW)
+        source('rice_paddy', ['farmersdelight:rice_panicle'], OW, 'farmersdelight:rice', 'fluid/minecraft:water')
+        source('ham', group('farmersdelight:', 'ham smoked_ham'), OW, 'farmersdelight:flint_knife', MC + 'flint_and_steel')
     if 'ars_nouveau:blue_archwood_log' in graph['items']:
         # Ars adds a mixed archwood feature to Overworld biomes. A log from each tree is enough.
         # Ars places Sourceberry patches in taiga biomes and Wilden Dens in forests. Each den's Hunter, Stalker or
@@ -172,6 +178,9 @@ def build(dev=False):
                                          ('excalibur', 'botania:dreamwood_twig', 'botania:terra_sword'),
                                          ('achilles_shield', 'extrabotany:orichalcos_ingot', 'extrabotany:terrasteel_shield')):
                 source('smith_' + made, ['extrabotany:' + made], template, base, 'extrabotany:hero_medal')
+            source('enter_alfheim', ['visit/masterfulbotany:alfheim'], CORE + 'elven_portal', 'masterfulbotany:kvasir_mead',
+                   'masterfulbotany:mjoellnir', *group('botania:', 'king_key flugel_eye infinite_fruit thor_ring odin_ring '
+                   'loki_ring'), *group('extrabotany:', 'excalibur failnaught rhein_hammer achilles_shield void_archives'))
             # One prize in 189. Hero Medals buy the bags by the fifty.
             source('open_vier_bag', ['extrabotany:void_archives'], 'extrabotany:vier_reward_bag')
     for name in ('water', 'lava'):
@@ -708,6 +717,8 @@ def verify(graph):
             require_keys('Alfheim entry', ['masterfulbotany:kvasir_mead', 'masterfulbotany:mjoellnir']
                          + group('botania:', 'king_key flugel_eye infinite_fruit thor_ring odin_ring loki_ring')
                          + group('extrabotany:', 'excalibur failnaught rhein_hammer achilles_shield void_archives'), base)
+            require_keys('Alfheim ores', group(CORE, 'living_rock_elementium_ore living_rock_gaia_core_ore raw_manasteel '
+                         'raw_thaumium'), base)
             require_keys('Elven trades', ['elven_portal/botania/elven_trade/elementium', 'elven_portal/pandoras_box',
                          'elven_portal/eins', 'elven_portal/philosophers_stone'], completed)
             require_keys('Larger mana machines', group(CORE, 'mana_alloy_blast_smelter rune_engraving_chamber '

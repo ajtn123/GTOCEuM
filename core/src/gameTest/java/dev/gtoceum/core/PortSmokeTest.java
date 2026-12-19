@@ -117,6 +117,10 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("source_jars"), packOnly(helper -> dev.gtoceum.core.integration.magic.MagicStorageTest.jars(helper)));
             tests.register(GtoceumCore.id("built_in_flowers"), packOnly(helper -> dev.gtoceum.core.integration.magic.MagicStorageTest.flowers(helper)));
             tests.register(GtoceumCore.id("laureril_infusion"), LaurerilTest::check);
+            tests.register(GtoceumCore.id("furnace_fuels"), named(RemainingContentTest::fuels));
+            tests.register(GtoceumCore.id("boiler_heat"), named(RemainingContentTest::boiler));
+            tests.register(GtoceumCore.id("remaining_recipes"), named(RemainingContentTest::recipes));
+            tests.register(GtoceumCore.id("alfheim_ores"), packOnly(dev.gtoceum.core.api.space.AlfheimOresTest::check));
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {
                 if (Boolean.getBoolean("gtoceum.smoke.reload")) WellOfWisdomTest.check(helper);
                 else helper.succeed();
@@ -142,9 +146,21 @@ public final class PortSmokeTest {
         });
     }
 
+    /** The test server crashes before it names any failed test if an exception has no message. */
+    private static java.util.function.Consumer<GameTestHelper> named(java.util.function.Consumer<GameTestHelper> test) {
+        return helper -> {
+            try {
+                test.accept(helper);
+            } catch (RuntimeException e) {
+                if (e.getMessage() != null) throw e;
+                throw new IllegalStateException(e.toString(), e);
+            }
+        };
+    }
+
     private static java.util.function.Consumer<GameTestHelper> packOnly(java.util.function.Consumer<GameTestHelper> test) {
         return helper -> {
-            if (Boolean.getBoolean("gtoceum.smoke.reload")) test.accept(helper);
+            if (Boolean.getBoolean("gtoceum.smoke.reload")) named(test).accept(helper);
             else helper.succeed();
         };
     }

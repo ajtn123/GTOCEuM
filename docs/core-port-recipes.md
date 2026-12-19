@@ -7,18 +7,7 @@ The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic
 The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.
 `ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical Mechanical Casings, because only JSON can name enchanted books.
 
-366 recipes and 289 other statements are left out, by what they are missing:
-
-## mod farmersdelight, integration deferred
-
-- `classified/AssemblyLineA.java`: `recipe transliminal_oasis`
-- `classified/Cutter.java`: `add("minecraft:cooked_chicken", "farmersdelight:cooked_chicken_cuts", 2, "minecraft:bone_meal", 1);`; `add("minecraft:cod", "farmersdelight:cod_slice", 2, "minecraft:bone_meal", 1);`; `add("farmersdelight:apple_pie", "farmersdelight:apple_pie_slice", 4, null, 1);`; `add("farmersdelight:cabbage", "farmersdelight:cabbage_leaf", 2, null, 1);`; `add("minecraft:porkchop", "farmersdelight:bacon", 2, null, 1);`; `add("minecraft:cooked_salmon", "farmersdelight:cooked_salmon_slice", 2, "minecraft:bone_meal", 1);`; `add("farmersdelight:chocolate_pie", "farmersdelight:chocolate_pie_slice", 4, null, 1);`; `add("minecraft:mutton", "farmersdelight:mutton_chops", 2, null, 1);`; `add("minecraft:pumpkin", "farmersdelight:pumpkin_slice", 4, null, 1);`; `add("farmersdelight:kelp_roll", "farmersdelight:kelp_roll_slice", 3, null, 1);`; `add("farmersdelight:rice_panicle", "farmersdelight:rice", 1, "farmersdelight:straw", 1);`; `add("gtceu:dough", "farmersdelight:raw_pasta", 1, null, 1);`; `add("minecraft:cooked_cod", "farmersdelight:cooked_cod_slice", 2, "minecraft:bone_meal", 1);`; `add("minecraft:chicken", "farmersdelight:chicken_cuts", 2, "minecraft:bone_meal", 1);`; `add("farmersdelight:sweet_berry_cheesecake", "farmersdelight:sweet_berry_cheesecake_slice", 4, null,`; `add("farmersdelight:smoked_ham", "minecraft:cooked_porkchop", 2, "minecraft:bone", 1);`; `add("minecraft:salmon", "farmersdelight:salmon_slice", 2, "minecraft:bone_meal", 1);`; `add("minecraft:cooked_mutton", "farmersdelight:cooked_mutton_chops", 2, null, 1);`; `add("minecraft:cake", "farmersdelight:cake_slice", 7, null, 1);`; `add("farmersdelight:ham", "minecraft:porkchop", 2, "minecraft:bone", 1);`; `add("minecraft:beef", "farmersdelight:minced_beef", 2, null, 1);`
-- `classified/ElectricCooking.java`: `recipe pie_crust`; `recipe chocolate_pie`; `recipe honey_cookie`; `recipe shepherds_pie_block`; `recipe stuffed_potato`; `recipe kelp_roll`; `recipe honey_glazed_ham_block`; `recipe cod_roll`; `recipe salmon_roll`; `recipe roasted_mutton_chops`; `recipe steak_and_potatoes`; `recipe hot_cocoa`; `addDrinking("minecraft:melon_slice", "minecraft:sugar", "farmersdelight:melon_juice");`; `addDrinking("minecraft:apple", "minecraft:sugar", "farmersdelight:apple_cider");`; `addSmoking("farmersdelight:cod_slice", "farmersdelight:cooked_cod_slice");`; `addSmoking("farmersdelight:ham", "farmersdelight:smoked_ham");`; `addSmoking("farmersdelight:mutton_chops", "farmersdelight:cooked_mutton_chops");`; `addSmoking("farmersdelight:minced_beef", "farmersdelight:beef_patty");`; `addSmoking("farmersdelight:salmon_slice", "farmersdelight:cooked_salmon_slice");`; `addSmoking("farmersdelight:bacon", "farmersdelight:cooked_bacon");`; `addSmoking("minecraft:egg", "farmersdelight:fried_egg");`; `addSmoking("farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts");`; `recipe fish_stew`; `recipe noodle_soup`; `recipe pumpkin_soup`; `recipe pasta_with_mutton_chop`; `recipe ratatouille`; `recipe dog_food`; `recipe glow_berry_custard`; `recipe pasta_with_meatballs`; `recipe tomato_sauce`; `recipe chicken_soup`; `recipe stuffed_pumpkin_block`; `recipe vegetable_soup`; `recipe fried_rice`; `recipe dumplings`; `recipe vegetable_noodles`; `recipe mushroom_rice`; `recipe cooked_rice`; `recipe beef_stew`; `recipe cabbage_rolls`; `recipe bone_broth`; `recipe squid_ink_pasta`; `recipe baked_cod_stew`
-- `classified/Greenhouse.java`: `add("farmersdelight", "rice_panicle", "rice", 8);`; `add("farmersdelight", "onion", null, 8);`; `add("farmersdelight", "tomato", "tomato_seeds", 8);`; `add("farmersdelight", "cabbage", "cabbage_seeds", 8);`
-- `classified/Packer.java`: `recipe straw_bale`; `recipe rice_bag`; `recipe rice_bale`; `recipe onion_crate`; `recipe tomato_crate`; `recipe cabbage_crate`; `recipe beetroot_crate`; `recipe potato_crate`; `recipe carrot_crate`
-- `classified/Unpacker.java`: `recipe straw`; `recipe rice`; `recipe rice_panicle`; `recipe onion`; `recipe tomato`; `recipe cabbage`; `recipe beetroot`; `recipe potato`; `recipe carrot`
-- `classified/Vanilla.java`: `recipe cooking_pot`; `recipe paper_dust`
-- `processing/ColaRecipes.java`: `recipe malic_acid_d4ust`; `recipe malic_acid_dust`
+290 recipes and 231 other statements are left out, by what they are missing:
 
 ## native Botania and Ars Nouveau recipes stay as the mods ship them
 
@@ -42,8 +31,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/Assembler.java`: `recipe space_advanced_quarktech_chestplate`; `recipe space_quarktech_chestplate`; `recipe space_advanced_nanomuscle_chestplate`; `recipe space_nanomuscle_chestplate`; `recipe calorite_tank`; `recipe steel_tank`; `recipe desh_tank`; `recipe engine_frame`; `recipe steel_engine`; `recipe fan`; `recipe rocket_fin`; `recipe desh_engine`; `recipe calorite_engine`; `recipe ostrum_engine`; `recipe ostrum_tank`
 - `classified/AssemblerA.java`: `recipe small_shuttle_mk1`
 - `classified/AssemblyLine.java`: `recipe tier_7_rocket`
-- `classified/AssemblyLineA.java`: `recipe laserdrill`
-- `classified/ExpertFluidProcessing.java`: `recipe salt21_water`; `recipe asphalt_residual_oil`
 - `classified/Extractor.java`: `recipe overworld_marker`
 - `classified/FuelRefining.java`: `recipe cryo_fuel`
 - `classified/Mixer.java`: `recipe cryo_fuel`
@@ -81,10 +68,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/BotaniaRecipes.java`: `ElfExchangeRecipe("colorful_mystical_flower", new ItemStack(CoreRecipes.modItem("botania:fertilizer"`; `ElfExchangeRecipe("elementium_quartz", new ItemStack(CoreRecipes.modItem("botania:quartz_mana"), 8),`; `ElfExchangeRecipe("dragonstone_block", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem_blo`; `ElfExchangeRecipe("dragonstone", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem"), 4), ne`; `ElfExchangeRecipe("pixie_dust", new ItemStack(CoreRecipes.modItem("botania:mana_pearl"), 4), new Ite`; `ElfExchangeRecipe("elementium_block", new ItemStack(CoreRecipes.modItem("botania:manasteel_block"), `; `ElfExchangeRecipe("elementium", new ItemStack(CoreRecipes.modItem("botania:manasteel_ingot"), 8), ne`; `ElfExchangeRecipe("dreamwood", new ItemStack(CoreRecipes.modItem("botania:livingwood"), 4), new Item`; `ElfExchangeRecipe("dreamwood_log", new ItemStack(CoreRecipes.modItem("botania:livingwood_log"), 4), `; `ElfExchangeRecipe("elf_glass", new ItemStack(CoreRecipes.modItem("botania:mana_glass"), 4), new Item`; `ElfExchangeRecipe("elf_quartz", new ItemStack(Items.QUARTZ, 4), new ItemStack(CoreRecipes.modItem("b`
 
-## addSmoking(String,String) (method)
-
-- `classified/ElectricCooking.java`: `addSmoking("minecraft:porkchop", "minecraft:cooked_porkchop");`; `addSmoking("minecraft:rabbit", "minecraft:cooked_rabbit");`; `addSmoking("minecraft:potato", "minecraft:baked_potato");`; `addSmoking("minecraft:kelp", "minecraft:dried_kelp");`; `addSmoking("minecraft:mutton", "minecraft:cooked_mutton");`; `addSmoking("minecraft:salmon", "minecraft:cooked_salmon");`; `addSmoking("minecraft:chicken", "minecraft:cooked_chicken");`; `addSmoking("gtceu:dough", "minecraft:bread");`; `addSmoking("minecraft:cod", "minecraft:cooked_cod");`; `addSmoking("minecraft:beef", "minecraft:cooked_beef");`
-
 ## package MonitorRegistries does not exist
 
 - `OrganRecipes.java`: `recipe mind_implant`
@@ -113,16 +96,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## package CustomItems does not exist
 
 - `GTMTRecipe.java`: `recipe wireless_energy_terminal`; `recipe wireless_fluid_transfer_cover`; `recipe wireless_item_transfer_cover`; `recipe virtual_fluid_provider`; `recipe virtual_item_provider`; `recipe virtual_ingredient_provider`
-
-## StringUtils (variable)
-
-- `classified/Cutter.java`: `GTRecipeBuilder builder = CUTTER_RECIPES.recipeBuilder(CoreRecipes.id(StringUtils.decompose(output1)`
-- `classified/ElectricCooking.java`: `GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(StringUtils.decompos`; `GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(StringUtils.decompos`; `GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(StringUtils.decompos`; `GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(StringUtils.decompos`
-
-## builder (variable)
-
-- `classified/Cutter.java`: `private static void add(String input, String output1, int c1, @Nullable String output2, int c2) {...`
-- `classified/ElectricCooking.java`: `private static void addDrinkingStrong(String input1, String input2, String output) {...}`; `private static void addDrinkingLong(String input1, String input2, String output) {...}`; `private static void addDrinking(String input1, String input2, String output) {...}`; `private static void addSmoking(String input, String output) {...}`
 
 ## Dimension (variable)
 
@@ -219,11 +192,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `GTMTRecipe.java`: `recipe advanced_wireless_fluid_transfer_cover`; `recipe advanced_wireless_item_transfer_cover`; `recipe programmable_cover`
 
-## GRASS (variable)
-
-- `classified/Greenhouse.java`: `recipe grass_fertilizer`; `recipe grass`
-- `classified/Mixer.java`: `recipe grass_block`
-
 ## GTOToolType (variable)
 
 - `MiscRecipe.java`: `recipe iv_vajra`; `recipe ev_vajra`; `recipe hv_vajra`
@@ -244,10 +212,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/Vanilla.java`: `recipe simple_crafting_terminal`; `recipe exchange_storage_monitor`; `recipe me_pattern_content_sort_machine`
 
-## BotaniaAPI (variable)
-
-- `generated/WoodRecipes.java`: `entries.add(new WoodTypeEntry.Builder(BotaniaAPI.MODID, "dreamwood") .planks(BotaniaBlocks.dreamwood`; `entries.add(new WoodTypeEntry.Builder(BotaniaAPI.MODID, "livingwood") .planks(BotaniaBlocks.livingwo`
-
 ## DeeperDarker (variable)
 
 - `generated/WoodRecipes.java`: `entries.add(new WoodTypeEntry.Builder(DeeperDarker.MOD_ID, "bloom") .logTag(TagUtils.createItemTag(D`; `entries.add(new WoodTypeEntry.Builder(DeeperDarker.MOD_ID, "echo") .planks(DDBlocks.ECHO_PLANKS.get(`
@@ -265,14 +229,19 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/Vanilla.java`: `recipe gem_item_filter`; `recipe gem_item_filter`
 
-## LARGE_FORMING (variable)
-
-- `MachineRecipe.java`: `recipe large_forming`
-- `classified/AssemblyLineA.java`: `recipe neutron_forging_anvil`
-
 ## LARGE_LAURERIL_JAR (variable)
 
 - `magic/ArsNouveauRecipes.java`: `recipe large_laureril_source_jar`; `recipe large_laureril_source_jar`
+
+## MAGNETIZED_ENCHANTED_GOLDEN_APPLE (variable)
+
+- `classified/Polarizer.java`: `recipe magnetized_enchanted_golden_apple`
+- `processing/ColaRecipes.java`: `recipe malic_acid_dust`
+
+## MAGNETIZED_GOLDEN_APPLE (variable)
+
+- `classified/Polarizer.java`: `recipe magnetized_golden_apple`
+- `processing/ColaRecipes.java`: `recipe malic_acid_d4ust`
 
 ## ME_DISK_STORAGE (variable)
 
@@ -297,16 +266,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/ArcGenerator.java`: `recipe ice_shard`
 - `classified/Assembler.java`: `recipe rocket_nose_cone`
-
-## priority(int) (method)
-
-- `classified/Assembler.java`: `recipe resistor`
-- `classified/Centrifuge.java`: `recipe water_gas`
-
-## temperature(int) (method)
-
-- `FuelRecipe.java`: `recipe water_gas`
-- `classified/AlchemyCauldron.java`: `recipe coal_slurry`
 
 ## AE_MANA_INTERFACE (variable)
 
@@ -335,10 +294,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## CHEMICAL_DYES (static)
 
 - `generated/DyeRecipes.java`: `import static com.gregtechceu.gtceu.common.data.GTMaterials.CHEMICAL_DYES;`
-
-## CHEMICAL_DYES (variable)
-
-- `generated/DyeRecipes.java`: `for (int i = 0; i < CHEMICAL_DYES.length; i++) {...}`
 
 ## COSMIC_CELESTIAL_SPIRE_OF_CONVERGENCE (variable)
 
@@ -376,10 +331,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/AssemblyLine.java`: `recipe gwca_cooling_components`
 
-## GraniteRed (variable)
-
-- `processing/Lanthanidetreatment.java`: `recipe red_zircon_powder4`
-
 ## HAPPY_WATER_GOD_STATUE (variable)
 
 - `classified/SuprachronalAssemblyLine.java`: `recipe happy_water_god_statue`
@@ -396,37 +347,13 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `FuelRecipe.java`: `addSolidFuel(resLoc.getNamespace() + "_" + resLoc.getPath(), KeyIngredient.item(item), burnTime);`
 
-## LARGE_ARC_GENERATOR (variable)
-
-- `classified/Vanilla.java`: `recipe large_arc_generator`
-
 ## LARGE_BENDER (variable)
 
 - `MachineRecipe.java`: `recipe large_bender`
 
-## LARGE_LAMINATOR (variable)
+## LARGE_FORMING (variable)
 
-- `MachineRecipe.java`: `recipe large_laminator`
-
-## LARGE_LASER_WELDER (variable)
-
-- `MachineRecipe.java`: `recipe large_laser_welder`
-
-## LARGE_ROCK_CRUSHER (variable)
-
-- `classified/Vanilla.java`: `recipe large_rock_crusher`
-
-## LARGE_ROLLING (variable)
-
-- `MachineRecipe.java`: `recipe large_rolling`
-
-## MAGNETIZED_ENCHANTED_GOLDEN_APPLE (variable)
-
-- `classified/Polarizer.java`: `recipe magnetized_enchanted_golden_apple`
-
-## MAGNETIZED_GOLDEN_APPLE (variable)
-
-- `classified/Polarizer.java`: `recipe magnetized_golden_apple`
+- `MachineRecipe.java`: `recipe large_forming`
 
 ## MAGNETIZED_GOLDEN_CARROT (variable)
 
@@ -684,14 +611,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/ExpertFluidProcessing.java`: `return (int) ((first * second * third + scale / 2) / scale);`
 
-## getBlastTemperature() (method)
-
-- `processing/NaquadahProcess.java`: `recipe trinium_sulfide_separation`
-
-## getBucket() (method)
-
-- `MiscRecipe.java`: `recipe bucket_of_concrete`
-
 ## getFuel() (method)
 
 - `FuelRecipe.java`: `for (var fuelEntry : FurnaceBlockEntity.getFuel().entrySet()) {...}`
@@ -703,14 +622,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## mod apotheosis, integration deferred
 
 - `classified/Vanilla.java`: `recipe sigil_of_socketing`
-
-## mod extrabotany, not in the pack
-
-- `classified/ElectroPlating.java`: `recipe animium`
-
-## no suitable method found for chancedOutput(Fluid,int,int)
-
-- `FuelRecipe.java`: `recipe raw_star_matter`
 
 ## no suitable method found for of(TagKey<Item>)
 
@@ -772,9 +683,9 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/Vanilla.java`: `recipe algae_access_hatch`
 
-## reference to ItemStack is ambiguous
+## priority(int) (method)
 
-- `classified/TranscendingCrafting.java`: `recipe draconic_infusion_solvent`
+- `classified/Assembler.java`: `recipe resistor`
 
 ## the Experience Obelisk is not ported
 

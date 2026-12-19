@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 13 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -167,14 +167,68 @@ final class Packer {
                 .duration(20)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("carrot_crate"))
+                .inputItems(Items.CARROT.asItem(), 9)
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:carrot_crate"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("potato_crate"))
+                .inputItems(Items.POTATO.asItem(), 9)
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:potato_crate"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("beetroot_crate"))
+                .inputItems(Items.BEETROOT.asItem(), 9)
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:beetroot_crate"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("cabbage_crate"))
+                .inputItems(RegistriesUtils.getItemStack("farmersdelight:cabbage", 9))
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:cabbage_crate"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("tomato_crate"))
+                .inputItems(RegistriesUtils.getItemStack("farmersdelight:tomato", 9))
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:tomato_crate"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("onion_crate"))
+                .inputItems(RegistriesUtils.getItemStack("farmersdelight:onion", 9))
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:onion_crate"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("rice_bale"))
+                .inputItems(RegistriesUtils.getItemStack("farmersdelight:rice_panicle", 9))
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:rice_bale"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("rice_bag"))
+                .inputItems(RegistriesUtils.getItemStack("farmersdelight:rice", 9))
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:rice_bag"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) PACKER_RECIPES.recipeBuilder(CoreRecipes.id("straw_bale"))
+                .inputItems(RegistriesUtils.getItemStack("farmersdelight:straw", 9))
+                .outputItems(RegistriesUtils.getItemStack("farmersdelight:straw_bale"))
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
 
 

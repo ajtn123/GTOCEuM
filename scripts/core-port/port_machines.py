@@ -38,13 +38,19 @@ REPORT = CORE.parent / 'docs/core-port-machines.md'
 
 # GTOCore's machine definitions, under common/data/. Not here: most mana machines, which are
 # in MagicMultiblocks and MagicPorts (see MANA_BASELINE). Not yet: the AE2
-# machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (GCYMMachines, apart from
-# the Large Crusher in MagicMultiblocks, and GTMachineModify), which need each change checked against GregTech
-# Modern 8, and the space station protocols and modules (StationModules, Towers, GTOMachineProtocols).
+# machines (with the AE2 integration), GTOCore's copies and changes of GregTech's machines (GTMachineModify and, apart
+# from LARGE_MACHINES and the Large Crusher in MagicMultiblocks, GCYMMachines), which need each change checked against
+# GregTech Modern 8, and the space station protocols and modules (StationModules, Towers, GTOMachineProtocols).
 SOURCES = ['GTOMachines.java'] + [f'machines/{name}.java' for name in [
     'MultiBlockA', 'MultiBlockB', 'MultiBlockC', 'MultiBlockD', 'MultiBlockE', 'MultiBlockF', 'MultiBlockG',
     'MultiBlockH', 'MultiBlockI', 'GeneratorMultiblock', 'GeneratorMultiblockRegisters', 'SpaceMultiblock',
-    'ExResearchMachines', 'OptionalMachine', 'ManaMachine']]
+    'ExResearchMachines', 'OptionalMachine', 'ManaMachine', 'GCYMMachines']]
+
+# The large machines whose recipe types GregTech Modern 8 has no large machine for. Its Large Material Press covers the
+# Large Bender and Large Forming Press, and its own controllers replace the mega variants.
+LARGE_MACHINES = {'LARGE_ROCK_CRUSHER', 'LARGE_ROLLING', 'LARGE_ARC_GENERATOR', 'LARGE_LAMINATOR', 'LARGE_LASER_WELDER'}
+# Classes that would share a simple name with one of GregTech Modern 8's
+RENAMED_SOURCES = {'machines/GCYMMachines.java': 'machines/LargeMachines.java'}
 
 MANA_BASELINE = {
     'MANA_HULL', 'MANA_INPUT_HATCH', 'MANA_OUTPUT_HATCH', 'MANA_GENERATOR', 'PRIMITIVE_MAGIC_ENERGY',
@@ -178,7 +184,7 @@ LEFT_OUT = '''\
 class Ported:
     def __init__(self, source, text):
         self.source, self.text = source, text
-        self.path = OUT / source
+        self.path = OUT / RENAMED_SOURCES.get(source, source)
         self.removed = []  # (reason, description, kind): kind is 'machine', 'call' or 'other'
 
     def cut(self, s, e, reason, kind, description):
@@ -192,7 +198,7 @@ class Ported:
 
 
 def target_class(source):
-    return 'dev.gtoceum.core.common.data.' + source[:-5].replace('/', '.')
+    return 'dev.gtoceum.core.common.data.' + RENAMED_SOURCES.get(source, source)[:-5].replace('/', '.')
 
 
 # These controllers have handwritten definitions under api/space. Remove their source declarations
@@ -335,10 +341,28 @@ def mana_baseline(text):
     return text
 
 
+def large_machines(text):
+    """Keep LARGE_MACHINES, with the overclock of GregTech Modern 8's own large machines."""
+    fields = set(re.findall(r'\b(?:Multiblock)?MachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=', Source(text).masked))
+    if not LARGE_MACHINES <= fields:
+        raise ValueError(f'Missing upstream large machines: {LARGE_MACHINES - fields}')
+    # The catalogue lists GregTech's machines for GTOCore's own menus.
+    text, count = re.subn(r'\n    private static final ReferenceOpenHashSet<MultiblockMachineDefinition> CATALOG_MACHINES.*?\n    \}\n',
+                          '\n', text, flags=re.S)
+    if count != 1:
+        raise ValueError('Review the changed large machine catalogue')
+    text = without_machine_fields(text, fields - LARGE_MACHINES - {'CATALOG_MACHINES'})
+    text = text.replace('class GCYMMachines', 'class LargeMachines')
+    text = text.replace('.recipeModifier(GTORecipeModifiers.UPGRADE_GCYM_OVERCLOCKING)', '.parallelizableOverclock()')
+    return re.sub(r'\.recipeTypes\((GTORecipeTypes\.ROLLING_RECIPES)\)\s*\.recipeTypes\(', r'.recipeTypes(\1, ', text)
+
+
 def port(source, index, known):
     text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
     if source == 'machines/ManaMachine.java':
         text = mana_baseline(text)
+    if source == 'machines/GCYMMachines.java':
+        text = large_machines(text)
     text = recovery(production_modifiers(text))
     if source in SPACE_CONTROLLERS:
         text = without_machine_fields(text, SPACE_CONTROLLERS[source])
@@ -647,6 +671,8 @@ def port(source, index, known):
                       r'new AdvancedDataAccessHatch(holder, \1)', text)
         # The sampler has its own predicate. Advertising it as a dynamo consumes Modern's one output slot.
         text = text.replace('            .abilities(OUTPUT_ENERGY, OUTPUT_LASER)\n', '')
+    if source == 'machines/GCYMMachines.java':
+        text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.GCYMMultiblockMachine')
     text = re.sub(r'\n{3,}', '\n\n', text)
     text = re.sub(r'\bResourceLocation\b', 'Identifier', text)
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)

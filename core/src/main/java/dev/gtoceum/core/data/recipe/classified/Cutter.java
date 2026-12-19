@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 27 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -194,6 +194,39 @@ final class Cutter {
                 .duration(6000)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:beef", "farmersdelight:minced_beef", 2, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:ham", "minecraft:porkchop", 2, "minecraft:bone", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:cake", "farmersdelight:cake_slice", 7, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:cooked_mutton", "farmersdelight:cooked_mutton_chops", 2, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:salmon", "farmersdelight:salmon_slice", 2, "minecraft:bone_meal", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:smoked_ham", "minecraft:cooked_porkchop", 2, "minecraft:bone", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:sweet_berry_cheesecake", "farmersdelight:sweet_berry_cheesecake_slice", 4, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:chicken", "farmersdelight:chicken_cuts", 2, "minecraft:bone_meal", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:cooked_cod", "farmersdelight:cooked_cod_slice", 2, "minecraft:bone_meal", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("gtceu:dough", "farmersdelight:raw_pasta", 1, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:rice_panicle", "farmersdelight:rice", 1, "farmersdelight:straw", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:kelp_roll", "farmersdelight:kelp_roll_slice", 3, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:pumpkin", "farmersdelight:pumpkin_slice", 4, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:mutton", "farmersdelight:mutton_chops", 2, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:chocolate_pie", "farmersdelight:chocolate_pie_slice", 4, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:cooked_salmon", "farmersdelight:cooked_salmon_slice", 2, "minecraft:bone_meal", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:porkchop", "farmersdelight:bacon", 2, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:cabbage", "farmersdelight:cabbage_leaf", 2, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight:apple_pie", "farmersdelight:apple_pie_slice", 4, null, 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:cod", "farmersdelight:cod_slice", 2, "minecraft:bone_meal", 1);
+        if (CoreRecipes.hasMods("farmersdelight")) add("minecraft:cooked_chicken", "farmersdelight:cooked_chicken_cuts", 2, "minecraft:bone_meal", 1);
     }
 
+    private static void add(String input, String output1, int c1, @Nullable String output2, int c2) {
+        GTRecipeBuilder builder = CUTTER_RECIPES.recipeBuilder(CoreRecipes.id(output1.substring(output1.indexOf(':') + 1)))
+                .inputItems(CoreRecipes.modItem(input))
+                .outputItems(CoreRecipes.modItem(output1), c1)
+                .EUt(8)
+                .duration(20);
+
+        if (output2 != null) {
+            builder.outputItems(CoreRecipes.modItem(output2), c2);
+        }
+        builder.save(CoreRecipes.output());
+    }
 }

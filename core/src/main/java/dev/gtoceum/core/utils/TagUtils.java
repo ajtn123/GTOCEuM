@@ -15,10 +15,20 @@ import java.util.Map;
 public final class TagUtils {
 
     /** Tags GTOCore names whose common tag or GregTech Modern 8 material has another name. */
-    private static final Map<String, String> RENAMED = Map.of(
-            "cobblestone", "cobblestones",
-            "stone", "stones",
-            "ores/plutonium", "ores/plutonium_239");
+    private static final Map<String, String> RENAMED = Map.ofEntries(
+            Map.entry("cobblestone", "cobblestones"),
+            Map.entry("stone", "stones"),
+            Map.entry("ores/plutonium", "ores/plutonium_239"),
+            Map.entry("raw_fishes", "foods/raw_fish"),
+            Map.entry("raw_fishes/cod", "foods/raw_cod"),
+            Map.entry("cooked_fishes/cod", "foods/cooked_cod"),
+            Map.entry("raw_meat", "foods/raw_meat"),
+            Map.entry("raw_beef", "foods/raw_beef"),
+            Map.entry("raw_chicken", "foods/raw_chicken"),
+            Map.entry("raw_mutton", "foods/raw_mutton"),
+            Map.entry("cooked_mutton", "foods/cooked_mutton"),
+            Map.entry("raw_pork", "foods/raw_pork"),
+            Map.entry("vegetables", "foods/vegetable"));
 
     private TagUtils() {}
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Extract the host stones and material sets from GTOCore's dimension-filtered veins."""
+"""Extract the planetary and Alfheim host stones and material sets from GTOCore's dimension-filtered veins."""
 from collections import defaultdict
 from pathlib import Path
 import re
@@ -15,6 +15,8 @@ def main(source, core):
     text = (source / path).read_text(encoding='utf-8')
     prefix = (source / 'src/main/java/com/gtocore/api/data/tag/GTOTagPrefix.java').read_text(encoding='utf-8')
     hosts = set(re.findall(r'TagPrefix (\w+)_STONE = ore\(', prefix)) - {'SCULK', 'LIVING'}
+    alfheim = set()
+    alfheim_veins = 0
     ores = defaultdict(set)
     out = Outputs(core, 'port_space_ores')
     found_leyline = False
@@ -22,6 +24,14 @@ def main(source, core):
     resources = core / 'src/main/resources'
     for vein in text.split('private static final GTOreDefinition ')[1:]:
         dimensions = re.search(r'dimensionFilter\(dimensions\((.*?)\)\)', vein)
+        if 'ALFHEIM' in dimensions[1].split(', '):
+            # Masterful Botany's Alfheim is livingrock, like MythicBotany's. Every material here is GTOCore's own.
+            source_vein = re.sub(r'(?<=BlockDefinition\()\w+|(?<=surfaceRock\()\w+',
+                                 lambda m: 'GTOMaterials.' + m[0], vein.split(';')[0])
+            name, data = data_for_vein(source_vein, 'gtoceum_core:alfheim', 'masterfulbotany:alfheim')
+            out.json(resources / 'magic/alfheim/data/gtoceum_core/gtceu/ore_vein/alfheim' / (name + '.json'), data)
+            alfheim.update(re.findall(r'(?:Dike|Vein)BlockDefinition\(GTOMaterials\.(\w+)', source_vein))
+            alfheim_veins += 1
         if vein.startswith('ANIMA_TREE_LEYLINE '):
             found_leyline = True
             if 'ANCIENT_WORLD' not in dimensions[1].split(', '):
@@ -33,8 +43,7 @@ def main(source, core):
             out.json(resources / 'ae_progression/data/gtoceum_core/gtceu/ore_vein/ancient_world' / (name + '.json'), data)
         if vein.startswith(('CRYSTAL_VEIN_WATER_FIRE ', 'CRYSTAL_VEIN_EARTH_WIND ')):
             # The elemental crystal dikes feed the Alchemy Cauldron. GregTech Modern's own veins stay in the Overworld,
-            # so only these magic dikes join them. Alfheim's livingrock and the Otherside's sculkstone have no ore
-            # variants yet.
+            # so only these magic dikes join them.
             if not {'OVERWORLD', 'ALFHEIM', 'OTHERSIDE'} <= set(dimensions[1].split(', ')):
                 raise ValueError('Review changed elemental crystal vein dimensions')
             crystal = re.sub(r'(?<=DikeBlockDefinition\()\w+|(?<=surfaceRock\()\w+',
@@ -59,16 +68,22 @@ def main(source, core):
 
     if not found_leyline:
         raise ValueError('Missing upstream Anima Tree Leyline')
+    if alfheim_veins != 6:
+        raise ValueError(f'Review changed Alfheim veins: {alfheim_veins}')
     if len(crystal_veins) != 2:
         raise ValueError(f'Missing upstream elemental crystal veins: {crystal_veins}')
     out.close()
-    print(f'{len(out.written) - 3} planetary vein entries, one Ancient World leyline and two Overworld crystal dikes')
+    print(f'{len(out.written) - 3 - alfheim_veins} planetary vein entries, one Ancient World leyline, '
+          f'two Overworld crystal dikes and {alfheim_veins} Alfheim veins')
     cases = []
     for body, values in sorted(ores.items()):
         names = sorted(values)
         lines = [', '.join(names[i:i+5]) for i in range(0, len(names), 5)]
         cases.append('            case ' + body + ' -> Set.of(\n                    ' +
                      ',\n                    '.join(lines) + ');')
+    names = [f'GTOMaterials.{name}' for name in sorted(alfheim)]
+    lines = [', '.join(names[i:i+4]) for i in range(0, len(names), 4)]
+    livingrock = ',\n                '.join(lines)
     output = f"""// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at {revision(source)}:
 // {path}
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
@@ -91,6 +106,12 @@ final class PlanetaryMaterials {{
 {chr(10).join(cases)}
             default -> Set.of();
         }};
+    }}
+
+    /** The veins in Alfheim's livingrock. */
+    static Set<MaterialRegistryEntry> forAlfheim() {{
+        return Set.of(
+                {livingrock});
     }}
 }}
 """

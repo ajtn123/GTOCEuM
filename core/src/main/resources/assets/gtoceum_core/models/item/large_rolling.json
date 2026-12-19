@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/large_rolling",
+  "textures": {
+    "particle": "gtceu:block/casings/gcym/stress_proof_casing"
+  }
+}

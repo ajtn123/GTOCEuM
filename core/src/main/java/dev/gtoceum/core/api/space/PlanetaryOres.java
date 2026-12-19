@@ -10,17 +10,21 @@ import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
 import com.gregtechceu.gtceu.utils.TagUtil;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
@@ -38,6 +42,9 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
 public final class PlanetaryOres {
     private static final Map<SpaceBody, TagPrefixEntry> PREFIXES = new EnumMap<>(SpaceBody.class);
+    private static final ResourceKey<Level> ALFHEIM = ResourceKey.create(Registries.DIMENSION,
+            Identifier.fromNamespaceAndPath("masterfulbotany", "alfheim"));
+    private static @Nullable TagPrefixEntry alfheim;
 
     private PlanetaryOres() {}
 
@@ -45,6 +52,12 @@ public final class PlanetaryOres {
         if (SpaceBody.MOON.installed()) addPack(event, "stellaris");
         if (SpaceBody.MARS.installed()) addPack(event, "mars");
         if (SpaceBody.IO.installed()) addPack(event, "stellaris_far_orbits");
+        if (alfheimInstalled()) event.addPackFinders(GtoceumCore.id("magic/alfheim"), PackType.SERVER_DATA,
+                Component.literal("GTOCEuM Alfheim deposits"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+    }
+
+    private static boolean alfheimInstalled() {
+        return net.neoforged.fml.ModList.get().isLoaded("masterfulbotany");
     }
 
     private static void addPack(AddPackFindersEvent event, String profile) {
@@ -64,36 +77,56 @@ public final class PlanetaryOres {
                                     new BlockMatchTest(body == SpaceBody.BARNARDA_C ? Blocks.STONE :
                                     BuiltInRegistries.BLOCK.getValue(stone)), Set.of(body.surface())));
             if (body == SpaceBody.BARNARDA_C) continue;
-            // The standard ore prefix resolves c:ores/<material> even for ignored pairs. That would
-            // trigger hammer and macerator recipes for a stone with no matching block.
-            PREFIXES.put(body, REGISTRATE.tagPrefix(stone.getPath())
-                    .customTagPath("ores/%s", (prefix, material) -> TagUtil.createItemTag(
-                            (prefix.isIgnored(material) ? "ores_in_ground/" + stone.getPath() + "/" : "ores/") +
-                                    material.getName()))
-                    .prefixOnlyTagPath("ores_in_ground/%s").unformattedTagPath("ores")
-                    .materialIconType(MaterialIconType.ore).miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
-                    .unificationEnabled(true).blockConstructor(OreBlock::new)
-                    .generationCondition(TagPrefix.Conditions.hasOreProperty)
-                    .lang(Character.toUpperCase(body.path().charAt(0)) + body.path().substring(1) + " %s Ore")
-                    .registerOre(() -> BuiltInRegistries.BLOCK.getValue(stone).defaultBlockState(), null,
-                            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
-                                    .strength(3.0F, 3.0F), stone.withPrefix("block/"))
-                    .register());
+            PREFIXES.put(body, prefix(stone.getPath(), stone,
+                    Character.toUpperCase(body.path().charAt(0)) + body.path().substring(1)));
         }
+        if (!alfheimInstalled()) return;
+        var livingrock = Identifier.fromNamespaceAndPath("botania", "livingrock");
+        REGISTRATE.simple("alfheim", GTRegistries.Keys.WORLD_GEN_LAYER,
+                () -> new SimpleWorldGenLayer(GtoceumCore.id("alfheim"),
+                        () -> new BlockMatchTest(BuiltInRegistries.BLOCK.getValue(livingrock)), Set.of(ALFHEIM)));
+        alfheim = prefix("living_rock", livingrock, "Livingrock");
+    }
+
+    private static TagPrefixEntry prefix(String name, Identifier stone, String lang) {
+        // The standard ore prefix resolves c:ores/<material> even for ignored pairs. That would
+        // trigger hammer and macerator recipes for a stone with no matching block.
+        return REGISTRATE.tagPrefix(name)
+                .customTagPath("ores/%s", (prefix, material) -> TagUtil.createItemTag(
+                        (prefix.isIgnored(material) ? "ores_in_ground/" + name + "/" : "ores/") + material.getName()))
+                .prefixOnlyTagPath("ores_in_ground/%s").unformattedTagPath("ores")
+                .materialIconType(MaterialIconType.ore).miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .unificationEnabled(true).blockConstructor(OreBlock::new)
+                .generationCondition(TagPrefix.Conditions.hasOreProperty)
+                .lang(lang + " %s Ore")
+                .registerOre(() -> BuiltInRegistries.BLOCK.getValue(stone).defaultBlockState(), null,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
+                                .strength(3.0F, 3.0F), stone.withPrefix("block/"))
+                .register();
     }
 
     /** Modern's ore block registration uses the ignore list, independent of the prefix generation predicate. */
     public static void restrictMaterials() {
-        PREFIXES.forEach((body, entry) -> {
-            var allowed = PlanetaryMaterials.forBody(body).stream().map(holder -> holder.get()).collect(Collectors.toSet());
-            for (var material : GTRegistries.MATERIALS) {
-                if (!allowed.contains(material)) entry.value().setIgnored(material);
-            }
-        });
+        PREFIXES.forEach((body, entry) -> restrict(entry, PlanetaryMaterials.forBody(body)));
+        if (alfheim != null) restrict(alfheim, PlanetaryMaterials.forAlfheim());
+    }
+
+    private static void restrict(TagPrefixEntry entry, Set<MaterialRegistryEntry> materials) {
+        var allowed = materials.stream().map(holder -> holder.get()).collect(Collectors.toSet());
+        for (var material : GTRegistries.MATERIALS) {
+            if (!allowed.contains(material)) entry.value().setIgnored(material);
+        }
     }
 
     public static @Nullable TagPrefix prefix(SpaceBody body) {
         var entry = PREFIXES.get(body);
         return entry == null ? null : entry.value();
+    }
+
+    /** The ore prefix of a dimension with its own host stone. */
+    public static @Nullable TagPrefix prefix(ResourceKey<Level> dimension) {
+        if (dimension.equals(ALFHEIM)) return alfheim == null ? null : alfheim.value();
+        var body = SpaceBody.of(dimension);
+        return body == null ? null : prefix(body);
     }
 }

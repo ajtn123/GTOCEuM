@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 9 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -22,13 +21,67 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.UNPACKER_RECIPES;
 final class Unpacker {
 
     public static void init() {
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("carrot"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:carrot_crate"))
+                .outputItems(Items.CARROT.asItem(), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("potato"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:potato_crate"))
+                .outputItems(Items.POTATO.asItem(), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("beetroot"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:beetroot_crate"))
+                .outputItems(Items.BEETROOT.asItem(), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("cabbage"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cabbage_crate"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:cabbage"), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("tomato"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato_crate"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:tomato"), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("onion"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion_crate"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:onion"), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("rice_panicle"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rice_bale"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:rice_panicle"), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("rice"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rice_bag"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:rice"), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) UNPACKER_RECIPES.recipeBuilder(CoreRecipes.id("straw"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:straw_bale"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:straw"), 9)
+                .EUt(12)
+                .duration(10)
+                .save(CoreRecipes.output());
     }
 }

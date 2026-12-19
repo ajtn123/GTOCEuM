@@ -107,7 +107,7 @@ public final class ManaSimulator {
                 .MANAt(-100 * BUFF_FACTOR)
                 .save(CoreRecipes.output());
 
-        MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("kekimurus_pies"))
+        if (CoreRecipes.hasMods("farmersdelight")) MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("kekimurus_pies"))
                 .notConsumable(CoreRecipes.modItem("botania:kekimurus"))
                 .inputItems(net.minecraft.tags.ItemTags.create(net.minecraft.resources.Identifier.parse("farmersdelight:pies")))
                 .EUt(VA[MV])

@@ -8,10 +8,11 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -23,5 +24,12 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ALCHEMY_CAULDRON_RECIP
 final class AlchemyCauldron {
 
     public static void init() {
+        ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("coal_slurry"))
+                .inputItems(TagPrefix.dust, GTMaterials.Coal, 2)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputFluids(GTOMaterials.CoalSlurry.getFluid(1000))
+                .duration(240)
+                .addCondition(new HeatCondition(false, 340))
+                .save(CoreRecipes.output());
     }
 }

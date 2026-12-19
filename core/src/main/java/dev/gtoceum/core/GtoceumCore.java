@@ -88,6 +88,7 @@ public final class GtoceumCore {
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
         dev.gtoceum.core.common.data.machines.MagicPorts.init(modBus);
+        dev.gtoceum.core.common.data.machines.LargeMachines.init();
         dev.gtoceum.core.common.data.machines.MagicMultiblocks.init();
         if (net.neoforged.fml.ModList.get().isLoaded("botania"))
             dev.gtoceum.core.integration.magic.ManaPools.register(modBus);

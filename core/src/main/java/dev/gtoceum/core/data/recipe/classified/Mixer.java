@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -470,6 +470,13 @@ final class Mixer {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("grass_block"))
+                .inputItems(Blocks.DIRT.asItem())
+                .inputItems(Blocks.SHORT_GRASS.asItem())
+                .outputItems(Blocks.GRASS_BLOCK.asItem())
+                .EUt(16)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("graphene_gel_suspension_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.GrapheneOxide, 3)

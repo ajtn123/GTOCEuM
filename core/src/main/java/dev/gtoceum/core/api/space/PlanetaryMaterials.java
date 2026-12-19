@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 66e57625:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
 // src/main/java/com/gtocore/common/data/GTOOres.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -96,5 +96,15 @@ final class PlanetaryMaterials {
                     Sulfur, VanadiumMagnetite, Wulfenite, YellowLimonite);
             default -> Set.of();
         };
+    }
+
+    /** The veins in Alfheim's livingrock. */
+    static Set<MaterialRegistryEntry> forAlfheim() {
+        return Set.of(
+                GTOMaterials.Dragonstone, GTOMaterials.Elementium, GTOMaterials.GaiaCore, GTOMaterials.GnomeCrystal,
+                GTOMaterials.InfusedGold, GTOMaterials.ManaDiamond, GTOMaterials.Manasteel, GTOMaterials.NetherEmber,
+                GTOMaterials.OriginCoreCrystal, GTOMaterials.PerditioCrystal, GTOMaterials.RemnantSpiritStone, GTOMaterials.SalamanderCrystal,
+                GTOMaterials.SoulJadeCrystal, GTOMaterials.SourceGem, GTOMaterials.StarBloodCrystal, GTOMaterials.SylphCrystal,
+                GTOMaterials.Thaumium, GTOMaterials.UndineCrystal);
     }
 }

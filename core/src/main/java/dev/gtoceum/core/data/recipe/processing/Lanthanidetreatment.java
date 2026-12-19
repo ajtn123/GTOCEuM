@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -63,6 +62,13 @@ public final class Lanthanidetreatment {
                 .EUt(120)
                 .save(CoreRecipes.output());
 
+        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("red_zircon_powder4"))
+                .inputItems(dust, RedZirconPowder, 4)
+                .outputItems(dust, Zircon, 3)
+                .outputItems(dust, RedGranite, 2)
+                .duration(320)
+                .EUt(90)
+                .save(CoreRecipes.output());
 
         SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("acidic_monazite_powder7"))
                 .inputItems(dust, AcidicMonazitePowder, 1)

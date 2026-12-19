@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -325,6 +324,16 @@ final class TranscendingCrafting {
                 .outputFluids(GTOMaterials.WyvernInfusionSolvent.getFluid(150000))
                 .inputFluids(GTOMaterials.TranscendingMatter, 5000)
                 .EUt(1650000)
+                .duration(40)
+                .save(CoreRecipes.output());
+        TRANSCENDING_CRAFTING_RECIPES.recipeBuilder(CoreRecipes.id("draconic_infusion_solvent"))
+                .chancedInput(new ItemStack(GTOItems.WYVERN_CORE.asItem()), 25)
+                .inputItems(TagPrefix.dust, GTOMaterials.StellarMatterRemnantDust, 1024)
+                .inputFluids(GTOMaterials.WyvernInfusionSolvent, 670000)
+                .inputFluids(GTOMaterials.AwakenedDraconium, 5000)
+                .inputFluids(GTOMaterials.TranscendingMatter, 75000)
+                .outputFluids(GTOMaterials.DraconicInfusionSolvent.getFluid(750000))
+                .EUt(16500000)
                 .duration(40)
                 .save(CoreRecipes.output());
     }

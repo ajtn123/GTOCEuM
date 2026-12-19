@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 41 recipes and 52 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 7 recipes and 24 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -31,7 +31,30 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ELECTRIC_COOKING_RECIP
 final class ElectricCooking {
 
     public static void init() {
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("baked_cod_stew"))
+                .inputItems(TagUtils.createForgeItemTag("raw_fishes/cod"))
+                .inputItems(Items.POTATO.asItem())
+                .inputItems(Items.EGG.asItem())
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:baked_cod_stew"))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("squid_ink_pasta"))
+                .inputItems(TagUtils.createForgeItemTag("raw_fishes"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:raw_pasta"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato"))
+                .inputItems(Items.INK_SAC.asItem())
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:squid_ink_pasta"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
         ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("rabbit_stew"))
@@ -47,15 +70,112 @@ final class ElectricCooking {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("bone_broth"))
+                .inputItems(Items.BONE.asItem())
+                .inputItems(TagUtils.createForgeItemTag("mushrooms"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:bone_broth"))
+                .inputFluids(GTMaterials.Water, 1000)
+
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("cabbage_rolls"))
+                .inputItems(TagUtils.createForgeItemTag("crops/cabbage"))
+                .inputItems(net.neoforged.neoforge.common.crafting.CompoundIngredient.of(CoreRecipes.ingredient(TagUtils.createCItemTag("foods/raw_meat")), CoreRecipes.ingredient(TagUtils.createCItemTag("foods/safe_raw_fish")), CoreRecipes.ingredient(TagUtils.createCItemTag("foods/vegetable")), CoreRecipes.ingredient(TagUtils.createCItemTag("mushrooms"))))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:cabbage_rolls"))
+                .circuitMeta(2)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("beef_stew"))
+                .inputItems(TagUtils.createForgeItemTag("raw_beef"))
+                .inputItems(Items.CARROT.asItem())
+                .inputItems(Items.POTATO.asItem())
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:beef_stew"))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("cooked_rice"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rice"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(2)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("mushroom_rice"))
+                .inputItems(Items.BROWN_MUSHROOM.asItem())
+                .inputItems(Items.RED_MUSHROOM.asItem())
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rice"))
+                .inputItems(Items.CARROT.asItem())
+                .inputItems(Items.POTATO.asItem())
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:mushroom_rice"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("vegetable_noodles"))
+                .inputItems(Items.CARROT.asItem())
+                .inputItems(Items.BROWN_MUSHROOM.asItem())
+                .inputItems(RegistriesUtils.getItem("farmersdelight:raw_pasta"))
+                .inputItems(TagUtils.createForgeItemTag("crops/cabbage"))
+                .inputItems(TagUtils.createForgeItemTag("vegetables"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:vegetable_noodles"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("dumplings"))
+                .inputItems(GTItems.DOUGH)
+                .inputItems(TagUtils.createForgeItemTag("crops/cabbage"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"))
+                .inputItems(TagUtils.createForgeItemTag("raw_pork"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:dumplings"), 2)
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("fried_rice"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rice"))
+                .inputItems(Items.EGG.asItem())
+                .inputItems(Items.CARROT.asItem())
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:fried_rice"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("vegetable_soup"))
+                .inputItems(Items.CARROT.asItem())
+                .inputItems(Items.POTATO.asItem())
+                .inputItems(Items.BEETROOT.asItem())
+                .inputItems(TagUtils.createForgeItemTag("crops/cabbage"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:vegetable_soup"))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("mushroom_stew"))
                 .inputItems(Items.BROWN_MUSHROOM.asItem())
@@ -68,11 +188,76 @@ final class ElectricCooking {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("stuffed_pumpkin_block"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:rice"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"))
+                .inputItems(Items.BROWN_MUSHROOM.asItem())
+                .inputItems(Items.POTATO.asItem())
+                .inputItems(TagUtils.createItemTag(RLUtils.mc("fox_food")))
+                .inputItems(TagUtils.createForgeItemTag("vegetables"))
+                .inputItems(Items.PUMPKIN.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:stuffed_pumpkin_block"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("chicken_soup"))
+                .inputItems(TagUtils.createForgeItemTag("raw_chicken"))
+                .inputItems(Items.CARROT.asItem())
+                .inputItems(TagUtils.createForgeItemTag("vegetables"))
+                .inputItems(TagUtils.createForgeItemTag("crops/cabbage"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:chicken_soup"))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("tomato_sauce"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato"), 2)
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:tomato_sauce"))
+                .circuitMeta(2)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("pasta_with_meatballs"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:minced_beef"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:raw_pasta"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato_sauce"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:pasta_with_meatballs"))
+                .outputItems(Items.BOWL.asItem())
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("glow_berry_custard"))
+                .inputItems(Items.GLOW_BERRIES.asItem())
+                .inputItems(Items.EGG.asItem())
+                .inputItems(Items.SUGAR.asItem())
+                .inputItems(Items.GLASS_BOTTLE.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:glow_berry_custard"))
+                .inputFluids(GTMaterials.Milk, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("dog_food"))
+                .inputItems(Items.ROTTEN_FLESH.asItem())
+                .inputItems(Items.BONE_MEAL.asItem())
+                .inputItems(TagUtils.createForgeItemTag("raw_meat"))
+                .inputItems(TagUtils.createForgeItemTag("crops/rice"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:dog_food"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("beetroot_soup"))
                 .inputItems(Items.BEETROOT.asItem(), 3)
@@ -84,17 +269,104 @@ final class ElectricCooking {
                 .duration(200)
                 .save(CoreRecipes.output());
 
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("ratatouille"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"))
+                .inputItems(Items.BEETROOT.asItem())
+                .inputItems(TagUtils.createForgeItemTag("vegetables"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:ratatouille"))
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("pasta_with_mutton_chop"))
+                .inputItems(TagUtils.createForgeItemTag("raw_mutton"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:raw_pasta"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato_sauce"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:pasta_with_mutton_chop"))
+                .outputItems(Items.BOWL.asItem())
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("pumpkin_soup"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:pumpkin_slice"))
+                .inputItems(TagUtils.createForgeItemTag("crops/cabbage"))
+                .inputItems(TagUtils.createForgeItemTag("raw_pork"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:pumpkin_soup"))
+                .inputFluids(GTMaterials.Milk, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("noodle_soup"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:raw_pasta"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:fried_egg"))
+                .inputItems(Items.DRIED_KELP.asItem())
+                .inputItems(TagUtils.createForgeItemTag("raw_pork"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:noodle_soup"))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("fish_stew"))
+                .inputItems(TagUtils.createForgeItemTag("raw_fishes"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato_sauce"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"))
+                .inputItems(Items.BOWL.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:fish_stew"))
+                .outputItems(Items.BOWL.asItem())
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(1)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
+
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts");
+        addSmoking("minecraft:beef", "minecraft:cooked_beef");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("minecraft:egg", "farmersdelight:fried_egg");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:bacon", "farmersdelight:cooked_bacon");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:salmon_slice", "farmersdelight:cooked_salmon_slice");
+        addSmoking("minecraft:cod", "minecraft:cooked_cod");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:minced_beef", "farmersdelight:beef_patty");
+        addSmoking("gtceu:dough", "minecraft:bread");
+        addSmoking("minecraft:chicken", "minecraft:cooked_chicken");
+        addSmoking("minecraft:salmon", "minecraft:cooked_salmon");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:mutton_chops", "farmersdelight:cooked_mutton_chops");
+        addSmoking("minecraft:mutton", "minecraft:cooked_mutton");
+        addSmoking("minecraft:kelp", "minecraft:dried_kelp");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:ham", "farmersdelight:smoked_ham");
+        addSmoking("minecraft:potato", "minecraft:baked_potato");
+        addSmoking("minecraft:rabbit", "minecraft:cooked_rabbit");
+        if (CoreRecipes.hasMods("farmersdelight")) addSmoking("farmersdelight:cod_slice", "farmersdelight:cooked_cod_slice");
+        addSmoking("minecraft:porkchop", "minecraft:cooked_porkchop");
+
+        if (CoreRecipes.hasMods("farmersdelight")) addDrinking("minecraft:apple", "minecraft:sugar", "farmersdelight:apple_cider");
+        if (CoreRecipes.hasMods("farmersdelight")) addDrinking("minecraft:melon_slice", "minecraft:sugar", "farmersdelight:melon_juice");
 
 
 
 
 
-
-
-
-
-
-
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("hot_cocoa"))
+                .inputItems(Items.COCOA_BEANS.asItem())
+                .inputItems(TagPrefix.dust, GTMaterials.Sugar)
+                .inputItems(Items.GLASS_BOTTLE.asItem())
+                .outputItems(RegistriesUtils.getItem("farmersdelight:hot_cocoa"))
+                .inputFluids(GTMaterials.Milk, 1000)
+                .circuitMeta(4)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
 
         ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("cake"))
                 .inputItems(GTItems.DOUGH)
@@ -106,9 +378,159 @@ final class ElectricCooking {
                 .EUt(120)
                 .duration(200)
                 .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("steak_and_potatoes"))
+                .inputItems(Items.BAKED_POTATO)
+                .inputItems(Items.COOKED_BEEF)
+                .inputItems(Items.BOWL)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:steak_and_potatoes"))
+                .outputItems(Items.BOWL)
+                .EUt(120)
+                .duration(200)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("roasted_mutton_chops"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_mutton_chops"))
+                .inputItems(Items.BEETROOT)
+                .inputItems(Items.BOWL)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:tomato"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:roasted_mutton_chops"))
+                .outputItems(Items.BOWL)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("salmon_roll"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:salmon_slice"), 2)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:salmon_roll"), 2)
+                .outputItems(Items.BOWL)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("cod_roll"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cod_slice"), 2)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:cod_roll"), 2)
+                .outputItems(Items.BOWL)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("honey_glazed_ham_block"))
+                .inputItems(Items.SWEET_BERRIES, 4)
+                .inputItems(Items.HONEY_BOTTLE)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:smoked_ham"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"), 2)
+                .inputItems(Items.BOWL)
+                .outputItems(RegistriesUtils.getItem("farmersdelight:honey_glazed_ham_block"))
+                .outputItems(Items.BOWL, 2)
+                .outputItems(Items.GLASS_BOTTLE)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("kelp_roll"))
+                .inputItems(RegistriesUtils.getItem("farmersdelight:cooked_rice"), 2)
+                .inputItems(Items.CARROT)
+                .inputItems(Items.DRIED_KELP, 3)
+                .outputItems(RegistriesUtils.getItem("farmersdelight:kelp_roll"))
+                .outputItems(Items.BOWL, 2)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("stuffed_potato"))
+                .inputItems(Items.BAKED_POTATO)
+                .inputItems(Items.COOKED_BEEF)
+                .outputItems(RegistriesUtils.getItem("farmersdelight:stuffed_potato"))
+                .inputFluids(GTMaterials.Milk, 1000)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("shepherds_pie_block"))
+                .inputItems(Items.BAKED_POTATO, 2)
+                .inputItems(TagUtils.createForgeItemTag("cooked_mutton"), 3)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:onion"), 2)
+                .inputItems(Items.BOWL)
+                .outputItems(RegistriesUtils.getItem("farmersdelight:shepherds_pie_block"))
+                .inputFluids(GTMaterials.Milk, 1000)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("honey_cookie"))
+                .inputItems(Items.HONEY_BOTTLE)
+                .inputItems(Items.WHEAT, 2)
+                .outputItems(RegistriesUtils.getItem("farmersdelight:honey_cookie"), 8)
+                .outputItems(Items.GLASS_BOTTLE)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("chocolate_pie"))
+                .inputItems(Items.COCOA_BEANS, 3)
+                .inputItems(TagPrefix.dust, GTMaterials.Sugar, 2)
+                .inputItems(RegistriesUtils.getItem("farmersdelight:pie_crust"))
+                .outputItems(RegistriesUtils.getItem("farmersdelight:chocolate_pie"))
+                .inputFluids(GTMaterials.Milk, 3000)
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("farmersdelight")) ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id("pie_crust"))
+                .circuitMeta(3)
+                .inputItems(Items.WHEAT, 3)
+                .inputFluids(GTMaterials.Milk, 1000)
+                .outputItems(RegistriesUtils.getItem("farmersdelight:pie_crust"))
+                .EUt(120)
+                .duration(120)
+                .save(CoreRecipes.output());
     }
 
+    private static void addSmoking(String input, String output) {
+        GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(output.substring(output.indexOf(':') + 1)))
+                .inputItems(CoreRecipes.modItem(input))
+                .outputItems(CoreRecipes.modItem(output))
+                .circuitMeta(3)
+                .EUt(120)
+                .duration(200);
+        builder.save(CoreRecipes.output());
+    }
 
+    private static void addDrinking(String input1, String input2, String output) {
+        GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(output.substring(output.indexOf(':') + 1)))
+                .inputItems(CoreRecipes.modItem(input1))
+                .inputItems(CoreRecipes.modItem(input2))
+                .inputItems(Items.GLASS_BOTTLE.asItem())
+                .outputItems(CoreRecipes.modItem(output))
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(4)
+                .EUt(120)
+                .duration(200);
+        builder.save(CoreRecipes.output());
+    }
 
+    private static void addDrinkingLong(String input1, String input2, String output) {
+        GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(output.substring(output.indexOf(':') + 1)))
+                .inputItems(CoreRecipes.modItem(input1))
+                .inputItems(CoreRecipes.modItem(input2))
+                .inputItems(Items.GLASS_BOTTLE.asItem())
+                .outputItems(CoreRecipes.modItem(output))
+                .inputFluids(GTMaterials.Water, 1000)
+                .inputFluids(GTMaterials.Milk, 1000)
+                .circuitMeta(5)
+                .EUt(120)
+                .duration(300);
+        builder.save(CoreRecipes.output());
+    }
 
+    private static void addDrinkingStrong(String input1, String input2, String output) {
+        GTRecipeBuilder builder = ELECTRIC_COOKING_RECIPES.recipeBuilder(CoreRecipes.id(output.substring(output.indexOf(':') + 1)))
+                .inputItems(CoreRecipes.modItem(input1))
+                .inputItems(CoreRecipes.modItem(input2))
+                .inputItems(Items.HONEY_BOTTLE.asItem())
+                .inputItems(Items.GLASS_BOTTLE.asItem())
+                .outputItems(CoreRecipes.modItem(output))
+                .outputItems(Items.GLASS_BOTTLE.asItem())
+                .inputFluids(GTMaterials.Water, 1000)
+                .circuitMeta(6)
+                .EUt(120)
+                .duration(300);
+        builder.save(CoreRecipes.output());
+    }
 }

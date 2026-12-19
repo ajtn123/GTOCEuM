@@ -8,10 +8,12 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 3 recipes and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 3 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -119,6 +121,12 @@ public final class FuelRecipe {
                 .duration(40)
                 .save(CoreRecipes.output());
 
+        LARGE_BOILER_RECIPES.recipeBuilder(CoreRecipes.id("water_gas"))
+                .inputFluids(GTOMaterials.CoalSlurry, 1000)
+                .outputFluids(GTOMaterials.WaterGas.getFluid(1000))
+                .duration(80)
+                .addCondition(new HeatCondition(false, 1000))
+                .save(CoreRecipes.output());
 
         // diesel generator fuels
         COMBUSTION_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("naphtha"))
@@ -367,6 +375,13 @@ public final class FuelRecipe {
                 .EUt(-V[IV])
                 .save(CoreRecipes.output());
 
+        PLASMA_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("raw_star_matter"))
+                .inputFluids(RawStarMatter, 1)
+                .outputFluids(Lava.getFluid(20000))
+                .chancedOutput(MagnetohydrodynamicallyConstrainedStarMatter.getFluid(1), 10)
+                .duration(100)
+                .EUt(-V[UV])
+                .save(CoreRecipes.output());
 
         PLASMA_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("oxygen"))
                 .inputFluids(Oxygen.getFluid(FluidStorageKeys.PLASMA, 5))

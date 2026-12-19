@@ -7,14 +7,17 @@
 // - Apply the slot limits and scanner logic on GregTech Modern 8's recipe types after they register. The wiremill's
 //   single item input waits for GTOCore's copy of GregTech's wiremill recipes, since GregTech's own take a circuit.
 //   GTOCore's recipe build hooks (cutting fluids, circuit solder, the Dimensional Focus Engraving Array, Heat
-//   Exchanger, Mana Flow Assembler, Thermal Generator and Mana Garden copies, disassembly), the Large Chemical Reactor
+//   Exchanger and Mana Flow Assembler copies, disassembly), the Large Chemical Reactor
 //   proxy, boiler generators and fuel caches, the Large Boiler temperature line and the forming press logic come with
 //   their features.
+// - GregTech Modern 8's boilers work out solid fuels from burn times, so FurnaceFuels gives the Thermal Generator and
+//   Mana Garden theirs. Only the fluid fuels are copied as the boiler's recipes are built.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 import dev.gtoceum.core.api.electrochemistry.HalfReaction;
 import brachy.modularui.api.drawable.Text;
@@ -40,7 +43,7 @@ public final class RecipeTypeModify {
                 }
             });
         }
-        if (CoreRecipes.hasMods("botania")) gardenFuels();
+        boilerFuels();
         NaniteCategories.setup();
         ProcessInformation.init();
         SCANNER_RECIPES.get().getCustomRecipeLogicRunners().add(new CrystalScanner());
@@ -68,24 +71,39 @@ public final class RecipeTypeModify {
         DIGESTION_TREATMENT_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
         DIGESTION_TREATMENT_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
         DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 3, Math::max);
+        // Raw Star Matter leaves lava and a trace of constrained star matter.
+        PLASMA_GENERATOR_FUELS.get().maxOutputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
         ARC_GENERATOR_RECIPES.get().maxOutputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
     }
 
-    /** The Mana Garden's Endoflames burn every boiler fuel. */
-    private static void gardenFuels() {
+    /** GTOCore's small boiler burns an item for eight times as long as a furnace does. */
+    private static final int BOILER_BURN = 8;
+
+    /** The Thermal Generator and the Mana Garden's Endoflames burn every boiler fuel. */
+    private static void boilerFuels() {
+        boolean garden = CoreRecipes.hasMods("botania");
+        FurnaceFuels.add(THERMAL_GENERATOR_FUELS, (builder, burnTime) -> thermal(builder, (long) burnTime * BOILER_BURN));
+        if (garden) FurnaceFuels.add(MANA_GARDEN_FUEL, (builder, burnTime) -> endoflame(builder, (long) burnTime * BOILER_BURN));
         var boiler = STEAM_BOILER_RECIPES.get().getRecipeBuilder();
         var previous = boiler.onSave;
         boiler.onSave((builder, output) -> {
             if (previous != null) previous.accept(builder, output);
             // The core's own lava and creosote recipes replace GregTech's.
             if (!builder.id.getNamespace().equals(dev.gtoceum.core.GtoceumCore.ID)) return;
-            MANA_GARDEN_FUEL.get().copyFrom(builder)
-                    .notConsumable(CoreRecipes.modItem("botania:endoflame"))
-                    .MANAt(-(long) (1.5 * ManaSimulator.BUFF_FACTOR))
-                    .EUt(GTValues.VA[GTValues.MV])
-                    .duration(Math.max(1, builder.duration / 2))
-                    .save(output);
+            thermal(THERMAL_GENERATOR_FUELS.get().copyFrom(builder), builder.duration).save(output);
+            if (garden) endoflame(MANA_GARDEN_FUEL.get().copyFrom(builder), builder.duration).save(output);
         });
+    }
+
+    private static GTRecipeBuilder thermal(GTRecipeBuilder builder, long boilerTicks) {
+        return builder.EUt(-8).duration(Math.max(1, (int) Math.sqrt(boilerTicks)));
+    }
+
+    private static GTRecipeBuilder endoflame(GTRecipeBuilder builder, long boilerTicks) {
+        return builder.notConsumable(CoreRecipes.modItem("botania:endoflame"))
+                .MANAt(-(long) (1.5 * ManaSimulator.BUFF_FACTOR))
+                .EUt(GTValues.VA[GTValues.MV])
+                .duration((int) Math.clamp(boilerTicks / 2, 1, Integer.MAX_VALUE));
     }
 
     /** GTOLib's setMaxIOSize: item inputs, item outputs, fluid inputs, fluid outputs. */

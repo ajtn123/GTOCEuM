@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 3 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -36,7 +36,21 @@ public final class DyeRecipes {
     public static final Object2BooleanOpenHashMap<String> BWG = new Object2BooleanOpenHashMap<>();
 
     public static void init() {
-
+        abs(DyeColor.BLACK, GTOBlocks.ABS_BLACK_CASING);
+        abs(DyeColor.BLUE, GTOBlocks.ABS_BLUE_CASING);
+        abs(DyeColor.BROWN, GTOBlocks.ABS_BROWN_CASING);
+        abs(DyeColor.GREEN, GTOBlocks.ABS_GREEN_CASING);
+        abs(DyeColor.GRAY, GTOBlocks.ABS_GREY_CASING);
+        abs(DyeColor.LIME, GTOBlocks.ABS_LIME_CASING);
+        abs(DyeColor.ORANGE, GTOBlocks.ABS_ORANGE_CASING);
+        abs(DyeColor.RED, GTOBlocks.ABS_RED_CASING);
+        abs(DyeColor.YELLOW, GTOBlocks.ABS_YELLOW_CASING);
+        abs(DyeColor.CYAN, GTOBlocks.ABS_CYAN_CASING);
+        abs(DyeColor.MAGENTA, GTOBlocks.ABS_MAGENTA_CASING);
+        abs(DyeColor.PINK, GTOBlocks.ABS_PINK_CASING);
+        abs(DyeColor.PURPLE, GTOBlocks.ABS_PURPLE_CASING);
+        abs(DyeColor.LIGHT_BLUE, GTOBlocks.ABS_LIGHT_BULL_CASING);
+        abs(DyeColor.LIGHT_GRAY, GTOBlocks.ABS_LIGHT_GREY_CASING);
 
 
         addBotDye("white");
@@ -63,6 +77,16 @@ public final class DyeRecipes {
                 .outputItems(CoreRecipes.modItem("minecraft:" + dye + "_dye"))
                 .duration(400)
                 .EUt(2)
+                .save(CoreRecipes.output());
+    }
+
+    private static void abs(DyeColor color, net.neoforged.neoforge.registries.DeferredHolder<Block, ? extends Block> block) {
+        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("abs_" + color.getName()))
+                .inputItems(GTOBlocks.ABS_WHITE_CASING.asItem())
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.DYE_MATERIALS.get(color), 144)
+                .outputItems(block.get().asItem())
+                .EUt(7).duration(200)
+                .category(GTRecipeCategories.CHEM_DYES)
                 .save(CoreRecipes.output());
     }
 }

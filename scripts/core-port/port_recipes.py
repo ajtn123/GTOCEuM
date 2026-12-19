@@ -74,11 +74,11 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'magic.AlchemyRecipes', 'magic.BotaniaRecipes', 'magic.ArsNouveauRecipes', 'magic.MagicRecipesA',
                 'magic.MagicRecipesB']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
-PACK_INTEGRATIONS = {'apotheosis', 'farmersdelight', 'botania', 'ars_nouveau', 'ae2wtlib'}
+PACK_INTEGRATIONS = {'apotheosis', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
-               'farmersdelight', 'farmersrespite', 'sophisticatedbackpacks', 'sophisticatedstorage', 'computercraft',
+               'farmersrespite', 'sophisticatedbackpacks', 'sophisticatedstorage', 'computercraft',
                'sfm', 'gtmthings', 'torchmaster', 'apotheosis', 'ae2wtlib', 'deeperdarker'}
-GUARDED_RL = {'ad', 'bot', 'exbot', 'ars', 'fd', 'fr', 'sp'}
+GUARDED_RL = {'ad', 'bot', 'exbot', 'ars', 'fr', 'sp'}
 # Classes that moved under another name
 RENAMED = {'net.minecraft.resources.ResourceLocation': 'net.minecraft.resources.Identifier'}
 CORE_PREFIXES = set(re.findall(r'public static (?:final )?\w+(?:<[^>]*>)? (\w+)\s*[=;]',
@@ -502,6 +502,11 @@ def port(source, index, known):
         text = port_magic.prepare(source, text)
     text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.', 1)
     text = port_imports(text, index, known)
+    # GregTech Modern has no machines for these, so the core does.
+    text = text.replace('GCYMMachines.LARGE_CRUSHER.',
+                        'dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_CRUSHER.')
+    text = re.sub(r'\bGCYMMachines\.(LARGE_(?:ROCK_CRUSHER|ROLLING|ARC_GENERATOR|LAMINATOR|LASER_WELDER))\b',
+                  r'dev.gtoceum.core.common.data.machines.LargeMachines.\1', text)
     if 'GCYMMachines.' in text:
         text = add_import(text, 'com.gregtechceu.gtceu.common.data.machines.GCYMMachines')
     if 'MultiStepItemHelper.' in text:
@@ -569,10 +574,64 @@ def port(source, index, known):
     text = text.replace('GTOTagPrefix.MXene', 'GTOTagPrefix.MXENE')
     text = text.replace('DDItems.REINFORCED_ECHO_SHARD.get()', 'dev.gtoceum.core.common.data.GTOItems.REINFORCED_ECHO_SHARD')
     text = text.replace('DDItems.SCULK_BONE.get()', 'net.minecraft.world.item.Items.SCULK_CATALYST')
-    text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:hydrogen", (\d+)\)',
+    text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:hydrogen", ([\d /]+)\)',
                   r'com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(\1)', text)
     text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:oxygen", (\d+)\)',
                   r'com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen.getFluid(\1)', text)
+    text = re.sub(r'RegistriesUtils\.getFluidStack\("ad_astra:oil", (\d+)\)',
+                  r'com.gregtechceu.gtceu.common.data.GTMaterials.Oil.getFluid(\1)', text)
+    # Names and signatures that changed between the two GregTech versions
+    text = re.sub(r'\bBlocks\.GRASS\b', 'Blocks.SHORT_GRASS', text)
+    text = re.sub(r'\bGraniteRed\b', 'RedGranite', text)
+    text = re.sub(r'\b(Trinium)\.getBlastTemperature\(\)', r'\1.get().getBlastTemperature()', text)
+    text = re.sub(r'\b(Concrete)\.getBucket\(\)', r'\1.get().getBucket()', text)
+    text = re.sub(r'new FluidContainerIngredient\((\w+)\.getFluid\((\d+)\)\)', r'new FluidContainerIngredient('
+                  r'net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.of(\1.getFluid(), \2))', text)
+    # GregTech Modern 8 has no recipe priorities. Nothing else takes Water Gas or burns Coal Slurry.
+    if source in ('FuelRecipe.java', 'classified/Centrifuge.java'):
+        text = re.sub(r'(recipeBuilder\("water_gas"\)(?:(?!\.save\().)*?) +\.priority\(1\)\n', r'\1', text, flags=re.S)
+    if source in ('FuelRecipe.java', 'classified/AlchemyCauldron.java'):
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.HeatCondition')
+        text = re.sub(r'\.temperature\((\d+)\)', r'.addCondition(new HeatCondition(false, \1))', text)
+    text = re.sub(r'\.chancedOutput\((\w+)\.getFluid\(\), (\d+), ', r'.chancedOutput(\1.getFluid(\2), ', text)
+    text = text.replace('.chancedInput(GTOItems.WYVERN_CORE,', '.chancedInput(GTOItems.WYVERN_CORE.asItem(),')
+    if source == 'classified/ElectroPlating.java':
+        fragment = 'CoreRecipes.optionalItem("extrabotany:spirit_fragment")'
+        text = text.replace('ELECTROPLATING_RECIPES.builder("animium")',
+                            f'if ({fragment} != null) ELECTROPLATING_RECIPES.builder("animium")')
+        text = text.replace('"extrabotany:spirit_fragment"', fragment, 2).replace(
+            f'CoreRecipes.optionalItem({fragment})', fragment)
+    if source == 'generated/DyeRecipes.java':
+        # The block map also serves GTOCore's spray can. GregTech Modern keys its dye fluids by colour.
+        blocks = (GTO / 'common/block/ColorBlockMap.java').read_text(encoding='utf-8')
+        colors = re.findall(r'ABSBuilder\.put\(DyeColor\.(\w+), (GTOBlocks\.ABS_\w+)\.get\(\)\);', blocks)
+        if len(colors) != 16:
+            raise ValueError('Review the changed ABS casing colours')
+        loop = text.index('for (int i = 0; i < CHEMICAL_DYES.length; i++) {')
+        text = text[:loop] + ''.join(f'abs(DyeColor.{color}, {block});\n        ' for color, block in colors if color != 'WHITE') \
+            + text[text.index('EXTRACTOR_RECIPES.builder("farmersrespite_red_dye")'):]
+        text = text.rstrip()[:-1] + '''
+    private static void abs(DyeColor color, net.neoforged.neoforge.registries.DeferredHolder<Block, ? extends Block> block) {
+        CHEMICAL_BATH_RECIPES.recipeBuilder("abs_" + color.getName())
+                .inputItems(GTOBlocks.ABS_WHITE_CASING.asItem())
+                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.DYE_MATERIALS.get(color), 144)
+                .outputItems(block.get().asItem())
+                .EUt(7).duration(200)
+                .category(GTRecipeCategories.CHEM_DYES)
+                .save();
+    }
+}
+'''
+    if source == 'generated/WoodRecipes.java':
+        def botania_wood(match):
+            wood = match[1]
+            ids = {'Planks': '{}_planks', 'Log': '{}_log', 'LogStripped': 'stripped_{}_log', '': '{}', 'Stripped': 'stripped_{}',
+                   'PlankSlab': '{}_planks_slab', 'Fence': '{}_fence', 'FenceGate': '{}_fence_gate',
+                   'PlankStairs': '{}_planks_stairs'}
+            return f'CoreRecipes.modItem("botania:{ids[match[2]].format(wood)}")'
+        text = re.sub(r'BotaniaBlocks\.(livingwood|dreamwood)(\w*)\.asItem\(\)', botania_wood, text)
+        text = text.replace('entries.add(new WoodTypeEntry.Builder(BotaniaAPI.MODID,',
+                            'if (CoreRecipes.hasMods("botania")) entries.add(new WoodTypeEntry.Builder(CoreRecipes.BOTANIA,')
     if source == 'generated/GlassRecipe.java':
         text = text.replace('BlockEntry<Block> block', 'BlockEntry<? extends Block> block')
     if source == 'classified/FluidSolidfication.java':
@@ -596,8 +655,6 @@ def port(source, index, known):
         text = re.sub(r'^ +\.chancedOutput\(GTOOrganItems\.tierOrgan\(.*\n', '', text, flags=re.M)
     if source == 'MachineRecipe.java':
         # The leyline crystals need GTOCore's electric crusher. GregTech Modern has no such machine, so core does.
-        text = text.replace('GCYMMachines.LARGE_CRUSHER.',
-                            'dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_CRUSHER.')
         # Modern's voltage coils stop at UV and MAX sensor defaults to LV. Resolve GTO's high tiers explicitly.
         def speed_hatch(match):
             name = match[1]
@@ -872,6 +929,23 @@ def port(source, index, known):
         # A bare concrete fluid input masks GregTech's block mold in its lookup tree.
         builder = 'FLUID_SOLIDFICATION_RECIPES.recipeBuilder(CoreRecipes.id("light_concrete_cobblestone"))'
         text = text.replace(builder, builder + '.circuitMeta(1)')
+    if source in ('classified/Cutter.java', 'classified/ElectricCooking.java'):
+        # The food helpers take item IDs.
+        text = re.sub(r'StringUtils\.decompose\((\w+)\)\[1\]', r"\1.substring(\1.indexOf(':') + 1)", text)
+        text = re.sub(r'\.(inputItems|outputItems)\((input[12]?|output[12]?)\b', r'.\1(CoreRecipes.modItem(\2)', text)
+        # Farmer's Delight dropped its filling tag. These are the fillings in its own recipe.
+        fillings = ', '.join(f'CoreRecipes.ingredient(TagUtils.createCItemTag("{tag}"))' for tag in (
+            'foods/raw_meat', 'foods/safe_raw_fish', 'foods/vegetable', 'mushrooms'))
+        text = text.replace('TagUtils.createItemTag(RLUtils.fd("cabbage_roll_ingredients"))',
+                            f'net.neoforged.neoforge.common.crafting.CompoundIngredient.of({fillings})')
+    if source == 'classified/AssemblyLineA.java':
+        # GregTech Modern's Large Material Press already forges and forms.
+        text = text.replace('GCYMMachines.LARGE_FORMING.', 'GCYMMachines.LARGE_MATERIAL_PRESS.')
+        stone = 'CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone")'
+        builder = 'ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("laserdrill"))'
+        text = text.replace(builder, f'if ({stone} != null) ' + builder)
+        text = text.replace('RegistriesUtils.getItem("ad_astra:mercury_stone")', stone)
+        text = text.replace('"ad_astra:mercury_stone"', stone)
     # Shared inputs also have native recipes. Give the GTO product a selector.
     if source == 'classified/Extractor.java':
         builder = '.recipeBuilder(CoreRecipes.id("liquid_sunshine"))'
@@ -914,7 +988,7 @@ def port(source, index, known):
         text = add_import(text, 'com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType')
     text = re.sub(r'^(package [^;]+;\n)', r'\1\nimport dev.gtoceum.core.api.recipe.CoreRecipes;\n', text, count=1,
                   flags=re.M)
-    return text
+    return farmers_delight(text)
 
 
 def absent_mod(statement):
@@ -925,8 +999,26 @@ def absent_mod(statement):
             return ns
     if (m := re.search(r'\bRLUtils\.(\w+)\(', statement)) and m.group(1) in GUARDED_RL:
         return {'ad': 'ad_astra', 'bot': 'botania', 'exbot': 'extrabotany', 'ars': 'ars_nouveau',
-                'fd': 'farmersdelight', 'fr': 'farmersrespite', 'sp': 'sophisticatedbackpacks'}[m.group(1)]
+                'fr': 'farmersrespite', 'sp': 'sophisticatedbackpacks'}[m.group(1)]
     return None
+
+
+def farmers_delight(text):
+    """Run each statement that names Farmer's Delight items only when the mod is installed."""
+    text = re.sub(r'\.(inputItems|outputItems|notConsumable)\(("farmersdelight:\w+")',
+                  r'.\1(CoreRecipes.modItem(\2)', text)
+    source = Source(text)
+    starts = set()
+    for m in re.finditer(r'"farmersdelight[:"]|\bRLUtils\.fd\(', text):
+        span = source.innermost(m.start())
+        if not span:
+            continue
+        statement = text[span[0]:span[1]]
+        if not re.match(r'\s*(?:if|private|public|static)\b', statement) and not absent_mod(statement):
+            starts.add(span[0] + len(statement) - len(statement.lstrip()))
+    for start in sorted(starts, reverse=True):
+        text = text[:start] + 'if (CoreRecipes.hasMods("farmersdelight")) ' + text[start:]
+    return text
 
 
 # Compile and remove -------------------------------------------------------------------------------------------------

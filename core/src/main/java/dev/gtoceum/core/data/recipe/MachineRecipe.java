@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 8 recipes and 1 other statement. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 5 recipes and 1 other statement. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import net.minecraft.world.item.ItemStack;
@@ -220,7 +220,10 @@ public final class MachineRecipe {
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_fluid_solidifier"), new ItemStack(GTOMachines.ULV_FLUID_SOLIDIFIER[0].asItem()), "PGP", "WMW", "CBC", 'M', GTMachines.HULL[0].asItem(), 'P', GTOItems.ULV_ELECTRIC_PUMP.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy), 'G', Blocks.GLASS.asItem(), 'B', Tags.Items.CHESTS_WOODEN);
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ulv_assembler"), new ItemStack(GTOMachines.ULV_ASSEMBLER[0].asItem()), "ACA", "VMV", "WCW", 'M', GTMachines.HULL[0].asItem(), 'V', GTOItems.ULV_CONVEYOR_MODULE.asItem(), 'A', GTOItems.ULV_ROBOT_ARM.asItem(), 'C', CustomTags.ULV_CIRCUITS, 'W', new MaterialEntry(cableGtSingle, RedAlloy));
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_rolling"), new ItemStack(dev.gtoceum.core.common.data.machines.LargeMachines.LARGE_ROLLING.asItem()), "PKP", "BZB", "FKH", 'Z', CustomTags.IV_CIRCUITS, 'B', GTItems.ELECTRIC_MOTOR_IV.asItem(), 'P', GTItems.ELECTRIC_PISTON_IV.asItem(), 'H', GTOMachines.ROLLING[IV].asItem(), 'F', GTOMachines.CLUSTER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_crusher"), new ItemStack(dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_CRUSHER.asItem()), "PKP", "GZG", "HKH", 'Z', CustomTags.IV_CIRCUITS, 'P', GTItems.ELECTRIC_PISTON_IV.asItem(), 'G', GTMachines.MACERATOR[IV].asItem(), 'H', GTMachines.FORGE_HAMMER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_laminator"), new ItemStack(dev.gtoceum.core.common.data.machines.LargeMachines.LARGE_LAMINATOR.asItem()), "RKR", "CXC", "MKM", 'C', CustomTags.IV_CIRCUITS, 'R', GTItems.ELECTRIC_PUMP_IV.asItem(), 'M', GTItems.CONVEYOR_MODULE_IV.asItem(), 'X', GTOMachines.LAMINATOR[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("large_laser_welder"), new ItemStack(dev.gtoceum.core.common.data.machines.LargeMachines.LARGE_LASER_WELDER.asItem()), "ICI", "EXE", "PKP", 'C', CustomTags.IV_CIRCUITS, 'P', new MaterialEntry(plateDouble, TantalumCarbide), 'I', GTItems.EMITTER_IV.asItem(), 'E', GTItems.CONVEYOR_MODULE_IV.asItem(), 'X', GTOMachines.LASER_WELDER[IV].asItem(), 'K', new MaterialEntry(cableGtSingle, Platinum));
 
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("generator_array"), new ItemStack(GeneratorMultiblock.GENERATOR_ARRAY.asItem()), "ABA", "BCB", "ABA", 'A', new MaterialEntry(plate, Steel), 'B', CustomTags.LV_CIRCUITS, 'C', GTItems.EMITTER_LV.asItem());
 

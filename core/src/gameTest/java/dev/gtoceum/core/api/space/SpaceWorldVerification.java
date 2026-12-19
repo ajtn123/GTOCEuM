@@ -78,6 +78,18 @@ public final class SpaceWorldVerification {
                     if (ore == null || fluid == null) failures.add(body + " ore=" + ore + " fluid=" + fluid);
                     checked++;
                 }
+                if (net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) {
+                    var alfheim = server.submit(() -> server.getLevel(velrondevs.masterfulbotany.common.world.alfheim.Alfheim.DIMENSION)).join();
+                    var prefix = PlanetaryOres.prefix(alfheim.dimension());
+                    String ore = null;
+                    int grid = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
+                    for (int i = 0; i < 64 && ore == null; i++) {
+                        int x = (i % 8) * grid, z = (i / 8) * grid;
+                        ore = server.submit(() -> ore(alfheim, x, z, found -> found.tagPrefix == prefix)).join();
+                    }
+                    GtoceumCore.LOGGER.info("Alfheim sample ore={}", ore);
+                    if (ore == null) failures.add("No natural ore in Alfheim");
+                }
                 if (checked != (SpaceBody.MARS.installed() ? 13 : 12)) failures.add("Checked " + checked + " worlds");
                 server.submit(bridge::revokeAndDisconnect).join();
                 server.submit(() -> SpaceTravelTest.flight(server.overworld(), server.getLevel(SpaceBody.MOON.surface()))).join();
@@ -260,9 +272,16 @@ public final class SpaceWorldVerification {
     }
 
     private static String ore(ServerLevel level, SpaceBody body, int x, int z) {
-        var chunk = level.getChunk(x, z);
         var solarOre = body == SpaceBody.SOLAR_SURFACE ?
                 ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTOMaterials.Tartarite) : null;
+        return ore(level, x, z, ore -> solarOre != null ? ore == solarOre :
+                body == SpaceBody.BARNARDA_C ? ore.tagPrefix == TagPrefix.ore.get() :
+                ore.tagPrefix == PlanetaryOres.prefix(body) ||
+                body == SpaceBody.GLACIO && ore.tagPrefix == TagPrefix.oreDeepslate.get());
+    }
+
+    private static String ore(ServerLevel level, int x, int z, java.util.function.Predicate<OreBlock> wanted) {
+        var chunk = level.getChunk(x, z);
         var sections = chunk.getSections();
         for (int index = 0; index < sections.length; index++) {
             var section = sections[index];
@@ -270,11 +289,7 @@ public final class SpaceWorldVerification {
             for (int i = 0; i < 4096; i++) {
                 var block = section.getBlockState(i & 15, i >> 8, (i >> 4) & 15).getBlock();
                 if (!(block instanceof OreBlock ore)) continue;
-                boolean matches = solarOre != null ? block == solarOre :
-                        body == SpaceBody.BARNARDA_C ? ore.tagPrefix == TagPrefix.ore.get() :
-                        ore.tagPrefix == PlanetaryOres.prefix(body) ||
-                        body == SpaceBody.GLACIO && ore.tagPrefix == TagPrefix.oreDeepslate.get();
-                if (matches) {
+                if (wanted.test(ore)) {
                     var at = new BlockPos((x << 4) + (i & 15), (chunk.getSectionYFromSectionIndex(index) << 4) + (i >> 8),
                             (z << 4) + (i >> 4 & 15));
                     MaterialLootTest.primaryDrop(level, at, ore);

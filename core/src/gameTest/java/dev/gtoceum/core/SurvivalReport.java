@@ -19,6 +19,7 @@ import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.ae.AncientWorld;
+import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
@@ -434,13 +435,13 @@ final class SurvivalReport {
             return ChemicalHelper.getOrePrefix(Blocks.STONE.defaultBlockState()).orElseThrow();
         if (dimension == Level.NETHER) return ChemicalHelper.getOrePrefix(Blocks.NETHERRACK.defaultBlockState()).orElse(null);
         if (dimension == Level.END) return ChemicalHelper.getOrePrefix(Blocks.END_STONE.defaultBlockState()).orElse(null);
-        return body != null && body.installed() ? PlanetaryOres.prefix(body) : null;
+        return PlanetaryOres.prefix(dimension);
     }
 
     private static boolean installed(GameTestHelper helper, ResourceKey<Level> dimension) {
         // GameTestServer instantiates only the three vanilla levels. Dedicated travel checks cover
         // the installed Stellaris destinations in the same profile.
-        if (dimension.equals(AncientWorld.DIMENSION)) {
+        if (dimension.equals(AncientWorld.DIMENSION) || dimension.equals(ManaCondenserMachine.ALFHEIM)) {
             var path = dimension.identifier().withPrefix("dimension/").withSuffix(".json");
             return helper.getLevel().getServer().getResourceManager().getResource(path).isPresent();
         }

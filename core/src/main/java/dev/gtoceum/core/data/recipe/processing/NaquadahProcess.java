@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -295,6 +294,13 @@ public final class NaquadahProcess {
 
         // TRINIUM
 
+        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("trinium_sulfide_separation")).duration(750).EUt(VA[LuV])
+                .blastFurnaceTemp(Trinium.get().getBlastTemperature())
+                .inputItems(dust, TriniumSulfide, 2)
+                .inputItems(dust, Zinc)
+                .outputItems(ingotHot, Trinium)
+                .outputItems(dust, ZincSulfide, 2)
+                .save(CoreRecipes.output());
 
         // BYPRODUCT PROCESSING
 

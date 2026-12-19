@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes and 8 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -457,6 +457,14 @@ final class Greenhouse {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        GREENHOUSE_RECIPES.recipeBuilder(CoreRecipes.id("grass"))
+                .notConsumable(Blocks.SHORT_GRASS.asItem())
+                .circuitMeta(1)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputItems(Blocks.SHORT_GRASS.asItem(), 24)
+                .EUt(30)
+                .duration(1200)
+                .save(CoreRecipes.output());
 
         GREENHOUSE_RECIPES.recipeBuilder(CoreRecipes.id("peony_fertilizer"))
                 .notConsumable(Blocks.PEONY.asItem())
@@ -554,6 +562,15 @@ final class Greenhouse {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        GREENHOUSE_RECIPES.recipeBuilder(CoreRecipes.id("grass_fertilizer"))
+                .notConsumable(Blocks.SHORT_GRASS.asItem())
+                .inputItems(GTItems.FERTILIZER, 4)
+                .circuitMeta(2)
+                .inputFluids(GTMaterials.Water, 1000)
+                .outputItems(Blocks.SHORT_GRASS.asItem(), 48)
+                .EUt(60)
+                .duration(400)
+                .save(CoreRecipes.output());
 
         GREENHOUSE_RECIPES.recipeBuilder(CoreRecipes.id("peony"))
                 .notConsumable(Blocks.PEONY.asItem())
@@ -814,6 +831,10 @@ final class Greenhouse {
         add("minecraft", "crimson_fungus", null, 8);
         add("minecraft", "warped_fungus", null, 8);
 
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight", "cabbage", "cabbage_seeds", 8);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight", "tomato", "tomato_seeds", 8);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight", "onion", null, 8);
+        if (CoreRecipes.hasMods("farmersdelight")) add("farmersdelight", "rice_panicle", "rice", 8);
 
 
         if (CoreRecipes.hasMods("ars_nouveau")) add(CoreRecipes.ARS_NOUVEAU, "sourceberry_bush", null, 8);

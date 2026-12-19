@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/machine/template/cube_all/sided",
+  "textures": {
+    "all": "gtceu:block/casings/gcym/secure_maceration_casing",
+    "overlay_front": "gtceu:block/machines/rock_crusher/overlay_front"
+  }
+}

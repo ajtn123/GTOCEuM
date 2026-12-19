@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 10 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 8 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.generated;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -292,6 +292,28 @@ public final class WoodRecipes {
                 .pressurePlate(GTBlocks.TREATED_WOOD_PRESSURE_PLATE.asItem(), null)
                 .material(GTMaterials.TreatedWood.get())
                 .generateLogToPlankRecipe(false)
+                .build());
+        if (CoreRecipes.hasMods("botania")) entries.add(new WoodTypeEntry.Builder(CoreRecipes.BOTANIA, "livingwood")
+                .planks(CoreRecipes.modItem("botania:livingwood_planks"), "livingwood_planks")
+                .log(CoreRecipes.modItem("botania:livingwood_log"))
+                .strippedLog(CoreRecipes.modItem("botania:stripped_livingwood_log"))
+                .wood(CoreRecipes.modItem("botania:livingwood"))
+                .strippedWood(CoreRecipes.modItem("botania:stripped_livingwood"))
+                .slab(CoreRecipes.modItem("botania:livingwood_planks_slab"), "livingwood_planks_slab")
+                .fence(CoreRecipes.modItem("botania:livingwood_fence"), "livingwood_fence")
+                .fenceGate(CoreRecipes.modItem("botania:livingwood_fence_gate"), "livingwood_fence_gate")
+                .stairs(CoreRecipes.modItem("botania:livingwood_planks_stairs"), "livingwood_planks_stairs")
+                .build());
+        if (CoreRecipes.hasMods("botania")) entries.add(new WoodTypeEntry.Builder(CoreRecipes.BOTANIA, "dreamwood")
+                .planks(CoreRecipes.modItem("botania:dreamwood_planks"), "dreamwood_planks")
+                .log(CoreRecipes.modItem("botania:dreamwood_log"))
+                .strippedLog(CoreRecipes.modItem("botania:stripped_dreamwood_log"))
+                .wood(CoreRecipes.modItem("botania:dreamwood"))
+                .strippedWood(CoreRecipes.modItem("botania:stripped_dreamwood"))
+                .slab(CoreRecipes.modItem("botania:dreamwood_planks_slab"), "dreamwood_planks_slab")
+                .fence(CoreRecipes.modItem("botania:dreamwood_fence"), "dreamwood_fence")
+                .fenceGate(CoreRecipes.modItem("botania:dreamwood_fence_gate"), "dreamwood_fence_gate")
+                .stairs(CoreRecipes.modItem("botania:dreamwood_planks_stairs"), "dreamwood_planks_stairs")
                 .build());
         if (CoreRecipes.hasMods("ars_nouveau")) entries.add(new WoodTypeEntry.Builder(CoreRecipes.ARS_NOUVEAU, "archwood")
                 .planks(CoreRecipes.modItem("ars_nouveau:archwood_planks"), "archwood_planks")

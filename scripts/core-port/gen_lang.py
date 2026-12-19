@@ -139,6 +139,7 @@ def tag_prefixes(en, zh, texts):
     names |= set(re.findall(r'"tag_prefix\.gtoceum_core\.([a-z_]+)"', source))
     hosts = (JAVA / 'api/space/PlanetaryMaterials.java').read_text(encoding='utf-8')
     names.update(body.lower() + '_stone' for body in re.findall(r'case (\w+) -> Set.of', hosts))
+    names.add('living_rock')
     for name in sorted(names):
         cn, english_name = texts[f'tagprefix.{name}']
         key = f'tag_prefix.{NS}.{name}'
