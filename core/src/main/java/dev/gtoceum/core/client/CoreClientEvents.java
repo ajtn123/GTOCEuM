@@ -55,6 +55,24 @@ public final class CoreClientEvents {
     }
 
     @SubscribeEvent
+    public static void magicStorage(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) ManaPoolClient.renderers(event);
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))
+            event.registerBlockEntityRenderer(dev.gtoceum.core.integration.magic.SourceJars.LARGE_LAURERIL_ENTITY.get(),
+                    com.hollingsworth.arsnouveau.client.renderer.tile.LargeSourceJarRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void manaPoolDyes(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) ManaPoolClient.dyes(event);
+    }
+
+    @SubscribeEvent
+    public static void manaPoolDisplays(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) ManaPoolClient.displays(event);
+    }
+
+    @SubscribeEvent
     public static void patternScreen(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
         if (GtoceumCore.hasAE2Fork()) appeng.client.InitScreens.register(event,
                 dev.gtoceum.core.ae.CoreAE.PREFERENCES.get(), PatternContentScreen::new,

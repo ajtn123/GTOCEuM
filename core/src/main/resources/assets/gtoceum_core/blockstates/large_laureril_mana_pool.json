@@ -1,0 +1,181 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall"
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "1",
+        "merged_x": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall",
+        "y": 90
+      },
+      "when": {
+        "part_x": "1",
+        "part_z": "0",
+        "merged_z": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall",
+        "y": 180
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "1",
+        "merged_x": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall",
+        "y": 270
+      },
+      "when": {
+        "part_x": "1",
+        "part_z": "2",
+        "merged_z": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_south_of_post"
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "0",
+        "merged_x": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_north_of_post",
+        "y": 90
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "0",
+        "merged_z": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/post"
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "0",
+        "merged_corner": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_south_of_post",
+        "y": 90
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "0",
+        "merged_z": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_north_of_post",
+        "y": 180
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "0",
+        "merged_x": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/post",
+        "y": 90
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "0",
+        "merged_corner": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_south_of_post",
+        "y": 180
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "2",
+        "merged_x": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_north_of_post",
+        "y": 270
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "2",
+        "merged_z": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/post",
+        "y": 180
+      },
+      "when": {
+        "part_x": "2",
+        "part_z": "2",
+        "merged_corner": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_south_of_post",
+        "y": 270
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "2",
+        "merged_z": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/wall_north_of_post"
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "2",
+        "merged_x": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_mana_pool/post",
+        "y": 270
+      },
+      "when": {
+        "part_x": "0",
+        "part_z": "2",
+        "merged_corner": "false"
+      }
+    }
+  ]
+}

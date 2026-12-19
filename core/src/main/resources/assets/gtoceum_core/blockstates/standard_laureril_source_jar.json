@@ -1,0 +1,105 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "fill": "0"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar0"
+      }
+    },
+    {
+      "when": {
+        "fill": "1"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar_sliver"
+      }
+    },
+    {
+      "when": {
+        "fill": "2"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar10"
+      }
+    },
+    {
+      "when": {
+        "fill": "3"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar20"
+      }
+    },
+    {
+      "when": {
+        "fill": "4"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar30"
+      }
+    },
+    {
+      "when": {
+        "fill": "5"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar40"
+      }
+    },
+    {
+      "when": {
+        "fill": "6"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar50"
+      }
+    },
+    {
+      "when": {
+        "fill": "7"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar60"
+      }
+    },
+    {
+      "when": {
+        "fill": "8"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar70"
+      }
+    },
+    {
+      "when": {
+        "fill": "9"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar80"
+      }
+    },
+    {
+      "when": {
+        "fill": "10"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar90"
+      }
+    },
+    {
+      "when": {
+        "fill": "11"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/source_jar/source_jar100"
+      }
+    },
+    {
+      "apply": {
+        "model": "gtoceum_core:block/laureril_jar_bands"
+      }
+    }
+  ]
+}

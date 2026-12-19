@@ -7,16 +7,23 @@
 // All other recipes here are hand-authored adaptations in the template. Herbs comes from the Alchemy Cauldron.
 package dev.gtoceum.core.data.recipe.magic;
 
+import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.registry.CoreItems;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.MagicMultiblocks;
+import dev.gtoceum.core.integration.magic.ManaPools;
+import dev.gtoceum.core.integration.magic.SourceJars;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.fml.ModList;
 
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
@@ -109,6 +116,17 @@ public final class LaurerilRecipes {
                 .inputItems(ingot, GTOMaterials.Herbs)
                 .circuitMeta(5).outputItems(ingot, GTOMaterials.Laureril)
                 .duration(25).MANAt(400).save(CoreRecipes.output());
+
+        // GTOCore's Laureril containers, with its recipes.
+        clad("laureril_mana_pool", ManaPools.LAURERIL, plate.get(), "botania:mana_pool");
+        clad("large_laureril_mana_pool", ManaPools.LARGE_LAURERIL, plateDouble.get(), "gtoceum_core:large_mana_pool");
+        clad("standard_laureril_source_jar", SourceJars.LAURERIL, plate.get(), "ars_nouveau:source_jar");
+        clad("large_laureril_source_jar", SourceJars.LARGE_LAURERIL, plateDouble.get(), "ars_nouveau:large_source_jar");
+    }
+
+    private static void clad(String id, ItemLike result, TagPrefix part, String container) {
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreRecipes.id(id), new ItemStack(result),
+                "AAA", "ABA", "AAA", 'A', new MaterialEntry(part, GTOMaterials.Laureril), 'B', required(container));
     }
 
     private static Item required(String id) {

@@ -65,6 +65,11 @@ public final class StarterMagicRecipes {
                     'G', sourceGem, 'I', ManaMachine.MANA_INPUT_HATCH[LV].asItem(),
                     'H', ManaMachine.MANA_HULL[LV].asItem(), 'O', MagicPorts.SOURCE_OUTPUT_HATCH[LV].asItem(), 'J', sourceJar);
         }
+        // Botania GTO Edition's recipe.
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreRecipes.id("large_mana_pool"),
+                CoreRecipes.optionalItem("gtoceum_core:large_mana_pool").getDefaultInstance(), "PTP", "TDT", "PTP",
+                'P', manaPool, 'T', CoreRecipes.optionalItem("botania:terrasteel_ingot"),
+                'D', CoreRecipes.optionalItem("botania:mana_diamond_block"));
         shaped(ManaMachine.PRIMITIVE_MAGIC_ENERGY[LV], "ABA", "BCB", "DBD",
                 'A', CoreRecipes.optionalItem("botania:mana_glass"), 'B', CoreRecipes.optionalItem("botania:rune_mana"),
                 'C', GTOMachines.THERMAL_GENERATOR[LV].asItem(), 'D', CoreRecipes.optionalItem("botania:lens_bounce"));

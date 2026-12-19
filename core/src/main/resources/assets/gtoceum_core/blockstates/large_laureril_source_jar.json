@@ -1,0 +1,80 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "0",
+        "joined": "false"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/large_source_jar/bottom"
+      }
+    },
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "0",
+        "joined": "true"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/large_source_jar/seam"
+      }
+    },
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "1",
+        "joined": "false"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/large_source_jar/mid"
+      }
+    },
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "1",
+        "joined": "true"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/large_source_jar/mid"
+      }
+    },
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "2",
+        "joined": "false"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/large_source_jar/top"
+      }
+    },
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "2",
+        "joined": "true"
+      },
+      "apply": {
+        "model": "ars_nouveau:block/large_source_jar/mid"
+      }
+    },
+    {
+      "when": {
+        "part_x": "1",
+        "part_z": "1",
+        "part_y": "1"
+      },
+      "apply": {
+        "model": "gtoceum_core:block/large_laureril_jar_bands"
+      }
+    }
+  ]
+}

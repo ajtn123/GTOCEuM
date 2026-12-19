@@ -16,6 +16,11 @@ block:
     mana_to_source_converter: "魔力转源质转换器"
     pure_daisy: "白雏菊站点"
     mana_pool: "魔力池站点"
+    large_mana_pool: "大型魔力池"
+    laureril_mana_pool: "秘金魔力池"
+    large_laureril_mana_pool: "秘金大型魔力池"
+    standard_laureril_source_jar: "秘金魔源罐"
+    large_laureril_source_jar: "秘金大型魔源罐"
     petal_apothecary: "花药台站点"
     runic_altar: "符文祭坛站点"
     terra_plate: "凝聚板站点"
@@ -122,6 +127,9 @@ ftbultimine:
       area: "不定形 (不连续)"
 
 gtoceum_core:
+  mana_pool:
+    capacity: "占地 3×3，可储存 %s 魔力"
+    merging: "对齐摆放的同种魔力池会合并"
   alfheim:
     needs_mead: "进入亚尔夫海姆前，需先饮下诗之蜜酒"
     needs_relics: "首次进入亚尔夫海姆时需携带全部十二件遗物。缺少：%s"

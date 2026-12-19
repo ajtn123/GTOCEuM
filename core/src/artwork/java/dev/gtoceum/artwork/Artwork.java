@@ -79,6 +79,7 @@ public final class Artwork {
         try {
             if (key.startsWith("item/isotopes/")) art.isotope(key.substring("item/isotopes/".length()));
             else if (key.startsWith("item/")) art.part(key.substring(5));
+            else if (key.startsWith("block/basin/")) art.basin(key.substring(12));
             else if (key.contains("/overlay_")) art.overlay(key);
             else art.panel(key);
         } finally {
@@ -259,6 +260,31 @@ public final class Artwork {
             box(signal, 8, 28, 16, 1);
             if (bloom) stamp(base, 12, 12, signal);
         }
+    }
+
+    /** Pale stone with metal bands. Dyes multiply these colors, so they stay light. */
+    private void basin(String id) {
+        for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) {
+            int grain = mix(x / 2 + y / 2 * 97 + 1709) & 31;
+            box(blend(0xd3cfc3, grain > 15 ? 0xf2efe6 : 0xa9a498, abs(grain - 16) / 30.0), x, y, 1, 1);
+        }
+        if (id.equals("stone")) return;
+        int metal = id.startsWith("laureril") ? 0xf5e2b3 : 0x6fd07a;
+        if (id.endsWith("_top")) {
+            band(metal, 0, 32);
+        } else {
+            boolean low = id.endsWith("_low"); // Only the lower half shows on an eight pixel high wall.
+            band(metal, low ? 16 : 0, low ? 4 : 6);
+            band(metal, low ? 28 : 26, low ? 4 : 6);
+            for (int x = 7; x < 32; x += 16) box(blend(metal, DARK, .25), x, low ? 22 : 13, 2, low ? 4 : 6);
+        }
+    }
+
+    private void band(int metal, int y, int height) {
+        box(blend(metal, DARK, .35), 0, y, 32, height);
+        box(metal, 0, y + 1, 32, height - 2);
+        box(blend(metal, 0xffffff, .5), 0, y + 1, 32, 1);
+        for (int x = 3; x < 32; x += 8) box(blend(metal, DARK, .3), x, y + height / 2, 2, 1);
     }
 
     private void overlay(String key) {

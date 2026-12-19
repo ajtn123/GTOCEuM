@@ -14,6 +14,7 @@
     "gtoceum_core:infused_obsidian",
     "gtoceum_core:draconium_block_charged",
     "gtoceum_core:shining_obsidian",
-    "gtoceum_core:ender_obsidian"
+    "gtoceum_core:ender_obsidian",
+    "#gtoceum_core:mana_pools"
   ]
 }

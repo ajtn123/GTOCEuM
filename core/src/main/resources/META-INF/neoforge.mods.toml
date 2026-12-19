@@ -63,6 +63,10 @@ config = "gtoceum_core.corpse.mixins.json"
 requiredMods = ["corpse"]
 
 [[mixins]]
+config = "gtoceum_core.botania.mixins.json"
+requiredMods = ["botania"]
+
+[[mixins]]
 config = "gtoceum_core.ftbquests.mixins.json"
 requiredMods = ["ftbquests"]
 

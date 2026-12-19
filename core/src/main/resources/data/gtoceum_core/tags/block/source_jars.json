@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "gtoceum_core:standard_laureril_source_jar",
+      "required": false
+    },
+    {
+      "id": "gtoceum_core:large_laureril_source_jar",
+      "required": false
+    }
+  ]
+}

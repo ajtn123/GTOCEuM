@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "gtoceum_core:large_mana_pool",
+      "required": false
+    },
+    {
+      "id": "gtoceum_core:laureril_mana_pool",
+      "required": false
+    },
+    {
+      "id": "gtoceum_core:large_laureril_mana_pool",
+      "required": false
+    }
+  ]
+}

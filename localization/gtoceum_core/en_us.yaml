@@ -16,6 +16,11 @@ block:
     mana_to_source_converter: "Mana-to-Source Converter"
     pure_daisy: "Pure Daisy Station"
     mana_pool: "Mana Pool Station"
+    large_mana_pool: "Large Mana Pool"
+    laureril_mana_pool: "Laureril Mana Pool"
+    large_laureril_mana_pool: "Laureril Large Mana Pool"
+    standard_laureril_source_jar: "Laureril Source Jar"
+    large_laureril_source_jar: "Laureril Large Source Jar"
     petal_apothecary: "Petal Apothecary Station"
     runic_altar: "Runic Altar Station"
     terra_plate: "Terrestrial Agglomeration Plate Station"
@@ -122,6 +127,9 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  mana_pool:
+    capacity: "Holds %s mana in a 3×3 block"
+    merging: "Aligned pools of the same kind merge"
   alfheim:
     needs_mead: "Drink the Mead of Kvasir before you enter Alfheim"
     needs_relics: "Carry all twelve relics the first time you enter Alfheim. Missing: %s"

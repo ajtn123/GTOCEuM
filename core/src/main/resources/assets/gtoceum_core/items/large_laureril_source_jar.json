@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "ars_nouveau:block/large_source_jar/item"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gtoceum_core:item/large_laureril_jar_bands"
+      }
+    ]
+  }
+}

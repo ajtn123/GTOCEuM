@@ -1,0 +1,9 @@
+{
+  "parent": "gtoceum_core:block/large_mana_pool/wall",
+  "textures": {
+    "side": "gtoceum_core:block/basin/laureril_side",
+    "top": "gtoceum_core:block/basin/laureril_top",
+    "bottom": "gtoceum_core:block/basin/stone",
+    "particle": "gtoceum_core:block/basin/stone"
+  }
+}

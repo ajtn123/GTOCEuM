@@ -112,6 +112,10 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("alfheim_entry"), packOnly(helper -> AlfheimTest.entry(helper)));
             tests.register(GtoceumCore.id("elven_trades"), packOnly(helper -> AlfheimTest.trades(helper)));
             tests.register(GtoceumCore.id("gaia_guardian"), packOnly(helper -> AlfheimTest.guardian(helper)));
+            tests.register(GtoceumCore.id("mana_pool_merging"), packOnly(helper -> dev.gtoceum.core.integration.magic.MagicStorageTest.merging(helper)));
+            tests.register(GtoceumCore.id("mana_pool_working"), packOnly(helper -> dev.gtoceum.core.integration.magic.MagicStorageTest.working(helper)));
+            tests.register(GtoceumCore.id("source_jars"), packOnly(helper -> dev.gtoceum.core.integration.magic.MagicStorageTest.jars(helper)));
+            tests.register(GtoceumCore.id("built_in_flowers"), packOnly(helper -> dev.gtoceum.core.integration.magic.MagicStorageTest.flowers(helper)));
             tests.register(GtoceumCore.id("laureril_infusion"), LaurerilTest::check);
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {
                 if (Boolean.getBoolean("gtoceum.smoke.reload")) WellOfWisdomTest.check(helper);
