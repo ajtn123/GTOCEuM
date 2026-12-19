@@ -15,6 +15,8 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 | Huge Item Import Bus | Accepts a single item type and component set. Eight working slots refill from the reserve through the ninth slot. A recipe sees the working inventory, not the full reserve. |
 | Integrated Ore Processor | Accepts ores and raw ores. Circuit 1 runs dry, 2–4 use distilled water, 5–7 use the ore’s chemical wash and 8 uses magnetic separation. The extension supports eight lines. Sneak-use empty-handed to toggle duplicate recipes. |
 | Large Algae Farm | Supply seed algae and colored halide lamps in item buses and biomass in a fluid hatch. Growth depends on lamp color, seed count, glass and power tier. |
+| Large Rock Crusher, Rolling Mill, Arc Generator, Laminator and Laser Welder | Run their single-block recipes in bulk with a Parallel Hatch, like GregTech Modern's own large machines. The rolling mill also runs cluster mill recipes. |
+| Thermal Generator | ULV through MV. Burns any furnace fuel, lava or creosote at 8 EU/t each, and as many at once as its voltage allows. Duration grows with the square root of the burn time, so coal lasts 113 ticks. Buckets are refused; pipe lava in. |
 
 The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model without a spinning block renderer. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch.
 
@@ -113,6 +115,8 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `TRADING_STATION` | The upstream Tips chapter uses it for check-in rewards and minigame currency. Revisit with the arcade content. |
 | Magic | `VILLAGE_TRADING_STATION` | The controller recipe is in MagicRecipesA. Easy Villagers provides the base automatic trader. |
+
+GTOCore also redefines GregTech's large machines. This port takes only the five that GregTech Modern lacks. Its Large Material Press already bends, compresses, hammers and forms, so it stands in for GTOCore's Large Bender and Large Forming Press, also in recipes. The mega blast furnace and mega alloy blast smelter are GregTech Modern's own, and its large machines keep their speed and energy use in place of GTOCore's multipliers.
 
 ## Restored production modifiers
 

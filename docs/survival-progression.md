@@ -56,7 +56,7 @@ The [first-cell world test](core-ae.md#verification-and-limits) runs independent
 
 The [survival audit](../scripts/dev/survival.py) starts with access to the Overworld. World actions require their listed tools, dimensions and supplies. The server exports actual ore drops, positive bedrock fluids, scanner rewards, crystal capacities, machine hosts and condition values. First acquisition requires all ingredient groups, a compatible machine, power, an accessible environment, research prerequisites and the required recording carrier. Unavailable cycles cannot seed themselves. Personal rewards are optional.
 
-The stable graph reaches all 359 assemblies, 153 research nodes and 153 scan targets with no grants. All 26 installed surface and orbit records have a route. The development profile adds Mars for 27. The [Botania and GregTech magic chain](magic-progression.md#laureril-and-well-of-wisdom) now supplies all nine original scenario inputs. The check also requires the twelve relics and the mead that open [Alfheim](magic-progression.md#entering-alfheim), and fails if Gaia Spirits have a route without the Guardian. Both profiles also reach LV/MV Mana and Source Hatches, ULV–MV Mana Generators, the LV Primitive Magic Energy absorber and the [larger mana machines](magic-progression.md#larger-mana-machines) without grants. The in-memory magic scenario reaches the same totals on both profiles. A scan discount can arrive after the first unlock if the team can already afford the full computation cost.
+The stable graph reaches all 362 assemblies, 153 research nodes and 153 scan targets with no grants. All 26 installed surface and orbit records have a route. The development profile adds Mars for 27. The [Botania and GregTech magic chain](magic-progression.md#laureril-and-well-of-wisdom) now supplies all nine original scenario inputs. The check also requires the twelve relics and the mead that open [Alfheim](magic-progression.md#entering-alfheim), and fails if Gaia Spirits have a route without the Guardian. Both profiles also reach LV/MV Mana and Source Hatches, ULV–MV Mana Generators, the LV Primitive Magic Energy absorber and the [larger mana machines](magic-progression.md#larger-mana-machines) without grants. The in-memory magic scenario reaches the same totals on both profiles. A scan discount can arrive after the first unlock if the team can already afford the full computation cost.
 
 For a material breakdown, run `python scripts/dev/survival.py --bill 256 nanotube_spool`. Each bill rounds up whole operations, shares co-products and reserves reusable tools. It expands the selected inputs to gathering or scenario sources. The milestone targets include specified machines and equipment. Additional host machinery, networks and dimension access are checked separately and are not charged to each bill. Results use base machine ticks, nominal energy and mean random yields. They do not predict elapsed time, storage sizing, tool wear, trip count or the cheapest build.
 
@@ -64,12 +64,12 @@ The checks use item and fluid IDs. Components, placement space, player travel, h
 
 ### Remaining core recipe routes
 
-The report classifies 105 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
+The report classifies 71 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
 
 | Jobs | Reason |
 | ---: | --- |
 | 1 | The Magebloom mesh, whose carbon fiber has no source in GTOCore either. Nothing uses the mesh. |
-| 88 | Raw ore variants with no demonstrated source for that exact form. An available refined metal does not establish a raw ore drop. |
+| 54 | Raw ore variants of 17 materials that no vein in GTOCore holds either, such as Mithril, Enderium and Vibranium. An available refined metal does not establish a raw ore drop. |
 | 7 | Command-block derivatives requiring operator items. |
 | 2 | No verified repeatable source for the villager spawn egg and Zero Point Module fragments used by these jobs. |
 | 6 | Four doped diamond seeds and two curved-plate routes without an initial doped gem or special beryllium alloy. |

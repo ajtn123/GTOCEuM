@@ -68,7 +68,7 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
 3. Combine Colorful Mystical Flower and water into **Fractal Petal Solvent**, then mix that solvent with more flowers, Runerock, Dragonstone, Shimmerwood, Shimmerrock, Bifrost and ethanol to make **Cycle of Blossoms Solvent**. This port uses the fully tuned yields: 1,000 mB Cycle of Blossoms Solvent plus 250 mB recovered Fractal Petal Solvent. It does not reproduce the upstream parameter-tuning mechanic.
 4. Make **Animium** from an Extra Botany Spirit Fragment, XP Juice and Well of Wisdom water. Use EDTA dust, four Phantom Membranes, 500 mB Cycle of Blossoms Solvent and up to 1,000 mB Animium for the **Phantomic Electrolyte Buffer** batch. It runs at **32 mana/t for 600 ticks** (19,200 mana); the base rolls are 50% for 300 mB buffer, 5% for 50 mB Ethylenediamine and 5% to consume Animium. No voltage-based chance boost or acceleration hatch applies. The Gaia Solvent variant is not part of this route.
 
-5. Mine the **elemental crystal dikes** in the Overworld between Y −60 and 20; Perditio Crystal surface rocks mark them. One dike holds Perditio, Salamander and Undine Crystal, the other Perditio, Gnome and Sylph Crystal. They replace both stone and deepslate. GTOCore also places them in Alfheim and the Otherside, but this port has no livingrock or sculkstone ore variants yet. GregTech Modern's own Overworld veins are unchanged.
+5. Mine the **elemental crystal dikes** in the Overworld between Y −60 and 20; Perditio Crystal surface rocks mark them. One dike holds Perditio, Salamander and Undine Crystal, the other Perditio, Gnome and Sylph Crystal. They replace both stone and deepslate. They also generate in [Alfheim](#entering-alfheim). GTOCore places them in the Otherside too, which has no matching ore variants in this pack. GregTech Modern's own Overworld veins are unchanged.
 6. The Cauldron ports every GTOCore recipe that a lava bath can heat (1,300 K at most):
    - **Elemental conversions** at 400 K turn one dust each of any four crystals, Perditio included, into the fifth (circuits 21–25). Three dusts each of three crystals with Well of Wisdom water make one each of the other two elements (circuits 26–28).
    - **Elemental gases**: eight crystal dusts and 1,000 mB of Fractal Petal Solvent make 576 mB of that element's gas at 650 K. Cycle of Blossoms Solvent at 800 K doubles the gas. Circuits 1–4 and 6–9 pick the element; 5 and 10 make Aether from Perditio.
@@ -158,6 +158,8 @@ A player needs the knowledge from the **Mead of Kvasir** every time. The first t
 
 An Elven Portal Station in place of the core of Botania's portal frame also opens a gate. Opening costs **200,000 mana** and each tick another **500**. The station counts its own buffer and the pools under Natura Pylons within five blocks together, and takes the whole cost or nothing. Switched off, it uses no mana. Sneak and use an empty hand to read its state. Standing in the gate for six seconds travels once. The way back returns the player to where they stood, or to the top of the frame if that spot is blocked or has lost its floor.
 
+Alfheim's livingrock holds six GregTech veins: the Anima Tree Leyline, the two elemental crystal dikes, and veins of Elementium, Manasteel and Gaia ore. Between them they carry 18 ores, including Dragonstone, Mana Diamond, Infused Gold, Thaumium, Nether Ember and Source Gem. Only newly generated chunks hold them. `verify-pack alfheim_ores` checks the ore blocks and veins.
+
 `verify-pack alfheim_gate`, `alfheim_entry`, `elven_trades` and `gaia_guardian` cover the mana accounts, the checks, the trades and the loot of several players. `verify-space` makes the real round trip and barters in the Nether, since the GameTest server has no Alfheim.
 
 ## Larger pools and jars
@@ -188,12 +190,13 @@ Generating and functional flowers that are part of a formed multiblock work once
 - **The old Laureril source jar**, which GTOCore keeps only for existing worlds.
 - **Replaced in this pack:** wireless, amplifier and ME mana hatches (use Mana Distributors and the [ME mana key](#ae2-mana-storage-and-processing)), the mana-powered assemblers, the Mana Heater (molten metal in an Advanced Heat Hatch) and the older Tesseract Generator.
 - **Other systems:** the Resonance Flower and its boost line, the Celestial Spire, the Primordial Reconstructor, Star Stone, the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie, the Manasteel wing, and the recipes that use Apotheosis gems, affixes or enchantment essences. Those include the three Hero fluids and the Alchemy Cauldron's Hero Medal; Extra Botany still gives the medal. Without the essences, one JSON recipe makes Heretical Mechanical Casings from enchanted books.
+- **Stellarm**, the Celestial Condenser's fourth resource. It is gathered only in orbit, and its one recipe makes Cruptix dust, which stone dust processing already gives.
 - **Native recipes:** GTOCore's additions to Botania's and Ars Nouveau's own crafting blocks. Those mods keep their recipes as shipped, apart from the two native routes described above.
 - **Upstream's stopgap recipes** for ZPM and higher mana hatches, which need an item that is not ported.
 
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 359 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 362 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
