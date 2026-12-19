@@ -198,6 +198,9 @@ public final class SpaceProgressionTest {
                         !entry.key().identifier().getPath().startsWith("overworld/")).toList();
         int expectedVeins = (stellaris ? 7 : 0) + (SpaceBody.MARS.installed() ? 12 : 0) + (far ? 85 : 0);
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
+        // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
+        int searchSize = com.gregtechceu.gtceu.common.data.GTOreVeins.getLargestVeinSize();
+        helper.assertTrue(searchSize > 0 && searchSize <= 64, "Ore vein search size " + searchSize);
         for (var entry : veins) {
             var vein = entry.value();
             if (entry.key().identifier().getPath().equals("moon/bauxite_vein")) placeLunarOre(helper, vein);
