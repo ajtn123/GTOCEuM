@@ -5,11 +5,14 @@ import brachy.modularui.api.drawable.Text;
 import brachy.modularui.screen.RichTooltip;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.api.space.SpaceTravel;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.machine.mana.CelestialLight;
+import dev.gtoceum.core.common.machine.mana.ResonanceFlowerMachine;
 import net.minecraft.nbt.NumericTag;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
@@ -50,13 +53,23 @@ public final class ProcessInformation {
                 recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get()) {
             if (recipe.data.contains(TIER)) lines.add(label("drone", recipe.data.getIntOr(TIER, 0)));
         }
+        var resonance = ResonanceFlowerMachine.describe(recipe);
+        if (resonance != null) lines.add(resonance);
+        for (var kind : CelestialLight.KINDS) light(recipe, kind, lines);
+        light(recipe, CelestialLight.ANY, lines);
         for (var key : PARAMETERS) {
             if (!(recipe.data.get(key) instanceof NumericTag value)) continue;
-            if (key.equals(MODULE) && value.intValue() >= 1 && value.intValue() <= 3)
+            if (key.equals(MODULE) && value.intValue() >= 1 && value.intValue() <= NaniteCategories.modules().size())
                 lines.add(NaniteCategories.forModule(value.intValue()).getName());
             else lines.add(label(key, value.box()));
         }
         return lines;
+    }
+
+    private static void light(GTRecipe recipe, String kind, List<Component> lines) {
+        int cost = recipe.data.getIntOr(kind, 0);
+        if (cost > 0) lines.add(Component.translatable("gtoceum_core.machine.celestial_condenser.held." + kind,
+                FormattingUtil.formatNumbers(cost)));
     }
 
     private static void survey(GTRecipe recipe, List<Component> lines) {

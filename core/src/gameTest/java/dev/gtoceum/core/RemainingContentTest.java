@@ -2,9 +2,11 @@
 package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
@@ -116,6 +118,23 @@ final class RemainingContentTest {
         if (CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone") != null)
             recipe(helper, "assembly_line/laserdrill");
         recipe(helper, "assembly_line/neutron_forging_anvil");
+        helper.succeed();
+    }
+
+    /** No recipe asks for more slots or tanks than its type has, since no machine could then run it. */
+    static void slots(GameTestHelper helper) {
+        var tooLarge = new java.util.TreeSet<String>();
+        for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
+            if (!(holder.value() instanceof GTRecipe recipe) ||
+                    !holder.id().identifier().getNamespace().equals(GtoceumCore.ID)) continue;
+            for (RecipeCapability<?> cap : List.of(ItemRecipeCapability.CAP, FluidRecipeCapability.CAP)) {
+                int in = recipe.getInputContents(cap).size(), out = recipe.getOutputContents(cap).size();
+                int maxIn = recipe.recipeType.getMaxInputs(cap), maxOut = recipe.recipeType.getMaxOutputs(cap);
+                if (in > maxIn || out > maxOut) tooLarge.add(recipe.id.getPath() + " " + (cap == ItemRecipeCapability.CAP ? "items " : "fluids ") + in + "/" + maxIn +
+                        " in, " + out + "/" + maxOut + " out");
+            }
+        }
+        helper.assertTrue(tooLarge.isEmpty(), tooLarge.size() + " recipes do not fit their type: " + tooLarge);
         helper.succeed();
     }
 

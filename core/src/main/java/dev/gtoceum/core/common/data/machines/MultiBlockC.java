@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 36 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 39 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -809,6 +809,52 @@ public final class MultiBlockC {
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> MAGICA_MODULE = multiblock("magica_module", "魔法重构模块", h -> new NanitesModuleMachine(h, 4))
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
+            .parallelizableTooltips()
+            .laserTooltips()
+            .parallelizableOverclock()
+            .block(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("magica_module").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                            .wherePart('B', blocks(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING.get())
+                                    .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                    .or(abilities(ACCELERATE_HATCH).setMaxGlobalLimited(1)))
+                            .where('C', controller(definition))
+                            .where('D', blocks(RegistriesUtils.optionalBlock("botania:piston_relay", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('E', blocks(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING.get()))
+                            .where('F', blocks(GTOBlocks.HERETICAL_MECHANICAL_CASING.get()))
+                            .where('G', blocks(RegistriesUtils.optionalBlock("botania:corporea_retainer", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('H', blocks(RegistriesUtils.optionalBlock("botania:elf_glass", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('I', blocks(RegistriesUtils.optionalBlock("botania:bifrost_perm", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('J', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.SoulJadeCrystal)))
+                            .where('K', blocks(GTOBlocks.THE_ORIGIN_CASING.get()))
+                            .where('L', GTOPredicates.frame(GTOMaterials.Thaumium))
+                            .where('M', blocks(GTOBlocks.ORICHALCOS_CASING.get()))
+                            .where('N', blocks(GTOBlocks.THE_END_CASING.get()))
+                            .where('O', blocks(RegistriesUtils.optionalBlock("botania:alchemy_catalyst", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('P', GTOPredicates.frame(GTOMaterials.Cruptix))
+                            .where('Q', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.StarBloodCrystal)))
+                            .where('R', blocks(GTOBlocks.THE_CHAOS_CASING.get()))
+                            .where('S', blocks(RegistriesUtils.optionalBlock("extrabotany:dimension_catalyst", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('T', blocks(GTOBlocks.STAR_STONE[6].get()))
+                            .where('U', blocks(GTOBlocks.ORIGINAL_BRONZE_CASING.get()))
+                            .where('V', blocks(GTOBlocks.ALFSTEEL_CASING.get()))
+                            .where('W', blocks(GTOBlocks.SPELL_PRISM_CASING.get()))
+                            .where('X', GTOPredicates.frame(GTOMaterials.PhotonicKristallite))
+                            .where('Y', blocks(GTOBlocks.THE_SOLARIS_LENS.get()))
+                            .where('Z', blocks(GTOBlocks.STAR_STONE[5].get()))
+                            .where('[', blocks(RegistriesUtils.optionalBlock("extrabotany:aerialite_block", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where('\\', blocks(RegistriesUtils.optionalBlock("botania:conjuration_catalyst", net.minecraft.world.level.block.Blocks.BARRIER)))
+                            .where(']', blocks(RegistriesUtils.optionalBlock("extrabotany:photonium_block", net.minecraft.world.level.block.Blocks.BARRIER))))
+                    .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> NANITES_INTEGRATED_PROCESSING_CENTER = multiblock("nanites_integrated_processing_center", "纳米集成加工中心", NanitesIntegratedMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
@@ -840,7 +886,7 @@ public final class MultiBlockC {
                             .where('Q', blocks(GTOBlocks.AMPROSIUM_GEARBOX.get()))
                             .where('R', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
                             .where('S', controller(definition))
-                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))
+                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get(), MAGICA_MODULE.get()))))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();

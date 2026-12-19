@@ -225,35 +225,37 @@ public final class MagicStorageTest {
         var at = garden.getBlockPos();
         force(level, at);
         var inside = new ArrayList<SpecialFlowerBlockEntity>();
-        for (var pos : BlockPos.betweenClosed(at.offset(-20, -10, -20), at.offset(20, 20, 20))) {
-            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof SpecialFlowerBlockEntity flower &&
-                    level.isPositionEntityTicking(pos)) inside.add(flower);
-        }
-        helper.assertTrue(!inside.isEmpty(), "The garden has flowers");
-        for (var flower : inside)
-            helper.assertTrue(FlowerTicking.isBuiltIn(level, flower.getBlockPos()), "The garden's flowers are part of it");
         var alone = at.above(30);
         level.setBlockAndUpdate(alone.below(), Blocks.GRASS_BLOCK.defaultBlockState());
         level.setBlockAndUpdate(alone, BotaniaFlowerBlocks.endoflame.defaultBlockState());
         var free = (SpecialFlowerBlockEntity) level.getBlockEntity(alone);
-        int[] start = new int[inside.size() + 1];
-        // A flower finds out on its first turn that it is built in, or that it no longer is.
+        var start = new ArrayList<Integer>();
+        int[] freeStart = {0};
+        // Forced chunks take a moment to tick. A flower finds out on its first turn that it is built in, or that it no longer is.
         helper.startSequence().thenIdle(FlowerTicking.INTERVAL + 2).thenExecute(() -> {
             helper.assertTrue(garden.isFormed(), "The garden stays formed");
-            for (int i = 0; i < inside.size(); i++) start[i] = inside.get(i).ticksExisted;
-            start[inside.size()] = free.ticksExisted;
+            for (var pos : BlockPos.betweenClosed(at.offset(-20, -10, -20), at.offset(20, 20, 20))) {
+                if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof SpecialFlowerBlockEntity flower &&
+                        level.isPositionEntityTicking(pos)) inside.add(flower);
+            }
+            helper.assertTrue(!inside.isEmpty(), "The garden has flowers");
+            for (var flower : inside) {
+                helper.assertTrue(FlowerTicking.isBuiltIn(level, flower.getBlockPos()), "The garden's flowers are part of it");
+                start.add(flower.ticksExisted);
+            }
+            freeStart[0] = free.ticksExisted;
         }).thenIdle(2 * FlowerTicking.INTERVAL).thenExecute(() -> {
             for (int i = 0; i < inside.size(); i++) {
-                int worked = inside.get(i).ticksExisted - start[i]; // Twice a turn on enchanted soil
+                int worked = inside.get(i).ticksExisted - start.get(i); // Twice a turn on enchanted soil
                 helper.assertTrue(worked >= 1 && worked <= 6, "A built-in flower worked " + worked + " times in two seconds");
             }
-            helper.assertTrue(free.ticksExisted - start[inside.size()] >= 2 * FlowerTicking.INTERVAL - 1, "Other flowers work every tick");
+            helper.assertTrue(free.ticksExisted - freeStart[0] >= 2 * FlowerTicking.INTERVAL - 1, "Other flowers work every tick");
             level.removeBlock(at, false);
         }).thenIdle(FlowerTicking.INTERVAL + 2).thenExecute(() -> {
-            for (int i = 0; i < inside.size(); i++) start[i] = inside.get(i).ticksExisted;
+            for (int i = 0; i < inside.size(); i++) start.set(i, inside.get(i).ticksExisted);
         }).thenIdle(FlowerTicking.INTERVAL).thenExecute(() -> {
             for (int i = 0; i < inside.size(); i++) {
-                helper.assertTrue(inside.get(i).ticksExisted - start[i] >= FlowerTicking.INTERVAL - 1,
+                helper.assertTrue(inside.get(i).ticksExisted - start.get(i) >= FlowerTicking.INTERVAL - 1,
                         "Without the controller the flowers work every tick");
             }
             level.removeBlock(alone, false);

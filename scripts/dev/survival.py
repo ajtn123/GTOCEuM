@@ -192,6 +192,15 @@ def build(dev=False):
     source('apotheosis_drops', ['apotheosis:gem'], OW, MC + 'iron_pickaxe')
     source('affix_salvage', group('apotheosis:', 'timeworn_fabric mysterious_scrap_metal luminous_crystal_shard '
            'arcane_sands godforged_pearl'), 'apotheosis:salvaging_table', END)
+    if 'botania:mana_pool' in graph['items']:
+        # The Primordial Reconstructor makes its own recipes, so the export has none. Affixed and enchanted equipment
+        # comes from dungeons and bosses.
+        source('reconstruct_equipment', [CORE + 'enchantment_essence', CORE + 'affix_essence'],
+               CORE + 'the_primordial_reconstructor', OW, MC + 'diamond_sword', GT + 'programmed_circuit',
+               *group(CORE, 'spell_prism_casing source_fiber_mechanical_casing source_stone_casing '
+                      'heretical_mechanical_casing star_stone_1 runerock_block thaumium_frame laureril_frame gaia_frame'),
+               *group('botania:', 'bifrost_perm conjuration_catalyst alchemy_catalyst elf_glass'),
+               'extrabotany:dimension_catalyst', GT + 'lv_input_bus', GT + 'lv_output_bus')
     source('crush_gem', ['apotheosis:gem_dust'], 'apotheosis:gem', MC + 'anvil')
     # The two starter shelves accept water and regeneration respectively. Require both supply chains
     # before exposing the shared potion item ID to component-insensitive ingredient groups.
@@ -726,6 +735,14 @@ def verify(graph):
                          'mana_garden super_mana_tank celestial_condenser lv_mana_extract_hatch luv_mana_extract_hatch '
                          'luv_mana_input_hatch luv_mana_output_hatch zpm_mana_machine_hull large_crusher '
                          'heretical_mechanical_casing'), base)
+            require_keys('Resonance machines', group(CORE, 'the_primordial_reconstructor resonance_flower magica_module '
+                         'cosmic_celestial_spire_of_convergence star_stone_5 star_stone_12 affix_canvas heros_soul'), base)
+            require_keys('Resonance jobs', ['elemental_resonance/' + job for job in (
+                'fluctuation recycle_life_essence_from_gaia_dust recycle_nether_star_from_netherember_dust '
+                'origin_core_crystal_boost_resonance star_blood_crystal_boost_resonance soul_jade_crystal_boost_resonance '
+                'remnant_spirit_stone_boost_resonance').split()] + ['sifter/' + crystal + '_boost_sifting' for crystal in (
+                'origin_core_crystal star_blood_crystal soul_jade_crystal remnant_spirit_stone').split()] + [
+                'celestial_condenser/cruptix_dust'], completed)
             require_keys('Mana stations', group(CORE, 'pure_daisy mana_pool petal_apothecary runic_altar terra_plate '
                          'pedestal imbuement_chamber enchanting_apparatus'), base)
             require_keys('Mana station jobs', ['mana_pool/mana_quartz', 'mana_pool/quartz_dupe', 'terra_plate/gaiasteel_ingot',

@@ -70,6 +70,7 @@ public final class GtoceumCore {
         GTOTagPrefix.init();
         GTOCreativeModeTabs.init();
         GTOItems.init();
+        dev.gtoceum.core.common.item.EssenceItem.init(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("apotheosis")) {
             dev.gtoceum.core.integration.apotheosis.GemFilter.register(modBus);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,

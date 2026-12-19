@@ -511,7 +511,13 @@ def port(source, index, known):
         text = text.replace(".where('S', controller(definition)))\n"
                             "                    .atPort(GTOMachineProtocols.MODULE_PORT, Slot.machines(GTOMachineProtocols.NANITES_MODULE))",
                             ".where('S', controller(definition))\n"
-                            "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get()))))")
+                            "                            .where('N', air().or(machines(ORE_EXTRACTION_MODULE.get(), BIOENGINEERING_MODULE.get(), POLYMER_TWISTING_MODULE.get(), MAGICA_MODULE.get()))))")
+        # A core without Botania and Extra Botany still loads the module, with barriers for their blocks.
+        start = text.index(' MAGICA_MODULE =')
+        end = text.index('.register();', start)
+        text = text[:start] + re.sub(r'RegistriesUtils\.getBlock\(("[^"]+")\)',
+                                     r'RegistriesUtils.optionalBlock(\1, net.minecraft.world.level.block.Blocks.BARRIER)',
+                                     text[start:end]) + text[end:]
     if source == 'machines/MultiBlockG.java':
         for suffix, hatch in (('', 'FACTORY'), ('PULL_', 'PULL')):
             field = 'MOLECULAR_ASSEMBLY_FACTORY_' + suffix + 'PATTERN_HATCH'

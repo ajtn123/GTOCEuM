@@ -42,6 +42,7 @@ PLAIN_FACTORIES = {'Block::new', 'RotatedPillarBlock::new'}
 FILTER_TYPES = {'LAW_FILTER_CASING': 'FILTER_CASING_LAW'}
 # Capacity variants of Botania's and Ars Nouveau's containers, written by hand in core's integration.magic package
 MAGIC_STORAGE = {'LAURERIL_MANA_POOL', 'LARGE_LAURERIL_MANA_POOL', 'STANDARD_LAURERIL_JAR', 'LARGE_LAURERIL_JAR'}
+STAR_STONES = 12  # GlowingBlock.createStarStone()
 VOLTAGE_NAMES = ['ulv', 'lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv', 'uev', 'uiv', 'uxv', 'opv', 'max']
 
 HEADER = '''\
@@ -111,6 +112,9 @@ def port():
 
     # Copper pipes are passive conductors. Thermal endpoints traverse loaded neighbors on demand.
     declare('Block', 'NORMAL_HEAT_PIPE', 'normal_heat_pipe', 'casing("normal_heat_pipe")', 'heat_pipe')
+    # An array, which statements() does not match
+    blocks.update((f'star_stone_{grade}', 'generated') for grade in range(1, STAR_STONES + 1))
+    declarations.append(f'    public static final BlockEntry<Block>[] STAR_STONE = starStones({STAR_STONES});')
     for typ, field, init in statements(source, 'BlockEntry'):
         if field in MAGIC_STORAGE:
             continue
@@ -335,6 +339,8 @@ def tags(blocks, out):
         elif tag == 'minecraft:mineable/pickaxe':
             values.append(f'#{NS}:mana_pools')
         out.json(RESOURCES / 'data' / ns / 'tags/block' / f'{name}.json', {'values': values})
+    out.json(RESOURCES / 'data' / NS / 'tags/item/star_stone.json',
+             {'values': [f'{NS}:star_stone_{grade}' for grade in range(1, STAR_STONES + 1)]})
     return tagged
 
 

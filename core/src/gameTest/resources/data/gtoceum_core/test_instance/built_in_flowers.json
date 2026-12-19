@@ -1,6 +1,6 @@
 {
   "type": "minecraft:function",
-  "environment": "minecraft:default",
+  "environment": "gtoceum_core:built_in_flowers",
   "structure": "gtoceum_core:empty",
   "max_ticks": 400,
   "function": "gtoceum_core:built_in_flowers"

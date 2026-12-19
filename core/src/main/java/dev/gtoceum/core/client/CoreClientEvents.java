@@ -68,6 +68,11 @@ public final class CoreClientEvents {
     }
 
     @SubscribeEvent
+    public static void essenceColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.ItemTintSources event) {
+        event.register(GtoceumCore.id("essence"), EssenceTint.CODEC);
+    }
+
+    @SubscribeEvent
     public static void manaPoolDisplays(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) ManaPoolClient.displays(event);
     }

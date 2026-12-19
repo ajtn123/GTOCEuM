@@ -21,7 +21,8 @@ public final class NaniteCategories {
     private static final List<Holder<GTRecipeCategory>> CATEGORIES = List.of(
             REGISTRATE.recipeCategory("nanite_ore_extraction", NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES),
             REGISTRATE.recipeCategory("nanite_bioengineering", NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES),
-            REGISTRATE.recipeCategory("nanite_polymer_twisting", NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES));
+            REGISTRATE.recipeCategory("nanite_polymer_twisting", NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES),
+            REGISTRATE.recipeCategory("nanite_magica", NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES));
 
     private NaniteCategories() {}
 
@@ -33,7 +34,7 @@ public final class NaniteCategories {
 
     public static List<MachineEntry<MultiblockMachineDefinition>> modules() {
         return List.of(MultiBlockC.ORE_EXTRACTION_MODULE, MultiBlockC.BIOENGINEERING_MODULE,
-                MultiBlockC.POLYMER_TWISTING_MODULE);
+                MultiBlockC.POLYMER_TWISTING_MODULE, MultiBlockC.MAGICA_MODULE);
     }
 
     static void setup() {

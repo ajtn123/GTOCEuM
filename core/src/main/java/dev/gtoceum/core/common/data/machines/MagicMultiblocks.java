@@ -33,12 +33,15 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.machine.mana.CelestialSpireMachine;
 import dev.gtoceum.core.common.machine.mana.ElfExchangeMachine;
 import dev.gtoceum.core.common.machine.mana.LargeAlchemicalDeviceMachine;
 import dev.gtoceum.core.common.machine.mana.ManaAlloyBlastSmelterMachine;
 import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
 import dev.gtoceum.core.common.machine.mana.ManaDistributorMachine;
 import dev.gtoceum.core.common.machine.mana.ManaGreenhouseMachine;
+import dev.gtoceum.core.common.machine.mana.PrimordialReconstructorMachine;
+import dev.gtoceum.core.common.machine.mana.ResonanceFlowerMachine;
 import dev.gtoceum.core.utils.RegistriesUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -414,6 +417,141 @@ public final class MagicMultiblocks {
                             .build())
                     .workableCasingRenderer(Identifier.fromNamespaceAndPath("botania", "block/livingrock"),
                             GTCEu.id("block/multiblock/gcym/large_centrifuge"))
+                    .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> THE_PRIMORDIAL_RECONSTRUCTOR =
+            multiblock("the_primordial_reconstructor", "源初重构仪", PrimordialReconstructorMachine::new)
+                    .langValue("The Primordial Reconstructor")
+                    .nonYAxisRotation()
+                    .noRecipeModifier()
+                    .tips(Component.translatable("gtoceum_core.machine.primordial_reconstructor.tooltip.0"),
+                            Component.translatable("gtoceum_core.machine.primordial_reconstructor.tooltip.1"),
+                            Component.translatable("gtoceum_core.machine.primordial_reconstructor.tooltip.2"),
+                            Component.translatable("gtoceum_core.machine.primordial_reconstructor.tooltip.3"),
+                            Component.translatable("gtoceum_core.machine.primordial_reconstructor.tooltip.4"))
+                    .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+                    .block(GTOBlocks.SPELL_PRISM_CASING)
+                    .structure(definition -> Structure
+                            .root(Piece.start(LEFT, UP, FRONT)
+                                    .aisle("  A   A  ", "  A   A  ", "   ABA   ", "  A   A  ", "  A   A  ", "         ", "  C   C  ", "         ", "  A   A  ", "  A   A  ", "   ABA   ", "  A   A  ", "  A   A  ")
+                                    .aisle("  D   D  ", " EEDDDEE ", "  EAFAE  ", " GGGGGGG ", "         ", "         ", "         ", "         ", "         ", " GGGGGGG ", "  EAFAE  ", " EEDDDEE ", "  D   D  ")
+                                    .aisle("ADD   DDA", "AEHAIAHEA", " EFAFAFE ", "AGFAJAFGA", "A FA AF A", "  F   F  ", "C B   B C", "  F   F  ", "A FA AF A", "AGFAJAFGA", " EFAFAFE ", "AEHAIAHEA", "ADD   DDA")
+                                    .aisle("   DID   ", " DAAKAAD ", "AAALFLAAA", " GAMJMAG ", "  A   A  ", "         ", "         ", "         ", "  A   A  ", " GAMJMAG ", "AAALFLAAA", " DAAKAAD ", "   DID   ")
+                                    .aisle("   III   ", " DIKNKID ", "BFFFOFFFB", " GJJNJJG ", "    C    ", "    C    ", "    C    ", "    C    ", "    C    ", " GJJNJJG ", "BFFFOFFFB", " DIKNKID ", "   III   ")
+                                    .aisle("   DID   ", " DAAKAAD ", "AAALFLAAA", " GAMJMAG ", "  A   A  ", "         ", "         ", "         ", "  A   A  ", " GAMJMAG ", "AAALFLAAA", " DAAKAAD ", "   DID   ")
+                                    .aisle("ADD   DDA", "AEHAIAHEA", " EFAFAFE ", "AGFAJAFGA", "A FA AF A", "  F   F  ", "C B   B C", "  F   F  ", "A FA AF A", "AGFAJAFGA", " EFAFAFE ", "AEHAIAHEA", "ADD   DDA")
+                                    .aisle("  D   D  ", " EEDDDEE ", "  EAFAE  ", " GGGPGGG ", "         ", "         ", "         ", "         ", "         ", " GGGGGGG ", "  EAFAE  ", " EEDDDEE ", "  D   D  ")
+                                    .aisle("  A   A  ", "  A   A  ", "   ABA   ", "  A   A  ", "  A   A  ", "         ", "  C   C  ", "         ", "  A   A  ", "  A   A  ", "   ABA   ", "  A   A  ", "  A   A  ")
+                                    .build())
+                            .symbols(Symbols.create()
+                                    .where('A', blocks(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING.get()))
+                                    .where('B', GTOPredicates.frame(GTOMaterials.Thaumium))
+                                    .where('C', blocks(magic("botania:bifrost_perm")))
+                                    .where('D', blocks(GTOBlocks.SOURCE_STONE_CASING.get()))
+                                    .where('E', blocks(GTOBlocks.SPELL_PRISM_CASING.get()))
+                                    .where('F', blocks(GTOBlocks.HERETICAL_MECHANICAL_CASING.get()))
+                                    // The energy hatches GTOCore also allows here do nothing.
+                                    .wherePart('G', blocks(GTOBlocks.SPELL_PRISM_CASING.get())
+                                            .or(abilities(GTOPartAbility.INPUT_MANA).setPreviewCount(1))
+                                            .or(abilities(IMPORT_ITEMS).setPreviewCount(1))
+                                            .or(abilities(EXPORT_ITEMS).setPreviewCount(1)))
+                                    .where('H', blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.Runerock)))
+                                    .where('I', GTOPredicates.frame(GTOMaterials.Laureril))
+                                    .where('J', GTOPredicates.frame(GTOMaterials.Gaia))
+                                    .where('K', blocks(magic("botania:conjuration_catalyst")))
+                                    .where('L', blocks(magic("botania:alchemy_catalyst")))
+                                    .where('M', blocks(magic("botania:elf_glass")))
+                                    .where('N', blocks(magic("extrabotany:dimension_catalyst")))
+                                    .where('O', blocks(GTOBlocks.STAR_STONE[0].get()))
+                                    .where('P', controller(definition)))
+                            .build())
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/spell_prism_casing"),
+                            GTCEu.id("block/multiblock/fusion_reactor"))
+                    .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> RESONANCE_FLOWER =
+            multiblock("resonance_flower", "共鸣之花", ResonanceFlowerMachine::new)
+                    .langValue("Resonance Flower")
+                    .regressWhenWaiting(false)
+                    .tips(Component.translatable("gtoceum_core.machine.resonance_flower.tooltip.0"),
+                            Component.translatable("gtoceum_core.machine.resonance_flower.tooltip.1"),
+                            Component.translatable("gtoceum_core.machine.resonance_flower.tooltip.2"),
+                            Component.translatable("gtoceum_core.machine.resonance_flower.tooltip.3"),
+                            Component.translatable("gtoceum_core.machine.resonance_flower.tooltip.4"))
+                    .recipeTypes(GTORecipeTypes.ELEMENTAL_RESONANCE)
+                    .block(GTOBlocks.THE_ORIGIN_CASING)
+                    .structure(definition -> Structure
+                            .root(MultiBlockFileReader.piece("resonance_flower").build())
+                            .symbols(Symbols.create()
+                                    .where('A', blocks(GTOBlocks.THE_END_CASING.get()))
+                                    .where('B', blocks(GTOBlocks.SPELL_PRISM_CASING.get()))
+                                    .where('C', blocks(magic("ars_nouveau:spell_prism")))
+                                    .where('D', blocks(magic("botania:elf_glass")))
+                                    .where('E', blocks(magic("ars_nouveau:source_gem_block")))
+                                    .where('F', blocks(GTOBlocks.SOURCE_STONE_CASING.get()))
+                                    .where('G', blocks(GTOBlocks.THE_CHAOS_CASING.get()))
+                                    .where('H', blocks(magic("botania:mana_diamond_block")))
+                                    .where('I', blocks(GTOBlocks.TERRASTEEL_CASING.get()))
+                                    .where('J', blocks(GTOBlocks.ORIGINAL_BRONZE_CASING.get()))
+                                    .where('K', blocks(GTOBlocks.THE_ORIGIN_CASING.get()))
+                                    .where('L', blocks(magic("ars_nouveau:void_prism")))
+                                    .wherePart('M', blocks(GTOBlocks.THE_ORIGIN_CASING.get())
+                                            .or(autoAbilities(definition.getRecipeTypes()))
+                                            .or(abilities(GTOPartAbility.INPUT_MANA).setMaxGlobalLimited(16, 1))
+                                            .or(abilities(MAINTENANCE).setExactLimit(1)))
+                                    .where('N', blocks(magic("botania:dragonstone_block")))
+                                    .where('O', blocks(magic("botania:bifrost_perm")))
+                                    .where('P', controller(definition)))
+                            .build())
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/the_origin_casing"),
+                            GTCEu.id("block/multiblock/gcym/large_centrifuge"))
+                    .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> COSMIC_CELESTIAL_SPIRE_OF_CONVERGENCE =
+            multiblock("cosmic_celestial_spire_of_convergence", "寰宇星穹天体聚合圣坛", CelestialSpireMachine::new)
+                    .langValue("Cosmic Celestial Spire of Convergence")
+                    .tips(Component.translatable("gtoceum_core.machine.celestial_spire.tooltip.0"),
+                            Component.translatable("gtoceum_core.machine.celestial_spire.tooltip.1"),
+                            Component.translatable("gtoceum_core.machine.celestial_spire.tooltip.2"),
+                            Component.translatable("gtoceum_core.machine.celestial_spire.tooltip.3"))
+                    .recipeTypes(GTORecipeTypes.CELESTIAL_CONDENSER_RECIPES)
+                    .block(GTOBlocks.SPELL_PRISM_CASING)
+                    .structure(definition -> Structure
+                            .root(MultiBlockFileReader.piece("cosmic_celestial_spire_of_convergence").build())
+                            .symbols(Symbols.create()
+                                    .where('A', blocks(magic("botania:polished_livingrock_wall")))
+                                    .where('B', blocks(magic("botania:shimmerrock")))
+                                    .where('C', blocks(magic("botania:elf_glass")))
+                                    .where('D', blocks(magic("botania:bifrost_perm")))
+                                    .where('E', blocks(GTOBlocks.STAR_STONE[11].get()))
+                                    .where('F', blocks(magic("botania:corporea_brick_wall")))
+                                    .where('G', GTOPredicates.frame(GTOMaterials.Orichalcos))
+                                    .where('H', blocks(magic("botania:prism")))
+                                    .where('I', blocks(magic("botania:mana_glass")))
+                                    .where('J', blocks(GTOBlocks.HERETICAL_MECHANICAL_CASING.get()))
+                                    .where('K', blocks(GTOBlocks.INFUSED_GOLD_REINFORCED_WOODEN_CASING.get()))
+                                    .where('L', blocks(GTOBlocks.SPELL_PRISM_CASING.get()))
+                                    .where('M', blocks(magic("masterfulbotany:alfsteel_pylon")))
+                                    .where('N', GTOPredicates.frame(GTOMaterials.Photonium))
+                                    .wherePart('O', blocks(GTOBlocks.SPELL_PRISM_CASING.get())
+                                            .or(autoAbilities(definition.getRecipeTypes()))
+                                            .or(abilities(GTOPartAbility.INPUT_MANA).setMaxGlobalLimited(16, 1))
+                                            .or(abilities(MAINTENANCE).setExactLimit(1)))
+                                    .where('P', blocks(GTOBlocks.THE_ORIGIN_CASING.get()))
+                                    .where('Q', blocks(GTOBlocks.ORICHALCOS_CASING.get()))
+                                    .where('R', blocks(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING.get()))
+                                    .where('S', GTOPredicates.frame(GTOMaterials.Shadowium))
+                                    .where('T', blocks(magic("botania:mana_pool")))
+                                    .where('U', blocks(magic("botania:corporea_index")))
+                                    .where('V', blocks(magic("botania:cacophonium_block")))
+                                    .where('W', blocks(magic("botania:azulejo_2")))
+                                    .where('X', blocks(GTOBlocks.THE_SOLARIS_LENS.get()))
+                                    .where('[', blocks(magic("ars_nouveau:sky_block")))
+                                    .where('Y', controller(definition))
+                                    .where('Z', blocks(magic("botania:alfheim_portal"))))
+                            .build())
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/spell_prism_casing"),
+                            GTCEu.id("block/multiblock/fusion_reactor"))
                     .register();
 
     private static Block magic(String id) {

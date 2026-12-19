@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/cosmic_celestial_spire_of_convergence",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/spell_prism_casing"
+  }
+}

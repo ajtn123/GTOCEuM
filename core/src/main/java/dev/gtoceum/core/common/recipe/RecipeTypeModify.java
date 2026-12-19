@@ -60,7 +60,8 @@ public final class RecipeTypeModify {
         // Preserve native slots on shared types. The coke brick recipe includes a selector circuit.
         BRICK_FURNACE_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 4, Math::max);
         EXTRACTOR_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
-        CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 2, Math::max);
+        // The giant leyline crystals bathe three kinds of dust.
+        CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(ItemRecipeCapability.CAP, 3, Math::max);
         CHEMICAL_BATH_RECIPES.get().maxInputs.mergeInt(FluidRecipeCapability.CAP, 2, Math::max);
         CENTRIFUGE_RECIPES.get().maxOutputs.mergeInt(ItemRecipeCapability.CAP, 7, Math::max);
         // The Star Vein Catalyst mixes its precursor with Well of Wisdom water and liquid mana.

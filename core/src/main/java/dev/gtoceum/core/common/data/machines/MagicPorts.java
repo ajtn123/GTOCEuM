@@ -117,7 +117,8 @@ public final class MagicPorts {
             .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
             .recipeModifier(CelestialCondenserMachine.LIGHT, true)
             .tooltips(Component.translatable("gtoceum_core.machine.celestial_condenser.tooltip.0"),
-                    Component.translatable("gtoceum_core.machine.celestial_condenser.tooltip.1"))
+                    Component.translatable("gtoceum_core.machine.celestial_condenser.tooltip.1"),
+                    Component.translatable("gtoceum_core.machine.celestial_condenser.tooltip.2"))
             .workableTieredHullRenderer(GTCEu.id("block/machines/gas_collector"))
             .register();
 

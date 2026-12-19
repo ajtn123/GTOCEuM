@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/magica_module",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/iridium_casing"
+  }
+}

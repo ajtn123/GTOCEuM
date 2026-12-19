@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/affix_essence",
+    "tints": [
+      {
+        "type": "gtoceum_core:essence"
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 48 recipes and 7 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 5 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -20,7 +20,11 @@ import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.data.machines.MagicMultiblocks;
 import dev.gtoceum.core.common.data.machines.MagicPorts;
-import dev.gtoceum.core.common.machine.mana.CelestialCondenserMachine;
+import dev.gtoceum.core.common.item.EssenceItem;
+import dev.gtoceum.core.common.machine.mana.CelestialLight;
+import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
+import dev.gtoceum.core.common.machine.mana.ResonanceFlowerMachine;
+import dev.gtoceum.core.integration.magic.MagicStacks;
 
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.ManaMachine;
@@ -69,14 +73,39 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 public final class MagicRecipesB {
 
     public static void init() {
-        if (!CoreRecipes.hasMods("botania", "masterfulbotany")) return;
+        if (!CoreRecipes.hasMods("apotheosis", "apothic_enchanting", "ars_nouveau", "botania", "extrabotany", "masterfulbotany")) return;
         // 炼金锅3
         {
+            ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("cycle_of_blossoms_solvent_fust"))
+                    .inputItems(COLORFUL_MYSTICAL_FLOWER, 32)
+                    .inputItems(dust, StarStone, 4)
+                    .inputFluids(FractalPetalSolvent, 2000)
+                    .inputFluids(Ethanol, 1000)
+                    .outputFluids(CycleofBlossomsSolvent.getFluid(1500))
+                    .outputFluids(FractalPetalSolvent.getFluid(250))
+                    .duration(240)
+                    .addCondition(new HeatCondition(false, 1200))
+                    .save(CoreRecipes.output());
         }
 
         // 魔力组装的各种配方
         {
             // 铭刻之布
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("affix_canvas"))
+                    .notConsumable(CoreRecipes.modItem("ars_nouveau:wilden_tribute"))
+                    .notConsumable(CoreRecipes.modItem("botania:life_essence"))
+                    .notConsumable(CoreRecipes.modItem("extrabotany:hero_medal"))
+                    .inputItems(CoreRecipes.modItem("botania:manaweave_cloth"), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:timeworn_fabric"), 8)
+                    .inputItems(CoreRecipes.modItem("apotheosis:arcane_sands"), 4)
+                    .inputItems(CoreRecipes.modItem("apotheosis:godforged_pearl"), 2)
+                    .inputItems(CoreRecipes.modItem("apothic_enchanting:infused_breath"), 2)
+                    .inputItems(CoreRecipes.modItem("apotheosis:gem_dust"), 64)
+                    .outputItems(EssenceItem.CANVAS.asItem(), 16)
+                    .inputFluids(GTOMaterials.Animium, 1000)
+                    .duration(20)
+                    .EUt(1024)
+                    .save(CoreRecipes.output());
 
         }
 
@@ -85,32 +114,44 @@ public final class MagicRecipesB {
             CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("astral_silver"))
                     .inputItems(ingot, Silver)
                     .outputItems(ingot, AstralSilver)
-                    .addData(CelestialCondenserMachine.LUNARA, 1000)
+                    .addData(CelestialLight.LUNARA, 1000)
                     .duration(10)
                     .save(CoreRecipes.output());
 
             CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("helio_coal"))
                     .inputItems(Items.COAL)
                     .outputItems(HELIO_COAL)
-                    .addData(CelestialCondenserMachine.SOLARIS, 1000)
+                    .addData(CelestialLight.SOLARIS, 1000)
                     .duration(10)
                     .save(CoreRecipes.output());
 
             CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("ender_diamond"))
                     .inputItems(Items.DIAMOND)
                     .outputItems(ENDER_DIAMOND)
-                    .addData(CelestialCondenserMachine.VOIDFLUX, 1000)
+                    .addData(CelestialLight.VOIDFLUX, 1000)
                     .duration(10)
                     .save(CoreRecipes.output());
 
+            CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("star_stone_0"))
+                    .inputItems(CoreRecipes.modItem("botania:shimmerrock").asItem())
+                    .outputItems(GTOBlocks.STAR_STONE[0].asItem())
+                    .addData(CelestialLight.ANY, 2000)
+                    .duration(10)
+                    .save(CoreRecipes.output());
 
             for (int i = 0; i < 11; i++) {
+                CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("star_stone_" + (i + 1)))
+                        .inputItems(GTOBlocks.STAR_STONE[i].asItem())
+                        .outputItems(GTOBlocks.STAR_STONE[i + 1].asItem())
+                        .addData(i < 6 ? CelestialLight.ANY : CelestialLight.STELLARM, 2000 * (i + 2))
+                        .duration(10)
+                        .save(CoreRecipes.output());
             }
 
             CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("nether_star"))
                     .inputItems(CoreRecipes.modItem("masterfulbotany:faded_nether_star"))
                     .outputItems(Items.NETHER_STAR)
-                    .addData(CelestialCondenserMachine.VOIDFLUX, 4000)
+                    .addData(CelestialLight.VOIDFLUX, 4000)
                     .duration(10)
                     .save(CoreRecipes.output());
 
@@ -118,10 +159,9 @@ public final class MagicRecipesB {
                     .inputItems(TagPrefix.block, GTOMaterials.ElfGlass)
                     .outputItems(GTOBlocks.THE_SOLARIS_LENS.asItem())
                     .duration(100)
-                    .addData(CelestialCondenserMachine.SOLARIS, 50000)
+                    .addData(CelestialLight.SOLARIS, 50000)
                     .save(CoreRecipes.output());
 
-            ItemStack manaTablet = CoreRecipes.modItem("botania:mana_tablet").getDefaultInstance();
         }
 
         // 符文铭刻
@@ -177,6 +217,16 @@ public final class MagicRecipesB {
         }
 
         // 凋零的下界之星
+        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("make_faded_nether_star"))
+                .inputItems(dust, NetherEmber, 64)
+                .inputItems(dust, StarStone)
+                .inputFluids(NetherAir, 8000)
+                .inputFluids(Salamander.getFluid(LIQUID, 200))
+                .inputFluids(Mana, 32000)
+                .outputItems(MagicStacks.fadedNetherStar(1100000).copyWithCount(4))
+                .duration(20)
+                .EUt(VA[IV])
+                .save(CoreRecipes.output());
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("make_nether_star"))
                 .inputItems(CoreRecipes.modItem("masterfulbotany:faded_nether_star"), 4)
@@ -196,17 +246,104 @@ public final class MagicRecipesB {
 
         // 精粹回收
         {
+            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("enchantment_essence_recovery"))
+                    .inputItems(EssenceItem.ENCHANTMENT.asItem())
+                    .inputFluids(TheWaterFromTheWellOfWisdom, 5)
+                    .outputItems(EssenceItem.ENCHANTMENT.asStack())
+                    .duration(20)
+                    .EUt(8)
+                    .save(CoreRecipes.output());
 
+            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("affix_essence_recovery"))
+                    .inputItems(EssenceItem.AFFIX.asItem())
+                    .inputFluids(TheWaterFromTheWellOfWisdom, 5)
+                    .outputItems(EssenceItem.AFFIX.asStack())
+                    .duration(20)
+                    .EUt(8)
+                    .save(CoreRecipes.output());
 
         }
 
+        INFUSER_CORE_RECIPES.recipeBuilder(CoreRecipes.id("resonance_flower"))
+                .notConsumable(CoreRecipes.modItem("masterfulbotany:fimbultyr_tablet"))
+                .notConsumable(CoreRecipes.modItem("extrabotany:mana_ring_master"))
+                .notConsumable(CoreRecipes.modItem("botania:dice"))
+                .notConsumable(CoreRecipes.modItem("extrabotany:pandoras_box"))
+                .inputItems(GTOBlocks.THE_ORIGIN_CASING.asItem(), 16)
+                .inputItems(GTOBlocks.THE_END_CASING.asItem(), 16)
+                .inputItems(GTOBlocks.THE_CHAOS_CASING.asItem(), 16)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.OriginCoreCrystal, 16)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.StarBloodCrystal, 16)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.SoulJadeCrystal, 16)
+                .inputItems(TagPrefix.gemFlawless, GTOMaterials.RemnantSpiritStone, 16)
+                .inputItems(TagPrefix.block, GTOMaterials.Runerock, 64)
+                .inputItems(GTOBlocks.STAR_STONE[4], 64)
+                .inputItems(GTOItems.PHILOSOPHERS_STONE)
+                .inputItems(CoreRecipes.modItem("ars_nouveau:wilden_tribute"), 64)
+                .inputItems(CoreRecipes.modItem("ars_nouveau:manipulation_essence"), 64)
+                .inputItems(TagPrefix.gem, GTMaterials.NetherStar, 64)
+                .inputItems(EssenceItem.affix("apotheosis:melee/thunderstruck", 16))
+                .inputFluids(GTMaterials.MaragingSteel300, L * 9 * 16)
+                .inputFluids(GTOMaterials.EnergySolidifier, 8000)
+                .inputFluids(GTOMaterials.Aether.getFluid(FluidStorageKeys.LIQUID, 8000))
+                .outputItems(MagicMultiblocks.RESONANCE_FLOWER)
+                .duration(1200)
+                .MANAt(32768)
+                .save(CoreRecipes.output());
 
         // 元素共鸣
         {
+            ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("fluctuation"))
+                    .inputItems(MagicMultiblocks.RESONANCE_FLOWER)
+                    .outputItems(MagicMultiblocks.RESONANCE_FLOWER)
+                    .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(ChemicalHelper.get(dust, Livingrock), 5))
+                    .MANAt(4)
+                    .duration(10)
+                    .circuitMeta(32)
+                    .save(CoreRecipes.output());
 
+            ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("recycle_life_essence_from_gaia_dust"))
+                    .notConsumable(CoreRecipes.modItem("botania:life_essence"))
+                    .inputItems(dust, Gaia, 16)
+                    .inputItems(dust, StarStone)
+                    .inputFluids(FinalPurifier, 250)
+                    .outputItems(CoreRecipes.modItem("botania:life_essence"), 8)
+                    .dimension(ManaCondenserMachine.ALFHEIM)
+                    .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(TheWaterFromTheWellOfWisdom.getFluid(100), 10))
+                    .MANAt(128)
+                    .duration(3600)
+                    .circuitMeta(8)
+                    .save(CoreRecipes.output());
 
+            ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("recycle_nether_star_from_netherember_dust"))
+                    .notConsumable(Items.NETHER_STAR)
+                    .inputItems(dust, NetherEmber, 256)
+                    .inputItems(dust, StarStone)
+                    .inputFluids(EnergySolidifier, 250)
+                    .outputItems(Items.NETHER_STAR, 16)
+                    .dimension(ManaCondenserMachine.ALFHEIM)
+                    .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(TheWaterFromTheWellOfWisdom.getFluid(100), 10))
+                    .MANAt(128)
+                    .duration(3600)
+                    .circuitMeta(8)
+                    .save(CoreRecipes.output());
 
             // 寰宇星穹天体聚合圣坛
+            ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("cosmic_celestial_spire_of_convergence"))
+                    .inputItems(GTOBlocks.SPELL_PRISM_CASING.asItem(), 8)
+                    .inputItems(MagicPorts.CELESTIAL_CONDENSER, 64)
+                    .inputItems(GTOBlocks.STAR_STONE[11], 16)
+                    .inputItems(TagPrefix.block, GTOMaterials.BifrostPerm, 64)
+                    .inputItems(GTItems.FIELD_GENERATOR_UHV, 64)
+                    .inputItems(GTOItems.PHILOSOPHERS_STONE)
+                    .inputFluids(GTOMaterials.Aether.getFluid(FluidStorageKeys.LIQUID, 10000))
+                    .inputFluids(GTOMaterials.CycleofBlossomsSolvent, 100000)
+                    .inputFluids(GTOMaterials.WildenEssence, 100000)
+                    .outputItems(MagicMultiblocks.COSMIC_CELESTIAL_SPIRE_OF_CONVERGENCE)
+                    .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(new ItemStack(Items.NETHER_STAR), 5))
+                    .duration(12000)
+                    .MANAt(16384)
+                    .save(CoreRecipes.output());
         }
 
         // 命树灵脉 - 处理线
@@ -781,50 +918,394 @@ public final class MagicRecipesB {
             {
                 // -------------------- 源核晶增产产线（上游星血晶 / 下游骸灵石 / 对角魂玉晶）--------------------
                 {
+                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_synergize"))
+                            .inputItems(dust, FineOriginCoreCrystalDust)
+                            .inputItems(dust, OriginCoreCrystalResidue, 4)
+                            .inputItems(MANA_CRYSTAL, 4)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
+                            .outputFluids(SynergizedOriginCoreCrystalSlurry.getFluid(2000))
+                            .duration(1200).EUt(VA[LuV])
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_catalyze"))
+                            .inputFluids(SynergizedOriginCoreCrystalSlurry, 2000)
+                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL, 4)
+                            .inputFluids(SourceEnergyExtract, 6000)
+                            .outputItems(dust, CatalyzedOriginCoreCrystalDust, 2)
+                            .outputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 4)
+                            .duration(1700).EUt(VA[ZPM])
+                            .save(CoreRecipes.output());
 
+                    CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_proliferate_1"))
+                            .inputItems(dust, CatalyzedOriginCoreCrystalDust, 2)
+                            .inputItems(STAR_DEBRIS_SAND, 4)
+                            .inputFluids(FinalPurifier, 1200)
+                            .inputFluids(OriginCoreCrystalMotherLiquor, 800)
+                            .outputItems(dust, ProliferatedOriginCoreCrystalDust, 4)
+                            .blastFurnaceTemp(3600).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(2100).EUt(VA[UV])
+                            .save(CoreRecipes.output());
 
+                    REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_coating"))
+                            .inputItems(dust, ProliferatedOriginCoreCrystalDust, 4)
+                            .inputItems(HOLY_ROOT_MYCELIUM, 2)
+                            .inputItems(CONSCIOUSNESS_THREAD, 2)
+                            .inputFluids(CycleofBlossomsSolvent, 400)
+                            .outputFluids(CoatedOriginCoreCrystalMelt.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .blastFurnaceTemp(4200).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(2600).EUt(VA[UHV])
+                            .save(CoreRecipes.output());
 
+                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_catalyze_2"))
+                            .inputFluids(CoatedOriginCoreCrystalMelt, 4000)
+                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL, 8)
+                            .inputItems(dust, InactiveRemnantErosionCatalyst, 8)
+                            .inputFluids(SourceEnergyExtract, 12000)
+                            .inputFluids(FinalPurifier, 8400)
+                            .outputItems(dust, StrengthenedOriginCoreCrystalDust, 8)
+                            .outputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 8)
+                            .duration(3400).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_resonance"))
+                            .inputItems(dust, StrengthenedOriginCoreCrystalDust, 8)
+                            .inputItems(MANA_CRYSTAL, 28)
+                            .inputFluids(SoulThoughtHarmony, 6000)
+                            .inputFluids(OriginCoreCrystalMotherLiquor, 1200)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 2400)
+                            .outputFluids(ResonatedOriginCoreCrystalSolution.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(CONSCIOUSNESS_THREAD.asStack(), 8))
+                            .MANAt(8192)
+                            .duration(4200)
+                            .circuitMeta(8)
+                            .save(CoreRecipes.output());
 
+                    ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_proliferate_2"))
+                            .inputFluids(ResonatedOriginCoreCrystalSolution, 4000)
+                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL, 20)
+                            .outputItems(dust, CrystallizedOriginCoreCrystalDust, 32)
+                            .outputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 20)
+                            .outputItems(dust, OriginCoreCrystalResidue, 24)
+                            .duration(5000)
+                            .addCondition(new HeatCondition(false, 2400))
+                            .MANAt(16384)
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_giant_crystal"))
+                            .inputItems(dust, CrystallizedOriginCoreCrystalDust, 32)
+                            .inputItems(STAR_DEBRIS_SAND, 64)
+                            .inputItems(dust, LeylineProliferationDregs, 12)
+                            .inputFluids(CycleofBlossomsSolvent, 6400)
+                            .outputItems(ORIGIN_CORE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .outputItems(dust, OriginCoreCrystalResidue, 16)
+                            .outputFluids(OriginCoreCrystalMotherLiquor.getFluid(2000))
+                            .duration(3600).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_sifting"))
+                            .inputItems(ORIGIN_CORE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .chancedOutput(gemExquisite, OriginCoreCrystal, 8, 3000)
+                            .chancedOutput(gemFlawless, OriginCoreCrystal, 16, 5000)
+                            .chancedOutput(gem, OriginCoreCrystal, 32, 2500)
+                            .chancedOutput(dust, OriginCoreCrystalResidue, 32, 3000)
+                            .duration(900).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
                 }
 
                 // -------------------- 星血晶增产产线（上游魂玉晶 / 下游源核晶 / 对角骸灵石）--------------------
                 {
+                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_synergize"))
+                            .inputItems(dust, FineStarBloodCrystalDust)
+                            .inputItems(dust, StarBloodCrystalResidue, 4)
+                            .inputItems(MANA_CRYSTAL, 4)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
+                            .outputFluids(SynergizedStarBloodCrystalSlurry.getFluid(2000))
+                            .duration(1100).EUt(VA[ZPM])
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_catalyze"))
+                            .inputFluids(SynergizedStarBloodCrystalSlurry, 2000)
+                            .inputFluids(StarVeinCatalyst, 2000)
+                            .inputFluids(StarVeinFusion, 6000)
+                            .outputItems(dust, CatalyzedStarBloodCrystalDust, 2)
+                            .outputFluids(StarVeinCatalystWaste.getFluid(2000))
+                            .duration(1500).EUt(VA[LuV])
+                            .save(CoreRecipes.output());
 
+                    CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_proliferate_1"))
+                            .inputItems(dust, CatalyzedStarBloodCrystalDust, 2)
+                            .inputItems(SOUL_SHADOW_DUST, 4)
+                            .inputFluids(EnergySolidifier, 1200)
+                            .inputFluids(StarBloodCrystalMotherLiquor, 800)
+                            .outputItems(dust, ProliferatedStarBloodCrystalDust, 4)
+                            .blastFurnaceTemp(3600).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(1900).EUt(VA[ZPM])
+                            .save(CoreRecipes.output());
 
+                    REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_coating"))
+                            .inputItems(dust, ProliferatedStarBloodCrystalDust, 4)
+                            .inputItems(VEIN_BLOOD_MUCUS, 2)
+                            .inputItems(SPIRIT_BONE_FRAGMENT, 2)
+                            .inputFluids(CycleofBlossomsSolvent, 400)
+                            .outputFluids(CoatedStarBloodCrystalMelt.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .blastFurnaceTemp(4200).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(2400).EUt(VA[UV])
+                            .save(CoreRecipes.output());
 
+                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_catalyze_2"))
+                            .inputFluids(CoatedStarBloodCrystalMelt, 4000)
+                            .inputFluids(StarVeinCatalyst, 4000)
+                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 8)
+                            .inputFluids(StarVeinFusion, 12000)
+                            .inputFluids(EnergySolidifier, 8400)
+                            .outputItems(dust, StrengthenedStarBloodCrystalDust, 8)
+                            .outputFluids(StarVeinCatalystWaste.getFluid(4000))
+                            .duration(3000).EUt(VA[UHV])
+                            .save(CoreRecipes.output());
 
+                    ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_resonance"))
+                            .inputItems(dust, StrengthenedStarBloodCrystalDust, 8)
+                            .inputItems(MANA_CRYSTAL, 28)
+                            .inputFluids(RemnantErosionActivate, 6000)
+                            .inputFluids(StarBloodCrystalMotherLiquor, 1200)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 2400)
+                            .outputFluids(ResonatedStarBloodCrystalSolution.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(SPIRIT_BONE_FRAGMENT.asStack(), 8))
+                            .MANAt(6144)
+                            .duration(4000)
+                            .circuitMeta(8)
+                            .save(CoreRecipes.output());
 
+                    ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_proliferate_2"))
+                            .inputFluids(ResonatedStarBloodCrystalSolution, 4000)
+                            .inputFluids(StarVeinCatalyst, 10000)
+                            .outputItems(dust, CrystallizedStarBloodCrystalDust, 32)
+                            .outputItems(dust, StarBloodCrystalResidue, 24)
+                            .outputFluids(StarVeinCatalystWaste.getFluid(10000))
+                            .duration(4600)
+                            .addCondition(new HeatCondition(false, 2400))
+                            .MANAt(12288)
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_giant_crystal"))
+                            .inputItems(dust, CrystallizedStarBloodCrystalDust, 32)
+                            .inputItems(SOUL_SHADOW_DUST, 64)
+                            .inputItems(dust, LeylineProliferationDregs, 12)
+                            .inputFluids(CycleofBlossomsSolvent, 6400)
+                            .outputItems(STAR_BLOOD_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .outputItems(dust, StarBloodCrystalResidue, 16)
+                            .outputFluids(StarBloodCrystalMotherLiquor.getFluid(2000))
+                            .duration(3400).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_sifting"))
+                            .inputItems(STAR_BLOOD_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .chancedOutput(gemExquisite, StarBloodCrystal, 8, 3000)
+                            .chancedOutput(gemFlawless, StarBloodCrystal, 16, 5000)
+                            .chancedOutput(gem, StarBloodCrystal, 32, 2500)
+                            .chancedOutput(dust, StarBloodCrystalResidue, 32, 3000)
+                            .duration(800).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
                 }
 
                 // -------------------- 魂玉晶增产产线（上游骸灵石 / 下游星血晶 / 对角源核晶）--------------------
                 {
+                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_synergize"))
+                            .inputItems(dust, FineSoulJadeCrystalDust)
+                            .inputItems(dust, SoulJadeCrystalResidue, 4)
+                            .inputItems(MANA_CRYSTAL, 4)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
+                            .outputFluids(SynergizedSoulJadeCrystalSlurry.getFluid(2000))
+                            .duration(1250).EUt(VA[LuV])
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_catalyze"))
+                            .inputFluids(SynergizedSoulJadeCrystalSlurry, 2000)
+                            .inputItems(SOUL_THOUGHT_CATALYST_CORE, 4)
+                            .inputFluids(SoulThoughtHarmony, 6000)
+                            .outputItems(dust, CatalyzedSoulJadeCrystalDust, 2)
+                            .outputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 4)
+                            .duration(1900).EUt(VA[UV])
+                            .save(CoreRecipes.output());
 
+                    CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_proliferate_1"))
+                            .inputItems(dust, CatalyzedSoulJadeCrystalDust, 2)
+                            .inputItems(BONE_ASH_GRANULE, 4)
+                            .inputFluids(FinalPurifier, 1200)
+                            .inputFluids(SoulJadeCrystalMotherLiquor, 800)
+                            .outputItems(dust, ProliferatedSoulJadeCrystalDust, 4)
+                            .blastFurnaceTemp(3600).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(2300).EUt(VA[UHV])
+                            .save(CoreRecipes.output());
 
+                    REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_coating"))
+                            .inputItems(dust, ProliferatedSoulJadeCrystalDust, 4)
+                            .inputItems(CONSCIOUSNESS_THREAD, 2)
+                            .inputItems(HOLY_ROOT_MYCELIUM, 2)
+                            .inputFluids(CycleofBlossomsSolvent, 400)
+                            .outputFluids(CoatedSoulJadeCrystalMelt.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .blastFurnaceTemp(4200).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(2700).EUt(VA[UHV])
+                            .save(CoreRecipes.output());
 
+                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_catalyze_2"))
+                            .inputFluids(CoatedSoulJadeCrystalMelt, 4000)
+                            .inputItems(SOUL_THOUGHT_CATALYST_CORE, 8)
+                            .inputFluids(StarVeinCatalystWaste, 4000)
+                            .inputFluids(SoulThoughtHarmony, 12000)
+                            .inputFluids(FinalPurifier, 8400)
+                            .outputItems(dust, StrengthenedSoulJadeCrystalDust, 8)
+                            .outputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 8)
+                            .duration(3600).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_resonance"))
+                            .inputItems(dust, StrengthenedSoulJadeCrystalDust, 8)
+                            .inputItems(MANA_CRYSTAL, 28)
+                            .inputFluids(SourceEnergyExtract, 6000)
+                            .inputFluids(SoulJadeCrystalMotherLiquor, 1200)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 2400)
+                            .outputFluids(ResonatedSoulJadeCrystalSolution.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(HOLY_ROOT_MYCELIUM.asStack(), 8))
+                            .MANAt(12288)
+                            .duration(4600)
+                            .circuitMeta(8)
+                            .save(CoreRecipes.output());
 
+                    ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_proliferate_2"))
+                            .inputFluids(ResonatedSoulJadeCrystalSolution, 4000)
+                            .inputItems(SOUL_THOUGHT_CATALYST_CORE, 20)
+                            .outputItems(dust, CrystallizedSoulJadeCrystalDust, 32)
+                            .outputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 20)
+                            .outputItems(dust, SoulJadeCrystalResidue, 24)
+                            .duration(5200)
+                            .addCondition(new HeatCondition(false, 2400))
+                            .MANAt(20480)
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_giant_crystal"))
+                            .inputItems(dust, CrystallizedSoulJadeCrystalDust, 32)
+                            .inputItems(BONE_ASH_GRANULE, 64)
+                            .inputItems(dust, LeylineProliferationDregs, 12)
+                            .inputFluids(CycleofBlossomsSolvent, 6400)
+                            .outputItems(SOUL_JADE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .outputItems(dust, SoulJadeCrystalResidue, 16)
+                            .outputFluids(SoulJadeCrystalMotherLiquor.getFluid(2000))
+                            .duration(3800).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_sifting"))
+                            .inputItems(SOUL_JADE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .chancedOutput(gemExquisite, SoulJadeCrystal, 8, 3000)
+                            .chancedOutput(gemFlawless, SoulJadeCrystal, 16, 5000)
+                            .chancedOutput(gem, SoulJadeCrystal, 32, 2500)
+                            .chancedOutput(dust, SoulJadeCrystalResidue, 32, 3000)
+                            .duration(950).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
                 }
 
                 // -------------------- 骸灵石增产产线（上游源核晶 / 下游魂玉晶 / 对角星血晶）--------------------
                 {
+                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_synergize"))
+                            .inputItems(dust, FineRemnantSpiritStoneDust)
+                            .inputItems(dust, RemnantSpiritStoneResidue, 4)
+                            .inputItems(MANA_CRYSTAL, 4)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
+                            .outputFluids(SynergizedRemnantSpiritStoneSlurry.getFluid(2000))
+                            .duration(1300).EUt(VA[ZPM])
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_catalyze"))
+                            .inputFluids(SynergizedRemnantSpiritStoneSlurry, 2000)
+                            .inputItems(dust, RemnantErosionCatalyst, 4)
+                            .inputFluids(RemnantErosionActivate, 6000)
+                            .outputItems(dust, CatalyzedRemnantSpiritStoneDust, 2)
+                            .outputItems(dust, InactiveRemnantErosionCatalyst, 4)
+                            .duration(1800).EUt(VA[ZPM])
+                            .save(CoreRecipes.output());
 
+                    CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_proliferate_1"))
+                            .inputItems(dust, CatalyzedRemnantSpiritStoneDust, 2)
+                            .inputItems(SOURCE_SPIRIT_DEBRIS, 4)
+                            .inputFluids(EnergySolidifier, 1200)
+                            .inputFluids(RemnantSpiritStoneMotherLiquor, 800)
+                            .outputItems(dust, ProliferatedRemnantSpiritStoneDust, 4)
+                            .blastFurnaceTemp(3600).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(2200).EUt(VA[UV])
+                            .save(CoreRecipes.output());
 
+                    REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_coating"))
+                            .inputItems(dust, ProliferatedRemnantSpiritStoneDust, 4)
+                            .inputItems(SPIRIT_BONE_FRAGMENT, 2)
+                            .inputItems(VEIN_BLOOD_MUCUS, 2)
+                            .inputFluids(CycleofBlossomsSolvent, 400)
+                            .outputFluids(CoatedRemnantSpiritStoneMelt.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .blastFurnaceTemp(4200).addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
+                            .duration(3000).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_catalyze_2"))
+                            .inputFluids(CoatedRemnantSpiritStoneMelt, 4000)
+                            .inputItems(dust, RemnantErosionCatalyst, 8)
+                            .inputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 8)
+                            .inputFluids(RemnantErosionActivate, 12000)
+                            .inputFluids(EnergySolidifier, 8400)
+                            .outputItems(dust, StrengthenedRemnantSpiritStoneDust, 8)
+                            .outputItems(dust, InactiveRemnantErosionCatalyst, 8)
+                            .duration(3800).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_resonance"))
+                            .inputItems(dust, StrengthenedRemnantSpiritStoneDust, 8)
+                            .inputItems(MANA_CRYSTAL, 28)
+                            .inputFluids(StarVeinFusion, 6000)
+                            .inputFluids(RemnantSpiritStoneMotherLiquor, 1200)
+                            .inputFluids(TheWaterFromTheWellOfWisdom, 2400)
+                            .outputFluids(ResonatedRemnantSpiritStoneSolution.getFluid(4000))
+                            .outputItems(dust, LeylineProliferationDregs, 6)
+                            .addData(GTORecipeDataKeys.RESONANCE, ResonanceFlowerMachine.resonance(VEIN_BLOOD_MUCUS.asStack(), 8))
+                            .MANAt(16384)
+                            .duration(4800)
+                            .circuitMeta(8)
+                            .save(CoreRecipes.output());
 
+                    ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_proliferate_2"))
+                            .inputFluids(ResonatedRemnantSpiritStoneSolution, 4000)
+                            .inputItems(dust, RemnantErosionCatalyst, 20)
+                            .outputItems(dust, CrystallizedRemnantSpiritStoneDust, 32)
+                            .outputItems(dust, InactiveRemnantErosionCatalyst, 20)
+                            .outputItems(dust, RemnantSpiritStoneResidue, 24)
+                            .duration(5400)
+                            .addCondition(new HeatCondition(false, 2400))
+                            .MANAt(24576)
+                            .save(CoreRecipes.output());
 
+                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_giant_crystal"))
+                            .inputItems(dust, CrystallizedRemnantSpiritStoneDust, 32)
+                            .inputItems(SOURCE_SPIRIT_DEBRIS, 64)
+                            .inputItems(dust, LeylineProliferationDregs, 12)
+                            .inputFluids(CycleofBlossomsSolvent, 6400)
+                            .outputItems(REMNANT_SPIRIT_STONE_GIANT_POLYCRYSTAL)
+                            .outputItems(dust, RemnantSpiritStoneResidue, 16)
+                            .outputFluids(RemnantSpiritStoneMotherLiquor.getFluid(2000))
+                            .duration(4000).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
 
+                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_sifting"))
+                            .inputItems(REMNANT_SPIRIT_STONE_GIANT_POLYCRYSTAL)
+                            .chancedOutput(gemExquisite, RemnantSpiritStone, 8, 3000)
+                            .chancedOutput(gemFlawless, RemnantSpiritStone, 16, 5000)
+                            .chancedOutput(gem, RemnantSpiritStone, 32, 2500)
+                            .chancedOutput(dust, RemnantSpiritStoneResidue, 32, 3000)
+                            .duration(1000).EUt(VA[UEV])
+                            .save(CoreRecipes.output());
                 }
             }
 

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "gtoceum_core:magic_reconstructor_forms",
+  "structure": "gtoceum_core:empty",
+  "max_ticks": 400,
+  "function": "gtoceum_core:magic_reconstructor_forms"
+}

@@ -47,31 +47,29 @@ IDS = {
     'apotheosis:mythic_material': 'apotheosis:godforged_pearl', 'apotheosis:infused_breath': 'apothic_enchanting:infused_breath',
     'apotheosis:ender_library': 'apothic_enchanting:ender_library', 'torchmaster:frozen_pearl': 'gtoceum_core:frozen_pearl',
 }
+# Affixes and enchantments that the mods have renamed or moved
+ESSENCES = {
+    'apotheosis:sword/special/thunderstruck': 'apotheosis:melee/thunderstruck',
+    'apotheosis:berserkers_fury': 'apothic_enchanting:berserkers_fury',
+    'apotheosis:exploitation': 'apothic_enchanting:worker_exploitation',
+    'apotheosis:life_mending': 'apothic_enchanting:life_mending', 'apotheosis:tempting': 'apothic_enchanting:tempting',
+}
 NATIVE = 'native Botania and Ars Nouveau recipes stay as the mods ship them'
 NATIVE_BUILDERS = re.compile(r'\b(?:ElvenTrade|RuneRitual|Pedestal|Brew|Orechid|OrechidIgnem|Marimorphosis|PureDaisy|'
                              r'ManaInfusion|Imbuement|EnchantingApparatus)RecipeBuilder\.builder\(')
-BOOST = 'the leyline boost line needs the Resonance Flower, which is not ported'
-STAR_STONE = 'Star Stone only serves machines that are not ported'
 TRADES = "the portal machines run the pack's own elven trades, at their native ratios and mana, instead of bulk copies"
 COMPACT = 'the compact controller keeps its starter recipe'
-ESSENCES = ('the enchantment and affix essences come from the Primordial Reconstructor, which is not ported. Extra Botany '
-            'still gives Hero Medals')
 STARTER = None  # Made by StarterMagicRecipes or a curated loader: not an omission.
 # Recipe names, or patterns of names, deliberately left out
 SKIP = {
     'magic/MagicRecipesA.java': [
         (r'exp_obelisk', 'the Experience Obelisk is not ported'),
         (r'pulse_machine_maintenance_pedestal', 'the Pulse Machine Maintenance Pedestal is not ported'),
-        (r'heros_(?:brawlers|breach|splendor)|hero_medal', ESSENCES),
         (r'.*_mana_hull', STARTER), (r'\w+_mana_generator', STARTER), (r'\w+_primitive_magic_energy', STARTER),
         (r'alchemy_cauldron', STARTER),
         (r'\w+_mana_assembler', "GregTech's own assemblers make the magic parts, at 1 EU for 1 mana"),
     ],
-    'magic/MagicRecipesB.java': [
-        (r'\w+_boost_\w+', BOOST), (r'star_stone_.*|cycle_of_blossoms_solvent_fust|make_faded_nether_star', STAR_STONE),
-        (r'fluctuation|recycle_(?:life_essence|nether_star)_from_\w+|cosmic_celestial_spire_of_convergence|resonance_flower',
-         BOOST.replace('leyline boost line needs the Resonance Flower, which', 'Resonance Flower')),
-    ],
+    'magic/MagicRecipesB.java': [(r'add_mana_to_mana_tablet', 'charging a Mana Tablet with light makes mana from nothing')],
     'magic/BotaniaRecipes.java': [],
     'magic/ArsNouveauRecipes.java': [],
     'classified/ManaSimulator.java': [],
@@ -97,6 +95,11 @@ def item(value):
         key = IDS.get(m[1], m[1]).replace('mythicbotany:', 'masterfulbotany:').replace('gtocore:', 'gtoceum_core:')
         value = f'"{key}"'
     return f'CoreRecipes.modItem({value})'
+
+
+def celestial(text):
+    """The kinds of light a Celestial Condenser holds."""
+    return re.sub(r'(?<![\w.])(SOLARIS|LUNARA|VOIDFLUX|STELLARM|ANY)\b(?=[,\s])', r'CelestialLight.\1', text)
 
 
 def prepare(source, text):
@@ -128,7 +131,21 @@ def prepare(source, text):
     text = re.sub(r'\bManaMultiBlock\.', 'MagicMultiblocks.', text)
     text = re.sub(r'\bManaMachine\.(?=MANA_EXTRACT_HATCH|SUPER_MANA_TANK|CELESTIAL_CONDENSER|\w+_STATION\b)',
                   'MagicPorts.', text)
-    text = re.sub(r'\b(SOLARIS|LUNARA|VOIDFLUX)\b', r'CelestialCondenserMachine.\1', text)
+    text = celestial(text)
+    # The essences are two items that keep their affix or enchantment as a component. "original" is a blank one.
+    for tag, field in (('ENCHANTMENT_ESSENCE', 'ENCHANTMENT'), ('AFFIX_ESSENCE', 'AFFIX')):
+        text = re.sub(rf'\bTags\.{tag}\b', f'EssenceItem.{field}.asItem()', text)
+        text = text.replace(f'{tag}.get("original")', f'EssenceItem.{field}.asStack()')
+        text = re.sub(rf'\b{tag}\.get\("([a-z_:/]+)"\)(?:, (\d+))?\)',
+                      lambda m: f'EssenceItem.{field.lower()}("{ESSENCES.get(m[1], m[1])}", {m[2] or 1}))', text)
+    text = text.replace('GTOItems.AFFIX_CANVAS,', 'EssenceItem.CANVAS.asItem(),')
+    # The highest of GTOCore's gem rarities is a perfect gem.
+    text = re.sub(r'\bgetGem\(5, ("[a-z:/_]+")\)', r'Reconstruction.gem(\1)', text)
+    text = re.sub(r'\btoResonanceTag\(', 'ResonanceFlowerMachine.resonance(', text)
+    text = text.replace('GTODimensions.ALFHEIM', 'ManaCondenserMachine.ALFHEIM')
+    text = re.sub(r'QuestStacks\.damaged\(CoreRecipes\.modItem\("masterfulbotany:faded_nether_star"\), (\d+)\), (\d+)\)',
+                  r'MagicStacks.fadedNetherStar(\1).copyWithCount(\2))', text)
+    text = re.sub(r'^ +ItemStack manaTablet = .*\n +ItemNBTHelper\.setInt\(manaTablet, .*\n', '', text, flags=re.M)
     text = text.replace('Adventure.Items.MYTHIC_MATERIAL.get()', item('"apotheosis:mythic_material"'))
     text = re.sub(r'RegistriesUtils\.getItem\("(\w+)", "(\w+)"\)', r'RegistriesUtils.getItem("\1:\2")', text)
     # Lookups by ID, some of them built from a colour or wood name
@@ -194,7 +211,11 @@ def prepare(source, text):
     imports = ''.join(f'import {name};\n' for name in (
         'dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine',
         'dev.gtoceum.core.common.data.machines.MagicMultiblocks', 'dev.gtoceum.core.common.data.machines.MagicPorts',
-        'dev.gtoceum.core.common.machine.mana.CelestialCondenserMachine', 'com.gtolib.utils.TagUtils')
+        'dev.gtoceum.core.common.item.EssenceItem', 'dev.gtoceum.core.common.machine.mana.CelestialLight',
+        'dev.gtoceum.core.common.machine.mana.ManaCondenserMachine',
+        'dev.gtoceum.core.common.machine.mana.ResonanceFlowerMachine',
+        'dev.gtoceum.core.integration.apotheosis.Reconstruction', 'dev.gtoceum.core.integration.magic.MagicStacks',
+        'com.gtolib.utils.TagUtils')
         if re.search(r'\b' + name.rsplit('.', 1)[1] + r'\b', text) and f'.{name.rsplit(".", 1)[1]};' not in text)
     return re.sub(r'^(package [^;]+;\n)', lambda m: m[1] + '\n' + imports,
                   text, count=1, flags=re.M)
@@ -270,6 +291,16 @@ def scattered(source, text):
         body = re.sub(r'(?<!modItem\()"(?:botania|ars_nouveau):\w+"', r'CoreRecipes.modItem(\g<0>)', body)
         condition = ' && '.join(f'CoreRecipes.hasMods("{mod}")' for mod in mods)
         text = text[:start] + f'if ({condition}) ' + body + text[end:]
+    if source == 'classified/NanitesIntegratedProcessingCenter.java':
+        start = text.index('NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.recipeBuilder(CoreRecipes.id("contaminable_runerock_nanites"))')
+        end = text.index('.save(', start)
+        body = re.sub(r'\bRegistriesUtils\.getItem\(("(?:botania|ars_nouveau):\w+")\)', r'CoreRecipes.modItem(\1)',
+                      text[start:end])
+        text = text[:start] + 'if (CoreRecipes.hasMods("ars_nouveau", "botania")) ' + body + text[end:]
+    if source == 'classified/Macerator.java':
+        text = text.replace('Tags.STAR_STONE', 'net.minecraft.tags.ItemTags.create(CoreRecipes.id("star_stone"))')
+    if source == 'processing/StoneDustProcess.java':
+        text = text.replace('.addData(STELLARM,', '.addData(dev.gtoceum.core.common.machine.mana.CelestialLight.STELLARM,')
     if source == 'classified/Greenhouse.java':
         # No Botania crop calls this helper, which was to grow them on mana.
         text, count = re.subn(r'if \(mod\.equals\("botania"\)\) \{.*?\} else \{\s*(builder\.EUt\(\d+\);)\s*\}', r'\1',

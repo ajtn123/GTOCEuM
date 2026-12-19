@@ -55,6 +55,7 @@ public final class GTOBlocks {
     }
 
     public static final BlockEntry<Block> NORMAL_HEAT_PIPE = casing("normal_heat_pipe");
+    public static final BlockEntry<Block>[] STAR_STONE = starStones(12);
     public static final BlockEntry<RotatedPillarBlock> VARIATION_WOOD = block("variation_wood", RotatedPillarBlock::new,
             p -> p.mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS).strength(1000).sound(SoundType.WOOD));
     public static final BlockEntry<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", RotatedPillarBlock::new,

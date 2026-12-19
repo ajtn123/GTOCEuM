@@ -214,6 +214,20 @@ final class SurvivalReport {
                     if (gt.data.getIntOr(light, 0) > 0) require(path, "visit/minecraft:overworld");
                 }
                 if (gt.data.getIntOr("voidflux", 0) > 0) require(path, "visit/minecraft:the_end");
+                if (gt.data.getIntOr("stellarm", 0) > 0) require(path, "visit/stellaris:earth_orbit");
+                if (gt.data.getIntOr("any", 0) > 0) require(path, "visit/minecraft:overworld");
+            }
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.ELEMENTAL_RESONANCE.get()) {
+                var resonance = gt.data.getCompoundOrEmpty(dev.gtoceum.core.common.data.GTORecipeDataKeys.RESONANCE);
+                resonance.getString("item").ifPresent(id -> require(path, id));
+                resonance.getString("fluid").ifPresent(id -> require(path, "fluid/" + id));
+                require(path, "source/botania_mana");
+                for (String block : List.of("gtoceum_core:the_origin_casing", "gtoceum_core:the_end_casing",
+                        "gtoceum_core:the_chaos_casing", "gtoceum_core:spell_prism_casing", "gtoceum_core:source_stone_casing",
+                        "gtoceum_core:terrasteel_casing", "gtoceum_core:original_bronze_casing", "ars_nouveau:spell_prism",
+                        "ars_nouveau:void_prism", "ars_nouveau:source_gem_block", "botania:elf_glass",
+                        "botania:mana_diamond_block", "botania:dragonstone_block", "botania:bifrost_perm",
+                        "gtoceum_core:mv_mana_input_hatch")) require(path, block);
             }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.INDUSTRIAL_ALTAR_RECIPES.get()) {
                 require(path, "source/botania_mana");

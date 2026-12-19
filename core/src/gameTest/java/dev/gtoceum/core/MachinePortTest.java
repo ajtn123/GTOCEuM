@@ -607,7 +607,7 @@ public final class MachinePortTest {
                 "Preservation requires the nanites and removes only waste from a private copy");
         for (var def : List.of(MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get(),
                 MultiBlockC.POLYMER_TWISTING_MODULE.get(), MultiBlockC.BIOENGINEERING_MODULE.get(),
-                MultiBlockC.ORE_EXTRACTION_MODULE.get())) {
+                MultiBlockC.ORE_EXTRACTION_MODULE.get(), MultiBlockC.MAGICA_MODULE.get())) {
             var pos = new BlockPos(5, 2, 5);
             helper.setBlock(pos, def.getBlock());
             var machine = (com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine)

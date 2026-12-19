@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 35 recipes and 1 other statement. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 29 recipes and 1 other statement. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -19,6 +19,8 @@ import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 
 import dev.gtoceum.core.common.data.machines.MagicMultiblocks;
 import dev.gtoceum.core.common.data.machines.MagicPorts;
+import dev.gtoceum.core.common.item.EssenceItem;
+import dev.gtoceum.core.integration.apotheosis.Reconstruction;
 
 import dev.gtoceum.core.common.data.*;
 
@@ -69,7 +71,7 @@ import static dev.gtoceum.core.GtoceumCore.id;
 public final class MagicRecipesA {
 
     public static void init() {
-        if (!CoreRecipes.hasMods("apotheosis", "ars_nouveau", "botania", "endrem", "extrabotany", "masterfulbotany")) return;
+        if (!CoreRecipes.hasMods("apotheosis", "apothic_enchanting", "ars_nouveau", "botania", "endrem", "extrabotany", "masterfulbotany")) return;
         // 机器外壳
         // 硅岩是临时加来充数的，有正式的魔法材料记得换掉
         Material[] ManaSteels = {
@@ -245,9 +247,64 @@ public final class MagicRecipesA {
 
             }
 
+            ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("heros_brawlers"))
+                    .chancedInput(Reconstruction.gem("apotheosis:core/brawlers"), 5)
+                    .inputItems(GTOItems.HEROS_SOUL)
+                    .inputItems(EssenceItem.ENCHANTMENT.asItem())
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:earth_essence"))
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:air_essence"))
+                    .inputFluids(TheWaterFromTheWellOfWisdom, 2000)
+                    .inputFluids(Gnome.getFluid(LIQUID, 100))
+                    .inputFluids(Sylph.getFluid(LIQUID, 100))
+                    .outputFluids(HerosBrawlers.getFluid(2000))
+                    .duration(200)
+                    .MANAt(32)
+                    .addCondition(new HeatCondition(false, 1600))
+                    .save(CoreRecipes.output());
 
+            ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("heros_breach"))
+                    .chancedInput(Reconstruction.gem("apotheosis:core/breach"), 5)
+                    .inputItems(GTOItems.HEROS_SOUL)
+                    .inputItems(EssenceItem.AFFIX.asItem())
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:water_essence"))
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:fire_essence"))
+                    .inputFluids(TheWaterFromTheWellOfWisdom, 2000)
+                    .inputFluids(Undine.getFluid(LIQUID, 100))
+                    .inputFluids(Salamander.getFluid(LIQUID, 100))
+                    .outputFluids(HerosBreach.getFluid(2000))
+                    .duration(200)
+                    .MANAt(32)
+                    .addCondition(new HeatCondition(false, 1600))
+                    .save(CoreRecipes.output());
 
+            ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("heros_splendor"))
+                    .chancedInput(Reconstruction.gem("apotheosis:core/splendor"), 5)
+                    .inputItems(GTOItems.HEROS_SOUL)
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:manipulation_essence"))
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:abjuration_essence"))
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:conjuration_essence"))
+                    .inputFluids(TheWaterFromTheWellOfWisdom, 2000)
+                    .inputFluids(FlowingCiphers.getFluid(LIQUID, 500))
+                    .inputFluids(Aether.getFluid(LIQUID, 100))
+                    .outputFluids(HerosSplendor.getFluid(2000))
+                    .duration(200)
+                    .MANAt(32)
+                    .addCondition(new HeatCondition(false, 1600))
+                    .save(CoreRecipes.output());
 
+            ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("hero_medal"))
+                    .notConsumable(CoreRecipes.modItem("extrabotany:void_archives"))
+                    .inputItems(GTOItems.HEROS_SOUL, 4)
+                    .inputItems(GTOItems.GOLD_MEDAL)
+                    .inputItems(CoreRecipes.modItem("apotheosis:godforged_pearl"), 4)
+                    .inputFluids(HerosBrawlers, 1000)
+                    .inputFluids(HerosBreach, 1000)
+                    .inputFluids(HerosSplendor, 1000)
+                    .outputItems(CoreRecipes.modItem("extrabotany:hero_medal"))
+                    .duration(200)
+                    .MANAt(32)
+                    .addCondition(new HeatCondition(false, 1600))
+                    .save(CoreRecipes.output());
 
         }
 
@@ -364,6 +421,21 @@ public final class MagicRecipesA {
                     .save(CoreRecipes.output());
 
 
+            if (CoreRecipes.hasMods("farmersdelight")) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heretical_mechanical_casing_2"))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:berserkers_fury", 1))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:worker_exploitation", 1))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:life_mending", 1))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:tempting", 1))
+                    .inputItems(GTOBlocks.ORIGINAL_BRONZE_CASING.asItem(), 4)
+                    .inputItems(EssenceItem.enchantment("farmersdelight:backstabbing", 1))
+                    .inputItems(EssenceItem.enchantment("minecraft:binding_curse", 1))
+                    .inputItems(EssenceItem.enchantment("minecraft:thorns", 1))
+                    .inputItems(EssenceItem.enchantment("minecraft:vanishing_curse", 1))
+                    .outputItems(GTOBlocks.HERETICAL_MECHANICAL_CASING.asItem(), 4)
+                    .inputFluids(Aether.getFluid(LIQUID, 1000))
+                    .duration(200)
+                    .EUt(32)
+                    .save(CoreRecipes.output());
         }
 
         // 魔法站点单方块：魔力流组装台（manaflow_assemble）用原魔法机器 + 魔力钢锭 + 魔力玻璃 + EV 力场发射器组装
@@ -572,6 +644,21 @@ public final class MagicRecipesA {
                     .EUt(128)
                     .save(CoreRecipes.output());
 
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("the_primordial_reconstructor"))
+                    .inputItems(Items.GRINDSTONE.asItem(), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:gem_cutting_table"), 16)
+                    .inputItems(Items.ANVIL.asItem(), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:reforging_table"), 16)
+                    .inputItems(GTOBlocks.HERETICAL_MECHANICAL_CASING.asItem(), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:augmenting_table"), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:salvaging_table"), 16)
+                    .inputItems(CoreRecipes.modItem("apothic_enchanting:ender_library"), 16)
+                    .inputItems(Items.SMITHING_TABLE.asItem(), 16)
+                    .outputItems(MagicMultiblocks.THE_PRIMORDIAL_RECONSTRUCTOR.asItem())
+                    .inputFluids(GTOMaterials.TheWaterFromTheWellOfWisdom, 8000)
+                    .duration(200)
+                    .EUt(1024)
+                    .save(CoreRecipes.output());
         }
 
         // 魔力仓室

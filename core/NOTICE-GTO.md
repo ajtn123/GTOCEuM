@@ -47,6 +47,6 @@ Licensed under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Nonc
 
 - The cutting board recipe in `src/main/resources/data/gtoceum_core/recipe/cutting/onion.json` adapts `data/recipe/classified/Vanilla.java` at `a5e871ef` to the Farmer's Delight 26.1 recipe format. The Ultimine exclusion tag adapts the default chain mining blacklist in `config/GTOConfig.java` at the same revision. Both retain the license above.
 
-- The blockstates, models, item definitions, loot tables and tags of the large and Laureril mana pools and the Laureril source jars were written for GTOCEuM and are under core's MIT license. They refer to Botania's and Ars Nouveau's models by name and contain no GTOCore art.
+- The blockstates, models, item definitions, loot tables and tags of the large and Laureril mana pools and the Laureril source jars were written for GTOCEuM and are under core's MIT license. They refer to Botania's and Ars Nouveau's models by name and contain no GTOCore art. The same goes for the models and item definitions of the Affix Canvas and the two essences, which use Minecraft's textures and the core's generated sprites.
 
 GTOCore's textures are licensed under CC BY-NC-SA 4.0 and its quest texts are All Rights Reserved. GTOCEuM Core contains neither yet.

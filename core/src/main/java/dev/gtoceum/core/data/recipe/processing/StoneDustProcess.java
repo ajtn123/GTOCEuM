@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -378,6 +377,12 @@ public final class StoneDustProcess {
                 .circuitMeta(1)
                 .duration(50)
                 .MANAt(512)
+                .save(CoreRecipes.output());
+        CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("cruptix_dust"))
+                .inputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment, 16)
+                .outputItems(TagPrefix.dust, GTOMaterials.Cruptix)
+                .addData(dev.gtoceum.core.common.machine.mana.CelestialLight.STELLARM, 4000)
+                .duration(256)
                 .save(CoreRecipes.output());
     }
 }

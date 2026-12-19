@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/resonance_flower",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/the_origin_casing"
+  }
+}

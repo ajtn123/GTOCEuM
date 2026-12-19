@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -692,6 +691,31 @@ final class NanitesIntegratedProcessingCenter {
                 .blastFurnaceTemp(10800)
                 .duration(1120)
                 .addData(GTORecipeDataKeys.MODULE, 1)
+                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("ars_nouveau", "botania")) NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.recipeBuilder(CoreRecipes.id("contaminable_runerock_nanites"))
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Runerock)
+                .inputItems(CoreRecipes.modItem("ars_nouveau:manipulation_essence"), 16)
+                .inputItems(CoreRecipes.modItem("botania:pixie_dust"), 64)
+                .inputItems(CoreRecipes.modItem("botania:forest_eye"), 3)
+                .inputItems(TagPrefix.block, GTOMaterials.Shimmerrock, 6)
+                .inputItems(CoreRecipes.modItem("botania:glimmering_dreamwood"), 6)
+                .inputItems(TagPrefix.gem, GTOMaterials.Dragonstone, 4)
+                .inputItems(CoreRecipes.modItem("ars_nouveau:mirrorweave"), 32)
+                .inputItems(CoreRecipes.modItem("botania:light_relay"), 6)
+                .outputItems(GTOTagPrefix.CONTAMINABLE_NANITES, GTOMaterials.Runerock)
+                .outputItems(GTOItems.UNSTABLE_GAIA_SOUL, 4)
+                .inputFluids(GTOMaterials.FractalPetalSolvent, 232000)
+                .inputFluids(GTMaterials.Gold, 864)
+                .inputFluids(GTOMaterials.Gaiasteel, 864)
+                .inputFluids(GTOMaterials.Terrasteel, 1296)
+                .inputFluids(GTOMaterials.Mana, 16704)
+                .inputFluids(GTOMaterials.Alfsteel, 864)
+                .inputFluids(GTOMaterials.Laureril, 864)
+                .inputFluids(GTOMaterials.Herbs, 864)
+                .EUt(1048000)
+                .addData(GTORecipeDataKeys.MODULE, 4)
+                .blastFurnaceTemp(8800)
+                .duration(8000)
                 .save(CoreRecipes.output());
     }
 }

@@ -57,6 +57,7 @@ src/main/resources/assets/gtoceum_core/blockstates/comprehensive_tombarthite_pro
 src/main/resources/assets/gtoceum_core/blockstates/computational_data_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/connecting_rod_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/cooler.json
+src/main/resources/assets/gtoceum_core/blockstates/cosmic_celestial_spire_of_convergence.json
 src/main/resources/assets/gtoceum_core/blockstates/cracker_hub.json
 src/main/resources/assets/gtoceum_core/blockstates/crafting_station.json
 src/main/resources/assets/gtoceum_core/blockstates/creative_radiation_hatch.json
@@ -445,6 +446,7 @@ src/main/resources/assets/gtoceum_core/blockstates/lv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/machine_access_interface.json
 src/main/resources/assets/gtoceum_core/blockstates/machine_access_link.json
 src/main/resources/assets/gtoceum_core/blockstates/machine_access_terminal.json
+src/main/resources/assets/gtoceum_core/blockstates/magica_module.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_fluid_generator.json
@@ -681,6 +683,7 @@ src/main/resources/assets/gtoceum_core/blockstates/recycler.json
 src/main/resources/assets/gtoceum_core/blockstates/redstone_timer.json
 src/main/resources/assets/gtoceum_core/blockstates/research_holder.json
 src/main/resources/assets/gtoceum_core/blockstates/residual_decontaminant_degasser_purification_unit.json
+src/main/resources/assets/gtoceum_core/blockstates/resonance_flower.json
 src/main/resources/assets/gtoceum_core/blockstates/resource_collection_module.json
 src/main/resources/assets/gtoceum_core/blockstates/road_of_heaven.json
 src/main/resources/assets/gtoceum_core/blockstates/rocket_assembler.json
@@ -745,6 +748,7 @@ src/main/resources/assets/gtoceum_core/blockstates/swarm_core.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/terra_plate.json
+src/main/resources/assets/gtoceum_core/blockstates/the_primordial_reconstructor.json
 src/main/resources/assets/gtoceum_core/blockstates/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/thermo_press.json
@@ -1221,6 +1225,7 @@ src/main/resources/assets/gtoceum_core/items/comprehensive_tombarthite_processin
 src/main/resources/assets/gtoceum_core/items/computational_data_holder.json
 src/main/resources/assets/gtoceum_core/items/connecting_rod_hatch.json
 src/main/resources/assets/gtoceum_core/items/cooler.json
+src/main/resources/assets/gtoceum_core/items/cosmic_celestial_spire_of_convergence.json
 src/main/resources/assets/gtoceum_core/items/cracker_hub.json
 src/main/resources/assets/gtoceum_core/items/crafting_station.json
 src/main/resources/assets/gtoceum_core/items/creative_radiation_hatch.json
@@ -1609,6 +1614,7 @@ src/main/resources/assets/gtoceum_core/items/lv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/machine_access_interface.json
 src/main/resources/assets/gtoceum_core/items/machine_access_link.json
 src/main/resources/assets/gtoceum_core/items/machine_access_terminal.json
+src/main/resources/assets/gtoceum_core/items/magica_module.json
 src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/magnetic_fluid_generator.json
@@ -1845,6 +1851,7 @@ src/main/resources/assets/gtoceum_core/items/recycler.json
 src/main/resources/assets/gtoceum_core/items/redstone_timer.json
 src/main/resources/assets/gtoceum_core/items/research_holder.json
 src/main/resources/assets/gtoceum_core/items/residual_decontaminant_degasser_purification_unit.json
+src/main/resources/assets/gtoceum_core/items/resonance_flower.json
 src/main/resources/assets/gtoceum_core/items/resource_collection_module.json
 src/main/resources/assets/gtoceum_core/items/road_of_heaven.json
 src/main/resources/assets/gtoceum_core/items/rocket_assembler.json
@@ -1909,6 +1916,7 @@ src/main/resources/assets/gtoceum_core/items/swarm_core.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/terra_plate.json
+src/main/resources/assets/gtoceum_core/items/the_primordial_reconstructor.json
 src/main/resources/assets/gtoceum_core/items/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/items/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/items/thermo_press.json
@@ -2562,6 +2570,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cooler/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cosmic_celestial_spire_of_convergence.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cosmic_celestial_spire_of_convergence/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cosmic_celestial_spire_of_convergence/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cosmic_celestial_spire_of_convergence/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/cosmic_celestial_spire_of_convergence/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cracker_hub.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cracker_hub/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/cracker_hub/part_1.json
@@ -3904,6 +3917,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_link.
 src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_link/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_terminal.json
 src/main/resources/assets/gtoceum_core/models/block/machine/machine_access_terminal/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/magica_module.json
+src/main/resources/assets/gtoceum_core/models/block/machine/magica_module/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/magica_module/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/magica_module/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/magica_module/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/magnetic_confinement_dimensionality_shock_device/part_1.json
@@ -4690,6 +4708,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontamina
 src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontaminant_degasser_purification_unit/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontaminant_degasser_purification_unit/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/residual_decontaminant_degasser_purification_unit/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/resonance_flower.json
+src/main/resources/assets/gtoceum_core/models/block/machine/resonance_flower/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/resonance_flower/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/resonance_flower/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/resonance_flower/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/resource_collection_module.json
 src/main/resources/assets/gtoceum_core/models/block/machine/resource_collection_module/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/resource_collection_module/part_1.json
@@ -4950,6 +4973,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_0.j
 src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/terra_plate/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/the_primordial_reconstructor.json
+src/main/resources/assets/gtoceum_core/models/block/machine/the_primordial_reconstructor/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/the_primordial_reconstructor/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/the_primordial_reconstructor/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/the_primordial_reconstructor/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermal_conductor_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/thermal_power_pump.json
@@ -6177,6 +6205,7 @@ src/main/resources/assets/gtoceum_core/models/item/comprehensive_tombarthite_pro
 src/main/resources/assets/gtoceum_core/models/item/computational_data_holder.json
 src/main/resources/assets/gtoceum_core/models/item/connecting_rod_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/cooler.json
+src/main/resources/assets/gtoceum_core/models/item/cosmic_celestial_spire_of_convergence.json
 src/main/resources/assets/gtoceum_core/models/item/cracker_hub.json
 src/main/resources/assets/gtoceum_core/models/item/crafting_station.json
 src/main/resources/assets/gtoceum_core/models/item/creative_radiation_hatch.json
@@ -6565,6 +6594,7 @@ src/main/resources/assets/gtoceum_core/models/item/lv_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/machine_access_interface.json
 src/main/resources/assets/gtoceum_core/models/item/machine_access_link.json
 src/main/resources/assets/gtoceum_core/models/item/machine_access_terminal.json
+src/main/resources/assets/gtoceum_core/models/item/magica_module.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensionality_shock_device.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_fluid_generator.json
@@ -6801,6 +6831,7 @@ src/main/resources/assets/gtoceum_core/models/item/recycler.json
 src/main/resources/assets/gtoceum_core/models/item/redstone_timer.json
 src/main/resources/assets/gtoceum_core/models/item/research_holder.json
 src/main/resources/assets/gtoceum_core/models/item/residual_decontaminant_degasser_purification_unit.json
+src/main/resources/assets/gtoceum_core/models/item/resonance_flower.json
 src/main/resources/assets/gtoceum_core/models/item/resource_collection_module.json
 src/main/resources/assets/gtoceum_core/models/item/road_of_heaven.json
 src/main/resources/assets/gtoceum_core/models/item/rocket_assembler.json
@@ -6865,6 +6896,7 @@ src/main/resources/assets/gtoceum_core/models/item/swarm_core.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/tag_filter_void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/terra_plate.json
+src/main/resources/assets/gtoceum_core/models/item/the_primordial_reconstructor.json
 src/main/resources/assets/gtoceum_core/models/item/thermal_conductor_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/thermal_power_pump.json
 src/main/resources/assets/gtoceum_core/models/item/thermo_press.json

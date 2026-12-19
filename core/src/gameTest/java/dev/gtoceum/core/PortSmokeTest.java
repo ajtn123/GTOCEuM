@@ -81,6 +81,7 @@ import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.machine.mana.MagicMachinesTest;
+import dev.gtoceum.core.common.machine.mana.ResonanceTest;
 import dev.gtoceum.core.integration.magic.AlfheimTest;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
@@ -108,6 +109,12 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("magic_stations"), packOnly(MagicMachinesTest::stations));
             tests.register(GtoceumCore.id("magic_crusher"), packOnly(MagicMachinesTest::crusher));
             tests.register(GtoceumCore.id("magic_chamber"), packOnly(MagicMachinesTest::chamber));
+            tests.register(GtoceumCore.id("magic_reconstructor_forms"), packOnly(ResonanceTest::reconstructor));
+            tests.register(GtoceumCore.id("magic_resonance"), packOnly(ResonanceTest::flower));
+            tests.register(GtoceumCore.id("magic_resonance_levels"), named(ResonanceTest::levels));
+            tests.register(GtoceumCore.id("magic_spire"), packOnly(ResonanceTest::spire));
+            tests.register(GtoceumCore.id("magica_module"), packOnly(ResonanceTest::module));
+            tests.register(GtoceumCore.id("reconstruction"), packOnly(helper -> dev.gtoceum.core.integration.apotheosis.ReconstructionTest.check(helper)));
             tests.register(GtoceumCore.id("alfheim_gate"), packOnly(helper -> AlfheimTest.gate(helper)));
             tests.register(GtoceumCore.id("alfheim_entry"), packOnly(helper -> AlfheimTest.entry(helper)));
             tests.register(GtoceumCore.id("elven_trades"), packOnly(helper -> AlfheimTest.trades(helper)));
@@ -120,6 +127,7 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("furnace_fuels"), named(RemainingContentTest::fuels));
             tests.register(GtoceumCore.id("boiler_heat"), named(RemainingContentTest::boiler));
             tests.register(GtoceumCore.id("remaining_recipes"), named(RemainingContentTest::recipes));
+            tests.register(GtoceumCore.id("recipe_slots"), named(RemainingContentTest::slots));
             tests.register(GtoceumCore.id("alfheim_ores"), packOnly(dev.gtoceum.core.api.space.AlfheimOresTest::check));
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {
                 if (Boolean.getBoolean("gtoceum.smoke.reload")) WellOfWisdomTest.check(helper);

@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.minecraft.world.item.ItemStack;
@@ -144,5 +143,11 @@ final class Macerator {
                 .duration(50)
                 .save(CoreRecipes.output());
 
+        MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("star_stone_dust"))
+                .inputItems(net.minecraft.tags.ItemTags.create(CoreRecipes.id("star_stone")))
+                .outputItems(TagPrefix.dust, GTOMaterials.StarStone)
+                .EUt(30)
+                .duration(150)
+                .save(CoreRecipes.output());
     }
 }

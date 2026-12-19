@@ -159,17 +159,17 @@ public final class MagicMachinesTest {
         var silver = helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
                 .filter(holder -> holder.id().identifier().getPath().startsWith("celestial_condenser/"))
                 .map(holder -> (GTRecipe) holder.value())
-                .filter(recipe -> recipe.data.getIntOr(CelestialCondenserMachine.LUNARA, 0) > 0).findFirst().orElseThrow();
-        int light = silver.data.getIntOr(CelestialCondenserMachine.LUNARA, 0);
-        for (var kind : new String[] { CelestialCondenserMachine.SOLARIS, CelestialCondenserMachine.LUNARA }) {
-            condenser.gather(kind, -condenser.held(kind));
+                .filter(recipe -> recipe.data.getIntOr(CelestialLight.LUNARA, 0) > 0).findFirst().orElseThrow();
+        int light = silver.data.getIntOr(CelestialLight.LUNARA, 0);
+        for (var kind : new String[] { CelestialLight.SOLARIS, CelestialLight.LUNARA }) {
+            condenser.light().add(kind, -condenser.light().held(kind));
         }
         helper.assertTrue(CelestialCondenserMachine.LIGHT.applyModifier(condenser, silver) == null,
                 "The condenser refuses a recipe it has no light for");
-        condenser.gather(CelestialCondenserMachine.LUNARA, light);
+        condenser.light().add(CelestialLight.LUNARA, light);
         helper.assertTrue(CelestialCondenserMachine.LIGHT.applyModifier(condenser, silver) != null, "Enough light");
         helper.assertTrue(condenser.beforeWorking(silver), "The recipe starts");
-        helper.assertValueEqual(condenser.held(CelestialCondenserMachine.LUNARA), 0L, "Starting spends the light");
+        helper.assertValueEqual(condenser.light().held(CelestialLight.LUNARA), 0L, "Starting spends the light");
 
         var station = place(helper, helper.absolutePos(new BlockPos(3, 2, 1)), MagicPorts.PURE_DAISY_STATION.get());
         var recipe = helper.getLevel().getServer().getRecipeManager().getRecipes().stream()

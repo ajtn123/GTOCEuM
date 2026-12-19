@@ -14,6 +14,18 @@ block:
     alchemy_cauldron: "炼金坩埚"
     industrial_altar: "工业祭坛"
     mana_to_source_converter: "魔力转源质转换器"
+    star_stone_1: "星辰石 I"
+    star_stone_2: "星辰石 II"
+    star_stone_3: "星辰石 III"
+    star_stone_4: "星辰石 IV"
+    star_stone_5: "星辰石 V"
+    star_stone_6: "星辰石 VI"
+    star_stone_7: "星辰石 VII"
+    star_stone_8: "星辰石 VIII"
+    star_stone_9: "星辰石 IX"
+    star_stone_10: "星辰石 X"
+    star_stone_11: "星辰石 XI"
+    star_stone_12: "星辰石 XII"
     pure_daisy: "白雏菊站点"
     mana_pool: "魔力池站点"
     large_mana_pool: "大型魔力池"
@@ -231,6 +243,7 @@ gtoceum_core:
     stored: "已储存 %s / %s EU"
     flow: "最近 20 刻 • 输入 %s EU • 输出 %s EU"
     requested: "最近 20 刻请求输出 %s EU"
+  essence: "%s（%s）"
   insulation: "每件减少 25% 格雷科技热伤害和 15% 机器热浪伤害。每次防护消耗耐久。"
   utilities:
     air_vent: "此面无遮挡时，每秒收集 200 mB 当前维度的空气。"
@@ -477,10 +490,64 @@ gtoceum_core:
       tooltip:
         "0": "白天收集日光，夜晚收集月光，在末地收集虚空通量；上方必须能直接看到天空"
         "1": "在亚尔夫海姆收集速度翻倍"
+        "2": "在轨道上收集星光，速度为四倍"
       short:
         solaris: "日光不足：%s / %s"
         lunara: "月光不足：%s / %s"
         voidflux: "虚空通量不足：%s / %s"
+        stellarm: "星光不足：%s / %s"
+        any: "天体之力不足：%s / %s"
+      held:
+        solaris: "日光：%s"
+        lunara: "月光：%s"
+        voidflux: "虚空通量：%s"
+        stellarm: "星光：%s"
+        any: "任意天体之力：%s"
+    celestial_spire:
+      tooltip:
+        "0": "收集天体之力的速度是苍穹凝聚器的 100 倍，并按储量并行处理其配方"
+        "1": "无需直接看到天空；星光只能在轨道上收集"
+        "2": "空手潜行右键切换超频等级：每级收集量变为 32 倍，魔力消耗变为 16 倍"
+        "3": "魔力不足时超频自动关闭"
+      overclock: "超频等级 %s：收集量 ×%s，每半秒消耗 %s 魔力"
+    primordial_reconstructor:
+      tooltip:
+        "0": "拆解并重构神化装备，由编程电路选择工作方式"
+        "1": "1-4：将装备拆解为附魔书与画布、附魔精粹、词缀精粹，或彻底粉碎"
+        "2": "5-7：以精粹书写附魔书、合并附魔书、在画布上书写至多 3 条词缀"
+        "3": "8-9：提升宝石纯度、将宝石粉碎为粉末"
+        "4": "10-14：附魔、铭刻词缀、提升稀有度、添加插槽、镶嵌宝石"
+      mode:
+        "0": "请放入 1 至 14 号编程电路"
+        "1": "拆解：得到附魔书、画布与宝石"
+        "2": "拆解：附魔转为精粹"
+        "3": "拆解：词缀转为精粹"
+        "4": "彻底粉碎：取回宝石需要回收符印"
+        "5": "以精粹书写附魔书"
+        "6": "合并附魔书"
+        "7": "在画布上书写词缀"
+        "8": "提升宝石纯度"
+        "9": "将宝石粉碎为粉末"
+        "10": "以附魔书为装备附魔"
+        "11": "以画布为装备铭刻词缀"
+        "12": "提升装备稀有度"
+        "13": "为装备添加插槽"
+        "14": "为装备镶嵌宝石"
+    resonance_flower:
+      tooltip:
+        "0": "配方运行时按固定节拍供给共鸣材料，用量与并行数无关"
+        "1": "缺少共鸣材料时机器会等待"
+        "2": "记住最近运行的 10 种配方；每升一级，配方耗时更短，并行更多"
+        "3": "没有稳定运行次数时，每完成一次配方都会使时间与共鸣系数波动"
+        "4": "手持下界之星（每个 5 次）或稳定核心（每个 10,000,000 次）右键放入，可获得稳定运行次数"
+      item: "共鸣：%s × %s，每 %s 刻一次"
+      fluid: "共鸣：%s mB %s，每 %s 刻一次"
+      missing: "缺少共鸣材料。%s"
+      level: "配方等级 %s：%s / %s 次"
+      effect: "配方耗时 %s%%，最多并行 %s"
+      stable: "稳定运行次数：%s"
+      time: "时间系数：×%s"
+      element: "共鸣系数：×%s"
     mana_condenser:
       tooltip:
         "0": "在特定环境下只有特定的结构能够工作"
@@ -629,6 +696,9 @@ gtoceum_core:
 item:
   gtoceum_core:
     gem_item_filter: "神化宝石过滤卡"
+    affix_canvas: "词缀画布"
+    affix_essence: "词缀精粹"
+    enchantment_essence: "附魔精粹"
     barnarda_c_data_chip: "巴纳德C数据芯片"
     cell_component_16m: "16M ME 存储组件"
     cell_component_1m: "1M ME 存储组件"
@@ -737,6 +807,7 @@ recipe_category:
     nanite_ore_extraction: "纳米集成加工 · 矿石萃取"
     nanite_bioengineering: "纳米集成加工 · 生物工程"
     nanite_polymer_twisting: "纳米集成加工 · 聚合物扭曲"
+    nanite_magica: "纳米集成加工 · 魔导"
 recipe_type:
   gtoceum_core:
     encapsulated_job: "封装产线"

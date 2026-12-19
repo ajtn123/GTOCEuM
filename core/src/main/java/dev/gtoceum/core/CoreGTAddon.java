@@ -40,6 +40,7 @@ public final class CoreGTAddon implements IGTAddon {
             dev.gtoceum.core.common.recipe.MaterialParts.register();
             dev.gtoceum.core.common.recipe.IntegratedOreRecipes.register();
             dev.gtoceum.core.common.recipe.StarterMagicRecipes.register();
+            dev.gtoceum.core.common.recipe.MagicaModuleRecipe.register();
             dev.gtoceum.core.api.recipe.DimensionRecords.recipes();
             if (registries != null) dev.gtoceum.core.api.space.CosmicSurveys.recipes(registries);
             dev.gtoceum.core.api.space.SatelliteCenter.recipes();

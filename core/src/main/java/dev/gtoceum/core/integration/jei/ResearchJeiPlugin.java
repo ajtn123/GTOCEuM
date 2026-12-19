@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.integration.recipeviewer.CategoryIcon;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import dev.gtoceum.core.common.item.EssenceItem;
 import dev.gtoceum.core.common.recipe.NaniteCategories;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -25,11 +26,15 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -47,6 +52,15 @@ public final class ResearchJeiPlugin implements IModPlugin {
             NaniteCategories.forModule(i + 1).setIcon(new CategoryIcon(modules.get(i).asStack()));
         var icon = registry.getJeiHelpers().getGuiHelper().createDrawableItemStack(ExResearchMachines.DATA_CENTER.asStack());
         registry.addRecipeCategories(new Category(icon));
+    }
+
+    @Override public void registerItemSubtypes(ISubtypeRegistration registry) {
+        // One essence item holds every affix or enchantment.
+        var power = new ISubtypeInterpreter<ItemStack>() {
+            @Override public Object getSubtypeData(ItemStack stack, UidContext context) { return EssenceItem.power(stack); }
+        };
+        registry.registerSubtypeInterpreter(EssenceItem.AFFIX.get(), power);
+        registry.registerSubtypeInterpreter(EssenceItem.ENCHANTMENT.get(), power);
     }
 
     @Override public void registerRecipes(IRecipeRegistration registry) {

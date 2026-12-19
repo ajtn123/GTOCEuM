@@ -8,11 +8,12 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes and 41 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 4 recipes and 40 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import dev.gtoceum.core.common.item.EssenceItem;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -309,6 +310,10 @@ public final class ArsNouveauRecipes {
                             (CoreRecipes.modItem("ars_nouveau:wilden_wing")), (CoreRecipes.modItem("ars_nouveau:wilden_horn")), (CoreRecipes.modItem("ars_nouveau:wilden_spike")), (CoreRecipes.modItem("ars_nouveau:wilden_wing")), (CoreRecipes.modItem("ars_nouveau:wilden_tribute")) },
                     new FluidStack[0]);
 
+            MultiblockImbuementRecipe(5, true, "copy_heros_soul", (GTOItems.HEROS_SOUL), new ItemStack(GTOItems.HEROS_SOUL.asItem(), 2), 10000,
+                    new Object[] { (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()),
+                            (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), (EssenceItem.ENCHANTMENT.asItem()), (EssenceItem.AFFIX.asItem()), },
+                    new FluidStack[0]);
 
             MultiblockImbuementRecipe(5, true, "the_origin_casing", (CoreRecipes.modItem("extrabotany:the_origin")), new ItemStack(GTOBlocks.THE_ORIGIN_CASING, 4), 10000,
                     new Object[] { (GCYMBlocks.CASING_STRESS_PROOF), (CoreRecipes.modItem("ars_nouveau:manipulation_essence")), (GCYMBlocks.CASING_STRESS_PROOF), (CoreRecipes.modItem("extrabotany:spirit_fuel")),

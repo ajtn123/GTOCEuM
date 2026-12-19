@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
@@ -108,6 +110,19 @@ public final class CoreBlocks {
                 .initialProperties(() -> Blocks.SAND)
                 .item(BlockItem::new).build()
                 .register();
+    }
+
+    /** GTOCore's Star Stones, I to XII. Each grade is brighter than the one before, from light level 4 to 15. */
+    @SuppressWarnings("unchecked")
+    public static BlockEntry<Block>[] starStones(int grades) {
+        var stones = (BlockEntry<Block>[]) new BlockEntry<?>[grades];
+        for (int i = 0; i < grades; i++) {
+            int light = i + 4;
+            stones[i] = block("star_stone_" + (i + 1), Block::new, p -> p.mapColor(MapColor.TERRACOTTA_WHITE)
+                    .lightLevel(state -> light).strength(4, 8).sound(SoundType.STONE)
+                    .instrument(NoteBlockInstrument.BASS).requiresCorrectToolForDrops());
+        }
+        return stones;
     }
 
     /** A block with its own properties. */

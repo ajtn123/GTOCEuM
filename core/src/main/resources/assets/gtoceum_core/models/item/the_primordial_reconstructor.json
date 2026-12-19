@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/the_primordial_reconstructor",
+  "textures": {
+    "particle": "gtoceum_core:block/casings/spell_prism_casing"
+  }
+}

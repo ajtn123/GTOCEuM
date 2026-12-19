@@ -1778,17 +1778,7 @@ def main():
     index = class_index(CLASSPATH)
     known = {fqn for names in index.values() for fqn in names}
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
-    # New compile dependencies also make unrelated recipes compile. Restore them with their gameplay routes.
-    deferred = {
-        'classified/NanitesIntegratedProcessingCenter.java': ('contaminable_runerock_nanites', 'deferred with Gaia mass production'),
-    }
     for p in ported:
-        if p.source in deferred:
-            name, reason = deferred[p.source]
-            match = re.search(r'\b\w+\.recipeBuilder\(CoreRecipes\.id\("' + name + r'"\)\)', p.text)
-            if not match:
-                raise ValueError(f'Missing upstream deferred recipe: {name}')
-            p.remove([Source(p.text).innermost(match.start())], [reason])
         remove_absent_mods(p)
     laureril = Ported(LAURERIL, laureril_recipes())
     ported.append(laureril)  # Already guarded with runtime registry checks for the three magic mods.

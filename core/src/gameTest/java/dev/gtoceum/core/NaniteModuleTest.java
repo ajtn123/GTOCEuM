@@ -25,12 +25,14 @@ final class NaniteModuleTest {
         for (var holder : jobs) {
             var job = holder.value();
             int id = job.data.getIntOr(dev.gtoceum.core.common.data.GTORecipeDataKeys.MODULE, 0);
-            helper.assertTrue(id >= 1 && id <= 3 &&
+            helper.assertTrue(id >= 1 && id <= 4 &&
                     job.recipeCategory == dev.gtoceum.core.common.recipe.NaniteCategories.forModule(id),
                     "Mismatched JEI module for " + job.id);
             tabs.add(id);
         }
-        helper.assertTrue(tabs.size() == 3, "All three nanite modules need visible jobs");
+        // The Magica Module's only job takes Botania and Ars Nouveau items.
+        int modules = dev.gtoceum.core.api.recipe.CoreRecipes.hasMods("botania", "ars_nouveau") ? 4 : 3;
+        helper.assertValueEqual(tabs.size(), modules, "Nanite modules with visible jobs");
         var origin = new BlockPos(21, 4, 6);
         var parent = (NanitesIntegratedMachine) MachinePortTest.form(helper,
                 MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get(), origin);
