@@ -1,0 +1,13 @@
+name = "Invisible Armor Model"
+filename = "Invisible Armor Model - 84.0.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/yd1iJerO/versions/rTPBTdK9/Invisible%20Armor%20Model%20-%2084.0.zip"
+hash-format = "sha512"
+hash = "8a52739f4ab675d8367f23339ac2f25d36dbb19362c4ce2f2d12cfc343ecf37ebf55f3461f3c8d22e0725af0bcd921b7cb400995a5c82110c9dba9192de598d4"
+
+[update]
+[update.modrinth]
+mod-id = "yd1iJerO"
+version = "rTPBTdK9"

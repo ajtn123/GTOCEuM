@@ -196,7 +196,10 @@ foreach ($run in $runs) {
     }
     foreach ($relative in $configFiles) {
         $target = Join-Path $runRoot "$run/$relative"
-        if ($relative -eq 'config/iris.properties' -and ($side -ne 'client' -or (Test-Path -LiteralPath $target))) {
+        if ($side -ne 'client' -and $relative -in @('config/iris.properties', 'config/particlemuter.json')) {
+            continue
+        }
+        if ($relative -eq 'config/iris.properties' -and (Test-Path -LiteralPath $target)) {
             continue
         }
         [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null

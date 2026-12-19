@@ -70,9 +70,10 @@ The [dependency forest](dependency-forest.md) gives exact builds and sides. See 
 | --- | --- | --- |
 | [Sound Control & Manager 1.2](../pack/mods/soundcontrolmanager.pw.toml) | Client | Search recent sounds, preview them and adjust individual volumes. The default O shortcut overlaps with Iris and Sky Aesthetics. Keep the NeoForge pin. CurseForge file 8161803 contains the Fabric build. |
 | [Toast Control 10.0.0](../pack/mods/toast-control.pw.toml) | Client | The generated client config suppresses advancement, recipe and tutorial popups by default and allows system toasts. Requires Placebo. |
-| [Particle Muter 1.0.1](../pack/mods/particle-muter.pw.toml) | Client | Filter recently seen particles by type or mod. |
+| [Particle Muter 1.0.1](../pack/mods/particle-muter.pw.toml) | Client | Filter particles by type or mod. The inventory button is hidden by default. Open **Mods → Particle Muter → Config**, or bind **Open Particle Muter** under **Controls → Key Binds → Miscellaneous** and use it in-world. |
 | [BetterF3 18.0.2](../pack/mods/betterf3.pw.toml) | Client | Customize the debug display. Shares Cloth Config with Sound Control. |
-| [Armor Hider 0.17.0](../pack/mods/armor-hider.pw.toml) | Client and server | Control armor visibility by slot. Both sides include [Eunomia 0.3.19](../pack/mods/eunomia.pw.toml) for multiplayer synchronization. |
+
+[Invisible Armor Model 84.0](../pack/resourcepacks/invisible-armor-model.pw.toml) is installed on clients but disabled by default. Enable it above other packs in **Options → Resource Packs** to hide most vanilla worn armor on your client, including armor on other players and mobs. It leaves inventory icons, armor stats, elytra, and turtle shells alone. Modded armor with separate equipment definitions is unaffected. The Modrinth export links to fixyldev’s original download; the upstream archive is all rights reserved and should not be redistributed in a full bundle without permission.
 
 Crafting Tweaks handles the crafting grid. On supported screens, rotate the outside slots, balance ingredient counts, Shift-click Balance to spread a stack, or clear the grid to inventory. Right-click the output for a full stack. Compression requires a crafting grid and an available recipe. GregTech removes some manual compression recipes.
 

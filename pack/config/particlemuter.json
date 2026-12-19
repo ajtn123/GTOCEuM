@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "enabled": true,
+  "muted": [],
+  "blockBreaking": false,
+  "blockHits": false,
+  "itemPickup": false,
+  "button": {
+    "show": false
+  }
+}

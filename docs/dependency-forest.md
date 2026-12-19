@@ -6,11 +6,11 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `d2c1f170104c`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
+Pack index `444b3ee74a4a`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
 
 ## Client forest
 
-124 staged JARs · 135 mod IDs including core · 74 required links
+121 staged JARs · 132 mod IDs including core · 73 required links
 
 ```text
 advancementdisable
@@ -36,9 +36,6 @@ apothic_enchanting
 └── placebo
 apothic_spawners
 └── placebo
-appleskin
-armor_hider
-└── eunomia
 ars_nouveau
 ├── curios
 └── geckolib
@@ -203,10 +200,8 @@ xaeroworldmap
 | Apothic Attributes | `apothic_attributes` | `apotheosis`, `apothic_enchanting` | — | `ApothicAttributes-26.1.2-3.1.0.jar` |
 | Apothic Enchanting | `apothic_enchanting` | — | — | `ApothicEnchanting-26.1.2-2.1.0.jar` |
 | Apothic Spawners | `apothic_spawners` | — | — | `ApothicSpawners-26.1.2-2.0.1.jar` |
-| AppleSkin | `appleskin` | — | — | `appleskin-neoforge-mc26.1-3.0.9.jar` |
 | Applied Energistics 2 (GTOCEuM) | `ae2` | `ae2_toggleable_view_cell`, `ae2importexportcard`, `ae2netanalyser`, `ae2wtlib`, `ae2wtlib_api`, `extendedae`, `merequester`, `rechiseledae` | `jade`, `jei` | `appliedenergistics2-26.1.15-beta-gto.jar` |
 | Architectury | `architectury` | `findme`, `potentials`, `stellaris` | — | `architectury-neoforge-20.2.19.jar` |
-| Armor Hider | `armor_hider` | — | — | `armor-hider-neoforge-0.17.0-mc-26.1.0-2.jar` |
 | Ars Nouveau GTO Edition | `ars_nouveau` | — | `ae2`, `patchouli` | `ars_nouveau-26.1.2-5.4.1+mc26.1.2-gto.jar` |
 | Athena | `athena` | — | — | `athena-4.7.3.jar` |
 | AttributeFix | `attributefix` | — | — | `AttributeFix-neoforge-MC26.1.2-26.1.2.3.jar` |
@@ -222,7 +217,7 @@ xaeroworldmap
 | conditional mixin | `conditional_mixin` | — | — | `moreculling-neoforge-26.1.2-1.7.4.jar > conditional-mixin-neoforge-0.6.3.jar` |
 | Controlling | `controlling` | — | — | `Controlling-neoforge-26.1.2-26.1.2.7.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
-| CozyUI Modern | `cozyui_modern` | — | — | `cozyui-modern-26.1.2-0.1.0.jar` |
+| CozyUI Modern | `cozyui_modern` | — | `xaerominimap` | `cozyui-modern-26.1.2-0.1.0.jar` |
 | Crafting Tweaks | `craftingtweaks` | — | — | `craftingtweaks-neoforge-26.1.2-26.1.2.4.jar` |
 | CreativeCore | `creativecore` | `solonion` | — | `CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar` |
 | Cryonic Config | `cryonicconfig` | — | — | `cryonicconfig-neoforge-1.0.0+mc26.1.2.jar` |
@@ -235,7 +230,6 @@ xaeroworldmap
 | ElevatorMod | `elevatorid` | — | — | `elevatorid-neoforge-26.1.2-1.16.4.jar` |
 | End Remastered | `endrem` | — | — | `endrem-neoforge-26.1-6.2.0.jar` |
 | EntityCulling | `entityculling` | — | — | `entityculling-neoforge-1.12.3-mc26.1.2.jar` |
-| Eunomia | `eunomia` | `armor_hider` | — | `eunomia-neoforge-0.3.19-mc-26.1.0-2.jar` |
 | ExoConfig | `exoconfig` | `stellaris` | — | `ExoConfig-26.1.2-neoforge-0.3.6.jar` |
 | Explorer's Compass | `explorerscompass` | — | — | `ExplorersCompass-26.1-3.3.0-neoforge.jar` |
 | ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.3-neoforge.jar` |
@@ -329,7 +323,7 @@ xaeroworldmap
 
 ## Server forest
 
-97 staged JARs · 103 mod IDs including core · 63 required links
+95 staged JARs · 101 mod IDs including core · 62 required links
 
 ```text
 advancementdisable
@@ -355,8 +349,6 @@ apothic_enchanting
 └── placebo
 apothic_spawners
 └── placebo
-armor_hider
-└── eunomia
 ars_nouveau
 ├── curios
 └── geckolib
@@ -487,7 +479,6 @@ xaeroworldmap
 | Apothic Spawners | `apothic_spawners` | — | — | `ApothicSpawners-26.1.2-2.0.1.jar` |
 | Applied Energistics 2 (GTOCEuM) | `ae2` | `ae2_toggleable_view_cell`, `ae2importexportcard`, `ae2netanalyser`, `ae2wtlib`, `ae2wtlib_api`, `extendedae`, `merequester`, `rechiseledae` | `jade`, `jei` | `appliedenergistics2-26.1.15-beta-gto.jar` |
 | Architectury | `architectury` | `findme`, `potentials`, `stellaris` | — | `architectury-neoforge-20.2.19.jar` |
-| Armor Hider | `armor_hider` | — | — | `armor-hider-neoforge-0.17.0-mc-26.1.0-2.jar` |
 | Ars Nouveau GTO Edition | `ars_nouveau` | — | `ae2`, `patchouli` | `ars_nouveau-26.1.2-5.4.1+mc26.1.2-gto.jar` |
 | AttributeFix | `attributefix` | — | — | `AttributeFix-neoforge-MC26.1.2-26.1.2.3.jar` |
 | Balm | `balm` | `craftingtweaks`, `inventoryessentials` | — | `balm-neoforge-26.1.2-26.1.2.16.jar` |
@@ -504,7 +495,6 @@ xaeroworldmap
 | Effortless Building | `effortlessbuilding` | — | — | `effortlessbuilding-neoforge-26.1.2-4.3.jar` |
 | ElevatorMod | `elevatorid` | — | — | `elevatorid-neoforge-26.1.2-1.16.4.jar` |
 | End Remastered | `endrem` | — | — | `endrem-neoforge-26.1-6.2.0.jar` |
-| Eunomia | `eunomia` | `armor_hider` | — | `eunomia-neoforge-0.3.19-mc-26.1.0-2.jar` |
 | ExoConfig | `exoconfig` | `stellaris` | — | `ExoConfig-26.1.2-neoforge-0.3.6.jar` |
 | Explorer's Compass | `explorerscompass` | — | — | `ExplorersCompass-26.1-3.3.0-neoforge.jar` |
 | ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.3-neoforge.jar` |

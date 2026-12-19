@@ -118,6 +118,10 @@ file = "config/openpartiesandclaims-server.toml"
 hash = "c0d28daa496a6afaff737ce17f7cd8b31c2af07c688a60f9c69251604c99ba11"
 
 [[files]]
+file = "config/particlemuter.json"
+hash = "d7e57407c45f424442b951c142b66d0e4d1fba09f0e8076f831df906d16e3ce3"
+
+[[files]]
 file = "config/patchouli-client.toml"
 hash = "7857dac1cd8b9816e0b2a538849e0398049a565a0d92b6d151522c5a5111df75"
 
@@ -187,11 +191,6 @@ hash = "d42bfb7883cb0b03c8b391ff53ff077661774a0c8d430d58df74d68791e0ba09"
 metafile = true
 
 [[files]]
-file = "mods/appleskin.pw.toml"
-hash = "e2e26b6d9832cf8dd38b71af870931410fd80dea67e329e27b9b4d44cdcd1552"
-metafile = true
-
-[[files]]
 file = "mods/applied-energistics-2-wireless-terminals.pw.toml"
 hash = "9d4df7287e83166956bd2336d8617e31719ea57a014ba641f18842b6f2251010"
 metafile = true
@@ -204,11 +203,6 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "789c7cc3c9c494cd8172df80b4d94127a801907956e4ad4248748d86eedc747d"
-metafile = true
-
-[[files]]
-file = "mods/armor-hider.pw.toml"
-hash = "547ce4e52115ffb1d29895d014928a763c421546c32863d5fcfbb97864daf3bb"
 metafile = true
 
 [[files]]
@@ -324,11 +318,6 @@ metafile = true
 [[files]]
 file = "mods/entityculling.pw.toml"
 hash = "bb5a68fc193b650aa3ac9047795315554dea277231bedb4d5f76338c12723617"
-metafile = true
-
-[[files]]
-file = "mods/eunomia.pw.toml"
-hash = "679ea70e548372ac2bcdef58d7ba3b917a380d9c1c7f4f8625dd0f548942eb1d"
 metafile = true
 
 [[files]]
@@ -740,6 +729,11 @@ metafile = true
 file = "options.txt"
 hash = "f6772276ad6390abc0fb6468ed058f866cc87d7ab99d647e66c6bc0ab4a94887"
 preserve = true
+
+[[files]]
+file = "resourcepacks/invisible-armor-model.pw.toml"
+hash = "97a4ef5a40bc6d02392a8cdf2bae10bd46208e1914526adbe1184af513c949bc"
+metafile = true
 
 [[files]]
 file = "resourcepacks/pastoral.pw.toml"
