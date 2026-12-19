@@ -160,10 +160,32 @@ An Elven Portal Station in place of the core of Botania's portal frame also open
 
 `verify-pack alfheim_gate`, `alfheim_entry`, `elven_trades` and `gaia_guardian` cover the mana accounts, the checks, the trades and the loot of several players. `verify-space` makes the real round trip and barters in the Nether, since the GameTest server has no Alfheim.
 
+## Larger pools and jars
+
+| Block | Capacity | Made from |
+| --- | ---: | --- |
+| Large Mana Pool, 3×3 | 36,000,000 mana | Four Mana Pools, four Terrasteel and a block of Mana Diamond |
+| Laureril Mana Pool | 8,000,000 mana | A Mana Pool and eight Laureril plates |
+| Laureril Large Mana Pool, 3×3 | 288,000,000 mana | A Large Mana Pool and eight double Laureril plates |
+| Laureril Source Jar | 80,000 Source | A Source Jar and eight Laureril plates |
+| Laureril Large Source Jar, 3×3×3 | 8,640,000 Source | A Large Source Jar and eight double Laureril plates |
+
+- **Merging.** Large pools of the same kind merge when they line up in the 3×3 grid, without a limit. Clicking the side of a pool lines up the next one. The merged pool has one amount of mana, one color and one direction, taken from the largest pool that joins. Breaking any cell takes its whole 3×3 unit away, drops one pool and loses that unit's even share of the mana.
+- **Using.** Every cell takes bursts and gives mana like a native pool. A unit holds one spark, which moves nine times the native amount. Items in the pool charge or drain at 9,000 mana per tick. A catalyst works under the center of a unit.
+- **Infusing.** A large pool infuses nine items of a dropped stack per tick, the Laureril pool eight and the large Laureril pool 72.
+- **Jars.** Both work like Ars Nouveau's own, keep their Source when broken, and large jars stack only with their own kind.
+
+Upstream places a spark over several cells and mirrors it. One spark per unit moves the same amount here. The pools are written for Botania Revived and share no code with Botania GTO Edition.
+
+Generating and functional flowers that are part of a formed multiblock work once a second instead of every tick, as in GTOCore. This keeps the decorative flowers of a [Mana Garden](#larger-mana-machines) cheap. [One mixin](../core/src/main/java/dev/gtoceum/core/mixin/FlowerTickMixin.java) does this, because Botania has no hook for it.
+
+`verify-pack mana_pool_merging`, `mana_pool_working`, `source_jars` and `built_in_flowers` cover capacity, conservation, sparks, infusion, saved shares and flower timing.
+
 ### Left out on purpose
 
 - **Mana pipes**, by decision. Sparks, spreaders and Mana Distributors cover the same job.
-- **Stage 6:** Laureril mana pools and source jars.
+- **Botania's configuration** stays at its defaults, by decision.
+- **The old Laureril source jar**, which GTOCore keeps only for existing worlds.
 - **Replaced in this pack:** wireless, amplifier and ME mana hatches (use Mana Distributors and the [ME mana key](#ae2-mana-storage-and-processing)), the mana-powered assemblers, the Mana Heater (molten metal in an Advanced Heat Hatch) and the older Tesseract Generator.
 - **Other systems:** the Resonance Flower and its boost line, the Celestial Spire, the Primordial Reconstructor, Star Stone, the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie, the Manasteel wing, and the recipes that use Apotheosis gems, affixes or enchantment essences. Those include the three Hero fluids and the Alchemy Cauldron's Hero Medal; Extra Botany still gives the medal. Without the essences, one JSON recipe makes Heretical Mechanical Casings from enchanted books.
 - **Native recipes:** GTOCore's additions to Botania's and Ars Nouveau's own crafting blocks. Those mods keep their recipes as shipped, apart from the two native routes described above.
