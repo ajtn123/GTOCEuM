@@ -531,7 +531,7 @@ public final class MachinePortTest {
      * GregTech Modern 8's predicates cannot turn a previewed rotor holder, so the test turns each one until the
      * structure forms.
      */
-    private static void faceRotorHoldersOutward(GameTestHelper helper, MultiblockControllerMachine controller) {
+    public static void faceRotorHoldersOutward(GameTestHelper helper, MultiblockControllerMachine controller) {
         BlockPos center = controller.getBlockPos();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-4, -4, -4), center.offset(4, 4, 4))) {
             if (!(MetaMachine.getMachine(helper.getLevel(), pos) instanceof RotorHolderPartMachine holder)) continue;
@@ -3186,7 +3186,14 @@ public final class MachinePortTest {
 
     public static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
             MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs) {
-        return formPlaced(level, definition, posController, programmableInputs, null);
+        return formPlaced(level, definition, posController, programmableInputs, null, false);
+    }
+
+    /** As {@link #form}, with the structure's optional pieces. */
+    public static MultiblockControllerMachine formExtended(GameTestHelper helper, MultiblockMachineDefinition definition,
+                                                           BlockPos controllerPos) {
+        helper.setBlock(controllerPos, definition.getBlock());
+        return formPlaced(helper.getLevel(), definition, helper.absolutePos(controllerPos), false, null, true);
     }
 
     public static HPCAMachine formArray(GameTestHelper helper, BlockPos pos, OrbitalComputing.Pair components) {
@@ -3197,12 +3204,12 @@ public final class MachinePortTest {
                                         OrbitalComputing.Pair components) {
         var definition = GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get();
         level.setBlockAndUpdate(pos, definition.getBlock().defaultBlockState());
-        return (HPCAMachine) formPlaced(level, definition, pos, false, components);
+        return (HPCAMachine) formPlaced(level, definition, pos, false, components, false);
     }
 
     private static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
             MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs,
-            OrbitalComputing.Pair components) {
+            OrbitalComputing.Pair components, boolean extended) {
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(level, posController);
         if (controller == null) throw new IllegalStateException("The controller must place at " + posController);
         if (definition == MultiBlockD.NYARLATHOTEPS_TENTACLE.get() ||
@@ -3213,7 +3220,7 @@ public final class MachinePortTest {
         }
 
         var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
-        if ((definition == MultiBlockC.NEUTRON_VORTEX.get() || definition == MultiBlockA.MOLTEN_CORE.get() ||
+        if ((extended || definition == MultiBlockC.NEUTRON_VORTEX.get() || definition == MultiBlockA.MOLTEN_CORE.get() ||
                 definition == MultiBlockD.PCB_FACTORY.get() ||
                 definition == MultiBlockD.NANO_FORGE.get() || definition == MultiBlockD.PROCESSING_PLANT.get() ||
                 definition == MultiBlockF.COMPOUND_EXTREME_COOLING_UNIT.get() ||

@@ -5,11 +5,11 @@
 // Changes:
 // - Built on GregTech Modern 8's large combustion engine: its recipe modifier, lubricant, oxygen boost and display.
 //   GregTech's own combustion engines keep GregTech's class; this one serves GTOCore's large semi-fluid generator.
-// - Left out until structure modules are ported: the auxiliary combustion chamber extension.
 package dev.gtoceum.core.common.machine.multiblock.generator;
 
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.pattern.ParamKey;
+import dev.gtoceum.core.api.pattern.StructureModules;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -31,13 +31,13 @@ import org.jetbrains.annotations.Nullable;
 /**
  * GTOCore's large combustion engine. Its intakes take in the air of its dimension, as much as 8 buckets a second
  * into a 128 bucket tank that its recipes draw from, and it makes up to twice its tier's voltage, four times when
- * boosted with oxygen.
+ * boosted with oxygen. The auxiliary combustion chamber takes in three times the air and makes four times the power.
  */
 public class CombustionEngineMachine extends LargeCombustionEngineMachine implements IOwnRecipeModifier {
 
     public static final String EXTENSION_NAME = "gtoceum_core.multiblock.combustion_engine.extension";
     public static final String EXTENSION_DESC = "gtoceum_core.multiblock.combustion_engine.extension.desc";
-    /** The combustion chamber extension module. Structure modules are not ported yet, so no engine has it. */
+    /** The auxiliary combustion chamber. */
     public static final ParamKey EXTENSION = ParamKey.of(EXTENSION_NAME, EXTENSION_DESC);
 
     public static final int AIR_CAPACITY = 128000;
@@ -76,7 +76,7 @@ public class CombustionEngineMachine extends LargeCombustionEngineMachine implem
         if (isIntakeObstructed()) return;
         var air = AirIntake.air(level);
         if (air == null) return;
-        airTank.fillInternal(new FluidStack(air, AIR_PER_SECOND),
+        airTank.fillInternal(new FluidStack(air, isExtended() ? AIR_PER_SECOND * 3 : AIR_PER_SECOND),
                 net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
     }
 
@@ -96,9 +96,14 @@ public class CombustionEngineMachine extends LargeCombustionEngineMachine implem
         return false;
     }
 
+    public boolean isExtended() {
+        return StructureModules.has(this, EXTENSION_NAME);
+    }
+
     @Override
     public long getOverclockVoltage() {
-        return GTValues.V[getTier()] << (isBoosted() ? 2 : 1);
+        int shift = isExtended() ? 3 : 1;
+        return GTValues.V[getTier()] << (isBoosted() ? shift + 1 : shift);
     }
 
     @Override

@@ -18,6 +18,8 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
     private int completed;
     public LargeSteamCracker(BlockEntityCreationInfo info) { super(info, 16, 32, 1); }
 
+    @Override protected boolean canOverclock() { return true; }
+
     private int temperature() {
         for (var part : getParts()) if (part instanceof HeatHatchPartMachine heat) return heat.temperature();
         return 0;

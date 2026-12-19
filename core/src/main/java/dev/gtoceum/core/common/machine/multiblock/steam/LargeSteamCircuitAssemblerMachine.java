@@ -27,6 +27,8 @@ public final class LargeSteamCircuitAssemblerMachine extends BaseSteamMultiblock
 
     public LargeSteamCircuitAssemblerMachine(BlockEntityCreationInfo info) { super(info, 4, 128, 1); }
 
+    @Override protected boolean canOverclock() { return true; }
+
     public boolean engrave() {
         for (var part : getParts()) {
             if (!(part instanceof ItemBusPartMachine bus) || bus.getInventory().getHandlerIO() == IO.OUT) continue;

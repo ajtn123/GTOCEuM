@@ -486,6 +486,10 @@ gtoceum_core:
     recorded: "Recorded %s"
     unavailable: "Check the team, active recipe, structure and data stick"
   machine:
+    steam_parallel_machine:
+      oc: "Each overclock halves the time and takes four times the steam"
+      oc_amount: "Overclocks"
+      oc_unavailable: "Needs a large steam input hatch. The better the hatch, the more overclocks"
     elf_exchange:
       tooltip:
         "0": "Trades with the elves in bulk. Takes a Parallel Hatch. Does not overclock"

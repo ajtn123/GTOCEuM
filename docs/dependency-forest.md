@@ -6,7 +6,7 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Last runtime snapshot `10ab95b6eba6`, updated for the CozyUI Modern dependency from its manifest. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
+Pack index `d2c1f170104c`. Regenerate with `python scripts/dev/dependency_forest.py` after `./dev.ps1 verify-pack` and `./dev.ps1 verify-logins`.
 
 ## Client forest
 
@@ -195,8 +195,8 @@ xaeroworldmap
 | AE2 Import Export Card | `ae2importexportcard` | — | `curios` | `ae2importexportcard-26.1.2-2.3.1.jar` |
 | AE2 Toggleable View Cell | `ae2_toggleable_view_cell` | — | — | `AE2ToggleableViewCell-26.1-1.0.1.jar` |
 | AE2NetworkAnalyzer | `ae2netanalyser` | — | — | `AE2NetworkAnalyzer-26.1-1.0.1-neoforge.jar` |
-| AE2WTLib | `ae2wtlib` | — | `curios` | `ae2wtlib-26.1.3-beta.jar` |
-| AE2WTLib API | `ae2wtlib_api` | `ae2wtlib`, `extendedae` | — | `ae2wtlib-26.1.3-beta.jar > de.mari_023.ae2wtlib_api-26.1.3-beta.jar` |
+| AE2WTLib | `ae2wtlib` | — | `curios` | `ae2wtlib-26.1.4-beta.jar` |
+| AE2WTLib API | `ae2wtlib_api` | `ae2wtlib`, `extendedae` | — | `ae2wtlib-26.1.4-beta.jar > de.mari_023.ae2wtlib_api-26.1.4-beta.jar` |
 | AI-Improvements | `aiimprovements` | — | — | `AI-Improvements-26.1.1-0.5.4.jar` |
 | Apollib | `apollib` | — | — | `lithostitched-1.8.1-neoforge-26.1.jar > apollib-1.2.0-neoforge-26.1.jar` |
 | Apotheosis | `apotheosis` | — | `apothic_enchanting`, `apothic_spawners`, `patchouli` | `Apotheosis-26.1.2-9.1.0.jar` |
@@ -210,15 +210,15 @@ xaeroworldmap
 | Ars Nouveau GTO Edition | `ars_nouveau` | — | `ae2`, `patchouli` | `ars_nouveau-26.1.2-5.4.1+mc26.1.2-gto.jar` |
 | Athena | `athena` | — | — | `athena-4.7.3.jar` |
 | AttributeFix | `attributefix` | — | — | `AttributeFix-neoforge-MC26.1.2-26.1.2.3.jar` |
-| BadOptimizations | `badoptimizations` | — | — | `BadOptimizations-3.0.1-26.1-4.jar` |
+| BadOptimizations | `badoptimizations` | — | — | `BadOptimizations-3.0.2-26.1-4.jar` |
 | Balm | `balm` | `clienttweaks`, `craftingtweaks`, `defaultoptions`, `inventoryessentials` | — | `balm-neoforge-26.1.2-26.1.2.16.jar` |
 | BetterF3 | `betterf3` | — | — | `BetterF3-18.0.2-NeoForge-26.1.jar` |
 | Bilingual Tooltips | `bilingualtooltips` | — | — | `bilingualtooltips-26.1.2-1.0.1.jar` |
-| Botania Revived | `botania` | `extrabotany`, `masterfulbotany` | `curios`, `jade`, `jei`, `sodium` | `Botania-Revived-26.1.2-2.0.2-NeoForge.jar` |
+| Botania Revived | `botania` | `extrabotany`, `masterfulbotany` | `curios`, `jade`, `jei`, `sodium` | `Botania-Revived-26.1.2-3.0.8-NeoForge.jar` |
 | Client Tweaks | `clienttweaks` | — | — | `clienttweaks-neoforge-26.1.2-26.1.2.9.jar` |
-| Cloth Config v26.1 API | `cloth_config` | `betterf3`, `bilingualtooltips`, `soundcontrol` | — | `cloth-config-26.1.154.jar` |
+| Cloth Config v26.1 API | `cloth_config` | `betterf3`, `bilingualtooltips`, `soundcontrol` | — | `cloth-config-26.1.170.jar` |
 | Clumps | `clumps` | — | — | `Clumps-neoforge-26.1.2-26.1.2.1.jar` |
-| Collective | `collective` | — | — | `collective-26.1.2-8.88.jar` |
+| Collective | `collective` | — | — | `collective-26.1.2-9.3.jar` |
 | conditional mixin | `conditional_mixin` | — | — | `moreculling-neoforge-26.1.2-1.7.4.jar > conditional-mixin-neoforge-0.6.3.jar` |
 | Controlling | `controlling` | — | — | `Controlling-neoforge-26.1.2-26.1.2.7.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
@@ -226,7 +226,7 @@ xaeroworldmap
 | Crafting Tweaks | `craftingtweaks` | — | — | `craftingtweaks-neoforge-26.1.2-26.1.2.4.jar` |
 | CreativeCore | `creativecore` | `solonion` | — | `CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar` |
 | Cryonic Config | `cryonicconfig` | — | — | `cryonicconfig-neoforge-1.0.0+mc26.1.2.jar` |
-| Curios API | `curios` | `ars_nouveau`, `extrabotany`, `masterfulbotany` | — | `curios-neoforge-15.0.0+26.1.2.jar` |
+| Curios API | `curios` | `ars_nouveau`, `extrabotany`, `masterfulbotany` | — | `curios-neoforge-15.0.1+26.1.2.jar` |
 | Default Options | `defaultoptions` | — | — | `defaultoptions-neoforge-26.1.2-26.1.2.2.jar` |
 | Dynamic FPS | `dynamic_fps` | — | — | `dynamic-fps-3.11.7+minecraft-26.1.0-neoforge.jar` |
 | Dynamic FPS Common | `dynamic_fps_common` | — | — | `dynamic-fps-3.11.7+minecraft-26.1.0-neoforge.jar > net.lostluma.dynamic-fps-3.11.7+minecraft-26.1.0-common.jar` |
@@ -234,11 +234,11 @@ xaeroworldmap
 | Effortless Building | `effortlessbuilding` | — | — | `effortlessbuilding-neoforge-26.1.2-4.3.jar` |
 | ElevatorMod | `elevatorid` | — | — | `elevatorid-neoforge-26.1.2-1.16.4.jar` |
 | End Remastered | `endrem` | — | — | `endrem-neoforge-26.1-6.2.0.jar` |
-| EntityCulling | `entityculling` | — | — | `entityculling-neoforge-1.12.2-mc26.1.2.jar` |
+| EntityCulling | `entityculling` | — | — | `entityculling-neoforge-1.12.3-mc26.1.2.jar` |
 | Eunomia | `eunomia` | `armor_hider` | — | `eunomia-neoforge-0.3.19-mc-26.1.0-2.jar` |
 | ExoConfig | `exoconfig` | `stellaris` | — | `ExoConfig-26.1.2-neoforge-0.3.6.jar` |
 | Explorer's Compass | `explorerscompass` | — | — | `ExplorersCompass-26.1-3.3.0-neoforge.jar` |
-| ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.1-neoforge.jar` |
+| ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.3-neoforge.jar` |
 | Extra Botany Revived | `extrabotany` | — | `jei` | `ExtraBotany-26.1.2-1.0.4-NeoForge.jar` |
 | Factory Blocks | `factory_blocks` | — | — | `factory_blocks-neoforge-1.4.2+mc26.1.2.jar` |
 | Farmer's Delight Neoforged | `farmersdelight` | — | — | `FarmersDelight-Neoforged-MC26.1.2-FD1.3.4-3.jar` |
@@ -248,40 +248,40 @@ xaeroworldmap
 | Ferrite Core | `ferritecore` | — | — | `ferritecore-9.0.0-neoforge.jar` |
 | FindMe | `findme` | — | — | `findme-4.0.0-neoforge.jar` |
 | FlickerFix | `flickerfix` | — | — | `flickerfix-26.1-7.0.0.jar` |
-| FTB Backups 3 | `ftbbackups3` | — | — | `ftb-backups-3-26.1.2.3.jar` |
+| FTB Backups 3 | `ftbbackups3` | — | — | `ftb-backups-3-26.1.2.4.jar` |
 | FTB Essentials | `ftbessentials` | — | — | `ftb-essentials-neoforge-26.1.2.5.jar` |
 | FTB Filter System | `ftbfiltersystem` | — | `jei` | `ftb-filter-system-neoforge-26.1.2.3.jar` |
-| FTB Library | `ftblibrary` | `ftbbackups3`, `ftbessentials`, `ftbfiltersystem`, `ftbquests`, `ftbteams`, `ftbultimine`, `ftbxmodcompat` | `ftbxmodcompat` | `ftb-library-neoforge-26.1.2.12.jar` |
+| FTB Library | `ftblibrary` | `ftbbackups3`, `ftbessentials`, `ftbfiltersystem`, `ftbquests`, `ftbteams`, `ftbultimine`, `ftbxmodcompat` | `ftbxmodcompat` | `ftb-library-neoforge-26.1.2.13.jar` |
 | FTB Quests | `ftbquests` | — | `ftbxmodcompat` | `ftb-quests-neoforge-26.1.2.10.jar` |
 | FTB Teams | `ftbteams` | `ftbquests` | — | `ftb-teams-neoforge-26.1.2.5.jar` |
 | FTB Ultimine | `ftbultimine` | — | — | `ftb-ultimine-neoforge-26.1.2.7.jar` |
 | FTB XMod Compat | `ftbxmodcompat` | — | `ftbquests`, `jei` | `ftb-xmod-compat-neoforge-26.1.2.6.jar` |
 | Functional Storage | `functionalstorage` | — | — | `functionalstorage-26.1.2-1.6.6.jar` |
-| Fusion | `fusion` | `rechiseled` | — | `fusion-1.3.17-neoforge-mc26.1.jar` |
+| Fusion | `fusion` | `rechiseled` | — | `fusion-1.3.18-neoforge-mc26.1.jar` |
 | GeckoLib 5 | `geckolib` | `ars_nouveau` | — | `geckolib-neoforge-26.1.2-5.5.3.jar` |
 | Global Packs | `globalpacks` | — | — | `globalpacks-neoforge-26.1-26.1.0.jar` |
 | Glodium | `glodium` | `ae2netanalyser`, `extendedae` | — | `Glodium-26.1-1.2-neoforge.jar` |
-| Gnetum | `gnetum` | — | — | `Gnetum-4.6.5+26.1.2-neoforge.jar` |
+| Gnetum | `gnetum` | — | — | `Gnetum-4.7.0+26.1.2-neoforge.jar` |
 | GregTech | `gtceu` | `gtoceum_core` | `jade`, `jei` | `gtceu-26.1.2-8.0.0.jar` |
 | GTOCEuM Core | `gtoceum_core` | — | `ae2` | `core` |
 | GTOCEuM Lib | `gtoceum_lib` | — | — | `gtoceum-lib-0.1.0-dev.jar` |
 | GuideME | `guideme` | `ae2`, `extendedae` | — | `guideme-26.1.17-beta.jar` |
-| ImmediatelyFast | `immediatelyfast` | — | — | `ImmediatelyFast-NeoForge-1.15.3+26.1.jar` |
+| ImmediatelyFast | `immediatelyfast` | — | — | `ImmediatelyFast-NeoForge-1.15.4+26.1.jar` |
 | Inventory Essentials | `inventoryessentials` | — | — | `inventoryessentials-neoforge-26.1.2-26.1.2.8.jar` |
 | Inventory Tweaks Refoxed | `invtweaks` | — | — | `invtweaks-26.1.2-1.4.0.jar` |
 | Iris | `iris` | — | — | `iris-neoforge-1.11.4+mc26.1.2.jar` |
 | Jade | `jade` | — | — | `Jade-mc26.1-NeoForge-26.1.12.jar` |
-| Just Enough Characters | `jecharacters` | — | — | `jecharacters-26.1.2-neoforge-4.6.9.jar` |
+| Just Enough Characters | `jecharacters` | — | — | `jecharacters-26.1.2-neoforge-5.1.0.jar` |
 | Just Enough Items | `jei` | — | — | `jei-26.1.2-neoforge-29.54.0.123.jar` |
-| Kotlin For Forge | `kotlinforforge` | — | — | `kotlinforforge-6.5.0-all.jar > thedarkcolour.kffmod-neoforge-6.5.0.jar` |
+| Kotlin For Forge | `kotlinforforge` | — | — | `kotlinforforge-6.6.0-all.jar > thedarkcolour.kffmod-neoforge-6.6.0.jar` |
 | KumaAPI | `kuma_api` | — | — | `balm-neoforge-26.1.2-26.1.2.16.jar > kuma-api-neoforge-26.1.2.4.jar` |
 | LibX | `libx` | `masterfulbotany` | — | `LibX-26.1.2-7.0.8.jar` |
 | Lithium | `lithium` | — | — | `lithium-neoforge-0.24.7+mc26.1.2.jar` |
 | Lithostitched | `lithostitched` | `terralith` | — | `lithostitched-1.8.1-neoforge-26.1.jar` |
-| LowDragLib2 | `ldlib2` | — | `jei` | `ldlib2-neoforge-26.1-26.1.2.47.jar` |
+| LowDragLib2 | `ldlib2` | — | `jei` | `ldlib2-neoforge-26.1-26.1.2.51.jar` |
 | Masterful Botany | `masterfulbotany` | — | `jei` | `MasterfulBotany-26.1.2-1.0.3-NeoForge.jar` |
 | ME Requester | `merequester` | — | `ae2wtlib` | `merequester-neoforge-26.1.2-1.5.2.jar` |
-| MezzConfig | `mezz_config` | `jei` | — | `mezz_config-26.1.2-neoforge-0.7.1-standalone.jar > mezz_config-26.1.2-neoforge-0.7.1.jar` |
+| MezzConfig | `mezz_config` | `jei` | — | `mezz_config-26.1.2-neoforge-0.7.5-standalone.jar > mezz_config-26.1.2-neoforge-0.7.5.jar` |
 | Modern UI | `modernui` | `cozyui_modern` | — | `ModernUI-NeoForge-26.1.2-3.13.0.5-universal.jar` |
 | ModernFix | `modernfix` | — | `jei` | `modernfix-neoforge-5.27.27+mc26.1.2.jar` |
 | ModularUI | `modularui` | — | `curios`, `jei` | `gtceu-26.1.2-8.0.0.jar > modularui-mc26.1.2-3.3.1.jar` |
@@ -299,7 +299,7 @@ xaeroworldmap
 | Potentials | `potentials` | `stellaris` | — | `potentials-neoforge-26.1.2-0.11.2.jar` |
 | PrickleMC | `prickle` | `attributefix` | — | `PrickleMC-neoforge-MC26.1.2-26.1.2.6.jar` |
 | Puzzles Lib | `puzzleslib` | `overflowingbars` | — | `puzzleslib-v26.1.16-mc26.1.x+neoforge.jar` |
-| Rechiseled | `rechiseled` | `rechiseledae` | — | `rechiseled-1.2.6-neoforge-mc26.1.jar` |
+| Rechiseled | `rechiseled` | `rechiseledae` | `curios` | `rechiseled-1.3.0-neoforge-mc26.1.jar` |
 | Rechiseled: Applied Energistics 2 | `rechiseledae` | — | — | `rechiseledae-1.0.1-neoforge-mc26.1.jar` |
 | Resourceful Lib | `resourcefullib` | — | — | `ResourcefulLib-4.0.2.jar` |
 | Resourcefulconfig | `resourcefulconfig` | `structure_layout_optimizer` | — | `ResourcefulConfig-4.0.1.jar` |
@@ -308,21 +308,21 @@ xaeroworldmap
 | Sky Aesthetics | `sky_aesthetics` | `stellaris` | — | `sky_aesthetics-neoforge-2.2.0.jar` |
 | Sodium | `sodium` | `iris` | — | `sodium-neoforge-0.9.2+mc26.1.2.jar > net.caffeinemc.sodium-neoforge-0.9.2+mc26.1.2-mod.jar` |
 | SoundControl | `soundcontrol` | — | — | `soundcontrol-1.2-26.1-neoforge.jar` |
-| spark | `spark` | — | — | `spark-1.10.187-neoforge.jar` |
+| spark | `spark` | — | — | `spark-1.10.199-neoforge.jar` |
 | Spice of Life Onion | `solonion` | — | — | `Spice of Life Onion_NEOFORGE_v1.5.6_mc26.1.2.jar` |
 | Spice of Life: Carrot Edition | `solcarrot` | — | — | `solcarrot-26.1-1.19.0.jar` |
 | Stellaris | `stellaris` | `stellaris_far_orbits` | `jade`, `jei` | `stellaris-26.1.2-neoforge-2.0.11.jar` |
 | Stellaris: Far Orbits | `stellaris_far_orbits` | — | — | `stellaris-far-orbits-0.1.0-dev.jar` |
 | Structure Layout Optimizer | `structure_layout_optimizer` | — | — | `structure_layout_optimizer-1.1.5+26.1-neoforge.jar` |
 | SuperMartijn642's Config Library | `supermartijn642configlib` | `rechiseled` | — | `supermartijn642configlib-1.1.8-neoforge-mc26.1.jar` |
-| SuperMartijn642's Core Lib | `supermartijn642corelib` | `rechiseled`, `rechiseledae` | — | `supermartijn642corelib-1.1.26b-neoforge-mc26.1.jar` |
-| Terralith | `terralith` | — | — | `Terralith_26.1_v2.6.1_Neoforge.jar` |
-| Titanium | `titanium` | `functionalstorage` | — | `titanium-26.1.2-4.0.18.jar` |
+| SuperMartijn642's Core Lib | `supermartijn642corelib` | `rechiseled`, `rechiseledae` | — | `supermartijn642corelib-1.1.29-neoforge-mc26.1.jar` |
+| Terralith | `terralith` | — | — | `Terralith_26.1_v2.6.2_Neoforge.jar` |
+| Titanium | `titanium` | `functionalstorage` | — | `titanium-26.1.2-4.0.19.jar` |
 | Toast Control | `toastcontrol` | — | — | `ToastControl-26.1.2-10.0.0.jar` |
 | Tool Belt | `toolbelt` | — | — | `ToolBelt-26.1.2-2.9.5.jar` |
-| TRansition | `transition` | — | — | `entityculling-neoforge-1.12.2-mc26.1.2.jar > TRansition-1.0.28-26.1.2-neoforge-SNAPSHOT.jar` |
-| TRender | `trender` | — | — | `entityculling-neoforge-1.12.2-mc26.1.2.jar > TRender-1.0.17-26.1.2-neoforge-SNAPSHOT.jar` |
-| World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.5.0-neoforge-26.1.2.jar` |
+| TRansition | `transition` | — | — | `entityculling-neoforge-1.12.3-mc26.1.2.jar > TRansition-1.0.29-26.1.2-neoforge-SNAPSHOT.jar` |
+| TRender | `trender` | — | — | `entityculling-neoforge-1.12.3-mc26.1.2.jar > TRender-1.0.18-26.1.2-neoforge-SNAPSHOT.jar` |
+| World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.7.1-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
 | XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
@@ -477,8 +477,8 @@ xaeroworldmap
 | AE2 Import Export Card | `ae2importexportcard` | — | `curios` | `ae2importexportcard-26.1.2-2.3.1.jar` |
 | AE2 Toggleable View Cell | `ae2_toggleable_view_cell` | — | — | `AE2ToggleableViewCell-26.1-1.0.1.jar` |
 | AE2NetworkAnalyzer | `ae2netanalyser` | — | — | `AE2NetworkAnalyzer-26.1-1.0.1-neoforge.jar` |
-| AE2WTLib | `ae2wtlib` | — | `curios` | `ae2wtlib-26.1.3-beta.jar` |
-| AE2WTLib API | `ae2wtlib_api` | `ae2wtlib`, `extendedae` | — | `ae2wtlib-26.1.3-beta.jar > de.mari_023.ae2wtlib_api-26.1.3-beta.jar` |
+| AE2WTLib | `ae2wtlib` | — | `curios` | `ae2wtlib-26.1.4-beta.jar` |
+| AE2WTLib API | `ae2wtlib_api` | `ae2wtlib`, `extendedae` | — | `ae2wtlib-26.1.4-beta.jar > de.mari_023.ae2wtlib_api-26.1.4-beta.jar` |
 | AI-Improvements | `aiimprovements` | — | — | `AI-Improvements-26.1.1-0.5.4.jar` |
 | Apollib | `apollib` | — | — | `lithostitched-1.8.1-neoforge-26.1.jar > apollib-1.2.0-neoforge-26.1.jar` |
 | Apotheosis | `apotheosis` | — | `apothic_enchanting`, `apothic_spawners`, `patchouli` | `Apotheosis-26.1.2-9.1.0.jar` |
@@ -491,15 +491,15 @@ xaeroworldmap
 | Ars Nouveau GTO Edition | `ars_nouveau` | — | `ae2`, `patchouli` | `ars_nouveau-26.1.2-5.4.1+mc26.1.2-gto.jar` |
 | AttributeFix | `attributefix` | — | — | `AttributeFix-neoforge-MC26.1.2-26.1.2.3.jar` |
 | Balm | `balm` | `craftingtweaks`, `inventoryessentials` | — | `balm-neoforge-26.1.2-26.1.2.16.jar` |
-| Botania Revived | `botania` | `extrabotany`, `masterfulbotany` | `curios`, `jade` | `Botania-Revived-26.1.2-2.0.2-NeoForge.jar` |
-| Cloth Config v26.1 API | `cloth_config` | — | — | `cloth-config-26.1.154.jar` |
+| Botania Revived | `botania` | `extrabotany`, `masterfulbotany` | `curios`, `jade` | `Botania-Revived-26.1.2-3.0.8-NeoForge.jar` |
+| Cloth Config v26.1 API | `cloth_config` | — | — | `cloth-config-26.1.170.jar` |
 | Clumps | `clumps` | — | — | `Clumps-neoforge-26.1.2-26.1.2.1.jar` |
-| Collective | `collective` | — | — | `collective-26.1.2-8.88.jar` |
+| Collective | `collective` | — | — | `collective-26.1.2-9.3.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
 | Crafting Tweaks | `craftingtweaks` | — | — | `craftingtweaks-neoforge-26.1.2-26.1.2.4.jar` |
 | CreativeCore | `creativecore` | `solonion` | — | `CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar` |
 | Cryonic Config | `cryonicconfig` | — | — | `cryonicconfig-neoforge-1.0.0+mc26.1.2.jar` |
-| Curios API | `curios` | `ars_nouveau`, `extrabotany`, `masterfulbotany` | — | `curios-neoforge-15.0.0+26.1.2.jar` |
+| Curios API | `curios` | `ars_nouveau`, `extrabotany`, `masterfulbotany` | — | `curios-neoforge-15.0.1+26.1.2.jar` |
 | Easy Villagers | `easy_villagers` | — | `jade`, `jei` | `easy-villagers-neoforge-1.1.49+26.1.2.jar` |
 | Effortless Building | `effortlessbuilding` | — | — | `effortlessbuilding-neoforge-26.1.2-4.3.jar` |
 | ElevatorMod | `elevatorid` | — | — | `elevatorid-neoforge-26.1.2-1.16.4.jar` |
@@ -507,7 +507,7 @@ xaeroworldmap
 | Eunomia | `eunomia` | `armor_hider` | — | `eunomia-neoforge-0.3.19-mc-26.1.0-2.jar` |
 | ExoConfig | `exoconfig` | `stellaris` | — | `ExoConfig-26.1.2-neoforge-0.3.6.jar` |
 | Explorer's Compass | `explorerscompass` | — | — | `ExplorersCompass-26.1-3.3.0-neoforge.jar` |
-| ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.1-neoforge.jar` |
+| ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.3-neoforge.jar` |
 | Extra Botany Revived | `extrabotany` | — | `jei` | `ExtraBotany-26.1.2-1.0.4-NeoForge.jar` |
 | Factory Blocks | `factory_blocks` | — | — | `factory_blocks-neoforge-1.4.2+mc26.1.2.jar` |
 | Farmer's Delight Neoforged | `farmersdelight` | — | — | `FarmersDelight-Neoforged-MC26.1.2-FD1.3.4-3.jar` |
@@ -516,10 +516,10 @@ xaeroworldmap
 | FastFurnace | `fastfurnace` | — | — | `FastFurnace-26.1.2-10.0.0.jar` |
 | Ferrite Core | `ferritecore` | — | — | `ferritecore-9.0.0-neoforge.jar` |
 | FindMe | `findme` | — | — | `findme-4.0.0-neoforge.jar` |
-| FTB Backups 3 | `ftbbackups3` | — | — | `ftb-backups-3-26.1.2.3.jar` |
+| FTB Backups 3 | `ftbbackups3` | — | — | `ftb-backups-3-26.1.2.4.jar` |
 | FTB Essentials | `ftbessentials` | — | — | `ftb-essentials-neoforge-26.1.2.5.jar` |
 | FTB Filter System | `ftbfiltersystem` | — | `jei` | `ftb-filter-system-neoforge-26.1.2.3.jar` |
-| FTB Library | `ftblibrary` | `ftbbackups3`, `ftbessentials`, `ftbfiltersystem`, `ftbquests`, `ftbteams`, `ftbultimine`, `ftbxmodcompat` | `ftbxmodcompat` | `ftb-library-neoforge-26.1.2.12.jar` |
+| FTB Library | `ftblibrary` | `ftbbackups3`, `ftbessentials`, `ftbfiltersystem`, `ftbquests`, `ftbteams`, `ftbultimine`, `ftbxmodcompat` | `ftbxmodcompat` | `ftb-library-neoforge-26.1.2.13.jar` |
 | FTB Quests | `ftbquests` | — | `ftbxmodcompat` | `ftb-quests-neoforge-26.1.2.10.jar` |
 | FTB Teams | `ftbteams` | `ftbquests` | — | `ftb-teams-neoforge-26.1.2.5.jar` |
 | FTB Ultimine | `ftbultimine` | — | — | `ftb-ultimine-neoforge-26.1.2.7.jar` |
@@ -536,15 +536,15 @@ xaeroworldmap
 | Inventory Tweaks Refoxed | `invtweaks` | — | — | `invtweaks-26.1.2-1.4.0.jar` |
 | Jade | `jade` | — | — | `Jade-mc26.1-NeoForge-26.1.12.jar` |
 | Just Enough Items | `jei` | — | — | `jei-26.1.2-neoforge-29.54.0.123.jar` |
-| Kotlin For Forge | `kotlinforforge` | — | — | `kotlinforforge-6.5.0-all.jar > thedarkcolour.kffmod-neoforge-6.5.0.jar` |
+| Kotlin For Forge | `kotlinforforge` | — | — | `kotlinforforge-6.6.0-all.jar > thedarkcolour.kffmod-neoforge-6.6.0.jar` |
 | KumaAPI | `kuma_api` | — | — | `balm-neoforge-26.1.2-26.1.2.16.jar > kuma-api-neoforge-26.1.2.4.jar` |
 | LibX | `libx` | `masterfulbotany` | — | `LibX-26.1.2-7.0.8.jar` |
 | Lithium | `lithium` | — | — | `lithium-neoforge-0.24.7+mc26.1.2.jar` |
 | Lithostitched | `lithostitched` | `terralith` | — | `lithostitched-1.8.1-neoforge-26.1.jar` |
-| LowDragLib2 | `ldlib2` | — | — | `ldlib2-neoforge-26.1-26.1.2.47.jar` |
+| LowDragLib2 | `ldlib2` | — | — | `ldlib2-neoforge-26.1-26.1.2.51.jar` |
 | Masterful Botany | `masterfulbotany` | — | — | `MasterfulBotany-26.1.2-1.0.3-NeoForge.jar` |
 | ME Requester | `merequester` | — | `ae2wtlib` | `merequester-neoforge-26.1.2-1.5.2.jar` |
-| MezzConfig | `mezz_config` | `jei` | — | `mezz_config-26.1.2-neoforge-0.7.1-standalone.jar > mezz_config-26.1.2-neoforge-0.7.1.jar` |
+| MezzConfig | `mezz_config` | `jei` | — | `mezz_config-26.1.2-neoforge-0.7.5-standalone.jar > mezz_config-26.1.2-neoforge-0.7.5.jar` |
 | ModernFix | `modernfix` | — | — | `modernfix-neoforge-5.27.27+mc26.1.2.jar` |
 | ModularUI | `modularui` | — | `curios`, `jei` | `gtceu-26.1.2-8.0.0.jar > modularui-mc26.1.2-3.3.1.jar` |
 | NaNny | `nanny` | — | — | `nanny-1.0.1.jar` |
@@ -556,23 +556,23 @@ xaeroworldmap
 | Potentials | `potentials` | `stellaris` | — | `potentials-neoforge-26.1.2-0.11.2.jar` |
 | PrickleMC | `prickle` | `attributefix` | — | `PrickleMC-neoforge-MC26.1.2-26.1.2.6.jar` |
 | Puzzles Lib | `puzzleslib` | — | — | `puzzleslib-v26.1.16-mc26.1.x+neoforge.jar` |
-| Rechiseled | `rechiseled` | `rechiseledae` | — | `rechiseled-1.2.6-neoforge-mc26.1.jar` |
+| Rechiseled | `rechiseled` | `rechiseledae` | `curios` | `rechiseled-1.3.0-neoforge-mc26.1.jar` |
 | Rechiseled: Applied Energistics 2 | `rechiseledae` | — | — | `rechiseledae-1.0.1-neoforge-mc26.1.jar` |
 | Resourceful Lib | `resourcefullib` | — | — | `ResourcefulLib-4.0.2.jar` |
 | Resourcefulconfig | `resourcefulconfig` | `structure_layout_optimizer` | — | `ResourcefulConfig-4.0.1.jar` |
 | Sky Aesthetics | `sky_aesthetics` | `stellaris` | — | `sky_aesthetics-neoforge-2.2.0.jar` |
-| spark | `spark` | — | — | `spark-1.10.187-neoforge.jar` |
+| spark | `spark` | — | — | `spark-1.10.199-neoforge.jar` |
 | Spice of Life Onion | `solonion` | — | — | `Spice of Life Onion_NEOFORGE_v1.5.6_mc26.1.2.jar` |
 | Spice of Life: Carrot Edition | `solcarrot` | — | — | `solcarrot-26.1-1.19.0.jar` |
 | Stellaris | `stellaris` | `stellaris_far_orbits` | `jade`, `jei` | `stellaris-26.1.2-neoforge-2.0.11.jar` |
 | Stellaris: Far Orbits | `stellaris_far_orbits` | — | — | `stellaris-far-orbits-0.1.0-dev.jar` |
 | Structure Layout Optimizer | `structure_layout_optimizer` | — | — | `structure_layout_optimizer-1.1.5+26.1-neoforge.jar` |
 | SuperMartijn642's Config Library | `supermartijn642configlib` | `rechiseled` | — | `supermartijn642configlib-1.1.8-neoforge-mc26.1.jar` |
-| SuperMartijn642's Core Lib | `supermartijn642corelib` | `rechiseled`, `rechiseledae` | — | `supermartijn642corelib-1.1.26b-neoforge-mc26.1.jar` |
-| Terralith | `terralith` | — | — | `Terralith_26.1_v2.6.1_Neoforge.jar` |
-| Titanium | `titanium` | `functionalstorage` | — | `titanium-26.1.2-4.0.18.jar` |
+| SuperMartijn642's Core Lib | `supermartijn642corelib` | `rechiseled`, `rechiseledae` | — | `supermartijn642corelib-1.1.29-neoforge-mc26.1.jar` |
+| Terralith | `terralith` | — | — | `Terralith_26.1_v2.6.2_Neoforge.jar` |
+| Titanium | `titanium` | `functionalstorage` | — | `titanium-26.1.2-4.0.19.jar` |
 | Tool Belt | `toolbelt` | — | — | `ToolBelt-26.1.2-2.9.5.jar` |
-| World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.5.0-neoforge-26.1.2.jar` |
+| World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.7.1-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
 | XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |

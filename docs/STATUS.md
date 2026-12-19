@@ -60,6 +60,8 @@ Standalone core, the stable staged pack and the Stellaris 2.1 development profil
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
+The pack's mods are [up to date](UPSTREAM.md#pack-mods) as of December 19, 2026, apart from Sodium. Turbine and combustion engine extensions and the overclocks of [large steam machines](core-port.md) now work, and machines form with high-pressure and supercritical steam hatches. A structure with optional pieces now forms after a fix to any of its blocks. Standalone and both staged suites passed 163 GameTests, the fork's suite passed 252, and the client logins passed. The staged packs held 11,881 stable and 11,884 Stellaris-dev recipe IDs.
+
 ## Remaining work across the project
 
 The [utility machines](machine-coverage.md#utilities) include the monitor, timer, persistent crafting grid, the ME teleportation endpoint, drawer storage and charger. Use an ME connection to charge items in other GT machines. Disconnecting it stops the transfer, even when both grids belong to the same player.

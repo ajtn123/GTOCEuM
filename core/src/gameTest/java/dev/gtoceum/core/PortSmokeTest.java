@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import dev.gtoceum.core.common.machine.multiblock.GeneratorSteamTest;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
@@ -129,6 +131,9 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("boiler_heat"), named(RemainingContentTest::boiler));
             tests.register(GtoceumCore.id("remaining_recipes"), named(RemainingContentTest::recipes));
             tests.register(GtoceumCore.id("recipe_slots"), named(RemainingContentTest::slots));
+            tests.register(GtoceumCore.id("extended_turbine"), named(GeneratorSteamTest::turbine));
+            tests.register(GtoceumCore.id("extended_engine"), named(GeneratorSteamTest::engine));
+            tests.register(GtoceumCore.id("steam_overclocks"), named(GeneratorSteamTest::steam));
             tests.register(GtoceumCore.id("alfheim_ores"), packOnly(dev.gtoceum.core.api.space.AlfheimOresTest::check));
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {
                 if (Boolean.getBoolean("gtoceum.smoke.reload")) WellOfWisdomTest.check(helper);

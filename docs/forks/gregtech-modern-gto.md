@@ -179,6 +179,8 @@ The commit hashes point to where to read GTO's behavior. Search the history for 
 
 Add the extension points the core port needs, such as recipe modifiers, recipe handler search, machine traits and multiblock part hooks, as the core's systems are ported. Keep them small and documented, and do not recreate GTO's API names.
 
+- `SteamParallelMultiblockMachine.createSteamEnergy` lets a steam multiblock run on another steam, at another rate. Core's large steam hatches use it: without it, a machine with a high-pressure or supercritical hatch does not form.
+
 ### 4. Screens (done)
 
 The step 2 controls need no new screens: the switches are buttons on the machine screens, and covers and filters already have ModularUI screens in GregTech Modern 8. GTO's convenience views are ported as below. Each was checked in a live client, and all GameTests passed (241 at the time).

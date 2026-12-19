@@ -2,9 +2,12 @@
 package dev.gtoceum.core.api.pattern;
 
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
+import com.gregtechceu.gtceu.api.multiblock.error.PatternError;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.PatternState;
+import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -74,19 +77,32 @@ public final class OptionalPattern extends BlockPattern {
         if (joined != null) result.add(new Layout(joined, Set.copyOf(keys)));
     }
 
+    /**
+     * A match leaves the cache with the cells of the layout that matched, which is where the machine finds its parts.
+     * Otherwise it keeps every cell looked at, so that a change to any of them has the structure checked again.
+     */
     @Override
     public boolean checkPatternAt(Level level, PatternState state, BlockPos center, Direction front,
                                   Direction upwards, boolean flipped) {
         ACTIVE.remove(state);
+        // GregTech checks a structure mirrored after it failed as it stands, and reports the first failure
+        var errors = flipped ? state.getErrors() : List.<PatternError>of();
+        var seen = new Long2ObjectOpenHashMap<BlockInfo>();
+        if (flipped) seen.putAll(state.getCache());
+        state.getCache().clear();
         for (var variant : variants) {
             if (variant.pattern.checkPatternAt(level, state, center, front, upwards, flipped)) {
                 ACTIVE.put(state, variant.keys);
                 return true;
             }
+            seen.putAll(state.getCache());
             state.getCache().clear();
             state.clearErrors();
         }
-        return super.checkPatternAt(level, state, center, front, upwards, flipped);
+        if (super.checkPatternAt(level, state, center, front, upwards, flipped)) return true;
+        state.getCache().putAll(seen);
+        if (!errors.isEmpty()) state.setErrors(errors);
+        return false;
     }
 
     private static Direction axis(RelativeDirection direction) {

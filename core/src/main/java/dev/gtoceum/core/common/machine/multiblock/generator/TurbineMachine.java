@@ -7,8 +7,7 @@
 //   turbines keep GregTech's class; this one serves GTOCore's large and mega turbines.
 // - The high speed mode is a toggle among the machine's buttons, and its output, rotor damage and fault multipliers
 //   are GTOCore's normal preset. Its rotor damage and faults apply each working tick.
-// - Left out until what they need is ported: the expert mode multiplier regulator and its glass tier, the turbine
-//   extension module, mending coated rotors with XP juice, and the readouts GTOCore adds to the display.
+// - Left out until what they need is ported: the expert mode multiplier regulator and its glass tier, mending coated rotors with XP juice, and the readouts GTOCore adds to the display.
 // - The rotor hatch's refill is checked every second while the turbine is formed with one, not on inventory changes.
 package dev.gtoceum.core.common.machine.multiblock.generator;
 
@@ -17,6 +16,7 @@ import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import net.minecraft.world.item.ItemStack;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.pattern.ParamKey;
+import dev.gtoceum.core.api.pattern.StructureModules;
 import dev.gtoceum.core.config.GTORules;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -55,7 +55,7 @@ public class TurbineMachine extends LargeTurbineMachine implements IOwnRecipeMod
 
     public static final String EXTENSION_NAME = "gtoceum_core.multiblock.turbine.extension";
     public static final String EXTENSION_DESC = "gtoceum_core.multiblock.turbine.extension.desc";
-    /** The turbine extension module. Structure modules are not ported yet, so no turbine has it. */
+    /** The auxiliary turbine array: more power and rotor wear, and more out of the fuel. */
     public static final ParamKey EXTENSION = ParamKey.of(EXTENSION_NAME, EXTENSION_DESC);
 
     public static final String HIGH_SPEED_MODE = "gtoceum_core.gui.turbine.high_speed_mode";
@@ -150,6 +150,18 @@ public class TurbineMachine extends LargeTurbineMachine implements IOwnRecipeMod
         return false;
     }
 
+    /** What the extension multiplies power and rotor wear by. */
+    public int extensionMultiplier() {
+        if (!StructureModules.has(this, EXTENSION_NAME)) return 1;
+        return mega ? 3 : 2;
+    }
+
+    /** What the extension multiplies the fuel's burn time by. */
+    public double extensionEfficiency() {
+        if (!StructureModules.has(this, EXTENSION_NAME)) return 1;
+        return mega ? 1.3 : 1.2;
+    }
+
     private @Nullable RotorHolderPartMachine firstHolder() {
         return rotorHolders.isEmpty() ? null : rotorHolders.getFirst();
     }
@@ -177,7 +189,13 @@ public class TurbineMachine extends LargeTurbineMachine implements IOwnRecipeMod
         if (holder == null || !holder.hasRotor()) return 0;
         double output = baseEUOutput * holder.getTotalPower() / 100.0;
         if (highSpeedMode) output *= highSpeedOutputMultiplier();
-        return (long) output;
+        return (long) (output * extensionMultiplier());
+    }
+
+    @Override
+    public int getTotalEfficiency() {
+        int efficiency = super.getTotalEfficiency();
+        return efficiency < 0 ? efficiency : (int) (efficiency * extensionEfficiency());
     }
 
     @Override
@@ -204,23 +222,29 @@ public class TurbineMachine extends LargeTurbineMachine implements IOwnRecipeMod
         if (mega && !hasMatchingRotors()) {
             return ModifierFunction.cancel(Component.translatable(ROTOR_MISMATCH));
         }
-        return LargeTurbineMachine.recipeModifier(this, recipe);
+        var modifier = LargeTurbineMachine.recipeModifier(this, recipe);
+        double efficiency = extensionEfficiency();
+        // Composing would hide why GregTech's modifier turned the recipe down
+        if (efficiency == 1 || modifier.apply(recipe) == null) return modifier;
+        return modifier.andThen(ModifierFunction.builder().durationMultiplier(efficiency).build());
     }
 
     @Override
     public boolean onWorking() {
         if (!super.onWorking()) return false;
-        if (highSpeedMode) {
-            // The rotor holders apply the normal wear every second and faults every tick; high speed adds the rest
-            if (getOffsetTimer() % 20 == 0) {
-                accumulatedDamage += highSpeedRotorDamageMultiplier() - 1;
-                int damage = (int) accumulatedDamage;
-                if (damage > 0) {
-                    accumulatedDamage -= damage;
-                    for (var holder : rotorHolders) holder.damageRotor(damage);
-                }
+        // The rotor holders apply the normal wear every second and faults every tick; high speed and the extension add
+        // the rest
+        int extension = extensionMultiplier();
+        if (getOffsetTimer() % 20 == 0) {
+            accumulatedDamage += (highSpeedMode ? highSpeedRotorDamageMultiplier() : 1) * extension - 1;
+            int damage = (int) accumulatedDamage;
+            if (damage > 0) {
+                accumulatedDamage -= damage;
+                for (var holder : rotorHolders) holder.damageRotor(damage);
             }
-            int extraFaultTicks = (int) Math.round(highSpeedFaultMultiplier() - 1);
+        }
+        if (highSpeedMode) {
+            int extraFaultTicks = (int) Math.round(highSpeedFaultMultiplier() * extension - 1);
             if (extraFaultTicks > 0) {
                 for (var part : getParts()) {
                     if (part instanceof MaintenanceHatchPartMachine maintenance) {

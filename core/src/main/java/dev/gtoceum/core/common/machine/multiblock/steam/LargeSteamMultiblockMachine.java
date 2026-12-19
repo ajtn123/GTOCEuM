@@ -4,7 +4,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and written against GregTech Modern 8's block entity creation info.
-// - Overclocking with large steam hatches is left out with those hatches.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -19,5 +18,10 @@ public final class LargeSteamMultiblockMachine extends BaseSteamMultiblockMachin
 
     public LargeSteamMultiblockMachine(BlockEntityCreationInfo info, int eut) {
         super(info, GTORules.LARGE_STEAM_PARALLELS.get(), eut, GTORules.LARGE_STEAM_DURATION.get());
+    }
+
+    @Override
+    protected boolean canOverclock() {
+        return true;
     }
 }

@@ -486,6 +486,10 @@ gtoceum_core:
     recorded: "已记录 %s"
     unavailable: "请检查队伍、运行中的配方、结构和数据棒"
   machine:
+    steam_parallel_machine:
+      oc: "每次超频会使处理时间减半，蒸汽消耗增至四倍"
+      oc_amount: "超频次数"
+      oc_unavailable: "需要大型蒸汽输入仓，仓室越好，可超频次数越多"
     elf_exchange:
       tooltip:
         "0": "与精灵批量交易，可安装并行仓，不能超频"

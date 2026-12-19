@@ -367,7 +367,7 @@ public final class MultiblockBuilder {
         return parallelizableOverclock();
     }
 
-    /** Steam multiblocks do not overclock in GregTech Modern 8. */
+    /** Steam multiblocks do not overclock by voltage. The large ones do by their steam hatch, in their own modifier. */
     public MultiblockBuilder steamOverclock() {
         overclock = null;
         return this;
