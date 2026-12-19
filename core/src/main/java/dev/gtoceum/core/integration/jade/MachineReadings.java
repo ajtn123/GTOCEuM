@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.integration.jade;
 
+import com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.google.common.math.LongMath;
 import dev.gtoceum.core.api.machine.feature.IVacuumMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
+import dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic;
 import dev.gtoceum.core.api.space.SpaceEnvironment;
 import dev.gtoceum.core.common.cover.PowerAmplifierCover;
 import dev.gtoceum.core.common.machine.ThermalMachine;
@@ -18,6 +21,8 @@ import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+
+import java.util.List;
 
 /** Only send measurements that apply to this block. Never send a recipe, a grid ID or another machine's location. */
 public final class MachineReadings {
@@ -36,6 +41,11 @@ public final class MachineReadings {
             if (job == null && logic.lastFailedMatches != null && logic.lastFailedMatches.size() == 1)
                 job = logic.lastFailedMatches.getFirst();
             if (job != null) vacuum(data, machine, job);
+            if (logic.isWorking()) {
+                long mana = mana(logic instanceof ThreadedRecipeLogic threads ? threads.runningJobs() :
+                        logic.getLastRecipe() == null ? List.of() : List.of(logic.getLastRecipe()));
+                if (mana != 0) data.putLong("mana", mana);
+            }
             for (var cover : machine.getCoverContainer().getCovers()) {
                 if (cover instanceof PowerAmplifierCover amplifier) data.putDouble("amplifier", amplifier.speedFactor());
             }
@@ -65,6 +75,18 @@ public final class MachineReadings {
             }
         }
         return data;
+    }
+
+    /** The mana the jobs take each tick, negative when they make it. */
+    private static long mana(List<GTRecipe> jobs) {
+        long used = 0;
+        for (var job : jobs) {
+            for (var content : job.getTickInputContents(ManaRecipeCapability.CAP))
+                used = LongMath.saturatedAdd(used, ManaRecipeCapability.CAP.of(content.content()));
+            for (var content : job.getTickOutputContents(ManaRecipeCapability.CAP))
+                used = LongMath.saturatedAdd(used, -ManaRecipeCapability.CAP.of(content.content()));
+        }
+        return used;
     }
 
     private static void temperature(CompoundTag data, int kelvin, int limit) {

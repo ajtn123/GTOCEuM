@@ -1877,6 +1877,8 @@
   "gtoceum_core.jade.coil": "Coil heat capacity %s K",
   "gtoceum_core.jade.flow": "Last 20 ticks • In %s EU • Out %s EU",
   "gtoceum_core.jade.grid": "ME grid • %s nodes • %s storage arrays",
+  "gtoceum_core.jade.mana_output": "Mana output: %s/t",
+  "gtoceum_core.jade.mana_use": "Mana use: %s/t",
   "gtoceum_core.jade.mounts": "%s storage mounts • %s changes in 30 s",
   "gtoceum_core.jade.nodes": "ME grid • %s nodes",
   "gtoceum_core.jade.requested": "Output requested %s EU over 20 ticks",

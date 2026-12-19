@@ -3,6 +3,7 @@ package dev.gtoceum.core.integration.jade;
 
 import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -59,6 +60,9 @@ public final class OdysseyJadePlugin implements IWailaPlugin {
                 tooltip.add(d.contains("limit") ? line("temperature_limit", temp, d.getIntOr("limit", 0))
                         : line("temperature", temp));
             }
+            long mana = d.getLongOr("mana", 0);
+            if (mana != 0) tooltip.add(line(mana > 0 ? "mana_use" : "mana_output",
+                    FormattingUtil.formatNumbers(Math.abs(mana))));
             if (d.contains("coil")) tooltip.add(line("coil", d.getIntOr("coil", 0)));
             if (d.contains("duration")) tooltip.add(Component.translatable("gtoceum_core.upgrade.result",
                     d.getIntOr("duration", 100), d.getIntOr("energy", 100)));

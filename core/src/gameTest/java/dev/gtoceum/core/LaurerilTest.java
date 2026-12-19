@@ -69,6 +69,9 @@ final class LaurerilTest {
             receiver.receiveMana(9_601);
             logic.findAndHandleRecipe();
             helper.assertTrue(logic.isActive(), "The loaded Laureril infusion starts at 400 mana/t");
+            var viewer = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+            helper.assertValueEqual(dev.gtoceum.core.integration.jade.MachineReadings.read(machine, viewer)
+                    .getLongOr("mana", 0), 400L, "Jade shows the infusion's mana use");
             helper.runAfterDelay(10, () -> {
                 helper.assertTrue(logic.isActive() && logic.getProgress() > 0, "Infusion is still running partway through");
                 helper.assertValueEqual(hatch.getStored(), 10_000L - 400L * logic.getProgress(), "Mana is debited each working tick");

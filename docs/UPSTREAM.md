@@ -1,5 +1,28 @@
 # Upstream references
 
+## Newest GTOCore commit · 2026-12-19
+
+[`7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/commit/7c444ff6) is the tip of GTOCore-Main. It changes five files:
+
+| Change | Result here |
+| --- | --- |
+| Jade shows the total EU/t or mana of every job a cross-recipe machine runs | Ported. `RecipeLogic.getDisplayEUt()` in the GregTech fork supplies the rate. Core sums the running jobs and adds a mana line. The overclock count is left out because this Jade provider has no such line. |
+| GregTech GTO 26.12.6 → 26.12.7 | Nothing to port. One-tick recipes and perfect overclocks are already right in GregTech Modern 8. The Research Station and Object Holder, which GTO removed, stay. |
+| Jumbo Furnace mixin | Not applicable. The mod is not in the pack. |
+| GTOLib version, changelog | Not applicable. GTOLib is private. |
+
+Seven commits between `a5e871ef` and this one are **not ported yet**:
+
+| Commit | Subject |
+| --- | --- |
+| `513c42d9` | AE pattern provider fixes, LV to UV World Accelerators and their recipes |
+| `d979d684` | Cluster Mill texture fix |
+| `dff7304a` | Large AE crafts continue in smaller batches when the network is low on energy |
+| `c7aa771f` | Primordial Reconstructor limits, Royal Gem bonus for ore byproducts |
+| `300c4334` | Petrochemical Plant recipes for shale and tight oil in expert fluid mode |
+| `3b166a0c` | Hatch groups refresh after dyeing an ME pattern buffer or its mirror |
+| `fecb86d6` | 76 files of reactor output, recipe, hatch and AE fixes |
+
 ## Reference refresh · 2026-12-16
 
 The local archive covers all 24 public GregTech-Odyssey repositories and `wanggugu197/Ars-Meteorites`. The snapshot under `local/original/upstream-20261216T093107Z.json` records 130 branches and 1,442 tags. Git retains the corresponding objects under `refs/archive/20261216T093107Z/` in each clone. The archive is local and excluded from Git. See [checkout pins and required versions](core-port.md#references) and run `./dev.ps1 refs` to check the active references offline.

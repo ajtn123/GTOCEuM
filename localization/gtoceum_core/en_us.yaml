@@ -225,6 +225,8 @@ gtoceum_core:
     convertedEnergy: "Converted energy %s EU"
   jade:
     vacuum: "Vacuum tier %s"
+    mana_use: "Mana use: %s/t"
+    mana_output: "Mana output: %s/t"
     block_properties: "Hardness %s • Blast resistance %s"
     unbreakable: "Unbreakable"
     stock: "ME stock %s"

@@ -2051,8 +2051,11 @@ public final class MachinePortTest {
             oxygen.setFluidInTank(0, FluidStack.EMPTY);
             long before = power.getEnergyStored();
             logic.serverTick();
-            helper.assertTrue(before - power.getEnergyStored() > logic.getLastRecipe().getInputEUt().getTotalEU(),
+            long drawn = before - power.getEnergyStored();
+            helper.assertTrue(drawn > logic.getLastRecipe().getInputEUt().getTotalEU(),
                     "Both active recipes must draw energy");
+            helper.assertTrue(logic.getDisplayEUt().isInput() && logic.getDisplayEUt().getTotalEU() == drawn,
+                    "Jade must show the draw of both recipes, " + drawn + " EU/t, not " + logic.getDisplayEUt());
             var lookup = helper.getLevel().registryAccess();
             var saved = logic.getSyncDataHolder().serializeNBT(lookup);
             logic.resetRecipeLogic();

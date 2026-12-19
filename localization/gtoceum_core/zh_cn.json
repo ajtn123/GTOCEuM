@@ -1877,6 +1877,8 @@
   "gtoceum_core.jade.coil": "线圈可达温度 %s K",
   "gtoceum_core.jade.flow": "最近 20 刻 • 输入 %s EU • 输出 %s EU",
   "gtoceum_core.jade.grid": "ME 网络 • %s 个节点 • %s 个储能阵列",
+  "gtoceum_core.jade.mana_output": "魔力产出：%s/t",
+  "gtoceum_core.jade.mana_use": "魔力消耗：%s/t",
   "gtoceum_core.jade.mounts": "%s 个挂载存储 • 30 秒内变动 %s 次",
   "gtoceum_core.jade.nodes": "ME 网络 • %s 个节点",
   "gtoceum_core.jade.requested": "最近 20 刻请求输出 %s EU",

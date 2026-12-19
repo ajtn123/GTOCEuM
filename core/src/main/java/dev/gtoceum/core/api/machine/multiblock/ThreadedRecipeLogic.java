@@ -5,8 +5,10 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.recipe.ingredient.EnergyStack;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
+import com.google.common.math.LongMath;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import net.minecraft.network.chat.Component;
 
@@ -42,6 +44,23 @@ public class ThreadedRecipeLogic extends RecoverableRecipeLogic {
 
     public int runningRecipes() {
         return additional.size() + (isActive() ? 1 : 0);
+    }
+
+    /** The jobs the machine pays for each tick. A lowered thread limit pauses the jobs past it. */
+    public List<GTRecipe> runningJobs() {
+        var jobs = new ArrayList<GTRecipe>();
+        if (isActive() && getLastRecipe() != null) jobs.add(getLastRecipe());
+        additional.stream().limit(Math.max(0, threadLimit() - 1)).forEach(jobs::add);
+        return jobs;
+    }
+
+    @Override
+    public EnergyStack.WithIO getDisplayEUt() {
+        if (additional.isEmpty()) return super.getDisplayEUt();
+        long used = 0;
+        for (var job : runningJobs())
+            used = LongMath.saturatedAdd(used, job.getInputEUt().getTotalEU() - job.getOutputEUt().getTotalEU());
+        return EnergyStack.WithIO.fromVoltage(used);
     }
 
     @Override

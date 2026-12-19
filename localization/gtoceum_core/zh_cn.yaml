@@ -225,6 +225,8 @@ gtoceum_core:
     convertedEnergy: "转换能量 %s EU"
   jade:
     vacuum: "真空等级 %s"
+    mana_use: "魔力消耗：%s/t"
+    mana_output: "魔力产出：%s/t"
     block_properties: "硬度 %s • 爆炸抗性 %s"
     unbreakable: "不可破坏"
     stock: "ME 库存 %s"
