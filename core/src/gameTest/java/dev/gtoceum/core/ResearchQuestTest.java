@@ -7,20 +7,67 @@ import dev.ftb.mods.ftbquests.quest.Chapter;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.TeamData;
+import dev.ftb.mods.ftbquests.quest.reward.ItemReward;
+import dev.ftb.mods.ftbquests.quest.task.DimensionTask;
+import dev.ftb.mods.ftbquests.quest.task.ItemTask;
 import dev.ftb.mods.ftbquests.quest.task.TaskType;
 import dev.ftb.mods.ftbquests.quest.translation.TranslationKey;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.integration.ftb.ResearchTask;
 import io.netty.buffer.Unpooled;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.List;
 import java.util.UUID;
 
 final class ResearchQuestTest {
+    /** Both magic chapters load with their items, prerequisites and texts. */
+    private static void magic(GameTestHelper h, ServerQuestFile file) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) return;
+        var translations = file.getTranslationManager();
+        for (long id : new long[] {0x4700000000000002L, 0x4700000000000003L}) {
+            var chapter = file.getChapter(id);
+            h.assertTrue(chapter != null && chapter.getQuests().size() == 19, "Magic chapter " + Long.toHexString(id));
+            for (var language : List.of("en_us", "zh_cn")) {
+                h.assertTrue(translations.getStringTranslation(chapter, language, TranslationKey.TITLE).isPresent(),
+                        "Chapter title in " + language);
+            }
+            for (var quest : chapter.getQuests()) {
+                var name = quest.getCodeString();
+                for (var language : List.of("en_us", "zh_cn")) {
+                    h.assertTrue(translations.getStringListTranslation(quest, language, TranslationKey.QUEST_DESC).isPresent(),
+                            "Text of " + name + " in " + language);
+                }
+                h.assertTrue(!quest.getTasks().isEmpty() && !quest.getRewards().isEmpty(), "Tasks and rewards of " + name);
+                for (var task : quest.getTasks()) if (task instanceof ItemTask item) {
+                    h.assertTrue(!item.getItemStack().isEmpty() && !missing(item.getItemStack()), "Item task in " + name);
+                }
+                for (var reward : quest.getRewards()) if (reward instanceof ItemReward item) {
+                    h.assertTrue(!item.getItem().isEmpty() && !missing(item.getItem()), "Item reward in " + name);
+                }
+            }
+        }
+        // Alfheim asks for the same twelve relics as its gate, across the two relic quests.
+        var alfheim = file.getQuest(0x470000000000310EL);
+        h.assertTrue(alfheim.getTasks().stream().anyMatch(DimensionTask.class::isInstance), "The Alfheim quest visits Alfheim");
+        var relics = alfheim.streamDependencies().filter(Quest.class::isInstance).map(Quest.class::cast)
+                .flatMap(quest -> quest.getTasks().stream()).filter(ItemTask.class::isInstance)
+                .map(task -> BuiltInRegistries.ITEM.getKey(((ItemTask) task).getItemStack().getItem()).toString())
+                .collect(java.util.stream.Collectors.toSet());
+        h.assertTrue(relics.containsAll(dev.gtoceum.core.integration.magic.AlfheimEntry.RELICS),
+                "The quests ask for every relic, not only " + relics);
+    }
+
+    /** FTB Quests puts its own placeholder where an item does not exist. */
+    private static boolean missing(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("ftbquests");
+    }
+
     static void check(GameTestHelper h) {
         var level = h.getLevel();
         var file = ServerQuestFile.getInstance();
@@ -46,6 +93,7 @@ final class ResearchQuestTest {
                     "Wrong reward link " + milestone);
         }
         h.assertTrue(file.getTask(0x4700000000000206L) instanceof ResearchTask, "Research link");
+        magic(h, file);
         var chapter = new Chapter(101, file, file.getDefaultChapterGroup());
         var quest = new Quest(102, chapter);
         var task = new ResearchTask(103, quest);

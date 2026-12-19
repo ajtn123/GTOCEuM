@@ -1,0 +1,752 @@
+{
+  "id": "4700000000000002",
+  "group": "",
+  "filename": "magic_1",
+  "order_index": 1,
+  "quests": [
+    {
+      "id": "4700000000002101",
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000002201",
+          "type": "item",
+          "item": {
+            "id": "botania:lexicon",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002301",
+          "type": "item",
+          "item": {
+            "id": "botania:fertilizer",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000002302",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002102",
+      "x": 1.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000002101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002202",
+          "type": "item",
+          "item": {
+            "id": "botania:apothecary_default",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002303",
+          "type": "item",
+          "item": {
+            "id": "minecraft:wheat_seeds",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000002304",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002103",
+      "x": 3.0,
+      "y": -1.0,
+      "dependencies": [
+        "4700000000002102"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002203",
+          "type": "item",
+          "item": {
+            "id": "botania:pure_daisy",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002204",
+          "type": "item",
+          "item": {
+            "id": "botania:livingrock",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002205",
+          "type": "item",
+          "item": {
+            "id": "botania:livingwood_log",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002305",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bone_meal",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000002306",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002104",
+      "x": 3.0,
+      "y": 1.0,
+      "dependencies": [
+        "4700000000002102"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002206",
+          "type": "item",
+          "item": {
+            "id": "botania:endoflame",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002207",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_spreader",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002307",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000002308",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002105",
+      "x": 4.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000002103",
+        "4700000000002104"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002208",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_pool",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002309",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002106",
+      "x": 6.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000002105"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002209",
+          "type": "item",
+          "item": {
+            "id": "botania:manasteel_ingot",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000220A",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_pearl",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000220B",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_powder",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000230A",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000230B",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002107",
+      "x": 6.0,
+      "y": -2.0,
+      "dependencies": [
+        "4700000000002106"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000220C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:lv_mana_machine_hull",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000220D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:lv_mana_generator",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000230C",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002108",
+      "x": 7.5,
+      "y": -2.0,
+      "dependencies": [
+        "4700000000002107"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000220E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_storage_cell_1k",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000230D",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002109",
+      "x": 7.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000002106"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000220F",
+          "type": "item",
+          "item": {
+            "id": "botania:runic_altar",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002210",
+          "type": "item",
+          "item": {
+            "id": "botania:rune_mana",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000230E",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_powder",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000230F",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000210A",
+      "x": 9.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000002109"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002211",
+          "type": "item",
+          "item": {
+            "id": "botania:spark",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002212",
+          "type": "item",
+          "item": {
+            "id": "botania:terra_plate",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002213",
+          "type": "item",
+          "item": {
+            "id": "botania:terrasteel_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002310",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000210B",
+      "x": 10.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000210A"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002214",
+          "type": "item",
+          "item": {
+            "id": "botania:alfheim_portal",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002215",
+          "type": "item",
+          "item": {
+            "id": "botania:natura_pylon",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002311",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000210C",
+      "x": 12.0,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000210B"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002216",
+          "type": "item",
+          "item": {
+            "id": "botania:elementium_ingot",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002217",
+          "type": "item",
+          "item": {
+            "id": "botania:dragonstone",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002218",
+          "type": "item",
+          "item": {
+            "id": "botania:pixie_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002312",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_powder",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000002313",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000210D",
+      "x": 13.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000210C"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002219",
+          "type": "item",
+          "item": {
+            "id": "botania:gaia_pylon",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "470000000000221A",
+          "type": "item",
+          "item": {
+            "id": "botania:life_essence",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002314",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000210E",
+      "x": 3.0,
+      "y": 3.0,
+      "tasks": [
+        {
+          "id": "470000000000221B",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:imbuement_chamber",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000221C",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:source_gem",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000221D",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:source_jar",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002315",
+          "type": "item",
+          "item": {
+            "id": "minecraft:amethyst_shard",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000002316",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000210F",
+      "x": 6.0,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000210E",
+        "4700000000002106"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000221E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_to_source_converter",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002317",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002110",
+      "x": 9.0,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000210A"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000221F",
+          "type": "item",
+          "item": {
+            "id": "masterfulbotany:yggdrasil_branch",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002220",
+          "type": "item",
+          "item": {
+            "id": "masterfulbotany:gjallar_horn_full",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002318",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002111",
+      "x": 10.5,
+      "y": 3.0,
+      "dependencies": [
+        "4700000000002110",
+        "470000000000210C",
+        "470000000000210F"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002221",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_infuser",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002222",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:runerock_plate",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002223",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:thaumium_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000002319",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002112",
+      "x": 12.0,
+      "y": 3.0,
+      "dependencies": [
+        "4700000000002111"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002224",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:alchemy_cauldron",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002225",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:herbs_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000231A",
+          "type": "item",
+          "item": {
+            "id": "minecraft:lava_bucket",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000231B",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000002113",
+      "x": 13.5,
+      "y": 3.0,
+      "dependencies": [
+        "4700000000002112"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000002226",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_perfusion_device",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000002227",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:laureril_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000231C",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 The [GreyTech chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
 
+Two magic chapters follow [magic progression](magic-progression.md). [Magic I](../pack/config/ftbquests/quests/chapters/magic_1.json5) runs from the first flower to the Guardian of Gaia, with Source, the Mana Infuser and Laureril beside it. [Magic II](../pack/config/ftbquests/quests/chapters/magic_2.json5) covers Gaia Spirits in bulk, Gaiasteel, Ego, the twelve relics and the journey to Alfheim. Their layout and their English and Chinese texts are original, because GTO reserves all rights to its quest texts. Tasks only look at items and never take them. Item rewards are small supplies, paid once per team. Experience goes to each player. No reward skips a step of the chapter.
+
 ## Authoring tasks
 
 Use these task types in FTB Quests JSON5. Each task also needs a unique hexadecimal id. The installed mod and preset checks run on the server. A client-only mod cannot satisfy a dedicated server check.
@@ -29,6 +31,6 @@ When a player claims an item reward during death, FTB still checks eligibility, 
 
 ## Checks
 
-- Run `./dev.ps1 verify-pack --reuse gto_recipes` to check the GreyTech links, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
+- Run `./dev.ps1 verify-pack --reuse gto_recipes` to check the GreyTech links, the magic chapters' items and both translations, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
 - Run `./dev.ps1 verify-logins --1080p` to exercise two independent teams, a gated exchange, JEI lookup, changes in membership and one-time reward delivery through both respawn modes.
 - Run `./dev.ps1 verify-space --reuse --restore-backup` to reopen the saved timers and pending items on disk and in a scheduled FTB archive.

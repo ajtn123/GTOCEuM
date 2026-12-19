@@ -1,0 +1,79 @@
+{
+  "chapter.4700000000000002.title": "Magic I: Mana and Source",
+  "quest.4700000000002101.quest_desc": [
+    "Craft a book with a sapling. The lexicon explains every flower and ritual of Botania.",
+    "The flowers grow in the wild. Floral Fertilizer grows more of them."
+  ],
+  "quest.4700000000002102.quest_desc": [
+    "Fill the apothecary with water, throw in petals and finish with a seed. This makes the functional and generating flowers."
+  ],
+  "quest.4700000000002103.title": "Living materials",
+  "quest.4700000000002103.quest_desc": [
+    "Place logs and stone around a Pure Daisy and wait for them to turn into Livingwood and Livingrock."
+  ],
+  "quest.4700000000002104.title": "First mana",
+  "quest.4700000000002104.quest_desc": [
+    "Drop furnace fuel near an Endoflame. Bind it to a Mana Spreader with the Wand of the Forest and aim the spreader at a pool."
+  ],
+  "quest.4700000000002105.quest_desc": [
+    "Throw an item into a filled pool to infuse it. The pool is also the supply for the machines later in this chapter."
+  ],
+  "quest.4700000000002106.title": "Infused materials",
+  "quest.4700000000002106.quest_desc": [
+    "Infuse iron, ender pearls and redstone. GregTech can shape Manasteel like any other metal."
+  ],
+  "quest.4700000000002107.title": "Power into mana",
+  "quest.4700000000002107.quest_desc": [
+    "A Mana Generator turns 1 EU into 1 mana. The Primitive Magic Energy absorber goes the other way and needs an End Crystal above it.",
+    "Neither direction makes a profit."
+  ],
+  "quest.4700000000002108.quest_desc": [
+    "This cell stores mana in an ME network. Import and Export Buses move it between pools and Mana Hatches.",
+    "Right-click a filter slot with a Mana Tablet on the cursor to select mana."
+  ],
+  "quest.4700000000002109.title": "Runes",
+  "quest.4700000000002109.quest_desc": [
+    "Feed the Runic Altar with a spreader, add the ingredients and finish with Livingrock and the wand.",
+    "You will need the elemental and seasonal runes many times."
+  ],
+  "quest.470000000000210A.quest_desc": [
+    "Build the plate on its Livingrock and lapis platform. Put a Spark on it and another on a nearby pool.",
+    "One ingot needs half a pool of mana, so fill the pool first."
+  ],
+  "quest.470000000000210B.quest_desc": [
+    "Build the Livingwood frame around the core. Place two pools nearby with a Natura Pylon above each, then use the wand on the core.",
+    "Throwing items in only trades with the elves. Walking through is another matter."
+  ],
+  "quest.470000000000210C.title": "Elven trade",
+  "quest.470000000000210C.quest_desc": [
+    "Trade two Manasteel Ingots for Elementium, a Mana Diamond for Dragonstone and a Mana Pearl for Pixie Dust."
+  ],
+  "quest.470000000000210D.title": "The Guardian of Gaia",
+  "quest.470000000000210D.quest_desc": [
+    "Place four Gaia Pylons around a lit beacon and sneak-use Terrasteel on the beacon.",
+    "Everyone who damages the Guardian gets their own spirits. No machine can make the first ones."
+  ],
+  "quest.470000000000210E.title": "Source",
+  "quest.470000000000210E.quest_desc": [
+    "The Imbuement Chamber turns amethyst or lapis into Source Gems. Sourcelinks fill nearby jars with Source."
+  ],
+  "quest.470000000000210F.quest_desc": [
+    "Feed this machine mana and face its output towards a Source Jar. It converts up to 32 mana each tick at 1:1 and cannot run backwards."
+  ],
+  "quest.4700000000002110.title": "The Well of Wisdom",
+  "quest.4700000000002110.quest_desc": [
+    "Infuse a Horn of the Wild into the Gjallarhorn and place it in a Branch of Yggdrasil that has mana.",
+    "An LV Extractor takes 250 mB out of each full horn and returns the empty one. Drink one horn yourself before the hard fights."
+  ],
+  "quest.4700000000002111.title": "Machine infusion",
+  "quest.4700000000002111.quest_desc": [
+    "Build the 3×3×3 structure from Manasteel Casings with a Mana Input Hatch and enough input buses for the sixteen runes.",
+    "It makes Runerock, Thaumium and other alloys that the native blocks do not."
+  ],
+  "quest.4700000000002112.quest_desc": [
+    "The cauldron needs a Heat Hatch. Lava reaches 1,300 K in an Advanced Heat Hatch, which is enough for Herbs. Molten metals go higher."
+  ],
+  "quest.4700000000002113.quest_desc": [
+    "Set circuit 5 and supply a Runerock Plate, Thaumium, White Wax, Infused Gold and Herbs. Each ingot takes 10,000 mana."
+  ]
+}

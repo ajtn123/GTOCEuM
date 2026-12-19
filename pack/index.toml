@@ -41,6 +41,14 @@ file = "config/ftbquests/quests/chapters/greytech.json5"
 hash = "fc6842cf96994baf5d9c535ea1f89313101f8db0ce58fa2152a208346a337238"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/magic_1.json5"
+hash = "ec1de2f8a2c967e16bde9f04292beb72a3702407bc735c3796c724cd7b4f1db4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/magic_2.json5"
+hash = "f539fd608440a9dce97baf0cc82b84a613335df29685ae24d65d423ce0e6c5a4"
+
+[[files]]
 file = "config/ftbquests/quests/data.json5"
 hash = "6af11f605a314572bbf0d3f9cfcfc3acca74ae3e1da931c45296281306bc8ae9"
 
@@ -49,8 +57,24 @@ file = "config/ftbquests/quests/lang/en_us/greytech.json5"
 hash = "98450af4fa3cb1fda141450461416881ca7a98a479def738f667cfd9d76c2f51"
 
 [[files]]
+file = "config/ftbquests/quests/lang/en_us/magic_1.json5"
+hash = "f7c496f4de2c4ba7870e2e8da269dc704a61bac93243468020f61bd5e2abab46"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/magic_2.json5"
+hash = "a2075cc79f50797111394974c44912e772e6f629a23891f8ec22bc909c99bf34"
+
+[[files]]
 file = "config/ftbquests/quests/lang/zh_cn/greytech.json5"
 hash = "cfc513132672446b3954b95bb8c537b480ec9ba9e92f21ce7c11c3f00ccfe81b"
+
+[[files]]
+file = "config/ftbquests/quests/lang/zh_cn/magic_1.json5"
+hash = "5e49ba0dc34eebea3e179ec6eb3eb92be7409aa63228883d795a01d3e28406d4"
+
+[[files]]
+file = "config/ftbquests/quests/lang/zh_cn/magic_2.json5"
+hash = "e4c95ed90b6def9f0cca6845e9c996e7289c81dc10ffc002a3cb7250e6f900ac"
 
 [[files]]
 file = "config/ftbultimine-server.json5"
