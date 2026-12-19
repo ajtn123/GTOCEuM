@@ -1,5 +1,11 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "grind_balls"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:grind_ball_hatch",
   "replaceable_textures": [

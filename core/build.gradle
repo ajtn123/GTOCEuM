@@ -38,6 +38,7 @@ neoForge {
         client {
             client()
             systemProperty 'gtoceum.verify.flight', providers.gradleProperty('verify_flight').getOrElse('false')
+            systemProperty 'gtoceum.verify.effects', providers.gradleProperty('verify_effects').getOrElse('false')
             if (providers.gradleProperty('login_port').isPresent()) {
                 systemProperty 'gtoceum.verify.loginPort', providers.gradleProperty('login_port').get()
                 programArguments.addAll '--username', providers.gradleProperty('login_name').get()

@@ -2055,6 +2055,8 @@
   "gtoceum_core.miner.fluid.0": "Ignore fluid sources",
   "gtoceum_core.miner.fluid.1": "Collect fluid sources",
   "gtoceum_core.miner.fluid.2": "Void fluid sources",
+  "gtoceum_core.miner.range.hidden": "Mining area hidden",
+  "gtoceum_core.miner.range.shown": "Mining area shown",
   "gtoceum_core.mirror.connected": "Mirror hatch connected",
   "gtoceum_core.mirror.denied": "Select a loaded hatch owned by your team in this dimension",
   "gtoceum_core.mirror.recorded": "Hatch location recorded",

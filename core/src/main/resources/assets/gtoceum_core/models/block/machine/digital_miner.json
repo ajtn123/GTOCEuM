@@ -1,5 +1,11 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "mining_area"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:digital_miner",
   "texture_overrides": {

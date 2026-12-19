@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.TieredMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.Direction;
@@ -23,6 +24,11 @@ public final class WindMillTurbineMachine extends TieredMachine {
     private final NotifiableEnergyContainer power;
     @SaveField private ItemStack rotor = ItemStack.EMPTY;
     private double speed;
+    /** The installed rotor's material for the renderer: -1 none, 0 wood, 1 iron, 2 steel, 3 carbon. */
+    @SyncToClient private int blades = -1;
+    /** The rotor's turn each tick for the renderer, in degrees. */
+    @SyncToClient private float turn;
+    private float angle, lastAngle;
 
     public WindMillTurbineMachine(BlockEntityCreationInfo info, int tier) {
         super(info, tier);
@@ -41,6 +47,7 @@ public final class WindMillTurbineMachine extends TieredMachine {
 
     @Override public void onLoad() {
         super.onLoad();
+        syncRotor();
         if (!isRemote()) subscribeServerTick(() -> {
             if (getOffsetTimer() % 20 != 0 || rotor.isEmpty()) return;
             var level = getLevel();
@@ -49,6 +56,33 @@ public final class WindMillTurbineMachine extends TieredMachine {
             spin(weather * Math.sqrt(Math.max(0, getBlockPos().getY() + 4 * weather * GTValues.RNG.nextDouble())));
         });
     }
+
+    /** Sends the rotor and its speed to clients when either changed. */
+    private void syncRotor() {
+        if (isRemote()) return;
+        int material = index(rotor);
+        float degrees = (float) Math.min(36, speed * 20);
+        if (material == blades && Math.abs(degrees - turn) < 0.1F && (degrees == 0) == (turn == 0)) return;
+        blades = material;
+        turn = degrees;
+        getSyncDataHolder().markClientSyncFieldDirty("blades");
+        getSyncDataHolder().markClientSyncFieldDirty("turn");
+    }
+
+    public int blades() { return blades; }
+    public float turn() { return turn; }
+
+    @Override public void clientTick() {
+        super.clientTick();
+        lastAngle = angle;
+        angle += turn;
+        if (angle >= 360) {
+            angle -= 360;
+            lastAngle -= 360;
+        }
+    }
+
+    public float bladeAngle(float partialTick) { return lastAngle + (angle - lastAngle) * partialTick; }
 
     public boolean clear() {
         var facing = getFrontFacing();
@@ -81,12 +115,14 @@ public final class WindMillTurbineMachine extends TieredMachine {
             rotor = ItemStack.EMPTY;
             speed = 0;
         } else rotor.setDamageValue(rotor.getDamageValue() + damage);
+        syncRotor();
         setChanged();
     }
 
     public boolean exchange(ItemStack input) {
         if (!rotor.isEmpty() || index(input) < 0) return false;
         rotor = input.split(1);
+        syncRotor();
         setChanged();
         return true;
     }
@@ -100,6 +136,7 @@ public final class WindMillTurbineMachine extends TieredMachine {
                 player.setItemInHand(ctx.getHand(), rotor);
                 rotor = ItemStack.EMPTY;
                 speed = 0;
+                syncRotor();
                 setChanged();
             } else exchange(stack);
         }

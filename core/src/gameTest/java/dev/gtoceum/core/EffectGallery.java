@@ -1,0 +1,283 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import dev.gtoceum.core.api.space.ElevatorMachines;
+import dev.gtoceum.core.client.effect.GodForgeRing;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
+import dev.gtoceum.core.common.data.machines.MagicMultiblocks;
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.MultiBlockB;
+import dev.gtoceum.core.common.data.machines.MultiBlockD;
+import dev.gtoceum.core.common.data.machines.MultiBlockE;
+import dev.gtoceum.core.common.data.machines.MultiBlockH;
+import dev.gtoceum.core.common.data.machines.MultiBlockI;
+import dev.gtoceum.core.common.machine.generator.WindMillTurbineMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.IsaMillMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
+
+/**
+ * Opt-in look at every machine effect. A disposable client builds each machine from its previewed blocks, tells itself
+ * that the machine works and takes a screenshot. The server's machines stay idle.
+ */
+public final class EffectGallery {
+
+    @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
+    public static final class Bootstrap {
+        @SubscribeEvent
+        public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+            if (!CHOICE.equals("false"))
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(EffectGallery.class);
+        }
+    }
+
+    /** Eye and target are blocks behind, beside and above the controller. */
+    private record Shot(String name, Supplier<? extends MachineDefinition> machine, Vec3 eye, Vec3 target, int ticks) {}
+
+    private static Shot shot(String name, Supplier<? extends MachineDefinition> machine, int eyeBack, int eyeSide,
+                             int eyeUp, int back, int side, int up) {
+        return new Shot(name, machine, new Vec3(eyeBack, eyeSide, eyeUp), new Vec3(back, side, up), 60);
+    }
+
+    /** Names of the effects to show, "true" for all or "false" to leave the client alone. */
+    private static final String CHOICE = System.getProperty("gtoceum.verify.effects", "false");
+
+    private static final List<Shot> SHOTS = java.util.stream.Stream.of(
+            shot("spire", MagicMultiblocks.COSMIC_CELESTIAL_SPIRE_OF_CONVERGENCE, -9, 9, 14, 5, 0, 8),
+            new Shot("god_forge", MultiBlockD.GOD_FORGE, new Vec3(30, 110, 60), new Vec3(115, 0, 0), 240),
+            shot("eye_of_harmony", MultiBlockD.EYE_OF_HARMONY, 16, 11, 5, 16, 0, 0),
+            shot("blue_star", GeneratorMultiblock.ADVANCED_HYPER_REACTOR, 0, 26, 22, 18, 0, 8),
+            shot("star", GeneratorMultiblock.ANNIHILATE_GENERATOR, -30, 80, 60, 39, 0, 30),
+            shot("elevator", ElevatorMachines.ELEVATOR, -24, 14, 6, 1, 0, 24),
+            shot("great_elevator", ElevatorMachines.SUPER, -24, 14, 6, 1, 0, 24),
+            shot("engraving", MultiBlockE.DIMENSIONAL_FOCUS_ENGRAVING_ARRAY, 10, 12, -12, 22, 0, -18),
+            shot("plasma_column", MultiBlockD.HYPERDIMENSIONAL_PLASMA_FUSION_CORE, -60, 45, 45, 7, 0, 38),
+            shot("vortex", MultiBlockA.STELLAR_FORGE, -80, 45, 50, 2, 0, 31),
+            shot("solar_storm", MultiBlockI.SOLAR_STORM_AGGREGATION_REACTOR, -130, 90, 70, 5, 0, 85),
+            shot("black_hole", MultiBlockH.KERR_NEWMAN_HOMOGENIZER, 24, 7, 4, 34, 0, 0),
+            shot("fusion", MultiBlockD.KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR, -6, 24, 34, 19, 0, 10),
+            shot("fusion_ring", () -> MultiBlockD.FUSION_REACTOR[GTValues.UHV].get(), -3, 9, 10, 7, 0, 0),
+            shot("assembly_beams", MultiBlockD.ADVANCED_ASSEMBLY_LINE, -4, 0, 3, 1, 0, 0),
+            shot("pigments", MultiBlockI.PIGMENT_MIXER, -8, 10, 12, 5, 0, 2),
+            shot("digestion_tank", MultiBlockB.DIGESTION_TANK, -2, 4, 8, 3, 0, 1),
+            shot("dissolving_tank", MultiBlockD.DISSOLVING_TANK, -4, 5, 4, 2, 0, 1),
+            shot("clarifier", MultiBlockB.CLARIFIER_PURIFICATION_UNIT, -4, 6, 12, 6, 0, 1),
+            shot("mining_area", MultiBlockA.DIGITAL_MINER, -24, 20, 24, 1, 0, -10),
+            shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
+            shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0))
+            .filter(shot -> CHOICE.equals("true") || List.of(CHOICE.split(",")).contains(shot.name)).toList();
+
+    private static final int SPACING = 1024, HEIGHT = 60;
+    private static int at = -1, waited, settled;
+    private static long start;
+    private static CompletableFuture<BlockPos> built;
+    private static BlockPos subject;
+    private static boolean done;
+
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post event) {
+        if (done) return;
+        var mc = Minecraft.getInstance();
+        try {
+            if (start == 0) start = System.nanoTime();
+            if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(15))
+                throw new IllegalStateException("Timed out at " + at + " screen " + mc.screen);
+            if (at < 0) {
+                if (mc.level != null && mc.player != null) {
+                    if (++waited < 40) return;
+                    mc.options.hideGui = true;
+                    next(mc);
+                } else if (waited == 0 && dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen) &&
+                        mc.getOverlay() == null) {
+                            waited = 1;
+                            mc.createWorldOpenFlows().createFreshLevel("effects", new LevelSettings("effects",
+                                    GameType.CREATIVE, LevelSettings.DifficultySettings.DEFAULT, true,
+                                    WorldDataConfiguration.DEFAULT), new WorldOptions(1, false, false),
+                                    registries -> registries.lookupOrThrow(
+                                            net.minecraft.core.registries.Registries.WORLD_PRESET)
+                                            .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                                    mc.screen);
+                        }
+                return;
+            }
+            if (!built.isDone()) return;
+            if (subject == null) subject = built.join();
+            var shot = SHOTS.get(at);
+            var machine = MetaMachine.getMachine(mc.level, subject);
+            if (machine == null || machine instanceof MultiblockControllerMachine controller && !controller.isFormed()) {
+                if (++waited > 600) throw new IllegalStateException(shot.name + " never reached the client " + machine);
+                return;
+            }
+            work(machine);
+            if (mc.screen != null) mc.setScreen(null);
+            // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
+            if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
+                    !mc.levelRenderer.hasRenderedAllSections()) {
+                if (++waited > 1200) throw new IllegalStateException(shot.name + " terrain is never drawn: " +
+                        missing(mc) + " chunks missing, " + mc.levelRenderer.countRenderedSections() + " sections, " +
+                        mc.levelRenderer.getSectionStatistics() + " at " + mc.player.position());
+                settled = 0;
+                // After such a jump Sodium can draw nothing at all until the camera moves.
+                if (mc.levelRenderer.countRenderedSections() == 0 && missing(mc) == 0) {
+                    if (waited % 300 == 299) {
+                        GtoceumCore.LOGGER.info("Effect {} reloads the terrain", shot.name);
+                        mc.levelRenderer.allChanged();
+                    } else if (waited % 40 == 39) {
+                        mc.player.setYRot(mc.player.getYRot() + (waited % 80 == 39 ? 0.5F : -0.5F));
+                    }
+                }
+                return;
+            }
+            settled++;
+            // The same can happen to sections that are counted but not drawn yet.
+            if (settled <= 40 && settled % 10 == 0)
+                mc.player.setYRot(mc.player.getYRot() + (settled % 20 == 0 ? 0.5F : -0.5F));
+            if (settled < shot.ticks) return;
+            if (shot.name.equals("god_forge") && GodForgeRing.turning() != 1 && settled < 900) return;
+            if (shot.name.equals("god_forge") && GodForgeRing.turning() != 1)
+                throw new IllegalStateException("The ring of the God Forge does not turn");
+            GtoceumCore.LOGGER.info("Effect {} at {} fps, {} sections, machine {}, eye {} in {}, waited {}", shot.name, mc.getFps(),
+                    mc.levelRenderer.countRenderedSections(), subject, mc.player.getEyePosition(),
+                    mc.level.getBlockState(BlockPos.containing(mc.player.getEyePosition())).getBlock(), waited);
+            var pool = machine.getTrait(dev.gtoceum.core.api.machine.multiblock.RecordedFluid.class);
+            if (pool != null && pool.getFluidOffsets().isEmpty())
+                throw new IllegalStateException(shot.name + " does not know its fluid cells on the client");
+            Screenshot.grab(mc.gameDirectory, "effect-" + shot.name + ".png", mc.getMainRenderTarget(), 1,
+                    message -> GtoceumCore.LOGGER.info("Effect {}", message.getString()));
+            next(mc);
+        } catch (Throwable failure) {
+            GtoceumCore.LOGGER.error("Effect gallery failed", failure);
+            done = true;
+            mc.stop();
+        }
+    }
+
+    /** Terrain is only drawn once the chunks next to it have arrived as well. */
+    private static int missing(Minecraft mc) {
+        int missing = 0;
+        var center = mc.player.chunkPosition();
+        for (int x = -8; x <= 8; x++)
+            for (int z = -8; z <= 8; z++)
+                if (!mc.level.getChunkSource().hasChunk(center.x() + x, center.z() + z)) missing++;
+        return missing;
+    }
+
+    private static void next(Minecraft mc) {
+        at++;
+        waited = settled = 0;
+        subject = null;
+        if (at == SHOTS.size()) {
+            GtoceumCore.LOGGER.info("Effect gallery passed");
+            done = true;
+            mc.stop();
+            return;
+        }
+        var shot = SHOTS.get(at);
+        var server = mc.getSingleplayerServer();
+        var id = mc.player.getUUID();
+        built = server.submit(() -> {
+            var level = server.overworld();
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
+                    "time set 12800");
+            var player = server.getPlayerList().getPlayer(id);
+            player.setGameMode(GameType.SPECTATOR);
+            var origin = new BlockPos(at * SPACING, HEIGHT, 0);
+            player.teleportTo(level, origin.getX(), HEIGHT + 20, origin.getZ() - 20, Set.of(), 0, 0, true);
+            var definition = shot.machine.get();
+            level.setBlockAndUpdate(origin, definition.getBlock().defaultBlockState());
+            var machine = definition instanceof MultiblockMachineDefinition multiblock ?
+                    MachinePortTest.formPlaced(level, multiblock, origin, false) :
+                    MetaMachine.getMachine(level, origin);
+            if (machine instanceof MultiblockControllerMachine controller && !controller.isFormed())
+                throw new IllegalStateException(shot.name + " does not form: " +
+                        controller.getDefaultPatternState().getErrors());
+            var subject = origin;
+            var eye = shot.eye;
+            var target = shot.target;
+            if (machine instanceof WindMillTurbineMachine mill) mill.exchange(new ItemStack(GTOItems.WOOD_ROTOR.get()));
+            if (machine instanceof DigitalMiner miner) {
+                miner.getRecipeLogic().resetArea(false);
+                miner.setShowRange(true);
+            }
+            var front = machine.getFrontFacing();
+            if (machine instanceof IsaMillMachine mill) {
+                subject = mill.getBallHatch().getBlockPos();
+                front = mill.getBallHatch().getFrontFacing();
+                eye = new Vec3(-5, 2, 1);
+            }
+            var back = front.getOpposite();
+            var side = front.getAxis().isHorizontal() ? front.getClockWise() : net.minecraft.core.Direction.EAST;
+            var center = Vec3.atCenterOf(subject);
+            var from = place(center, back, side, eye);
+            var look = place(center, back, side, target).subtract(from);
+            float yaw = (float) (Mth.atan2(look.z, look.x) * Mth.RAD_TO_DEG) - 90;
+            float pitch = (float) (-Mth.atan2(look.y, look.horizontalDistance()) * Mth.RAD_TO_DEG);
+            player.teleportTo(level, from.x, from.y - player.getEyeHeight(), from.z, Set.of(), yaw, pitch, true);
+            return subject;
+        });
+    }
+
+    private static Vec3 place(Vec3 center, net.minecraft.core.Direction back, net.minecraft.core.Direction side,
+                              Vec3 offset) {
+        return center.add(back.getUnitVec3().scale(offset.x)).add(side.getUnitVec3().scale(offset.y))
+                .add(0, offset.z, 0);
+    }
+
+    /** Makes this client believe that the machine works. */
+    private static void work(MetaMachine machine) throws ReflectiveOperationException {
+        if (machine instanceof WorkableMultiblockMachine workable) {
+            // The server can send its idle state again at any time, so this repeats every tick.
+            var logic = workable.getRecipeLogic();
+            set(RecipeLogic.class, logic, "status", RecipeLogic.Status.WORKING);
+            set(RecipeLogic.class, logic, "isActive", true);
+            if (logic.getLastUnrolledRecipe() == null)
+                set(RecipeLogic.class, logic, "lastUnrolledRecipe", GTRecipeBuilder.ofRaw()
+                        .outputFluids(new FluidStack(Fluids.WATER, 1000)).duration(200).build());
+        }
+        if (machine instanceof dev.gtoceum.core.common.machine.multiblock.electric.AdvancedFusionReactorMachine)
+            set(machine.getClass(), machine, "modules", 4);
+        if (machine instanceof com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine line)
+            line.rendererLineCount = 2.5F;
+        if (machine instanceof WindMillTurbineMachine) set(machine.getClass(), machine, "turn", 9F);
+        if (machine instanceof dev.gtoceum.core.common.machine.multiblock.part.BallHatchPartMachine)
+            set(machine.getClass(), machine, "isWorking", true);
+    }
+
+    private static void set(Class<?> type, Object target, String name, Object value) throws ReflectiveOperationException {
+        var field = type.getDeclaredField(name);
+        field.setAccessible(true);
+        field.set(target, value);
+    }
+}

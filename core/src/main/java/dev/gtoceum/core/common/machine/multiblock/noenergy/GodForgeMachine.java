@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/noenergy/GodForgeMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Retain the upstream water cycle and graviton tiers without replacing world blocks for the client animation.
+// Changes: Retain the upstream water cycle and graviton tiers. The ring animation moved to client.effect.GodForgeRing.
 package dev.gtoceum.core.common.machine.multiblock.noenergy;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
@@ -27,13 +28,19 @@ import static dev.gtoceum.core.common.block.BlockMap.GRAVITONFLOWMAP;
 public final class GodForgeMachine extends WorkableMultiblockMachine
         implements ITierCasingMachine, CustomRecipeLogic.Holder, IOwnRecipeModifier {
     private final TierCasings casings = new TierCasings(GTORecipeDataKeys.GRAVITON_FLOW_TIER);
+    /** The graviton modulators' tier, for the colour of the beam. */
+    @SyncToClient private int tier;
 
     public GodForgeMachine(BlockEntityCreationInfo info) { super(info, new CustomRecipeLogic()); }
     @Override public TierCasings getTierCasings() { return casings; }
     @Override public void formStructure(String name) {
         super.formStructure(name);
         casings.read(getPatternState(name));
+        tier = casings.getTier(GTORecipeDataKeys.GRAVITON_FLOW_TIER);
+        getSyncDataHolder().markClientSyncFieldDirty("tier");
     }
+
+    public int gravitonTier() { return tier; }
 
     @Override public GTRecipe createCustomRecipe() {
         return GTRecipeBuilder.ofRaw().inputFluids(new FluidStack(Fluids.WATER, 100)).duration(20).build();

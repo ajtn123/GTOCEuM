@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 3 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 2 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -63,6 +63,7 @@ public final class MultiBlockE {
                                     .or(abilities(OPTICAL_DATA_RECEPTION).setExactLimit(1)))
                             .where('H', heatingCoils()))
                     .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/gcym/laser_safe_engraving_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("engraving")
             .hasTESR(true)
             .register();
 

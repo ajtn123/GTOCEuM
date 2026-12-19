@@ -46,6 +46,7 @@ final class AdvancedControllerTest {
                 MultiBlockD.KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR.get(), new BlockPos(35, 16, 33));
         helper.assertTrue(fusion.isFormed() && fusion.getTier() == GTValues.LuV && fusion.startupCapacity() > 0,
                 "Advanced fusion base ring with input ports");
+        helper.assertTrue(fusion.highEnergyModules() == 0, "The base ring has no module to show");
         var job = GTRecipeBuilder.ofRaw().duration(20).EUt(32).build();
         job.data.putLong("eu_to_start", 50000L);
         helper.assertTrue(!fusion.beforeWorking(job), "Cold fusion requires startup energy");

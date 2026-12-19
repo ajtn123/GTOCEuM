@@ -552,6 +552,7 @@ public final class MagicMultiblocks {
                             .build())
                     .workableCasingRenderer(GtoceumCore.id("block/casings/spell_prism_casing"),
                             GTCEu.id("block/multiblock/fusion_reactor"))
+                    .effect("spire")
                     .register();
 
     private static Block magic(String id) {

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 17 machines, 123 builder calls and 3 other statements.
+// - Left out until what they use is ported: 17 machines, 122 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -240,7 +240,7 @@ public final class GTOMachines {
             (tier, builder) -> builder
                     .langValue("%s Wind Mill Turbine%s".formatted(VLVH[tier], VLVT[tier]))
                     .nonYAxisRotation()
-                    .overlayTieredHullRenderer("wind_mill_turbine")
+                    .overlayTieredHullRenderer("wind_mill_turbine").effect("wind_mill")
                     .hasTESR(true)
                     .register(),
             ULV, LV, MV, HV);
@@ -674,6 +674,7 @@ public final class GTOMachines {
             .tier(IV)
             .allRotation()
             .notAllowSharedTooltips()
+            .effect("grind_balls")
             .allowCoverOnFront(true)
             .register();
 

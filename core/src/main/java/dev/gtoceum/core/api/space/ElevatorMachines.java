@@ -58,6 +58,7 @@ public final class ElevatorMachines {
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
                     GTCEu.id("block/multiblock/assembly_line"))
+            .effect(mega ? "great_elevator" : "elevator")
             .register();
     }
 

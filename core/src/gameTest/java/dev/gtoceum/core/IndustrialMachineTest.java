@@ -73,7 +73,9 @@ final class IndustrialMachineTest {
         helper.setBlock(wind, GTOMachines.WIND_MILL_TURBINE[0].get().getBlock());
         var mill = (WindMillTurbineMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(wind));
         helper.assertTrue(mill.exchange(new ItemStack(GTOItems.WOOD_ROTOR.get())) && mill.clear(), "Install rotor");
+        helper.assertTrue(mill.blades() == 0 && mill.turn() == 0, "Show a still wooden rotor");
         mill.spin(8);
+        helper.assertTrue(mill.turn() > 0, "Show the wind turning it");
         helper.getLevel().setBlockAndUpdate(mill.getBlockPos().relative(mill.getFrontFacing().getOpposite()),
                 Blocks.STONE.defaultBlockState());
         helper.assertTrue(!mill.clear(), "Blocked blades stop generation");

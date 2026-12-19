@@ -4,11 +4,13 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's purification unit. GTOLib's chance count is
-//   written out as the number of successes in as many trials at 3 in 800. The fluid render and the maintenance line
-//   are left out. The wash checks for both its air and its water before it takes either.
+//   written out as the number of successes in as many trials at 3 in 800. The maintenance line is left out. The wash checks
+//   for both its air and its water before it takes either.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
+import dev.gtoceum.core.api.pattern.GTOPredicates;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -30,6 +32,14 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
 
     public ClarifierPurificationUnitMachine(BlockEntityCreationInfo info) {
         super(info, 1);
+    }
+
+    private final RecordedFluid fluid = RecordedFluid.attach(this, GTOPredicates.DataKeys.A);
+
+    @Override
+    public void formStructure(String name) {
+        super.formStructure(name);
+        fluid.record(name);
     }
 
     /** How clogged the filter is; it is washed past 100. */

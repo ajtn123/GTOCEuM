@@ -53,7 +53,7 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 | Worldgen and dimensions | 26 worldgen and 21 dimension files, `GTOOres`, `GTOBedrockFluids` | Step 7, with the Stellaris add-on |
 | AE2 integration | 84 AE2 mixins, `integration/ae` | With the AE2 GTO fork's interfaces |
 | Recipe viewer, Jade, FTB Quests integration | `integration/emi` (EMI, replaced by JEI), `integration/jade`, `integration/ftbquests` | With the content they show |
-| Rendering | [Native item and material effects](rendering.md), shaders, planet renderers | Core supplies the item animations. Custom world renderers remain separate. |
+| Rendering | [Native item and material effects](rendering.md), shaders, planet renderers | Core supplies the item animations and the [machine effects](rendering.md#machine-effects). |
 | Quests | `data/quest`, `common/quest` | Deferred |
 
 ## Port order
@@ -326,12 +326,12 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Differences from GTOCore.**
 - Cross-recipe electric and coil machines accept Thread Hatches. Each job selects a compatible input group, mode and recipe. The giant workstation uses its own scheduler for paired half-reactions.
-- Some GTOCore tooltips, stories, renderers and attributes remain unavailable. Controllers use GregTech's default modifiers unless a ported rule overrides them.
+- Some GTOCore tooltips, stories and attributes remain unavailable. [Machine effects](rendering.md#machine-effects) use simpler shapes than GTOCore's. Controllers use GregTech's default modifiers unless a ported rule overrides them.
 - Structure options that name parts not ported yet are left out (11), so those structures form without them for now. They are optional data holders and hatches.
 - A named optional piece joins matching opposite ports. The base pattern remains valid when the extension is absent. Re-form the controller after installing an extension. The preview shows the base shape.
 - The neutron activator shows status lines in place of GTOCore's flow page, and uses a moderator dust only while there is kinetic energy to absorb, where GTOCore used one on every change to its input buses. The accelerators take no wireless energy covers. The sensors' screen has GTOCore's controls; the heat, pH, ion activity and tissue sensors register but no ported machine reads them yet.
 - The radiation hatch's slot is not an input of its multiblock's recipes, and its screen is a ModularUI one with GTOCore's slot, field and lines. The radiation dose and filter tier show as status lines.
-- The large steam storage tank holds Integer.MAX_VALUE mB, GregTech Modern 8's most, where the capacity rule's normal preset is 8,640,000,000 mB. The large coke oven's output tank keeps the coke oven's 32,000 mB, where GTOCore's held 512,000 mB. The grind ball hatch leaves out GTOCore's spinning ball renderer.
+- The large steam storage tank holds Integer.MAX_VALUE mB, GregTech Modern 8's most, where the capacity rule's normal preset is 8,640,000,000 mB. The large coke oven's output tank keeps the coke oven's 32,000 mB, where GTOCore's held 512,000 mB.
 - Electric and coil controllers using `RecoverableRecipeLogic` retain paid work during structural repairs. The same controller resumes at the saved progress with the original output roll. An explicit stop or controller removal cancels work. Custom recipe logic can have different behavior.
 - The cold ice freezer checks the atomization module before condensation. GTOLib's upgrade and power amplifier modifiers are left out. The Kerr-Newman homogenizer leaves out GTOCore's black hole effect. The vacuum interface stays out: GTOLib's `UTILITY` part ability is closed and no GTOCore structure names it.
 - A formed flotation extension enables eight threads. Use a screwdriver on the controller to toggle duplicate recipes.

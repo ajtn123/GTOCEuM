@@ -18,7 +18,7 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 | Large Rock Crusher, Rolling Mill, Arc Generator, Laminator and Laser Welder | Run their single-block recipes in bulk with a Parallel Hatch, like GregTech Modern's own large machines. The rolling mill also runs cluster mill recipes. |
 | Thermal Generator | ULV through MV. Burns any furnace fuel, lava or creosote at 8 EU/t each, and as many at once as its voltage allows. Duration grows with the square root of the burn time, so coal lasts 113 ticks. Buckets are refused; pipe lava in. |
 
-The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model without a spinning block renderer. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch.
+The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model, and its blades turn with the wind. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch.
 
 ## Forestry, generators and support parts
 
@@ -140,7 +140,7 @@ The table covers every skipped method in the converter report. Method names iden
 
 | Status | Methods | Next check |
 | --- | --- | --- |
-| Optional | `tips`, `tip`, `attribute`, `ruleTooltips`, `moduleTooltips`, `tooltipBuilder`, `addTooltips`, `additionalDisplay`, `renderer` | These supply descriptions, machine statistics, displays and client models. |
+| Optional | `tips`, `tip`, `attribute`, `ruleTooltips`, `moduleTooltips`, `tooltipBuilder`, `addTooltips`, `additionalDisplay`, `renderer` | These supply descriptions, machine statistics, displays and client models. The animated renderers are [ported](rendering.md#machine-effects). The calls still listed are static skins with a replacement model. |
 | Optional | `onWorking` | The lightning rod’s intermittent visual bolt has no production effect. |
 | Replaced | `recipeModifier`, `recipeModifiers` | Eight declarations use native overclocking and the shared upgrades above. The freezer, tree simulator, processing array, PCB factory, circuit assembly line, precision assembler and two electrochemistry machines enforce their own limits. |
 | Replaced | `mountedOn` | The Nanites controller checks its three module positions through its own structure logic. |

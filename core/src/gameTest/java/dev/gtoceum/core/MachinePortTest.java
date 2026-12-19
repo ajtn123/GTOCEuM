@@ -1051,6 +1051,12 @@ public final class MachinePortTest {
         }
         var tank = (DissolvingTankMachine) form(helper, MultiBlockD.DISSOLVING_TANK.get(), new BlockPos(15, 2, 3));
         helper.assertTrue(tank.isFormed(), "Dissolving tank " + tank.getDefaultPatternState().getErrors());
+        var back = tank.getFrontFacing().getOpposite().getUnitVec3i();
+        var pool = tank.getTrait(dev.gtoceum.core.api.machine.multiblock.RecordedFluid.class).getFluidOffsets();
+        helper.assertTrue(pool.size() == 18 && pool.contains(new BlockPos(back.multiply(2).above())) &&
+                !digester.getTrait(dev.gtoceum.core.api.machine.multiblock.RecordedFluid.class).getFluidOffsets().isEmpty(),
+                "The tanks know the cells that show their fluid " + pool);
+        helper.assertTrue(tank.getPersistentTrait("recorded_fluid") != null, "Clients only learn of named traits");
         helper.assertTrue(DissolvingTankMachine.balanced(60000, 5000, 30000, 2500) &&
                 !DissolvingTankMachine.balanced(60000, 5001, 30000, 2500) &&
                 !DissolvingTankMachine.balanced(0, 0, 30000, 2500) &&
@@ -1510,6 +1516,13 @@ public final class MachinePortTest {
                 form(helper, MultiBlockA.DIGITAL_MINER.get(), new BlockPos(10, 12, 10));
         helper.assertTrue(miner.isFormed() && miner.getRecipeLogic().getCurrentRadius() <= 128
                 && !miner.drainInput(true), "Digital miner needs energy");
+        miner.getRecipeLogic().resetArea(false);
+        helper.assertTrue(miner.shownArea() == null, "The mining area is hidden at first");
+        miner.setShowRange(true);
+        int width = miner.getRecipeLogic().getCurrentRadius() * 2 + 1;
+        helper.assertTrue(miner.shownArea() != null && miner.shownArea().getXsize() == width &&
+                miner.shownArea().getZsize() == width && miner.shownArea().maxY == miner.getBlockPos().getY(),
+                "The shown area is the mined one " + miner.shownArea());
         var rig = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.INFFluidDrillMachine)
                 form(helper, MultiBlockD.INFINITY_FLUID_DRILLING_RIG.get(), new BlockPos(19, 12, 48));
         helper.assertTrue(rig.isFormed() && rig.getTier() >= GTValues.ZPM, "Rig power tier " + rig.getTier());

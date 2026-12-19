@@ -1,10 +1,28 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "engraving"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:dimensional_focus_engraving_array",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/gcym/laser_safe_engraving_casing"
+  },
   "variants": {
-    "": {
-      "model": "gtceu:block/laser_safe_engraving_casing"
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/dimensional_focus_engraving_array/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/dimensional_focus_engraving_array/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/dimensional_focus_engraving_array/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/dimensional_focus_engraving_array/part_1"
     }
   }
 }

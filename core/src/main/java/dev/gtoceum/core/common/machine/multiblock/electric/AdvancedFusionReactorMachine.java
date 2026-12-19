@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
 import dev.gtoceum.core.api.machine.multiblock.CrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
@@ -30,7 +31,7 @@ public final class AdvancedFusionReactorMachine extends CrossRecipeMultiblockMac
 
     private static ParamKey module(String key) { return ParamKey.of(BASE + key, BASE + key + ".desc"); }
 
-    private int modules;
+    @SyncToClient private int modules;
     private long capacity;
     @SaveField private long stored;
     @SaveField private long heat;
@@ -42,12 +43,14 @@ public final class AdvancedFusionReactorMachine extends CrossRecipeMultiblockMac
     @Override public int getTier() { return GTValues.LuV + modules; }
     public long startupCapacity() { return capacity; }
     public long heat() { return heat; }
+    public int highEnergyModules() { return modules; }
 
     @Override public void formStructure(String name) {
         super.formStructure(name);
         modules = 0;
         for (int i = 1; i <= 4; i++)
             if (StructureModules.has(this, BASE + "high_energy_" + i)) modules++;
+        getSyncDataHolder().markClientSyncFieldDirty("modules");
         capacity = FusionReactorMachine.calculateEnergyStorageFactor(getTier(),
                 getCapabilitiesFlat(IO.IN, EURecipeCapability.CAP).size());
         stored = Math.min(stored, capacity);
@@ -57,6 +60,7 @@ public final class AdvancedFusionReactorMachine extends CrossRecipeMultiblockMac
     @Override public void invalidateStructure(String name) {
         super.invalidateStructure(name);
         modules = 0;
+        getSyncDataHolder().markClientSyncFieldDirty("modules");
         stored = heat = capacity = 0;
     }
 

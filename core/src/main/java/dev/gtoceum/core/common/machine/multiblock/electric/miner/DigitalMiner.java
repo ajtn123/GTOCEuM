@@ -59,6 +59,66 @@ public final class DigitalMiner extends LargeMinerMachine implements DigitalMini
     private final TierCasings framework = new TierCasings(GTORecipeDataKeys.INTEGRAL_FRAMEWORK_TIER);
     private int radius = 8;
 
+    @SaveField
+    @com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient
+    private boolean showRange;
+    /** The corner of the mining area with the lowest coordinates, and its width, while the range is shown. */
+    @com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient
+    private net.minecraft.core.BlockPos areaCorner = net.minecraft.core.BlockPos.ZERO;
+    @com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient
+    private int areaWidth;
+
+    public boolean isShowRange() { return showRange; }
+
+    public void setShowRange(boolean show) {
+        if (isRemote() || showRange == show) return;
+        showRange = show;
+        getSyncDataHolder().markClientSyncFieldDirty("showRange");
+        updateArea();
+        setChanged();
+    }
+
+    /** The blocks the miner works through, or null while the range is not shown. */
+    @org.jetbrains.annotations.Nullable
+    public net.minecraft.world.phys.AABB shownArea() {
+        if (!showRange || areaWidth <= 0) return null;
+        return new net.minecraft.world.phys.AABB(areaCorner.getX(), areaCorner.getY(), areaCorner.getZ(),
+                areaCorner.getX() + areaWidth, getBlockPos().getY(), areaCorner.getZ() + areaWidth);
+    }
+
+    private void updateArea() {
+        var logic = getRecipeLogic();
+        if (!showRange || logic.getStartX() == Integer.MAX_VALUE) return;
+        var corner = new net.minecraft.core.BlockPos(logic.getStartX(), getLevel().getMinY(), logic.getStartZ());
+        int width = logic.getCurrentRadius() * 2 + 1;
+        if (corner.equals(areaCorner) && width == areaWidth) return;
+        areaCorner = corner;
+        areaWidth = width;
+        getSyncDataHolder().markClientSyncFieldDirty("areaCorner");
+        getSyncDataHolder().markClientSyncFieldDirty("areaWidth");
+    }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        if (!isRemote()) subscribeServerTick(() -> {
+            if (showRange && getOffsetTimer() % 20 == 0) updateArea();
+        });
+    }
+
+    @Override public brachy.modularui.screen.ModularPanel<?> buildUI(brachy.modularui.factory.PosGuiData data,
+            brachy.modularui.value.sync.PanelSyncManager syncManager, brachy.modularui.screen.UISettings settings) {
+        var panel = (com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel) super.buildUI(data, syncManager, settings);
+        var range = syncManager.getOrCreateSyncHandler("showRange", brachy.modularui.value.sync.BooleanSyncValue.class,
+                () -> new brachy.modularui.value.sync.BooleanSyncValue(this::isShowRange, this::setShowRange).allowC2S());
+        panel.getRightConfiguratorPanel().child(new brachy.modularui.widgets.ToggleButton()
+                .value(range)
+                .overlay(new brachy.modularui.drawable.ItemDrawable(net.minecraft.world.item.Items.SPYGLASS))
+                .tooltipDynamic(r -> r.addLine(net.minecraft.network.chat.Component.translatable(
+                        "gtoceum_core.miner.range." + (range.getBoolValue() ? "shown" : "hidden"))))
+                .tooltipAutoUpdate(true));
+        return panel;
+    }
+
     public DigitalMiner(BlockEntityCreationInfo info) {
         super(info, GTValues.LV, 40, 16, 0, 0);
     }

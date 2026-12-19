@@ -1,5 +1,11 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "spire"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:cosmic_celestial_spire_of_convergence",
   "texture_overrides": {

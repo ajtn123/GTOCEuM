@@ -9,6 +9,8 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
+import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.StructureModules;
@@ -20,6 +22,14 @@ import java.math.BigInteger;
 public final class DissolvingTankMachine extends ElectricMultiblockMachine {
     public DissolvingTankMachine(BlockEntityCreationInfo info) {
         super(info, ElectricMultiblockMachine::getHatchParallel);
+    }
+
+    private final RecordedFluid fluid = RecordedFluid.attach(this, GTOPredicates.DataKeys.A);
+
+    @Override
+    public void formStructure(String name) {
+        super.formStructure(name);
+        fluid.record(name);
     }
 
     private long available(SizedFluidIngredient ingredient) {

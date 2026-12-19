@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.registry;
 
+import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -13,6 +14,7 @@ import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifierList;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.MultiblockMachineBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderHelper;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
@@ -61,6 +63,7 @@ public final class MultiblockBuilder {
     private final List<RecipeModifier> extraModifiers = new ArrayList<>();
     private boolean noRecipeModifier;
     private boolean hasModel;
+    private Supplier<? extends DynamicRender<?, ?>> dynamicRender;
     private Supplier<? extends Block> appearance;
 
     public MultiblockBuilder(MultiblockMachineBuilder<?> builder) {
@@ -416,8 +419,34 @@ public final class MultiblockBuilder {
         return this;
     }
 
-    /** GTOCore's own renderers are not ported: the machine renders with its model. */
+    /** GTOCore's renderers are dynamic renders here, which {@link #dynamicRender} adds. */
     public MultiblockBuilder hasTESR(boolean hasTESR) {
+        return this;
+    }
+
+    /** Draws one of the effects of {@code client.effect.MachineEffect} around the machine. */
+    public MultiblockBuilder effect(String kind) {
+        return dynamicRender(() -> dev.gtoceum.core.client.effect.MachineEffect.of(kind));
+    }
+
+    /** Shows GregTech's fusion ring; for {@code FusionReactorMachine}. */
+    public MultiblockBuilder fusionRing() {
+        return dynamicRender(DynamicRenderHelper::createFusionRingRender);
+    }
+
+    /** Shows GregTech's beams above an assembly line; for {@code AssemblyLineMachine}. */
+    public MultiblockBuilder assemblyLineBeams() {
+        return dynamicRender(DynamicRenderHelper::createAssemblyLineRender);
+    }
+
+    /** Shows the recipe's fluid in the machine's {@code RecordedFluid} cells. */
+    public MultiblockBuilder recipeFluid() {
+        return dynamicRender(DynamicRenderHelper::makeRecipeFluidAreaRender);
+    }
+
+    /** Adds a dynamic render to the machine's model. The supplier only runs when models are generated. */
+    public MultiblockBuilder dynamicRender(Supplier<? extends DynamicRender<?, ?>> render) {
+        dynamicRender = render;
         return this;
     }
 
@@ -425,12 +454,16 @@ public final class MultiblockBuilder {
         if (!hasModel && appearance != null) {
             // RecipeLogic writes this property on every status change even for a static fallback model.
             builder.modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE);
-            // GTOCore drew these with renderers of their own, which are not ported: the controller looks like its
-            // casing
+            // Without a model of its own the controller looks like its casing
             var casing = appearance;
             builder.model((context, provider, model) -> GTMachineModels.createBasicMachineModel(
                     BuiltInRegistries.BLOCK.getKey(casing.get()).withPrefix("block/"))
                     .configureModel(context, provider, model));
+        }
+        if (dynamicRender != null) {
+            var render = dynamicRender;
+            builder.hasBER(true);
+            builder.model(builder.properties().model().andThen(model -> model.addDynamicRenderer(render::get)));
         }
         if (!tooltips.isEmpty()) builder.tooltips(tooltips);
         if (noRecipeModifier) {

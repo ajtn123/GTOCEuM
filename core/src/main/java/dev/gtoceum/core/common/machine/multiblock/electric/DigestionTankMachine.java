@@ -2,10 +2,12 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/electric/DigestionTankMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use Modern coil checks and mark the active pool with steam particles.
+// Changes: Use Modern coil checks and fluid render, and mark the active pool with steam particles.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
+import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -16,6 +18,14 @@ public final class DigestionTankMachine extends CoilMultiblockMachine {
     public DigestionTankMachine(BlockEntityCreationInfo info) {
         super(info);
         checkTemperature(false);
+    }
+
+    private final RecordedFluid fluid = RecordedFluid.attach(this, GTOPredicates.DataKeys.A);
+
+    @Override
+    public void formStructure(String name) {
+        super.formStructure(name);
+        fluid.record(name);
     }
 
     @Override public boolean onWorking() {

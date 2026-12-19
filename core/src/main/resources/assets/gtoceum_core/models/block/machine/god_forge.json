@@ -1,10 +1,28 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "god_forge"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:god_forge",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/transcendentally_amplified_magnetic_confinement_casing"
+  },
   "variants": {
-    "": {
-      "model": "gtoceum_core:block/transcendentally_amplified_magnetic_confinement_casing"
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/god_forge/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/god_forge/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/god_forge/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/god_forge/part_1"
     }
   }
 }

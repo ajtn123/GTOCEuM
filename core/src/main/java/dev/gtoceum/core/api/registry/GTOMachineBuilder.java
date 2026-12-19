@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.registry;
 
 import dev.gtoceum.core.GtoceumCore;
 
+import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -46,6 +47,7 @@ public final class GTOMachineBuilder {
     private final MachineBuilder<MachineDefinition, ?, ?> builder;
     private final List<Component> tooltips = new ArrayList<>();
     private boolean hasModel;
+    private Supplier<? extends DynamicRender<?, ?>> dynamicRender;
 
     public GTOMachineBuilder(MachineBuilder<MachineDefinition, ?, ?> builder) {
         this.builder = builder;
@@ -249,13 +251,29 @@ public final class GTOMachineBuilder {
         return workableCasingRenderer(casing, overlays);
     }
 
-    /** GTOCore's own renderers are not ported: the machine renders with its model. */
+    /** GTOCore's renderers are dynamic renders here, which {@link #dynamicRender} adds. */
     public GTOMachineBuilder hasTESR(boolean hasTESR) {
+        return this;
+    }
+
+    /** Draws one of the effects of {@code client.effect.MachineEffect} around the machine. */
+    public GTOMachineBuilder effect(String kind) {
+        return dynamicRender(() -> dev.gtoceum.core.client.effect.MachineEffect.of(kind));
+    }
+
+    /** Adds a dynamic render to the machine's model. The supplier only runs when models are generated. */
+    public GTOMachineBuilder dynamicRender(Supplier<? extends DynamicRender<?, ?>> render) {
+        dynamicRender = render;
         return this;
     }
 
     public MachineEntry<MachineDefinition> register() {
         if (!hasModel) builder.model(MachineModel.overlayTieredHull(MachineModel.HULL));
+        if (dynamicRender != null) {
+            var render = dynamicRender;
+            builder.hasBER(true);
+            builder.model(builder.properties().model().andThen(model -> model.addDynamicRenderer(render::get)));
+        }
         if (!tooltips.isEmpty()) builder.tooltips(tooltips);
         return builder.register();
     }

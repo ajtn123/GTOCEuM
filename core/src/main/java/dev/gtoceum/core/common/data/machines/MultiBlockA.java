@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 75 builder calls and 1 other statement. docs/core-port-machines.md lists
+// - Left out until what they use is ported: 74 builder calls and 1 other statement. docs/core-port-machines.md lists
 //   them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -108,7 +108,7 @@ public final class MultiBlockA {
                             .where('F', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
                             .where('G', GTOPredicates.integralFramework()))
                     .build())
-            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/machines/miner"))
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/machines/miner")).effect("mining_area")
             .hasTESR(true)
             .register();
 
@@ -1971,6 +1971,7 @@ public final class MultiBlockA {
                             .port('@', StructureModuleKeys.EXT_IN, FRONT)
                             .build(), StructureModuleKeys.EXT_IN).count(StellarForgeMachine.MAGIC_MODULE))
                     .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/gcym/atomic_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("vortex")
             .hasTESR(true)
             .register();
 

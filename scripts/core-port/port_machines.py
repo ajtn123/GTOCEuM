@@ -98,6 +98,22 @@ WILDCARDS = {
     'com.gregtechceu.gtceu.client.renderer.machine': 'dev.gtoceum.core.api.registry.model',
 }
 
+# GTOCore's renderers that draw an effect: the casing they draw the controller with, and the effect's name in
+# client.effect.EffectKind. The core has no art for two of their overlays, so all use the fusion reactor's.
+EFFECTS = {
+    'GodforgeRenderer': ('GTOCore.id("block/transcendentally_amplified_magnetic_confinement_casing")', 'god_forge'),
+    'EyeOfHarmonyRenderer': ('GTCEu.id("block/casings/hpca/high_power_casing")', 'eye_of_harmony'),
+    'AdvancedHyperRenderer': ('GTOCore.id("block/casings/enhance_hyper_mechanical_casing")', 'blue_star'),
+    'DimensionalFocusEngravingArrayRenderer': ('GTCEu.id("block/casings/gcym/laser_safe_engraving_casing")',
+                                               'engraving'),
+    'DimensionallyTranscendentRenderer': ('GTOCore.id("block/casings/dimensionally_transcendent_casing")',
+                                          'plasma_column'),
+    'StellarForgeRenderer': ('GTCEu.id("block/casings/gcym/atomic_casing")', 'vortex'),
+    'SolarStormAggregationReactorRenderer': (
+        'GTOCore.id("block/casings/singularity_reinforced_stellar_shielding_casing")', 'solar_storm'),
+    'KerrNewmanHomogenizerRenderer': ('GTOCore.id("block/casings/dimension_injection_casing")', 'black_hole'),
+}
+
 # Builder calls that only add to a machine or a structure: an error inside one leaves out the call, not the machine
 DROPPABLE = {
     # Tooltips and language
@@ -105,7 +121,7 @@ DROPPABLE = {
     'addTooltipsFromClass', 'combinedTooltips', 'disabledCombined', 'ruleTooltips', 'moduleTooltips',
     'fromSourceTooltips', 'tooltipBuilder', 'attribute', 'genLang',
     # Looks
-    'renderer', 'hasTESR', 'modelRenderer', 'sidedWorkableCasingRenderer', 'partAppearance', 'shape', 'blockProp',
+    'renderer', 'hasTESR', 'effect', 'recipeFluid', 'fusionRing', 'assemblyLineBeams', 'modelRenderer', 'sidedWorkableCasingRenderer', 'partAppearance', 'shape', 'blockProp',
     'itemProp', 'editableUI', 'additionalDisplay',
     # Behaviour GTOLib adds
     'mountedOn', 'onWorking', 'beforeWorking', 'recipeModifier', 'recipeModifiers', 'slots', 'upgradable', 'maxTier',
@@ -379,14 +395,34 @@ def port(source, index, known):
     if re.search(r'(?<![\w.])blockDirection\(', text) and not re.search(
             r'import static dev\.gtoceum\.core\.api\.pattern\.GTOPredicates\.(?:\*|blockDirection);', text):
         text = pr.add_import(text, 'dev.gtoceum.core.api.pattern.GTOPredicates.blockDirection', static=True)
-    # The mixer uses ordinary electric processing with a perfect overclock. Its colored pools are visual.
+    # The mixer uses ordinary electric processing with a perfect overclock. Its machine only keeps the colored pools.
     if source == 'machines/MultiBlockD.java':
         text = text.replace('.or(Predicates.abilities(', '.or(abilities(')
     if source == 'machines/MultiBlockI.java':
-        text = text.replace('PigmentMixer::new', 'dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine::new')
+        text = text.replace('PigmentMixer::new', 'dev.gtoceum.core.common.machine.multiblock.electric.PigmentMixerMachine::new')
         text = text.replace('.recipeModifier(RecipeModifier.PERFECT_OVERCLOCKING)', '.perfectOverclock()')
-    text = re.sub(r'\.renderer\((?:Multi)?FluidRenderer\.create\(([^;]*?)\)\)\s*\.hasTESR\(true\)',
+    text = re.sub(r'\.renderer\(FluidRenderer\.create\(([^;]*?)\)\)\s*\.hasTESR\(true\)',
+                  r'.workableCasingRenderer(\1).recipeFluid()', text)
+    # The mixer's dyes are drawn; the algae farm's fluids are blocks of its structure.
+    text = re.sub(r'(PIGMENT_MIXER = .*?)\.renderer\(MultiFluidRenderer\.create\(([^;]*?)\)\)\s*\.hasTESR\(true\)',
+                  r'\1.workableCasingRenderer(\2).effect("pigments")', text, flags=re.S)
+    text = re.sub(r'\.renderer\(MultiFluidRenderer\.create\(([^;]*?\))\)\)',
                   r'.workableCasingRenderer(\1)', text)
+    for renderer, (casing, effect) in EFFECTS.items():
+        text = text.replace(f'.renderer({renderer}::new)',
+                            f'.workableCasingRenderer({casing}, GTCEu.id("block/multiblock/fusion_reactor"))'
+                            f'.effect("{effect}")')
+    text = re.sub(r'\.renderer\(\(\) -> new AssemblyLineRenderer\(([^;]*?\))\)\)\s*\.hasTESR\(true\)',
+                  r'.workableCasingRenderer(\1).assemblyLineBeams()', text)
+    text = re.sub(r'\.renderer\(\(\) -> new FusionReactorRenderer\(FusionCasings\.getCasingType\(tier\)\.getTexture\(\),\s*',
+                  '.fusionRing().workableCasingRenderer(GTOCore.id("block/casings/fusion/" + '
+                  '(tier == GTValues.UHV ? "fusion_casing_mk4" : "fusion_casing_mk5")), ', text)
+    text = text.replace('GTCEu.id("block/multiblock/fusion_reactor")))\n                    .hasTESR(true)',
+                        'GTCEu.id("block/multiblock/fusion_reactor"))')
+    text = text.replace('.renderer(() -> new AdvancedFusionReactorRenderer(FusionCasings.getCasingType(LuV).getTexture(), '
+                        'GTCEu.id("block/multiblock/fusion_reactor")))',
+                        '.workableCasingRenderer(GTCEu.id("block/casings/fusion/fusion_casing"), '
+                        'GTCEu.id("block/multiblock/fusion_reactor")).effect("fusion")')
     text = re.sub(r'\.renderer\(\(\) -> new ArrayMachineRenderer\(([^\n]+)\)\)',
                   r'.workableCasingRenderer(\1)', text)
     if source == 'machines/MultiBlockA.java':
@@ -457,7 +493,8 @@ def port(source, index, known):
         text = text.replace('.abilities(PartAbility.IMPORT_ITEMS, GTOPartAbility.ITEMS_INPUT_BUS)',
                             '.abilities(PartAbility.IMPORT_ITEMS)')
         text = text.replace('.renderer(() -> new WindMillTurbineRenderer(tier))',
-                            '.overlayTieredHullRenderer("wind_mill_turbine")')
+                            '.overlayTieredHullRenderer("wind_mill_turbine").effect("wind_mill")')
+        text = text.replace('.renderer(BallHatchRenderer::new)', '.effect("grind_balls")')
     for access in ('MACHINE_ACCESS_TERMINAL', 'MACHINE_ACCESS_LINK'):
         text = text.replace('blocks(GTOMachines.' + access + '.get())', 'machines(GTOMachines.' + access + ')')
     if source == 'machines/MultiBlockH.java':
@@ -469,7 +506,7 @@ def port(source, index, known):
     if source == 'machines/MultiBlockA.java':
         text = text.replace('.renderer(DigitalMinerRenderer::new)',
                             '.workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), '
-                            'GTCEu.id("block/machines/miner"))')
+                            'GTCEu.id("block/machines/miner")).effect("mining_area")')
         text = text.replace('abilities(GTOPartAbility.ITEMS_INPUT_BUS)', 'abilities(IMPORT_ITEMS)')
         text = re.sub(r'(multiblock\("void_miner".*?\.or\(abilities\(IMPORT_FLUIDS\)\.setExactLimit\(1\)\))',
                       r'\1\n                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))', text, flags=re.S)
@@ -573,7 +610,7 @@ def port(source, index, known):
                             'machines(GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH)')
         text = text.replace('.renderer(AnnihilateGeneratorRenderer::new)',
                             '.workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), '
-                            'GTOCore.id("block/multiblock/general0"))')
+                            'GTOCore.id("block/multiblock/general0")).effect("star")')
         text = text.replace('.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES)\n'
                             '            .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)',
                             '.recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES, '

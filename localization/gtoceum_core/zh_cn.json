@@ -2055,6 +2055,8 @@
   "gtoceum_core.miner.fluid.0": "忽略流体源",
   "gtoceum_core.miner.fluid.1": "收集流体源",
   "gtoceum_core.miner.fluid.2": "销毁流体源",
+  "gtoceum_core.miner.range.hidden": "已隐藏采矿范围",
+  "gtoceum_core.miner.range.shown": "已显示采矿范围",
   "gtoceum_core.mirror.connected": "镜像仓已连接",
   "gtoceum_core.mirror.denied": "请选择本维度内已加载且属于你所在队伍的仓",
   "gtoceum_core.mirror.recorded": "已记录仓的位置",

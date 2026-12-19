@@ -1,5 +1,11 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "star"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:annihilate_generator",
   "texture_overrides": {

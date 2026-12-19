@@ -91,7 +91,7 @@ public final class MultiBlockB {
                             .where('A', GTOPredicates.recordPosition(GTOPredicates.DataKeys.A, air()))
                             .where('#', any()))
                     .build())
-            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower")).recipeFluid()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> WOOD_DISTILLATION = multiblock("wood_distillation", "木化工厂", CoilCrossRecipeMultiblockMachine::createCoilParallel)
@@ -884,7 +884,7 @@ public final class MultiBlockB {
                             .where('G', GTOPredicates.frame(GTMaterials.StainlessSteel))
                             .where('H', blocks(GTBlocks.FILTER_CASING.get())))
                     .build())
-            .workableCasingRenderer(GtoceumCore.id("block/reinforced_sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .workableCasingRenderer(GtoceumCore.id("block/reinforced_sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor")).recipeFluid()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> OZONATION_PURIFICATION_UNIT = multiblock("ozonation_purification_unit", "臭氧净化装置", OzonationPurificationUnitMachine::new)

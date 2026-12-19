@@ -564,6 +564,9 @@ gtoceum_core:
       "0": "忽略流体源"
       "1": "收集流体源"
       "2": "销毁流体源"
+    range:
+      shown: "已显示采矿范围"
+      hidden: "已隐藏采矿范围"
   transport:
     charge: "传送充能：%s / %s EU"
     local_only: "此命令仅限当前维度使用。可使用 /home 跨维度返回自己设置的家。"

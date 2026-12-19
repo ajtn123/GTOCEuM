@@ -13,8 +13,8 @@
 //   turbines do. GregTech Modern 8's predicates set no facing, so the preview does not turn the holders, and the
 //   wider rotor clearance GTOCore checks is left to the rotor holder.
 // - Left out until what they need is ported: the wireless energy, fission, data block and DTPF coil predicates.
-// - Position recording passes its predicate through: GregTech Modern 8's predicates hold no match data, so the
-//   positions, which GTOCore's machines read for fluid renders and their own checks, are not recorded yet.
+// - Position recording remembers the key of its predicate: GregTech Modern 8's predicates hold no match data, so
+//   recordedPositions finds the cells in the formed structure's pattern state.
 // - blockDirection resolves the vertical directions only: GregTech Modern 8's predicates cannot see the controller's
 //   facing, and a horizontal direction turns with it.
 // - The ME storage and crafting storage core predicates match the blocks the core's AE2 integration registers.
@@ -26,6 +26,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.error.PartAbilityError;
+import com.gregtechceu.gtceu.api.multiblock.pattern.PatternState;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
@@ -34,6 +35,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -45,11 +47,15 @@ import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.data.GTOBlocks;
 
+import com.google.common.collect.MapMaker;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.abilities;
@@ -236,9 +242,28 @@ public final class GTOPredicates {
                 .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_3"));
     }
 
-    /** Matches what {@code original} matches. The positions are not recorded yet; see the notes above. */
+    /** The keys of the predicates {@link #recordPosition} made, by identity. */
+    private static final Map<MultiPredicate, String> RECORDED = new MapMaker().weakKeys().makeMap();
+
+    /**
+     * Matches what {@code original} matches. After a structure check, {@link #recordedPositions} gives the positions
+     * it was tested against.
+     */
     public static MultiPredicate recordPosition(String key, MultiPredicate original) {
-        return original;
+        // A pattern keeps no predicate for the cells that accept anything, so those get one of their own.
+        var recorded = original.isAny() ?
+                Predicates.builder("Recorded " + key).predicate(ctx -> true).toMultiPredicate() : original.deepCopy();
+        RECORDED.put(recorded, key);
+        return recorded;
+    }
+
+    /** The positions of a checked structure that {@link #recordPosition} marked with the key. */
+    public static Set<BlockPos> recordedPositions(PatternState state, String key) {
+        Set<BlockPos> positions = new HashSet<>();
+        for (var cell : state.getCellPredicates().long2ObjectEntrySet()) {
+            if (key.equals(RECORDED.get(cell.getValue()))) positions.add(BlockPos.of(cell.getLongKey()));
+        }
+        return positions;
     }
 
     /**

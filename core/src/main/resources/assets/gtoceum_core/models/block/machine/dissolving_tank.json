@@ -1,5 +1,14 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtceu:fluid_area",
+      "block_light": 15,
+      "offset_face": -0.125,
+      "overwrite_light": true,
+      "sky_light": 15
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:dissolving_tank",
   "texture_overrides": {

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 6 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 1 machine and 4 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -50,7 +50,7 @@ public class MultiBlockI {
     public static void init() {}
 
     // 颜料混合机
-    public static final MachineEntry<MultiblockMachineDefinition> PIGMENT_MIXER = multiblock("pigment_mixer", "染料混合机", dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> PIGMENT_MIXER = multiblock("pigment_mixer", "染料混合机", dev.gtoceum.core.common.machine.multiblock.electric.PigmentMixerMachine::new)
             .nonYAxisRotation()
             .parallelizableTooltips()
             .perfectOCTooltips()
@@ -88,7 +88,7 @@ public class MultiBlockI {
                             .where('w', recordPosition(GTOPredicates.DataKeys.WHITE, air())))
                     .build())
             .workableCasingRenderer(GtoceumCore.id("block/casings/pressure_resistant_housing_mechanical_block"),
-                    GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+                    GTCEu.id("block/multiblock/gcym/large_chemical_bath")).effect("pigments")
             .register();
 
     // 大型藻类养殖中心
@@ -124,6 +124,8 @@ public class MultiBlockI {
                             .where('N', GTOPredicates.frame(GTMaterials.BlueSteel))
                             .where('w', fluids(Fluids.WATER.getSource())))
                     .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/stainless_steel_corrosion_resistant_casing"),
+                    GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
     // 虚拟挖币机
@@ -152,6 +154,7 @@ public class MultiBlockI {
                     .where('N', GTOPredicates.frame(GTMaterials.Neutronium))
                     .where('O', blocks(GTOBlocks.CELESTIAL_MATTER_GUIDANCE_CASING.get()))
                     .where('P', controller(definition))).build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/singularity_reinforced_stellar_shielding_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("solar_storm")
             .hasTESR(true)
             .register();
 }

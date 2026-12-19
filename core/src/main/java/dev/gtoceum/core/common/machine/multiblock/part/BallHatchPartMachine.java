@@ -4,8 +4,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on GregTech Modern 8's multiblock part, with a one-slot
-//   ModularUI screen; its slot is not a recipe input of its multiblock. GTOCore's spinning ball renderer is not
-//   ported.
+//   ModularUI screen; its slot is not a recipe input of its multiblock. The ball is drawn by
+//   client.effect.MachineEffect.
 package dev.gtoceum.core.common.machine.multiblock.part;
 
 import dev.gtoceum.core.common.data.GTOItems;
@@ -18,6 +18,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.data.GTDamageTypes;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 
@@ -44,6 +45,7 @@ public final class BallHatchPartMachine extends MultiblockPartMachine implements
     @SaveField
     public final NotifiableItemStackHandler inventory;
     @SaveField
+    @SyncToClient
     private boolean isWorking;
 
     public BallHatchPartMachine(BlockEntityCreationInfo info) {
@@ -67,6 +69,16 @@ public final class BallHatchPartMachine extends MultiblockPartMachine implements
         inventory.storage.setStackInSlot(0, stack);
     }
 
+    public boolean isWorking() {
+        return isWorking;
+    }
+
+    private void setWorking(boolean working) {
+        if (isWorking == working) return;
+        isWorking = working;
+        getSyncDataHolder().markClientSyncFieldDirty("isWorking");
+    }
+
     /** The slot holds the grind ball; it is not an input of the multiblock's recipes. */
     @Override
     public List<RecipeHandlerList> getRecipeHandlers() {
@@ -75,13 +87,13 @@ public final class BallHatchPartMachine extends MultiblockPartMachine implements
 
     @Override
     public boolean beforeWorking(WorkableMultiblockMachine controller) {
-        isWorking = true;
+        setWorking(true);
         return super.beforeWorking(controller);
     }
 
     @Override
     public void afterWorking(WorkableMultiblockMachine controller) {
-        isWorking = false;
+        setWorking(false);
         super.afterWorking(controller);
     }
 

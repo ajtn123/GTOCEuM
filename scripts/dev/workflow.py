@@ -110,6 +110,31 @@ def verify_flight(run, dev):
         print('Survival flight passed')
 
 
+def verify_effects(run, dev, only):
+    """Build every machine with an effect in a disposable client world and keep a screenshot of each."""
+    name = 'verify-effects' + ('-dev' if dev else '')
+    with tempfile.TemporaryDirectory(dir=run, prefix='effects-') as tmp:
+        client = Path(tmp) / 'client'
+        for folder in ('mods', 'config', 'resourcepacks', 'shaderpacks'):
+            shutil.copytree(run / 'client' / folder, client / folder)
+        # It slows a client in the background to one frame per second.
+        for mod in (client / 'mods').glob('dynamic-fps-*.jar'):
+            mod.unlink()
+        (client / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
+        (client / 'options.txt').write_text(
+            (ROOT / 'pack/options.txt').read_text().rstrip() + '\n'
+            'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:16\nsimulationDistance:12\nmaxFps:60\n')
+        text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', f'-Pverify_effects={only or "true"}'], name)
+        shots = sorted((client / 'screenshots').glob('effect-*.png'))
+        for shot in shots:
+            shutil.copyfile(shot, LOGS / f'{name}-{shot.stem.removeprefix("effect-")}.png')
+        if 'Effect gallery passed' not in text:
+            raise ValueError(f'The effect gallery did not finish after {len(shots)} machines. See local/dev/{name}.log')
+        if 'Failed to load model gtoceum_core:' in text:
+            raise ValueError(f'Failed to load a model in local/dev/{name}.log')
+        print(f'{len(shots)} effects captured')
+
+
 def restore_factory_backup(server, restored, log):
     """Extract a disposable FTB archive into a separate, initially empty server."""
     match = re.search(r'Scheduled factory backup ([0-9-]+\.zip)', log)
@@ -195,7 +220,7 @@ def verify_space(run, dev, seed, start_only=False, restore_backup=False):
 
 
 def verify(args):
-    pack = args.command in ('verify-pack', 'verify-space', 'verify-flight')
+    pack = args.command in ('verify-pack', 'verify-space', 'verify-flight', 'verify-effects')
     selected = getattr(args, 'test', None)
     if selected and (not selected.isidentifier() or not (TESTS / (selected + '.json')).is_file()):
         raise ValueError("Use the name of a core test_instance JSON file without its suffix")
@@ -216,6 +241,8 @@ def verify(args):
             logged(stage, 'stage-pack' + profile_suffix)
         if args.command == 'verify-flight':
             return verify_flight(run, args.stellaris_dev)
+        if args.command == 'verify-effects':
+            return verify_effects(run, args.stellaris_dev, args.only)
         if args.command == 'verify-space':
             return verify_space(run, args.stellaris_dev, args.seed, args.start_only, args.restore_backup)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
@@ -359,11 +386,13 @@ def main():
             scope.add_argument('--start-only', action='store_true', help='Check fresh Overworld progression only')
             scope.add_argument('--restore-backup', action='store_true', help='Restore a scheduled factory backup in another server')
             parser.add_argument('--seed', type=int, default=271828, help='dedicated world seed (default 271828)')
-        if command not in ('verify-space', 'verify-flight'):
+        if command not in ('verify-space', 'verify-flight', 'verify-effects'):
             parser.add_argument('test', nargs='?', help='exact test ID without namespace')
-        if command in ('verify-pack', 'verify-space', 'verify-flight'):
+        if command in ('verify-pack', 'verify-space', 'verify-flight', 'verify-effects'):
             parser.add_argument('--stellaris-dev', action='store_true',
                                 help='stage the local Stellaris 2.1 NeoForge JAR in a separate pack profile')
+            if command == 'verify-effects':
+                parser.add_argument('--only', help='comma-separated effect names, as in EffectGallery')
             mode = parser.add_mutually_exclusive_group()
             mode.add_argument('--reuse', action='store_true', help='use an existing staged pack at the current index')
             mode.add_argument('--build-local', action='store_true', help='build local mods before staging')

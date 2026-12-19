@@ -1,5 +1,11 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "elevator"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:space_elevator",
   "texture_overrides": {

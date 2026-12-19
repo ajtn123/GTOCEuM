@@ -13,6 +13,31 @@ The pack uses normal Minecraft item models and animated atlas sprites. Shader pa
 | Other endgame materials, Microcosm and Atomic Archives | Animated rims behind the normal item model. The current pack applies shared rim models to 191 items, including the active nuclear forms. |
 | Industrial parts, covers, casings, machine faces and fluids | Original drawings shared by family, native GT material shapes and a few vanilla parent models. Some machines share icons or a casing model. Custom moving parts and individual art can be improved separately. |
 
+## Machine effects
+
+Machines that GTOCore animates have a dynamic render on their model, through GregTech Modern 8's `dynamic_renders`. Other machines keep their casing and overlay models.
+
+| Render | Machines |
+| --- | --- |
+| [`gtoceum_core:effect`](../core/src/main/java/dev/gtoceum/core/client/effect/MachineEffect.java) | Cosmic Celestial Spire, God Forge, Eye of Harmony, Advanced Hyper Reactor, Annihilate Generator, both space elevators, Dimensional Focus Engraving Array, Hyperdimensional Plasma Fusion Core, Stellar Forge, Solar Storm Aggregation Reactor, Kerr-Newman Homogenizer, Kuangbiao fusion reactor, Pigment Mixer, Digital Miner, wind mills, Grind Ball Hatch |
+| GregTech's fusion ring | UHV and UEV fusion reactors |
+| GregTech's assembly line beams | Advanced Assembly Line |
+| GregTech's recipe fluid | Digestion Tank, Dissolving Tank, Clarifier |
+
+The effects follow GTOCore's positions, sizes and timing. Their shapes are simpler, since core ships none of GTOCore's art and needs no shader library:
+
+- Screen shaders and GPU particles are glowing meshes, and star and planet models are noise-colored spheres.
+- The Spire turns at one speed.
+- With a shader pack, glowing shapes are bright see-through quads. Photon, which the pack turns on, paints additive ones white.
+- The God Forge's ring leaves the world on the client while it turns. When the forge stops, the ring spins on to its next half turn, then the blocks return.
+- The rainbow rings of the Kerr-Newman Homogenizer, which GTOCore has turned off, are left out.
+
+The Digital Miner's settings have a button that shows its mining area.
+
+Add an effect in [EffectKind](../core/src/main/java/dev/gtoceum/core/client/effect/EffectKind.java) with its view distance and reach. Converted machines take theirs from the `EFFECTS` table in the [machine converter](../scripts/core-port/port_machines.py). Hand-written machines call `.effect("name")`.
+
+`./dev.ps1 verify-effects` (add `--reuse` for a staged pack, `--only fusion,vortex` for some effects) stages the pack, builds each of these machines in a disposable client world, makes the client believe they work and saves a screenshot of each to `local/dev/verify-effects-*.png`. Look at the pictures: the command only fails when a machine does not form, the client stops, the God Forge's ring does not turn or a model does not load.
+
 ## Editing artwork
 
 The [item converter](../scripts/core-port/port_items.py) owns the item definitions, GT shape aliases, halo layers and Cosmic models. The [block converter](../scripts/core-port/port_blocks.py) supplies the blockstates and block models. The [material converter](../scripts/core-port/port_materials.py) lists custom fluid sprites that have no item model.

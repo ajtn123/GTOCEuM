@@ -1,10 +1,28 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "eye_of_harmony"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:eye_of_harmony",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/hpca/high_power_casing"
+  },
   "variants": {
-    "": {
-      "model": "gtceu:block/high_power_casing"
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/eye_of_harmony/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/eye_of_harmony/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/eye_of_harmony/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/eye_of_harmony/part_1"
     }
   }
 }

@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 62 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 56 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
@@ -130,6 +130,7 @@ public final class MultiBlockD {
                             .where('F', blocks(GTOBlocks.SPACETIME_COMPRESSION_FIELD_GENERATOR.get()))
                             .where('G', blocks(GTOBlocks.DIMENSIONAL_STABILITY_CASING.get())))
                     .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("eye_of_harmony")
             .hasTESR(true)
             .register();
 
@@ -168,6 +169,7 @@ public final class MultiBlockD {
                             .where('T', blocks(GTOBlocks.DIMENSION_INJECTION_CASING.get()))
                             .where('U', controller(definition)))
                     .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/dimensionally_transcendent_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("plasma_column")
             .hasTESR(true)
             .register();
 
@@ -621,7 +623,8 @@ public final class MultiBlockD {
                         .atPort(PortKey.OUT, Towers.layers(layer, top, StructureModuleKeys.ADVANCED_ASSEMBLY_LINE_LAYERS, 3, 15))
                         .build();
             })
-            .hasTESR(true)
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
+                    GTCEu.id("block/multiblock/assembly_line")).assemblyLineBeams()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> FISSION_REACTOR = multiblock("fission_reactor", "裂变反应堆", FissionReactorMachine::new)
@@ -711,7 +714,7 @@ public final class MultiBlockD {
                                         .where('#', any()))
                                 .build();
                     })
-                    .hasTESR(true)
+                    .fusionRing().workableCasingRenderer(GtoceumCore.id("block/casings/fusion/" + (tier == GTValues.UHV ? "fusion_casing_mk4" : "fusion_casing_mk5")), GTCEu.id("block/multiblock/fusion_reactor"))
                     .register(),
             GTValues.UHV, GTValues.UEV);
 
@@ -883,6 +886,7 @@ public final class MultiBlockD {
                                 .build(), StructureModuleKeys.MODULE_IN).count(AdvancedFusionReactorMachine.OVERCLOCK_MODULE))
                         .build();
             })
+            .workableCasingRenderer(GTCEu.id("block/casings/fusion/fusion_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("fusion")
             .hasTESR(true)
             .register();
 
@@ -986,7 +990,7 @@ public final class MultiBlockD {
                             .port('@', StructureModuleKeys.MODULE_IN, RelativeDirection.FRONT)
                             .build(), StructureModuleKeys.MODULE_IN).count(StructureModuleKeys.DISSOLVING_TANK_EXTENSION))
                     .build())
-            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/generator/large_gas_turbine"))
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/generator/large_gas_turbine")).recipeFluid()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> GOD_FORGE = multiblock("god_forge", "诸神之锻炉", GodForgeMachine::new)
@@ -995,6 +999,7 @@ public final class MultiBlockD {
             .fromSourceTooltips("GregTech: New Horizon")
             .block(GTOBlocks.TRANSCENDENTALLY_AMPLIFIED_MAGNETIC_CONFINEMENT_CASING)
             .structure(GodForgeMachine::getStructure)
+            .workableCasingRenderer(GtoceumCore.id("block/transcendentally_amplified_magnetic_confinement_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("god_forge")
             .hasTESR(true)
             .register();
 }

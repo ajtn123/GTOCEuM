@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 14 builder calls and 4 other statements. docs/core-port-machines.md lists
+// - Left out until what they use is ported: 13 builder calls and 4 other statements. docs/core-port-machines.md lists
 //   them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -349,6 +349,7 @@ public final class GeneratorMultiblock {
                                     .or(abilities(OUTPUT_ENERGY).setMaxGlobalLimited(1))
                                     .or(abilities(OUTPUT_LASER).setPreviewCount(1).setMaxGlobalLimited(1))))
                     .build())
+            .workableCasingRenderer(GtoceumCore.id("block/casings/enhance_hyper_mechanical_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("blue_star")
             .hasTESR(true)
             .register();
 
@@ -458,7 +459,7 @@ public final class GeneratorMultiblock {
                             .where('M', blocks(GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get()))
                             .where('N', controller(definition)))
                     .build())
-            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GtoceumCore.id("block/multiblock/general0"))
+            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GtoceumCore.id("block/multiblock/general0")).effect("star")
             .hasTESR(true)
             .register();
 

@@ -1,10 +1,28 @@
 {
   "parent": "block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtoceum_core:effect",
+      "effect": "black_hole"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:kerr_newman_homogenizer",
+  "texture_overrides": {
+    "all": "gtoceum_core:block/casings/dimension_injection_casing"
+  },
   "variants": {
-    "": {
-      "model": "gtoceum_core:block/dimension_injection_casing"
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/kerr_newman_homogenizer/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/kerr_newman_homogenizer/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/kerr_newman_homogenizer/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/kerr_newman_homogenizer/part_1"
     }
   }
 }
