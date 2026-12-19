@@ -56,7 +56,8 @@ import java.util.List;
  * range to start and spends every tick it runs. It explodes above 1,200 MeV; moderator dust in its input buses
  * absorbs 10 MeV each, and without a working accelerator the energy decays.
  */
-public class NeutronActivatorMachine extends WorkableMultiblockMachine implements IOwnRecipeModifier {
+public class NeutronActivatorMachine extends WorkableMultiblockMachine implements IOwnRecipeModifier,
+        dev.gtoceum.core.api.machine.multiblock.IDisplayWindow {
 
     public static final String LAYERS_NAME = "gtoceum_core.multiblock.neutron_activator.layers";
     public static final String LAYERS_DESC = "gtoceum_core.multiblock.neutron_activator.layers.desc";

@@ -19,6 +19,7 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -64,6 +65,14 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
         return List.of(GTOItems.UP_QUARK_RELEASING_CATALYST.get(), GTOItems.DOWN_QUARK_RELEASING_CATALYST.get(),
                 GTOItems.STRANGE_QUARK_RELEASING_CATALYST.get(), GTOItems.CHARM_QUARK_RELEASING_CATALYST.get(),
                 GTOItems.BOTTOM_QUARK_RELEASING_CATALYST.get(), GTOItems.TOP_QUARK_RELEASING_CATALYST.get());
+    }
+
+    @Override
+    protected void addReadouts(List<Component> lines) {
+        if (catalyst1 == NONE || catalyst2 == NONE) return;
+        lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.catalysts",
+                new ItemStack(catalysts().get(catalyst1)).getHoverName(),
+                new ItemStack(catalysts().get(catalyst2)).getHoverName()));
     }
 
     @Override

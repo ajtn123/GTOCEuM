@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import dev.gtoceum.core.common.machine.ThermalMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
@@ -28,6 +29,13 @@ public final class HeatNetworkTest {
         return machine;
     }
 
+    private static ModularHatchPartMachine hatch(GameTestHelper helper, BlockPos pos) {
+        helper.setBlock(pos, GTOMachines.MODULAR_CONFIGURATION_MAINTENANCE_HATCH.get().getBlock());
+        var hatch = (ModularHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        hatch.setFrontFacing(Direction.WEST);
+        return hatch;
+    }
+
     private static void check(GameTestHelper helper) {
         var p = new BlockPos(5, 4, 5);
         var heater = place(helper, p, GTOMachines.ELECTRIC_HEATER.get().getBlock());
@@ -41,7 +49,13 @@ public final class HeatNetworkTest {
         var cooler = place(helper, p.east(6), GTOMachines.COOLER.get().getBlock());
         solid.importItems.setStackInSlot(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL));
         cooler.importFluids.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
-        helper.onEachTick(() -> heater.energyContainer.changeEnergy(640));
+        var source = place(helper, p.south(6), GTOMachines.ELECTRIC_HEATER.get().getBlock());
+        var facing = hatch(helper, p.south(6).east());
+        var turned = hatch(helper, p.south(6).west());
+        helper.onEachTick(() -> {
+            heater.energyContainer.changeEnergy(640);
+            source.energyContainer.changeEnergy(640);
+        });
         helper.runAfterDelay(40, () -> {
             helper.assertTrue(heater.temperature() > 293 && boiler.temperature() == 293 && !valve.contact(Direction.UP),
                     "Powered valve isolates the boiler " + heater.temperature() + "/" + boiler.temperature());
@@ -59,6 +73,12 @@ public final class HeatNetworkTest {
             boiler.exportFluids.setFluidInTank(0, net.neoforged.neoforge.fluids.FluidStack.EMPTY);
         });
         helper.runAfterDelay(530, () -> {
+            helper.assertTrue(facing.temperature() > 320 && turned.temperature() == -1,
+                    "The modular hatch takes heat in through its front only " + facing.temperature() + "/" +
+                            turned.temperature());
+            MachinePortTest.openWindow(helper, facing);
+            helper.assertTrue(facing.install(new net.minecraft.world.item.ItemStack(GTOMachines.ELECTRIC_HEATER.asItem())) &&
+                    facing.temperature() == 293 && facing.receive(1200, 2, 4) == 0, "A heater holds its own temperature");
             helper.assertTrue(boiler.exportFluids.getFluidInTank(0).is(GTMaterials.Steam.getFluid()) &&
                     boiler.importFluids.getFluidInTank(0).getAmount() < 60, "Unblocked boiler produces steam");
             helper.succeed();

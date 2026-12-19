@@ -839,6 +839,7 @@ public final class MachinePortTest {
      */
     private static void checkNeutronActivator(GameTestHelper helper) {
         var activator = (NeutronActivatorMachine) form(helper, MultiBlockD.NEUTRON_ACTIVATOR.get());
+        openWindow(helper, activator);
         helper.assertTrue(activator.isFormed(), "The Neutron Activator must form from its previewed blocks");
         helper.assertTrue(activator.getHeight() == 4, "The previewed tower has 4 layers, read " + activator.getHeight());
 
@@ -1182,6 +1183,29 @@ public final class MachinePortTest {
         helper.assertTrue(output.getCount() >= 1 && output.getCount() <= 9,
                 "A harvest grows 1 to 9 algae, grew " + output.getCount());
         helper.assertTrue(recipe.duration == 200, "A harvest takes 10 seconds");
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            var walls = farm.getDefaultPatternState().getCache().long2ObjectEntrySet().stream()
+                    .filter(e -> e.getValue().getBlockState().is(GTBlocks.PLASTCRETE.get()))
+                    .map(e -> BlockPos.of(e.getLongKey())).toList();
+            var wall = GTBlocks.PLASTCRETE.get().defaultBlockState();
+            var hatch = com.gregtechceu.gtceu.common.data.machines.GTAEMachines.FLUID_IMPORT_HATCH_ME.get().getBlock()
+                    .defaultBlockState();
+            // Only some of the walls take hatches
+            BlockPos at = null;
+            for (var pos : walls) {
+                helper.getLevel().setBlockAndUpdate(pos, hatch);
+                farm.checkAndFormStructure();
+                if (farm.isFormed()) {
+                    at = pos;
+                    break;
+                }
+                helper.getLevel().setBlockAndUpdate(pos, wall);
+            }
+            var taken = at;
+            helper.assertTrue(farm.isFormed() && farm.getParts().stream().anyMatch(part ->
+                    part.self().getBlockPos().equals(taken)), "The farm takes an ME fluid input hatch " +
+                    farm.getDefaultPatternState().getErrors());
+        }
         helper.succeed();
     }
 
@@ -1189,6 +1213,29 @@ public final class MachinePortTest {
      * The Water Purification Plant links a purification unit 16 blocks away; the unit prepares as much water as the
      * plant's energy pays for; the flocculation and ozonation chances follow GTOCore's formulas.
      */
+    /** Builds a machine's window on the server and syncs it once, which fails for widgets that clash or cannot sync. */
+    public static void openWindow(GameTestHelper helper, com.gregtechceu.gtceu.api.machine.MetaMachine machine) {
+        helper.assertTrue(machine instanceof com.gregtechceu.gtceu.api.machine.feature.IMuiMachine,
+                machine.getDefinition().getId() + " has a window");
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+        var factory = com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE;
+        var data = new brachy.modularui.factory.PosGuiData(player, machine.getBlockPos());
+        var settings = new brachy.modularui.screen.UISettings(
+                brachy.modularui.api.RecipeViewerSettings.DUMMY);
+        var manager = new brachy.modularui.value.sync.ModularSyncManager(false);
+        var sync = new brachy.modularui.value.sync.PanelSyncManager(manager, true);
+        var panel = factory.createPanel(data, sync, settings);
+        brachy.modularui.widget.WidgetTree.collectSyncValues(sync, panel);
+        data.addSyncHandlers(sync);
+        factory.createContainer(1).construct(player, manager, settings, panel.getName(), data);
+        manager.detectAndSendChanges(true);
+    }
+
+    private static List<String> keys(List<net.minecraft.network.chat.Component> lines) {
+        return lines.stream().map(line -> ((net.minecraft.network.chat.contents.TranslatableContents) line.getContents())
+                .getKey()).toList();
+    }
+
     private static void checkWaterPurification(GameTestHelper helper) {
         var plant = (WaterPurificationPlantMachine) form(helper, MultiBlockB.WATER_PURIFICATION_PLANT.get());
         helper.assertTrue(plant.isFormed(), "The Water Purification Plant must form from its previewed blocks");
@@ -1211,6 +1258,26 @@ public final class MachinePortTest {
         var input = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(unit.getPreparedRecipe());
         helper.assertTrue(input.size() == 1 && input.getFirst().getAmount() == 64,
                 "The unit takes 64 mB of grade 2 water, takes " + input);
+
+        unit.setUnitParallel(1);
+        eut = unit.prepare(10000);
+        helper.assertTrue(eut == 2000, "One parallel is 1,000 mB at 4 EU/t per 2 mB, used " + eut);
+        unit.setUnitParallel(0);
+        helper.assertTrue(unit.getUnitParallel() == 1, "At least one parallel");
+        var mode = com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior.DisplayMode.SHOW_MACHINE_INFO;
+        helper.assertTrue(keys(plant.getDataInfo(mode)).equals(List.of(
+                "gtoceum_core.machine.water_purification_plant.units",
+                "gtoceum_core.machine.water_purification_plant.idle")), "The scanner lists the idle unit");
+        helper.assertTrue(unit.getDataInfo(mode).isEmpty(), "An idle unit has no chance of success");
+        unit.getRecipeLogic().setStatus(com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic.Status.WORKING);
+        helper.assertTrue(keys(unit.getDataInfo(mode)).equals(List.of(
+                dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationUnitMachine.SUCCESS_CHANCE)), "A running unit shows its chance of success");
+        unit.getRecipeLogic().setStatus(com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic.Status.IDLE);
+        openWindow(helper, plant);
+        openWindow(helper, unit);
+        helper.assertFalse(plant.isRangeShown(), "The link range starts hidden");
+        plant.setRangeShown(true);
+        helper.assertTrue(plant.isRangeShown(), "The link range can be shown");
 
         unit.setChlorideTaken(300000);
         helper.assertTrue(unit.getSuccessChance() == 30, "300,000 mB of chloride gives 30%");

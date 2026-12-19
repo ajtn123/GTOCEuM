@@ -24,7 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Takes equipment apart into gems, enchantments and affixes, and puts them back. The circuit chooses what it does. */
-public final class PrimordialReconstructorMachine extends WorkableMultiblockMachine implements CustomRecipeLogic.Holder {
+public final class PrimordialReconstructorMachine extends WorkableMultiblockMachine implements CustomRecipeLogic.Holder,
+        dev.gtoceum.core.api.machine.multiblock.IDisplayWindow {
     public static final int MODES = 14;
 
     public PrimordialReconstructorMachine(BlockEntityCreationInfo info) { super(info, new CustomRecipeLogic()); }

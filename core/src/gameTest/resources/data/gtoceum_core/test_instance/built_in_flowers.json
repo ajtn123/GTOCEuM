@@ -1,7 +1,7 @@
 {
   "type": "minecraft:function",
   "environment": "gtoceum_core:built_in_flowers",
-  "structure": "gtoceum_core:empty",
-  "max_ticks": 400,
+  "structure": "gtoceum_core:stellar_grid_room",
+  "max_ticks": 6000,
   "function": "gtoceum_core:built_in_flowers"
 }

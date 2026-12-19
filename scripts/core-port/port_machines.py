@@ -502,7 +502,15 @@ def port(source, index, known):
                             '.or(machines(GTOMachines.NEUTRON_IRRADIATION_HATCH.get()).setMinGlobalLimited(1))\n'
                             '                                    .or(abilities(IMPORT_ITEMS).setMinGlobalLimited(1))')
         text = text.replace('blocks(GTOMachines.NEUTRON_SENSOR.get())', 'machines(GTOMachines.NEUTRON_SENSOR.get())')
+    if source == 'machines/MultiBlockB.java':
+        text, plants = re.subn(r'(multiblock\("water_purification_plant"(?:(?!multiblock\().)*?\.workableCasingRenderer\([^\n]*\))(;?\n)',
+                               r'\1.effect("link_range")\2', text, count=1, flags=re.S)
+        assert plants == 1, 'purification plant effect'
     if source == 'machines/MultiBlockA.java':
+        text, forges = re.subn(r'(multiblock\("stellar_forge"[^\n]*\n\s*\.allRotation\(\))',
+                               r'\1\n            .tips(Component.translatable("gtoceum_core.machine.stellar_forge.tooltip"))',
+                               text, count=1)
+        assert forges == 1, 'stellar forge warning'
         text = text.replace('.renderer(DigitalMinerRenderer::new)',
                             '.workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), '
                             'GTCEu.id("block/machines/miner")).effect("mining_area")')
@@ -555,6 +563,13 @@ def port(source, index, known):
                                      r'RegistriesUtils.optionalBlock(\1, net.minecraft.world.level.block.Blocks.BARRIER)',
                                      text[start:end]) + text[end:]
     if source == 'machines/MultiBlockG.java':
+        # GregTech 8's ME fluid hatches have no 1x, 4x or 9x ability. GTO's older variants are not in it.
+        text, farms = re.subn(
+            r"\.wherePart\('G', (blocks\(GTBlocks\.PLASTCRETE\.get\(\)\)(?:(?!\.where).)*?)\s*\.or\(blocks\(FLUID_IMPORT_HATCH_ME"
+            r"\.get\(\), STOCKING_IMPORT_HATCH_ME\.get\(\),\s*LEGACY_FLUID_IMPORT_HATCH_ME\.get\(\), "
+            r"LEGACY_STOCKING_IMPORT_HATCH_ME\.get\(\)\)\)((?:(?!\.where).)*?)\)(\s*\.where\('H')",
+            r".wherePart('G', GTOPredicates.orMEFluidInput(\1\2))\3", text, flags=re.S)
+        assert farms == 1, 'algae farm hatches'
         for suffix, hatch in (('', 'FACTORY'), ('PULL_', 'PULL')):
             field = 'MOLECULAR_ASSEMBLY_FACTORY_' + suffix + 'PATTERN_HATCH'
             text = re.sub(r'blocks\(GTAEMachines\.' + field + r'\.get\(\),\s*GTAEMachines\.LEGACY_' + field

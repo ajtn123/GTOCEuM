@@ -64,6 +64,15 @@ public final class GTOPredicates {
 
     private GTOPredicates() {}
 
+    /** {@code predicate}, or up to two of GregTech's ME fluid input hatches, which are of no size its abilities name. */
+    public static MultiPredicate orMEFluidInput(MultiPredicate predicate) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("ae2")) return predicate;
+        return predicate.or(Predicates.machines(
+                com.gregtechceu.gtceu.common.data.machines.GTAEMachines.FLUID_IMPORT_HATCH_ME.get(),
+                com.gregtechceu.gtceu.common.data.machines.GTAEMachines.STOCKING_IMPORT_HATCH_ME.get())
+                .setMaxGlobalLimited(2));
+    }
+
     public static MultiPredicate glass() {
         return tierBlock(BlockMap.GLASSMAP);
     }

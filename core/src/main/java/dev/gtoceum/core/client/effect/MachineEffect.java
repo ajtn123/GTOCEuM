@@ -34,6 +34,7 @@ import dev.gtoceum.core.common.machine.multiblock.electric.PigmentMixerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.GodForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.BallHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -112,6 +113,8 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
         return switch (kind) {
             case SPIRE -> machine instanceof MultiblockControllerMachine spire && spire.isFormed();
             case MINING_AREA -> machine instanceof DigitalMiner miner && miner.isFormed() && miner.shownArea() != null;
+            case LINK_RANGE -> machine instanceof WaterPurificationPlantMachine plant && plant.isFormed() &&
+                    plant.isRangeShown();
             case WIND_MILL -> machine instanceof WindMillTurbineMachine mill && mill.blades() >= 0;
             case GRIND_BALLS -> machine instanceof BallHatchPartMachine hatch && hatch.isFormed();
             case FUSION, ELEVATOR, GREAT_ELEVATOR, ENGRAVING, SOLAR_STORM, PIGMENTS -> working(machine);
@@ -152,6 +155,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
             case FUSION -> fusion((AdvancedFusionReactorMachine) machine, tick, stack, buffer);
             case PIGMENTS -> pigments((PigmentMixerMachine) machine, stack, buffer, overlay);
             case MINING_AREA -> miningArea((DigitalMiner) machine, stack, buffer);
+            case LINK_RANGE -> linkRange(stack, buffer);
             case WIND_MILL -> windMill((WindMillTurbineMachine) machine, partialTick, stack, buffer);
             case GRIND_BALLS -> grindBalls((BallHatchPartMachine) machine, tick, stack, buffer);
         }
@@ -521,6 +525,40 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
                 }
             }
         }
+    }
+
+    /** Where the plant links units: controllers closer than its range, drawn as circles on the sphere around it. */
+    private static void linkRange(PoseStack stack, MultiBufferSource buffer) {
+        float range = (float) WaterPurificationPlantMachine.LINK_RANGE;
+        stack.translate(0.5F, 0.5F, 0.5F);
+        var lines = buffer.getBuffer(RenderTypes.lines());
+        for (int meridian = 0; meridian < 4; meridian++) {
+            float turn = Mth.PI * meridian / 4;
+            circle(stack, lines, range, new Vector3f(Mth.cos(turn), 0, Mth.sin(turn)), new Vector3f(0, 1, 0), 0);
+        }
+        for (int parallel = -1; parallel <= 1; parallel++) {
+            circle(stack, lines, range * Mth.cos(parallel * Mth.PI / 4), new Vector3f(1, 0, 0), new Vector3f(0, 0, 1),
+                    range * Mth.sin(parallel * Mth.PI / 4));
+        }
+    }
+
+    private static void circle(PoseStack stack, com.mojang.blaze3d.vertex.VertexConsumer lines, float radius,
+                               Vector3f a, Vector3f b, float height) {
+        int steps = 64;
+        for (int i = 0; i < steps; i++) {
+            var from = onCircle(radius, a, b, height, Mth.TWO_PI * i / steps);
+            var to = onCircle(radius, a, b, height, Mth.TWO_PI * (i + 1) / steps);
+            var along = new Vector3f(to).sub(from).normalize();
+            for (var point : new Vector3f[] { from, to }) {
+                lines.addVertex(stack.last(), point.x, point.y, point.z).setColor(0xcc40a0ff)
+                        .setNormal(stack.last(), along.x, along.y, along.z).setLineWidth(3);
+            }
+        }
+    }
+
+    private static Vector3f onCircle(float radius, Vector3f a, Vector3f b, float height, float angle) {
+        return new Vector3f(a).mul(radius * Mth.cos(angle)).add(new Vector3f(b).mul(radius * Mth.sin(angle)))
+                .add(0, height, 0);
     }
 
     private static Vector3f corner(AABB box, int axis, int edge, boolean end) {

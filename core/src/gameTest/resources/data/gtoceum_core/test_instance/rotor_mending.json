@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "gtoceum_core:rotor_mending",
+  "structure": "gtoceum_core:stellar_grid_room",
+  "max_ticks": 600,
+  "function": "gtoceum_core:rotor_mending"
+}

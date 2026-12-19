@@ -60,7 +60,7 @@ Standalone core, the stable staged pack and the Stellaris 2.1 development profil
 
 [ME-managed power](core-port.md#wireless-energy) replaces team-wide wireless EU. Existing controllers retain their charge. Reconnect old hatches and storage controllers with ME cable and replace interdimensional repeater links with AE2 Quantum Network Bridges.
 
-The pack's mods are [up to date](UPSTREAM.md#pack-mods) as of December 19, 2026, apart from Sodium. Turbine and combustion engine extensions and the overclocks of [large steam machines](core-port.md) now work, and machines form with high-pressure and supercritical steam hatches. A structure with optional pieces now forms after a fix to any of its blocks. Standalone and both staged suites passed 163 GameTests, the fork's suite passed 252, and the client logins passed. The staged packs held 11,881 stable and 11,884 Stellaris-dev recipe IDs.
+The pack's mods are [up to date](UPSTREAM.md#pack-mods) as of December 19, 2026, apart from Sodium. Turbine and combustion engine extensions and the overclocks of [large steam machines](core-port.md) now work, and machines form with high-pressure and supercritical steam hatches. A structure with optional pieces now forms after a fix to any of its blocks. Purification units have a parallel limit and readouts, and their plant lists them. Running turbines repair Mending rotors with experience fluid, the Stellar Forge explodes when a recipe is interrupted, and the [environment control hatch](core-port.md) has module slots and takes in heat. Standalone and both staged suites passed 165 GameTests, the fork's suite passed 252, and the client logins passed. The staged packs held 11,881 stable and 11,884 Stellaris-dev recipe IDs.
 
 ## Remaining work across the project
 

@@ -7,7 +7,8 @@
 //   turbines keep GregTech's class; this one serves GTOCore's large and mega turbines.
 // - The high speed mode is a toggle among the machine's buttons, and its output, rotor damage and fault multipliers
 //   are GTOCore's normal preset. Its rotor damage and faults apply each working tick.
-// - Left out until what they need is ported: the expert mode multiplier regulator and its glass tier, mending coated rotors with XP juice, and the readouts GTOCore adds to the display.
+// - Left out until what they need is ported: the expert mode multiplier regulator and its glass tier, and the readouts
+//   GTOCore adds to the display. Mending rotors with experience fluid is in the GregTech fork, for all large turbines.
 // - The rotor hatch's refill is checked every second while the turbine is formed with one, not on inventory changes.
 package dev.gtoceum.core.common.machine.multiblock.generator;
 

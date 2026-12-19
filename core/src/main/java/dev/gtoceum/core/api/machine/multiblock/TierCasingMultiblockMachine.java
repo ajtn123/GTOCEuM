@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.machine.multiblock;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 
 import org.jetbrains.annotations.Nullable;
@@ -14,6 +15,11 @@ public class TierCasingMultiblockMachine extends ElectricMultiblockMachine imple
 
     public TierCasingMultiblockMachine(BlockEntityCreationInfo info, String... tierKeys) {
         super(info);
+        this.tierCasings = new TierCasings(tierKeys);
+    }
+
+    public TierCasingMultiblockMachine(BlockEntityCreationInfo info, RecipeLogic recipeLogic, String... tierKeys) {
+        super(info, recipeLogic, machine -> 1);
         this.tierCasings = new TierCasings(tierKeys);
     }
 

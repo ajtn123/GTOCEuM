@@ -15,7 +15,10 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+
+import java.util.List;
 
 /**
  * Grade 4, pH Neutralization: each cycle the water starts at a random pH from 4.5 to 9.5. Every second the unit takes
@@ -47,6 +50,12 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
 
     private boolean isNeutral() {
         return ph >= 6.95 && ph <= 7.05;
+    }
+
+    @Override
+    protected void addReadouts(List<Component> lines) {
+        lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.ph",
+                com.gregtechceu.gtceu.utils.FormattingUtil.formatNumber2Places(ph)));
     }
 
     @Override

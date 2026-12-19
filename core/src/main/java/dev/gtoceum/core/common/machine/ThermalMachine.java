@@ -8,6 +8,7 @@ package dev.gtoceum.core.common.machine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import dev.gtoceum.core.common.cover.HeatInterfaceCover;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
@@ -114,6 +115,15 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
                 if (neighbor.getCoverContainer().getCoverAtSide(side.getOpposite()) instanceof HeatInterfaceCover port) {
                     seen.add(next);
                     int moved = port.receive(temperature(), kind.capacity, left);
+                    if (moved > 0) change(-moved);
+                    left -= moved;
+                    if (left == 0) return;
+                    continue;
+                }
+                if (neighbor instanceof ModularHatchPartMachine hatch) {
+                    if (side.getOpposite() != hatch.getFrontFacing()) continue;
+                    seen.add(next);
+                    int moved = hatch.receive(temperature(), kind.capacity, left);
                     if (moved > 0) change(-moved);
                     left -= moved;
                     if (left == 0) return;

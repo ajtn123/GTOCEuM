@@ -1928,6 +1928,7 @@ public final class MultiBlockA {
 
     public static final MachineEntry<MultiblockMachineDefinition> STELLAR_FORGE = multiblock("stellar_forge", "恒星炎炀锻炉", StellarForgeMachine::new)
             .allRotation()
+            .tips(Component.translatable("gtoceum_core.machine.stellar_forge.tooltip"))
             .recipeTypes(GTORecipeTypes.STELLAR_FORGE_RECIPES)
             .moduleTooltips(OUTPUT_MANA)
             .lossyOCTooltips()

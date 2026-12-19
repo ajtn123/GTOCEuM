@@ -60,7 +60,8 @@ import java.util.Map;
  * level shortens them and runs more at once. Finishing a recipe without a stable operation left shifts how long
  * recipes take and how much resonance ingredient they need.
  */
-public final class ResonanceFlowerMachine extends WorkableMultiblockMachine implements IOwnRecipeModifier {
+public final class ResonanceFlowerMachine extends WorkableMultiblockMachine implements IOwnRecipeModifier,
+        dev.gtoceum.core.api.machine.multiblock.IDisplayWindow {
     /** A recipe it has no room to remember replaces the one it ran longest ago. */
     public static final int MAX_RECIPES = 10;
     public static final int MAX_LEVEL = 256;

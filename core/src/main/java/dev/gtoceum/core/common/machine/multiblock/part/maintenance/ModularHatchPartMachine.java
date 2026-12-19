@@ -2,109 +2,245 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/part/maintenance/ModularHatchPartMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use four hand-installed modules, configurable environmental setpoints and Modern cleanroom providers.
+// Changes: Keep the four modules in one inventory, which hands can also fill, and provide cleanrooms as GregTech
+// Modern 8 does. Without a heater, the front face takes heat in as the core's heat interface does, and loses it slowly.
 package dev.gtoceum.core.common.machine.multiblock.part.maintenance;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import brachy.modularui.api.drawable.Text;
-import brachy.modularui.value.sync.IntSyncValue;
-import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widgets.TextWidget;
-import brachy.modularui.widgets.layout.Flow;
-import brachy.modularui.widgets.textfield.TextFieldWidget;
+import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.machine.trait.CleanroomProviderTrait;
 import com.gregtechceu.gtceu.common.machine.trait.CleanroomReceiverTrait;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
-import dev.gtoceum.core.api.machine.feature.IGravityPartMachine;
-import dev.gtoceum.core.api.machine.part.IVacuumPartMachine;
-import dev.gtoceum.core.common.data.GTOMachines;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.IntSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widgets.TextWidget;
+import brachy.modularui.widgets.layout.Flow;
+import brachy.modularui.widgets.slot.ItemSlot;
+import brachy.modularui.widgets.slot.ModularSlot;
+import brachy.modularui.widgets.textfield.TextFieldWidget;
+import dev.gtoceum.core.api.machine.feature.IGravityPartMachine;
+import dev.gtoceum.core.api.machine.multiblock.SyncedText;
+import dev.gtoceum.core.api.machine.part.IVacuumPartMachine;
+import dev.gtoceum.core.api.space.SpaceEnvironment;
+import dev.gtoceum.core.common.data.GTOMachines;
+import org.jetbrains.annotations.Nullable;
+
 import java.util.List;
 import java.util.Set;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
 
 public final class ModularHatchPartMachine extends ACMHatchPartMachine implements IGravityPartMachine, IVacuumPartMachine {
+
+    public static final String KEY = "gtoceum_core.machine.modular_maintenance.";
+    private static final int HEATER = 0, GRAVITY = 1, VACUUM = 2, FILTER = 3;
+    private static final String[] MODULES = { "temperature", "gravity", "vacuum", "cleanroom" };
+    private static final int AMBIENT = 293, MIN_TEMPERATURE = 273, MAX_TEMPERATURE = 4800, MAX_GRAVITY = 100;
+    private static final int VACUUM_TIER = 4, HEAT_CAPACITY = 4;
+
     private final CleanroomProviderTrait provider = attachTrait(new CleanroomProviderTrait(Set.of()));
-    @SaveField private ItemStack heater = ItemStack.EMPTY;
-    @SaveField private ItemStack gravity = ItemStack.EMPTY;
-    @SaveField private ItemStack vacuum = ItemStack.EMPTY;
-    @SaveField private ItemStack filter = ItemStack.EMPTY;
-    @SaveField private int kelvin = 293;
-    @SaveField private int gravitySetting;
+    @SaveField
+    private final CustomItemStackHandler modules = new CustomItemStackHandler(MODULES.length) {
 
-    public ModularHatchPartMachine(BlockEntityCreationInfo info) { super(info); }
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return fits(slot, stack);
+        }
 
-    public int temperature() { return heater.isEmpty() ? -1 : kelvin; }
-    public boolean controlsGravity() { return !gravity.isEmpty(); }
-    @Override public int getCurrentGravity() { return gravitySetting; }
-    @Override public int getVacuumTier() { return vacuum.isEmpty() ? IVacuumPartMachine.super.getVacuumTier() : 4; }
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+    };
+    @SaveField
+    private int kelvin = AMBIENT;
+    @SaveField
+    private int gravitySetting;
+    /** What the front face took in, over the ambient temperature. */
+    @SaveField
+    private int heat;
+    private @Nullable TickableSubscription cooling;
 
-    private static CleanroomType room(ItemStack stack) {
-        if (stack.is(GTOMachines.CLEANING_CONFIGURATION_MAINTENANCE_HATCH.asItem())) return CMHatchPartMachine.DUMMY_CLEANROOM;
-        if (stack.is(GTOMachines.STERILE_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asItem())) return CMHatchPartMachine.STERILE_DUMMY_CLEANROOM;
-        if (stack.is(GTOMachines.LAW_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asItem())) return CMHatchPartMachine.LAW_DUMMY_CLEANROOM;
+    public ModularHatchPartMachine(BlockEntityCreationInfo info) {
+        super(info);
+        modules.setOnContentsChanged(this::changed);
+    }
+
+    private static boolean fits(int slot, ItemStack stack) {
+        return switch (slot) {
+            case HEATER -> stack.is(GTOMachines.ELECTRIC_HEATER.asItem());
+            case GRAVITY -> stack.is(GTOMachines.GRAVITY_CONFIGURATION_HATCH.asItem());
+            case VACUUM -> stack.is(GTOMachines.VACUUM_CONFIGURATION_HATCH.asItem());
+            default -> room(stack) != null;
+        };
+    }
+
+    private static @Nullable CleanroomType room(ItemStack stack) {
+        if (stack.is(GTOMachines.CLEANING_CONFIGURATION_MAINTENANCE_HATCH.asItem()))
+            return CMHatchPartMachine.DUMMY_CLEANROOM;
+        if (stack.is(GTOMachines.STERILE_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asItem()))
+            return CMHatchPartMachine.STERILE_DUMMY_CLEANROOM;
+        if (stack.is(GTOMachines.LAW_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asItem()))
+            return CMHatchPartMachine.LAW_DUMMY_CLEANROOM;
         return null;
     }
 
+    private boolean has(int module) {
+        return !modules.getStackInSlot(module).isEmpty();
+    }
+
+    // What the modules control
+
+    /** The temperature in K, or -1 without a heater or received heat. */
+    public int temperature() {
+        if (has(HEATER)) return kelvin;
+        return heat > 0 ? AMBIENT + heat / HEAT_CAPACITY : -1;
+    }
+
+    public void setTemperature(int temperature) {
+        if (!has(HEATER)) return;
+        kelvin = Math.clamp(temperature, MIN_TEMPERATURE, MAX_TEMPERATURE);
+        changed();
+    }
+
+    public boolean controlsGravity() {
+        return has(GRAVITY);
+    }
+
+    @Override
+    public int getCurrentGravity() {
+        return gravitySetting;
+    }
+
+    public void setCurrentGravity(int gravity) {
+        if (!controlsGravity()) return;
+        gravitySetting = Math.clamp(gravity, 0, MAX_GRAVITY);
+        changed();
+    }
+
+    @Override
+    public int getVacuumTier() {
+        return has(VACUUM) ? VACUUM_TIER : IVacuumPartMachine.super.getVacuumTier();
+    }
+
+    // Heat from outside
+
+    /** Takes heat in through the front face and returns how much. A heater holds its own temperature instead. */
+    public int receive(int sourceTemperature, int sourceCapacity, int available) {
+        if (has(HEATER)) return 0;
+        int temperature = AMBIENT + heat / HEAT_CAPACITY;
+        int balance = (sourceTemperature - temperature) * sourceCapacity * HEAT_CAPACITY /
+                (sourceCapacity + HEAT_CAPACITY);
+        int room = (MAX_TEMPERATURE - AMBIENT) * HEAT_CAPACITY - heat;
+        int accepted = Math.min(Math.min(HEAT_CAPACITY, room), Math.min(balance, available));
+        if (accepted <= 0) return 0;
+        changeHeat(accepted);
+        return accepted;
+    }
+
+    private void changeHeat(int amount) {
+        int old = temperature();
+        heat += amount;
+        setChanged();
+        if (temperature() == old) return;
+        for (var controller : getControllers())
+            if (controller instanceof IRecipeLogicMachine machine) machine.getRecipeLogic().updateTickSubscription();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (!isRemote()) cooling = subscribeServerTick(() -> {
+            if (heat > 0 && getOffsetTimer() % 100 == 0) changeHeat(-1);
+        });
+    }
+
+    @Override
+    public void onUnload() {
+        if (cooling != null) {
+            cooling.unsubscribe();
+            cooling = null;
+        }
+        super.onUnload();
+    }
+
+    // Cleanroom
+
     private void connect(MultiblockControllerMachine controller) {
-        var type = room(filter);
-        provider.setProvidedTypes(type == null ? Set.of() : Set.of(type));
-        provider.setActive(type != null);
-        if (type != null) controller.getTraitOptional(CleanroomReceiverTrait.class)
+        if (provider.isActive()) controller.getTraitOptional(CleanroomReceiverTrait.class)
                 .ifPresent(receiver -> receiver.setCleanroomProvider(provider));
     }
 
-    @Override public void addedToController(MultiblockControllerMachine controller, String name) {
+    private static void disconnect(MultiblockControllerMachine controller) {
+        controller.getTraitOptional(CleanroomReceiverTrait.class).ifPresent(CleanroomReceiverTrait::removeCleanroom);
+    }
+
+    private void updateCleanroom() {
+        boolean was = provider.isActive();
+        var type = room(modules.getStackInSlot(FILTER));
+        provider.setProvidedTypes(type == null ? Set.of() : Set.of(type));
+        provider.setActive(type != null);
+        if (type != null) getControllers().forEach(this::connect);
+        else if (was) getControllers().forEach(ModularHatchPartMachine::disconnect);
+    }
+
+    @Override
+    public void addedToController(MultiblockControllerMachine controller, String name) {
         super.addedToController(controller, name);
+        updateCleanroom();
         connect(controller);
     }
 
-    @Override public void removedFromController(MultiblockControllerMachine controller) {
-        if (!filter.isEmpty()) controller.getTraitOptional(CleanroomReceiverTrait.class)
-                .ifPresent(CleanroomReceiverTrait::removeCleanroom);
+    @Override
+    public void removedFromController(MultiblockControllerMachine controller) {
+        if (provider.isActive()) disconnect(controller);
         super.removedFromController(controller);
     }
 
     private void changed() {
+        if (isRemote()) return;
         setChanged();
+        updateCleanroom();
         for (var controller : getControllers())
             if (controller instanceof IRecipeLogicMachine machine) machine.getRecipeLogic().markLastRecipeDirty();
     }
 
+    // Modules by hand
+
     public boolean install(ItemStack module) {
-        if (heater.isEmpty() && module.is(GTOMachines.ELECTRIC_HEATER.asItem())) heater = module.split(1);
-        else if (gravity.isEmpty() && module.is(GTOMachines.GRAVITY_CONFIGURATION_HATCH.asItem())) gravity = module.split(1);
-        else if (vacuum.isEmpty() && module.is(GTOMachines.VACUUM_CONFIGURATION_HATCH.asItem())) vacuum = module.split(1);
-        else if (filter.isEmpty() && room(module) != null) {
-            filter = module.split(1);
-            getControllers().forEach(this::connect);
-        } else return false;
-        changed();
-        return true;
+        for (int slot = 0; slot < MODULES.length; slot++) {
+            if (has(slot) || !fits(slot, module)) continue;
+            modules.setStackInSlot(slot, module.split(1));
+            return true;
+        }
+        return false;
     }
 
+    /** Takes out the last module, or nothing. */
     public ItemStack removeModule() {
-        ItemStack removed;
-        if (!filter.isEmpty()) {
-            removed = filter;
-            filter = ItemStack.EMPTY;
-            provider.setActive(false);
-            for (var controller : getControllers()) controller.getTraitOptional(CleanroomReceiverTrait.class)
-                    .ifPresent(CleanroomReceiverTrait::removeCleanroom);
-        } else if (!vacuum.isEmpty()) { removed = vacuum; vacuum = ItemStack.EMPTY; }
-        else if (!gravity.isEmpty()) { removed = gravity; gravity = ItemStack.EMPTY; }
-        else if (!heater.isEmpty()) { removed = heater; heater = ItemStack.EMPTY; }
-        else return ItemStack.EMPTY;
-        changed();
-        return removed;
+        for (int slot = MODULES.length - 1; slot >= 0; slot--) {
+            if (!has(slot)) continue;
+            var module = modules.getStackInSlot(slot);
+            modules.setStackInSlot(slot, ItemStack.EMPTY);
+            return module;
+        }
+        return ItemStack.EMPTY;
     }
 
-    @Override public InteractionResult onUse(ExtendedUseOnContext context) {
+    @Override
+    public InteractionResult onUse(ExtendedUseOnContext context) {
         var player = context.getPlayer();
         if (player == null || !player.isShiftKeyDown()) return super.onUse(context);
         var held = context.getItemInHand();
@@ -115,24 +251,71 @@ public final class ModularHatchPartMachine extends ACMHatchPartMachine implement
         return InteractionResult.SUCCESS;
     }
 
-    @Override public void modifyDrops(List<ItemStack> drops) {
+    @Override
+    public void modifyDrops(List<ItemStack> drops) {
         super.modifyDrops(drops);
-        for (var module : List.of(heater, gravity, vacuum, filter)) if (!module.isEmpty()) drops.add(module.copy());
+        for (int slot = 0; slot < MODULES.length; slot++) if (has(slot)) drops.add(modules.getStackInSlot(slot).copy());
     }
 
-    @Override protected void addReadouts(Flow column, PanelSyncManager sync) {
-        var gravityValue = new IntSyncValue(() -> gravitySetting, n -> {
-            gravitySetting = Math.clamp(n, 0, 100);
-            changed();
-        }).allowC2S();
-        var heat = new IntSyncValue(() -> kelvin, n -> {
-            kelvin = Math.clamp(n, 273, 4800);
-            changed();
-        }).allowC2S();
-        column.child(Flow.row().coverChildren().childPadding(4)
-                .child(new TextWidget<>(Text.lang(READ_GRAVITY)))
-                .child(new TextFieldWidget().setNumbers(0, 100).value(gravityValue))
-                .child(new TextWidget<>(Text.dynamic(() -> net.minecraft.network.chat.Component.literal("K"))))
-                .child(new TextFieldWidget().setNumbers(273, 4800).value(heat)));
+    // Window
+
+    private static Component line(String label, Component value) {
+        return Component.translatable(label).append(": ").append(value);
+    }
+
+    private Component gravityReadout() {
+        var level = getLevel();
+        if (level != null) {
+            if (SpaceEnvironment.satisfiesGravity(level.dimension(), true)) return Component.literal("0");
+            if (SpaceEnvironment.satisfiesGravity(level.dimension(), false))
+                return Component.literal(Integer.toString(MAX_GRAVITY));
+        }
+        return Component.translatable(KEY + "gravity_default");
+    }
+
+    private Component cleanroomReadout() {
+        CleanroomType best = null;
+        for (var controller : getControllers()) {
+            var receiver = controller.getTraitOptional(CleanroomReceiverTrait.class).orElse(null);
+            if (receiver == null) continue;
+            for (var type : CleanroomType.getAllTypes()) {
+                if ((best == null || type.getTier() > best.getTier()) && receiver.hasActiveCleanroom(type)) best = type;
+            }
+        }
+        return Component.translatable(best == null ? KEY + "no_cleanroom" : best.getTranslationKey());
+    }
+
+    @Override
+    protected void addReadouts(Flow column, PanelSyncManager sync) {
+        // A module's setting takes the place of its readout, which keeps the window short enough for small screens
+        column.collapseDisabledChildren();
+        column.child(SyncedText.line(sync, "temperature", () -> has(HEATER) ? null : line(KEY + "temperature",
+                Component.literal(Math.max(AMBIENT, temperature()) + " K"))));
+        setting(column, sync, HEATER, () -> kelvin, this::setTemperature, MIN_TEMPERATURE, MAX_TEMPERATURE);
+        column.child(SyncedText.line(sync, "gravity", () -> controlsGravity() ? null :
+                line(READ_GRAVITY, gravityReadout())));
+        setting(column, sync, GRAVITY, () -> gravitySetting, this::setCurrentGravity, 0, MAX_GRAVITY);
+        column.child(SyncedText.line(sync, "vacuum", () -> line(READ_VACUUM,
+                Component.literal(Integer.toString(getVacuumTier())))));
+        column.child(SyncedText.line(sync, "cleanroom", () -> line(READ_CLEANROOM, cleanroomReadout())));
+
+        var slots = Flow.row().coverChildren().childPadding(2).child(new TextWidget<>(Text.lang(KEY + "modules")));
+        for (int slot = 0; slot < MODULES.length; slot++) {
+            slots.child(new ItemSlot().slot(new ModularSlot(modules, slot))
+                    .addTooltipElement(Text.lang(KEY + "slot." + MODULES[slot])));
+        }
+        column.child(slots);
+    }
+
+    /** A number that a module lets the player set. The row hides while its module is out. */
+    private void setting(Flow column, PanelSyncManager sync, int module, IntSupplier get, IntConsumer set, int min,
+                         int max) {
+        var installed = new BooleanSyncValue(() -> has(module));
+        sync.syncValue("module_" + MODULES[module], installed);
+        column.child(Flow.row().coverChildren().childPadding(5)
+                .setEnabledIf(row -> installed.getBoolValue())
+                .child(new TextWidget<>(Text.lang(KEY + "set." + MODULES[module])))
+                .child(new TextFieldWidget().setNumbers(min, max)
+                        .value(new IntSyncValue(get, set).allowC2S())));
     }
 }

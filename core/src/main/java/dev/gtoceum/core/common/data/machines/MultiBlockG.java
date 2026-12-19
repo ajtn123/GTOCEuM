@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 5 machines and 44 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 5 machines and 43 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -200,11 +200,11 @@ public final class MultiBlockG {
                             .where('D', GTOPredicates.frame(GTMaterials.Aluminium))
                             .where('E', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
                             .where('F', blocks(Blocks.GLASS))
-                            .wherePart('G', blocks(GTBlocks.PLASTCRETE.get())
+                            .wherePart('G', GTOPredicates.orMEFluidInput(blocks(GTBlocks.PLASTCRETE.get())
                                     .or(machines(GTMachines.ITEM_IMPORT_BUS[ULV].get()).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_FLUIDS_1X, IMPORT_FLUIDS_4X, IMPORT_FLUIDS_9X).recursive()
+                                    .or(abilities(IMPORT_FLUIDS_1X, IMPORT_FLUIDS_4X, IMPORT_FLUIDS_9X)
                                             .setMaxGlobalLimited(2))
-                                    .or(abilities(EXPORT_ITEMS).setExactLimit(1)))
+                                    .or(abilities(EXPORT_ITEMS).setExactLimit(1))))
                             .where('H', controller(definition))
                             .where('W', fluids(Fluids.WATER)))
                     .build())

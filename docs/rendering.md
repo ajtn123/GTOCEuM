@@ -32,7 +32,7 @@ The effects follow GTOCore's positions, sizes and timing. Their shapes are simpl
 - The God Forge's ring leaves the world on the client while it turns. When the forge stops, the ring spins on to its next half turn, then the blocks return.
 - The rainbow rings of the Kerr-Newman Homogenizer, which GTOCore has turned off, are left out.
 
-The Digital Miner's settings have a button that shows its mining area.
+The Digital Miner's settings have a button that shows its mining area. The Water Purification Plant has one that shows how far it links units.
 
 Add an effect in [EffectKind](../core/src/main/java/dev/gtoceum/core/client/effect/EffectKind.java) with its view distance and reach. Converted machines take theirs from the `EFFECTS` table in the [machine converter](../scripts/core-port/port_machines.py). Hand-written machines call `.effect("name")`.
 

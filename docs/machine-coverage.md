@@ -18,7 +18,7 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 | Large Rock Crusher, Rolling Mill, Arc Generator, Laminator and Laser Welder | Run their single-block recipes in bulk with a Parallel Hatch, like GregTech Modern's own large machines. The rolling mill also runs cluster mill recipes. |
 | Thermal Generator | ULV through MV. Burns any furnace fuel, lava or creosote at 8 EU/t each, and as many at once as its voltage allows. Duration grows with the square root of the burn time, so coal lasts 113 ticks. Buckets are refused; pipe lava in. |
 
-The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model, and its blades turn with the wind. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch.
+The thermal hatches use registered fluid temperatures. They do not simulate heat transfer. The wind rotor uses a tinted GregTech item model, and its blades turn with the wind. The solar boiler has fixed width and variable depth. The algae farm uses ordinary buses in place of the dedicated algae access hatch, and takes ME fluid input hatches.
 
 ## Forestry, generators and support parts
 
@@ -27,7 +27,7 @@ The thermal hatches use registered fluid temperatures. They do not simulate heat
 | Tree Growth Simulator | Sneak-use the controller with a GregTech axe or chainsaw. An empty hand takes it back. Material speed, harvest level and Efficiency reduce processing time. Fortune and chainsaws increase yield. Wear applies after successful input consumption. |
 | Lightning Rod | EV, IV and LuV variants collect a strike from an upright vanilla lightning rod directly above. Output is 256 A at the previous voltage tier. The rod may break. Another strike at full charge overloads the generator. |
 | Exhaust Fan | A direct muffler outlet. Keep the three blocks in front clear. Remote exhaust pipes are outside this port. |
-| Environment Control Auto Maintenance Hatch | Sneak-use to install an electric heater, gravity or vacuum configuration hatch, or a configurable cleaning hatch. The heater enables 273–4,800 K. The gravity setting accepts 0–100. The vacuum module provides tier 4. Sneak-use empty-handed to recover the modules one at a time. |
+| Environment Control Auto Maintenance Hatch | Install an electric heater, gravity or vacuum configuration hatch, or a configurable cleaning hatch in the window's slots or by sneak-using it. Without a heater, the front face takes in heat from heaters and heat pipes. The heater enables 273–4,800 K. The gravity setting accepts 0–100. The vacuum module provides tier 4. Sneak-use empty-handed to recover the modules one at a time. |
 | IO Mirror Hatch | Sneak-use a data stick on an item, fluid or dual hatch, then use it on the mirror. Both ends must be loaded in the same dimension and owned by the same team. The assembler uses an ME Interface in place of the original Tesseract Generator. |
 | Infinite Parallel Control Hatch | The control accepts 1 through 2,147,483,647 parallel operations. Inputs, power and output space still limit actual production. |
 | Void Energy Hatch | Discards generator output permanently. Cables cannot charge or discharge it. |

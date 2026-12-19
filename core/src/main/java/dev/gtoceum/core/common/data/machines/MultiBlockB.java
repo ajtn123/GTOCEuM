@@ -860,7 +860,7 @@ public final class MultiBlockB {
                             .where('A', blocks(GTOBlocks.HIGH_STRENGTH_CONCRETE.get()))
                             .where('E', blocks(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING.get())))
                     .build())
-            .workableCasingRenderer(GtoceumCore.id("block/sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
+            .workableCasingRenderer(GtoceumCore.id("block/sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor")).effect("link_range")
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> CLARIFIER_PURIFICATION_UNIT = multiblock("clarifier_purification_unit", "澄清器净化装置", ClarifierPurificationUnitMachine::new)

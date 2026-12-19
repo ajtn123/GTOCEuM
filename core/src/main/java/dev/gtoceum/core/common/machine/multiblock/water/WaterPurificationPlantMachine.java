@@ -6,28 +6,46 @@
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's electric multiblock with its custom recipe
 //   logic. GTOLib's wireless interactor is replaced by a search of the formed units within 32 blocks whose owner is
 //   the plant's or in its team.
-// - The bound unit lines, the link range button and the scanner lines are left out.
+// - The link range shows as a sphere around the plant until it is switched off.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
+import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.machine.feature.IDataInfoProvider;
+import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanelBuilder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
+import com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 
+import brachy.modularui.api.widget.IWidget;
+import brachy.modularui.drawable.ItemDrawable;
+import brachy.modularui.factory.PosGuiData;
+import brachy.modularui.screen.UISettings;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widgets.ToggleButton;
 import it.unimi.dsi.fastutil.objects.Object2BooleanRBTreeMap;
 import it.unimi.dsi.fastutil.objects.Object2BooleanSortedMap;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -36,7 +54,8 @@ import java.util.Objects;
  * plant draws their energy together and finishes their recipes with its cycle.
  */
 public final class WaterPurificationPlantMachine extends ElectricMultiblockMachine
-                                                 implements CustomRecipeLogic.Holder, IOwnRecipeModifier {
+                                                 implements CustomRecipeLogic.Holder, IOwnRecipeModifier,
+                                                 IDataInfoProvider {
 
     public static final int DURATION = 2400;
     public static final double LINK_RANGE = 32;
@@ -56,6 +75,13 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
             default -> throw new IllegalArgumentException("No purified water grade " + grade);
         };
     }
+
+    private static final String KEY = "gtoceum_core.machine.water_purification_plant.";
+    private static final int MAX_UNIT_LINES = 16;
+
+    @SaveField
+    @SyncToClient
+    private boolean rangeShown;
 
     /** The energy, in EU/t, left for the units while a cycle is prepared. */
     long availableEu;
@@ -90,6 +116,55 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
     /** The units linked to the plant. */
     public java.util.Set<WaterPurificationUnitMachine> getUnits() {
         return units.keySet();
+    }
+
+    public boolean isRangeShown() {
+        return rangeShown;
+    }
+
+    public void setRangeShown(boolean shown) {
+        rangeShown = shown;
+        syncDataHolder.markClientSyncFieldDirty("rangeShown");
+        setChanged();
+    }
+
+    /** A line for each linked unit: what it uses and its chance of success, or that it is idle. */
+    public List<Component> getUnitLines() {
+        if (isRemote() || !isFormed()) return List.of();
+        if (!isActive()) linkUnits();
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable(KEY + (units.isEmpty() ? "no_units" : "units")));
+        for (var entry : units.object2BooleanEntrySet()) {
+            var unit = entry.getKey();
+            var name = Component.translatable(unit.getDefinition().getDescriptionId());
+            lines.add(entry.getBooleanValue() && unit.isRunning() ?
+                    Component.translatable(KEY + "running", name, FormattingUtil.formatNumbers(unit.eut),
+                            unit.chanceText()) :
+                    Component.translatable(KEY + "idle", name));
+        }
+        return lines;
+    }
+
+    @Override
+    public @NotNull List<Component> getDataInfo(PortableScannerBehavior.DisplayMode mode) {
+        return WaterPurificationUnitMachine.showsMachineInfo(mode) ? getUnitLines() : List.of();
+    }
+
+    @Override
+    public List<IWidget> getWidgetsForDisplay(PanelSyncManager syncManager) {
+        var widgets = super.getWidgetsForDisplay(syncManager);
+        widgets.addAll(SyncedText.lines(syncManager, "purificationUnit", MAX_UNIT_LINES, this::getUnitLines));
+        return widgets;
+    }
+
+    @Override
+    public MachineUIPanelBuilder getPanelBuilder(PosGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        var shown = new BooleanSyncValue(this::isRangeShown, this::setRangeShown).allowC2S();
+        return super.getPanelBuilder(data, syncManager, settings).rightConfigurators(flow -> flow.child(
+                new ToggleButton().value(shown).overlay(new ItemDrawable(Items.SPYGLASS))
+                        .tooltipDynamic(tip -> tip.addLine(Component.translatable(
+                                KEY + (shown.getBoolValue() ? "range_shown" : "range_hidden"))))
+                        .tooltipAutoUpdate(true)));
     }
 
     @Override

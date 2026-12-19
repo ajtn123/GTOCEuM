@@ -1,7 +1,7 @@
 {
   "type": "minecraft:function",
   "environment": "minecraft:default",
-  "structure": "gtoceum_core:empty",
+  "structure": "gtoceum_core:machine_room",
   "max_ticks": 720,
   "function": "gtoceum_core:alchemy_cauldron"
 }

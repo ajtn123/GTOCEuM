@@ -14,11 +14,13 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.item.behavior.CoatedTurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamItemBusPartMachine;
 import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
@@ -79,6 +81,46 @@ public final class GeneratorSteamTest {
                 "Both rotors wear: " + wear(plain) + ", " + wear(extended))).thenExecute(() ->
                 helper.assertTrue(Math.abs(wear(extended) - 2 * wear(plain)) <= 2,
                         "Twice the wear, got " + wear(extended) + " against " + wear(plain))).thenSucceed();
+    }
+
+    /** A running turbine restores a Mending rotor with a magical coating for 100 mB of experience fluid a point. */
+    public static void mending(GameTestHelper helper) {
+        force(helper, PLAIN);
+        var turbine = turbine(helper, GeneratorMultiblock.ROCKET_LARGE_TURBINE.get(), PLAIN, false);
+        var magical = com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIALS.stream()
+                .filter(material -> material.hasFlag(com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.MAGICAL) &&
+                        material.hasProperty(com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey.ROTOR))
+                .findFirst().orElseThrow();
+        var rotor = GTItems.COATED_TURBINE_ROTOR.asStack();
+        var behaviour = CoatedTurbineRotorBehaviour.getCoatedBehaviour(rotor);
+        behaviour.setPartMaterial(rotor, GTMaterials.Titanium.get());
+        CoatedTurbineRotorBehaviour.setCoatMaterial(rotor, magical);
+        rotor.enchant(helper.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.MENDING), 5);
+        behaviour.applyRotorDamage(rotor, 200);
+        holder(turbine).setRotorStack(rotor);
+        int[] start = new int[1];
+        FluidHatchPartMachine[] hatch = new FluidHatchPartMachine[1];
+        helper.startSequence().thenExecuteAfter(2, () -> {
+            hatch[0] = turbine.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
+                    .findFirst().orElseThrow();
+            hatch[0].tank.fill(GTMaterials.RocketFuel.getFluid(Integer.MAX_VALUE), FluidAction.EXECUTE);
+            turbine.getRecipeLogic().findAndHandleRecipe();
+            helper.assertTrue(turbine.getRecipeLogic().isWorking(), "The turbine starts: " +
+                    turbine.getRecipeLogic().getBestFailureReason() + " with " + magical + ", rotor " +
+                    holder(turbine).getRotorStack() + " " + holder(turbine).getRotorEfficiency() + "% " +
+                    holder(turbine).getTotalPower() + "% " + turbine.getOverclockVoltage() + " EU/t");
+            // The fuel is paid for, so the only hatch can hold experience for the rest of this recipe
+            hatch[0].tank.setFluidInTank(0, new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 5000));
+            start[0] = wear(turbine);
+            helper.assertTrue(start[0] > 50, "The rotor is worn");
+            helper.assertTrue(turbine.getRecipeLogic().getMaxProgress() > 20, "The turbine runs past the next repair");
+        }).thenWaitUntil(() -> helper.assertTrue(hatch[0].tank.getFluidInTank(0).isEmpty(),
+                "The turbine uses up the experience, " + hatch[0].tank.getFluidInTank(0))).thenExecute(() ->
+                // 5,000 mB restores 50, less the wear meanwhile
+                helper.assertTrue(wear(turbine) < start[0] - 25, "Worn " + wear(turbine) + " from " + start[0]))
+                .thenSucceed();
     }
 
     /** The auxiliary combustion chamber takes in three times the air and makes four times the power. */

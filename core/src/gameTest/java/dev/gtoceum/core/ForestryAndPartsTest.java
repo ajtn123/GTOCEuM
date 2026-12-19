@@ -90,9 +90,14 @@ final class ForestryAndPartsTest {
                 hatch.install(new ItemStack(GTOMachines.VACUUM_CONFIGURATION_HATCH.asItem())) &&
                 hatch.install(new ItemStack(GTOMachines.STERILE_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asItem())) &&
                 hatch.controlsGravity() && hatch.getVacuumTier() == 4, "Independent maintenance modules");
+        hatch.setTemperature(9000);
+        hatch.setCurrentGravity(100);
+        helper.assertTrue(hatch.temperature() == 4800 && hatch.getCurrentGravity() == 100, "Modules allow settings");
         for (int i = 0; i < 4; i++) helper.assertTrue(!hatch.removeModule().isEmpty(), "Return installed modules");
         helper.assertTrue(hatch.removeModule().isEmpty() && hatch.temperature() == -1 &&
                 !hatch.controlsGravity() && hatch.getVacuumTier() == 0, "Clear all module effects");
+        hatch.setCurrentGravity(0);
+        helper.assertTrue(hatch.getCurrentGravity() == 100, "Gravity needs its module");
 
         pos = new BlockPos(21, 4, 5);
         helper.setBlock(pos, GTOMachines.EXHAUST_FAN.get().getBlock());

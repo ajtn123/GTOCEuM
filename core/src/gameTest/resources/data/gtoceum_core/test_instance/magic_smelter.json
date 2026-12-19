@@ -1,7 +1,7 @@
 {
   "type": "minecraft:function",
   "environment": "minecraft:default",
-  "structure": "gtoceum_core:empty",
+  "structure": "gtoceum_core:stellar_grid_room",
   "max_ticks": 400,
   "function": "gtoceum_core:magic_smelter"
 }

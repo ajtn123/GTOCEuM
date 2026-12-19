@@ -24,6 +24,9 @@ import dev.gtoceum.core.common.data.machines.MultiBlockI;
 import dev.gtoceum.core.common.machine.generator.WindMillTurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.IsaMillMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationUnitMachine;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
@@ -50,7 +53,8 @@ import java.util.function.Supplier;
 
 /**
  * Opt-in look at every machine effect. A disposable client builds each machine from its previewed blocks, tells itself
- * that the machine works and takes a screenshot. The server's machines stay idle.
+ * that the machine works and takes a screenshot. The server's machines stay idle. The shots named window_ open a
+ * machine's window instead.
  */
 public final class EffectGallery {
 
@@ -95,6 +99,11 @@ public final class EffectGallery {
             shot("dissolving_tank", MultiBlockD.DISSOLVING_TANK, -4, 5, 4, 2, 0, 1),
             shot("clarifier", MultiBlockB.CLARIFIER_PURIFICATION_UNIT, -4, 6, 12, 6, 0, 1),
             shot("mining_area", MultiBlockA.DIGITAL_MINER, -24, 20, 24, 1, 0, -10),
+            shot("link_range", MultiBlockB.WATER_PURIFICATION_PLANT, -55, 35, 30, 0, 0, 0),
+            shot("window_plant", MultiBlockB.WATER_PURIFICATION_PLANT, -4, 0, 1, 0, 0, 0),
+            shot("window_unit", MultiBlockB.HIGH_ENERGY_LASER_PURIFICATION_UNIT, -4, 0, 1, 0, 0, 0),
+            shot("window_clarifier", MultiBlockB.CLARIFIER_PURIFICATION_UNIT, -4, 0, 1, 0, 0, 0),
+            shot("window_hatch", GTOMachines.MODULAR_CONFIGURATION_MAINTENANCE_HATCH, -4, 0, 1, 0, 0, 0),
             shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
             shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0))
             .filter(shot -> CHOICE.equals("true") || List.of(CHOICE.split(",")).contains(shot.name)).toList();
@@ -141,7 +150,9 @@ public final class EffectGallery {
                 return;
             }
             work(machine);
-            if (mc.screen != null) mc.setScreen(null);
+            boolean window = shot.name.startsWith("window_");
+            if (window) serve(mc, settled == 20);
+            else if (mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
                     !mc.levelRenderer.hasRenderedAllSections()) {
@@ -165,6 +176,7 @@ public final class EffectGallery {
             if (settled <= 40 && settled % 10 == 0)
                 mc.player.setYRot(mc.player.getYRot() + (settled % 20 == 0 ? 0.5F : -0.5F));
             if (settled < shot.ticks) return;
+            if (window && mc.screen == null) throw new IllegalStateException(shot.name + " does not open");
             if (shot.name.equals("god_forge") && GodForgeRing.turning() != 1 && settled < 900) return;
             if (shot.name.equals("god_forge") && GodForgeRing.turning() != 1)
                 throw new IllegalStateException("The ring of the God Forge does not turn");
@@ -176,12 +188,27 @@ public final class EffectGallery {
                 throw new IllegalStateException(shot.name + " does not know its fluid cells on the client");
             Screenshot.grab(mc.gameDirectory, "effect-" + shot.name + ".png", mc.getMainRenderTarget(), 1,
                     message -> GtoceumCore.LOGGER.info("Effect {}", message.getString()));
+            if (window) mc.player.closeContainer();
             next(mc);
         } catch (Throwable failure) {
             GtoceumCore.LOGGER.error("Effect gallery failed", failure);
             done = true;
             mc.stop();
         }
+    }
+
+    /** Keeps the server's machine in the state that its window shows, and opens the window. */
+    private static void serve(Minecraft mc, boolean open) {
+        var server = mc.getSingleplayerServer();
+        var id = mc.player.getUUID();
+        var pos = subject;
+        server.execute(() -> {
+            var machine = MetaMachine.getMachine(server.overworld(), pos);
+            if (machine instanceof WaterPurificationUnitMachine unit)
+                unit.getRecipeLogic().setStatus(RecipeLogic.Status.WORKING);
+            if (open) com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE.open(
+                    server.getPlayerList().getPlayer(id), (com.gregtechceu.gtceu.api.machine.feature.IMuiMachine) machine);
+        });
     }
 
     /** Terrain is only drawn once the chunks next to it have arrived as well. */
@@ -230,6 +257,17 @@ public final class EffectGallery {
             if (machine instanceof DigitalMiner miner) {
                 miner.getRecipeLogic().resetArea(false);
                 miner.setShowRange(true);
+            }
+            if (machine instanceof WaterPurificationPlantMachine plant) {
+                plant.setRangeShown(true);
+                var unit = origin.east(18);
+                var placed = MultiBlockB.FLOCCULATION_PURIFICATION_UNIT.get();
+                level.setBlockAndUpdate(unit, placed.getBlock().defaultBlockState());
+                MachinePortTest.formPlaced(level, placed, unit, false);
+            }
+            if (machine instanceof ModularHatchPartMachine hatch) {
+                hatch.install(new ItemStack(GTOMachines.ELECTRIC_HEATER.asItem()));
+                hatch.install(new ItemStack(GTOMachines.VACUUM_CONFIGURATION_HATCH.asItem()));
             }
             var front = machine.getFrontFacing();
             if (machine instanceof IsaMillMachine mill) {

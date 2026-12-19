@@ -87,7 +87,7 @@ try { ./dev.ps1 verify-pack --reuse gto_optical_grid }
 finally { Remove-Item Env:GTO_NETWORK_SOAK }
 ```
 
-Use a test filename without the extension from [test instances](../core/src/gameTest/resources/data/gtoceum_core/test_instance/). Both verification commands accept one test. A full core run builds the jar, checks packaged licenses and runs every test. A full pack run stages mods, runs every test and compares recipe counts before and after reload. Both check the fresh GameTest XML against the requested tests.
+Use a test filename without the extension from [test instances](../core/src/gameTest/resources/data/gtoceum_core/test_instance/). Both verification commands accept one test. A full core run builds the jar, checks packaged licenses and runs every test. A full pack run stages mods, runs every test and compares recipe counts before and after reload. Both check the fresh GameTest XML against the requested tests. A test that builds a machine needs a [structure](../core/src/gameTest/resources/data/gtoceum_core/structure/) that covers it. The runner places the rooms 5 blocks apart, in an order that changes, and never clears them, so a machine outside its room can break a neighbour's.
 
 Use `verify-pack --build-local` after changing local mods. Use `verify-pack --reuse` only when the current index has already been staged and the jars and configuration are unchanged. The index hash alone cannot detect a rebuilt jar.
 

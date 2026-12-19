@@ -132,6 +132,9 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("remaining_recipes"), named(RemainingContentTest::recipes));
             tests.register(GtoceumCore.id("recipe_slots"), named(RemainingContentTest::slots));
             tests.register(GtoceumCore.id("extended_turbine"), named(GeneratorSteamTest::turbine));
+            tests.register(GtoceumCore.id("rotor_mending"), named(GeneratorSteamTest::mending));
+            tests.register(GtoceumCore.id("stellar_forge_failure"),
+                    named(dev.gtoceum.core.common.machine.multiblock.electric.StellarForgeFailureTest::check));
             tests.register(GtoceumCore.id("extended_engine"), named(GeneratorSteamTest::engine));
             tests.register(GtoceumCore.id("steam_overclocks"), named(GeneratorSteamTest::steam));
             tests.register(GtoceumCore.id("alfheim_ores"), packOnly(dev.gtoceum.core.api.space.AlfheimOresTest::check));

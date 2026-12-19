@@ -486,6 +486,40 @@ gtoceum_core:
     recorded: "Recorded %s"
     unavailable: "Check the team, active recipe, structure and data stick"
   machine:
+    stellar_forge:
+      tooltip: "Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
+    water_purification_plant:
+      units: "Linked units:"
+      no_units: "No purification unit within 32 blocks"
+      running: "%s: %s EU/t, success chance %s%%"
+      idle: "%s: idle"
+      range_hidden: "Link range (hidden): shows in the world where purification unit controllers are linked automatically (radius 32 blocks)"
+      range_shown: "Link range (shown): purification unit controllers within 32 blocks are linked automatically"
+    water_purification_unit:
+      success_chance: "Success chance: %s%%"
+      parallel: "Parallel limit"
+      parallel_tip: "1 parallel = 1 B of water per cycle"
+      ph: "pH: %s"
+      temperature: "Temperature: %s K"
+      lens: "Lens wanted: %s"
+      fluid: "Fluid wanted: %s"
+      amount: "%s, %s mB"
+      no_fluid: "none"
+      catalysts: "Combination for this cycle: %s, %s"
+      clog: "Filter blockage: %s (stops above 100 until washed)"
+    modular_maintenance:
+      modules: "Modules"
+      temperature: "Temperature"
+      gravity_default: "set by the dimension"
+      no_cleanroom: "none"
+      set:
+        temperature: "Set temperature (K)"
+        gravity: "Set gravity"
+      slot:
+        temperature: "Electric Heater: sets the temperature from 273 to 4,800 K. Without one, the hatch takes in heat through its front face"
+        gravity: "Gravity Load Regulating Auto Maintenance Hatch: sets the gravity from 0 to 100. Without one, gravity follows the dimension"
+        vacuum: "Vacuum Load Regulating Auto Maintenance Hatch: provides a tier 4 vacuum"
+        cleanroom: "Cleanroom, Sterile or Absolute Clean Load Regulating Auto Maintenance Hatch: provides that cleanroom"
     steam_parallel_machine:
       oc: "Each overclock halves the time and takes four times the steam"
       oc_amount: "Overclocks"

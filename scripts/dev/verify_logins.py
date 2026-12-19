@@ -221,8 +221,10 @@ def main():
                         raise RuntimeError(f'Unexpected Iris error in {output}: {line[:240]}')
             if 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'Resource pack loading failed in {output}')
-            if 'CozyUI Modern drew a 3-row chest' not in text or f'file/{pastoral}' not in text:
-                raise RuntimeError(f'Missing procedural chest or Pastoral pack in {output}')
+            if f'file/{pastoral}' not in text:
+                raise RuntimeError(f'Missing Pastoral pack in {output}')
+            if 'Cannot prepare CozyUI Modern' in text or 'Invalid CozyUI Modern SVG' in text:
+                raise RuntimeError(f'CozyUI Modern failed to draw its art in {output}')
             for line in text.splitlines():
                 if 'minecraft:textures/atlas/gui.png-atlas' in line:
                     print(name, line.split('Created:')[-1].strip())

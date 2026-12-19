@@ -16,10 +16,12 @@ import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -67,6 +69,14 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
 
     public void setRequested(FluidStack fluidStack) {
         this.fluidStack = fluidStack;
+    }
+
+    @Override
+    protected void addReadouts(List<Component> lines) {
+        lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.fluid", fluidStack.isEmpty() ?
+                Component.translatable("gtoceum_core.machine.water_purification_unit.no_fluid") :
+                Component.translatable("gtoceum_core.machine.water_purification_unit.amount",
+                        fluidStack.getHoverName(), fluidStack.getAmount())));
     }
 
     @Override

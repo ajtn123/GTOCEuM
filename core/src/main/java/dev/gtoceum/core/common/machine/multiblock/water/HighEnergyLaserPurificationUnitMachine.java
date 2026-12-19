@@ -15,6 +15,7 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.data.GTItems;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 
@@ -56,6 +57,12 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
 
     public int getLensIndex() {
         return index;
+    }
+
+    @Override
+    protected void addReadouts(List<Component> lines) {
+        lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.lens",
+                new net.minecraft.world.item.ItemStack(lens(index)).getHoverName()));
     }
 
     @Override

@@ -78,6 +78,7 @@ public final class GtoceumCore {
                     }));
         }
         WirelessReceivers.init();
+        dev.gtoceum.core.common.world.LargeExplosion.register();
         GTOBlocks.init();
         GTOFluids.init();
         GTOEffects.init(modBus);

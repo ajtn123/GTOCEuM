@@ -8,6 +8,7 @@
 //   for both its air and its water before it takes either.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
@@ -17,7 +18,14 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluids;
+
+import brachy.modularui.api.widget.IWidget;
+import brachy.modularui.value.sync.PanelSyncManager;
+
+import java.util.List;
 
 /**
  * Grade 1, the Clarifier: it filters water into grade 1 water at a 70% chance, raised by spending higher grades.
@@ -58,6 +66,16 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
             if (GTValues.RNG.nextInt(denominator) < numerator) successes++;
         }
         return successes;
+    }
+
+    /** The filter also shows between cycles: a clogged one stops the unit until it is washed. */
+    @Override
+    public List<IWidget> getWidgetsForDisplay(PanelSyncManager syncManager) {
+        var widgets = super.getWidgetsForDisplay(syncManager);
+        widgets.add(SyncedText.line(syncManager, "clog", () -> !isFormed() ? null :
+                Component.translatable("gtoceum_core.machine.water_purification_unit.clog", count)
+                        .withStyle(count > 100 ? ChatFormatting.RED : ChatFormatting.GRAY)));
+        return widgets;
     }
 
     @Override

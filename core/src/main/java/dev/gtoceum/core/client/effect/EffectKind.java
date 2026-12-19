@@ -23,6 +23,7 @@ public enum EffectKind implements StringRepresentable {
     FUSION(96, 48),
     PIGMENTS(64, 32),
     MINING_AREA(256, 256),
+    LINK_RANGE(128, 33),
     WIND_MILL(64, 3),
     GRIND_BALLS(64, 3);
 
