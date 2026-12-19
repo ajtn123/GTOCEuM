@@ -1,13 +1,13 @@
 name = "Curios API"
-filename = "curios-neoforge-15.0.0+26.1.2.jar"
+filename = "curios-neoforge-15.0.1+26.1.2.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/vvuO3ImH/versions/dRnRThvD/curios-neoforge-15.0.0%2B26.1.2.jar"
+url = "https://cdn.modrinth.com/data/vvuO3ImH/versions/afbhPndf/curios-neoforge-15.0.1%2B26.1.2.jar"
 hash-format = "sha512"
-hash = "0b1a79e78e74e1fd45fe70264ac69329432199ea9e21dfae01a3435b5da8b153b4b218276091b2fa82de6cf40a42273af2b2cbc84667b3b5de2f9c932b4551db"
+hash = "688b4013e664143ca3acc10c211703cff2893f4cf9bf9d3ea89473488dc2f189579fd17e87b7c800c24a2286a17e6966a3b2ee3e379ed4e92823ce343f913abe"
 
 [update]
 [update.modrinth]
 mod-id = "vvuO3ImH"
-version = "dRnRThvD"
+version = "afbhPndf"

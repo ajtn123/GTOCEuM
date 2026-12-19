@@ -1,6 +1,6 @@
 # Magic progression baseline
 
-Botania Revived 3.0.3, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them. The dedicated server check enters and leaves Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
+Botania Revived 3.0.8, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them. The dedicated server check enters and leaves Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
 
 ## Mana and Source infrastructure
 

@@ -1,13 +1,13 @@
 name = "World of Silence"
-filename = "world_of_silence-1.5.0-neoforge-26.1.2.jar"
+filename = "world_of_silence-1.7.1-neoforge-26.1.2.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/AT5CAljz/versions/F3sPJVnJ/world_of_silence-1.5.0-neoforge-26.1.2.jar"
+url = "https://cdn.modrinth.com/data/AT5CAljz/versions/74dyqPz4/world_of_silence-1.7.1-neoforge-26.1.2.jar"
 hash-format = "sha512"
-hash = "7cd694bc8502fd8a0e4c274d3ab8065a5be42253f1d6bbd0cc95913e4f6d94923acc16ee131d99f73bcdaedb2a1e088674cff24c761b7cb8e55fde295c0c9d60"
+hash = "37e59ed8f3a95963a6b8d8fb84d3ecdd2df0030fa2853b9fe24e2408b44b32f5dd1e40813127bcdb2013af02489524e5dd7635545a093c33d30bd0a885c4f4a8"
 
 [update]
 [update.modrinth]
 mod-id = "AT5CAljz"
-version = "F3sPJVnJ"
+version = "74dyqPz4"

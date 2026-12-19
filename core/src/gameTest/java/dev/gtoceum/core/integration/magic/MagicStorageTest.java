@@ -231,8 +231,13 @@ public final class MagicStorageTest {
         var free = (SpecialFlowerBlockEntity) level.getBlockEntity(alone);
         var start = new ArrayList<Integer>();
         int[] freeStart = {0};
-        // Forced chunks take a moment to tick. A flower finds out on its first turn that it is built in, or that it no longer is.
-        helper.startSequence().thenIdle(FlowerTicking.INTERVAL + 2).thenExecute(() -> {
+        // Forced chunks take a moment to tick, longer on a busy server
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.isPositionEntityTicking(alone) &&
+                BlockPos.betweenClosedStream(at.offset(-20, -10, -20), at.offset(20, 20, 20)).anyMatch(pos ->
+                        level.isLoaded(pos) && level.getBlockEntity(pos) instanceof SpecialFlowerBlockEntity &&
+                                level.isPositionEntityTicking(pos)), "The garden's flowers tick"))
+                // A flower finds out on its first turn that it is built in, or that it no longer is
+                .thenIdle(FlowerTicking.INTERVAL + 2).thenExecute(() -> {
             helper.assertTrue(garden.isFormed(), "The garden stays formed");
             for (var pos : BlockPos.betweenClosed(at.offset(-20, -10, -20), at.offset(20, 20, 20))) {
                 if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof SpecialFlowerBlockEntity flower &&

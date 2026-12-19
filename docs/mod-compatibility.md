@@ -82,7 +82,7 @@ Test each separately. Compare timing and cable behavior before suggesting a repl
 | Candidate | Earlier evidence | Retest condition |
 | --- | --- | --- |
 | Moonrise 1.0.3 | **Known startup failure** in development. An Open Parties and Claims mixin failed with the replacement chunk system. | Reproduce with exact versions first. Verify claim persistence and chunk loading after any fix. |
-| Sodium Extra and Reese's Sodium Options | The previously reviewed builds needed Sodium 0.9.4 beta. The pack pinned 0.9.2 for Iris. | Select builds compatible with the release renderer. Test settings, shader reloads and GT screens. |
+| Sodium Extra and Reese's Sodium Options | The previously reviewed builds needed Sodium 0.9.4 beta. The pack stays on 0.9.2: Sodium 0.9.4 refuses Iris older than 1.11.5, and Iris 1.11.4 is the newest for 26.1.2. | Select builds compatible with the release renderer. Test settings, shader reloads and GT screens. |
 | C2ME, ScalableLux and AsyncParticles | Earlier candidates changed threading and were prereleases. | Test each independently for save integrity, lighting, generation, particle rendering and repeated reloads. |
 | Krypton Reforged, Starlight, Radium Reforged, Noisium and Embeddium | Earlier review found no suitable 26.1.2 builds. | Recheck loader and version availability. Evaluate renderer replacements separately from additive mods. |
 | Mobtimizations and CoroUtil | CoroUtil lacked a consumer in the selected pack. | Revisit only if the mob optimization mod targets the release version. Measure AI behavior and tick time. |

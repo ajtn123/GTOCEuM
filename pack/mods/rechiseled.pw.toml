@@ -1,13 +1,13 @@
 name = "Rechiseled"
-filename = "rechiseled-1.2.6-neoforge-mc26.1.jar"
+filename = "rechiseled-1.3.0-neoforge-mc26.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/B0g2vT6l/versions/V6Edgo0h/rechiseled-1.2.6-neoforge-mc26.1.jar"
+url = "https://cdn.modrinth.com/data/B0g2vT6l/versions/bj87OSyy/rechiseled-1.3.0-neoforge-mc26.1.jar"
 hash-format = "sha512"
-hash = "57c0e4ec4ca7847de9f9d1aa91eb69f6852c5221673744540278ad42ce525f8d9811278cfd2017209e9d859a34f0b1884566343c3cc6671253a0326d271ac428"
+hash = "a8304b8837186509f27910cb2b490513851bd243345726052f42bd82b54bb59928279d2f32b1c5e24a0b1bdee3672a262566a457e17c15443515496ebcf12760"
 
 [update]
 [update.modrinth]
 mod-id = "B0g2vT6l"
-version = "V6Edgo0h"
+version = "bj87OSyy"

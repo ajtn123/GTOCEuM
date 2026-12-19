@@ -41,6 +41,16 @@ Run `./dev.ps1 refs` to check the references offline. The refs fetched for this 
 
 AE2 `26.1`, ModularUI, Better P2P, Ars Nouveau `main` and `1.21.x`, Ars Meteorites and Stellaris `dev` have not moved. GTO's unmerged feature branches are not ported.
 
+### Pack mods
+
+All 121 pins were checked on Modrinth and CurseForge, and 24 moved to their newest build for 26.1.2. Three needed attention:
+
+- **Sodium** stays at 0.9.2. Version 0.9.4 refuses Iris older than 1.11.5, and the newest Iris for 26.1.2 is 1.11.4.
+- **Curios 15.0.1** fills its slots after a datapack reload. Core did that for 15.0.0, and the two together emptied every slot, so core's workaround is gone.
+- **Just Enough Characters 5.1.0** patches the guidebook search of current Ars Nouveau. The Ars fork now has that search, which also finds Chinese titles.
+
+The AE2 pin moved to 26.1.15, the version the fork is built from. The pack uses the fork.
+
 ## Reference refresh · 2026-12-16
 
 The local archive covers all 24 public GregTech-Odyssey repositories and `wanggugu197/Ars-Meteorites`. The snapshot under `local/original/upstream-20261216T093107Z.json` records 130 branches and 1,442 tags. Git retains the corresponding objects under `refs/archive/20261216T093107Z/` in each clone. The archive is local and excluded from Git. See [checkout pins and required versions](core-port.md#references) and run `./dev.ps1 refs` to check the active references offline.

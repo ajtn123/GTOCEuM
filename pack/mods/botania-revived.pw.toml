@@ -1,13 +1,13 @@
 name = "Botania Revived"
-filename = "Botania-Revived-26.1.2-3.0.3-NeoForge.jar"
+filename = "Botania-Revived-26.1.2-3.0.8-NeoForge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "84d4d7adb380d69d3d2c23334902c3a9b9c341ca"
+hash = "5a9dbfd4231cabc63ae60cdd90f62ad86f2b432e"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10205416
+file-id = 10398472
 project-id = 1725641

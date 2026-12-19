@@ -1,13 +1,13 @@
 name = "Applied Energistics 2"
-filename = "appliedenergistics2-26.1.14-beta.jar"
+filename = "appliedenergistics2-26.1.15-beta.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/XxWD5pD3/versions/mpyl4AMr/appliedenergistics2-26.1.14-beta.jar"
+url = "https://cdn.modrinth.com/data/XxWD5pD3/versions/tKmqRaSn/appliedenergistics2-26.1.15-beta.jar"
 hash-format = "sha512"
-hash = "86bdfd194471153134e5bd05913ef3319c597ff9a4e8caf357b9fca5ad1899cee235dc8f0e5edea2a865eadd0c6be89d8ff221080814af324b64d19640e43eeb"
+hash = "49835c8e71e9f09dfb0482653ec767dbb941b7e9882c0833f34e656351b7ed387005d99a92a84dcefb6018bb563878d013c257a588a267f644a00636f1ed7917"
 
 [update]
 [update.modrinth]
 mod-id = "XxWD5pD3"
-version = "mpyl4AMr"
+version = "tKmqRaSn"
