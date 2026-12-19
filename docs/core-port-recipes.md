@@ -7,7 +7,7 @@ The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic
 The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.
 `ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical Mechanical Casings, because only JSON can name enchanted books.
 
-290 recipes and 231 other statements are left out, by what they are missing:
+234 recipes and 228 other statements are left out, by what they are missing:
 
 ## native Botania and Ars Nouveau recipes stay as the mods ship them
 
@@ -40,9 +40,9 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `processing/ColaRecipes.java`: `recipe gto_exclusive_cola_lactic_acid`
 - `research/ScanningRecipes.java`: `DataScanningManager.registerDataScanning("ad_astra:tier_4_rocket", ResearchPoints.of(ResearchTag.INT`; `DataScanningManager.registerDataScanning("ad_astra:tier_3_rocket", ResearchPoints.of(ResearchTag.INT`; `DataScanningManager.registerDataScanning("ad_astra:tier_2_rocket", ResearchPoints.of(ResearchTag.INT`; `DataScanningManager.registerDataScanning("ad_astra:tier_1_rocket", ResearchPoints.of(ResearchTag.INT`
 
-## the leyline boost line needs the Resonance Flower, which is not ported
+## package GTOOrganItems does not exist
 
-- `magic/MagicRecipesB.java`: `recipe remnant_spirit_stone_boost_sifting`; `recipe remnant_spirit_stone_boost_giant_crystal`; `recipe remnant_spirit_stone_boost_proliferate_2`; `recipe remnant_spirit_stone_boost_catalyze_2`; `recipe remnant_spirit_stone_boost_coating`; `recipe remnant_spirit_stone_boost_proliferate_1`; `recipe remnant_spirit_stone_boost_catalyze`; `recipe remnant_spirit_stone_boost_synergize`; `recipe soul_jade_crystal_boost_sifting`; `recipe soul_jade_crystal_boost_giant_crystal`; `recipe soul_jade_crystal_boost_proliferate_2`; `recipe soul_jade_crystal_boost_catalyze_2`; `recipe soul_jade_crystal_boost_coating`; `recipe soul_jade_crystal_boost_proliferate_1`; `recipe soul_jade_crystal_boost_catalyze`; `recipe soul_jade_crystal_boost_synergize`; `recipe star_blood_crystal_boost_sifting`; `recipe star_blood_crystal_boost_giant_crystal`; `recipe star_blood_crystal_boost_proliferate_2`; `recipe star_blood_crystal_boost_catalyze_2`; `recipe star_blood_crystal_boost_coating`; `recipe star_blood_crystal_boost_proliferate_1`; `recipe star_blood_crystal_boost_catalyze`; `recipe star_blood_crystal_boost_synergize`; `recipe origin_core_crystal_boost_sifting`; `recipe origin_core_crystal_boost_giant_crystal`; `recipe origin_core_crystal_boost_proliferate_2`; `recipe origin_core_crystal_boost_catalyze_2`; `recipe origin_core_crystal_boost_coating`; `recipe origin_core_crystal_boost_proliferate_1`; `recipe origin_core_crystal_boost_catalyze`; `recipe origin_core_crystal_boost_synergize`
+- `OrganRecipes.java`: `recipe tether_implant`; `recipe cannon_implant`; `recipe beam_implant`; `recipe tool_implant`; `recipe restock_implant`; `recipe team_marker_implant`; `recipe remote_touch_implant`; `recipe current_vision_implant`; `recipe stock_sense_implant`; `recipe fault_vision_implant`; `recipe drone_implant`; `recipe mechanical_wing`; `recipe fairy_wing`; `recipe mana_steel_wing`; `recipe organ_modifier`
 
 ## GTODimensions (variable)
 
@@ -50,11 +50,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/GasCollector.java`: `recipe void`; `recipe flat`
 - `classified/LargeGasCollector.java`: `index(0, GTODimensions.THE_END, GTMaterials.LiquidEnderAir);`; `index(0, GTODimensions.OVERWORLD, GTMaterials.LiquidAir);`; `index(0, GTODimensions.THE_NETHER, GTMaterials.LiquidNetherAir);`; `index(1, GTODimensions.THE_NETHER, GTMaterials.NetherAir);`; `index(1, GTODimensions.THE_END, GTMaterials.EnderAir);`; `index(1, GTODimensions.OVERWORLD, GTMaterials.Air);`
 - `classified/WorldDataScanner.java`: `recipe otherside_data`; `recipe nether_data`; `recipe end_data`
-- `magic/MagicRecipesB.java`: `recipe recycle_nether_star_from_netherember_dust`; `recipe recycle_life_essence_from_gaia_dust`
-
-## package GTOOrganItems does not exist
-
-- `OrganRecipes.java`: `recipe tether_implant`; `recipe cannon_implant`; `recipe beam_implant`; `recipe tool_implant`; `recipe restock_implant`; `recipe team_marker_implant`; `recipe remote_touch_implant`; `recipe current_vision_implant`; `recipe stock_sense_implant`; `recipe fault_vision_implant`; `recipe drone_implant`; `recipe mechanical_wing`; `recipe fairy_wing`; `recipe mana_steel_wing`; `recipe organ_modifier`
 
 ## package GTAEMachines does not exist
 
@@ -119,16 +114,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `magic/MagicRecipesA.java`: `recipe stopgap_measures`
 - `magic/MagicRecipesB.java`: `VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id(VN[value].toLowerCase() + "`; `VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id(VN[value].toLowerCase() + "`; `VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id(VN[value].toLowerCase() + "`
 
-## Star Stone only serves machines that are not ported
-
-- `magic/MagicRecipesB.java`: `recipe make_faded_nether_star`; `CELESTIAL_CONDENSER_RECIPES.recipeBuilder(CoreRecipes.id("star_stone_" + (i + 1))) .inputItems(GTOBl`; `recipe star_stone_0`; `recipe cycle_of_blossoms_solvent_fust`
-
-## Tags (variable)
-
-- `classified/Macerator.java`: `recipe star_stone_dust`
-- `magic/ArsNouveauRecipes.java`: `MultiblockImbuementRecipe(5, true, "copy_heros_soul", (GTOItems.HEROS_SOUL), new ItemStack(GTOItems.`
-- `magic/MagicRecipesB.java`: `recipe affix_essence_recovery`; `recipe enchantment_essence_recovery`
-
 ## cannot access MEHatchRecipes
 
 - `classified/Assembler.java`: `import dev.gtoceum.core.data.recipe.MEHatchRecipes;`
@@ -154,14 +139,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## package CraftingComponents does not exist
 
 - `HatchRecipe.java`: `ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dual_export_bus_" + VN[tier].toLowerCase())) .inputI`; `ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dual_import_bus_" + VN[tier].toLowerCase())) .inputI`; `ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dual_export_bus_" + VN[tier].toLowerCase())) .inputI`; `ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("dual_import_bus_" + VN[tier].toLowerCase())) .inputI`
-
-## the enchantment and affix essences come from the Primordial Reconstructor, which is not ported. Extra Botany still gives Hero Medals
-
-- `magic/MagicRecipesA.java`: `recipe hero_medal`; `recipe heros_splendor`; `recipe heros_breach`; `recipe heros_brawlers`
-
-## toResonanceTag(ItemStack,int) (method)
-
-- `magic/MagicRecipesB.java`: `recipe remnant_spirit_stone_boost_resonance`; `recipe soul_jade_crystal_boost_resonance`; `recipe star_blood_crystal_boost_resonance`; `recipe origin_core_crystal_boost_resonance`
 
 ## CELL_COMPONENT_16M (variable)
 
@@ -271,14 +248,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/MagicRecipesA.java`: `recipe me_mana_interface`
 
-## AFFIX_CANVAS (variable)
-
-- `magic/MagicRecipesB.java`: `recipe affix_canvas`
-
-## ANY (variable)
-
-- `magic/MagicRecipesB.java`: `recipe add_mana_to_mana_tablet`
-
 ## AREA_DESTRUCTION_TOOLS (variable)
 
 - `magic/MagicRecipesA.java`: `recipe area_destruction_tools`
@@ -295,10 +264,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `generated/DyeRecipes.java`: `import static com.gregtechceu.gtceu.common.data.GTMaterials.CHEMICAL_DYES;`
 
-## COSMIC_CELESTIAL_SPIRE_OF_CONVERGENCE (variable)
-
-- `magic/MagicRecipesB.java`: `recipe cosmic_celestial_spire_of_convergence`
-
 ## CREATE_AGGREGATIONE_CORE (variable)
 
 - `classified/AssemblyLine.java`: `recipe create_aggregatione_core`
@@ -306,10 +271,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## DIMENSION_SCEPTER (variable)
 
 - `classified/Vanilla.java`: `recipe dimension_scepter`
-
-## ENCHANTMENT_ESSENCE (variable)
-
-- `magic/MagicRecipesA.java`: `recipe heretical_mechanical_casing_2`
 
 ## EnchantmentRecord (variable)
 
@@ -338,10 +299,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## IngredientHolder (class)
 
 - `misc/SpaceStationRecipes.java`: `private final List<IngredientHolder> ingredients = new ArrayList<>();`
-
-## ItemNBTHelper (variable)
-
-- `magic/MagicRecipesB.java`: `ItemNBTHelper.setInt(manaTablet, "mana", 500000);`
 
 ## KeyIngredient (variable)
 
@@ -479,10 +436,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `MachineRecipe.java`: `GTRecipes.RECIPE_MAP.compute(GtoceumCore.id("shaped/general_vault"), (id, recipe) -> new GeneralVaul`
 
-## RESONANCE_FLOWER (variable)
-
-- `magic/MagicRecipesB.java`: `recipe fluctuation`
-
 ## RESOURCE_COLLECTION_MODULE (variable)
 
 - `classified/AssemblyLine.java`: `recipe resource_collection_module`
@@ -506,10 +459,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## STEAM_PIPES (variable)
 
 - `MiscRecipe.java`: `recipe steam_pipe`
-
-## STELLARM (variable)
-
-- `processing/StoneDustProcess.java`: `recipe cruptix_dust`
 
 ## SUPER_CAPACITOR (variable)
 
@@ -546,10 +495,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## TESSERACT_TARGET_MARKER (variable)
 
 - `classified/Vanilla.java`: `recipe tesseract_target_marker`
-
-## THE_PRIMORDIAL_RECONSTRUCTOR (variable)
-
-- `magic/MagicRecipesA.java`: `recipe the_primordial_reconstructor`
 
 ## UniversalPipeType (variable)
 
@@ -599,9 +544,9 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/MagicRecipesA.java`: `recipe wreath`
 
-## deferred with Gaia mass production
+## charging a Mana Tablet with light makes mana from nothing
 
-- `classified/NanitesIntegratedProcessingCenter.java`: `recipe contaminable_runerock_nanites`
+- `magic/MagicRecipesB.java`: `recipe add_mana_to_mana_tablet`
 
 ## dyed (variable)
 
@@ -694,10 +639,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## the Pulse Machine Maintenance Pedestal is not ported
 
 - `magic/MagicRecipesA.java`: `recipe pulse_machine_maintenance_pedestal`
-
-## the Resonance Flower is not ported
-
-- `magic/MagicRecipesB.java`: `recipe resonance_flower`
 
 ## the switch expression does not cover all possible input values
 

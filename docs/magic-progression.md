@@ -77,7 +77,7 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
    - With Ars Nouveau: **Wilden Essence** at 1,200 K from Source Gem dust, Sourceberry Bushes and one Wilden horn, spike and wing. Sourceberry patches grow in taiga, and each Wilden Den's Hunter, Stalker or Guardian drops one of the parts. **Blaze Rods** from wood rods, Blaze dust and Salamander gas at 400 K, with a reusable Fire Essence.
    - With Botania and Ars Nouveau: the reference **Herbs** ingot at 1,200 K. With Masterful Botany: an **Eye of Ender** from a Frozen Pearl, a Muspelheim Rune and 8,000 mB Salamander gas at 800 K.
 
-   Outputs that GTOCore's parameter tuning raises use their fully tuned yields. The fast Cycle of Blossoms Solvent waits for Star Stone blocks, and Soul Jade infiltration now has the dust its refining line purifies.
+   Outputs that GTOCore's parameter tuning raises use their fully tuned yields. Star Stone dust gives a fast Cycle of Blossoms Solvent, and Soul Jade infiltration now has the dust its refining line purifies.
 
 Both no-grant audits now reach the buffer, the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes, and all 25 lava-heated Cauldron jobs above.
 
@@ -131,13 +131,29 @@ These keep GTOCore's structures. Their controllers, casings and hatches are made
 - Single-block **stations** run the Pure Daisy, Mana Pool, Petal Apothecary, Runic Altar, Terrestrial Agglomeration Plate, Pedestal, Imbuement Chamber and Enchanting Apparatus recipes on mana alone. They do not overclock. The native blocks keep their own recipes, and the GregTech ones are parallel routes at GTOCore's costs. The [Elven Portal Station](#elven-portal-station-and-elf-exchange) trades with the elves.
 - The **Mana Greenhouse** runs GregTech Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches shorten the recipe at the same total cost. It holds no EU, so nothing can be drawn back out.
 - The **Mana Garden** makes eight times a generating flower's native mana for 120 EU/t. It takes a Parallel Hatch and does not overclock. These are GTOCore's numbers, kept by decision. Some recipes return more than their EU: 1,000 mB of lava makes 144,000 mana for 108,000 EU, and a cake 56,000 mana for 8,400 EU. Every recipe burns an item or fluid, and only the LV and MV absorbers turn mana back into EU, at 32 and 128 EU/t. Its Endoflames burn every boiler fuel at 12 mana/t, for less mana than the EU they cost.
-- The **Celestial Condenser** gathers sunlight by day, moonlight by night and void flux in the End under an open sky, twice as fast in Alfheim, and spends it on Astral Silver, Helio Coal, Ender Diamond, Nether Stars and the Solaris Lens. Upstream also charges Mana Tablets in it; that would make mana from nothing, so it is left out.
+- The **Celestial Condenser** gathers sunlight by day, moonlight by night, void flux in the End and starlight in orbit under an open sky. It is twice as fast in Alfheim and four times as fast in orbit. It spends the light on Astral Silver, Helio Coal, Ender Diamond, Nether Stars, the Solaris Lens, Cruptix dust and [Star Stone](#resonance). Upstream also charges Mana Tablets in it; that would make mana from nothing, so it is left out.
 
 An Advanced Heat Hatch takes any fluid's own temperature up to 3,600 K. Molten metals therefore heat the Cauldron recipes between 1,400 K and 2,400 K, and the Mana Heater is not needed.
 
 Upstream's recipe costs are kept as they are. Some Mana Infuser and Industrial Altar batches cost more or less mana than the native block for the same item. The 1:1 rule covers conversions between mana, Source and EU, not recipes.
 
-The leyline refining line now runs its simple and standard branches, with the catalyst recycling recipes. Its coarse grinding needs an electric crusher, so GTOCore's **Large Crusher** is ported with GregTech's ordinary parallel and overclocking rules. The boost branch needs the Resonance Flower, which is not ported.
+The leyline refining line now runs its simple and standard branches, with the catalyst recycling recipes. Its coarse grinding needs an electric crusher, so GTOCore's **Large Crusher** is ported with GregTech's ordinary parallel and overclocking rules. The boost branch runs through the [Resonance Flower](#resonance) and makes 32 Flawless gems from one refined ore.
+
+## Resonance
+
+GTOCore's top tier of magic, with its recipes and structures.
+
+- **Star Stone** comes in twelve grades. The Celestial Condenser makes the first from Shimmerrock and raises each to the next. Grades I to VII take light of any kind, VIII to XII take starlight, which is gathered only in orbit. Every grade crushes into the same dust.
+- The **Primordial Reconstructor** works on Apotheosis equipment. A programmed circuit chooses one of 14 modes: take equipment apart, as books, canvases or essences (1–4), write and merge enchanted books (5–6), write affixes on an Affix Canvas (7), purify or crush gems (8–9), and enchant, engrave, raise the rarity, add a socket or insert gems (10–14).
+- **Affix and enchantment essences** hold the affix or enchantment that the Reconstructor takes out. One item of each kind covers every affix and enchantment in the game, where GTOCore has a separate item for each of 157. They feed the three Hero fluids, Heros Soul copying, the Cauldron's Hero Medal and a second Heretical Mechanical Casing recipe.
+- The **Resonance Flower** feeds each recipe an extra ingredient at a steady beat, however many run at once, and waits when it is missing. It remembers the last ten recipes it ran, and the dropped machine keeps them. Each level shortens a recipe, to a tenth from level 64, and runs more of it at once. Finishing a recipe shifts the time and ingredient factors at random unless a stable operation is left. Right click with Nether Stars (5 operations each) or Stabilizer Cores (10,000,000 each) to add them. The fluctuation recipe, on circuit 32, rerolls the factors cheaply.
+- It runs the resonance step of the four leyline boost lines, recycles Gaia and Nether Ember dust into Gaia Spirits and Nether Stars in Alfheim, and makes the **Cosmic Celestial Spire of Convergence**.
+- The **Spire** runs Celestial Condenser recipes in parallel on light it gathers 100 times as fast, without an open sky. Sneak and right click to overclock it: each of four levels gathers 32 times as much for 16 times the mana. Its ring stays still, since GTOCore's animated renderer is not ported.
+- The **Magica Module** is the fourth module of the Nanites Integrated Processing Center. GTOCore has no recipe for it, so the pack adds one modeled on the other three. Its one job turns Runerock nanites into contaminable ones and Unstable Gaia Souls.
+
+Apotheosis no longer has an ancient rarity, so equipment stops at mythic. Gems have a purity in place of a rarity. An affix does nothing while the item's rarity is too low for it, and works once the rarity is raised. The Reconstructor takes the same materials as Apotheosis' own gem cutting, with GTOCore's dust. It never swaps one enchanted item for another: a recipe names the exact item it changes.
+
+`verify-pack magic_resonance`, `magic_spire`, `magic_reconstructor_forms`, `reconstruction` and `magica_module` cover the structures, the beat, learning, parallel light costs and every mode. The flower needs only Star Stone V. The Spire and the Magica Module's Star Stone VII need more light, and the Spire's Star Stone XII needs an orbit.
 
 ## Gaia Spirits in bulk
 
@@ -189,14 +205,13 @@ Generating and functional flowers that are part of a formed multiblock work once
 - **Botania's configuration** stays at its defaults, by decision.
 - **The old Laureril source jar**, which GTOCore keeps only for existing worlds.
 - **Replaced in this pack:** wireless, amplifier and ME mana hatches (use Mana Distributors and the [ME mana key](#ae2-mana-storage-and-processing)), the mana-powered assemblers, the Mana Heater (molten metal in an Advanced Heat Hatch) and the older Tesseract Generator.
-- **Other systems:** the Resonance Flower and its boost line, the Celestial Spire, the Primordial Reconstructor, Star Stone, the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie, the Manasteel wing, and the recipes that use Apotheosis gems, affixes or enchantment essences. Those include the three Hero fluids and the Alchemy Cauldron's Hero Medal; Extra Botany still gives the medal. Without the essences, one JSON recipe makes Heretical Mechanical Casings from enchanted books.
-- **Stellarm**, the Celestial Condenser's fourth resource. It is gathered only in orbit, and its one recipe makes Cruptix dust, which stone dust processing already gives.
+- **Other systems:** the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie and the Manasteel wing.
 - **Native recipes:** GTOCore's additions to Botania's and Ars Nouveau's own crafting blocks. Those mods keep their recipes as shipped, apart from the two native routes described above.
 - **Upstream's stopgap recipes** for ZPM and higher mana hatches, which need an item that is not ported.
 
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 362 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 363 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |

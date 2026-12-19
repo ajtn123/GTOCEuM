@@ -110,7 +110,6 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Replaced | `ME_SIMPLE_PATTERN_BUFFER`, `LEGACY_ME_SIMPLE_PATTERN_BUFFER` | Use the Modern pattern buffer for the base function. Both upstream variants were gated by the simple buffer slot rule. |
 | Removed | `CARVING_CENTER` | Upstream OptionalMachine gates carving on Chisel. The [pack removed Chisel](mod-compatibility.md). |
 | Obsolete | `DUMMY_MULTIBLOCK` | Private fallback definition in GeneratorMultiblockRegisters, with the Void Miner as its item. |
-| Magic | `MAGICA_MODULE` | Defer alongside the magic recipes and their progression decisions. |
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `TRADING_STATION` | The upstream Tips chapter uses it for check-in rewards and minigame currency. Revisit with the arcade content. |

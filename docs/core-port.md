@@ -168,7 +168,7 @@ With the circuit tags filled, GregTech's UHV-and-above machine recipes no longer
 
 ## Blocks
 
-`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 414 blocks, including 40 tower units for ME energy storage.
+`scripts/core-port/port_blocks.py` ports GTOCore's `GTOBlocks` in the same way. It covers 426 blocks, including 40 tower units for ME energy storage and the twelve grades of Star Stone.
 - machine casings in all of GTOCore's forms, glass casings and active casings;
 - the heating coils, which register with GregTech's coils after GregTech's eight;
 - the ULV and UEV to OpV hermetic casings, which complete GregTech Modern 8's LV to UHV set;
