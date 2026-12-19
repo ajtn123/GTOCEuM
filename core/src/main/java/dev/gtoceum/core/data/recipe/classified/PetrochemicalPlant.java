@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/data/recipe/classified/PetrochemicalPlant.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -21,6 +21,11 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.PETROCHEMICAL_PLANT_RE
 final class PetrochemicalPlant {
 
     public static void init() {
+        registerSteamCrackingRecipes();
+        registerHydrocrackingRecipes();
+    }
+
+    private static void registerSteamCrackingRecipes() {
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("petrochemical_plant_3"))
                 .inputFluids(GTMaterials.HeavyOil, 1000)
                 .inputFluids(GTMaterials.Steam, 1000)
@@ -96,6 +101,9 @@ final class PetrochemicalPlant {
                 .EUt(1920)
                 .duration(200)
                 .save(CoreRecipes.output());
+    }
+
+    private static void registerHydrocrackingRecipes() {
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("hydro1"))
                 .inputFluids(GTMaterials.Oil, 1000)
                 .inputFluids(GTMaterials.Hydrogen, 1000)
@@ -111,6 +119,7 @@ final class PetrochemicalPlant {
                 .EUt(1920)
                 .duration(600)
                 .save(CoreRecipes.output());
+
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("hydro2"))
                 .inputFluids(GTMaterials.RawOil, 1000)
                 .inputFluids(GTMaterials.Hydrogen, 1000)
@@ -126,6 +135,7 @@ final class PetrochemicalPlant {
                 .EUt(1920)
                 .duration(600)
                 .save(CoreRecipes.output());
+
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("hydro3"))
                 .inputFluids(GTMaterials.HeavyOil, 1000)
                 .inputFluids(GTMaterials.Hydrogen, 1000)
@@ -141,6 +151,7 @@ final class PetrochemicalPlant {
                 .EUt(1920)
                 .duration(600)
                 .save(CoreRecipes.output());
+
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("hydro4"))
                 .inputFluids(GTMaterials.LightOil, 1000)
                 .inputFluids(GTMaterials.Hydrogen, 1000)

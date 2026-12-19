@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/data/recipe/magic/MagicRecipesC.java (archwood distillation)
 // src/main/java/com/gtocore/data/recipe/magic/MagicRecipesB.java (liquid mana and Mana Crystal)
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)

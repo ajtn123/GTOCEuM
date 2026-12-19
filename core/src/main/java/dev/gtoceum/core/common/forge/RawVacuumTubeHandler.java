@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/common/forge/ForgeCommonEvent.java (the raw vacuum tube on a vacuum machine)
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -39,7 +39,8 @@ public final class RawVacuumTubeHandler {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (!level.isClientSide()) {
             stack.shrink(1);
-            level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY() + 1, pos.getZ(), GTItems.VACUUM_TUBE.asStack()));
+            level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                     GTItems.VACUUM_TUBE.asStack()));
         }
     }
 }

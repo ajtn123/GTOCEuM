@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/data/recipe/classified/FuelCell.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -52,7 +52,7 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class FuelCell {
 
-    private static final int base = 5 - GTORules.RECIPE_TIER.level();
+    private static final int FUEL_ENERGY_MULTIPLIER = 5 - GTORules.RECIPE_TIER.level();
 
     public static void init() {
 
@@ -111,6 +111,10 @@ public final class FuelCell {
                 .addData(GTORecipeDataKeys.CONVERTED_ENERGY, 1152 * 360000L)
                 .save(CoreRecipes.output());
 
+        registerFuelOxidationRecipes();
+    }
+
+    private static void registerFuelOxidationRecipes() {
         var seen = new java.util.HashSet<Fluid>();
         CoreRecipes.fuels().forEach(source -> {
             // A shared tag can list another mod's fluid before the one with a known composition.
@@ -123,7 +127,8 @@ public final class FuelCell {
             var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(composition.fluidId()));
             if (!seen.add(fluid)) return;
             long generatorEnergy = Math.multiplyExact(source.getOutputEUt().getTotalEU(), source.duration);
-            long energy = Math.multiplyExact(Math.multiplyExact(generatorEnergy, base), composition.amount()) / input.amount();
+            long scaledFuelEnergy = Math.multiplyExact(generatorEnergy, FUEL_ENERGY_MULTIPLIER);
+            long energy = Math.multiplyExact(scaledFuelEnergy, composition.amount()) / input.amount();
             var builder = oxidize(fluid, composition, energy);
             addResidues(builder, composition);
             builder.save(CoreRecipes.output());
@@ -131,7 +136,7 @@ public final class FuelCell {
             // The mixer uses 1000 mB UDMH and 1000 mB O2 to make 3000 mB rocket fuel.
             if (fluid == RocketFuel.getFluid()) {
                 var udmh = FuelCellFuel.find("gtceu:dimethylhydrazine");
-                long udmhEnergy = Math.multiplyExact(Math.multiplyExact(generatorEnergy, base), 3000) / input.amount();
+                long udmhEnergy = Math.multiplyExact(scaledFuelEnergy, 3000) / input.amount();
                 oxidize(Dimethylhydrazine.getFluid(), udmh, udmhEnergy).save(CoreRecipes.output());
             }
         });

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/common/data/machines/ExResearchMachines.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -310,24 +310,8 @@ public final class ExResearchMachines {
             .notAllowSharedTooltips()
             .register();
 
-    public static final MachineEntry<MachineDefinition> ANALYZE_HOLDER = machine("analyze_holder", "分析支架", AnalyzeHolderMachine::new)
-            .tier(IV)
-            .allRotation()
-            .renderer(() -> new OverlayTieredActiveMachineRenderer(IV, GTCEu.id("block/machine/part/object_holder"),
-                    GTCEu.id("block/machine/part/object_holder_active")))
-            .notAllowSharedTooltips()
-            .register();
-
     public static final MachineEntry<MachineDefinition> RESEARCH_HOLDER = machine("research_holder", "样本解析支架", ResearchHolderMachine::new)
             .langValue("Sample Analysis Holder")
-            .tier(IV)
-            .allRotation()
-            .renderer(() -> new OverlayTieredActiveMachineRenderer(IV, GTCEu.id("block/machine/part/object_holder"),
-                    GTCEu.id("block/machine/part/object_holder_active")))
-            .notAllowSharedTooltips()
-            .register();
-
-    public static final MachineEntry<MachineDefinition> DATA_GENERATE_HOLDER = machine("data_generate_holder", "数据构建支架", DataGenerateHolderMachine::new)
             .tier(IV)
             .allRotation()
             .renderer(() -> new OverlayTieredActiveMachineRenderer(IV, GTCEu.id("block/machine/part/object_holder"),
@@ -355,43 +339,6 @@ public final class ExResearchMachines {
                             .where('G', GTOPredicates.frame(GTOMaterials.StainlessSteel420))
                             .where('H', machines(RESEARCH_HOLDER))
                             .where('I', controller(definition)))
-                    .build())
-            .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/research_station"))
-            .register();
-
-    public static final MachineEntry<MultiblockMachineDefinition> ANALYSIS_AND_RESEARCH_CENTER = multiblock("analysis_and_research_center", "分析推演中心", AnalysisAndResearchCenterMachine::new)
-            .nonYAxisRotation()
-            .recipeTypes(CRYSTAL_SCAN_RECIPES)
-            .block(GTBlocks.HIGH_POWER_CASING)
-            .structure(definition -> Structure
-                    .root(Piece.start(LEFT, UP, FRONT)
-                            .aisle("    ABBBA    ", "    AAAAA    ", "             ", "             ", "             ", "             ", "             ", "             ", "             ", "    AAAAA    ", "    AAAAA    ")
-                            .aisle("   ACCCCCA   ", "   A D D A   ", "     E E     ", "     E E     ", "     E E     ", "     D D     ", "     D D     ", "     D D     ", "     D D     ", "   A D D A   ", "   ACCCCCA   ")
-                            .aisle("  AFCFAFCFA  ", "  A   A   A  ", "     ACA     ", "     ACA     ", "     ACA     ", "      A      ", "      A      ", "      A      ", "      A      ", "  A   A   A  ", "  AFCFAFCFA  ")
-                            .aisle(" AFACFAFCAFA ", " A A     A A ", "   A     A   ", "   CA   AC   ", "   CA   AC   ", "   CA   AC   ", "   A     A   ", "   A     A   ", "   A     A   ", " A A     A A ", " AFACFAFCAFA ")
-                            .aisle("ACCCCCCCCCCCA", "A           A", "             ", "   A     A   ", "   A     A   ", "   A     A   ", "             ", "             ", "             ", "A           A", "ACCCCCCCCCCCA")
-                            .aisle("BCFFCAAACFFCB", "AD         DA", " D         D ", " D         D ", " EA       AE ", " EA       AE ", " EA       AE ", " D         D ", " D         D ", "AD         DA", "ACFFCAAACFFCA")
-                            .aisle("BCAACAAACAACB", "A A CEEEC A A", " BA CEGEC AB ", " BA CEEEC AB ", "  C CEHEC C  ", "  C CEEEC C  ", "  C CCCCC C  ", " BA       AB ", " BA       AB ", "A A       A A", "ACAACAAACAACA")
-                            .aisle("BCFFCAAACFFCB", "AD         DA", " D         D ", " D         D ", " EA       AE ", " EA       AE ", " EA       AE ", " D         D ", " D         D ", "AD         DA", "ACFFCAAACFFCA")
-                            .aisle("ACCCCCCCCCCCA", "A           A", "             ", "             ", "             ", "   A     A   ", "   A     A   ", "   A     A   ", "             ", "A           A", "ACCCCCCCCCCCA")
-                            .aisle(" AFACFAFCAFA ", " A A     A A ", "   A     A   ", "   A     A   ", "   A     A   ", "   CA   AC   ", "   CA   AC   ", "   CA   AC   ", "   A     A   ", " A A     A A ", " AFACFAFCAFA ")
-                            .aisle("  AFCFAFCFA  ", "  A       A  ", "             ", "             ", "             ", "     AAA     ", "     ACA     ", "     ACA     ", "     ACA     ", "  A   A   A  ", "  AFCFAFCFA  ")
-                            .aisle("   ACCCCCA   ", "   A D D A   ", "     D D     ", "     D D     ", "     D D     ", "     D D     ", "     E E     ", "     E E     ", "     E E     ", "   A D D A   ", "   ACCCCCA   ")
-                            .aisle("    AAAAA    ", "    A   A    ", "             ", "             ", "             ", "             ", "             ", "             ", "             ", "    AAAAA    ", "    AAAAA    ")
-                            .build())
-                    .symbols(Symbols.create()
-                            .where('A', blocks(GTBlocks.COMPUTER_CASING.get()))
-                            .where('B', blocks(GTBlocks.COMPUTER_HEAT_VENT.get()))
-                            .where('C', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
-                            .where('D', blocks(GTBlocks.HIGH_POWER_CASING.get()))
-                            .wherePart('E', blocks(GTBlocks.HIGH_POWER_CASING.get())
-                                    .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))
-                                    .or(abilities(PartAbility.EXPORT_ITEMS).setExactLimit(1))
-                                    .or(abilities(PartAbility.COMPUTATION_DATA_RECEPTION).setExactLimit(1))
-                                    .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                            .where('F', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
-                            .where('G', controller(definition))
-                            .where('H', machines(RESEARCH_HOLDER)))
                     .build())
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/research_station"))
             .register();

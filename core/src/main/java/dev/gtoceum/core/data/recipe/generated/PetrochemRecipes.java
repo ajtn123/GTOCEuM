@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/data/recipe/generated/PetrochemRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -22,16 +22,16 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.STEAM_CRACKING_RECIPES
 public final class PetrochemRecipes {
 
     public static void init() {
-        crack(HeavyFuel, SeverelySteamCrackedHeavyFuel, LightlySteamCrackedHeavyFuel);
-        crack(LightFuel, SeverelySteamCrackedLightFuel, LightlySteamCrackedLightFuel);
-        crack(Naphtha, SeverelySteamCrackedNaphtha, LightlySteamCrackedNaphtha);
-        crack(RefineryGas, SeverelySteamCrackedGas, LightlySteamCrackedGas);
+        crack(HeavyFuel.get(), SeverelySteamCrackedHeavyFuel.get(), LightlySteamCrackedHeavyFuel.get());
+        crack(LightFuel.get(), SeverelySteamCrackedLightFuel.get(), LightlySteamCrackedLightFuel.get());
+        crack(Naphtha.get(), SeverelySteamCrackedNaphtha.get(), LightlySteamCrackedNaphtha.get());
+        crack(RefineryGas.get(), SeverelySteamCrackedGas.get(), LightlySteamCrackedGas.get());
     }
 
-    private static void crack(com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... cracked) {
-        STEAM_CRACKING_RECIPES.recipeBuilder(CoreRecipes.id("steam_crack_" + cracked[0].get().getName()))
-                .inputFluids(cracked[0], 1000)
-                .outputFluids(cracked[1].getFluid(200), cracked[2].getFluid(200))
+    private static void crack(Material feedstock, Material severelyCracked, Material lightlyCracked) {
+        STEAM_CRACKING_RECIPES.recipeBuilder(CoreRecipes.id("steam_crack_" + feedstock.getName()))
+                .inputFluids(feedstock, 1000)
+                .outputFluids(severelyCracked.getFluid(200), lightlyCracked.getFluid(200))
                 .duration(200)
                 .EUt(VA[LV])
                 .save(CoreRecipes.output());

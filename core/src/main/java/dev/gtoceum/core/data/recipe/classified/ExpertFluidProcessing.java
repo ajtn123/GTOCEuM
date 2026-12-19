@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/data/recipe/classified/ExpertFluidProcessing.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -44,8 +44,15 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 public class ExpertFluidProcessing {
 
     public static void init() {
-        fuel();
-        oneStepProcess();
+        registerFluidFuels();
+        registerOneStepPetrochemicalRecipes();
+        registerOneStepGasAndAcidRecipes();
+        registerOilProcessing();
+        registerFluidAndMineralPurification();
+        registerCombinedResidualOilProcessing();
+    }
+
+    private static void registerOilProcessing() {
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("sand1"))
                 .chancedOutput(new ItemStack(Items.SAND), 3090)
                 .inputFluids(LightOilWithSand, 1000)
@@ -197,7 +204,9 @@ public class ExpertFluidProcessing {
                 .EUt(240)
                 .duration(600)
                 .save(CoreRecipes.output());
+    }
 
+    private static void registerFluidAndMineralPurification() {
         impureToPure(EasyToEscapeMixedGas.get(), PureHelium.get(), SedimentarySludge, FineDustSoil);
         impureToPure(EasyToEscapeMixedIsotopeGas.get(), PureHelium3.get(), SedimentarySludge, FineDustSoil);
         impureToPure(MixedNeon.get(), PureNeon.get(), FineDustSoil, MixedMetalDustSoil, IgneousSludge);
@@ -445,6 +454,9 @@ public class ExpertFluidProcessing {
                 .EUt(120)
                 .duration(3000)
                 .save(CoreRecipes.output());
+    }
+
+    private static void registerCombinedResidualOilProcessing() {
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("salt21_water"))
                 .inputFluids(GTOMaterials.ResidualOilMixture, 1000)
                 .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(37500 / 8))
@@ -474,7 +486,7 @@ public class ExpertFluidProcessing {
         c.save(CoreRecipes.output());
     }
 
-    private static void fuel() {
+    private static void registerFluidFuels() {
         SEMI_FLUID_GENERATOR_FUELS.recipeBuilder(CoreRecipes.id("oil_heavy_sand"))
                 .inputFluids(HeavyOilWithSand, 3)
                 .inputFluids(Air, 12)
@@ -535,86 +547,28 @@ public class ExpertFluidProcessing {
     // Compound chances retain the overclock bonus of each stage before multiplication.
 
 
-    private static void oneStepProcess() {
-        // Carry the probability of each processing path; omit asphalt oil slag and uncommon residues.
-        PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("light_oil_with_sand"))
-                .inputFluids(LightOilWithSand, 80000)
-                .chancedOutput(new ItemStack(Items.SAND, 80), 3090)
-                .chancedOutput(TagPrefix.dust, Barite, 60, 400)
-                .chancedOutput(TagPrefix.dust, Clay, 60, 5000)
-                .chancedOutput(TagPrefix.dust, Calcite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, RockSalt, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Apatite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Pyrolusite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Goethite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Lepidolite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, GreenSapphire, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Hematite, 60, 938)
-                .chancedOutput(TagPrefix.dust, Bauxite, 60, 938)
-                .chancedOutput(TagPrefix.dust, Pyrolusite, 60, 833)
-                .chancedOutput(TagPrefix.dust, Barite, 60, 417)
-                .chancedOutput(TagPrefix.dust, Chromite, 60, 309)
-                .chancedOutput(TagPrefix.dust, Ilmenite, 60, 206)
-                .chancedOutput(TagPrefix.dust, Graphite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Calcium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Zinc, 3, 938)
-                .chancedOutput(TagPrefix.dust, Copper, 3, 938)
-                .chancedOutput(TagPrefix.dust, Gallium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Beryllium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Tin, 3, 938)
-                .chancedOutput(TagPrefix.dust, Sodium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Potassium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Magnesium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Titanium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Vanadium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Manganese, 3, 938)
-                .chancedOutput(TagPrefix.dust, Iron, 3, 938)
-                .chancedOutput(TagPrefix.dust, Nickel, 3, 938)
-                .chancedOutput(TagPrefix.dust, Cobalt, 3, 938)
-                .chancedOutput(TagPrefix.dust, Cassiterite, 60, 3750)
-                .outputFluids(LightOil.getFluid(60000))
-                .EUt(7680L)
-                .duration(3200)
-                .save(CoreRecipes.output());
+    private static void registerOneStepPetrochemicalRecipes() {
+        registerOneStepOilSandRecipe("light_oil_with_sand", LightOilWithSand.get(), LightOil.get(), 3200);
+        registerOneStepOilSandRecipe("heavy_oil_with_sand", HeavyOilWithSand.get(), HeavyOil.get(), 200);
 
-        PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("heavy_oil_with_sand"))
-                .inputFluids(HeavyOilWithSand, 80000)
-                .chancedOutput(new ItemStack(Items.SAND, 80), 3090)
-                .chancedOutput(TagPrefix.dust, Barite, 60, 400)
-                .chancedOutput(TagPrefix.dust, Clay, 60, 5000)
-                .chancedOutput(TagPrefix.dust, Calcite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, RockSalt, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Apatite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Pyrolusite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Goethite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Lepidolite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, GreenSapphire, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Hematite, 60, 938)
-                .chancedOutput(TagPrefix.dust, Bauxite, 60, 938)
-                .chancedOutput(TagPrefix.dust, Pyrolusite, 60, 833)
-                .chancedOutput(TagPrefix.dust, Barite, 60, 417)
-                .chancedOutput(TagPrefix.dust, Chromite, 60, 309)
-                .chancedOutput(TagPrefix.dust, Ilmenite, 60, 206)
-                .chancedOutput(TagPrefix.dust, Graphite, 60, 3750)
-                .chancedOutput(TagPrefix.dust, Calcium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Zinc, 3, 938)
-                .chancedOutput(TagPrefix.dust, Copper, 3, 938)
-                .chancedOutput(TagPrefix.dust, Gallium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Beryllium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Tin, 3, 938)
-                .chancedOutput(TagPrefix.dust, Sodium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Potassium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Magnesium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Titanium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Vanadium, 3, 938)
-                .chancedOutput(TagPrefix.dust, Manganese, 3, 938)
-                .chancedOutput(TagPrefix.dust, Iron, 3, 938)
-                .chancedOutput(TagPrefix.dust, Nickel, 3, 938)
-                .chancedOutput(TagPrefix.dust, Cobalt, 3, 938)
-                .chancedOutput(TagPrefix.dust, Cassiterite, 60, 3750)
-                .outputFluids(HeavyOil.getFluid(60000))
+        // 按十批蒸馏及所需热解的总耗电量折算 IV 耗时，不足一 tick 向上取整。
+        PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("shale_oil"))
+                .inputFluids(ShaleOil, 80000)
+                .outputFluids(ResidualOilMixture.getFluid(5000))
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Oil.getFluid(68000))
+                .outputFluids(ShaleGas.getFluid(7000))
                 .EUt(7680L)
-                .duration(200)
+                .duration(1250)
+                .save(CoreRecipes.output());
+        PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("tight_oil_crude_oil"))
+                .inputFluids(TightOilCrudeOil, 140000)
+                .outputFluids(ResidualOilMixture.getFluid(8000))
+                .outputFluids(RawOil.getFluid(107000))
+                .outputFluids(LightOil.getFluid(7500))
+                .outputFluids(Steam.getFluid(7500))
+                .outputFluids(NaturalGas.getFluid(10000))
+                .EUt(7680L)
+                .duration(2032)
                 .save(CoreRecipes.output());
 
         PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id("aromatic_hydrocarbon_mixture"))
@@ -629,7 +583,52 @@ public class ExpertFluidProcessing {
                 .EUt(7680L)
                 .duration(200)
                 .save(CoreRecipes.output());
+    }
 
+    private static void registerOneStepOilSandRecipe(String id, Material sandyOil, Material separatedOil, int duration) {
+        // Carry the probability of each processing path; omit asphalt oil slag and uncommon residues.
+        PETROCHEMICAL_PLANT_RECIPES.recipeBuilder(CoreRecipes.id(id))
+                .inputFluids(sandyOil, 80000)
+                .chancedOutput(new ItemStack(Items.SAND, 80), 3090)
+                .chancedOutput(TagPrefix.dust, Barite, 60, 400)
+                .chancedOutput(TagPrefix.dust, Clay, 60, 5000)
+                .chancedOutput(TagPrefix.dust, Calcite, 60, 3750)
+                .chancedOutput(TagPrefix.dust, RockSalt, 60, 3750)
+                .chancedOutput(TagPrefix.dust, Apatite, 60, 3750)
+                .chancedOutput(TagPrefix.dust, Pyrolusite, 60, 3750)
+                .chancedOutput(TagPrefix.dust, Goethite, 60, 3750)
+                .chancedOutput(TagPrefix.dust, Lepidolite, 60, 3750)
+                .chancedOutput(TagPrefix.dust, GreenSapphire, 60, 3750)
+                .chancedOutput(TagPrefix.dust, Hematite, 60, 938)
+                .chancedOutput(TagPrefix.dust, Bauxite, 60, 938)
+                .chancedOutput(TagPrefix.dust, Pyrolusite, 60, 833)
+                .chancedOutput(TagPrefix.dust, Barite, 60, 417)
+                .chancedOutput(TagPrefix.dust, Chromite, 60, 309)
+                .chancedOutput(TagPrefix.dust, Ilmenite, 60, 206)
+                .chancedOutput(TagPrefix.dust, Graphite, 60, 3750)
+                .chancedOutput(TagPrefix.dust, Calcium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Zinc, 3, 938)
+                .chancedOutput(TagPrefix.dust, Copper, 3, 938)
+                .chancedOutput(TagPrefix.dust, Gallium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Beryllium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Tin, 3, 938)
+                .chancedOutput(TagPrefix.dust, Sodium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Potassium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Magnesium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Titanium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Vanadium, 3, 938)
+                .chancedOutput(TagPrefix.dust, Manganese, 3, 938)
+                .chancedOutput(TagPrefix.dust, Iron, 3, 938)
+                .chancedOutput(TagPrefix.dust, Nickel, 3, 938)
+                .chancedOutput(TagPrefix.dust, Cobalt, 3, 938)
+                .chancedOutput(TagPrefix.dust, Cassiterite, 60, 3750)
+                .outputFluids(separatedOil.getFluid(60000))
+                .EUt(7680L)
+                .duration(duration)
+                .save(CoreRecipes.output());
+    }
+
+    private static void registerOneStepGasAndAcidRecipes() {
         // Use the integer batch count nearest 1 kB at 10x throughput.
         // Silica gel and nanites remain per-operation costs.
         NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES.recipeBuilder(CoreRecipes.id("easy_to_escape_mixed_gas"))

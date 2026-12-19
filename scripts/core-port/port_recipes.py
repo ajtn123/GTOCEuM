@@ -339,7 +339,7 @@ def fuel_cell(text):
         text = re.sub(rf'material.getFluid\(GTOFluidStorageKey.{key}\), (190|200)',
                       rf'material.getFluid(GTOFluidStorageKey.{key}, \1)', text)
     start = text.index('        PowerlessJetpack.FUELS.forEach')
-    end = text.index('            long energy =', start)
+    end = text.index('            long scaledFuelEnergy =', start)
     text = text[:start] + '''        var seen = new java.util.HashSet<Fluid>();
         CoreRecipes.fuels().forEach(source -> {
             // A shared tag can list another mod's fluid before the one with a known composition.
@@ -353,7 +353,7 @@ def fuel_cell(text):
             if (!seen.add(fluid)) return;
             long generatorEnergy = Math.multiplyExact(source.getOutputEUt().getTotalEU(), source.duration);
 ''' + text[end:]
-    text = text.replace('/ fuel.amount();', '/ input.amount();').replace('(long) duration, base', 'generatorEnergy, base')
+    text = text.replace('/ fuel.amount();', '/ input.amount();').replace('(long) fuelEnergy, FUEL_ENERGY_MULTIPLIER', 'generatorEnergy, FUEL_ENERGY_MULTIPLIER')
     text = text.replace('reaction.ions(new IonAmount(Ions.PROTON, fuel.protons()), new IonAmount(Ions.CHLORIDE,',
                         'reaction.ions(new IonAmount(Ions.CHLORIDE,')
     text = text.replace('.inputFluids(fluid, fuel.amount())', '.inputFluids(new FluidStack(fluid, Math.toIntExact(fuel.amount())))')

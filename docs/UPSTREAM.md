@@ -11,17 +11,35 @@
 | Jumbo Furnace mixin | Not applicable. The mod is not in the pack. |
 | GTOLib version, changelog | Not applicable. GTOLib is private. |
 
-Seven commits between `a5e871ef` and this one are **not ported yet**:
+The seven commits between `a5e871ef` and this one are reviewed and ported where they apply:
 
-| Commit | Subject |
-| --- | --- |
-| `513c42d9` | AE pattern provider fixes, LV to UV World Accelerators and their recipes |
-| `d979d684` | Cluster Mill texture fix |
-| `dff7304a` | Large AE crafts continue in smaller batches when the network is low on energy |
-| `c7aa771f` | Primordial Reconstructor limits, Royal Gem bonus for ore byproducts |
-| `300c4334` | Petrochemical Plant recipes for shale and tight oil in expert fluid mode |
-| `3b166a0c` | Hatch groups refresh after dyeing an ME pattern buffer or its mirror |
-| `fecb86d6` | 76 files of reactor output, recipe, hatch and AE fixes |
+| Commit | Subject | Result here |
+| --- | --- | --- |
+| `513c42d9` | AE pattern provider fixes, LV to UV World Accelerators | Nothing to port. The AE2 fork already remembers the side it pushes leftovers to and skips machines in its own network. GregTech Modern 8 has its own World Accelerators with recipes. |
+| `d979d684` | Cluster Mill texture fix | Not applicable. Core uses its own art. |
+| `dff7304a` | Large AE crafts continue in smaller batches on low energy | Nothing to port. The AE2 fork's crafting processor checks the energy of each craft. |
+| `c7aa771f` | Primordial Reconstructor limits, Royal Gem bonus | Ported: [enchantments up to level 16, ten per item, eight sockets](magic-progression.md#resonance), and the gem's [ore byproducts](upstream-integrations.md). GTOCore's changelog says five enchantments and seven sockets for the normal preset. Its code says ten and eight, and the port follows the code. |
+| `300c4334` | Shale and tight oil in the Petrochemical Plant | Ported with the recipe converter. |
+| `3b166a0c` | Hatch groups refresh after dyeing | Nothing to port for ME pattern buffers, which are always groups of their own here. The GregTech fork now keeps a dual hatch's color when it changes direction, and a spray can that paints several blocks stays on one kind of machine. |
+| `fecb86d6` | Reactors, recipes, hatches and AE | Ported: the [thermal reactors](machine-coverage.md#thermal-reactors), the recipe changes, the steam vacuum pump's lasting vacuum and where a sealed tube drops. GTOCore removed the Analysis and Research Center and its two holders, which did nothing there. They analyze samples here, so they stay. |
+
+The rest of `fecb86d6` does not apply: machine wireless charging, stocking bus latency, the fusion reactor's start-up heat, programmable hatch grouping and full mufflers already behave as intended in GregTech Modern 8, and the Space Bio Research Module, Space Drone Dock, ME Void Box, Experience Obelisk and Time Twister are not in the pack.
+
+## Reference refresh · 2026-12-19
+
+Run `./dev.ps1 refs` to check the references offline. The refs fetched for this pass are under `refs/archive/20261219/` in the local clones.
+
+| Source | Current reference | Result here |
+| --- | --- | --- |
+| GregTech Modern GTO `gto` | [`c01965cf86`](https://github.com/GregTech-Odyssey/GregTech-Modern/compare/024293f73...c01965cf86) | Nothing to port. See the table above. |
+| Applied Energistics 2 GTO `gto` | [`9ebc21a1e8`](https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/compare/9e82ac258...9ebc21a1e8) | Nothing to port. |
+| Ars Nouveau GTO `1.20` | [`69b14766d`](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/compare/afc394de5...69b14766d) | Nothing to port. |
+| Botania GTO | [`ef377ebd57`](https://github.com/GregTech-Odyssey/Botania-gto/compare/7f6b7a7e69...ef377ebd57) | Recorded. The pack has no Botania fork. |
+| GregTech Odyssey pack | [`345f4107`](https://github.com/GregTech-Odyssey/GregTech-Odyssey/compare/3105973d...345f4107) | Translations only. |
+| GregTech Modern `1.21` | [`2d0802757`](https://github.com/GregTechCEu/GregTech-Modern/compare/0eb58d28e...2d0802757) | Reviewed since `0eb58d28e`. [What the fork took](forks/gregtech-modern-gto.md#fixes-from-gregtech-modern-121) |
+| Stellaris stable | [`f73af689`](https://github.com/st0x0ef/stellaris-2.0/compare/5e24ac5d...f73af689) | Recorded: wall cells contain oxygen. The pack pins the 2.0.11 release, which has no successor yet. |
+
+AE2 `26.1`, ModularUI, Better P2P, Ars Nouveau `main` and `1.21.x`, Ars Meteorites and Stellaris `dev` have not moved. GTO's unmerged feature branches are not ported.
 
 ## Reference refresh · 2026-12-16
 

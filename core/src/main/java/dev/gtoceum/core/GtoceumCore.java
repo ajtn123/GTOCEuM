@@ -76,7 +76,10 @@ public final class GtoceumCore {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,
                     dev.gtoceum.core.integration.apotheosis.MiningAffix::mined);
             modBus.addListener(FMLCommonSetupEvent.class, event ->
-                    event.enqueueWork(dev.gtoceum.core.integration.apotheosis.MiningAffix::register));
+                    event.enqueueWork(() -> {
+                        dev.gtoceum.core.integration.apotheosis.MiningAffix.register();
+                        dev.gtoceum.core.integration.apotheosis.OreByproductGemBonus.register();
+                    }));
         }
         WirelessReceivers.init();
         GTOBlocks.init();
@@ -88,6 +91,7 @@ public final class GtoceumCore {
         GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
+        dev.gtoceum.core.common.data.machines.AnalysisMachines.init();
         dev.gtoceum.core.common.data.machines.MagicPorts.init(modBus);
         dev.gtoceum.core.common.data.machines.LargeMachines.init();
         dev.gtoceum.core.common.data.machines.MagicMultiblocks.init();

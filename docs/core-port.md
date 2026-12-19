@@ -6,26 +6,26 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 | Source | Revision | License | Use |
 | --- | --- | --- | --- |
-| GTOCore-Main | `a5e871ef` (2026-12-16) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
+| GTOCore-Main | `7c444ff6` (2026-12-19) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
 | GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `local/original/GTOCore` |
 | GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
-| GregTech Odyssey pack | `3105973d` (2026-12-15) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
+| GregTech Odyssey pack | `345f4107` (2026-12-19) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
 GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
 
-[GTOCore-Main `a5e871ef`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef142a6b9abab1f035a211ebb2c1fecfbb/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
+[GTOCore-Main `7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/7c444ff6/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
 
 | Reference | Version required by GTOCore-Main | Checkout revision |
 | --- | --- | --- |
-| GregTech Modern GTO | 26.12.5 (`a3953069d`) | `024293f73` (26.12.6) |
+| GregTech Modern GTO | 26.12.7 | `c01965cf86` (26.12.7) |
 | GTOUtils | 26.12.1 | `cac009b37` |
 | GTORenders | 26.12.1 | `dd110d827` |
 | DataSyncLib | 26.11.4 | `eefdaa036` |
 | RecipeSearch | 26.8.4 | `3f0a1e778` |
-| Applied Energistics 2 GTO | 15.2612.7 | `9e82ac258` |
+| Applied Energistics 2 GTO | 15.2612.7 | `9ebc21a1e8` |
 | ExtendedAE GTO | 1.2612.5 | `f8da417e4` |
-| Ars Nouveau GTO | 4.12.30 | `afc394de5` |
-| Botania GTO | 457.2611.6 | `7f6b7a7e69` (500.2611.6, [separate behavior review](forks/botania.md)) |
+| Ars Nouveau GTO | 4.12.30 | `69b14766d` |
+| Botania GTO | 457.2611.6 | `ef377ebd57` (500.2611.6, [separate behavior review](forks/botania.md)) |
 
 Converters record their actual source revision when generating files. Existing port headers retain their provenance. The 26.1.2 pack and local forks keep their own build versions.
 
@@ -306,7 +306,7 @@ GTOCore's small electric multiblocks (`common.machine.multiblock.electric`) are 
 
 GTOCore's vacuum and gravity recipe conditions are registered with GregTech Modern 8 (`GTORecipeConditions`, `common.recipe.condition`):
 - `RestrictedMachineCondition` requires a multiblock for tempered glass and an exact controller for cosmic singularity or trinium compound.
-- `VacuumCondition` needs a vacuum of at least a tier, from a vacuum part of the multiblock or from a vacuum machine beside the machine (`IVacuumMachine`, standing in for GTOLib's). The vacuum pumps give it: the electric ones (LV to HV) pump down while they work, up to their tier plus one, and lose it when idle; the steam ones give tier 1 after a minute of running (30 seconds at high pressure) and a high pressure one tier 2 after a minute. The Vacuum Maintenance Hatch gives its multiblock tier 4;
+- `VacuumCondition` needs a vacuum of at least a tier, from a vacuum part of the multiblock or from a vacuum machine beside the machine (`IVacuumMachine`, standing in for GTOLib's). The vacuum pumps give it: the electric ones (LV to HV) pump down while they work, up to their tier plus one, and lose it when idle; the steam ones give tier 1 after a minute of running (30 seconds at high pressure) and a high pressure one tier 2 after a minute. A steam pump's running time adds up over pauses, to two minutes at most, and it loses the vacuum twice as fast as it makes it. The Vacuum Maintenance Hatch gives its multiblock tier 4;
 - `GravityCondition` needs zero or strong gravity from the multiblock's Gravity Maintenance Hatch, which a toggle among its buttons sets to 0 or 100;
 - sneak-using a raw vacuum tube on a machine that gives a vacuum seals it into a vacuum tube (`RawVacuumTubeHandler`).
 
@@ -333,7 +333,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 - The radiation hatch's slot is not an input of its multiblock's recipes, and its screen is a ModularUI one with GTOCore's slot, field and lines. The radiation dose and filter tier show as status lines.
 - The large steam storage tank holds Integer.MAX_VALUE mB, GregTech Modern 8's most, where the capacity rule's normal preset is 8,640,000,000 mB. The large coke oven's output tank keeps the coke oven's 32,000 mB, where GTOCore's held 512,000 mB.
 - Electric and coil controllers using `RecoverableRecipeLogic` retain paid work during structural repairs. The same controller resumes at the saved progress with the original output roll. An explicit stop or controller removal cancels work. Custom recipe logic can have different behavior.
-- The cold ice freezer checks the atomization module before condensation. GTOLib's upgrade and power amplifier modifiers are left out. The Kerr-Newman homogenizer leaves out GTOCore's black hole effect. The vacuum interface stays out: GTOLib's `UTILITY` part ability is closed and no GTOCore structure names it.
+- The cold ice freezer checks the atomization module before condensation. GTOLib's upgrade and power amplifier modifiers are left out. The Kerr-Newman homogenizer shows its [black hole](rendering.md#machine-effects). The vacuum interface stays out: GTOLib's `UTILITY` part ability is closed and no GTOCore structure names it.
 - A formed flotation extension enables eight threads. Use a screwdriver on the controller to toggle duplicate recipes.
 - A purification unit takes as much water as the plant's energy pays for: GTOCore's configurable unit parallel is not ported, nor the plant's bound unit lines and link range button or the units' success chance readouts. A unit's recipe uses all its hatches, where GTOLib's took one group of hatches at a time. The clarifier checks for both its wash fluids before it takes either. Position recording (`GTOPredicates.recordPosition`) passes its predicate through, so the clarifier's fluid render is left out.
 - Tier blocks such as glass accept any tier. GregTech Modern 8's predicates hold no match data, so mixed tiers are not reported; a tier-casing machine counts the lowest tier it has.

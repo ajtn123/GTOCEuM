@@ -176,6 +176,30 @@ gtoceum_core:
       "2": "也会抽取 5 格内自然水晶下方魔力池的魔力。潜行并空手右键可查看大门状态"
     mana_generator: "将 1 EU 转化为 1 点魔力"
     primitive_magic_energy: "启用且上方有末地水晶时，将 1 点魔力转化为 1 EU"
+  gem:
+    ore_byproduct: "挖掘矿石时有 %s%% 的概率改为掉落其一种副产物"
+  thermal_reactor:
+    heat: "堆芯热量：%s%%（%s）"
+    multiplier: "发电倍率：×%s"
+    coolant: "冷却液：%s"
+    passive: "无"
+    cap: "倍率上限"
+    "cap.tip": "0 表示以额定倍率运行。更高的上限最多可使反应堆超出额定倍率 25%"
+    zone:
+      preheating: "预热"
+      stable: "稳定"
+      optimal: "最佳"
+      overheated: "过热"
+    tooltip:
+      loss: "能量损耗越低，燃料产能越高：无冷却液时为 ×%s"
+      coolant: "%s：×%s，每秒至多消耗 %s mB"
+      coolant_return: "%s：×%s，每秒至多消耗 %s mB，返还%s"
+      plasma: "%s：倍率再 ×%s，峰值效率 %s，每周期每 ×%s 倍率消耗 1 mB"
+      matched: "与燃料匹配的等离子体使倍率再 ×%s，峰值效率 %s，每周期每 ×%s 倍率消耗 1 mB"
+      matched_plasmas: "依次对应 UEV、UXV、OpV、MAX 燃料：%s"
+      heat: "堆芯在运行中升温，热量在 %s 至 %s 时效率最佳，最高 %s"
+      cap: "倍率受输出仓与界面中的上限限制。功率越低，冷却液消耗越少"
+      safe: "过热只会降低效率"
   gems:
     sample: "宝石种类（可选）"
     any: "任意纯度"
@@ -530,10 +554,10 @@ gtoceum_core:
         "7": "在画布上书写词缀"
         "8": "提升宝石纯度"
         "9": "将宝石粉碎为粉末"
-        "10": "以附魔书为装备附魔"
+        "10": "以附魔书为任意物品附魔，至多 10 种、16 级"
         "11": "以画布为装备铭刻词缀"
         "12": "提升装备稀有度"
-        "13": "为装备添加插槽"
+        "13": "为装备添加插槽，至多 8 个"
         "14": "为装备镶嵌宝石"
     resonance_flower:
       tooltip:

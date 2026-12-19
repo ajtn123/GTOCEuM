@@ -102,8 +102,18 @@ final class FirstCircuitTest {
         }
         h.assertTrue(logic.getTotalContinuousRunningTime() > 1200, "Steam pump stalled at "
                 + logic.getTotalContinuousRunningTime() + " ticks, " + logic.getStatus());
+        for (int second = 0; second < 59; second++) pump.updateVacuum(true);
+        h.assertTrue(pump.getVacuumTier() == 0, "A minute of running makes the vacuum");
         h.runAfterDelay(22, () -> {
             h.assertTrue(pump.getVacuumTier() == 1, "Bronze vacuum pump must provide tier one");
+            for (int second = 0; second < 60; second++) pump.updateVacuum(true);
+            for (int second = 0; second < 30; second++) pump.updateVacuum(false);
+            h.assertTrue(pump.getVacuumTier() == 1, "The vacuum lasts half a minute after two minutes of running");
+            pump.updateVacuum(false);
+            h.assertTrue(pump.getVacuumTier() == 0, "Then it is gone");
+            pump.updateVacuum(true);
+            pump.updateVacuum(true);
+            h.assertTrue(pump.getVacuumTier() == 1, "The pump goes on from where it stopped");
             player.setShiftKeyDown(false);
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, hand, pos, hit));
             h.assertTrue(raw.getCount() == 2, "Normal click cannot spend a raw tube");

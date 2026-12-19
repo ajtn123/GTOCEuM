@@ -78,7 +78,23 @@ The generator advances its internal clock on completed jobs. Pausing a machine s
 
 The Recycler opens a batch of scrap boxes with one weighted result per box. A blocked output keeps the same roll. Nine controllers recover a product through a muffler after completed work. A machine can return a fixed item, a sample of the primary product or a tiny dust. The vacuum dryer returns salt outside its drying mode.
 
-The Hyper Reactor accepts a voltage-matched plasma for up to 16 parallel operations. The advanced reactor takes dense neutron plasma for up to 16 or starmetal for up to eight. A successful boosted batch spends one extra mB. Fuel and output power still limit the batch.
+### Thermal reactors
+
+The Large Naquadah Reactor, Hyper Reactor and Advanced Hyper Reactor run one load of fuel at a time and multiply its power. A reactor's multiplier is one over the share of energy it loses, half without a coolant.
+
+| Reactor | Coolants: multiplier, most mB per second | Confinement plasma |
+| --- | --- | --- |
+| Large Naquadah | Liquid Helium ×16.7, 100. Sodium Potassium ×66.7, 20. Liquid Glacio Air ×250, 400. | None |
+| Hyper | Liquid Glacio Air ×16.7, 1,000. Taranium-enriched Liquid Helium-3 ×66.7, 40. Gelid Cryotheum ×250, 40. | The one for the fuel, ×4 on top, peak 160%, 1 mB per ×16: Orichalcum for UEV, Enderium for UXV, Infuscolium for OpV, Metastable Hassium for MAX |
+| Advanced Hyper | Taranium-enriched Liquid Helium-3 ×66.7, 100. Gelid Cryotheum ×250, 120. Dimensionally Allyshifted Superfluid ×1,000, 200. | Starmetal ×2, peak 145%, or Dense Neutron ×4, peak 175%, 1 mB per ×32 |
+
+- A reactor takes the strongest coolant with a full second's amount in its hatches, every second. Helium, Sodium Potassium, Glacio Air and Helium-3 come back through an output hatch, or are vented without room for them. Plasma for the whole cycle is taken at the start.
+- The core starts at 60% efficiency and reaches 100% at 40% heat. From 70% heat efficiency climbs to its peak, 135% without plasma, which holds between 80% and 90%. Past that it falls back to 100%. A core at its rated multiplier settles at 85% heat. Overheating does no damage.
+- The output hatches limit the power, and the window has a cap on the multiplier. A reactor held below its rated multiplier takes less coolant and runs cooler. A cap above it overdrives the reactor by up to 25%, which overheats the core.
+
+The multipliers, flows, peaks and plasma come from GTOCore. GTOLib holds the controller, which is not public, so the heat curve, the warm-up time and the overdrive limit are port choices. `verify-core gto_production_recovery` checks the multipliers, the curve, coolant and plasma use, the cap and the hatch limit.
+
+### Rarity Forge
 
 The Rarity Forge converts Apotheosis salvage and upgrades matching gem pairs one purity at a time. Use the matching circuit, gem dust and three pieces of salvage. The first valid grade depends on the gem. The installed version has five salvage materials and six purity grades.
 
@@ -105,6 +121,7 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Status | Upstream definitions | Evidence or next check |
 | --- | --- | --- |
 | Replaced | `ADVANCED_TESSERACT_GENERATOR`, `TESSERACT_GENERATOR`, `ME_CPU`, `ME_DISK_STORAGE`, `ME_STORAGE` | [Core AE2](core-ae.md) supplies the ordinary interface, Advanced Tesseract, ME Super Computer, disk array and storage access hatch. Check capacity and range separately from identity. |
+| Replaced | `WORLD_ACCELERATOR` | GregTech Modern 8 has its own World Accelerators from LV to UV, with a recipe. |
 | Replaced | `ANCIENT_REACTOR_CORE` | [Ancient World](core-ae.md) uses a reactor block and a terrain-aware return portal. |
 | Replaced | `ME_ENERGY_SUBSTATION` | The [ME power network](core-port.md#wireless-energy) connects the existing substation controllers through AE2. |
 | Replaced | `ME_SIMPLE_PATTERN_BUFFER`, `LEGACY_ME_SIMPLE_PATTERN_BUFFER` | Use the Modern pattern buffer for the base function. Both upstream variants were gated by the simple buffer slot rule. |
@@ -130,9 +147,8 @@ The converter maps 11 public GTOCore controller declarations to [ProductionModif
 | Large void miner | Random ore parallel quadruples each tier above ZPM. Fixed recipes retain their normal behavior. |
 | Vacuum drying furnace | Vacuum drying uses Modern blast furnace heat checks and overclocking. Dehydration retains ordinary electrical overclocking. |
 | Swarm core | Nano forge jobs take 5% of base time before perfect overclocking. |
-| Large naquadah reactor | Fuel parallel is bounded by available fuel and the output voltage limit. |
 
-The private GTOLib implementation is unavailable. The coil floors and the large naquadah reactor’s output limit are port choices. Verify throughput against survival builds.
+The private GTOLib implementation is unavailable. The coil floors are port choices. Verify throughput against survival builds.
 
 ## Builder calls
 

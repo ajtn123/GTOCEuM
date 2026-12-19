@@ -35,6 +35,7 @@ import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -100,6 +101,12 @@ public final class MultiblockBuilder {
 
     public MultiblockBuilder tooltipsSupplier(Supplier<List<Component>> components) {
         return tooltips(components);
+    }
+
+    /** Adds lines that are only made when the tooltip shows. */
+    public MultiblockBuilder tooltipBuilder(BiConsumer<ItemStack, List<Component>> lines) {
+        builder.tooltipBuilder(lines);
+        return this;
     }
 
     public MultiblockBuilder tooltipsComponent(Component component) {

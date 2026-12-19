@@ -16,9 +16,9 @@ Use the latest revision of each source. Check for newer ones before each phase.
 
 | Reference | Use |
 | --- | --- |
-| GTO edition 26.12.6, `gto` at `024293f73` | Behavior reference. GTOCore-Main `a5e871ef` pins 26.12.5 at `a3953069d`. See the [sync record](../UPSTREAM.md). |
+| GTO edition 26.12.7, `gto` at `c01965cf86` | Behavior reference, pinned by GTOCore-Main `7c444ff6`. See the [sync record](../UPSTREAM.md). |
 | Upstream 1.7.0 at `5c18ed93` | GTO's branch point. The parity report uses it to tell GTO's changes from upstream's. |
-| Upstream `1.21` head at `69ff62085` | The last gameplay sync reviewed `0eb58d28e`. |
+| Upstream `1.21` head at `2d0802757` | Reviewed. [What the fork took](#fixes-from-gregtech-modern-121) |
 | `26.1.2` at `91e8efce` | Base: upstream 8.0.0 and later fixes, ported to 26.1.2. |
 
 26.12.5 changes only build metadata and dependencies from 26.12.4.
@@ -27,10 +27,27 @@ GTO's commits from 26.11.29 (`8b8b8acd`) to 26.12.4 (`2db40f17`) are not reviewe
 
 - `eb71b727` makes furnaces stronger. The steam furnace's recipes take half the EU/t (LV/2), the electric furnace gets a 0.5× duration modifier, and the multi smelter's EU/t doubles.
 - `86f5dda8` adds crafting recipes for the ID, fluid ID, NBT and durability filters from an item or fluid filter, and an assembler recipe for the advanced machine controller cover.
-- `2db40f17` removes the world accelerator.
+- `2db40f17` removes the world accelerator. GTOCore later added its own. The fork keeps GregTech Modern 8's, from LV to UV with a recipe.
 - `21f8237f` lets right-click clear the ID, NBT and tag filters' text fields.
 - `9dfa935c` and `ec8b7c46` add ore vein search to Xaero's World Map. This is integration, not gameplay.
 - `0ad9231c`, `84cd03c2` and `899fd631` are CI, version and contributor guideline changes.
+
+## Fixes from GregTech Modern 1.21
+
+Commits from `0eb58d28e` to `2d0802757` that the fork took:
+
+| Commit | Change |
+| --- | --- |
+| `aa41a5245` | The ZPM large pipe component is iridium. |
+| `2b8ba6f6b`, `d7f5df8f5`, `7af74d1a0` | Machines only get the modifier that carries spoilage over to products while spoilage is on. |
+| `d88f86dcc` | An HPCA component's tooltip no longer fails without a controller or on the server. |
+| `ebc90d21c` | A multiblock pattern with an empty predicate stops with the symbol's name when it is built. |
+| `504357436` | Depleted ore veins keep their marker on the world maps. |
+| `ea07991b0` | A potion fluid keeps its potion through a brewery, and recipe viewers list each brew once. |
+
+Left out: the KubeJS content event (`bff885722`, `2d0802757`), the EMI fix (`268f65a92`) and the Russian texts (`bcd3cd45d`). The fork already had `ba5d37485`.
+
+The fork also keeps a dual hatch's color when a screwdriver changes its direction, and a spray can that paints connected blocks stops at a different machine, after GTOCore `3b166a0c`. `verify-core gregtech_fork` brews a potion and takes the output hatch from an Active Transformer and puts it back.
 
 ## Approach
 

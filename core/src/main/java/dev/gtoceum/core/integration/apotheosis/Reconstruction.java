@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/common/machine/mana/multiblock/ThePrimordialReconstructor.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -15,6 +15,7 @@ package dev.gtoceum.core.integration.apotheosis;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.common.item.EssenceItem;
+import dev.gtoceum.core.config.GTORules;
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.affix.AffixRegistry;
@@ -53,7 +54,7 @@ import java.util.TreeMap;
 
 /** What the Primordial Reconstructor does with Apotheosis equipment in each of its modes. */
 public final class Reconstruction {
-    private static final int MAX_LEVEL = 5, MAX_ENCHANTMENTS = 5, MAX_AFFIXES = 3, MAX_BOOKS = 16, MAX_UPGRADES = 16,
+    private static final int MAX_ESSENCE_LEVEL = 30, MAX_AFFIXES = 3, MAX_BOOKS = 16, MAX_UPGRADES = 16,
             MAX_CRUSHED = 64, MAX_INSERTED = 3;
     /** The dust a gem crushes into, by purity. */
     private static final int[] DUST = {2, 3, 4, 5, 6, 10};
@@ -127,11 +128,9 @@ public final class Reconstruction {
         return rarities.getFirst();
     }
 
-    private static int essences(int level) { return level <= 0 ? 0 : 1 << Math.min(level, MAX_LEVEL) - 1; }
+    private static int essenceLevels() { return Math.min(GTORules.RECONSTRUCTOR_ENCHANTMENT_LEVELS.get(), MAX_ESSENCE_LEVEL); }
 
-    private static int maxLevel(Holder<Enchantment> enchantment) {
-        return Math.clamp(enchantment.value().getMaxLevel(), 1, MAX_LEVEL);
-    }
+    private static int essences(int level) { return level <= 0 ? 0 : 1 << Math.min(level, essenceLevels()) - 1; }
 
     // Modes 1 to 4
 
@@ -234,7 +233,9 @@ public final class Reconstruction {
             var enchantment = registries.lookupOrThrow(Registries.ENCHANTMENT)
                     .get(ResourceKey.create(Registries.ENCHANTMENT, power));
             if (enchantment.isEmpty()) continue;
-            int level = Math.min(32 - Integer.numberOfLeadingZeros(essence.getCount()), maxLevel(enchantment.get()));
+            // An enchantment without levels of its own gets no more from a book, but it can still be merged.
+            int max = enchantment.get().value().getMaxLevel() <= 1 ? 1 : essenceLevels();
+            int level = Math.min(32 - Integer.numberOfLeadingZeros(essence.getCount()), max);
             var written = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
             written.set(enchantment.get(), level);
             return GTRecipeBuilder.ofRaw().inputItems(exactly(Items.BOOK.getDefaultInstance(), 1))
@@ -264,7 +265,7 @@ public final class Reconstruction {
         var outputs = new ArrayList<ItemEnchantments.Mutable>();
         boolean changed = false;
         for (var entry : levels.entrySet()) {
-            int max = maxLevel(entry.getKey()), next = 0;
+            int max = GTORules.RECONSTRUCTOR_ENCHANTMENT_LEVELS.get(), next = 0;
             var counts = entry.getValue();
             for (int level = counts.firstKey(); level < max; level++) {
                 int pairs = counts.getOrDefault(level, 0) / 2;
@@ -348,6 +349,7 @@ public final class Reconstruction {
         return GTRecipeBuilder.ofRaw().duration(5).MANAt(512).inputItems(exactly(before, 1)).outputItems(after);
     }
 
+    /** Enchants an item with a book, whether or not the enchantments suit the item and each other. */
     private static @Nullable GTRecipe enchant(List<ItemStack> inputs) {
         var before = equipment(inputs);
         var book = inputs.stream().filter(stack -> stack.is(Items.ENCHANTED_BOOK) &&
@@ -357,9 +359,9 @@ public final class Reconstruction {
         boolean changed = false;
         for (var entry : EnchantmentHelper.getEnchantmentsForCrafting(book.get()).entrySet()) {
             var enchantment = entry.getKey();
-            int current = enchantments.getLevel(enchantment), level = Math.min(entry.getIntValue(), maxLevel(enchantment));
-            if (current == 0 && (enchantments.keySet().size() >= MAX_ENCHANTMENTS || !before.supportsEnchantment(enchantment) ||
-                    !EnchantmentHelper.isEnchantmentCompatible(enchantments.keySet(), enchantment))) continue;
+            int current = enchantments.getLevel(enchantment);
+            int level = Math.min(entry.getIntValue(), GTORules.RECONSTRUCTOR_ENCHANTMENT_LEVELS.get());
+            if (current == 0 && enchantments.keySet().size() >= GTORules.RECONSTRUCTOR_ENCHANTMENTS.get()) continue;
             if (level <= current) continue;
             enchantments.set(enchantment, level);
             changed = true;
@@ -403,11 +405,12 @@ public final class Reconstruction {
     }
 
     private static @Nullable GTRecipe addSocket(List<ItemStack> inputs) {
-        var before = affixable(inputs);
-        if (before == null || SocketHelper.getSockets(before) > 0) return null;
+        var before = affixable(inputs.stream()
+                .filter(stack -> SocketHelper.getSockets(stack) < GTORules.RECONSTRUCTOR_SOCKETS.get()).toList());
+        if (before == null) return null;
         var after = before.copy();
         if (ensureRarity(after) == null) return null;
-        SocketHelper.setSockets(after, 1);
+        SocketHelper.setSockets(after, SocketHelper.getSockets(before) + 1);
         return change(before, after)
                 .inputItems(exactly(Apoth.Items.SIGIL_OF_SOCKETING.value().asItem().getDefaultInstance(), 1)).build();
     }

@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/config/GTORules.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -63,6 +63,13 @@ public final class GTORules {
     public static final IntRule WIRELESS_CHARGER_AMOUNT = new IntRule(16);
     /** The ME Simple Pattern Buffer's slots; 0 leaves it out. Defaults 9, 0 and 0. */
     public static final IntRule SIMPLE_PATTERN_BUFFER_SLOTS = new IntRule(0);
+
+    /** The highest level the Primordial Reconstructor gives an enchantment. Defaults none, 16 and 8. */
+    public static final IntRule RECONSTRUCTOR_ENCHANTMENT_LEVELS = new IntRule(16);
+    /** The enchantments the Primordial Reconstructor puts on an item. Defaults none, 10 and 5. */
+    public static final IntRule RECONSTRUCTOR_ENCHANTMENTS = new IntRule(10);
+    /** The sockets the Primordial Reconstructor gives an item. Defaults 16, 8 and 5. */
+    public static final IntRule RECONSTRUCTOR_SOCKETS = new IntRule(8);
 
     public enum Tier {
         EASY,

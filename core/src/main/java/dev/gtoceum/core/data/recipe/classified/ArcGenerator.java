@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/data/recipe/classified/ArcGenerator.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -125,7 +125,7 @@ final class ArcGenerator {
 
         ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("nitric_oxide"))
                 .inputFluids(GTMaterials.Air, 10000)
-                .outputFluids(GTMaterials.NitricOxide.getFluid(250))
+                .outputFluids(GTMaterials.NitricOxide.getFluid(750))
                 .outputFluids(GTMaterials.Air.getFluid(5000))
                 .EUt(VA[MV])
                 .duration(200)

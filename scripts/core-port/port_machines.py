@@ -78,6 +78,8 @@ STAND_INS = {
     'com.gtolib.api.machine.impl.DrillingControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DrillingControlCenterMachine',
     'com.gtolib.api.machine.impl.DroneControlCenterMachine': 'dev.gtoceum.core.api.machine.multiblock.DroneControlCenterMachine',
     'com.gtolib.api.machine.part.ItemPartMachine': 'dev.gtoceum.core.api.machine.part.ItemPartMachine',
+    'com.gtolib.api.machine.multiblock.ThermalReactorMachine': 'dev.gtoceum.core.common.machine.multiblock.generator.ThermalReactorMachine',
+    'com.gtolib.api.machine.multiblock.ThermalReactorSpec': 'dev.gtoceum.core.common.machine.multiblock.generator.ThermalReactorSpec',
 }
 for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRenderer', 'MaintenanceHatchPartRenderer',
               'OverlaySteamMachineRenderer', 'SimpleGeneratorMachineRenderer', 'WorkableSteamMachineRenderer',
@@ -274,9 +276,6 @@ PRODUCTION_MODIFIERS = {
     'LARGE_VOID_MINER': '.recipeModifier(ProductionModifiers.VOID_MINER)',
     'VACUUM_DRYING_FURNACE': '.overclock(ProductionModifiers.DRYER)',
     'SWARM_CORE': '.recipeModifier(ProductionModifiers.SWARM).perfectOverclock()',
-    'LARGE_NAQUADAH_REACTOR': '.overclock(ProductionModifiers.GENERATOR)',
-    'HYPER_REACTOR': '.overclock(ProductionModifiers.HYPER)',
-    'ADVANCED_HYPER_REACTOR': '.overclock(ProductionModifiers.HYPER)',
     'INTELLIGENT_SCANNING_MANAGEMENT_PLATFORM': '.recipeModifier(ProductionModifiers.SCANNING)',
 }
 
@@ -577,6 +576,9 @@ def port(source, index, known):
             text = text.replace(f'RegistriesUtils.getBlock("{block}")',
                                 f'RegistriesUtils.optionalBlock("{block}", net.minecraft.world.level.block.Blocks.{fallback})')
     if source == 'machines/GeneratorMultiblock.java':
+        # The tooltip names fluids, which are not registered yet when the machines are defined.
+        text = re.sub(r'\.tips\(GTOMachineTooltips\.thermalReactorTooltips\(\s*"\w+",\s*(\w+),.*?"\)\)(?=\n)',
+                      r'.tooltipBuilder((stack, lines) -> lines.addAll(\1.tooltip()))', text, flags=re.S)
         for reactor in ('HYPER_REACTOR', 'ADVANCED_HYPER_REACTOR'):
             start = text.index(' ' + reactor + ' =')
             end = text.index('.register();', start)
@@ -694,8 +696,6 @@ def port(source, index, known):
                           r'machine(\1, dev.gtoceum.core.api.space.OrbitalComputing::' + kind +
                           ').tier(GTValues.' + tier + ').allRotation().abilities(PartAbility.HPCA_COMPONENT)'
                           '.notAllowSharedTooltips().register()', text, flags=re.S)
-        text = re.sub(r'(multiblock\("analysis_and_research_center".*?)\.recipeTypes\(DUMMY_RECIPES\)',
-                      r'\1.recipeTypes(CRYSTAL_SCAN_RECIPES)', text, flags=re.S)
         text = text.replace("blocks(RESEARCH_HOLDER.get())", "machines(RESEARCH_HOLDER)")
         text = text.replace("blocks(INTELLIGENT_SCANNING_ME_PROXY.get())", "machines(INTELLIGENT_SCANNING_ME_PROXY)")
         text = text.replace('.recipeTypes(SCANNER_RECIPES)', '.recipeTypes(GTRecipeTypes.SCANNER_RECIPES)')

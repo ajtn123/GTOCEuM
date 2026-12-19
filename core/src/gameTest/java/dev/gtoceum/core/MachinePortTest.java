@@ -47,6 +47,7 @@ import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.api.research.scanning.CrystalScanner;
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
+import dev.gtoceum.core.common.data.machines.AnalysisMachines;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.machine.multiblock.part.research.ResearchHolderMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.research.SimpleResearchTagPartMachine;
@@ -1614,7 +1615,7 @@ public final class MachinePortTest {
         var history = TeamResearch.get(helper.getLevel());
         var blank = GTOItems.DATA_CRYSTAL_MK1.asStack();
         var loaded = new DataCrystal(team, ResearchPoints.of(ResearchTag.MECHANICS, 1)).write(blank.copy());
-        var center = (ScanningStationMachine) form(helper, ExResearchMachines.ANALYSIS_AND_RESEARCH_CENTER.get(),
+        var center = (ScanningStationMachine) form(helper, AnalysisMachines.ANALYSIS_AND_RESEARCH_CENTER.get(),
                 new BlockPos(12, 10, 12));
         helper.assertTrue(center.isFormed(), "Analysis center must form with a facing holder");
         center.setOwnerUUID(owner);

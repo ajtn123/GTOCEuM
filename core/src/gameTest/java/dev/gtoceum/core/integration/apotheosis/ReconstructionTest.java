@@ -46,12 +46,29 @@ public final class ReconstructionTest {
         var merged = run(helper, 6, low.copyWithCount(2));
         helper.assertTrue(merged.size() == 2 && level(merged.getFirst(), sharpness) == 3 && merged.getLast().is(Items.BOOK),
                 "Two books merge into one and give a plain book back");
-        helper.assertTrue(run(helper, 6, book.copyWithCount(2)) == null, "Books that cannot merge stay");
+        helper.assertValueEqual(level(run(helper, 6, book.copyWithCount(2)).getFirst(), sharpness), 6,
+                "Merging goes past the level an enchanting table stops at");
+        var strongest = only(run(helper, 5, EssenceItem.enchantment(Enchantments.SHARPNESS.identifier(), 1 << 16), stack(Items.BOOK, 1)));
+        helper.assertValueEqual(level(strongest, sharpness), 16, "Essences write up to level 16");
+        helper.assertTrue(run(helper, 6, strongest.copyWithCount(2)) == null, "Books that cannot merge stay");
+        var mending = only(run(helper, 5, EssenceItem.enchantment(Enchantments.MENDING.identifier(), 64), stack(Items.BOOK, 1)));
+        helper.assertValueEqual(level(mending, enchantment(helper, Enchantments.MENDING)), 1, "Mending has only one level to write");
 
         // Books, canvases, sockets and gems onto the sword
         var enchanted = run(helper, 10, sword, book).getFirst();
         helper.assertValueEqual(level(enchanted, sharpness), 5, "The book's enchantment goes on the sword");
         helper.assertTrue(run(helper, 10, enchanted, book) == null, "An enchantment does not go on twice");
+        var smite = only(run(helper, 5, EssenceItem.enchantment(Enchantments.SMITE.identifier(), 1), stack(Items.BOOK, 1)));
+        helper.assertValueEqual(level(run(helper, 10, enchanted, smite).getFirst(), enchantment(helper, Enchantments.SMITE)), 1,
+                "Conflicting enchantments go on one item");
+        helper.assertValueEqual(level(run(helper, 10, stack(Items.STICK, 3), book).getFirst(), sharpness), 5, "Any item can be enchanted");
+        var full = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(
+                net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+        helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements()
+                .filter(each -> !each.is(Enchantments.SHARPNESS)).limit(10).forEach(each -> full.set(each, 1));
+        var crowded = sword.copy();
+        EnchantmentHelper.setEnchantments(crowded, full.toImmutable());
+        helper.assertTrue(run(helper, 10, crowded, book) == null, "An item holds ten enchantments");
         var canvas = only(run(helper, 7, EssenceItem.affix(THUNDERSTRUCK, 1), EssenceItem.CANVAS.asStack()));
         helper.assertValueEqual(EssenceItem.affixes(canvas), List.of(THUNDERSTRUCK), "The canvas takes the affix");
         var engraved = run(helper, 11, enchanted, canvas).getFirst();
@@ -67,7 +84,12 @@ public final class ReconstructionTest {
         var socketed = only(run(helper, 13, raised, stack(Apoth.Items.SIGIL_OF_SOCKETING.value(), 1)));
         helper.assertTrue(run(helper, 13, stack(Items.COBBLESTONE, 1), stack(Apoth.Items.SIGIL_OF_SOCKETING.value(), 1)) == null,
                 "A block gets no socket");
-        helper.assertValueEqual(SocketHelper.getSockets(socketed), 1, "The sword gets a socket");
+        helper.assertValueEqual(SocketHelper.getSockets(socketed), SocketHelper.getSockets(raised) + 1, "The sword gets a socket");
+        var sealed = raised.copy();
+        SocketHelper.setSockets(sealed, 8);
+        helper.assertTrue(run(helper, 13, sealed, stack(Apoth.Items.SIGIL_OF_SOCKETING.value(), 1)) == null, "Eight sockets are enough");
+        helper.assertValueEqual(SocketHelper.getSockets(only(run(helper, 13, sealed, socketed,
+                stack(Apoth.Items.SIGIL_OF_SOCKETING.value(), 1)))), SocketHelper.getSockets(socketed) + 1, "The next item is taken instead");
         var gem = Reconstruction.gem("apotheosis:core/brawlers");
         helper.assertTrue(GemItem.getGem(gem).isBound(), "The recipe's gem exists");
         var complete = only(run(helper, 14, socketed, gem));

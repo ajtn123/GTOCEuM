@@ -26,6 +26,7 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
+import dev.gtoceum.core.common.data.machines.AnalysisMachines;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 
@@ -94,18 +95,18 @@ public final class ResearchRecipes {
                 .duration(600).EUt(122880).save(CoreRecipes.output());
         assembler.recipeBuilder(CoreRecipes.id("analyze_holder"))
                 .inputItems(ExResearchMachines.RESEARCH_HOLDER).inputItems(GTItems.SENSOR_IV, 2)
-                .inputFluids(GTMaterials.SolderingAlloy, 576).outputItems(ExResearchMachines.ANALYZE_HOLDER)
+                .inputFluids(GTMaterials.SolderingAlloy, 576).outputItems(AnalysisMachines.ANALYZE_HOLDER)
                 .duration(300).EUt(7680).save(CoreRecipes.output());
         assembler.recipeBuilder(CoreRecipes.id("data_generate_holder"))
-                .inputItems(ExResearchMachines.ANALYZE_HOLDER).inputItems(GTItems.TOOL_DATA_ORB, 8)
-                .inputFluids(GTMaterials.SolderingAlloy, 1152).outputItems(ExResearchMachines.DATA_GENERATE_HOLDER)
+                .inputItems(AnalysisMachines.ANALYZE_HOLDER).inputItems(GTItems.TOOL_DATA_ORB, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 1152).outputItems(AnalysisMachines.DATA_GENERATE_HOLDER)
                 .duration(400).EUt(30720).save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("analysis_and_research_center"))
                 .inputItems(ExResearchMachines.PRIMORDIAL_SCANNING_STATION)
-                .inputItems(ExResearchMachines.ANALYZE_HOLDER).inputItems(ExResearchMachines.DATA_GENERATE_HOLDER)
+                .inputItems(AnalysisMachines.ANALYZE_HOLDER).inputItems(AnalysisMachines.DATA_GENERATE_HOLDER)
                 .inputItems(CustomTags.UV_CIRCUITS, 4).inputItems(GTItems.SENSOR_ZPM, 4)
                 .inputFluids(GTMaterials.SolderingAlloy, 2304)
-                .outputItems(ExResearchMachines.ANALYSIS_AND_RESEARCH_CENTER)
+                .outputItems(AnalysisMachines.ANALYSIS_AND_RESEARCH_CENTER)
                 .addCondition(new ResearchCondition(ResearchNode.require("scanner_innovation")))
                 .duration(1200).EUt(122880).save(CoreRecipes.output());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("active_transformer"))

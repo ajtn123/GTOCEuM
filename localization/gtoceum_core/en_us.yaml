@@ -176,6 +176,30 @@ gtoceum_core:
       "2": "Also draws on Mana Pools under Natura Pylons within 5 blocks. Sneak and use an empty hand to check the gate"
     mana_generator: "Converts 1 EU into 1 mana"
     primitive_magic_energy: "Converts 1 mana into 1 EU while enabled with an End Crystal above"
+  gem:
+    ore_byproduct: "Mined ores have a %s%% chance to drop one of their byproducts instead"
+  thermal_reactor:
+    heat: "Core heat: %s%% (%s)"
+    multiplier: "Power multiplier: ×%s"
+    coolant: "Coolant: %s"
+    passive: "None"
+    cap: "Highest multiplier"
+    "cap.tip": "0 runs at the rated multiplier. A higher cap can drive a reactor up to 25% past it"
+    zone:
+      preheating: "Preheating"
+      stable: "Stable"
+      optimal: "Optimal"
+      overheated: "Overheated"
+    tooltip:
+      loss: "The less energy it loses, the more the fuel gives: ×%s without a coolant"
+      coolant: "%s: ×%s, up to %s mB per second"
+      coolant_return: "%s: ×%s, up to %s mB per second, comes back as %s"
+      plasma: "%s: ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle"
+      matched: "The plasma that suits the fuel gives ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle"
+      matched_plasmas: "For UEV, UXV, OpV and MAX fuel: %s"
+      heat: "The core heats up as it runs. It works best from %s to %s heat, with up to %s efficiency"
+      cap: "The output hatches and the cap in its window hold the multiplier down. Less power takes less coolant"
+      safe: "An overheated core only loses efficiency"
   gems:
     sample: "Gem type (optional)"
     any: "Any purity"
@@ -530,10 +554,10 @@ gtoceum_core:
         "7": "Write affixes on a canvas"
         "8": "Raise the purity of gems"
         "9": "Crush gems to dust"
-        "10": "Enchant equipment from a book"
+        "10": "Enchant any item from a book, up to 10 enchantments of level 16"
         "11": "Engrave affixes from a canvas"
         "12": "Raise the rarity of equipment"
-        "13": "Add a socket to equipment"
+        "13": "Add a socket to equipment, up to 8"
         "14": "Insert gems into equipment"
     resonance_flower:
       tooltip:
