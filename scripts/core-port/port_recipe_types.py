@@ -214,6 +214,9 @@ def port():
         if field == 'MANA_INFUSER_RECIPES':
             # Laureril's precursor automation includes the sixteen-rune Runerock recipe. Bifrost Perm takes a fluid.
             calls = [(key, '18, 1, 1, 0' if key == 'setMaxIOSize' else val) for key, val in calls]
+        if field == 'ELVEN_PORTAL_RECIPES':
+            # The Hero Medal trades add a selector circuit, which counts as an item input here.
+            calls = [(key, '2, 1, 0, 0' if key == 'setMaxIOSize' else val) for key, val in calls]
         sizes = [0, 0, 0, 0]
         for method, arg in calls:
             if method == 'setMaxIOSize':

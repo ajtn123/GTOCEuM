@@ -147,9 +147,17 @@ def port():
     # A normal-preset crafting component. The organ equipment UI is outside this registry.
     declare('TIER_0_HEART', 'tier_0_heart', 'item("tier_0_heart")')
     declare('REINFORCED_ECHO_SHARD', 'reinforced_echo_shard', 'item("reinforced_echo_shard")')
+    # GTOCore colours this name with a moving gradient. The rarity colours it here.
+    declare('PHILOSOPHERS_STONE', 'philosophers_stone',
+            'builder("philosophers_stone").properties(p -> p.rarity(Rarity.EPIC)).register()')
     for typ, field, init in statements(source):
         if init.startswith('registerTieredCover(') and field.startswith('WIRELESS_ENERGY_RECEIVE_COVER_'):
             continue  # WirelessReceivers registers the whole series, including MAX
+        if field == 'PHILOSOPHERS_STONE':
+            continue
+        if typ == 'SlotBoostingItems':
+            declare(field, string(args := call(init)[1][0]), f'slotEnhancer({args})')
+            continue
         if not re.match(r'\w+\(', init):
             left_out.setdefault(f'{typ} (custom)', []).append(field)
             continue

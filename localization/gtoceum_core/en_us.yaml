@@ -22,6 +22,8 @@ block:
     pedestal: "Pedestal Station"
     imbuement_chamber: "Imbuement Chamber Station"
     enchanting_apparatus: "Enchanting Apparatus Station"
+    elven_portal: "Elven Portal Station"
+    elf_exchange: "Elf Exchange"
     advanced_tesseract: "Advanced Tesseract"
     ancient_reactor_core: "Ancient Reactor Core"
     ancient_return_anchor: "Return to the Overworld"
@@ -120,6 +122,24 @@ ftbultimine:
       area: "Shapeless (Area)"
 
 gtoceum_core:
+  alfheim:
+    needs_mead: "Drink the Mead of Kvasir before you enter Alfheim"
+    needs_relics: "Carry all twelve relics the first time you enter Alfheim. Missing: %s"
+    gate:
+      "off": "The gate is switched off"
+      wrong_world: "The gate opens only in the Overworld"
+      disabled: "The server has turned off Alfheim"
+      no_frame: "The gate needs a finished portal frame around this machine"
+      no_mana: "The gate has %s of the %s mana it needs to open"
+      open: "The gate is open and has %s mana"
+  slot_enhancer:
+    name: "%s (%s)"
+    choose: "Use to choose a slot"
+    spend: "Sneak and use to spend %s XP points for each slot you have on one more"
+    selected: "%s: %s slots. One more costs %s XP points"
+    no_slot: "You have no %s slot to add to"
+    needs_xp: "Needs %s XP points. You have %s"
+    added: "Added a %s slot. You have %s now"
   magic:
     mana_to_source_converter: "Converts Botania mana to Ars Source 1:1 and outputs Source from the front"
     mana_input_hatch: "Receives Botania mana for multiblock recipes"
@@ -130,6 +150,10 @@ gtoceum_core:
       "1": "Takes Botania mana and Ars Source, and fills mana and Source users next to it"
     stored_mana: "Stored mana: %s"
     mana_station: "Runs on Botania mana instead of energy and does not overclock"
+    elven_portal:
+      "0": "Trades with the elves for the mana a portal takes. Batches above one stack need the Elf Exchange"
+      "1": "In place of the Elven Gateway Core in its frame, opens a gate to Alfheim for 200,000 mana and 500 mana each tick"
+      "2": "Also draws on Mana Pools under Natura Pylons within 5 blocks. Sneak and use an empty hand to check the gate"
     mana_generator: "Converts 1 EU into 1 mana"
     primitive_magic_energy: "Converts 1 mana into 1 EU while enabled with an End Crystal above"
   gems:
@@ -415,6 +439,12 @@ gtoceum_core:
     recorded: "Recorded %s"
     unavailable: "Check the team, active recipe, structure and data stick"
   machine:
+    elf_exchange:
+      tooltip:
+        "0": "Trades with the elves in bulk. Takes a Parallel Hatch. Does not overclock"
+        "1": "In the Nether with a circuit set, barters one Gold Ingot at a time with piglins for 10 mana/t"
+        "2": "Circuit 2 turns away gear, potions and books, but still pays for them"
+      needs_gold: "Needs Gold Ingots and 10 mana/t to barter"
     mana_alloy_blast_smelter:
       no_mana: "Needs %s mana per tick"
       tooltip:

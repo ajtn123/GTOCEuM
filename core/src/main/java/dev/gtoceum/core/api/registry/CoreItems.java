@@ -59,6 +59,14 @@ public final class CoreItems {
                 .register();
     }
 
+    public static ItemEntry<Item> slotEnhancer(String id) {
+        return REGISTRATE.item(id, properties -> (Item) new dev.gtoceum.core.common.item.SlotEnhancerItem(properties))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.slot_enhancer.choose")))
+                .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.slot_enhancer.spend",
+                        dev.gtoceum.core.common.item.SlotEnhancerItem.XP_PER_SLOT)))
+                .register();
+    }
+
     public static ItemEntry<ComponentItem> ulvCover(String id) {
         // Modern's pump rate formula rounds down to zero at ULV. Use the rates on GTO's component tooltips.
         var cover = REGISTRATE.cover(id, (def, host, side) -> switch (id) {

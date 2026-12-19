@@ -57,6 +57,10 @@ public final class CoreGTAddon implements IGTAddon {
     public void addDerivedRecipes(List<RecipeHolder<?>> recipes, Consumer<RecipeHolder<?>> output) {
         int count = dev.gtoceum.core.common.recipe.Disassembly.register(recipes, output);
         GtoceumCore.LOGGER.info("Derived {} disassembly recipes from the active recipe map", count);
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
+            int trades = dev.gtoceum.core.integration.magic.ElvenTrades.register(recipes, output);
+            GtoceumCore.LOGGER.info("Derived {} machine recipes from the active elven trades", trades);
+        }
     }
 
     /**

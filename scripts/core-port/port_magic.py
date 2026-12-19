@@ -52,7 +52,7 @@ NATIVE_BUILDERS = re.compile(r'\b(?:ElvenTrade|RuneRitual|Pedestal|Brew|Orechid|
                              r'ManaInfusion|Imbuement|EnchantingApparatus)RecipeBuilder\.builder\(')
 BOOST = 'the leyline boost line needs the Resonance Flower, which is not ported'
 STAR_STONE = 'Star Stone only serves machines that are not ported'
-PORTAL = 'deferred with the GT Alfheim portal'
+TRADES = "the portal machines run the pack's own elven trades, at their native ratios and mana, instead of bulk copies"
 COMPACT = 'the compact controller keeps its starter recipe'
 ESSENCES = ('the enchantment and affix essences come from the Primordial Reconstructor, which is not ported. Extra Botany '
             'still gives Hero Medals')
@@ -63,9 +63,8 @@ SKIP = {
         (r'exp_obelisk', 'the Experience Obelisk is not ported'),
         (r'pulse_machine_maintenance_pedestal', 'the Pulse Machine Maintenance Pedestal is not ported'),
         (r'heros_(?:brawlers|breach|splendor)|hero_medal', ESSENCES),
-        (r'alchemy_unstable_gaia_soul', PORTAL.replace('the GT Alfheim portal', 'Gaia mass production')),
         (r'.*_mana_hull', STARTER), (r'\w+_mana_generator', STARTER), (r'\w+_primitive_magic_energy', STARTER),
-        (r'alchemy_cauldron', STARTER), (r'elven_portal_station', PORTAL),
+        (r'alchemy_cauldron', STARTER),
         (r'\w+_mana_assembler', "GregTech's own assemblers make the magic parts, at 1 EU for 1 mana"),
     ],
     'magic/MagicRecipesB.java': [
@@ -73,12 +72,12 @@ SKIP = {
         (r'fluctuation|recycle_(?:life_essence|nether_star)_from_\w+|cosmic_celestial_spire_of_convergence|resonance_flower',
          BOOST.replace('leyline boost line needs the Resonance Flower, which', 'Resonance Flower')),
     ],
-    'magic/BotaniaRecipes.java': [(r'life_essence', PORTAL.replace('the GT Alfheim portal', 'Gaia mass production'))],
+    'magic/BotaniaRecipes.java': [],
     'magic/ArsNouveauRecipes.java': [],
     'classified/ManaSimulator.java': [],
 }
 HELPERS = {  # Private methods that emit GregTech recipes; the others emit the mods' own recipe types.
-    'InfusionManaPoolRecipe', 'InfusionPureDaisyRecipe', 'IndustrialAltarRecipe1',
+    'ElfExchangeRecipe', 'InfusionManaPoolRecipe', 'InfusionPureDaisyRecipe', 'IndustrialAltarRecipe1',
     'IndustrialAltarRecipe2', 'IndustrialAltarRecipe3', 'PedestalSmashRecipe', 'MultiblockImbuementRecipe',
     'MultiblockImbuementRecipe2'}
 MANA_TYPES = {'ALCHEMY_CAULDRON', 'MANA_INFUSER', 'MANA_CONDENSER', 'INFUSER_CORE', 'INDUSTRIAL_ALTAR', 'RUNE_ENGRAVING',
@@ -191,6 +190,7 @@ def prepare(source, text):
     text = re.sub(r'\.chancedOutput\((.*\.getFluid\(.*\)), Chance\.of\((?:[1-9]|10)\)\)$', r'.outputFluids(\1)', text, flags=re.M)
     text = re.sub(r'(\.blastFurnaceTemp\(\d+\))', r'\1.addData(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)', text)
     text = text.replace('rune.toString()', 'CoreRecipes.modPath(rune)')
+    text = text.replace(' SLOT_ENHANCER,', ' SLOT_ENHANCER.asItem(),').replace("'A', PHILOSOPHERS_STONE)", "'A', PHILOSOPHERS_STONE.asItem())")
     imports = ''.join(f'import {name};\n' for name in (
         'dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine',
         'dev.gtoceum.core.common.data.machines.MagicMultiblocks', 'dev.gtoceum.core.common.data.machines.MagicPorts',
@@ -224,15 +224,13 @@ def leave_out(ported, curated):
     source = Source(text)
     hits = spans(text, SKIP[ported.source], curated)
     for name in native:
-        why = PORTAL if name == 'ElfExchangeRecipe' else NATIVE
-        hits += [(source.innermost(m.start()), why) for m in re.finditer(rf'(?<![\w.]){name}\(', text)]
+        hits += [(source.innermost(m.start()), NATIVE) for m in re.finditer(rf'(?<![\w.]){name}\(', text)]
+    # The Hero Medal trades start with a circuit, and the bulk copies of native trades with their name.
+    hits += [(source.innermost(m.start()), TRADES) for m in re.finditer(r'(?<![\w.])ElfExchangeRecipe\("', text)]
     hits += [(source.innermost(m.start()), NATIVE) for m in NATIVE_BUILDERS.finditer(text)]
     for built in re.finditer(r'\b\w+RecipeBuilder (\w+) = \w+RecipeBuilder\.builder\(', text):
         hits += [(source.innermost(m.start()), None) for m in re.finditer(rf'\b{built[1]}\.', text)]
     hits += [(source.innermost(m.start()), STARTER) for m in re.finditer(r'GTOValues\.MANAN\[i\]', text)]
-    for m in re.finditer(r'(?<!\w)InfusionManaPoolRecipe\("(\w+)"', text):
-        if any(re.fullmatch(pattern, m[1]) for pattern, _ in SKIP[ported.source]):
-            hits.append((source.innermost(m.start()), PORTAL.replace('the GT Alfheim portal', 'Gaia mass production')))
     unique = {}
     for span, why in hits:
         if span and not any(a <= span[0] and span[1] <= b and (a, b) != span for (a, b), _ in hits if (a, b) != span):

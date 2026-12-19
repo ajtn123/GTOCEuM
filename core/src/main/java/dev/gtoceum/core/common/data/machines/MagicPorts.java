@@ -17,6 +17,7 @@ import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.mana.CelestialCondenserMachine;
+import dev.gtoceum.core.common.machine.mana.ElvenPortalMachine;
 import dev.gtoceum.core.common.machine.mana.ManaExtractHatchPartMachine;
 import dev.gtoceum.core.common.machine.mana.ManaHatchPartMachine;
 import dev.gtoceum.core.common.machine.mana.ManaSourceConverter;
@@ -73,7 +74,7 @@ public final class MagicPorts {
             .overlayTieredHullRenderer("energy_hatch.output_64a")
             .register();
 
-    // Single blocks that run one crafting station's recipes on mana alone. The elven portal's waits for the GT portal.
+    // Single blocks that run one crafting station's recipes on mana alone.
     public static final MachineEntry<MachineDefinition> PURE_DAISY_STATION =
             station("pure_daisy", "Pure Daisy", LV, GTORecipeTypes.PURE_DAISY_RECIPES, "autoclave");
     public static final MachineEntry<MachineDefinition> MANA_POOL_STATION =
@@ -90,6 +91,22 @@ public final class MagicPorts {
             station("imbuement_chamber", "Imbuement Chamber", LV, GTORecipeTypes.IMBUEMENT_CHAMBER_RECIPES, "brewery");
     public static final MachineEntry<MachineDefinition> ENCHANTING_APPARATUS_STATION =
             station("enchanting_apparatus", "Enchanting Apparatus", HV, GTORecipeTypes.ENCHANTING_APPARATUS_RECIPES, "assembler");
+
+    // Inside Botania's portal frame this station is also the gate to Alfheim.
+    public static final MachineEntry<MachineDefinition> ELVEN_PORTAL_STATION = machine(
+            "elven_portal", null, info -> new ElvenPortalMachine(info, ZPM))
+            .langValue("Elven Portal Station")
+            .tier(ZPM)
+            .nonYAxisRotation()
+            .recipeType(GTORecipeTypes.ELVEN_PORTAL_RECIPES)
+            .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
+            .noRecipeModifier()
+            .tooltips(Component.translatable("gtoceum_core.magic.mana_station"),
+                    Component.translatable("gtoceum_core.magic.elven_portal.0"),
+                    Component.translatable("gtoceum_core.magic.elven_portal.1"),
+                    Component.translatable("gtoceum_core.magic.elven_portal.2"))
+            .workableTieredHullRenderer(GTCEu.id("block/machines/scanner"))
+            .register();
 
     public static final MachineEntry<MachineDefinition> CELESTIAL_CONDENSER = machine(
             "celestial_condenser", "苍穹凝聚器", CelestialCondenserMachine::new)
@@ -140,7 +157,8 @@ public final class MagicPorts {
             BotaniaHatches.register(event, MANA_TO_SOURCE_CONVERTER.getBlock(), SUPER_MANA_TANK.getBlock(),
                     PURE_DAISY_STATION.getBlock(), MANA_POOL_STATION.getBlock(), PETAL_APOTHECARY_STATION.getBlock(),
                     RUNIC_ALTAR_STATION.getBlock(), TERRA_PLATE_STATION.getBlock(), PEDESTAL_STATION.getBlock(),
-                    IMBUEMENT_CHAMBER_STATION.getBlock(), ENCHANTING_APPARATUS_STATION.getBlock());
+                    IMBUEMENT_CHAMBER_STATION.getBlock(), ENCHANTING_APPARATUS_STATION.getBlock(),
+                    ELVEN_PORTAL_STATION.getBlock());
         }
         if (ModList.get().isLoaded("ars_nouveau")) {
             SourceHatches.register(event, blocks(SOURCE_INPUT_HATCH, SOURCE_OUTPUT_HATCH));

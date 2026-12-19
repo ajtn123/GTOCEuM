@@ -171,7 +171,7 @@ def verify_space(run, dev, seed, start_only=False, restore_backup=False):
                                 f'-Pverify_backup={str(restore_backup).lower()}'], name)
         for line in text.splitlines():
             if any(marker in line for marker in ('Space sample ', 'Space worlds failed', 'Space flight passed',
-                                                  'Command travel passed', 'ME endpoint passed', 'Physical Quantum Bridge passed',
+                                                  'Command travel passed', 'Alfheim round trip', 'ME endpoint passed', 'Physical Quantum Bridge passed',
                                                   'ME bootstrap passed', 'Equipped quantum terminal passed',
                                                   'ExtendedAE connector passed', 'Starcore ME cell verified',
                                                   'Space station and elevator passed')):

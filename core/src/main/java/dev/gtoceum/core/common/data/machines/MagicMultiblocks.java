@@ -33,6 +33,7 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.machine.mana.ElfExchangeMachine;
 import dev.gtoceum.core.common.machine.mana.LargeAlchemicalDeviceMachine;
 import dev.gtoceum.core.common.machine.mana.ManaAlloyBlastSmelterMachine;
 import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
@@ -325,6 +326,38 @@ public final class MagicMultiblocks {
                                             .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(4, 1))
                                             .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(4, 1)))
                                     .where('L', controller(definition)))
+                            .build())
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
+                            GTCEu.id("block/multiblock/gcym/large_centrifuge"))
+                    .register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> ELF_EXCHANGE =
+            multiblock("elf_exchange", "精灵交易所", ElfExchangeMachine::new)
+                    .langValue("Elf Exchange")
+                    .nonYAxisRotation()
+                    .parallelizableManaOverclock()
+                    .tips(Component.translatable("gtoceum_core.machine.elf_exchange.tooltip.0"),
+                            Component.translatable("gtoceum_core.machine.elf_exchange.tooltip.1"),
+                            Component.translatable("gtoceum_core.machine.elf_exchange.tooltip.2"))
+                    .recipeTypes(GTORecipeTypes.ELVEN_PORTAL_RECIPES)
+                    .block(GTOBlocks.MANASTEEL_CASING)
+                    .structure(definition -> Structure
+                            .root(MultiBlockFileReader.piece("elf_exchange").build())
+                            .symbols(Symbols.create()
+                                    .where('A', GTOPredicates.frame(GTOMaterials.Manasteel))
+                                    .wherePart('B', blocks(GTOBlocks.MANASTEEL_CASING.get())
+                                            .or(abilities(GTOPartAbility.INPUT_MANA).setMaxGlobalLimited(2, 1))
+                                            .or(abilities(PARALLEL_HATCH).setMaxGlobalLimited(1))
+                                            .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(4, 1))
+                                            .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(4, 1)))
+                                    .where('C', controller(definition))
+                                    .where('D', blocks(magic("botania:polished_livingrock")))
+                                    .where('E', blocks(GTOBlocks.MANASTEEL_CASING.get()))
+                                    .where('F', blocks(magic("botania:bifrost_perm")))
+                                    .where('G', GTOPredicates.frame(GTOMaterials.Elementium))
+                                    .where('H', blocks(magic("botania:elf_glass")))
+                                    .where('I', blocks(magic("botania:alfheim_portal")))
+                                    .where('J', blocks(magic("botania:dragonstone_block"))))
                             .build())
                     .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
                             GTCEu.id("block/multiblock/gcym/large_centrifuge"))

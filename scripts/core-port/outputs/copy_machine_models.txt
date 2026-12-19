@@ -89,6 +89,8 @@ src/main/resources/assets/gtoceum_core/blockstates/electric_heater.json
 src/main/resources/assets/gtoceum_core/blockstates/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/blockstates/element_copying.json
+src/main/resources/assets/gtoceum_core/blockstates/elf_exchange.json
+src/main/resources/assets/gtoceum_core/blockstates/elven_portal.json
 src/main/resources/assets/gtoceum_core/blockstates/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/blockstates/enchanting_apparatus.json
 src/main/resources/assets/gtoceum_core/blockstates/energetic_photovoltaic_power_station.json
@@ -1246,6 +1248,8 @@ src/main/resources/assets/gtoceum_core/items/electric_heater.json
 src/main/resources/assets/gtoceum_core/items/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/items/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/items/element_copying.json
+src/main/resources/assets/gtoceum_core/items/elf_exchange.json
+src/main/resources/assets/gtoceum_core/items/elven_portal.json
 src/main/resources/assets/gtoceum_core/items/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/items/enchanting_apparatus.json
 src/main/resources/assets/gtoceum_core/items/energetic_photovoltaic_power_station.json
@@ -2689,6 +2693,16 @@ src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/element_copying/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elf_exchange.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elf_exchange/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elf_exchange/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elf_exchange/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elf_exchange/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elven_portal.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elven_portal/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elven_portal/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elven_portal/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/elven_portal/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/encapsulator_execution_module/part_1.json
@@ -6160,6 +6174,8 @@ src/main/resources/assets/gtoceum_core/models/item/electric_heater.json
 src/main/resources/assets/gtoceum_core/models/item/electric_implosion_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/electroplating_bath.json
 src/main/resources/assets/gtoceum_core/models/item/element_copying.json
+src/main/resources/assets/gtoceum_core/models/item/elf_exchange.json
+src/main/resources/assets/gtoceum_core/models/item/elven_portal.json
 src/main/resources/assets/gtoceum_core/models/item/encapsulator_execution_module.json
 src/main/resources/assets/gtoceum_core/models/item/enchanting_apparatus.json
 src/main/resources/assets/gtoceum_core/models/item/energetic_photovoltaic_power_station.json

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/elven_portal",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/zpm/side"
+  }
+}

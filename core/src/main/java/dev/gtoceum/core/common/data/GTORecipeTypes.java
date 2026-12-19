@@ -1129,7 +1129,7 @@ public final class GTORecipeTypes {
             .register();
 
     public static final GTRecipeTypeEntry ELVEN_PORTAL_RECIPES = register("elven_portal", MAGIC)
-            .setMaxIOSize(1, 1, 0, 0)
+            .setMaxIOSize(2, 1, 0, 0)
             .setSound(GTSoundEntries.PORTAL_OPENING)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .register();

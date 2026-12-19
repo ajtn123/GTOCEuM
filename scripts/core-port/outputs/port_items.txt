@@ -465,6 +465,7 @@ src/main/resources/assets/gtoceum_core/items/origin_core_crystal_giant_polycryst
 src/main/resources/assets/gtoceum_core/items/origin_core_energy_body.json
 src/main/resources/assets/gtoceum_core/items/pellet_antimatter.json
 src/main/resources/assets/gtoceum_core/items/periodically_poled_lithium_niobate_boule.json
+src/main/resources/assets/gtoceum_core/items/philosophers_stone.json
 src/main/resources/assets/gtoceum_core/items/photocoated_hassium_boule.json
 src/main/resources/assets/gtoceum_core/items/photocoated_hassium_wafer.json
 src/main/resources/assets/gtoceum_core/items/photon_carrying_wafer.json
@@ -560,6 +561,7 @@ src/main/resources/assets/gtoceum_core/items/simple_fiber_optic.json
 src/main/resources/assets/gtoceum_core/items/simple_fiber_optic_rough.json
 src/main/resources/assets/gtoceum_core/items/simple_optical_fiber_preform.json
 src/main/resources/assets/gtoceum_core/items/simple_optical_soc.json
+src/main/resources/assets/gtoceum_core/items/slot_enhancer.json
 src/main/resources/assets/gtoceum_core/items/smd_capacitor_bioware.json
 src/main/resources/assets/gtoceum_core/items/smd_capacitor_cosmic.json
 src/main/resources/assets/gtoceum_core/items/smd_capacitor_exotic.json
@@ -1170,6 +1172,7 @@ src/main/resources/assets/gtoceum_core/models/item/origin_core_crystal_giant_pol
 src/main/resources/assets/gtoceum_core/models/item/origin_core_energy_body.json
 src/main/resources/assets/gtoceum_core/models/item/pellet_antimatter.json
 src/main/resources/assets/gtoceum_core/models/item/periodically_poled_lithium_niobate_boule.json
+src/main/resources/assets/gtoceum_core/models/item/philosophers_stone.json
 src/main/resources/assets/gtoceum_core/models/item/photocoated_hassium_boule.json
 src/main/resources/assets/gtoceum_core/models/item/photocoated_hassium_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/photon_carrying_wafer.json
@@ -1265,6 +1268,7 @@ src/main/resources/assets/gtoceum_core/models/item/simple_fiber_optic.json
 src/main/resources/assets/gtoceum_core/models/item/simple_fiber_optic_rough.json
 src/main/resources/assets/gtoceum_core/models/item/simple_optical_fiber_preform.json
 src/main/resources/assets/gtoceum_core/models/item/simple_optical_soc.json
+src/main/resources/assets/gtoceum_core/models/item/slot_enhancer.json
 src/main/resources/assets/gtoceum_core/models/item/smd_capacitor_bioware.json
 src/main/resources/assets/gtoceum_core/models/item/smd_capacitor_cosmic.json
 src/main/resources/assets/gtoceum_core/models/item/smd_capacitor_exotic.json

@@ -24,7 +24,7 @@
 //     MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
-//   Item (custom): SHAPE_EXTRUDER_ROD_LONG, PHILOSOPHERS_STONE.
+//   Item (custom): SHAPE_EXTRUDER_ROD_LONG.
 //   ItemEntry<ComponentItem>[] (custom): MYSTERIOUS_BOOST_DRINK, LARGE_MYSTERIOUS_BOOST_DRINK.
 //   ItemEntry<TarotArcanum>[] (registerTarotArcanum): TAROT_ARCANUM.
 //   PlanetDataChipItem: PLANET_DATA_CHIP.
@@ -34,7 +34,6 @@
 //     CHOPPER_POPPER_FISH_HEAD_4, CHOPPER_POPPER_FISH_HEAD_5.
 //   RewardBagItem (registerRewardBag): LV_REWARD_BAG, RUNE1_REWARD_BAG, RUNE2_REWARD_BAG, RUNE3_REWARD_BAG,
 //     RUNE4_REWARD_BAG.
-//   SlotBoostingItems: SLOT_ENHANCER.
 //   SpaceArmorComponentItem: SPACE_NANOMUSCLE_CHESTPLATE, SPACE_ADVANCED_NANOMUSCLE_CHESTPLATE,
 //     SPACE_QUARKTECH_CHESTPLATE, SPACE_ADVANCED_QUARKTECH_CHESTPLATE.
 //   StorageComponentItem (registerStorageComponentItem): CELL_COMPONENT_1M, CELL_COMPONENT_4M, CELL_COMPONENT_16M,
@@ -76,6 +75,7 @@ public final class GTOItems {
 
     public static final ItemEntry<Item> TIER_0_HEART = item("tier_0_heart");
     public static final ItemEntry<Item> REINFORCED_ECHO_SHARD = item("reinforced_echo_shard");
+    public static final ItemEntry<Item> PHILOSOPHERS_STONE = builder("philosophers_stone").properties(p -> p.rarity(Rarity.EPIC)).register();
     public static final ItemEntry<Item> PULSATING_CRYSTAL = item("pulsating_crystal");
     public static final ItemEntry<Item> VIBRANT_CRYSTAL = item("vibrant_crystal");
     public static final ItemEntry<Item> ENDER_CRYSTAL = item("ender_crystal");
@@ -710,6 +710,7 @@ public final class GTOItems {
     public static final ItemEntry<Item> CYAN_DYE_MASTERBATCH = item("cyan_dye_masterbatch");
     public static final ItemEntry<Item> BLACK_DYE_MASTERBATCH = item("black_dye_masterbatch");
     public static final ItemEntry<Item> WHITE_DYE_MASTERBATCH = item("white_dye_masterbatch");
+    public static final ItemEntry<Item> SLOT_ENHANCER = slotEnhancer("slot_enhancer");
     public static final ItemEntry<Item>[] SUPRACHRONAL_CIRCUIT = circuits("suprachronal_circuit", GTValues.ULV, GTValues.MAX,
             tier -> TextStyles.whiteBlue(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", GTValues.VN[tier])));
     public static final ItemEntry<Item>[] MAGNETO_RESONATIC_CIRCUIT = circuits("magneto_resonatic_circuit", GTValues.ULV, GTValues.UIV,

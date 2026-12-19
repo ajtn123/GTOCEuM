@@ -81,6 +81,7 @@ import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.machine.mana.MagicMachinesTest;
+import dev.gtoceum.core.integration.magic.AlfheimTest;
 
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class PortSmokeTest {
@@ -107,6 +108,10 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("magic_stations"), packOnly(MagicMachinesTest::stations));
             tests.register(GtoceumCore.id("magic_crusher"), packOnly(MagicMachinesTest::crusher));
             tests.register(GtoceumCore.id("magic_chamber"), packOnly(MagicMachinesTest::chamber));
+            tests.register(GtoceumCore.id("alfheim_gate"), packOnly(helper -> AlfheimTest.gate(helper)));
+            tests.register(GtoceumCore.id("alfheim_entry"), packOnly(helper -> AlfheimTest.entry(helper)));
+            tests.register(GtoceumCore.id("elven_trades"), packOnly(helper -> AlfheimTest.trades(helper)));
+            tests.register(GtoceumCore.id("gaia_guardian"), packOnly(helper -> AlfheimTest.guardian(helper)));
             tests.register(GtoceumCore.id("laureril_infusion"), LaurerilTest::check);
             tests.register(GtoceumCore.id("well_of_wisdom"), helper -> {
                 if (Boolean.getBoolean("gtoceum.smoke.reload")) WellOfWisdomTest.check(helper);

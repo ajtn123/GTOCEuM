@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 39 recipes and 1 other statement. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 35 recipes and 1 other statement. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -135,6 +135,17 @@ public final class MagicRecipesA {
 
 
 
+            ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("alchemy_unstable_gaia_soul"))
+                    .chancedInput(new ItemStack(CoreRecipes.modItem("botania:gaia_pylon").asItem()), 500)
+                    .inputItems(GAIA_CORE)
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:manipulation_essence"))
+                    .inputItems(CoreRecipes.modItem("botania:mana_powder"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:pixie_dust"), 4)
+                    .inputFluids(GaiaSolvent, 8000)
+                    .outputItems(UNSTABLE_GAIA_SOUL)
+                    .duration(240)
+                    .addCondition(new HeatCondition(false, 1600))
+                    .save(CoreRecipes.output());
 
             ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("wilden_horn"))
                     .notConsumable(CoreRecipes.modItem("botania:spawner_claw").asItem())
@@ -417,6 +428,16 @@ public final class MagicRecipesA {
                     .EUt(VA[IV])
                     .save(CoreRecipes.output());
 
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("elven_portal_station"))
+                    .inputItems(CoreRecipes.modItem("botania:alfheim_portal").asItem())
+                    .inputItems(rod, GTOMaterials.Manasteel, 8)
+                    .inputItems(CoreRecipes.modItem("botania:mana_glass").asItem(), 8)
+                    .inputItems(GTItems.FIELD_GENERATOR_EV)
+                    .inputItems(CoreRecipes.modItem("botania:natura_pylon"), 2)
+                    .outputItems(MagicPorts.ELVEN_PORTAL_STATION.asItem())
+                    .duration(3000)
+                    .EUt(VA[IV])
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("imbuement_chamber_station"))
                     .inputItems(CoreRecipes.modItem("ars_nouveau:imbuement_chamber"))
@@ -446,6 +467,21 @@ public final class MagicRecipesA {
         {
 
 
+            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("elf_exchange"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
+                    .inputItems(GTItems.FIELD_GENERATOR_MV, 2)
+                    .inputItems(CustomTags.MV_CIRCUITS)
+                    .inputItems(TagPrefix.gemExquisite, GTOMaterials.Dragonstone, 4)
+                    .inputItems(TagPrefix.gear, GTOMaterials.Alfsteel, 4)
+                    .inputItems(CoreRecipes.modItem("botania:pixie_dust"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:alfheim_portal"), 4)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:alfheim_rune"))
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:asgard_rune"))
+                    .outputItems(MagicMultiblocks.ELF_EXCHANGE.asItem())
+                    .inputFluids(GTOMaterials.Alfsteel, 288)
+                    .duration(200)
+                    .EUt(128)
+                    .save(CoreRecipes.output());
 
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_garden"))
@@ -810,6 +846,7 @@ public final class MagicRecipesA {
 
             VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("celestial_condenser"), new ItemStack(MagicPorts.CELESTIAL_CONDENSER.asItem()), "ABC", "DEF", "GHI", 'A', Items.YELLOW_STAINED_GLASS_PANE, 'B', Items.WHITE_STAINED_GLASS_PANE, 'C', Items.PINK_STAINED_GLASS_PANE, 'D', Items.RED_STAINED_GLASS_PANE, 'E', new MaterialEntry(TagPrefix.frameGt, GTOMaterials.Aerialite), 'F', Items.MAGENTA_STAINED_GLASS_PANE, 'G', new ItemStack(CoreRecipes.modItem("botania:tornado_rod")), 'H', Items.CHISELED_DEEPSLATE, 'I', new ItemStack(CoreRecipes.modItem("ars_nouveau:dominion_wand")));
 
+            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("slot_boosting_items"), new ItemStack(SLOT_ENHANCER.asItem()), "   ", " A ", "   ", 'A', PHILOSOPHERS_STONE.asItem());
 
 
 

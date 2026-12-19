@@ -7,7 +7,7 @@ The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic
 The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.
 `ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical Mechanical Casings, because only JSON can name enchanted books.
 
-370 recipes and 298 other statements are left out, by what they are missing:
+366 recipes and 289 other statements are left out, by what they are missing:
 
 ## mod farmersdelight, integration deferred
 
@@ -57,11 +57,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/MagicRecipesB.java`: `recipe remnant_spirit_stone_boost_sifting`; `recipe remnant_spirit_stone_boost_giant_crystal`; `recipe remnant_spirit_stone_boost_proliferate_2`; `recipe remnant_spirit_stone_boost_catalyze_2`; `recipe remnant_spirit_stone_boost_coating`; `recipe remnant_spirit_stone_boost_proliferate_1`; `recipe remnant_spirit_stone_boost_catalyze`; `recipe remnant_spirit_stone_boost_synergize`; `recipe soul_jade_crystal_boost_sifting`; `recipe soul_jade_crystal_boost_giant_crystal`; `recipe soul_jade_crystal_boost_proliferate_2`; `recipe soul_jade_crystal_boost_catalyze_2`; `recipe soul_jade_crystal_boost_coating`; `recipe soul_jade_crystal_boost_proliferate_1`; `recipe soul_jade_crystal_boost_catalyze`; `recipe soul_jade_crystal_boost_synergize`; `recipe star_blood_crystal_boost_sifting`; `recipe star_blood_crystal_boost_giant_crystal`; `recipe star_blood_crystal_boost_proliferate_2`; `recipe star_blood_crystal_boost_catalyze_2`; `recipe star_blood_crystal_boost_coating`; `recipe star_blood_crystal_boost_proliferate_1`; `recipe star_blood_crystal_boost_catalyze`; `recipe star_blood_crystal_boost_synergize`; `recipe origin_core_crystal_boost_sifting`; `recipe origin_core_crystal_boost_giant_crystal`; `recipe origin_core_crystal_boost_proliferate_2`; `recipe origin_core_crystal_boost_catalyze_2`; `recipe origin_core_crystal_boost_coating`; `recipe origin_core_crystal_boost_proliferate_1`; `recipe origin_core_crystal_boost_catalyze`; `recipe origin_core_crystal_boost_synergize`
 
-## deferred with the GT Alfheim portal
-
-- `magic/BotaniaRecipes.java`: `ElfExchangeRecipe(7, "philosophers_stone", 20000, 600, new ItemStack(CoreRecipes.modItem("extrabotan`; `ElfExchangeRecipe(6, "vier", 6000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal"))`; `ElfExchangeRecipe(5, "drei", 6000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal"))`; `ElfExchangeRecipe(4, "zwei", 4000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal"))`; `ElfExchangeRecipe(3, "eins", 2000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal"))`; `ElfExchangeRecipe(2, "nine_and_three_quarters", 10000, 100, new ItemStack(CoreRecipes.modItem("extra`; `ElfExchangeRecipe(1, "pandoras_box", 20000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero`; `ElfExchangeRecipe("colorful_mystical_flower", new ItemStack(CoreRecipes.modItem("botania:fertilizer"`; `ElfExchangeRecipe("elementium_quartz", new ItemStack(CoreRecipes.modItem("botania:quartz_mana"), 8),`; `ElfExchangeRecipe("dragonstone_block", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem_blo`; `ElfExchangeRecipe("dragonstone", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem"), 4), ne`; `ElfExchangeRecipe("pixie_dust", new ItemStack(CoreRecipes.modItem("botania:mana_pearl"), 4), new Ite`; `ElfExchangeRecipe("elementium_block", new ItemStack(CoreRecipes.modItem("botania:manasteel_block"), `; `ElfExchangeRecipe("elementium", new ItemStack(CoreRecipes.modItem("botania:manasteel_ingot"), 8), ne`; `ElfExchangeRecipe("dreamwood", new ItemStack(CoreRecipes.modItem("botania:livingwood"), 4), new Item`; `ElfExchangeRecipe("dreamwood_log", new ItemStack(CoreRecipes.modItem("botania:livingwood_log"), 4), `; `ElfExchangeRecipe("elf_glass", new ItemStack(CoreRecipes.modItem("botania:mana_glass"), 4), new Item`; `ElfExchangeRecipe("elf_quartz", new ItemStack(Items.QUARTZ, 4), new ItemStack(CoreRecipes.modItem("b`
-- `magic/MagicRecipesA.java`: `recipe elven_portal_station`
-
 ## GTODimensions (variable)
 
 - `MiscRecipe.java`: `recipe otherside_scrubber`; `recipe flat_scrubber`; `recipe void_scrubber`
@@ -81,6 +76,10 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/Assembler.java`: `recipe me_energy_access_hatch`; `recipe me_configurable_storage_access_hatch`
 - `classified/AssemblerA.java`: `recipe me_big_storage_access_hatch`
 - `classified/Vanilla.java`: `addUpg(GTAEMachines.ME_IO_STORAGE_ACCESS_HATCH.asItem(), GTOItems.STORAGE_ACCESSOR_REPLACER2.asStack`; `addUpg(GTAEMachines.ME_BIG_STORAGE_ACCESS_HATCH.asItem(), GTOItems.STORAGE_ACCESSOR_REPLACER1.asStac`; `addUpg(GTAEMachines.ME_STORAGE_ACCESS_HATCH.asItem(), GTOItems.STORAGE_ACCESSOR_REPLACER0.asStack())`; `addUpg(GTAEMachines.ME_EXTEND_PATTERN_BUFFER_ULTRA.asItem(), GTOItems.PATTERN_BUFFER_UPGRADER2.asSta`; `addUpg(GTAEMachines.ME_EXTEND_PATTERN_BUFFER.asItem(), GTOItems.PATTERN_BUFFER_UPGRADER1.asStack());`; `addUpg(GTAEMachines.ME_PATTERN_BUFFER.asItem(), GTOItems.PATTERN_BUFFER_UPGRADER0.asStack());`
+
+## the portal machines run the pack's own elven trades, at their native ratios and mana, instead of bulk copies
+
+- `magic/BotaniaRecipes.java`: `ElfExchangeRecipe("colorful_mystical_flower", new ItemStack(CoreRecipes.modItem("botania:fertilizer"`; `ElfExchangeRecipe("elementium_quartz", new ItemStack(CoreRecipes.modItem("botania:quartz_mana"), 8),`; `ElfExchangeRecipe("dragonstone_block", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem_blo`; `ElfExchangeRecipe("dragonstone", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem"), 4), ne`; `ElfExchangeRecipe("pixie_dust", new ItemStack(CoreRecipes.modItem("botania:mana_pearl"), 4), new Ite`; `ElfExchangeRecipe("elementium_block", new ItemStack(CoreRecipes.modItem("botania:manasteel_block"), `; `ElfExchangeRecipe("elementium", new ItemStack(CoreRecipes.modItem("botania:manasteel_ingot"), 8), ne`; `ElfExchangeRecipe("dreamwood", new ItemStack(CoreRecipes.modItem("botania:livingwood"), 4), new Item`; `ElfExchangeRecipe("dreamwood_log", new ItemStack(CoreRecipes.modItem("botania:livingwood_log"), 4), `; `ElfExchangeRecipe("elf_glass", new ItemStack(CoreRecipes.modItem("botania:mana_glass"), 4), new Item`; `ElfExchangeRecipe("elf_quartz", new ItemStack(Items.QUARTZ, 4), new ItemStack(CoreRecipes.modItem("b`
 
 ## addSmoking(String,String) (method)
 
@@ -237,12 +236,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/ArsNouveauRecipes.java`: `recipe standard_laureril_source_jar`; `recipe standard_laureril_source_jar`; `MultiblockImbuementRecipe(5, true, "arseng_me_source_jar", (GTOBlocks.STANDARD_LAURERIL_JAR), new It`
 
-## deferred with Gaia mass production
-
-- `classified/NanitesIntegratedProcessingCenter.java`: `recipe contaminable_runerock_nanites`
-- `magic/BotaniaRecipes.java`: `InfusionManaPoolRecipe("life_essence", GTOItems.UNSTABLE_GAIA_SOUL.asItem(), new ItemStack(CoreRecip`
-- `magic/MagicRecipesA.java`: `recipe alchemy_unstable_gaia_soul`
-
 ## mod ad_astra_rocketed, not in the pack
 
 - `research/ScanningRecipes.java`: `DataScanningManager.registerDataScanning("ad_astra_rocketed:tier_7_rocket", ResearchPoints.of(Resear`; `DataScanningManager.registerDataScanning("ad_astra_rocketed:tier_6_rocket", ResearchPoints.of(Resear`; `DataScanningManager.registerDataScanning("ad_astra_rocketed:tier_5_rocket", ResearchPoints.of(Resear`
@@ -285,10 +278,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `MachineRecipe.java`: `recipe me_disk_storage`
 - `classified/Assembler.java`: `recipe me_storage`
-
-## PHILOSOPHERS_STONE (variable)
-
-- `magic/BotaniaRecipes.java`: `IndustrialAltarRecipe2("transmutation_catalyst", 50000000, new ItemStack(GTOBlocks.TRANSMUTATION_C{.`; `makeKvasirMead .mana(10000000) .ticks(18000) .addInput(ChemicalHelper.getItem(gemFlawless, OriginCor`
 
 ## PLANET_DATA_CHIP (variable)
 
@@ -362,10 +351,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## DIMENSION_SCEPTER (variable)
 
 - `classified/Vanilla.java`: `recipe dimension_scepter`
-
-## ELF_EXCHANGE (variable)
-
-- `magic/MagicRecipesA.java`: `recipe elf_exchange`
 
 ## ENCHANTMENT_ESSENCE (variable)
 
@@ -579,10 +564,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/Vanilla.java`: `recipe satellite_control_center`
 
-## SLOT_ENHANCER (variable)
-
-- `magic/MagicRecipesA.java`: `recipe slot_boosting_items`
-
 ## SMALL_SHUTTLE_MK2 (variable)
 
 - `classified/PrecisionAssembler.java`: `recipe small_shuttle_mk2`
@@ -691,6 +672,10 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/MagicRecipesA.java`: `recipe wreath`
 
+## deferred with Gaia mass production
+
+- `classified/NanitesIntegratedProcessingCenter.java`: `recipe contaminable_runerock_nanites`
+
 ## dyed (variable)
 
 - `classified/AssemblerA.java`: `dyedCables[dye.getId()] = dyed.get();`
@@ -710,6 +695,10 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## getFuel() (method)
 
 - `FuelRecipe.java`: `for (var fuelEntry : FurnaceBlockEntity.getFuel().entrySet()) {...}`
+
+## makeKvasirMead (variable)
+
+- `magic/BotaniaRecipes.java`: `makeKvasirMead .mana(10000000) .ticks(18000) .addInput(ChemicalHelper.getItem(gemFlawless, OriginCor`
 
 ## mod apotheosis, integration deferred
 

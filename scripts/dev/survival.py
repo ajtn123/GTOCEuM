@@ -153,9 +153,27 @@ def build(dev=False):
         graph['craftingYields'][fill] = 1
         # A Wither Aconite drains the star it is fed. Gaia II drops the tablet for a player who drank from the horn.
         source('wither_aconite', ['masterfulbotany:faded_nether_star'], 'masterfulbotany:wither_aconite', MC + 'nether_star')
-        source('gaia_guardian_ii', ['masterfulbotany:fimbultyr_tablet'], OW, 'masterfulbotany:gjallar_horn_full',
+        source('gaia_guardian_ii', ['masterfulbotany:fimbultyr_tablet', 'botania:dice'], OW, 'masterfulbotany:gjallar_horn_full',
                'botania:gaia_ingot', MC + 'beacon', MC + 'iron_block', 'botania:gaia_pylon', MC + 'diamond_sword',
                MC + 'diamond_chestplate')
+        # The way into Alfheim. The export has no smithing, dice or rune rituals.
+        source('dice_of_fate', group('botania:', 'king_key flugel_eye infinite_fruit thor_ring odin_ring loki_ring'),
+               'botania:dice')
+        holders = ['masterfulbotany:rune_holder', 'masterfulbotany:central_rune_holder', 'source/botania_mana']
+        source('kvasir_ritual', ['masterfulbotany:kvasir_blood'], *holders, 'masterfulbotany:fimbultyr_tablet',
+               'botania:ender_dagger', 'masterfulbotany:alfsteel_nugget', 'botania:vial', 'botania:rune_fire',
+               'botania:rune_summer', 'masterfulbotany:helheim_rune', 'masterfulbotany:midgard_rune')
+        source('mjoellnir_ritual', ['masterfulbotany:mjoellnir'], *holders, 'masterfulbotany:fimbultyr_tablet',
+               MC + 'polished_andesite', MC + 'gold_ingot', 'botania:golden_seeds', 'botania:red_string',
+               'botania:tiny_planet', *group('botania:', 'rune_air rune_earth rune_pride rune_wrath'),
+               *group('masterfulbotany:', 'asgard_rune joetunheim_rune nidavellir_rune'))
+        if 'extrabotany:hero_medal' in graph['items']:
+            for made, template, base in (('gaia_hammer', 'botania:gaia_ingot', 'extrabotany:terrasteel_hammer'),
+                                         ('excalibur', 'botania:dreamwood_twig', 'botania:terra_sword'),
+                                         ('achilles_shield', 'extrabotany:orichalcos_ingot', 'extrabotany:terrasteel_shield')):
+                source('smith_' + made, ['extrabotany:' + made], template, base, 'extrabotany:hero_medal')
+            # One prize in 189. Hero Medals buy the bags by the fifty.
+            source('open_vier_bag', ['extrabotany:void_archives'], 'extrabotany:vier_reward_bag')
     for name in ('water', 'lava'):
         source(name, ['fluid/' + MC + name, MC + name + '_bucket'], OW, MC + 'bucket')
     source('portal', [MC + 'obsidian'], MC + 'diamond_pickaxe', 'fluid/minecraft:water', 'fluid/minecraft:lava')
@@ -677,7 +695,21 @@ def verify(graph):
                 'the_universe enriched_naquadah_trinium_europium_duranide ruthenium_trinium_americium_neutronate '
                 'black_eye nether_eye old_eye rogue_eye cursed_eye guardian_eye magical_eye').split()], completed)
         if {'ars_nouveau:source_jar', 'extrabotany:spirit_fuel', 'masterfulbotany:mana_infuser'} <= graph['items']:
-            require_keys('Magic inputs', [key for key in MAGIC if key != CORE + 'unstable_gaia_soul'], base)
+            require_keys('Magic inputs', MAGIC, base)
+            # The machines only multiply Gaia Spirits. The first ones come from the Guardian.
+            unfought, _ = solve(dict(graph, sources={name: event for name, event in graph['sources'].items()
+                                                     if name != 'gaia_guardian'}))
+            if 'botania:life_essence' in unfought:
+                raise ValueError('Gaia Spirits have a route without the Guardian of Gaia')
+            require_keys('Gaia mass production', ['alchemy_cauldron/alchemy_unstable_gaia_soul', 'mana_pool/life_essence',
+                         'mana_infuser/life_essence'], completed)
+            require_keys('Elven portal machines', group(CORE, 'elven_portal elf_exchange philosophers_stone '
+                         'slot_enhancer transmutation_catalyst'), base)
+            require_keys('Alfheim entry', ['masterfulbotany:kvasir_mead', 'masterfulbotany:mjoellnir']
+                         + group('botania:', 'king_key flugel_eye infinite_fruit thor_ring odin_ring loki_ring')
+                         + group('extrabotany:', 'excalibur failnaught rhein_hammer achilles_shield void_archives'), base)
+            require_keys('Elven trades', ['elven_portal/botania/elven_trade/elementium', 'elven_portal/pandoras_box',
+                         'elven_portal/eins', 'elven_portal/philosophers_stone'], completed)
             require_keys('Larger mana machines', group(CORE, 'mana_alloy_blast_smelter rune_engraving_chamber '
                          'large_alchemical_device base_mana_distributor advanced_mana_distributor mana_greenhouse '
                          'mana_garden super_mana_tank celestial_condenser lv_mana_extract_hatch luv_mana_extract_hatch '
@@ -786,7 +818,7 @@ def verify(graph):
         record['milestones'].append(dict(name=name, ceiling=tier, magic=magic, targets=items,
                 operations=len(costs['batches']), expectedYields=len(costs['stochastic']),
                 **{k: costs[k] for k in ('baseEU', 'baseTicks', 'peakStartupEU', 'furnaceTicks', 'crystalAssemblerAE')}))
-    # Only the final scenario has unrestricted throughput and the nine deferred magic inputs.
+    # Only the final scenario has unrestricted throughput.
     require_keys('Assembly line', assemblies, done)
     require_keys('Native assembly line', (p for p in jobs if p.startswith('gtceu:assembly_line/')), done)
     require_keys('Assembly bootstrap', ['assembler/upgrade_zpm_scanner', 'assembler/upgrade_uv_scanner',
@@ -824,7 +856,7 @@ def main():
     parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--check', action='store_true', help='Verify both scenarios and milestone quantities')
     parser.add_argument('--json', action='store_true', help='Emit a machine-readable milestone report with --check')
-    parser.add_argument('--magic', action='store_true', help='Supply only the nine deferred magic inputs')
+    parser.add_argument('--magic', action='store_true', help='Supply the nine original magic inputs')
     parser.add_argument('--tier', choices=TIERS)
     parser.add_argument('--bill', type=int)
     parser.add_argument('targets', nargs='*')

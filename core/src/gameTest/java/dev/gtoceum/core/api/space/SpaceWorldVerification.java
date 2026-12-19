@@ -51,6 +51,8 @@ public final class SpaceWorldVerification {
                     return;
                 }
                 server.submit(() -> dev.gtoceum.core.TransportWorldTest.check(server.overworld())).join();
+                if (net.neoforged.fml.ModList.get().isLoaded("masterfulbotany"))
+                    server.submit(() -> dev.gtoceum.core.integration.magic.AlfheimTest.worlds(server)).join();
                 var earlyStorage = EarlyStorageTest.prepare(server);
                 server.submit(() -> FactoryRestart.place(server.overworld())).join();
                 server.submit(() -> new dev.gtoceum.core.api.pattern.FactoryLines(server.overworld()).check()).join();

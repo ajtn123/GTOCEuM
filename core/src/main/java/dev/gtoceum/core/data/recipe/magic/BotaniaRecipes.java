@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 68 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 59 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -429,6 +429,7 @@ public final class BotaniaRecipes {
             InfusionManaPoolRecipe("infused_gold", Items.GOLD_INGOT, new ItemStack(ChemicalHelper.getItem(ingot, InfusedGold)), 8000, null, null);
             InfusionManaPoolRecipe("original_bronze_dust", ChemicalHelper.getItem(ingot, Bronze), new ItemStack(ChemicalHelper.getItem(ingot, OriginalBronze)), 6000, null, null);
 
+            InfusionManaPoolRecipe("life_essence", GTOItems.UNSTABLE_GAIA_SOUL.asItem(), new ItemStack(CoreRecipes.modItem("botania:life_essence")), 500000, ChemicalHelper.getItem(block, Gaia), null);
 
             InfusionManaPoolRecipe("mana_powder_dust", TagUtils.createCItemTag("dusts"), new ItemStack(CoreRecipes.modItem("botania:mana_powder")), 20, null, null);
             InfusionManaPoolRecipe("mana_powder_dye", Tags.Items.DYES, new ItemStack(CoreRecipes.modItem("botania:mana_powder")), 20, null, null);
@@ -493,6 +494,7 @@ public final class BotaniaRecipes {
             IndustrialAltarRecipe2("runerock_block", 1000000, ChemicalHelper.get(block, Runerock, 8), new Item[] { CoreRecipes.modItem("botania:rune_earth"), CoreRecipes.modItem("botania:rune_air"), CoreRecipes.modItem("botania:rune_fire"), CoreRecipes.modItem("botania:rune_water"), CoreRecipes.modItem("botania:rune_spring"), CoreRecipes.modItem("botania:rune_summer"), CoreRecipes.modItem("botania:rune_autumn"), CoreRecipes.modItem("botania:rune_winter"), CoreRecipes.modItem("botania:rune_mana"), CoreRecipes.modItem("botania:rune_lust"), CoreRecipes.modItem("botania:rune_gluttony"), CoreRecipes.modItem("botania:rune_greed"), CoreRecipes.modItem("botania:rune_sloth"), CoreRecipes.modItem("botania:rune_wrath"), CoreRecipes.modItem("botania:rune_envy"), CoreRecipes.modItem("botania:rune_pride"), });
             IndustrialAltarRecipe2("runerock_block_plas", 1000000, ChemicalHelper.get(block, Runerock, 16), new Item[] { CoreRecipes.modItem("masterfulbotany:asgard_rune"), CoreRecipes.modItem("masterfulbotany:vanaheim_rune"), CoreRecipes.modItem("masterfulbotany:alfheim_rune"), CoreRecipes.modItem("masterfulbotany:midgard_rune"), CoreRecipes.modItem("masterfulbotany:joetunheim_rune"), CoreRecipes.modItem("masterfulbotany:muspelheim_rune"), CoreRecipes.modItem("masterfulbotany:niflheim_rune"), CoreRecipes.modItem("masterfulbotany:nidavellir_rune"), CoreRecipes.modItem("masterfulbotany:helheim_rune") });
 
+            IndustrialAltarRecipe2("transmutation_catalyst", 50000000, new ItemStack(GTOBlocks.TRANSMUTATION_CATALYST), new Item[] { GTOItems.PHILOSOPHERS_STONE.asItem(), GTOItems.PHILOSOPHERS_STONE.asItem(), GTOItems.PHILOSOPHERS_STONE.asItem(), GTOItems.PHILOSOPHERS_STONE.asItem(), GTOItems.PHILOSOPHERS_STONE.asItem(), GTOItems.PHILOSOPHERS_STONE.asItem() });
         }
 
         // 花药台（工业祭坛 2/3/4/5 号电路）
@@ -692,8 +694,15 @@ public final class BotaniaRecipes {
 
             // 精灵门：兑换袋 / 贤者之石
             {
+                ElfExchangeRecipe(1, "pandoras_box", 20000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal"), 2), new ItemStack(CoreRecipes.modItem("extrabotany:pandoras_box")));
+                ElfExchangeRecipe(2, "nine_and_three_quarters", 10000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal")), new ItemStack(CoreRecipes.modItem("extrabotany:nine_and_three_quarters_reward_bag"), 40));
                 // 价值 4000 100 1 10 80 80(大概？)
+                ElfExchangeRecipe(3, "eins", 2000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal")), new ItemStack(CoreRecipes.modItem("extrabotany:eins_reward_bag"), 4000));
+                ElfExchangeRecipe(4, "zwei", 4000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal")), new ItemStack(CoreRecipes.modItem("extrabotany:zwei_reward_bag"), 400));
+                ElfExchangeRecipe(5, "drei", 6000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal")), new ItemStack(CoreRecipes.modItem("extrabotany:drei_reward_bag"), 50));
+                ElfExchangeRecipe(6, "vier", 6000, 100, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal")), new ItemStack(CoreRecipes.modItem("extrabotany:vier_reward_bag"), 50));
 
+                ElfExchangeRecipe(7, "philosophers_stone", 20000, 600, new ItemStack(CoreRecipes.modItem("extrabotany:hero_medal"), 32), new ItemStack(GTOItems.PHILOSOPHERS_STONE.asItem()));
             }
         }
     }
@@ -704,7 +713,29 @@ public final class BotaniaRecipes {
 
 
 
+    private static void ElfExchangeRecipe(
+                                          int circuitMeta,
+                                          String id,
+                                          int mana,
+                                          int duration,
+                                          ItemStack input,
+                                          ItemStack output) {
+        var build = ELVEN_PORTAL_RECIPES.recipeBuilder(CoreRecipes.id(id));
+        if (circuitMeta != 0) build.circuitMeta(circuitMeta);
+        build
+                .inputItems(input)
+                .outputItems(output)
+                .duration(duration)
+                .MANAt(mana)
+                .save(CoreRecipes.output());
+    }
 
+    private static void ElfExchangeRecipe(
+                                          String id,
+                                          ItemStack input,
+                                          ItemStack output) {
+        ElfExchangeRecipe(0, id, 8, 10, input, output);
+    }
 
     private static void InfusionManaPoolRecipe(
                                                String id,

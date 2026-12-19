@@ -89,6 +89,8 @@ public final class GtoceumCore {
         GTOMachines.init();
         dev.gtoceum.core.common.data.machines.MagicPorts.init(modBus);
         dev.gtoceum.core.common.data.machines.MagicMultiblocks.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("masterfulbotany"))
+            dev.gtoceum.core.integration.magic.AlfheimEntry.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         FusionReactorMachine.registerFusionTier(GTValues.UHV, "MKIV");
         FusionReactorMachine.registerFusionTier(GTValues.UEV, "MKV");
         dev.gtoceum.core.common.data.AdvancedParallelHatches.init();

@@ -15,7 +15,7 @@ import dev.gtoceum.core.integration.magic.BotaniaHatches;
 import net.neoforged.fml.ModList;
 
 /** A single block that runs one Botania or Ars Nouveau crafting station's recipes on mana alone. */
-public final class ManaStationMachine extends SimpleTieredMachine {
+public class ManaStationMachine extends SimpleTieredMachine {
     public ManaStationMachine(BlockEntityCreationInfo info, int tier) {
         super(info, tier, level -> 16_000);
         if (energyContainer instanceof NotifiableEnergyContainer energy) energy.setSideInputCondition(side -> false);
