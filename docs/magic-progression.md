@@ -1,6 +1,6 @@
 # Magic progression baseline
 
-Botania Revived 3.0.3, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them or enter Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
+Botania Revived 3.0.3, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them. The dedicated server check enters and leaves Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
 
 ## Mana and Source infrastructure
 
@@ -47,7 +47,7 @@ Neither compact magic controller accepts the Overclock or Acceleration Hatch. Be
 
 ## Elven trade and the first Gaia spirits
 
-Open the native gateway with a Wand of the Forest, two Natura Pylons and mana pools. Trade through the gate for Elementium, Dragonstone and Pixie Dust. Throwing items through the gate does not take the player to Alfheim or bypass its future entry checks. Extra Botany's pedestal smashes Gilded Potatoes and Spirit Fuel; Nightmare Fuel left on a pedestal turns into Spirit Fuel after 6,000 daytime ticks. Native recipes remain intact.
+Open the native gateway with a Wand of the Forest, two Natura Pylons and mana pools. Trade through the gate for Elementium, Dragonstone and Pixie Dust. Throwing items through the gate does not take the player to Alfheim or bypass its [entry checks](#entering-alfheim). Extra Botany's pedestal smashes Gilded Potatoes and Spirit Fuel; Nightmare Fuel left on a pedestal turns into Spirit Fuel after 6,000 daytime ticks. Native recipes remain intact.
 
 ### Industrial Altar automation
 
@@ -125,10 +125,10 @@ These keep GTOCore's structures. Their controllers, casings and hatches are made
 
 - The **Mana Alloy Blast Smelter** runs Alloy Blast Smelter recipes on EU in half the time, up to 16 in parallel. It also uses 2^(machine tier) mana per tick. After every minute of work it asks for one basic rune by redstone signal (1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter). Each rune not supplied within ten seconds multiplies mana use by four until one is.
 - The **Rune Engraving Chamber** copies any of the sixteen Botania runes or nine realm runes: one Livingrock, Animium and Well of Wisdom water make nine, and the original is not consumed.
-- The **Large Alchemical Device** runs every Alchemy Cauldron recipe without outside heat and takes a Parallel Hatch. It needs 40% of the time, or 1% with its extension module, and the same total mana: the mana of each tick rises as the recipe shortens, rounded up. Upstream keeps the mana per tick, which would make the recipes cheaper. The extension's Transmutation Catalyst needs a Philosopher's Stone, so it waits for the Stage 5 portal trades.
+- The **Large Alchemical Device** runs every Alchemy Cauldron recipe without outside heat and takes a Parallel Hatch. It needs 40% of the time, or 1% with its extension module, and the same total mana: the mana of each tick rises as the recipe shortens, rounded up. Upstream keeps the mana per tick, which would make the recipes cheaper. The extension's Transmutation Catalyst needs Philosopher's Stones from the [Hero Medal trades](#elven-portal-station-and-elf-exchange).
 - **Mana Distributors** supply the nearest mana hatches and stations in loaded chunks from their own Mana Input or Extract Hatches: 16 within 32 blocks, or 64 within 128. GTOLib's distributor is private, so this one follows its tooltips.
 - A **Mana Extract Hatch** (LV–LuV recipes) draws mana or Source from the pool, jar or tank in front of it, up to four times its tier's voltage each tick. The **Super Mana Tank** stores a 64-bit amount, keeps it as an item, accepts Botania mana and Source, and fills the mana and Source users around it.
-- Single-block **stations** run the Pure Daisy, Mana Pool, Petal Apothecary, Runic Altar, Terrestrial Agglomeration Plate, Pedestal, Imbuement Chamber and Enchanting Apparatus recipes on mana alone. They do not overclock. The native blocks keep their own recipes, and the GregTech ones are parallel routes at GTOCore's costs. The elven portal station waits for the GT portal.
+- Single-block **stations** run the Pure Daisy, Mana Pool, Petal Apothecary, Runic Altar, Terrestrial Agglomeration Plate, Pedestal, Imbuement Chamber and Enchanting Apparatus recipes on mana alone. They do not overclock. The native blocks keep their own recipes, and the GregTech ones are parallel routes at GTOCore's costs. The [Elven Portal Station](#elven-portal-station-and-elf-exchange) trades with the elves.
 - The **Mana Greenhouse** runs GregTech Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches shorten the recipe at the same total cost. It holds no EU, so nothing can be drawn back out.
 - The **Mana Garden** makes eight times a generating flower's native mana for 120 EU/t. It takes a Parallel Hatch and does not overclock. These are GTOCore's numbers, kept by decision. Some recipes return more than their EU: 1,000 mB of lava makes 144,000 mana for 108,000 EU, and a cake 56,000 mana for 8,400 EU. Every recipe burns an item or fluid, and only the LV and MV absorbers turn mana back into EU, at 32 and 128 EU/t. Its Endoflames burn every boiler fuel at 12 mana/t, for less mana than the EU they cost.
 - The **Celestial Condenser** gathers sunlight by day, moonlight by night and void flux in the End under an open sky, twice as fast in Alfheim, and spends it on Astral Silver, Helio Coal, Ender Diamond, Nether Stars and the Solaris Lens. Upstream also charges Mana Tablets in it; that would make mana from nothing, so it is left out.
@@ -139,26 +139,43 @@ Upstream's recipe costs are kept as they are. Some Mana Infuser and Industrial A
 
 The leyline refining line now runs its simple and standard branches, with the catalyst recycling recipes. Its coarse grinding needs an electric crusher, so GTOCore's **Large Crusher** is ported with GregTech's ordinary parallel and overclocking rules. The boost branch needs the Resonance Flower, which is not ported.
 
+## Gaia Spirits in bulk
+
+The first Gaia Spirits come only from the Guardian of Gaia. Every player who damages it receives their own spirits. The audit fails if any route makes spirits without that fight.
+
+An Imbuement Chamber puts spirits into a **Gaia Core**. The Alchemy Cauldron turns the core into an **Unstable Gaia Soul** at 1,600 K, which needs molten metal in an Advanced Heat Hatch, Gaia Solvent, Pixie Dust and a Gaia Pylon with a 5% chance to be consumed. A Mana Pool Station or Mana Infuser then turns the soul into spirits.
+
+## Elven Portal Station and Elf Exchange
+
+- The **Elven Portal Station** (assembled at IV) runs the pack's own elven trades. The server derives them from Botania's recipes at load, so data packs change both. Each trade costs 500 mana, as in the native portal. Return trades are left out, along with the trades that GTOCore adds only to its machine.
+- With circuits 1–7, the elves also take **Hero Medals** for Pandora's Boxes, reward bags and the **Philosopher's Stone**. These are GTOCore's trades and costs. The station's output holds one stack, so the larger bag batches need the Elf Exchange.
+- The **Elf Exchange** runs the same trades in parallel with GTOCore's structure. In the Nether, with circuit 1 or 2, it barters gold with Piglins from the vanilla loot table at 1,200 mana per ingot. Circuit 2 turns away enchanted and other special items.
+- The Philosopher's Stone makes the Transmutation Catalyst and the **slot enhancer**. The enhancer adds a charm, necklace or ring slot for 2,000 experience points per slot the player already has. Upstream's fourth kind, a separate band slot, has no counterpart in this pack.
+
+## Entering Alfheim
+
+A player needs the knowledge from the **Mead of Kvasir** every time. The first time, they must also carry or wear all twelve relics: the six from the Dice of Fate, Mjöllnir, Excalibur, Failnaught, the Rhein Hammer, the Achilles Shield and the Void Archives. The same check covers the native gateway, the Elven Portal Station and other teleports. Creative players and spectators pass freely. Turning off Masterful Botany's `lockAlfheim` leaves only that mod's own checks on the native gateway and other teleports; the station still checks both. Turning off `enableAlfheim` closes the gates. No mixin is involved.
+
+An Elven Portal Station in place of the core of Botania's portal frame also opens a gate. Opening costs **200,000 mana** and each tick another **500**. The station counts its own buffer and the pools under Natura Pylons within five blocks together, and takes the whole cost or nothing. Switched off, it uses no mana. Sneak and use an empty hand to read its state. Standing in the gate for six seconds travels once. The way back returns the player to where they stood, or to the top of the frame if that spot is blocked or has lost its floor.
+
+`verify-pack alfheim_gate`, `alfheim_entry`, `elven_trades` and `gaia_guardian` cover the mana accounts, the checks, the trades and the loot of several players. `verify-space` makes the real round trip and barters in the Nether, since the GameTest server has no Alfheim.
+
 ### Left out on purpose
 
-- **Stage 5:** the Transmutation Catalyst and slot enhancer, which need a Philosopher's Stone, the elven portal station, Elf Exchange and its reward bags, Unstable Gaia Soul and the mass production of Gaia Spirits.
+- **Mana pipes**, by decision. Sparks, spreaders and Mana Distributors cover the same job.
 - **Stage 6:** Laureril mana pools and source jars.
 - **Replaced in this pack:** wireless, amplifier and ME mana hatches (use Mana Distributors and the [ME mana key](#ae2-mana-storage-and-processing)), the mana-powered assemblers, the Mana Heater (molten metal in an Advanced Heat Hatch) and the older Tesseract Generator.
 - **Other systems:** the Resonance Flower and its boost line, the Celestial Spire, the Primordial Reconstructor, Star Stone, the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie, the Manasteel wing, and the recipes that use Apotheosis gems, affixes or enchantment essences. Those include the three Hero fluids and the Alchemy Cauldron's Hero Medal; Extra Botany still gives the medal. Without the essences, one JSON recipe makes Heretical Mechanical Casings from enchanted books.
 - **Native recipes:** GTOCore's additions to Botania's and Ars Nouveau's own crafting blocks. Those mods keep their recipes as shipped, apart from the two native routes described above.
 - **Upstream's stopgap recipes** for ZPM and higher mana hatches, which need an item that is not ported.
 
-### Open decisions
-
-- **Mana pipes.** Upstream has six tiers (`ManaPipeType`). Sparks, spreaders and Mana Distributors cover the same job, and the pipes would need their own network code.
-
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. Eight now have modeled routes with no grants: Terrasteel, Well of Wisdom water, Laureril, Gaia Spirits, Photonium, Shadowium, Alfsteel and Source Energy Catalyst Crystal. Only the Stage 5 Unstable Gaia Soul remains a scenario grant. The stable no-grant audit reaches 206 of 359 core assembly jobs, 152 research nodes and 116 scan targets. The diagnostic scenario still reaches all 359 assemblies and 153 nodes and scan targets. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 359 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |
-| `gtoceum_core:unstable_gaia_soul` | Alchemy Cauldron (`MagicRecipesA.alchemy_unstable_gaia_soul`). First Gaia spirits must still come from the Guardian. |
+| `gtoceum_core:unstable_gaia_soul` | Reachable in the [Alchemy Cauldron](#gaia-spirits-in-bulk) with Guardian spirits. |
 | `fluid/gtoceum_core:the_water_from_the_well_of_wisdom` | Native Mana Pool infusion creates the Gjallar Horn. Place it in a mana-fed Yggdrasil Branch, then use an LV Extractor to obtain 250 mB and recover the empty horn. `well_of_wisdom` GameTests the filling and extraction. |
 | `gtoceum_core:laureril_ingot` | Reachable through the [Large Perfusion Device](#laureril-and-well-of-wisdom); GregTech can then turn the ingot into a rod. |
 | `botania:life_essence` | Defeat the native Gaia Guardian at a beacon with four Gaia Pylons, using Terrasteel to start the fight. The audit models that encounter; there is no GT recipe for the first spirits. |

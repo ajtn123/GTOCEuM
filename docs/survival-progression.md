@@ -46,7 +46,7 @@ Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stella
 | ZPM | Run the HPCA, optical link and data center. | ZPM motor, computing and cooling parts, optical pipe, both hatches, HSS-S glass, MK II crystal, sampling station and holder. |
 | UV | Upgrade a pair of ZPM scanners to unlock wetware. Build an orbital materials factory with a tier 6 drive in the Rocket Assembler. Set up the station in Earth orbit. | UV motor, elevator controller and Orbital Fine Materials Factory. The factory must also work as a first acquisition with every elevator source removed. |
 | First elevator | Install one controller, 18 mechanical casings, four internal supports, a module base, a power module and two hatches. | One UHV motor, HV input bus, UV energy hatch and 256 spools in the bus. The cable stock remains in place during operation. |
-| UHV | Upgrade two UV scanners with UHV equipment. | UHV scanner, MK III crystal, UHV fusion and Stellar Forge. This and subsequent checks allow the deferred magic inputs below. |
+| UHV | Upgrade two UV scanners with UHV equipment. | UHV scanner, MK III crystal, UHV fusion and Stellar Forge. This and subsequent checks use the diagnostic magic scenario below. |
 | UEV through OpV | Progress through the motor tiers and unlock higher computation. | One motor at each tier, MK IV at UIV, MK V at OpV, UEV fusion and the Gravity Bending Device. |
 | Cosmic | Supply high-current hatches and complete both assembly lines. | MAX motor, Eye of Harmony and Hyperdimensional Drone. Some demands exceed one MAX amp. |
 
@@ -56,7 +56,7 @@ The [first-cell world test](core-ae.md#verification-and-limits) runs independent
 
 The [survival audit](../scripts/dev/survival.py) starts with access to the Overworld. World actions require their listed tools, dimensions and supplies. The server exports actual ore drops, positive bedrock fluids, scanner rewards, crystal capacities, machine hosts and condition values. First acquisition requires all ingredient groups, a compatible machine, power, an accessible environment, research prerequisites and the required recording carrier. Unavailable cycles cannot seed themselves. Personal rewards are optional.
 
-The stable graph reaches 206 of 359 assemblies, 152 research nodes and 116 scan targets with no grants. All 26 installed surface and orbit records have a route. The development profile adds Mars for 27. The [Botania and GregTech magic chain](magic-progression.md#laureril-and-well-of-wisdom) now supplies eight of the original nine scenario inputs; only the Unstable Gaia Soul still lacks a route. Both profiles also reach LV/MV Mana and Source Hatches, ULV–MV Mana Generators, the LV Primitive Magic Energy absorber and the [larger mana machines](magic-progression.md#larger-mana-machines) without grants. The in-memory magic scenario reaches all 359 assemblies and all 153 technologies and scan targets on both profiles. A scan discount can arrive after the first unlock if the team can already afford the full computation cost.
+The stable graph reaches all 359 assemblies, 153 research nodes and 153 scan targets with no grants. All 26 installed surface and orbit records have a route. The development profile adds Mars for 27. The [Botania and GregTech magic chain](magic-progression.md#laureril-and-well-of-wisdom) now supplies all nine original scenario inputs. The check also requires the twelve relics and the mead that open [Alfheim](magic-progression.md#entering-alfheim), and fails if Gaia Spirits have a route without the Guardian. Both profiles also reach LV/MV Mana and Source Hatches, ULV–MV Mana Generators, the LV Primitive Magic Energy absorber and the [larger mana machines](magic-progression.md#larger-mana-machines) without grants. The in-memory magic scenario reaches the same totals on both profiles. A scan discount can arrive after the first unlock if the team can already afford the full computation cost.
 
 For a material breakdown, run `python scripts/dev/survival.py --bill 256 nanotube_spool`. Each bill rounds up whole operations, shares co-products and reserves reusable tools. It expands the selected inputs to gathering or scenario sources. The milestone targets include specified machines and equipment. Additional host machinery, networks and dimension access are checked separately and are not charged to each bill. Results use base machine ticks, nominal energy and mean random yields. They do not predict elapsed time, storage sizing, tool wear, trip count or the cheapest build.
 
@@ -64,12 +64,12 @@ The checks use item and fluid IDs. Components, placement space, player travel, h
 
 ### Remaining core recipe routes
 
-After the magic scenario the report classifies 320 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
+The report classifies 105 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
 
 | Jobs | Reason |
 | ---: | --- |
-| 189 | [Other magic resources](magic-progression.md#other-magic-jobs), including rotor electrolytes, special lenses, glass and metals. These include 14 disposable tool alternatives using molten Gaiasteel or Orichalcos. |
-| 115 | Raw ore variants with no demonstrated source for that exact form. An available refined metal does not establish a raw ore drop. |
+| 1 | The Magebloom mesh, whose carbon fiber has no source in GTOCore either. Nothing uses the mesh. |
+| 88 | Raw ore variants with no demonstrated source for that exact form. An available refined metal does not establish a raw ore drop. |
 | 7 | Command-block derivatives requiring operator items. |
 | 2 | No verified repeatable source for the villager spawn egg and Zero Point Module fragments used by these jobs. |
 | 6 | Four doped diamond seeds and two curved-plate routes without an initial doped gem or special beryllium alloy. |
