@@ -4,11 +4,13 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+The [behavior audit](behavior-audit.md) links machine decisions, item interactions and pre-unlock research checks. The [extended factory run](factory-audit.md#sustained-load) covers a 12,000-tick optical network, eight paid Eye of Harmony batches and a separate 128-batch supply model. The [meteorite review](balance-review.md#meteorites-and-material-loops) records which materials can appear before landing.
+
 The [balance changes](balance-review.md) move four Botania creative recipes to MAX, enforce the superconductor finishing routes, remove three duplicate orbital recipes and restore five space research checks. The Really Max Battery alternate and independent planet surveys remain available.
 
 The [factory replay](factory-audit.md) passes 24 checkpoints without grants in both profiles. It carries material balances, reusable equipment and unlocks into subsequent builds. The [balance review](factory-audit.md#balance-decisions-for-review) covers early steam capacity, LV copper tooling, ME storage and bridge timing, elevator commissioning and endgame throughput.
 
-Both pack profiles ship [Better P2P](forks/better-p2p.md) and [Ars Meteorites](forks/ars-meteorites.md). The survival audit reaches the Advanced Memory Card and Conjure Meteorites tablet. The stone and obsidian palettes survive reload. Two clients each linked and named an independent pair of ME tunnels on the stable server.
+Both pack profiles ship [Better P2P](forks/better-p2p.md) and [Ars Meteorites](forks/ars-meteorites.md). The survival audit reaches the Advanced Memory Card and Conjure Meteorites tablet. The ritual and natural Saturn Ring generation share 47 palettes on stable and 49 on development. Both totals survive reload. Two clients each linked and named an independent pair of ME tunnels on the stable server.
 
 Standalone core and both staged profiles passed 166 GameTests each. The stable and Stellaris 2.1 profiles retained 11,885 and 11,888 recipe IDs across reload. The [survival audit](survival-progression.md#remaining-core-recipe-routes) now requires all nine normal production routes. The [Eye of Harmony](core-port.md#eye-of-harmony) runs the loaded Overworld simulation with ME buffers and a formed storage array. The dedicated worlds on seeds 271828 and 314159 produced oxygen from natural water, mined lunar ore and passed factory restart checks. Both clients completed a [tier 1 round trip](survival-progression.md#first-moon-round-trip) at full health.
 
