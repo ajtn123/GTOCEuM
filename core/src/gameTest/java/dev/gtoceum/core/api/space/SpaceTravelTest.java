@@ -3,6 +3,12 @@ package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
+import com.gregtechceu.gtceu.common.machine.trait.ProgrammableCircuitSlotTrait;
+import net.minecraft.world.level.block.BucketPickup;
+import net.minecraft.world.item.Items;
+import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 import com.gregtechceu.gtceu.common.data.GTItemModules;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -33,9 +39,13 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import org.exodusstudio.stellaris.common.data.Planet;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
+import org.exodusstudio.stellaris.common.fluid.FluidUtil;
 import org.exodusstudio.stellaris.common.modules.Modules;
 import org.exodusstudio.stellaris.common.modules.rocket.RocketModule;
 import org.exodusstudio.stellaris.common.modules.rocket.RocketModules;
+import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModules;
+import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
+import org.exodusstudio.stellaris.common.registries.ModulesRegistry;
 import org.exodusstudio.stellaris.common.utils.TeleportUtil;
 
 import java.util.List;
@@ -43,7 +53,6 @@ import java.util.UUID;
 
 final class SpaceTravelTest {
     static void flight(ServerLevel earth, ServerLevel moon) {
-        verifySuit(earth);
         checkShelter(earth.getServer().getLevel(SpaceBody.SATURN_RING.surface()));
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Space-Pilot"));
         var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), earth);
@@ -160,7 +169,71 @@ final class SpaceTravelTest {
         return occupant.warning;
     }
 
-    private static void verifySuit(ServerLevel level) {
+    private static final BlockPos WORKSHOP = new BlockPos(6, 250, 6);
+
+    static void placeWorkshop(ServerLevel level) {
+        level.setBlockAndUpdate(WORKSHOP, GTMachines.ELECTROLYZER[GTValues.MV].get().getBlock().defaultBlockState());
+        level.setBlockAndUpdate(WORKSHOP.east(2), GTMachines.MIXER[GTValues.MV].get().getBlock().defaultBlockState());
+    }
+
+    // Use natural water in this disposable Overworld. The workshop, power and empty buckets are fixtures.
+    private static FluidStack produceOxygen(ServerLevel level, ServerPlayer player, net.minecraft.world.level.material.Fluid oxygen) {
+        var spawn = level.getRespawnData().pos();
+        int buckets = 0;
+        search:
+        for (int r = 0; r <= 10; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+            if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+            var chunk = level.getChunk((spawn.getX() >> 4) + dx, (spawn.getZ() >> 4) + dz);
+            var sections = chunk.getSections();
+            for (int i = sections.length - 1; i >= 0; i--) {
+                var section = sections[i];
+                if (!section.maybeHas(s -> s.is(Blocks.WATER))) continue;
+                for (int n = 0; n < 4096; n++) {
+                    var state = section.getBlockState(n & 15, n >> 8, n >> 4 & 15);
+                    if (!state.is(Blocks.WATER) || !state.getFluidState().isSource()) continue;
+                    var at = chunk.getPos().getBlockAt(n & 15, (chunk.getSectionYFromSectionIndex(i) << 4) + (n >> 8), n >> 4 & 15);
+                    if (((BucketPickup) state.getBlock()).pickupBlock(player, level, at, state).is(Items.WATER_BUCKET)
+                            && ++buckets == 2) break search;
+                }
+            }
+        }
+        if (buckets != 2) throw new IllegalStateException("No two natural water sources near spawn");
+        var splitter = (WorkableTieredMachine) MetaMachine.getMachine(level, WORKSHOP);
+        var mixer = (WorkableTieredMachine) MetaMachine.getMachine(level, WORKSHOP.east(2));
+        mixer.getTrait(ProgrammableCircuitSlotTrait.class).setCurrentCircuit(1);
+        if (splitter.importFluids.fill(GTMaterials.Water.getFluid(1000 * buckets), EXECUTE) != 2000)
+            throw new IllegalStateException("Water import failed");
+        runBatches(splitter, GTMaterials.Oxygen.getFluid(2000));
+        var gas = splitter.exportFluids.drain(GTMaterials.Oxygen.getFluid(2000), EXECUTE);
+        if (mixer.importFluids.fill(gas, EXECUTE) != 2000) throw new IllegalStateException("Oxygen transfer failed");
+        var breathable = new net.neoforged.neoforge.fluids.FluidStack(oxygen, 2000);
+        runBatches(mixer, breathable);
+        var output = mixer.exportFluids.drain(breathable, EXECUTE);
+        if (output.getAmount() != 2000) throw new IllegalStateException("Life support output missing");
+        GtoceumCore.LOGGER.info("Two natural water buckets yielded 2000 mB of life support oxygen");
+        return FluidStack.create(output.getFluid(), output.getAmount());
+    }
+
+    private static void runBatches(WorkableTieredMachine machine, net.neoforged.neoforge.fluids.FluidStack target) {
+        var logic = machine.getRecipeLogic();
+        var power = machine.energyContainer;
+        power.changeEnergy(power.getEnergyCapacity());
+        for (int tick = 0; tick < 3200; tick++) {
+            if (logic.isIdle()) {
+                if (machine.importFluids.isEmpty()) break;
+                logic.findAndHandleRecipe();
+                if (!logic.isWorking()) break;
+            }
+            power.changeEnergy(power.getEnergyCapacity() - power.getEnergyStored());
+            logic.serverTick();
+        }
+        if (machine.exportFluids.drain(target, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE)
+                .getAmount() != target.getAmount()) throw new IllegalStateException("Missing " + target + " from " +
+                machine.getDefinition().getId() + " input " + machine.importFluids.getContents() + " output " +
+                machine.exportFluids.getContents() + " status " + logic.getStatus() + " " + logic.getBestFailureReason());
+    }
+
+    static void verifySuit(ServerLevel level) {
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Suit-Test"));
         var solar = level.getServer().getLevel(SpaceBody.SOLAR_SURFACE.surface());
         // Use a survival player with the fixture's packet sink for the health check.
@@ -215,6 +288,26 @@ final class SpaceTravelTest {
         var fluid = RecipeHelper.getOutputFluids(oxygen).getFirst();
         if (fluid.isEmpty() || fluid.getAmount() != 1000 || !BuiltInRegistries.FLUID.getKey(fluid.getFluid())
                 .equals(Identifier.parse("stellaris:oxygen"))) throw new IllegalStateException("Life support oxygen");
+
+        // Verify the first available module can be fitted, charged with the produced fluid, used, and topped up.
+        var helmet = BuiltInRegistries.ITEM.getValue(Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance();
+        helmet.set(DataComponentsRegistry.SPACE_SUIT_MODULES.get(),
+                new SpaceSuitModules(List.of(ModulesRegistry.OXYGEN_MODULE_T1.get())));
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        if (!Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Tier 1 oxygen module did not seal helmet");
+        var tank = FluidUtil.getItemFluidStorage(helmet);
+        var supply = produceOxygen(level, player, fluid.getFluid());
+        if (tank == null || tank.getTanks() < 1 || tank.getTankCapacity(0) != 1200 ||
+                tank.fill(supply, true) != 1200 || !tank.getFluidInTank(0).isEmpty())
+            throw new IllegalStateException("Tier 1 oxygen capacity or simulated fill changed");
+        long filled = tank.fill(supply, false);
+        var reserve = supply.copyWithAmount(supply.getAmount() - filled);
+        if (filled != 1200 || tank.getFluidInTank(0).getAmount() != filled || reserve.getAmount() != 800)
+            throw new IllegalStateException("Tier 1 oxygen module did not fill from two batches");
+        var used = tank.drain(supply.copyWithAmount(250), false);
+        if (used.getAmount() != 250 || tank.getFluidInTank(0).getAmount() != filled - 250 ||
+                tank.fill(reserve, false) != 250 || tank.getFluidInTank(0).getAmount() != filled)
+            throw new IllegalStateException("Tier 1 oxygen module use/refill cycle");
     }
 
     private static void verifyCost(RocketEntity rocket) {

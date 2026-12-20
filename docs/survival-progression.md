@@ -58,7 +58,7 @@ Earth orbit is accessible before the first planetary survey. It supplies the zer
 
 On the dedicated server a supplied MV electrolyzer processes two buckets of water collected near spawn. A powered mixer on circuit 1 converts the oxygen to 2,000 mB of Stellaris oxygen. The first module takes 1,200 mB. After draining 250 mB the reserve fills the tank again. The lunar check breaks a naturally generated ore with a diamond pickaxe and collects its drop in a survival inventory.
 
-The stable client fixture started with the full Stellaris suit, two fuel cells and a tier 1 oxygen module. It landed on the Moon with 1,160 mB, spent another 10 mB on foot and landed on Earth with 1,126 mB and full health. The exact drain depends on travel time and movement. The test supplies an empty rocket at each pad and carries the return fuel from Earth.
+The stable client fixture started with the full Stellaris suit, two fuel cells and a tier 1 oxygen module. It landed on the Moon with 1,160 mB, spent another 10 mB on foot and landed on Earth with 1,126 mB and full health. The Stellaris 2.1 client used the same equipment and returned at full health with 1,129 mB. The exact drain depends on travel time and movement. The test supplies an empty rocket at each pad and carries the return fuel from Earth.
 
 ### How to read the results
 

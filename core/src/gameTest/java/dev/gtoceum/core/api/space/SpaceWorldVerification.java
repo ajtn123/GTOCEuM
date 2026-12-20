@@ -50,6 +50,16 @@ public final class SpaceWorldVerification {
                     GtoceumCore.LOGGER.info("Factory restart passed");
                     return;
                 }
+                // Let the new workshop's GT handlers attach before feeding water.
+                var earth = server.overworld();
+                boolean forced = server.submit(() -> earth.setChunkForced(0, 0, true)).join();
+                try {
+                    server.submit(() -> SpaceTravelTest.placeWorkshop(earth)).join();
+                    waitForGrid(server);
+                    server.submit(() -> SpaceTravelTest.verifySuit(earth)).join();
+                } finally {
+                    if (forced) server.submit(() -> earth.setChunkForced(0, 0, false)).join();
+                }
                 server.submit(() -> dev.gtoceum.core.TransportWorldTest.check(server.overworld())).join();
                 if (net.neoforged.fml.ModList.get().isLoaded("masterfulbotany"))
                     server.submit(() -> dev.gtoceum.core.integration.magic.AlfheimTest.worlds(server)).join();
@@ -271,6 +281,26 @@ public final class SpaceWorldVerification {
         return BuiltInRegistries.FLUID.getKey(def.getStoredFluid()) + "@" + yield;
     }
 
+    private static void mineMoonOre(ServerLevel level, BlockPos at, net.minecraft.world.item.Item drop) {
+        var miner = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Moon-Miner"));
+        miner.setPos(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5);
+        miner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                net.minecraft.world.item.Items.DIAMOND_PICKAXE.getDefaultInstance());
+        if (miner.isCreative() || !miner.gameMode.destroyBlock(at) || !level.getBlockState(at).isAir())
+            throw new IllegalStateException("Could not mine lunar ore at " + at);
+        for (var entity : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(at).inflate(1))) {
+            if (entity.getItem().is(drop)) {
+                entity.setNoPickUpDelay();
+                entity.playerTouch(miner);
+            }
+        }
+        if (miner.getInventory().countItem(drop) < 1)
+            throw new IllegalStateException("No lunar ore in survival inventory at " + at + ", expected " + drop);
+        GtoceumCore.LOGGER.info("Lunar mining collected {} at {}", drop, at);
+    }
+
     private static String ore(ServerLevel level, SpaceBody body, int x, int z) {
         var solarOre = body == SpaceBody.SOLAR_SURFACE ?
                 ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTOMaterials.Tartarite) : null;
@@ -292,8 +322,10 @@ public final class SpaceWorldVerification {
                 if (wanted.test(ore)) {
                     var at = new BlockPos((x << 4) + (i & 15), (chunk.getSectionYFromSectionIndex(index) << 4) + (i >> 8),
                             (z << 4) + (i >> 4 & 15));
-                    MaterialLootTest.primaryDrop(level, at, ore);
-                    return BuiltInRegistries.BLOCK.getKey(block) + "@" + x + "," + z;
+                    var drop = MaterialLootTest.primaryDrop(level, at, ore);
+                    if (level.dimension().equals(SpaceBody.MOON.surface())) mineMoonOre(level, at, drop);
+                    return BuiltInRegistries.BLOCK.getKey(block) + " -> " +
+                            BuiltInRegistries.ITEM.getKey(drop) + "@" + x + "," + z;
                 }
             }
         }

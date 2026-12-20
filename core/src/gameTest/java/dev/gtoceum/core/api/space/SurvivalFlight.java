@@ -3,7 +3,6 @@ package dev.gtoceum.core.api.space;
 
 import appeng.core.definitions.AEBlocks;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.common.data.GTItems;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.networking.NetworkManager;
 import dev.gtoceum.core.GtoceumCore;
@@ -70,8 +69,8 @@ public final class SurvivalFlight {
     private static int overviewTicks;
     private static BlockPos gridTarget;
     private static boolean gridReady;
-    private static final int FUEL = 2000;
-    private static final int AIR = 5000;
+    private static final int FUEL = SpaceTravel.launchCost(1);
+    private static volatile long oxygenCapacity;
     private static boolean braking;
     private static boolean thrust;
     private static boolean captured;
@@ -323,7 +322,8 @@ public final class SurvivalFlight {
                         throw new IllegalStateException("Unsafe touchdown");
                     if (phase == Phase.MOON) {
                         remaining = oxygen(pilot);
-                        if (remaining <= 0 || remaining >= AIR) throw new IllegalStateException("Lunar oxygen " + remaining);
+                        if (remaining <= 0 || remaining >= oxygenCapacity)
+                            throw new IllegalStateException("Tier 1 lunar oxygen " + remaining + "/" + oxygenCapacity);
                         var server = mc.getSingleplayerServer();
                         var id = pilot.getUUID();
                         setup = server.submit(() -> server.getPlayerList().getPlayer(id).stopRiding());
@@ -335,7 +335,7 @@ public final class SurvivalFlight {
                     }
                 }
                 case WALK -> {
-                    if (pilot.isPassenger() || oxygen(pilot) >= remaining) return;
+                    if (pilot.isPassenger() || oxygen(pilot) > remaining - 10) return;
                     if (!Utils.isLivingInSpaceSuit(pilot) || oxygen(pilot) <= 0 || pilot.getHealth() < health)
                         throw new IllegalStateException("Lunar life support failed");
                     GtoceumCore.LOGGER.info("Lunar oxygen remaining {}", oxygen(pilot));
@@ -377,14 +377,23 @@ public final class SurvivalFlight {
 
     private static void equip(Player player) {
         var helmet = BuiltInRegistries.ITEM.getValue(Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance();
-        helmet.set(DataComponentsRegistry.SPACE_SUIT_MODULES.get(), new SpaceSuitModules(List.of(ModulesRegistry.OXYGEN_MODULE_T3.get())));
+        helmet.set(DataComponentsRegistry.SPACE_SUIT_MODULES.get(), new SpaceSuitModules(List.of(ModulesRegistry.OXYGEN_MODULE_T1.get())));
         var oxygen = BuiltInRegistries.FLUID.getValue(Identifier.parse("stellaris:oxygen"));
-        if (FluidUtil.getItemFluidStorage(helmet).fill(FluidStack.create(oxygen, AIR), false) != AIR)
+        var tank = FluidUtil.getItemFluidStorage(helmet);
+        oxygenCapacity = tank.getTankCapacity(0);
+        if (oxygenCapacity <= 0 || tank.fill(FluidStack.create(oxygen, oxygenCapacity), false) != oxygenCapacity)
             throw new IllegalStateException("Could not fill oxygen module");
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
-        player.setItemSlot(EquipmentSlot.CHEST, GTItems.NANO_CHESTPLATE.asStack());
-        player.setItemSlot(EquipmentSlot.LEGS, GTItems.QUANTUM_LEGGINGS.asStack());
-        player.setItemSlot(EquipmentSlot.FEET, GTItems.QUANTUM_BOOTS.asStack());
+        player.setItemSlot(EquipmentSlot.CHEST, ItemsRegistry.SPACE_SUIT_CHESTPLATE.get().getDefaultInstance());
+        player.setItemSlot(EquipmentSlot.LEGS, ItemsRegistry.SPACE_SUIT_LEGGINGS.get().getDefaultInstance());
+        player.setItemSlot(EquipmentSlot.FEET, ItemsRegistry.SPACE_SUIT_BOOTS.get().getDefaultInstance());
+        // Carry the return propellant through the dimension change. Nothing is filled on the Moon.
+        for (int leg = 0; leg < 2; leg++) {
+            var cell = ItemsRegistry.FLUID_CELL.get().getDefaultInstance();
+            if (FluidUtil.getItemFluidStorage(cell).fill(FluidStack.create(SpaceTravel.fuelFluid(1), FUEL), false) != FUEL ||
+                    !player.getInventory().add(cell)) throw new IllegalStateException("Could not pack fuel for leg " + leg);
+        }
+        GtoceumCore.LOGGER.info("Tier 1 launch supplies: {} oxygen and two {} mB fuel cells", oxygenCapacity, FUEL);
     }
 
     private static void prepare(Minecraft mc) {
@@ -404,10 +413,15 @@ public final class SurvivalFlight {
                 level.setBlockAndUpdate(pos, Blocks.SMOOTH_STONE.defaultBlockState());
             rocket.setPos(pad.getX() + 0.5, top + 1, pad.getZ() + 0.5);
             rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(1))));
-            var cell = ItemsRegistry.FLUID_CELL.get().getDefaultInstance();
-            if (FluidUtil.getItemFluidStorage(cell).fill(FluidStack.create(SpaceTravel.fuelFluid(1), FUEL), false) != FUEL)
-                throw new IllegalStateException("Could not fill fuel cell");
-            rocket.getInventory().setItem(0, cell);
+            var inventory = player.getInventory();
+            int slot = 0;
+            while (slot < inventory.getContainerSize()) {
+                var stack = inventory.getItem(slot);
+                if (stack.is(ItemsRegistry.FLUID_CELL.get()) && !FluidUtil.isItemFluidEmpty(stack)) break;
+                slot++;
+            }
+            if (slot == inventory.getContainerSize()) throw new IllegalStateException("Missing carried launch fuel");
+            rocket.getInventory().setItem(0, inventory.removeItem(slot, 1));
             rocket.tryFillUpRocket();
             var empty = rocket.getInventory().getItem(1);
             if (rocket.getFuel() != FUEL || !rocket.getInventory().getItem(0).isEmpty() ||
