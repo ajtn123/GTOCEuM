@@ -3,7 +3,7 @@
 // Source: src/main/java/com/gtocore/data/recipe/gtm/misc/CraftingRecipeLoader.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Append the three normal copper coin entries to native chest pools and use Modern item IDs.
+// Changes: Append the three normal copper coin entries and the Overseer Cokes to native chest pools and use Modern item IDs.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -13,9 +13,12 @@ import com.gregtechceu.gtceu.core.mixins.LootTableAccessor;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.common.data.ArcadeItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,16 +38,28 @@ public final class ExplorationCoins {
     public static void chest(LootTableLoadEvent event) {
         var key = event.getKey();
         boolean dungeon = key == BuiltInLootTables.SIMPLE_DUNGEON;
-        if (!dungeon && key != BuiltInLootTables.IGLOO_CHEST && key != BuiltInLootTables.SHIPWRECK_TREASURE) return;
+        boolean temple = key == BuiltInLootTables.JUNGLE_TEMPLE;
+        if (!dungeon && !temple && key != BuiltInLootTables.IGLOO_CHEST && key != BuiltInLootTables.SHIPWRECK_TREASURE) return;
         // Vanilla no longer names the main pool. Preserve the table's other entries, rolls and conditions.
         var pools = ((LootTableAccessor) event.getTable()).getPools();
         if (pools.isEmpty()) return;
         var pool = (LootPoolAccessor) pools.getFirst();
         var entries = new ArrayList<>(pool.getEntries());
-        entries.add(LootItem.lootTableItem(ChemicalHelper.getItemOrThrow(COIN, GTMaterials.Copper))
-                .setWeight(dungeon ? 6 : 3)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, dungeon ? 12 : 8))).build());
+        if (!temple) entries.add(entry(ChemicalHelper.getItemOrThrow(COIN, GTMaterials.Copper), dungeon ? 12 : 8, dungeon ? 6 : 3));
+        if (dungeon || temple) {
+            int[] small = dungeon ? new int[] {5, 4, 3} : new int[] {4, 3, 2};
+            int[] large = dungeon ? new int[] {3, 2, 1} : new int[] {2, 2, 1};
+            for (int tier = 0; tier < small.length; tier++) {
+                entries.add(entry(ArcadeItems.COKE[tier], 4 - tier, small[tier]));
+                entries.add(entry(ArcadeItems.LARGE_COKE[tier], 4 - tier, large[tier]));
+            }
+        }
         pool.setEntries(List.copyOf(entries));
+    }
+
+    private static LootPoolEntryContainer entry(ItemLike item, int most, int weight) {
+        return LootItem.lootTableItem(item).setWeight(weight)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, most))).build();
     }
 
     static void recipes() {

@@ -48,6 +48,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -58,6 +62,8 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -80,6 +86,7 @@ public final class TradeTest {
             tests.register(GtoceumCore.id("gto_trade_energy"), TradeTest::energy);
             tests.register(GtoceumCore.id("gto_trade_coin_miner"), TradeTest::miner);
             tests.register(GtoceumCore.id("gto_trade_boost_jump"), TradeTest::jump);
+            tests.register(GtoceumCore.id("gto_trade_supply"), TradeTest::supply);
         });
     }
 
@@ -396,6 +403,33 @@ public final class TradeTest {
 
     private static <P> P part(VirtualCoinMiner miner, Class<P> type) {
         return miner.getParts().stream().filter(type::isInstance).map(type::cast).findFirst().orElseThrow();
+    }
+
+    /** The new items can be made or found. */
+    private static void supply(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var made = level.getServer().getRecipeManager().getRecipes().stream().map(recipe -> recipe.id().identifier())
+                .filter(id -> id.getNamespace().equals(GtoceumCore.ID)).map(Identifier::getPath).toList();
+        var wanted = new ArrayList<>(List.of("palm_sized_bank", "lv_trading_station", "virtual_coin_miner"));
+        if (ModList.get().isLoaded("farmersdelight") && ModList.get().isLoaded("stellaris_far_orbits")) {
+            wanted.addAll(List.of("golden_apple_flavoring", "enchanted_golden_apple_flavoring", "gto_exclusive_cola_lactic_acid"));
+            for (int tier = 0; tier < ArcadeItems.COKE.length; tier++) wanted.add("gto_overseer_coke_" + tier);
+        }
+        for (var name : wanted) {
+            helper.assertTrue(made.stream().anyMatch(path -> path.equals(name) || path.endsWith("/" + name)), "No recipe " + name);
+        }
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, helper.absolutePos(STATION).getCenter())
+                .create(LootContextParamSets.CHEST);
+        for (var key : List.of(BuiltInLootTables.SIMPLE_DUNGEON, BuiltInLootTables.JUNGLE_TEMPLE)) {
+            var table = level.getServer().reloadableRegistries().getLootTable(key);
+            var found = new HashSet<Item>();
+            for (int i = 0; i < 2000; i++) table.getRandomItems(params).forEach(stack -> found.add(stack.getItem()));
+            for (int tier = 0; tier < 3; tier++) {
+                helper.assertTrue(found.contains(ArcadeItems.COKE[tier].get()) && found.contains(ArcadeItems.LARGE_COKE[tier].get()),
+                        "No tier " + tier + " coke in " + key.identifier());
+            }
+        }
+        helper.succeed();
     }
 
     private static void jump(GameTestHelper helper) {

@@ -11,6 +11,12 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.space.ElevatorMachines;
 import dev.gtoceum.core.client.effect.GodForgeRing;
+import dev.gtoceum.core.common.data.ArcadeItems;
+import dev.gtoceum.core.common.data.machines.ArcadeMachines;
+import dev.gtoceum.core.common.machine.game.GameWindow;
+import dev.gtoceum.core.common.trade.MembershipCard;
+import dev.gtoceum.core.common.trade.TradingStationMachine;
+import dev.gtoceum.core.common.trade.Wallets;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.GeneratorMultiblock;
@@ -27,6 +33,9 @@ import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationUnitMachine;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
@@ -75,6 +84,10 @@ public final class EffectGallery {
         return new Shot(name, machine, new Vec3(eyeBack, eyeSide, eyeUp), new Vec3(back, side, up), 60);
     }
 
+    private static Shot window(String name, Supplier<? extends MachineDefinition> machine) {
+        return shot("window_" + name, machine, -4, 0, 1, 0, 0, 0);
+    }
+
     /** Names of the effects to show, "true" for all or "false" to leave the client alone. */
     private static final String CHOICE = System.getProperty("gtoceum.verify.effects", "false");
 
@@ -104,6 +117,16 @@ public final class EffectGallery {
             shot("window_unit", MultiBlockB.HIGH_ENERGY_LASER_PURIFICATION_UNIT, -4, 0, 1, 0, 0, 0),
             shot("window_clarifier", MultiBlockB.CLARIFIER_PURIFICATION_UNIT, -4, 0, 1, 0, 0, 0),
             shot("window_hatch", GTOMachines.MODULAR_CONFIGURATION_MAINTENANCE_HATCH, -4, 0, 1, 0, 0, 0),
+            window("slots", ArcadeMachines.SLOT_MACHINE), window("wide_slots", ArcadeMachines.WIDE_SLOT_MACHINE),
+            window("just_get_10", ArcadeMachines.JUST_GET_10), window("2048", ArcadeMachines.GAME_2048),
+            window("24", ArcadeMachines.GAME_24), window("number_puzzle", ArcadeMachines.NUMBER_PUZZLE),
+            window("klotski", ArcadeMachines.KLOTSKI), window("tetris", ArcadeMachines.TETRIS),
+            window("slidey", ArcadeMachines.SLIDEY), window("sudoku", ArcadeMachines.SUDOKU),
+            window("sokoban", ArcadeMachines.SOKOBAN), window("minesweeper", ArcadeMachines.MINESWEEPER_CORE),
+            window("station", () -> ArcadeMachines.TRADING_STATION[GTValues.HV].get()),
+            window("station_goods", () -> ArcadeMachines.TRADING_STATION[GTValues.LV].get()),
+            window("coin_miner", ArcadeMachines.VIRTUAL_COIN_MINER),
+            window("bank", () -> ArcadeMachines.TRADING_STATION[GTValues.LV].get()),
             shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
             shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0))
             .filter(shot -> CHOICE.equals("true") || List.of(CHOICE.split(",")).contains(shot.name)).toList();
@@ -151,7 +174,8 @@ public final class EffectGallery {
             }
             work(machine);
             boolean window = shot.name.startsWith("window_");
-            if (window) serve(mc, settled == 20);
+            if (window) serve(mc, settled == 20, shot.name.equals("window_bank"));
+            if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
             else if (mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
@@ -198,7 +222,7 @@ public final class EffectGallery {
     }
 
     /** Keeps the server's machine in the state that its window shows, and opens the window. */
-    private static void serve(Minecraft mc, boolean open) {
+    private static void serve(Minecraft mc, boolean open, boolean bank) {
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         var pos = subject;
@@ -206,9 +230,31 @@ public final class EffectGallery {
             var machine = MetaMachine.getMachine(server.overworld(), pos);
             if (machine instanceof WaterPurificationUnitMachine unit)
                 unit.getRecipeLogic().setStatus(RecipeLogic.Status.WORKING);
-            if (open) com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE.open(
+            var player = server.getPlayerList().getPlayer(id);
+            if (open && machine instanceof TradingStationMachine station) {
+                Wallets.get(server).open(player);
+                station.card().setStackInSlot(0, MembershipCard.issue(ArcadeItems.MEMBERSHIP_CARD.asStack(),
+                        new MembershipCard.Account(new MembershipCard.Member(id, player.getName().getString()), List.of())));
+                station.input().setStackInSlot(0, GTMachines.HULL[GTValues.LV].asStack(3));
+                station.output().setStackInSlot(0, ArcadeItems.COKE[GTValues.LV].asStack(5));
+            }
+            if (open && bank) {
+                var stack = ArcadeItems.PALM_SIZED_BANK.asStack();
+                player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                stack.use(server.overworld(), player, InteractionHand.MAIN_HAND);
+            } else if (open) com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE.open(
                     server.getPlayerList().getPlayer(id), (com.gregtechceu.gtceu.api.machine.feature.IMuiMachine) machine);
         });
+    }
+
+    private static GameWindow window(Screen screen) {
+        var found = new GameWindow[1];
+        brachy.modularui.widget.WidgetTree.foreachChildBFS(((brachy.modularui.api.IMuiScreen) screen).screen().getMainPanel(),
+                widget -> {
+                    if (widget instanceof GameWindow window) found[0] = window;
+                    return found[0] == null;
+                });
+        return found[0];
     }
 
     /** Terrain is only drawn once the chunks next to it have arrived as well. */
