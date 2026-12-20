@@ -762,7 +762,7 @@ public final class BotaniaRecipes {
                 .outputItems(output.copyWithCount(output.getCount() * count))
                 .duration(20)
                 .circuitMeta(1)
-                .MANAt(manat)
+                .MANAt(id.equals("coal_dupe") || id.equals("blaze_rod_dupe") ? Math.ceilDiv(mana, 20) : manat)
                 .save(CoreRecipes.output());
     }
 

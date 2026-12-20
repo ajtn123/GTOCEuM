@@ -212,6 +212,12 @@ public final class MagicMachinesTest {
 
     /** A station spends exactly the recipe's mana, and the condenser spends its light once. */
     public static void stations(GameTestHelper helper) {
+        for (String machine : new String[]{"mana_pool/", "mana_infuser/"}) {
+            var coal = recipe(helper, machine + "coal_dupe");
+            var blaze = recipe(helper, machine + "blaze_rod_dupe");
+            helper.assertValueEqual(mana(coal) * coal.duration, 2_100L, machine + "coal duplication cost");
+            helper.assertValueEqual(mana(blaze) * blaze.duration, 2_000L, machine + "blaze rod duplication cost");
+        }
         var condenser = (CelestialCondenserMachine) place(helper, helper.absolutePos(new BlockPos(1, 2, 1)),
                 MagicPorts.CELESTIAL_CONDENSER.get());
         var silver = helper.getLevel().getServer().getRecipeManager().getRecipes().stream()

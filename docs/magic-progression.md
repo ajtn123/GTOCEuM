@@ -135,7 +135,7 @@ GregTech Assemblers can craft the controllers, casings and hatches at one EU per
 
 An Advanced Heat Hatch takes any fluid's own temperature up to 3,600 K. Molten metals therefore heat the Cauldron recipes between 1,400 K and 2,400 K, and the Mana Heater is not needed.
 
-Upstream's recipe costs are kept as they are. Some Mana Infuser and Industrial Altar batches cost more or less mana than the native block for the same item. The 1:1 rule covers conversions between mana, Source and EU, not recipes.
+The Mana Infuser matches the Mana Pool Station for coal and blaze rod duplication at 2,100 and 2,000 mana respectively. Other Mana Infuser and Industrial Altar batches can cost more or less mana than the native block for the same item. The 1:1 rule covers conversions between mana, Source and EU.
 
 The leyline refining line now runs its simple and standard branches, with the catalyst recycling recipes. Its coarse grinding needs an electric crusher, so GTOCore's **Large Crusher** is ported with GregTech's ordinary parallel and overclocking rules. The boost branch runs through the [Resonance Flower](#resonance) and makes 32 Flawless gems from one refined ore.
 

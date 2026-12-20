@@ -170,6 +170,11 @@ def prepare(source, text):
         if eyes != 1 or text.count(bare) != 1:
             raise ValueError('Review the End Remastered eyes and the Mana Pool helper')
         text = text.replace(bare, bare + '        else r.circuitMeta(1);\n')
+        # Discounted fuel can pay for its own duplication in an Endoflame.
+        if text.count('.MANAt(manat)') != 1:
+            raise ValueError('Review the Mana Infuser fuel cost')
+        text = text.replace('.MANAt(manat)',
+                            '.MANAt(id.equals("coal_dupe") || id.equals("blaze_rod_dupe") ? Math.ceilDiv(mana, 20) : manat)')
     # The shared helpers count equal pedestal ingredients by identity. Items and tags are already unique.
     if source == 'magic/ArsNouveauRecipes.java':
         head, helpers = text[:text.index('    private static void ImbuementRecipe(')], \
