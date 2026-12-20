@@ -36,13 +36,13 @@ Run `.\dev.ps1 verify-core <test>` for one GameTest. Run `.\dev.ps1 verify-pack`
 ## P2 survival progression checks
 
 - The baseline graph checks six ULV components and the precision steam mechanism. The staged pack also checks the blank data chip, satellite, controller, first drive and Barnarda C log conversion. See [first Moon flight](core-port.md#first-moon-flight).
-- The staged test crafts suit pieces, the first oxygen module, launch pad, fluid cell, engineering station and rocket parts from representative inputs. It checks the assembled rocket against the station recipe. This leaves gathering, power, research and oxygen endurance for a fresh-world playthrough.
-- The diagnostic pass grants resources with no known producer and checks the resulting assembly routes. The remaining exception is the gravity bending device's Laureril rods. A new cycle or a different unresolved input fails the staged check. Magic remains last.
+- The staged test crafts suit pieces, the first oxygen module, launch pad, fluid cells, station and rocket parts from sample inputs. The client carries return fuel from Earth. An uninterrupted playthrough starting without a workshop remains open.
+- The older ingredient-only diagnostic excludes some world and magic sources. Use the no-grant survival audit for normal progression.
 
 ## Remaining integration work
 
-- The [high-tier supply audit](core-port.md#high-tier-supply-routes) reaches the hatch and scanner platform without grants. With just the Gaia soul supplied, only the gravity bending device remains blocked among assemblies. The Eye test uses a formed controller and a test power provider. Check real bulk gas storage, full simulation output capacity and multi-tick charging from survival towers. Dedicated world checks now require a natural Tartarite block on the Solar Surface.
-- The [processing tank checks](core-port.md#processing-tanks-and-pigment-mixing) cover formation, coil temperature, live fluid ratios and startup stage selection. Exercise the tank extension and extraction restarts under load. Their colored fluid pools are [drawn while they run](rendering.md#machine-effects).
+- The [high-tier supply audit](survival-progression.md) reaches every assembly without grants. [Eye of Harmony](core-port.md#eye-of-harmony) tests cover output backpressure, full-size gas batches, two-tick ME storage payment and exact Overworld yields. Long-running production of the gas and EU inputs remains a factory-scale check.
+- The [processing tank checks](core-port.md#processing-tanks-and-pigment-mixing) cover the extension, startup fluids, interruption and recovery. Their colored pools are [drawn while they run](rendering.md#machine-effects).
 - The two-process dedicated server check verifies a mixed ME vault, an ME storage array and a paid processing job interrupted by structural damage. The 36-array test covers Pluto-scale demand. A dedicated test unloads and reloads an ME storage array and checks 30,000 sphere wear cycles with automatic repair inputs. `verify-logins` connects two clients and checks separate grid balances through a disconnect. Extended multiplayer soak testing remains release work.
 - Review the [machine](core-port-machines.md) and [recipe](core-port-recipes.md) inventories for unported controllers, hatches and content. The tests above cover representative implementations of the shared rules. They do not cover every upstream machine or every ingredient chain.
 

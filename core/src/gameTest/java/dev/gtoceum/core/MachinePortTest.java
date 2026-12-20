@@ -247,6 +247,7 @@ public final class MachinePortTest {
                     MachinePortTest::checkProcessingTanks);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_pigment_mixer"),
                     MachinePortTest::checkPigmentMixer);
+            tests.register(GtoceumCore.id("gto_harmony_bulk"), HarmonyBulkTest::run);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_harmony"),
                     MachinePortTest::checkHarmony);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification"),
@@ -1079,6 +1080,20 @@ public final class MachinePortTest {
         var spoiled = tank.doModifyRecipe(batch);
         helper.assertTrue(spoiled != null && spoiled.outputs.isEmpty() && !spoiled.inputs.isEmpty() &&
                 !batch.outputs.isEmpty(), "An extra mB spoils only the current batch and retains its cost");
+        var extended = (DissolvingTankMachine) formExtended(helper, MultiBlockD.DISSOLVING_TANK.get(),
+                new BlockPos(45, 2, 3));
+        helper.assertTrue(extended.isFormed() &&
+                dev.gtoceum.core.api.pattern.StructureModules.has(extended,
+                        dev.gtoceum.core.api.pattern.StructureModuleKeys.DISSOLVING_TANK_EXTENSION.nameKey()),
+                "The optional tank extension must be present in the formed pattern");
+        var extendedFeed = extended.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        extendedFeed.fill(GTOMaterials.MolybdenumFlue.getFluid(30000), IFluidHandler.FluidAction.EXECUTE);
+        extendedFeed.fill(GTMaterials.Water.getFluid(2501), IFluidHandler.FluidAction.EXECUTE);
+        var extendedBatch = extended.doModifyRecipe(batch);
+        helper.assertTrue(extendedBatch != null && !extendedBatch.outputs.isEmpty(),
+                "The formed extension must run a ratio-mismatched batch with its normal outputs");
         var extractor = (BiologicalExtractionMachine) form(helper, MultiBlockC.BIOCHEMICAL_EXTRACTION.get(),
                 new BlockPos(27, 2, 17));
         helper.assertTrue(extractor.isFormed(), "Extraction controller " + extractor.getDefaultPatternState().getErrors());
@@ -1087,6 +1102,80 @@ public final class MachinePortTest {
                 BiologicalExtractionMachine.stage(300) == dev.gtoceum.core.common.data.GTOFluids.FIRE_WATER.getSource() &&
                 BiologicalExtractionMachine.stage(400) == dev.gtoceum.core.common.data.GTOFluids.VAPOR_OF_LEVITY.getSource() &&
                 BiologicalExtractionMachine.stage(401) == null, "Extraction startup stages");
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(dev.gtoceum.core.api.pattern.StructureModules.has(extended,
+                    dev.gtoceum.core.api.pattern.StructureModuleKeys.DISSOLVING_TANK_EXTENSION.nameKey()),
+                    "The extension must remain attached after the other controllers form");
+            var logic = extended.getRecipeLogic();
+            var power = extended.getEnergyContainer();
+            power.changeEnergy(power.getEnergyCapacity());
+            helper.assertTrue(logic.isWorking() || logic.checkMatchedRecipeAvailable(batch),
+                    "Start extended dissolution " + logic.getBestFailureReason());
+            for (int tick = 0; tick < batch.duration && logic.isWorking(); tick++) {
+                power.changeEnergy(power.getEnergyCapacity());
+                logic.serverTick();
+            }
+            var simulate = IFluidHandler.FluidAction.SIMULATE;
+            int produced = extended.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                    .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.OUT)
+                    .mapToInt(h -> h.tank.drain(GTOMaterials.RheniumSulfuricSolution.getFluid(60000), simulate).getAmount())
+                    .sum();
+            helper.assertTrue(produced == 30000 &&
+                    extendedFeed.drainInternal(GTMaterials.Water.getFluid(2501), simulate).getAmount() == 1,
+                    "Expected 30000 mB and one excess mB, got " + produced + " feed " + extendedFeed.getContents() +
+                            " status " + logic.getStatus() + " " + logic.getBestFailureReason());
+            checkExtractionRestart(helper, extractor);
+        });
+    }
+
+    private static void checkExtractionRestart(GameTestHelper helper, BiologicalExtractionMachine extractor) {
+        var feed = extractor.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        var buses = extractor.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
+                .map(ItemBusPartMachine.class::cast).map(ItemBusPartMachine::getInventory).toList();
+        var input = buses.stream().filter(b -> b.getHandlerIO() == IO.IN).findFirst().orElseThrow().storage;
+        var output = buses.stream().filter(b -> b.getHandlerIO() == IO.OUT).findFirst().orElseThrow().storage;
+        var job = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.BIOCHEMICAL_EXTRACTION_RECIPES.get())
+                .stream().map(holder -> holder.value()).filter(r -> r.id.getPath().endsWith("/phantom_membrane"))
+                .findFirst().orElseThrow();
+        input.setStackInSlot(0, new ItemStack(Items.PHANTOM_SPAWN_EGG));
+        var logic = extractor.getRecipeLogic();
+        var action = IFluidHandler.FluidAction.EXECUTE;
+        var nutrient = dev.gtoceum.core.common.data.GTOFluids.NUTRIENT_DISTILLATION.getSource();
+        extractor.getEnergyContainer().changeEnergy(10_000_000);
+        helper.assertTrue(logic.checkMatchedRecipeAvailable(job), "Start extraction with a reusable sample");
+        logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == 0, "Missing nutrient must stall the extractor");
+        for (int tick = 0; tick < 650 && output.getStackInSlot(0).isEmpty(); tick++) {
+            long time = logic.getTotalContinuousRunningTime();
+            if (logic.getProgress() % 20 == 0)
+                feed.fill(new FluidStack(nutrient, 1000), action);
+            var stage = BiologicalExtractionMachine.stage(time);
+            if (stage != null) feed.fill(new FluidStack(stage, 1000), action);
+            extractor.getEnergyContainer().changeEnergy(1_000_000);
+            logic.serverTick();
+            if (time < 400) helper.assertTrue(output.getStackInSlot(0).isEmpty(), "Cold extractor produced a reward");
+        }
+        helper.assertTrue(output.getStackInSlot(0).is(Items.PHANTOM_MEMBRANE) &&
+                output.getStackInSlot(0).getCount() == 2, "First warm extraction must yield exactly two membranes, time " +
+                logic.getTotalContinuousRunningTime() + " progress " + logic.getProgress() + " status " + logic.getStatus());
+        feed.fill(new FluidStack(nutrient, 1000), action);
+        extractor.getEnergyContainer().changeEnergy(1_000_000);
+        logic.serverTick();
+        var progress = logic.getProgress();
+        helper.assertTrue(progress > 0, "Interrupt an active extraction after its nutrient payment");
+        extractor.invalidateStructure();
+        extractor.checkAndFormStructure();
+        helper.assertTrue(extractor.isFormed() && logic.isWorking() && logic.getProgress() == progress,
+                "Paid extraction must survive structural repair");
+        for (int tick = 0; tick < 220 && output.getStackInSlot(0).getCount() == 2; tick++) {
+            if (logic.getProgress() % 20 == 0) feed.fill(new FluidStack(nutrient, 1000), action);
+            extractor.getEnergyContainer().changeEnergy(1_000_000);
+            logic.serverTick();
+        }
+        helper.assertTrue(output.getStackInSlot(0).getCount() == 4 && input.getStackInSlot(0).is(Items.PHANTOM_SPAWN_EGG),
+                "Repaired extractor must finish the paid batch once and retain its sample");
         helper.succeed();
     }
 
@@ -2655,6 +2744,11 @@ public final class MachinePortTest {
 
     public static WirelessEnergySubstationMachine buildTower(net.minecraft.server.level.ServerLevel level,
                                                               BlockPos pos, java.util.UUID owner) {
+        return buildTower(level, pos, owner, false);
+    }
+
+    static WirelessEnergySubstationMachine buildTower(net.minecraft.server.level.ServerLevel level,
+            BlockPos pos, java.util.UUID owner, boolean bulk) {
         level.setBlockAndUpdate(pos, MultiBlockG.WIRELESS_ENERGY_SUBSTATION.get().getBlock().defaultBlockState());
         var tower = (WirelessEnergySubstationMachine) MetaMachine.getMachine(level, pos);
         tower.setOwnerUUID(owner);
@@ -2667,7 +2761,13 @@ public final class MachinePortTest {
                     if (x == 0 && y == 0 && z == 0) continue;
                     int faces = (x == 0 ? 0 : 1) + (y == 1 ? 0 : 1) + (z == 0 || z == 4 ? 1 : 0);
                     var block = faces >= 2 ? GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.get() :
-                            faces == 1 ? GTBlocks.CASING_TEMPERED_GLASS.get() :
+                            faces == 1 ? (bulk ? GTOBlocks.COSMIC_NEUTRONIUM_BOROSILICATE_GLASS.get() :
+                                    GTBlocks.CASING_TEMPERED_GLASS.get()) :
+                            bulk ? switch (z) {
+                                case 1 -> GTOBlocks.MAX_WIRELESS_ENERGY_UNIT.get();
+                                case 2 -> GTOBlocks.MAX_WIRELESS_ENERGY_TRANSFER_UNIT.get();
+                                default -> GTOBlocks.UIV_SUPER_WIRELESS_ENERGY_TRANSFER_UNIT.get();
+                            } :
                             z == 1 ? GTOBlocks.LV_WIRELESS_ENERGY_UNIT.get() :
                             z == 2 ? GTOBlocks.LV_WIRELESS_ENERGY_TRANSFER_UNIT.get() :
                             GTOBlocks.HV_WIRELESS_ENERGY_UNIT.get();
@@ -3424,6 +3524,7 @@ public final class MachinePortTest {
                     state = GTMachines.ENERGY_INPUT_HATCH[GTValues.MAX].get().getBlock().defaultBlockState();
             } else if (definition == MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get() ||
                     definition == MultiBlockD.DISSOLVING_TANK.get() ||
+                    definition == MultiBlockC.BIOCHEMICAL_EXTRACTION.get() ||
                     definition == MultiBlockC.POLYMER_TWISTING_MODULE.get()) {
                 if (PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))
                     state = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock().defaultBlockState();
@@ -3485,6 +3586,7 @@ public final class MachinePortTest {
                     state = GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+                if (extended && controller instanceof HarmonyMachine) state = HarmonyBulkTest.port(state);
             } else if (definition == GeneratorMultiblock.CHEMICAL_ENERGY_DEVOURER.get()) {
                 if (PartAbility.MAINTENANCE.isApplicable(state.getBlock())) {
                     state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
