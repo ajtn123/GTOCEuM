@@ -134,6 +134,7 @@ src/main/resources/assets/gtoceum_core/blockstates/ev_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/blockstates/evaporation_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/excitation_crystal.json
 src/main/resources/assets/gtoceum_core/blockstates/exhaust_fan.json
+src/main/resources/assets/gtoceum_core/blockstates/exp_obelisk.json
 src/main/resources/assets/gtoceum_core/blockstates/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/extreme_temperature_fluctuation_purification_unit.json
@@ -451,6 +452,7 @@ src/main/resources/assets/gtoceum_core/blockstates/magnetic_confinement_dimensio
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/magnetic_fluid_generator.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_alloy_blast_smelter.json
+src/main/resources/assets/gtoceum_core/blockstates/mana_beam_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_garden.json
 src/main/resources/assets/gtoceum_core/blockstates/mana_greenhouse.json
@@ -672,6 +674,8 @@ src/main/resources/assets/gtoceum_core/blockstates/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/blockstates/processing_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/pulsating_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/blockstates/pulse_core.json
+src/main/resources/assets/gtoceum_core/blockstates/pulse_machine_maintenance_pedestal.json
 src/main/resources/assets/gtoceum_core/blockstates/pure_daisy.json
 src/main/resources/assets/gtoceum_core/blockstates/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/blockstates/radiation_hatch.json
@@ -1090,6 +1094,7 @@ src/main/resources/assets/gtoceum_core/blockstates/vacuum_interface.json
 src/main/resources/assets/gtoceum_core/blockstates/vault_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/vibrant_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/blockstates/village_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/void_energy_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/void_fluid_drilling_rig.json
@@ -1302,6 +1307,7 @@ src/main/resources/assets/gtoceum_core/items/ev_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/evaporation_plant.json
 src/main/resources/assets/gtoceum_core/items/excitation_crystal.json
 src/main/resources/assets/gtoceum_core/items/exhaust_fan.json
+src/main/resources/assets/gtoceum_core/items/exp_obelisk.json
 src/main/resources/assets/gtoceum_core/items/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/items/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/items/extreme_temperature_fluctuation_purification_unit.json
@@ -1619,6 +1625,7 @@ src/main/resources/assets/gtoceum_core/items/magnetic_confinement_dimensionality
 src/main/resources/assets/gtoceum_core/items/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/items/magnetic_fluid_generator.json
 src/main/resources/assets/gtoceum_core/items/mana_alloy_blast_smelter.json
+src/main/resources/assets/gtoceum_core/items/mana_beam_assembler.json
 src/main/resources/assets/gtoceum_core/items/mana_condenser.json
 src/main/resources/assets/gtoceum_core/items/mana_garden.json
 src/main/resources/assets/gtoceum_core/items/mana_greenhouse.json
@@ -1840,6 +1847,8 @@ src/main/resources/assets/gtoceum_core/items/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/items/processing_plant.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/pulsating_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/items/pulse_core.json
+src/main/resources/assets/gtoceum_core/items/pulse_machine_maintenance_pedestal.json
 src/main/resources/assets/gtoceum_core/items/pure_daisy.json
 src/main/resources/assets/gtoceum_core/items/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/items/radiation_hatch.json
@@ -2258,6 +2267,7 @@ src/main/resources/assets/gtoceum_core/items/vacuum_interface.json
 src/main/resources/assets/gtoceum_core/items/vault_hatch.json
 src/main/resources/assets/gtoceum_core/items/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/vibrant_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/items/village_trading_station.json
 src/main/resources/assets/gtoceum_core/items/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/void_energy_hatch.json
 src/main/resources/assets/gtoceum_core/items/void_fluid_drilling_rig.json
@@ -2885,6 +2895,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/excitation_crystal.j
 src/main/resources/assets/gtoceum_core/models/block/machine/excitation_crystal/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/exhaust_fan.json
 src/main/resources/assets/gtoceum_core/models/block/machine/exhaust_fan/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/exp_obelisk.json
+src/main/resources/assets/gtoceum_core/models/block/machine/exp_obelisk/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/models/block/machine/extreme_compressor/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/extreme_compressor/part_1.json
@@ -3978,6 +3990,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_sme
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_alloy_blast_smelter/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_beam_assembler.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_beam_assembler/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_beam_assembler/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_beam_assembler/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mana_beam_assembler/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mana_condenser/part_1.json
@@ -4701,6 +4718,13 @@ src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovolta
 src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovoltaic_sail_controller/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovoltaic_sail_controller/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pulsating_photovoltaic_sail_controller/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_core.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_core/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_machine_maintenance_pedestal.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_machine_maintenance_pedestal/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_machine_maintenance_pedestal/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_machine_maintenance_pedestal/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/pulse_machine_maintenance_pedestal/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/pure_daisy/part_1.json
@@ -5989,6 +6013,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic
 src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic_sail_controller/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic_sail_controller/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic_sail_controller/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/village_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/village_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/virtual_universe_data_access_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_energy_hatch.json
@@ -6334,6 +6360,7 @@ src/main/resources/assets/gtoceum_core/models/item/ev_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/models/item/evaporation_plant.json
 src/main/resources/assets/gtoceum_core/models/item/excitation_crystal.json
 src/main/resources/assets/gtoceum_core/models/item/exhaust_fan.json
+src/main/resources/assets/gtoceum_core/models/item/exp_obelisk.json
 src/main/resources/assets/gtoceum_core/models/item/extreme_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/extreme_electric_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/extreme_temperature_fluctuation_purification_unit.json
@@ -6651,6 +6678,7 @@ src/main/resources/assets/gtoceum_core/models/item/magnetic_confinement_dimensio
 src/main/resources/assets/gtoceum_core/models/item/magnetic_energy_reaction_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_fluid_generator.json
 src/main/resources/assets/gtoceum_core/models/item/mana_alloy_blast_smelter.json
+src/main/resources/assets/gtoceum_core/models/item/mana_beam_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/mana_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/mana_garden.json
 src/main/resources/assets/gtoceum_core/models/item/mana_greenhouse.json
@@ -6872,6 +6900,8 @@ src/main/resources/assets/gtoceum_core/models/item/processing_encapsulator.json
 src/main/resources/assets/gtoceum_core/models/item/processing_plant.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/pulsating_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/models/item/pulse_core.json
+src/main/resources/assets/gtoceum_core/models/item/pulse_machine_maintenance_pedestal.json
 src/main/resources/assets/gtoceum_core/models/item/pure_daisy.json
 src/main/resources/assets/gtoceum_core/models/item/quantum_force_transformer.json
 src/main/resources/assets/gtoceum_core/models/item/radiation_hatch.json
@@ -7290,6 +7320,7 @@ src/main/resources/assets/gtoceum_core/models/item/vacuum_interface.json
 src/main/resources/assets/gtoceum_core/models/item/vault_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/vibrant_photovoltaic_sail_controller.json
+src/main/resources/assets/gtoceum_core/models/item/village_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/void_energy_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/void_fluid_drilling_rig.json

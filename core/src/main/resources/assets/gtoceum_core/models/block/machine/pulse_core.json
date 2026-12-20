@@ -1,0 +1,15 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:pulse_core",
+  "replaceable_textures": [
+    "bottom",
+    "top",
+    "side"
+  ],
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/pulse_core/part_0"
+    }
+  }
+}

@@ -232,6 +232,15 @@ def port():
                      'INFINITY_SINGULARITY', 'COSMIC_SINGULARITY'):
             declare(field, string(args[0]), f'item("{string(args[0])}")')
             continue
+        if field == 'STOPGAP_MEASURES':
+            declare(field, string(args[0]), 'item("stopgap_measures")')
+            continue
+        if field in ('WREATH', 'MAGNETIZED_MANA_COOKIE'):
+            item_id = string(args[0])
+            ids.append(item_id)
+            declarations.append(f'    public static final ItemEntry<ComponentItem> {field} = '
+                                f'dev.gtoceum.core.integration.magic.MagicFoods.register("{item_id}");')
+            continue
         if field in STC_BANK_ITEMS:
             item_id = string(args[0])
             declare(field, item_id,
@@ -400,6 +409,19 @@ def resources(ids, tags):
                                 'tints': [{'type': 'minecraft:constant', 'value': 0x93CAFF if echo else 0xA3A3A3}]}})
             continue
         # Reuse vanilla models until the upstream hand-made textures are cleared for distribution.
+        icons = {'wreath': ('vine', 0x8ACE6A), 'stopgap_measures': ('nether_star', 0x55D9FF),
+                 'magnetized_mana_cookie': ('cookie', 0x80B4FF)}
+        if item_id in icons:
+            icon, tint = icons[item_id]
+            texture = 'block/vine' if icon == 'vine' else f'item/{icon}'
+            layers = {'layer0': 'minecraft:' + texture}
+            if item_id == 'magnetized_mana_cookie':
+                layers['layer1'] = 'gtceu:item/material_sets/magnetic/magnetic_overlay'
+            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated', 'textures': layers})
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
+                                'tints': [{'type': 'minecraft:constant', 'value': tint}]}})
+            continue
         drone_icons = {'hv_drone': 'iron_horse_armor', 'ev_drone': 'golden_horse_armor',
                        'iv_drone': 'diamond_horse_armor', 'drone_ultimate_battery': 'redstone'}
         if item_id.endswith('_kinetic_rotor'):

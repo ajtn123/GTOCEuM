@@ -1031,7 +1031,13 @@ class Ported:
 
     def remove(self, ranges, reasons):
         for (s, e), reason in sorted(zip(ranges, reasons), reverse=True):
-            self.removed.append((reason, describe(self.text[s:e])))
+            statement = self.text[s:e]
+            # A beam variant and its electrical original represent one upstream statement.
+            # Keep a separate diagnostic when only the derived recipe fails to compile.
+            if not (statement.lstrip().startswith('MANA_FLOW_ASSEMBLER_RECIPES.') and
+                    any(self.text[a:b].lstrip().startswith('ASSEMBLER_RECIPES.') and
+                        describe(self.text[a:b]) == describe(statement) for a, b in ranges)):
+                self.removed.append((reason, describe(statement)))
             # A statement on lines of its own takes its lines with it
             line_start = self.text.rfind('\n', 0, s) + 1
             line_end = self.text.find('\n', e)
@@ -1778,7 +1784,16 @@ def main():
     index = class_index(CLASSPATH)
     known = {fqn for names in index.values() for fqn in names}
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
+    guarded = {'classified/Polarizer.java': 'magnetized_mana_cookie',
+               'classified/Vanilla.java': 'mana_beam_assembler'}
     for p in ported:
+        if p.source in guarded:
+            # The standalone pack has no Botania items. StarterMagicRecipes guards these conversions.
+            spans = port_magic.spans(p.text, [(guarded[p.source], None)], set())
+            if len(spans) != 1:
+                raise ValueError(f'Review the {guarded[p.source]} recipe')
+            p.remove([spans[0][0]], [None])
+            p.removed.pop()  # Registered by StarterMagicRecipes.
         remove_absent_mods(p)
     laureril = Ported(LAURERIL, laureril_recipes())
     ported.append(laureril)  # Already guarded with runtime registry checks for the three magic mods.

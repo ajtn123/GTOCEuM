@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:pulse_machine_maintenance_pedestal",
+  "texture_overrides": {
+    "all": "minecraft:block/polished_andesite"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/pulse_machine_maintenance_pedestal/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/pulse_machine_maintenance_pedestal/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/pulse_machine_maintenance_pedestal/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/pulse_machine_maintenance_pedestal/part_1"
+    }
+  }
+}

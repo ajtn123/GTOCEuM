@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 29 recipes and 1 other statement. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 24 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -384,7 +384,27 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(8)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("terrasteel_casing"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Terrasteel)
+                    .inputItems(gem, GTOMaterials.ManaDiamond, 4)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Terrasteel, 2)
+                    .outputItems(GTOBlocks.TERRASTEEL_CASING.asItem())
+                    .inputFluids(GTOMaterials.Mana, 288)
+                    .circuitMeta(6)
+                    .duration(200)
+                    .addData("flow_cost", 1600)
+                    .save(CoreRecipes.output());
 
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("elementium_casing"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Elementium)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Dreamwood, 4)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Elementium, 2)
+                    .outputItems(GTOBlocks.ELEMENTIUM_CASING.asItem())
+                    .inputFluids(GTOMaterials.Manasteel, 288)
+                    .circuitMeta(6)
+                    .duration(200)
+                    .addData("flow_cost", 3200)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("alfsteel_casing"))
                     .inputItems(TagPrefix.frameGt, GTOMaterials.Alfsteel)
@@ -397,6 +417,17 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(32)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("alfsteel_casing"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Alfsteel)
+                    .inputItems(CoreRecipes.modItem("extrabotany:gaia_quartz_block"))
+                    .inputItems(CoreRecipes.modItem("extrabotany:elementium_quartz_block"))
+                    .inputItems(TagPrefix.plate, GTOMaterials.Alfsteel, 2)
+                    .outputItems(GTOBlocks.ALFSTEEL_CASING.asItem())
+                    .inputFluids(GTOMaterials.Terrasteel, 288)
+                    .circuitMeta(6)
+                    .duration(200)
+                    .addData("flow_cost", 6400)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("gaiasteel_casing"))
                     .inputItems(TagPrefix.frameGt, GTOMaterials.Gaiasteel)
@@ -408,6 +439,16 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(64)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("gaiasteel_casing"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Gaiasteel)
+                    .inputItems(CoreRecipes.modItem("botania:elf_quartz"))
+                    .inputItems(TagPrefix.plate, GTOMaterials.Gaiasteel, 2)
+                    .outputItems(GTOBlocks.GAIASTEEL_CASING.asItem())
+                    .inputFluids(GTOMaterials.Elementium, 288)
+                    .circuitMeta(6)
+                    .duration(200)
+                    .addData("flow_cost", 12800)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("orichalcos_casing"))
                     .inputItems(TagPrefix.frameGt, GTOMaterials.Orichalcos)
@@ -418,6 +459,16 @@ public final class MagicRecipesA {
                     .circuitMeta(6)
                     .duration(200)
                     .EUt(128)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("orichalcos_casing"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Orichalcos)
+                    .inputItems(CoreRecipes.modItem("extrabotany:dimension_catalyst"))
+                    .inputItems(TagPrefix.plate, GTOMaterials.Orichalcos, 2)
+                    .outputItems(GTOBlocks.ORICHALCOS_CASING.asItem())
+                    .inputFluids(GTOMaterials.Alfsteel, 288)
+                    .circuitMeta(6)
+                    .duration(200)
+                    .addData("flow_cost", 25600)
                     .save(CoreRecipes.output());
 
 
@@ -435,6 +486,21 @@ public final class MagicRecipesA {
                     .inputFluids(Aether.getFluid(LIQUID, 1000))
                     .duration(200)
                     .EUt(32)
+                    .save(CoreRecipes.output());
+            if (CoreRecipes.hasMods("farmersdelight")) MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("heretical_mechanical_casing_2"))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:berserkers_fury", 1))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:worker_exploitation", 1))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:life_mending", 1))
+                    .inputItems(EssenceItem.enchantment("apothic_enchanting:tempting", 1))
+                    .inputItems(GTOBlocks.ORIGINAL_BRONZE_CASING.asItem(), 4)
+                    .inputItems(EssenceItem.enchantment("farmersdelight:backstabbing", 1))
+                    .inputItems(EssenceItem.enchantment("minecraft:binding_curse", 1))
+                    .inputItems(EssenceItem.enchantment("minecraft:thorns", 1))
+                    .inputItems(EssenceItem.enchantment("minecraft:vanishing_curse", 1))
+                    .outputItems(GTOBlocks.HERETICAL_MECHANICAL_CASING.asItem(), 4)
+                    .inputFluids(Aether.getFluid(LIQUID, 1000))
+                    .duration(200)
+                    .addData("flow_cost", 6400)
                     .save(CoreRecipes.output());
         }
 
@@ -537,7 +603,34 @@ public final class MagicRecipesA {
 
         // 结构主方块
         {
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_infuser"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Manasteel)
+                    .inputItems(CustomTags.MV_CIRCUITS)
+                    .inputItems(GTItems.ELECTRIC_PUMP_MV, 2)
+                    .inputItems(TagPrefix.gem, GTOMaterials.ManaDiamond, 8)
+                    .inputItems(CoreRecipes.modItem("botania:mana_pearl"), 8)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Livingwood, 4)
+                    .outputItems(MagicMultiblocks.MANA_INFUSER.asItem())
+                    .inputFluids(GTOMaterials.Mana, 288)
+                    .duration(200)
+                    .addData("flow_cost", 6400)
+                    .save(CoreRecipes.output());
 
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_condenser"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
+                    .inputItems(GTItems.FIELD_GENERATOR_HV, 2)
+                    .inputItems(CustomTags.HV_CIRCUITS)
+                    .inputItems(TagPrefix.gemExquisite, GTOMaterials.ManaDiamond, 4)
+                    .inputItems(TagPrefix.gear, GTOMaterials.Terrasteel, 4)
+                    .inputItems(CoreRecipes.modItem("botania:mana_pearl"), 4)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:midgard_rune"))
+                    .inputItems(CoreRecipes.modItem("botania:rune_mana"))
+                    .inputItems(CoreRecipes.modItem("botania:rune_lust"))
+                    .outputItems(MagicMultiblocks.MANA_CONDENSER.asItem())
+                    .inputFluids(Gaiasteel, 288)
+                    .duration(200)
+                    .addData("flow_cost", 25600)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("elf_exchange"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
@@ -554,7 +647,37 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(128)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("elf_exchange"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
+                    .inputItems(GTItems.FIELD_GENERATOR_MV, 2)
+                    .inputItems(CustomTags.MV_CIRCUITS)
+                    .inputItems(TagPrefix.gemExquisite, GTOMaterials.Dragonstone, 4)
+                    .inputItems(TagPrefix.gear, GTOMaterials.Alfsteel, 4)
+                    .inputItems(CoreRecipes.modItem("botania:pixie_dust"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:alfheim_portal"), 4)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:alfheim_rune"))
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:asgard_rune"))
+                    .outputItems(MagicMultiblocks.ELF_EXCHANGE.asItem())
+                    .inputFluids(GTOMaterials.Alfsteel, 288)
+                    .duration(200)
+                    .addData("flow_cost", 25600)
+                    .save(CoreRecipes.output());
 
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("industrial_altar"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
+                    .inputItems(GTItems.FIELD_GENERATOR_MV, 2)
+                    .inputItems(CustomTags.MV_CIRCUITS)
+                    .inputItems(block, GTOMaterials.Runerock, 4)
+                    .inputItems(TagPrefix.gear, GTOMaterials.Elementium, 4)
+                    .inputItems(CoreRecipes.modItem("botania:piston_relay"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:runic_altar"))
+                    .inputItems(CoreRecipes.modItem("botania:apothecary_livingrock"))
+                    .inputItems(CoreRecipes.modItem("botania:brewery"))
+                    .outputItems(MagicMultiblocks.INDUSTRIAL_ALTAR.asItem())
+                    .inputFluids(GTOMaterials.Elementium, 288)
+                    .duration(200)
+                    .addData("flow_cost", 25600)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_garden"))
                     .inputItems(TagPrefix.frameGt, GTOMaterials.Terrasteel)
@@ -569,6 +692,20 @@ public final class MagicRecipesA {
                     .outputItems(MagicMultiblocks.MANA_GARDEN.asItem())
                     .duration(1600)
                     .EUt(256)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_garden"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.Terrasteel)
+                    .inputItems(CoreRecipes.modItem("botania:spawner_mover"))
+                    .inputItems(CoreRecipes.modItem("botania:mana_fluxfield"), 16)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Elementium, 8)
+                    .inputItems(CoreRecipes.modItem("botania:gaia_spreader"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:prism"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 8)
+                    .inputItems(CoreRecipes.modItem("botania:conjuration_catalyst"), 4)
+                    .inputItems(TagPrefix.plateDouble, GTOMaterials.Terrasteel, 8)
+                    .outputItems(MagicMultiblocks.MANA_GARDEN.asItem())
+                    .duration(200)
+                    .addData("flow_cost", 409600)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_greenhouse"))
@@ -585,6 +722,21 @@ public final class MagicRecipesA {
                     .inputFluids(GTOMaterials.Mana, 4608)
                     .duration(1200)
                     .EUt(128)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_greenhouse"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
+                    .inputItems(GTItems.FIELD_GENERATOR_IV, 8)
+                    .inputItems(CustomTags.IV_CIRCUITS, 4)
+                    .inputItems(CoreRecipes.modItem("botania:agricarnation"), 32)
+                    .inputItems(CoreRecipes.modItem("botania:hopperhock"), 16)
+                    .inputItems(CoreRecipes.modItem("botania:rune_spring"), 4)
+                    .inputItems(TagPrefix.gear, Elementium, 8)
+                    .inputItems(gemFlawless, StarBloodCrystal, 16)
+                    .inputItems(CoreRecipes.modItem("botania:fertilizer"), 64)
+                    .outputItems(MagicMultiblocks.MANA_GREENHOUSE.asItem())
+                    .inputFluids(GTOMaterials.Mana, 4608)
+                    .duration(200)
+                    .addData("flow_cost", 153600)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mana_alloy_blast_smelter"))
@@ -619,6 +771,20 @@ public final class MagicRecipesA {
                     .EUt(4096)
                     .save(CoreRecipes.output());
 
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("large_perfusion_device"))
+                    .inputItems(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING.asItem())
+                    .inputItems(TagPrefix.block, GTOMaterials.SourceGem, 16)
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:summon_focus"))
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:imbuement_chamber"), 8)
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:arcane_core"), 8)
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:enchanting_apparatus"), 8)
+                    .inputItems(GTItems.FIELD_GENERATOR_HV, 4)
+                    .inputItems(CustomTags.IV_CIRCUITS, 4)
+                    .inputItems(CoreRecipes.modItem("ars_nouveau:shapers_focus"))
+                    .outputItems(MagicMultiblocks.LARGE_PERFUSION_DEVICE.asItem())
+                    .duration(200)
+                    .addData("flow_cost", 51200)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("base_mana_distributor"))
                     .inputItems(TagPrefix.frameGt, GTOMaterials.OriginalBronze)
@@ -629,6 +795,16 @@ public final class MagicRecipesA {
                     .outputItems(MagicMultiblocks.BASE_MANA_DISTRIBUTOR.asItem())
                     .duration(200)
                     .EUt(8)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("base_mana_distributor"))
+                    .inputItems(TagPrefix.frameGt, GTOMaterials.OriginalBronze)
+                    .inputItems(CoreRecipes.modItem("botania:mana_distributor"), 4)
+                    .inputItems(CoreRecipes.modItem("botania:mana_gun"), 4)
+                    .inputItems(TagPrefix.bolt, GTOMaterials.Manasteel, 8)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Livingrock, 16)
+                    .outputItems(MagicMultiblocks.BASE_MANA_DISTRIBUTOR.asItem())
+                    .duration(200)
+                    .addData("flow_cost", 1600)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_mana_distributor"))
@@ -642,6 +818,18 @@ public final class MagicRecipesA {
                     .outputItems(MagicMultiblocks.ADVANCED_MANA_DISTRIBUTOR.asItem())
                     .duration(800)
                     .EUt(128)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_mana_distributor"))
+                    .inputItems(MagicMultiblocks.BASE_MANA_DISTRIBUTOR.asItem())
+                    .inputItems(GTItems.FIELD_GENERATOR_MV, 4)
+                    .inputItems(TagPrefix.plate, GTOMaterials.Terrasteel, 8)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Manasteel, 32)
+                    .inputItems(CoreRecipes.modItem("botania:rune_mana"), 32)
+                    .inputItems(CoreRecipes.modItem("botania:mana_tablet"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:mana_bomb").asItem())
+                    .outputItems(MagicMultiblocks.ADVANCED_MANA_DISTRIBUTOR.asItem())
+                    .duration(200)
+                    .addData("flow_cost", 102400)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("the_primordial_reconstructor"))
@@ -659,6 +847,21 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(1024)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("the_primordial_reconstructor"))
+                    .inputItems(Items.GRINDSTONE.asItem(), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:gem_cutting_table"), 16)
+                    .inputItems(Items.ANVIL.asItem(), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:reforging_table"), 16)
+                    .inputItems(GTOBlocks.HERETICAL_MECHANICAL_CASING.asItem(), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:augmenting_table"), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:salvaging_table"), 16)
+                    .inputItems(CoreRecipes.modItem("apothic_enchanting:ender_library"), 16)
+                    .inputItems(Items.SMITHING_TABLE.asItem(), 16)
+                    .outputItems(MagicMultiblocks.THE_PRIMORDIAL_RECONSTRUCTOR.asItem())
+                    .inputFluids(GTOMaterials.TheWaterFromTheWellOfWisdom, 8000)
+                    .duration(200)
+                    .addData("flow_cost", 204800)
+                    .save(CoreRecipes.output());
         }
 
         // 魔力仓室
@@ -673,6 +876,16 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(4)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_mana_input_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.LV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:mana_pylon"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Manasteel, 4)
+                    .circuitMeta(1)
+                    .outputItems(ManaMachine.MANA_INPUT_HATCH[LV].asItem())
+                    .duration(200)
+                    .addData("flow_cost", 800)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_mana_input_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.MV].asItem())
@@ -683,6 +896,16 @@ public final class MagicRecipesA {
                     .outputItems(ManaMachine.MANA_INPUT_HATCH[MV].asItem())
                     .duration(200)
                     .EUt(16)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_mana_input_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.MV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 2)
+                    .inputItems(TagPrefix.lens, GTOMaterials.ManaGlass)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Terrasteel, 4)
+                    .circuitMeta(1)
+                    .outputItems(ManaMachine.MANA_INPUT_HATCH[MV].asItem())
+                    .duration(200)
+                    .addData("flow_cost", 3200)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_mana_input_hatch"))
@@ -697,6 +920,18 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(64)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_mana_input_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:natura_pylon"))
+                    .inputItems(TagPrefix.lens, GTOMaterials.ElfGlass)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Elementium, 4)
+                    .circuitMeta(1)
+                    .outputItems(ManaMachine.MANA_INPUT_HATCH[HV].asItem())
+                    .inputFluids(GTOMaterials.BifrostPerm, 1000)
+                    .duration(200)
+                    .addData("flow_cost", 12800)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_mana_input_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
@@ -710,6 +945,18 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(256)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_mana_input_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:prism"), 2)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:alfheim_rune"))
+                    .inputItems(CoreRecipes.modItem("endrem:magical_eye"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Aerialite, 4)
+                    .circuitMeta(1)
+                    .outputItems(ManaMachine.MANA_INPUT_HATCH[EV].asItem())
+                    .inputFluids(GTOMaterials.BifrostPerm, 2000)
+                    .duration(200)
+                    .addData("flow_cost", 51200)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_mana_input_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
@@ -721,6 +968,17 @@ public final class MagicRecipesA {
                     .inputFluids(GTOMaterials.Animium, 1000)
                     .duration(200)
                     .EUt(1024)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_mana_input_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:prism"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:gaia_pylon"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Gaia, 4)
+                    .circuitMeta(1)
+                    .outputItems(ManaMachine.MANA_INPUT_HATCH[IV].asItem())
+                    .inputFluids(GTOMaterials.Animium, 1000)
+                    .duration(200)
+                    .addData("flow_cost", 204800)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("luv_mana_input_hatch"))
@@ -752,6 +1010,16 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(4)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_mana_output_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.LV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:mana_pylon"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Manasteel, 4)
+                    .circuitMeta(2)
+                    .outputItems(ManaMachine.MANA_OUTPUT_HATCH[LV].asItem())
+                    .duration(200)
+                    .addData("flow_cost", 800)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_mana_output_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.MV].asItem())
@@ -762,6 +1030,16 @@ public final class MagicRecipesA {
                     .outputItems(ManaMachine.MANA_OUTPUT_HATCH[MV].asItem())
                     .duration(200)
                     .EUt(16)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_mana_output_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.MV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 2)
+                    .inputItems(TagPrefix.lens, GTOMaterials.ManaGlass)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Terrasteel, 4)
+                    .circuitMeta(2)
+                    .outputItems(ManaMachine.MANA_OUTPUT_HATCH[MV].asItem())
+                    .duration(200)
+                    .addData("flow_cost", 3200)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_mana_output_hatch"))
@@ -776,6 +1054,18 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(16)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_mana_output_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:pump"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:natura_pylon"))
+                    .inputItems(TagPrefix.lens, GTOMaterials.ElfGlass)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Elementium, 4)
+                    .circuitMeta(2)
+                    .outputItems(ManaMachine.MANA_OUTPUT_HATCH[HV].asItem())
+                    .inputFluids(GTOMaterials.BifrostPerm, 1000)
+                    .duration(200)
+                    .addData("flow_cost", 3200)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_mana_output_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
@@ -789,6 +1079,18 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(256)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_mana_output_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:prism"), 2)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:alfheim_rune"))
+                    .inputItems(CoreRecipes.modItem("endrem:magical_eye"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Aerialite, 4)
+                    .circuitMeta(2)
+                    .outputItems(ManaMachine.MANA_OUTPUT_HATCH[EV].asItem())
+                    .inputFluids(GTOMaterials.BifrostPerm, 2000)
+                    .duration(200)
+                    .addData("flow_cost", 51200)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_mana_output_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
@@ -800,6 +1102,17 @@ public final class MagicRecipesA {
                     .inputFluids(GTOMaterials.Animium, 1000)
                     .duration(200)
                     .EUt(1024)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_mana_output_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
+                    .inputItems(CoreRecipes.modItem("botania:prism"), 2)
+                    .inputItems(CoreRecipes.modItem("botania:gaia_pylon"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Gaia, 4)
+                    .circuitMeta(2)
+                    .outputItems(ManaMachine.MANA_OUTPUT_HATCH[IV].asItem())
+                    .inputFluids(GTOMaterials.Animium, 1000)
+                    .duration(200)
+                    .addData("flow_cost", 204800)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("luv_mana_output_hatch"))
@@ -834,6 +1147,19 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(4)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("lv_mana_extract_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.LV].asItem())
+                    .inputItems(CustomTags.LV_CIRCUITS)
+                    .inputItems(TagPrefix.lens, GTOMaterials.ManaGlass)
+                    .inputItems(GTItems.SENSOR_LV)
+                    .inputItems(TagPrefix.gem, GTOMaterials.ManaDiamond)
+                    .inputItems(CoreRecipes.modItem("botania:mana_pearl"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Manasteel, 4)
+                    .outputItems(MagicPorts.MANA_EXTRACT_HATCH[LV].asItem())
+                    .inputFluids(GTOMaterials.Mana, 288)
+                    .duration(200)
+                    .addData("flow_cost", 800)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_mana_extract_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.MV].asItem())
@@ -847,6 +1173,19 @@ public final class MagicRecipesA {
                     .inputFluids(GTOMaterials.Mana, 288)
                     .duration(200)
                     .EUt(16)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("mv_mana_extract_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.MV].asItem())
+                    .inputItems(CustomTags.MV_CIRCUITS)
+                    .inputItems(TagPrefix.lens, GTOMaterials.ElfGlass)
+                    .inputItems(GTItems.SENSOR_MV)
+                    .inputItems(TagPrefix.gem, GTOMaterials.Dragonstone)
+                    .inputItems(CoreRecipes.modItem("botania:pixie_dust"))
+                    .inputItems(TagPrefix.screw, GTOMaterials.Elementium, 4)
+                    .outputItems(MagicPorts.MANA_EXTRACT_HATCH[MV].asItem())
+                    .inputFluids(GTOMaterials.Mana, 288)
+                    .duration(200)
+                    .addData("flow_cost", 3200)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_mana_extract_hatch"))
@@ -862,6 +1201,19 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(64)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("hv_mana_extract_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.HV].asItem())
+                    .inputItems(CustomTags.HV_CIRCUITS)
+                    .inputItems(TagPrefix.lens, GTOMaterials.BifrostPerm)
+                    .inputItems(GTItems.SENSOR_HV)
+                    .inputItems(TagPrefix.gemExquisite, GTOMaterials.Dragonstone)
+                    .inputItems(TagPrefix.rodLong, GTOMaterials.Alfsteel)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Terrasteel, 4)
+                    .outputItems(MagicPorts.MANA_EXTRACT_HATCH[HV].asItem())
+                    .inputFluids(GTOMaterials.Mana, 288)
+                    .duration(200)
+                    .addData("flow_cost", 12800)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_mana_extract_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
@@ -876,6 +1228,19 @@ public final class MagicRecipesA {
                     .duration(200)
                     .EUt(256)
                     .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("ev_mana_extract_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.EV].asItem())
+                    .inputItems(CustomTags.EV_CIRCUITS)
+                    .inputItems(CoreRecipes.modItem("botania:natura_pylon"))
+                    .inputItems(GTItems.SENSOR_EV)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:alfheim_rune"))
+                    .inputItems(TagPrefix.rodLong, GTOMaterials.Gaiasteel)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Alfsteel, 4)
+                    .outputItems(MagicPorts.MANA_EXTRACT_HATCH[EV].asItem())
+                    .inputFluids(GTOMaterials.Mana, 1152)
+                    .duration(200)
+                    .addData("flow_cost", 51200)
+                    .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_mana_extract_hatch"))
                     .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
@@ -889,6 +1254,19 @@ public final class MagicRecipesA {
                     .inputFluids(GTOMaterials.Mana, 1152)
                     .duration(200)
                     .EUt(1024)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("iv_mana_extract_hatch"))
+                    .inputItems(ManaMachine.MANA_HULL[GTValues.IV].asItem())
+                    .inputItems(CustomTags.IV_CIRCUITS)
+                    .inputItems(CoreRecipes.modItem("masterfulbotany:alfsteel_pylon"))
+                    .inputItems(GTItems.SENSOR_IV)
+                    .inputItems(CoreRecipes.modItem("endrem:magical_eye"))
+                    .inputItems(TagPrefix.rodLong, GTOMaterials.Gaia)
+                    .inputItems(TagPrefix.screw, GTOMaterials.Aerialite, 4)
+                    .outputItems(MagicPorts.MANA_EXTRACT_HATCH[IV].asItem())
+                    .inputFluids(GTOMaterials.Mana, 1152)
+                    .duration(200)
+                    .addData("flow_cost", 204800)
                     .save(CoreRecipes.output());
 
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("luv_mana_extract_hatch"))

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=down": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/exp_obelisk",
+      "x": 90
+    },
+    "facing=east": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/exp_obelisk",
+      "y": 90
+    },
+    "facing=north": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/exp_obelisk"
+    },
+    "facing=south": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/exp_obelisk",
+      "y": 180
+    },
+    "facing=up": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/exp_obelisk",
+      "x": 270,
+      "y": 180
+    },
+    "facing=west": {
+      "type": "gtceu:model",
+      "model": "gtoceum_core:block/machine/exp_obelisk",
+      "y": 270
+    }
+  }
+}

@@ -7,13 +7,12 @@ The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic
 The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.
 `ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical Mechanical Casings, because only JSON can name enchanted books.
 
-234 recipes and 228 other statements are left out, by what they are missing:
+227 recipes and 224 other statements are left out, by what they are missing:
 
 ## native Botania and Ars Nouveau recipes stay as the mods ship them
 
 - `magic/ArsNouveauRecipes.java`: `EnchantingApparatusRecipeBuilder.builder("botania_" + string + "_mystical_flower") .input(new ItemSt`; `ImbuementRecipeBuilder.builder("botania_" + string + "_petal") .input(CoreRecipes.modItem("botania:f`; `EnchantingApparatusRecipe("the_chaos_casing", (CoreRecipes.modItem("extrabotany:the_chaos")), new It`; `EnchantingApparatusRecipe("the_end_casing", (CoreRecipes.modItem("extrabotany:the_end")), new ItemSt`; `EnchantingApparatusRecipe("the_origin_casing", (CoreRecipes.modItem("extrabotany:the_origin")), new `; `EnchantingApparatusRecipe("copy_heros_soul", (GTOItems.HEROS_SOUL), new ItemStack(GTOItems.HEROS_SOU`; `EnchantingApparatusRecipe("wilden_slate", (ChemicalHelper.getItem(block, Runerock)), new ItemStack(G`; `EnchantingApparatusRecipe("enchanting_conjuration_essence", (CoreRecipes.modItem("ars_nouveau:source`; `EnchantingApparatusRecipe("enchanting_abjuration_essence", (CoreRecipes.modItem("ars_nouveau:source_`; `EnchantingApparatusRecipe("enchanting_manipulation_essence", (CoreRecipes.modItem("ars_nouveau:sourc`; `EnchantingApparatusRecipe("enchanting_fire_essence", (CoreRecipes.modItem("ars_nouveau:source_gem"))`; `EnchantingApparatusRecipe("enchanting_water_essence", (CoreRecipes.modItem("ars_nouveau:source_gem")`; `EnchantingApparatusRecipe("enchanting_air_essence", (CoreRecipes.modItem("ars_nouveau:source_gem")),`; `EnchantingApparatusRecipe("enchanting_earth_essence", (CoreRecipes.modItem("ars_nouveau:source_gem")`; `EnchantingApparatusRecipe("enchanting_magic_shards", (CoreRecipes.modItem("ars_nouveau:wixie_shards"`; `EnchantingApparatusRecipe("enchanting_drygmy_shard", (CoreRecipes.modItem("ars_nouveau:drygmy_shard"`; `EnchantingApparatusRecipe("enchanting_whirlisprig_shards", (CoreRecipes.modItem("ars_nouveau:whirlis`; `EnchantingApparatusRecipe("enchanting_starbuncle_shards", (CoreRecipes.modItem("ars_nouveau:starbunc`; `EnchantingApparatusRecipe("enchanting_quicksilver_ingot", (ChemicalHelper.getItem(plate, Runerock)),`; `EnchantingApparatusRecipe("enchanting_laureril_ingot", (ChemicalHelper.getItem(plate, Runerock)), ne`; `EnchantingApparatusRecipe("gaia_pylon", (new ItemStack(CoreRecipes.modItem("masterfulbotany:alfsteel`; `EnchantingApparatusRecipe("alfsteel_pylon", (CoreRecipes.modItem("botania:natura_pylon")), new ItemS`; `EnchantingApparatusRecipe("natura_pylon", (CoreRecipes.modItem("botania:mana_pylon")), new ItemStack`; `EnchantingApparatusRecipe("mana_pylon", (CoreRecipes.modItem("botania:mana_diamond")), new ItemStack`; `EnchantingApparatusRecipe("alfheim_portal", (CoreRecipes.modItem("botania:livingwood")), new ItemSta`; `EnchantingApparatusRecipe("terra_plate", (CoreRecipes.modItem("botania:manasteel_block")), new ItemS`; `EnchantingApparatusRecipe("runic_altar", (CoreRecipes.modItem("botania:mana_pearl")), new ItemStack(`; `EnchantingApparatusRecipe("frozen_pearl", (Items.ENDER_PEARL), new ItemStack(CoreRecipes.modItem("gt`; `ImbuementRecipe("arseng_me_source_jar", (GTOBlocks.STANDARD_LAURERIL_JAR), new ItemStack(CoreRecipes`; `ImbuementRecipe("spirit_fuel", (CoreRecipes.modItem("extrabotany:nightmare_fuel")), new ItemStack(Co`; `ImbuementRecipe("bifrost_perm", (CoreRecipes.modItem("botania:elf_glass")), new ItemStack(CoreRecipe`; `ImbuementRecipe("gaia_core", (CoreRecipes.modItem("ars_nouveau:mirrorweave")), new ItemStack(GTOItem`; `ImbuementRecipe("honey_comb", (ItemTags.SMALL_FLOWERS), new ItemStack(Items.HONEYCOMB), 5000, new {.`; `ImbuementRecipe("honey_bottle", (Items.GLASS_BOTTLE), new ItemStack(Items.HONEY_BOTTLE), 5000, ne{..`; `ImbuementRecipe("fertilizer_dye", (Items.BONE_MEAL), new ItemStack(CoreRecipes.modItem("botania:fert`; `ImbuementRecipe("olivine_gem_block", (ChemicalHelper.getItem(block, Olivine)), new ItemStack(CoreRec`; `ImbuementRecipe("opal_gem_block", (ChemicalHelper.getItem(block, Opal)), new ItemStack(CoreRecipes.m`; `ImbuementRecipe("olivine_gem", (ChemicalHelper.getItem(gem, Olivine)), new ItemStack(CoreRecipes.mod`; `ImbuementRecipe("opal_gem", (ChemicalHelper.getItem(gem, Opal)), new ItemStack(CoreRecipes.modItem("`
 - `magic/BotaniaRecipes.java`: `RuneRitualRecipeBuilder makeKvasirMead = RuneRitualRecipeBuilder.builder("mana_kvasir_mead") .center`; `PedestalRecipeBuilder.builder("heros_soul") .input(CoreRecipes.modItem("extrabotany:hero_medal")) .o`; `MarimorphosisRecipeBuilder.builder("star_stone_" + i + "_" + stones[j].getName()) .input(GTOBlocks.S`; `MarimorphosisRecipeBuilder.builder("living_rock_" + material.getName().toLowerCase()) .input(CoreRec`; `OrechidIgnemRecipeBuilder.builder("the_nether_ancient_debris") .input(Blocks.NETHERRACK) .output(Blo`; `OrechidRecipe(3, "otherside_", DDBlocks.SCULK_STONE.get(), TagPrefix.SCULK_STONE, materials[15], mat`; `OrechidRecipe(3, "glacio_", ModBlocks.GLACIO_STONE.get(), TagPrefix.GLACIO_STONE, materials[13], mat`; `OrechidRecipe(1, "pluto_", GTOBlocks.PLUTO_STONE.get(), TagPrefix.PLUTO_STONE, materials[12], materi`; `OrechidRecipe(1, "titan_", GTOBlocks.TITAN_STONE.get(), TagPrefix.TITAN_STONE, materials[11], materi`; `OrechidRecipe(1, "enceladus_", GTOBlocks.ENCELADUS_STONE.get(), TagPrefix.ENCELADUS_STONE, materials`; `OrechidRecipe(1, "ganymede_", GTOBlocks.GANYMEDE_STONE.get(), TagPrefix.GANYMEDE_STONE, materials[9]`; `OrechidRecipe(1, "io_", GTOBlocks.IO_STONE.get(), TagPrefix.IO_STONE, materials[8], material_weights`; `OrechidRecipe(1, "ceres_", GTOBlocks.CERES_STONE.get(), TagPrefix.CERES_STONE, materials[7], materia`; `OrechidRecipe(2, "mercury_", ModBlocks.MERCURY_STONE.get(), TagPrefix.MERCURY_STONE, materials[6], m`; `OrechidRecipe(2, "venus_", ModBlocks.VENUS_STONE.get(), TagPrefix.VENUS_STONE, materials[5], materia`; `OrechidRecipe(2, "mars_", ModBlocks.MARS_STONE.get(), TagPrefix.MARS_STONE, materials[4], material_w`; `OrechidRecipe(1, "moon_", ModBlocks.MOON_STONE.get(), TagPrefix.MOON_STONE, materials[3], material_w`; `OrechidRecipe(2, "the_nether_", Blocks.NETHERRACK, TagPrefix.oreNetherrack, materials[2], material_w`; `OrechidRecipe(1, "overworld_", Blocks.STONE, TagPrefix.ore, materials[0], material_weights[0]);`; `ElvenTradeRecipeBuilder.builder("colorful_mystical_flower") .addInput(CoreRecipes.modItem("botania:f`; `ElvenTradeRecipeBuilder.builder("dragonstone_block") .addInput(CoreRecipes.modItem("ars_nouveau:sour`; `ElvenTradeRecipeBuilder.builder("dragonstone") .addInput(CoreRecipes.modItem("ars_nouveau:source_gem`; `TAgglomerationRecipe("alfsteel_ingot", 1500000, new ItemStack(ChemicalHelper.getItem(ingot, Alfsteel`; `TAgglomerationRecipe("gaia_ingot", 5000000, new ItemStack(ChemicalHelper.getItem(ingot, Gaia), 2), n`; `TAgglomerationRecipe("gaiasteel_ingot", 2500000, new ItemStack(ChemicalHelper.getItem(ingot, Gaiaste`; `TAgglomerationRecipe("thaumium_ingot", 500000, new ItemStack(ChemicalHelper.getItem(ingot, Thaumium)`; `RunicAltarRecipe("transmutation_catalyst", 10000000, new ItemStack(GTOBlocks.TRANSMUTATION_CATALYST)`; `RunicAltarRecipe("runerock_block_plas", 1000000, new ItemStack(ChemicalHelper.getItem(block, Runeroc`; `RunicAltarRecipe("runerock_block", 1000000, new ItemStack(ChemicalHelper.getItem(block, Runerock), 8`; `ApothecaryRecipe("colorful_mystical_flower", (net.neoforged.neoforge.common.Tags.Items.SEEDS), new I`; `ManaInfusionRecipe("original_bronze_dust", (ChemicalHelper.getItem(ingot, Bronze)), new ItemStack(Ch`; `ManaInfusionRecipe("infused_gold", (Items.GOLD_INGOT), new ItemStack(ChemicalHelper.getItem(ingot, I`; `ManaInfusionRecipe("life_essence", (GTOItems.UNSTABLE_GAIA_SOUL.asItem()), new ItemStack(CoreRecipes`; `ManaInfusionRecipe("mana_string", (CoreRecipes.modItem("ars_nouveau:magebloom_fiber").asItem()), new`; `ManaInfusionRecipe("mana_pearl", (CoreRecipes.modItem("gtoceum_core:frozen_pearl")), new ItemStack(C`; `ManaInfusionRecipe("manasteel_block", (ChemicalHelper.getItem(block, Steel)), new ItemStack(Chemical`; `ManaInfusionRecipe("manasteel", (ChemicalHelper.getItem(ingot, Steel)), new ItemStack(ChemicalHelper`; `ManaInfusionRecipe("endsteel", (ChemicalHelper.getItem(SUPERCONDUCTOR_BASE, EndSteel)), new ItemStac`; `ManaInfusionRecipe("vibrantalloy", (ChemicalHelper.getItem(SUPERCONDUCTOR_BASE, VibrantAlloy)), new `; `ManaInfusionRecipe("energeticalloy", (ChemicalHelper.getItem(SUPERCONDUCTOR_BASE, EnergeticAlloy)), `; `ManaInfusionRecipe("conductivee", (ChemicalHelper.getItem(SUPERCONDUCTOR_BASE, ConductiveAlloy)), ne`; `ManaInfusionRecipe("pulsating", (ChemicalHelper.getItem(SUPERCONDUCTOR_BASE, PulsatingAlloy)), new I`; `PureDaisyRecipe("livingwood", StateIngredientHelper.of(BlockTagProvider.ARCHWOOD_LOGS), CoreRecipes.`; `PureDaisyRecipe("livingclay", StateIngredientHelper.of(BlockTags.DIRT), ChemicalHelper.getBlock(bloc`; `RuneRitualRecipeBuilder.builder("mana_crystal_ritual") .centerRune(Items.DIRT) // 中心符文：魔法符文 .addOute`; `BrewRecipeBuilder.builder("iron100") .brew(BotaniaBrews.clear) .addIngredient(ItemTags.SMALL_FLOWERS`
-- `magic/MagicRecipesA.java`: `EnchantingApparatusRecipeBuilder.builder("pulsecore") .input(ChemicalHelper.getItem(TagPrefix.frameG`
 
 ## mod farmersrespite, not in the pack
 
@@ -84,13 +83,13 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `generated/DyeRecipes.java`: `if (Mods.BIOMESWEVEGONE.isLoaded()) {...}`
 - `generated/WoodRecipes.java`: `if (Mods.BIOMESWEVEGONE.isLoaded()) {...}`; `if (Mods.BIOMESOPLENTY.isLoaded()) {...}`; `if (Mods.BIOMESWEVEGONE.isLoaded()) {...}`; `if (Mods.BIOMESOPLENTY.isLoaded()) {...}`
 
-## GregTech's own assemblers make the magic parts, at 1 EU for 1 mana
-
-- `magic/MagicRecipesA.java`: `recipe luv_mana_assembler`; `recipe iv_mana_assembler`; `recipe ev_mana_assembler`; `recipe hv_mana_assembler`; `recipe mv_mana_assembler`; `recipe lv_mana_assembler`
-
 ## package CustomItems does not exist
 
 - `GTMTRecipe.java`: `recipe wireless_energy_terminal`; `recipe wireless_fluid_transfer_cover`; `recipe wireless_item_transfer_cover`; `recipe virtual_fluid_provider`; `recipe virtual_item_provider`; `recipe virtual_ingredient_provider`
+
+## use the Mana Beam Assembler or GregTech assemblers for these parts
+
+- `magic/MagicRecipesA.java`: `recipe luv_mana_assembler`; `recipe iv_mana_assembler`; `recipe ev_mana_assembler`; `recipe hv_mana_assembler`; `recipe mv_mana_assembler`; `recipe lv_mana_assembler`
 
 ## Dimension (variable)
 
@@ -109,21 +108,12 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `misc/SpaceStationRecipes.java`: `recipe.save(CoreRecipes.output());`; `recipe.outputItems(OrderItem.setTarget(GTOItems.ORDER.asStack(), GTRegistries.DIMENSION_MARKERS.getO`; `ingredients.forEach(i -> recipe.inputItems(i.ingredient(), i.count()));`; `var recipe = SPACE_STATION_CONSTRUCTION_RECIPES.recipeBuilder(CoreRecipes.id(id.getPath())).dimensio`
 
-## STOPGAP_MEASURES (variable)
-
-- `magic/MagicRecipesA.java`: `recipe stopgap_measures`
-- `magic/MagicRecipesB.java`: `VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id(VN[value].toLowerCase() + "`; `VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id(VN[value].toLowerCase() + "`; `VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id(VN[value].toLowerCase() + "`
-
 ## cannot access MEHatchRecipes
 
 - `classified/Assembler.java`: `import dev.gtoceum.core.data.recipe.MEHatchRecipes;`
 - `classified/AssemblyLine.java`: `import dev.gtoceum.core.data.recipe.MEHatchRecipes;`
 - `classified/AssemblyLineA.java`: `import dev.gtoceum.core.data.recipe.MEHatchRecipes;`
 - `classified/Vanilla.java`: `import dev.gtoceum.core.data.recipe.MEHatchRecipes;`
-
-## mod botania, integration deferred
-
-- `classified/Vanilla.java`: `recipe large_laureril_mana_pool`; `recipe laureril_mana_pool`; `recipe mana_beam_assembler`; `recipe tesseract_generator`
 
 ## mod deeperdarker, not in the pack
 
@@ -184,6 +174,10 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## mod ad_astra_rocketed, not in the pack
 
 - `research/ScanningRecipes.java`: `DataScanningManager.registerDataScanning("ad_astra_rocketed:tier_7_rocket", ResearchPoints.of(Resear`; `DataScanningManager.registerDataScanning("ad_astra_rocketed:tier_6_rocket", ResearchPoints.of(Resear`; `DataScanningManager.registerDataScanning("ad_astra_rocketed:tier_5_rocket", ResearchPoints.of(Resear`
+
+## mod botania, integration deferred
+
+- `classified/Vanilla.java`: `recipe large_laureril_mana_pool`; `recipe laureril_mana_pool`; `recipe tesseract_generator`
 
 ## package GTOAEParts does not exist
 
@@ -323,10 +317,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## MAGNETIZED_GUANYIN_SOIL (variable)
 
 - `classified/Polarizer.java`: `recipe magnetized_guanyin_soil`
-
-## MAGNETIZED_MANA_COOKIE (variable)
-
-- `classified/Polarizer.java`: `recipe magnetized_mana_cookie`
 
 ## MANA_AMPLIFIER_HATCH (variable)
 
@@ -504,10 +494,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `MEHatchRecipes.java`: `recipe me_import_bus, me_import_hatch, me_export_bus, me_export_hatch, me_stocking_import_bus, me_stocking_import_hatch, me_muffler_hatch, huge_item_import_bus, me_export_buffer, me_tag_filter_stock_bus_part_machine, me_tag_filter_stock_hatch_part_machine, me_tag_filter_input_bus_part_machine, me_tag_filter_input_hatch_part_machine, me_requestable_input_bus_machine, me_requestable_input_hatch_machine, me_input_buffer_part_machine, intelligent_scanning_me_proxy, me_pattern_buffer, me_pattern_buffer_proxy, me_catalyst_pattern_buffer, me_extend_pattern_buffer, me_extend_pattern_buffer_ultra, me_craft_pattern_part_machine, me_wildcard_pattern_buffer_uhv, me_wildcard_pattern_buffer_zpm, me_wildcard_pattern_buffer_easy, me_simple_pattern_buffer`
 
-## VILLAGE_TRADING_STATION (variable)
-
-- `magic/MagicRecipesA.java`: `recipe village_trading_station`
-
 ## VIRTUAL_COIN_MINER (variable)
 
 - `classified/AssemblyLineA.java`: `recipe virtual_coin_miner`
@@ -539,10 +525,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## WIRELESS_WRT (variable)
 
 - `classified/Vanilla.java`: `recipe wireless_requester_terminal`
-
-## WREATH (variable)
-
-- `magic/MagicRecipesA.java`: `recipe wreath`
 
 ## charging a Mana Tablet with light makes mana from nothing
 
@@ -631,14 +613,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## priority(int) (method)
 
 - `classified/Assembler.java`: `recipe resistor`
-
-## the Experience Obelisk is not ported
-
-- `magic/MagicRecipesA.java`: `recipe exp_obelisk`
-
-## the Pulse Machine Maintenance Pedestal is not ported
-
-- `magic/MagicRecipesA.java`: `recipe pulse_machine_maintenance_pedestal`
 
 ## the switch expression does not cover all possible input values
 

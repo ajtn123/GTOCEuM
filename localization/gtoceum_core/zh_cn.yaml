@@ -11,6 +11,11 @@ _templates:
 
 block:
   gtoceum_core:
+    pulse_machine_maintenance_pedestal: "脉冲机械维护基座"
+    pulse_core: "脉冲核心"
+    mana_beam_assembler: "魔力流合成台"
+    exp_obelisk: "经验方尖碑"
+    village_trading_station: "村民交易站"
     alchemy_cauldron: "炼金坩埚"
     industrial_altar: "工业祭坛"
     mana_to_source_converter: "魔力转源质转换器"
@@ -297,6 +302,17 @@ gtoceum_core:
     cover: "朝向与已升级 HV 充能器同网的 ME 线缆，给机器内物品充能。"
   drawer:
     status: "物品 %s/%s 种，每种 %s 件。流体 %s/%s 种，每种 %s mB。"
+  obelisk:
+    stored: "已储存 %s 经验"
+    levels: "等级"
+    vacuum: "吸收经验球"
+    deposit: "存入"
+    withdraw: "取出"
+    mend: "修补"
+    all: "全部"
+  trading:
+    boost: "交易加速"
+    hint: "在村民下方输入交易编号，填 0 停止并解锁。左下方可用力场发生器提高交易次数上限。"
   timer:
     interval: "间隔（刻）"
     duration: "脉冲时长（刻）"
@@ -766,6 +782,8 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    wreath: "花环"
+    magnetized_mana_cookie: "磁化魔力曲奇"
     gem_item_filter: "神化宝石过滤卡"
     affix_canvas: "词缀画布"
     affix_essence: "词缀精粹"

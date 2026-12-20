@@ -1,0 +1,26 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    "gtoceum_core:livingrock_plate",
+    "gtoceum_core:livingrock_plate",
+    "gtoceum_core:livingrock_plate",
+    "gtoceum_core:livingrock_plate",
+    "gtoceum_core:thaumium_plate",
+    "ars_nouveau:shapers_focus",
+    "extrabotany:lens_mana",
+    "extrabotany:lens_trace"
+  ],
+  "reagent": "gtoceum_core:terrasteel_frame",
+  "result": {
+    "count": 1,
+    "id": "gtoceum_core:pulse_core"
+  },
+  "sourceCost": 1000,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extrabotany"
+    }
+  ]
+}

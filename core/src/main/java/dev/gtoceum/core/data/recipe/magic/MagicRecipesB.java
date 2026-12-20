@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 1 recipe and 5 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 1 recipe and 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.magic;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -105,6 +105,21 @@ public final class MagicRecipesB {
                     .inputFluids(GTOMaterials.Animium, 1000)
                     .duration(20)
                     .EUt(1024)
+                    .save(CoreRecipes.output());
+            MANA_FLOW_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("affix_canvas"))
+                    .notConsumable(CoreRecipes.modItem("ars_nouveau:wilden_tribute"))
+                    .notConsumable(CoreRecipes.modItem("botania:life_essence"))
+                    .notConsumable(CoreRecipes.modItem("extrabotany:hero_medal"))
+                    .inputItems(CoreRecipes.modItem("botania:manaweave_cloth"), 16)
+                    .inputItems(CoreRecipes.modItem("apotheosis:timeworn_fabric"), 8)
+                    .inputItems(CoreRecipes.modItem("apotheosis:arcane_sands"), 4)
+                    .inputItems(CoreRecipes.modItem("apotheosis:godforged_pearl"), 2)
+                    .inputItems(CoreRecipes.modItem("apothic_enchanting:infused_breath"), 2)
+                    .inputItems(CoreRecipes.modItem("apotheosis:gem_dust"), 64)
+                    .outputItems(EssenceItem.CANVAS.asItem(), 16)
+                    .inputFluids(GTOMaterials.Animium, 1000)
+                    .duration(200)
+                    .addData("flow_cost", 20480)
                     .save(CoreRecipes.output());
 
         }

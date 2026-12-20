@@ -60,6 +60,24 @@ public final class MagicPorts {
                     .overlayTieredHullRenderer("energy_hatch.input_64a")
                     .register(), GTMachineUtils.ELECTRIC_TIERS);
 
+    public static final MachineEntry<MachineDefinition> PULSE_CORE = machine(
+            "pulse_core", "脉冲核心", com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine::new)
+            .langValue("Pulse Core").tier(EV).allRotation().overlayTieredHullRenderer("energy_hatch.input_64a")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> EXP_OBELISK = machine(
+            "exp_obelisk", "经验方尖碑", dev.gtoceum.core.common.machine.mana.ExperienceObelisk::new)
+            .langValue("Experience Obelisk").tier(LV).allRotation()
+            .overlayTieredHullRenderer("fluid_hatch.export").register();
+
+    public static final MachineEntry<MachineDefinition> VILLAGE_TRADING_STATION = machine(
+            "village_trading_station", "村民交易站",
+            dev.gtoceum.core.common.machine.noenergy.VillageTradingStationMachine::new)
+            .langValue("Village Trading Station")
+            .tooltips(Component.translatable("gtoceum_core.trading.hint"))
+            .tier(EV).allRotation().overlayTieredHullRenderer("item_bus.import")
+            .register();
+
     public static final MachineEntry<MachineDefinition> SUPER_MANA_TANK = machine(
             "super_mana_tank", "超级魔力缸", SuperManaTankMachine::new)
             .langValue("Super Mana Tank")
@@ -138,6 +156,12 @@ public final class MagicPorts {
 
     public static void init(IEventBus bus) {
         bus.addListener(MagicPorts::registerCapabilities);
+        if (ModList.get().isLoaded("ars_nouveau"))
+            bus.addListener((net.neoforged.neoforge.event.AddPackFindersEvent event) ->
+                    event.addPackFinders(dev.gtoceum.core.GtoceumCore.id("magic/source"),
+                            net.minecraft.server.packs.PackType.SERVER_DATA, Component.literal("GTOCEuM Source Gems"),
+                            net.minecraft.server.packs.repository.PackSource.BUILT_IN, true,
+                            net.minecraft.server.packs.repository.Pack.Position.TOP));
     }
 
     private static MachineEntry<MachineDefinition>[] sourceHatches(IO io) {
@@ -153,6 +177,7 @@ public final class MagicPorts {
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         if (ModList.get().isLoaded("botania")) {
+            dev.gtoceum.core.integration.magic.PulseReceiver.register(event);
             BotaniaHatches.register(event, blocks(ManaMachine.MANA_INPUT_HATCH, ManaMachine.MANA_OUTPUT_HATCH,
                     ManaMachine.MANA_GENERATOR, ManaMachine.PRIMITIVE_MAGIC_ENERGY));
             BotaniaHatches.register(event, MANA_TO_SOURCE_CONVERTER.getBlock(), SUPER_MANA_TANK.getBlock(),

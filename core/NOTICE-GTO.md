@@ -4,6 +4,8 @@ GTOCEuM Core's own code is licensed under the MIT License (`../LICENSE`, `META-I
 
 ## GTOCore
 
+The Pulse Core data under `magic/source/data/gtoceum_core` adapts GTOCore-Main `7c444ff6`, `com/gtocore/data/recipe/magic/MagicRecipesA.java` to the current Ars Enchanting Apparatus format. The added machine declarations in MagicPorts and MagicMultiblocks adapt `common/data/GTOMachines.java`, `common/data/machines/ManaMachine.java` and `common/data/machines/ManaMultiBlock.java` from the same revision. They use Modern registration, item buses and the available pack blocks. The GTOCore license and required notice below apply.
+
 The meteorite palettes under `data/gtoceum_core/meteorite_recipes` and `space/mars/data/gtoceum_core/meteorite_recipes` adapt GTOCore-Main `7c444ff6`, `com/gtocore/data/recipe/mod/MeteoriteRecipe.java` and `data/recipe/builder/ars/MeteoriteRegistryHelper.java`. The converter uses native item and ore IDs, substitutes industrial TNT and packed ice for unavailable blocks, and separates Mars content. The Saturn Ring feature and its placement data under `space/stellaris_far_orbits` adapt `common/worldgen/feature/MeteoriteFeature.java` and `data/gtocore/worldgen` to Far Orbits and NeoForge. The GTOCore license and required notice below apply.
 
 The mining affixes under `data/gtoceum_core/apotheosis/affixes` adapt the numerical tables from GTOCore-Main `a5e871ef`, `data/apotheosis/affixes/{ftbu,bedrock_ore,bedrock_fluid_ore}.json`. They use the installed rarity names, current StepFunction bounds and a shared Placebo serializer. The GTOCore license and required notice below apply.

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/village_trading_station",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/ev/side"
+  }
+}

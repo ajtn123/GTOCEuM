@@ -11,6 +11,11 @@ _templates:
 
 block:
   gtoceum_core:
+    pulse_machine_maintenance_pedestal: "Pulse Machine Maintenance Pedestal"
+    pulse_core: "Pulse Core"
+    mana_beam_assembler: "Mana Beam Assembler"
+    exp_obelisk: "Experience Obelisk"
+    village_trading_station: "Village Trading Station"
     alchemy_cauldron: "Alchemy Cauldron"
     industrial_altar: "Industrial Altar"
     mana_to_source_converter: "Mana-to-Source Converter"
@@ -297,6 +302,17 @@ gtoceum_core:
     cover: "Face an ME cable on the same network as an upgraded HV charger to charge items in this machine."
   drawer:
     status: "Items %s/%s types × %s each. Fluids %s/%s types × %s mB each."
+  obelisk:
+    stored: "%s XP stored"
+    levels: "Levels"
+    vacuum: "Vacuum"
+    deposit: "Deposit"
+    withdraw: "Withdraw"
+    mend: "Mend"
+    all: "All"
+  trading:
+    boost: "Station boost"
+    hint: "Choose a trade number under each villager. Set 0 to stop and unlock. Bottom left upgrades trade limits with field generators."
   timer:
     interval: "Off time (ticks)"
     duration: "Pulse (ticks)"
@@ -766,6 +782,8 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    wreath: "Wreath"
+    magnetized_mana_cookie: "Magnetized Mana Cookie"
     gem_item_filter: "Apotheosis Gem Filter"
     affix_canvas: "Affix Canvas"
     affix_essence: "Affix Essence"

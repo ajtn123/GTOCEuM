@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
 // src/main/java/com/gtocore/common/data/GTOItems.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -16,12 +16,11 @@
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
 //     GAME_COINS_100K, GAME_COINS_1M, GAME_COINS_10M.
 //   ComponentItem: ORDER, TEMP_ORDER, SUPER_CAPACITOR, CREATIVE_POWER_AMPLIFIER, RAIN_FILM, TIME_TWISTER,
-//     PATTERN_MODIFIER_PRO, COORDINATE_CARD, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, WREATH, PALM_SIZED_BANK,
+//     PATTERN_MODIFIER_PRO, COORDINATE_CARD, SMALL_SHUTTLE_MK1, SMALL_SHUTTLE_MK2, PALM_SIZED_BANK,
 //     PATTERN_BUFFER_UPGRADER0, PATTERN_BUFFER_UPGRADER1, PATTERN_BUFFER_UPGRADER2, STORAGE_ACCESSOR_REPLACER0,
 //     STORAGE_ACCESSOR_REPLACER1, STORAGE_ACCESSOR_REPLACER2, DIMENSION_SCEPTER, ME_WIRELESS_MACHINE_CONFIGURATOR,
-//     DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER, STOPGAP_MEASURES, MAGNETIZED_GOLDEN_CARROT,
-//     MAGNETIZED_GOLDEN_APPLE, MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_MANA_COOKIE, MAGNETIZED_ENCHANTED_GOLDEN_APPLE,
-//     MAGNETIZED_GOLDEN_MELON_SLICE.
+//     DATA_CENTER_AGGREGATION_TERMINAL, TESSERACT_TARGET_MARKER, MAGNETIZED_GOLDEN_CARROT, MAGNETIZED_GOLDEN_APPLE,
+//     MAGNETIZED_GUANYIN_SOIL, MAGNETIZED_ENCHANTED_GOLDEN_APPLE, MAGNETIZED_GOLDEN_MELON_SLICE.
 //   CreativeAllFluidCellItem: ALL_FLUIDS_CELL.
 //   GregMembershipCardItem: GREG_MEMBERSHIP_CARD.
 //   Item (custom): SHAPE_EXTRUDER_ROD_LONG.
@@ -711,6 +710,9 @@ public final class GTOItems {
     public static final ItemEntry<Item> BLACK_DYE_MASTERBATCH = item("black_dye_masterbatch");
     public static final ItemEntry<Item> WHITE_DYE_MASTERBATCH = item("white_dye_masterbatch");
     public static final ItemEntry<Item> SLOT_ENHANCER = slotEnhancer("slot_enhancer");
+    public static final ItemEntry<ComponentItem> WREATH = dev.gtoceum.core.integration.magic.MagicFoods.register("wreath");
+    public static final ItemEntry<Item> STOPGAP_MEASURES = item("stopgap_measures");
+    public static final ItemEntry<ComponentItem> MAGNETIZED_MANA_COOKIE = dev.gtoceum.core.integration.magic.MagicFoods.register("magnetized_mana_cookie");
     public static final ItemEntry<Item>[] SUPRACHRONAL_CIRCUIT = circuits("suprachronal_circuit", GTValues.ULV, GTValues.MAX,
             tier -> TextStyles.whiteBlue(Component.translatable("gtoceum_core.tooltip.item.tier_circuit", GTValues.VN[tier])));
     public static final ItemEntry<Item>[] MAGNETO_RESONATIC_CIRCUIT = circuits("magneto_resonatic_circuit", GTValues.ULV, GTValues.UIV,

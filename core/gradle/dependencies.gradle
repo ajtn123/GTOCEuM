@@ -112,6 +112,8 @@ dependencies {
     def inventory = packPin('inventory-essentials').dependency
     compileOnly inventory
     gameTestCompileOnly inventory
+    compileOnly packPin('easy-villagers').dependency
+    gameTestCompileOnly packPin('easy-villagers').dependency
     compileOnly packPin('corpse').dependency
     gameTestCompileOnly packPin('corpse').dependency
     gameTestCompileOnly packPin('tool-belt').dependency

@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/pulse_machine_maintenance_pedestal",
+  "textures": {
+    "particle": "gtoceum_core:block/polished_andesite"
+  }
+}

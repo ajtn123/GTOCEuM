@@ -372,6 +372,7 @@ src/main/resources/assets/gtoceum_core/items/macrowormhole_generator.json
 src/main/resources/assets/gtoceum_core/items/magenta_dye_masterbatch.json
 src/main/resources/assets/gtoceum_core/items/magnetic_trap.json
 src/main/resources/assets/gtoceum_core/items/magnetite_vein_essence.json
+src/main/resources/assets/gtoceum_core/items/magnetized_mana_cookie.json
 src/main/resources/assets/gtoceum_core/items/magneto_resonatic_circuit_ev.json
 src/main/resources/assets/gtoceum_core/items/magneto_resonatic_circuit_hv.json
 src/main/resources/assets/gtoceum_core/items/magneto_resonatic_circuit_iv.json
@@ -636,6 +637,7 @@ src/main/resources/assets/gtoceum_core/items/star_debris_sand.json
 src/main/resources/assets/gtoceum_core/items/steam_pump.json
 src/main/resources/assets/gtoceum_core/items/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/sterilized_petri_dish.json
+src/main/resources/assets/gtoceum_core/items/stopgap_measures.json
 src/main/resources/assets/gtoceum_core/items/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/strange_structure_steel_45_plate.json
 src/main/resources/assets/gtoceum_core/items/streptococcus_petri_dish.json
@@ -739,6 +741,7 @@ src/main/resources/assets/gtoceum_core/items/wireless_charger_cover.json
 src/main/resources/assets/gtoceum_core/items/wither_bone.json
 src/main/resources/assets/gtoceum_core/items/wood_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/woven_kevlar.json
+src/main/resources/assets/gtoceum_core/items/wreath.json
 src/main/resources/assets/gtoceum_core/items/wyvern_core.json
 src/main/resources/assets/gtoceum_core/items/wyvern_energy_core.json
 src/main/resources/assets/gtoceum_core/items/x_ray_laser.json
@@ -1075,6 +1078,7 @@ src/main/resources/assets/gtoceum_core/models/item/macrowormhole_generator.json
 src/main/resources/assets/gtoceum_core/models/item/magenta_dye_masterbatch.json
 src/main/resources/assets/gtoceum_core/models/item/magnetic_trap.json
 src/main/resources/assets/gtoceum_core/models/item/magnetite_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/magnetized_mana_cookie.json
 src/main/resources/assets/gtoceum_core/models/item/magneto_resonatic_circuit_ev.json
 src/main/resources/assets/gtoceum_core/models/item/magneto_resonatic_circuit_hv.json
 src/main/resources/assets/gtoceum_core/models/item/magneto_resonatic_circuit_iv.json
@@ -1341,6 +1345,7 @@ src/main/resources/assets/gtoceum_core/models/item/star_blood_crystal_giant_poly
 src/main/resources/assets/gtoceum_core/models/item/star_debris_sand.json
 src/main/resources/assets/gtoceum_core/models/item/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/sterilized_petri_dish.json
+src/main/resources/assets/gtoceum_core/models/item/stopgap_measures.json
 src/main/resources/assets/gtoceum_core/models/item/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/strange_structure_steel_45_plate.json
 src/main/resources/assets/gtoceum_core/models/item/streptococcus_petri_dish.json
@@ -1433,6 +1438,7 @@ src/main/resources/assets/gtoceum_core/models/item/wilden_slate.json
 src/main/resources/assets/gtoceum_core/models/item/wither_bone.json
 src/main/resources/assets/gtoceum_core/models/item/wood_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/woven_kevlar.json
+src/main/resources/assets/gtoceum_core/models/item/wreath.json
 src/main/resources/assets/gtoceum_core/models/item/wyvern_core.json
 src/main/resources/assets/gtoceum_core/models/item/wyvern_energy_core.json
 src/main/resources/assets/gtoceum_core/models/item/x_ray_laser.json

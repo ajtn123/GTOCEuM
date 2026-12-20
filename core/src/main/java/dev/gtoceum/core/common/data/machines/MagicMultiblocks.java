@@ -244,6 +244,58 @@ public final class MagicMultiblocks {
                             GTCEu.id("block/multiblock/gcym/large_centrifuge"))
                     .register();
 
+    public static final MachineEntry<MultiblockMachineDefinition> MANA_BEAM_ASSEMBLER =
+            multiblock("mana_beam_assembler", "魔力流合成台", dev.gtoceum.core.common.machine.mana.ManaBeamAssembler::new)
+                    .langValue("Mana Beam Assembler").nonYAxisRotation().noRecipeModifier()
+                    .recipeTypes(GTORecipeTypes.MANA_FLOW_ASSEMBLER_RECIPES).block(GTOBlocks.MANASTEEL_CASING)
+                    .structure(def -> Structure.root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("HBBBI", "H   I", "D   D", "E   E")
+                            .aisle("BFFFB", "     ", "     ", "     ")
+                            .aisle("BFGFB", "     ", "     ", "     ")
+                            .aisle("BFFFB", "     ", "     ", "     ")
+                            .aisle("ABBBC", "A   C", "D   D", "E   E").build())
+                            .symbols(Symbols.create()
+                                    .where('A', blocks(magic("ars_nouveau:blue_archwood_log")))
+                                    .where('B', blocks(magic("botania:livingrock_wall")))
+                                    .where('C', blocks(magic("ars_nouveau:purple_archwood_log")))
+                                    .where('D', blocks(magic("botania:mana_pool"), magic("botania:diluted_pool"),
+                                            magic("botania:fabulous_pool"), magic("botania:creative_pool")))
+                                    .where('E', blocks(magic("botania:mana_pylon"), magic("botania:natura_pylon"),
+                                            magic("masterfulbotany:alfsteel_pylon"), magic("botania:gaia_pylon")))
+                                    .wherePart('F', blocks(GTOBlocks.MANASTEEL_CASING.get())
+                                            .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                            .or(abilities(EXPORT_ITEMS).setExactLimit(1))
+                                            .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1)))
+                                    .where('G', controller(def))
+                                    .where('H', blocks(magic("ars_nouveau:red_archwood_log")))
+                                    .where('I', blocks(magic("ars_nouveau:green_archwood_log")))).build())
+                    .workableCasingRenderer(GtoceumCore.id("block/casings/manasteel_casing"),
+                            GTCEu.id("block/multiblock/gcym/large_mixer")).register();
+
+    public static final MachineEntry<MultiblockMachineDefinition> PULSE_PEDESTAL =
+            multiblock("pulse_machine_maintenance_pedestal", "脉冲机械维护基座",
+                    dev.gtoceum.core.common.machine.mana.PulsePedestal::new)
+                    .langValue("Pulse Machine Maintenance Pedestal")
+                    .nonYAxisRotation().noRecipeModifier().recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+                    .block(() -> magic("apothic_enchanting:stoneshelf"))
+                    .structure(def -> Structure.root(Piece.start(LEFT, UP, FRONT)
+                            .aisle("   BB", "     ", "     ", "     ", "     ", "     ", "     ", "     ")
+                            .aisle(" AABA", "     ", "     ", "     ", "     ", "     ", "     ", "     ")
+                            .aisle(" ACB ", "  D  ", "  E  ", "     ", "     ", "  F  ", "  G  ", "  F  ")
+                            .aisle("BABB ", "     ", "     ", "     ", "     ", "     ", "     ", "     ")
+                            .aisle("AA   ", "     ", "     ", "     ", "     ", "     ", "     ", "     ").build())
+                            .symbols(Symbols.create()
+                                    .where('A', blocks(Blocks.CHISELED_QUARTZ_BLOCK))
+                                    .where('B', blocks(magic("ars_nouveau:smooth_sourcestone")))
+                                    .where('C', blocks(magic("gtceu:opal_block")))
+                                    .where('D', controller(def))
+                                    .where('E', blocks(magic("apothic_enchanting:stoneshelf")))
+                                    .where('F', blocks(magic("botania:natura_pylon")))
+                                    .wherePart('G', machines(MagicPorts.PULSE_CORE.get()))).build())
+                    .workableCasingRenderer(Identifier.withDefaultNamespace("block/polished_andesite"),
+                            GTCEu.id("block/multiblock/implosion_compressor"))
+                    .register();
+
     public static final MachineEntry<MultiblockMachineDefinition> BASE_MANA_DISTRIBUTOR =
             multiblock("base_mana_distributor", "基础魔力分配器", info -> new ManaDistributorMachine(info, 16, 32))
                     .langValue("Basic Mana Distributor")

@@ -63,11 +63,12 @@ STARTER = None  # Made by StarterMagicRecipes or a curated loader: not an omissi
 # Recipe names, or patterns of names, deliberately left out
 SKIP = {
     'magic/MagicRecipesA.java': [
-        (r'exp_obelisk', 'the Experience Obelisk is not ported'),
-        (r'pulse_machine_maintenance_pedestal', 'the Pulse Machine Maintenance Pedestal is not ported'),
+        (r'exp_obelisk', STARTER),
+        (r'pulse_machine_maintenance_pedestal', STARTER),
         (r'.*_mana_hull', STARTER), (r'\w+_mana_generator', STARTER), (r'\w+_primitive_magic_energy', STARTER),
-        (r'alchemy_cauldron', STARTER),
-        (r'\w+_mana_assembler', "GregTech's own assemblers make the magic parts, at 1 EU for 1 mana"),
+        (r'alchemy_cauldron', STARTER), (r'village_trading_station', STARTER),
+        (r'stopgap_measures', STARTER), (r'wreath', STARTER),
+        (r'\w+_mana_assembler', "use the Mana Beam Assembler or GregTech assemblers for these parts"),
     ],
     'magic/MagicRecipesB.java': [(r'add_mana_to_mana_tablet', 'charging a Mana Tablet with light makes mana from nothing')],
     'magic/BotaniaRecipes.java': [],
@@ -196,9 +197,22 @@ def prepare(source, text):
         text = re.sub(rf'var (build\d?) = {recipe_type}_RECIPES\.builder\((id(?: \+ "\w+")?)\);(.*?)^( +)\1\.save\(\);',
                       rf'var \1 = {recipe_type}_RECIPES.builder(\2);\3\4if (!CoreRecipes.wasAdded("{path}/" + \2)) \1.save();',
                       text, flags=re.M | re.S)
-    # GregTech's machines take no mana: they spend as much EU.
+    # Preserve the EU alternatives alongside the mana-only flow recipes.
     def energy(match):
-        return match[0] if match[1] in MANA_TYPES else match[0].replace('.MANAt(', '.EUt(')
+        original = match[0]
+        if match[1] in MANA_TYPES:
+            return original
+        electric = original.replace('.MANAt(', '.EUt(')
+        if match[1] == 'ASSEMBLER' and '.MANAt(' in original and '.EUt(' not in original:
+            # Copy only jobs explicitly powered by mana in the reference. Four Gaia pylons
+            # supply at most 2048 mana/t for the fixed 200 tick operation.
+            rate = re.search(r'\.MANAt\((\d+)\)', original)
+            duration = re.search(r'\.duration\((\d+)\)', original)
+            if rate and duration and 0 < (total := int(rate[1]) * int(duration[1])) <= 2048 * 200:
+                beam = original.replace('ASSEMBLER_RECIPES.', 'MANA_FLOW_ASSEMBLER_RECIPES.', 1)
+                beam = beam.replace(rate[0], f'.addData("flow_cost", {total})').replace(duration[0], '.duration(200)')
+                return electric + '\n            ' + beam
+        return electric
 
     text = re.sub(r'\b([A-Z_]+)_RECIPES\.(?:recipeBuilder|builder)\((?:(?!\.save\(\)).)*?\.save\(\);', energy, text, flags=re.S)
     text = re.sub(r'\.temperature\((\d+)\)', r'.heat(\1)', text)
@@ -244,11 +258,16 @@ def leave_out(ported, curated):
         'ImbuementRecipe', 'EnchantingApparatusRecipe'}
     source = Source(text)
     hits = spans(text, SKIP[ported.source], curated)
+    if ported.source == 'magic/MagicRecipesB.java':
+        # The three non-wireless stopgap recipes are registered by StarterMagicRecipes.
+        for match in re.finditer(r'VN\[value\].*?"_mana_(?:input|output|extract)_hatch"', text):
+            hits.append((source.innermost(match.start()), STARTER))
     for name in native:
         hits += [(source.innermost(m.start()), NATIVE) for m in re.finditer(rf'(?<![\w.]){name}\(', text)]
     # The Hero Medal trades start with a circuit, and the bulk copies of native trades with their name.
     hits += [(source.innermost(m.start()), TRADES) for m in re.finditer(r'(?<![\w.])ElfExchangeRecipe\("', text)]
-    hits += [(source.innermost(m.start()), NATIVE) for m in NATIVE_BUILDERS.finditer(text)]
+    hits += [(source.innermost(m.start()), STARTER if 'builder("pulsecore")' in text[m.start():m.start()+100]
+              else NATIVE) for m in NATIVE_BUILDERS.finditer(text)]
     for built in re.finditer(r'\b\w+RecipeBuilder (\w+) = \w+RecipeBuilder\.builder\(', text):
         hits += [(source.innermost(m.start()), None) for m in re.finditer(rf'\b{built[1]}\.', text)]
     hits += [(source.innermost(m.start()), STARTER) for m in re.finditer(r'GTOValues\.MANAN\[i\]', text)]
