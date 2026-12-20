@@ -113,7 +113,9 @@ public final class Photovoltaics {
             int base = rate * SpaceBody.solarPower(level.dimension()).orElse(0);
             var center = getBlockPos().relative(getFrontFacing().getOpposite()).above(2);
             if (base == 0 || !ProbeReceiver.clearSky(level, center, 1)) return null;
-            int power = sail ? base * 16 : base * Math.max(0, 15 - level.getSkyDarken() * 15 / 11);
+            // The Solar Surface lacks skylight. Its own light is constant, but the roof must still be clear.
+            int darkness = level.dimension() == SpaceBody.SOLAR_SURFACE.surface() ? 0 : level.getSkyDarken();
+            int power = sail ? base * 16 : base * Math.max(0, 15 - darkness * 15 / 11);
             if (power == 0) return null;
             var builder = GTRecipeBuilder.ofRaw().duration(20);
             if (BOTANIA && hasMotifs()) {

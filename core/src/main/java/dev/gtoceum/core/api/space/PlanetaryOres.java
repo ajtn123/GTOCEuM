@@ -72,8 +72,9 @@ public final class PlanetaryOres {
             var stone = body.surface().identifier().withSuffix("_stone");
             REGISTRATE.simple(body.path(), GTRegistries.Keys.WORLD_GEN_LAYER,
                     () -> new SimpleWorldGenLayer(GtoceumCore.id(body.path()),
-                            () -> body == SpaceBody.GLACIO ? new TagMatchTest(TagKey.create(Registries.BLOCK,
-                                    GtoceumCore.id("glacio_ore_replaceables"))) :
+                            () -> body == SpaceBody.GLACIO || body == SpaceBody.MOON ?
+                                    new TagMatchTest(TagKey.create(Registries.BLOCK,
+                                            GtoceumCore.id(body.path() + "_ore_replaceables"))) :
                                     new BlockMatchTest(body == SpaceBody.BARNARDA_C ? Blocks.STONE :
                                     BuiltInRegistries.BLOCK.getValue(stone)), Set.of(body.surface())));
             if (body == SpaceBody.BARNARDA_C) continue;

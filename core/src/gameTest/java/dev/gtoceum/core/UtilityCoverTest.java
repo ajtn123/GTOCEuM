@@ -89,6 +89,7 @@ final class UtilityCoverTest {
         h.runAfterDelay(65, () -> {
             var gas = vent.tank.getFluidInTank(0);
             h.assertTrue(gas.is(AirIntake.air(h.getLevel())) && gas.getAmount() == 400, "Two vent cycles, got " + gas);
+            h.assertTrue(vent.getCoverContainer().removeCover(false, Direction.UP, null), "Remove the vent");
             var result = to.tank.getFluidInTank(0);
             h.assertTrue(from.tank.getFluidInTank(0).isEmpty() && result.is(GTMaterials.Steam.getFluid())
                     && result.getAmount() == 1000, "Pump must deliver exactly one steam bucket, got " + result);
@@ -105,6 +106,9 @@ final class UtilityCoverTest {
         });
         h.runAfterDelay(73, () -> {
             h.assertTrue(detector.getRedstoneSignalOutput() == 0, "Disabled detector must not emit");
+        });
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(vent.tank.getFluidInTank(0).getAmount() == 400, "Removed vent still collects gas");
             h.succeed();
         });
     }

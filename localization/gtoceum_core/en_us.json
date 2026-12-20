@@ -1700,6 +1700,7 @@
   "ftbquests.task.gtoceum_core.scheduled.wall": "Wait %s real seconds",
   "ftbquests.task.gtoceum_core.scheduled.wall_fixed": "Every %s real seconds",
   "ftbultimine.shape.gtoceum_core.area": "Shapeless (Area)",
+  "gtceu.jei.ore_vein.moon/moon_cheese_vein": "Moon Cheese Vein",
   "gtoceum_core.ae.array": "Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses.",
   "gtoceum_core.ae.batch": "Encode one copy for each visible provider",
   "gtoceum_core.ae.card_limit": "Shares the speed card limit. Sneak-use to replace the lowest tier.",

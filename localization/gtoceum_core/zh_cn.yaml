@@ -138,6 +138,10 @@ ftbultimine:
     gtoceum_core:
       area: "不定形 (不连续)"
 
+gtceu:
+  jei:
+    ore_vein:
+      moon/moon_cheese_vein: "月球奶酪矿脉"
 gtoceum_core:
   mana_pool:
     capacity: "占地 3×3，可储存 %s 魔力"

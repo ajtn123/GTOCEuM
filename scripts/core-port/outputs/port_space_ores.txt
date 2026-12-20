@@ -86,6 +86,7 @@ src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/m
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/mercury/saltpeter_vein.json
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/mercury/sheldonite_vein.json
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/mercury/topaz_vein.json
+src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein.json
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/pluto/apatite_vein.json
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/pluto/certus_quartz.json
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/pluto/galena_vein.json

@@ -41,7 +41,7 @@ Done:
 - Ceres, Ganymede, Io, Enceladus, Titan, Pluto and Barnarda C, each with an orbit, converted from GTOCore's 1.20.1 data by `scripts/port_gto_worlds.py`. GTO's terrain is vanilla's overworld router; 26.1.2's required `preliminary_surface_level` is rebuilt the way vanilla builds it. Dimension flags became environment attributes, so water still evaporates on every surface except Barnarda C.
 - The Saturn Ring (floating rock, no orbit) and the Solar Surface (a lava sea) with its orbit, from GTOCore-Main by the same script. Ad Astra's Sky Stone became Far Orbits' own block, and Blazing Pyrotheum became lava. The Saturn Ring's meteorites (Ars Meteorites types) and the Solar Surface's tartarite blobs (a GregTech ore) need other mods and are left for core.
 - Glacio, Venus and Mercury, each with an orbit, from Ad Astra 1.15.21's MIT data by `scripts/port_ad_astra_worlds.py`. Their ores drop vanilla minerals and smelt like vanilla's. Ad Astra's mobs, structures, and calorite and ice shard ores need its items and art and are left out; vanilla basalt columns replace the infernal spires. Glacio keeps Ad Astra's breathable air; water evaporates on Venus and Mercury.
-- 30 blocks: the planets' stones, regoliths, sands and ores, Barnarda C's log and leaves, and Sky Stone, with GTO's or Ad Astra's properties.
+- 32 blocks including planetary stones, regoliths, sands and ores, Barnarda C's log and leaves, Sky Stone, Moon Cheese Ore and Cheese Block. Players can eat cheese or pack nine pieces into a block.
 - Stellaris planet records in the 2.0.11 format, with planet bars. Real bodies use published gravity and day and night temperatures (user decision, 2026-12-14). The fictional Barnarda C and Glacio keep GTO's and Ad Astra's values from GTOCore `3121e23` and Ad Astra; their single temperature is the midpoint of the range, which is the average over a Stellaris day. Oxygen follows GTO: Glacio and Barnarda C have breathable air. Orbits have no gravity, as in GTO. GTOCore-Main moved these values into GTOLib, which is closed, so later changes by GTO are unknown. The Saturn Ring and the Solar Surface have no usable GTO record; their values are chosen for gameplay.
 - Sky Aesthetics configs with GTO's sky colours and the Sun scaled by distance. Jupiter, Saturn and Charon appear over their moons and the Saturn Ring, and each orbit shows the body below.
 - Textures recoloured from Stellaris's (MIT): blocks, ores, sky bodies and planet bars.
@@ -53,6 +53,7 @@ Not done:
 - `travel` and `requirements` in the planet records, when the pack moves to Stellaris 2.1.
 - GTO's own textures for the planet blocks and skies, in place of the recoloured Stellaris ones, once their provenance is settled.
 - Core adds Tartarite beneath Solar Surface lava and replaces standalone ore features on Glacio, Venus and Mercury with GregTech veins. Fresh server worlds contained Tartarite in chunk `(9, 0)` on stable seed 271828 and `(0, 3)` on development seed 314159. Saturn Ring meteorites remain open.
+- Both seeds generated Moon Cheese Ore and Cheese Blocks at Y 84. The Moon layer and the cheese vein share a replaceable block tag because Stellaris fills most terrain at Y 84–94 with moon sand. Ordinary material ores still require a registered stone prefix.
 - Core still registers its own copies of the planet blocks (`GTOBlocks`). They move to Far Orbits' IDs when core's Stellaris integration starts.
 - Inspect the Far Orbits skies, sky bodies, planet bars and textures in a client. The automated lunar trip does not cover those visuals.
 
@@ -82,9 +83,9 @@ Image comparisons against Ad Astra, Stellaris and vanilla textures (2026-12-13):
 
 In order:
 
-1. Expand [planetary verification](../core-port.md#space-progression) beyond the two tested seeds. Map the Ad Astra cheese blocks before enabling the Moon Cheese Vein at Y 84–94.
+1. Expand [planetary verification](../core-port.md#space-progression) beyond the two tested seeds.
 2. Verify the travel screen with native Far Orbits records. [Team scanning and drive requirements](../core-port.md#space-progression) use shared checks in core. The 2.1 integration adds failures to `PlanetAccess.checkRequirements` and preserves existing planet data. Standalone data-defined requirement types remain future work.
-3. Check survival acquisition of satellite and elevator components. Fill in the remaining solar output values when source data is available.
+3. Check survival acquisition of satellite and elevator components. The [photovoltaic values](../core-port.md#photovoltaics) for Saturn Ring and both solar dimensions are pack defaults.
 4. Exercise the 36-array Pluto grid over multiplayer unloads and reconnects. The automated run covers 400 ticks with 27 switches.
 5. Check warning visibility alongside other mods’ notifications. The shared shelter fixture checks a survival occupant for damage and the translated warning after a breach in Saturn’s Ring.
 6. Finish replacement ingredients and quest guidance. The star map reports team progress for rockets, the elevator and probe reception.

@@ -1700,6 +1700,7 @@
   "ftbquests.task.gtoceum_core.scheduled.wall": "等待 %s 秒现实时间",
   "ftbquests.task.gtoceum_core.scheduled.wall_fixed": "每 %s 秒现实时间重置",
   "ftbultimine.shape.gtoceum_core.area": "不定形 (不连续)",
+  "gtceu.jei.ore_vein.moon/moon_cheese_vein": "月球奶酪矿脉",
   "gtoceum_core.ae.array": "连接一个 ME 存储访问仓、密封机械方块和输入总线。在总线中放入存储组件。",
   "gtoceum_core.ae.batch": "为每个可见供应器编码一份样板",
   "gtoceum_core.ae.card_limit": "各级加速卡共享安装上限。潜行使用可替换最低级的加速卡。",

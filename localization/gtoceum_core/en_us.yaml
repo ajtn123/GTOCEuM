@@ -138,6 +138,10 @@ ftbultimine:
     gtoceum_core:
       area: "Shapeless (Area)"
 
+gtceu:
+  jei:
+    ore_vein:
+      moon/moon_cheese_vein: "Moon Cheese Vein"
 gtoceum_core:
   mana_pool:
     capacity: "Holds %s mana in a 3×3 block"

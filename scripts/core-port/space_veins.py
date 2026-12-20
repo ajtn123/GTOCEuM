@@ -76,6 +76,29 @@ def data_for_vein(source, layer, dimension):
                   'generator': vein, 'indicators': indicators}
 
 
+def moon_cheese(source):
+    """The Moon layer belongs to Stellaris, but both explicit targets require Far Orbits."""
+    low, high = map(int, re.search(r'int minY = (-?\d+);\s+int maxY = (-?\d+);', source).groups())
+    size, density, weight = re.search(r'clusterSize\((\d+)\).density\(([\d.]+)f\).weight\((\d+)\)', source).groups()
+    targets = dict(re.findall(r'var (\w+) = OreConfiguration.target\(moonStone, ModBlocks\.(\w+).get\(\).defaultBlockState\(\)\)', source))
+    entries = re.findall(r'DikeBlockDefinition\(List.of\((\w+)\), (\d+), minY, maxY\)', source)
+    if (set(targets.values()) != {'MOON_CHEESE_ORE', 'CHEESE_BLOCK'} or len(entries) != 2 or
+            'heightRangeUniform(minY, maxY)' not in source or 'dimensions(MOON)' not in source):
+        raise ValueError('Review changed Moon Cheese Vein')
+    blocks = []
+    for key, chance in entries:
+        # Stellaris fills the lunar highlands at Y 84–94 with sand instead of Ad Astra's stone.
+        target = {'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'gtoceum_core:moon_ore_replaceables'},
+                  'state': {'Name': 'stellaris_far_orbits:' + targets[key].lower()}}
+        blocks.append({'block': [target], 'weight': int(chance), 'min_y': low, 'max_y': high})
+    return {'cluster_size': int(size), 'density': float(density), 'weight': int(weight),
+            'discard_chance_on_air_exposure': 0.0, 'layer': 'gtoceum_core:moon',
+            'dimension_filter': ['stellaris:moon'],
+            'height_range': {'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': low},
+                                        'max_inclusive': {'absolute': high}}},
+            'generator': {'type': 'gtceu:dike', 'min_y': low, 'max_y': high, 'blocks': blocks}, 'indicators': []}
+
+
 def emit(out, root, source, bodies):
     for body in sorted(bodies):
         planet = body.lower()

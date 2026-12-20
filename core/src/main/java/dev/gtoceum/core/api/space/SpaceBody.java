@@ -16,6 +16,7 @@ import java.util.OptionalInt;
 /**
  * Progression metadata shared by a destination and its orbit. The planet records own physical
  * properties. Solar output values follow GTOCore 3121e23 and Ad Astra 1.15.21 planet data.
+ * The pack assigns Saturn Ring the Titan orbit value and the Sun 256 at the surface, 512 in orbit.
  */
 public enum SpaceBody {
     EARTH("stellaris", 0, Galaxy.SOLAR, 16, 32),
@@ -29,9 +30,9 @@ public enum SpaceBody {
     ENCELADUS(6, 11, 22),
     TITAN(6, 6, 14),
     PLUTO(6, 7, 14),
-    SATURN_RING(6, 0, 0),
+    SATURN_RING(6, 14, 0),
     GLACIO("stellaris_far_orbits", 7, Galaxy.PROXIMA_CENTAURI, 14, 256),
-    SOLAR_SURFACE(7, 0, 0),
+    SOLAR_SURFACE(7, 256, 512),
     BARNARDA_C("stellaris_far_orbits", 8, Galaxy.BARNARDA, 48, 96);
 
     public enum Galaxy { SOLAR, PROXIMA_CENTAURI, BARNARDA, NONE }

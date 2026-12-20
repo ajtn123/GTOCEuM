@@ -115,6 +115,11 @@ final class StationTest {
         verifyCollector(orbit, owner);
         verifyIndustry(orbit, owner);
         verifySolar(earth, orbit, owner);
+        var server = earth.getServer();
+        var ring = server.getLevel(SpaceBody.SATURN_RING.surface());
+        checkSolarRate(ring, false, 14 * Math.max(0, 15 - ring.getSkyDarken() * 15 / 11), owner);
+        checkSolarRate(server.getLevel(SpaceBody.SOLAR_SURFACE.surface()), false, 3840, owner);
+        checkSolarRate(server.getLevel(SpaceBody.SOLAR_SURFACE.orbit()), true, 8192, owner);
         verifyUpgrades(earth, orbit, owner);
         var player = FakePlayerFactory.get(earth, new GameProfile(owner, "Lift-Test"));
         var pos = new BlockPos(8, 160, 8);
@@ -279,6 +284,23 @@ final class StationTest {
         if (spent <= 0 || !result.is(com.gregtechceu.gtceu.common.data.GTItems.ELECTRIC_MOTOR_LuV.asItem()) ||
                 result.getCount() != 1) throw new IllegalStateException("Elevator motor " + result + " EU " + spent);
         GtoceumCore.LOGGER.info("Researched elevator motor passed at {} EU", spent);
+    }
+
+    private static void checkSolarRate(ServerLevel level, boolean orbital, int expected, UUID owner) {
+        var pos = new BlockPos(8, level.getMaxY() - 7, 8);
+        var array = Photovoltaics.Array.ENERGETIC;
+        var station = (Photovoltaics.Station) form(level, pos, (orbital ? array.sail : array.station).get(), owner);
+        var recipe = station.createCustomRecipe();
+        long power = recipe == null ? 0 : recipe.getOutputEUt().getTotalEU();
+        if (power != expected) throw new IllegalStateException(level.dimension() + " solar " + power + " expected " + expected);
+        if (orbital) {
+            var water = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(recipe).getFirst();
+            if (!water.is(GTMaterials.DistilledWater.getFluid()) || water.getAmount() != 128)
+                throw new IllegalStateException("Solar orbit coolant " + water);
+        }
+        level.setBlockAndUpdate(pos.above(2), Blocks.STONE.defaultBlockState());
+        if (station.createCustomRecipe() != null) throw new IllegalStateException("Covered panels on " + level.dimension());
+        GtoceumCore.LOGGER.info("Photovoltaic check {} produced {} EU/t", level.dimension().identifier(), power);
     }
 
     private static void verifySolar(ServerLevel earth, ServerLevel orbit, UUID owner) {

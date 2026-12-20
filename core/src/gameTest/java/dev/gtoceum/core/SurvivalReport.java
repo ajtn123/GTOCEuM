@@ -525,6 +525,11 @@ final class SurvivalReport {
                     if (block instanceof com.gregtechceu.gtceu.api.block.OreBlock ore) {
                         var primary = MaterialLootTest.primaryDrop(level, helper.absolutePos(net.minecraft.core.BlockPos.ZERO), ore);
                         blocks.put(id, Set.of(BuiltInRegistries.ITEM.getKey(primary).toString()));
+                    } else if (entry.key().identifier().equals(dev.gtoceum.core.GtoceumCore.id("moon/moon_cheese_vein"))) {
+                        var drops = net.minecraft.world.level.block.Block.getDrops(block.defaultBlockState(), level,
+                                helper.absolutePos(net.minecraft.core.BlockPos.ZERO), null, null,
+                                new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE));
+                        blocks.put(id, drops.stream().map(SupplyAudit::item).collect(java.util.stream.Collectors.toSet()));
                     }
                 }
             }

@@ -7,7 +7,7 @@ import sys
 
 from upstream import revision
 from java_source import Outputs
-from space_veins import data_for_vein, emit
+from space_veins import data_for_vein, emit, moon_cheese
 
 
 def main(source, core):
@@ -53,9 +53,12 @@ def main(source, core):
             crystal_veins.add(name)
             continue
         bodies = set(dimensions[1].split(', ')) & hosts
-        # The cheese vein uses Ad Astra blocks directly and has no material ore variants.
+        if vein.startswith('MOON_CHEESE_VEIN '):
+            out.json(resources / 'space/stellaris_far_orbits/data/gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein.json',
+                     moon_cheese(vein))
+            continue
         targets = bodies | (set(dimensions[1].split(', ')) & {'BARNARDA_C'})
-        if not targets or vein.startswith('MOON_CHEESE_VEIN '):
+        if not targets:
             continue
         emit(out, core / 'src/main/resources/space', vein.split(';')[0], targets)
         materials = re.findall(r'(?:\.mat|DikeBlockDefinition|VeinBlockDefinition)\(((?:GTOMaterials\.)?\w+)[,)]', vein)

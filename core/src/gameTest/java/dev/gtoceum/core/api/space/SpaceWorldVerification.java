@@ -77,6 +77,7 @@ public final class SpaceWorldVerification {
                         failures.add("Missing dimension " + body);
                         continue;
                     }
+                    if (body == SpaceBody.MOON) verifyMoonCheese(level);
                     String fluid = server.submit(() -> fluid(level)).join();
                     String ore = null;
                     int grid = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
@@ -279,6 +280,38 @@ public final class SpaceWorldVerification {
                 throw new IllegalStateException("Drilling at " + remaining + " operations in " + level.dimension());
         }
         return BuiltInRegistries.FLUID.getKey(def.getStoredFluid()) + "@" + yield;
+    }
+
+    // Only visit chunks whose regular GregTech world generation selects the cheese dike.
+    // Inspect natural placements in the finished chunk, without placing any sample blocks.
+    private static void verifyMoonCheese(ServerLevel level) {
+        var server = level.getServer();
+        var id = GtoceumCore.id("moon/moon_cheese_vein");
+        var generator = new com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerator();
+        int grid = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
+        var found = new java.util.HashSet<String>();
+        var counts = new java.util.TreeMap<String, Integer>();
+        for (int i = 0; i < 400 && found.size() < 2; i++) {
+            var pos = new net.minecraft.world.level.ChunkPos(i % 20 * grid, i / 20 * grid);
+            server.submit(() -> {
+                var candidates = generator.generateMetadata(level, level.getChunkSource().getGenerator(), pos);
+                for (var vein : candidates) {
+                    if (!vein.definition().getKey().identifier().equals(id)) continue;
+                    var center = net.minecraft.world.level.ChunkPos.containing(vein.center());
+                    var chunk = level.getChunk(center.x(), center.z());
+                    for (int y = 84; y <= 94; y++) for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                        var at = center.getBlockAt(x, y, z);
+                        var block = BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(at).getBlock());
+                        counts.merge(block.toString(), 1, Integer::sum);
+                        if (!block.getNamespace().equals("stellaris_far_orbits")) continue;
+                        if (block.getPath().equals("moon_cheese_ore") || block.getPath().equals("cheese_block")) {
+                            if (found.add(block.getPath())) GtoceumCore.LOGGER.info("Natural lunar {} at {}", block, at);
+                        }
+                    }
+                }
+            }).join();
+        }
+        if (found.size() != 2) throw new IllegalStateException("Incomplete natural Moon Cheese Vein " + found + " sampled " + counts);
     }
 
     private static void mineMoonOre(ServerLevel level, BlockPos at, net.minecraft.world.item.Item drop) {
