@@ -13,6 +13,8 @@ import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.api.registry.MachineRegisterUtils;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -169,10 +171,10 @@ public final class SpaceInfrastructure {
         industrial("orbital_nanoprecision_processing_chamber", GTItems.EMITTER_UV.asItem(), NANO.asItem(), 3, 2);
         industrial("space_drone_dock", GTItems.CONVEYOR_MODULE_UV.asItem(), DRONES.asItem(), 4, 1);
         industrial("space_bio_research_module", GTItems.ELECTRIC_PUMP_UV.asItem(), BIO.asItem(), 5, 1);
-        industrial("space_3d_printer", GTItems.ROBOT_ARM_UV.asItem(), PRINTER.asItem(), 6, 1);
         industrial("space_probe_surface_reception", GTItems.SENSOR_UIV.asItem(), RECEIVER.asItem(), 7, 3);
         industrial("planet_core_drilling", GTItems.ELECTRIC_MOTOR_OpV.asItem(), STARCORE.asItem(), 8, 5);
         GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("resource_collection_module"))
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
                 .inputItems(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.asItem(), 4)
                 .inputItems(GTMachines.HULL[GTValues.UV].asItem()).inputItems(GTItems.ELECTRIC_PUMP_UV, 4)
                 .inputItems(GTItems.CONVEYOR_MODULE_UV, 4).inputFluids(GTMaterials.SolderingAlloy, 2304)
@@ -185,16 +187,8 @@ public final class SpaceInfrastructure {
         station(Part.LARGE_CORE, CORE.asItem(), LARGE_CORE.asItem(), 6);
         station(Part.GLASS_DOCK, GTOBlocks.TUNGSTEN_BOROSILICATE_GLASS.asItem(), GLASS_DOCK.asItem(), 7);
         station(Part.OBSERVATORY, GLASS_DOCK.asItem(), OBSERVATORY.asItem(), 8);
-        GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(Part.CONVERTER.id))
-                .inputItems(GTMachines.HULL[GTValues.UXV].asItem()).inputItems(GTItems.FIELD_GENERATOR_UXV, 2)
-                .inputItems(GTOBlocks.SPACE_STATION_CONTROL_CASING.asItem(), 16)
-                .inputFluids(GTMaterials.SolderingAlloy, 2304).circuitMeta(9)
-                .outputItems(CONVERTER.asItem()).duration(1200).EUt(GTValues.VA[GTValues.UXV]).save(CoreRecipes.output());
-        GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planetary_gas_collector"))
-                .inputItems(DOCK.asItem()).inputItems(GTItems.ELECTRIC_PUMP_IV, 4).inputItems(GTItems.SENSOR_IV, 2)
-                .inputFluids(GTMaterials.SolderingAlloy, 1152).outputItems(COLLECTOR.asItem())
-                .duration(600).EUt(30720).save(CoreRecipes.output());
         GTORecipeTypes.ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("space_elevator"))
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
                 .inputItems(GTOBlocks.SPACE_ELEVATOR_POWER_CORE.asItem())
                 .inputItems(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.asItem(), 16)
                 .inputItems(GTOBlocks.HIGH_STRENGTH_SPACE_ELEVATOR_CABLE.asItem(), 16)
@@ -202,6 +196,7 @@ public final class SpaceInfrastructure {
                 .inputFluids(GTMaterials.SolderingAlloy, 5760).inputFluids(GTMaterials.Lubricant, 8000)
                 .outputItems(ElevatorMachines.ELEVATOR.asItem()).duration(2400).EUt(491520).save(CoreRecipes.output());
         GTORecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("assembler_module"))
+                .addCondition(new ResearchCondition(ResearchNode.require("space_elevator")))
                 .inputItems(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.asItem(), 4)
                 .inputItems(GTMachines.HULL[GTValues.UV].asItem()).inputItems(GTItems.ROBOT_ARM_UV, 4)
                 .inputItems(GTItems.CONVEYOR_MODULE_UV, 4).inputFluids(GTMaterials.SolderingAlloy, 2304)
@@ -209,11 +204,14 @@ public final class SpaceInfrastructure {
     }
 
     private static void industrial(String id, ItemLike part, ItemLike result, int circuit, int tier) {
-        GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id(id))
+        var recipe = GTORecipeTypes.ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id(id))
                 .inputItems(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.asItem(), 4)
                 .inputItems(GTOBlocks.SPACE_STATION_CONTROL_CASING.asItem(), 8)
                 .inputItems(part, 4).circuitMeta(circuit).inputFluids(GTMaterials.SolderingAlloy, 2304)
                 .addData(dev.gtoceum.core.common.data.GTORecipeDataKeys.POWER_MODULE_TIER, tier)
-                .outputItems(result).duration(1200).EUt(GTValues.VA[GTValues.UV + tier - 1]).save(CoreRecipes.output());
+                .outputItems(result).duration(1200).EUt(GTValues.VA[GTValues.UV + tier - 1]);
+        if (result == RECEIVER.asItem())
+            recipe.addCondition(new ResearchCondition(ResearchNode.require("space_probe_surface_reception")));
+        recipe.save(CoreRecipes.output());
     }
 }

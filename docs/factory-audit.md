@@ -48,7 +48,7 @@ The [independent survival check](survival-progression.md) still covers all 363 a
 | First elevator | The controller is available at UV. A complete first lift is reachable at UHV in the tested sequence. | Show the controller and operational lift as separate objectives. Check actual spool line throughput before changing 256 spools. |
 | Dyson and endgame | One Earth launch costs 6,291,456,000 EU over 200 ticks and needs 512 CWU/t. The selected star matter job peaks at 2,061,584,302,080 EU/t. The half-yield run takes about 3.07 times the OpV base machine ticks and 1.97 times the Cosmic ticks. | Measure the scaled factory before reducing requirements. Prioritize reliable bulk inputs and high-current delivery. |
 
-No recipe, reward, generation rate or travel requirement was changed by this audit.
+This initial audit preceded the [balance changes](balance-review.md). The production cost comparisons there use this audit as their baseline.
 
 ## What the ledger measures
 

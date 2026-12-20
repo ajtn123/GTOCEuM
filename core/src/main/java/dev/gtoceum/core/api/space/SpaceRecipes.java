@@ -12,6 +12,8 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.api.research.ResearchNode;
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -110,6 +112,7 @@ public final class SpaceRecipes {
         drive(5, GTItems.SENSOR_IV.asItem(), GTItems.FIELD_GENERATOR_IV.asItem(), null, 4, 30720);
         drive(6, GTItems.SENSOR_LuV.asItem(), GTItems.FIELD_GENERATOR_LuV.asItem(), null, 4, 122880);
         ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("rocket_drive_7"))
+                .addCondition(new ResearchCondition(ResearchNode.require("super_rocket_tech")))
                 .inputItems(GTItems.FIELD_GENERATOR_ZPM, 4).inputItems(GTItems.SENSOR_ZPM, 4)
                 .inputItems(GTItems.FLUID_REGULATOR_ZPM, 4)
                 .inputItems(TagPrefix.plate, GTMaterials.NaquadahAlloy, 64)

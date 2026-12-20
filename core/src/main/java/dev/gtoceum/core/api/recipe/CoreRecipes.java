@@ -166,7 +166,13 @@ public final class CoreRecipes {
     public static void removeReplaced(Consumer<Identifier> removal) {
         for (Identifier id : SAVED) {
             // MetaTileEntityLoader emits tiered machine patterns directly under gtceu. Keep their own IDs.
-            if (id.getNamespace().equals(GtoceumCore.ID)) removal.accept(GTCEu.id(id.getPath()));
+            if (!id.getNamespace().equals(GtoceumCore.ID)) continue;
+            String path = id.getPath();
+            removal.accept(GTCEu.id(path));
+            if (path.startsWith("wiremill/") && path.endsWith("_superconductor_base")) {
+                String name = path.substring("wiremill/".length(), path.length() - "_superconductor_base".length());
+                removeDirectWires(removal, name);
+            }
         }
         // Different native names for the same operation. Only remove them when the replacement loaded.
         replace(removal, "blasting/hot_iron_ingot", "smelting/wrought_iron_ingot");
@@ -192,6 +198,25 @@ public final class CoreRecipes {
             for (String fuel : List.of("creosote", "biomass", "oil", "sulfuric_heavy_fuel", "heavy_fuel", "fish_oil"))
                 replace(removal, boiler + fuel, boiler + "gtceu_" + fuel);
         }
+    }
+
+    private static void removeDirectWires(Consumer<Identifier> removal, String material) {
+        // Keep native production if the finishing recipe is absent, e.g. without Botania.
+        String finishing = switch (material) {
+            case "pulsating_alloy" -> "mana_pool/pulsating";
+            case "conductive_alloy" -> "mana_pool/conductivee";
+            case "energetic_alloy" -> "mana_pool/energeticalloy";
+            case "vibrant_alloy" -> "mana_pool/vibrantalloy";
+            case "end_steel" -> "mana_pool/endsteel";
+            case "mercury_barium_calcium_cuprate" -> "assembler/mercury_barium_calciumcuprate";
+            default -> "assembler/" + material;
+        };
+        if (!wasAdded(finishing) && !wasAdded("assembly_line/" + material + "_single_wire")) return;
+        removal.accept(GTCEu.id("shaped/" + material + "_wire_single"));
+        removal.accept(GTCEu.id("extruder/extrude_" + material + "_wire"));
+        // Bundles can be split back to singles. Leave fine wire and all rebundling intact.
+        for (String suffix : List.of("", "_2", "_4", "_8", "_16"))
+            removal.accept(GTCEu.id("wiremill/mill_" + material + "_wire" + suffix));
     }
 
     private static void replace(Consumer<Identifier> removal, String replacement, String original) {

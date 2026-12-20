@@ -694,6 +694,15 @@ def check_inputs(graph):
             raise ValueError(f'Check overlapping core and GT inputs: {paths[:5]}')
 
 
+def direct_wire_jobs(graph):
+    # A multi-wire can be split back into singles. Keep packers, splitters and fine wire.
+    wires = {key.removesuffix('_superconductor_base') + '_' + size + '_wire'
+             for key in graph['items'] if key.endswith('_superconductor_base')
+             for size in ('single', 'double', 'quadruple', 'octal', 'hex')}
+    return {edge['path'] for edge in graph['recipes'] if wires.intersection(edge['outputs'])
+            and edge['path'].startswith(('gtceu:extruder/', 'gtceu:wiremill/', 'gtceu:shaped/'))}
+
+
 def verify(graph):
     """Check both the no-grants route and the explicitly separated magic scenario."""
     check_inputs(graph)
@@ -712,6 +721,16 @@ def verify(graph):
     base, completed = solve(graph)
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
+    shortcuts = direct_wire_jobs(graph)
+    if shortcuts:
+        raise ValueError(f'Direct superconductor crafting: {sorted(shortcuts)[:5]}')
+    require_keys('Finished superconductors', (k.removesuffix('_superconductor_base') + '_single_wire'
+                 for k in graph['items'] if k.endswith('_superconductor_base')), base)
+    creative = {e['path'] for e in graph['recipes'] if e['path'].startswith('botania:creative/')}
+    if 'botania:creative_pool' in graph['items']:
+        if len(creative) != 4:
+            raise ValueError(f'Expected four Botania creative jobs, got {sorted(creative)}')
+        require_keys('MAX creative crafting', creative, completed)
     require_keys('Better P2P card and Ars Meteorites tablet', [
         'betterp2p:advanced_memory_card', 'arsmeteorites:ritual_conjure_meteorites'], base)
     require_keys('Normal material and salvage routes', [
@@ -882,6 +901,8 @@ def verify(graph):
             costs = bill(preflight, launch, items, expected=True)
         else:
             costs = bill(graph, known, items, expected=True)
+        if name == 'OpV' and creative.intersection(done):
+            raise ValueError(f'Creative crafting before MAX: {sorted(creative.intersection(done))}')
         if name == 'Lift':
             require_keys(name, ['elevator/1'], known)
         if costs['unverified']:

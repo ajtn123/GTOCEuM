@@ -1,19 +1,18 @@
 # Survival balance and progression bypasses
 
-This review compares the loaded stable pack with the Stellaris 2.1 development profile. The proposed changes below are simulations. Gameplay and quests have not changed.
+## Current pack
 
-## Highest impact
+| Area | Rule |
+| --- | --- |
+| Creative crafting | Each Botania Creative Crafting Terra Plate operation consumes **one MAX Integrated Control Core** in addition to the native ingredients. The pool and creative tablet still cost 1,000,000 mana each. The creative Corporea Spark and four Infrangible Platforms each cost 500,000 mana per operation. The tablet retains its creative component and 500,000 stored mana. The [recipe hook](../core/src/main/java/dev/gtoceum/core/RecipeFixes.java) runs before decoding and keeps the original recipe IDs. |
+| Superconductors | [Core](../core/src/main/java/dev/gtoceum/core/api/recipe/CoreRecipes.java) suppresses 117 native direct recipes across 18 materials when the base and finishing recipes are loaded. Use circuit 5 in the wiremill for bases. Finish them through the material's assembler, assembly line or magic route. Bundling, splitting, fine wire and ordinary conductors remain available. |
+| Orbital machines | Use the [Rocket Assembler](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/RocketAssembler.java) with Laser Space Engineering for the Planetary Gas Collector, Space 3D Printer and Space Station Energy Conversion Module. The three redundant alternatives have been removed. |
+| Rocket drives and elevators | The tier 7 drive requires Super Rocket Tech. The elevator controller, assembler module and resource collection module require Space Elevator. The probe receiver requires Space Probe Surface Reception. The two assembly-line recipes also require their respective recorded templates when research is enabled. |
+| Retained alternatives | The upstream tier 3 assembler module route to the Really Max Battery remains available. The Moon is still optional. |
 
-| Finding | Evidence | Recommendation |
-| --- | --- | --- |
-| Finished superconductors skip processing | [GregTech's wire handler](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/data/recipe/generated/WireRecipeHandler.java#L96) works alongside the pack's superconductor-base recipes. Direct ingot or plate processing can replace the base and final treatment on 18 materials. | Suppress the 117 direct recipes for these materials where the pack supplies a finishing route. Keep ordinary metals, fine wire and reversible bundling. Check every size. A 16× wire can be split into singles. |
-| Three space machines skip Laser Space Engineering | [SpaceInfrastructure](../core/src/main/java/dev/gtoceum/core/api/space/SpaceInfrastructure.java#L164) adds alternate recipes for the same products as the [Rocket Assembler](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/RocketAssembler.java). The planetary gas collector takes 30,720 EU/t in an assembler versus 4,190,000 EU/t with research in the Rocket Assembler. The space 3D printer and station energy conversion module also remain reachable without the node. | Retire these three alternate recipes. Preserve the other station recipes. |
-| Four replacement recipes work without upstream research | With Super Rocket Tech locked, the [tier 7 drive](../core/src/main/java/dev/gtoceum/core/api/space/SpaceRecipes.java#L112) remains available. With Space Elevator locked, the assembler and resource collection modules still work as crafting outputs. With Space Probe Surface Reception locked, its receiver can still be built. | Restore the relevant research checks on these recipes and the elevator controller for consistency. The controller is already indirectly gated. A locked elevator node prevents a functional first lift. |
-| Botania offers creative rewards during survival | The staged Botania Revived 3.0.8 pack enables Creative Crafting. The four Terra Plate recipes are reachable with an LV electrical ceiling in the graph. The Creative Mana Pool costs 1,000,000 mana, a Fabulous Pool, a Mana Tablet, four Dragonstone Blocks and four Gaia Spirits. Its block entity reports full mana regardless of stored charge. The creative tablet carries a creative component on the ordinary tablet ID. | Remove the four survival recipes unless creative rewards are intended. This leaves creative-mode items registered. Consider the platform separately if builders want it. |
+Both staged survival exports retain all four Botania recipes at MAX. The OpV check rejects early access. [GameTests](../core/src/gameTest/java/dev/gtoceum/core/BotaniaPackTest.java) try the original inputs, add one MAX core, assemble the result and check the mana charge and result counts before and after reload. The check uses the native recipe matcher. It does not simulate a physical Terra Plate consuming the full mana cost.
 
-The core mana absorber already converts incoming mana to EU with an End Crystal and an enabled machine. An inexhaustible mana supply can therefore affect power progression as well as magic. The LV ceiling describes electrical recipe access. The simulation still requires Gaia, elven trades and the Terra Plate. It does not establish that an LV player can win the fight or supply mana at the required rate. No live creative-pool-to-absorber throughput test was run.
-
-## Research investigation
+## Research investigation before the changes
 
 The audit finds every output with at least one reachable research recipe and another producer lacking that same explicit condition. It then disables the node and resolves the entire graph again, including prerequisite items and machines. Of 98 candidate node/output pairs across 19 nodes, 89 failed to reproduce a shortcut. All 79 component assembly cases still needed the associated unlock indirectly.
 
@@ -39,11 +38,11 @@ The separate comparison with upstream replacements covers missing conditions tha
 
 The [travel policy](transportation.md) intentionally allows cross-dimensional returns to saved homes and paid travel to installed ME endpoints. These are not first-visit proofs. Admin exemptions, teammate access and third-party teleport mechanics need separate live checks.
 
-## Combined trial
+## Historical trial and measured impact
 
-I excluded 117 direct wire recipes, three alternate space machine recipes and four Botania creative recipes. I also applied the five missing upstream research checks in memory. Both profiles passed all 24 factory checkpoints, including the half-yield replay. All 363 assembly routes, 153 research nodes, 153 discoveries and 26 stable or 27 development destinations remained reachable. No additional recipe became unreachable. The only lost item IDs were the creative pool, creative spark and infrangible platform. The ordinary Mana Tablet retains its ID. Its creative variant has separate component data.
+The original trial excluded 117 direct wire recipes, three alternate space machine recipes and four Botania creative recipes. It applied the five missing upstream research checks in memory. The shipped recipe changes retain the four creative rewards at MAX. Both profiles passed all 24 factory checkpoints, including the half-yield replay. All 363 assembly routes, 153 research nodes, 153 discoveries and 26 stable or 27 development destinations remained reachable. No additional recipe became unreachable. The only lost item IDs were the creative pool, creative spark and infrangible platform. The ordinary Mana Tablet retains its ID. Its creative variant has separate component data.
 
-The four research cuts that exposed alternate routes were repeated on the candidate graph. Only the upstream battery route remained. Removing the single-wire recipes alone was insufficient because bundled wires can be split.
+Repeating the research cuts on both loaded packs now finds only the upstream battery route. Removing the single-wire recipes alone was insufficient because bundled wires can be split.
 
 | Selected stage | Energy versus current pack | Base machine ticks versus current pack |
 | --- | ---: | ---: |
@@ -54,10 +53,10 @@ The four research cuts that exposed alternate routes were repeated on the candid
 | OpV | 1.50× | 3.26× |
 | Cosmic | 2.21× | 2.93× |
 
-These ratios compare the stable profile's selected routes. They include changes in the planner's ingredient choices. The planner does not optimize late-game factories or model parallel processing. I would prioritize closing the explicit research bypasses, then benchmark the remaining wire families separately before adopting all 117 removals. No live recipe removal or Botania module toggle was tested.
+These ratios compare the stable profile's selected routes. They include changes in the planner's ingredient choices. The planner does not optimize late-game factories or model parallel processing. Replaying the loaded pack with the new recipes produced the same ratios at the precision shown. Botania’s Creative Crafting module stays enabled. The factory route measures industrial progression and does not buy the optional creative rewards.
 
 ## Reproduce
 
-Run `./dev.ps1 audit-balance --replay` after `./dev.ps1 verify-pack`. Add `--stellaris-dev` to both commands for the development profile. Reports are saved to `local/dev/balance.json` and `local/dev/balance-dev.json`. Without `--replay`, the audit still compares source removals, individual research locks and proposed recipe changes. Replay additionally applies the combined proposals to the in-memory graph and runs the [factory simulator](factory-audit.md).
+Run `./dev.ps1 audit-balance --replay` after `./dev.ps1 verify-pack`. Add `--stellaris-dev` to both commands for the development profile. Reports are saved to `local/dev/balance.json` and `local/dev/balance-dev.json`. The audit removes individual sources and locks research nodes in memory. Replay additionally runs the [factory simulator](factory-audit.md) against the actual pack export.
 
 The [audit](../scripts/dev/balance.py) also screens reversible pairs with exactly one consumed input group and a single deterministic output in each direction. It found no net-positive pair. Longer loops, input combinations, item components, unmodeled loot or trades, byproducts and machine-specific modifiers remain outside that result. Removing a graph edge tests dependencies, not the behavior of a modified pack in a live world.

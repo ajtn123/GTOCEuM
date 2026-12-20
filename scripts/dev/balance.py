@@ -96,41 +96,21 @@ def recipe_checks(graph):
     return report
 
 
-def proposed_removals(graph):
-    # A multi-wire can be split back into singles. Keep packers, splitters and fine wire.
-    wires = {key.removesuffix('_superconductor_base') + '_' + size + '_wire'
-             for key in graph['items'] if key.endswith('_superconductor_base')
-             for size in ('single', 'double', 'quadruple', 'octal', 'hex')}
-    native = {edge['path'] for edge in graph['recipes'] if wires.intersection(edge['outputs'])
-              and edge['path'].startswith(('gtceu:extruder/', 'gtceu:wiremill/', 'gtceu:shaped/'))}
-    space = {'assembler/planetary_gas_collector', 'assembler_module/space_3d_printer',
-             'assembler/space_station_energy_conversion_module'}
-    creative = {edge['path'] for edge in graph['recipes'] if edge['path'].startswith('botania:creative/')}
-    return dict(wires=native, space=space, creative=creative)
-
-
 def without(graph, excluded):
     return dict(graph, recipes=[e for e in graph['recipes'] if e['path'] not in excluded])
 
 
-# These upstream predicates disappeared when the corresponding machinery was replaced.
+# Replacement machines must keep their upstream research requirements.
 SPACE_GATES = {
+    'rocket_assembler/planetary_gas_collector': 'laser_space_engineering',
+    'rocket_assembler/space_3d_printer': 'laser_space_engineering',
+    'rocket_assembler/space_station_energy_conversion_module': 'laser_space_engineering',
     'assembly_line/rocket_drive_7': 'super_rocket_tech',
     'assembly_line/space_elevator': 'space_elevator',
     'assembler/assembler_module': 'space_elevator',
     'assembler/resource_collection_module': 'space_elevator',
     'assembler_module/space_probe_surface_reception': 'space_probe_surface_reception',
 }
-
-
-def add_gates(graph, gates):
-    requirements = graph['requirements'].copy()
-    for path, node in gates.items():
-        if node not in graph['research']:
-            raise ValueError(f'Unknown research node {node}')
-        req = requirements[path]
-        requirements[path] = dict(req, conditions=[*req['conditions'], 'research/' + node])
-    return dict(graph, requirements=requirements)
 
 
 def locked_graph(graph, node):
@@ -146,22 +126,6 @@ def space_checks(graph):
         result[node] = dict(available=[p for p, n in SPACE_GATES.items() if n == node and p in done],
                             elevator='elevator/1' in known, drive7=CORE + 'rocket_drive_7' in known)
     return result
-
-
-def trial(graph, known, completed):
-    options = proposed_removals(graph)
-    options['combined'] = set.union(*options.values())
-    options['upstreamGates'] = set()
-    options['combinedWithGates'] = options['combined']
-    report = {}
-    for name, removed in options.items():
-        changed = without(graph, removed)
-        if name in ('upstreamGates', 'combinedWithGates'):
-            changed = add_gates(changed, SPACE_GATES)
-        now, done = solve(changed)
-        report[name] = dict(excluded=sorted(removed), lostKeys=sorted(known.keys() - now.keys()),
-                            lostJobs=sorted(completed - done - removed), coverage=coverage(graph, now, done))
-    return report
 
 
 def exchanges(graph, completed):
@@ -195,23 +159,18 @@ def exchanges(graph, completed):
 def audit(graph):
     base, completed = solve(graph)
     research = audit_research(graph, completed)
-    trials = trial(graph, base, completed)
-    candidate = add_gates(without(graph, set(trials['combined']['excluded'])), SPACE_GATES)
-    surviving = {}
-    for node, choices in research.items():
-        if any(choices.values()):
-            known, _ = solve(locked_graph(candidate, node))
-            surviving[node] = {key: known[key] for key in choices if key in known}
+    space = space_checks(graph)
+    for node, result in space.items():
+        if result['available']:
+            raise ValueError(f"Recipes available without {node}: {result['available']}")
     return dict(baseline=coverage(graph, base, completed), controls=cuts(graph, base),
-                recipes=recipe_checks(graph),
-                research=research, space=space_checks(graph), surviving=surviving,
-                trials=trials, gains=exchanges(graph, completed))
+                recipes=recipe_checks(graph), research=research, space=space, gains=exchanges(graph, completed))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stellaris-dev', action='store_true')
-    parser.add_argument('--replay', action='store_true', help='Replay with the proposed exclusions and research gates')
+    parser.add_argument('--replay', action='store_true', help='Run the factory replay on the same loaded graph')
     args = parser.parse_args()
     dev = args.stellaris_dev
     graph = build(dev)
@@ -221,11 +180,7 @@ if __name__ == '__main__':
     output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
     print(output)
     print('Positive two-recipe exchanges:', len(report['gains']))
-    for name, trial_report in report['trials'].items():
-        print(name, len(trial_report['excluded']), 'excluded,', len(trial_report['lostJobs']),
-              'additional unreachable recipes')
     if args.replay:
         from factory import simulate
-        changed = without(graph, set(report['trials']['combined']['excluded']))
-        rows = simulate(add_gates(changed, SPACE_GATES))
-        print('Trial replay passed', len(rows), 'checkpoints')
+        rows = simulate(graph)
+        print('Factory replay passed', len(rows), 'checkpoints')

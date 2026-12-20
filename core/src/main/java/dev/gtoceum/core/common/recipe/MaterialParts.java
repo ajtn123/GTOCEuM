@@ -5,7 +5,7 @@
 // Source: src/main/java/com/gtocore/data/recipe/gtm/misc/CircuitRecipes.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Resolve registered parts on reload. Reserve circuit 5 for bases alongside Modern's wire recipes.
+// Changes: Resolve registered parts on reload. Reserve circuit 5 for bases before superconductor finishing.
 // Lathe gem-less lens materials, as GTO does, since Modern only lathes gems.
 package dev.gtoceum.core.common.recipe;
 

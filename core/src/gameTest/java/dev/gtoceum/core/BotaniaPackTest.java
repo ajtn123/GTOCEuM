@@ -89,6 +89,35 @@ final class BotaniaPackTest {
         }
     }
 
+    static void checkCreativeCrafting(GameTestHelper helper) {
+        var core = item("gtoceum_core:max_integrated_control_core");
+        for (String name : java.util.List.of("creative_pool", "creative_mana_tablet", "creative_corporea_spark",
+                "infrangible_platform")) {
+            var plate = (velrondevs.botania.api.recipe.TerrestrialAgglomerationRecipe)
+                    recipe(helper, "botania:creative/terra_plate/" + name);
+            var stacks = new java.util.ArrayList<ItemStack>();
+            for (var ingredient : plate.getIngredients()) {
+                if (!ingredient.test(core))
+                    stacks.add(com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions.getItems(ingredient)[0]);
+            }
+            var level = helper.getLevel();
+            helper.assertFalse(plate.matches(net.minecraft.world.item.crafting.CraftingInput.of(stacks.size(), 1, stacks), level),
+                    name + " accepted the old ingredients");
+            stacks.add(core);
+            var input = net.minecraft.world.item.crafting.CraftingInput.of(stacks.size(), 1, stacks);
+            helper.assertTrue(plate.matches(input, level), name + " must accept exactly one MAX core");
+            var result = plate.assemble(input, level.registryAccess());
+            int mana = name.equals("creative_pool") || name.equals("creative_mana_tablet") ? 1_000_000 : 500_000;
+            helper.assertTrue(plate.getMana() == mana && result.getCount() == (name.equals("infrangible_platform") ? 4 : 1),
+                    name + " mana cost or output count changed");
+            if (name.equals("creative_mana_tablet")) {
+                var data = result.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+                helper.assertTrue(data != null && data.copyTag().getIntOr("creative", 0) == 1 &&
+                        data.copyTag().getIntOr("mana", 0) == 500_000, "Lost creative tablet components");
+            }
+        }
+    }
+
     private static ItemStack item(String id) {
         return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).orElseThrow().getDefaultInstance();
     }

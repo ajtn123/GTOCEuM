@@ -28,6 +28,8 @@ final class ReplacementRecipes {
 
     static void check(GameTestHelper helper) {
         var mods = ModList.get();
+        if (mods.isLoaded("botania")) BotaniaPackTest.checkCreativeCrafting(helper);
+        if (mods.isLoaded("stellaris")) checkSpaceResearch(helper);
         if (mods.isLoaded("farmersdelight")) IntegrationChecks.cooking(helper);
         if (mods.isLoaded("world_of_silence")) silence(helper);
         if (mods.isLoaded("endrem")) {
@@ -44,6 +46,27 @@ final class ReplacementRecipes {
                 helper.assertTrue(item("rechiseledae:" + block).getItem() instanceof net.minecraft.world.item.BlockItem,
                         "Missing chiseling family " + block);
         }
+    }
+
+    private static void checkSpaceResearch(GameTestHelper helper) {
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        for (String path : List.of("assembler/planetary_gas_collector", "assembler_module/space_3d_printer",
+                "assembler/space_station_energy_conversion_module"))
+            helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path))).isEmpty(),
+                    "Duplicate space recipe " + path);
+        java.util.Map.of(
+                "rocket_assembler/planetary_gas_collector", "laser_space_engineering",
+                "rocket_assembler/space_3d_printer", "laser_space_engineering",
+                "rocket_assembler/space_station_energy_conversion_module", "laser_space_engineering",
+                "assembly_line/rocket_drive_7", "super_rocket_tech",
+                "assembly_line/space_elevator", "space_elevator",
+                "assembler/assembler_module", "space_elevator",
+                "assembler/resource_collection_module", "space_elevator",
+                "assembler_module/space_probe_surface_reception", "space_probe_surface_reception")
+                .forEach((path, node) -> helper.assertTrue(job(helper, path).conditions.stream().anyMatch(c ->
+                        c instanceof dev.gtoceum.core.common.recipe.condition.ResearchCondition research &&
+                                !research.isReverse() && research.node().getSerializedName().equals(node)),
+                        "Missing " + node + " gate on " + path));
     }
 
     private static ItemStack craft(GameTestHelper helper, int width, ItemStack... slots) {

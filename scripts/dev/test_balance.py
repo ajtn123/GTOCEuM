@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
-from balance import add_gates, alternatives, exchanges, locked_graph, proposed_removals, without
-from survival import solve
+from balance import alternatives, exchanges, locked_graph, without
+from survival import direct_wire_jobs, solve
 
 
 def graph():
@@ -24,9 +24,7 @@ class BalanceTest(unittest.TestCase):
 
     def test_trial_does_not_modify_live_graph(self):
         data = graph()
-        data['requirements']['press']['conditions'] = []
-        data = locked_graph(data, 'tech')
-        changed = add_gates(without(data, {'bulk'}), {'press': 'tech'})
+        changed = locked_graph(without(data, {'bulk'}), 'tech')
         self.assertNotIn('plate', solve(changed)[0])
         self.assertEqual(solve(data)[0]['plate'], 'press')
         self.assertEqual(len(data['recipes']), 2)
@@ -38,7 +36,7 @@ class BalanceTest(unittest.TestCase):
             dict(path='gtceu:wiremill/bulk', outputs=['gtceu:x_hex_wire']),
             dict(path='gtceu:wiremill/fine', outputs=['gtceu:fine_x_wire']),
             dict(path='gtceu:shapeless/split', outputs=['gtceu:x_single_wire'])])
-        self.assertEqual(proposed_removals(data)['wires'], {'gtceu:extruder/x', 'gtceu:wiremill/bulk'})
+        self.assertEqual(direct_wire_jobs(data), {'gtceu:extruder/x', 'gtceu:wiremill/bulk'})
 
     def test_round_trip_uses_exact_quantities(self):
         data = dict(requirements={}, craftingYields={'compress': 1, 'split': 9},
