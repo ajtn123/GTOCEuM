@@ -4,6 +4,8 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+The [balance and bypass review](balance-review.md) identifies direct superconductor recipes, alternate space machine recipes, missing research predicates and Botania creative crafting. The candidate changes run against an in-memory copy of the loaded recipes. They have not been applied to the pack.
+
 The [factory replay](factory-audit.md) passes 24 checkpoints without grants in both profiles. It carries material balances, reusable equipment and unlocks into subsequent builds. The [balance review](factory-audit.md#balance-decisions-for-review) covers early steam capacity, LV copper tooling, ME storage and bridge timing, elevator commissioning and endgame throughput.
 
 Both pack profiles ship [Better P2P](forks/better-p2p.md) and [Ars Meteorites](forks/ars-meteorites.md). The survival audit reaches the Advanced Memory Card and Conjure Meteorites tablet. The stone and obsidian palettes survive reload. Two clients each linked and named an independent pair of ME tunnels on the stable server.

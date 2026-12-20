@@ -4,6 +4,8 @@ Run these commands from the repository root in PowerShell 7 on Windows. Helpers 
 
 ## Survival factory replay
 
+Run `./dev.ps1 audit-balance --replay` for the [progression bypass review](balance-review.md). Add `--stellaris-dev` for the second profile. This uses the same exports as the factory replay and never modifies pack recipes.
+
 Run `./dev.ps1 audit-factory` against the stable pack export or add `--stellaris-dev`. See [factory audit](factory-audit.md) for setup, power budgets and ledger fields.
 
 ## Play and package

@@ -42,7 +42,7 @@ The [generated GT tags](../mods/gregtech-modern/src/main/java/com/gregtechceu/gt
 
 Use paths and concrete roads for early factory traffic. At HV, assemble a teleportation endpoint from an HV hull, HV emitter, HV sensor, ME Interface and four Fluix Pearls. Install one at each end and connect both to the same powered ME grid. A Quantum Network Bridge can carry that grid across dimensions. No extra endpoint upgrade is required.
 
-For a bridge pair, build 16 Quantum Rings and two Quantum Link Chambers. The HV survival check models a Matter Condenser with a reusable 64k component and 256,000 cobblestone for one Singularity. Use the AE2 explosion recipe to make the matched pair of Quantum Entangled Singularities.
+For a bridge pair, build 16 Quantum Rings and two Quantum Link Chambers. The HV survival check models a Matter Condenser with a reusable 64k component and 256,000 cobblestone for one Singularity. Use the AE2 explosion recipe to make the matched pair of Quantum Entangled Singularities. At EV the Molecular Transformer offers a [lower-material alternative](balance-review.md#balance-decisions) using 250 Matter Balls and 34,560,000 EU.
 
 Use a renamed Name Tag to label a powered endpoint or a blank Name Tag to clear its label. Right-click with an empty hand and select a destination by name, dimension, coordinates and EU price. Both endpoints must be loaded, accessible to your team and connected throughout charging. Every ME Wireless Access Control block on the joined network must permit the traveler. Leave two air blocks above the destination. Dismount before traveling. Planetary destinations require the team survey and suitable protection for the landing area.
 
