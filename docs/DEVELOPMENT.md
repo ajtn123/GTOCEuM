@@ -2,6 +2,10 @@
 
 Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+. Localization also uses uv to run the pinned YAML parser. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
 
+## Survival factory replay
+
+Run `./dev.ps1 audit-factory` against the stable pack export or add `--stellaris-dev`. See [factory audit](factory-audit.md) for setup, power budgets and ledger fields.
+
 ## Play and package
 
 Run `.\dev.ps1 play` to refresh the local runtime mods and launch Gradle's `runClient` with the full pack. Plain `.\dev.ps1 runClient` uses the core development profile. Close the game before refreshing the same profile.

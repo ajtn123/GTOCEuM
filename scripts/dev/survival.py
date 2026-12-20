@@ -289,6 +289,12 @@ def build(dev=False):
             continue
         name = level.split(':')[1].removesuffix('_orbit')
         gear = [CORE + specials[name]] if name in specials else []
+        # The rocket upgrade does not protect a pilot arriving outside a pressurized shelter.
+        if name in specials:
+            plates = [GT + 'quark_matter_chestplate']
+            if name == 'saturn_ring':
+                plates.append(GT + 'nano_fiber_chestplate')
+            gear.extend([plates, GT + 'equipment_foundry', GT + 'hv_lithium_battery', 'source/power'])
         source('fly/' + level, ['visit/' + level], *launch, CORE + name + '_data_chip',
                CORE + f'rocket_drive_{tier}', graph['drives'][str(tier)]['fuel'], *gear)
         stone = level + '_stone'
@@ -349,6 +355,22 @@ def build(dev=False):
         if req['voltage'] > 0 and req['machine'] not in graph['poweredHosts']:
             gates.append(['source/power'])
     research(graph, report_dir(dev), source)
+    # A running controller returns one mB per mB of additive. The reactor exchanges
+    # multiples of 20. Fuel and feed belong to the parent operation, never to each mB.
+    for edge in graph['recipes']:
+        path = edge['path']
+        if path not in ('controller/fission_hot', 'controller/fission_supercritical', 'controller/flocculation'):
+            continue
+        fission = path.startswith('controller/fission')
+        parent = 'fission_reactor/reactor_uranium_dual' if fission else 'water_purification_plant/c'
+        graph['activities'].add(parent)
+        feed, *parts, additive = edge['inputs']
+        if feed != graph['requirements'][parent]['inputs'][0]['choices']:
+            raise ValueError(f'Unexpected controller feed for {parent}')
+        graph['stations'][path] = [*parts, ['activity/' + parent]]
+        edge['inputs'] = [additive]
+        graph['quantities'][path] = [20 if fission else 1]
+        graph['craftingYields'][path] = graph['quantities'][path][0]
     power(graph, source)
     return graph
 

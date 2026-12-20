@@ -1,5 +1,7 @@
 # Survival progression
 
+The [factory replay](factory-audit.md) carries stock and machinery through 24 checkpoints without grants. It complements the independent milestone bills below and includes the Earth orbit trip before the Moon.
+
 ## First crafting table
 
 1. Break gravel for three flint and leaves for two sticks. Gravel can be placed and broken again.

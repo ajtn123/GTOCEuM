@@ -65,7 +65,7 @@ def constraints(graph, edge, voltage):
             yield [CARRIERS[graph['research'][condition.split('/')[1]]['tier']]]
 
 
-def resolve(graph, voltage, seeds=(), external=True, research=True):
+def resolve(graph, voltage, seeds=(), external=True, research=True, witnesses=None, defer=None):
     """Each input group needs one witness. Only completed edges release new witnesses."""
     waiting = defaultdict(list)
     remaining = {}
@@ -73,12 +73,20 @@ def resolve(graph, voltage, seeds=(), external=True, research=True):
     known = {key: 'environment' for key in graph['environment']}
     known.update(dict.fromkeys(seeds, 'scenario'))
 
+    # Record the actual alternatives that made a job ready, before releasing any of its outputs.
+    chosen = {}
+    credits = defaultdict(list)
+
     def add(path, groups, outputs):
         if path in remaining:
             raise ValueError(f'Duplicate path {path}')
         remaining[path] = set()
         produced[path] = outputs
+        if witnesses is not None:
+            chosen[path] = []
         for index, choices in enumerate(groups):
+            if witnesses is not None:
+                chosen[path].append(None)
             remaining[path].add(index)
             for key in choices:
                 waiting[key].append((path, index))
@@ -108,6 +116,7 @@ def resolve(graph, voltage, seeds=(), external=True, research=True):
         add(edge['path'], constraints(graph, edge, voltage), edge['outputs'])
 
     ready = deque(known)
+    delayed = {}
     completed = set()
 
     def release(key, path):
@@ -116,29 +125,53 @@ def resolve(graph, voltage, seeds=(), external=True, research=True):
             ready.append(key)
 
     def finish(path):
+        if witnesses is not None:
+            witnesses[path] = chosen.pop(path)
         completed.add(path)
         for key in produced[path]:
-            release(key, path)
-        if not income:
-            return
+            if defer and key in defer.get(path, ()) and key not in known:
+                delayed.setdefault(key, path)
+            else:
+                release(key, path)
         if path in graph.get('activities', ()):
             release('activity/' + path, path)
+        if not income:
+            return
         # One credit per material group. A repeatable award can reach any finite threshold once
         # its first full crystal is affordable. The threshold itself is team progress, never spent.
         for domain, amount in income.get(path, {}).items():
+            if witnesses is not None:
+                release('award/' + path, path)
+                if amount is None:
+                    credits[domain].clear()
+                credits[domain].append(path)
             balances[domain] += amount if amount is not None else max(thresholds[domain], default=0)
             for cost in sorted(thresholds[domain]):
                 if cost <= balances[domain]:
-                    release(f'points/{domain}/{cost}', path)
+                    key = f'points/{domain}/{cost}'
+                    if witnesses is not None:
+                        # An award may have no physical outputs. Replay its inputs before the
+                        # threshold. A repeatable source alone suffices for a finite threshold.
+                        witnesses[key] = ['award/' + award for award in credits[domain]]
+                    release(key, key if witnesses is not None else path)
                     thresholds[domain].remove(cost)
 
     for path, pending in remaining.items():
         if not pending:
             finish(path)
-    while ready:
-        for path, index in waiting.pop(ready.popleft(), ()):
+    while ready or delayed:
+        if not ready:
+            # Exhaust reliable routes before allowing another layer of random byproducts.
+            for key, path in delayed.items():
+                release(key, path)
+            delayed.clear()
+            continue
+        key = ready.popleft()
+        for path, index in waiting.pop(key, ()):
             if index not in remaining[path]:
                 continue
+            if witnesses is not None:
+                chosen[path][index] = key
             remaining[path].remove(index)
             if not remaining[path]:
                 finish(path)
@@ -149,6 +182,32 @@ def without_machines(graph, excluded):
     """Omit recipes using unavailable machine types, even when their voltage is low."""
     return dict(graph, recipes=[edge for edge in graph['recipes']
                                 if graph['requirements'].get(edge['path'], {}).get('machine') not in excluded])
+
+
+def quantities(graph, edge, expected):
+    path = edge['path']
+    req = graph['requirements'].get(path)
+    yields = Counter()
+    if req:
+        for out in req['outputs']:
+            if len(out['choices']) != 1 or out['maxChance'] <= 0:
+                continue
+            key = out['choices'][0]
+            if out['chance'] >= out['maxChance']:
+                yields[key] += out['quantity']
+            elif expected and out['chance'] > 0:
+                yields[key] += Fraction(out['quantity'] * out['chance'], out['maxChance'])
+        inputs = req['inputs']
+    else:
+        if path in graph.get('coproducts', {}):
+            yields.update(graph['coproducts'][path])
+        elif len(edge['outputs']) == 1:
+            yields[edge['outputs'][0]] = graph.get('craftingYields', {}).get(path, 0)
+        tools = graph.get('tools', {}).get(path, ())
+        amounts = graph.get('quantities', {}).get(path)
+        inputs = [dict(choices=group, quantity=amounts[index] if amounts else 1, chance=int(index not in tools))
+                  for index, group in enumerate(edge['inputs'])]
+    return yields, inputs
 
 
 def bill(graph, known, targets, expected=False):
@@ -178,28 +237,11 @@ def bill(graph, known, targets, expected=False):
             continue
         edge = edges[path]
         req = graph['requirements'].get(path)
-        yields = Counter()
-        if req:
+        yields, inputs = quantities(graph, edge, expected)
+        if expected and req:
             for out in req['outputs']:
-                if len(out['choices']) != 1 or out['maxChance'] <= 0:
-                    continue
-                key = out['choices'][0]
-                if out['chance'] >= out['maxChance']:
-                    yields[key] += out['quantity']
-                elif expected and out['chance'] > 0:
-                    yields[key] += Fraction(out['quantity'] * out['chance'], out['maxChance'])
-                    if key in demand:
-                        stochastic[key] = path
-            inputs = req['inputs']
-        else:
-            if path in graph.get('coproducts', {}):
-                yields.update(graph['coproducts'][path])
-            elif len(edge['outputs']) == 1:
-                yields[edge['outputs'][0]] = graph.get('craftingYields', {}).get(path, 0)
-            tools = graph.get('tools', {}).get(path, ())
-            amounts = graph.get('quantities', {}).get(path)
-            inputs = [dict(choices=group, quantity=amounts[index] if amounts else 1, chance=int(index not in tools))
-                      for index, group in enumerate(edge['inputs'])]
+                if len(out['choices']) == 1 and out['choices'][0] in demand and 0 < out['chance'] < out['maxChance']:
+                    stochastic[out['choices'][0]] = path
         for key in demand:
             if yields[key] <= 0:
                 gaps[key] = dict(quantity=demand[key], path=path, reason='unverified or random yield')

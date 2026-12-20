@@ -22,7 +22,7 @@ function Find-ProjectPython {
     throw 'Python 3.11+ is required for project helpers. Set GTO_PYTHON to python.exe.'
 }
 
-$quick = @('status', 'port-diff', 'refs', 'diagnose', 'check-tools')
+$quick = @('status', 'port-diff', 'refs', 'diagnose', 'check-tools', 'audit-factory')
 $workflows = @('play', 'pack', 'build', 'build-all', 'build-runtime', 'verify-core', 'verify-pack', 'verify-space', 'verify-flight', 'verify-effects', 'verify-logins', 'port-lang', 'port-recipes', 'port-machines', 'port-all')
 $command = $args[0]
 # Keep Gradle's build task available when it is combined with explicit Gradle arguments.

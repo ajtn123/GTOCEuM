@@ -357,6 +357,8 @@ def port(command):
 
 def main():
     command, *args = sys.argv[1:]
+    if command == 'audit-factory':
+        return subprocess.call(PYTHON + [str(HERE / 'factory.py'), *args], cwd=ROOT)
     if command == 'verify-logins':
         return subprocess.call(PYTHON + [str(HERE / 'verify_logins.py'), *args], cwd=ROOT)
     if command in ('refs', 'diagnose'):
