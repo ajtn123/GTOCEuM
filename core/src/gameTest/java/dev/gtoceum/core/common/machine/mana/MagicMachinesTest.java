@@ -74,7 +74,65 @@ public final class MagicMachinesTest {
     }
 
     /** A basic distributor fills the stations in range from its own hatch, without making mana. */
+    private static void beam(GameTestHelper helper) {
+        var machine = (ManaBeamAssembler) MachinePortTest.form(helper,
+                MagicMultiblocks.MANA_BEAM_ASSEMBLER.get(), new BlockPos(24, 60, 24));
+        // The structure preview can select a Creative Pool or an upgraded pylon.
+        for (int x : new int[]{-2, 2}) for (int z : new int[]{-2, 2}) {
+            var corner = machine.getBlockPos().offset(x, 2, z);
+            helper.getLevel().setBlockAndUpdate(corner, BuiltInRegistries.BLOCK
+                    .getValue(Identifier.parse("botania:mana_pool")).defaultBlockState());
+            helper.getLevel().setBlockAndUpdate(corner.above(), BuiltInRegistries.BLOCK
+                    .getValue(Identifier.parse("botania:mana_pylon")).defaultBlockState());
+            // Botania initializes the native pool capacity on its first server tick.
+            velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity.serverTick(
+                    helper.getLevel(), corner, helper.getLevel().getBlockState(corner),
+                    (velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity)
+                            helper.getLevel().getBlockEntity(corner));
+        }
+        machine.checkAndFormStructure();
+        helper.assertTrue(machine.isFormed(), "Mana Beam Assembler forms");
+        var job = recipe(helper, "manaflow_assemble/terrasteel_casing");
+        var pool = (velrondevs.botania.api.mana.ManaPool) helper.getLevel().getCapability(
+                velrondevs.botania.api.BotaniaCapabilities.MANA_RECEIVER,
+                machine.getBlockPos().offset(2, 2, 2), net.minecraft.core.Direction.UP);
+        pool.receiveMana(6399);
+        helper.assertValueEqual(pool.getCurrentMana(), 6399, "Initial mana");
+        helper.assertFalse(machine.beforeWorking(job), "Cannot run below full cycle cost");
+        helper.assertValueEqual(pool.getCurrentMana(), 6399, "No partial mana charge");
+        pool.receiveMana(1);
+        var strong = job.copy();
+        strong.data = job.data.copy();
+        strong.data.putInt("flow_cost", 6401);
+        helper.assertTrue(!machine.beforeWorking(strong) && pool.getCurrentMana() == 6400, "Four basic pylons cap at 32/t");
+        helper.assertTrue(machine.beforeWorking(job) && pool.getCurrentMana() == 0 && job.duration == 200,
+                "One ten-second cycle consumes the full flow");
+    }
+
+    private static void pulse(GameTestHelper helper) {
+        var pedestal = (PulsePedestal) form(helper, MagicMultiblocks.PULSE_PEDESTAL.get());
+        var owner = java.util.UUID.randomUUID();
+        pedestal.setOwnerUUID(owner);
+        var part = pedestal.getParts().stream().filter(p -> p.getDefinition() == MagicPorts.PULSE_CORE.get())
+                .findFirst().orElseThrow();
+        var receiver = helper.getLevel().getCapability(velrondevs.botania.api.BotaniaCapabilities.MANA_RECEIVER,
+                part.getBlockPos(), net.minecraft.core.Direction.UP);
+        var hatch = (com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine)
+                place(helper, pedestal.getBlockPos().east(4), GTMachines.MAINTENANCE_HATCH.get());
+        hatch.setOwnerUUID(java.util.UUID.randomUUID());
+        hatch.setMaintenanceProblems((byte) 60);
+        receiver.receiveMana(240);
+        helper.assertTrue(hatch.getMaintenanceProblems() == 60, "Foreign maintenance target");
+        hatch.setOwnerUUID(owner);
+        receiver.receiveMana(239);
+        helper.assertTrue(hatch.getMaintenanceProblems() == 60, "Undersized maintenance burst");
+        receiver.receiveMana(240);
+        helper.assertTrue(hatch.getMaintenanceProblems() == 61, "One pulse repairs one problem");
+    }
+
     public static void distributor(GameTestHelper helper) {
+        pulse(helper);
+        beam(helper);
         var distributor = (ManaDistributorMachine) MachinePortTest.form(helper,
                 MagicMultiblocks.BASE_MANA_DISTRIBUTOR.get(), new BlockPos(24, 90, 24));
         // It works for many ticks, so it stands above the structures that neighbouring tests build.

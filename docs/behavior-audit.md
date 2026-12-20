@@ -4,7 +4,7 @@ Both full profiles passed 166 GameTests. The following checks distinguish genera
 
 ## Machines
 
-The [machine inventory](core-port-machines.md) lists 28 skipped definitions and 468 skipped builder calls. The [decision table](machine-coverage.md#machine-decisions) accounts for ten replacement definitions, one removed integration, one private dummy, fifteen optional definitions and one magic controller. `test_machine_coverage.py` checks each definition and distinct builder method against that table. Repeated calls still need operational evidence from the relevant controller tests.
+The [machine inventory](core-port-machines.md) lists 28 skipped definitions and 468 skipped builder calls. The [decision table](machine-coverage.md#machine-decisions) accounts for ten replacement definitions, one removed integration, one private dummy, fifteen optional definitions and the hand-ported Village Trading Station. `test_machine_coverage.py` checks each definition and distinct builder method against that table. Repeated calls still need operational evidence from the relevant controller tests.
 
 The twelve other statements in the inventory have these dispositions.
 

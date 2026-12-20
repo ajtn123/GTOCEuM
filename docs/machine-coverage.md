@@ -130,7 +130,7 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
 | Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
 | Optional | `TRADING_STATION` | The upstream Tips chapter uses it for check-in rewards and minigame currency. Revisit with the arcade content. |
-| Magic | `VILLAGE_TRADING_STATION` | The controller recipe is in MagicRecipesA. Easy Villagers provides the base automatic trader. |
+| Hand port | `VILLAGE_TRADING_STATION` | [Nine automated Easy Villagers trades, stock upgrades and rear export](magic-progression.md#village-trading-station). |
 
 GTOCore also redefines GregTech's large machines. This port takes only the five that GregTech Modern lacks. Its Large Material Press already bends, compresses, hammers and forms, so it stands in for GTOCore's Large Bender and Large Forming Press, also in recipes. The mega blast furnace and mega alloy blast smelter are GregTech Modern's own, and its large machines keep their speed and energy use in place of GTOCore's multipliers.
 

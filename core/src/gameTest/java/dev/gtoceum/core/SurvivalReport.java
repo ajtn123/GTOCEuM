@@ -187,6 +187,16 @@ final class SurvivalReport {
             }
             if (gt.id.equals(GtoceumCore.id("vacuum_freezer/vacuum_mana_liquid")))
                 require(path, "gtceu:ev_input_hatch"); // One hatch with room for the 100,000 mB batch.
+            if (type == dev.gtoceum.core.common.data.GTORecipeTypes.MANA_FLOW_ASSEMBLER_RECIPES.get()) {
+                for (String key : List.of("source/botania_mana", "botania:mana_pool", "botania:livingrock_wall",
+                        "gtoceum_core:manasteel_casing", "gtceu:lv_input_bus", "gtceu:lv_output_bus",
+                        "ars_nouveau:blue_archwood_log", "ars_nouveau:red_archwood_log",
+                        "ars_nouveau:green_archwood_log", "ars_nouveau:purple_archwood_log")) require(path, key);
+                int cost = gt.data.getIntOr("flow_cost", 0);
+                require(path, cost <= 6400 ? "botania:mana_pylon" : cost <= 25600 ? "botania:natura_pylon" :
+                        cost <= 102400 ? "masterfulbotany:alfsteel_pylon" : "botania:gaia_pylon");
+                if (!gt.getInputContents(FluidRecipeCapability.CAP).isEmpty()) require(path, "gtceu:lv_input_hatch");
+            }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES.get()) {
                 require(path, "source/botania_mana");
                 require(path, "gtoceum_core:mv_mana_input_hatch");
@@ -371,6 +381,19 @@ final class SurvivalReport {
                 stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(fluids);
             } else return;
             output = transform.result().create();
+        } else if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.EnchantingApparatusRecipe apparatus
+                && apparatus.getClass() == com.hollingsworth.arsnouveau.common.crafting.recipes.EnchantingApparatusRecipe.class) {
+            if (apparatus.reagent() == null || apparatus.result().isEmpty()) return;
+            inputs.add(choices(apparatus.reagent()));
+            apparatus.pedestalItems().forEach(i -> inputs.add(choices(i)));
+            require(path, "ars_nouveau:enchanting_apparatus");
+            require(path, "ars_nouveau:arcane_core");
+            if (!apparatus.pedestalItems().isEmpty()) require(path, "ars_nouveau:arcane_pedestal");
+            if (apparatus.sourceCost() > 0) {
+                require(path, "ars_nouveau:source_jar");
+                require(path, "ars_nouveau:agronomic_sourcelink");
+            }
+            output = apparatus.result();
         } else if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe imbuement) {
             inputs.add(choices(imbuement.getInput()));
             require(path, "ars_nouveau:imbuement_chamber");

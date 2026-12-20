@@ -837,6 +837,20 @@ def verify(graph):
             require_keys('Starter Source infrastructure', group('ars_nouveau:', 'source_gem source_jar') + group(
                          CORE, 'lv_source_input_hatch lv_source_output_hatch mv_source_input_hatch mv_source_output_hatch '
                                'mana_to_source_converter'), base)
+        for tier in ('lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv', 'uev', 'uiv', 'uxv', 'opv'):
+            ports = ['mana_input', 'mana_output', 'mana_extract']
+            if 'ars_nouveau:source_jar' in graph['items']:
+                ports += ['source_input', 'source_output']
+            require_keys('Magic ports ' + tier, [CORE + tier + '_' + port + '_hatch' for port in ports], base)
+        flow = [edge['path'] for edge in graph['recipes'] if edge['path'].startswith('manaflow_assemble/')]
+        if not flow:
+            raise ValueError('No Mana Beam Assembler recipes loaded')
+        require_keys('Mana Beam Assembler jobs', flow, completed)
+        require_keys('Magic supplies', group(CORE, 'wreath magnetized_mana_cookie stopgap_measures exp_obelisk mana_beam_assembler'), base)
+        if 'endrem:magical_eye' in graph['items']:
+            require_keys('Pulse maintenance', group(CORE, 'pulse_core pulse_machine_maintenance_pedestal'), base)
+        if 'easy_villagers:villager' in graph['items']:
+            require_keys('Village automation', [CORE + 'village_trading_station'], base)
         require_keys('Later mana infrastructure', group(CORE, 'hv_mana_machine_hull hv_mana_generator '
                      'hv_mana_input_hatch hv_mana_output_hatch mv_primitive_magic_energy'), base)
         if 'ars_nouveau:source_jar' in graph['items']:

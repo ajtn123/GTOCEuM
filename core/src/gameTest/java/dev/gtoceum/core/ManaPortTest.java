@@ -35,6 +35,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 final class ManaPortTest {
     static void check(GameTestHelper helper) {
+        MagicEconomyTest.check(helper);
         source(helper);
         manaToSource(helper);
         botania(helper);

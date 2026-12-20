@@ -27,6 +27,10 @@ record HudFixture(double maxHealth, float health, double armor, double toughness
             level.setBlockAndUpdate(pos, machines.get(i)[GTValues.LV + i].get().getBlock().defaultBlockState());
             MetaMachine.getMachine(level, pos).setFrontFacing(Direction.NORTH);
         }
+        level.setBlockAndUpdate(new BlockPos(base - 1, 201, 52),
+                dev.gtoceum.core.common.data.machines.MagicPorts.VILLAGE_TRADING_STATION.getBlock().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(base + 1, 201, 52),
+                dev.gtoceum.core.common.data.machines.MagicPorts.EXP_OBELISK.getBlock().defaultBlockState());
         new HudFixture(54, 48, 28, 16, 30, 26).apply(player);
         return original;
     }

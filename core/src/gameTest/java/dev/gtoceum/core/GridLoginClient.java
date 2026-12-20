@@ -36,6 +36,8 @@ public final class GridLoginClient {
     private static boolean rejoinExpected;
     private static int hudTicks, originalSlot, machineTicks, machineFrames;
     private static boolean machineChecked;
+    private static int machineIndex;
+    private static final String[] MACHINE_SCREENS = {"gt-macerator", "village-trading", "xp-obelisk"};
 
     private static boolean checkingHud(Minecraft mc) {
         if (attempts != 1 || hudTicks >= 40) return false;
@@ -66,14 +68,15 @@ public final class GridLoginClient {
         if (attempts != 1 || machineChecked) return false;
         if (mc.player == null || mc.gameMode == null) return true;
         if (++machineTicks == 1) {
-            var pos = new net.minecraft.core.BlockPos(mc.player.getBlockX(), 201, 52);
+            int offset = machineIndex == 0 ? 0 : machineIndex == 1 ? -1 : 1;
+            var pos = new net.minecraft.core.BlockPos(mc.player.getBlockX() + offset, 201, 52);
             mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
                     new net.minecraft.world.phys.BlockHitResult(pos.getCenter().add(0, 0, -.5),
                             net.minecraft.core.Direction.NORTH, pos, false));
         }
-        if (machineTicks > 120) throw new AssertionError("Macerator did not open: " + mc.screen);
+        if (machineTicks > 120) throw new AssertionError(MACHINE_SCREENS[machineIndex] + " did not open " + mc.screen);
         if (!(mc.screen instanceof brachy.modularui.screen.ContainerScreenWrapper)) return true;
-        if (++machineFrames == 20) capture(mc, "gt-macerator");
+        if (++machineFrames == 20) capture(mc, MACHINE_SCREENS[machineIndex]);
         if (machineFrames < 26) return true;
         var sprites = brachy.modularui.drawable.GuiSpriteManager.getAtlas().getTextures();
         var animated = sprites.get(net.minecraft.resources.Identifier.parse("modularui:icons/animated_gradient"));
@@ -83,6 +86,11 @@ public final class GridLoginClient {
                 || sprites.containsKey(net.minecraft.resources.Identifier.parse("gtceu:base/background")))
             throw new AssertionError("Unexpected ModularUI atlas contents");
         mc.screen.onClose();
+        if (++machineIndex < MACHINE_SCREENS.length) {
+            machineTicks = -5;
+            machineFrames = 0;
+            return true;
+        }
         mc.player.getInventory().setSelectedSlot(originalSlot);
         machineChecked = true;
         GtoceumCore.LOGGER.info("ModularUI macerator passed with {} GUI sprites", sprites.size());

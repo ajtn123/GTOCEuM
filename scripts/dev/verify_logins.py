@@ -175,7 +175,7 @@ def main():
         screen_checks = sync_checks = 0
         for name in ('GridEast', 'GridWest'):
             for menu in ('main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research', 'jei-nanites', 'grid-map',
-                         'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator', 'inventory', 'creative-inventory',
+                         'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator', 'village-trading', 'xp-obelisk', 'inventory', 'creative-inventory',
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          'mana-export', 'mana-interface', 'mana-processing', 'mana-encoded',

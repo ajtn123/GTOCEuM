@@ -121,7 +121,7 @@ The condenser runs GTOCore's recipes. Terrasteel, Alfsteel, Gaiasteel, Gaia, Aer
 
 ## Larger mana machines
 
-These keep GTOCore's structures. Their controllers, casings and hatches are made in GregTech Assemblers: upstream's mana-powered assembler is not ported, and its recipes cost 1 EU for each mana instead.
+GregTech Assemblers can craft the controllers, casings and hatches at one EU per mana. The [Mana Beam Assembler](#mana-beam-assembler) also runs eligible mana recipes directly from Botania pools.
 
 - The **Mana Alloy Blast Smelter** runs Alloy Blast Smelter recipes on EU in half the time, up to 16 in parallel. It also uses 2^(machine tier) mana per tick. After every minute of work it asks for one basic rune by redstone signal (1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter). Each rune not supplied within ten seconds multiplies mana use by four until one is.
 - The **Rune Engraving Chamber** copies any of the sixteen Botania runes or nine realm runes: one Livingrock, Animium and Well of Wisdom water make nine, and the original is not consumed.
@@ -199,15 +199,51 @@ Generating and functional flowers that are part of a formed multiblock work once
 
 `verify-pack mana_pool_merging`, `mana_pool_working`, `source_jars` and `built_in_flowers` cover capacity, conservation, sparks, infusion, saved shares and flower timing.
 
-### Left out on purpose
+## Pack verification
 
-- **Mana pipes**, by decision. Sparks, spreaders and Mana Distributors cover the same job.
-- **Botania's configuration** stays at its defaults, by decision.
-- **The old Laureril source jar**, which GTOCore keeps only for existing worlds.
-- **Replaced in this pack:** wireless, amplifier and ME mana hatches (use Mana Distributors and the [ME mana key](#ae2-mana-storage-and-processing)), the mana-powered assemblers, the Mana Heater (molten metal in an Advanced Heat Hatch) and the older Tesseract Generator.
-- **Other systems:** the pulse pedestal, the Experience Obelisk, the village trading station, the Area Destruction Tools, the Mana Beam Assembler, the wreath, the magnetized mana cookie and the Manasteel wing.
-- **Native recipes:** GTOCore's additions to Botania's and Ars Nouveau's own crafting blocks. Those mods keep their recipes as shipped, apart from the two native routes described above.
-- **Upstream's stopgap recipes** for ZPM and higher mana hatches, which need an item that is not ported.
+The full stable and Stellaris development runs each passed all 166 GameTests, including the active crafting-table round trip, two-price villager trades, stock upgrades, output backpressure, XP deposits and withdrawals, partial orb collection, pulse ownership and mana flow thresholds. Two clients opened both new machine screens. The no-grant checks reach all 65 Mana and Source ports, all 32 converted beam recipes and the Pulse Core through its native apparatus recipe. The full route and 24-checkpoint factory replay model availability. They do not measure the time needed for a player to build each machine.
+
+## Upper hatches and Source Gems
+
+All 13 tiers from LV through OpV have Mana Input, Mana Output, Mana Extract, Source Input and Source Output hatches. The Source recipes use two jars and two Source Gems around the corresponding mana hatch. ZPM through OpV mana recipes use the upstream **Stopgap Measures** component, crafted from eight Nether Stars around a diamond. Surround a matching 64 A substation port with eight components. Extract hatches use four components, two 16-slot battery buffers, a four-slot charger and two energy input hatches.
+
+Craft nine Source Gems into a block. Unpacking and forge hammering both return nine. Imbuing a vanilla amethyst block gives four loose gems for 2,000 Source. The supported block forms of olivine and opal still produce a full block. The [Ars data pack](../core/src/main/resources/magic/source) overrides the three conflicting native recipes.
+
+## Mana Beam Assembler
+
+Build the 5×5 structure shown in JEI with one input bus and one output bus in the Manasteel floor. A fluid input hatch is optional. The original dropped-item interface is replaced by buses, so automation can use normal GregTech filters and output backpressure. Put one pylon above each of the four corner pools. Their combined strength sets both the upper limit for a recipe and the cost of a cycle.
+
+| Pylon | Mana/t | Cost for four identical pylons over 200 ticks |
+| --- | ---: | ---: |
+| Mana | 8 | 6,400 |
+| Natura | 32 | 25,600 |
+| Alfsteel | 128 | 102,400 |
+| Gaia | 512 | 409,600 |
+
+The controller draws the entire cycle cost from the four pools at startup. If the total is insufficient it leaves the pools untouched. Each job runs for ten seconds at 20 TPS. The [recipe converter](../scripts/core-port/port_magic.py) retains the electrical alternatives and copies eligible upstream mana jobs into the dedicated recipe type. A normal EU-only recipe cannot run here.
+
+## Pulse Machine Maintenance Pedestal
+
+Make the Pulse Core in an Ars Enchanting Apparatus using a Terrasteel Frame, four Livingrock Plates, a Thaumium Plate, a Shaper’s Focus and the two Extra Botany lenses for 1,000 Source. Build the pedestal around the controller and put the core between the two Natura Pylons. A burst of at least 240 mana repairs one fault in a randomly selected same-team maintenance hatch within 12 blocks. Smaller bursts do not accumulate. The pedestal checks loaded chunks only. Its crafting pattern uses andesite and Manipulation Essence in place of the unavailable rock form and the spell glyph.
+
+## Village Trading Station
+
+Place up to nine Easy Villagers in the top row. Hover the number under a villager to inspect prices and remaining stock. A positive trade number locks that villager and runs the selected trade every 200 ticks. Set it back to zero before removing the villager. The next two rows hold payment and output. The station checks both costs and output space before committing a trade. It exports to the rear.
+
+The bottom-left villager slot upgrades one offer. Supply one field generator per extra use. The required tier rises every 32 uses, from LV to UV, up to 256 uses. The separate boost slot accelerates restocking from 2,400 ticks to 600 with field generators. Integrated Control Cores from UV through UIV keep the 600-tick interval and trade 4, 8, 12 or 16 times per stock use. Each delivered item still costs its full payment.
+
+## Experience Obelisk and foods
+
+The Experience Obelisk stores 20 mB of XP Juice per point and accepts fluid automation. Choose points, levels or all, then deposit or withdraw. Mend spends stored experience on damaged equipped items with Mending. Vacuum collects orbs within 14 blocks once per second. When the tank is nearly full, any merged orbs it cannot fit stay in the world. Stored juice travels with the dropped machine.
+
+Eight flowers around a Colorful Mystical Flower yield eight Wreaths. Eating one can grant Regeneration II and Luck II and removes 10% of the corresponding GregTech hazard buildup. Modern lacks the upstream silicosis and berylliosis conditions. Polarizing a Mana Cookie at ULV for 100 ticks produces a Magnetized Mana Cookie with two minutes of Saturation.
+
+## Deliberate differences
+
+- Sparks, spreaders and Mana Distributors handle physical transfers. The ME mana key and standard interfaces handle network storage and processing. Botania retains its default configuration.
+- The legacy Laureril jar, separate wireless and amplifier hatch families, tiered single-block mana assemblers, Mana Heater and old Tesseract Generator retain the replacements described above.
+- The Area Destruction Tools depend on the separate large-explosion system and nuclear charges. The Manasteel wing belongs to the omitted organ implant system. Neither is a magic progression gate.
+- Native Botania and Ars stations retain their own recipe collections with the pack overrides described above. The free light-to-full-tablet recipe remains excluded.
 
 ## The nine scenario inputs
 
