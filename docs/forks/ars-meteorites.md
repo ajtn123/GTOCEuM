@@ -11,7 +11,11 @@ The `mods/ars-meteorites` submodule pins the `26.1.2` port at `435acc79`. The po
 | Recipe registration | Preserve built-in and integration palettes, the `data/<namespace>/meteorite_recipes/` format, and programmatic registration. Datapack reloads replace datapack recipes and retain programmatic registrations. |
 | Recipe viewer | The server sends active recipes on join and reload for the pack's JEI integration. |
 
-The Saturn-ring feature, GTO-specific meteorite palettes, and UHV progression belong to GTOCEuM core. The add-on preserves the `RecipeRegistry.MeteoriteType` fields and accessors used by GTOCore's feature. [GTOCore worldgen caller](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/d46c29b4537aaae066daf43c05eec164ba43d5f6/src/main/java/com/gtocore/common/worldgen/feature/MeteoriteFeature.java)
+Core registers the [Saturn Ring feature](../../core/src/main/java/dev/gtoceum/core/api/space/MeteoriteFeature.java). It samples the server registry once per meteorite and places shells only in air. Far Orbits supplies the biome. The upstream placement uses a one-in-four chance per chunk, a radius of 3–8 blocks and 16 blocks of vertical margin. The ritual's radius settings are independent.
+
+The [converter](../../scripts/core-port/port_meteorites.py) reads GTOCore-Main `7c444ff6` and both staged registries. Run it after both full pack checks. The 22 direct formulas and 26 layered formulas include the stone default. Two Mars selectors load only with Stellaris 2.1. The fork adds obsidian. The normal pack therefore loads 47 formulas and development loads 49. Upstream's nuke slot uses industrial TNT and its Mars ice shard slot uses packed ice. The Saturn selector uses the naturally occurring Far Orbits blocks. The palette counts are checked again after datapack reload.
+
+The ritual consumes the selector. Its catalyst can increase the radius from 5 to 50. A missing catalyst does not gate a palette. The [balance review](../balance-review.md#meteorites-and-material-loops) covers early access to planet ores.
 
 ## Local build and pack check
 

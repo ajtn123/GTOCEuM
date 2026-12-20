@@ -1,0 +1,19 @@
+{
+  "input": "minecraft:copper_ingot",
+  "source": 20,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "gtceu:copper_ore",
+    "gtceu:deepslate_copper_ore",
+    "minecraft:raw_copper_block",
+    "minecraft:oxidized_copper",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone",
+    "minecraft:calcite",
+    "minecraft:tuff",
+    "minecraft:weathered_copper",
+    "minecraft:moss_block"
+  ],
+  "weights": [35, 25, 10, 5, 15, 10, 8, 7, 5, 2]
+}

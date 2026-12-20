@@ -1,0 +1,14 @@
+{
+  "input": "gtceu:invar_lighter",
+  "source": 250,
+  "model": 0,
+  "catalysts": "gtceu:platinum_lighter",
+  "meteorites": [
+    "minecraft:tnt",
+    "gtceu:industrial_tnt",
+    "gtceu:powderbarrel",
+    "gtceu:industrial_tnt",
+    "minecraft:redstone_block"
+  ],
+  "weights": [100, 80, 80, 1, 5]
+}

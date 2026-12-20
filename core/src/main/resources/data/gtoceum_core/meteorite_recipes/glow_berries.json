@@ -1,0 +1,22 @@
+{
+  "input": "minecraft:glow_berries",
+  "source": 5,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "minecraft:azalea",
+    "minecraft:flowering_azalea",
+    "minecraft:glow_lichen",
+    "minecraft:spore_blossom",
+    "minecraft:hanging_roots",
+    "minecraft:clay",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:rooted_dirt",
+    "minecraft:sculk"
+  ],
+  "weights": [200, 10, 20, 20, 5, 5, 10, 150, 80, 60, 30, 25, 25]
+}

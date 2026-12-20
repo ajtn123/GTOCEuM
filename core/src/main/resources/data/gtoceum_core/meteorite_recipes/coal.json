@@ -1,0 +1,19 @@
+{
+  "input": "minecraft:coal",
+  "source": 20,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "gtceu:coal_ore",
+    "gtceu:deepslate_coal_ore",
+    "minecraft:coal_block",
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:tuff",
+    "minecraft:andesite",
+    "minecraft:gravel",
+    "minecraft:mossy_cobblestone",
+    "gtceu:iron_ore"
+  ],
+  "weights": [30, 25, 5, 20, 15, 10, 8, 5, 5, 3]
+}

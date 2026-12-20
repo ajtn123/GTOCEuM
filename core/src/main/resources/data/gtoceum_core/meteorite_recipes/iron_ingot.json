@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:iron_ingot",
+  "source": 25,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "gtceu:iron_ore",
+    "gtceu:deepslate_iron_ore",
+    "minecraft:raw_iron_block",
+    "minecraft:iron_block",
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:tuff",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "gtceu:copper_ore",
+    "gtceu:lapis_ore",
+    "gtceu:emerald_ore"
+  ],
+  "weights": [30, 25, 8, 5, 18, 15, 10, 8, 6, 4, 3, 2]
+}

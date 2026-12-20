@@ -1,0 +1,26 @@
+{
+  "input": "gtoceum_core:sunnarium_ingot",
+  "source": 1500,
+  "model": 3,
+  "catalysts": "gtoceum_core:super_cerebrum",
+  "meteorites": [
+    "stellaris_far_orbits:titan_stone",
+    "stellaris_far_orbits:titan_grunt",
+    "gtoceum_core:titan_stone_desh_ore",
+    "gtceu:titan_stone_uraninite_ore",
+    "gtceu:titan_stone_green_sapphire_ore",
+    "gtceu:titan_stone_pyrope_ore",
+    "gtceu:titan_stone_magnetite_ore",
+    "gtceu:titan_stone_pyrochlore_ore",
+    "gtceu:titan_stone_diatomite_ore",
+    "gtceu:titan_stone_chromite_ore",
+    "gtceu:titan_stone_tricalcium_phosphate_ore",
+    "gtceu:titan_stone_sapphire_ore",
+    "gtceu:titan_stone_magnesite_ore",
+    "gtceu:titan_stone_vanadium_magnetite_ore",
+    "stellaris_far_orbits:titan_stone",
+    "stellaris_far_orbits:titan_grunt"
+  ],
+  "weights": [200, 50, 100, 93, 214, 428, 168, 166, 400, 225, 333, 214, 200, 56, 200, 50],
+  "layer": [14, 2, 60, 10]
+}

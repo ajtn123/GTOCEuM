@@ -1,0 +1,23 @@
+{
+  "input": "minecraft:sand",
+  "source": 5,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:sandstone",
+    "minecraft:cut_sandstone",
+    "minecraft:smooth_sandstone",
+    "minecraft:chiseled_sandstone",
+    "minecraft:terracotta",
+    "minecraft:yellow_terracotta",
+    "minecraft:red_terracotta",
+    "minecraft:white_terracotta",
+    "minecraft:cactus",
+    "minecraft:dead_bush",
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:smooth_quartz",
+    "minecraft:quartz_pillar"
+  ],
+  "weights": [120, 100, 110, 100, 80, 80, 60, 50, 20, 15, 15, 10, 2, 1]
+}

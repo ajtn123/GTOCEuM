@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:prismarine_shard",
+  "source": 5,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:prismarine",
+    "minecraft:prismarine_bricks",
+    "minecraft:dark_prismarine",
+    "minecraft:sea_lantern",
+    "minecraft:sea_pickle",
+    "minecraft:bubble_coral_block",
+    "minecraft:tube_coral_block",
+    "minecraft:brain_coral_block",
+    "minecraft:fire_coral_block",
+    "minecraft:barrel",
+    "minecraft:chiseled_stone_bricks",
+    "minecraft:sponge"
+  ],
+  "weights": [100, 50, 40, 30, 25, 25, 15, 15, 10, 3, 2, 1]
+}

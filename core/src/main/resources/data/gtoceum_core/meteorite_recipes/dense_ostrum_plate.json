@@ -1,0 +1,26 @@
+{
+  "input": "gtoceum_core:dense_ostrum_plate",
+  "source": 400,
+  "model": 3,
+  "catalysts": "gtceu:plutonium_241_ingot",
+  "meteorites": [
+    "stellaris_far_orbits:ceres_stone",
+    "stellaris_far_orbits:ceres_grunt",
+    "gtceu:ceres_stone_lithium_ore",
+    "gtceu:ceres_stone_monazite_ore",
+    "gtceu:ceres_stone_bentonite_ore",
+    "gtceu:ceres_stone_magnetite_ore",
+    "gtceu:ceres_stone_talc_ore",
+    "gtceu:ceres_stone_olivine_ore",
+    "gtceu:ceres_stone_gold_ore",
+    "gtoceum_core:ceres_stone_ostrum_ore",
+    "gtceu:ceres_stone_neodymium_ore",
+    "gtceu:ceres_stone_tantalite_ore",
+    "gtceu:ceres_stone_glauconite_sand_ore",
+    "gtceu:ceres_stone_pentlandite_ore",
+    "stellaris_far_orbits:ceres_stone",
+    "stellaris_far_orbits:ceres_grunt"
+  ],
+  "weights": [200, 50, 233, 150, 187, 125, 250, 125, 266, 133, 150, 187, 312, 125, 200, 50],
+  "layer": [14, 2, 60, 10]
+}

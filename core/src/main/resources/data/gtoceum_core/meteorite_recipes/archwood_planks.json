@@ -1,0 +1,30 @@
+{
+  "input": "ars_nouveau:archwood_planks",
+  "source": 50,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "ars_nouveau:archwood_planks",
+    "ars_nouveau:blue_archwood_leaves",
+    "ars_nouveau:blue_archwood_log",
+    "ars_nouveau:blue_archwood_wood",
+    "ars_nouveau:stripped_blue_archwood_log",
+    "ars_nouveau:stripped_blue_archwood_wood",
+    "ars_nouveau:green_archwood_leaves",
+    "ars_nouveau:green_archwood_log",
+    "ars_nouveau:green_archwood_wood",
+    "ars_nouveau:stripped_green_archwood_log",
+    "ars_nouveau:stripped_green_archwood_wood",
+    "ars_nouveau:purple_archwood_leaves",
+    "ars_nouveau:purple_archwood_log",
+    "ars_nouveau:purple_archwood_wood",
+    "ars_nouveau:stripped_purple_archwood_log",
+    "ars_nouveau:stripped_purple_archwood_wood",
+    "ars_nouveau:red_archwood_leaves",
+    "ars_nouveau:red_archwood_log",
+    "ars_nouveau:red_archwood_wood",
+    "ars_nouveau:stripped_red_archwood_log",
+    "ars_nouveau:stripped_red_archwood_wood"
+  ],
+  "weights": [120, 20, 80, 40, 5, 5, 20, 80, 40, 5, 5, 20, 80, 40, 5, 5, 20, 80, 40, 5, 5]
+}

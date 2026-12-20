@@ -1,0 +1,12 @@
+{
+  "input": "stellaris_far_orbits:saturn_ring_grunt",
+  "source": 5000,
+  "model": 0,
+  "catalysts": "stellaris_far_orbits:saturn_ring_stone",
+  "meteorites": [
+    "stellaris_far_orbits:saturn_ring_grunt",
+    "stellaris_far_orbits:sky_stone",
+    "stellaris_far_orbits:saturn_ring_stone"
+  ],
+  "weights": [100, 50, 1]
+}

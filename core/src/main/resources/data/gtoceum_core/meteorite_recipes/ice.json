@@ -1,0 +1,19 @@
+{
+  "input": "minecraft:ice",
+  "source": 5,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:blue_ice",
+    "minecraft:snow_block",
+    "minecraft:powder_snow",
+    "minecraft:snow",
+    "minecraft:calcite",
+    "minecraft:pointed_dripstone",
+    "minecraft:polished_diorite",
+    "minecraft:quartz_block"
+  ],
+  "weights": [200, 150, 120, 100, 80, 50, 30, 20, 1, 1]
+}

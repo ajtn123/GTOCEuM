@@ -1,0 +1,31 @@
+{
+  "input": "minecraft:netherite_ingot",
+  "source": 50,
+  "model": 3,
+  "catalysts": "minecraft:wither_skeleton_skull",
+  "meteorites": [
+    "minecraft:netherrack",
+    "minecraft:basalt",
+    "gtceu:netherrack_barite_ore",
+    "gtceu:netherrack_wulfenite_ore",
+    "gtceu:netherrack_certus_quartz_ore",
+    "gtceu:netherrack_bornite_ore",
+    "gtceu:netherrack_spessartine_ore",
+    "gtceu:netherrack_gold_ore",
+    "gtceu:netherrack_alunite_ore",
+    "gtceu:netherrack_powellite_ore",
+    "gtceu:netherrack_sphalerite_ore",
+    "gtceu:netherrack_pyrolusite_ore",
+    "gtceu:netherrack_diatomite_ore",
+    "gtceu:netherrack_electrotine_ore",
+    "gtceu:netherrack_molybdenite_ore",
+    "gtceu:netherrack_molybdenum_ore",
+    "gtceu:netherrack_tantalite_ore",
+    "gtceu:netherrack_cinnabar_ore",
+    "gtceu:netherrack_saltpeter_ore",
+    "minecraft:netherrack",
+    "minecraft:basalt"
+  ],
+  "weights": [200, 50, 166, 53, 333, 218, 375, 375, 125, 17, 333, 375, 250, 250, 35, 17, 187, 200, 375, 200, 50],
+  "layer": [19, 2, 60, 10]
+}

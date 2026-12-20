@@ -168,6 +168,11 @@ dependencies {
     def arsNouveau = "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
     compileOnly ae2
     gameTestCompileOnly ae2
+    // Built after Ars Nouveau by build-all. Only the optional Saturn Ring feature calls its registry.
+    compileOnly fileTree('../mods/ars-meteorites/build/libs') {
+        include 'arsmeteorites-26.1.2-*.jar'
+        exclude '*-sources.jar', '*-javadoc.jar'
+    }
     compileOnly arsNouveau
     gameTestCompileOnly arsNouveau
     if (standaloneRuns) {

@@ -1,0 +1,13 @@
+{
+  "input": "gtceu:matches",
+  "source": 50,
+  "model": 0,
+  "catalysts": "gtceu:matchbox",
+  "meteorites": [
+    "minecraft:tnt",
+    "gtceu:industrial_tnt",
+    "gtceu:powderbarrel",
+    "minecraft:redstone_block"
+  ],
+  "weights": [50, 30, 30, 5]
+}

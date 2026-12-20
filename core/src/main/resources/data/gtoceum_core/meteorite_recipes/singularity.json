@@ -1,0 +1,21 @@
+{
+  "input": "ae2:singularity",
+  "source": 10,
+  "model": 3,
+  "catalysts": "ae2:fluix_pearl",
+  "meteorites": [
+    "ae2:mysterious_cube",
+    "ae2:flawless_budding_quartz",
+    "ae2:flawed_budding_quartz",
+    "ae2:chipped_budding_quartz",
+    "ae2:damaged_budding_quartz",
+    "ae2:quartz_block",
+    "ae2:fluix_block",
+    "ae2:quartz_block",
+    "ae2:fluix_block",
+    "ae2:sky_stone_block",
+    "ae2:smooth_sky_stone_block"
+  ],
+  "weights": [1, 50, 60, 70, 80, 90, 20, 10, 5, 150, 50],
+  "layer": [1, 6, 4, 10, 50, 100]
+}

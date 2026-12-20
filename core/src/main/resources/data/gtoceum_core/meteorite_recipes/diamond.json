@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:diamond",
+  "source": 50,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "gtceu:diamond_ore",
+    "gtceu:deepslate_diamond_ore",
+    "minecraft:diamond_block",
+    "minecraft:deepslate",
+    "minecraft:tuff",
+    "minecraft:sculk",
+    "minecraft:obsidian",
+    "minecraft:budding_amethyst"
+  ],
+  "weights": [35, 30, 5, 25, 20, 10, 3, 1]
+}

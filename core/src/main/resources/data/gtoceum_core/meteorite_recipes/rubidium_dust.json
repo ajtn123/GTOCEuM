@@ -1,0 +1,23 @@
+{
+  "input": "gtceu:rubidium_dust",
+  "source": 1500,
+  "model": 3,
+  "catalysts": "gtceu:uranium_rhodium_dinaquadide_ingot",
+  "meteorites": [
+    "stellaris_far_orbits:enceladus_stone",
+    "gtceu:enceladus_stone_platinum_ore",
+    "gtceu:enceladus_stone_wulfenite_ore",
+    "gtceu:enceladus_stone_titanium_ore",
+    "gtceu:enceladus_stone_ilmenite_ore",
+    "gtceu:enceladus_stone_cooperite_ore",
+    "gtceu:enceladus_stone_palladium_ore",
+    "gtceu:enceladus_stone_powellite_ore",
+    "gtceu:enceladus_stone_molybdenite_ore",
+    "gtceu:enceladus_stone_molybdenum_ore",
+    "gtceu:enceladus_stone_cinnabar_ore",
+    "gtceu:enceladus_stone_lead_ore",
+    "stellaris_far_orbits:enceladus_stone"
+  ],
+  "weights": [200, 50, 53, 133, 266, 50, 25, 17, 35, 17, 200, 166, 200],
+  "layer": [12, 1, 60, 10]
+}

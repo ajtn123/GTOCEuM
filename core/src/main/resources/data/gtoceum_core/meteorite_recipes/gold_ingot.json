@@ -1,0 +1,19 @@
+{
+  "input": "minecraft:gold_ingot",
+  "source": 30,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "gtceu:gold_ore",
+    "gtceu:deepslate_gold_ore",
+    "minecraft:raw_gold_block",
+    "minecraft:gilded_blackstone",
+    "minecraft:netherrack",
+    "minecraft:blackstone",
+    "minecraft:basalt",
+    "minecraft:magma_block",
+    "gtceu:netherrack_gold_ore",
+    "minecraft:ancient_debris"
+  ],
+  "weights": [30, 20, 8, 5, 25, 15, 10, 5, 4, 2]
+}

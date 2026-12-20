@@ -195,7 +195,7 @@ def verify_space(run, dev, seed, start_only=False, restore_backup=False):
         text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true',
                                 f'-Pverify_backup={str(restore_backup).lower()}'], name)
         for line in text.splitlines():
-            if any(marker in line for marker in ('Space sample ', 'Space worlds failed', 'Space flight passed',
+            if any(marker in line for marker in ('Space sample ', 'Natural Saturn Ring meteorite', 'Space worlds failed', 'Space flight passed',
                                                   'Command travel passed', 'Alfheim round trip', 'ME endpoint passed', 'Physical Quantum Bridge passed',
                                                   'ME bootstrap passed', 'Equipped quantum terminal passed',
                                                   'ExtendedAE connector passed', 'Starcore ME cell verified',
@@ -263,8 +263,9 @@ def verify(args):
     check_verification(report, xml, selected, pack)
     if pack and selected in (None, 'datapack_reload'):
         meteorites = [int(n) for n in re.findall(r'Ars Meteorites/\]: Loaded (\d+) meteorite recipes', text)]
-        if len(meteorites) < 2 or min(meteorites) < 2 or len(set(meteorites)) != 1:
-            raise ValueError(f'Expected stone and obsidian meteorites across pack reload, got {meteorites}')
+        expected = 49 if args.stellaris_dev else 47  # Includes the fork's bundled obsidian palette.
+        if len(meteorites) < 2 or set(meteorites) != {expected}:
+            raise ValueError(f'Expected {expected} meteorites across pack reload, got {meteorites}')
     if not selected and not pack:
         check_jar()
     if pack and not selected:

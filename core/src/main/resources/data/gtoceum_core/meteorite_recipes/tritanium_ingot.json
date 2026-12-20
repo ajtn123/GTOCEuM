@@ -1,0 +1,26 @@
+{
+  "input": "gtceu:tritanium_ingot",
+  "source": 1500,
+  "model": 3,
+  "catalysts": "gtceu:stem_cells",
+  "meteorites": [
+    "stellaris_far_orbits:pluto_stone",
+    "stellaris_far_orbits:pluto_grunt",
+    "gtceu:pluto_stone_barite_ore",
+    "gtceu:pluto_stone_uraninite_ore",
+    "gtceu:pluto_stone_plutonium_239_ore",
+    "gtceu:pluto_stone_pollucite_ore",
+    "gtceu:pluto_stone_tungsten_ore",
+    "gtceu:pluto_stone_pyrochlore_ore",
+    "gtceu:pluto_stone_pyrolusite_ore",
+    "gtceu:pluto_stone_mica_ore",
+    "gtceu:pluto_stone_kyanite_ore",
+    "gtceu:pluto_stone_tantalite_ore",
+    "gtoceum_core:pluto_stone_zircon_ore",
+    "gtceu:pluto_stone_lead_ore",
+    "stellaris_far_orbits:pluto_stone",
+    "stellaris_far_orbits:pluto_grunt"
+  ],
+  "weights": [200, 50, 166, 93, 93, 83, 200, 166, 200, 166, 250, 200, 200, 166, 200, 50],
+  "layer": [14, 2, 60, 10]
+}

@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:nether_star",
+  "source": 200,
+  "model": 0,
+  "catalysts": "minecraft:netherite_upgrade_smithing_template",
+  "meteorites": [
+    "minecraft:ancient_debris",
+    "minecraft:netherite_block",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:magma_block",
+    "minecraft:soul_sand",
+    "minecraft:crying_obsidian",
+    "minecraft:lodestone"
+  ],
+  "weights": [40, 2, 180, 150, 90, 60, 10, 5]
+}

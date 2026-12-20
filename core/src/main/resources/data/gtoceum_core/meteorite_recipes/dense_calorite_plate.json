@@ -1,0 +1,25 @@
+{
+  "input": "gtoceum_core:dense_calorite_plate",
+  "source": 400,
+  "model": 3,
+  "catalysts": "gtoceum_core:graphene_iron_plate",
+  "meteorites": [
+    "stellaris_far_orbits:mercury_stone",
+    "gtceu:mercury_stone_platinum_ore",
+    "gtceu:mercury_stone_cobaltite_ore",
+    "gtceu:mercury_stone_bornite_ore",
+    "gtoceum_core:mercury_stone_calorite_ore",
+    "gtceu:mercury_stone_cooperite_ore",
+    "gtceu:mercury_stone_palladium_ore",
+    "gtceu:mercury_stone_pyrochlore_ore",
+    "gtceu:mercury_stone_alunite_ore",
+    "gtceu:mercury_stone_diatomite_ore",
+    "gtceu:mercury_stone_electrotine_ore",
+    "gtceu:mercury_stone_nickel_ore",
+    "gtceu:mercury_stone_tantalite_ore",
+    "gtceu:mercury_stone_pentlandite_ore",
+    "stellaris_far_orbits:mercury_stone"
+  ],
+  "weights": [200, 50, 250, 293, 150, 50, 25, 150, 125, 250, 250, 250, 187, 125, 200],
+  "layer": [14, 1, 60, 10]
+}

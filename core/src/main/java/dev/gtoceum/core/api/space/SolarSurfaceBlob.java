@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class SolarSurfaceBlob extends Feature<NoneFeatureConfiguration> {
     public static void register(IEventBus bus) {
         DeferredRegister<Feature<?>> features = DeferredRegister.create(Registries.FEATURE, GtoceumCore.ID);
+        features.register("meteorite", MeteoriteFeature::new);
         features.register("solar_surface_blob", SolarSurfaceBlob::new);
         features.register(bus);
     }

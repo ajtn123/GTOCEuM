@@ -69,6 +69,7 @@ public final class SpaceWorldVerification {
                 waitForGrid(server);
                 server.submit(earlyStorage).join();
                 server.submit(bridge::pair).join();
+                verifyRing(server);
                 int checked = 0;
                 for (var body : SpaceBody.values()) {
                     if (body == SpaceBody.EARTH || body == SpaceBody.SATURN_RING || !body.installed()) continue;
@@ -134,6 +135,35 @@ public final class SpaceWorldVerification {
                 server.halt(false);
             }
         });
+    }
+
+    private static void verifyRing(net.minecraft.server.MinecraftServer server) {
+        var level = server.submit(() -> server.getLevel(SpaceBody.SATURN_RING.surface())).join();
+        if (level == null) throw new IllegalStateException("Missing Saturn Ring");
+        for (int i = 0; i < 64; i++) {
+            int x = i % 8, z = i / 8;
+            var sample = server.submit(() -> {
+                var chunk = level.getChunk(x, z);
+                var counts = new java.util.HashMap<String, Integer>();
+                for (var section : chunk.getSections()) {
+                    if (section.hasOnlyAir()) continue;
+                    section.getStates().count((state, count) -> {
+                        if (state.isAir()) return;
+                        var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+                        if (!id.getNamespace().equals("stellaris_far_orbits") &&
+                                !state.is(net.minecraft.world.level.block.Blocks.BEDROCK))
+                            counts.merge(id.toString(), count, Integer::sum);
+                    });
+                }
+                return counts;
+            }).join();
+            // Require a varied cluster, not an isolated decoration in the native stone.
+            if (sample.values().stream().filter(n -> n >= 4).count() >= 3) {
+                GtoceumCore.LOGGER.info("Natural Saturn Ring meteorite at chunk {},{} {}", x, z, sample);
+                return;
+            }
+        }
+        throw new IllegalStateException("No natural Saturn Ring meteorite in 64 chunks");
     }
 
     private static void verifyChunkCycles(net.minecraft.server.MinecraftServer server) {

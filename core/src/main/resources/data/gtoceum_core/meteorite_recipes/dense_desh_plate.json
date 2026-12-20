@@ -1,0 +1,28 @@
+{
+  "input": "gtoceum_core:dense_desh_plate",
+  "source": 150,
+  "model": 3,
+  "catalysts": "gtceu:uranium_triplatinum_ingot",
+  "meteorites": [
+    "stellaris_far_orbits:venus_stone",
+    "stellaris_far_orbits:venus_sand",
+    "stellaris_far_orbits:venus_sandstone",
+    "gtoceum_core:venus_stone_desh_ore",
+    "gtceu:venus_stone_wulfenite_ore",
+    "gtceu:venus_stone_bentonite_ore",
+    "gtceu:venus_stone_olivine_ore",
+    "gtceu:venus_stone_powellite_ore",
+    "gtceu:venus_stone_molybdenum_ore",
+    "gtceu:venus_stone_magnesite_ore",
+    "gtceu:venus_stone_molybdenite_ore",
+    "gtceu:venus_stone_coal_ore",
+    "gtceu:venus_stone_vanadium_magnetite_ore",
+    "gtceu:venus_stone_glauconite_sand_ore",
+    "gtceu:venus_stone_lead_ore",
+    "stellaris_far_orbits:venus_stone",
+    "stellaris_far_orbits:venus_sand",
+    "stellaris_far_orbits:venus_sandstone"
+  ],
+  "weights": [200, 50, 20, 100, 53, 187, 125, 17, 17, 200, 35, 90, 56, 62, 166, 200, 50, 20],
+  "layer": [15, 3, 60, 10]
+}

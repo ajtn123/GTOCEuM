@@ -1,0 +1,20 @@
+{
+  "input": "minecraft:ender_pearl",
+  "source": 25,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:end_stone",
+    "minecraft:end_stone_bricks",
+    "minecraft:purpur_block",
+    "minecraft:purpur_pillar",
+    "minecraft:chorus_plant",
+    "minecraft:chorus_flower",
+    "minecraft:obsidian",
+    "minecraft:iron_bars",
+    "minecraft:end_rod",
+    "minecraft:dragon_head",
+    "minecraft:purpur_slab"
+  ],
+  "weights": [250, 200, 150, 120, 30, 80, 50, 40, 30, 1, 1]
+}

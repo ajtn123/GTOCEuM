@@ -1,0 +1,26 @@
+{
+  "input": "gtceu:ev_fluid_regulator",
+  "source": 100,
+  "model": 3,
+  "catalysts": "gtceu:ev_field_generator",
+  "meteorites": [
+    "stellaris:moon_stone",
+    "stellaris:moon_sand",
+    "stellaris_far_orbits:moon_cheese_ore",
+    "gtceu:moon_stone_uraninite_ore",
+    "gtceu:moon_stone_monazite_ore",
+    "gtceu:moon_stone_talc_ore",
+    "gtceu:moon_stone_aluminium_ore",
+    "gtceu:moon_stone_ilmenite_ore",
+    "gtceu:moon_stone_soapstone_ore",
+    "gtceu:moon_stone_gold_ore",
+    "gtceu:moon_stone_neodymium_ore",
+    "gtceu:moon_stone_glauconite_sand_ore",
+    "gtceu:moon_stone_pentlandite_ore",
+    "stellaris:moon_stone",
+    "stellaris:moon_sand",
+    "stellaris_far_orbits:moon_cheese_ore"
+  ],
+  "weights": [200, 50, 20, 93, 150, 250, 300, 300, 375, 200, 150, 250, 125, 200, 50, 20],
+  "layer": [13, 3, 60, 10]
+}

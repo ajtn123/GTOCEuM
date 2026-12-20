@@ -1,0 +1,22 @@
+{
+  "input": "minecraft:red_dye",
+  "source": 2,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:red_terracotta",
+    "minecraft:orange_terracotta",
+    "minecraft:yellow_terracotta",
+    "minecraft:white_terracotta",
+    "minecraft:brown_terracotta",
+    "minecraft:terracotta",
+    "minecraft:red_sand",
+    "minecraft:red_sandstone",
+    "minecraft:cactus",
+    "minecraft:dead_bush",
+    "gtceu:gold_ore",
+    "minecraft:rail",
+    "minecraft:chiseled_sandstone"
+  ],
+  "weights": [180, 160, 140, 120, 100, 80, 60, 50, 40, 30, 20, 5, 5]
+}
