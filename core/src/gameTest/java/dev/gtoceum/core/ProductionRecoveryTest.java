@@ -75,6 +75,12 @@ final class ProductionRecoveryTest {
         var retry = RecipeHelper.getOutputItems(recycler.createCustomRecipe());
         h.assertTrue(roll.duration == 2500 && first.stream().mapToInt(ItemStack::getCount).sum() == 125
                 && ItemStack.listMatches(first, retry), "Exactly one stable output per scrap box, including the remainder");
+        boolean salvage = false;
+        for (int seed = 1; seed < 4096 && !salvage; seed += 2) {
+            salvage = RecipeHelper.getOutputItems(RecyclerMachine.unpack(64, seed)).stream()
+                    .anyMatch(stack -> stack.is(GTOItems.ZERO_POINT_MODULE_FRAGMENTS.asItem()));
+        }
+        h.assertTrue(salvage, "Scrap boxes must yield packable ZPM fragments");
         var approved = recycler.fullModifyRecipe(roll);
         h.assertTrue(approved != null && RecipeHelper.getOutputItems(approved).stream().mapToInt(ItemStack::getCount).sum() == 125,
                 "All rolled outputs survive the normal recipe modifiers");

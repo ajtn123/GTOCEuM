@@ -40,7 +40,7 @@ Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stella
 | MV | Build the electric blast furnace and process Dark Steel. | A hull, motor, scanner and Precision Steam Mechanism. The separate core audit also checks Dark Steel without an alloy blast smelter. |
 | HV and AE2 | Build the [Ancient Reactor](core-ae.md#ancient-world-and-meteorites) with four diamond blocks and four steel blocks. Brush suspicious Sky Stone. | A powered inscriber, 1k item cell, controller, drive, cable, pattern provider, molecular assembler, crafting unit, wireless terminals, import and export cards, quest detector, monitor, tier II card and interface, ExtendedAE buses and I/O port, and two [ME teleportation endpoints](transportation.md#me-teleportation). The bridge pair needs 16 rings, two chambers and two entangled singularities. |
 | ME expansion | Assemble dedicated resource cells at EV. Easy Villagers supplies captured villagers by picking them up in the world. | A tier III speed card and interface, Pattern Content Access Terminal, factory cell and white concrete cell. The audit separately checks all 16 concrete colors. |
-| EV and Moon | Assemble and scan a lunar survey chip. Fit a tier 1 drive, oxygen module and full suit. | A rocket, pad, engineering station, fluid cell, 2,000 mB fuel for two launches and a sample 1,000 mB oxygen fill. The fill is a production target, not an endurance guarantee. |
+| EV and Moon | Reach Earth orbit, make the Quantum Eye for the HV field generator, assemble the Satellite Control Center and scan the lunar survey chip. | The preflight bill excludes all planetary landings. It includes the tier 1 drive and suit, engineering station, rocket, pad, two fluid cells, 2,000 mB of launch fuel and a 1,200 mB oxygen fill. The survey consumes another 16,000 mB of fuel. |
 | IV | Start recording assembly templates. | IV motor and scanner, Recipe Exporter, MK I crystal and Rocket Assembler. |
 | LuV | Advance chemical processing and assembly. | LuV motor and Chemical Plant. |
 | ZPM | Run the HPCA, optical link and data center. | ZPM motor, computing and cooling parts, optical pipe, both hatches, HSS-S glass, MK II crystal, sampling station and holder. |
@@ -51,6 +51,14 @@ Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stella
 | Cosmic | Supply high-current hatches and complete both assembly lines. | MAX motor, Eye of Harmony and Hyperdimensional Drone. Some demands exceed one MAX amp. |
 
 The [first-cell world test](core-ae.md#verification-and-limits) runs independently of the HV equipment list. It starts with LV machines, power and prepared materials and obtains its presses from natural deposits. It checks the processor and storage route within that workshop. The HV milestone groups a larger network and the bridge pair in one bill.
+
+### First Moon round trip
+
+Earth orbit is accessible before the first planetary survey. It supplies the zero gravity used to make a Quantum Eye for the Satellite Control Center. The EV bill excludes all surveyed destinations, and checks the control center and scanner separately. It does not price the earlier trip to Earth orbit.
+
+On the dedicated server a supplied MV electrolyzer processes two buckets of water collected near spawn. A powered mixer on circuit 1 converts the oxygen to 2,000 mB of Stellaris oxygen. The first module takes 1,200 mB. After draining 250 mB the reserve fills the tank again. The lunar check breaks a naturally generated ore with a diamond pickaxe and collects its drop in a survival inventory.
+
+The stable client fixture started with the full Stellaris suit, two fuel cells and a tier 1 oxygen module. It landed on the Moon with 1,160 mB, spent another 10 mB on foot and landed on Earth with 1,126 mB and full health. The exact drain depends on travel time and movement. The test supplies an empty rocket at each pad and carries the return fuel from Earth.
 
 ### How to read the results
 
@@ -64,15 +72,20 @@ The checks use item and fluid IDs. Components, placement space, player travel, h
 
 ### Remaining core recipe routes
 
-The report classifies 71 blocked core jobs in both profiles. The check fails on an unclassified missing route. These are job counts, so multiple recipes can share one unavailable input.
+The normal preset must reach all nine previously blocked production jobs without grants. The audit checks the recipes themselves, including both ways to curve the alloy plate.
+
+- Mix three aluminium dust and six beryllium dust into nine alloy dust, then form plates.
+- In a 5,200 K crystallizer, use an exquisite diamond, a diamond seed, hydrogen and helium to grow semiconductor-grade diamond. Add a tiny dust of boron, phosphorus or silicon with helium for the corresponding doped gem. Autoclave each of the four exquisite gems for seeds.
+- Combine 1,000 mB each of hydrogen and deuterium to make 1,000 mB of hydrogen deuterium. Catalyst separation recovers the same amounts. This route cannot produce a first supply of deuterium.
+- Apothic Spawners’ Capturing enchantment can drop a villager egg. The report checks the installed blacklist and egg registration. The biochemical reaction consumes the egg.
+- Unpack scrap boxes in the Recycler for a chance at Zero Point Module fragments. Each fragment has the same weight as a rare metal dust. Pack 64 fragments into one module.
+
+The remaining 62 blocked jobs fall into three groups. A new unclassified route fails the check.
 
 | Jobs | Reason |
 | ---: | --- |
 | 1 | The Magebloom mesh, whose carbon fiber has no source in GTOCore either. Nothing uses the mesh. |
 | 54 | Raw ore variants of 17 materials that no vein in GTOCore holds either, such as Mithril, Enderium and Vibranium. An available refined metal does not establish a raw ore drop. |
 | 7 | Command-block derivatives requiring operator items. |
-| 2 | No verified repeatable source for the villager spawn egg and Zero Point Module fragments used by these jobs. |
-| 6 | Four doped diamond seeds and two curved-plate routes without an initial doped gem or special beryllium alloy. |
-| 1 | An expert-only fluid input in a normal-preset recipe. |
 
 The graph also contains native and add-on recipes used to construct the chain. Their unrelated decorations, optional dimensions, alternate recipes and magic content are excluded from this residual core count. See [supply sources](supply-sources.md) for the older ingredient-only comparison.

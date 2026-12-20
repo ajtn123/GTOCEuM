@@ -16,10 +16,10 @@ The 2026-12-16 stable baseline had 551 distinct missing inputs. Classification n
 | 2 | Converted recipes | Restored isobutylene from the two-catalyst reaction furnace and dicarboxy biphenyl dust from the large chemical reactor. |
 | 2 | Missing sample components | NewResearchSystem assembles MK IV and V crystals with three components each. The public reference registers both components without their production recipes. |
 | 1 | Terrain replacement | The Far Orbits Saturn Ring noise settings and block loot table use its own stone. The staged macerator accepts that drop. |
-| 1 | Expert processing | Hydrogen deuterium is produced by ExpertFluidProcessing, disabled in the normal preset. |
+| 1 | Expert processing | The normal preset now mixes hydrogen and deuterium for the catalyst separation job. The expert chain remains separate. |
 | 1 | Missing parts process | GTOPartsRecipeHandler returns chromic acid waste when plating turbine rotors. |
 | 1 | Equipment component | The generator uses a cluster made from 1,024 tier 0 hearts. The two repeatable recipes use a goat or sheep spawn egg, available through Apothic Spawners. |
-| 1 | Unverified salvage | Packer consumes 64 zero point module fragments. No source is assumed from that recipe. |
+| 1 | Recycler salvage | The Recycler can recover Zero Point Module fragments from scrap boxes. The Packer consumes 64 per module. Dynamic Recycler rolls are checked separately by the survival audit. |
 
 The restored routes, including the heart component and late crystal components, removed 16 roots. The remaining 535 include 518 ore variants. The gravity bending device requires Laureril rods from a separate unseeded material cycle. It is absent from this root list because the graph contains conversion recipes for the material.
 

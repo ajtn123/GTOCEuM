@@ -2,7 +2,8 @@
 // Source: src/main/java/com/gtocore/common/recipe/custom/RecyclerLogic.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use the weighted table from common/item/ItemMap.java, fix the batch remainder and preserve rolls on backpressure.
+// Changes: Adapt the weighted table from common/item/ItemMap.java with recoverable ZPM fragments,
+// fix the batch remainder and preserve rolls on backpressure.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -93,6 +94,8 @@ public final class RecyclerMachine extends ElectricMultiblockMachine implements 
             add(ChemicalHelper.getItem(TagPrefix.dust, GTMaterials.Flint), 1246);
             add(ChemicalHelper.getItem(TagPrefix.dust, GTMaterials.Paper), 1184);
             add(GTOItems.SCRAP.asItem(), 2961);
+            // Same weight as the rare metal dusts. A full module takes 64 recovered fragments.
+            add(GTOItems.ZERO_POINT_MODULE_FRAGMENTS.asItem(), 9);
         }
 
         private static void add(Item item, int weight) {

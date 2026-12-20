@@ -43,6 +43,7 @@ public final class MaterialParts {
 
     public static void register() {
         DisposableTools.register();
+        initialMaterials();
         // The fuel cell canner emits fluid and the next machine takes dust. Match the native
         // extractor's 144 mB per dust so the return route cannot multiply material.
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_saturated_nickel_tetracarbonyl_dust"))
@@ -102,6 +103,37 @@ public final class MaterialParts {
             if (material.hasFlag(GTOMaterialFlags.GENERATE_FIBER)) fiber(material, mass);
             if (material.hasFlag(GTOMaterialFlags.GENERATE_MXene)) mxene(material, mass);
         }
+    }
+
+    // The ordinary seed cutter needs an exquisite crystal before any seed can be made.
+    private static void initialMaterials() {
+        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("beryllium_aluminium_alloy"))
+                .inputItems(TagPrefix.dust, GTMaterials.Aluminium, 3)
+                .inputItems(TagPrefix.dust, GTMaterials.Beryllium, 6)
+                .outputItems(TagPrefix.dust, GTOMaterials.BerylliumAluminiumAlloy, 9)
+                .circuitMeta(2).duration(180).EUt(GTValues.VA[GTValues.HV]).save(CoreRecipes.output());
+        // Match the two outputs of the catalyst separation recipe. Never create net deuterium.
+        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_deuterium_exchange"))
+                .inputFluids(GTMaterials.Hydrogen, 1000).inputFluids(GTMaterials.Deuterium, 1000)
+                .outputFluids(GTOMaterials.HydrogenDeuterium.getFluid(1000))
+                .circuitMeta(2).duration(160).EUt(GTValues.VA[GTValues.EV]).save(CoreRecipes.output());
+        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("semiconductor_diamond"))
+                .inputItems(TagPrefix.gemExquisite, GTMaterials.Diamond)
+                .inputItems(CRYSTAL_SEED, GTMaterials.Diamond)
+                .inputFluids(GTMaterials.Hydrogen, 1000).inputFluids(GTMaterials.Helium, 1000)
+                .outputItems(TagPrefix.gemExquisite, GTOMaterials.WideBandgapSemiconductorGradeDiamond)
+                .blastFurnaceTemp(5200).duration(6000).EUt(GTValues.VA[GTValues.IV]).save(CoreRecipes.output());
+        dope(GTMaterials.Boron.get(), GTOMaterials.BoronDopedDiamond.get());
+        dope(GTMaterials.Phosphorus.get(), GTOMaterials.PhosphorusDopedDiamond.get());
+        dope(GTMaterials.Silicon.get(), GTOMaterials.SiliconDopedDiamond.get());
+    }
+
+    private static void dope(Material dopant, Material product) {
+        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id(product.getName()))
+                .inputItems(TagPrefix.gemExquisite, GTOMaterials.WideBandgapSemiconductorGradeDiamond)
+                .inputItems(TagPrefix.dustTiny, dopant).inputFluids(GTMaterials.Helium, 1000)
+                .outputItems(TagPrefix.gemExquisite, product)
+                .blastFurnaceTemp(5200).duration(1200).EUt(GTValues.VA[GTValues.IV]).save(CoreRecipes.output());
     }
 
     private static void crystallization(Material material, int mass) {

@@ -554,8 +554,15 @@ final class SurvivalReport {
                 "furnaceTicks", furnaceTicks, "assemblerEnergy", assemblerEnergy, "temperatures", temperatures,
                 "coils", coils, "handTools", reusable, "drives", drives, "records", records, "selectors", selectors));
         var registry = BuiltInRegistries.ITEM.keySet().stream().map(Identifier::toString).sorted().toList();
-        writeReport("supply-survival.json", Map.of("recipes", recipes.stream().sorted(Comparator.comparing(Edge::path)).toList(),
-                "requirements", requirements, "craftingYields", yields, "stations", stations, "tools", tools,
-                "omitted", omitted, "ores", ores, "fluids", fluids, "bodies", bodies, "items", registry));
+        boolean villagerCapturing = net.neoforged.fml.ModList.get().isLoaded("apothic_spawners") &&
+                !net.minecraft.world.entity.EntityType.VILLAGER.builtInRegistryHolder().is(net.minecraft.tags.TagKey.create(
+                        net.minecraft.core.registries.Registries.ENTITY_TYPE,
+                        Identifier.parse("apothic_spawners:blacklisted_from_spawners"))) &&
+                net.minecraft.world.item.SpawnEggItem.byId(net.minecraft.world.entity.EntityType.VILLAGER).isPresent();
+        writeReport("supply-survival.json", Map.ofEntries(Map.entry("villagerCapturing", villagerCapturing),
+                Map.entry("recipes", recipes.stream().sorted(Comparator.comparing(Edge::path)).toList()),
+                Map.entry("requirements", requirements), Map.entry("craftingYields", yields), Map.entry("stations", stations),
+                Map.entry("tools", tools), Map.entry("omitted", omitted), Map.entry("ores", ores), Map.entry("fluids", fluids),
+                Map.entry("bodies", bodies), Map.entry("items", registry)));
     }
 }

@@ -231,6 +231,10 @@ def build(dev=False):
     source('capturing', [MC + mob + '_spawn_egg' for mob in
                          'bee chicken cow goat parrot phantom sheep witch'.split()],
            OW, MC + 'enchanting_table', MC + 'lapis_lazuli')
+    if data['villagerCapturing']:
+        source('capturing_villager', [MC + 'villager_spawn_egg'], OW, MC + 'enchanting_table',
+               MC + 'lapis_lazuli', MC + 'iron_sword')
+    source('recycler_salvage', [CORE + 'zero_point_module_fragments'], CORE + 'recycler', CORE + 'scrap_box', 'power/3')
     if 'ars_nouveau:wilden_hunter_se' in graph['items']:
         source('capturing_wilden', group('ars_nouveau:', 'wilden_hunter_se wilden_guardian_se wilden_stalker_se'),
                'ars_nouveau:wilden_horn', MC + 'enchanting_table', MC + 'lapis_lazuli')
@@ -567,8 +571,9 @@ def milestones(graph):
         ('Moon', 'EV', False, {**one(GT + 'ev_electric_motor', CORE + 'moon_data_chip', CORE + 'rocket_drive_1',
                                     *group('stellaris:', 'engineering_station rocket rocket_launch_pad space_suit_helmet '
                                            'space_suit_chestplate space_suit_leggings space_suit_boots '
-                                           'space_suit_oxygen_module_tier_1 fluid_cell')),
-                                tier1['fuel']: 2 * tier1['launchCost'], 'fluid/stellaris:oxygen': 1000}),
+                                           'space_suit_oxygen_module_tier_1')),
+                                'stellaris:fluid_cell': 2, tier1['fuel']: 2 * tier1['launchCost'],
+                                'fluid/stellaris:oxygen': 1200}),
         ('IV', 'IV', False, one(GT + 'iv_electric_motor', GT + 'iv_scanner', CORE + 'data_export_machine',
                                 CORE + 'data_crystal_mk1', CORE + 'rocket_assembler')),
         ('LuV', 'LuV', False, one(GT + 'luv_electric_motor', CORE + 'chemical_plant')),
@@ -611,11 +616,7 @@ def unresolved_core(graph, known, done):
                      + group('fluid/' + CORE, 'gaiasteel orichalcos phantomic_electrolyte_buffer bifrost_perm elf_glass '
                              'superconducting_ion_energy_release superconducting_ion_energy_storage flowing_ciphers')),
         'operator': {MC + 'command_block', CORE + 'command_block_core'},
-        'unverified drops': {MC + 'player_head', MC + 'villager_spawn_egg', CORE + 'zero_point_module_fragments'},
-        'unseeded materials': set(group(CORE, 'beryllium_aluminium_alloy_plate exquisite_boron_doped_diamond_gem '
-                                        'exquisite_phosphorus_doped_diamond_gem exquisite_silicon_doped_diamond_gem '
-                                        'exquisite_wide_bandgap_semiconductor_grade_diamond_gem')),
-        'expert': {'fluid/' + CORE + 'hydrogen_deuterium'},
+        'unverified drops': {MC + 'player_head'},
     }
     groups = defaultdict(list)
     magic_gaps = defaultdict(list)
@@ -689,6 +690,13 @@ def verify(graph):
     base, completed = solve(graph)
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
+    require_keys('Normal material and salvage routes', [
+        'autoclave/' + material + '_seed' for material in (
+            'wide_bandgap_semiconductor_grade_diamond', 'boron_doped_diamond',
+            'silicon_doped_diamond', 'phosphorus_doped_diamond')
+    ] + ['bender/beryllium_aluminium_alloy_curved_plate', 'shaped/curved_plate_beryllium_aluminium_alloy',
+         'reaction_furnace/hyplatinum_sdb_resin_catalystdrogen', 'biochemical_reaction/wandering_trader_spawn_egg',
+         'packer/zero_point_module'], completed)
     if 'botania:mana_pool' in graph['items']:
         require_keys('Native elven trade and Gaia Guardian', ['source/elven_trade', 'botania:elementium_ingot',
                      'botania:life_essence'], base)
@@ -838,9 +846,20 @@ def verify(graph):
         require_keys(name, items, known)
         if name == 'Moon':
             require_keys(name, ['visit/stellaris:moon'], known)
+            # Earth orbit is available before planetary surveys. It supplies zero gravity for the
+            # Quantum Eye in the control center. No planetary drop can fund its own first flight.
+            preflight = dict(graph, sources={key: value for key, value in graph['sources'].items()
+                                             if not key.startswith('fly/')})
+            launch, _ = solve(preflight, tier)
+            require_keys('Before the first planetary landing', [*items, CORE + 'satellite_control_center',
+                         GT + 'mv_scanner', 'visit/stellaris:earth_orbit'], launch)
+            if 'visit/stellaris:moon' in launch:
+                raise ValueError('The preflight graph already has lunar access')
+            costs = bill(preflight, launch, items, expected=True)
+        else:
+            costs = bill(graph, known, items, expected=True)
         if name == 'Lift':
             require_keys(name, ['elevator/1'], known)
-        costs = bill(graph, known, items, expected=True)
         if costs['unverified']:
             raise ValueError(f'{name} unmetered yields: {list(costs["unverified"])[:8]}')
         record['milestones'].append(dict(name=name, ceiling=tier, magic=magic, targets=items,
