@@ -77,9 +77,11 @@ public final class ArcadeTest {
     }
 
     /** A player who is not a fake one, with a connection that sends nothing. */
-    private static ServerPlayer player(GameTestHelper helper) {
+    private static ServerPlayer player(GameTestHelper helper) { return player(helper, "arcade-player"); }
+
+    static ServerPlayer player(GameTestHelper helper, String name) {
         var level = helper.getLevel();
-        var profile = new GameProfile(UUID.randomUUID(), "arcade-player");
+        var profile = new GameProfile(UUID.randomUUID(), name);
         var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault());
         new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), player,
                 CommonListenerCookie.createInitial(profile, false)) {
@@ -89,12 +91,12 @@ public final class ArcadeTest {
     }
 
     private static boolean named(Sheet.Cell cell, String name) {
-        return cell.label.getContents() instanceof TranslatableContents text ? text.getKey().equals("gtoceum_core.game." + name)
+        return cell.label.getContents() instanceof TranslatableContents text ? text.getKey().equals("gtoceum_core.game." + name) || text.getKey().equals(name)
                 : cell.label.getString().equals(name);
     }
 
     /** Clicks the button with this text, and returns whether it was there and enabled. */
-    private static boolean press(Sheet sheet, ServerPlayer player, String name) {
+    static boolean press(Sheet sheet, ServerPlayer player, String name) {
         for (int s = 0; s < sheet.sections.size(); s++) {
             var cells = sheet.sections.get(s).cells;
             for (int c = 0; c < cells.size(); c++) {
@@ -119,7 +121,7 @@ public final class ArcadeTest {
         return GameRecords.get(helper.getLevel().getServer()).rows(board).get(player.toString());
     }
 
-    private static void equal(GameTestHelper helper, long expected, long actual, String what) {
+    static void equal(GameTestHelper helper, long expected, long actual, String what) {
         helper.assertTrue(expected == actual, what + ": expected " + expected + ", got " + actual);
     }
 

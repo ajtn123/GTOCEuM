@@ -44,6 +44,7 @@ public final class Sheet {
 
         public Cell icon(ItemStack stack) {
             icon = stack;
+            token = 31 * token + stack.getItem().hashCode();
             return this;
         }
 

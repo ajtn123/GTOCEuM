@@ -127,12 +127,25 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Replaced | `ME_SIMPLE_PATTERN_BUFFER`, `LEGACY_ME_SIMPLE_PATTERN_BUFFER` | Use the Modern pattern buffer for the base function. Both upstream variants were gated by the simple buffer slot rule. |
 | Removed | `CARVING_CENTER` | Upstream OptionalMachine gates carving on Chisel. The [pack removed Chisel](mod-compatibility.md). |
 | Obsolete | `DUMMY_MULTIBLOCK` | Private fallback definition in GeneratorMultiblockRegisters, with the Void Miner as its item. |
-| Optional | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS`, `VIRTUAL_COIN_MINER` | Minigames and arcade rewards need a separate content decision. |
-| Optional | `CREATIVE_HEAT_SOURCE` | Creative-only test equipment. |
-| Optional | `TRADING_STATION` | The upstream Tips chapter uses it for check-in rewards and minigame currency. Revisit with the arcade content. |
+| Ported | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS` | Written by hand in [ArcadeMachines](../core/src/main/java/dev/gtoceum/core/common/data/machines/ArcadeMachines.java). The `gto_arcade_*` GameTests play every game through its window. See [Arcade and trading](#arcade-and-trading). |
+| Ported | `VIRTUAL_COIN_MINER` | It keeps the original structure and prices. `gto_trade_coin_miner` mines two coins with real computation. |
+| Ported | `CREATIVE_HEAT_SOURCE` | Creative only, without a recipe. `gto_heat_network` covers it. |
+| Ported | `TRADING_STATION` | LV to UV. It trades from the wallet on a membership card. See [Arcade and trading](#arcade-and-trading). |
 | Hand port | `VILLAGE_TRADING_STATION` | [Nine automated Easy Villagers trades, stock upgrades and rear export](magic-progression.md#village-trading-station). |
 
 GTOCore also redefines GregTech's large machines. This port takes only the five that GregTech Modern lacks. Its Large Material Press already bends, compresses, hammers and forms, so it stands in for GTOCore's Large Bender and Large Forming Press, also in recipes. The mega blast furnace and mega alloy blast smelter are GregTech Modern's own, and its large machines keep their speed and energy use in place of GTOCore's multipliers.
+
+## Arcade and trading
+
+A Palm-Sized Bank opens a wallet with 37 technician coins and issues membership cards for 15. A card in a Trading Station lets its holder, and the players the holder shared it with, trade from that wallet. The first station is crafted from a card. Later tiers are bought in the station itself.
+
+- **Voltages:** handing in a machine hull once unlocks the energy trades of its tier. The LV hull also unlocks the LV Super Tank and Super Chest.
+- **Energy:** trades with energy settle against the Wireless Energy Towers of the station's [ME network](core-port.md#wireless-energy), because energy belongs to a network here and not to a team. A trade moves all of its energy at once or does not happen. It needs access to that network.
+- **Moon:** the oxygen module needs the team to have discovered the Moon. GTO gates it with a quest.
+- **Coins:** exploration loot, the games, the weekly check-in and the Virtual Coin Miner supply them. Both slot machines return about 95% of what is bet.
+- **Overseer Coke:** after a drink, jumping on a working single-block machine advances its recipe and uses up the effect.
+
+Goods of mods that are not installed are left out. Pipes cannot reach the station's slots, as in GTO. The station has no tanks, because no trade uses fluids. The `gto_trade_*` GameTests cover the bank, the station, its energy trades, the miner and the jump.
 
 ## Restored production modifiers
 

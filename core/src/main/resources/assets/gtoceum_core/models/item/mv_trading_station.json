@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/mv_trading_station",
+  "textures": {
+    "particle": "gtoceum_core:block/arcade/station_side"
+  }
+}

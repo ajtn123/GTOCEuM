@@ -272,6 +272,33 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
         return node.getGrid().getService(WirelessGrid.class).route(0, request, false, tick, true);
     }
 
+    /** What the towers of a network can give or take. */
+    public static BigInteger room(@Nullable IGridNode node, boolean deposit) {
+        var totals = totals(node);
+        return totals == null ? BigInteger.ZERO
+                : deposit ? totals.capacity().subtract(totals.stored()).max(BigInteger.ZERO) : totals.stored().min(totals.capacity());
+    }
+
+    /** Moves the whole amount in or out of the towers at once, whatever their throughput, or moves nothing. */
+    public static boolean settle(@Nullable IGridNode node, long amount, boolean deposit) {
+        var service = active(node);
+        if (service == null || amount < 0) return false;
+        var left = BigInteger.valueOf(amount);
+        var moves = new LinkedHashMap<Provider, BigInteger>();
+        for (var entry : service.towers.entrySet()) {
+            var tower = entry.getValue();
+            if (!entry.getKey().isActive() || !tower.available()) continue;
+            var stored = tower.stored();
+            var part = left.min((deposit ? tower.capacity().subtract(stored) : stored.min(tower.capacity())).max(BigInteger.ZERO));
+            if (part.signum() > 0) moves.put(tower, deposit ? stored.add(part) : stored.subtract(part));
+            left = left.subtract(part);
+        }
+        if (left.signum() > 0) return false;
+        moves.forEach(Provider::store);
+        (deposit ? service.input : service.output).record(node.getLevel().getGameTime(), amount);
+        return true;
+    }
+
     private long route(int tier, long request, boolean deposit, long tick, boolean bootstrap) {
         var providers = new ArrayList<Provider>();
         towers.forEach((source, tower) -> {

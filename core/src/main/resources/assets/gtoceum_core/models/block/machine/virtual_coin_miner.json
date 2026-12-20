@@ -1,0 +1,24 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:virtual_coin_miner",
+  "texture_overrides": {
+    "bottom": "gtceu:block/casings/hpca/advanced_computer_casing/bottom",
+    "side": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+    "top": "gtceu:block/casings/hpca/advanced_computer_casing/top"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": "gtoceum_core:block/machine/virtual_coin_miner/part_0"
+    },
+    "recipe_logic_status=suspend": {
+      "model": "gtoceum_core:block/machine/virtual_coin_miner/part_3"
+    },
+    "recipe_logic_status=waiting": {
+      "model": "gtoceum_core:block/machine/virtual_coin_miner/part_2"
+    },
+    "recipe_logic_status=working": {
+      "model": "gtoceum_core:block/machine/virtual_coin_miner/part_1"
+    }
+  }
+}

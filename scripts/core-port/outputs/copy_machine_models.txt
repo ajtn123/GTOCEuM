@@ -122,6 +122,7 @@ src/main/resources/assets/gtoceum_core/blockstates/ev_rocket_engine.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/ev_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/ev_wireless_input_hatch_16a.json
@@ -209,6 +210,7 @@ src/main/resources/assets/gtoceum_core/blockstates/hv_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/hv_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/hv_wind_mill_turbine.json
@@ -274,6 +276,7 @@ src/main/resources/assets/gtoceum_core/blockstates/iv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/iv_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/iv_wireless_input_hatch_1024a.json
@@ -385,6 +388,7 @@ src/main/resources/assets/gtoceum_core/blockstates/luv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/luv_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/luv_wireless_input_hatch_1024a.json
@@ -439,6 +443,7 @@ src/main/resources/assets/gtoceum_core/blockstates/lv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_thermal_generator.json
+src/main/resources/assets/gtoceum_core/blockstates/lv_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/lv_wind_mill_turbine.json
@@ -559,6 +564,7 @@ src/main/resources/assets/gtoceum_core/blockstates/mv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_thermal_generator.json
+src/main/resources/assets/gtoceum_core/blockstates/mv_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_wind_mill_turbine.json
@@ -1010,6 +1016,7 @@ src/main/resources/assets/gtoceum_core/blockstates/uv_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_thread_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/uv_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/uv_wireless_input_hatch_1024a.json
@@ -1108,6 +1115,7 @@ src/main/resources/assets/gtoceum_core/blockstates/vault_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/blockstates/vibrant_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/blockstates/village_trading_station.json
+src/main/resources/assets/gtoceum_core/blockstates/virtual_coin_miner.json
 src/main/resources/assets/gtoceum_core/blockstates/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/void_energy_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/void_fluid_drilling_rig.json
@@ -1157,6 +1165,7 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_rolling.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/blockstates/zpm_trading_station.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_unpacker.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/zpm_wireless_input_hatch_1024a.json
@@ -1309,6 +1318,7 @@ src/main/resources/assets/gtoceum_core/items/ev_rocket_engine.json
 src/main/resources/assets/gtoceum_core/items/ev_rolling.json
 src/main/resources/assets/gtoceum_core/items/ev_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/ev_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/ev_trading_station.json
 src/main/resources/assets/gtoceum_core/items/ev_unpacker.json
 src/main/resources/assets/gtoceum_core/items/ev_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/ev_wireless_input_hatch_16a.json
@@ -1396,6 +1406,7 @@ src/main/resources/assets/gtoceum_core/items/hv_rolling.json
 src/main/resources/assets/gtoceum_core/items/hv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/items/hv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/hv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/hv_trading_station.json
 src/main/resources/assets/gtoceum_core/items/hv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/hv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/items/hv_wind_mill_turbine.json
@@ -1461,6 +1472,7 @@ src/main/resources/assets/gtoceum_core/items/iv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/items/iv_rolling.json
 src/main/resources/assets/gtoceum_core/items/iv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/iv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/iv_trading_station.json
 src/main/resources/assets/gtoceum_core/items/iv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/iv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/iv_wireless_input_hatch_1024a.json
@@ -1572,6 +1584,7 @@ src/main/resources/assets/gtoceum_core/items/luv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/items/luv_rolling.json
 src/main/resources/assets/gtoceum_core/items/luv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/luv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/luv_trading_station.json
 src/main/resources/assets/gtoceum_core/items/luv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/luv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/luv_wireless_input_hatch_1024a.json
@@ -1626,6 +1639,7 @@ src/main/resources/assets/gtoceum_core/items/lv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/items/lv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/lv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/lv_thermal_generator.json
+src/main/resources/assets/gtoceum_core/items/lv_trading_station.json
 src/main/resources/assets/gtoceum_core/items/lv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/lv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/items/lv_wind_mill_turbine.json
@@ -1746,6 +1760,7 @@ src/main/resources/assets/gtoceum_core/items/mv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/items/mv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/mv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/mv_thermal_generator.json
+src/main/resources/assets/gtoceum_core/items/mv_trading_station.json
 src/main/resources/assets/gtoceum_core/items/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/mv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/items/mv_wind_mill_turbine.json
@@ -2197,6 +2212,7 @@ src/main/resources/assets/gtoceum_core/items/uv_rolling.json
 src/main/resources/assets/gtoceum_core/items/uv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/items/uv_thread_hatch.json
+src/main/resources/assets/gtoceum_core/items/uv_trading_station.json
 src/main/resources/assets/gtoceum_core/items/uv_unpacker.json
 src/main/resources/assets/gtoceum_core/items/uv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/uv_wireless_input_hatch_1024a.json
@@ -2295,6 +2311,7 @@ src/main/resources/assets/gtoceum_core/items/vault_hatch.json
 src/main/resources/assets/gtoceum_core/items/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/items/vibrant_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/items/village_trading_station.json
+src/main/resources/assets/gtoceum_core/items/virtual_coin_miner.json
 src/main/resources/assets/gtoceum_core/items/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/items/void_energy_hatch.json
 src/main/resources/assets/gtoceum_core/items/void_fluid_drilling_rig.json
@@ -2344,6 +2361,7 @@ src/main/resources/assets/gtoceum_core/items/zpm_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_rolling.json
 src/main/resources/assets/gtoceum_core/items/zpm_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/items/zpm_trading_station.json
 src/main/resources/assets/gtoceum_core/items/zpm_unpacker.json
 src/main/resources/assets/gtoceum_core/items/zpm_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/items/zpm_wireless_input_hatch_1024a.json
@@ -2890,6 +2908,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/ev_source_input_hatc
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_source_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_source_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ev_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/ev_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/ev_unpacker/part_1.json
@@ -3205,6 +3225,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/hv_source_input_hatc
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_source_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_source_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/hv_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/hv_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/hv_unpacker/part_1.json
@@ -3425,6 +3447,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/iv_source_input_hatc
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_source_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_source_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/iv_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/iv_unpacker/part_1.json
@@ -3818,6 +3842,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/luv_source_input_hat
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_source_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_source_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/luv_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/luv_unpacker/part_1.json
@@ -3965,6 +3991,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/lv_thermal_generator
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_thermal_generator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_thermal_generator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_thermal_generator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lv_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/lv_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/lv_unpacker/part_1.json
@@ -4343,6 +4371,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mv_thermal_generator
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_thermal_generator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_thermal_generator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_thermal_generator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_unpacker/part_1.json
@@ -5813,6 +5843,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/uv_thread_hatch/part
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_thread_hatch/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_thread_hatch/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_thread_hatch/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uv_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/uv_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/uv_unpacker/part_1.json
@@ -6069,6 +6101,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic
 src/main/resources/assets/gtoceum_core/models/block/machine/vibrant_photovoltaic_sail_controller/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/village_trading_station.json
 src/main/resources/assets/gtoceum_core/models/block/machine/village_trading_station/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/virtual_coin_miner.json
+src/main/resources/assets/gtoceum_core/models/block/machine/virtual_coin_miner/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/virtual_coin_miner/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/virtual_coin_miner/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/virtual_coin_miner/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/virtual_universe_data_access_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_energy_hatch.json
@@ -6218,6 +6255,8 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_source_input_hat
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_source_input_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_source_output_hatch/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/zpm_trading_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/zpm_trading_station/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_unpacker.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_unpacker/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_unpacker/part_1.json
@@ -6404,6 +6443,7 @@ src/main/resources/assets/gtoceum_core/models/item/ev_rocket_engine.json
 src/main/resources/assets/gtoceum_core/models/item/ev_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/ev_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/ev_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/ev_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/ev_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/ev_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/ev_wireless_input_hatch_16a.json
@@ -6491,6 +6531,7 @@ src/main/resources/assets/gtoceum_core/models/item/hv_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/hv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/models/item/hv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/hv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/hv_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/hv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/hv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/models/item/hv_wind_mill_turbine.json
@@ -6556,6 +6597,7 @@ src/main/resources/assets/gtoceum_core/models/item/iv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/models/item/iv_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/iv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/iv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/iv_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/iv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/iv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/iv_wireless_input_hatch_1024a.json
@@ -6667,6 +6709,7 @@ src/main/resources/assets/gtoceum_core/models/item/luv_rocket_engine.json
 src/main/resources/assets/gtoceum_core/models/item/luv_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/luv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/luv_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/luv_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/luv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/luv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/luv_wireless_input_hatch_1024a.json
@@ -6721,6 +6764,7 @@ src/main/resources/assets/gtoceum_core/models/item/lv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/models/item/lv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/lv_thermal_generator.json
+src/main/resources/assets/gtoceum_core/models/item/lv_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/lv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/lv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/models/item/lv_wind_mill_turbine.json
@@ -6841,6 +6885,7 @@ src/main/resources/assets/gtoceum_core/models/item/mv_semi_fluid.json
 src/main/resources/assets/gtoceum_core/models/item/mv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/mv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/mv_thermal_generator.json
+src/main/resources/assets/gtoceum_core/models/item/mv_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/mv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/mv_vacuum_pump.json
 src/main/resources/assets/gtoceum_core/models/item/mv_wind_mill_turbine.json
@@ -7292,6 +7337,7 @@ src/main/resources/assets/gtoceum_core/models/item/uv_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/uv_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uv_source_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uv_thread_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/uv_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/uv_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/uv_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/uv_wireless_input_hatch_1024a.json
@@ -7390,6 +7436,7 @@ src/main/resources/assets/gtoceum_core/models/item/vault_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/vibrant_photovoltaic_power_station.json
 src/main/resources/assets/gtoceum_core/models/item/vibrant_photovoltaic_sail_controller.json
 src/main/resources/assets/gtoceum_core/models/item/village_trading_station.json
+src/main/resources/assets/gtoceum_core/models/item/virtual_coin_miner.json
 src/main/resources/assets/gtoceum_core/models/item/virtual_universe_data_access_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/void_energy_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/void_fluid_drilling_rig.json
@@ -7439,6 +7486,7 @@ src/main/resources/assets/gtoceum_core/models/item/zpm_programmablec_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_rolling.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_source_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_source_output_hatch.json
+src/main/resources/assets/gtoceum_core/models/item/zpm_trading_station.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_unpacker.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_wireless_input_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/zpm_wireless_input_hatch_1024a.json

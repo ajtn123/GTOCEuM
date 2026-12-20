@@ -31,6 +31,7 @@ public final class GregTechOverrides {
 
     public static void register() {
         ExplorationCoins.recipes();
+        TradeRecipes.register();
         GTRecipeTypes.CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("vanilla_glow_ink_sac"))
                 .inputItems(Items.INK_SAC).inputFluids(GTMaterials.Glowstone, 144)
                 .outputItems(Items.GLOW_INK_SAC).duration(300).EUt(GTValues.VA[GTValues.ULV])

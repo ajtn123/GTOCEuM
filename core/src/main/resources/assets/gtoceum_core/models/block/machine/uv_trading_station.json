@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:uv_trading_station",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/uv_trading_station/part_0"
+    }
+  }
+}

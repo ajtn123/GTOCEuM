@@ -70,6 +70,8 @@ public final class GTORules {
     public static final IntRule RECONSTRUCTOR_ENCHANTMENTS = new IntRule(10);
     /** The sockets the Primordial Reconstructor gives an item. Defaults 16, 8 and 5. */
     public static final IntRule RECONSTRUCTOR_SOCKETS = new IntRule(8);
+    /** The work for the next virtual coin is this times n(n+1), after n coins. Defaults 250, 250 and 1000. */
+    public static final LongRule VIRTUAL_COIN_COST = new LongRule(250);
 
     public enum Tier {
         EASY,

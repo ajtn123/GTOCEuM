@@ -2,16 +2,27 @@
 // Source: src/main/java/com/gtocore/common/data/GTOMachines.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Only the game machines, with our own cabinet model and shorter tooltips.
+// Changes: Only the game machines, the Trading Station and the Virtual Coin Miner, with our own cabinet model and shorter tooltips.
 package dev.gtoceum.core.common.data.machines;
 
+import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.ae.CoreAE;
+import dev.gtoceum.core.api.pattern.GTOPredicates;
+import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
+import dev.gtoceum.core.api.pattern.Structure;
+import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.api.registry.GTOMachineBuilder;
+import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.game.Game2048Machine;
 import dev.gtoceum.core.common.machine.game.Game24Machine;
 import dev.gtoceum.core.common.machine.game.GameMachine;
@@ -26,6 +37,9 @@ import dev.gtoceum.core.common.machine.game.SlotMachineRules;
 import dev.gtoceum.core.common.machine.game.SokobanMachine;
 import dev.gtoceum.core.common.machine.game.SudokuMachine;
 import dev.gtoceum.core.common.machine.game.TetrisMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.VirtualCoinMiner;
+import dev.gtoceum.core.common.trade.TradingStationMachine;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -33,7 +47,12 @@ import net.neoforged.bus.api.IEventBus;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.abilities;
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.blocks;
+import static com.gregtechceu.gtceu.api.multiblock.Predicates.controller;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.machine;
+import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
+import static dev.gtoceum.core.api.registry.MachineRegisterUtils.registerTieredMachines;
 
 /** Machines to play on. They need no energy. */
 public final class ArcadeMachines {
@@ -63,6 +82,53 @@ public final class ArcadeMachines {
     /** In the order in which the Trading Station sells them. */
     public static final List<MachineEntry<MachineDefinition>> ALL = List.of(SLOT_MACHINE, WIDE_SLOT_MACHINE, JUST_GET_10,
             GAME_2048, GAME_24, NUMBER_PUZZLE, KLOTSKI, TETRIS, SLIDEY, SUDOKU, SOKOBAN, MINESWEEPER_CORE);
+
+    /** From LV to UV. The membership shop turns each one into the next. */
+    public static final MachineEntry<MachineDefinition>[] TRADING_STATION = registerTieredMachines("trading_station",
+            tier -> "泛银河系格雷科技贸易站 Tier " + tier, TradingStationMachine::new,
+            (tier, builder) -> builder.nonYAxisRotation().tieredHullRenderer(GtoceumCore.id("block/arcade/trading_station"))
+                    .tooltips(Component.translatable("gtoceum_core.trade.tip"), Component.translatable("gtoceum_core.trade.tip.card"),
+                            Component.translatable("gtoceum_core.trade.tip.slots", TradingStationMachine.slots(tier)))
+                    .register(),
+            GTValues.tiersBetween(GTValues.LV, GTValues.UV));
+
+    // Source: src/main/java/com/gtocore/common/data/machines/MultiBlockI.java
+    public static final MachineEntry<MultiblockMachineDefinition> VIRTUAL_COIN_MINER = multiblock("virtual_coin_miner", "虚拟挖币机", VirtualCoinMiner::new)
+            .nonYAxisRotation()
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier()
+            .tooltips(tip("mines"), tip("dearer"), tip("coolant"), tip("energy"))
+            .block(GTBlocks.ADVANCED_COMPUTER_CASING)
+            .structure(definition -> Structure
+                    .root(MultiBlockFileReader.piece("virtual_coin_miner").build())
+                    .symbols(Symbols.create()
+                            .where('A', blocks(GTBlocks.COMPUTER_CASING.get()))
+                            .where('B', blocks(GTOBlocks.INSULATION_TILE_MECHANICAL_BLOCK.get()))
+                            .where('C', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                            .where('D', blocks(GTOBlocks.COOLANT_PIPE_CASING.get()))
+                            .wherePart('E', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get())
+                                    .or(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1))
+                                    .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1))
+                                    .or(abilities(PartAbility.COMPUTATION_DATA_RECEPTION).setExactLimit(1))
+                                    .or(abilities(PartAbility.INPUT_ENERGY).setExactLimit(1))
+                                    .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                            .where('F', GTOPredicates.light())
+                            .where('G', blocks(GTBlocks.FILTER_CASING.get()))
+                            .where('H', blocks(GTBlocks.COMPUTER_HEAT_VENT.get()))
+                            .where('I', blocks(GTOBlocks.IRIDIUM_CASING.get()))
+                            .where('J', blocks(GTOBlocks.OPTICAL_DYNAMIC_COATING_INSTRUMENT_PROTECTIVE_SHIELD_GLASS.get()))
+                            .where('K', blocks(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_LUV.get()))
+                            .where('L', blocks(CoreAE.STORAGE.get(2).get()))
+                            .where('M', blocks(GTOBlocks.COMPONENT_ASSEMBLY_LINE_CASING_ZPM.get()))
+                            .where('N', blocks(GTBlocks.CLEANROOM_GLASS.get()))
+                            .where('O', blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                            .where('P', controller(definition)))
+                    .build())
+            .sidedWorkableCasingRenderer(GTCEu.id("block/casings/hpca/advanced_computer_casing"),
+                    GTCEu.id("block/multiblock/research_station"))
+            .register();
+
+    private static Component tip(String key) { return Component.translatable("gtoceum_core.machine.virtual_coin_miner.tip." + key); }
 
     private static <M extends MetaMachine> MachineEntry<MachineDefinition> cabinet(String id, String cn, MachineInstanceFactory<M> factory) {
         return game(id, cn, factory).shape(CABINET).blockProp(BlockBehaviour.Properties::noOcclusion).register();

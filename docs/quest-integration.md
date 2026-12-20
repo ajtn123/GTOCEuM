@@ -19,7 +19,7 @@ For example, a daily check-in can use interval_seconds = 86400 with fixed_bounda
 
 ## Exchanges and recipe links
 
-Use linear progression and a prerequisite quest ID for a gated exchange. Use an item task with consume_items enabled for payment and an item reward for delivery. Set team_reward explicitly to choose between one payout for the team and one payout for each player. The [ME Quest Detector](core-ae.md) requires separate consent before spending items. The [multiplayer fixture](../scripts/dev/verify_logins.py) has a working example with three prismarine shards and a 67-item reward. It is absent from player worlds. The separate arcade currency and Trading Station remain outside this framework.
+Use linear progression and a prerequisite quest ID for a gated exchange. Use an item task with consume_items enabled for payment and an item reward for delivery. Set team_reward explicitly to choose between one payout for the team and one payout for each player. The [ME Quest Detector](core-ae.md) requires separate consent before spending items. The [multiplayer fixture](../scripts/dev/verify_logins.py) has a working example with three prismarine shards and a 67-item reward. It is absent from player worlds. The [Trading Station](machine-coverage.md#arcade-and-trading) and its coins work without this framework.
 
 FTB XMod Compat links the available quest to JEI through its input and reward. The quest must be searchable, available to the team, and enabled for the recipe viewer. Give it a visible reward with an ingredient icon. Advancement-only links with no item reward remain in the book.
 

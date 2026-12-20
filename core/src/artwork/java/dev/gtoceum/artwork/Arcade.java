@@ -8,7 +8,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 
-/** The arcade cabinets, Minesweeper cells and coins. Numbers are drawn from a small pixel font. */
+/** The arcade cabinets, Minesweeper cells, coins, drinks and the Trading Station. Numbers are drawn from a small pixel font. */
 final class Arcade {
     private static final int[] BLOCKS = {0x4fa3d9, 0xe0b23c, 0xb565c9, 0x5cb85c, 0xd9534f, 0x5468c4, 0xe08a3c};
     private static final int[] NUMBERS = {0x2b50d8, 0x2f8f3a, 0xd0342c, 0x23247a, 0x7a1f1f, 0x1f7a7a, 0x202020, 0x707070};
@@ -16,6 +16,9 @@ final class Arcade {
     /** Three columns by five rows, from the top left. */
     private static final int[] DIGITS = {0b111101101101111, 0b010110010010111, 0b111001111100111, 0b111001111001111, 0b101101111001001,
             0b111100111001111, 0b111100111101111, 0b111001001010010, 0b111101111101111, 0b111101111001111};
+    /** One for each voltage tier. */
+    private static final int[] TIERS = {0xc8c8c8, 0xdcdcdc, 0xff6400, 0xffff1e, 0x808080, 0xf0f0f5, 0xf8a0a0, 0x1e90ff, 0x00d0a0, 0xc01515,
+            0x7f3fff, 0x3f9f3f, 0x9f2f6f, 0x3f5fdf, 0xff3030};
     private static final int GLASS = 0x18202c, BODY = 0x343a4a, TRIM = 0x8f99ad;
 
     private final Graphics2D g;
@@ -28,6 +31,11 @@ final class Arcade {
         if (name.startsWith("coin_")) art.coin(Integer.parseInt(name.substring(5)));
         else if (name.startsWith("cell_")) art.cell(name.substring(5));
         else if (name.startsWith("screen_")) art.screen(name.substring(7));
+        else if (name.startsWith("coke_")) art.coke(Integer.parseInt(name.substring(5)), false);
+        else if (name.startsWith("large_coke_")) art.coke(Integer.parseInt(name.substring(11)), true);
+        else if (name.startsWith("station_")) art.station(name.substring(8));
+        else if (name.equals("card")) art.card();
+        else if (name.equals("bank")) art.bank();
         else if (name.equals("marquee")) art.marquee();
         else art.body();
         art.g.dispose();
@@ -85,6 +93,54 @@ final class Arcade {
         g.setStroke(new BasicStroke(1));
         g.drawOval(7, 7, 17, 17);
         digit(tier + 1, 0xffffff, 13, 11, 2);
+    }
+
+    private void coke(int tier, boolean large) {
+        int color = TIERS[tier], top = large ? 2 : 7, left = large ? 8 : 10, width = 32 - 2 * left;
+        if (!large) box(0xf2f2f2, 18, 1, 2, 8);
+        box(0x9c2020, 13, top, 6, 3);
+        box(0x5b2a1c, 12, top + 3, 8, 4);
+        tile(0x5b2a1c, left, top + 6, width, 24 - top + 2);
+        box(0x8a4a34, left + 2, top + 8, 2, 20 - top);
+        tile(color, left, 16, width, 8);
+        int x = tier >= 10 ? 13 : 15;
+        if (tier >= 10) digit(1, 0x202028, x - 1, 17, 1);
+        digit(tier % 10, 0x202028, tier >= 10 ? 17 : x, 17, 1);
+    }
+
+    private void card() {
+        tile(0xd8b24a, 2, 7, 28, 19);
+        box(0x3a2f18, 2, 11, 28, 3);
+        tile(0xf2e2b0, 5, 17, 7, 6);
+        for (int i = 0; i < 3; i++) box(0x7a5f20, 15, 17 + 2 * i, 12 - 3 * i, 1);
+    }
+
+    private void bank() {
+        tile(0x3c4454, 6, 1, 20, 30);
+        box(GLASS, 8, 4, 16, 12);
+        g.setColor(new Color(0xffc83d));
+        g.fillOval(12, 6, 8, 8);
+        box(0x9a7418, 15, 8, 2, 4);
+        for (int i = 0; i < 9; i++) tile(i == 8 ? 0x5cb85c : 0x8f99ad, 8 + i % 3 * 6, 18 + i / 3 * 4, 4, 3);
+    }
+
+    private void station(String side) {
+        body();
+        if (side.equals("side")) return;
+        if (side.equals("top")) {
+            tile(0x4c5466, 4, 4, 24, 24);
+            tile(0xffc83d, 12, 12, 8, 8);
+            return;
+        }
+        box(GLASS, 4, 3, 24, 15);
+        for (int i = 0; i < 4; i++) {
+            tile(BLOCKS[i], 6 + i * 5, 5, 4, 4);
+            box(0x5cb85c, 6 + i * 5, 11, 3 - i % 2, 1);
+            box(0xe0e4ee, 6 + i * 5, 14, 4, 1);
+        }
+        box(0x15181f, 6, 21, 20, 6);
+        box(0x5d677d, 6, 27, 20, 1);
+        tile(0xffc83d, 13, 22, 5, 4);
     }
 
     private void cell(String kind) {

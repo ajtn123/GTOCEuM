@@ -66,7 +66,7 @@ public final class GtoceumCore {
         GTOTagPrefix.init();
         GTOCreativeModeTabs.init();
         GTOItems.init();
-        dev.gtoceum.core.common.data.ArcadeItems.init();
+        dev.gtoceum.core.common.data.ArcadeItems.init(modBus);
         dev.gtoceum.core.common.item.EssenceItem.init(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("apotheosis")) {
             dev.gtoceum.core.integration.apotheosis.GemFilter.register(modBus);

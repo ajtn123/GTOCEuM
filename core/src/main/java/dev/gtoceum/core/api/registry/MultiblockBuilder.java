@@ -410,6 +410,13 @@ public final class MultiblockBuilder {
         return this;
     }
 
+    /** For casings with a different texture on each side. */
+    public MultiblockBuilder sidedWorkableCasingRenderer(Identifier casing, Identifier overlay) {
+        hasModel = true;
+        builder.sidedWorkableCasingModel(casing, overlay);
+        return this;
+    }
+
     public MultiblockBuilder workableCasingRenderer(Identifier casing, Identifier overlay, boolean tint) {
         return workableCasingRenderer(casing, overlay);
     }

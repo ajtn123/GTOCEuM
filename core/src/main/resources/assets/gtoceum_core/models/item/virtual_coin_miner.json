@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/virtual_coin_miner",
+  "textures": {
+    "particle": "gtceu:block/casings/hpca/advanced_computer_casing/side"
+  }
+}

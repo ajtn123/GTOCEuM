@@ -82,7 +82,7 @@ public final class CoreAE {
     static final List<DeferredBlock<TieredInterface>> INTERFACES = new ArrayList<>();
     static final List<Supplier<BlockEntityType<appeng.blockentity.misc.InterfaceBlockEntity>>> INTERFACE_TYPES = new ArrayList<>();
     static final List<Supplier<? extends net.minecraft.world.level.block.Block>> CORES = new ArrayList<>();
-    static final List<Supplier<? extends net.minecraft.world.level.block.Block>> STORAGE = new ArrayList<>();
+    public static final List<Supplier<? extends net.minecraft.world.level.block.Block>> STORAGE = new ArrayList<>();
     public static final Supplier<Item> MARKER = ITEMS.registerItem("tesseract_target_marker",
             p -> new TargetMarker(p.stacksTo(1)));
 
