@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/wide_slot_machine",
+  "textures": {
+    "particle": "gtoceum_core:block/arcade/body"
+  }
+}

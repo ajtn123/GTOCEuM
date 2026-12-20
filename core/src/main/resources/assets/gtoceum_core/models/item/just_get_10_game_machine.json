@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/just_get_10_game_machine",
+  "textures": {
+    "particle": "gtoceum_core:block/arcade/body"
+  }
+}

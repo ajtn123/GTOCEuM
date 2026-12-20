@@ -66,6 +66,7 @@ public final class GtoceumCore {
         GTOTagPrefix.init();
         GTOCreativeModeTabs.init();
         GTOItems.init();
+        dev.gtoceum.core.common.data.ArcadeItems.init();
         dev.gtoceum.core.common.item.EssenceItem.init(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("apotheosis")) {
             dev.gtoceum.core.integration.apotheosis.GemFilter.register(modBus);
@@ -90,6 +91,7 @@ public final class GtoceumCore {
         GTOMachines.init();
         dev.gtoceum.core.common.data.machines.AnalysisMachines.init();
         dev.gtoceum.core.common.data.machines.MagicPorts.init(modBus);
+        dev.gtoceum.core.common.data.machines.ArcadeMachines.init(modBus);
         dev.gtoceum.core.common.data.machines.LargeMachines.init();
         dev.gtoceum.core.common.data.machines.MagicMultiblocks.init();
         if (net.neoforged.fml.ModList.get().isLoaded("botania"))

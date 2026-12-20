@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "gtoceum_core:block/arcade/cell_9",
+    "side": "gtoceum_core:block/arcade/cell_frame",
+    "bottom": "gtoceum_core:block/arcade/cell_frame"
+  }
+}

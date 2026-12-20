@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/number_puzzle_machine",
+  "textures": {
+    "particle": "gtoceum_core:block/arcade/body"
+  }
+}

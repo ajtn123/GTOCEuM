@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/arcade/cabinet",
+  "textures": {
+    "screen": "gtoceum_core:block/arcade/screen_number_puzzle"
+  }
+}

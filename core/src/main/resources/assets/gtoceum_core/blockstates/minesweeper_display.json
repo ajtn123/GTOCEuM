@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "state=0": {
+      "model": "gtoceum_core:block/minesweeper_display_0"
+    },
+    "state=1": {
+      "model": "gtoceum_core:block/minesweeper_display_1"
+    },
+    "state=2": {
+      "model": "gtoceum_core:block/minesweeper_display_2"
+    },
+    "state=3": {
+      "model": "gtoceum_core:block/minesweeper_display_3"
+    },
+    "state=4": {
+      "model": "gtoceum_core:block/minesweeper_display_4"
+    },
+    "state=5": {
+      "model": "gtoceum_core:block/minesweeper_display_5"
+    },
+    "state=6": {
+      "model": "gtoceum_core:block/minesweeper_display_6"
+    },
+    "state=7": {
+      "model": "gtoceum_core:block/minesweeper_display_7"
+    },
+    "state=8": {
+      "model": "gtoceum_core:block/minesweeper_display_8"
+    },
+    "state=9": {
+      "model": "gtoceum_core:block/minesweeper_display_9"
+    },
+    "state=10": {
+      "model": "gtoceum_core:block/minesweeper_display_10"
+    },
+    "state=11": {
+      "model": "gtoceum_core:block/minesweeper_display_11"
+    },
+    "state=12": {
+      "model": "gtoceum_core:block/minesweeper_display_12"
+    }
+  }
+}

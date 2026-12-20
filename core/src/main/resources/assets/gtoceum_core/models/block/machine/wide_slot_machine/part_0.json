@@ -1,0 +1,8 @@
+{
+  "parent": "gtoceum_core:block/arcade/wide_slot_machine",
+  "textures": {
+    "bottom": "gtceu:block/casings/voltage/lv/bottom",
+    "side": "gtceu:block/casings/voltage/lv/side",
+    "top": "gtceu:block/casings/voltage/lv/top"
+  }
+}

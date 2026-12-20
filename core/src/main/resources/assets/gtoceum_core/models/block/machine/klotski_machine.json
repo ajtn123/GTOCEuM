@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:klotski_machine",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/klotski_machine/part_0"
+    }
+  }
+}

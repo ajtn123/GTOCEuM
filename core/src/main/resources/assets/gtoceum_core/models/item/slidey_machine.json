@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/slidey_machine",
+  "textures": {
+    "particle": "gtoceum_core:block/arcade/body"
+  }
+}

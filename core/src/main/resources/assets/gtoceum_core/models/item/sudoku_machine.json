@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/sudoku_machine",
+  "textures": {
+    "particle": "gtoceum_core:block/arcade/body"
+  }
+}

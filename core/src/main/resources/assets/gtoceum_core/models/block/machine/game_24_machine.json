@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:game_24_machine",
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/machine/game_24_machine/part_0"
+    }
+  }
+}

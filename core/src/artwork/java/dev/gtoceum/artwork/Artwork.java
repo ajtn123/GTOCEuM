@@ -74,6 +74,7 @@ public final class Artwork {
     }
 
     private static BufferedImage paint(String key) {
+        if (key.contains("/arcade/")) return Arcade.paint(key.substring(key.lastIndexOf('/') + 1));
         var image = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
         var art = new Artwork(image);
         try {
