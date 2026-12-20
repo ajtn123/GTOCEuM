@@ -58,3 +58,20 @@ This initial audit preceded the [balance changes](balance-review.md). The produc
 - `machineTicks` groups processing work by machine type. `ticks` sums it, with double time for low-pressure single-block steam machines. `halfYieldTicks` and `halfYieldEU` rerun the same plan with random contributions halved, retaining guaranteed outputs. This sensitivity check is not a probability bound.
 - `power` compares serial jobs with one nominal amp at the stage ceiling by default. `singleRunBufferEU` covers the largest deficit during one operation with recharge between runs. Fusion ignition, furnace burn ticks, crystal assembler AE and steam are tracked separately. `lpReference` models direct steam at full temperature before turbine consumption. It excludes heating, pipe losses and idle time.
 - The plan checks controllers, gates and selected structure bills. It does not reconstruct every casing, line, fluid loop or installed parallel. Late routes can retain early processing methods. Their very large totals are unsuitable as playtime estimates or minimum material requirements. Measure an operating factory before setting late-game rates.
+
+## Sustained load
+
+The [extended optical test](DEVELOPMENT.md) passed 12,000 live ticks with 36 arrays and 600 ME splits. The test verifies that power and coolant stocks recover, active machines pay for production and every array stays below 300. The two-client check requires 2,400 loaded ticks at 49,152 CWU/t and 1,600 transfers across a connector unload and reload. The final stable run logged 2,697 ticks, 4,207,798,125,227 EU transferred and 2,512 connector transfers. It also checked 256 paid crafts on eight CPUs, independent team balances, permission changes, reload, reconnect and death.
+
+Both pack profiles ran eight Overworld Eye of Harmony batches, each lasting 1,863 recipe ticks. They paid 168,884,985,947,750,400 EU total and consumed 8,192,000,000 mB **each** of hydrogen and helium. The test advances recipe logic directly, replenishes the fixture between runs and checks the complete accumulated item and fluid outputs. Its timing measures recipe logic alone.
+
+Run `python scripts/dev/harmony.py` after a full pack check. Add `--stellaris-dev` for the second profile. The model combines the measured debit and loaded recipes for 128 consecutive batches at circuit 1. A lane means one base recipe running continuously at its declared duration. Overclocking, parallel processing and Dyson boosts can reduce the machine count.
+
+| Input | mB per Eye batch | Base lanes | Extra startup time |
+| --- | ---: | ---: | ---: |
+| Hydrogen from drilling | 1,024,000,000 | 7 | 0 |
+| Helium from drilling | 1,024,000,000 | 7 | 0 |
+| Cosmic Element from the MK3 probe | 1,024,000 | 11 | 181 ticks |
+| Rocket fuel from mixing, shared by both drill groups | 12,288,000 | 106 | 0 |
+
+Each stage has one delivery period of lead time. Start the fuel mixer stage one period before drilling. The probe line needs another 181 ticks to finish whole jobs on time. It carries 8,000 mB after 128 batches. The Eye averages 11,331,520,796,280 EU/t over processing time. Its startup payment still needs buffering. The modeled feed lines add 12,173,072,441 EU/t. RP-1 and liquid oxygen production, transfer limits, drone manufacture and generator construction are outside the model. Test a complete player-built line before changing fuel costs.

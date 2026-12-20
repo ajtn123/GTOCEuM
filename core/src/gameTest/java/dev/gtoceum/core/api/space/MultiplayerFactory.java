@@ -121,7 +121,7 @@ public final class MultiplayerFactory {
     public boolean verified() {
         if (verified) return true;
         if (ticks - unloadedAt > 900 && reloadedAt == 0) throw new IllegalStateException("Connector chunk stayed loaded");
-        if (reloadedAt == 0 || ticks - reloadedAt < 80 || loadedTicks < 400) return false;
+        if (reloadedAt == 0 || ticks - reloadedAt < 80 || loadedTicks < 2400 || transfers < 1600) return false;
         if (paid <= 0) throw new IllegalStateException("Optical consumer received no ME energy");
         GtoceumCore.LOGGER.info("Multiplayer optical load passed: {} ticks at {} CWU/t, {} EU, {} connector transfers",
                 loadedTicks, CAPACITY, paid, transfers);

@@ -59,7 +59,6 @@ final class HarmonyBulkTest {
                 "Expected a two-tick storage array, capacity " + tower.capacity() + " rate " + rate);
         var node = MEGridFixture.power(level, tower);
         MEGridFixture.join(node, eye);
-        tower.store(cost);
         var job = level.recipeAccess().recipeMap().byType(GTORecipeTypes.COSMOS_SIMULATION_RECIPES.get()).stream()
                 .map(holder -> holder.value()).filter(recipe -> recipe.id.getPath().endsWith("/overworld"))
                 .findFirst().orElseThrow();
@@ -74,34 +73,49 @@ final class HarmonyBulkTest {
                 new GenericStack(AEFluidKey.of(GTMaterials.Hydrogen.getFluid(1)), HarmonyMachine.GAS),
                 new GenericStack(AEFluidKey.of(GTMaterials.Helium.getFluid(1)), HarmonyMachine.GAS)
         };
-        for (int i = 0; i < feeds.length; i++) {
-            slots[i].setConfig(feeds[i]);
-            slots[i].setStock(feeds[i]);
+        var expected = new HashMap<AEKey, Long>();
+        class Benchmark {
+            long nanos;
+            void run(int batch) {
+                tower.store(cost);
+                for (int i = 0; i < feeds.length; i++) {
+                    slots[i].setConfig(feeds[i]);
+                    slots[i].setStock(feeds[i]);
+                }
+                var logic = eye.getRecipeLogic();
+                helper.assertTrue(!logic.checkMatchedRecipeAvailable(job) && tower.stored().equals(cost.subtract(rate)),
+                        "First transfer must use the physical rate, remaining " + tower.stored());
+                helper.assertTrue(!logic.checkMatchedRecipeAvailable(job) && tower.stored().equals(cost.subtract(rate)),
+                        "A second lookup cannot bypass the tick budget");
+                for (int i = 0; i < feeds.length; i++)
+                    helper.assertTrue(slots[i].getFluidAmount() == feeds[i].amount(), "Premature gas debit " + i);
+                helper.runAfterDelay(1, () -> {
+                    helper.assertTrue((logic.isWorking() || logic.checkMatchedRecipeAvailable(job)) && tower.stored().signum() == 0,
+                            "The next transfer must start the simulation exactly once");
+                    for (int i = 0; i < feeds.length; i++)
+                        helper.assertTrue(slots[i].getFluidAmount() == 0, "Unpaid fluid " + i);
+                    helper.assertTrue(!input.getStackInSlot(1).isEmpty(), "Consumed survey record");
+                    long start = System.nanoTime();
+                    for (var stack : RecipeHelper.getOutputItems(job)) expected.merge(AEItemKey.of(stack), (long) stack.getCount(), Long::sum);
+                    for (var fluid : RecipeHelper.getOutputFluids(job)) expected.merge(AEFluidKey.of(fluid), (long) fluid.getAmount(), Long::sum);
+                    // Advance the production logic for every tick. There is only enough gas for one run.
+                    for (int tick = 0; tick < job.duration && logic.isWorking(); tick++) logic.serverTick();
+                    helper.assertTrue(logic.isIdle(), "Simulation did not finish within the loaded duration");
+                    nanos += System.nanoTime() - start;
+                    var actual = new HashMap<AEKey, Long>();
+                    part(eye, MEOutputBusPartMachine.class).storageIterator().forEachRemaining(e -> actual.put(e.getKey(), e.getLongValue()));
+                    part(eye, MEOutputHatchPartMachine.class).storageIterator().forEachRemaining(e -> actual.put(e.getKey(), e.getLongValue()));
+                    helper.assertTrue(!expected.isEmpty() && expected.equals(actual), "Bulk yield " + actual + " expected " + expected);
+                    if (batch < 8) helper.runAfterDelay(1, () -> run(batch + 1));
+                    else {
+                        GtoceumCore.LOGGER.info("Harmony bulk passed {} batches of {} ticks, {} EU, {} mB per gas, {} ms logic",
+                                batch, job.duration, cost.multiply(BigInteger.valueOf(batch)),
+                                (long) HarmonyMachine.GAS * batch, nanos / 1_000_000);
+                        helper.succeed();
+                    }
+                });
+            }
         }
-        var logic = eye.getRecipeLogic();
-        helper.assertTrue(!logic.checkMatchedRecipeAvailable(job) && tower.stored().equals(cost.subtract(rate)),
-                "First transfer must use the physical rate, remaining " + tower.stored());
-        helper.assertTrue(!logic.checkMatchedRecipeAvailable(job) && tower.stored().equals(cost.subtract(rate)),
-                "A second lookup cannot bypass the tick budget");
-        for (int i = 0; i < feeds.length; i++)
-            helper.assertTrue(slots[i].getFluidAmount() == feeds[i].amount(), "Premature gas debit " + i);
-        helper.runAfterDelay(1, () -> {
-            helper.assertTrue((logic.isWorking() || logic.checkMatchedRecipeAvailable(job)) && tower.stored().signum() == 0,
-                    "The next transfer must start the simulation exactly once");
-            for (int i = 0; i < feeds.length; i++)
-                helper.assertTrue(slots[i].getFluidAmount() == 0, "Unpaid fluid " + i);
-            helper.assertTrue(!input.getStackInSlot(1).isEmpty(), "Consumed survey record");
-            var expected = new HashMap<AEKey, Long>();
-            for (var stack : RecipeHelper.getOutputItems(job)) expected.merge(AEItemKey.of(stack), (long) stack.getCount(), Long::sum);
-            for (var fluid : RecipeHelper.getOutputFluids(job)) expected.merge(AEFluidKey.of(fluid), (long) fluid.getAmount(), Long::sum);
-            // Advance the production logic for every tick. There is only enough gas for one run.
-            for (int tick = 0; tick < job.duration && logic.isWorking(); tick++) logic.serverTick();
-            helper.assertTrue(logic.isIdle(), "Simulation did not finish within the loaded duration");
-            var actual = new HashMap<AEKey, Long>();
-            part(eye, MEOutputBusPartMachine.class).storageIterator().forEachRemaining(e -> actual.put(e.getKey(), e.getLongValue()));
-            part(eye, MEOutputHatchPartMachine.class).storageIterator().forEachRemaining(e -> actual.put(e.getKey(), e.getLongValue()));
-            helper.assertTrue(!expected.isEmpty() && expected.equals(actual), "Bulk yield " + actual + " expected " + expected);
-            helper.succeed();
-        });
+        new Benchmark().run(1);
     }
 }
