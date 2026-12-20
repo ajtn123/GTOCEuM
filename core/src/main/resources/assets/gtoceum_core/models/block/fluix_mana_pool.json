@@ -1,0 +1,9 @@
+{
+  "parent": "botania:block/shapes/mana_pool",
+  "textures": {
+    "bottom": "gtoceum_core:block/basin/stone",
+    "inside": "gtoceum_core:block/basin/stone",
+    "side": "gtoceum_core:block/basin/fluix_low",
+    "top": "gtoceum_core:block/basin/fluix_top"
+  }
+}

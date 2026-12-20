@@ -35,11 +35,15 @@ public final class ManaPools {
     public static final DeferredBlock<LargeManaPool> LARGE_LAURERIL = large("large_laureril_mana_pool", LaurerilManaPool.FACTOR);
     public static final DeferredBlock<LaurerilManaPool> LAURERIL = BLOCKS.registerBlock("laureril_mana_pool",
             LaurerilManaPool::new, ManaPools::properties);
+    public static final DeferredBlock<FluixManaPool> FLUIX = BLOCKS.registerBlock("fluix_mana_pool",
+            FluixManaPool::new, ManaPools::properties);
 
     public static final Supplier<BlockEntityType<LargeManaPoolEntity>> LARGE_ENTITY = ENTITIES.register("large_mana_pool",
             () -> new BlockEntityType<>(LargeManaPoolEntity::new, LARGE.get(), LARGE_LAURERIL.get()));
     public static final Supplier<BlockEntityType<LaurerilManaPool.Entity>> LAURERIL_ENTITY = ENTITIES.register("laureril_mana_pool",
             () -> new BlockEntityType<>(LaurerilManaPool.Entity::new, LAURERIL.get()));
+    public static final Supplier<BlockEntityType<FluixManaPool.Entity>> FLUIX_ENTITY = ENTITIES.register("fluix_mana_pool",
+            () -> new BlockEntityType<>(FluixManaPool.Entity::new, FLUIX.get()));
 
     private ManaPools() {}
 
@@ -58,13 +62,15 @@ public final class ManaPools {
             ITEMS.registerItem(block.getId().getPath(),
                     p -> new LargeManaPoolItem(block.get(), p.useBlockDescriptionPrefix()));
         }
-        ITEMS.registerItem(LAURERIL.getId().getPath(), p -> new BlockItem(LAURERIL.get(), p.useBlockDescriptionPrefix()));
+        for (var block : List.of(LAURERIL, FLUIX))
+            ITEMS.registerItem(block.getId().getPath(), p -> new BlockItem(block.get(), p.useBlockDescriptionPrefix()));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
             capabilities(event, LARGE_ENTITY.get());
             capabilities(event, LAURERIL_ENTITY.get());
+            capabilities(event, FLUIX_ENTITY.get());
         });
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == GTOCreativeModeTabs.BLOCK.getKey()) ITEMS.getEntries().forEach(item -> event.accept(item.get()));

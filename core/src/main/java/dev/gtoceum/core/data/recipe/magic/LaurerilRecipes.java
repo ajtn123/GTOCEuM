@@ -7,6 +7,7 @@
 // All other recipes here are hand-authored adaptations in the template. Herbs comes from the Alchemy Cauldron.
 package dev.gtoceum.core.data.recipe.magic;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -16,8 +17,11 @@ import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.registry.CoreItems;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.MagicMultiblocks;
+import dev.gtoceum.core.common.data.machines.MagicPorts;
+import dev.gtoceum.core.common.data.machines.ManaMachine;
 import dev.gtoceum.core.integration.magic.ManaPools;
 import dev.gtoceum.core.integration.magic.SourceJars;
 import net.minecraft.world.item.Item;
@@ -120,6 +124,16 @@ public final class LaurerilRecipes {
         // GTOCore's Laureril containers, with its recipes.
         clad("laureril_mana_pool", ManaPools.LAURERIL, plate.get(), "botania:mana_pool");
         clad("large_laureril_mana_pool", ManaPools.LARGE_LAURERIL, plateDouble.get(), "gtoceum_core:large_mana_pool");
+        // The ME Mana Interface and the pool it is made from.
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), CoreRecipes.id("fluix_mana_pool"),
+                new ItemStack(ManaPools.FLUIX), required("botania:fabulous_pool"), required("ae2:interface"));
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_mana_interface"))
+                .inputItems(ManaMachine.MANA_HULL[GTValues.ZPM].asItem()).inputItems(required("ars_nouveau:me_source_jar"))
+                .inputItems(ManaPools.FLUIX.asItem()).inputItems(MagicMultiblocks.ADVANCED_MANA_DISTRIBUTOR.asItem(), 32)
+                .inputItems(GTOItems.SOURCE_ENERGY_CATALYST_CRYSTAL.asItem())
+                .inputFluids(GTOMaterials.StarVeinCatalyst, 1000)
+                .outputItems(MagicPorts.ME_MANA_INTERFACE.asItem()).duration(450).MANAt(5240)
+                .save(CoreRecipes.output());
         clad("standard_laureril_source_jar", SourceJars.LAURERIL, plate.get(), "ars_nouveau:source_jar");
         clad("large_laureril_source_jar", SourceJars.LARGE_LAURERIL, plateDouble.get(), "ars_nouveau:large_source_jar");
     }

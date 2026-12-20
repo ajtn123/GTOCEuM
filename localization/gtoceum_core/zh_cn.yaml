@@ -36,6 +36,9 @@ block:
     large_mana_pool: "大型魔力池"
     laureril_mana_pool: "秘金魔力池"
     large_laureril_mana_pool: "秘金大型魔力池"
+    fluix_mana_pool: "福鲁伊克斯魔力池"
+    me_mana_interface: "ME魔力接口"
+    creative_heat_source: "创造恒温热源"
     standard_laureril_source_jar: "秘金魔源罐"
     large_laureril_source_jar: "秘金大型魔源罐"
     petal_apothecary: "花药台站点"
@@ -178,6 +181,10 @@ gtoceum_core:
       "0": "可储存任意数量的魔力，破坏后保留"
       "1": "接收植物魔法的魔力和新生魔艺的源质，并为相邻的魔力与源质设备供能"
     stored_mana: "已储存魔力：%s"
+    me_mana_interface:
+      "0": "为ME网络储存任意数量的魔力，网络可将其同时用作魔力和源质"
+      "1": "接收植物魔法的魔力和新生魔艺的源质，并为相邻的魔力和源质设备供能"
+      priority: "存储优先级"
     mana_station: "使用植物魔法的魔力而非电力运行，不会超频"
     elven_portal:
       "0": "与精灵交易，魔力消耗与精灵门相同。产出超过一组的交易需使用精灵交易所"
@@ -506,6 +513,8 @@ gtoceum_core:
     recorded: "已记录 %s"
     unavailable: "请检查队伍、运行中的配方、结构和数据棒"
   machine:
+    creative_heat_source:
+      temperature: "温度 (K)"
     stellar_forge:
       tooltip: "配方运行中断（例如断电）时会爆炸，摧毁半径 100 格内的一切，包括基岩"
     water_purification_plant:
@@ -822,6 +831,7 @@ item:
     greytech_terminal: "格雷科技™ 标准配发合成终端"
     speed_card_ii: "加速卡（II）"
     speed_card_iii: "加速卡（III）"
+    mana_p2p_tunnel: "魔力P2P通道"
     mana_storage_cell_1k: "1K 魔力存储元件"
     mana_storage_cell_4k: "4K 魔力存储元件"
     mana_storage_cell_16k: "16K 魔力存储元件"

@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.IControllable;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableManaContainer;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
@@ -27,9 +28,9 @@ import net.minecraft.world.item.component.CustomData;
 import net.neoforged.fml.ModList;
 
 /** Stores up to 2^63 - 1 mana, as a mana pool and a Source container, and fills the blocks next to it. */
-public final class SuperManaTankMachine extends MetaMachine implements IControllable {
+public class SuperManaTankMachine extends MetaMachine implements IControllable {
     private static final String STORED = "gtoceum_mana";
-    private final NotifiableManaContainer mana = new NotifiableManaContainer(IO.OUT, Long.MAX_VALUE);
+    protected final NotifiableManaContainer mana = new NotifiableManaContainer(IO.OUT, Long.MAX_VALUE);
     @SaveField private boolean enabled = true;
 
     public SuperManaTankMachine(BlockEntityCreationInfo info) {
@@ -71,7 +72,7 @@ public final class SuperManaTankMachine extends MetaMachine implements IControll
     @Override
     public InteractionResult onUse(ExtendedUseOnContext context) {
         var result = super.onUse(context);
-        if (result != InteractionResult.PASS) return result;
+        if (result != InteractionResult.PASS || this instanceof IMuiMachine) return result;
         if (!isRemote()) context.getPlayer().sendOverlayMessage(
                 Component.translatable("gtoceum_core.magic.stored_mana", FormattingUtil.formatNumbers(mana.getStored())));
         return InteractionResult.SUCCESS;

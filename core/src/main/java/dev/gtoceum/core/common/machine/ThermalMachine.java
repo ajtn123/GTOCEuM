@@ -11,6 +11,8 @@ import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
+import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
+import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanelBuilder;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
@@ -27,13 +29,25 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.factory.PosGuiData;
+import brachy.modularui.screen.ModularPanel;
+import brachy.modularui.screen.UISettings;
+import brachy.modularui.utils.Alignment;
+import brachy.modularui.value.sync.IntSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widgets.TextWidget;
+import brachy.modularui.widgets.layout.Flow;
+import brachy.modularui.widgets.textfield.TextFieldWidget;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 
 public final class ThermalMachine extends SimpleTieredMachine implements CustomRecipeLogic.Holder {
     public enum Kind {
         HEATER(800, 1, 4), ELECTRIC_HEATER(1200, 2, 4), HEAT_VALVE(293, 1, 0),
-        COOLER(750, 2, 2), ADVANCED_COOLER(3000, 2, 40), BOILER(600, 2, 6);
+        COOLER(750, 2, 2), ADVANCED_COOLER(3000, 2, 40), BOILER(600, 2, 6),
+        /** Keeps the temperature that is set, whatever it gives away. */
+        CREATIVE(1_000_000, 100, Integer.MAX_VALUE);
 
         final int limit, capacity, rate;
         Kind(int max, int capacity, int rate) {
@@ -51,7 +65,7 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
     public ThermalMachine(BlockEntityCreationInfo info, int tier, Kind kind) {
         super(info, tier, kind == Kind.HEATER ? new FuelLogic() : new ThermalLogic(), t -> 16000);
         this.kind = kind;
-        if (kind != Kind.HEAT_VALVE) getRecipeLogic().setKeepSubscribing(true);
+        if (kind != Kind.HEAT_VALVE && kind != Kind.CREATIVE) getRecipeLogic().setKeepSubscribing(true);
     }
 
     public int maxTemperature() { return 293 + kind.limit / kind.capacity; }
@@ -63,8 +77,21 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
             case BOILER -> side == Direction.DOWN;
             case COOLER, ADVANCED_COOLER -> side.getAxis().isHorizontal();
             case HEATER, ELECTRIC_HEATER -> side != getFrontFacing() && side != Direction.DOWN;
+            case CREATIVE -> true;
             case HEAT_VALVE -> isWorkingEnabled() && getLevel().hasNeighborSignal(getBlockPos()) == inverted;
         };
+    }
+
+    public ModularPanel<?> creativePanel(PosGuiData data, PanelSyncManager sync, UISettings settings) {
+        var kelvins = new IntSyncValue(this::temperature, this::setTemperature).allowC2S();
+        return MachineUIPanelBuilder.panelBuilder(this).mainContents(parent -> parent.child(Flow.column()
+                .coverChildren(MachineUIPanel.DEFAULT_CONTENT_WIDTH, MachineUIPanel.DEFAULT_CONTENT_HEIGHT)
+                .crossAxisAlignment(Alignment.CrossAxis.START)
+                .padding(5)
+                .childPadding(4)
+                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable("gtoceum_core.machine.creative_heat_source.temperature"))))
+                .child(new TextFieldWidget().setNumbers(293, maxTemperature()).setDefaultNumber(293).value(kelvins))))
+                .build(data, sync, settings);
     }
 
     @Override public InteractionResult onScrewdriverClick(ExtendedUseOnContext context) {
@@ -87,7 +114,14 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
         });
     }
 
+    /** Sets what a creative heat source keeps, in kelvins. */
+    public void setTemperature(int temperature) {
+        heat = Math.clamp((temperature - 293L) * kind.capacity, 0, kind.limit);
+        setChanged();
+    }
+
     private void change(int amount) {
+        if (kind == Kind.CREATIVE) return;
         heat = Math.clamp(heat + amount, 0, kind.limit);
         setChanged();
     }
@@ -129,7 +163,8 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
                     if (left == 0) return;
                     continue;
                 }
-                if (!(neighbor instanceof ThermalMachine target) || !target.contact(side.getOpposite())) continue;
+                if (!(neighbor instanceof ThermalMachine target) || !target.contact(side.getOpposite()) ||
+                        target.kind == Kind.CREATIVE) continue;
                 seen.add(next);
                 if (target.kind == Kind.HEAT_VALVE) {
                     pending.add(next);
@@ -160,7 +195,7 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
         debit = 0;
         if (kind == Kind.ELECTRIC_HEATER)
             return heat + 32 <= kind.limit ? GTRecipeBuilder.ofRaw().duration(20).EUt(30).build() : null;
-        if (kind == Kind.HEAT_VALVE || kind == Kind.HEATER) return null;
+        if (kind == Kind.HEAT_VALVE || kind == Kind.HEATER || kind == Kind.CREATIVE) return null;
         var fluid = importFluids.getFluidInTank(0);
         if (fluid.isEmpty()) return null;
         if (kind == Kind.BOILER) {

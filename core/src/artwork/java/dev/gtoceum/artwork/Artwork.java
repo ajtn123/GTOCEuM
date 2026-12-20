@@ -269,7 +269,7 @@ public final class Artwork {
             box(blend(0xd3cfc3, grain > 15 ? 0xf2efe6 : 0xa9a498, abs(grain - 16) / 30.0), x, y, 1, 1);
         }
         if (id.equals("stone")) return;
-        int metal = id.startsWith("laureril") ? 0xf5e2b3 : 0x6fd07a;
+        int metal = id.startsWith("laureril") ? 0xf5e2b3 : id.startsWith("fluix") ? 0x9a7fd1 : 0x6fd07a;
         if (id.endsWith("_top")) {
             band(metal, 0, 32);
         } else {

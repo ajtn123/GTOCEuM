@@ -11,6 +11,10 @@
     {
       "id": "gtoceum_core:large_laureril_mana_pool",
       "required": false
+    },
+    {
+      "id": "gtoceum_core:fluix_mana_pool",
+      "required": false
     }
   ]
 }

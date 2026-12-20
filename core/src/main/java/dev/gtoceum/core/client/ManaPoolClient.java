@@ -38,10 +38,13 @@ final class ManaPoolClient {
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ManaPools.LARGE_ENTITY.get(), context -> new Water());
         event.registerBlockEntityRenderer(ManaPools.LAURERIL_ENTITY.get(), ManaPoolBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ManaPools.FLUIX_ENTITY.get(), ManaPoolBlockEntityRenderer::new);
     }
 
     static void displays(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD, ManaPools.LAURERIL_ENTITY.get(),
+                (pool, context) -> new ManaPoolBlockEntity.WandHud(pool));
+        event.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD, ManaPools.FLUIX_ENTITY.get(),
                 (pool, context) -> new ManaPoolBlockEntity.WandHud(pool));
         event.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD, ManaPools.LARGE_ENTITY.get(), (pool, context) -> {
             var core = pool.core();
@@ -61,7 +64,7 @@ final class ManaPoolClient {
                 return level.getBlockEntity(pos) instanceof ManaPoolBlockEntity pool ? pool.getColor()
                         .map(color -> ARGB.opaque(MysticalPetalItem.getPetalLikeColor(color))).orElse(-1) : -1;
             }
-        }), ManaPools.LAURERIL.get(), ManaPools.LARGE.get(), ManaPools.LARGE_LAURERIL.get());
+        }), ManaPools.LAURERIL.get(), ManaPools.FLUIX.get(), ManaPools.LARGE.get(), ManaPools.LARGE_LAURERIL.get());
     }
 
     /** Draws the water of one unit from its center, and the catalyst's mark over the center. */

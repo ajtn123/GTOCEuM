@@ -6,8 +6,11 @@ import appeng.api.behaviors.ExternalStorageStrategy;
 import appeng.api.behaviors.GenericSlotCapacities;
 import appeng.api.behaviors.StackExportStrategy;
 import appeng.api.behaviors.StackImportStrategy;
+import appeng.api.features.P2PTunnelAttunement;
+import appeng.api.parts.RegisterPartCapabilitiesEvent;
 import appeng.api.stacks.AEKeyType;
 import appeng.core.definitions.AEBlocks;
+import appeng.items.parts.PartItem;
 import appeng.items.storage.BasicStorageCell;
 import appeng.items.storage.StorageTier;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
@@ -19,6 +22,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import velrondevs.botania.api.BotaniaCapabilities;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -47,7 +51,10 @@ public final class ManaAE {
                 ExternalStorageStrategy.register(ManaKey.TYPE, ManaBuses::new);
             }
         }));
-        if (ModList.get().isLoaded("botania")) ManaInterfacePort.register(bus);
+        if (ModList.get().isLoaded("botania")) {
+            ManaInterfacePort.register(bus);
+            Tunnel.register(bus, items);
+        }
     }
 
     public static Item starterCell() { return CELLS.get(StorageTier.SIZE_1K).get(); }
@@ -63,6 +70,21 @@ public final class ManaAE {
                 new ItemStack(cell.get()), "GPG", "RCR", "III", 'G', net.minecraft.world.item.Items.GLASS,
                 'P', powder, 'R', net.minecraft.world.item.Items.REDSTONE,
                 'C', tier.componentSupplier().get(), 'I', net.minecraft.world.item.Items.IRON_INGOT));
+    }
+
+    /** Loaded only with Botania installed. */
+    public static final class Tunnel {
+        private static Supplier<PartItem<ManaTunnelPart>> item;
+
+        public static Item item() { return item.get(); }
+
+        private static void register(IEventBus bus, DeferredRegister.Items items) {
+            item = items.registerItem("mana_p2p_tunnel", p -> new PartItem<>(p, ManaTunnelPart.class, ManaTunnelPart::new));
+            bus.addListener((RegisterPartCapabilitiesEvent event) -> event.register(BotaniaCapabilities.MANA_RECEIVER,
+                    (part, side) -> part.getExposedApi(), ManaTunnelPart.class));
+            bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(
+                    () -> P2PTunnelAttunement.registerAttunementTag(item.get())));
+        }
     }
 
     private static String cellName(StorageTier tier) { return "mana_storage_cell_" + tier.namePrefix(); }

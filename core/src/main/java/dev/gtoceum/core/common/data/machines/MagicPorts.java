@@ -17,6 +17,7 @@ import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.mana.CelestialCondenserMachine;
+import dev.gtoceum.core.common.machine.mana.MEManaInterface;
 import dev.gtoceum.core.common.machine.mana.ElvenPortalMachine;
 import dev.gtoceum.core.common.machine.mana.ManaExtractHatchPartMachine;
 import dev.gtoceum.core.common.machine.mana.ManaHatchPartMachine;
@@ -29,9 +30,11 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -85,10 +88,18 @@ public final class MagicPorts {
             .allRotation()
             .tooltips(Component.translatable("gtoceum_core.magic.super_mana_tank.0"),
                     Component.translatable("gtoceum_core.magic.super_mana_tank.1"))
-            .tooltipBuilder((stack, lines) -> {
-                long stored = SuperManaTankMachine.stored(stack);
-                if (stored > 0) lines.add(Component.translatable("gtoceum_core.magic.stored_mana", FormattingUtil.formatNumbers(stored)));
-            })
+            .tooltipBuilder(MagicPorts::storedMana)
+            .overlayTieredHullRenderer("energy_hatch.output_64a")
+            .register();
+
+    public static final MachineEntry<MachineDefinition> ME_MANA_INTERFACE = machine(
+            "me_mana_interface", "ME魔力接口", MEManaInterface::new)
+            .langValue("ME Mana Interface")
+            .tier(ZPM)
+            .allRotation()
+            .tooltips(Component.translatable("gtoceum_core.magic.me_mana_interface.0"),
+                    Component.translatable("gtoceum_core.magic.me_mana_interface.1"))
+            .tooltipBuilder(MagicPorts::storedMana)
             .overlayTieredHullRenderer("energy_hatch.output_64a")
             .register();
 
@@ -140,6 +151,11 @@ public final class MagicPorts {
             .workableTieredHullRenderer(GTCEu.id("block/machines/gas_collector"))
             .register();
 
+    private static void storedMana(ItemStack stack, List<Component> lines) {
+        long stored = SuperManaTankMachine.stored(stack);
+        if (stored > 0) lines.add(Component.translatable("gtoceum_core.magic.stored_mana", FormattingUtil.formatNumbers(stored)));
+    }
+
     private static MachineEntry<MachineDefinition> station(String name, String label, int tier,
             GTRecipeTypeEntry type, String overlay) {
         return machine(name, null, info -> new ManaStationMachine(info, tier))
@@ -181,6 +197,7 @@ public final class MagicPorts {
             BotaniaHatches.register(event, blocks(ManaMachine.MANA_INPUT_HATCH, ManaMachine.MANA_OUTPUT_HATCH,
                     ManaMachine.MANA_GENERATOR, ManaMachine.PRIMITIVE_MAGIC_ENERGY));
             BotaniaHatches.register(event, MANA_TO_SOURCE_CONVERTER.getBlock(), SUPER_MANA_TANK.getBlock(),
+                    ME_MANA_INTERFACE.getBlock(),
                     PURE_DAISY_STATION.getBlock(), MANA_POOL_STATION.getBlock(), PETAL_APOTHECARY_STATION.getBlock(),
                     RUNIC_ALTAR_STATION.getBlock(), TERRA_PLATE_STATION.getBlock(), PEDESTAL_STATION.getBlock(),
                     IMBUEMENT_CHAMBER_STATION.getBlock(), ENCHANTING_APPARATUS_STATION.getBlock(),
@@ -188,7 +205,8 @@ public final class MagicPorts {
         }
         if (ModList.get().isLoaded("ars_nouveau")) {
             SourceHatches.register(event, blocks(SOURCE_INPUT_HATCH, SOURCE_OUTPUT_HATCH));
-            SourceHatches.register(event, MANA_TO_SOURCE_CONVERTER.getBlock(), SUPER_MANA_TANK.getBlock());
+            SourceHatches.register(event, MANA_TO_SOURCE_CONVERTER.getBlock(), SUPER_MANA_TANK.getBlock(),
+                    ME_MANA_INTERFACE.getBlock());
         }
     }
 

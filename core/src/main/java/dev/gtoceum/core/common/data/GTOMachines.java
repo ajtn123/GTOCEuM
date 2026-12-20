@@ -700,6 +700,14 @@ public final class GTOMachines {
             .allowCoverOnFront(false)
             .register();
 
+    public static final MachineEntry<MachineDefinition> CREATIVE_HEAT_SOURCE = machine("creative_heat_source", "创造恒温热源", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, MAX, dev.gtoceum.core.common.machine.ThermalMachine.Kind.CREATIVE))
+            .tier(MAX).allRotation().recipeType(GTRecipeTypes.DUMMY_RECIPES).noRecipeModifier()
+            .ui((data, sync, settings, machine) -> ((dev.gtoceum.core.common.machine.ThermalMachine) machine).creativePanel(data, sync, settings))
+            .tooltipBuilder(GTMachines.CREATIVE_TOOLTIPS)
+            .overlayTieredHullRenderer("radiation_hatch")
+            .allowCoverOnFront(false)
+            .register();
+
     public static final MachineEntry<MachineDefinition> SPOOL_HATCH = machine("spool_hatch", "线轴仓", SpoolHatchPartMachine::new)
             .tier(IV)
             .allRotation()

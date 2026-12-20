@@ -36,6 +36,9 @@ block:
     large_mana_pool: "Large Mana Pool"
     laureril_mana_pool: "Laureril Mana Pool"
     large_laureril_mana_pool: "Laureril Large Mana Pool"
+    fluix_mana_pool: "Fluix Mana Pool"
+    me_mana_interface: "ME Mana Interface"
+    creative_heat_source: "Creative Heat Source"
     standard_laureril_source_jar: "Laureril Source Jar"
     large_laureril_source_jar: "Laureril Large Source Jar"
     petal_apothecary: "Petal Apothecary Station"
@@ -178,6 +181,10 @@ gtoceum_core:
       "0": "Stores any amount of mana and keeps it when broken"
       "1": "Takes Botania mana and Ars Source, and fills mana and Source users next to it"
     stored_mana: "Stored mana: %s"
+    me_mana_interface:
+      "0": "Stores any amount of mana for an ME network, which uses it as both mana and Source"
+      "1": "Takes Botania mana and Ars Source, and fills mana and Source users next to it"
+      priority: "Storage priority"
     mana_station: "Runs on Botania mana instead of energy and does not overclock"
     elven_portal:
       "0": "Trades with the elves for the mana a portal takes. Batches above one stack need the Elf Exchange"
@@ -506,6 +513,8 @@ gtoceum_core:
     recorded: "Recorded %s"
     unavailable: "Check the team, active recipe, structure and data stick"
   machine:
+    creative_heat_source:
+      temperature: "Temperature (K)"
     stellar_forge:
       tooltip: "Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
     water_purification_plant:
@@ -822,6 +831,7 @@ item:
     greytech_terminal: "GreyTech™ Standard Issue Crafting Terminal"
     speed_card_ii: "Acceleration Card (II)"
     speed_card_iii: "Acceleration Card (III)"
+    mana_p2p_tunnel: "Mana P2P Tunnel"
     mana_storage_cell_1k: "1K Mana Storage Cell"
     mana_storage_cell_4k: "4K Mana Storage Cell"
     mana_storage_cell_16k: "16K Mana Storage Cell"

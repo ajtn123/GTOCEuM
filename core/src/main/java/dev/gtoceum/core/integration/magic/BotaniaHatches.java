@@ -11,9 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import velrondevs.botania.api.BotaniaCapabilities;
-import velrondevs.botania.api.mana.ManaCollector;
 import velrondevs.botania.api.mana.ManaPool;
-import velrondevs.botania.api.mana.ManaReceiver;
 
 /** Loaded only with Botania installed. Each machine uses the same port for its whole loaded lifetime. */
 public final class BotaniaHatches extends MachineTrait {
@@ -75,21 +73,10 @@ public final class BotaniaHatches extends MachineTrait {
             if (!getLevel().hasChunkAt(target)) continue;
             var receiver = getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, target, side.getOpposite());
             if (receiver == null || receiver.isFull() || !receiver.canReceiveManaFromBursts()) continue;
-            int moved = (int) mana.extract(space(receiver, target), false);
+            if (receiver instanceof BotaniaManaPort other && other.isOutputtingPower()) continue; // Not back and forth.
+            int moved = (int) mana.extract(ManaRoom.in(getLevel(), target, receiver), false);
             if (moved > 0) receiver.receiveMana(moved);
         }
-    }
-
-    /** The mana a receiver has room for, or 0 when it does not say. */
-    private long space(ManaReceiver receiver, BlockPos pos) {
-        if (receiver instanceof BotaniaManaPort other && other.isOutputtingPower()) return 0; // Not back and forth.
-        var spark = getLevel().getCapability(BotaniaCapabilities.SPARK_ATTACHABLE, pos, Direction.UP);
-        if (spark != null) return Math.max(0, spark.getAvailableSpaceForMana());
-        return switch (receiver) {
-            case ManaPool pool -> Math.max(0L, (long) pool.getMaxMana() - pool.getCurrentMana());
-            case ManaCollector collector -> Math.max(0L, (long) collector.getMaxMana() - collector.getCurrentMana());
-            default -> 0;
-        };
     }
 
     private void pushMana() {

@@ -52,6 +52,10 @@ public final class HeatNetworkTest {
         var source = place(helper, p.south(6), GTOMachines.ELECTRIC_HEATER.get().getBlock());
         var facing = hatch(helper, p.south(6).east());
         var turned = hatch(helper, p.south(6).west());
+        var creative = place(helper, p.south(3), GTOMachines.CREATIVE_HEAT_SOURCE.get().getBlock());
+        helper.setBlock(p.south(3).above(), dev.gtoceum.core.common.data.GTOBlocks.NORMAL_HEAT_PIPE.get());
+        var warmed = place(helper, p.south(3).above(2), GTOMachines.BOILER.get().getBlock());
+        creative.setTemperature(450);
         helper.onEachTick(() -> {
             heater.energyContainer.changeEnergy(640);
             source.energyContainer.changeEnergy(640);
@@ -76,6 +80,9 @@ public final class HeatNetworkTest {
             helper.assertTrue(facing.temperature() > 320 && turned.temperature() == -1,
                     "The modular hatch takes heat in through its front only " + facing.temperature() + "/" +
                             turned.temperature());
+            helper.assertTrue(creative.temperature() == 450 && warmed.temperature() >= 449,
+                    "The creative source heats to its set temperature and keeps it " + creative.temperature() + "/" +
+                            warmed.temperature());
             MachinePortTest.openWindow(helper, facing);
             helper.assertTrue(facing.install(new net.minecraft.world.item.ItemStack(GTOMachines.ELECTRIC_HEATER.asItem())) &&
                     facing.temperature() == 293 && facing.receive(1200, 2, 4) == 0, "A heater holds its own temperature");
