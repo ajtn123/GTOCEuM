@@ -17,7 +17,9 @@ The Saturn-ring feature, GTO-specific meteorite palettes, and UHV progression be
 
 Run `mods/ars-meteorites/gradlew.bat -p mods/ars-meteorites build` with the installed JDK 25. The local build discovers the sibling fork's Ars Nouveau JAR. Set `-Pars_nouveau_jar=<path>` to use a different 26.1.2 Ars Nouveau build.
 
-The pack check uses separate profiles under `local/meteorites-verification/pack`, with the packaged Meteorites JAR and the same Ars Nouveau GTO Edition build pinned by GTOCEuM at `f33a3c902`. [Ars GTO port](ars-nouveau-gto.md)
+Both default profiles include Ars Meteorites. The [pack settings](../CONFIGURATION.md#ars-meteorites) disable built-in integrations and keep data recipes enabled. With no special input the ritual uses [GTO's stone palette](../../core/src/main/resources/data/gtoceum_core/meteorite_recipes/stone.json), including GregTech iron and gold ores. Add obsidian for the bundled obsidian, basalt and blackstone mixture. Source Gems increase the radius.
+
+The earlier isolated ritual checks used profiles under `local/meteorites-verification/pack` with Ars Nouveau GTO Edition `f33a3c902`.
 
 The dedicated server registered the tablet recipe and loaded 23 meteorite formulas, including a fixture datapack and a fixture using GTOCore's programmatic registration path. GameTests exercised both modes. They checked an unfunded ritual waiting for Source, exact debits of 2,836 and 64 Source, the inner and outer block palettes, preserved bedrock, and the Dark Rift's brazier after terrain clearance.
 

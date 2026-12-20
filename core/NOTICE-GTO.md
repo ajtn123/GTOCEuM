@@ -4,6 +4,8 @@ GTOCEuM Core's own code is licensed under the MIT License (`../LICENSE`, `META-I
 
 ## GTOCore
 
+The stone meteorite in `data/gtoceum_core/meteorite_recipes/stone.json` adapts the default palette, weights and Source cost from GTOCore-Main `7c444ff6`, `com/gtocore/data/recipe/mod/MeteoriteRecipe.java`. It uses Ars Meteorites' data format and GregTech Modern ore IDs. The GTOCore license and required notice below apply.
+
 The mining affixes under `data/gtoceum_core/apotheosis/affixes` adapt the numerical tables from GTOCore-Main `a5e871ef`, `data/apotheosis/affixes/{ftbu,bedrock_ore,bedrock_fluid_ore}.json`. They use the installed rarity names, current StepFunction bounds and a shared Placebo serializer. The GTOCore license and required notice below apply.
 
 Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)

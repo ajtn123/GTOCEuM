@@ -69,7 +69,7 @@ The survival graph finds routes to the monitor, pattern terminal, tier II–V ca
 
 The pattern terminal changes the inputs advertised by AE2 pattern providers and GregTech pattern buffers on the same active grid. It leaves the encoded items intact. A crafting substitution must match the original recipe and output. For processing patterns, choose interchangeable inputs yourself. The terminal cannot verify what an external machine accepts. Remove the rule or disconnect the terminal to restore the original inputs.
 
-Keep [Better P2P](forks/better-p2p.md) in its optional multiplayer profile. Run `./dev.ps1 verify-logins --better-p2p` to test two independent pairs of tunnels. The default pack uses infinite channels and its core transfer routes work without the tunnel management card. Revisit default inclusion if multiplayer testing shows a need for the extra linking and renaming tools.
+[Better P2P](forks/better-p2p.md) ships on both sides. Its Advanced Memory Card links and names tunnels even with infinite channels. Core transfers still work without the card. Run `./dev.ps1 verify-logins` to test two independent pairs of tunnels.
 
 ## Linked networks
 

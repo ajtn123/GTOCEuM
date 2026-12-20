@@ -15,7 +15,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/** Compiled only by verify-logins --better-p2p. Use the card's normal serverbound packets. */
+/** Compiled only by verify-logins. Use the card's normal serverbound packets. */
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class BetterP2pClient {
     private static int ticks, linked;

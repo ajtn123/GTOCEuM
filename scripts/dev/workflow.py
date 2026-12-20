@@ -261,6 +261,10 @@ def verify(args):
     if report['problems']:
         diagnose.display(report)
     check_verification(report, xml, selected, pack)
+    if pack and selected in (None, 'datapack_reload'):
+        meteorites = [int(n) for n in re.findall(r'Ars Meteorites/\]: Loaded (\d+) meteorite recipes', text)]
+        if len(meteorites) < 2 or min(meteorites) < 2 or len(set(meteorites)) != 1:
+            raise ValueError(f'Expected stone and obsidian meteorites across pack reload, got {meteorites}')
     if not selected and not pack:
         check_jar()
     if pack and not selected:

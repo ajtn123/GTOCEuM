@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** The optional Better P2P clients each operate a distinct, powered pair of ME tunnels. */
+/** The Better P2P clients each operate a distinct, powered pair of ME tunnels. */
 final class TunnelPair {
     private final BlockPos pos;
     private final MEP2PTunnelPart input, output;

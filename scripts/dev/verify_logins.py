@@ -65,7 +65,6 @@ def wait_for(process, log, marker, timeout, clients=()):
 def main():
     parser = argparse.ArgumentParser(prog='dev.ps1 verify-logins')
     parser.add_argument('--1080p', dest='full_hd', action='store_true', help='Capture 1920×1080 at GUI scales 3 and 4')
-    parser.add_argument('--better-p2p', action='store_true', help='Test the optional local Better P2P JAR on both sides')
     parser.add_argument('--shader', type=Path, help='Use a local shader ZIP at default settings on GridEast only')
     flags = parser.parse_args()
     shader = flags.shader
@@ -77,15 +76,10 @@ def main():
                 parser.error('Missing shaders/ at the root of the shader pack')
     pastoral = tomllib.loads((ROOT / 'pack/resourcepacks/pastoral.pw.toml').read_text(encoding='utf-8'))['filename']
     full_hd = flags.full_hd
-    addon = None
-    if flags.better_p2p:
-        jars = [p for p in (ROOT / 'mods/betterp2p/build/libs').glob('betterp2p-*.jar')
-                if not p.name.endswith(('-sources.jar', '-javadoc.jar', '-raw.jar'))]
-        if len(jars) != 1:
-            raise ValueError('Build one Better P2P JAR in mods/betterp2p/build/libs first')
-        addon = jars[0]
-    prefix = 'login-better-p2p' if addon else 'login'
     profile = ROOT / 'local/pack-runs' / hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
+    cards = list((profile / 'client/mods').glob('betterp2p-*.jar'))
+    if len(cards) != 1 or not (profile / 'server/mods' / cards[0].name).is_file():
+        raise ValueError('Stage the pack with Better P2P on both sides using dev.ps1 verify-pack')
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
     if 'eula=true' not in eula.read_text().splitlines():
         raise ValueError('Missing development server EULA')
@@ -101,9 +95,7 @@ def main():
             for folder in ('mods', 'config'):
                 shutil.copytree(profile / kind / folder, work / folder)
             prepare_compat_packs(work, kind)
-            if addon:
-                shutil.copyfile(addon, work / 'mods' / addon.name)
-                args = [*args, f'-PbetterP2pTestJar={addon}']
+            args = [*args, f'-PbetterP2pTestJar={cards[0]}']
             if kind == 'server':
                 detector_chapter(work)
                 shutil.copyfile(eula, work / 'eula.txt')
@@ -133,7 +125,7 @@ def main():
                     'key_key.ae2.portable_item_cell:key.keyboard.f22\n'
                     'key_key.ae2.portable_fluid_cell:key.keyboard.f23\n'
                     'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nmaxFps:15\n')
-            log = LOGS / f'{prefix}-{name}.log'
+            log = LOGS / f'login-{name}.log'
             with log.open('wb') as out:
                 jobs.append(subprocess.Popen(GRADLE + ['run' + kind.capitalize(), f'-Pgame_run_root={work.parent}', *args],
                                              cwd=ROOT, stdout=out, stderr=subprocess.STDOUT))
@@ -156,10 +148,10 @@ def main():
                 process.wait(timeout=420)
 
         if any(job.returncode for job in jobs):
-            raise RuntimeError(f'A game process failed during shutdown. See local/dev/{prefix}-*.log')
+            raise RuntimeError(f'A game process failed during shutdown. See local/dev/login-*.log')
         evidence = log.read_text(encoding='utf-8', errors='replace')
-        if addon and evidence.count('Better P2P pair linked and named') != 2:
-            raise RuntimeError('Missing optional Better P2P link checks')
+        if evidence.count('Better P2P pair linked and named') != 2:
+            raise RuntimeError('Missing Better P2P link checks')
         if evidence.count('Mana bus, interface and processing pattern menus passed') != 2:
             raise RuntimeError('Both clients must set mana filters and encode a mana processing pattern')
         if evidence.count('ME detector consent checks passed') != 2:
@@ -187,9 +179,9 @@ def main():
                          'pattern-content', 'pattern-filtered', 'cable-interface', 'cable-amount',
                          'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor',
                          'mana-export', 'mana-interface', 'mana-processing', 'mana-encoded',
-                         *(('better-p2p',) if addon else ()), *(f'skin-{i}' for i in range(6))):
+                         'better-p2p', *(f'skin-{i}' for i in range(6))):
                 capture = root / name / 'client/screenshots' / f'{menu}.png'
-                suffix = ('-p2p' if addon and menu != 'better-p2p' else '') + ('-1080p' if full_hd else '')
+                suffix = '-1080p' if full_hd else ''
                 if shader and name == 'GridEast':
                     suffix += '-shader'
                 if full_hd:
@@ -198,7 +190,7 @@ def main():
                     if (width, height) != (1920, 1080):
                         raise RuntimeError(f'Expected 1920x1080, got {width}x{height} in {capture}')
                 shutil.copyfile(capture, LOGS / f'{name}-{menu}{suffix}.png')
-            output = LOGS / f'{prefix}-{name}.log'
+            output = LOGS / f'login-{name}.log'
             text = output.read_text(encoding='utf-8', errors='replace')
             if 'Survival and creative inventory screens passed' not in text:
                 raise RuntimeError(f'Missing player inventory checks in {output}')

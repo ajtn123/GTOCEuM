@@ -690,6 +690,8 @@ def verify(graph):
     base, completed = solve(graph)
     if {'scenario', 'external assumption'} & set(base.values()):
         raise ValueError('The survival check must start without grants')
+    require_keys('Better P2P card and Ars Meteorites tablet', [
+        'betterp2p:advanced_memory_card', 'arsmeteorites:ritual_conjure_meteorites'], base)
     require_keys('Normal material and salvage routes', [
         'autoclave/' + material + '_seed' for material in (
             'wide_bandgap_semiconductor_grade_diamond', 'boron_doped_diamond',

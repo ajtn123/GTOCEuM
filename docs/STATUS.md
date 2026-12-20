@@ -4,6 +4,8 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+Both pack profiles ship [Better P2P](forks/better-p2p.md) and [Ars Meteorites](forks/ars-meteorites.md). The survival audit reaches the Advanced Memory Card and Conjure Meteorites tablet. The stone and obsidian palettes survive reload. Two clients each linked and named an independent pair of ME tunnels on the stable server.
+
 Standalone core and both staged profiles passed 166 GameTests each. The stable and Stellaris 2.1 profiles retained 11,888 and 11,891 recipe IDs across reload. The [survival audit](survival-progression.md#remaining-core-recipe-routes) now requires all nine normal production routes. The [Eye of Harmony](core-port.md#eye-of-harmony) runs the loaded Overworld simulation with ME buffers and a formed storage array. The dedicated worlds on seeds 271828 and 314159 produced oxygen from natural water, mined lunar ore and passed factory restart checks. Both clients completed a [tier 1 round trip](survival-progression.md#first-moon-round-trip) at full health.
 
 The [survival route](survival-progression.md) separates fresh-world checks from the 19 production bills and the additional magic scenario. The normal-preset gameplay reviews cover [portable cells](portable-cells.md), [machine omissions](machine-coverage.md), [special items and blocks](item-coverage.md), [GregTech recipe parity](recipe-parity.md) and [team research](research-audit.md). The GreyTech chapter links five personal grants and one team research unlock. Two original [magic chapters](quest-integration.md) lead from the first flower to Alfheim. The rest of the quest book remains future work.

@@ -37,7 +37,7 @@ Compared with [GTOCore-Main 0.6.0 at a5e871ef](https://github.com/GregTech-Odyss
 | Patchouli, Balm, GeckoLib, ModernFix, Sodium and renderer fixes | Patchouli uses the current JEI recipe and usage keys. BetterF3 reads the moon phase at the camera. The clients verify book entries and GUI, held and dropped item models. The old Balm bakery, GeckoLib entity field and ModernFix item view are absent from these versions. See [client rendering](rendering.md) for shader checks. |
 | Ad Astra | Stellaris and Far Orbits provide travel, oxygen and planet progression. Old Ad Astra registration and overlay hooks do not apply. |
 | Removed or absent mods | Chisel, Construction Wands, Building Gadgets, More Red, Pipez, Biomes We’ve Gone, CorgiLib, Deeper and Darker, Flerovium and Jumbo Furnace are absent. Native item animations replace the Render Blender dependency. |
-| Ars Meteorites | The [separate test profile](forks/ars-meteorites.md) covers ritual behavior. The default staging manifest omits this mod. Upstream meteorite palettes reference Ad Astra and Deeper and Darker blocks that need replacements. |
+| [Ars Meteorites](forks/ars-meteorites.md) | Ships with the GTO stone meteorite and the add-on's obsidian recipe. Additional upstream palettes need replacements for Ad Astra and Deeper and Darker blocks. |
 | Other mod recipe classes | The upstream ComputerCraft, Super Factory Manager, Immersive Aircraft and Modular Routers recipe sets target mods outside this pack. |
 | Sophisticated Backpacks and Core | Removed. [AE2 portable cells](portable-cells.md) cover personal storage and multiblock supplies. Sophisticated Storage remains absent. |
 

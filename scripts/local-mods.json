@@ -29,6 +29,20 @@
         "replaces": "applied-energistics-2.pw.toml"
     },
     {
+        "name": "Better P2P",
+        "project": "mods/betterp2p",
+        "task": "jar",
+        "jar": "build/libs/betterp2p-*.jar",
+        "side": "both"
+    },
+    {
+        "name": "Ars Meteorites",
+        "project": "mods/ars-meteorites",
+        "task": "jar",
+        "jar": "build/libs/arsmeteorites-26.1.2-*.jar",
+        "side": "both"
+    },
+    {
         "name": "GTOCEuM Lib",
         "project": "lib",
         "task": "jar",

@@ -17,11 +17,13 @@ GTOCEuM targets Minecraft 26.1.2 and NeoForge 26.1.2.130. The default developmen
 | [GTOCEuM Core](core-port.md) and [Lib](../lib/README.md) | Core implements pack gameplay as a GregTech add-on. Lib provides shared utilities and synchronization. The private GTOLib dependency is replaced through public APIs and observable behavior. |
 | [GregTech Modern](forks/gregtech-modern-gto.md) | The GTO fork supplies machines, materials and pack-specific behavior. It bundles [ModularUI](forks/modularui.md) for machine screens. |
 | [Applied Energistics 2](forks/applied-energistics-2.md) | The GTO build replaces the [upstream packwiz pin](../pack/mods/applied-energistics-2.pw.toml) during staging. See [AE2 gameplay](core-ae.md) for storage, crafting, power and wireless access. |
+| [Better P2P](forks/better-p2p.md) | Combine an AE2 Memory Card and Network Tool to make the Advanced Memory Card for linking and naming tunnels. |
+| [Ars Meteorites](forks/ars-meteorites.md) | The Conjure Meteorites ritual uses the pack's stone palette or the add-on's obsidian formula. |
 | [ExtendedAE](../pack/mods/ex-pattern-provider.pw.toml) | The pack uses the published mod. Core handles provider returns and crafting lock release. See [AE2 add-on differences](ae-addons.md). |
 | [Ars Nouveau](forks/ars-nouveau-gto.md) | The GTO fork includes large Source jars and optional AE2 Source storage. |
 | [Stellaris](../pack/mods/stellaris.pw.toml) and [Far Orbits](forks/stellaris.md) | Replace Ad Astra and Rocketed. Far Orbits adds destinations. Core supplies [surveys, rocket drives and station progression](core-port.md#space-progression). |
 
-[Better P2P](forks/better-p2p.md) and [Ars Meteorites](forks/ars-meteorites.md) have separate test profiles. Neither ships in the default profiles. See [development commands](DEVELOPMENT.md) for rebuilding and staging.
+See [development commands](DEVELOPMENT.md) for rebuilding and staging.
 
 ## Published replacements
 

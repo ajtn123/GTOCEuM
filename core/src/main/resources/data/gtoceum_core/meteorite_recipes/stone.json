@@ -1,0 +1,22 @@
+{
+  "input": "minecraft:air",
+  "source": 1,
+  "model": 0,
+  "catalysts": "ars_nouveau:source_gem",
+  "meteorites": [
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:tuff",
+    "minecraft:cobblestone",
+    "minecraft:blackstone",
+    "minecraft:basalt",
+    "minecraft:calcite",
+    "minecraft:magma_block",
+    "gtceu:iron_ore",
+    "gtceu:gold_ore"
+  ],
+  "weights": [200, 180, 150, 150, 150, 120, 100, 80, 60, 40, 20, 5, 1]
+}
