@@ -31,9 +31,10 @@ def audit(graph, dev):
             sources['meteorite/' + path.stem] = dict(inputs=[[key] for key in needs],
                                                      outputs=sorted(set(recipe['meteorites'])))
     after, completed = solve(dict(graph, sources=sources))
-    if any(k.startswith('visit/stellaris') for k in after if k not in baseline):
-        raise ValueError('Ritual drops bypass a flight')
     changes = sorted(after.keys() - baseline.keys())
+    bypass = [k for k in changes if k.startswith(('visit/', 'research/', 'power/', 'elevator/'))]
+    if bypass:
+        raise ValueError(f'Grounded ritual drops bypass progression: {bypass}')
     print('Grounded palettes', sum(p.startswith('source/meteorite/') for p in completed))
     print('Additional reachable keys', len(changes))
     for prefix in ('visit/', 'research/', 'power/', 'elevator/', 'gtceu:moon_stone_', 'stellaris:moon_'):

@@ -4,6 +4,8 @@ Run `.\dev.ps1 status` for counts and `.\dev.ps1 port-diff HEAD` for local chang
 
 ## Current checkpoint
 
+The [balance audit](balance-review.md#meteorites-and-material-loops) now checks snow block consumption and grounded meteorite unlocks. Both profiles pass 166 GameTests and 24 factory checkpoints. Requiring full snow blocks in GregTech removed 12 material loops. The remaining 34 include renewable ice, crops and magic conversions. The [fuel model](factory-audit.md#sustained-load) now includes RP-1 distillation and oxygen processing. The Mana Infuser fuel discount remains an explicit balance choice.
+
 [Magic progression](magic-progression.md#upper-hatches-and-source-gems) now includes every Mana and Source hatch tier through OpV, the Mana Beam Assembler, pulse maintenance, the Experience Obelisk, the Village Trading Station and two foods. The Source Gem loop is closed. The survival graph reads native Enchanting Apparatus recipes and includes their pedestal, reagent and Source requirements.
 
 The [behavior audit](behavior-audit.md) links machine decisions, item interactions and pre-unlock research checks. The [extended factory run](factory-audit.md#sustained-load) covers a 12,000-tick optical network, eight paid Eye of Harmony batches and a separate 128-batch supply model. The [meteorite review](balance-review.md#meteorites-and-material-loops) records which materials can appear before landing.

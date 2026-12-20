@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
-from cycles import cycles
+from cycles import cycles, material_gains
 from discoveries import audit
 from harmony import line
 
@@ -14,6 +14,27 @@ def graph(*pairs):
 
 
 class CyclesTest(unittest.TestCase):
+    def test_mixed_balance_includes_container_returns_and_scales_batches(self):
+        data = graph('ab', 'ba')
+        data['recipes'][0]['inputs'].append(['c'])
+        data['recipes'][1]['outputs'].extend(['c', 'extra'])
+        data['coproducts'] = {'ba': {'a': 2, 'c': 2, 'extra': 1}}
+        data['quantities']['ba'] = [2]
+        self.assertEqual(material_gains(data, {'ab', 'ba'}),
+                         [dict(jobs={'ab': 2, 'ba': 1}, surplus={'extra': 1})])
+        self.assertEqual(material_gains(data, {'ab'}), [])
+        data['coproducts']['ba']['c'] = 1
+        self.assertEqual(material_gains(data, {'ab', 'ba'}), [])
+
+    def test_mixed_balance_rejects_ambiguous_and_chance_outputs(self):
+        data = graph('aa')
+        data['craftingYields']['aa'] = 2
+        data['recipes'][0]['inputs'][0].append('b')
+        self.assertEqual(material_gains(data, {'aa'}), [])
+        data['requirements']['aa'] = dict(inputs=[dict(choices=['a'], quantity=1, chance=100)],
+                                        outputs=[dict(choices=['a'], quantity=2, chance=90, maxChance=100)])
+        self.assertEqual(material_gains(data, {'aa'}), [])
+
     def test_long_loop_counted_once(self):
         data = graph('ab', 'bc', 'ca')
         data['craftingYields'].update(ab=2, bc=2)

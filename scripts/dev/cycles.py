@@ -6,6 +6,49 @@ from fractions import Fraction
 from progression import quantities
 
 
+def material_gains(graph, completed):
+    """Find one- or two-job mixes that restore all inputs and leave a surplus."""
+    producers = defaultdict(list)
+    jobs = {}
+    gains = []
+    for edge in graph['recipes']:
+        path = edge['path']
+        if path not in completed:
+            continue
+        net, inputs = quantities(graph, edge, False)
+        costs = [e for e in inputs if e['chance']]
+        if not costs or any(len(e['choices']) != 1 or e['quantity'] <= 0 for e in costs):
+            continue
+        for entry in costs:
+            net[entry['choices'][0]] -= entry['quantity']
+        if not +net:
+            continue
+        if not -net:
+            gains.append(dict(jobs={path: 1}, surplus=+net))
+            continue
+        jobs[path] = net
+        for key in +net:
+            producers[key].append(path)
+
+    for first, a in jobs.items():
+        # Every deficit must be covered by the partner. Start with the rarest.
+        key = min(-a, key=lambda k: len(producers[k]))
+        for second in producers[key]:
+            if first >= second:
+                continue
+            b = jobs[second]
+            if any(b[k] <= 0 for k in -a) or any(a[k] <= 0 for k in -b):
+                continue
+            # Minimal second/first ratio that replaces everything the first job
+            # consumes. Increasing it can only worsen a deficit of the second.
+            ratio = max(Fraction(cost, b[k]) for k, cost in (-a).items())
+            x, y = ratio.denominator, ratio.numerator
+            net = Counter({k: x * a[k] + y * b[k] for k in a.keys() | b.keys()})
+            if +net and not -net:
+                gains.append(dict(jobs={first: x, second: y}, surplus=+net))
+    return sorted(gains, key=lambda g: tuple(g['jobs']))
+
+
 def cycles(graph, completed=None, limit=8):
     # Keep the best deterministic yield for each directed exchange. A weaker
     # parallel recipe cannot reveal a gain the stronger edge would miss.

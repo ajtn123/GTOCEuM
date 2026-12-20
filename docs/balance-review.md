@@ -59,12 +59,27 @@ These ratios compare the stable profile's selected routes. They include changes 
 
 Run `./dev.ps1 audit-balance --replay` after `./dev.ps1 verify-pack`. Add `--stellaris-dev` to both commands for the development profile. Reports are saved to `local/dev/balance.json` and `local/dev/balance-dev.json`. The audit removes individual sources and locks research nodes in memory. Replay additionally runs the [factory simulator](factory-audit.md) against the actual pack export.
 
-The [audit](../scripts/dev/balance.py) also screens reversible pairs with exactly one consumed input group and a single deterministic output in each direction. It found no net-positive pair. Longer loops, input combinations, item components, unmodeled loot or trades, byproducts and machine-specific modifiers remain outside that result. Removing a graph edge tests dependencies, not the behavior of a modified pack in a live world.
+The [audit](../scripts/dev/balance.py) checks the two snow inputs, runs the grounded meteorite test and records three overlapping screens. The reversible single-input, single-output check found no profitable pair. The other two screens below account for longer paths or multiple ingredients. Removing a graph edge tests dependencies. A live world can also provide component variants, drops, trades and machine modifiers outside the graph.
 
 ## Meteorites and material loops
 
 Run `python scripts/dev/meteorite_audit.py` and `python scripts/dev/cycles.py` after a full pack export. Add `--stellaris-dev` for the second profile.
 
-Removing every flight leaves 41 core ritual selectors reachable on stable and 43 on development, including the default stone formula. The test assumes access to Source after obtaining the jar, brazier and tablet, and credits each possible block even if collecting it normally requires Silk Touch. This adds at most 318 and 370 graph keys respectively. Both profiles expose 21 lunar ore blocks through the EV robot arm palette. Neither gains a visit, research unlock, power tier or elevator stage. Keep the upstream selector rule pending a decision on whether planet ores should require a survey first. The catalyst controls radius only.
+Removing every flight leaves 41 core ritual selectors reachable on stable and 43 on development, including the default stone formula. The test assumes access to Source after obtaining the jar, brazier and tablet, and credits each possible block even if collecting it normally requires Silk Touch. This adds at most 318 and 370 graph keys respectively. Both profiles expose 21 lunar ore blocks through the EV robot arm palette. Keep the upstream selector rule and the optional Moon. The audit now fails if these drops grant a new visit, research unlock, power tier or elevator stage. The catalyst controls radius only.
 
-The eight-step scan now finds 46 positive material loops. Twenty-five involve water, snow or ice processing. Twenty-one are single-job multipliers including mana conversions and enchanted echo shards. The Source Gem loop is fixed. Packing, unpacking and hammering use nine gems per block. Imbuing an amethyst block yields four loose gems. The scan counts deterministic material gains and does not subtract EU, mana, experience, machine wear or transport. It collapses repeated inputs, skips ambiguous ingredients, ignores reusable catalysts and keeps the highest-yield edge per pair. Mixed consumed materials need separate analysis.
+GregTech used to extract 1,000 mB of water or compress one ice block from a single snow layer. Crafting three snow blocks yields six layers, and the cutter produces twelve per block. Both machines and the material registry now use a full snow block. The Source Gem fix also remains in place. Packing, unpacking and hammering use nine gems per block. Imbuing an amethyst block yields four loose gems.
+
+The eight-step scan fell from 46 to 34 cycles. It keeps the best yield per directed exchange, so equivalent recipes collapse into one path.
+
+| Count | Route | Decision |
+| ---: | --- | --- |
+| 12 | Pure Daisy converts ice to packed ice and then blue ice. Macerating returns 9 or 81 dust. | Keep the renewable ice route. Recheck if a scarce byproduct is added. |
+| 1 | Greenhouse sugar cane, maceration and electrolysis return four times the irrigation water. | Keep crop production. Water is already renewable. |
+| 20 | Mana conversions double one ingredient using a catalyst. | Retain the upstream conversions. Fuel has a separate tradeoff below. |
+| 1 | Apothic Enchanting turns one echo shard into four. | Keep infusion. A first shard is still required. |
+
+The separate material balance scan adds repeated inputs and guaranteed byproducts, then solves for whole batches of up to two jobs that restore every consumed material and leave a surplus. It finds 65 candidates. Sixty are native, station and industrial versions of the same 20 mana conversions, one is echo infusion and four return containers. The latter use two Source recipes to fill honey bottles or two mana routes to fill Gjallar Horns. Extraction returns the container and 250 mB per fill. Keep these four production paths.
+
+**Fuel tradeoff.** The [Mana Infuser](../core/src/main/java/dev/gtoceum/core/data/recipe/magic/BotaniaRecipes.java) spends 4 mana/t for 20 ticks to duplicate either coal or a blaze rod. A native Endoflame runs for half the furnace burn time and yields 3 mana every two ticks. Even a 108-tick fuel can repay the 80 mana before transport losses. Recycling one output can therefore sustain this setup. The station charges 2,100 and 2,000 mana respectively. Retain upstream industrial discounts for now. Matching just those two Infuser charges to the station would remove the simple Endoflame feedback route. Other generators would need separate checks.
+
+Both scans skip ambiguous consumed ingredients and exclude reusable tools. They count materials without pricing EU, mana, experience, wear or transport. The mixed scan treats chance inputs as fully consumed and credits only guaranteed outputs. Longer mixed loops and real automation losses remain outside these results.

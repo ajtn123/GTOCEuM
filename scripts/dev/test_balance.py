@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
-from balance import alternatives, exchanges, locked_graph, without
+from balance import alternatives, check_snow, exchanges, locked_graph, without
 from survival import direct_wire_jobs, solve
 
 
@@ -14,6 +14,17 @@ def graph():
 
 
 class BalanceTest(unittest.TestCase):
+    def test_snow_layers_cannot_replace_blocks(self):
+        data = dict(requirements={path: dict(inputs=[dict(choices=['minecraft:snow_block'], quantity=1, chance=1)])
+                                 for path in ('gtceu:extractor/snow_block_extraction', 'gtceu:compressor/ice_from_snow')})
+        check_snow(data)
+        for recipe in data['requirements'].values():
+            choices = recipe['inputs'][0]['choices']
+            choices.append('minecraft:snow')
+            with self.assertRaises(ValueError):
+                check_snow(data)
+            choices.pop()
+
     def test_alternative_cannot_bootstrap_itself(self):
         data = graph()
         _, done = solve(data)

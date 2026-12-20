@@ -73,5 +73,16 @@ Run `python scripts/dev/harmony.py` after a full pack check. Add `--stellaris-de
 | Helium from drilling | 1,024,000,000 | 7 | 0 |
 | Cosmic Element from the MK3 probe | 1,024,000 | 11 | 181 ticks |
 | Rocket fuel from mixing, shared by both drill groups | 12,288,000 | 106 | 0 |
+| RP-1 from kerosene | 12,288,000 | 4,222 | 13 ticks |
+| Liquid oxygen | 12,288,000 | 1,583 | 237 ticks |
+| Kerosene | 24,576,000 | 3,958 | 27 ticks |
+| High-pressure oxygen | 12,288,000 | 2,639 | 384 ticks |
 
-Each stage has one delivery period of lead time. Start the fuel mixer stage one period before drilling. The probe line needs another 181 ticks to finish whole jobs on time. It carries 8,000 mB after 128 batches. The Eye averages 11,331,520,796,280 EU/t over processing time. Its startup payment still needs buffering. The modeled feed lines add 12,173,072,441 EU/t. RP-1 and liquid oxygen production, transfer limits, drone manufacture and generator construction are outside the model. Test a complete player-built line before changing fuel costs.
+Each stage gets one delivery period of lead time plus the listed head start. Work backwards from the drilling deadline through mixing, distillation and compression. The probe line carries 8,000 mB after 128 batches. The Eye averages 11,331,520,796,280 EU/t over processing time and still needs a startup buffer. The eight feed stages add 12,177,409,847 EU/t. Each batch also requires 49,152,000 mB of coal tar, 245,760 coke dust and 12,288,000 mB of oxygen at the model boundary.
+
+The 106 mixers are a small part of the total. The RP-1 distillery makes only 25 mB every 16 ticks. Two alternatives deserve comparison before changing costs.
+
+- Direct fuel refining at 6,300 K takes 1,979 base lanes and skips the kerosene and liquid oxygen lines. It needs carbon dust, coal gas and oxygen.
+- Regular rocket fuel takes ten drill lanes per gas and 220 mixer lanes. This supplies 20,480,000 mB per batch from oxygen and dimethylhydrazine.
+
+These alternatives have different input costs. Their upstream supplies, transfer limits, drone manufacture, actual parallelism and generator construction still need a player-built test. Keep the current recipes until that comparison.

@@ -5,7 +5,9 @@ from collections import defaultdict
 from fractions import Fraction
 import json
 
+from cycles import cycles, material_gains
 from progression import CORE, ROOT, quantities
+from meteorite_audit import audit as meteorite_changes
 from survival import GT, build, coverage, solve
 
 
@@ -156,14 +158,25 @@ def exchanges(graph, completed):
     return pairs
 
 
-def audit(graph):
+def check_snow(graph):
+    for path in ('gtceu:extractor/snow_block_extraction', 'gtceu:compressor/ice_from_snow'):
+        inputs = graph['requirements'][path]['inputs']
+        if [(i['choices'], i['quantity']) for i in inputs if i['chance']] != [(['minecraft:snow_block'], 1)]:
+            raise ValueError(f'{path} must consume one full snow block')
+
+
+def audit(graph, dev=False):
+    check_snow(graph)
     base, completed = solve(graph)
     research = audit_research(graph, completed)
     space = space_checks(graph)
     for node, result in space.items():
         if result['available']:
             raise ValueError(f"Recipes available without {node}: {result['available']}")
+    loops = [dict(steps=path, ratio=str(ratio)) for path, ratio in cycles(graph, completed)]
     return dict(baseline=coverage(graph, base, completed), controls=cuts(graph, base),
+                loops=loops, materialGains=material_gains(graph, completed),
+                groundedMeteoriteChanges=meteorite_changes(graph, dev),
                 recipes=recipe_checks(graph), research=research, space=space, gains=exchanges(graph, completed))
 
 
@@ -174,12 +187,13 @@ if __name__ == '__main__':
     args = parser.parse_args()
     dev = args.stellaris_dev
     graph = build(dev)
-    report = audit(graph)
+    report = audit(graph, dev)
     output = ROOT / 'local/dev' / ('balance-dev.json' if dev else 'balance.json')
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
     print(output)
     print('Positive two-recipe exchanges:', len(report['gains']))
+    print('Positive cycles:', len(report['loops']), 'material gain candidates:', len(report['materialGains']))
     if args.replay:
         from factory import simulate
         rows = simulate(graph)
