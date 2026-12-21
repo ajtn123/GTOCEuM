@@ -2,6 +2,7 @@
 package dev.gtoceum.core.common.machine.game;
 
 import brachy.modularui.api.widget.IGuiAction;
+import brachy.modularui.api.value.ISyncOrValue;
 import brachy.modularui.api.widget.Interactable;
 import brachy.modularui.screen.viewport.ModularGuiContext;
 import brachy.modularui.theme.WidgetThemeEntry;
@@ -73,6 +74,8 @@ public final class GameWindow extends Widget<GameWindow> implements Interactable
         setSyncOrValue(link);
         listenGuiAction((IGuiAction.KeyPressed) (context, modifiers) -> isValid() && screen().key(context.getLastKeyCode()));
     }
+
+    @Override public boolean isValidSyncOrValue(@NotNull ISyncOrValue value) { return value instanceof Link; }
 
     private GameScreen screen() {
         if (screen == null) screen = new GameScreen(this);

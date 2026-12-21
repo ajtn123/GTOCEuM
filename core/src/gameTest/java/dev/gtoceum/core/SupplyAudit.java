@@ -275,6 +275,9 @@ final class SupplyAudit {
                             Set.of("fluid/gtoceum_core:" + state + "_sodium_potassium")));
             }
         }
+        // The bank issues membership cards when it is used.
+        cycles.add(new Edge("use/palm_sized_bank", List.of(Set.of("gtoceum_core:palm_sized_bank")),
+                Set.of("gtoceum_core:greg_membership_card")));
         int loadedRecipes = edges.size();
         edges.addAll(cycles);
         var pending = new ArrayList<>(edges);

@@ -47,7 +47,7 @@ import java.util.List;
 /** Trades for the customer whose membership card is inside. A higher tier holds more goods. */
 public final class TradingStationMachine extends MetaMachine
         implements IMuiMachine, IGridConnectedMachine, GameWindow.Host {
-    private static final int WIDTH = 278, SHOPS = 126, GOODS_WIDTH = 41, REFRESH_TICKS = 100;
+    private static final int WIDTH = 278, SHOPS = 110, GOODS_WIDTH = 41, REFRESH_TICKS = 100;
 
     @SaveField private final CustomItemStackHandler input;
     @SaveField private final CustomItemStackHandler output;

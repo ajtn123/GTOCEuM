@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
+import com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory;
 import com.gregtechceu.gtceu.common.blockentity.OpticalPipeBlockEntity;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
@@ -203,6 +204,10 @@ public final class TradeTest {
         helper.assertTrue(station.card().insertItem(0, card(owner, friend), false).isEmpty(), "The card fits");
         helper.assertTrue(station.context(friend) != null && station.context(stranger) == null, "Only players on the card may trade");
         var context = station.context(owner);
+
+        MachineUIFactory.INSTANCE.open(owner, station);
+        helper.assertTrue(owner.containerMenu != owner.inventoryMenu, "The station opens its window");
+        owner.doCloseContainer();
 
         // Every page can be sent and read back.
         var view = new GameWindow.View(owner);

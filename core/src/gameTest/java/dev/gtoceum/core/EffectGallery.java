@@ -174,9 +174,12 @@ public final class EffectGallery {
             }
             work(machine);
             boolean window = shot.name.startsWith("window_");
-            if (window) serve(mc, settled == 20, shot.name.equals("window_bank"));
-            if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
-            else if (mc.screen != null) mc.setScreen(null);
+            if (window) {
+                // The client has to know the bank before it opens.
+                if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());
+                serve(mc, settled == 20, shot.name.equals("window_bank"));
+                if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
+            } else if (mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
                     !mc.levelRenderer.hasRenderedAllSections()) {
@@ -239,12 +242,16 @@ public final class EffectGallery {
                 station.output().setStackInSlot(0, ArcadeItems.COKE[GTValues.LV].asStack(5));
             }
             if (open && bank) {
-                var stack = ArcadeItems.PALM_SIZED_BANK.asStack();
-                player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-                stack.use(server.overworld(), player, InteractionHand.MAIN_HAND);
+                player.getMainHandItem().use(server.overworld(), player, InteractionHand.MAIN_HAND);
             } else if (open) com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE.open(
                     server.getPlayerList().getPlayer(id), (com.gregtechceu.gtceu.api.machine.feature.IMuiMachine) machine);
         });
+    }
+
+    private static void hold(Minecraft mc, ItemStack stack) {
+        var server = mc.getSingleplayerServer();
+        var id = mc.player.getUUID();
+        server.execute(() -> server.getPlayerList().getPlayer(id).setItemInHand(InteractionHand.MAIN_HAND, stack));
     }
 
     private static GameWindow window(Screen screen) {

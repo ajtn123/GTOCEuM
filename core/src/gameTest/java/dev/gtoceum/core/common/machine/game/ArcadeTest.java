@@ -3,6 +3,7 @@ package dev.gtoceum.core.common.machine.game;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.common.data.ArcadeItems;
@@ -135,6 +136,11 @@ public final class ArcadeTest {
         // Every tab of every machine can be sent and read back.
         for (var entry : ArcadeMachines.ALL) {
             GameMachine machine = place(helper, entry, new BlockPos(1, 2, 1));
+            // A player can open one window in a tick.
+            var visitor = player(helper);
+            MachineUIFactory.INSTANCE.open(visitor, machine);
+            helper.assertTrue(visitor.containerMenu != visitor.inventoryMenu, entry.getId() + " opens no window");
+            visitor.doCloseContainer();
             var view = open(machine, player);
             for (view.tab = 0; view.tab < machine.tabs().size(); view.tab++) {
                 var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
