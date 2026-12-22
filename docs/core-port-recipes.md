@@ -7,7 +7,7 @@ The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic
 The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.
 `ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical Mechanical Casings, because only JSON can name enchanted books.
 
-227 recipes and 224 other statements are left out, by what they are missing:
+221 recipes and 224 other statements are left out, by what they are missing:
 
 ## native Botania and Ars Nouveau recipes stay as the mods ship them
 
@@ -21,7 +21,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/Greenhouse.java`: `add("farmersrespite", "black_tea_leaves", null, 8);`; `add("farmersrespite", "yellow_tea_leaves", null, 8);`; `add("farmersrespite", "green_tea_leaves", null, 8);`; `add("farmersrespite", "coffee_berries", "coffee_beans", 8);`
 - `classified/Packer.java`: `recipe coffee_beans_sack`; `recipe black_tea_leaves_sack`; `recipe yellow_tea_leaves_sack`; `recipe green_tea_leaves_sack`
 - `generated/DyeRecipes.java`: `recipe farmersrespite_red_dye`
-- `processing/ColaRecipes.java`: `recipe gto_overseer_coke_ + tier`
 
 ## mod ad_astra, not in the pack
 
@@ -36,7 +35,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/RocketAssembler.java`: `recipe tier_6_rocket`; `recipe tier_5_rocket`; `recipe tier_4_rocket`; `recipe tier_3_rocket`; `recipe tier_2_rocket`; `recipe tier_1_rocket`
 - `classified/Vanilla.java`: `recipe gas_tank`
 - `misc/SpaceStationRecipes.java`: `filters.add(RLUtils.ad("space_station/mercury_orbit_space_station"));`; `filters.add(RLUtils.ad("space_station/venus_orbit_space_station"));`; `filters.add(RLUtils.ad("space_station/mars_orbit_space_station"));`; `filters.add(RLUtils.ad("space_station/moon_orbit_space_station"));`; `filters.add(RLUtils.ad("space_station/earth_orbit_space_station"));`
-- `processing/ColaRecipes.java`: `recipe gto_exclusive_cola_lactic_acid`
 - `research/ScanningRecipes.java`: `DataScanningManager.registerDataScanning("ad_astra:tier_4_rocket", ResearchPoints.of(ResearchTag.INT`; `DataScanningManager.registerDataScanning("ad_astra:tier_3_rocket", ResearchPoints.of(ResearchTag.INT`; `DataScanningManager.registerDataScanning("ad_astra:tier_2_rocket", ResearchPoints.of(ResearchTag.INT`; `DataScanningManager.registerDataScanning("ad_astra:tier_1_rocket", ResearchPoints.of(ResearchTag.INT`
 
 ## package GTOOrganItems does not exist
@@ -62,6 +60,11 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/BotaniaRecipes.java`: `ElfExchangeRecipe("colorful_mystical_flower", new ItemStack(CoreRecipes.modItem("botania:fertilizer"`; `ElfExchangeRecipe("elementium_quartz", new ItemStack(CoreRecipes.modItem("botania:quartz_mana"), 8),`; `ElfExchangeRecipe("dragonstone_block", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem_blo`; `ElfExchangeRecipe("dragonstone", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem"), 4), ne`; `ElfExchangeRecipe("pixie_dust", new ItemStack(CoreRecipes.modItem("botania:mana_pearl"), 4), new Ite`; `ElfExchangeRecipe("elementium_block", new ItemStack(CoreRecipes.modItem("botania:manasteel_block"), `; `ElfExchangeRecipe("elementium", new ItemStack(CoreRecipes.modItem("botania:manasteel_ingot"), 8), ne`; `ElfExchangeRecipe("dreamwood", new ItemStack(CoreRecipes.modItem("botania:livingwood"), 4), new Item`; `ElfExchangeRecipe("dreamwood_log", new ItemStack(CoreRecipes.modItem("botania:livingwood_log"), 4), `; `ElfExchangeRecipe("elf_glass", new ItemStack(CoreRecipes.modItem("botania:mana_glass"), 4), new Item`; `ElfExchangeRecipe("elf_quartz", new ItemStack(Items.QUARTZ, 4), new ItemStack(CoreRecipes.modItem("b`
 
+## mod gtmthings, not in the pack
+
+- `GTMTRecipe.java`: `recipe wireless_energy_terminal`; `recipe wireless_fluid_transfer_cover`; `recipe wireless_item_transfer_cover`; `recipe virtual_fluid_provider`; `recipe virtual_item_provider`; `recipe virtual_ingredient_provider`
+- `classified/Vanilla.java`: `recipe time_twister`; `recipe time_twister`; `recipe time_twister`; `recipe creative_laser_hatch`
+
 ## package MonitorRegistries does not exist
 
 - `OrganRecipes.java`: `recipe mind_implant`
@@ -82,10 +85,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/Vanilla.java`: `if (Mods.FARMERSDELIGHT.isLoaded()) {...}`; `recipe automatic_chisel`
 - `generated/DyeRecipes.java`: `if (Mods.BIOMESWEVEGONE.isLoaded()) {...}`
 - `generated/WoodRecipes.java`: `if (Mods.BIOMESWEVEGONE.isLoaded()) {...}`; `if (Mods.BIOMESOPLENTY.isLoaded()) {...}`; `if (Mods.BIOMESWEVEGONE.isLoaded()) {...}`; `if (Mods.BIOMESOPLENTY.isLoaded()) {...}`
-
-## package CustomItems does not exist
-
-- `GTMTRecipe.java`: `recipe wireless_energy_terminal`; `recipe wireless_fluid_transfer_cover`; `recipe wireless_item_transfer_cover`; `recipe virtual_fluid_provider`; `recipe virtual_item_provider`; `recipe virtual_ingredient_provider`
 
 ## use the Mana Beam Assembler or GregTech assemblers for these parts
 
@@ -121,10 +120,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 - `classified/Incubator.java`: `recipe barnarda_c_log_from_echo`
 - `classified/RarityForge.java`: `recipe ancient_material`
 - `generated/WoodRecipes.java`: `add("deeperdarker", "echo", "sculk_gleam");`
-
-## mod gtmthings, not in the pack
-
-- `classified/Vanilla.java`: `recipe time_twister`; `recipe time_twister`; `recipe time_twister`; `recipe creative_laser_hatch`
 
 ## package CraftingComponents does not exist
 
@@ -204,16 +199,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `magic/ArsNouveauRecipes.java`: `recipe large_laureril_source_jar`; `recipe large_laureril_source_jar`
 
-## MAGNETIZED_ENCHANTED_GOLDEN_APPLE (variable)
-
-- `classified/Polarizer.java`: `recipe magnetized_enchanted_golden_apple`
-- `processing/ColaRecipes.java`: `recipe malic_acid_dust`
-
-## MAGNETIZED_GOLDEN_APPLE (variable)
-
-- `classified/Polarizer.java`: `recipe magnetized_golden_apple`
-- `processing/ColaRecipes.java`: `recipe malic_acid_d4ust`
-
 ## ME_DISK_STORAGE (variable)
 
 - `MachineRecipe.java`: `recipe me_disk_storage`
@@ -237,10 +222,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `classified/ArcGenerator.java`: `recipe ice_shard`
 - `classified/Assembler.java`: `recipe rocket_nose_cone`
-
-## AE_MANA_INTERFACE (variable)
-
-- `magic/MagicRecipesA.java`: `recipe me_mana_interface`
 
 ## AREA_DESTRUCTION_TOOLS (variable)
 
@@ -305,6 +286,14 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## LARGE_FORMING (variable)
 
 - `MachineRecipe.java`: `recipe large_forming`
+
+## MAGNETIZED_ENCHANTED_GOLDEN_APPLE (variable)
+
+- `classified/Polarizer.java`: `recipe magnetized_enchanted_golden_apple`
+
+## MAGNETIZED_GOLDEN_APPLE (variable)
+
+- `classified/Polarizer.java`: `recipe magnetized_golden_apple`
 
 ## MAGNETIZED_GOLDEN_CARROT (variable)
 
@@ -493,10 +482,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## UtilityClass (class)
 
 - `MEHatchRecipes.java`: `recipe me_import_bus, me_import_hatch, me_export_bus, me_export_hatch, me_stocking_import_bus, me_stocking_import_hatch, me_muffler_hatch, huge_item_import_bus, me_export_buffer, me_tag_filter_stock_bus_part_machine, me_tag_filter_stock_hatch_part_machine, me_tag_filter_input_bus_part_machine, me_tag_filter_input_hatch_part_machine, me_requestable_input_bus_machine, me_requestable_input_hatch_machine, me_input_buffer_part_machine, intelligent_scanning_me_proxy, me_pattern_buffer, me_pattern_buffer_proxy, me_catalyst_pattern_buffer, me_extend_pattern_buffer, me_extend_pattern_buffer_ultra, me_craft_pattern_part_machine, me_wildcard_pattern_buffer_uhv, me_wildcard_pattern_buffer_zpm, me_wildcard_pattern_buffer_easy, me_simple_pattern_buffer`
-
-## VIRTUAL_COIN_MINER (variable)
-
-- `classified/AssemblyLineA.java`: `recipe virtual_coin_miner`
 
 ## WARDEN_QUARKTECH_BOOTS (variable)
 

@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 4 recipes and 2 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 2 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.processing;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;

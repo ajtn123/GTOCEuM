@@ -74,6 +74,13 @@ ENTRY_POINTS = ['OpticalRecipe', 'research.ResearchRecipes', 'misc.ComponentReci
                 'magic.AlchemyRecipes', 'magic.BotaniaRecipes', 'magic.ArsNouveauRecipes', 'magic.MagicRecipesA',
                 'magic.MagicRecipesB']
 # Keep unadapted references away from standalone core and distinguish optional pack mods in the report.
+# Recipes that common/recipe/TradeRecipes writes by hand. The drinks use plain golden apples, regular apple cider and
+# Far Orbits cheese, and the Virtual Coin Miner is defined in ArcadeMachines.
+HAND_PORTED = {
+    'processing/ColaRecipes.java': ['malic_acid_dust', 'malic_acid_d4ust', 'gto_exclusive_cola_lactic_acid',
+                                    'gto_overseer_coke_'],
+    'classified/AssemblyLineA.java': ['virtual_coin_miner'],
+}
 PACK_INTEGRATIONS = {'apotheosis', 'botania', 'ars_nouveau', 'ae2wtlib'}
 GUARDED_MODS = {'ad_astra', 'ad_astra_rocketed', 'botania', 'mythicbotany', 'extrabotany', 'ars_nouveau',
                'farmersrespite', 'sophisticatedbackpacks', 'sophisticatedstorage', 'computercraft',
@@ -1260,7 +1267,13 @@ def fix(text, offset, message):
     return None
 
 
+# GTMThings is not in the pack. Its covers, virtual providers and terminal are left out with it.
+ABSENT_PACKAGES = {'CustomItems': 'mod gtmthings, not in the pack'}
+
+
 def reason(message):
+    if (m := re.fullmatch(r'package (\w+) does not exist', message)) and m[1] in ABSENT_PACKAGES:
+        return ABSENT_PACKAGES[m[1]]
     if (m := re.search(r'symbol:\s+(\w+) (\S+)', message)):
         return f'{m.group(2)} ({m.group(1)})'
     return message
@@ -1794,6 +1807,12 @@ def main():
                 raise ValueError(f'Review the {guarded[p.source]} recipe')
             p.remove([spans[0][0]], [None])
             p.removed.pop()  # Registered by StarterMagicRecipes.
+        for name in HAND_PORTED.get(p.source, ()):
+            spans = port_magic.spans(p.text, [(re.escape(name), None)], set())
+            if len(spans) != 1:
+                raise ValueError(f'Review the hand-ported recipe {name} in {p.source}')
+            p.remove([spans[0][0]], [None])
+            p.removed.pop()  # Registered by common/recipe/TradeRecipes.
         remove_absent_mods(p)
     laureril = Ported(LAURERIL, laureril_recipes())
     ported.append(laureril)  # Already guarded with runtime registry checks for the three magic mods.
