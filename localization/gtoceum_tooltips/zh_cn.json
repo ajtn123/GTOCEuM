@@ -512,6 +512,7 @@
   "gtoceum_tooltips.leap_forward_one_blast_furnace.1": "我们走在大路上！",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.2": "结构的高度决定了基础并行数量",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.3": "每层提供 2 并行",
+  "gtoceum_tooltips.leap_forward_one_blast_furnace.4": "每 500K 温度为配方提供 1× 并行乘数",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.5": "随着配方运行，温度升高，空闲时则会降低",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.6": "下次配方的耗时乘以 (400 / 温度)",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.7": "运行时，烟囱内部会对生物造成致命高温伤害！",

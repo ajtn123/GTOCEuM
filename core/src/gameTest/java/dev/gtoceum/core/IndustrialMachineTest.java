@@ -52,6 +52,10 @@ final class IndustrialMachineTest {
                 RecipeHelper.getOutputItems(doubled).getFirst().getCount() == 2 &&
                 RecipeHelper.getOutputItems(circuit).getFirst().getCount() == 1, "Engraving and recipe isolation");
         helper.assertTrue(AdvancedPrimitiveBlastFurnaceMachine.durationFactor(2000) == 0.2 &&
+                AdvancedPrimitiveBlastFurnaceMachine.parallelFactor(298) == 1 &&
+                AdvancedPrimitiveBlastFurnaceMachine.parallelFactor(999) == 1 &&
+                AdvancedPrimitiveBlastFurnaceMachine.parallelFactor(1000) == 2 &&
+                AdvancedPrimitiveBlastFurnaceMachine.parallelFactor(2000) == 4 &&
                 PrimitiveDistillationTowerMachine.durationFactor(298, 399, 0) == 0 &&
                 PrimitiveDistillationTowerMachine.durationFactor(298, 800, 2000) == 0.5, "Thermal thresholds");
         helper.assertTrue(LargeAlgaeFarm.growth(0, 32, new int[3], 5, 5) == 0 &&

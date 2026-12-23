@@ -8,7 +8,7 @@ The [converter report](core-port-machines.md) measures missing Java declarations
 | --- | --- |
 | Wind Mill Turbine | ULV through HV. Install a wood, iron, steel or carbon rotor by hand. Leave a 5×5 area clear behind the machine. Height and weather affect generation in the Overworld. The rotor wears and can be removed with an empty hand. |
 | Large Steam Solar Boiler | Build the five-block-wide collector with 3–29 panel rows. Each exposed panel produces 15 mB of steam per tick in bright weather. The boiler stops when dry. |
-| Leap Forward One Blast Furnace | Each of 2–32 layers adds two parallel operations. Heat builds during work and shortens recipes above 400 K. The hot chamber damages occupants. |
+| Leap Forward One Blast Furnace | Each of 2–32 layers adds two parallel operations. Heat builds during work and shortens recipes above 400 K. It doubles the parallels at 1,000 K, triples them at 1,500 K and quadruples them at 2,000 K. The hot chamber damages occupants. |
 | Large Steam Circuit Assembler | Place 16 matching circuits in an input bus and sneak-use with an empty hand to engrave. Sneak-use with an item to toggle double output at four times the duration and steam rate. |
 | Primitive Distillation Tower | Install heat hatches at both ends. Each bath requires at least one bucket. The lower bath must reach 400 K. Fluid products leave in layer order. |
 | Steam Cracker | Heat the bath to at least 450 K. Higher temperatures shift output from light to severe cracking. Uninterrupted operation improves yield over 40 batches. |

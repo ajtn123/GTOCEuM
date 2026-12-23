@@ -512,6 +512,7 @@
   "gtoceum_tooltips.leap_forward_one_blast_furnace.1": "We're on the road!",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.2": "The height of the structure determines the base parallel count",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.3": "Each layer of Steel Frames provides 2 parallels",
+  "gtoceum_tooltips.leap_forward_one_blast_furnace.4": "Provides a 1x parallel multiplier for recipes every 500K of temperature",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.5": "As the recipe operates, the temperature increases, and it will decrease when idle",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.6": "The next recipe gains a duration multiplier reduction of (400 / temperature)",
   "gtoceum_tooltips.leap_forward_one_blast_furnace.7": "When running, the inside of the chimney will cause fatal high-temperature damage to living beings!",

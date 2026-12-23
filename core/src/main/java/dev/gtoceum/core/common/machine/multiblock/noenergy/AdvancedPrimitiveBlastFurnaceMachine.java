@@ -74,7 +74,8 @@ public final class AdvancedPrimitiveBlastFurnaceMachine extends NoEnergyMultiblo
 
     public int temperature() { return temperature; }
     public static double durationFactor(int kelvin) { return Math.min(1, 400.0 / kelvin); }
-    @Override public long getParallelLimit() { return 2L * layers; }
+    public static int parallelFactor(int kelvin) { return Math.max(1, kelvin / 500); }
+    @Override public long getParallelLimit() { return 2L * layers * parallelFactor(temperature); }
     @Override public ModifierFunction getOwnModifier(GTRecipe recipe) {
         return IParallelMachine.PARALLEL.getModifier(this, recipe).andThen(
                 ModifierFunction.builder().durationMultiplier(durationFactor(temperature)).build());

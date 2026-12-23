@@ -912,6 +912,7 @@ public final class GTOMachineTooltips {
         t.heading(ComponentSlang.ParallelBonus);
         t.feature(t.tr("gtoceum_tooltips.leap_forward_one_blast_furnace.2"));
         t.bonus(t.tr("gtoceum_tooltips.leap_forward_one_blast_furnace.3"));
+        t.bonus(t.tr("gtoceum_tooltips.leap_forward_one_blast_furnace.4"));
         t.heading(ComponentSlang.EfficiencyBonus);
         t.feature(t.tr("gtoceum_tooltips.leap_forward_one_blast_furnace.5"));
         t.bonus(t.tr("gtoceum_tooltips.leap_forward_one_blast_furnace.6"));
