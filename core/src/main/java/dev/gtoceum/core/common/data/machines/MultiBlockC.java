@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 39 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 8 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -23,7 +23,9 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.common.machine.multiblock.electric.EnergyInjectorMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.assembly.ComponentAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.bioengineering.BiochemicalReactionRoomMachine;
@@ -80,6 +82,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> PRIMITIVE_DISTILLATION_TOWER = multiblock("primitive_distillation_tower", "原始蒸馏塔", PrimitiveDistillationTowerMachine::new).distillationLayers()
             .nonYAxisRotation()
+            .tips(GTOMachineTooltips.PrimitiveDistillationTowerTooltips)
             .recipeTypes(GTRecipeTypes.DISTILLATION_RECIPES)
             .block(GTBlocks.STEEL_HULL)
             .structure(definition -> {
@@ -115,6 +118,7 @@ public final class MultiBlockC {
     public static final MachineEntry<MultiblockMachineDefinition> STEAM_CRACKER = multiblock("steam_cracker", "蒸汽裂化机", LargeSteamCracker::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.STEAM_CRACKING_RECIPES)
+            .tips(GTOMachineTooltipsA.LargeSteamCrackerTooltips)
             .block(GTBlocks.CASING_BRONZE_BRICKS)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("steam_cracker").build())
@@ -186,6 +190,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> MOLECULAR_TRANSFORMER = multiblock("molecular_transformer", "分子重组仪", CrossRecipeMultiblockMachine::createHatchParallel)
             .allRotation()
+            .tips(GTOMachineStories.MolecularTransformerTooltips)
             .parallelizableTooltips()
             .moduleTooltips(INPUT_LASER, OVERCLOCK_HATCH)
             .recipeTypes(GTORecipeTypes.MOLECULAR_TRANSFORMER_RECIPES)
@@ -257,6 +262,7 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.ALLOY_SMELTER_RECIPES)
             .recipeTypes(GTRecipeTypes.FURNACE_RECIPES)
+            .tips(GTOMachineStories.ExtremeElectricFurnaceTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -295,6 +301,7 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.LIQUEFACTION_FURNACE_RECIPES)
             .recipeTypes(GTORecipeTypes.REACTION_FURNACE_RECIPES)
+            .tips(GTOMachineStories.HighTemperatureReactionHubTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -334,6 +341,8 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> COMPONENT_ASSEMBLER = multiblock("component_assembler", "部件组装机", ComponentAssemblerMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.ComponentAssemblerTooltips)
+            .tips(GTOMachineTooltips.ComponentAssemblerTooltips)
             .moduleTooltips(ACCELERATE_HATCH, INPUT_LASER, PARALLEL_HATCH)
             .recipeTypes(GTORecipeTypes.COMPONENT_ASSEMBLY_RECIPES)
             .parallelizableOverclock()
@@ -436,6 +445,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> THREE_DIMENSIONAL_PRINTER = multiblock("three_dimensional_printer", "3D打印机", ElectricMultiblockMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.ThreeDimensionalPrinterTooltips)
             .parallelizableTooltips()
             .recipeTypes(GTORecipeTypes.THREE_DIMENSIONAL_PRINTER_RECIPES)
             .parallelizableOverclock()
@@ -460,6 +470,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> GRAVITY_BENDING_DEVICE = multiblock("gravity_bending_device", "引力弯折装置", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.GravityBendingDeviceTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -489,6 +500,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> HAND_OF_ARACHNE = multiblock("hand_of_arachne", "阿拉克涅之手", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.HandOfArachneTooltips)
             .recipeTypes(GTORecipeTypes.LOOM_RECIPES)
             .parallelizableTooltips()
             .laserTooltips()
@@ -519,6 +531,7 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.CRACKING_RECIPES)
             .recipeTypes(GTRecipeTypes.PYROLYSE_RECIPES)
+            .tips(GTOMachineStories.CrackerHubTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -554,6 +567,7 @@ public final class MultiBlockC {
     public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_VAPOR_DEPOSITION = multiblock("chemical_vapor_deposition", "化学气相沉积系统",
             CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (2 * (m.getTier() - 1)), false, false))
             .nonYAxisRotation()
+            .tips(GTOMachineTooltips.ChemicalVaporDepositionTooltips)
             .recipeTypes(GTORecipeTypes.CHEMICAL_VAPOR_DEPOSITION_RECIPES)
             .parallelizableOverclock().recipeModifier(ProductionModifiers.CHEMICAL_DEPOSITION)
             .block(GTBlocks.CASING_PTFE_INERT)
@@ -577,6 +591,7 @@ public final class MultiBlockC {
     public static final MachineEntry<MultiblockMachineDefinition> PHYSICAL_VAPOR_DEPOSITION = multiblock("physical_vapor_deposition", "物理气相沉积系统",
             TierCasingParallelMultiblockMachine.createParallel(m -> 1L << (2 * (m.getTier() - 1)), GTORecipeDataKeys.GLASS_TIER))
             .nonYAxisRotation()
+            .tips(GTOMachineTooltips.PhysicalVaporDepositionTooltips)
             .recipeTypes(GTORecipeTypes.PHYSICAL_VAPOR_DEPOSITION_RECIPES)
             .parallelizableOverclock().recipeModifier(ProductionModifiers.PHYSICAL_DEPOSITION)
             .block(GTBlocks.PLASTCRETE)
@@ -689,6 +704,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> BIOCHEMICAL_EXTRACTION = multiblock("biochemical_extraction", "生物提取机", BiologicalExtractionMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineTooltips.BiochemicalExtractionTooltips)
             .recipeTypes(GTORecipeTypes.BIOCHEMICAL_EXTRACTION_RECIPES)
             .parallelizableTooltips()
             .multipleRecipesTooltips()
@@ -720,6 +736,8 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
             .parallelizableTooltips()
+            .tips(GTOMachineStories.OreExtractionModuleTooltips)
+            .tips(GTOMachineTooltips.NanitesModuleTooltips)
             .laserTooltips()
             .parallelizableOverclock()
             .block(GTBlocks.CASING_HSSE_STURDY)
@@ -754,6 +772,8 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
             .parallelizableTooltips()
+            .tips(GTOMachineStories.PolymerTwistingModuleTooltips)
+            .tips(GTOMachineTooltips.NanitesModuleTooltips)
             .laserTooltips()
             .parallelizableOverclock()
             .block(GTBlocks.CASING_PTFE_INERT)
@@ -782,6 +802,8 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
             .parallelizableTooltips()
+            .tips(GTOMachineStories.BioengineeringModuleTooltips)
+            .tips(GTOMachineTooltips.NanitesModuleTooltips)
             .laserTooltips()
             .parallelizableOverclock()
             .block(GTOBlocks.IRIDIUM_CASING)
@@ -813,6 +835,8 @@ public final class MultiBlockC {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
             .parallelizableTooltips()
+            .tips(GTOMachineStories.MagicModuleTooltips)
+            .tips(GTOMachineTooltips.NanitesModuleTooltips)
             .laserTooltips()
             .parallelizableOverclock()
             .block(GTOBlocks.SOURCE_FIBER_MECHANICAL_CASING)
@@ -857,6 +881,8 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> NANITES_INTEGRATED_PROCESSING_CENTER = multiblock("nanites_integrated_processing_center", "纳米集成加工中心", NanitesIntegratedMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.NanitesIntegratedProcessingCenterTooltips)
+            .tips(GTOMachineTooltips.NanitesIntegratedProcessingCenterTooltips)
             .recipeTypes(GTORecipeTypes.NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES)
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -894,6 +920,7 @@ public final class MultiBlockC {
     public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_INFINITE_DRILLER = multiblock("advanced_infinite_driller", "进阶无尽钻机", AdvancedInfiniteDrillMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .tips(GTOMachineTooltips.AdvancedInfiniteDrillerTooltips)
             .laserTooltips()
             .block(GTOBlocks.HYPER_MECHANICAL_CASING)
             .structure(definition -> Structure
@@ -925,6 +952,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> ENERGY_INJECTOR = multiblock("energy_injector", "能量注入仪", EnergyInjectorMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.EnergyInjectorTooltips)
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .laserTooltips()
             .block(GCYMBlocks.CASING_NONCONDUCTING)
@@ -951,6 +979,8 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_VORTEX = multiblock("neutron_vortex", "中子旋涡", NeutronVortexMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.NeutronVortexTooltips)
+            .tips(GTOMachineTooltips.NeutronVortexTooltips)
             .parallelizableTooltips()
             .recipeTypes(GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES)
             .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
@@ -996,6 +1026,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> NANITES_CIRCUIT_ASSEMBLY_FACTORY = multiblock("nanites_circuit_assembly_factory", "纳米蜂群电路组装厂", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.NanoswarmCircuitAssemblyFactoryTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -1025,6 +1056,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> PRECISION_ASSEMBLY_CENTER = multiblock("precision_assembly_center", "精密组装中心", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.PrecisionAssemblyCenterTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -1063,6 +1095,7 @@ public final class MultiBlockC {
 
     public static final MachineEntry<MultiblockMachineDefinition> THERMAL_POWER_PUMP = multiblock("thermal_power_pump", "热力泵", ThermalPowerPumpMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineTooltips.ThermalPowerPumpTooltips)
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTOBlocks.BRASS_REINFORCED_WOODEN_CASING)
             .structure(definition -> Structure

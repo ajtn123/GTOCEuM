@@ -192,6 +192,23 @@ gtceu:
     ore_vein:
       moon/moon_cheese_vein: "月球奶酪矿脉"
 gtoceum_core:
+  tip:
+    source: "出自：%s"
+    laser: "可使用激光仓"
+    only_laser: "仅可使用激光仓供能"
+    cross_recipe: "可同时运行多个不同配方"
+    coil_parallel: "线圈温度每900 K，并行数翻倍"
+    glass_parallel: "玻璃等级越高，并行数越多"
+    stat:
+      parallel: "并行：%s"
+      pattern_slots: "样板槽位：%s"
+      recipe_type: "配方类型：%s"
+      energy_capacity: "能量容量：%s"
+      voltage: "电压：%s"
+      time_multiplier: "耗时倍率：%s"
+      multiplier: "倍率：%s"
+      main_function: "功能：%s"
+      capacity: "容量：%s"
   trade:
     currency:
       tech: "技术员币"

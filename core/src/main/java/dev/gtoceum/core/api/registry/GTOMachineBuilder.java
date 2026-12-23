@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.registry;
 
+import dev.gtoceum.core.api.tooltip.MachineTips;
+import dev.gtoceum.core.api.tooltip.TipRole;
+import dev.gtoceum.core.api.tooltip.TipSource;
 import dev.gtoceum.core.GtoceumCore;
 
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
@@ -46,6 +49,7 @@ public final class GTOMachineBuilder {
 
     private final MachineBuilder<MachineDefinition, ?, ?> builder;
     private final List<Component> tooltips = new ArrayList<>();
+    private final MachineTips tips = new MachineTips();
     private boolean hasModel;
     private Supplier<? extends DynamicRender<?, ?>> dynamicRender;
 
@@ -90,13 +94,30 @@ public final class GTOMachineBuilder {
         return tooltips(components);
     }
 
+    /** Tooltip lines and whole tooltips, laid out in sections. */
+    public GTOMachineBuilder tips(TipSource... sources) {
+        tips.add(sources);
+        return this;
+    }
+
+    /** Lines made when shown, as GregTech's tooltip helpers give them. */
+    public GTOMachineBuilder tips(Supplier<? extends Component>[] components) {
+        builder.tooltips(components);
+        return this;
+    }
+
+    /** A line of the tooltip language files. */
+    public GTOMachineBuilder tip(TipRole role, String key) {
+        return tips(layout -> layout.line(role, Component.translatable(key)));
+    }
+
     public GTOMachineBuilder tooltipsKey(String key, Object... args) {
         tooltips.add(Component.translatable(key, args));
         return this;
     }
 
     public GTOMachineBuilder tooltipBuilder(BiConsumer<ItemStack, List<Component>> tooltipBuilder) {
-        builder.tooltipBuilder(tooltipBuilder);
+        tips.add(tooltipBuilder);
         return this;
     }
 
@@ -275,6 +296,7 @@ public final class GTOMachineBuilder {
             builder.model(builder.properties().model().andThen(model -> model.addDynamicRenderer(render::get)));
         }
         if (!tooltips.isEmpty()) builder.tooltips(tooltips);
+        if (!tips.isEmpty()) builder.tooltipBuilder(tips);
         return builder.register();
     }
 }

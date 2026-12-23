@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
@@ -40,6 +41,7 @@ public final class DysonMachines {
 
     private static MachineEntry<MultiblockMachineDefinition> register(boolean receiver) {
         var builder = receiver ? multiblock("dyson_sphere_receiving_station", null, DysonReceiver::new).generator()
+                .tips(GTOMachineTooltipsA.dysonSphereReceivingStationTooltips)
                 : multiblock("dyson_sphere_launch_silo", null, DysonSilo::new);
         var casing = receiver ? GTOBlocks.DYSON_RECEIVER_CASING : GTOBlocks.DYSON_DEPLOYMENT_CASING;
         var core = receiver ? GTOBlocks.DYSON_CONTROL_TOROID : GTOBlocks.DYSON_DEPLOYMENT_CORE;

@@ -27,6 +27,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import port_recipes as pr  # noqa: E402
 import port_platforms  # noqa: E402
+import port_tooltips  # noqa: E402
 from java_source import write_changed  # noqa: E402
 from java_structure import Source  # noqa: E402
 
@@ -81,6 +82,7 @@ STAND_INS = {
     'com.gtolib.api.machine.multiblock.ThermalReactorMachine': 'dev.gtoceum.core.common.machine.multiblock.generator.ThermalReactorMachine',
     'com.gtolib.api.machine.multiblock.ThermalReactorSpec': 'dev.gtoceum.core.common.machine.multiblock.generator.ThermalReactorSpec',
 }
+STAND_INS.update(port_tooltips.STAND_INS)
 for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRenderer', 'MaintenanceHatchPartRenderer',
               'OverlaySteamMachineRenderer', 'SimpleGeneratorMachineRenderer', 'WorkableSteamMachineRenderer',
               'MachineRenderer'):
@@ -247,6 +249,19 @@ SPACE_CONTROLLERS = {
 }
 
 
+# The core's own heat source in place of GTOCore's CreativeHeatProviderMachine
+CREATIVE_HEAT_SOURCE = '''\
+    public static final MachineEntry<MachineDefinition> CREATIVE_HEAT_SOURCE = machine("creative_heat_source", "创造恒温热源", info -> new dev.gtoceum.core.common.machine.ThermalMachine(info, MAX, dev.gtoceum.core.common.machine.ThermalMachine.Kind.CREATIVE))
+            .tier(MAX).allRotation().recipeType(GTRecipeTypes.DUMMY_RECIPES).noRecipeModifier()
+            .ui((data, sync, settings, machine) -> ((dev.gtoceum.core.common.machine.ThermalMachine) machine).creativePanel(data, sync, settings))
+            .tooltipBuilder(GTMachines.CREATIVE_TOOLTIPS)
+            .overlayTieredHullRenderer("radiation_hatch")
+            .allowCoverOnFront(false)
+            .register();
+
+'''
+
+
 def without_machine_fields(text, fields):
     source = Source(text)
     spans = []
@@ -378,6 +393,9 @@ def port(source, index, known):
         text = mana_baseline(text)
     if source == 'machines/GCYMMachines.java':
         text = large_machines(text)
+    if source == 'GTOMachines.java':
+        # ArcadeMachines registers the first; CREATIVE_HEAT_SOURCE below replaces the second.
+        text = without_machine_fields(text, ['VILLAGE_TRADING_STATION', 'CREATIVE_HEAT_SOURCE'])
     text = recovery(production_modifiers(text))
     if source in SPACE_CONTROLLERS:
         text = without_machine_fields(text, SPACE_CONTROLLERS[source])
@@ -731,6 +749,9 @@ def port(source, index, known):
         text = text.replace('            .abilities(OUTPUT_ENERGY, OUTPUT_LASER)\n', '')
     if source == 'machines/GCYMMachines.java':
         text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.GCYMMultiblockMachine')
+    text = port_tooltips.inline(text, WORDING)
+    if re.search(r'\bStatKind\.', text):
+        text = pr.add_import(text, 'dev.gtoceum.core.api.tooltip.StatKind')
     text = re.sub(r'\n{3,}', '\n\n', text)
     text = re.sub(r'\bResourceLocation\b', 'Identifier', text)
     text = re.sub(r'new Identifier\(([^,()]+),', r'Identifier.fromNamespaceAndPath(\1,', text)
@@ -778,6 +799,9 @@ def port(source, index, known):
         text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.MufflerRecovery')
     if 'ProductionModifiers.' in text:
         text = pr.add_import(text, 'dev.gtoceum.core.api.machine.multiblock.ProductionModifiers')
+    if source == 'GTOMachines.java':
+        spool = text.index('    public static final MachineEntry<MachineDefinition> SPOOL_HATCH =')
+        text = text[:spool] + CREATIVE_HEAT_SOURCE + text[spool:]
     return text
 
 
@@ -793,6 +817,14 @@ EDITABLE_TIERED_UI = re.compile(r'\.editableUI\(SimpleTieredMachine\.EDITABLE_UI
 
 LIMIT_AFTER_CALL = re.compile(r'\)\s*\.(?:setExactLimit|setMinGlobalLimited|setMaxGlobalLimited|setMinLayerLimited|'
                               r'setMaxLayerLimited)\(')
+
+
+def port_tooltip_class(source, index, known):
+    text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
+    text = port_tooltips.translation(source, text, WORDING)
+    text = pr.port_imports(text, index, known)
+    text = text.replace('package com.gtocore.', 'package dev.gtoceum.core.')
+    return text.replace('"gtocore.', '"gtoceum_core.')
 
 
 def recursive_limits(text):
@@ -891,6 +923,10 @@ def compile_and_remove(ported):
             if span is None:
                 raise RuntimeError(f'No statement at {path}:{line}: {message}')
             why = pr.reason(message)
+            if p.source in port_tooltips.SOURCES:
+                start, end = source.innermost(offset)
+                edits[path][(start, end)] = ('', why, 'tip', describe(p.text[start:end]))
+                continue
             if is_field and (call := droppable_call(source, span, offset)):
                 s, e, name = call
                 edits[path][(s, e)] = ('', why, 'call', f'{describe(p.text[span[0]:span[1]])}: .{name}(...)')
@@ -920,11 +956,29 @@ def compile_and_remove(ported):
     raise RuntimeError('Too many rounds')
 
 
+def prune_tooltips(tooltips, ported):
+    """Keeps the tooltips that a ported definition or one of the core's own classes uses."""
+    generated = {p.path for p in [*tooltips, *ported]}
+    own = [text for path in CORE_JAVA.rglob('*.java') if path not in generated
+           and 'data.translation.' in (text := path.read_text(encoding='utf-8'))]
+    references = '\n'.join([p.text for p in ported] + own)
+    texts = port_tooltips.prune({pathlib.PurePosixPath(p.source).stem: p.text for p in tooltips}, references)
+    for p in tooltips:
+        p.text = texts[pathlib.PurePosixPath(p.source).stem]
+
+
 def finish(p):
     # Conditions whose statements were all left out
     p.text = re.sub(r'\n[ \t]*if \([^{};]*\) \{\s*\}[ \t]*(?=\n)', '', p.text)
+    # The rest of the lines whose only call was left out
+    p.text = re.sub(r'\n[ \t]+(?=\n)', '', p.text)
     p.text = re.sub(r'\n{3,}', '\n\n', p.text)
     counts = collections.Counter(kind for _, _, kind in p.removed)
+    if p.source in port_tooltips.SOURCES:
+        p.text = port_tooltips.HEADER.format(revision=pr.REVISION, source=p.source,
+                                             namespace=port_tooltips.NAMESPACE) + p.text
+        write_changed(p.path, p.text)
+        return
     header = HEADER.format(revision=pr.REVISION, source=p.source)
     if p.removed:
         names = {'machine': 'machine', 'call': 'builder call', 'other': 'other statement'}
@@ -941,7 +995,8 @@ def report(ported):
              'Generated by `scripts/core-port/port_machines.py`. Its ported machine definitions leave out the '
              'machines and builder calls below, until what they use is ported. Rerunning the script after a port '
              'brings back what now compiles.', '']
-    for kind, title in [('machine', 'Machines'), ('call', 'Builder calls'), ('other', 'Other statements')]:
+    for kind, title in [('machine', 'Machines'), ('call', 'Builder calls'), ('tip', 'Tooltip lines'),
+                        ('other', 'Other statements')]:
         items = [(p.source, why, d) for p in ported for why, d, k in p.removed if k == kind]
         lines += [f'## {title} ({len(items)})', '']
         by_reason = collections.defaultdict(list)
@@ -958,7 +1013,8 @@ def report(ported):
 
 
 def main():
-    global MACHINE_FIELDS
+    global MACHINE_FIELDS, WORDING
+    WORDING = port_tooltips.Wording(CORE.parent / 'localization' / port_tooltips.NAMESPACE)
     port_platforms.generate(pr.GTO_ROOT, CORE)
     for name in ('main', 'module'):
         relative = pathlib.Path('pattern/bio_oscillation_generator') / (name + '.mbs')
@@ -971,12 +1027,18 @@ def main():
     pr.CLASSPATH = pr.classpath()
     pr.GTOLIB.update(STAND_INS)
     index = pr.class_index(pr.CLASSPATH)
-    for source in SOURCES:
+    for source in SOURCES + port_tooltips.SOURCES:
         fqn = target_class(source)
         index[fqn.rsplit('.', 1)[1]].add(fqn)
     known = {fqn for names in index.values() for fqn in names}
     ported = [Ported(source, port(source, index, known)) for source in SOURCES]
-    compile_and_remove(ported)
+    tooltips = [Ported(source, port_tooltip_class(source, index, known)) for source in port_tooltips.SOURCES]
+    prune_tooltips(tooltips, ported)
+    compile_and_remove(ported + tooltips)
+    prune_tooltips(tooltips, ported)
+    ported += tooltips
+    used = set(re.findall(r'"(' + port_tooltips.NAMESPACE + r'\.[a-z0-9_.]+)"', '\n'.join(p.text for p in ported)))
+    WORDING.write(used)
     for p in ported:
         p.path.parent.mkdir(parents=True, exist_ok=True)
         finish(p)

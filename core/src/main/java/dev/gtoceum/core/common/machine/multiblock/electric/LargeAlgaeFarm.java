@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import dev.gtoceum.core.api.data.Algae;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
 import dev.gtoceum.core.api.machine.multiblock.TierCasings;
@@ -19,8 +20,10 @@ import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Arrays;
+
 public final class LargeAlgaeFarm extends ElectricMultiblockMachine implements ITierCasingMachine, CustomRecipeLogic.Holder {
-    private static final int[][] COLORS = {{170, 180, 10}, {10, 140, 240}, {80, 70, 190}, {180, 40, 220}, {40, 200, 230}};
+    private static final int[][] COLORS = Arrays.stream(Algae.values()).map(Algae::absorption).toArray(int[][]::new);
     private final TierCasings casings = new TierCasings(GTORecipeDataKeys.GLASS_TIER);
 
     public LargeAlgaeFarm(BlockEntityCreationInfo info) { super(info, new CustomRecipeLogic(), m -> 1); }

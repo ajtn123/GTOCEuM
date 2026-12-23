@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine, 8 builder calls and 2 other statements.
+// - Left out until what they use is ported: 1 machine, 2 builder calls and 2 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -24,7 +24,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.common.machine.multiblock.generator.CombustionEngineMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.TurbineMachine;
 import dev.gtoceum.core.config.GTORules;
@@ -41,7 +41,7 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
-
+import dev.gtoceum.core.api.tooltip.ElectricText;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -82,6 +82,7 @@ public final class GeneratorMultiblockRegisters {
         return registrate.multiblock(name, holder -> new CombustionEngineMachine(holder, tier))
                 .nonYAxisRotation()
                 .recipeTypes(recipeType)
+                .tips(GTOMachineTooltips.LargeCombustionTooltips(V[tier] << 1, V[tier] * 6, tier > EV, V[tier] << 3))
                 .moduleTooltips(new PartAbility[0])
                 .generator()
                 .block(casing)
@@ -100,7 +101,8 @@ public final class GeneratorMultiblockRegisters {
                                         .or(autoAbilities(definition.getRecipeTypes(), false, false, true, true, true, true))
                                         .or(autoAbilities(true, true, false)))
                                 .where('D', ability(PartAbility.OUTPUT_ENERGY,
-                                        tier == EV ? Stream.of(HV, EV, IV, LuV, ZPM, UV, UHV).mapToInt(Integer::intValue).toArray() : Stream.of(EV, IV, LuV, ZPM, UV, UHV).filter(t -> t >= tier).mapToInt(Integer::intValue).toArray()))
+                                        tier == EV ? Stream.of(HV, EV, IV, LuV, ZPM, UV, UHV).mapToInt(Integer::intValue).toArray() : Stream.of(EV, IV, LuV, ZPM, UV, UHV).filter(t -> t >= tier).mapToInt(Integer::intValue).toArray())
+                                        .addTooltips(Component.translatable("gtceu.machine.large_combustion_engine.tooltip.boost_regular", ElectricText.power(V[tier] * 6))))
                                 .where('A', blocks(intake.get()).addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_1")))
                                 .where('Y', controller(definition))
                                 .where('a', blocks(extTurbine.get()))
@@ -147,6 +149,8 @@ public final class GeneratorMultiblockRegisters {
         if (!isGTM) addLang(name, cn);
         var extension = TurbineExtension.of(recipeType);
         return registrate.multiblock(name, holder -> new TurbineMachine(holder, tier, special, false))
+                .tips(GTOMachineTooltips.LargeTurbineTooltips((long) (V[tier] * (special ? 2.5 : 2)), tier))
+                .tips(GTOMachineTooltips.TurbineHighSpeedTooltips)
                 .moduleTooltips(new PartAbility[0])
                 .nonYAxisRotation()
                 .recipeTypes(recipeType)
@@ -193,6 +197,8 @@ public final class GeneratorMultiblockRegisters {
                 .nonYAxisRotation()
                 .recipeTypes(recipeType)
                 .generator()
+                .tips(GTOMachineTooltips.MegaTurbineGenerateTooltips(V[tier] * (special ? 12 : 8), tier))
+                .tips(GTOMachineTooltips.TurbineHighSpeedTooltips)
                 .moduleTooltips(new PartAbility[0])
                 .block(casing)
                 .structure(definition -> Structure

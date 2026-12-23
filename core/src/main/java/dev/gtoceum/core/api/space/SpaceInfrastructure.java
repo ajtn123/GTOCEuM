@@ -9,6 +9,9 @@ import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.*;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
@@ -44,8 +47,10 @@ public final class SpaceInfrastructure {
     }
 
     private static MachineEntry<MachineDefinition> module(Part part, String overlay) {
-        return MachineRegisterUtils.machine(part.id, null, info -> new StationNode(info, part))
-                .tier(part.tier()).nonYAxisRotation().recipeType(GTORecipeTypes.DUMMY_RECIPES)
+        var builder = MachineRegisterUtils.machine(part.id, null, info -> new StationNode(info, part));
+        if (part == Part.CORE) builder.tips(GTOMachineStories.SpaceStationTooltips);
+        if (part == Part.LARGE_CORE) builder.tips(GTOMachineStories.LargeSpaceStationTooltips);
+        return builder.tier(part.tier()).nonYAxisRotation().recipeType(GTORecipeTypes.DUMMY_RECIPES)
                 .workableTieredHullRenderer(GTCEu.id("block/machines/" + overlay)).register();
     }
 
@@ -61,6 +66,7 @@ public final class SpaceInfrastructure {
 
     public static final MachineEntry<MultiblockMachineDefinition> COLLECTOR = MachineRegisterUtils.multiblock(
             "planetary_gas_collector", null, OrbitalMachine::new)
+            .tips(GTOMachineTooltipsA.planetaryGasCollectorTooltips)
             .nonYAxisRotation().recipeTypes(GTORecipeTypes.SPACE_GAS_COLLECTOR_RECIPES)
             .block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
@@ -96,6 +102,7 @@ public final class SpaceInfrastructure {
         boolean smelting = types[0] == GTORecipeTypes.SPACE_SMELTING_RECIPES;
         var builder = smelting ? MachineRegisterUtils.multiblock(id, null, OrbitalSmelter::new)
                 : MachineRegisterUtils.multiblock(id, null, OrbitalMachine::new);
+        if (id.equals("space_3d_printer")) builder.tips(GTOMachineTooltipsA.space3DPrinterTooltips);
         return builder
                 .nonYAxisRotation().recipeTypes(types).block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
                 .structure(definition -> {
@@ -125,6 +132,7 @@ public final class SpaceInfrastructure {
 
     public static final MachineEntry<MultiblockMachineDefinition> RECEIVER = MachineRegisterUtils.multiblock(
             "space_probe_surface_reception", null, ProbeReceiver::new)
+            .tips(GTOMachineTooltips.SpaceProbeSurfaceReceptionTooltips)
             .nonYAxisRotation().perfectOverclock().recipeTypes(GTORecipeTypes.SPACE_PROBE_SURFACE_RECEPTION_RECIPES)
             .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
@@ -142,6 +150,8 @@ public final class SpaceInfrastructure {
 
     public static final MachineEntry<MultiblockMachineDefinition> STARCORE = MachineRegisterUtils.multiblock(
             "planet_core_drilling", null, StarcoreMiner::new)
+            .tips(GTOMachineStories.PlanetCoreDrillingTooltips)
+            .tips(GTOMachineTooltips.PlanetCoreDrillingTooltips)
             .nonYAxisRotation().recipeTypes(GTRecipeTypes.DUMMY_RECIPES).block(GTOBlocks.MOLECULAR_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
                             RelativeDirection.BACK)

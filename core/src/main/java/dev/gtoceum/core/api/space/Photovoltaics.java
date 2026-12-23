@@ -14,6 +14,8 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.*;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
 import dev.gtoceum.core.api.pattern.Piece;
@@ -62,7 +64,10 @@ public final class Photovoltaics {
                     GTOBlocks.VIBRANT_PHOTOVOLTAIC_BLOCK).get(ordinal());
             String id = name().toLowerCase(java.util.Locale.ROOT) +
                     (orbital ? "_photovoltaic_sail_controller" : "_photovoltaic_power_station");
+            String model = "PG-" + (11 + ordinal());
             return multiblock(id, null, info -> new Station(info, rate, orbital)).nonYAxisRotation()
+                    .tips(orbital ? GTOMachineStories.PhotovoltaicSailTooltips(model) : GTOMachineStories.PhotovoltaicPlantTooltips(model))
+                    .tips(orbital ? GTOMachineTooltips.PhotovoltaicSailTooltips : GTOMachineTooltips.PhotovoltaicPlantTooltips)
                     .generator().noRecipeModifier().recipeTypes(GTRecipeTypes.DUMMY_RECIPES).block(casing)
                     .structure(def -> {
                         var shell = blocks(casing.get()).or(abilities(OUTPUT_ENERGY).setExactLimit(1));

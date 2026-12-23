@@ -5,6 +5,7 @@ This folder holds the language files of everything this repository builds, with 
 | Folder | Mod | Packed by | Written by |
 | --- | --- | --- | --- |
 | `gtoceum_core/` | GTOCEuM Core | `core/build.gradle`, as `assets/gtoceum_core/lang/` | `scripts/core-port/gen_lang.py` |
+| [`gtoceum_tooltips/`](gtoceum_tooltips/README.md) | GTOCEuM Core, wording of GTOCore's machine tooltips | `core/build.gradle`, as `assets/gtoceum_tooltips/lang/` | `scripts/core-port/port_machines.py` |
 | `gtoceum_lib/` | GTOCEuM Lib | `lib/build.gradle`, as `assets/gtoceum_lib/lang/` | Not created yet; Lib has no texts |
 
 Core packages only the JSON files in its language directory.
@@ -41,5 +42,7 @@ Strings added in the forks under `mods/` stay in each fork's own language files.
 
 ## Licensing
 
-- `gtoceum_core/`: the files hold texts from GregTech Odyssey's GTOCore. They are under GTOCore's license, the PolyForm Noncommercial License 1.0.0. Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey). See `core/NOTICE-GTO.md` and `core/LICENSES/`. Core's jar carries both.
+- `gtoceum_core/`: the files hold texts from GregTech Odyssey's GTOCore. GTOCore's code is under the PolyForm Noncommercial License 1.0.0, and its texts are under CC BY-NC-SA 4.0 by [GregTech Odyssey's license statement](https://github.com/GregTech-Odyssey/GregTech-Odyssey/blob/main/README.md#license). Most of these texts are written inside GTOCore's code, so both can apply. Follow both: keep the use noncommercial, keep the notice and attribution, note changes and share adapted texts under the same terms. Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey). See `core/NOTICE-GTO.md` and `core/LICENSES/`. Core's jar carries both.
+- `gtoceum_tooltips/`: only GTOCore's wording and its adaptations, under the same two licenses. See its [README](gtoceum_tooltips/README.md). Keep new texts of our own in `gtoceum_core/`.
+- GTOCore's quest texts (`gtocore.quest.*`) and monitor system are All Rights Reserved. Do not copy texts from either.
 - Texts taken from another project keep that project's license. Note it here for the files that hold them. For example, GTO-Translations is CC BY-NC-SA 4.0, so its texts would need their own files and attribution.

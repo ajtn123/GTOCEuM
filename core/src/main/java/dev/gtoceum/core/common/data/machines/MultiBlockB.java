@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 36 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 2 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
@@ -24,7 +24,8 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.common.machine.multiblock.electric.DigestionTankMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosisPlantMachine;
 
@@ -48,7 +49,7 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
-
+import dev.gtoceum.core.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -72,6 +73,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> DIGESTION_TANK = multiblock("digestion_tank", "煮解池", DigestionTankMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.DigestionTankTooltips)
             .parallelizableTooltips()
             .recipeTypes(DIGESTION_TREATMENT_RECIPES)
             .parallelizableOverclock()
@@ -97,6 +99,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> WOOD_DISTILLATION = multiblock("wood_distillation", "木化工厂", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
             .recipeTypes(WOOD_DISTILLATION_RECIPES)
+            .tips(GTOMachineStories.WoodDistillationTooltips)
             .laserTooltips()
             .coilParallelTooltips()
             .parallelizableOverclock()
@@ -278,6 +281,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> REACTION_FURNACE = multiblock("reaction_furnace", "反应炉", CoilMultiblockMachine.createCoilMachine(true, true))
             .nonYAxisRotation()
+            .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .recipeTypes(REACTION_FURNACE_RECIPES)
             .parallelizableOverclock()
             .moduleTooltips(PARALLEL_HATCH, ACCELERATE_HATCH)
@@ -328,6 +332,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> MEGA_BREWER = multiblock("mega_brewer", "巨型酿造厂", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.MegaBrewerTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -358,6 +363,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> FUEL_REFINING_COMPLEX = multiblock("fuel_refining_complex", "燃料精炼复合体", CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(true))
             .nonYAxisRotation()
+            .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .laserTooltips()
             .coilParallelTooltips()
             .recipeTypes(FUEL_REFINING_RECIPES)
@@ -427,6 +433,8 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> MICROORGANISM_MASTER = multiblock("microorganism_master", "微生物之主", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
             .recipeTypes(INCUBATOR_RECIPES)
+            .tips(GTOMachineStories.MicroorganismMasterTooltips)
+            .tips(GTOMachineTooltips.MicroorganismMasterTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -463,6 +471,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> LIGHTNING_ROD = multiblock("lightning_rod", "引雷针", TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
             .nonYAxisRotation()
             .recipeTypes(ARC_GENERATOR_RECIPES)
+            .tips(GTOMachineStories.LightningRodTooltips)
             .glassParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -496,6 +505,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> MAGNETIC_ENERGY_REACTION_FURNACE = multiblock("magnetic_energy_reaction_furnace", "磁能反应炉", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.MagneticEnergyReactionFurnaceTooltips)
             .recipeTypes(GTRecipeTypes.ARC_FURNACE_RECIPES)
             .coilParallelTooltips()
             .laserTooltips()
@@ -530,6 +540,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> HIGH_ENERGY_LASER_LATHE = multiblock("high_energy_laser_lathe", "高能激光车床", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.LATHE_RECIPES)
+            .tips(GTOMachineStories.HighEnergyLaserLatheTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -564,6 +575,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRONIUM_WIRE_CUTTING = multiblock("neutronium_wire_cutting", "中子丝线切割", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.CUTTER_RECIPES)
+            .tips(GTOMachineStories.NeutroniumWireCuttingTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -600,6 +612,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> NANO_PHAGOCYTOSIS_PLANT = multiblock("nano_phagocytosis_plant", "纳米吞噬厂", NanoPhagocytosisPlantMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.NanoPhagocytosisPlantTooltips)
             .recipeTypes(MACERATOR_RECIPES)
             .recipeTypes(ISA_MILL_RECIPES)
             .recipeTypes(ULTRA_FINE_GRINDING_RECIPES)
@@ -713,6 +726,7 @@ public final class MultiBlockB {
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.CHEMICAL_BATH_RECIPES)
             .recipeTypes(GTRecipeTypes.ORE_WASHER_RECIPES)
+            .tips(GTOMachineStories.MegaBathTankTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -744,6 +758,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> MEGA_VACUUM_DRYING_FURNACE = multiblock("mega_vacuum_drying_furnace", "巨型真空干燥炉", CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(false))
             .nonYAxisRotation()
             .recipeTypes(VACUUM_DRYING_RECIPES)
+            .tips(GTOMachineStories.MegaVacuumDryingFurnaceTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -778,6 +793,7 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> MOLECULAR_OSCILLATION_DEHYDRATOR = multiblock("molecular_oscillation_dehydrator", "分子震荡脱水装置", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.MolecularOscillationDehydratorTooltips)
             .recipeTypes(DEHYDRATOR_RECIPES)
             .coilParallelTooltips()
             .laserTooltips()
@@ -808,6 +824,7 @@ public final class MultiBlockB {
     public static final MachineEntry<MultiblockMachineDefinition> HORIZONTAL_COMPRESSOR = multiblock("extreme_compressor", "极限压缩装置", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
             .recipeTypes(COMPRESSOR_RECIPES, GAS_COMPRESSOR_RECIPES, THERMO_PRESSING_RECIPES)
+            .tips(GTOMachineStories.HorizontalCompressorTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -842,6 +859,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> WATER_PURIFICATION_PLANT = multiblock("water_purification_plant", "净化处理厂", WaterPurificationPlantMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.WaterPurificationPlantTooltips)
+            .tips(GTOMachineTooltips.WaterPurificationPlantTooltips)
             .laserTooltips()
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
@@ -865,6 +884,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> CLARIFIER_PURIFICATION_UNIT = multiblock("clarifier_purification_unit", "澄清器净化装置", ClarifierPurificationUnitMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.ClarifierPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.ClarifierPurificationUnitTooltips)
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING)
             .structure(definition -> Structure
@@ -889,6 +910,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> OZONATION_PURIFICATION_UNIT = multiblock("ozonation_purification_unit", "臭氧净化装置", OzonationPurificationUnitMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.OzonationPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.OzonationPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.OZONE_CASING)
@@ -909,6 +932,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> FLOCCULATION_PURIFICATION_UNIT = multiblock("flocculation_purification_unit", "絮凝净化装置", FlocculationPurificationUnitMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.FlocculationPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.FlocculationPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.FLOCCULATION_CASING)
@@ -932,6 +957,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> PH_NEUTRALIZATION_PURIFICATION_UNIT = multiblock("ph_neutralization_purification_unit", "pH中和净化装置", PHNeutralizationPurificationUnitMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.PHNeutralizationPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.PHNeutralizationPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING)
@@ -954,6 +981,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> EXTREME_TEMPERATURE_FLUCTUATION_PURIFICATION_UNIT = multiblock("extreme_temperature_fluctuation_purification_unit", "极端温度波动净化装置", ExtremeTemperatureFluctuationPurificationUnitMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.ExtremeTemperatureFluctuationPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.ExtremeTemperatureFluctuationPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.PLASMA_HEATER_CASING)
@@ -977,6 +1006,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> HIGH_ENERGY_LASER_PURIFICATION_UNIT = multiblock("high_energy_laser_purification_unit", "高能激光净化装置", HighEnergyLaserPurificationUnitMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.HighEnergyLaserPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.HighEnergyLaserPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
@@ -999,6 +1030,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> RESIDUAL_DECONTAMINANT_DEGASSER_PURIFICATION_UNIT = multiblock("residual_decontaminant_degasser_purification_unit", "残余污染物脱气净化装置", ResidualDecontaminantDegasserPurificationUnitMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.ResidualDecontaminantDegasserPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.ResidualDecontaminantDegasserPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.PLASMA_HEATER_CASING)
@@ -1019,6 +1052,8 @@ public final class MultiBlockB {
 
     public static final MachineEntry<MultiblockMachineDefinition> ABSOLUTE_BARYONIC_PERFECTION_PURIFICATION_UNIT = multiblock("absolute_baryonic_perfection_purification_unit", "绝对重子完美净化装置", AbsoluteBaryonicPerfectionPurificationUnitMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.AbsoluteBaryonicPerfectionPurificationUnitTooltips)
+            .tips(GTOMachineTooltips.AbsoluteBaryonicPerfectionPurificationUnitTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(WATER_PURIFICATION_PLANT_RECIPES)
             .block(GTOBlocks.QUARK_EXCLUSION_CASING)

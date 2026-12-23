@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 machine and 4 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 1 machine. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -20,10 +20,12 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.common.machine.multiblock.electric.LargeAlgaeFarm;
 
 import dev.gtoceum.core.common.machine.multiblock.electric.SolarStormAggregationReactor;
+import dev.gtoceum.core.common.machine.multiblock.electric.VirtualCoinMiner;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -54,6 +56,7 @@ public class MultiBlockI {
             .nonYAxisRotation()
             .parallelizableTooltips()
             .perfectOCTooltips()
+            .tips(GTOMachineStories.PigmentMixerTooltips)
             .recipeTypes(GTORecipeTypes.PIGMENT_MIXING_RECIPES)
             .perfectOverclock()
             .block(GTOBlocks.PRESSURE_RESISTANT_HOUSING_MECHANICAL_BLOCK)
@@ -96,6 +99,8 @@ public class MultiBlockI {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
             .noRecipeModifier()
+            .tips(GTOMachineStories.LargeAlgaeFarmTooltips)
+            .tips(GTOMachineTooltipsA.LargeAlgaeFarmTooltips)
             .block(GTOBlocks.STAINLESS_STEEL_CORROSION_RESISTANT_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_algae_farm").build())
@@ -134,6 +139,7 @@ public class MultiBlockI {
     public static final MachineEntry<MultiblockMachineDefinition> SOLAR_STORM_AGGREGATION_REACTOR = multiblock("solar_storm_aggregation_reactor", "太阳风暴聚合反应器", SolarStormAggregationReactor::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.SOLAR_STORM_AGGREGATION_REACTOR_RECIPES)
+            .tips(GTOMachineTooltipsA.solarStormAggregationReactorTooltips)
             .block(GTOBlocks.SINGULARITY_REINFORCED_STELLAR_SHIELDING_CASING)
             .structure(definition -> Structure.root(MultiBlockFileReader.piece(definition.getId().getPath()).build()).symbols(Symbols.create()
                     .wherePart('A', blocks(GTOBlocks.SINGULARITY_REINFORCED_STELLAR_SHIELDING_CASING.get())

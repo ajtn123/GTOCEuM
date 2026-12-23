@@ -13,6 +13,7 @@ package dev.gtoceum.core.common.data.machines;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
 import dev.gtoceum.core.api.pattern.GTOPredicates;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 
 import dev.gtoceum.core.config.GTORules;
 

@@ -7,8 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 1 builder call and 1 other statement. docs/core-port-machines.md lists
-//   them.
+// - Left out until what they use is ported: 1 other statement. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -21,6 +20,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 
 import dev.gtoceum.core.api.registry.MachineRegisterUtils;
 
@@ -38,7 +38,9 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
-
+import dev.gtoceum.core.api.tooltip.StatKind;
+import dev.gtoceum.core.api.tooltip.TipRole;
+import dev.gtoceum.core.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.data.*;
 
 import net.minecraft.network.chat.Component;
@@ -67,6 +69,7 @@ public final class LargeMachines {
             .recipeTypes(GTRecipeTypes.ROCK_BREAKER_RECIPES)
             .eutMultiplierTooltips(0.8)
             .durationMultiplierTooltips(0.6)
+            .tip(TipRole.REQUIREMENT, "gtoceum_tooltips.common.requires_the_corresponding_fluid_to_be")
             .parallelizableTooltips()
             .parallelizableOverclock()
             .block(GCYMBlocks.CASING_SECURE_MACERATION)

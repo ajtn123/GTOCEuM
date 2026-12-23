@@ -88,6 +88,27 @@ public final class EffectGallery {
         return shot("window_" + name, machine, -4, 0, 1, 0, 0, 0);
     }
 
+    /** A machine's tooltip as the player sees it, and with Shift held. */
+    private static final class TipScreen extends Screen {
+        private final MachineDefinition definition;
+        private final List<net.minecraft.network.chat.Component> all = new java.util.ArrayList<>();
+
+        TipScreen(MachineDefinition definition, boolean full) {
+            super(net.minecraft.network.chat.Component.empty());
+            this.definition = definition;
+            if (full) dev.gtoceum.core.api.tooltip.MachineTips.show(
+                    List.of(dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA.DataCenterTooltips), all, true);
+        }
+
+        @Override
+        public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+                                       float partial) {
+            super.extractRenderState(graphics, mouseX, mouseY, partial);
+            if (all.isEmpty()) graphics.setTooltipForNextFrame(minecraft.font, definition.asStack(), 0, 20);
+            else graphics.setComponentTooltipForNextFrame(minecraft.font, all, 0, 20);
+        }
+    }
+
     private static Shot hatch(String id) {
         return hatch(id, id);
     }
@@ -142,6 +163,10 @@ public final class EffectGallery {
             hatch("me_configurable_storage_access_hatch"), hatch("me_energy_access_hatch"),
             hatch("me_energy_substation"), hatch("me_void_box"), hatch("popup_marks", "me_void_box"),
             hatch("popup_tags", "me_tag_filter_stock_bus_v2"),
+            hatch("tip_timer", "redstone_timer"), hatch("tip_cracker", "steam_cracker"),
+            hatch("tip_forge", "nano_forge"), hatch("tip_center", "data_center"),
+            hatch("tip_turbine", "steam_mega_turbine"), hatch("tip_overclock", "uev_overclock_hatch"),
+            hatch("tip_full", "data_center"),
             hatch("popup_pattern", "me_input_buffer_part_machine_v2"), hatch("infinite_resource_provider"),
             shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
             shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0))
@@ -190,7 +215,9 @@ public final class EffectGallery {
             }
             work(machine);
             boolean window = shot.name.startsWith("window_");
-            if (window) {
+            if (shot.name.startsWith("window_tip_")) {
+                if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
+            } else if (window) {
                 // The client has to know the bank before it opens.
                 if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());
                 serve(mc, settled == 20, shot.name.equals("window_bank"));

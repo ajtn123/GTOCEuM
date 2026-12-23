@@ -129,9 +129,9 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Obsolete | `DUMMY_MULTIBLOCK` | Private fallback definition in GeneratorMultiblockRegisters, with the Void Miner as its item. |
 | Ported | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS` | Written by hand in [ArcadeMachines](../core/src/main/java/dev/gtoceum/core/common/data/machines/ArcadeMachines.java). The `gto_arcade_*` GameTests play every game through its window. See [Arcade and trading](#arcade-and-trading). |
 | Ported | `VIRTUAL_COIN_MINER` | It keeps the original structure and prices. `gto_trade_coin_miner` mines two coins with real computation. |
-| Ported | `CREATIVE_HEAT_SOURCE` | Creative only, without a recipe. `gto_heat_network` covers it. |
 | Ported | `TRADING_STATION` | LV to UV. It trades from the wallet on a membership card. See [Arcade and trading](#arcade-and-trading). |
-| Hand port | `VILLAGE_TRADING_STATION` | [Nine automated Easy Villagers trades, stock upgrades and rear export](magic-progression.md#village-trading-station). |
+
+The converter leaves two more declarations to the core: the creative heat source, which `gto_heat_network` covers, and the [Village Trading Station](magic-progression.md#village-trading-station), with nine automated Easy Villagers trades, stock upgrades and rear export.
 
 GTOCore also redefines GregTech's large machines. This port takes only the five that GregTech Modern lacks. Its Large Material Press already bends, compresses, hammers and forms, so it stands in for GTOCore's Large Bender and Large Forming Press, also in recipes. The mega blast furnace and mega alloy blast smelter are GregTech Modern's own, and its large machines keep their speed and energy use in place of GTOCore's multipliers.
 
@@ -169,11 +169,11 @@ The table covers every skipped method in the converter report. Method names iden
 
 | Status | Methods | Next check |
 | --- | --- | --- |
-| Optional | `tips`, `tip`, `attribute`, `ruleTooltips`, `moduleTooltips`, `tooltipBuilder`, `addTooltips`, `additionalDisplay`, `renderer` | These supply descriptions, machine statistics, displays and client models. The animated renderers are [ported](rendering.md#machine-effects). The calls still listed are static skins with a replacement model. |
+| Partly ported | `tips`, `moduleTooltips`, `tooltipBuilder` | [Machine tooltips](core-port.md#machine-tooltips) show GTOCore's statistics, tips and stories. The lines still left out name GTOLib's hatch, heat and cleanroom values. |
+| Optional | `ruleTooltips`, `additionalDisplay`, `renderer` | These supply notes on difficulty settings, displays and client models. The animated renderers are [ported](rendering.md#machine-effects). The calls still listed are static skins with a replacement model. |
 | Optional | `onWorking` | The lightning rod’s intermittent visual bolt has no production effect. |
 | Replaced | `recipeModifier`, `recipeModifiers` | Eight declarations use native overclocking and the shared upgrades above. The freezer, tree simulator, processing array, PCB factory, circuit assembly line, precision assembler and two electrochemistry machines enforce their own limits. |
 | Replaced | `mountedOn` | The Nanites controller checks its three module positions through its own structure logic. |
-| Replaced | `or` | The algae farm uses ordinary buses. The ME Energy Substation is written by hand. |
 | Replaced | `checkPriority` | The old dimension repeater and substation priorities belonged to the retired wireless EU system. |
 
 The remaining skipped statements include imports, fallback references, helper methods, photovoltaics, storage and test infrastructure. These do not add additional controllers.

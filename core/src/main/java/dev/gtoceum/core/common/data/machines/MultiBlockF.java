@@ -7,7 +7,6 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 11 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
@@ -21,7 +20,8 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.CompoundExtremeCoolingMachine;
 
 import dev.gtoceum.core.GtoceumCore;
@@ -37,7 +37,7 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
-
+import dev.gtoceum.core.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.data.*;
 
 import net.minecraft.network.chat.Component;
@@ -54,6 +54,8 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> SUPER_BLAST_SMELTER = multiblock("super_blast_smelter", "超级冶炼炉", CoilCrossRecipeMultiblockMachine.createHatchParallel(true))
             .nonYAxisRotation()
+            .tips(GTOMachineStories.SuperBlastSmelterTooltips)
+            .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -116,6 +118,8 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> COMPOUND_EXTREME_COOLING_UNIT = multiblock("compound_extreme_cooling_unit", "复合式极端冷却装置", CompoundExtremeCoolingMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.CompoundExtremeCoolingUnitTooltips)
+            .tips(GTOMachineTooltips.CompoundExtremeCoolingUnitTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -128,6 +132,7 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> COMPOUND_DISTILLATION_FRACTIONATOR = multiblock("compound_distillation_fractionator", "复合式蒸馏分馏塔", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.CompoundDistillationTowerTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -160,6 +165,7 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> SUPERCONDUCTING_ELECTROMAGNETISM = multiblock("superconducting_electromagnetism", "超导电磁工厂", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.SuperconductingElectromagnetismTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -186,6 +192,7 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> CRYSTAL_BUILDER = multiblock("crystal_builder", "晶体构建者", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.CrystalBuilderTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -222,6 +229,7 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> HOLY_SEPARATOR = multiblock("holy_separator", "神圣分离者", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.HolySeparatorTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -256,6 +264,7 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> FIELD_EXTRUDER_FACTORY = multiblock("field_extruder_factory", "力场压模工厂", CrossRecipeMultiblockMachine::createHatchParallel)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.FieldExtruderFactoryTooltips)
             .parallelizableTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -286,6 +295,8 @@ public final class MultiBlockF {
 
     public static final MachineEntry<MultiblockMachineDefinition> SWARM_CORE = multiblock("swarm_core", "蜂群之心", CustomParallelMultiblockMachine.createParallel(m -> 8192))
             .nonYAxisRotation()
+            .tips(GTOMachineStories.SwarmCoreTooltips)
+            .tips(GTOMachineTooltips.SwarmCoreTooltips)
             .perfectOCTooltips()
             .laserTooltips()
             .recipeTypes(GTORecipeTypes.NANO_FORGE_RECIPES)

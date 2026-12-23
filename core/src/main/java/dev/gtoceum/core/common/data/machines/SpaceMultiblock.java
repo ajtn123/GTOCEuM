@@ -9,12 +9,16 @@
 // - Definitions hold GregTech Modern 8's MachineEntry.
 package dev.gtoceum.core.common.data.machines;
 
+import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 
 import dev.gtoceum.core.GtoceumCore;
 
@@ -29,7 +33,7 @@ import dev.gtoceum.core.api.pattern.Slot;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
-
+import dev.gtoceum.core.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;

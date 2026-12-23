@@ -11,6 +11,8 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.common.block.BlockMap;
@@ -39,6 +41,7 @@ public final class ElevatorMachines {
 
     private static MachineEntry<MultiblockMachineDefinition> elevator(String id, String title, boolean mega) {
         return multiblock(id, title, info -> new SpaceElevatorMachine(info, mega))
+            .tips(mega ? GTOMachineStories.RoadOfHeavenTooltips : GTOMachineStories.SpaceElevatorTooltips)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
@@ -122,6 +125,7 @@ public final class ElevatorMachines {
 
     public static final MachineEntry<MultiblockMachineDefinition> DATA = multiblock(
             "engineered_data_module", "Space Elevator Interstellar Engineering Module", EngineeringModule::new)
+            .tips(GTOMachineTooltipsA.SpaceElevatorEngineeringDataModule)
             .nonYAxisRotation().recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,

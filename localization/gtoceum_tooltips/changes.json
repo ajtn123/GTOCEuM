@@ -1,0 +1,298 @@
+{
+  "gtoceum_tooltips.advanced_infinite_driller.8": {
+    "en": "Heat generation formula: |Temperature - 2000| / 2000",
+    "zh": "产热公式: |温度 - 2000| / 2000"
+  },
+  "gtoceum_tooltips.advanced_infinite_driller.14": {
+    "en": "Put a Neutronium drill head into an input bus",
+    "zh": "在输入总线中放入中子素钻头"
+  },
+  "gtoceum_tooltips.beam_generator.3": null,
+  "gtoceum_tooltips.beam_redirector.2": {
+    "en": "Use an empty hand on a face to send the beam out of it",
+    "zh": "空手右键一个面，使射线从该面射出"
+  },
+  "gtoceum_tooltips.beam_semi_reflector.2": {
+    "en": "Use an empty hand on a face to reflect the beam out of it; sneak-use to change the reflected share by 5%",
+    "zh": "空手右键一个面来选择反射方向，潜行右键以5%为单位调节反射率"
+  },
+  "gtoceum_tooltips.bio_oscillation_electric_stimulator.4": {
+    "en": "At 100% intensity, one stimulation consumes 1,000 tissue points; power consumption equals the tissue's listed stimulation energy cost and scales with lower intensities. Sneak-use with an empty hand to set the intensity",
+    "zh": "强度100%时，一次刺激消耗1,000组织点数；耗能为该组织标注的刺激耗能，并随强度降低而降低。空手潜行右键调节强度"
+  },
+  "gtoceum_tooltips.bio_oscillation_generator.6": {
+    "en": "The nutrient availability of the culture medium starts at 100% and decreases by 0.1% per second; when it falls below the set threshold, the culture medium will be emptied and the corresponding waste liquid will be output. Sneak-use with an empty hand to set the threshold",
+    "zh": "培养液营养可用率初始为100%，每秒降低0.1%，低于设定阈值后培养液会被清空并输出对应废液。空手潜行右键调节阈值"
+  },
+  "gtoceum_tooltips.boss_summoner.1": {
+    "en": "Uses EU to summon an Apotheosis invader that suits the owner's world tier",
+    "zh": "消耗电力召唤与所有者世界等级相符的神化入侵者"
+  },
+  "gtoceum_tooltips.common.when_this_hatch_is_not_installed": {
+    "en": "§mWhen this hatch is not installed, for every 4 times power used, machine duration ×50%§r",
+    "zh": "§m不安装本仓时，功率每乘以4，机器耗时×50%§r"
+  },
+  "gtoceum_tooltips.computational_data_holder.2": {
+    "en": "Every 5 seconds, generates √(maximum CWU/t) Computation research points into the sample crystal inside",
+    "zh": "每5秒生成√(最大算力)的计算研究点数，并写入支架内的样本晶片"
+  },
+  "gtoceum_tooltips.data_center.6": {
+    "en": "Use /gto_research tree to open the tech tree and /gto_research export to record a recipe",
+    "zh": "使用 /gto_research tree 打开科技树，使用 /gto_research export 刻录配方"
+  },
+  "gtoceum_tooltips.data_export_machine.1": {
+    "en": "Writes recipe data unlocked in the tech tree onto flash drives and other data carriers. Pick the recipe with /gto_research export",
+    "zh": "将已解锁科技节点的配方数据刻录至闪存等数据载体中。使用 /gto_research export 选择配方"
+  },
+  "gtoceum_tooltips.digital_miner.8": null,
+  "gtoceum_tooltips.drawer_storage.2": {
+    "en": "Put empty super or quantum chests and tanks into the input buses to raise capacity and type limit",
+    "zh": "在输入总线中输入空的超级或量子箱、缸来提升容量和种类上限"
+  },
+  "gtoceum_tooltips.drawer_storage.3": {
+    "en": "Each container provides 1 type",
+    "zh": "每个容器提供 1 种类上限"
+  },
+  "gtoceum_tooltips.drawer_storage.4": null,
+  "gtoceum_tooltips.drawer_storage.5": {
+    "en": "Total capacity = sum of the container capacities × (lowest hermetic casing tier + 1)",
+    "zh": "总容量为所有容器容量之和×(最低密封方块等级 + 1)"
+  },
+  "gtoceum_tooltips.drawer_storage.6": {
+    "en": "Capacity per type = total capacity / type limit. Use a stack of containers on the controller to set the limit to its size",
+    "zh": "单类别容量为总容量 / 种类上限。手持一组容器右键主机，将上限设为该组的数量"
+  },
+  "gtoceum_tooltips.drawer_storage.8": {
+    "en": "Overflow is never voided. Use Vault Hatches for external I/O",
+    "zh": "溢出不会被销毁。使用保险库仓以连接外部I/O"
+  },
+  "gtoceum_tooltips.drone_control_center.3": null,
+  "gtoceum_tooltips.eye_of_harmony.4": {
+    "en": "Supplied directly by the storage of the connected ME network",
+    "zh": "由所连接ME网络的储能直接供给"
+  },
+  "gtoceum_tooltips.eye_of_harmony.5": {
+    "en": "Startup energy is taken from the connected ME network before a recipe starts; no power is drawn while running",
+    "zh": "配方启动前从所连接的ME网络扣除启动耗能，运行期间不再耗电"
+  },
+  "gtoceum_tooltips.eye_of_harmony.6": null,
+  "gtoceum_tooltips.eye_of_harmony.8": {
+    "en": "Base startup energy with circuit 1 is about 2.1×10^16 EU",
+    "zh": "1号电路的基础启动耗能约为2.1×10^16 EU"
+  },
+  "gtoceum_tooltips.eye_of_harmony.20": {
+    "en": "Each recipe start consumes 1024KB of Hydrogen and of Helium from the input hatches",
+    "zh": "每次启动配方从输入仓消耗氢氦各1024KB"
+  },
+  "gtoceum_tooltips.fast_neutron_breeder.8": {
+    "en": "If the temperature exceeds 2098K, the recipe fails and the reactor stays off until it cools down.",
+    "zh": "温度超过2098K时配方失败，反应堆冷却前无法运行。"
+  },
+  "gtoceum_tooltips.fast_neutron_breeder.17": {
+    "en": "When neutron flux is E (keV), with N Iridium Neutron Reflectors in the input buses, neutron flux increases by (EN)^0.5 keV per second",
+    "zh": "中子通量为E(keV)时，在输入总线内放入N个铱中子反射板后，中子通量每秒增加 (EN)^0.5 keV"
+  },
+  "gtoceum_tooltips.fission_reactor.4": {
+    "en": "Temperature: starts at 298K, drops 1K per second while idle; above 1500K the reactor takes continuous damage and stops when fully damaged",
+    "zh": "温度：初始 298K，停机每秒降 1K；超 1500K 持续损坏，完全损坏时停机"
+  },
+  "gtoceum_tooltips.high_energy_laser_purification_unit.6": null,
+  "gtoceum_tooltips.industrial_platform_deployment_tools.8": null,
+  "gtoceum_tooltips.industrial_platform_deployment_tools.9": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.1": {
+    "en": "Consumes items from an ME network to scan them and write the scan data to a sample crystal",
+    "zh": "从ME网络消耗物品进行扫描，并将扫描数据写入样本晶片"
+  },
+  "gtoceum_tooltips.intelligent_scanning_management_platform.2": {
+    "en": "Set scan targets in the slots of the ME proxy, or turn on its auto-pull to scan whatever the team has not learned",
+    "zh": "在ME代理的槽位中设置扫描目标，或开启自动拉取来扫描团队尚未学习的物品"
+  },
+  "gtoceum_tooltips.intelligent_scanning_management_platform.3": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.4": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.5": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.6": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.7": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.8": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.9": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.10": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.11": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.12": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.13": null,
+  "gtoceum_tooltips.intelligent_scanning_management_platform.15": {
+    "en": "Scanning an item consumes 1 item",
+    "zh": "扫描物品时花费1个物品"
+  },
+  "gtoceum_tooltips.intelligent_scanning_me_proxy.1": {
+    "en": "Connects to an ME network and provides its items to the Automated Scanning Array",
+    "zh": "连接ME网络，将其中的物品提供给自动扫描阵列"
+  },
+  "gtoceum_tooltips.intelligent_scanning_me_proxy.2": {
+    "en": "Sample crystals are excluded from scan targets",
+    "zh": "样本晶片不会作为扫描目标"
+  },
+  "gtoceum_tooltips.intelligent_scanning_me_proxy.3": null,
+  "gtoceum_tooltips.kuangbiao_giant_nuclear_fusion_reactor.7": null,
+  "gtoceum_tooltips.large_algae_farm.6": {
+    "en": "Updates algae growth status once per 10-second cycle",
+    "zh": "每个10秒的周期更新一次藻类生长状态"
+  },
+  "gtoceum_tooltips.large_algae_farm.26": {
+    "en": "Use item buses to supply seed algae and lamps and to collect the harvest",
+    "zh": "使用物品总线投放藻种与卤素灯并收集产物"
+  },
+  "gtoceum_tooltips.large_combustion.4": {
+    "en": "Air intake speed becomes §e3x§r faster",
+    "zh": "空气进气速度乘以 §e3§r"
+  },
+  "gtoceum_tooltips.large_steam_circuit_assembler.2": {
+    "en": "The machine requires engraving a circuit to operate and only processes that specific circuit. Put 16 of it into an input bus and sneak-use the controller with an empty hand",
+    "zh": "需要铭刻一个电路后才能运行，且只处理该电路。在输入总线中放入16个该电路，空手潜行右键主机"
+  },
+  "gtoceum_tooltips.large_steam_circuit_assembler.7": {
+    "en": "Multiply Mode doubles circuit output at four times the duration (enabled by default). Sneak-use the controller with an item to toggle it",
+    "zh": "增产模式使产出翻倍，耗时为四倍（默认开启）。手持物品潜行右键主机以切换"
+  },
+  "gtoceum_tooltips.large_steam_solar_boiler.4": {
+    "en": "It will stop when the water supply is insufficient",
+    "zh": "供水不足时将停机"
+  },
+  "gtoceum_tooltips.large_steam_solar_boiler.6": {
+    "en": "Width: 5",
+    "zh": "宽度：5"
+  },
+  "gtoceum_tooltips.large_steam_solar_boiler.7": {
+    "en": "Length: 5 to 31",
+    "zh": "长度：5 至 31"
+  },
+  "gtoceum_tooltips.magnetic_fluid_generator.4": {
+    "en": "Energy is output through a Laser Source Hatch",
+    "zh": "使用激光源仓输出能量"
+  },
+  "gtoceum_tooltips.me_wireless_connection_machine.3": {
+    "en": "Links the ME networks on two of these machines",
+    "zh": "连接两台该机器上的ME网络"
+  },
+  "gtoceum_tooltips.me_wireless_connection_machine.4": {
+    "en": "Works across dimensions while both ends are loaded",
+    "zh": "支持跨维度连接，两端均需处于加载状态"
+  },
+  "gtoceum_tooltips.me_wireless_connection_machine.5": {
+    "en": "Linking",
+    "zh": "建立连接"
+  },
+  "gtoceum_tooltips.me_wireless_connection_machine.6": {
+    "en": "Sneak-use an ME Wireless Machine Configurator on the first machine, then use it on the second",
+    "zh": "手持ME无线机器配置器潜行右键第一台机器，再右键第二台机器"
+  },
+  "gtoceum_tooltips.me_wireless_connection_machine.7": {
+    "en": "Sneak-use with an empty hand to disconnect",
+    "zh": "空手潜行右键以断开连接"
+  },
+  "gtoceum_tooltips.me_wireless_connection_machine.8": null,
+  "gtoceum_tooltips.me_wireless_connection_machine.9": null,
+  "gtoceum_tooltips.mega_turbine.9": null,
+  "gtoceum_tooltips.mega_turbine.10": null,
+  "gtoceum_tooltips.mega_turbine.11": null,
+  "gtoceum_tooltips.mega_turbine.12": null,
+  "gtoceum_tooltips.mega_turbine.13": null,
+  "gtoceum_tooltips.mega_turbine.14": null,
+  "gtoceum_tooltips.neutron_vortex.2": {
+    "en": "With the Energy Acceptor Section built, sneak-use the idle controller with an empty hand to switch the Energy Acceptor on or off",
+    "zh": "搭建能源接收段后，在机器空闲时空手潜行右键主机以开关能源接收器"
+  },
+  "gtoceum_tooltips.performance_monitor_machine.1": {
+    "en": "Lists the nearby machines, or the devices of the ME grid at its rear, that took the most time over a recent window",
+    "zh": "列出附近的机器或背面所连ME网络的设备中，最近一段时间平均耗时最高的几个"
+  },
+  "gtoceum_tooltips.performance_monitor_machine.2": {
+    "en": "Use an empty hand to measure machines, or sneak-use to measure the ME grid",
+    "zh": "空手右键监测机器，空手潜行右键监测ME网络"
+  },
+  "gtoceum_tooltips.primitive_distillation_tower.8": null,
+  "gtoceum_tooltips.slaughterhouse.7": {
+    "en": "Sneak-use the controller with a §bspawn egg§r to spawn only §bthe corresponding mob§r",
+    "zh": "手持§b刷怪蛋§r潜行右键主机，则只会刷出§b刷怪蛋对应生物§r的内容"
+  },
+  "gtoceum_tooltips.slaughterhouse.8": {
+    "en": "Sneak-use the controller with an §bApotheosis Boss Summoner (item)§r to spawn only §bthe corresponding Apotheosis Boss in that dimension§r",
+    "zh": "手持§b神化Boss召唤器（物品）§r潜行右键主机，则只会刷出§b所在维度对应的神化Boss§r"
+  },
+  "gtoceum_tooltips.solar_storm_aggregation_reactor.3": null,
+  "gtoceum_tooltips.space_shield_hatch.4": {
+    "en": "Requires at least one Laser Target Hatch installed in the machine",
+    "zh": "需要所在机器安装至少一个激光靶仓"
+  },
+  "gtoceum_tooltips.story.extreme_electric_furnace.2": {
+    "en": "From ore smelting to alloy preparation, electrical-thermal conversion efficiency exceeds 99.9%",
+    "zh": "));\n        t.feature(t.tr("
+  },
+  "gtoceum_tooltips.thermodynamic_analysis_platform_machine.11": {
+    "en": "During the analysis, the thermodynamic analysis platform consumes §f122,880 EU/t§r",
+    "zh": "分析期间，热力学分析平台消耗§f122,880 EU/t§r"
+  },
+  "gtoceum_tooltips.vault.2": {
+    "en": "Connect one Vault Hatch to an ME network to use the stored resources",
+    "zh": "使用一个保险库仓连接ME网络来存取内部资源"
+  },
+  "gtoceum_tooltips.vault_hatch.1": {
+    "en": "Connects a vault to an ME network",
+    "zh": "将保险库连接到ME网络"
+  },
+  "gtoceum_tooltips.vault_hatch.2": {
+    "en": "Each vault uses one hatch",
+    "zh": "每个保险库只使用一个"
+  },
+  "gtoceum_tooltips.vault_hatch.3": null,
+  "gtoceum_tooltips.vault_hatch.4": null,
+  "gtoceum_tooltips.void_fluid_drilling_rig.1": {
+    "en": "Insert dimension data into an input bus to set the drilling dimension",
+    "zh": "在输入总线中放入维度数据来设置钻取维度"
+  },
+  "gtoceum_tooltips.void_fluid_drilling_rig.2": {
+    "en": "Requires ZPM voltage, at least 122,880 EU/t",
+    "zh": "需要ZPM电压，最低122,880 EU/t的功率"
+  },
+  "gtoceum_tooltips.void_fluid_drilling_rig.4": null,
+  "gtoceum_tooltips.void_miner.1": {
+    "en": "Insert dimension data into an input bus to set the mining dimension",
+    "zh": "在输入总线中放入维度数据来设置采矿维度"
+  },
+  "gtoceum_tooltips.void_miner.6": null,
+  "gtoceum_tooltips.wireless_dimension_repeater.1": {
+    "en": "Shows the energy that the connected ME network stores and moves",
+    "zh": "显示所连接ME网络的储能与能量流动"
+  },
+  "gtoceum_tooltips.wireless_dimension_repeater.2": {
+    "en": "Use the controller with an empty hand to open the energy screen",
+    "zh": "空手右键主机打开能源界面"
+  },
+  "gtoceum_tooltips.wireless_dimension_repeater.3": null,
+  "gtoceum_tooltips.wireless_dimension_repeater.4": null,
+  "gtoceum_tooltips.wireless_dimension_repeater.5": null,
+  "gtoceum_tooltips.wireless_dimension_repeater.6": null,
+  "gtoceum_tooltips.wireless_dimension_repeater.7": null,
+  "gtoceum_tooltips.wireless_energy_substation.1": {
+    "en": "Energy storage for the ME network it is connected to; energy hatches and interfaces on that network store into and draw from it",
+    "zh": "所连接ME网络的储能设施，该网络上的能源仓与接口由此存取电量"
+  },
+  "gtoceum_tooltips.wireless_energy_substation.10": {
+    "en": "Towers on one network with the same supplied voltage merge into one tier: capacity, stored energy and total throughput add up",
+    "zh": "同一网络中提供电压相同的能源塔合为一档：容量、存量和总吞吐相加"
+  },
+  "gtoceum_tooltips.wireless_energy_substation.11": null,
+  "gtoceum_tooltips.leap_forward_one_blast_furnace.4": null,
+  "gtoceum_tooltips.satellite_control_center.2": null,
+  "gtoceum_tooltips.photovoltaic_sail.4": null,
+  "gtoceum_tooltips.photovoltaic_plant.4": {
+    "en": "Put 64 Daybloom Motifs into the input bus to stop power generation and fill the mana pool two blocks below the controller",
+    "zh": "在输入总线内放入64朵太阳花饰品以使机器不再发电，转而为主机下方两格处的魔力池供魔"
+  },
+  "gtoceum_tooltips.photovoltaic_sail.7": {
+    "en": "Put 64 Daybloom Motifs into the input bus to stop power generation and fill the mana pool two blocks below the controller",
+    "zh": "在输入总线内放入64朵太阳花饰品以使机器不再发电，转而为主机下方两格处的魔力池供魔"
+  },
+  "gtoceum_tooltips.space_elevator_engineering_data_module.3": {
+    "en": "When the voltage tier of the space elevator is n, the number of runs needed for each collection is multiplied by (4/(3+n))",
+    "zh": "太空电梯电压等级为n时，每次收集需要的运行次数乘以(4/(3+n))"
+  }
+}

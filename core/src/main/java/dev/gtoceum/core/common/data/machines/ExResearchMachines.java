@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 34 builder calls and 1 other statement. docs/core-port-machines.md lists
+// - Left out until what they use is ported: 8 builder calls and 1 other statement. docs/core-port-machines.md lists
 //   them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -26,7 +26,8 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.common.machine.multiblock.electric.SupercomputingCenterMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.*;
 import dev.gtoceum.core.common.machine.multiblock.part.research.*;
@@ -48,7 +49,9 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
-
+import dev.gtoceum.core.api.tooltip.ElectricText;
+import dev.gtoceum.core.api.tooltip.TipRole;
+import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.api.registry.model.OverlayTieredActiveMachineRenderer;
 import dev.gtoceum.core.api.registry.model.OverlayTieredMachineRenderer;
 import com.gregtechceu.gtceu.common.data.*;
@@ -84,12 +87,15 @@ public final class ExResearchMachines {
     public static final MachineEntry<MachineDefinition> COMPUTATIONAL_DATA_HOLDER = machine("computational_data_holder", "计算采样支架", ComputationalDataHolderMachine::new)
             .langValue("Computational Sampling Holder")
             .tier(LuV)
+            .tips(GTOMachineTooltipsA.ComputationalDataHolder)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .abilities(HPCA_COMPONENT)
             .allRotation()
             .notAllowSharedTooltips()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> SUPERCOMPUTING_CENTER = multiblock("supercomputing_center", "运算中心", SupercomputingCenterMachine::new)
+            .tips(GTOMachineTooltips.SupercomputingTooltips)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTOBlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING)
@@ -170,6 +176,9 @@ public final class ExResearchMachines {
             .tier(UHV)
             .allRotation()
             .abilities(DATA_ACCESS)
+            .tips(Tips.feature(Component.translatable("gtceu.machine.data_access_hatch.tooltip.0")),
+                    Tips.feature(Component.translatable("gtceu.machine.data_access_hatch.tooltip.1", 25)))
+            .tip(TipRole.SUPPORTED, "gtoceum_tooltips.common.can_hold_atomic_archive_and_lower")
             .notAllowSharedTooltips()
 
             .renderer(() -> new OverlayTieredMachineRenderer(UHV, GTCEu.id("block/machine/part/data_access_hatch")))
@@ -179,6 +188,9 @@ public final class ExResearchMachines {
             .tier(UIV)
             .allRotation()
             .abilities(DATA_ACCESS)
+            .tips(Tips.feature(Component.translatable("gtceu.machine.data_access_hatch.tooltip.0")),
+                    Tips.feature(Component.translatable("gtceu.machine.data_access_hatch.tooltip.1", 36)))
+            .tip(TipRole.SUPPORTED, "gtoceum_tooltips.common.can_hold_obsidian_matrix_and_lower")
             .notAllowSharedTooltips()
 
             .renderer(() -> new OverlayTieredMachineRenderer(UIV, GTCEu.id("block/machine/part/data_access_hatch")))
@@ -188,6 +200,9 @@ public final class ExResearchMachines {
             .tier(OpV)
             .allRotation()
             .abilities(DATA_ACCESS)
+            .tips(Tips.feature(Component.translatable("gtceu.machine.data_access_hatch.tooltip.0")),
+                    Tips.feature(Component.translatable("gtceu.machine.data_access_hatch.tooltip.1", 49)))
+            .tip(TipRole.SUPPORTED, "gtoceum_tooltips.common.can_hold_miniature_universe_and_lower")
             .notAllowSharedTooltips()
 
             .renderer(() -> new OverlayTieredMachineRenderer(OpV, GTCEu.id("block/machine/part/data_access_hatch")))
@@ -204,11 +219,13 @@ public final class ExResearchMachines {
             .langValue("Automated Scanning ME Proxy")
             .tier(UV)
             .allRotation()
+            .tips(GTOMachineTooltipsA.IntelligentScanningProxyTooltips)
             .notAllowSharedTooltips()
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> DATA_CENTER = multiblock("data_center", "科研数据中心", DataCenter::new)
             .langValue("Research Data Center")
+            .tips(GTOMachineTooltipsA.DataCenterTooltips)
             .nonYAxisRotation()
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTBlocks.HIGH_POWER_CASING)
@@ -265,6 +282,8 @@ public final class ExResearchMachines {
     public static final MachineEntry<MachineDefinition> CATALYSIS_DATA_HOLDER = machine("catalysis_data_holder", "催化采样支架", SimpleResearchTagPartMachine.create(ResearchTag.CATALYSIS, 1024))
             .langValue("Catalysis Sampling Holder")
             .tier(LuV)
+            .tips(GTOMachineTooltipsA.CatalystDataHolder)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .renderer(() -> new OverlayTieredActiveMachineRenderer(LuV, GTCEu.id("block/machine/part/object_holder"),
                     GTCEu.id("block/machine/part/object_holder_active")))
@@ -273,6 +292,8 @@ public final class ExResearchMachines {
     public static final MachineEntry<MachineDefinition> THERMODYNAMIC_DATA_HOLDER = machine("thermodynamic_data_holder", "热力学采样支架", SimpleResearchTagPartMachine.create(ResearchTag.THERMODYNAMICS, 1024))
             .langValue("Thermodynamic Sampling Holder")
             .tier(LuV)
+            .tips(GTOMachineTooltipsA.ThermaldynamicsDataHolder)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .notAllowSharedTooltips()
             .register();
@@ -280,6 +301,8 @@ public final class ExResearchMachines {
     public static final MachineEntry<MachineDefinition> ENERGY_DATA_HOLDER = machine("energy_data_holder", "能源采样支架", SimpleResearchTagPartMachine.create(ResearchTag.ENERGY, 1024))
             .langValue("Energy Sampling Holder")
             .tier(LuV)
+            .tips(GTOMachineTooltipsA.EnergyDataHolder)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .renderer(() -> new OverlayTieredActiveMachineRenderer(LuV, GTCEu.id("block/machine/part/object_holder"),
                     GTCEu.id("block/machine/part/object_holder_active")))
@@ -288,24 +311,28 @@ public final class ExResearchMachines {
     public static final MachineEntry<MachineDefinition> INTERSTELLAR_ENGINEERING_DATA_HOLDER = machine("interstellar_engineering_data_holder", "星际工程采样支架", SimpleResearchTagPartMachine.create(ResearchTag.INTERSTELLAR_ENGINEERING, 256))
             .langValue("Interstellar Engineering Sampling Holder")
             .tier(UV)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .notAllowSharedTooltips()
             .register();
     public static final MachineEntry<MachineDefinition> STORAGE_DATA_HOLDER = machine("storage_data_holder", "数据存储采样支架", SimpleResearchTagPartMachine.create(ResearchTag.DATA_STORAGE, 256))
             .langValue("Data Storage Sampling Holder")
             .tier(LuV)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .notAllowSharedTooltips()
             .register();
     public static final MachineEntry<MachineDefinition> BIOLOGY_DATA_HOLDER = machine("biology_data_holder", "生物采样支架", SimpleResearchTagPartMachine.create(ResearchTag.BIOLOGY, 256))
             .langValue("Biology Sampling Holder")
             .tier(LuV)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .notAllowSharedTooltips()
             .register();
     public static final MachineEntry<MachineDefinition> OPTICAL_DATA_HOLDER = machine("optical_data_holder", "光学采样支架", SimpleResearchTagPartMachine.create(ResearchTag.OPTICS, 256))
             .langValue("Optical Sampling Holder")
             .tier(UHV)
+            .tips(GTOMachineTooltipsA.DataHolderUniversal)
             .allRotation()
             .notAllowSharedTooltips()
             .register();
@@ -322,6 +349,7 @@ public final class ExResearchMachines {
     public static final MachineEntry<MultiblockMachineDefinition> PRIMORDIAL_SCANNING_STATION = multiblock("dataunit_scanning_station", "样本解析站", ScanningStationMachine::new)
             .langValue("Sample Analysis Station")
             .nonYAxisRotation()
+            .tips(GTOMachineTooltipsA.ScanStationMachineTooltips)
             .recipeTypes(CRYSTAL_SCAN_RECIPES)
             .block(GTBlocks.HIGH_POWER_CASING)
             .structure(definition -> Structure
@@ -348,6 +376,7 @@ public final class ExResearchMachines {
             .nonYAxisRotation()
             .recipeTypes(DATA_TESTING_RECIPES)
             .block(GTBlocks.HIGH_POWER_CASING)
+            .tips(GTOMachineTooltipsA.DataFormTestingPlantMachineTooltips)
             .structure(definition -> Structure
                     .root(Piece.start(LEFT, UP, FRONT)
                             .aisle("           ", "    EEE    ", "    EGE    ", "    EEE    ", "           ")
@@ -385,6 +414,7 @@ public final class ExResearchMachines {
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
             .block(GTOBlocks.STABLE_BASE_CASING)
+            .tips(GTOMachineTooltipsA.ThermodynamicAnalysisPlatformMachineTooltips)
             .nonYAxisRotation()
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("thermodynamic_analysis_platform").build())
@@ -419,6 +449,7 @@ public final class ExResearchMachines {
             .langValue("Optical Resonance Testing Platform")
             .nonYAxisRotation()
             .recipeTypes(BEAM_GUIDED_COMPUTATION_TESTING_RECIPES)
+            .tips(GTOMachineTooltipsA.LaserComputationTestingPlatformMachineTooltips)
             .nonYAxisRotation()
             .block(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING)
             .structure(definition -> Structure
@@ -451,6 +482,7 @@ public final class ExResearchMachines {
             .langValue("Automated Scanning Array")
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.SCANNER_RECIPES)
+            .tips(GTOMachineTooltipsA.IntelligentScanningManagementPlatformMachineTooltips)
             .nonYAxisRotation()
             .recipeModifier(ProductionModifiers.SCANNING)
             .block(GTOBlocks.NEUTRONIUM_STABLE_CASING)

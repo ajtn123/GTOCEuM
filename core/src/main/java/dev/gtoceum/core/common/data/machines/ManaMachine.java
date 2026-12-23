@@ -21,6 +21,7 @@ import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 
 import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 
 import dev.gtoceum.core.common.machine.mana.*;
 
@@ -34,7 +35,10 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-
+import dev.gtoceum.core.api.tooltip.ElectricText;
+import dev.gtoceum.core.api.tooltip.StatKind;
+import dev.gtoceum.core.api.tooltip.TipRole;
+import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.api.registry.model.SimpleGeneratorMachineRenderer;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;

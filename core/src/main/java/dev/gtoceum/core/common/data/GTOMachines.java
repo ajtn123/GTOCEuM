@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 18 machines, 122 builder calls and 3 other statements.
+// - Left out until what they use is ported: 16 machines, 40 builder calls and 3 other statements.
 //   docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data;
 
@@ -23,10 +23,14 @@ import dev.gtoceum.core.ae.MeWirelessConnectMachine;
 
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
+import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 
 import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.data.machines.*;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 
@@ -59,7 +63,10 @@ import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.steam.SimpleSteamMachine;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-
+import dev.gtoceum.core.api.tooltip.ElectricText;
+import dev.gtoceum.core.api.tooltip.StatKind;
+import dev.gtoceum.core.api.tooltip.TipRole;
+import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.api.registry.model.*;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -112,6 +119,8 @@ public final class GTOMachines {
             .noneRotation()
             .recipeType(GTORecipeTypes.VACUUM_PUMP_RECIPES)
             .recipeModifier(SimpleSteamMachine::recipeModifier)
+            .tips(Tips.stat(Component.translatable("gtoceum_core.recipe.vacuum.tier", pressure ? 2 : 1)))
+            .tips(Tips.feature(Component.translatable("gtoceum_core.machine.vacuum_pump.tooltip.0")))
             .renderer(() -> new WorkableSteamMachineRenderer(pressure, GtoceumCore.id("block/machines/vacuum_pump")))
             .register());
 
@@ -165,6 +174,9 @@ public final class GTOMachines {
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                     .recipeType(GTORecipeTypes.VACUUM_PUMP_RECIPES)
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/vacuum_pump"))
+                    .tips(Tips.stat(Component.translatable("gtoceum_core.recipe.vacuum.tier", tier + 1)))
+                    .tips(Tips.feature(Component.translatable("gtoceum_core.machine.vacuum_pump.tooltip.0")))
+                    .tips(GTMachineUtils.workableTiered(tier, V[tier], V[tier] << 6, GTORecipeTypes.VACUUM_PUMP_RECIPES, GTMachineUtils.defaultTankSizeFunction.apply(tier), true))
                     .register(),
             LV, MV, HV);
 
@@ -176,12 +188,15 @@ public final class GTOMachines {
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                     .recipeType(GTORecipeTypes.BEAM_GENERATE_RECIPES)
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/raybeam_generator"))
+                    .tips(GTOMachineTooltipsA.BeamGeneratorTooltips)
+                    .tips(GTMachineUtils.workableTiered(tier, V[tier], V[tier] << 6, GTORecipeTypes.BEAM_GENERATE_RECIPES, GTMachineUtils.defaultTankSizeFunction.apply(tier), true))
                     .register(),
             UV, UHV, UEV, UIV, UXV, OpV);
 
     public static final MachineEntry<MachineDefinition> ADJUSTABLE_SEMI_REFLECTOR = machine("adjustable_semi_reflector", "可调节半透镜", AdjustableSemiReflector::new)
             .tier(UV)
             .recipeType(GTORecipeTypes.DUMMY_RECIPES)
+            .tips(GTOMachineTooltipsA.BeamSemiReflectorTooltips)
             .noRecipeModifier()
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/semi_reflector")))
@@ -192,6 +207,7 @@ public final class GTOMachines {
             .tier(UV)
             .recipeType(GTORecipeTypes.DUMMY_RECIPES)
             .noRecipeModifier()
+            .tips(GTOMachineTooltipsA.BeamRedirectorTooltips)
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/redirector")))
             .blockProp(BlockBehaviour.Properties::noOcclusion)
@@ -200,6 +216,7 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> EXCITATION_CRYSTAL = machine("excitation_crystal", "激发晶体", ExcitationCrystal::new)
             .tier(UV)
             .recipeType(GTORecipeTypes.DUMMY_RECIPES)
+            .tips(GTOMachineTooltipsA.ExcitationCrystalTooltips)
             .noRecipeModifier()
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/excitation_crystal")))
@@ -212,6 +229,7 @@ public final class GTOMachines {
                     .noRecipeModifier()
                     .noneRotation()
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/crystal_exciter"))
+                    .tips(GTOMachineTooltipsA.CrystalExciterTooltips)
                     .register(),
             UV, UHV, UEV, UIV, UXV, OpV);
 
@@ -222,6 +240,8 @@ public final class GTOMachines {
             .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
             .noneRotation()
             .renderer(() -> new MachineRenderer(GtoceumCore.id("block/polarizer")))
+            .tips(GTOMachineTooltipsA.BeamPolarizerTooltips)
+            .tips(GTMachineUtils.workableTiered(UV, V[UV], V[UV] << 6, GTORecipeTypes.BEAM_POLARIZE_RECIPES, 16000L, true))
             .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
@@ -232,6 +252,12 @@ public final class GTOMachines {
                     .langValue("%s Lightning Rod%s".formatted(VLVH[tier], VLVT[tier]))
                     .nonYAxisRotation()
                     .renderer(() -> new SimpleGeneratorMachineRenderer(tier, GtoceumCore.id("block/generators/lightning_rod")))
+                    .tips(Tips.feature(Component.translatable("gtoceum_core.machine.lightning_rod.tooltip.0")))
+                    .tips(Tips.warning(Component.translatable("gtoceum_core.machine.lightning_rod.tooltip.1")))
+                    .tips(Tips.warning(Component.translatable("gtoceum_core.machine.lightning_rod.tooltip.2")))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.amperage_out", ElectricText.amps(256))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_out", ElectricText.voltage(V[tier - 1], tier - 1))))
+                    .tips(Tips.stat(StatKind.ENERGY_CAPACITY, 24414 * (1L << (2 * tier))))
                     .register(),
             EV, IV, LuV);
 
@@ -243,6 +269,10 @@ public final class GTOMachines {
                     .nonYAxisRotation()
                     .overlayTieredHullRenderer("wind_mill_turbine").effect("wind_mill")
                     .hasTESR(true)
+                    .tips(Tips.warning(Component.translatable("gtoceum_core.machine.wind_mill_turbine.tooltip.0")))
+                    .tips(Tips.bonus(Component.translatable("gtoceum_core.machine.wind_mill_turbine.tooltip.1")))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_out", ElectricText.voltage(V[tier], tier))))
+                    .tips(Tips.stat(StatKind.ENERGY_CAPACITY, V[tier] << 6))
                     .register(),
             ULV, LV, MV, HV);
 
@@ -274,12 +304,14 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> REDSTONE_TIMER = machine("redstone_timer", "红石定时器", RedstoneTimerMachine::new)
             .nonYAxisRotation()
             .tier(LV)
+            .tips(GTOMachineTooltips.RedstoneTimerTooltips)
             .shape(Shapes.box(0, 0, 0, 1, 0.125, 1))
             .blockProp(BlockBehaviour.Properties::noOcclusion)
             .register();
 
     public static final MachineEntry<MachineDefinition> PERFORMANCE_MONITOR = machine("performance_monitor", "性能监控器", PerformanceMonitorMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineTooltips.PerformanceMonitorMachineTooltips)
             .overlayTieredHullRenderer("item_bus.export")
             .tier(LV)
             .register();
@@ -293,6 +325,7 @@ public final class GTOMachines {
             .tier(IV)
             .recipeType(DataExportMachine.RECIPES)
             .nonYAxisRotation()
+            .tips(GTOMachineTooltipsA.DataExportMachineTooltips)
             .workableTieredHullRenderer(GtoceumCore.id("block/machines/world_data_scanner"))
             .register();
 
@@ -305,6 +338,7 @@ public final class GTOMachines {
                     .allRotation()
                     .abilities(GTOPartAbility.THREAD_HATCH)
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/thread_hatch/thread_hatch_mk" + (tier - 7)))
+                    .tips(Tips.bonus(Component.translatable("gtoceum_core.machine.thread_hatch.tooltip.0", 1 << (tier - LuV))))
                     .notAllowSharedTooltips().register(),
             UV, UHV, UEV, UIV, UXV, OpV, MAX);
 
@@ -313,6 +347,10 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " Overclock Hatch")
                     .allRotation()
                     .abilities(GTOPartAbility.OVERCLOCK_HATCH)
+                    .tips(Tips.stat(StatKind.MAIN_FUNCTION, GTOTips.global("gtoceum_tooltips.common.accelerate_machine")),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.when_this_hatch_is_not_installed")),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.after_installing_this_hatch_the_overclocking", FormattingUtil.formatNumber2Places(100D / (tier - 6)))),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.more_aggressive_overclocking_strategies_more_powerful")))
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/overclock_hatch/overclock_hatch_mk" + (tier - 7)))
                     .notAllowSharedTooltips()
                     .register(),
@@ -323,6 +361,11 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " Accelerate Hatch")
                     .allRotation()
                     .abilities(GTOPartAbility.ACCELERATE_HATCH)
+                    .tips(Tips.stat(StatKind.MAIN_FUNCTION, GTOTips.global("gtoceum_tooltips.common.unconditionally_accelerates_machine_operation_speed")),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.operation_duration_adjustment_range_s_100", FormattingUtil.formatNumber2Places(52.0 - tier * 2.0))),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.when_the_accelerate_hatch_tier_is")),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.mysterious_power_from_gto")),
+                            Tips.detail(GTOTips.global("gtoceum_tooltips.common.enjoy_it_to_the_fullest")))
                     .notAllowSharedTooltips()
                     .workableTieredHullRenderer(GtoceumCore.id("block/machines/accelerate_hatch/accelerate_hatch_mk" + tier))
                     .register(),
@@ -335,6 +378,12 @@ public final class GTOMachines {
                     .allRotation()
                     .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS)
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/dual_hatch.import")))
+                    .tips(Tips.feature(Component.translatable("gtceu.machine.dual_hatch.import.tooltip")),
+                            Tips.feature(Component.translatable("gtoceum_core.machine.programmablec_hatch.extra_tooltip.0")),
+                            Tips.feature(Component.translatable("gtoceum_core.machine.programmablec_hatch.extra_tooltip.1")),
+                            Tips.stat(Component.translatable("gtceu.universal.tooltip.item_storage_capacity", tier * tier)),
+                            Tips.stat(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity_mult", tier, DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier))),
+                            Tips.stat(Component.translatable("gtoceum_core.machine.programmablec_hatch.extra_tooltip.2")))
                     .allowCoverOnFront(true)
                     .register(),
             tiersBetween(LV, MAX));
@@ -345,6 +394,7 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " 4A Energy Hatch")
                     .allRotation()
                     .abilities(PartAbility.INPUT_ENERGY)
+                    .tips(Tips.feature(Component.translatable("gtceu.machine.energy_hatch.input_hi_amp.tooltip")))
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/" + "energy_hatch.input_4a")))
                     .register(),
             tiersBetween(LV, HV));
@@ -355,6 +405,7 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " 4A Dynamo Hatch")
                     .allRotation()
                     .abilities(PartAbility.OUTPUT_ENERGY)
+                    .tips(Tips.feature(Component.translatable("gtceu.machine.energy_hatch.output_hi_amp.tooltip")))
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/" + "energy_hatch.output_4a")))
                     .register(),
             tiersBetween(LV, HV));
@@ -365,6 +416,7 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " 16A Energy Hatch")
                     .allRotation()
                     .abilities(PartAbility.INPUT_ENERGY)
+                    .tips(Tips.feature(Component.translatable("gtceu.machine.energy_hatch.input_hi_amp.tooltip")))
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/" + "energy_hatch.input_16a")))
                     .register(),
             tiersBetween(LV, HV));
@@ -375,6 +427,7 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " 16A Dynamo Hatch")
                     .allRotation()
                     .abilities(PartAbility.OUTPUT_ENERGY)
+                    .tips(Tips.feature(Component.translatable("gtceu.machine.energy_hatch.output_hi_amp.tooltip")))
                     .renderer(() -> new OverlayTieredMachineRenderer(tier, GTCEu.id("block/machine/part/" + "energy_hatch.output_16a")))
                     .register(),
             tiersBetween(LV, HV));
@@ -472,9 +525,11 @@ public final class GTOMachines {
             .tier(MAX)
             .abilities(PartAbility.OUTPUT_ENERGY, PartAbility.OUTPUT_LASER)
             .renderer(() -> new OverlayTieredMachineRenderer(MAX, GTCEu.id("block/machine/part/" + "energy_hatch.output_16a")))
+            .tip(TipRole.WARNING, "gtoceum_tooltips.common.void_energy_generated_from_generator_machine")
             .register();
 
     public static final MachineEntry<MachineDefinition> ME_WIRELESS_CONNECTION_MACHINE = machine("me_wireless_connection_machine", "ME无线连接机", MeWirelessConnectMachine::new).tier(EV).overlayTieredHullRenderer("item_bus.import")
+            .tips(GTOMachineTooltips.MeWirelessConnectionMachineTooltips)
             .allRotation()
             .register();
 
@@ -484,6 +539,7 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " Neutron Accelerator")
                     .allRotation()
                     .abilities(GTOPartAbility.NEUTRON_ACCELERATOR)
+                    .tips(GTOMachineTooltips.NeutronAcceleratorTooltips(V[tier], VNF[tier], (V[tier] << 3) / 10, 2 * V[tier]))
                     .notAllowSharedTooltips()
                     .overlayTieredHullRenderer("neutron_accelerator")
                     .register(),
@@ -493,6 +549,9 @@ public final class GTOMachines {
             .allRotation()
             .abilities(PartAbility.STEAM)
             .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/" + "steam_hatch")))
+            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(4096000))),
+                    Tips.stat(Component.translatable("gtceu.machine.steam.steam_hatch.tooltip")),
+                    Tips.stat(Component.translatable(LargeSteamHatchPartMachine.CONVERSION_RATE, Component.literal("2").withStyle(ChatFormatting.RED))))
             .allowCoverOnFront(true)
             .register();
 
@@ -513,14 +572,16 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> STERILE_CLEANING_MAINTENANCE_HATCH = machine("sterile_cleaning_maintenance_hatch", "无菌维护仓", holder -> new CMHatchPartMachine(holder, CMHatchPartMachine.STERILE_DUMMY_CLEANROOM))
             .allRotation()
             .abilities(PartAbility.MAINTENANCE)
-            .notAllowSharedTooltips()
+            .notAllowSharedTooltips().tips(Tips.feature(Component.translatable("gtceu.machine.maintenance_hatch_cleanroom_auto.tooltip.0")),
+                    Tips.heading(Component.translatable("gtceu.machine.maintenance_hatch_cleanroom_auto.tooltip.1")))
             .renderer(() -> new MaintenanceHatchPartRenderer(7, GtoceumCore.id("block/machine/part/maintenance.sterile_cleaning")))
             .register();
 
     public static final MachineEntry<MachineDefinition> LAW_CLEANING_MAINTENANCE_HATCH = machine("law_cleaning_maintenance_hatch", "绝对洁净维护仓", holder -> new CMHatchPartMachine(holder, CMHatchPartMachine.LAW_DUMMY_CLEANROOM))
             .allRotation()
             .abilities(PartAbility.MAINTENANCE)
-            .notAllowSharedTooltips()
+            .notAllowSharedTooltips().tips(Tips.feature(Component.translatable("gtceu.machine.maintenance_hatch_cleanroom_auto.tooltip.0")),
+                    Tips.heading(Component.translatable("gtceu.machine.maintenance_hatch_cleanroom_auto.tooltip.1")))
             .renderer(() -> new MaintenanceHatchPartRenderer(10, GtoceumCore.id("block/machine/part/maintenance.law_cleaning")))
             .register();
 
@@ -543,6 +604,7 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> HEAT_HATCH = machine("heat_hatch", "导热仓", h -> new HeatHatchPartMachine(h, 850))
             .allRotation()
             .abilities(HEAT_CONDUCTION)
+            .tips(GTOMachineTooltips.TempInterfaceTooltips)
             .tier(ULV)
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -550,12 +612,14 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> ADVANCED_HEAT_HATCH = machine("advanced_heat_hatch", "高级导热仓", h -> new HeatHatchPartMachine(h, 3600))
             .allRotation()
             .abilities(HEAT_CONDUCTION)
+            .tips(GTOMachineTooltips.TempInterfaceTooltips)
             .tier(IV)
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
 
     public static final MachineEntry<MachineDefinition> VACUUM_INTERFACE = machine("vacuum_interface", "真空接口", VacuumInterfacePartMachine::new)
             .allRotation()
+            .tips(GTOMachineTooltips.VacuumInterfaceTooltips)
             .tier(LV)
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -563,6 +627,7 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> SPACE_SHIELD_HATCH = machine("space_shield_hatch", "太空屏障仓", SpaceShieldHatch::new).tier(GTValues.UEV)
             .allRotation()
             .notAllowSharedTooltips()
+            .tips(GTOMachineTooltips.spaceShieldHatchTooltips)
             .renderer(() -> new OverlayTieredMachineRenderer(UEV, GTCEu.id("block/machine/part/optical_data_hatch")))
             .register();
 
@@ -610,6 +675,7 @@ public final class GTOMachines {
             .langValue("Vacuum Maintenance Hatch")
             .allRotation()
             .abilities(PartAbility.MAINTENANCE)
+            .tips(Tips.stat(Component.translatable("gtoceum_core.recipe.vacuum.tier", 4)))
             .notAllowSharedTooltips()
             .renderer(() -> new MaintenanceHatchPartRenderer(4, GTCEu.id("block/machine/part/maintenance.full_auto")))
             .register();
@@ -626,6 +692,7 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> NEUTRON_SENSOR = machine("neutron_sensor", "中子传感器", SensorPartMachine::new)
             .tier(IV)
             .allRotation()
+            .tips(GTOMachineTooltips.SensorTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -634,6 +701,7 @@ public final class GTOMachines {
             .langValue("pH Sensor")
             .tier(EV)
             .allRotation()
+            .tips(GTOMachineTooltips.SensorTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -641,6 +709,7 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> HEAT_SENSOR = machine("heat_sensor", "热传感器", SensorPartMachine::new)
             .tier(LV)
             .allRotation()
+            .tips(GTOMachineTooltips.SensorTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -648,6 +717,7 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> ION_ACTIVITY_SENSOR = machine("ion_activity_sensor", "离子活度传感器", SensorPartMachine::new)
             .tier(LuV)
             .allRotation()
+            .tips(GTOMachineTooltips.SensorTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -661,12 +731,14 @@ public final class GTOMachines {
             .langValue("Advanced Ion Membrane Hatch")
             .tier(UHV)
             .allRotation()
+            .tips(GTOMachineTooltips.AdvancedMembraneHatchTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("radiation_hatch")
             .register();
     public static final MachineEntry<MachineDefinition> TISSUE_SENSOR = machine("tissue_sensor", "组织传感器", SensorPartMachine::new)
             .tier(ZPM)
             .allRotation()
+            .tips(GTOMachineTooltips.SensorTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("neutron_sensor")
             .register();
@@ -681,6 +753,7 @@ public final class GTOMachines {
 
     public static final MachineEntry<MachineDefinition> RADIATION_HATCH = machine("radiation_hatch", "放射仓", RadiationHatchPartMachine::new)
             .tier(ZPM)
+            .tips(GTOMachineTooltips.RadiationHatchTooltips)
             .notAllowSharedTooltips()
             .recipeType(GTORecipeTypes.RADIATION_HATCH_RECIPES)
             .allRotation()
@@ -691,6 +764,7 @@ public final class GTOMachines {
 
     public static final MachineEntry<MachineDefinition> CREATIVE_RADIATION_HATCH = machine("creative_radiation_hatch", "创造放射仓", CreativeRadiationHatch::new)
             .tier(MAX)
+            .tips(GTOMachineTooltips.RadiationHatchTooltips)
             .tooltipBuilder(GTMachines.CREATIVE_TOOLTIPS)
             .notAllowSharedTooltips()
             .recipeType(GTORecipeTypes.RADIATION_HATCH_RECIPES)
@@ -717,6 +791,7 @@ public final class GTOMachines {
             .register();
 
     public static final MachineEntry<MachineDefinition> ROTOR_HATCH = machine("rotor_hatch", "转子仓", h -> new ItemPartMachine(h, 1, i -> TurbineRotorBehaviour.getBehaviour(i) != null))
+            .tips(GTOMachineTooltips.RotorHatchTooltips)
             .tier(EV)
             .allRotation()
             .notAllowSharedTooltips()
@@ -734,6 +809,7 @@ public final class GTOMachines {
 
     public static final MachineEntry<MachineDefinition> VAULT_HATCH = machine("vault_hatch", "保险库仓", MEStorageHatch::new)
             .allRotation()
+            .tips(GTOMachineTooltips.VaultHatchTooltips)
             .tier(ULV)
             .overlayTieredHullRenderer("vault_hatch")
             .register();
@@ -770,6 +846,7 @@ public final class GTOMachines {
 
     public static final MachineEntry<MachineDefinition> CATALYST_HATCH = machine("catalyst_hatch", "催化剂仓", h -> new CatalystHatchPartMachine(h, 2))
             .tier(MV)
+            .tips(GTOMachineTooltips.CatalystHatchTooltips)
             .allRotation()
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("catalyst_hatch")
@@ -779,6 +856,7 @@ public final class GTOMachines {
 
     public static final MachineEntry<MachineDefinition> ADVANCED_CATALYST_HATCH = machine("advanced_catalyst_hatch", "进阶催化剂仓", h -> new CatalystHatchPartMachine(h, 7))
             .tier(IV)
+            .tips(GTOMachineTooltips.CatalystHatchTooltips)
             .allRotation()
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("catalyst_hatch")
@@ -828,6 +906,7 @@ public final class GTOMachines {
             .tier(IV)
             .allRotation()
             .abilities(PartAbility.IMPORT_FLUIDS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .renderer(() -> new OverlayTieredMachineRenderer(IV, GTCEu.id("block/machine/part/reservoir_hatch")))
             .register();
 
@@ -835,6 +914,7 @@ public final class GTOMachines {
             .tier(ULV)
             .allRotation()
             .abilities(PartAbility.IMPORT_FLUIDS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("intake_hatch")
             .register();
 
@@ -843,6 +923,7 @@ public final class GTOMachines {
             .langValue("Huge Input Bus")
             .allRotation()
             .abilities(PartAbility.IMPORT_ITEMS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .tooltipBuilder(GTMachineUtils.CHEST_TOOLTIPS)
             .renderer(() -> new OverlayTieredMachineRenderer(MV, GTCEu.id("block/machine/part/item_bus.import")))
             .register();
@@ -851,6 +932,7 @@ public final class GTOMachines {
             .tier(LV)
             .allRotation()
             .abilities(PartAbility.EXPORT_ITEMS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("void_bus")
             .register();
 
@@ -858,6 +940,7 @@ public final class GTOMachines {
             .tier(LV)
             .allRotation()
             .abilities(PartAbility.EXPORT_FLUIDS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("void_hatch")
             .register();
 
@@ -865,6 +948,7 @@ public final class GTOMachines {
             .tier(MV)
             .allRotation()
             .abilities(PartAbility.EXPORT_ITEMS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("void_bus")
             .register();
 
@@ -872,6 +956,7 @@ public final class GTOMachines {
             .tier(MV)
             .allRotation()
             .abilities(PartAbility.EXPORT_FLUIDS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("void_hatch")
             .register();
 
@@ -879,6 +964,7 @@ public final class GTOMachines {
             .tier(HV)
             .allRotation()
             .abilities(PartAbility.EXPORT_ITEMS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("void_bus")
             .register();
 
@@ -886,6 +972,7 @@ public final class GTOMachines {
             .tier(HV)
             .allRotation()
             .abilities(PartAbility.EXPORT_FLUIDS)
+            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
             .overlayTieredHullRenderer("void_hatch")
             .register();
 
@@ -893,6 +980,8 @@ public final class GTOMachines {
             .langValue("Fluid Input Hatch (Steam)")
             .allRotation()
             .abilities(GTOPartAbility.STEAM_IMPORT_FLUIDS)
+            .tips(Tips.feature(Component.translatable("gtceu.machine.fluid_hatch.import.tooltip")))
+            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(16000))))
             .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/fluid_hatch.import")))
             .allowCoverOnFront(true)
             .register();
@@ -901,6 +990,8 @@ public final class GTOMachines {
             .langValue("Fluid Output Hatch (Steam)")
             .allRotation()
             .abilities(GTOPartAbility.STEAM_EXPORT_FLUIDS)
+            .tips(Tips.feature(Component.translatable("gtceu.machine.fluid_hatch.export.tooltip")))
+            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(16000))))
             .renderer(() -> new OverlaySteamMachineRenderer(GTCEu.id("block/machine/part/fluid_hatch.export")))
             .allowCoverOnFront(true)
             .register();
@@ -916,6 +1007,7 @@ public final class GTOMachines {
             .allRotation()
             .abilities(PartAbility.OPTICAL_DATA_TRANSMISSION)
             .renderer(() -> new OverlayTieredMachineRenderer(UV, GTCEu.id("block/machine/part/optical_data_hatch")))
+            .tips(Tips.feature(Component.translatable("gtceu.machine.data_transmitter_hatch.tooltip")), Tips.requirement(Component.translatable("gtoceum_core.machine.wireless_data_transmitter_hatch.tooltip.0")))
             .notAllowSharedTooltips()
             .tier(UV)
             .register();
@@ -924,6 +1016,7 @@ public final class GTOMachines {
             .allRotation()
             .abilities(PartAbility.OPTICAL_DATA_RECEPTION)
             .renderer(() -> new OverlayTieredMachineRenderer(UV, GTCEu.id("block/machine/part/optical_data_hatch")))
+            .tips(Tips.feature(Component.translatable("gtceu.machine.data_receiver_hatch.tooltip")), Tips.requirement(Component.translatable("gtoceum_core.machine.wireless_data_receiver_hatch.tooltip.0")))
             .notAllowSharedTooltips()
             .tier(UV)
             .register();
@@ -953,11 +1046,13 @@ public final class GTOMachines {
             .tier(HV)
             .allRotation()
             .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.EXPORT_ITEMS)
+            .tips(GTOMachineTooltips.MirrorHatchTooltips)
             .renderer(() -> new OverlayTieredMachineRenderer(HV, GTCEu.id("block/machine/part/dual_hatch.import")))
             .allowCoverOnFront(true)
             .register();
 
     public static final MachineEntry<MachineDefinition> INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = machine("industrial_platform_deployment_tools", "工业平台展开工具", PlatformDeploymentMachine::new)
+            .tips(GTOMachineTooltips.IndustrialPlatformDeploymentToolsTooltips)
             .nonYAxisRotation()
             .tier(MV).overlayTieredHullRenderer("item_bus.export")
             .register();
@@ -988,17 +1083,23 @@ public final class GTOMachines {
                     .nonYAxisRotation()
                     .recipeType(GTRecipeTypes.DUMMY_RECIPES)
                     .workableTieredHullRenderer(GTCEu.id("block/machines/miner"))
+                    .tips(Tips.requirement(Component.translatable("gtceu.universal.tooltip.uses_per_tick", ElectricText.power(GTValues.VEX[tier - 1]))))
+                    .tips(Tips.requirement(Component.translatable("gtceu.machine.miner.per_block", Math.pow(2, 1 - tier))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", ElectricText.voltage(GTValues.VEX[tier], tier))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.working_area_max", (int) (8 * Math.pow(2, tier)), (int) (8 * Math.pow(2, tier)))))
                     .register(),
             LV, MV, HV);
 
     public static final MachineEntry<MachineDefinition> EXHAUST_FAN = machine("exhaust_fan", "消声仓排气口", ExhaustFanMachine::new).abilities(PartAbility.MUFFLER)
             .allRotation()
+            .tip(TipRole.FEATURE, "gtoceum_tooltips.common.connected_to_the_exhaust_pipe_of")
             .overlayTieredHullRenderer("rotor_hatch")
             .tier(0)
             .register();
 
     public static final MachineEntry<MachineDefinition> BEAM_ACCESS_HATCH = machine("beam_access_hatch", "光束接入仓", BeamAccessPartMachine::new)
             .allRotation()
+            .tips(GTOMachineTooltipsA.BeamAccessHatchTooltips)
             .overlayTieredHullRenderer("neutron_sensor")
             .tier(UV)
             .register();
@@ -1006,12 +1107,14 @@ public final class GTOMachines {
     public static final MachineEntry<MachineDefinition> CONNECTING_ROD_HATCH = machine("connecting_rod_hatch", "连接杆仓", ConnectingRodHatch::new)
             .tier(ZPM)
             .allRotation()
+            .tips(GTOMachineTooltipsA.ConnectingRodHatchTooltips)
             .notAllowSharedTooltips()
             .overlayTieredHullRenderer("catalyst_hatch")
             .register();
 
     public static final MachineEntry<MachineDefinition> NEUTRON_IRRADIATION_HATCH = machine("neutron_irradiation_hatch", "中子辐照仓", h -> new NeutronIrradiationPartMachine(h, 16))
             .tier(IV)
+            .tips(GTOMachineTooltipsA.NeutronIrradiationPartMachineTooltips)
             .notAllowSharedTooltips()
             .allRotation()
             .recipeTypes(GTORecipeTypes.NEUTRON_IRRADIATION_RECIPES)

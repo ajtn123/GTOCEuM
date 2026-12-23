@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 8 builder calls and 4 other statements. docs/core-port-machines.md lists
+// - Left out until what they use is ported: 1 builder call and 4 other statements. docs/core-port-machines.md lists
 //   them.
 package dev.gtoceum.core.common.data.machines;
 
@@ -20,6 +20,9 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.data.*;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 
 import dev.gtoceum.core.common.machine.multiblock.generator.*;
 import dev.gtoceum.core.config.GTORules;
@@ -42,7 +45,9 @@ import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Slot;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
-
+import dev.gtoceum.core.api.tooltip.StatKind;
+import dev.gtoceum.core.api.tooltip.TipRole;
+import dev.gtoceum.core.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.data.*;
 
 import net.minecraft.network.chat.Component;
@@ -76,6 +81,8 @@ public final class GeneratorMultiblock {
     public static final MachineEntry<MultiblockMachineDefinition> MAGNETIC_FLUID_GENERATOR = multiblock("magnetic_fluid_generator", "磁流体发电机", MagneticFluidGeneratorMachine::new)
             .allRotation()
             .recipeTypes(GTRecipeTypes.PLASMA_GENERATOR_FUELS)
+            .tip(TipRole.LORE, "gtoceum_tooltips.common.a_torrent_of_plasma_rushes_forward")
+            .tips(GTOMachineTooltipsA.magneticFluidGeneratorTooltips)
             .generator()
             .moduleTooltips(new PartAbility[0])
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
@@ -180,6 +187,7 @@ public final class GeneratorMultiblock {
             .nonYAxisRotation()
             .recipeTypes(COMBUSTION_GENERATOR_FUELS, GAS_TURBINE_FUELS, ROCKET_ENGINE_FUELS)
             .generator()
+            .tips(GTOMachineTooltips.ChemicalEnergyDevourerGenerateTooltips)
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("chemical_energy_devourer").build())
@@ -474,6 +482,13 @@ public final class GeneratorMultiblock {
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .generator()
+            .tips(Tips.stat(StatKind.RECIPE_TYPE,
+                    Component.empty().append(Component.translatable("recipe_type.gtceu.steam_turbine"))
+                            .append(", ").append(Component.translatable("recipe_type.gtceu.combustion_generator"))
+                            .append(", ").append(Component.translatable("recipe_type.gtceu.gas_turbine"))
+                            .append(", ").append(Component.translatable("recipe_type.gtoceum_core.semi_fluid_generator"))
+                            .append(", ").append(Component.translatable("recipe_type.gtoceum_core.rocket_engine"))
+                            .append(", ").append(Component.translatable("recipe_type.gtoceum_core.naquadah_reactor"))))
             .block(GTBlocks.CASING_STEEL_SOLID)
             .blockProp(p -> p.noOcclusion().isViewBlocking((state, level, pos) -> false))
             .shape(Shapes.box(0.001, 0.001, 0.001, 0.999, 0.999, 0.999))
@@ -533,6 +548,7 @@ public final class GeneratorMultiblock {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES, GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES)
             .generator()
+            .tips(GTOMachineTooltips.FuelCellGeneratorTooltips)
             .block(GTOBlocks.IRIDIUM_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("fuel_cell_generator").build())
@@ -571,6 +587,7 @@ public final class GeneratorMultiblock {
     public static final MachineEntry<MultiblockMachineDefinition> BIO_OSCILLATION_ELECTRIC_STIMULATOR = multiblock("bio_oscillation_electric_stimulator", "生物振荡电刺激器", BioOscillationElectricStimulator::new).noRecipeModifier()
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
+            .tips(GTOMachineTooltipsA.BioOscillationElectricStimulatorTooltips)
             .block(GTOBlocks.BIOACTIVE_MECHANICAL_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("bio_oscillation_generator/module").build())
@@ -598,6 +615,7 @@ public final class GeneratorMultiblock {
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
             .generator()
+            .tips(GTOMachineTooltipsA.BioOscillationGeneratorTooltips)
             .block(GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("bio_oscillation_generator/main").build())

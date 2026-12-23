@@ -94,6 +94,11 @@ tasks.named('processResources', ProcessResources) {
         include '*.json'
         into 'assets/gtoceum_core/lang'
     }
+    // GTOCore's tooltip wording; NOTICE-GTO.md gives its licenses.
+    from('../localization/gtoceum_tooltips') {
+        include 'en_us.json', 'zh_cn.json'
+        into 'assets/gtoceum_tooltips/lang'
+    }
 }
 
 tasks.named('jar', Jar) {

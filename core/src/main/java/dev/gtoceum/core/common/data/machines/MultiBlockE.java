@@ -7,7 +7,6 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 2 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -18,6 +17,7 @@ import dev.gtoceum.core.api.pattern.GTOPredicates;
 
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
@@ -42,6 +42,7 @@ public final class MultiBlockE {
     public static final MachineEntry<MultiblockMachineDefinition> DIMENSIONAL_FOCUS_ENGRAVING_ARRAY = multiblock("dimensional_focus_engraving_array", "维度聚焦激光蚀刻阵列", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES)
+            .tips(GTOMachineStories.DimensionalFocusEngravingArrayTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -70,6 +71,7 @@ public final class MultiBlockE {
     public static final MachineEntry<MultiblockMachineDefinition> STAR_ULTIMATE_MATERIAL_FORGE_FACTORY = multiblock("star_ultimate_material_forge_factory", "恒星终极物质锻造工厂", CoilCrossRecipeMultiblockMachine.createParallel(false, false, m -> Integer.MAX_VALUE))
             .allRotation()
             .recipeTypes(GTORecipeTypes.ULTIMATE_MATERIAL_FORGE_RECIPES)
+            .tips(GTOMachineStories.StarUltimateMaterialForgeFactoryTooltips)
             .laserTooltips()
             .multipleRecipesTooltips()
             .block(GTOBlocks.MOLECULAR_CASING)

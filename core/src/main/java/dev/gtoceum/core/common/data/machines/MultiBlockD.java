@@ -7,7 +7,7 @@
 //   NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. The core's stand-ins replace GTOCore's GregTech fork's
 //   structure API and renderers, and GTOLib's machine builders and generic machine classes.
 // - Definitions hold GregTech Modern 8's MachineEntry.
-// - Left out until what they use is ported: 56 builder calls. docs/core-port-machines.md lists them.
+// - Left out until what they use is ported: 6 builder calls. docs/core-port-machines.md lists them.
 package dev.gtoceum.core.common.data.machines;
 
 import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
@@ -16,12 +16,15 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
+import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 
 import dev.gtoceum.core.common.data.*;
-
+import dev.gtoceum.core.common.data.translation.GTOMachineStories;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
+import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.common.machine.multiblock.electric.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.adventure.SlaughterhouseMachine;
 
@@ -61,6 +64,8 @@ import dev.gtoceum.core.api.pattern.Symbols;
 
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
+import dev.gtoceum.core.api.tooltip.StatKind;
+import dev.gtoceum.core.api.tooltip.Tips;
 
 import com.gregtechceu.gtceu.common.data.*;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
@@ -92,6 +97,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> GREENHOUSE = multiblock("greenhouse", "温室", GreenhouseMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.GREENHOUSE_RECIPES)
+            .tips(GTOMachineTooltips.GreenhouseTooltips)
             .overclock()
             .block(GTBlocks.MACHINE_CASING_ULV)
             .structure(definition -> Structure
@@ -113,6 +119,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> EYE_OF_HARMONY = multiblock("eye_of_harmony", "鸿蒙之眼", HarmonyMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.COSMOS_SIMULATION_RECIPES)
+            .tips(GTOMachineTooltips.EyeOfHarmonyTooltips)
             .fromSourceTooltips("GregTech: New Horizon")
             .block(GTBlocks.HIGH_POWER_CASING)
             .structure(definition -> Structure
@@ -176,7 +183,9 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> CIRCUIT_ASSEMBLY_LINE = multiblock("circuit_assembly_line", "电路装配线", CircuitAssemblyLineMachine::new)
             .allRotation()
             .recipeTypes(CIRCUIT_ASSEMBLY_LINE_RECIPES)
+            .tips(GTOMachineStories.CircuitAssemblyLineTooltips)
             .specialParallelizableTooltips()
+            .tips(Tips.stat(StatKind.PARALLEL, GTOTips.global("gtoceum_tooltips.common.parallelism_of_x2_for_the_same")))
             .block(GTOBlocks.PIKYONIUM_MACHINE_CASING)
             .structure(definition -> Structure
                     .root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
@@ -216,6 +225,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> BLOCK_CONVERSION_ROOM = multiblock("block_conversion_room", "方块转换室", holder -> new BlockConversionRoomMachine(holder, false))
             .noneRotation()
             .recipeTypes(GTORecipeTypes.BLOCK_CONVERSIONRECIPES)
+            .tips(GTOMachineTooltips.BlockConversionRoomTooltips)
             .block(GTOBlocks.ALUMINIUM_BRONZE_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("block_conversion_room").build())
@@ -234,6 +244,8 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_BLOCK_CONVERSION_ROOM = multiblock("large_block_conversion_room", "大型方块转换室", holder -> new BlockConversionRoomMachine(holder, true))
             .noneRotation()
             .recipeTypes(GTORecipeTypes.BLOCK_CONVERSIONRECIPES)
+            .tips(GTOMachineStories.LargeBlockConversionRoomTooltips)
+            .tips(GTOMachineTooltips.LargeBlockConversionRoomTooltips)
             .block(GTOBlocks.ALUMINIUM_BRONZE_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_block_conversion_room").build())
@@ -253,6 +265,8 @@ public final class MultiBlockD {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.PCB_FACTORY_RECIPES)
             .parallelizableTooltips()
+            .tips(GTOMachineStories.PCBFactoryTooltips)
+            .tips(GTOMachineTooltips.PCBFactoryTooltips)
             .laserTooltips()
             .block(GTOBlocks.IRIDIUM_CASING)
             .structure(PCBFactoryMachine::structure)
@@ -263,6 +277,9 @@ public final class MultiBlockD {
             .allRotation()
             .recipeTypes(GTRecipeTypes.BLAST_RECIPES)
             .durationMultiplierTooltips(0.5)
+            .tips(GTOMachineStories.BlazeBlastFurnaceTooltips)
+            .tips(GTOMachineTooltips.BlazeBlastFurnaceTooltips)
+            .tips(Tips.stat(StatKind.PARALLEL, 64))
             .block(GTOBlocks.BLAZE_CASING)
             .upgradable()
             .structure(definition -> Structure
@@ -286,6 +303,9 @@ public final class MultiBlockD {
             .allRotation()
             .recipeTypes(GTRecipeTypes.VACUUM_RECIPES, ATOMIZATION_CONDENSATION_RECIPES)
             .durationMultiplierTooltips(0.5)
+            .tips(GTOMachineStories.ColdIceFreezerTooltips)
+            .tips(GTOMachineTooltips.ColdIceFreezerTooltips)
+            .tips(Tips.stat(StatKind.PARALLEL, 64))
             .upgradable()
             .block(GTOBlocks.COLD_ICE_CASING)
             .structure(definition -> Structure
@@ -342,6 +362,8 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> BEDROCK_DRILLING_RIG = multiblock("bedrock_drilling_rig", "基岩钻机", BedrockDrillingRigMachine::new)
             .noneRotation()
             .recipeTypes(GTORecipeTypes.BEDROCK_DRILLING_RIG_RECIPES)
+            .tips(GTOMachineStories.BedrockDrillingRigTooltips)
+            .tips(GTOMachineTooltips.BedrockDrillingRigTooltips)
             .overclock()
             .block(GTOBlocks.ECHO_CASING)
             .structure(definition -> Structure
@@ -366,6 +388,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> NYARLATHOTEPS_TENTACLE = multiblock("nyarlathoteps_tentacle", "奈亚拉托提普之触", CoilCrossRecipeMultiblockMachine::createCoilParallel)
             .allRotation()
             .recipeTypes(SUPRACHRONAL_ASSEMBLY_LINE_RECIPES, ASSEMBLY_LINE_RECIPES, CIRCUIT_ASSEMBLY_LINE_RECIPES)
+            .tips(GTOMachineStories.NyarlathotepsTentacleTooltips)
             .coilParallelTooltips()
             .laserTooltips()
             .multipleRecipesTooltips()
@@ -417,7 +440,11 @@ public final class MultiBlockD {
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .eutMultiplierTooltips(0.9)
             .durationMultiplierTooltips(0.8)
+            .tips(GTOMachineStories.ProcessingPlantTooltips)
+            .tips(GTOMachineTooltips.ProcessingPlantTooltips)
             .specialParallelizableTooltips()
+            .tips(Tips.bonus(Component.translatable("gtoceum_core.machine.processing_plant.parallel_per_tier_tooltip", ProcessingPlantMachine.getParallelPerTier(false))),
+                    Tips.formula(Component.translatable("gtoceum_core.machine.processing_plant.parallel_per_tier_formula", ProcessingPlantMachine.getParallelPerTier(false))))
             .moduleTooltips(EXTRA_ENERGY_HATCH, CATALYST_HATCH, MANA_AMPLIFIER_HATCH)
             .block(GTOBlocks.MULTI_FUNCTIONAL_CASING)
             .structure(definition -> Structure
@@ -463,7 +490,10 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> NANO_FORGE = multiblock("nano_forge", "纳米锻炉", NanoForgeMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.NANO_FORGE_RECIPES)
+            .tips(GTOMachineTooltips.NanoForgeTooltips)
             .specialParallelizableTooltips()
+            .tips(Tips.bonus(GTOTips.global("gtoceum_tooltips.common.the_number_of_nano_swarms_in")),
+                    Tips.formula(GTOTips.global("gtoceum_tooltips.common.formula_number_of_nano_swarms_2")))
             .laserTooltips()
             .fromSourceTooltips("GregTech: New Horizon")
             .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
@@ -474,6 +504,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> ISA_MILL = multiblock("isa_mill", "艾萨研磨机", IsaMillMachine::new)
             .allRotation()
             .recipeTypes(GTORecipeTypes.ISA_MILL_RECIPES)
+            .tips(GTOMachineStories.IsaMillTooltips)
             .perfectOCTooltips()
             .perfectOverclock()
             .fromSourceTooltips("GregTech: New Horizon")
@@ -499,6 +530,8 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> NEUTRON_ACTIVATOR = multiblock("neutron_activator", "中子活化器", NeutronActivatorMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.NeutronActivatorTooltips)
+            .tips(GTOMachineTooltips.NeutronActivatorTooltips)
             .parallelizableTooltips()
             .fromSourceTooltips("GregTech: New Horizon")
             .recipeTypes(GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES)
@@ -543,6 +576,8 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> HEAT_EXCHANGER = multiblock("heat_exchanger", "热交换机", HeatExchangerMachine::new)
             .allRotation()
+            .tips(GTOMachineStories.HeatExchangerTooltips)
+            .tips(GTOMachineTooltips.HeatExchangerTooltips)
             .recipeTypes(GTORecipeTypes.HEAT_EXCHANGER_RECIPES)
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .structure(definition -> Structure
@@ -564,6 +599,11 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> INFINITY_FLUID_DRILLING_RIG = multiblock("infinity_fluid_drilling_rig", "无尽流体钻机", holder -> new INFFluidDrillMachine(holder, GTValues.ZPM, 256))
             .allRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+            .tips(GTOMachineStories.InfinityFluidDrillingRigTooltips)
+            .tips(Tips.feature(Component.translatable("gtceu.machine.fluid_drilling_rig.description")))
+            .tips(Tips.stat(GTOTips.global("gtoceum_tooltips.common.deplition_rate_0")))
+            .tips(Tips.stat(StatKind.VOLTAGE, GTValues.VNF[GTValues.ZPM] + " -> " + GTValues.VNF[GTValues.UV]))
+            .tips(Tips.stat(StatKind.MULTIPLIER, "256x -> 384x"))
             .block(GTOBlocks.IRIDIUM_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("infinity_fluid_drilling_rig").build())
@@ -582,6 +622,8 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_ASSEMBLY_LINE = multiblock("advanced_assembly_line", "进阶装配线", com.gregtechceu.gtceu.common.machine.multiblock.electric.AssemblyLineMachine::new)
             .allRotation()
             .recipeTypes(GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+            .tips(GTOMachineStories.AdvancedAssemblyLineTooltips)
+            .tips(GTOMachineTooltips.AdvancedAssemblyLineTooltips)
             .lossyOCTooltips()
             .parallelizableTooltips()
             .laserTooltips()
@@ -630,7 +672,10 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> FISSION_REACTOR = multiblock("fission_reactor", "裂变反应堆", FissionReactorMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.FISSION_REACTOR_RECIPES)
+            .tips(GTOMachineStories.FissionReactorTooltips)
+            .tips(GTOMachineTooltips.FissionReactorTooltips)
             .specialParallelizableTooltips()
+            .tips(Tips.stat(StatKind.PARALLEL, GTOTips.global("gtoceum_tooltips.common.number_of_fuel_components")))
             .block(GTOBlocks.FISSION_REACTOR_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("fission_reactor").build())
@@ -652,6 +697,8 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> SLAUGHTERHOUSE = multiblock("slaughterhouse", "工业屠宰场", SlaughterhouseMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.SlaughterhouseTooltips)
+            .tips(GTOMachineTooltips.SlaughterhouseTooltips)
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
             .block(GTBlocks.CASING_STEEL_SOLID)
             .structure(definition -> Structure
@@ -679,6 +726,7 @@ public final class MultiBlockD {
                     .langValue("Fusion Reactor Computer MK %s".formatted(FormattingUtil.toRomanNumeral(tier - 5)))
                     .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
                     .overclock(FusionReactorMachine::recipeModifier)
+                    .tips(Tips.stat(StatKind.ENERGY_CAPACITY, FusionReactorMachine.calculateEnergyStorageFactor(tier, 16)))
                     .perfectOCTooltips()
                     .block(() -> (tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get())
                     .structure(definition -> {
@@ -727,6 +775,9 @@ public final class MultiBlockD {
             .nonYAxisRotation()
             .langValue("Advanced Fusion Reactor MK-I")
             .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
+            .tips(GTOMachineStories.KuangbiaoGiantNuclearFusionReactorTooltips)
+            .tips(GTOMachineTooltipsA.kuangbiaoGiantNuclearFusionReactorTooltips)
+            .tips(GTOMachineTooltipsA.KuangbiaoGiantNuclearFusionReactorEnergyStorageTooltip(FusionReactorMachine.calculateEnergyStorageFactor(LuV, 16) / 1000000L))
             .parallelizableTooltips()
             .moduleTooltips(THREAD_HATCH, OVERCLOCK_HATCH)
             .laserTooltips()
@@ -892,6 +943,8 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> INCUBATOR = multiblock("incubator", "培养缸", IncubatorMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.CulturingTankTooltips)
+            .tips(GTOMachineTooltips.CulturingTankTooltips)
             .recipeTypes(GTORecipeTypes.INCUBATOR_RECIPES)
             .overclock()
             .block(GTBlocks.PLASTCRETE)
@@ -913,6 +966,8 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_INCUBATOR = multiblock("large_incubator", "大型培养缸", IncubatorMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.LargeCulturingTankTooltips)
+            .tips(GTOMachineTooltips.LargeCulturingTankTooltips)
             .recipeTypes(GTORecipeTypes.INCUBATOR_RECIPES)
             .parallelizableTooltips()
             .parallelizableOverclock()
@@ -938,6 +993,8 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> DISSOLVING_TANK = multiblock("dissolving_tank", "溶解罐", DissolvingTankMachine::new)
             .nonYAxisRotation()
+            .tips(GTOMachineStories.DissolvingTankTooltips)
+            .tips(GTOMachineTooltipsA.DissolvingTankTooltips)
             .parallelizableTooltips()
             .moduleTooltips(ACCELERATE_HATCH, EXTRA_ENERGY_HATCH)
             .recipeTypes(GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES)

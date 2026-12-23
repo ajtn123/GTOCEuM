@@ -11,7 +11,18 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 | GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
 | GregTech Odyssey pack | `345f4107` (2026-12-19) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
-GTO's license statement: original textures are CC BY-NC-SA 4.0, and quest texts are All Rights Reserved.
+[GregTech Odyssey's license statement](https://github.com/GregTech-Odyssey/GregTech-Odyssey/blob/main/README.md#license), read on 2026-12-22:
+
+| Part | License |
+| --- | --- |
+| GTOCore's code | PolyForm Noncommercial 1.0.0. Any use keeps its copyright notices and Required Notice lines. |
+| GTOCore's original textures, models, texts and other assets that are not code | CC BY-NC-SA 4.0 |
+| GTOCore's quest data: `com/gtocore/data/quest/`, the quest textures, `questbook.json` and the `gtocore.quest.*` texts | All Rights Reserved |
+| GTOCore's monitor system | All Rights Reserved |
+| GTOLib, and the pack's mod selection, configuration and scripts | All Rights Reserved |
+| GTO-Translations | CC BY-NC-SA 4.0 |
+
+Texts written inside Java files, such as the machine tooltips, fit both of the first two rows. This port follows both licenses for them.
 
 [GTOCore-Main `7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/7c444ff6/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
 
@@ -33,10 +44,11 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 
 ## Decisions
 
-- **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
+- **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. The wording of GTOCore's machine tooltips follows both PolyForm Noncommercial and CC BY-NC-SA 4.0 and has [files of its own](../localization/gtoceum_tooltips/README.md). GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
 - **Namespace:** content registers under `gtoceum_core`, not `gtocore`. GTOCEuM targets fresh worlds.
 - **GTOLib:** nothing from it is available. Each GTOLib type GTOCore uses is replaced by GregTech Modern 8's equivalent where one exists, or by a small GTOCEuM type written from GTOCore's usage.
-- **Quests:** deferred, decision open. GTO's quest texts cannot be copied without permission.
+- **Quests:** deferred, decision open. GTO's quest data cannot be copied without permission.
+- **Monitors:** GTO's monitor system is All Rights Reserved. Displays for this pack need a design, code, texts and art of their own, or GregTech Odyssey's permission.
 - **Content conversion:** by hand or with scripts where easier. Scripts written for a step live in `scripts/core-port/`.
 - **GregTech behavior:** the core changes GregTech only through hooks added to the fork (step 3 of the GregTech plan), not by copying GTO's GregTech changes.
 
@@ -326,7 +338,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 
 **Differences from GTOCore.**
 - Cross-recipe electric and coil machines accept Thread Hatches. Each job selects a compatible input group, mode and recipe. The giant workstation uses its own scheduler for paired half-reactions.
-- Some GTOCore tooltips, stories and attributes remain unavailable. [Machine effects](rendering.md#machine-effects) use simpler shapes than GTOCore's. Controllers use GregTech's default modifiers unless a ported rule overrides them.
+- Machines show GTOCore's statistics, tips and stories in a layout of the core's own (`api.tooltip`). Hold Shift for the details. [Machine tooltips](#machine-tooltips) describes how they are made. [Machine effects](rendering.md#machine-effects) use simpler shapes than GTOCore's. Controllers use GregTech's default modifiers unless a ported rule overrides them.
 - The optional structure parts are in, including the ME Energy Substation's [access hatch](core-ae.md#me-hatches-and-buffers). The Algae Farm also takes up to two of GregTech's ME fluid input hatches.
 - A named optional piece joins matching opposite ports. The base pattern remains valid when the extension is absent. Re-form the controller after installing an extension. An unformed structure is checked again after a change to any block of any of its shapes. The preview shows the base shape.
 - The neutron activator shows status lines in place of GTOCore's flow page, and uses a moderator dust only while there is kinetic energy to absorb, where GTOCore used one on every change to its input buses. The accelerators take no wireless energy covers. The sensors' screen has GTOCore's controls; the machines that hold heat, pH or tissue sensors update them.
@@ -346,7 +358,7 @@ The water purification plant (`WaterPurificationPlantMachine`) runs 2-minute cyc
 - GregTech Modern 8's predicates set no facing, so structure previews do not turn rotor holders outward.
 - [Space conditions](#space-progression) can also satisfy vacuum and gravity requirements. The gravity hatch still selects between two recipe settings and the vacuum pump screen omits its tier.
 - The cleaning maintenance hatches leave out GTOCore's tooltip that lists the cleanroom levels they give.
-- The load regulating hatches apply their multiplier after the recipe modifiers, as GregTech Modern 8's configurable hatch does, where GTOCore applied it before overclocking; their tooltips are left out. The environment control (modular) hatch has a slot for each module and shows the temperature, gravity, vacuum and cleanroom. A setting needs its module. Without a heater, the hatch takes in heat through its front face from the [heat network](machine-coverage.md) and loses it slowly. It never gives heat back, unlike GTOCore's.
+- The load regulating hatches apply their multiplier after the recipe modifiers, as GregTech Modern 8's configurable hatch does, where GTOCore applied it before overclocking. The environment control (modular) hatch has a slot for each module and shows the temperature, gravity, vacuum and cleanroom. A setting needs its module. Without a heater, the hatch takes in heat through its front face from the [heat network](machine-coverage.md) and loses it slowly. It never gives heat back, unlike GTOCore's.
 - GTOCore's editable screen for simple tiered machines, and its steam machines' screen, are GregTech Modern 8's simple machine screen.
 - `noneRotation()` also turns extended facing off: GregTech Modern 8's multiblocks allow it by default, and the structure check then reads an upwards facing that a block without rotation does not have.
 - The turbines leave out the expert preset's multiplier regulator and GTOCore's extra readouts. Every large turbine, GregTech's own included, repairs rotors that have a magical coating and Mending with experience fluid from its input hatches: each second, up to 10 durability per level at 100 mB a point. With its auxiliary array, a large turbine makes twice the power and a mega turbine three times, with as much more rotor wear, and the fuel lasts 1.2 or 1.3 times as long. The array covers one side of a large turbine, so the rotor holder goes on the other. With its auxiliary combustion chamber, the Large Semi-Fluid Generator makes four times the power and takes in three times the air. GregTech's own large turbines and combustion engines keep GregTech's structures and have no extensions.
@@ -754,6 +766,17 @@ Arrays pool storage and throughput by supply tier. Deposits prefer higher tiers.
 - item, block, fluid, effect and recipe type names, summary tooltips, death messages and the other keys the core uses, from GTOCore's generated language files.
 
 Rerun it after porting anything with names. GTO's built language file names 76 materials by hand, and the community GTO-Translations repository corrects 317 English names. GTO-Translations is CC BY-NC-SA 4.0; using it would need its own file and attribution.
+
+### Machine tooltips
+
+GTOCore writes its machine tooltips in both languages inside its Java files. `scripts/core-port/port_machines.py` ports the calls, and `port_tooltips.py` moves the wording to `localization/gtoceum_tooltips/`, which core's build packs as `assets/gtoceum_tooltips/lang/`. Both licenses in that folder's [README](../localization/gtoceum_tooltips/README.md) apply to it.
+
+- `changes.json` in that folder lists each line that this port words differently, or leaves out with `null`, because its machine works differently. When a ported machine changes, update its lines there and rerun `./dev.ps1 port-machines`. The converter stops when an entry names a line GTOCore no longer has.
+- The layout and the general lines, such as laser support and parallels, are the core's own MIT code and texts (`api.tooltip`, `gtoceum_core.tip.*`).
+- Difficulty settings use the values of this port's machines (`VALUES` in `port_tooltips.py`).
+- The space machines are written by hand. They show GTOCore's stories and only the tips that hold for them. The arcade, trading, magic, thermal reactor and ME machines keep texts of their own.
+
+`verify-core gto_machine_tooltips` checks that every line has a text with the right number of values in both languages.
 
 ## Verification
 
