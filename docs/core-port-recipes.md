@@ -7,7 +7,7 @@ The Mana Crystal and Source Energy Catalyst Crystal chains are emitted as `magic
 The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` alongside the native flower trade.
 `ArsNouveauRecipes`, `BotaniaRecipes`, `MagicRecipesA` and `MagicRecipesB` are otherwise ported like any other loader. Recipes the files above already have are not repeated. A datapack recipe makes Heretical Mechanical Casings, because only JSON can name enchanted books.
 
-221 recipes and 224 other statements are left out, by what they are missing:
+217 recipes and 224 other statements are left out, by what they are missing:
 
 ## native Botania and Ars Nouveau recipes stay as the mods ship them
 
@@ -41,13 +41,6 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 
 - `OrganRecipes.java`: `recipe tether_implant`; `recipe cannon_implant`; `recipe beam_implant`; `recipe tool_implant`; `recipe restock_implant`; `recipe team_marker_implant`; `recipe remote_touch_implant`; `recipe current_vision_implant`; `recipe stock_sense_implant`; `recipe fault_vision_implant`; `recipe drone_implant`; `recipe mechanical_wing`; `recipe fairy_wing`; `recipe mana_steel_wing`; `recipe organ_modifier`
 
-## GTODimensions (variable)
-
-- `MiscRecipe.java`: `recipe otherside_scrubber`; `recipe flat_scrubber`; `recipe void_scrubber`
-- `classified/GasCollector.java`: `recipe void`; `recipe flat`
-- `classified/LargeGasCollector.java`: `index(0, GTODimensions.THE_END, GTMaterials.LiquidEnderAir);`; `index(0, GTODimensions.OVERWORLD, GTMaterials.LiquidAir);`; `index(0, GTODimensions.THE_NETHER, GTMaterials.LiquidNetherAir);`; `index(1, GTODimensions.THE_NETHER, GTMaterials.NetherAir);`; `index(1, GTODimensions.THE_END, GTMaterials.EnderAir);`; `index(1, GTODimensions.OVERWORLD, GTMaterials.Air);`
-- `classified/WorldDataScanner.java`: `recipe otherside_data`; `recipe nether_data`; `recipe end_data`
-
 ## package GTAEMachines does not exist
 
 - `GTMTRecipe.java`: `recipe infinite_resource_provider`
@@ -59,6 +52,12 @@ The first Alchemy Cauldron recipes are emitted as `magic/AlchemyRecipes.java` al
 ## the portal machines run the pack's own elven trades, at their native ratios and mana, instead of bulk copies
 
 - `magic/BotaniaRecipes.java`: `ElfExchangeRecipe("colorful_mystical_flower", new ItemStack(CoreRecipes.modItem("botania:fertilizer"`; `ElfExchangeRecipe("elementium_quartz", new ItemStack(CoreRecipes.modItem("botania:quartz_mana"), 8),`; `ElfExchangeRecipe("dragonstone_block", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem_blo`; `ElfExchangeRecipe("dragonstone", new ItemStack(CoreRecipes.modItem("ars_nouveau:source_gem"), 4), ne`; `ElfExchangeRecipe("pixie_dust", new ItemStack(CoreRecipes.modItem("botania:mana_pearl"), 4), new Ite`; `ElfExchangeRecipe("elementium_block", new ItemStack(CoreRecipes.modItem("botania:manasteel_block"), `; `ElfExchangeRecipe("elementium", new ItemStack(CoreRecipes.modItem("botania:manasteel_ingot"), 8), ne`; `ElfExchangeRecipe("dreamwood", new ItemStack(CoreRecipes.modItem("botania:livingwood"), 4), new Item`; `ElfExchangeRecipe("dreamwood_log", new ItemStack(CoreRecipes.modItem("botania:livingwood_log"), 4), `; `ElfExchangeRecipe("elf_glass", new ItemStack(CoreRecipes.modItem("botania:mana_glass"), 4), new Item`; `ElfExchangeRecipe("elf_quartz", new ItemStack(Items.QUARTZ, 4), new ItemStack(CoreRecipes.modItem("b`
+
+## GTODimensions (variable)
+
+- `MiscRecipe.java`: `recipe otherside_scrubber`
+- `classified/LargeGasCollector.java`: `index(0, GTODimensions.THE_END, GTMaterials.LiquidEnderAir);`; `index(0, GTODimensions.OVERWORLD, GTMaterials.LiquidAir);`; `index(0, GTODimensions.THE_NETHER, GTMaterials.LiquidNetherAir);`; `index(1, GTODimensions.THE_NETHER, GTMaterials.NetherAir);`; `index(1, GTODimensions.THE_END, GTMaterials.EnderAir);`; `index(1, GTODimensions.OVERWORLD, GTMaterials.Air);`
+- `classified/WorldDataScanner.java`: `recipe otherside_data`; `recipe nether_data`; `recipe end_data`
 
 ## mod gtmthings, not in the pack
 

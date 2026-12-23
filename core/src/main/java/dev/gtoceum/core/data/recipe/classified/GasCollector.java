@@ -8,7 +8,6 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 2 recipes. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe.classified;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -37,7 +36,21 @@ final class GasCollector {
                 .dimension(SpaceBody.BARNARDA_C.surface())
                 .save(CoreRecipes.output());
 
+        GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("flat"))
+                .circuitMeta(5)
+                .outputFluids(GTMaterials.Air.getFluid(10000))
+                .EUt(16)
+                .duration(20)
+                .dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine.FLAT)
+                .save(CoreRecipes.output());
 
+        GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("void"))
+                .circuitMeta(4)
+                .outputFluids(GTMaterials.Air.getFluid(10000))
+                .EUt(16)
+                .duration(20)
+                .dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine.VOID)
+                .save(CoreRecipes.output());
 
         if (SpaceBody.IO.installed()) GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id("jupiter_air"))
                 .outputFluids(new FluidStack(GTOMaterials.JupiterAir.getFluid(GAS), (int) (1000)))

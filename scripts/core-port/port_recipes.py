@@ -503,6 +503,20 @@ def space_recipes(source, text):
     return re.sub(r'        (?:SPACE_)?GAS_COLLECTOR_RECIPES\..*?\.save\(\);', bind, text, flags=re.S)
 
 
+def port_research_gates(text, ids):
+    """Turn GTOCore's research nodes into recipe conditions."""
+    # Keep unknown nodes unconverted so the compiler reports their recipes as omitted.
+    def gate(match):
+        key = ids.get(match[1])
+        return f'.addCondition(new ResearchCondition(ResearchNode.require("{key}")))' if key else match[0]
+
+    gated = re.sub(r'\.researchNode\((?:\w+\.)?(\w+(?:\[\w+])?)\)', gate, text)
+    if gated != text:
+        text = add_import(gated, 'dev.gtoceum.core.api.research.ResearchNode')
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
+    return text
+
+
 def port(source, index, known):
     text = (GTO / 'data/recipe' / source).read_text(encoding='utf-8').replace('\r\n', '\n')
     if source in port_magic.SOURCES:
@@ -780,15 +794,7 @@ def port(source, index, known):
     # MachinesNode awards one extra circuit per craft before parallel scaling.
     text = text.replace('.addModifier(GTORecipeModifiers.MAGNETO_RESONANCE_BOOST_MODIFIER)',
                         '.addData("gtoceum_core:yield_research", "magneto_resonatic_circuit_upgrade")')
-    # Keep unknown nodes unconverted so the compiler reports their recipes as omitted.
-    def gate(match):
-        key = RESEARCH_IDS.get(match[1])
-        return f'.addCondition(new ResearchCondition(ResearchNode.require("{key}")))' if key else match[0]
-
-    gated = re.sub(r'\.researchNode\((?:\w+\.)?(\w+(?:\[\w+])?)\)', gate, text)
-    if gated != text:
-        text = add_import(gated, 'dev.gtoceum.core.api.research.ResearchNode')
-        text = add_import(text, 'dev.gtoceum.core.common.recipe.condition.ResearchCondition')
+    text = port_research_gates(text, RESEARCH_IDS)
     # GTO splits the receiver covers between GTMThings and GTOItems. Core registers both series by tier.
     text = text.replace('WirelessMachines.WIRELESS_ENERGY_INTERFACE.asItem()', 'WirelessReceivers.INTERFACE.asItem()')
     text = text.replace('WirelessMachines.WIRELESS_COMPUTATION_HATCH_', 'GTOMachines.WIRELESS_NETWORK_COMPUTATION_HATCH_')
@@ -820,6 +826,12 @@ def port(source, index, known):
         text = add_import(text, 'net.minecraft.world.level.material.Fluid')
     text = text.replace('.dimension(GTODimensions.ANCIENT_WORLD)',
                         '.dimension(dev.gtoceum.core.ae.AncientWorld.DIMENSION)')
+    # The two building worlds a Void Transporter opens. Their scanner recipes for Nether and End data stay out:
+    # those dimensions are scanned on site, see api/recipe/DimensionRecords.
+    if source != 'classified/WorldDataScanner.java':
+        text = re.sub(r'\.dimension\(GTODimensions\.(FLAT|VOID)\)',
+                      r'.dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.'
+                      r'VoidTransporterMachine.\1)', text)
     vanilla = {'OVERWORLD': 'OVERWORLD', 'THE_NETHER': 'NETHER', 'THE_END': 'END'}
     # A dimension record must compare all stack components. A plain item ingredient aliases all three records.
     marker = r'GTOItems\.DIMENSION_DATA\.get\(\)\.getDimensionData\(GTODimensions\.(OVERWORLD|THE_NETHER|THE_END)\)'

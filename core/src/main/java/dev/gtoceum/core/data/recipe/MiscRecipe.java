@@ -8,7 +8,7 @@
 //   for GTOLib's.
 // - Recipes start from GregTech Modern 8's recipe types under gtoceum_core IDs and are saved to GregTech's recipe
 //   output. Chances keep their base chance: GregTech Modern 8 has no per-tier chance boost.
-// - Left out until what they use is ported: 8 recipes and 6 other statements. docs/core-port-recipes.md lists them.
+// - Left out until what they use is ported: 6 recipes and 6 other statements. docs/core-port-recipes.md lists them.
 package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -251,7 +251,21 @@ public final class MiscRecipe {
                 .dimension(Level.OVERWORLD)
                 .save(CoreRecipes.output());
 
+        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("void_scrubber"))
+                .circuitMeta(11)
+                .inputFluids(new FluidStack(Fluids.WATER, 1000))
+                .duration(200)
+                .EUt(VHA[LV])
+                .dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine.VOID)
+                .save(CoreRecipes.output());
 
+        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("flat_scrubber"))
+                .circuitMeta(12)
+                .inputFluids(new FluidStack(Fluids.WATER, 1000))
+                .duration(200)
+                .EUt(VHA[LV])
+                .dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine.FLAT)
+                .save(CoreRecipes.output());
 
         AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("end_scrubber"))
                 .circuitMeta(3)
