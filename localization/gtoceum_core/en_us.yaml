@@ -103,6 +103,24 @@ block:
     me_storage_access_hatch: "ME Storage Access Hatch"
     me_super_computer_core: "ME Super Computer Core"
     me_wildcard_pattern_buffer_v2: "ME Wildcard Pattern Buffer"
+    infinite_resource_provider: "Infinite Resource Provider"
+    me_big_storage_access_hatch: "ME Big Storage Access Hatch"
+    me_configurable_storage_access_hatch: "Configurable Storage Access Hatch"
+    me_energy_access_hatch: "ME Energy Access Hatch"
+    me_energy_substation: "ME Energy Substation"
+    me_export_buffer_v2: "ME Export Buffer"
+    me_extend_pattern_buffer_ultra_v2: "ME Extend Pattern Buffer Ultra"
+    me_extend_pattern_buffer_v2: "ME Extend Pattern Buffer"
+    me_input_buffer_part_machine_v2: "ME Pattern-Configurable Input Buffer"
+    me_io_storage_access_hatch: "ME IO Port Hatch"
+    me_muffler_hatch_v2: "ME Muffler Hatch"
+    me_requestable_input_bus_machine_v2: "ME Requestable Input Bus"
+    me_requestable_input_hatch_machine_v2: "ME Requestable Input Hatch"
+    me_tag_filter_input_bus_v2: "ME Tag Filter Input Bus"
+    me_tag_filter_input_hatch_v2: "ME Tag Filter Input Hatch"
+    me_tag_filter_stock_bus_v2: "ME Tag Filter Stock Bus"
+    me_tag_filter_stock_hatch_v2: "ME Tag Filter Stock Hatch"
+    me_void_box: "ME Void Box"
     quest_ae_detector: "ME Quest Detector"
     me_wireless_access_control: "ME Wireless Access Control"
     mega_se_assembler: "Mega Space Elevator Assembler"
@@ -740,6 +758,108 @@ gtoceum_core:
     team: "Wireless access is shared with your team. Sneak-use to stop sharing."
     unavailable: "%s × %s cannot be ordered automatically"
     wildcard: "Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes."
+    requestable: "Autocrafts resources that the network runs short of"
+    pattern_slots: "%s pattern slots"
+    marks:
+      items: "Items"
+      fluids: "Fluids"
+    tag_filter:
+      _value: "Tag filter"
+      white: "Allowed tags"
+      black: "Excluded tags"
+      amount: "Amount to keep in each slot"
+      syntax: "Combine tags with & | ^ ! and parentheses. * matches any text."
+      input: "Keeps matching resources in its slots"
+      stock: "Uses matching resources directly from the network"
+    muffler:
+      _value: "Sends recovered items to the network. The front may be blocked."
+      chance: "Recovery chance: %s%%"
+      slot: "Muffler hatch of LuV or higher. It sets the recovery tier."
+      cores: "4 to 16 Integrated Control Cores of the muffler's tier raise the recovery chance"
+    void_box:
+      "0": "Destroys the marked items and fluids that the network sends here, or everything while nothing is marked"
+      "1": "Can condense them into matter balls or singularities"
+      marks: "Resources to destroy"
+      stored: "Matter balls %s · Singularities %s"
+      mode:
+        "0": "Destroy"
+        "1": "Matter balls"
+        "2": "Singularities"
+    infinite_provider:
+      _value: "Supplies the network with the resources of 18 infinity cells and takes any amount of them back"
+      on: "Supplied"
+      off: "Not supplied"
+    storage:
+      tooltip: "Attach to an ME Disk Storage. Accepts drives. Sneak-use with an empty hand to eject the drive."
+      bytes: "%s / %s bytes"
+      unlimited: "%s bytes, no limit"
+      absorb:
+        _value: "Transfer from network"
+        tooltip: "Moves the contents of the network's other storage here, as far as they fit"
+      rate: "Rate"
+      import: "Import"
+      export: "Export"
+      running: "Running"
+      stopped: "Stopped"
+      big:
+        tooltip: "Stores more than 9.2E18 of one resource when the array has no limit"
+      io:
+        tooltip: "Moves its contents to the network, or the network's contents here, and then stops"
+      configurable:
+        tooltip: "Limits the stock of chosen resources and holds reserves back from the network"
+      limit:
+        input:
+          on: "Input limits on"
+          off: "Input limits off"
+          table: "Highest stock · 0 refuses the resource"
+          tooltip: "Resources without a mark have no limit"
+        output:
+          on: "Reserves on"
+          off: "Reserves off"
+          table: "Reserved stock"
+          tooltip: "The network neither sees nor takes reserved stock"
+    energy_access:
+      _value: "Powers the network from an ME Energy Substation"
+      detached: "Not attached to a multiblock"
+      stored: "%s / %s EU"
+      on: "Supplying power"
+      off: "Switched off"
+    energy_substation:
+      "0": "Powers an ME network with EU"
+      "1": "An ME Energy Access Hatch connects it to the network"
+      "2": "Each glass tier adds 30%% to the AE per EU"
+      "3": "The extension module doubles the AE per EU"
+    input_buffer:
+      "0": "Keeps the inputs of 9 processing patterns in stock, each with its own circuit and unconsumed inputs"
+      "1": "Can wait for low stock or a crafting request of the product"
+      configure: "Click to configure this pattern"
+      kept: "Unconsumed items and fluids"
+      stock: "Stock / target"
+      state:
+        "0": "No processing pattern"
+        "1": "Restocking"
+        "2": "Stopped"
+      circuit:
+        _value: "Circuit"
+        tooltip: "0 for none. A circuit in the pattern sets this."
+      multiplier:
+        _value: "Input multiplier"
+        tooltip: "Keeps the inputs of this many crafts"
+      threshold:
+        _value: "Low stock trigger"
+        tooltip: "Restocks only while the network holds less of the product. -1 always restocks."
+      emitter:
+        on: "Crafts on request: on"
+        off: "Crafts on request: off"
+        tooltip: "Restocks only while a crafting job on the network needs the product"
+      craft:
+        on: "Request missing inputs: on"
+        off: "Request missing inputs: off"
+        tooltip: "Autocrafts inputs that the network runs short of"
+    replacer:
+      busy: "The network cannot take back the ingredients in this pattern buffer."
+      storage: "Sneak-use on a storage access hatch to replace it. The drive and its contents stay."
+      patterns: "Sneak-use on a smaller ME pattern buffer to replace it. Patterns, shared items and proxies stay."
   beam:
     direction: "Output: %s"
     split: "Reflected: %s%%, transmitted: %s%%"
@@ -994,6 +1114,9 @@ gtoceum_core:
   steam:
     engraving: "Circuit: %s (%s/16), output ×%s"
   multiblock:
+    me_energy_substation:
+      extension:
+        desc: "Doubles the AE per EU and allows laser hatches"
     large_alchemical_device:
       extension:
         _value: "Extension module"
@@ -1196,6 +1319,11 @@ item:
     me_interface_v_part: "ME Interface V (Cable Part)"
     greytech_terminal: "GreyTech™ Standard Issue Crafting Terminal"
     speed_card_ii: "Acceleration Card (II)"
+    ex_pattern_buffer_ultra_upgrader: "Extended Pattern Buffer Ultra Upgrader"
+    ex_pattern_buffer_upgrader: "Extended Pattern Buffer Upgrader"
+    me_bigint_storage_access_hatch_replacer: "ME Big Storage Access Hatch Replacer"
+    me_io_port_storage_access_hatch_replacer: "ME IO Port Hatch Replacer"
+    me_storage_access_hatch_replacer: "ME Storage Access Hatch Replacer"
     speed_card_iii: "Acceleration Card (III)"
     mana_p2p_tunnel: "Mana P2P Tunnel"
     mana_storage_cell_1k: "1K Mana Storage Cell"

@@ -4,6 +4,7 @@ package dev.gtoceum.core.ae;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import appeng.api.AECapabilities;
@@ -18,7 +19,9 @@ import appeng.items.parts.PartItem;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -147,7 +150,30 @@ final class ProgressionTest {
                 "assembler/blank_pattern_less", "assembler/blank_pattern_better", "assembler/blank_pattern_best",
                 "assembler/advanced_tesseract_generator", "assembler/me_storage_access_hatch", "assembler/me_cpu",
                 "assembler/crafting_cpu_interface", "assembler/me_wildcard_pattern_buffer_v2",
-                "assembler/me_catalyst_pattern_buffer_v2"}) checks.add(path);
+                "assembler/me_catalyst_pattern_buffer_v2",
+                "shaped/me_void_box", "assembler/me_export_buffer", "assembly_line/me_muffler_hatch",
+                "assembler/me_tag_filter_stock_bus_part_machine", "assembler/me_tag_filter_stock_hatch_part_machine",
+                "assembler/me_tag_filter_input_bus_part_machine", "assembler/me_tag_filter_input_hatch_part_machine",
+                "assembly_line/me_requestable_input_bus_machine", "assembly_line/me_requestable_input_hatch_machine",
+                "assembly_line/me_input_buffer_part_machine", "assembly_line/me_extend_pattern_buffer",
+                "assembly_line/me_extend_pattern_buffer_ultra", "assembler/me_configurable_storage_access_hatch",
+                "assembler/me_big_storage_access_hatch", "assembler/me_io_storage_access_hatch",
+                "assembler/me_energy_substation", "assembler/me_energy_access_hatch",
+                "shapeless/me_storage_access_hatch_replacer", "shapeless/me_bigint_storage_access_hatch_replacer",
+                "shapeless/me_io_port_storage_access_hatch_replacer", "shapeless/ex_pattern_buffer_upgrader",
+                "shapeless/ex_pattern_buffer_ultra_upgrader"}) checks.add(path);
+        if (ModList.get().isLoaded("extendedae")) checks.add("shaped/infinite_resource_provider");
+        // The building worlds have their own collector and scrubber recipes.
+        Map.of("gas_collector/flat", VoidTransporterMachine.FLAT, "gas_collector/void", VoidTransporterMachine.VOID,
+                "air_scrubber/flat_scrubber", VoidTransporterMachine.FLAT,
+                "air_scrubber/void_scrubber", VoidTransporterMachine.VOID).forEach((path, dimension) -> {
+                    checks.add(path);
+                    manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path))).ifPresent(holder -> {
+                        if (((GTRecipe) holder.value()).conditions.stream().noneMatch(condition ->
+                                condition instanceof DimensionCondition only && only.getDimension() == dimension))
+                            failures.add(path + " in every dimension");
+                    });
+                });
         int tier = 0;
         for (int size : new int[] {1, 4, 16, 64, 256}) {
             checks.add("assembler/cell_component_" + size + "m");

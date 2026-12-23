@@ -123,7 +123,7 @@ The original private drawer capacity formula is unavailable. The port uses the n
 | Replaced | `ADVANCED_TESSERACT_GENERATOR`, `TESSERACT_GENERATOR`, `ME_CPU`, `ME_DISK_STORAGE`, `ME_STORAGE` | [Core AE2](core-ae.md) supplies the ordinary interface, Advanced Tesseract, ME Super Computer, disk array and storage access hatch. Check capacity and range separately from identity. |
 | Replaced | `WORLD_ACCELERATOR` | GregTech Modern 8 has its own World Accelerators from LV to UV, with a recipe. |
 | Replaced | `ANCIENT_REACTOR_CORE` | [Ancient World](core-ae.md) uses a reactor block and a terrain-aware return portal. |
-| Replaced | `ME_ENERGY_SUBSTATION` | The [ME power network](core-port.md#wireless-energy) connects the existing substation controllers through AE2. |
+| Ported | `ME_ENERGY_SUBSTATION` | Written by hand with its access hatch in [EnergyAccessHatch](../core/src/main/java/dev/gtoceum/core/ae/EnergyAccessHatch.java). `ae_hatch_energy` forms it with and without its extension. See [ME hatches and buffers](core-ae.md#me-hatches-and-buffers). |
 | Replaced | `ME_SIMPLE_PATTERN_BUFFER`, `LEGACY_ME_SIMPLE_PATTERN_BUFFER` | Use the Modern pattern buffer for the base function. Both upstream variants were gated by the simple buffer slot rule. |
 | Removed | `CARVING_CENTER` | Upstream OptionalMachine gates carving on Chisel. The [pack removed Chisel](mod-compatibility.md). |
 | Obsolete | `DUMMY_MULTIBLOCK` | Private fallback definition in GeneratorMultiblockRegisters, with the Void Miner as its item. |
@@ -173,7 +173,7 @@ The table covers every skipped method in the converter report. Method names iden
 | Optional | `onWorking` | The lightning rod’s intermittent visual bolt has no production effect. |
 | Replaced | `recipeModifier`, `recipeModifiers` | Eight declarations use native overclocking and the shared upgrades above. The freezer, tree simulator, processing array, PCB factory, circuit assembly line, precision assembler and two electrochemistry machines enforce their own limits. |
 | Replaced | `mountedOn` | The Nanites controller checks its three module positions through its own structure logic. |
-| Replaced | `or` | The algae farm uses ordinary buses. The ME substation uses AE2 storage connections. |
+| Replaced | `or` | The algae farm uses ordinary buses. The ME Energy Substation is written by hand. |
 | Replaced | `checkPriority` | The old dimension repeater and substation priorities belonged to the retired wireless EU system. |
 
 The remaining skipped statements include imports, fallback references, helper methods, photovoltaics, storage and test infrastructure. These do not add additional controllers.

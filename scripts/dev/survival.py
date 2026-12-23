@@ -242,6 +242,9 @@ def build(dev=False):
     # repeatable Ancient World loot table. Access requires the complete 3x3 reactor.
     source('ancient', ['visit/' + CORE + 'ancient_world'], OW, CORE + 'ancient_reactor_core',
            MC + 'diamond_block', GT + 'steel_block')
+    # The transporter charges above 480 EU/t. The block on top of it picks the world.
+    for world, block in [('void', 'obsidian'), ('flat', 'crying_obsidian')]:
+        source('transport_' + world, ['visit/' + CORE + world], OW, CORE + 'void_transporter', 'power/3', MC + block)
     source('archaeology', group('ae2:', 'silicon_press logic_processor_press engineering_processor_press '
                            'calculation_processor_press fluix_upgrade_smithing_template certus_quartz_crystal fluix_crystal'),
            'visit/' + CORE + 'ancient_world', MC + 'brush')
@@ -873,6 +876,15 @@ def verify(graph):
     require_keys('ME add-ons', [*group('extendedae:', 'silicon_block assembler_matrix_frame assembler_matrix_wall '
                  'assembler_matrix_glass assembler_matrix_pattern assembler_matrix_crafter assembler_matrix_speed '
                  'me_packing_tape pattern_provider_upgrade ex_pattern_provider'), 'merequester:requester'], base)
+    require_keys('ME hatches', group(CORE, 'me_tag_filter_input_bus_v2 me_tag_filter_input_hatch_v2 '
+                 'me_tag_filter_stock_bus_v2 me_tag_filter_stock_hatch_v2 me_requestable_input_bus_machine_v2 '
+                 'me_requestable_input_hatch_machine_v2 me_input_buffer_part_machine_v2 me_export_buffer_v2 '
+                 'me_extend_pattern_buffer_v2 me_extend_pattern_buffer_ultra_v2 me_muffler_hatch_v2 '
+                 'me_big_storage_access_hatch me_io_storage_access_hatch me_configurable_storage_access_hatch '
+                 'me_energy_access_hatch me_energy_substation me_void_box infinite_resource_provider '
+                 'me_storage_access_hatch_replacer me_bigint_storage_access_hatch_replacer '
+                 'me_io_port_storage_access_hatch_replacer ex_pattern_buffer_upgrader '
+                 'ex_pattern_buffer_ultra_upgrader'), base)
     require_keys('ME concrete cells', (CORE + 'infinity_' + color + '_concrete_cell' for color in
                  'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split()), base)
     require_keys('Before an operating elevator', ['rocket_assembler/orbital_fine_materials_factory',

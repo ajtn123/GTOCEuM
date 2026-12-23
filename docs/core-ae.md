@@ -14,7 +14,7 @@ The [built-in data pack](../core/src/main/resources/ae_progression) loads only w
 
 ## Survival recipes
 
-The [generator](../scripts/core-port/port_ae.py) converts 60 normal-preset recipes plus 10 with ExtendedAE and one with ME Requester. [AEProgression](../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the wireless access controller, Pattern Wildcard and both specialized pattern buffers. The wired Facility terminal already comes from the general Vanilla loader. Those recipes account for 65 in core alone and 76 in the staged pack. The monitor, preference terminal, tiered interfaces and cards, detector and infinity cells are registered separately. The cable gates also use three existing GregTech assembler and loom recipes. Replacements remove the corresponding shortcut only when core saved the new recipe. Block and part conversions and press duplication remain available.
+The [generator](../scripts/core-port/port_ae.py) converts 82 normal-preset recipes plus 11 with ExtendedAE and one with ME Requester. [AEProgression](../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the wireless access controller, Pattern Wildcard and both specialized pattern buffers. The wired Facility terminal already comes from the general Vanilla loader. Those recipes account for 87 in core alone and 99 in the staged pack. The monitor, preference terminal, tiered interfaces and cards, detector and infinity cells are registered separately. The cable gates also use three existing GregTech assembler and loom recipes. Replacements remove the corresponding shortcut only when core saved the new recipe. Block and part conversions and press duplication remain available.
 
 The progression covers processors, 1K–256M components, storage and crafting cores, both terminal workflows, the computer, disk systems and Tesseract. It uses the ordinary interface for the first tier, Quantum Rings in the advanced Tesseract and a Memory Card in place of the coordinate card. The two buffers upgrade a GregTech ME Pattern Buffer. The 2-in-1 part uses ExtendedAE's pattern access part when present and AE2's part otherwise.
 
@@ -44,6 +44,31 @@ Upgrade an ME interface block through tiers II to V. Craft a block by itself to 
 | ME vaults | Build a 3–15 block rectangular steel hull in each dimension. Put the controller inside the front face, replace one wall block with a vault hatch and fill the interior with hermetic casings. Connect the hatch to a powered AE2 network. Each interior block adds 800 × (lowest casing tier + 1) units. A unit holds 24 items or 1,000 mB. The general vault shares capacity between both. Empty the controllers before crafting upgrades. |
 | ME storage | Standard AE2 item and fluid cells through 256K have doubled capacity. Insert up to 64 matching storage components into an ME Disk Box. The box uses twice their combined byte capacity. Core adds 1M through 256M components. Sneak-use with an empty hand to eject the components and any nonempty disk. The disk carries a reference to this world's saved contents. |
 | JEI transfer | Use AE2's regular recipe transfer into the encoder. Check the draft before sending it to a provider or requesting inputs. Item counts and fluid quantities retain their native units. |
+
+## ME hatches and buffers
+
+These parts connect GregTech multiblocks and the disk array to an ME network. [MEHatches](../core/src/main/java/dev/gtoceum/core/ae/MEHatches.java) registers them.
+
+| Part | How to use it |
+| --- | --- |
+| ME Tag Filter Input Bus and Hatch | Enter tag expressions such as `c:ingots/* & !c:ingots/copper` for allowed and excluded tags. The part fills its slots with the most abundant matching resources and keeps the chosen amount in each. The Stock Bus and Hatch use matching resources directly from the network. |
+| ME Requestable Input Bus and Hatch | They autocraft configured resources that the network runs short of. |
+| ME Pattern-Configurable Input Buffer | Holds nine processing patterns. Each keeps the inputs for a chosen number of crafts in stock, with its own circuit and unconsumed inputs. A slot can wait until its product runs low, or until a crafting job requests it. |
+| ME Export Buffer | Sends the items and fluids a multiblock makes to the network. |
+| ME Extend Pattern Buffer and Ultra | GregTech's pattern buffer with 108 and 324 slots. The upgraders replace a placed buffer and keep its patterns, shared items, circuit, name and proxies. |
+| ME Muffler Hatch | Insert a muffler hatch of LuV or higher to set the recovery tier. 4 to 16 Integrated Control Cores of that tier raise the chance. Above 100% each recovery returns whole extra copies. The front may be blocked. |
+| ME Big Storage Access Hatch | Keeps more than a signed 64-bit amount of one resource when the array has no limit. |
+| ME IO Port Hatch | Moves the array's contents to the network, or the network's contents to the array, at the set rate, then stops. |
+| Configurable Storage Access Hatch | Limits the stock of up to 81 chosen resources and holds reserves that the network can neither see nor take. |
+| ME Energy Substation and Access Hatch | The hatch feeds the substation's EU to the network as AE. Each glass tier adds 30% to the ratio. The extension module doubles it and allows laser hatches. |
+| ME Void Box | Destroys marked resources that reach it, or everything while nothing is marked. It can condense them into matter balls or singularities. |
+| Infinite Resource Provider | Requires ExtendedAE. Supplies the resources of 18 infinity cells, each with its own switch. |
+
+An array accepts any of the storage access hatches. Besides components in its buses, it counts a face-connected bank of up to 768 ME storage cores of 256M × 4^(tier − 1) bytes each. Two controllers cannot share a bank. From 1T bytes, 64 infinite cell components in the buses remove the limit. The replacers swap a placed access hatch without moving its drive.
+
+GTOCore's virtual item supply machine is deprecated there and needs GTMThings. Its upgrader from smaller buffers has nothing to upgrade here, because GregTech's 27-slot buffer is the smallest. The ME Algae Access Hatch stays [replaced](core-port.md) by ordinary buses and GregTech's ME fluid input hatches. Drives saved by earlier development builds use another format and load empty.
+
+The `ae_hatch_*` tests in [MEHatchesTest](../core/src/gameTest/java/dev/gtoceum/core/ae/MEHatchesTest.java) run each part on a powered network and open its window. `ae_hatch_provider` needs the staged pack.
 
 ## Implementation choices
 

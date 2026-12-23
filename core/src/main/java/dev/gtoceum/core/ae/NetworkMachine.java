@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public final class NetworkMachine extends AENetworkedBlockEntity {
+public final class NetworkMachine extends AENetworkedBlockEntity implements DiskBay.Host {
     final MachineCpus cpus;
     final DiskBay disk;
     final QuestDetector detector;
@@ -49,6 +49,16 @@ public final class NetworkMachine extends AENetworkedBlockEntity {
     @Override
     protected Item getItemFromBlockEntity() {
         return getBlockState().getBlock().asItem();
+    }
+
+    @Override
+    public net.minecraft.network.chat.Component storageName() {
+        return getName();
+    }
+
+    @Override
+    public boolean usesArray() {
+        return getBlockState().is(CoreAE.ACCESS.get());
     }
 
     boolean networked() {

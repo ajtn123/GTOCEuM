@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/me_extend_pattern_buffer_ultra_v2",
+    "tints": [
+      {
+        "type": "gtceu:item_tint",
+        "index": 0
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 1
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 2
+      },
+      {
+        "type": "gtceu:item_tint",
+        "index": 3
+      }
+    ]
+  }
+}

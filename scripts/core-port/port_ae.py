@@ -7,19 +7,29 @@ from textwrap import indent, dedent
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
-from port_recipes import GTO, CORE_JAVA, REVISION, port_crafting, port_recipe_ids, port_tag_prefixes
+import port_research
+from port_recipes import GTO, CORE_JAVA, REVISION, port_crafting, port_recipe_ids, port_research_gates, \
+    port_tag_prefixes
 
 source = GTO / 'data/recipe'
 out = CORE_JAVA / 'dev/gtoceum/core/ae/GeneratedAERecipes.java'
 extra = {
     '../../integration/ae/SpeedCards': {'speed_card'},
-    'MachineRecipe': {'me_disk_storage', 'me_disk_box'},
+    'MachineRecipe': {'me_disk_storage', 'me_disk_box', 'me_void_box'},
+    'GTMTRecipe': {'infinite_resource_provider'},
+    'MEHatchRecipes': {'me_muffler_hatch', 'me_export_buffer', 'me_tag_filter_stock_bus_part_machine',
+                       'me_tag_filter_stock_hatch_part_machine', 'me_tag_filter_input_bus_part_machine',
+                       'me_tag_filter_input_hatch_part_machine', 'me_requestable_input_bus_machine',
+                       'me_requestable_input_hatch_machine', 'me_input_buffer_part_machine', 'me_extend_pattern_buffer',
+                       'me_extend_pattern_buffer_ultra'},
     # The general Vanilla loader already handles the wired facility_terminal.
     'classified/Vanilla': {'ancient_reactor_core', 'me_2in1_terminal',
                            'wireless_facility_management_terminal', 'tesseract_target_marker'},
-    'classified/Assembler': {'me_storage_access_hatch', *(f'cell_component_{n}m' for n in [1, 4, 16, 64, 256]),
+    'classified/Assembler': {'me_storage_access_hatch', 'me_configurable_storage_access_hatch', 'me_energy_substation',
+                             'me_energy_access_hatch', *(f'cell_component_{n}m' for n in [1, 4, 16, 64, 256]),
                              *(f't{n}_me_storage_core' for n in range(1, 6))},
-    'classified/AssemblerA': {'crafting_cpu_interface', 'me_cpu', 'advanced_tesseract_generator',
+    'classified/AssemblerA': {'me_big_storage_access_hatch', 'me_io_storage_access_hatch',
+                              'crafting_cpu_interface', 'me_cpu', 'advanced_tesseract_generator',
                               *(f't{n}_crafting_storage_core' for n in range(1, 6))}
 }
 aliases = {
@@ -56,6 +66,46 @@ aliases = {
     'GTORules.RECIPE_TIER.isExpert() ? GTOMaterials.InfusedGold : GTMaterials.Gold, buffer': 'GTMaterials.Gold, 32',
     ', buffer)': ', 32)',
 }
+# GTOCore's machine constants, and core's block for each
+machines = {
+    'OptionalMachine.ME_EXPORT_BUFFER': 'me_export_buffer_v2',
+    'CustomMachines.ME_EXPORT_BUFFER': 'me_export_buffer_v2',
+    'GTAEMachines.ME_VOID_BOX': 'me_void_box',
+    'GTAEMachines.INFINITE_RESOURCE_PROVIDER': 'infinite_resource_provider',
+    'GTAEMachines.ME_TAG_FILTER_STOCK_BUS': 'me_tag_filter_stock_bus_v2',
+    'GTAEMachines.ME_TAG_FILTER_STOCK_HATCH': 'me_tag_filter_stock_hatch_v2',
+    'GTAEMachines.ME_TAG_FILTER_INPUT_BUS': 'me_tag_filter_input_bus_v2',
+    'GTAEMachines.ME_TAG_FILTER_INPUT_HATCH': 'me_tag_filter_input_hatch_v2',
+    'GTAEMachines.ME_REQUESTABLE_INPUT_BUS_MACHINE': 'me_requestable_input_bus_machine_v2',
+    'GTAEMachines.ME_REQUESTABLE_INPUT_HATCH_MACHINE': 'me_requestable_input_hatch_machine_v2',
+    'GTAEMachines.ME_INPUT_BUFFER_PART_MACHINE': 'me_input_buffer_part_machine_v2',
+    'GTAEMachines.ME_EXTEND_PATTERN_BUFFER_ULTRA': 'me_extend_pattern_buffer_ultra_v2',
+    'GTAEMachines.ME_EXTEND_PATTERN_BUFFER': 'me_extend_pattern_buffer_v2',
+    'GTAEMachines.ME_CONFIGURABLE_STORAGE_ACCESS_HATCH': 'me_configurable_storage_access_hatch',
+    'GTAEMachines.ME_BIG_STORAGE_ACCESS_HATCH': 'me_big_storage_access_hatch',
+    'GTAEMachines.ME_IO_STORAGE_ACCESS_HATCH': 'me_io_storage_access_hatch',
+    'GTAEMachines.ME_ENERGY_ACCESS_HATCH': 'me_energy_access_hatch',
+    'MultiBlockG.ME_ENERGY_SUBSTATION': 'me_energy_substation',
+    '(MUFFLER_HATCH_ME': 'me_muffler_hatch_v2',
+}
+# MEHatchRecipes' tiers for the normal preset
+aliases |= {'basicMEHullTier': 'MV', 'advancedMEHullTier': 'HV',
+            'EPPItemAndBlock.EX_PATTERN_PROVIDER.asItem()': 'ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_pattern_provider") : AEBlocks.PATTERN_PROVIDER.asItem()',
+            'EPPItemAndBlock.EX_IO_PORT': 'ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_io_port") : AEBlocks.IO_PORT.asItem()'}
+for gto, block in machines.items():
+    item = f'RegistriesUtils.getItem("gtoceum_core:{block}")'
+    aliases[gto + '.asItem()'] = item
+    aliases[gto] = item if gto[0] != '(' else '(' + item
+# Recipes with a stand-in for an optional add-on's block, so they load without it
+UNGUARDED = {'me_2in1_terminal', 'me_extend_pattern_buffer', 'me_extend_pattern_buffer_ultra', 'me_io_storage_access_hatch'}
+# Vanilla.addUpg: a machine and an ingot make the item that converts a placed machine.
+replacers = {
+    'me_storage_access_hatch': 'me_storage_access_hatch_replacer',
+    'me_big_storage_access_hatch': 'me_bigint_storage_access_hatch_replacer',
+    'me_io_storage_access_hatch': 'me_io_port_storage_access_hatch_replacer',
+    'me_extend_pattern_buffer_v2': 'ex_pattern_buffer_upgrader',
+    'me_extend_pattern_buffer_ultra_v2': 'ex_pattern_buffer_ultra_upgrader',
+}
 for n in (1, 4, 16, 64, 256):
     aliases[f'GTOItems.CELL_COMPONENT_{n}M'] = f'RegistriesUtils.getItem("gtoceum_core:cell_component_{n}m")'
 for n in range(1, 6):
@@ -78,12 +128,16 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.GTCraftingComponents;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.utils.RLUtils;
 import dev.gtoceum.core.utils.RegistriesUtils;
@@ -125,11 +179,17 @@ for name in ['ae2/AE2', *extra]:
         statement = re.sub(r'(GtoceumCore.id\("[\w]+"\), )(CoreAE\.\w+\.get\(\).asItem\(\)|RegistriesUtils.getItem\("[\w:]+"\))',
                            r'\1new ItemStack(\2)', statement)
         group = next((mod for mod in groups if mod and f'"{mod}:' in statement), '')
-        if recipe == 'me_2in1_terminal':
+        if recipe in UNGUARDED:
             group = ''
+        elif recipe == 'infinite_resource_provider':
+            group = 'extendedae'
         groups[group].append(statement)
     if remaining:
         raise ValueError(f'Unmatched recipes in {name}: {remaining}')
+for machine, item in replacers.items():
+    groups[''].append(f'''VanillaRecipeHelper.addShapelessRecipe(GtoceumCore.id("{item}"),
+        RegistriesUtils.getItemStack("gtoceum_core:{item}"), TagUtils.createCItemTag("ingots"),
+        RegistriesUtils.getItem("gtoceum_core:{machine}"));''')
 for mod, statements in groups.items():
     if mod:
         header += f'        if (ModList.get().isLoaded("{mod}")) {{\n'
@@ -137,7 +197,8 @@ for mod, statements in groups.items():
     if mod:
         header += '        }\n'
     print(mod or 'ae2', len(statements))
-result = port_tag_prefixes(port_crafting(port_recipe_ids(header + '    }\n}\n')))
+research = port_research.generate(GTO, CORE_JAVA / 'dev/gtoceum/core/api/research/ResearchBranches.java', REVISION)
+result = port_research_gates(port_tag_prefixes(port_crafting(port_recipe_ids(header + '    }\n}\n'))), research)
 result = result.replace('.save();', '.save(CoreRecipes.output());')
 # Keep the original grouping of the grid and ingredient keys after the shared converter flattens arguments.
 result = re.sub(r""", (?='[A-Z]', |"[A-Z ]{1,3}", )""", r',\n                ', result)

@@ -1,8 +1,12 @@
-// Ported from GTOCore-Main at a5e871ef. See scripts/core-port/port_ae.py for source files.
+// Ported from GTOCore-Main at 7c444ff6. See scripts/core-port/port_ae.py for source files.
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: normal preset, modern IDs and APIs, optional add-on guards, equivalent network parts.
 package dev.gtoceum.core.ae;
+
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
+
+import dev.gtoceum.core.api.research.ResearchNode;
 
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
@@ -14,12 +18,16 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.GTCraftingComponents;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.utils.RLUtils;
 import dev.gtoceum.core.utils.RegistriesUtils;
@@ -434,6 +442,160 @@ final class GeneratedAERecipes {
                 'D', AEBlocks.DRIVE.block().asItem(),
                 'H', GTMachines.HULL[MV].asItem());
 
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("me_void_box"), new ItemStack(RegistriesUtils.getItem("gtoceum_core:me_void_box")),
+                "PDP",
+                "CHC",
+                "PEP",
+                'P', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Aluminium),
+                'C', CustomTags.MV_CIRCUITS,
+                'D', GTOMachines.VOID_OUTPUT_BUS.asItem(),
+                'H', GTMachines.HULL[MV].asItem(),
+                'E', AEBlocks.QUARTZ_VIBRANT_GLASS.block().asItem());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_muffler_hatch"))
+                .inputItems(GTMachines.MUFFLER_HATCH[GTValues.LuV].asItem())
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_LUV.asItem())
+                .inputItems(GTAEMachines.ITEM_EXPORT_BUS_ME.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 16)
+                .inputItems(GTItems.ROBOT_ARM_LuV, 16)
+                .inputItems(AEParts.ANNIHILATION_PLANE.asItem(), 8)
+                .inputItems(GTOItems.IV_DRONE)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_muffler_hatch_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 9216)
+                .EUt(GTValues.VA[LuV])
+                .addCondition(new ResearchCondition(ResearchNode.require("me_waste_recycling")))
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_export_buffer"))
+                .inputItems(GTMachines.BUFFER[HV].asItem())
+                .inputItems(GTAEMachines.ITEM_EXPORT_BUS_ME.asItem())
+                .inputItems(GTAEMachines.FLUID_EXPORT_HATCH_ME.asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .inputItems(GTCraftingComponents.FIELD_GENERATOR.get(MV))
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_export_buffer_v2"))
+                .duration(400)
+                .EUt(GTValues.VA[HV])
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_tag_filter_stock_bus_part_machine"))
+                .inputItems(GTAEMachines.STOCKING_IMPORT_BUS_ME.asItem())
+                .inputItems(GTItems.TAG_FILTER, 16)
+                .inputItems(GTItems.SMART_ITEM_FILTER, 16)
+                .inputItems(GTCraftingComponents.ROBOT_ARM.get(MV))
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_tag_filter_stock_bus_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_tag_filter_stock_hatch_part_machine"))
+                .inputItems(GTAEMachines.STOCKING_IMPORT_HATCH_ME.asItem())
+                .inputItems(GTItems.FLUID_FILTER, 16)
+                .inputItems(GTCraftingComponents.ROBOT_ARM.get(MV))
+                .inputItems(GTItems.SMART_ITEM_FILTER, 16)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_tag_filter_stock_hatch_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_tag_filter_input_bus_part_machine"))
+                .inputItems(GTAEMachines.ITEM_IMPORT_BUS_ME.asItem())
+                .inputItems(GTItems.TAG_FILTER, 16)
+                .inputItems(GTItems.SMART_ITEM_FILTER, 16)
+                .inputItems(GTCraftingComponents.ROBOT_ARM.get(MV))
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_tag_filter_input_bus_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_tag_filter_input_hatch_part_machine"))
+                .inputItems(GTAEMachines.FLUID_IMPORT_HATCH_ME.asItem())
+                .inputItems(GTItems.FLUID_FILTER, 16)
+                .inputItems(GTCraftingComponents.ROBOT_ARM.get(MV))
+                .inputItems(GTItems.SMART_ITEM_FILTER, 16)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_tag_filter_input_hatch_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .EUt(480)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_requestable_input_bus_machine"))
+                .inputItems(GTAEMachines.ITEM_IMPORT_BUS_ME.asItem())
+                .inputItems(AEItems.CRAFTING_CARD.asItem())
+                .inputItems(TagPrefix.plateDouble, GTMaterials.RhodiumPlatedPalladium, 4)
+                .inputItems(GTItems.ROBOT_ARM_IV, 2)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_requestable_input_bus_machine_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .EUt(480)
+                .duration(1440)
+                .addCondition(new ResearchCondition(ResearchNode.require("base_me_machines")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_requestable_input_hatch_machine"))
+                .inputItems(GTAEMachines.FLUID_IMPORT_HATCH_ME.asItem())
+                .inputItems(AEItems.CRAFTING_CARD.asItem())
+                .inputItems(TagPrefix.plateDouble, GTMaterials.RhodiumPlatedPalladium, 4)
+                .inputItems(GTItems.ROBOT_ARM_IV, 2)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_requestable_input_hatch_machine_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .EUt(480)
+                .duration(1440)
+                .addCondition(new ResearchCondition(ResearchNode.require("base_me_machines")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_input_buffer_part_machine"))
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:me_requestable_input_bus_machine_v2"), 2)
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:me_requestable_input_hatch_machine_v2"), 2)
+                .inputItems(GTAEMachines.ME_PATTERN_BUFFER.asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
+                .inputItems(GTMachines.BUFFER[GTValues.LuV].asItem(), 2)
+                .inputItems(TagPrefix.pipeNonupleFluid, GTMaterials.NiobiumTitanium, 2)
+                .inputItems(GTBlocks.CASING_LAMINATED_GLASS.asItem(), 2)
+                .inputItems(AEItems.SPEED_CARD.asItem(), 8)
+                .inputItems(AEItems.CAPACITY_CARD.asItem(), 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_input_buffer_part_machine_v2"))
+                .inputFluids(GTMaterials.SolderingAlloy, 1296)
+                .inputFluids(GTMaterials.Lubricant, 500)
+                .EUt(480)
+                .duration(1440)
+                .addCondition(new ResearchCondition(ResearchNode.require("me_smart_gating_clustering")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_extend_pattern_buffer"))
+                .inputItems(GTMachines.DUAL_IMPORT_HATCH[UV], 1)
+                .inputItems(GTAEMachines.ME_PATTERN_BUFFER, 1)
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:cell_component_16m"), 4)
+                .inputItems(ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_pattern_provider") : AEBlocks.PATTERN_PROVIDER.asItem(), 4)
+                .inputItems(AEBlocks.INTERFACE.asItem(), 4)
+                .inputItems(AEItems.SPEED_CARD.asItem(), 6)
+                .inputItems(AEItems.CAPACITY_CARD.asItem(), 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .inputFluids(GTMaterials.SolderingAlloy, L << 2)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_extend_pattern_buffer_v2"))
+                .duration(600).EUt(VA[UV])
+                .addCondition(new ResearchCondition(ResearchNode.require("me_capacity_expansion")))
+                .save(CoreRecipes.output());
+
+        ASSEMBLY_LINE_RECIPES.recipeBuilder(CoreRecipes.id("me_extend_pattern_buffer_ultra"))
+                .inputItems(GTMachines.DUAL_IMPORT_HATCH[UHV], 1)
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:me_extend_pattern_buffer_v2"), 4)
+                .inputItems(RegistriesUtils.getItem("gtoceum_core:cell_component_256m"), 16)
+                .inputItems(ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_pattern_provider") : AEBlocks.PATTERN_PROVIDER.asItem(), 16)
+                .inputItems(AEBlocks.INTERFACE.asItem(), 16)
+                .inputItems(AEItems.SPEED_CARD.asItem(), 6)
+                .inputItems(AEItems.CAPACITY_CARD.asItem(), 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Europium, 64)
+                .inputFluids(GTMaterials.SolderingAlloy, L << 2)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_extend_pattern_buffer_ultra_v2"))
+                .duration(2400).EUt(VA[UHV])
+                .addCondition(new ResearchCondition(ResearchNode.require("me_capacity_expansion")))
+                .save(CoreRecipes.output());
+
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("me_2in1_terminal"), new ItemStack(CoreAE.DUAL.get()),
                 "   ",
                 "ABA",
@@ -605,6 +767,43 @@ final class GeneratedAERecipes {
                 .duration(400)
                 .save(CoreRecipes.output());
 
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_configurable_storage_access_hatch"))
+                .inputItems(CoreAE.ACCESS.get().asItem())
+                .inputItems(RegistriesUtils.getItem("ae2:fuzzy_card"), 4)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(GTItems.SENSOR_EV, 4)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_configurable_storage_access_hatch"))
+                .inputFluids(GTMaterials.SolderingAlloy, 1000)
+                .EUt(VA[EV])
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_energy_substation"))
+                .inputItems(GTBlocks.HIGH_POWER_CASING.asItem())
+                .inputItems(GTItems.SENSOR_EV, 32)
+                .inputItems(GTItems.FIELD_GENERATOR_EV, 16)
+                .inputItems(AEBlocks.DENSE_ENERGY_CELL.block().asItem(), 64)
+                .inputItems(GTItems.HIGH_POWER_INTEGRATED_CIRCUIT, 16)
+                .inputItems(CustomTags.LuV_CIRCUITS, 16)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Iridium, 64)
+                .inputItems(TagPrefix.wireFine, GTMaterials.Iridium, 64)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_energy_substation"))
+                .EUt(VA[EV])
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_energy_access_hatch"))
+                .inputItems(GTMachines.SUBSTATION_ENERGY_OUTPUT_HATCH[GTValues.EV].asItem())
+                .inputItems(GTItems.FIELD_GENERATOR_EV, 2)
+                .inputItems(GTItems.EMITTER_EV, 16)
+                .inputItems(AEBlocks.ENERGY_ACCEPTOR.block().asItem(), 16)
+                .inputItems(RegistriesUtils.getItem("ae2:fluix_smart_dense_cable"), 16)
+                .inputItems(AEItems.SINGULARITY.asItem())
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_energy_access_hatch"))
+                .EUt(VA[EV])
+                .duration(400)
+                .save(CoreRecipes.output());
+
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("advanced_tesseract_generator"))
                 .inputItems(AEBlocks.QUANTUM_RING.asItem(), 4)
                 .inputItems(GTItems.FIELD_GENERATOR_HV, 2)
@@ -612,6 +811,28 @@ final class GeneratedAERecipes {
                 .outputItems(CoreAE.ROUTER.get().asItem())
                 .EUt(1920)
                 .duration(200)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_big_storage_access_hatch"))
+                .inputItems(CoreAE.ACCESS.get().asItem())
+                .inputItems(AEBlocks.INTERFACE.asItem(), 16)
+                .inputItems(AEItems.CAPACITY_CARD.asItem(), 32)
+                .inputItems(AEItems.SPEED_CARD.asItem(), 32)
+                .inputItems(GTItems.FIELD_GENERATOR_IV)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_big_storage_access_hatch"))
+                .EUt(7680)
+                .duration(400)
+                .save(CoreRecipes.output());
+
+        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("me_io_storage_access_hatch"))
+                .inputItems(CoreAE.ACCESS.get().asItem())
+                .inputItems(ModList.get().isLoaded("extendedae") ? RegistriesUtils.getItem("extendedae:ex_io_port") : AEBlocks.IO_PORT.asItem(), 32)
+                .inputItems(AEItems.SPEED_CARD.asItem(), 64)
+                .inputItems(GTItems.FIELD_GENERATOR_IV, 4)
+                .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
+                .outputItems(RegistriesUtils.getItem("gtoceum_core:me_io_storage_access_hatch"))
+                .EUt(VA[LuV])
+                .duration(400)
                 .save(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("crafting_cpu_interface"))
@@ -686,6 +907,16 @@ final class GeneratedAERecipes {
                 .EUt(491520)
                 .duration(200)
                 .save(CoreRecipes.output());
+
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("me_storage_access_hatch_replacer"), RegistriesUtils.getItemStack("gtoceum_core:me_storage_access_hatch_replacer"), TagUtils.createCItemTag("ingots"), RegistriesUtils.getItem("gtoceum_core:me_storage_access_hatch"));
+
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("me_bigint_storage_access_hatch_replacer"), RegistriesUtils.getItemStack("gtoceum_core:me_bigint_storage_access_hatch_replacer"), TagUtils.createCItemTag("ingots"), RegistriesUtils.getItem("gtoceum_core:me_big_storage_access_hatch"));
+
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("me_io_port_storage_access_hatch_replacer"), RegistriesUtils.getItemStack("gtoceum_core:me_io_port_storage_access_hatch_replacer"), TagUtils.createCItemTag("ingots"), RegistriesUtils.getItem("gtoceum_core:me_io_storage_access_hatch"));
+
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("ex_pattern_buffer_upgrader"), RegistriesUtils.getItemStack("gtoceum_core:ex_pattern_buffer_upgrader"), TagUtils.createCItemTag("ingots"), RegistriesUtils.getItem("gtoceum_core:me_extend_pattern_buffer_v2"));
+
+        VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("ex_pattern_buffer_ultra_upgrader"), RegistriesUtils.getItemStack("gtoceum_core:ex_pattern_buffer_ultra_upgrader"), TagUtils.createCItemTag("ingots"), RegistriesUtils.getItem("gtoceum_core:me_extend_pattern_buffer_ultra_v2"));
         if (ModList.get().isLoaded("extendedae")) {
             VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("aesilicon"), RegistriesUtils.getItemStack("extendedae:silicon_block"), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem());
 
@@ -779,6 +1010,17 @@ final class GeneratedAERecipes {
                     .EUt(GTValues.VA[GTValues.HV])
                     .duration(100)
                     .save(CoreRecipes.output());
+
+            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("infinite_resource_provider"), new ItemStack(RegistriesUtils.getItem("gtoceum_core:infinite_resource_provider")),
+                "ABA",
+                "CDC",
+                "FEF",
+                'A', Items.WATER_BUCKET,
+                'B', Items.LAVA_BUCKET,
+                'C', CustomTags.MV_CIRCUITS,
+                'D', GTMachines.HULL[GTValues.MV].asItem(),
+                'E', GTItems.ELECTRIC_PUMP_MV,
+                'F', GTItems.ROBOT_ARM_MV);
         }
         if (ModList.get().isLoaded("merequester")) {
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("requester"))

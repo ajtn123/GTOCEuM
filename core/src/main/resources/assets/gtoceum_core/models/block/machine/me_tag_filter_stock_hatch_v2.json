@@ -1,0 +1,18 @@
+{
+  "parent": "block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtoceum_core:me_tag_filter_stock_hatch_v2",
+  "replaceable_textures": [
+    "bottom",
+    "top",
+    "side"
+  ],
+  "variants": {
+    "is_painted=false": {
+      "model": "gtoceum_core:block/machine/me_tag_filter_stock_hatch_v2/part_0"
+    },
+    "is_painted=true": {
+      "model": "gtoceum_core:block/machine/me_tag_filter_stock_hatch_v2/part_1"
+    }
+  }
+}

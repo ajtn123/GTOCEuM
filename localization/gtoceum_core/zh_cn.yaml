@@ -103,6 +103,24 @@ block:
     me_storage_access_hatch: "ME 存储访问仓"
     me_super_computer_core: "ME 超级计算机核心"
     me_wildcard_pattern_buffer_v2: "ME 通配符样板仓"
+    infinite_resource_provider: "无限资源供应器"
+    me_big_storage_access_hatch: "ME大存储访问仓"
+    me_configurable_storage_access_hatch: "可配置存储访问仓"
+    me_energy_access_hatch: "ME能源访问仓"
+    me_energy_substation: "ME能源塔"
+    me_export_buffer_v2: "ME输出总成"
+    me_extend_pattern_buffer_ultra_v2: "ME扩展样板总成Ultra"
+    me_extend_pattern_buffer_v2: "ME扩展样板总成"
+    me_input_buffer_part_machine_v2: "ME样板配置输入总成"
+    me_io_storage_access_hatch: "ME IO端口仓"
+    me_muffler_hatch_v2: "ME消声仓"
+    me_requestable_input_bus_machine_v2: "ME可请求输入总线"
+    me_requestable_input_hatch_machine_v2: "ME可请求输入仓"
+    me_tag_filter_input_bus_v2: "ME标签过滤输入总线"
+    me_tag_filter_input_hatch_v2: "ME标签过滤输入仓"
+    me_tag_filter_stock_bus_v2: "ME标签过滤库存输入总线"
+    me_tag_filter_stock_hatch_v2: "ME标签过滤库存输入仓"
+    me_void_box: "ME虚空箱子"
     quest_ae_detector: "ME 任务检测器"
     me_wireless_access_control: "ME 无线访问控制器"
     mega_se_assembler: "巨型太空电梯组装模块"
@@ -740,6 +758,108 @@ gtoceum_core:
     team: "无线访问已共享给队伍。潜行使用以停止共享。"
     unavailable: "无法自动请求 %s × %s"
     wildcard: "将通配符单独设为处理样板的输入或输出。连接的机器提供匹配配方。"
+    requestable: "自动请求合成网络中不足的资源"
+    pattern_slots: "%s 个样板槽"
+    marks:
+      items: "物品"
+      fluids: "流体"
+    tag_filter:
+      _value: "标签过滤"
+      white: "允许的标签"
+      black: "排除的标签"
+      amount: "每个槽位保持的数量"
+      syntax: "可用 & | ^ ! 和括号组合标签，* 匹配任意文本。"
+      input: "将匹配的资源保持在槽位中"
+      stock: "直接使用网络中匹配的资源"
+    muffler:
+      _value: "将回收的物品送入网络。正面可以被遮挡。"
+      chance: "回收概率：%s%%"
+      slot: "放入 LuV 或更高等级的消声仓，决定回收等级"
+      cores: "放入 4 至 16 个与消声仓同级的集成控制核心可提高回收概率"
+    void_box:
+      "0": "销毁网络送来的已标记物品和流体。未标记任何资源时销毁全部。"
+      "1": "可将其压缩为物质球或奇点"
+      marks: "要销毁的资源"
+      stored: "物质球 %s · 奇点 %s"
+      mode:
+        "0": "销毁"
+        "1": "物质球"
+        "2": "奇点"
+    infinite_provider:
+      _value: "为网络提供 18 个无限元件中的资源，并可接收任意数量的同种资源"
+      on: "提供中"
+      off: "不提供"
+    storage:
+      tooltip: "连接 ME 磁盘存储。可放入磁盘，潜行空手使用弹出磁盘。"
+      bytes: "%s / %s 字节"
+      unlimited: "%s 字节，无上限"
+      absorb:
+        _value: "从网络转移"
+        tooltip: "将网络中其他存储的内容转移至此，直至装满"
+      rate: "速率"
+      import: "输入"
+      export: "输出"
+      running: "运行中"
+      stopped: "已停止"
+      big:
+        tooltip: "阵列容量无上限时，单种资源可存储超过 9.2E18"
+      io:
+        tooltip: "将自身内容移入网络，或将网络内容移入自身，完成后停止"
+      configurable:
+        tooltip: "限制指定资源的存量，并为其保留不供网络使用的库存"
+      limit:
+        input:
+          on: "存入限制已开启"
+          off: "存入限制已关闭"
+          table: "最高存量 · 0 表示禁止存入"
+          tooltip: "未标记的资源不受限制"
+        output:
+          on: "库存保留已开启"
+          off: "库存保留已关闭"
+          table: "保留数量"
+          tooltip: "网络无法看到或取出保留的库存"
+    energy_access:
+      _value: "使用 ME 能源塔为网络供电"
+      detached: "未连接多方块结构"
+      stored: "%s / %s EU"
+      on: "正在供电"
+      off: "已关闭"
+    energy_substation:
+      "0": "使用 EU 为 ME 网络供电"
+      "1": "通过 ME 能源访问仓连接网络"
+      "2": "每级玻璃使每点 EU 转换的 AE 能量提高 30%%"
+      "3": "扩展模块使每点 EU 转换的 AE 能量翻倍"
+    input_buffer:
+      "0": "为 9 个处理样板保持输入库存，每个样板拥有独立的电路和不消耗输入"
+      "1": "可等待产物库存不足或收到合成请求时再补货"
+      configure: "点击配置此样板"
+      kept: "不消耗的物品和流体"
+      stock: "库存 / 目标"
+      state:
+        "0": "没有处理样板"
+        "1": "补货中"
+        "2": "已停止"
+      circuit:
+        _value: "电路"
+        tooltip: "0 表示无。样板中的电路会自动设置此项。"
+      multiplier:
+        _value: "输入倍数"
+        tooltip: "保持此次数合成所需的输入"
+      threshold:
+        _value: "低存量触发"
+        tooltip: "仅当网络中的产物少于此数量时补货，-1 表示始终补货。"
+      emitter:
+        on: "按请求合成：开"
+        off: "按请求合成：关"
+        tooltip: "仅当网络中的合成任务需要产物时补货"
+      craft:
+        on: "请求缺少的输入：开"
+        off: "请求缺少的输入：关"
+        tooltip: "自动请求合成网络中不足的输入"
+    replacer:
+      busy: "网络无法收回此样板总成中的原料。"
+      storage: "潜行对存储访问仓使用以替换它，磁盘及其内容会保留。"
+      patterns: "潜行对更小的 ME 样板总成使用以替换它，样板、共享物品和镜像会保留。"
   beam:
     direction: "输出方向：%s"
     split: "反射：%s%%，透射：%s%%"
@@ -994,6 +1114,9 @@ gtoceum_core:
   steam:
     engraving: "电路：%s（%s/16），输出 ×%s"
   multiblock:
+    me_energy_substation:
+      extension:
+        desc: "使每点 EU 转换的 AE 能量翻倍，并可安装激光仓"
     large_alchemical_device:
       extension:
         _value: "扩展模块"
@@ -1196,6 +1319,11 @@ item:
     me_interface_v_part: "ME 接口 V（线缆部件）"
     greytech_terminal: "格雷科技™ 标准配发合成终端"
     speed_card_ii: "加速卡（II）"
+    ex_pattern_buffer_ultra_upgrader: "扩展样板总成Ultra升级器"
+    ex_pattern_buffer_upgrader: "扩展样板总成升级器"
+    me_bigint_storage_access_hatch_replacer: "ME大存储访问仓替换器"
+    me_io_port_storage_access_hatch_replacer: "ME IO端口仓替换器"
+    me_storage_access_hatch_replacer: "ME存储访问仓替换器"
     speed_card_iii: "加速卡（III）"
     mana_p2p_tunnel: "魔力P2P通道"
     mana_storage_cell_1k: "1K 魔力存储元件"

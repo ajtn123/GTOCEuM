@@ -93,6 +93,19 @@ public final class NetworkTest {
     @SubscribeEvent
     public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, tests -> {
+            tests.register(CoreAE.id("ae_hatch_storage"), MEHatchesTest::storage);
+            tests.register(CoreAE.id("ae_hatch_limits"), MEHatchesTest::limits);
+            tests.register(CoreAE.id("ae_hatch_inputs"), MEHatchesTest::inputs);
+            tests.register(CoreAE.id("ae_hatch_requests"), MEHatchesTest::requests);
+            tests.register(CoreAE.id("ae_hatch_input_buffer"), MEHatchesTest::inputBuffer);
+            tests.register(CoreAE.id("ae_hatch_outputs"), MEHatchesTest::outputs);
+            tests.register(CoreAE.id("ae_hatch_patterns"), MEHatchesTest::patterns);
+            tests.register(CoreAE.id("ae_hatch_void"), MEHatchesTest::voidBox);
+            tests.register(CoreAE.id("ae_hatch_provider"), helper -> {
+                if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) MEHatchesTest.Provider.check(helper);
+                else helper.succeed();
+            });
+            tests.register(CoreAE.id("ae_hatch_energy"), MEHatchesTest::energy);
             tests.register(CoreAE.id("ae_storage"), NetworkTest::disk);
             tests.register(CoreAE.id("ae_mana"), ManaAETest::check);
             tests.register(CoreAE.id("ae_supply"), PortableSupplyTest::check);

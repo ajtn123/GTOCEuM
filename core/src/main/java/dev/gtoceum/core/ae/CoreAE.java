@@ -116,6 +116,10 @@ public final class CoreAE {
         return block;
     }
 
+    private static void replacer(String id, String target, boolean patterns) {
+        ITEMS.registerItem(id, p -> new MachineReplacer(p, () -> MEHatches.block(target), patterns));
+    }
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(GtoceumCore.ID, path);
     }
@@ -160,12 +164,18 @@ public final class CoreAE {
             ITEMS.registerItem("cell_component_" + size + "m", p -> new StorageComponentItem(p, size * 1024));
         }
         if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.register(ITEMS);
+        replacer("me_storage_access_hatch_replacer", "me_storage_access_hatch", false);
+        replacer("me_bigint_storage_access_hatch_replacer", "me_big_storage_access_hatch", false);
+        replacer("me_io_port_storage_access_hatch_replacer", "me_io_storage_access_hatch", false);
+        replacer("ex_pattern_buffer_upgrader", "me_extend_pattern_buffer_v2", true);
+        replacer("ex_pattern_buffer_ultra_upgrader", "me_extend_pattern_buffer_ultra_v2", true);
         MENUS.register(bus);
         ManaAE.register(bus, ITEMS);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);
         PatternHatches.register();
+        MEHatches.register();
         if (net.neoforged.fml.ModList.get().isLoaded("ae2importexportcard")) CardJobs.register();
         // AE2 finalizes key bindings before the deferred common setup queue runs.
         appeng.api.features.HotkeyAction.register(PortableSupply::deposit, "gto_cell_deposit");
@@ -183,6 +193,7 @@ public final class CoreAE {
         bus.addListener(CoreAE::creative);
         bus.addListener(TerminalAction::register);
         NeoForge.EVENT_BUS.addListener(CoreAE::wirelessAccess);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent event) -> TagSelection.tagGeneration++);
         NeoForge.EVENT_BUS.addListener((InterdimensionalLinkEvent event) -> {
             if (NetworkMachine.stormBetween(event.first(), event.second())) event.block();
         });

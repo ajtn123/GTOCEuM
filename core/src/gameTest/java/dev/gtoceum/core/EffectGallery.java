@@ -88,6 +88,14 @@ public final class EffectGallery {
         return shot("window_" + name, machine, -4, 0, 1, 0, 0, 0);
     }
 
+    private static Shot hatch(String id) {
+        return hatch(id, id);
+    }
+
+    private static Shot hatch(String name, String id) {
+        return window(name, () -> com.gregtechceu.gtceu.api.registry.GTRegistries.MACHINES.getValue(GtoceumCore.id(id)));
+    }
+
     /** Names of the effects to show, "true" for all or "false" to leave the client alone. */
     private static final String CHOICE = System.getProperty("gtoceum.verify.effects", "false");
 
@@ -127,6 +135,14 @@ public final class EffectGallery {
             window("station_goods", () -> ArcadeMachines.TRADING_STATION[GTValues.LV].get()),
             window("coin_miner", ArcadeMachines.VIRTUAL_COIN_MINER),
             window("bank", () -> ArcadeMachines.TRADING_STATION[GTValues.LV].get()),
+            hatch("me_tag_filter_input_bus_v2"), hatch("me_tag_filter_stock_bus_v2"),
+            hatch("me_requestable_input_bus_machine_v2"), hatch("me_input_buffer_part_machine_v2"),
+            hatch("me_export_buffer_v2"), hatch("me_muffler_hatch_v2"), hatch("me_extend_pattern_buffer_v2"),
+            hatch("me_big_storage_access_hatch"), hatch("me_io_storage_access_hatch"),
+            hatch("me_configurable_storage_access_hatch"), hatch("me_energy_access_hatch"),
+            hatch("me_energy_substation"), hatch("me_void_box"), hatch("popup_marks", "me_void_box"),
+            hatch("popup_tags", "me_tag_filter_stock_bus_v2"),
+            hatch("popup_pattern", "me_input_buffer_part_machine_v2"), hatch("infinite_resource_provider"),
             shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
             shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0))
             .filter(shot -> CHOICE.equals("true") || List.of(CHOICE.split(",")).contains(shot.name)).toList();
@@ -179,6 +195,7 @@ public final class EffectGallery {
                 if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());
                 serve(mc, settled == 20, shot.name.equals("window_bank"));
                 if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
+                if (shot.name.startsWith("window_popup_") && settled == 35) popup(mc.screen);
             } else if (mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
@@ -262,6 +279,15 @@ public final class EffectGallery {
                     return found[0] == null;
                 });
         return found[0];
+    }
+
+    /** Presses the window's buttons until one opens a panel. */
+    private static void popup(Screen screen) {
+        var ui = ((brachy.modularui.api.IMuiScreen) screen).screen();
+        brachy.modularui.widget.WidgetTree.foreachChildBFS(ui.getMainPanel(), widget -> {
+            if (widget instanceof brachy.modularui.widgets.ButtonWidget<?> button) button.onMousePressed(0);
+            return ui.getPanelManager().getOpenPanels().size() < 2;
+        });
     }
 
     /** Terrain is only drawn once the chunks next to it have arrived as well. */

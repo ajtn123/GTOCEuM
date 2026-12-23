@@ -1,0 +1,6 @@
+{
+  "parent": "gtoceum_core:block/machine/me_big_storage_access_hatch",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/iv/side"
+  }
+}
