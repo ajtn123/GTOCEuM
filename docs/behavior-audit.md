@@ -25,7 +25,7 @@ The twelve other statements in the inventory have these dispositions.
 | Insulation, equipment and carried storage | `gto_items`, `gto_equipment_storage`, `gto_portable_cells`. The two-client check exercises reconnect and death. |
 | Research media and surveys | `gto_research_export`, `gto_space_progression`, `gto_harmony_bulk`. The Eye retains the dimension record across eight paid batches. |
 | Material use and controller interaction | `gto_electrochemistry`, `gto_utility_machines`, `gto_production_recovery`. These cover representative operations, wear and recovery. |
-| Biological components | `gto_bio_oscillation`. Implanted organ equipment remains outside the normal preset. |
+| Biological components | `gto_bio_oscillation`. [Implanted organ equipment](organ-system.md) remains outside the normal preset. |
 
 ## Research
 

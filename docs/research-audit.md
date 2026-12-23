@@ -8,7 +8,7 @@ Run `python scripts/dev/discoveries.py` to check discovery before unlock. The au
 
 | Technology | Upstream scan | Pack scan | Reason |
 | --- | --- | --- | --- |
-| Cybernetic exoskeleton | Prototype heart | Bioware processor | The pack omits the organ equipment. |
+| Cybernetic exoskeleton | Prototype heart | Bioware processor | The pack omits the [organ equipment](organ-system.md). |
 | Bioenergy conversion | Cardiomyocyte cluster | Cardiomyocyte cluster | The incubator accepts the restored heart component. |
 
 Tokamak fusion reactor V uses the restored UHV reactor as its scan target. Stellar Forge and Star Ultimate Material Forge Factory now have their own assembly recipes. The first provides the Hyperdimensional Forge scan. The second provides the Element Fabrication scan. The second still depends on endgame materials behind the deferred magic gate.

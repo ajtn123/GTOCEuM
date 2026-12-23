@@ -245,7 +245,7 @@ Eight flowers around a Colorful Mystical Flower yield eight Wreaths. Eating one 
 
 - Sparks, spreaders and Mana Distributors handle physical transfers. The ME mana key and standard interfaces handle network storage and processing. Botania retains its default configuration.
 - The legacy Laureril jar, separate wireless and amplifier hatch families, tiered single-block mana assemblers, Mana Heater and old Tesseract Generator retain the replacements described above.
-- The Area Destruction Tools depend on the separate large-explosion system and nuclear charges. The Manasteel wing belongs to the omitted organ implant system. Neither is a magic progression gate.
+- The Area Destruction Tools depend on the separate large-explosion system and nuclear charges. The Manasteel wing belongs to the omitted [organ system](organ-system.md). Neither is a magic progression gate.
 - Native Botania and Ars stations retain their own recipe collections with the pack overrides described above. The free light-to-full-tablet recipe remains excluded.
 
 ## The nine scenario inputs
