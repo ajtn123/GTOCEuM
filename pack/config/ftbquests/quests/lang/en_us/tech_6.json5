@@ -1,129 +1,129 @@
 {
-  "chapter.4700000000000009.title": "Tech VI: Insane voltage",
-  "quest.4700000000009101.quest_desc": [
+  "chapter.0000000000A60000.title": "Tech VI: Insane voltage",
+  "quest.0000000000A61001.quest_desc": [
     "Two tungsten steel rods, a magnetic neodymium rod, four 2x graphene wires and two 2x tungsten cables.",
     "Graphene is only graphite, silicon and four parts of carbon. An HV mixer makes it."
   ],
-  "quest.4700000000009102.title": "IV components",
-  "quest.4700000000009102.quest_desc": [
+  "quest.0000000000A61002.title": "IV components",
+  "quest.0000000000A61002.quest_desc": [
     "This is the last tier you can build by hand. From LuV on, components come out of an assembly line only.",
     "Make a good stock of IV arms and motors, since the line itself eats them."
   ],
-  "quest.470000000000911C.title": "An IV workshop",
-  "quest.470000000000911C.quest_desc": [
+  "quest.0000000000A6101C.title": "An IV workshop",
+  "quest.0000000000A6101C.quest_desc": [
     "Each takes two IV circuits. The assembler makes coils and superconducting wire at 7,680 EU/t.",
     "The cutter needs a tungsten carbide blade and slices HPIC wafers. The spooler winds the voltage coils of IV energy hatches."
   ],
-  "quest.4700000000009103.quest_desc": [
+  "quest.0000000000A61003.quest_desc": [
     "A nether star and 1,250 mB of radon in an orbital chemical bath. Each star takes 921,600 EU, so bring more than one battery.",
     "IV emitters, sensors and field generators all use one."
   ],
-  "quest.4700000000009104.title": "IV emitters and sensors",
-  "quest.4700000000009104.quest_desc": [
+  "quest.0000000000A61004.title": "IV emitters and sensors",
+  "quest.0000000000A61004.quest_desc": [
     "Both need iridium rods. Iridium smelts at 4,500 K, exactly what RTM alloy coils allow, and draws 7,680 EU/t."
   ],
-  "quest.4700000000009105.quest_desc": [
+  "quest.0000000000A61005.quest_desc": [
     "High-speed steel wire on tungsten carbide foil and mica, bound with 144 mB of liquid tungsten at 7,680 EU/t.",
     "The limit rises to 5,400 K. High-speed steel S and naquadah smelt at 5,000 K, the superconductor of IV field generators at 5,200 K."
   ],
-  "quest.4700000000009106.quest_desc": [
+  "quest.0000000000A61006.quest_desc": [
     "A quantum star, two double tungsten steel plates, two IV circuits and four 4x samarium iron arsenic oxide wires. That superconductor smelts at 5,200 K and cools in liquid helium.",
     "Keep one of the two. Scanning it opens the first recipes of the assembly line."
   ],
-  "quest.470000000000911B.title": "IV circuit assembler",
-  "quest.470000000000911B.quest_desc": [
+  "quest.0000000000A6101B.title": "IV circuit assembler",
+  "quest.0000000000A6101B.quest_desc": [
     "Quantum processors need 2,400 EU/t, so this tier also starts with its circuit assembler. It takes an IV emitter and two LuV circuits.",
     "Build those two as nanoprocessor mainframes. The cleanroom makes one at 1,920 EU/t from two supercomputers, two aluminium frames, 16 inductors, 32 capacitors and 16 RAM chips."
   ],
-  "quest.470000000000911D.quest_desc": [
+  "quest.0000000000A6101D.quest_desc": [
     "The more data a sample holds, the more power its scan takes. Everything you study in this chapter needs an IV scanner.",
     "It takes four LuV circuits, an IV emitter and an IV sensor."
   ],
-  "quest.4700000000009107.quest_desc": [
+  "quest.0000000000A61007.quest_desc": [
     "Grow a qubit wafer from a nano CPU wafer, two quantum eyes and 288 mB of gallium arsenide, and cut it into four chips.",
     "The board is fiber-reinforced now and is etched in the cleanroom. Each craft at 2,400 EU/t makes two EV circuits."
   ],
-  "quest.4700000000009108.quest_desc": [
+  "quest.0000000000A61008.quest_desc": [
     "Two assemblies, eight diodes, four NOR chips, 16 RAM chips and 32 fine platinum wires. It is a LuV circuit and replaces the nanoprocessor mainframe.",
     "The assembly in between is your cheapest IV circuit now."
   ],
-  "quest.4700000000009109.title": "IV energy hatches",
-  "quest.4700000000009109.quest_desc": [
+  "quest.0000000000A61009.title": "IV energy hatches",
+  "quest.0000000000A61009.quest_desc": [
     "An HPIC wafer grows from an MPIC wafer with indium gallium phosphide and vanadium gallium. Cut it at 7,680 EU/t into two chips. The coil is fine iridium wire.",
     "Two IV hatches carry the 30,720 EU/t that every LuV component asks for."
   ],
-  "quest.470000000000910A.quest_desc": [
+  "quest.0000000000A6100A.quest_desc": [
     "Diaminobenzidine and diphenyl isophthalate react at 7,680 EU/t into 1,008 mB of PBI and return their phenol. Both start with benzene, and the first also needs ammonia.",
     "It is the plastic of advanced surface-mounted parts and of the pipes that carry the worst acids."
   ],
-  "quest.470000000000910B.title": "Smaller parts, faster circuits",
-  "quest.470000000000910B.quest_desc": [
+  "quest.0000000000A6100B.title": "Smaller parts, faster circuits",
+  "quest.0000000000A6100B.quest_desc": [
     "One advanced part does the work of four, and circuits made with them take half the time.",
     "The assembler needs 3,840 EU/t. Move your processors over one at a time and keep the old lines for the lower tiers."
   ],
-  "quest.470000000000910C.title": "The assembly line",
-  "quest.470000000000910C.quest_desc": [
+  "quest.0000000000A6100C.title": "The assembly line",
+  "quest.0000000000A6100C.quest_desc": [
     "The line is 5 to 17 slices long. Every slice except the last has an input bus on the bottom, and the last one has the output bus.",
     "The items must lie in the order of the recipe, one kind to a bus. Fluids may go into any hatch. Leave room to extend it, since late recipes use all 16 inputs."
   ],
-  "quest.470000000000910D.title": "A recipe on a data stick",
-  "quest.470000000000910D.quest_desc": [
+  "quest.0000000000A6100D.title": "A recipe on a data stick",
+  "quest.0000000000A6100D.quest_desc": [
     "Scan the IV field generator with a Sample Crystal. Put a blank data stick into the powered Recipe Exporter, look at it and run /gto_research export electric_motor_luv.",
     "Place the written stick in a Data Access Hatch, which replaces one grating in any slice but the first. Every recipe of the line needs its own stick."
   ],
-  "quest.470000000000910E.title": "Show it to the scanner",
-  "quest.470000000000910E.quest_desc": [
+  "quest.0000000000A6100E.title": "Show it to the scanner",
+  "quest.0000000000A6100E.quest_desc": [
     "Three cheap scans open the next doors. The Data Access Hatch unlocks the Data Bank, the IV energy hatch unlocks LuV hatches and a Computer Monitor unlocks computation.",
     "Scan each new machine once as you build it. Repeats of the same material earn only a sixteenth."
   ],
-  "quest.470000000000910F.quest_desc": [
+  "quest.0000000000A6100F.quest_desc": [
     "The End has naquadah ore. Smelt the dust at 5,000 K and 7,680 EU/t, and cool each ingot in 500 mB of liquid helium. Half of the helium comes back.",
     "Naquadah wafers yield 4 MPIC wafers each, and the next coils are made of it."
   ],
-  "quest.4700000000009110.quest_desc": [
+  "quest.0000000000A61010.quest_desc": [
     "It runs 64 smelts at once in half the time, as long as liquid blaze flows in. At IV it drinks 80 mB a second.",
     "Four IV field generators are a lot to pay. High-speed steel and naquadah by the stack pay them back."
   ],
-  "quest.4700000000009111.quest_desc": [
+  "quest.0000000000A61011.quest_desc": [
     "The freezer to match the blaze furnace. It cools 64 ingots at once and uses liquid ice at the same rate.",
     "Ice costs next to nothing, so one small line feeds it for good."
   ],
-  "quest.4700000000009112.title": "Large machines",
-  "quest.4700000000009112.quest_desc": [
+  "quest.0000000000A61012.title": "Large machines",
+  "quest.0000000000A61012.quest_desc": [
     "Large machines take a Parallel Control Hatch. The IV hatch runs 4 recipes side by side and each tier after that multiplies it by four.",
     "Circuits gain the most, since a cleaning maintenance hatch lets the assembler work outside a cleanroom."
   ],
-  "quest.4700000000009113.quest_desc": [
+  "quest.0000000000A61013.quest_desc": [
     "Put up to 16 identical machines inside and it works like all of them at once.",
     "It suits every machine that has no large version yet."
   ],
-  "quest.4700000000009114.quest_desc": [
+  "quest.0000000000A61014.quest_desc": [
     "Lapotronic capacitors inside a palladium shell hold the reserve of a whole factory. Its hatches come in 16 and 64 amps.",
     "If your power already travels through the ME network, enlarge the ME Energy Storage Array instead."
   ],
-  "quest.4700000000009115.title": "Ceres",
-  "quest.4700000000009115.quest_desc": [
+  "quest.0000000000A61015.title": "Ceres",
+  "quest.0000000000A61015.quest_desc": [
     "Four EV sensors, four EV field generators and 16 dense desh plates, assembled at 7,680 EU/t. The fuel is monomethylhydrazine with nitric acid.",
     "Ceres has ostrum, tungsten ores and borax. Its deposits hold radon, krypton, xenon and neon, so your chemical bath never waits for radon again."
   ],
-  "quest.4700000000009116.title": "Faster ME machines",
-  "quest.4700000000009116.quest_desc": [
+  "quest.0000000000A61016.title": "Faster ME machines",
+  "quest.0000000000A61016.quest_desc": [
     "Four acceleration cards and a LuV circuit make one of the third tier. Four ME Interfaces II and a LuV circuit make an ME Interface III.",
     "Import and export buses with these cards keep up with 64 parallels."
   ],
-  "quest.4700000000009117.quest_desc": [
+  "quest.0000000000A61017.quest_desc": [
     "It melts the dusts of an alloy straight into liquid, so you skip the mixer, the furnace and the extractor. The gas recipes finish sooner here too.",
     "The controller takes an EV alloy smelter and four tantalum carbide plates, smelted at 4,120 K."
   ],
-  "quest.4700000000009118.quest_desc": [
+  "quest.0000000000A61018.quest_desc": [
     "High octane gasoline or diesel gives 8,192 EU/t here. With a 4 A dynamo hatch and 80 mB of liquid oxygen a second it gives 32,768 EU/t.",
     "One engine runs the whole assembly line. Reserve the other power sources for coils and fusion."
   ],
-  "quest.4700000000009119.quest_desc": [
+  "quest.0000000000A61019.quest_desc": [
     "Nine plates of rhodium-plated palladium, two niobium titanium cables and two PTFE sheets. Mix three palladium with one rhodium at 7,680 EU/t.",
     "Ludicrous voltage is 32,768 V. High-speed steel S and samarium magnets are the next materials your line will ask for."
   ],
-  "quest.470000000000911A.quest_desc": [
+  "quest.0000000000A6101A.quest_desc": [
     "Fuel components inside set how many rods burn at once, but they run hotter when they touch each other. Cooling components only count where they touch fuel.",
     "Feed it plenty of distilled water and it gives steam back. Above 1,500 K it takes damage, so watch the first run."
   ]

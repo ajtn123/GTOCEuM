@@ -1,163 +1,163 @@
 {
-  "chapter.4700000000000012.title": "Tech XV: Maximum voltage",
-  "quest.4700000000012101.title": "Thirty-six thousand kelvin",
-  "quest.4700000000012101.quest_desc": [
+  "chapter.0000000000AF0000.title": "Tech XV: Maximum voltage",
+  "quest.0000000000AF1001.title": "Thirty-six thousand kelvin",
+  "quest.0000000000AF1001.quest_desc": [
     "512 mechanics points and a scan of a starmetal coil leave 88,473,592 CWU. The assembly line winds eight 2x infinity wires around a Quantum Force Transformer Coil at 2,013,265,920 EU/t.",
     "A fusion core lined with them runs plasma recipes up to 36,000 K but no Stellar Forge recipes. Build a second core and leave the uruium coils in the first."
   ],
-  "quest.4700000000012102.quest_desc": [
+  "quest.0000000000AF1002.quest_desc": [
     "64 contained exotic matter, 64 essentia matter, 1,000 mB of infinity and 100,000 mB of high energy quark gluon plasma go into the fusion core at 2,013,265,920 EU/t. Uruium coils are enough for its 32,000 K.",
     "It is never used up. Rhugnor, hypogen and the Infinity Singularity only borrow it. The core also gives back the 64 containment units."
   ],
-  "quest.4700000000012103.quest_desc": [
+  "quest.0000000000AF1003.quest_desc": [
     "A charge on infused obsidian, bedrock and 1,000 mB of radox leaves a chaos shard. Another on a highly dense polymer plate gives cosmic mesh plasma. With resplendent catalyst the fusion core turns both into 1,000 mB of chaos plasma at 32,000 K.",
     "Seal the plasma in a time dilation containment unit and condense it with 100,000 mB of liquid helium. The unit comes back."
   ],
-  "quest.4700000000012104.title": "Annihilation",
-  "quest.4700000000012104.quest_desc": [
+  "quest.0000000000AF1004.title": "Annihilation",
+  "quest.0000000000AF1004.quest_desc": [
     "A constrainer takes a hypercube, eight contained Reissner-Nordstrom singularities, four UXV circuits and 16 cosmic neutronium foils. The hypercube forms in the fusion core at 30,000 K.",
     "16,384 energy points and a scan of the constrainer leave 235,929,584 CWU. The star takes 16 UXV field generators, four OpV circuits, four Rydberg Spinorial Assemblies and an Insanely MAX Battery."
   ],
-  "quest.4700000000012105.title": "Antimatter rods",
-  "quest.4700000000012105.quest_desc": [
+  "quest.0000000000AF1005.title": "Antimatter rods",
+  "quest.0000000000AF1005.quest_desc": [
     "A rod holds a constrainer, 64 to 192 antimatter pellets and 200,000 mB of liquid hydrogen. It burns for ten seconds in the Artificial Star.",
     "Neutronium gives 256 amps of MAX, draconium 4,096, cosmic neutronium 65,536 and infinity 1,048,576. The constrainer survives nine, eight, seven or six times out of ten. A laser source hatch takes the power out."
   ],
-  "quest.4700000000012106.title": "A universe of your own",
-  "quest.4700000000012106.quest_desc": [
+  "quest.0000000000AF1006.title": "A universe of your own",
+  "quest.0000000000AF1006.quest_desc": [
     "65,536 data points, 65,536 energy points, 16,536 biology points and 6,536 optics points. A scan of recursively folded negative space then leaves 471,859,168 CWU.",
     "Connect the Eye to an ME Energy Storage Array and give it a World Data Scanner record and a programmed circuit from 1 to 4. A run takes 1,024,000 mB of cosmic element, 1,024,000,000 mB each of hydrogen and helium and, on circuit 1, about 21 quadrillion EU. Twelve draconium rods pay for that. Each step up doubles the speed and costs eight times as much."
   ],
-  "quest.4700000000012107.quest_desc": [
+  "quest.0000000000AF1007.quest_desc": [
     "Start with the Overworld, then the Moon, then the End. The Eye needs 17 runs plus four for each tier before it takes on the next worlds, and those cost more. From tier 3 every run leaves 65,536 mB of raw star matter plasma per tier.",
     "Io and Ganymede are tier 6 and the first to yield spacetime. Soak an infinity catalyst in 1,000 mB of it at 8,053,063,680 EU/t. A 16 A OpV energy hatch carries that."
   ],
-  "quest.4700000000012108.title": "Thirty-two materials, one point",
-  "quest.4700000000012108.quest_desc": [
+  "quest.0000000000AF1008.title": "Thirty-two materials, one point",
+  "quest.0000000000AF1008.quest_desc": [
     "The Neutron Compressor needs no research, only 16 OpV circuits, eight OpV field generators, 16 OpV pistons and 16 infinity rods. It presses 64 blocks each of two materials into a combined singularity. There are 16 kinds.",
     "The Quantum Force Transformer joins all of them with 64 neutronium blocks, awakened draconium, cosmic neutronium and stellar catalyst at 32,212,254,720 EU/t. The infinity catalyst stays in the machine. A 64 A OpV ME Energy Hatch brings enough power."
   ],
-  "quest.4700000000012109.quest_desc": [
+  "quest.0000000000AF1009.quest_desc": [
     "Put a spacetime catalyst into a fusion core with infinity coils. A hypercube, 100 mB of spacetime and 144 mB of tennessine give 144 mB at 36,000 K, exactly one ingot.",
     "Every MAX component is made of it. A single motor takes about 16 ingots."
   ],
-  "quest.470000000001210A.quest_desc": [
+  "quest.0000000000AF100A.quest_desc": [
     "64 Energium Crystals, infinity and quantum metal make 10,000 mB of rhugnor at 36,000 K and 8,053,063,680 EU/t. Rhugnor, dragon blood and a block of confined matter make as much hypogen.",
     "The coils take transcendent metal screws and raise the limit to 62,000 K. Hypogen also frees you from the Eye, since the core turns 100 mB each of infinity and hypogen into 200 mB of spacetime."
   ],
-  "quest.470000000001210B.quest_desc": [
+  "quest.0000000000AF100B.quest_desc": [
     "The fusion core sets 1,000 mB each of spacetime and raw star matter plasma into eight ingots at 62,000 K. Keep 64 Spacetime Bending Cores and 64 Ingot Field Shapes in its input buses. They are not used up."
   ],
-  "quest.4700000000012125.title": "Swarms beyond time",
-  "quest.4700000000012125.quest_desc": [
+  "quest.0000000000AF1025.title": "Swarms beyond time",
+  "quest.0000000000AF1025.quest_desc": [
     "Both need the third stage of the Nano Forge. The first takes eight spacetime blocks and four eigenfolded Kerr manifolds, the second eight blocks of transcendent metal and a MAX circuit.",
     "Together they draw spacetime wire in the Quantum Force Transformer. Infinity wire, 100 mB of spacetime and 100 mB of rhugnor go in, and the swarms stay. 2x wire needs four of each."
   ],
-  "quest.470000000001210C.quest_desc": [
+  "quest.0000000000AF100C.quest_desc": [
     "The first eternity is a dust. Four charges on an Infinity Singularity, primordial matter and residue make one at 2,013,265,920 EU/t. A Stellar Forge needs Ultimate Stellar Containment Casings for that, a fusion core with uruium coils does not.",
     "Melt seven and soak a spacetime catalyst in 1,000 mB. With the new catalyst and hypogen coils the fusion core makes 10,000 mB of eternity at 56,000 K and 32,212,254,720 EU/t."
   ],
-  "quest.470000000001210D.quest_desc": [
+  "quest.0000000000AF100D.quest_desc": [
     "Eight 2x spacetime wires, four eternity rods, an Infinity Singularity and 64 sheets of cosmic fabric go into each at 32,212,254,720 EU/t. This is the last coil, and its 96,000 K is the highest limit there is."
   ],
-  "quest.470000000001210E.quest_desc": [
+  "quest.0000000000AF100E.quest_desc": [
     "An Infinity Singularity, a chaos shard, infinity and chaos become 4,000 mB of chaos infinity alloy at 66,666 K and 2,222,222,222 EU/t. Eight plates make a casing.",
     "Two cosmic neutronium cables and 144 mB of radox complete the hull. MAX is 2,147,483,648 V, and nothing comes after it."
   ],
-  "quest.470000000001210F.title": "The last assembly line",
-  "quest.470000000001210F.quest_desc": [
+  "quest.0000000000AF100F.title": "The last assembly line",
+  "quest.0000000000AF100F.quest_desc": [
     "The Suprachronal Assembly Line goes by the name of Nyarlathotep's Tentacle. 160 mechanics points and a scan of a Circuit Assembly Line leave 7,864,318 CWU.",
     "It takes 64 Advanced Assembly Lines, 64 Circuit Assembly Lines, 64 MK III robots and 64 Infinite Cell Components. Besides its own recipes it runs those of the assembly line and the Circuit Assembly Line."
   ],
-  "quest.4700000000012111.quest_desc": [
+  "quest.0000000000AF1011.quest_desc": [
     "The Quantum Force Transformer melts a block of attuned tengam in chaos, spatial fluid and excited stellar catalyst, 1,000 mB of each, at 32,212,254,720 EU/t. A spacetime catalyst stays inside.",
     "The SPS machine casts an ingot from 100 mB of magmatter, an energetic netherite ingot and 100,000 mB of transcending matter at 8,053,063,680 EU/t. A lathe and a forge hammer finish the job at 2,013,265,920 EU/t."
   ],
-  "quest.4700000000012112.quest_desc": [
+  "quest.0000000000AF1012.quest_desc": [
     "Every MAX component recipe needs a guidance unit of its own. Write this one with /gto_research export suprachronal_assembly_line/max_electric_motor. Apart from the magmatter rod, a motor takes transcendent metal parts, 128 fine wires each of white and black dwarf matter and 16 cosmic neutronium cables.",
     "The fusion core brews the fluids at 36,000 K. Spacetime continuum needs spacetime, raw star matter plasma and transcendent metal. The dimensionally shifted superfluid needs stable baryonic matter, which the last water unit leaves behind."
   ],
-  "quest.4700000000012113.title": "MAX components",
-  "quest.4700000000012113.quest_desc": [
+  "quest.0000000000AF1013.title": "MAX components",
+  "quest.0000000000AF1013.quest_desc": [
     "An arm takes four motors, a piston, one MAX, two OpV and four UXV circuits. A pump takes 64 small neutronium pipes.",
     "Each craft takes a minute at 2,013,265,920 EU/t. All of them drink spacetime continuum or superfluid by the bucket, so keep both in stock."
   ],
-  "quest.4700000000012114.quest_desc": [
+  "quest.0000000000AF1014.quest_desc": [
     "Constrained star matter forms at 81,000 K and 2,061,584,302,080 EU/t. The fusion core takes an eternity swarm and 100,000 mB each of raw star matter plasma and excited stellar catalyst, with an eternity catalyst in place. A 4,096 A OpV ME Energy Hatch carries the power.",
     "The Magnetic Energy Reaction Furnace strikes an arc through 9,216 mB of it and an Infinity Singularity. That leaves a Cosmic Singularity and 64 shirabon dust."
   ],
-  "quest.4700000000012115.title": "MAX emitters and sensors",
-  "quest.4700000000012115.quest_desc": [
+  "quest.0000000000AF1015.title": "MAX emitters and sensors",
+  "quest.0000000000AF1015.quest_desc": [
     "Each takes an infinity frame, a motor, four nuclear stars, two MAX circuits and 64 foils each of white dwarf matter, black dwarf matter, shirabon and cosmic.",
     "The Quantum Force Transformer makes a cosmic ingot from a Cosmic Singularity, a hypercube, an infinity ingot and both dwarf matters at 128,849,018,880 EU/t."
   ],
-  "quest.4700000000012116.quest_desc": [
+  "quest.0000000000AF1016.quest_desc": [
     "An infinity frame, twelve chaos infinity alloy plates, four nuclear stars, two emitters, two MAX circuits and 64 fine wires each of white dwarf matter, black dwarf matter, shirabon and cosmic."
   ],
-  "quest.4700000000012117.title": "MAX energy hatches",
-  "quest.4700000000012117.quest_desc": [
+  "quest.0000000000AF1017.title": "MAX energy hatches",
+  "quest.0000000000AF1017.quest_desc": [
     "28,672 energy points and a scan of an OpV hatch leave 14,680,063 CWU.",
     "Each hatch takes a MAX hull, a pump, a MAX circuit, two Fm Chips, a 60K space coolant cell and two MAX voltage coils."
   ],
-  "quest.4700000000012118.title": "Wyvern",
-  "quest.4700000000012118.quest_desc": [
+  "quest.0000000000AF1018.title": "Wyvern",
+  "quest.0000000000AF1018.quest_desc": [
     "A scan of a draconic core leaves 94,371,824 CWU. This research needs no points.",
     "The core takes 16 draconic cores, 64 annihilation constrainers, four annihilate cores, 32 UIV circuits, 16 draconium swarms and 16 integrated control cores each of UEV, UIV and UXV."
   ],
-  "quest.4700000000012119.title": "The dragon wakes",
-  "quest.4700000000012119.quest_desc": [
+  "quest.0000000000AF1019.title": "The dragon wakes",
+  "quest.0000000000AF1019.quest_desc": [
     "A scan of a wyvern core leaves 188,743,648 CWU. An awakened core takes 32 wyvern cores, 32 Extremely MAX Batteries, 64 swarms each of enderium and starmetal and 256,000 mB of awakened draconium plasma.",
     "The Draconic Energy Core takes 16 awakened cores, a wyvern energy core, 64 blocks of awakened draconium and 64 of every cosmic SMD part."
   ],
-  "quest.470000000001211A.title": "A pocket universe",
-  "quest.470000000001211A.quest_desc": [
+  "quest.0000000000AF101A.title": "A pocket universe",
+  "quest.0000000000AF101A.quest_desc": [
     "The microcosm is the last data carrier. It takes the recipes for chaotic cores, the Hyperdimensional Drone, suprachronal circuits and everything under Create. The Quantum Force Transformer makes one at 4,280,000,000 EU/t from a Cosmic Singularity, 32 MAX circuits, 64 timepieces and 16 swarms each of transcendent metal, eternity and spacetime.",
     "A timepiece takes a 16x spacetime wire and 100 mB of cosmic element, with both dwarf matter swarms in place. One try in four succeeds."
   ],
-  "quest.470000000001211B.title": "The chaotic core",
-  "quest.470000000001211B.quest_desc": [
+  "quest.0000000000AF101B.title": "The chaotic core",
+  "quest.0000000000AF101B.quest_desc": [
     "A scan of an awakened core leaves 188,743,648 CWU.",
     "The core takes 16 awakened cores, 16 chaos shards, 16 nuclear stars, 64 starmetal swarms, 32 OpV circuits and 384,000 mB of cosmic mesh plasma."
   ],
-  "quest.470000000001211C.title": "Beyond every dimension",
-  "quest.470000000001211C.quest_desc": [
+  "quest.0000000000AF101C.title": "Beyond every dimension",
+  "quest.0000000000AF101C.quest_desc": [
     "A scan of a chaotic core leaves 188,743,648 CWU.",
     "The drone takes a chaotic core, a Draconic Energy Core, a spacetime catalyst, a MAX field generator, two MAX arms, conveyors, emitters and sensors and 256 Dyson Swarm Modules. You only need one."
   ],
-  "quest.470000000001211D.title": "Circuits without chips",
-  "quest.470000000001211D.quest_desc": [
+  "quest.0000000000AF101D.title": "Circuits without chips",
+  "quest.0000000000AF101D.quest_desc": [
     "A scan of a supracausal mainframe leaves 188,743,648 CWU.",
     "With the drone in its bus, the Suprachronal Assembly Line turns a timepiece, spacetime, raw star matter plasma, UU matter and periodicium into a circuit of any tier. The programmed circuit picks the tier. Number 15 makes a MAX circuit in one and a half seconds."
   ],
-  "quest.470000000001211E.title": "The biggest battery",
-  "quest.470000000001211E.quest_desc": [
+  "quest.0000000000AF101E.title": "The biggest battery",
+  "quest.0000000000AF101E.quest_desc": [
     "16,384 energy points and a scan of an Insanely MAX Battery leave 377,487,296 CWU.",
     "Around it go 16 MAX circuits, an OpV field generator, 64 transcendent metal bolts, 64 4x infinity wires, 64 of every supracausal SMD part and 2,592 mB each of infinity and spacetime."
   ],
-  "quest.470000000001211F.title": "MAX by the stack",
-  "quest.470000000001211F.quest_desc": [
+  "quest.0000000000AF101F.title": "MAX by the stack",
+  "quest.0000000000AF101F.quest_desc": [
     "The studies take 4,096 and 8,192 assembly points. Scan the casing of the tier before, and 57,507,844 and 123,863,048 CWU remain.",
     "A Component Assembly Line with MAX casings makes 64 components at once in ten minutes at 2,013,265,920 EU/t, for the material of 48."
   ],
-  "quest.4700000000012122.title": "The heart of the swarm",
-  "quest.4700000000012122.quest_desc": [
+  "quest.0000000000AF1022.title": "The heart of the swarm",
+  "quest.0000000000AF1022.quest_desc": [
     "3,840 material points and a scan of a Nano Forge leave 117,964,792 CWU.",
     "The Swarm Core runs Nano Forge recipes in a twentieth of the time. It takes 16 Suprachronal Assembly Lines, 32 OpV circuits, 16 cosmic neutronium swarms and eight OpV component casings."
   ],
-  "quest.4700000000012123.quest_desc": [
+  "quest.0000000000AF1023.quest_desc": [
     "Glass for a Research Data Center. Cosmic neutronium glass allows 4,096 CWU/t, this kind 65,536.",
     "The fusion core makes it at 88,000 K and 8,246,337,208,320 EU/t from a black body naquadria supersolid, two infinity dust and exotic catalyst. The Quantum Force Transformer makes the supersolid from an uruium swarm, one time in five."
   ],
-  "quest.4700000000012124.quest_desc": [
+  "quest.0000000000AF1024.quest_desc": [
     "Magic and machine meet once more on the Terrestrial Agglomeration Plate. A MAX integrated control core, seven runes of sin and four terrasteel blocks turn a mana tablet endless.",
     "That tablet, a second core and four blocks of dragonstone do the same to a Fabulous Mana Pool."
   ],
-  "quest.4700000000012121.title": "Create",
-  "quest.4700000000012121.quest_desc": [
+  "quest.0000000000AF1021.title": "Create",
+  "quest.0000000000AF1021.quest_desc": [
     "A scan of a Mega MAX Battery leaves 15,099,493,376 CWU. At 65,536 CWU/t that is three hours and twelve minutes.",
     "The complex takes one mainframe of every kind you ever built, from the micro processor to the supracausal one. Add a chaotic core, an eternity catalyst, 16 nuclear stars, eternity parts and 8,053,063,680 EU/t."
   ],
-  "quest.4700000000012120.quest_desc": [
+  "quest.0000000000AF1020.quest_desc": [
     "Four Suprachronal Mainframe Complexes, 16 Mega MAX Batteries, 16 MAX field generators, 512 Fm Wafers and a frame of constrained star matter, joined at 32,212,254,720 EU/t.",
     "It began with a flint axe. There is no next tier, so the rest is up to you."
   ]

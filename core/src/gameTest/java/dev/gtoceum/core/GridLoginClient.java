@@ -363,7 +363,7 @@ public final class GridLoginClient {
         if (cellStep == 5 && mc.screen == null && mc.player != null) {
             var file = dev.ftb.mods.ftbquests.client.ClientQuestFile.getInstance();
             if (file == null) return;
-            var task = file.getTask(0x4700000000000206L);
+            var task = file.getTask(0xC12006L);
             if (!(task instanceof dev.gtoceum.core.integration.ftb.ResearchTask)) return;
             task.client().onButtonClicked(task, null, true);
             cellStep++;

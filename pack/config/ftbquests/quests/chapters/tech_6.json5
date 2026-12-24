@@ -1,19 +1,19 @@
 {
-  "id": "4700000000000009",
+  "id": "0000000000A60000",
   "group": "",
   "filename": "tech_6",
   "order_index": 6,
   "quests": [
     {
-      "id": "4700000000009101",
+      "id": "0000000000A61001",
       "x": 0.0,
       "y": 0.0,
       "dependencies": [
-        "470000000000811E"
+        "0000000000A5101E"
       ],
       "tasks": [
         {
-          "id": "4700000000009201",
+          "id": "0000000000A62001",
           "type": "item",
           "item": {
             "id": "gtceu:iv_electric_motor",
@@ -24,7 +24,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009301",
+          "id": "0000000000A63001",
           "type": "item",
           "item": {
             "id": "gtceu:graphene_double_wire",
@@ -34,7 +34,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009302",
+          "id": "0000000000A63002",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -42,15 +42,15 @@
       ]
     },
     {
-      "id": "4700000000009102",
+      "id": "0000000000A61002",
       "x": 1.5,
       "y": 0.0,
       "dependencies": [
-        "4700000000009101"
+        "0000000000A61001"
       ],
       "tasks": [
         {
-          "id": "4700000000009202",
+          "id": "0000000000A62002",
           "type": "item",
           "item": {
             "id": "gtceu:iv_electric_piston",
@@ -58,7 +58,7 @@
           }
         },
         {
-          "id": "4700000000009203",
+          "id": "0000000000A62003",
           "type": "item",
           "item": {
             "id": "gtceu:iv_electric_pump",
@@ -66,7 +66,7 @@
           }
         },
         {
-          "id": "4700000000009204",
+          "id": "0000000000A62004",
           "type": "item",
           "item": {
             "id": "gtceu:iv_conveyor_module",
@@ -74,7 +74,7 @@
           }
         },
         {
-          "id": "4700000000009205",
+          "id": "0000000000A62005",
           "type": "item",
           "item": {
             "id": "gtceu:iv_robot_arm",
@@ -84,7 +84,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009303",
+          "id": "0000000000A63003",
           "type": "item",
           "item": {
             "id": "gtceu:tungsten_steel_ingot",
@@ -94,7 +94,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009304",
+          "id": "0000000000A63004",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -102,15 +102,15 @@
       ]
     },
     {
-      "id": "470000000000911C",
+      "id": "0000000000A6101C",
       "x": 3.0,
       "y": -1.5,
       "dependencies": [
-        "4700000000009102"
+        "0000000000A61002"
       ],
       "tasks": [
         {
-          "id": "4700000000009206",
+          "id": "0000000000A62006",
           "type": "item",
           "item": {
             "id": "gtceu:iv_assembler",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "4700000000009207",
+          "id": "0000000000A62007",
           "type": "item",
           "item": {
             "id": "gtceu:iv_cutter",
@@ -126,7 +126,7 @@
           }
         },
         {
-          "id": "4700000000009208",
+          "id": "0000000000A62008",
           "type": "item",
           "item": {
             "id": "gtceu:iv_spooler",
@@ -136,7 +136,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009305",
+          "id": "0000000000A63005",
           "type": "item",
           "item": {
             "id": "gtceu:platinum_single_cable",
@@ -146,7 +146,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009306",
+          "id": "0000000000A63006",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -154,16 +154,16 @@
       ]
     },
     {
-      "id": "4700000000009103",
+      "id": "0000000000A61003",
       "x": 1.5,
       "y": -1.5,
       "dependencies": [
-        "470000000000810C",
-        "4700000000009101"
+        "0000000000A5100C",
+        "0000000000A61001"
       ],
       "tasks": [
         {
-          "id": "4700000000009209",
+          "id": "0000000000A62009",
           "type": "item",
           "item": {
             "id": "gtceu:quantum_star",
@@ -174,7 +174,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009307",
+          "id": "0000000000A63007",
           "type": "item",
           "item": {
             "id": "minecraft:nether_star",
@@ -184,7 +184,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009308",
+          "id": "0000000000A63008",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -192,16 +192,16 @@
       ]
     },
     {
-      "id": "4700000000009104",
+      "id": "0000000000A61004",
       "x": 3.0,
       "y": 0.0,
       "dependencies": [
-        "4700000000009102",
-        "4700000000009103"
+        "0000000000A61002",
+        "0000000000A61003"
       ],
       "tasks": [
         {
-          "id": "470000000000920A",
+          "id": "0000000000A6200A",
           "type": "item",
           "item": {
             "id": "gtceu:iv_emitter",
@@ -209,7 +209,7 @@
           }
         },
         {
-          "id": "470000000000920B",
+          "id": "0000000000A6200B",
           "type": "item",
           "item": {
             "id": "gtceu:iv_sensor",
@@ -219,7 +219,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009309",
+          "id": "0000000000A63009",
           "type": "item",
           "item": {
             "id": "gtceu:iridium_dust",
@@ -229,7 +229,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000930A",
+          "id": "0000000000A6300A",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -237,15 +237,15 @@
       ]
     },
     {
-      "id": "4700000000009105",
+      "id": "0000000000A61005",
       "x": 4.5,
       "y": -3.0,
       "dependencies": [
-        "470000000000911C"
+        "0000000000A6101C"
       ],
       "tasks": [
         {
-          "id": "470000000000920C",
+          "id": "0000000000A6200C",
           "type": "item",
           "item": {
             "id": "gtceu:hssg_coil_block",
@@ -256,7 +256,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000930B",
+          "id": "0000000000A6300B",
           "type": "item",
           "item": {
             "id": "gtceu:hssg_ingot",
@@ -266,7 +266,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000930C",
+          "id": "0000000000A6300C",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -274,16 +274,16 @@
       ]
     },
     {
-      "id": "4700000000009106",
+      "id": "0000000000A61006",
       "x": 6.0,
       "y": -1.5,
       "dependencies": [
-        "4700000000009104",
-        "4700000000009105"
+        "0000000000A61004",
+        "0000000000A61005"
       ],
       "tasks": [
         {
-          "id": "470000000000920D",
+          "id": "0000000000A6200D",
           "type": "item",
           "item": {
             "id": "gtceu:iv_field_generator",
@@ -294,7 +294,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000930D",
+          "id": "0000000000A6300D",
           "type": "item",
           "item": {
             "id": "gtceu:tungsten_steel_ingot",
@@ -304,7 +304,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000930E",
+          "id": "0000000000A6300E",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -312,15 +312,15 @@
       ]
     },
     {
-      "id": "470000000000911B",
+      "id": "0000000000A6101B",
       "x": 4.5,
       "y": 1.5,
       "dependencies": [
-        "4700000000009104"
+        "0000000000A61004"
       ],
       "tasks": [
         {
-          "id": "470000000000920E",
+          "id": "0000000000A6200E",
           "type": "item",
           "item": {
             "id": "gtceu:nano_processor_mainframe",
@@ -329,7 +329,7 @@
           "count": 2
         },
         {
-          "id": "470000000000920F",
+          "id": "0000000000A6200F",
           "type": "item",
           "item": {
             "id": "gtceu:iv_circuit_assembler",
@@ -339,7 +339,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000930F",
+          "id": "0000000000A6300F",
           "type": "item",
           "item": {
             "id": "gtceu:ram_chip",
@@ -349,7 +349,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009310",
+          "id": "0000000000A63010",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -357,15 +357,15 @@
       ]
     },
     {
-      "id": "470000000000911D",
+      "id": "0000000000A6101D",
       "x": 10.5,
       "y": 4.5,
       "dependencies": [
-        "470000000000911B"
+        "0000000000A6101B"
       ],
       "tasks": [
         {
-          "id": "4700000000009210",
+          "id": "0000000000A62010",
           "type": "item",
           "item": {
             "id": "gtceu:iv_scanner",
@@ -375,7 +375,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009311",
+          "id": "0000000000A63011",
           "type": "item",
           "item": {
             "id": "gtoceum_core:data_crystal_component_mk1",
@@ -385,7 +385,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009312",
+          "id": "0000000000A63012",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -393,15 +393,15 @@
       ]
     },
     {
-      "id": "4700000000009107",
+      "id": "0000000000A61007",
       "x": 6.0,
       "y": 1.5,
       "dependencies": [
-        "470000000000911B"
+        "0000000000A6101B"
       ],
       "tasks": [
         {
-          "id": "4700000000009211",
+          "id": "0000000000A62011",
           "type": "item",
           "item": {
             "id": "gtceu:quantum_processor",
@@ -412,7 +412,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009313",
+          "id": "0000000000A63013",
           "type": "item",
           "item": {
             "id": "gtceu:fine_platinum_wire",
@@ -422,7 +422,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009314",
+          "id": "0000000000A63014",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -430,15 +430,15 @@
       ]
     },
     {
-      "id": "4700000000009108",
+      "id": "0000000000A61008",
       "x": 7.5,
       "y": 1.5,
       "dependencies": [
-        "4700000000009107"
+        "0000000000A61007"
       ],
       "tasks": [
         {
-          "id": "4700000000009212",
+          "id": "0000000000A62012",
           "type": "item",
           "item": {
             "id": "gtceu:quantum_processor_computer",
@@ -449,7 +449,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009315",
+          "id": "0000000000A63015",
           "type": "item",
           "item": {
             "id": "gtceu:fine_platinum_wire",
@@ -459,7 +459,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009316",
+          "id": "0000000000A63016",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -467,16 +467,16 @@
       ]
     },
     {
-      "id": "4700000000009109",
+      "id": "0000000000A61009",
       "x": 7.5,
       "y": 0.0,
       "dependencies": [
-        "470000000000911C",
-        "4700000000009108"
+        "0000000000A6101C",
+        "0000000000A61008"
       ],
       "tasks": [
         {
-          "id": "4700000000009213",
+          "id": "0000000000A62013",
           "type": "item",
           "item": {
             "id": "gtceu:hpic_chip",
@@ -485,7 +485,7 @@
           "count": 4
         },
         {
-          "id": "4700000000009214",
+          "id": "0000000000A62014",
           "type": "item",
           "item": {
             "id": "gtceu:iv_voltage_coil",
@@ -493,7 +493,7 @@
           }
         },
         {
-          "id": "4700000000009215",
+          "id": "0000000000A62015",
           "type": "item",
           "item": {
             "id": "gtceu:iv_energy_input_hatch",
@@ -504,7 +504,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009317",
+          "id": "0000000000A63017",
           "type": "item",
           "item": {
             "id": "gtceu:iridium_dust",
@@ -514,7 +514,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009318",
+          "id": "0000000000A63018",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -522,15 +522,15 @@
       ]
     },
     {
-      "id": "470000000000910A",
+      "id": "0000000000A6100A",
       "x": 6.0,
       "y": -4.5,
       "dependencies": [
-        "4700000000009105"
+        "0000000000A61005"
       ],
       "tasks": [
         {
-          "id": "4700000000009216",
+          "id": "0000000000A62016",
           "type": "item",
           "item": {
             "id": "gtceu:polybenzimidazole_ingot",
@@ -541,7 +541,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009319",
+          "id": "0000000000A63019",
           "type": "item",
           "item": {
             "id": "gtceu:zinc_dust",
@@ -551,7 +551,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000931A",
+          "id": "0000000000A6301A",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -559,15 +559,15 @@
       ]
     },
     {
-      "id": "470000000000910B",
+      "id": "0000000000A6100B",
       "x": 7.5,
       "y": -4.5,
       "dependencies": [
-        "470000000000910A"
+        "0000000000A6100A"
       ],
       "tasks": [
         {
-          "id": "4700000000009217",
+          "id": "0000000000A62017",
           "type": "item",
           "item": {
             "id": "gtceu:advanced_smd_resistor",
@@ -576,7 +576,7 @@
           "count": 16
         },
         {
-          "id": "4700000000009218",
+          "id": "0000000000A62018",
           "type": "item",
           "item": {
             "id": "gtceu:advanced_smd_capacitor",
@@ -585,7 +585,7 @@
           "count": 16
         },
         {
-          "id": "4700000000009219",
+          "id": "0000000000A62019",
           "type": "item",
           "item": {
             "id": "gtceu:advanced_smd_transistor",
@@ -594,7 +594,7 @@
           "count": 16
         },
         {
-          "id": "470000000000921A",
+          "id": "0000000000A6201A",
           "type": "item",
           "item": {
             "id": "gtceu:advanced_smd_diode",
@@ -605,7 +605,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000931B",
+          "id": "0000000000A6301B",
           "type": "item",
           "item": {
             "id": "gtceu:graphene_dust",
@@ -615,7 +615,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000931C",
+          "id": "0000000000A6301C",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -623,16 +623,16 @@
       ]
     },
     {
-      "id": "470000000000910C",
+      "id": "0000000000A6100C",
       "x": 9.0,
       "y": -3.0,
       "dependencies": [
-        "4700000000009106",
-        "4700000000009109"
+        "0000000000A61006",
+        "0000000000A61009"
       ],
       "tasks": [
         {
-          "id": "470000000000921B",
+          "id": "0000000000A6201B",
           "type": "item",
           "item": {
             "id": "gtceu:assembly_line",
@@ -640,7 +640,7 @@
           }
         },
         {
-          "id": "470000000000921C",
+          "id": "0000000000A6201C",
           "type": "item",
           "item": {
             "id": "gtceu:assembly_line_unit",
@@ -649,7 +649,7 @@
           "count": 5
         },
         {
-          "id": "470000000000921D",
+          "id": "0000000000A6201D",
           "type": "item",
           "item": {
             "id": "gtceu:assembly_line_casing",
@@ -658,7 +658,7 @@
           "count": 5
         },
         {
-          "id": "470000000000921E",
+          "id": "0000000000A6201E",
           "type": "item",
           "item": {
             "id": "gtceu:assembly_line_grating",
@@ -669,7 +669,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000931D",
+          "id": "0000000000A6301D",
           "type": "item",
           "item": {
             "id": "gtceu:lv_input_bus",
@@ -679,7 +679,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000931E",
+          "id": "0000000000A6301E",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -687,21 +687,21 @@
       ]
     },
     {
-      "id": "470000000000910D",
+      "id": "0000000000A6100D",
       "x": 10.5,
       "y": 0.0,
       "dependencies": [
-        "470000000000911D",
-        "470000000000910C"
+        "0000000000A6101D",
+        "0000000000A6100C"
       ],
       "tasks": [
         {
-          "id": "470000000000921F",
+          "id": "0000000000A6201F",
           "type": "gtoceum_core:research",
           "node": "component_in_assembly_line"
         },
         {
-          "id": "4700000000009220",
+          "id": "0000000000A62020",
           "type": "item",
           "item": {
             "id": "gtoceum_core:data_export_machine",
@@ -709,7 +709,7 @@
           }
         },
         {
-          "id": "4700000000009221",
+          "id": "0000000000A62021",
           "type": "item",
           "item": {
             "id": "gtceu:data_access_hatch",
@@ -719,7 +719,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000931F",
+          "id": "0000000000A6301F",
           "type": "item",
           "item": {
             "id": "gtceu:data_stick",
@@ -729,7 +729,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009320",
+          "id": "0000000000A63020",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -737,32 +737,32 @@
       ]
     },
     {
-      "id": "470000000000910E",
+      "id": "0000000000A6100E",
       "x": 13.5,
       "y": 0.0,
       "dependencies": [
-        "470000000000910D"
+        "0000000000A6100D"
       ],
       "tasks": [
         {
-          "id": "4700000000009222",
+          "id": "0000000000A62022",
           "type": "gtoceum_core:research",
           "node": "data_base"
         },
         {
-          "id": "4700000000009223",
+          "id": "0000000000A62023",
           "type": "gtoceum_core:research",
           "node": "energy_io6"
         },
         {
-          "id": "4700000000009224",
+          "id": "0000000000A62024",
           "type": "gtoceum_core:research",
           "node": "computation_array"
         }
       ],
       "rewards": [
         {
-          "id": "4700000000009321",
+          "id": "0000000000A63021",
           "type": "item",
           "item": {
             "id": "gtoceum_core:data_crystal_component_mk1",
@@ -772,7 +772,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009322",
+          "id": "0000000000A63022",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -780,15 +780,15 @@
       ]
     },
     {
-      "id": "470000000000910F",
+      "id": "0000000000A6100F",
       "x": 6.0,
       "y": -3.0,
       "dependencies": [
-        "4700000000009105"
+        "0000000000A61005"
       ],
       "tasks": [
         {
-          "id": "4700000000009225",
+          "id": "0000000000A62025",
           "type": "item",
           "item": {
             "id": "gtceu:naquadah_ingot",
@@ -799,7 +799,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009323",
+          "id": "0000000000A63023",
           "type": "item",
           "item": {
             "id": "gtceu:naquadah_dust",
@@ -809,7 +809,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009324",
+          "id": "0000000000A63024",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -817,15 +817,15 @@
       ]
     },
     {
-      "id": "4700000000009110",
+      "id": "0000000000A61010",
       "x": 7.5,
       "y": -1.5,
       "dependencies": [
-        "4700000000009106"
+        "0000000000A61006"
       ],
       "tasks": [
         {
-          "id": "4700000000009226",
+          "id": "0000000000A62026",
           "type": "item",
           "item": {
             "id": "gtoceum_core:blaze_blast_furnace",
@@ -835,7 +835,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009325",
+          "id": "0000000000A63025",
           "type": "item",
           "item": {
             "id": "minecraft:blaze_rod",
@@ -845,7 +845,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009326",
+          "id": "0000000000A63026",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -853,15 +853,15 @@
       ]
     },
     {
-      "id": "4700000000009111",
+      "id": "0000000000A61011",
       "x": 4.5,
       "y": 0.0,
       "dependencies": [
-        "4700000000009104"
+        "0000000000A61004"
       ],
       "tasks": [
         {
-          "id": "4700000000009227",
+          "id": "0000000000A62027",
           "type": "item",
           "item": {
             "id": "gtoceum_core:cold_ice_freezer",
@@ -871,7 +871,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009327",
+          "id": "0000000000A63027",
           "type": "item",
           "item": {
             "id": "gtceu:frostproof_machine_casing",
@@ -881,7 +881,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009328",
+          "id": "0000000000A63028",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -889,15 +889,15 @@
       ]
     },
     {
-      "id": "4700000000009112",
+      "id": "0000000000A61012",
       "x": 9.0,
       "y": 0.0,
       "dependencies": [
-        "4700000000009109"
+        "0000000000A61009"
       ],
       "tasks": [
         {
-          "id": "4700000000009228",
+          "id": "0000000000A62028",
           "type": "item",
           "item": {
             "id": "gtceu:large_circuit_assembler",
@@ -905,7 +905,7 @@
           }
         },
         {
-          "id": "4700000000009229",
+          "id": "0000000000A62029",
           "type": "item",
           "item": {
             "id": "gtceu:iv_parallel_hatch",
@@ -915,7 +915,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009329",
+          "id": "0000000000A63029",
           "type": "item",
           "item": {
             "id": "gtceu:tungsten_steel_ingot",
@@ -925,7 +925,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000932A",
+          "id": "0000000000A6302A",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -933,15 +933,15 @@
       ]
     },
     {
-      "id": "4700000000009113",
+      "id": "0000000000A61013",
       "x": 9.0,
       "y": 3.0,
       "dependencies": [
-        "4700000000009108"
+        "0000000000A61008"
       ],
       "tasks": [
         {
-          "id": "470000000000922A",
+          "id": "0000000000A6202A",
           "type": "item",
           "item": {
             "id": "gtoceum_core:iv_processing_array",
@@ -951,7 +951,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000932B",
+          "id": "0000000000A6302B",
           "type": "item",
           "item": {
             "id": "gtceu:iv_machine_hull",
@@ -961,7 +961,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000932C",
+          "id": "0000000000A6302C",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -969,15 +969,15 @@
       ]
     },
     {
-      "id": "4700000000009114",
+      "id": "0000000000A61014",
       "x": 9.0,
       "y": -1.5,
       "dependencies": [
-        "4700000000009109"
+        "0000000000A61009"
       ],
       "tasks": [
         {
-          "id": "470000000000922B",
+          "id": "0000000000A6202B",
           "type": "item",
           "item": {
             "id": "gtceu:power_substation",
@@ -987,7 +987,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000000932D",
+          "id": "0000000000A6302D",
           "type": "item",
           "item": {
             "id": "gtceu:lapotron_crystal",
@@ -997,7 +997,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000932E",
+          "id": "0000000000A6302E",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -1005,17 +1005,17 @@
       ]
     },
     {
-      "id": "4700000000009115",
+      "id": "0000000000A61015",
       "x": 3.0,
       "y": -3.0,
       "dependencies": [
-        "4700000000008119",
-        "470000000000911C",
-        "4700000000009103"
+        "0000000000A51019",
+        "0000000000A6101C",
+        "0000000000A61003"
       ],
       "tasks": [
         {
-          "id": "470000000000922C",
+          "id": "0000000000A6202C",
           "type": "item",
           "item": {
             "id": "gtoceum_core:rocket_drive_4",
@@ -1023,14 +1023,14 @@
           }
         },
         {
-          "id": "470000000000922D",
+          "id": "0000000000A6202D",
           "type": "dimension",
           "dimension": "stellaris_far_orbits:ceres"
         }
       ],
       "rewards": [
         {
-          "id": "470000000000932F",
+          "id": "0000000000A6302F",
           "type": "item",
           "item": {
             "id": "gtoceum_core:planet_data_chip",
@@ -1040,7 +1040,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009330",
+          "id": "0000000000A63030",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -1048,16 +1048,16 @@
       ]
     },
     {
-      "id": "4700000000009116",
+      "id": "0000000000A61016",
       "x": 9.0,
       "y": 1.5,
       "dependencies": [
-        "4700000000007112",
-        "4700000000009108"
+        "0000000000A41012",
+        "0000000000A61008"
       ],
       "tasks": [
         {
-          "id": "470000000000922E",
+          "id": "0000000000A6202E",
           "type": "item",
           "item": {
             "id": "gtoceum_core:speed_card_iii",
@@ -1065,7 +1065,7 @@
           }
         },
         {
-          "id": "470000000000922F",
+          "id": "0000000000A6202F",
           "type": "item",
           "item": {
             "id": "gtoceum_core:me_interface_iii",
@@ -1075,7 +1075,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009331",
+          "id": "0000000000A63031",
           "type": "item",
           "item": {
             "id": "ae2:speed_card",
@@ -1085,7 +1085,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009332",
+          "id": "0000000000A63032",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -1093,15 +1093,15 @@
       ]
     },
     {
-      "id": "4700000000009117",
+      "id": "0000000000A61017",
       "x": 1.5,
       "y": 1.5,
       "dependencies": [
-        "4700000000009101"
+        "0000000000A61001"
       ],
       "tasks": [
         {
-          "id": "4700000000009230",
+          "id": "0000000000A62030",
           "type": "item",
           "item": {
             "id": "gtceu:alloy_blast_smelter",
@@ -1111,7 +1111,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009333",
+          "id": "0000000000A63033",
           "type": "item",
           "item": {
             "id": "gtceu:tantalum_dust",
@@ -1121,7 +1121,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009334",
+          "id": "0000000000A63034",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -1129,15 +1129,15 @@
       ]
     },
     {
-      "id": "4700000000009118",
+      "id": "0000000000A61018",
       "x": 6.0,
       "y": 3.0,
       "dependencies": [
-        "470000000000911B"
+        "0000000000A6101B"
       ],
       "tasks": [
         {
-          "id": "4700000000009231",
+          "id": "0000000000A62031",
           "type": "item",
           "item": {
             "id": "gtceu:extreme_combustion_engine",
@@ -1147,7 +1147,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009335",
+          "id": "0000000000A63035",
           "type": "item",
           "item": {
             "id": "gtceu:hssg_ingot",
@@ -1157,7 +1157,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009336",
+          "id": "0000000000A63036",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -1165,15 +1165,15 @@
       ]
     },
     {
-      "id": "4700000000009119",
+      "id": "0000000000A61019",
       "x": 9.0,
       "y": -4.5,
       "dependencies": [
-        "470000000000910B"
+        "0000000000A6100B"
       ],
       "tasks": [
         {
-          "id": "4700000000009232",
+          "id": "0000000000A62032",
           "type": "item",
           "item": {
             "id": "gtceu:luv_machine_hull",
@@ -1184,7 +1184,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009337",
+          "id": "0000000000A63037",
           "type": "item",
           "item": {
             "id": "gtceu:palladium_dust",
@@ -1194,7 +1194,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000009338",
+          "id": "0000000000A63038",
           "type": "xp",
           "xp": 400,
           "team_reward": false
@@ -1202,15 +1202,15 @@
       ]
     },
     {
-      "id": "470000000000911A",
+      "id": "0000000000A6101A",
       "x": 3.0,
       "y": 1.5,
       "dependencies": [
-        "4700000000009117"
+        "0000000000A61017"
       ],
       "tasks": [
         {
-          "id": "4700000000009233",
+          "id": "0000000000A62033",
           "type": "item",
           "item": {
             "id": "gtoceum_core:fission_reactor",
@@ -1220,7 +1220,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000009339",
+          "id": "0000000000A63039",
           "type": "item",
           "item": {
             "id": "gtceu:uranium_238_dust",
@@ -1230,7 +1230,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000000933A",
+          "id": "0000000000A6303A",
           "type": "xp",
           "xp": 400,
           "team_reward": false

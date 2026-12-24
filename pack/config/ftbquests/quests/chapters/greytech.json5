@@ -1,16 +1,16 @@
 {
-  "id": "4700000000000001",
+  "id": "0000000000C10000",
   "group": "",
   "filename": "greytech",
   "order_index": 0,
   "quests": [
     {
-      "id": "4700000000000101",
+      "id": "0000000000C11001",
       "x": 0.0,
       "y": 0.0,
       "tasks": [
         {
-          "id": "4700000000000201",
+          "id": "0000000000C12001",
           "type": "advancement",
           "advancement": "gtoceum_core:issue/workbench",
           "criterion": ""
@@ -18,12 +18,12 @@
       ]
     },
     {
-      "id": "4700000000000102",
+      "id": "0000000000C11002",
       "x": 1.5,
       "y": 0.0,
       "tasks": [
         {
-          "id": "4700000000000202",
+          "id": "0000000000C12002",
           "type": "advancement",
           "advancement": "gtoceum_core:issue/leather",
           "criterion": ""
@@ -31,12 +31,12 @@
       ]
     },
     {
-      "id": "4700000000000103",
+      "id": "0000000000C11003",
       "x": 3.0,
       "y": 0.0,
       "tasks": [
         {
-          "id": "4700000000000203",
+          "id": "0000000000C12003",
           "type": "advancement",
           "advancement": "gtoceum_core:issue/bronze",
           "criterion": ""
@@ -44,12 +44,12 @@
       ]
     },
     {
-      "id": "4700000000000104",
+      "id": "0000000000C11004",
       "x": 4.5,
       "y": 0.0,
       "tasks": [
         {
-          "id": "4700000000000204",
+          "id": "0000000000C12004",
           "type": "advancement",
           "advancement": "gtoceum_core:issue/steam",
           "criterion": ""
@@ -57,12 +57,12 @@
       ]
     },
     {
-      "id": "4700000000000105",
+      "id": "0000000000C11005",
       "x": 6.0,
       "y": 0.0,
       "tasks": [
         {
-          "id": "4700000000000205",
+          "id": "0000000000C12005",
           "type": "advancement",
           "advancement": "gtoceum_core:issue/multiblock",
           "criterion": ""
@@ -70,12 +70,12 @@
       ]
     },
     {
-      "id": "4700000000000106",
+      "id": "0000000000C11006",
       "x": 7.5,
       "y": 0.0,
       "tasks": [
         {
-          "id": "4700000000000206",
+          "id": "0000000000C12006",
           "type": "gtoceum_core:research",
           "node": "data_base"
         }

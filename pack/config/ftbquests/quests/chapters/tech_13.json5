@@ -1,19 +1,19 @@
 {
-  "id": "4700000000000010",
+  "id": "0000000000AD0000",
   "group": "",
   "filename": "tech_13",
   "order_index": 13,
   "quests": [
     {
-      "id": "4700000000010101",
+      "id": "0000000000AD1001",
       "x": 0.0,
       "y": 0.0,
       "dependencies": [
-        "470000000000F120"
+        "0000000000AC1020"
       ],
       "tasks": [
         {
-          "id": "4700000000010201",
+          "id": "0000000000AD2001",
           "type": "item",
           "item": {
             "id": "gtoceum_core:naquadriatictaranium_ingot",
@@ -24,7 +24,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010301",
+          "id": "0000000000AD3001",
           "type": "item",
           "item": {
             "id": "gtceu:naquadria_dust",
@@ -34,7 +34,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010302",
+          "id": "0000000000AD3002",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -42,15 +42,15 @@
       ]
     },
     {
-      "id": "4700000000010102",
+      "id": "0000000000AD1002",
       "x": 0.0,
       "y": 1.5,
       "dependencies": [
-        "4700000000010101"
+        "0000000000AD1001"
       ],
       "tasks": [
         {
-          "id": "4700000000010202",
+          "id": "0000000000AD2002",
           "type": "item",
           "item": {
             "id": "gtoceum_core:naquadriatictaranium_coil_block",
@@ -61,7 +61,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010303",
+          "id": "0000000000AD3003",
           "type": "item",
           "item": {
             "id": "gtoceum_core:adamantine_dust",
@@ -71,7 +71,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010304",
+          "id": "0000000000AD3004",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -79,16 +79,16 @@
       ]
     },
     {
-      "id": "4700000000010103",
+      "id": "0000000000AD1003",
       "x": 1.5,
       "y": 0.0,
       "dependencies": [
-        "470000000000F111",
-        "4700000000010102"
+        "0000000000AC1011",
+        "0000000000AD1002"
       ],
       "tasks": [
         {
-          "id": "4700000000010203",
+          "id": "0000000000AD2003",
           "type": "item",
           "item": {
             "id": "gtoceum_core:exotic_mainframe",
@@ -99,7 +99,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010305",
+          "id": "0000000000AD3005",
           "type": "item",
           "item": {
             "id": "gtoceum_core:pm_chip",
@@ -109,7 +109,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010306",
+          "id": "0000000000AD3006",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -117,15 +117,15 @@
       ]
     },
     {
-      "id": "4700000000010104",
+      "id": "0000000000AD1004",
       "x": 1.5,
       "y": 4.5,
       "dependencies": [
-        "4700000000010102"
+        "0000000000AD1002"
       ],
       "tasks": [
         {
-          "id": "4700000000010204",
+          "id": "0000000000AD2004",
           "type": "item",
           "item": {
             "id": "gtoceum_core:hastelloyk_243_ingot",
@@ -136,7 +136,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010307",
+          "id": "0000000000AD3007",
           "type": "item",
           "item": {
             "id": "gtoceum_core:hastelloyx_78_dust",
@@ -146,7 +146,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010308",
+          "id": "0000000000AD3008",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -154,15 +154,15 @@
       ]
     },
     {
-      "id": "4700000000010105",
+      "id": "0000000000AD1005",
       "x": 1.5,
       "y": 3.0,
       "dependencies": [
-        "470000000000F120"
+        "0000000000AC1020"
       ],
       "tasks": [
         {
-          "id": "4700000000010205",
+          "id": "0000000000AD2005",
           "type": "item",
           "item": {
             "id": "gtoceum_core:astral_titanium_ingot",
@@ -173,7 +173,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010309",
+          "id": "0000000000AD3009",
           "type": "item",
           "item": {
             "id": "gtoceum_core:naquadria_charge",
@@ -183,7 +183,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001030A",
+          "id": "0000000000AD300A",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -191,16 +191,16 @@
       ]
     },
     {
-      "id": "4700000000010106",
+      "id": "0000000000AD1006",
       "x": 3.0,
       "y": 4.5,
       "dependencies": [
-        "4700000000010104",
-        "4700000000010105"
+        "0000000000AD1004",
+        "0000000000AD1005"
       ],
       "tasks": [
         {
-          "id": "4700000000010206",
+          "id": "0000000000AD2006",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_electric_motor",
@@ -211,7 +211,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001030B",
+          "id": "0000000000AD300B",
           "type": "item",
           "item": {
             "id": "gtoceum_core:taranium_dust",
@@ -221,7 +221,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001030C",
+          "id": "0000000000AD300C",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -229,21 +229,21 @@
       ]
     },
     {
-      "id": "4700000000010109",
+      "id": "0000000000AD1009",
       "x": 3.0,
       "y": -1.5,
       "dependencies": [
-        "470000000000D10B",
-        "4700000000010103"
+        "0000000000AA100B",
+        "0000000000AD1003"
       ],
       "tasks": [
         {
-          "id": "4700000000010207",
+          "id": "0000000000AD2007",
           "type": "gtoceum_core:research",
           "node": "mass_energy_conversion_tech"
         },
         {
-          "id": "4700000000010208",
+          "id": "0000000000AD2008",
           "type": "item",
           "item": {
             "id": "gtoceum_core:mass_fabricator",
@@ -253,7 +253,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001030D",
+          "id": "0000000000AD300D",
           "type": "item",
           "item": {
             "id": "gtoceum_core:scrap_box",
@@ -263,7 +263,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001030E",
+          "id": "0000000000AD300E",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -271,15 +271,15 @@
       ]
     },
     {
-      "id": "4700000000010121",
+      "id": "0000000000AD1021",
       "x": 1.5,
       "y": 1.5,
       "dependencies": [
-        "4700000000010102"
+        "0000000000AD1002"
       ],
       "tasks": [
         {
-          "id": "4700000000010209",
+          "id": "0000000000AD2009",
           "type": "item",
           "item": {
             "id": "gtoceum_core:vibramantium_ingot",
@@ -290,7 +290,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001030F",
+          "id": "0000000000AD300F",
           "type": "item",
           "item": {
             "id": "gtoceum_core:adamantium_dust",
@@ -300,7 +300,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010310",
+          "id": "0000000000AD3010",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -308,15 +308,15 @@
       ]
     },
     {
-      "id": "4700000000010122",
+      "id": "0000000000AD1022",
       "x": 3.0,
       "y": 3.0,
       "dependencies": [
-        "4700000000010105"
+        "0000000000AD1005"
       ],
       "tasks": [
         {
-          "id": "470000000001020A",
+          "id": "0000000000AD200A",
           "type": "item",
           "item": {
             "id": "gtoceum_core:celestial_tungsten_ingot",
@@ -327,7 +327,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010311",
+          "id": "0000000000AD3011",
           "type": "item",
           "item": {
             "id": "gtoceum_core:naquadria_charge",
@@ -337,7 +337,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010312",
+          "id": "0000000000AD3012",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -345,23 +345,23 @@
       ]
     },
     {
-      "id": "470000000001010A",
+      "id": "0000000000AD100A",
       "x": 4.5,
       "y": 1.5,
       "dependencies": [
-        "470000000000F112",
-        "4700000000010106",
-        "4700000000010121",
-        "4700000000010122"
+        "0000000000AC1012",
+        "0000000000AD1006",
+        "0000000000AD1021",
+        "0000000000AD1022"
       ],
       "tasks": [
         {
-          "id": "470000000001020B",
+          "id": "0000000000AD200B",
           "type": "gtoceum_core:research",
           "node": "space_elevator5"
         },
         {
-          "id": "470000000001020C",
+          "id": "0000000000AD200C",
           "type": "item",
           "item": {
             "id": "gtoceum_core:space_elevator_power_module_5",
@@ -371,7 +371,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010313",
+          "id": "0000000000AD3013",
           "type": "item",
           "item": {
             "id": "gtceu:darmstadtium_ingot",
@@ -381,7 +381,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010314",
+          "id": "0000000000AD3014",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -389,20 +389,20 @@
       ]
     },
     {
-      "id": "470000000001010B",
+      "id": "0000000000AD100B",
       "x": 4.5,
       "y": 0.0,
       "dependencies": [
-        "470000000001010A"
+        "0000000000AD100A"
       ],
       "tasks": [
         {
-          "id": "470000000001020D",
+          "id": "0000000000AD200D",
           "type": "gtoceum_core:research",
           "node": "space_probe_surface_reception"
         },
         {
-          "id": "470000000001020E",
+          "id": "0000000000AD200E",
           "type": "item",
           "item": {
             "id": "gtoceum_core:space_probe_surface_reception",
@@ -410,7 +410,7 @@
           }
         },
         {
-          "id": "470000000001020F",
+          "id": "0000000000AD200F",
           "type": "item",
           "item": {
             "id": "gtoceum_core:space_probe_mk1",
@@ -420,7 +420,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010315",
+          "id": "0000000000AD3015",
           "type": "item",
           "item": {
             "id": "gtceu:data_module",
@@ -430,7 +430,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010316",
+          "id": "0000000000AD3016",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -438,21 +438,21 @@
       ]
     },
     {
-      "id": "470000000001010C",
+      "id": "0000000000AD100C",
       "x": 4.5,
       "y": -1.5,
       "dependencies": [
-        "470000000000F10E",
-        "4700000000010109"
+        "0000000000AC100E",
+        "0000000000AD1009"
       ],
       "tasks": [
         {
-          "id": "4700000000010210",
+          "id": "0000000000AD2010",
           "type": "gtoceum_core:research",
           "node": "leptonic_charge"
         },
         {
-          "id": "4700000000010211",
+          "id": "0000000000AD2011",
           "type": "item",
           "item": {
             "id": "gtoceum_core:leptonic_charge",
@@ -463,7 +463,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010317",
+          "id": "0000000000AD3017",
           "type": "item",
           "item": {
             "id": "gtoceum_core:naquadria_charge",
@@ -473,7 +473,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010318",
+          "id": "0000000000AD3018",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -481,16 +481,16 @@
       ]
     },
     {
-      "id": "4700000000010107",
+      "id": "0000000000AD1007",
       "x": 6.0,
       "y": 1.5,
       "dependencies": [
-        "4700000000010106",
-        "470000000001010C"
+        "0000000000AD1006",
+        "0000000000AD100C"
       ],
       "tasks": [
         {
-          "id": "4700000000010212",
+          "id": "0000000000AD2012",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_electric_piston",
@@ -498,7 +498,7 @@
           }
         },
         {
-          "id": "4700000000010213",
+          "id": "0000000000AD2013",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_electric_pump",
@@ -506,7 +506,7 @@
           }
         },
         {
-          "id": "4700000000010214",
+          "id": "0000000000AD2014",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_conveyor_module",
@@ -514,7 +514,7 @@
           }
         },
         {
-          "id": "4700000000010215",
+          "id": "0000000000AD2015",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_robot_arm",
@@ -524,7 +524,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010319",
+          "id": "0000000000AD3019",
           "type": "item",
           "item": {
             "id": "gtoceum_core:hastelloyx_78_dust",
@@ -534,7 +534,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001031A",
+          "id": "0000000000AD301A",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -542,15 +542,15 @@
       ]
     },
     {
-      "id": "4700000000010108",
+      "id": "0000000000AD1008",
       "x": 7.5,
       "y": 1.5,
       "dependencies": [
-        "4700000000010107"
+        "0000000000AD1007"
       ],
       "tasks": [
         {
-          "id": "4700000000010216",
+          "id": "0000000000AD2016",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_emitter",
@@ -558,7 +558,7 @@
           }
         },
         {
-          "id": "4700000000010217",
+          "id": "0000000000AD2017",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_sensor",
@@ -568,7 +568,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001031B",
+          "id": "0000000000AD301B",
           "type": "item",
           "item": {
             "id": "gtoceum_core:unstable_star",
@@ -578,7 +578,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001031C",
+          "id": "0000000000AD301C",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -586,16 +586,16 @@
       ]
     },
     {
-      "id": "470000000001010D",
+      "id": "0000000000AD100D",
       "x": 6.0,
       "y": -1.5,
       "dependencies": [
-        "470000000001010B",
-        "470000000001010C"
+        "0000000000AD100B",
+        "0000000000AD100C"
       ],
       "tasks": [
         {
-          "id": "4700000000010218",
+          "id": "0000000000AD2018",
           "type": "item",
           "item": {
             "id": "gtoceum_core:legendarium_ingot",
@@ -606,7 +606,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001031D",
+          "id": "0000000000AD301D",
           "type": "item",
           "item": {
             "id": "gtoceum_core:leptonic_charge",
@@ -616,7 +616,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001031E",
+          "id": "0000000000AD301E",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -624,16 +624,16 @@
       ]
     },
     {
-      "id": "470000000001011B",
+      "id": "0000000000AD101B",
       "x": 7.5,
       "y": -1.5,
       "dependencies": [
-        "470000000000F110",
-        "470000000000D11D"
+        "0000000000AC1010",
+        "0000000000AA101D"
       ],
       "tasks": [
         {
-          "id": "4700000000010219",
+          "id": "0000000000AD2019",
           "type": "item",
           "item": {
             "id": "gtoceum_core:stellar_computing_components",
@@ -642,7 +642,7 @@
           "count": 3
         },
         {
-          "id": "470000000001021A",
+          "id": "0000000000AD201A",
           "type": "item",
           "item": {
             "id": "gtoceum_core:stellar_cooling_components",
@@ -653,7 +653,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001031F",
+          "id": "0000000000AD301F",
           "type": "item",
           "item": {
             "id": "gtceu:data_module",
@@ -663,7 +663,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010320",
+          "id": "0000000000AD3020",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -671,17 +671,17 @@
       ]
     },
     {
-      "id": "470000000001010E",
+      "id": "0000000000AD100E",
       "x": 9.0,
       "y": 0.0,
       "dependencies": [
-        "4700000000010108",
-        "470000000001010D",
-        "470000000001011B"
+        "0000000000AD1008",
+        "0000000000AD100D",
+        "0000000000AD101B"
       ],
       "tasks": [
         {
-          "id": "470000000001021B",
+          "id": "0000000000AD201B",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_field_generator",
@@ -689,14 +689,14 @@
           }
         },
         {
-          "id": "470000000001021C",
+          "id": "0000000000AD201C",
           "type": "gtoceum_core:research",
           "node": "component_in_assembly_line7"
         }
       ],
       "rewards": [
         {
-          "id": "4700000000010321",
+          "id": "0000000000AD3021",
           "type": "item",
           "item": {
             "id": "gtoceum_core:legendarium_dust",
@@ -706,7 +706,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010322",
+          "id": "0000000000AD3022",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -714,21 +714,21 @@
       ]
     },
     {
-      "id": "470000000001010F",
+      "id": "0000000000AD100F",
       "x": 7.5,
       "y": 4.5,
       "dependencies": [
-        "470000000000F111",
-        "4700000000010107"
+        "0000000000AC1011",
+        "0000000000AD1007"
       ],
       "tasks": [
         {
-          "id": "470000000001021D",
+          "id": "0000000000AD201D",
           "type": "gtoceum_core:research",
           "node": "energy_io12"
         },
         {
-          "id": "470000000001021E",
+          "id": "0000000000AD201E",
           "type": "item",
           "item": {
             "id": "gtceu:uxv_energy_input_hatch",
@@ -739,7 +739,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010323",
+          "id": "0000000000AD3023",
           "type": "item",
           "item": {
             "id": "gtoceum_core:pm_chip",
@@ -749,7 +749,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010324",
+          "id": "0000000000AD3024",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -757,21 +757,21 @@
       ]
     },
     {
-      "id": "4700000000010110",
+      "id": "0000000000AD1010",
       "x": 4.5,
       "y": -3.0,
       "dependencies": [
-        "470000000000F11F",
-        "470000000001010C"
+        "0000000000AC101F",
+        "0000000000AD100C"
       ],
       "tasks": [
         {
-          "id": "470000000001021F",
+          "id": "0000000000AD201F",
           "type": "gtoceum_core:research",
           "node": "dyson_sphere"
         },
         {
-          "id": "4700000000010220",
+          "id": "0000000000AD2020",
           "type": "item",
           "item": {
             "id": "gtoceum_core:dyson_sphere_launch_silo",
@@ -781,7 +781,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010325",
+          "id": "0000000000AD3025",
           "type": "item",
           "item": {
             "id": "gtoceum_core:dust_cryotheum",
@@ -791,7 +791,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010326",
+          "id": "0000000000AD3026",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -799,15 +799,15 @@
       ]
     },
     {
-      "id": "4700000000010111",
+      "id": "0000000000AD1011",
       "x": 6.0,
       "y": -4.5,
       "dependencies": [
-        "4700000000010110"
+        "0000000000AD1010"
       ],
       "tasks": [
         {
-          "id": "4700000000010221",
+          "id": "0000000000AD2021",
           "type": "item",
           "item": {
             "id": "gtoceum_core:dyson_sphere_receiving_station",
@@ -817,7 +817,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010327",
+          "id": "0000000000AD3027",
           "type": "item",
           "item": {
             "id": "gtceu:superconducting_coil",
@@ -827,7 +827,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010328",
+          "id": "0000000000AD3028",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -835,15 +835,15 @@
       ]
     },
     {
-      "id": "4700000000010113",
+      "id": "0000000000AD1013",
       "x": 6.0,
       "y": -3.0,
       "dependencies": [
-        "470000000001010C"
+        "0000000000AD100C"
       ],
       "tasks": [
         {
-          "id": "4700000000010222",
+          "id": "0000000000AD2022",
           "type": "item",
           "item": {
             "id": "gtoceum_core:heavy_quark_degenerate_matter_ingot",
@@ -854,7 +854,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010329",
+          "id": "0000000000AD3029",
           "type": "item",
           "item": {
             "id": "gtoceum_core:degenerate_rhenium_dust",
@@ -864,7 +864,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001032A",
+          "id": "0000000000AD302A",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -872,15 +872,15 @@
       ]
     },
     {
-      "id": "470000000001011F",
+      "id": "0000000000AD101F",
       "x": 9.0,
       "y": -4.5,
       "dependencies": [
-        "4700000000010113"
+        "0000000000AD1013"
       ],
       "tasks": [
         {
-          "id": "4700000000010223",
+          "id": "0000000000AD2023",
           "type": "item",
           "item": {
             "id": "gtoceum_core:absolute_baryonic_perfection_purification_unit",
@@ -890,7 +890,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001032B",
+          "id": "0000000000AD302B",
           "type": "item",
           "item": {
             "id": "gtoceum_core:unaligned_quark_releasing_catalyst",
@@ -900,7 +900,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001032C",
+          "id": "0000000000AD302C",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -908,16 +908,16 @@
       ]
     },
     {
-      "id": "4700000000010114",
+      "id": "0000000000AD1014",
       "x": 7.5,
       "y": -3.0,
       "dependencies": [
-        "470000000001010D",
-        "4700000000010113"
+        "0000000000AD100D",
+        "0000000000AD1013"
       ],
       "tasks": [
         {
-          "id": "4700000000010224",
+          "id": "0000000000AD2024",
           "type": "item",
           "item": {
             "id": "gtoceum_core:cosmic_processing_unit_core",
@@ -925,14 +925,14 @@
           }
         },
         {
-          "id": "4700000000010225",
+          "id": "0000000000AD2025",
           "type": "gtoceum_core:research",
           "node": "cosmic_technology"
         }
       ],
       "rewards": [
         {
-          "id": "470000000001032D",
+          "id": "0000000000AD302D",
           "type": "item",
           "item": {
             "id": "gtoceum_core:exotic_ram_chip",
@@ -942,7 +942,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001032E",
+          "id": "0000000000AD302E",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -950,16 +950,16 @@
       ]
     },
     {
-      "id": "4700000000010115",
+      "id": "0000000000AD1015",
       "x": 10.5,
       "y": -4.5,
       "dependencies": [
-        "470000000001011F",
-        "4700000000010114"
+        "0000000000AD101F",
+        "0000000000AD1014"
       ],
       "tasks": [
         {
-          "id": "4700000000010226",
+          "id": "0000000000AD2026",
           "type": "item",
           "item": {
             "id": "gtoceum_core:cosmic_processor",
@@ -970,7 +970,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001032F",
+          "id": "0000000000AD302F",
           "type": "item",
           "item": {
             "id": "gtceu:advanced_smd_transistor",
@@ -980,7 +980,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010330",
+          "id": "0000000000AD3030",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -988,15 +988,15 @@
       ]
     },
     {
-      "id": "4700000000010116",
+      "id": "0000000000AD1016",
       "x": 12.0,
       "y": -4.5,
       "dependencies": [
-        "4700000000010115"
+        "0000000000AD1015"
       ],
       "tasks": [
         {
-          "id": "4700000000010227",
+          "id": "0000000000AD2027",
           "type": "item",
           "item": {
             "id": "gtoceum_core:precision_circuit_assembly_robot_mk4",
@@ -1004,7 +1004,7 @@
           }
         },
         {
-          "id": "4700000000010228",
+          "id": "0000000000AD2028",
           "type": "item",
           "item": {
             "id": "gtoceum_core:cosmic_computer",
@@ -1015,7 +1015,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010331",
+          "id": "0000000000AD3031",
           "type": "item",
           "item": {
             "id": "gtceu:advanced_smd_capacitor",
@@ -1025,7 +1025,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010332",
+          "id": "0000000000AD3032",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1033,16 +1033,16 @@
       ]
     },
     {
-      "id": "4700000000010117",
+      "id": "0000000000AD1017",
       "x": 7.5,
       "y": 0.0,
       "dependencies": [
-        "470000000001010A",
-        "4700000000010108"
+        "0000000000AD100A",
+        "0000000000AD1008"
       ],
       "tasks": [
         {
-          "id": "4700000000010229",
+          "id": "0000000000AD2029",
           "type": "item",
           "item": {
             "id": "gtoceum_core:space_drone_mk5",
@@ -1053,7 +1053,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010333",
+          "id": "0000000000AD3033",
           "type": "item",
           "item": {
             "id": "gtceu:hsse_ingot",
@@ -1063,7 +1063,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010334",
+          "id": "0000000000AD3034",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1071,16 +1071,16 @@
       ]
     },
     {
-      "id": "4700000000010118",
+      "id": "0000000000AD1018",
       "x": 3.0,
       "y": 0.0,
       "dependencies": [
-        "470000000000F11A",
-        "4700000000010103"
+        "0000000000AC101A",
+        "0000000000AD1003"
       ],
       "tasks": [
         {
-          "id": "470000000001022A",
+          "id": "0000000000AD202A",
           "type": "item",
           "item": {
             "id": "gtceu:uiv_scanner",
@@ -1090,7 +1090,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010335",
+          "id": "0000000000AD3035",
           "type": "item",
           "item": {
             "id": "gtoceum_core:data_crystal_component_mk3",
@@ -1100,7 +1100,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010336",
+          "id": "0000000000AD3036",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1108,20 +1108,20 @@
       ]
     },
     {
-      "id": "470000000001011A",
+      "id": "0000000000AD101A",
       "x": 7.5,
       "y": 3.0,
       "dependencies": [
-        "470000000000F107"
+        "0000000000AC1007"
       ],
       "tasks": [
         {
-          "id": "470000000001022B",
+          "id": "0000000000AD202B",
           "type": "gtoceum_core:research",
           "node": "ultimate_battery3"
         },
         {
-          "id": "470000000001022C",
+          "id": "0000000000AD202C",
           "type": "item",
           "item": {
             "id": "gtoceum_core:transcendent_max_battery",
@@ -1131,7 +1131,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010337",
+          "id": "0000000000AD3037",
           "type": "item",
           "item": {
             "id": "gtoceum_core:nm_chip",
@@ -1141,7 +1141,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010338",
+          "id": "0000000000AD3038",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1149,21 +1149,21 @@
       ]
     },
     {
-      "id": "4700000000010119",
+      "id": "0000000000AD1019",
       "x": 9.0,
       "y": 3.0,
       "dependencies": [
-        "4700000000010108",
-        "470000000001011A"
+        "0000000000AD1008",
+        "0000000000AD101A"
       ],
       "tasks": [
         {
-          "id": "470000000001022D",
+          "id": "0000000000AD202D",
           "type": "gtoceum_core:research",
           "node": "stellar_ultimate_forge"
         },
         {
-          "id": "470000000001022E",
+          "id": "0000000000AD202E",
           "type": "item",
           "item": {
             "id": "gtoceum_core:star_ultimate_material_forge_factory",
@@ -1173,7 +1173,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010339",
+          "id": "0000000000AD3039",
           "type": "item",
           "item": {
             "id": "gtoceum_core:leptonic_charge",
@@ -1183,7 +1183,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001033A",
+          "id": "0000000000AD303A",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1191,16 +1191,16 @@
       ]
     },
     {
-      "id": "470000000001011C",
+      "id": "0000000000AD101C",
       "x": 10.5,
       "y": 4.5,
       "dependencies": [
-        "470000000000F106",
-        "470000000000F10B"
+        "0000000000AC1006",
+        "0000000000AC100B"
       ],
       "tasks": [
         {
-          "id": "470000000001022F",
+          "id": "0000000000AD202F",
           "type": "item",
           "item": {
             "id": "gtoceum_core:dragon_cells",
@@ -1209,7 +1209,7 @@
           "count": 4
         },
         {
-          "id": "4700000000010230",
+          "id": "0000000000AD2030",
           "type": "item",
           "item": {
             "id": "gtoceum_core:draconium_dust",
@@ -1220,7 +1220,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001033B",
+          "id": "0000000000AD303B",
           "type": "item",
           "item": {
             "id": "gtceu:stem_cells",
@@ -1230,7 +1230,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001033C",
+          "id": "0000000000AD303C",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1238,15 +1238,15 @@
       ]
     },
     {
-      "id": "4700000000010112",
+      "id": "0000000000AD1012",
       "x": 9.0,
       "y": 1.5,
       "dependencies": [
-        "470000000001010E"
+        "0000000000AD100E"
       ],
       "tasks": [
         {
-          "id": "4700000000010231",
+          "id": "0000000000AD2031",
           "type": "item",
           "item": {
             "id": "gtoceum_core:space_probe_mk2",
@@ -1254,7 +1254,7 @@
           }
         },
         {
-          "id": "4700000000010232",
+          "id": "0000000000AD2032",
           "type": "item",
           "item": {
             "id": "gtoceum_core:resonating_gem",
@@ -1265,7 +1265,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001033D",
+          "id": "0000000000AD303D",
           "type": "item",
           "item": {
             "id": "world_of_silence:resonant_quarz",
@@ -1275,7 +1275,7 @@
           "team_reward": true
         },
         {
-          "id": "470000000001033E",
+          "id": "0000000000AD303E",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1283,15 +1283,15 @@
       ]
     },
     {
-      "id": "470000000001011D",
+      "id": "0000000000AD101D",
       "x": 10.5,
       "y": 1.5,
       "dependencies": [
-        "4700000000010112"
+        "0000000000AD1012"
       ],
       "tasks": [
         {
-          "id": "4700000000010233",
+          "id": "0000000000AD2033",
           "type": "item",
           "item": {
             "id": "gtoceum_core:starmetal_ingot",
@@ -1302,7 +1302,7 @@
       ],
       "rewards": [
         {
-          "id": "470000000001033F",
+          "id": "0000000000AD303F",
           "type": "item",
           "item": {
             "id": "gtoceum_core:leptonic_charge",
@@ -1312,7 +1312,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010340",
+          "id": "0000000000AD3040",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1320,17 +1320,17 @@
       ]
     },
     {
-      "id": "470000000001011E",
+      "id": "0000000000AD101E",
       "x": 10.5,
       "y": 3.0,
       "dependencies": [
-        "470000000001010F",
-        "4700000000010119",
-        "470000000001011D"
+        "0000000000AD100F",
+        "0000000000AD1019",
+        "0000000000AD101D"
       ],
       "tasks": [
         {
-          "id": "4700000000010234",
+          "id": "0000000000AD2034",
           "type": "item",
           "item": {
             "id": "gtoceum_core:starmetal_coil_block",
@@ -1341,7 +1341,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010341",
+          "id": "0000000000AD3041",
           "type": "item",
           "item": {
             "id": "gtoceum_core:naquadriatictaranium_ingot",
@@ -1351,7 +1351,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010342",
+          "id": "0000000000AD3042",
           "type": "xp",
           "xp": 1600,
           "team_reward": false
@@ -1359,16 +1359,16 @@
       ]
     },
     {
-      "id": "4700000000010120",
+      "id": "0000000000AD1020",
       "x": 12.0,
       "y": 4.5,
       "dependencies": [
-        "470000000001011C",
-        "470000000001011E"
+        "0000000000AD101C",
+        "0000000000AD101E"
       ],
       "tasks": [
         {
-          "id": "4700000000010235",
+          "id": "0000000000AD2035",
           "type": "item",
           "item": {
             "id": "gtceu:opv_machine_hull",
@@ -1379,7 +1379,7 @@
       ],
       "rewards": [
         {
-          "id": "4700000000010343",
+          "id": "0000000000AD3043",
           "type": "item",
           "item": {
             "id": "gtoceum_core:draconium_dust",
@@ -1389,7 +1389,7 @@
           "team_reward": true
         },
         {
-          "id": "4700000000010344",
+          "id": "0000000000AD3044",
           "type": "xp",
           "xp": 1600,
           "team_reward": false

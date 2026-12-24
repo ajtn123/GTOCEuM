@@ -30,17 +30,12 @@ final class ResearchQuestTest {
     private static void chapters(GameTestHelper h, ServerQuestFile file) {
         if (!net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) return;
         var translations = file.getTranslationManager();
-        long[] ids = {
-                0x4700000000000002L, 0x4700000000000003L, 0x4700000000000004L, 0x4700000000000005L,
-                0x4700000000000006L, 0x4700000000000007L, 0x4700000000000008L, 0x4700000000000009L,
-                0x470000000000000AL, 0x470000000000000BL, 0x470000000000000CL, 0x470000000000000DL,
-                0x470000000000000EL, 0x470000000000000FL, 0x4700000000000010L, 0x4700000000000011L,
-                0x4700000000000012L
-        };
-        int[] sizes = {19, 19, 27, 20, 29, 28, 31, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36};
-        for (int i = 0; i < ids.length; i++) {
-            var chapter = file.getChapter(ids[i]);
-            h.assertTrue(chapter != null && chapter.getQuests().size() == sizes[i], "Quest chapter " + Long.toHexString(ids[i]));
+        // Tech I to XV, then Magic I and II
+        int[] sizes = {27, 20, 29, 28, 31, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36, 19, 19};
+        for (int i = 0; i < sizes.length; i++) {
+            long id = i < 15 ? 0xA10000L + i * 0x10000L : 0xB10000L + (i - 15) * 0x10000L;
+            var chapter = file.getChapter(id);
+            h.assertTrue(chapter != null && chapter.getQuests().size() == sizes[i], "Quest chapter " + Long.toHexString(id));
             for (var language : List.of("en_us", "zh_cn")) {
                 h.assertTrue(translations.getStringTranslation(chapter, language, TranslationKey.TITLE).isPresent(),
                         "Chapter title in " + language);
@@ -61,7 +56,7 @@ final class ResearchQuestTest {
             }
         }
         // Alfheim asks for the same twelve relics as its gate, across the two relic quests.
-        var alfheim = file.getQuest(0x470000000000310EL);
+        var alfheim = file.getQuest(0xB2100EL);
         h.assertTrue(alfheim.getTasks().stream().anyMatch(DimensionTask.class::isInstance), "The Alfheim quest visits Alfheim");
         var relics = alfheim.streamDependencies().filter(Quest.class::isInstance).map(Quest.class::cast)
                 .flatMap(quest -> quest.getTasks().stream()).filter(ItemTask.class::isInstance)
@@ -83,16 +78,16 @@ final class ResearchQuestTest {
         dev.gtoceum.core.integration.ftb.QuestTasksTest.check(h);
         var translations = file.getTranslationManager();
         for (var language : List.of("en_us", "zh_cn")) {
-            h.assertTrue(translations.getStringTranslation(file.getChapter(0x4700000000000001L),
+            h.assertTrue(translations.getStringTranslation(file.getChapter(0xC10000L),
                     language, TranslationKey.TITLE).isPresent(), "Chapter title in " + language);
             for (int i = 1; i <= 6; i++) {
-                var milestone = file.getQuest(0x4700000000000100L + i);
+                var milestone = file.getQuest(0xC11000L + i);
                 h.assertTrue(milestone.getRewards().isEmpty() && translations.getStringListTranslation(
                         milestone, language, TranslationKey.QUEST_DESC).isPresent(), "Quest link " + i + " in " + language);
             }
         }
         for (int i = 1; i <= 5; i++) {
-            var link = file.getTask(0x4700000000000200L + i);
+            var link = file.getTask(0xC12000L + i);
             h.assertTrue(link instanceof dev.ftb.mods.ftbquests.quest.task.AdvancementTask, "Advancement link " + i);
             var spec = new Json5Object();
             link.writeData(spec, level.registryAccess());
@@ -100,7 +95,7 @@ final class ResearchQuestTest {
             h.assertTrue(("gtoceum_core:issue/" + milestone).equals(spec.get("advancement").getAsString()),
                     "Wrong reward link " + milestone);
         }
-        h.assertTrue(file.getTask(0x4700000000000206L) instanceof ResearchTask, "Research link");
+        h.assertTrue(file.getTask(0xC12006L) instanceof ResearchTask, "Research link");
         chapters(h, file);
         var chapter = new Chapter(101, file, file.getDefaultChapterGroup());
         var quest = new Quest(102, chapter);

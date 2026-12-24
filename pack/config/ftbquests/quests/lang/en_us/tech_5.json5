@@ -1,139 +1,139 @@
 {
-  "chapter.4700000000000008.title": "Tech V: Extreme voltage",
-  "quest.4700000000008101.quest_desc": [
+  "chapter.0000000000A50000.title": "Tech V: Extreme voltage",
+  "quest.0000000000A51001.quest_desc": [
     "Two titanium rods, a magnetic neodymium rod, four 2x kanthal wires and two 2x aluminium cables. Bastnasite and monazite ores give neodymium, and an HV polarizer magnetizes it."
   ],
-  "quest.4700000000008102.title": "EV components",
-  "quest.4700000000008102.quest_desc": [
+  "quest.0000000000A51002.title": "EV components",
+  "quest.0000000000A51002.quest_desc": [
     "Titanium takes the place of stainless steel. The robot arm needs an EV circuit.",
     "All of them come out of an HV assembler at 30 EU/t, so set up patterns for them early."
   ],
-  "quest.470000000000811C.title": "An EV workshop",
-  "quest.470000000000811C.quest_desc": [
+  "quest.0000000000A5101C.title": "An EV workshop",
+  "quest.0000000000A5101C.quest_desc": [
     "The assembler runs recipes of 1,920 EU/t. They make thrusters, energy hatches and the ME parts that follow.",
     "The mixer blends tungsten steel and every alloy after it. The bath turns scheelite into tungstic acid at 960 EU/t."
   ],
-  "quest.4700000000008103.quest_desc": [
+  "quest.0000000000A51003.quest_desc": [
     "Mix four nickel and one chromium. The furnace smelts it at 1,920 EU/t on kanthal coils, which only just reach the 2,700 K it needs.",
     "Nichrome coils raise the limit to 3,600 K. That covers tungsten steel and the superconductor inside the HV field generator."
   ],
-  "quest.4700000000008104.quest_desc": [
+  "quest.0000000000A51004.quest_desc": [
     "Epichlorohydrin and bisphenol A become epoxy with three sodium hydroxide. Press a sheet, cover it with gold foil in sulfuric acid, then etch electrum foil onto it with iron(III) chloride.",
     "Both chemicals start with propene and benzene, so a cracker and a distillation tower pay off here."
   ],
-  "quest.4700000000008107.quest_desc": [
+  "quest.0000000000A51007.quest_desc": [
     "Four advanced power thrusters, 12 heavy duty plates, an HV sensor, an HV emitter and 2,304 mB of aluminium. Each thruster holds an EV motor, and your first satellite needs two more.",
     "An implosion compressor presses heavy duty plates from double stainless steel plates and dense steel plates."
   ],
-  "quest.4700000000008108.title": "A rocket of titanium",
-  "quest.4700000000008108.quest_desc": [
+  "quest.0000000000A51008.title": "A rocket of titanium",
+  "quest.0000000000A51008.quest_desc": [
     "The rocket needs a nose cone, four fins, an engine and eight more ingots, and the pad needs eight titanium plating blocks.",
     "Fit the tier 1 drive at the engineering station. The drive decides which fuel the rocket burns and adds 1,000 mB to its tank."
   ],
-  "quest.4700000000008109.quest_desc": [
+  "quest.0000000000A51009.quest_desc": [
     "Mix 1,000 mB of oxygen with 1,000 mB of dimethylhydrazine for 3,000 mB of Rocket Fuel. Ammonia, methanol and hypochlorous acid lead to dimethylhydrazine.",
     "A launch with this drive burns 1,000 mB. Take the fuel for the way back in the cells, and store 16,000 mB more for the lunar survey."
   ],
-  "quest.470000000000810A.title": "Dressed for vacuum",
-  "quest.470000000000810A.quest_desc": [
+  "quest.0000000000A5100A.title": "Dressed for vacuum",
+  "quest.0000000000A5100A.quest_desc": [
     "Put the oxygen module into the helmet and fill it. On circuit 1, a mixer turns 1,000 mB of oxygen into 1,000 mB of breathable oxygen.",
     "The first module holds 1,200 mB. Watch it, and stay near the rocket on the first trip."
   ],
-  "quest.470000000000810B.title": "Earth orbit",
-  "quest.470000000000810B.quest_desc": [
+  "quest.0000000000A5100B.title": "Earth orbit",
+  "quest.0000000000A5100B.quest_desc": [
     "Earth orbit needs no survey. Pick it on the destination screen and launch.",
     "There is no gravity and no air up here. Bring building blocks for a platform, a machine or two and a battery to run them."
   ],
-  "quest.470000000000810C.quest_desc": [
+  "quest.0000000000A5100C.quest_desc": [
     "In zero gravity an HV chemical bath turns an ender eye and 250 mB of radon into a quantum eye. Each takes 230,400 EU, and one large cadmium battery holds enough for six.",
     "Radon forms in a large chemical reactor from plutonium 239, uranium 238 dust and air. You get the plutonium back as dust."
   ],
-  "quest.470000000000810D.quest_desc": [
+  "quest.0000000000A5100D.quest_desc": [
     "It takes an HV field generator: a quantum eye, two stainless steel plates, two HV circuits and four 4x mercury barium calcium cuprate wires.",
     "Every planet starts here. Give the machine an energy hatch, two item buses, a fluid hatch and a maintenance hatch."
   ],
-  "quest.470000000000810E.title": "A satellite and a chip",
-  "quest.470000000000810E.quest_desc": [
+  "quest.0000000000A5100E.title": "A satellite and a chip",
+  "quest.0000000000A5100E.quest_desc": [
     "The satellite takes two thrusters, two HV sensors, two HV emitters, four large cadmium batteries, two solar panels and an HV robot arm. Each survey uses it up.",
     "The chip needs two data sticks, 16 NOR chips and 12 simple SoCs. It comes back blank from the scanner."
   ],
-  "quest.470000000000810F.title": "One small step",
-  "quest.470000000000810F.quest_desc": [
+  "quest.0000000000A5100F.title": "One small step",
+  "quest.0000000000A5100F.quest_desc": [
     "Run the survey on circuit 1 with the satellite, the chip, the tier 1 drive and 16,000 mB of Rocket Fuel. Scan the recorded chip in an MV or better scanner to open the Moon for your team, then put the drive back into the rocket.",
     "The Moon has neodymium, bauxite and uranium ores. A fluid drilling rig finds helium and helium-3 there."
   ],
-  "quest.4700000000008110.quest_desc": [
+  "quest.0000000000A51010.quest_desc": [
     "Bathe six scheelite dust in 2,000 mB of hydrochloric acid and electrolyze the tungstic acid for tungsten. Mix it with steel dust.",
     "Tungsten steel smelts at 3,000 K and 1,920 EU/t. Helium on circuit 2 shortens the melt by a third."
   ],
-  "quest.4700000000008112.title": "EV emitters and sensors",
-  "quest.4700000000008112.quest_desc": [
+  "quest.0000000000A51012.title": "EV emitters and sensors",
+  "quest.0000000000A51012.quest_desc": [
     "Each needs a quantum eye, platinum rods and EV circuits, so bring home a full stack of eyes from every trip to orbit."
   ],
-  "quest.470000000000811F.title": "EV circuit assembler",
-  "quest.470000000000811F.quest_desc": [
+  "quest.0000000000A5101F.title": "EV circuit assembler",
+  "quest.0000000000A5101F.quest_desc": [
     "Nanoprocessors need 600 EU/t, which is too much for the HV circuit assembler. The EV one takes an EV emitter and two IV circuits.",
     "Those two are microprocessor mainframes. The HV circuit assembler builds them in the cleanroom at 480 EU/t. Each takes two supercomputers, two aluminium frames, eight inductors, 16 capacitors and 16 RAM chips."
   ],
-  "quest.4700000000008105.quest_desc": [
+  "quest.0000000000A51005.quest_desc": [
     "A reactor in the cleanroom grows 16 raw carbon fibers onto a CPU wafer with 576 mB of glowstone at 1,920 EU/t. Cut the nano wafer into eight chips.",
     "Assemble two nanoprocessors at a time at 600 EU/t. They count as HV circuits and cost far less than the old ones."
   ],
-  "quest.4700000000008106.quest_desc": [
+  "quest.0000000000A51006.quest_desc": [
     "Two assemblies, eight diodes, four NOR chips and 16 RAM chips. It is an IV circuit and replaces the mainframe.",
     "The assembly in between replaces your microprocessor supercomputers, so give EV circuits their own line now."
   ],
-  "quest.4700000000008111.title": "EV energy hatches",
-  "quest.4700000000008111.quest_desc": [
+  "quest.0000000000A51011.title": "EV energy hatches",
+  "quest.0000000000A51011.quest_desc": [
     "Engrave MPIC wafers from phosphorus wafers through a brown lens, then cut them at 1,920 EU/t. The coil is a magnetic neodymium rod wound with fine platinum wire.",
     "Each hatch takes 2,000 mB of liquid sodium potassium. Two of them run IV recipes in your multiblocks."
   ],
-  "quest.4700000000008114.quest_desc": [
+  "quest.0000000000A51014.quest_desc": [
     "It burns diesel for 2,048 EU/t. With a 4 A dynamo hatch it also takes 20 mB of oxygen a second and gives 6,144 EU/t. It needs a little lubricant and free air at its intakes.",
     "A Large Gas Turbine is the other good choice. It starts at 4,096 EU/t before the rotor bonus and burns methane or benzene."
   ],
-  "quest.4700000000008115.title": "The platinum metals",
-  "quest.4700000000008115.quest_desc": [
+  "quest.0000000000A51015.title": "The platinum metals",
+  "quest.0000000000A51015.quest_desc": [
     "A centrifuge splits platinum group sludge in aqua regia at 480 EU/t. Platinum and palladium come out first. The residues hold the other four metals.",
     "Sulfuric acid at 1,920 EU/t opens the inert mixture for ruthenium and rhodium. The rarest part ends in iridium and osmium. Keep every byproduct, because you will need all six."
   ],
-  "quest.4700000000008116.quest_desc": [
+  "quest.0000000000A51016.quest_desc": [
     "Four ruthenium, two tungsten and one molybdenum make seven RTM alloy. It smelts at 3,000 K.",
     "The coils take vanadium steel foil and liquid nichrome, and they allow 4,500 K."
   ],
-  "quest.4700000000008117.quest_desc": [
+  "quest.0000000000A51017.quest_desc": [
     "High-speed steel G is five tungsten steel, two molybdenum, one chromium and one vanadium, smelted at 4,200 K.",
     "It becomes the next set of coils, and its gears hold the rotor of an IV turbine."
   ],
-  "quest.4700000000008113.quest_desc": [
+  "quest.0000000000A51013.quest_desc": [
     "A nether star sits between two double titanium plates, two EV circuits and four 4x uranium triplatinum wires.",
     "Uranium triplatinum is one uranium 238 to three platinum. It smelts at 4,400 K, so it needs RTM alloy coils."
   ],
-  "quest.4700000000008118.quest_desc": [
+  "quest.0000000000A51018.quest_desc": [
     "It shows up to 16 kinds of items straight from your network to a multiblock and takes only what a recipe needs.",
     "A furnace or reactor with one of these and an ME output bus needs no conveyors at all."
   ],
-  "quest.4700000000008119.title": "The inner planets",
-  "quest.4700000000008119.quest_desc": [
+  "quest.0000000000A51019.title": "The inner planets",
+  "quest.0000000000A51019.quest_desc": [
     "The tier 3 drive takes two EV sensors, two EV emitters and tungsten steel armor. It burns a mix of hydrazine and methanol. Survey Venus on circuit 3 and Mercury on circuit 4.",
     "Venus has desh and molybdenum, Mercury has calorite, cobalt and platinum. Deuterium waits under the rock of Mercury."
   ],
-  "quest.470000000000811A.title": "Mining the void",
-  "quest.470000000000811A.quest_desc": [
+  "quest.0000000000A5101A.title": "Mining the void",
+  "quest.0000000000A5101A.quest_desc": [
     "The controller is built around an HV bedrock ore miner, which takes four MV digital miners. Record the dimension you stand in with a World Data Scanner, a data stick, stone dust, PCB coolant and 64,000 mB of its air. Put the record into the miner.",
     "It pulls four raw ores a second out of that dimension for 1,920 EU/t and 1,000 mB of drilling fluid."
   ],
-  "quest.470000000000811B.title": "Clean water",
-  "quest.470000000000811B.quest_desc": [
+  "quest.0000000000A5101B.title": "Clean water",
+  "quest.0000000000A5101B.quest_desc": [
     "The plant runs a cycle of two minutes and powers every purification unit within 32 blocks. The clarifier makes grade 1 water, with a success rate of 70%.",
     "The casings need desh, and the filters need activated carbon from a pyrolyse oven. Later chips ask for better grades, and each grade adds one more unit to the chain."
   ],
-  "quest.470000000000811D.title": "The first discovery",
-  "quest.470000000000811D.quest_desc": [
+  "quest.0000000000A5101D.title": "The first discovery",
+  "quest.0000000000A5101D.quest_desc": [
     "Put a Sample Crystal and an item into a GregTech scanner, and the crystal keeps what your team learned from it. Many machines ahead stay locked until you scan the right sample.",
     "Start with the Electric Heater to discover thermodynamics. Run /gto_research tree to see the rest and what each node wants to be shown."
   ],
-  "quest.470000000000811E.quest_desc": [
+  "quest.0000000000A5101E.quest_desc": [
     "Nine tungsten steel plates, two platinum cables and two PTFE sheets.",
     "Insane voltage is 8,192 V. The assembly line is next, and it needs a floor plan before it needs parts."
   ]

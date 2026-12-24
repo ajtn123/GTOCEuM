@@ -1,132 +1,132 @@
 {
-  "chapter.470000000000000B.title": "Tech VIII: ZPM voltage",
-  "quest.470000000000B101.quest_desc": [
+  "chapter.0000000000A80000.title": "Tech VIII: ZPM voltage",
+  "quest.0000000000A81001.quest_desc": [
     "Osmiridium parts, a magnetic samarium rod, 64 fine europium wires and two vanadium gallium cables. The line also drinks 576 mB of liquid MAR-M200 steel now.",
     "Each motor takes 30 seconds at 122,880 EU/t. Two LuV energy hatches allow recipes one tier higher, so you can start before you own a ZPM hatch."
   ],
-  "quest.470000000000B102.title": "ZPM components",
-  "quest.470000000000B102.quest_desc": [
+  "quest.0000000000A81002.title": "ZPM components",
+  "quest.0000000000A81002.quest_desc": [
     "Your scan of the LuV field generator covers all of them. Export the recipes and add the sticks to the Data Bank.",
     "The robot arm needs seven circuits: one ZPM, two LuV and four IV. Automate all three before you order arms in bulk."
   ],
-  "quest.470000000000B103.title": "ZPM emitters and sensors",
-  "quest.470000000000B103.quest_desc": [
+  "quest.0000000000A81003.title": "ZPM emitters and sensors",
+  "quest.0000000000A81003.quest_desc": [
     "A naquadah alloy frame, a ZPM motor, two quantum stars and two ZPM circuits each, wrapped in 64 trinium foils and 64 duranium foils."
   ],
-  "quest.470000000000B104.title": "Thinking power",
-  "quest.470000000000B104.quest_desc": [
+  "quest.0000000000A81004.title": "Thinking power",
+  "quest.0000000000A81004.quest_desc": [
     "From here on research costs computation, counted in CWU. The HPCA produces it with nine component slots.",
     "Four computation components give 16 CWU/t and need the cooling of four active coolers. Feed the array with PCB coolant and up to 153,600 EU/t, and keep the ninth slot for the next step."
   ],
-  "quest.470000000000B106.title": "The Sample Analysis Station",
-  "quest.470000000000B106.quest_desc": [
+  "quest.0000000000A81006.title": "The Sample Analysis Station",
+  "quest.0000000000A81006.quest_desc": [
     "It empties your Sample Crystals and books the points for the whole team. The upload costs power and computation.",
     "Put the transmitter on the HPCA and the receiver on the station, then join them with optical cable. The holder has to face the same way as the controller."
   ],
-  "quest.470000000000B105.quest_desc": [
+  "quest.0000000000A81005.quest_desc": [
     "This belongs in the ninth slot. With a Sample Crystal inside, it adds the square root of the array's output every five seconds: 4 computation points at 16 CWU/t.",
     "The next research needs 120 computation points and 14 data storage points. Scan a 1M and a 4M ME Storage Component for the second kind."
   ],
-  "quest.470000000000B107.title": "The Research Data Center",
-  "quest.470000000000B107.quest_desc": [
+  "quest.0000000000A81007.title": "The Research Data Center",
+  "quest.0000000000A81007.quest_desc": [
     "Scan the Data Bank to unlock it. Then open /gto_research tree, pick a technology and assign it to the center.",
     "With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It drinks 100 mB of PCB coolant a second. Recorded recipes stored in its hatches make it a little faster."
   ],
-  "quest.470000000000B108.title": "UV circuits",
-  "quest.470000000000B108.quest_desc": [
+  "quest.0000000000A81008.title": "UV circuits",
+  "quest.0000000000A81008.quest_desc": [
     "Scan a crystal supercomputer first. That leaves 12,287 CWU, less than a minute of work for the center.",
     "Each mainframe takes two supercomputers, 32 RAM chips, two HPIC chips and 1,000 mB of neon plasma. Fuse boron plasma with calcium plasma for the neon."
   ],
-  "quest.470000000000B109.title": "A longer study",
-  "quest.470000000000B109.quest_desc": [
+  "quest.0000000000A81009.title": "A longer study",
+  "quest.0000000000A81009.quest_desc": [
     "The generator takes two emitters, a quantum star and 128 fine uranium rhodium dinaquadide wires.",
     "Scanning it saves four fifths of the work for the UV components. The other 307,199 CWU keep a 16 CWU/t center busy for 16 minutes."
   ],
-  "quest.470000000000B10B.quest_desc": [
+  "quest.0000000000A8100B.quest_desc": [
     "Each hatch takes two UHPIC chips, a ZPM pump, a 30K coolant cell, two voltage coils and 8,000 mB of sodium potassium."
   ],
-  "quest.470000000000B10C.quest_desc": [
+  "quest.0000000000A8100C.quest_desc": [
     "2x trinium wire on mica and enriched naquadah foil, bound with liquid naquadah at 122,880 EU/t.",
     "They reach 9,001 K. Naquadria needs 9,000."
   ],
-  "quest.470000000000B10D.quest_desc": [
+  "quest.0000000000A8100D.quest_desc": [
     "The waste from your enriched naquadah line still holds naquadria. Distill it, turn the solution into naquadria sulfate and reduce that with hydrogen in the blast furnace.",
     "Cool the hot ingots with liquid helium."
   ],
-  "quest.470000000000B10F.title": "Precision assembly",
-  "quest.470000000000B10F.quest_desc": [
+  "quest.0000000000A8100F.title": "Precision assembly",
+  "quest.0000000000A8100F.quest_desc": [
     "Scan the Large Assembling Factory to unlock it. The machine takes four ZPM arms, pistons and conveyors and four UV circuits.",
     "Its casings decide the highest recipe tier, so plan them for the parts you want."
   ],
-  "quest.470000000000B11E.title": "Special ceramics",
-  "quest.470000000000B11E.quest_desc": [
+  "quest.0000000000A8101E.title": "Special ceramics",
+  "quest.0000000000A8101E.quest_desc": [
     "The reaction furnace turns titanium dust and nitrogen into titanium nitride ceramic dust. The isostatic press forms nine of it into a blank with 1,000 mB of epoxy, and the sintering furnace fires the blank.",
     "A forge hammer at 7,680 EU/t breaks each block into four dust, and an extruder makes one plate from two. Every coil of the next fusion ring takes two plates and a High Calculation Workstation."
   ],
-  "quest.470000000000B10E.title": "A bigger ring",
-  "quest.470000000000B10E.quest_desc": [
+  "quest.0000000000A8100E.title": "A bigger ring",
+  "quest.0000000000A8100E.quest_desc": [
     "The precision assembler makes the coils in a cleanroom. The controller takes 16 UV circuits, 16 LuV field generators and 96 UHPIC chips.",
     "Every ZPM hatch adds 20,000,000 EU to the starting charge, so 16 of them store 320,000,000."
   ],
-  "quest.470000000000B110.title": "Metals from the second ring",
-  "quest.470000000000B110.quest_desc": [
+  "quest.0000000000A81010.title": "Metals from the second ring",
+  "quest.0000000000A81010.quest_desc": [
     "Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200,000,000 EU, more than the first reactor can hold."
   ],
-  "quest.470000000000B11C.quest_desc": [
+  "quest.0000000000A8101C.quest_desc": [
     "Each one takes a basic component, four UV circuits and a ZPM field generator and gives 16 CWU/t.",
     "Three of them with six active coolers fill the array and make 48 CWU/t. Swap a pair out for the sampling holder when you need computation points."
   ],
-  "quest.470000000000B112.title": "Tier IV upgrades",
-  "quest.470000000000B112.quest_desc": [
+  "quest.0000000000A81012.title": "Tier IV upgrades",
+  "quest.0000000000A81012.quest_desc": [
     "Four plain Acceleration Cards and a UV circuit make the card. Four ME Interfaces III and a UV circuit make the interface."
   ],
-  "quest.470000000000B113.quest_desc": [
+  "quest.0000000000A81013.quest_desc": [
     "64 recipes at once, four times the LuV hatch. Put the first one on the machine that holds everything else up."
   ],
-  "quest.470000000000B114.title": "Wet ore processing",
-  "quest.470000000000B114.quest_desc": [
+  "quest.0000000000A81014.title": "Wet ore processing",
+  "quest.0000000000A81014.quest_desc": [
     "Scan an IV macerator to unlock both. The mill grinds ore with soapstone or aluminium grind balls, the flotation cell lifts a froth from it and the Vacuum Drying Furnace turns that into dust.",
     "4,000 mB of platinum froth give 64 platinum and 32 each of iridium, osmium and palladium, without the long acid chain."
   ],
-  "quest.470000000000B115.title": "Ore without a planet",
-  "quest.470000000000B115.quest_desc": [
+  "quest.0000000000A81015.title": "Ore without a planet",
+  "quest.0000000000A81015.quest_desc": [
     "Grow an essence seed with the ores of one vein in an incubator. The Large Void Miner turns that essence and 1,000,000 mB of drilling fluid into hundreds of blocks of the same ores.",
     "Without an essence it needs only 10,000 mB, but works longer and brings back a random mix. The controller takes four large miners each of EV, IV and LuV."
   ],
-  "quest.470000000000B10A.title": "Room for bigger samples",
-  "quest.470000000000B10A.quest_desc": [
+  "quest.0000000000A8100A.title": "Room for bigger samples",
+  "quest.0000000000A8100A.quest_desc": [
     "The first crystal holds 4,096 bytes, this one 131,072. A single mechanics point takes 1,024 bytes and a biology point 4,096, so you will need the space.",
     "Build a second ZPM scanner when you can. Two of them are merged into the first UV scanner."
   ],
-  "quest.470000000000B116.title": "Worlds past Jupiter",
-  "quest.470000000000B116.quest_desc": [
+  "quest.0000000000A81016.title": "Worlds past Jupiter",
+  "quest.0000000000A81016.quest_desc": [
     "The drive takes four LuV sensors, four LuV field generators and 16 dense calorite plates. Mix blue ice, cetane-boosted diesel and explosive hydrazine for its cryogenic fuel.",
     "Enceladus has titanium and the platinum ores, Titan has desh, chromite and benzene, Pluto has naquadah, plutonium 239 and nitric acid. Every newly surveyed tier 6 world also pays 64 interstellar engineering points."
   ],
-  "quest.470000000000B117.title": "The rings of Saturn",
-  "quest.470000000000B117.quest_desc": [
+  "quest.0000000000A81017.title": "The rings of Saturn",
+  "quest.0000000000A81017.quest_desc": [
     "Fit the deflector to the rocket. You also need a charged Nano-Fiber or Quark-Matter chestplate, with a battery fitted in the Equipment Foundry, because the ring drains 512 EU every second.",
     "There are no ore veins here. Meteorites drift through the ring instead, and each kind carries different ores."
   ],
-  "quest.470000000000B118.quest_desc": [
+  "quest.0000000000A81018.quest_desc": [
     "Fill a rod with one element and add a pinch of the next heavier one: a uranium 238 rod with one neptunium dust comes back with nine. Start the pile with a neutron source, let iridium reflectors raise the flux and use graphite to lower it.",
     "More flux means faster work and more heat. At 2,098 K the run is lost, so cool it with distilled water, liquid nitrogen or, best of all, liquid helium."
   ],
-  "quest.470000000000B119.title": "Living material",
-  "quest.470000000000B119.quest_desc": [
+  "quest.0000000000A81019.title": "Living material",
+  "quest.0000000000A81019.quest_desc": [
     "The Biochemical Reaction chamber, built around a ZPM chemical reactor, makes the growth medium that everything alive depends on. Sterilize it in a fluid heater inside a cleanroom.",
     "One osmiridium dust with 500 mB each of bacteria and sterile medium grows 32 stem cells."
   ],
-  "quest.470000000000B11A.title": "Wetware",
-  "quest.470000000000B11A.quest_desc": [
+  "quest.0000000000A8101A.title": "Wetware",
+  "quest.0000000000A8101A.quest_desc": [
     "A neuro processing unit is 16 stem cells on a wetware board, kept alive by 250 mB of medium. It costs 80,000 EU/t.",
     "Together with a crystal CPU and a nano CPU chip it becomes two LuV circuits. The bigger wetware machines wait for research in the next chapter."
   ],
-  "quest.470000000000B11B.quest_desc": [
+  "quest.0000000000A8101B.quest_desc": [
     "The fourth step of the water line starts each cycle at a random pH between 4.5 and 9.5. You have to end within 0.05 of neutral.",
     "One sodium hydroxide dust raises it by 0.01 and 10 mB of hydrochloric acid lower it by 0.01. A pH Sensor reads the value and drives your redstone."
   ],
-  "quest.470000000000B11D.quest_desc": [
+  "quest.0000000000A8101D.quest_desc": [
     "Nine darmstadtium plates, two yttrium barium cuprate cables and two PBI sheets.",
     "UV is 524,288 V, enough to build an elevator into space."
   ]

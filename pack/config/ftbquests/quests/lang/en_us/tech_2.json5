@@ -1,89 +1,89 @@
 {
-  "chapter.4700000000000005.title": "Tech II: Low voltage",
-  "quest.4700000000005101.quest_desc": [
+  "chapter.0000000000A20000.title": "Tech II: Low voltage",
+  "quest.0000000000A21001.quest_desc": [
     "Eight steel plates make the casing. Two wrought iron plates, a steel plate and two tin cables finish the hull.",
     "Every LV machine starts with one. Low voltage is 32 V, and a tin cable loses 1 V per block."
   ],
-  "quest.4700000000005102.quest_desc": [
+  "quest.0000000000A21002.quest_desc": [
     "Two iron rods, a magnetic iron rod, four copper wires and two tin cables. Pistons, pumps, conveyors and robot arms are all built around it, so make plenty."
   ],
-  "quest.4700000000005103.quest_desc": [
+  "quest.0000000000A21003.quest_desc": [
     "It makes 32 EU/t and uses 1,280 mB of steam a second at full power.",
     "A Low Pressure Steam Solid Boiler makes 120 mB a second and a High Pressure one 300. With less steam than it needs, the turbine simply runs part of the time."
   ],
-  "quest.4700000000005104.title": "LV components",
-  "quest.4700000000005104.quest_desc": [
+  "quest.0000000000A21004.title": "LV components",
+  "quest.0000000000A21004.quest_desc": [
     "All four can be made by hand. A robot arm takes two motors, a piston and a circuit.",
     "The assembler needs two conveyors and two robot arms, so make those first."
   ],
-  "quest.4700000000005105.quest_desc": [
+  "quest.0000000000A21005.quest_desc": [
     "It works with fluids such as glue and molten metal, which a crafting table cannot hold. Buses and fluid hatches are made here.",
     "Many recipes differ only by a circuit number. Click the circuit button at the left of a machine's window and pick the number. This costs no item."
   ],
-  "quest.4700000000005106.title": "Metalworking",
-  "quest.4700000000005106.quest_desc": [
+  "quest.0000000000A21006.title": "Metalworking",
+  "quest.0000000000A21006.quest_desc": [
     "The bender makes a plate from every ingot, the wiremill two wires, and the lathe a rod plus two small piles of dust.",
     "The lathe takes a diamond."
   ],
-  "quest.4700000000005107.title": "Ore processing",
-  "quest.4700000000005107.quest_desc": [
+  "quest.0000000000A21007.title": "Ore processing",
+  "quest.0000000000A21007.quest_desc": [
     "Grind ore, wash the crushed ore, grind it again and centrifuge the dust. The later steps add byproducts.",
     "Washing crushed iron ore with circuit 1 gives nickel dust about one time in three. You will need nickel for invar and cupronickel."
   ],
-  "quest.4700000000005108.title": "Molten materials",
-  "quest.4700000000005108.quest_desc": [
+  "quest.0000000000A21008.title": "Molten materials",
+  "quest.0000000000A21008.quest_desc": [
     "The extractor melts an ingot into 144 mB of liquid metal. The solidifier casts it into any shape you have a mold for.",
     "Heating coils need molten tin alloy, and diodes need molten glass."
   ],
-  "quest.4700000000005109.title": "Chemistry",
-  "quest.4700000000005109.quest_desc": [
+  "quest.0000000000A21009.title": "Chemistry",
+  "quest.0000000000A21009.quest_desc": [
     "The mixer blends alloy dusts, the electrolyzer splits compounds and the chemical reactor etches circuit boards.",
     "Electrolyze salt for sodium and chlorine. Sapphire dust gives aluminium, which you need at the end of this chapter."
   ],
-  "quest.470000000000510A.quest_desc": [
+  "quest.0000000000A2100A.quest_desc": [
     "It winds wires into coils. With circuit 1, a magnetic iron rod and 16 fine steel wires become a Low Voltage Coil.",
     "The heating coils of the blast furnace are wound here too."
   ],
-  "quest.470000000000510B.title": "Power storage",
-  "quest.470000000000510B.quest_desc": [
+  "quest.0000000000A2100B.title": "Power storage",
+  "quest.0000000000A2100B.quest_desc": [
     "Battery alloy is four parts lead and one part antimony. Two of its plates and a tin cable make a Small Battery Hull. A canner fills it with two sodium dust.",
     "The buffer stores what your turbines make while machines are idle. Each battery inside adds one amp of output."
   ],
-  "quest.470000000000510C.quest_desc": [
+  "quest.0000000000A2100C.quest_desc": [
     "Invar is two iron and one nickel. Six invar plates around an invar frame make two casings.",
     "With two energy hatches, two buses and a maintenance hatch, the furnace takes eleven. The controller uses the twelfth."
   ],
-  "quest.470000000000510D.quest_desc": [
+  "quest.0000000000A2100D.quest_desc": [
     "In the spooler, each coil takes eight 2x cupronickel wires, eight bronze foils and 144 mB of molten tin alloy.",
     "Cupronickel is equal parts copper and nickel. Sixteen coils use 64 nickel, so gather it early. They heat the furnace to 1,800 K."
   ],
-  "quest.470000000000510E.title": "Buses and energy hatches",
-  "quest.470000000000510E.quest_desc": [
+  "quest.0000000000A2100E.title": "Buses and energy hatches",
+  "quest.0000000000A2100E.quest_desc": [
     "In the assembler, a hull, a Wooden Crate and 576 mB of glue make a bus. Circuit 1 gives the input bus, circuit 2 the output bus. Centrifuge six Sticky Resin for enough glue.",
     "Make two energy hatches from hulls, Low Voltage Coils and tin cables. A multiblock whose only energy hatches are two of the same tier runs recipes one tier higher."
   ],
-  "quest.470000000000510F.title": "Upkeep and exhaust",
-  "quest.470000000000510F.quest_desc": [
+  "quest.0000000000A2100F.title": "Upkeep and exhaust",
+  "quest.0000000000A2100F.quest_desc": [
     "Craft the maintenance hatch from a hull and a full set of tools, or in the assembler with circuit 8. It starts with every problem. Carry the tools and click its tool slot with an empty hand.",
     "The muffler hatch sits in the middle of the roof. Leave the block above it empty, or the furnace will not run."
   ],
-  "quest.4700000000005110.quest_desc": [
+  "quest.0000000000A21010.quest_desc": [
     "Heatproof casings form the floor and the roof, with two rings of coils between them. The controller sits in the middle of the floor's front edge.",
     "Hatches and buses take the place of casings. Each LV energy hatch draws up to two amps, so feed it with 2x tin cable or thicker."
   ],
-  "quest.4700000000005111.quest_desc": [
+  "quest.0000000000A21011.quest_desc": [
     "The assembler turns Wood Pulp and 50 mB of glue into a Phenolic Circuit Board. Lay eight silver wires on it by hand, or etch four silver foils in the chemical reactor.",
     "Each diode takes fine copper wire, gallium arsenide and molten glass. Three basic circuits go in as well."
   ],
-  "quest.4700000000005112.quest_desc": [
+  "quest.0000000000A21012.quest_desc": [
     "It takes two good circuits and an emitter, which needs a quartzite gem and four brass rods.",
     "With 144 mB of molten tin it makes two basic circuits from one printed board. By hand, a board gives only one."
   ],
-  "quest.4700000000005113.quest_desc": [
+  "quest.0000000000A21013.quest_desc": [
     "Electrolyze sapphire or green sapphire dust. Five dust give two aluminium dust. Bauxite needs MV power.",
     "Set the input bus to circuit 1 and smelt the dust. It takes 120 EU/t, which is why the furnace has two energy hatches. Keep their cables short, because four amps at 32 V carry only 128 EU/t."
   ],
-  "quest.4700000000005114.quest_desc": [
+  "quest.0000000000A21014.quest_desc": [
     "Eight aluminium plates make the casing. One more aluminium plate, two wrought iron plates and two copper cables finish the hull.",
     "Medium voltage is 128 V. An LV machine explodes on that, so keep the two networks apart."
   ]

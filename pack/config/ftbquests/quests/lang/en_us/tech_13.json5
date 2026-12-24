@@ -1,150 +1,150 @@
 {
-  "chapter.4700000000000010.title": "Tech XIII: Ultra extreme voltage",
-  "quest.4700000000010101.quest_desc": [
+  "chapter.0000000000AD0000.title": "Tech XIII: Ultra extreme voltage",
+  "quest.0000000000AD1001.quest_desc": [
     "One naquadria dust and one taranium dust melt into 288 mB of the alloy at 16,200 K. That is just what adamantine coils reach.",
     "Like most UXV recipes this draws 125,829,120 EU/t. Two UIV energy hatches carry it."
   ],
-  "quest.4700000000010102.quest_desc": [
+  "quest.0000000000AD1002.quest_desc": [
     "2x naquadria taranium wire on taranium foil, bound with liquid adamantine at 125,829,120 EU/t. The limit rises to 18,900 K."
   ],
-  "quest.4700000000010103.quest_desc": [
+  "quest.0000000000AD1003.quest_desc": [
     "Your first UXV circuit. Two exotic computers, two adamantium frames, two unstable stars and 64 of every exotic SMD part, still at only 7,864,320 EU/t.",
     "The two black titanium plates need 18,900 K, so wind the new coils first."
   ],
-  "quest.4700000000010104.quest_desc": [
+  "quest.0000000000AD1004.quest_desc": [
     "Hastelloy X-78, tritanium, tungsten carbide, niobium nitride and four rare metals give 19 ingots at 17,200 K.",
     "A batch takes 18 minutes at UXV power, or 12 with krypton."
   ],
-  "quest.4700000000010105.quest_desc": [
+  "quest.0000000000AD1005.quest_desc": [
     "The Stellar Forge makes 1,000 mB a run from liquid Force, titanium, cobalt, copper and tritium with a naquadria charge at 31,457,280 EU/t.",
     "Every UXV part drinks 2,304 mB, so keep a forge on it around the clock."
   ],
-  "quest.4700000000010106.quest_desc": [
+  "quest.0000000000AD1006.quest_desc": [
     "Hastelloy K-243 parts, a long attuned tengam rod, 256 fine naquadria taranium wires, two taranium cables and 2,304 mB each of astral titanium and super mutated solder."
   ],
-  "quest.4700000000010109.title": "Matter on tap",
-  "quest.4700000000010109.quest_desc": [
+  "quest.0000000000AD1009.title": "Matter on tap",
+  "quest.0000000000AD1009.quest_desc": [
     "The Mass Fabricator turns a matter ball and 10 mB of UU amplifier into 10 mB of UU matter at 31,457,280 EU/t. It also grows celenegil from soul crystals.",
     "Research takes 3,300 material points. Scan the Matter Fabricator and 7,864,318 CWU remain."
   ],
-  "quest.4700000000010121.quest_desc": [
+  "quest.0000000000AD1021.quest_desc": [
     "One vibranium and three adamantium dust melt into 576 mB at 18,800 K, so only the new coils will do. At 125,829,120 EU/t a batch takes four and a half minutes."
   ],
-  "quest.4700000000010122.quest_desc": [
+  "quest.0000000000AD1022.quest_desc": [
     "The Stellar Forge blends tartarite, tungsten, americium, titan precision steel, astral titanium and xenon around a naquadria charge. A run gives 1,000 mB at 31,457,280 EU/t.",
     "Keep some going at all times. The elevator module takes double plates of it, and every OpV component will drink 2,304 mB."
   ],
-  "quest.470000000001010A.title": "Fifth stage",
-  "quest.470000000001010A.quest_desc": [
+  "quest.0000000000AD100A.title": "Fifth stage",
+  "quest.0000000000AD100A.quest_desc": [
     "25,600 interstellar engineering points and a scan of the MK IV module leave 7,864,318 CWU.",
     "The module takes one UXV motor, a small vibramantium gear and six double plates of celestial tungsten. It is the last one."
   ],
-  "quest.470000000001010B.title": "Listening to space",
-  "quest.470000000001010B.quest_desc": [
+  "quest.0000000000AD100B.title": "Listening to space",
+  "quest.0000000000AD100B.quest_desc": [
     "Put the receiver in orbit under nine by nine blocks of open sky and insert the probe. Circuit 1 collects 100 mB of heavy lepton mixture every ten seconds. A Dyson sphere with 200 launches doubles the catch, and every further hundred adds as much again.",
     "Research takes 16,000 interstellar and 128 mechanics points, and the fifth elevator stage comes first."
   ],
-  "quest.470000000001010C.title": "A bigger bang",
-  "quest.470000000001010C.quest_desc": [
+  "quest.0000000000AD100C.title": "A bigger bang",
+  "quest.0000000000AD100C.quest_desc": [
     "The forge recipes at 125,829,120 EU/t refuse a naquadria charge. This one holds TNT, uranium 235, a hexanitro explosive, degenerate rhenium and vibranium.",
     "Research takes 4,000 material points. Scan a naquadria charge and 7,864,318 CWU remain."
   ],
-  "quest.4700000000010107.title": "UXV components",
-  "quest.4700000000010107.quest_desc": [
+  "quest.0000000000AD1007.title": "UXV components",
+  "quest.0000000000AD1007.quest_desc": [
     "An arm takes one UXV, two UIV and four UEV circuits.",
     "Solder has become the bottleneck. These four parts and the motors inside them use almost 30,000 mB, and every 10,000 mB costs 64 draconium dirt."
   ],
-  "quest.4700000000010108.title": "UXV emitters and sensors",
-  "quest.4700000000010108.quest_desc": [
+  "quest.0000000000AD1008.title": "UXV emitters and sensors",
+  "quest.0000000000AD1008.quest_desc": [
     "A vibranium frame, a UXV motor, two unstable stars, two UXV circuits and 64 foils each of naquadria taranium and titan precision steel.",
     "The steel needs three elemental crystals and smelts for 85 minutes a batch at UV power. Start it early."
   ],
-  "quest.470000000001010D.quest_desc": [
+  "quest.0000000000AD100D.quest_desc": [
     "Nine legendary metals meet in the forge, 576 mB each, lit by a leptonic charge and a cell of neutron plasma. The cell takes 1,000 mB each of liquid neutronium and heavy lepton mixture.",
     "Fusion reactors make lemurite, kalendrite, ignatius, ceruclase and quicksilver. Neutron activators make alduorite and haderoth. Celenegil comes from the Mass Fabricator, and an arc generator turns adamantium and blaze quartz into sanguinite."
   ],
-  "quest.470000000001011B.title": "Computing with stars",
-  "quest.470000000001011B.quest_desc": [
+  "quest.0000000000AD101B.title": "Computing with stars",
+  "quest.0000000000AD101B.quest_desc": [
     "Four GWCA processors, two UIV field generators and four Data Modules become one Stellar processor with 16,384 CWU/t.",
     "Three of them fill an array, each beside its own cooler. The research of this tier reaches hundreds of millions of CWU."
   ],
-  "quest.470000000001010E.title": "Plans for OpV",
-  "quest.470000000001010E.quest_desc": [
+  "quest.0000000000AD100E.title": "Plans for OpV",
+  "quest.0000000000AD100E.quest_desc": [
     "One unstable star, two emitters, two UXV circuits and 128 fine legendarium wires.",
     "255,999,984 CWU remain after the scan. With quark glass in the data center and 9,216 CWU/t on the network, overclocking finishes in 52 minutes."
   ],
-  "quest.470000000001010F.title": "UXV energy hatches",
-  "quest.470000000001010F.quest_desc": [
+  "quest.0000000000AD100F.title": "UXV energy hatches",
+  "quest.0000000000AD100F.quest_desc": [
     "6,144 energy points and a scan of a UIV hatch, then 1,258,291 CWU.",
     "Each hatch takes a UXV hull, a pump, a 60K space coolant cell, a UXV circuit, two Pm Chips and two UXV voltage coils."
   ],
-  "quest.4700000000010110.title": "Launch!",
-  "quest.4700000000010110.quest_desc": [
+  "quest.0000000000AD1010.title": "Launch!",
+  "quest.0000000000AD1010.quest_desc": [
     "Place the silo on a planet and load 64 modules. On Earth a launch takes ten seconds at 31,457,280 EU/t and 512 CWU/t.",
     "It is the most expensive machine so far, with 64 UXV circuits, 128 UIV emitters and 32 Atomic Archives. Research takes 256 interstellar points. Scan a module and 11,796,478 CWU remain."
   ],
-  "quest.4700000000010111.quest_desc": [
+  "quest.0000000000AD1011.quest_desc": [
     "Every launch adds 2,147,483,648 EU/t, sixteen amps of UXV. Everyone in the galaxy shares one sphere, and one receiver at a time may tap it.",
     "It needs a computation hatch above the controller and a trickle of gelid cryotheum. Modules wear out. Above 60% damage the power falls until the next launch repairs the sphere. /gto_space dyson shows how it is doing."
   ],
-  "quest.4700000000010113.quest_desc": [
+  "quest.0000000000AD1013.quest_desc": [
     "Blow up ten degenerate rhenium dust with a leptonic charge to get quark gluon plasma, then spin it into heavy quarks, light quarks and gluons.",
     "Mix three parts of heavy quarks with one of light quarks and forge that again with flerovium, oganesson, hassium and deuterium."
   ],
-  "quest.470000000001011F.quest_desc": [
+  "quest.0000000000AD101F.quest_desc": [
     "The eighth and last grade of water. Every cycle the unit picks two of the six quark releasing catalysts, and its redstone signal from 1 to 15 names the pair. Feed it one, then the other, each with 144 mB of quark gluon plasma.",
     "Align the catalysts in a Super Particle Collider. The pair that worked comes back unaligned. Only this water cuts hassium wafers for ultrashort pulse lasers."
   ],
-  "quest.4700000000010114.title": "Cosmic technology",
-  "quest.4700000000010114.quest_desc": [
+  "quest.0000000000AD1014.title": "Cosmic technology",
+  "quest.0000000000AD1014.quest_desc": [
     "Build one processing unit core and scan it. The research needs no points, and 19,660,798 CWU remain.",
     "The core joins heavy quark wire, four cosmic SoCs, liquid cosmic superconductor and a mixture of gluons, heavy quarks and heavy leptons at 31,457,280 EU/t."
   ],
-  "quest.4700000000010115.quest_desc": [
+  "quest.0000000000AD1015.quest_desc": [
     "UEV circuits, made two at a time in a cleanroom at 31,457,280 EU/t.",
     "The PCB Factory coats the boards with 32 uruium foils. Each core takes 24 of every cosmic SMD part and an ultrashort pulse laser."
   ],
-  "quest.4700000000010116.title": "Cosmic computers",
-  "quest.4700000000010116.quest_desc": [
+  "quest.0000000000AD1016.title": "Cosmic computers",
+  "quest.0000000000AD1016.quest_desc": [
     "The fourth robot takes two UIV arms, a UIV sensor, four UXV circuits, a silver swarm and two pikyonium plates.",
     "Cosmic assemblies are UIV circuits, cosmic computers UXV. Every computer also needs two Fm Chips."
   ],
-  "quest.4700000000010117.quest_desc": [
+  "quest.0000000000AD1017.quest_desc": [
     "UXV drones for the MK V lift. Circuit 31 brings 80 vibranium and 60 tartarite ore a run, circuit 30 enderium ore.",
     "Vibranium from ore needs neither bedrock nor a fusion reactor."
   ],
-  "quest.4700000000010118.quest_desc": [
+  "quest.0000000000AD1018.quest_desc": [
     "Four UXV circuits with a UIV hull, emitter and sensor. The biggest samples of the last research need it."
   ],
-  "quest.470000000001011A.title": "Nine quintillion EU",
-  "quest.470000000001011A.quest_desc": [
+  "quest.0000000000AD101A.title": "Nine quintillion EU",
+  "quest.0000000000AD101A.quest_desc": [
     "Two batteries in a row, each wrapped around the one before. Either holds 9,223,372,036,854,775,807 EU, and the ultimate forge is built around the second.",
     "The study takes 1,024 energy points and a scan of the Really MAX Battery, and leaves 7,864,318 CWU."
   ],
-  "quest.4700000000010119.title": "Forging matter itself",
-  "quest.4700000000010119.quest_desc": [
+  "quest.0000000000AD1019.title": "Forging matter itself",
+  "quest.0000000000AD1019.quest_desc": [
     "Four Stellar Forges in one shell, with four UXV sensors, 16 UXV circuits and a Transcendent MAX Battery. It makes proto matter and corporeal matter from UU matter at 503,316,480 EU/t.",
     "Research takes 8,000 material points and a scan of the ultimate stellar containment casing, then 23,592,956 CWU."
   ],
-  "quest.470000000001011C.title": "Blood of the dragon",
-  "quest.470000000001011C.quest_desc": [
+  "quest.0000000000AD101C.title": "Blood of the dragon",
+  "quest.0000000000AD101C.quest_desc": [
     "The SPS machine turns stem cells into dragon stem cells, and a biochemical reaction chamber with naquadria raises them into dragon cells. Brew the cells into blood, mix it with gelatin and spin out the dragon element.",
     "An autoclave at 125,829,120 EU/t grows draconium dust from draconium dirt and 1,000 mB of the element. The 64 enderium swarms it needs are not used up."
   ],
-  "quest.4700000000010112.title": "Bottled starlight",
-  "quest.4700000000010112.quest_desc": [
+  "quest.0000000000AD1012.title": "Bottled starlight",
+  "quest.0000000000AD1012.quest_desc": [
     "Circuit 2 and a MK II probe catch 1,000 mB of starlight every ten seconds at 125,829,120 EU/t. The SPS machine turns it into liquid starlight with 128 blue ice and as much transcending matter.",
     "Bathe exquisite resonarium gems in it. The first gem grows in an autoclave from 16 resonant quartz, mined in the Otherside. After that the SPS machine makes eight gems from a flawless one and a magneto resonatic gem."
   ],
-  "quest.470000000001011D.quest_desc": [
+  "quest.0000000000AD101D.quest_desc": [
     "A leptonic charge, ten resonating gems, ten astrium plates and 1,000 mB each of free proton gas and free electron gas make 1,000 mB of plasma for the condenser.",
     "Spin UU matter with a separation electromagnet for electron gas and alpha gas. The alpha gas charges a triplet neutronium sphere. Forge that into contained protonic matter and blow it up with a naquadria charge for 10,000 mB of proton gas."
   ],
-  "quest.470000000001011E.quest_desc": [
+  "quest.0000000000AD101E.quest_desc": [
     "2x starmetal wire and crystal matrix foil, bound with liquid naquadria taranium at 503,316,480 EU/t. Two UXV energy hatches carry it. The limit rises to 21,600 K.",
     "For crystal matrix, forge 16 corporeal matter in free proton gas with a leptonic charge."
   ],
-  "quest.4700000000010120.quest_desc": [
+  "quest.0000000000AD1020.quest_desc": [
     "Eight draconium plates make a casing. Two crystal matrix cables and 144 mB of liquid fullerene polymer complete the hull.",
     "Draconium only melts at 21,600 K, with 125,829,120 EU/t and 500 mB of high octane gasoline for every ingot. OpV is 536,870,912 V."
   ]
