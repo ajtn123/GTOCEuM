@@ -6,7 +6,7 @@ Two magic chapters follow [magic progression](magic-progression.md). [Magic I](.
 
 ## Authoring tasks
 
-Use these task types in FTB Quests JSON5. Each task also needs a unique hexadecimal id. The installed mod and preset checks run on the server. A client-only mod cannot satisfy a dedicated server check.
+FTB Quests needs the `.json5` extension, but write the files as [normal JSON](CONFIGURATION.md#editing-and-verification). Use these task types. Each task also needs a unique hexadecimal id. The installed mod and preset checks run on the server. A client-only mod cannot satisfy a dedicated server check.
 
 | Task type | Fields | Completion rule |
 | --- | --- | --- |

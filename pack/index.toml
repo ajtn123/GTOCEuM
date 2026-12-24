@@ -26,15 +26,15 @@ hash = "31c59d5d8d44ac05873a18ef94df13e5d8779996211c10e04962cf772d2eec42"
 
 [[files]]
 file = "config/ftbbackups3-server.json5"
-hash = "3d49524bc11af8d8b86a266577cf535cf744da349d1980d7b0065937cc5b7a9f"
+hash = "65d32bb670d49b75aaf520711f22a71903d84853c265267b094014f0d5d8f4ef"
 
 [[files]]
 file = "config/ftbessentials.json5"
-hash = "d63a95eb47b06dd995b58cf245b46c45556175474323b122c17cb863b175245f"
+hash = "d6b2af5d7d75de2daa943f1fa43026a02f226ca4dc0634d5329bfd2b79882ab7"
 
 [[files]]
 file = "config/ftblibrary-client.json5"
-hash = "8dd6c3cae6d617e57e5b44cd801a98c349809091a89cd3589f8b513efda047f4"
+hash = "98eb6603ac848ab610b31332827ff865d9bf057fe2f24e3c17ba4d51e87593ec"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/greytech.json5"
@@ -78,7 +78,7 @@ hash = "e4c95ed90b6def9f0cca6845e9c996e7289c81dc10ffc002a3cb7250e6f900ac"
 
 [[files]]
 file = "config/ftbultimine-server.json5"
-hash = "b4eb05889cd44acd01afe8987fb508c868fb9dafc7684040a66feceef31e334f"
+hash = "854b44ee5614dbd0426b6e8ddc5922739cc559f5f0513bdcd372fc8b4d01031e"
 
 [[files]]
 file = "config/gtceu-server.toml"

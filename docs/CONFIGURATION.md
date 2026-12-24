@@ -292,6 +292,8 @@ The pack leaves these settings at their defaults. Check `config/stellaris.json` 
 
 These settings are maintained by hand, using [GregTech Odyssey 0.6.0](https://github.com/GregTech-Odyssey/GregTech-Odyssey/tree/3105973/config) as a reference. The configuration port excludes quests, resource packs, data packs, generated names and enchantment definitions. Global Packs handles pack loading.
 
+Write every `.json5` file as normal JSON, with double-quoted keys and strings and without comments or trailing commas. Explain settings in this document instead. `./dev.ps1 check-tools` rejects other JSON5 syntax. The FTB mods still need the `.json5` extension.
+
 1. After editing a shipped file, run `packwiz refresh` from `pack/`. Staging verifies the index and nested config files. A changed index creates a new profile directory.
 2. Run `./dev.ps1 verify-pack` and `./dev.ps1 verify-pack --stellaris-dev` from the repository root. The pack tests check loaded GregTech and AE2 settings and ExtendedAE item and fluid capacities. Standalone core tests use mod defaults.
 3. Stage the stable pack before running `./dev.ps1 verify-logins`. The two clients check GregTech panel timing, EU display, JEI registration and reconnect behavior.

@@ -1,10 +1,18 @@
 {
-  sidebar: {
-    buttons: {
-      "ftblibrary:toggle/gamemode": { enabled: false },
-      "ftblibrary:toggle/day": { enabled: false },
-      "ftblibrary:toggle/night": { enabled: false },
-      "ftblibrary:toggle/rain": { enabled: false }
+  "sidebar": {
+    "buttons": {
+      "ftblibrary:toggle/gamemode": {
+        "enabled": false
+      },
+      "ftblibrary:toggle/day": {
+        "enabled": false
+      },
+      "ftblibrary:toggle/night": {
+        "enabled": false
+      },
+      "ftblibrary:toggle/rain": {
+        "enabled": false
+      }
     }
   }
 }

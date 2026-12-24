@@ -1,5 +1,7 @@
 {
-  misc: {
-    enderchest: { enabled: false }
+  "misc": {
+    "enderchest": {
+      "enabled": false
+    }
   }
 }

@@ -97,6 +97,13 @@ def check_tools():
         for node in current['nodes']:
             if 'gtoceum_core.research.' + node not in lang:
                 raise ValueError(f'Missing {locale} research name for {node}')
+    for relative in git('ls-files', '-co', '--exclude-standard', '*.json5').splitlines():
+        path = ROOT / relative
+        try:
+            if path.is_file():
+                json.loads(path.read_text(encoding='utf-8'))
+        except ValueError as error:
+            raise ValueError(f'Write {relative} as normal JSON. {error}') from error
     for project in ('core', 'lib'):
         for path in (ROOT / project / 'src').rglob('*.java'):
             header = path.read_text(encoding='utf-8')[:1500]
@@ -104,7 +111,7 @@ def check_tools():
                 raise ValueError(f'Missing SPDX header in {path}')
             if 'Ported from GTOCore' in header and 'Required Notice:' not in header:
                 raise ValueError(f'Missing GTO notice in {path}')
-    print('Checked converter reports, resource manifests, research names and Java notices.')
+    print('Checked converter reports, resource manifests, research names, JSON5 files and Java notices.')
 
 
 def main():

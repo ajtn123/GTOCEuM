@@ -1,4 +1,11 @@
 {
-  costs_limits: { max_blocks: 32768 },
-  misc: { merge_tags: ["minecraft:base_stone_overworld", "c:ores"] }
+  "costs_limits": {
+    "max_blocks": 32768
+  },
+  "misc": {
+    "merge_tags": [
+      "minecraft:base_stone_overworld",
+      "c:ores"
+    ]
+  }
 }

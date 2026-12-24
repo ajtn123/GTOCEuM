@@ -191,7 +191,7 @@ def verify_space(run, dev, seed, start_only=False, restore_backup=False):
         if restore_backup:
             # Shorten the interval only in this empty, loopback-only test server.
             (server / 'config/ftbbackups3-server.json5').write_text(
-                '{auto: true, backup_timer: 1, only_if_players_online: false, notify_admins_only: true}\n')
+                '{"auto": true, "backup_timer": 1, "only_if_players_online": false, "notify_admins_only": true}\n')
         text = logged(GRADLE + ['runServer', f'-Pgame_run_root={tmp}', '-Pverify_space=true',
                                 f'-Pverify_backup={str(restore_backup).lower()}'], name)
         for line in text.splitlines():

@@ -1,4 +1,4 @@
 {
-  backup_timer: 60,
-  notify_admins_only: true
+  "backup_timer": 60,
+  "notify_admins_only": true
 }
