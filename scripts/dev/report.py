@@ -5,6 +5,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -16,6 +17,13 @@ BRANCHES = JAVA + '/api/research/ResearchBranches.java'
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT, encoding='utf-8')
+
+
+def uv_run(script, *args):
+    """The command for a script whose header names the Python packages it needs."""
+    if not shutil.which('uv'):
+        raise ValueError(f'Install uv to run {Path(script).name}: https://docs.astral.sh/uv/')
+    return ['uv', 'run', '--python', sys.executable, '--script', str(script), *args]
 
 
 def snapshot(revision=None):
@@ -84,6 +92,7 @@ def check_tools():
     for folder in ('scripts/core-port', 'scripts/dev'):
         subprocess.run([sys.executable, '-B', '-X', 'utf8', '-m', 'unittest', 'discover', '-s', folder],
                        cwd=ROOT, check=True)
+    subprocess.run(uv_run('scripts/core-port/translations.py', '--check'), cwd=ROOT, check=True)
     current = snapshot()
     if not current['nodes'] or len(set(current['nodes'])) != len(current['nodes']):
         raise ValueError('Missing or duplicate research nodes')

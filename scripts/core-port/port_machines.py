@@ -1,6 +1,10 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["ruamel.yaml==0.18.16"]
+# ///
 """Ports GTOCore's machine definitions into GTOCEuM Core.
 
-Usage: python port_machines.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
+Usage: uv run --script port_machines.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
 JAVA_HOME must point to JDK 25, and the workspace dependencies must be published (see docs/core-port.md).
 
 Rewrites the GTOCore machine definition sources listed in SOURCES into core/src/main/java/dev/gtoceum/core/common/data/:
@@ -28,6 +32,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import port_recipes as pr  # noqa: E402
 import port_platforms  # noqa: E402
 import port_tooltips  # noqa: E402
+import translations  # noqa: E402
 from java_source import write_changed  # noqa: E402
 from java_structure import Source  # noqa: E402
 
@@ -1014,7 +1019,8 @@ def report(ported):
 
 def main():
     global MACHINE_FIELDS, WORDING
-    WORDING = port_tooltips.Wording(CORE.parent / 'localization' / port_tooltips.NAMESPACE)
+    changes = translations.tooltip_changes(translations.load()[1])
+    WORDING = port_tooltips.Wording(CORE.parent / 'localization' / port_tooltips.NAMESPACE, changes)
     port_platforms.generate(pr.GTO_ROOT, CORE)
     for name in ('main', 'module'):
         relative = pathlib.Path('pattern/bio_oscillation_generator') / (name + '.mbs')

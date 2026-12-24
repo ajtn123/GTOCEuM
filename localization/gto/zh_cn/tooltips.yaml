@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0
+# Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+# Simplified Chinese texts from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main)
+# by GregTech Odyssey and GTOCore's contributors. These are the lines of its machine tooltips
+# that GTOCEuM changed. A key without a text leaves its line out. The license texts are in core/LICENSES/.
+
+gtoceum_tooltips:
+  advanced_infinite_driller:
+    8: "产热公式: |温度 - 2000| / 2000"
+    14: 在输入总线中放入中子素钻头
+  beam_generator:
+    3:
+  beam_redirector:
+    2: 空手右键一个面，使射线从该面射出
+  beam_semi_reflector:
+    2: 空手右键一个面来选择反射方向，潜行右键以5%为单位调节反射率
+  bio_oscillation_electric_stimulator:
+    4: 强度100%时，一次刺激消耗1,000组织点数；耗能为该组织标注的刺激耗能，并随强度降低而降低。空手潜行右键调节强度
+  bio_oscillation_generator:
+    6: 培养液营养可用率初始为100%，每秒降低0.1%，低于设定阈值后培养液会被清空并输出对应废液。空手潜行右键调节阈值
+  boss_summoner:
+    1: 消耗电力召唤与所有者世界等级相符的神化入侵者
+  common:
+    when_this_hatch_is_not_installed: §m不安装本仓时，功率每乘以4，机器耗时×50%§r
+  computational_data_holder:
+    2: 每5秒生成√(最大算力)的计算研究点数，并写入支架内的样本晶片
+  data_center:
+    6: 使用 /gto_research tree 打开科技树，使用 /gto_research export 刻录配方
+  data_export_machine:
+    1: 将已解锁科技节点的配方数据刻录至闪存等数据载体中。使用 /gto_research export 选择配方
+  digital_miner:
+    8:
+  drawer_storage:
+    2: 在输入总线中输入空的超级或量子箱、缸来提升容量和种类上限
+    3: 每个容器提供 1 种类上限
+    4:
+    5: 总容量为所有容器容量之和×(最低密封方块等级 + 1)
+    6: 单类别容量为总容量 / 种类上限。手持一组容器右键主机，将上限设为该组的数量
+    8: 溢出不会被销毁。使用保险库仓以连接外部I/O
+  drone_control_center:
+    3:
+  eye_of_harmony:
+    4: 由所连接ME网络的储能直接供给
+    5: 配方启动前从所连接的ME网络扣除启动耗能，运行期间不再耗电
+    6:
+    8: 1号电路的基础启动耗能约为2.1×10^16 EU
+    20: 每次启动配方从输入仓消耗氢氦各1024KB
+  fast_neutron_breeder:
+    8: 温度超过2098K时配方失败，反应堆冷却前无法运行。
+    17: 中子通量为E(keV)时，在输入总线内放入N个铱中子反射板后，中子通量每秒增加 (EN)^0.5 keV
+  fission_reactor:
+    4: 温度：初始 298K，停机每秒降 1K；超 1500K 持续损坏，完全损坏时停机
+  high_energy_laser_purification_unit:
+    6:
+  industrial_platform_deployment_tools:
+    8:
+    9:
+  intelligent_scanning_management_platform:
+    1: 从ME网络消耗物品进行扫描，并将扫描数据写入样本晶片
+    2: 在ME代理的槽位中设置扫描目标，或开启自动拉取来扫描团队尚未学习的物品
+    3:
+    4:
+    5:
+    6:
+    7:
+    8:
+    9:
+    10:
+    11:
+    12:
+    13:
+    15: 扫描物品时花费1个物品
+  intelligent_scanning_me_proxy:
+    1: 连接ME网络，将其中的物品提供给自动扫描阵列
+    2: 样本晶片不会作为扫描目标
+    3:
+  kuangbiao_giant_nuclear_fusion_reactor:
+    7:
+  large_algae_farm:
+    6: 每个10秒的周期更新一次藻类生长状态
+    26: 使用物品总线投放藻种与卤素灯并收集产物
+  large_combustion:
+    4: 空气进气速度乘以 §e3§r
+  large_steam_circuit_assembler:
+    2: 需要铭刻一个电路后才能运行，且只处理该电路。在输入总线中放入16个该电路，空手潜行右键主机
+    7: 增产模式使产出翻倍，耗时为四倍（默认开启）。手持物品潜行右键主机以切换
+  large_steam_solar_boiler:
+    4: 供水不足时将停机
+    6: 宽度：5
+    7: 长度：5 至 31
+  magnetic_fluid_generator:
+    4: 使用激光源仓输出能量
+  me_wireless_connection_machine:
+    3: 连接两台该机器上的ME网络
+    4: 支持跨维度连接，两端均需处于加载状态
+    5: 建立连接
+    6: 手持ME无线机器配置器潜行右键第一台机器，再右键第二台机器
+    7: 空手潜行右键以断开连接
+    8:
+    9:
+  mega_turbine:
+    9:
+    10:
+    11:
+    12:
+    13:
+    14:
+  neutron_vortex:
+    2: 搭建能源接收段后，在机器空闲时空手潜行右键主机以开关能源接收器
+  performance_monitor_machine:
+    1: 列出附近的机器或背面所连ME网络的设备中，最近一段时间平均耗时最高的几个
+    2: 空手右键监测机器，空手潜行右键监测ME网络
+  primitive_distillation_tower:
+    8:
+  slaughterhouse:
+    7: 手持§b刷怪蛋§r潜行右键主机，则只会刷出§b刷怪蛋对应生物§r的内容
+    8: 手持§b神化Boss召唤器（物品）§r潜行右键主机，则只会刷出§b所在维度对应的神化Boss§r
+  solar_storm_aggregation_reactor:
+    3:
+  space_shield_hatch:
+    4: 需要所在机器安装至少一个激光靶仓
+  story:
+    extreme_electric_furnace:
+      2: 从矿石熔炼到合金制备，电能热转化效率突破99.9%
+  thermodynamic_analysis_platform_machine:
+    11: 分析期间，热力学分析平台消耗§f122,880 EU/t§r
+  vault:
+    2: 使用一个保险库仓连接ME网络来存取内部资源
+  vault_hatch:
+    1: 将保险库连接到ME网络
+    2: 每个保险库只使用一个
+    3:
+    4:
+  void_fluid_drilling_rig:
+    1: 在输入总线中放入维度数据来设置钻取维度
+    2: 需要ZPM电压，最低122,880 EU/t的功率
+    4:
+  void_miner:
+    1: 在输入总线中放入维度数据来设置采矿维度
+    6:
+  wireless_dimension_repeater:
+    1: 显示所连接ME网络的储能与能量流动
+    2: 空手右键主机打开能源界面
+    3:
+    4:
+    5:
+    6:
+    7:
+  wireless_energy_substation:
+    1: 所连接ME网络的储能设施，该网络上的能源仓与接口由此存取电量
+    10: 同一网络中提供电压相同的能源塔合为一档：容量、存量和总吞吐相加
+    11:
+  satellite_control_center:
+    2:
+  photovoltaic_sail:
+    4:
+    7: 在输入总线内放入64朵太阳花饰品以使机器不再发电，转而为主机下方两格处的魔力池供魔
+  photovoltaic_plant:
+    4: 在输入总线内放入64朵太阳花饰品以使机器不再发电，转而为主机下方两格处的魔力池供魔
+  space_elevator_engineering_data_module:
+    3: 太空电梯电压等级为n时，每次收集需要的运行次数乘以(4/(3+n))

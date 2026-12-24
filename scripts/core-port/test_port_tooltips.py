@@ -1,7 +1,5 @@
 # SPDX-License-Identifier: MIT
-import json
 import pathlib
-import tempfile
 import unittest
 
 import port_tooltips
@@ -9,11 +7,7 @@ import port_tooltips
 
 class TooltipWording(unittest.TestCase):
     def wording(self, changes=None):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        path = pathlib.Path(folder.name)
-        (path / 'changes.json').write_text(json.dumps(changes or {}), encoding='utf-8')
-        return port_tooltips.Wording(path)
+        return port_tooltips.Wording(pathlib.Path('unused'), changes or {})
 
     def convert(self, code, changes=None):
         wording = self.wording(changes)
@@ -28,7 +22,7 @@ class TooltipWording(unittest.TestCase):
         self.assertEqual(port_tooltips.template('"Saves " + share + "% of time"'), ('Saves %s%% of time', ['share']))
 
     def test_changed_and_removed_lines(self):
-        changes = {'gtoceum_tooltips.mill.1': {'en': 'Ours', 'zh': '我们'}, 'gtoceum_tooltips.mill.2': None}
+        changes = {'gtoceum_tooltips.mill.1': ('Ours', '我们'), 'gtoceum_tooltips.mill.2': None}
         code, wording = self.convert('{ t.feature(t.tr("甲", "A")); t.feature(t.tr("乙", "B")); }', changes)
         self.assertEqual(code, '{ t.feature(t.tr("gtoceum_tooltips.mill.1"));  }')
         self.assertEqual(wording.texts['gtoceum_tooltips.mill.1'], ('Ours', '我们'))

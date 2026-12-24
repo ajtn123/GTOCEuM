@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  magic_2:
+    title: "Magic II: The road to Alfheim"
+    B21001:
+      title: More Gaia Spirits
+      quest_desc:
+        - Put Guardian spirits into a Gaia Core. The Alchemy Cauldron turns it into an Unstable Gaia Soul at 1,600 K, hotter than lava, so put molten metal in the Advanced Heat Hatch.
+        - A Mana Pool Station or Mana Infuser then turns the soul into spirits.
+    B21002:
+      quest_desc:
+        - Place the Mana-Infuser of Masterful Botany on its Shimmerrock and gold platform and supply it with sparks. It is not the GregTech multiblock of the same name.
+        - One ingot needs 1,500,000 mana.
+    B21003:
+      title: Nine realms
+      quest_desc:
+        - Make a rune for each realm on the Runic Altar. Some ingredients come from far corners of the world.
+    B21004:
+      quest_desc:
+        - Combine the nine realm runes, three Alfsteel and three Runerock Ingots on the Terrestrial Agglomeration Plate.
+        - Keep some of the metal. The Mana Condenser needs it molten.
+    B21005:
+      quest_desc:
+        - The condenser makes Terrasteel, Alfsteel, Gaiasteel and more in batches. Each recipe needs its own molten metal as a catalyst and gives it back.
+        - Build the standard form now. The Alfheim form only works there.
+    B21006:
+      title: Light and shadow
+      quest_desc:
+        - Both alloys can be made by hand on the Runic Altar. The Industrial Altar makes eight at a time with circuit 1.
+    B21007:
+      title: Ego
+      quest_desc:
+        - Charge a Nature Orb on a pedestal and sneak-use it on the beacon of the Gaia arena. It spends 200,000 energy.
+        - Carry only items from Minecraft, Botania and Extra Botany. Pandora's Box always holds a Hero Medal.
+    B21008:
+      title: Heroic metals
+      quest_desc:
+        - The Runic Altar forges the medal into Orichalcos. Aerialite starts with Ender Air bottled in the End.
+    B21009:
+      quest_desc:
+        - This station runs the elven trades on 500 mana each, without a gate.
+        - Put it in place of the core of an elven portal frame and it also opens a gate to Alfheim. Opening takes 200,000 mana and each tick 500 more. Sneak and use an empty hand to read its state, or switch it off to spend nothing.
+    B2100A:
+      quest_desc:
+        - Drink from the Gjallarhorn, then start the fight with a Gaia Spirit Ingot instead of Terrasteel. This hard Guardian drops the tablet.
+    B2100B:
+      quest_desc:
+        - Use the tablet in a rune ritual for the Blood of Kvasir and mix it with honey. Drink the mead.
+        - Nobody passes through a gate to Alfheim without this knowledge.
+    B2100C:
+      title: Relics of fate
+      quest_desc:
+        - The hard Guardian also drops the Dice of Fate. Roll one to receive a relic you do not have yet.
+        - Each relic binds to its owner, so every traveller needs their own.
+    B2100D:
+      title: Arms of heroes
+      quest_desc:
+        - Forge four of these from your new metals and medals, and Mjöllnir in a rune ritual.
+        - The Void Archives are a rare prize in Vier Reward Bags, about 1 in 189. A Hero Medal buys fifty bags in an Elven Portal Station with circuit 6.
+    B2100E:
+      title: Alfheim
+      quest_desc:
+        - Drink the mead, carry or wear all twelve relics and stand in the gate for six seconds. The elves only ask for the relics once, and Botania's own gateway asks for the same.
+        - The machine's gate brings you back to where you stood.
+    B2100F:
+      quest_desc:
+        - This multiblock trades in parallel and holds the large Hero Medal batches that do not fit in a station.
+        - In the Nether it barters gold with Piglins instead. Circuit 1 accepts everything, circuit 2 turns away enchanted and other special items.
+    B21010:
+      quest_desc:
+        - The elves ask for 32 Hero Medals, with circuit 7. One stone makes a slot enhancer, which can add a charm, necklace or ring slot for 2,000 experience points per slot you already have.
+    B21011:
+      title: Transmutation
+      quest_desc:
+        - The Large Alchemical Device runs every cauldron recipe without outside heat. With the Transmutation Catalyst in its extension it takes 1% of the time for the same mana.
+    B21012:
+      title: Mana logistics
+      quest_desc:
+        - Mana Distributors supply mana hatches and stations within 32 or 128 blocks, so no pipes are needed. The Super Mana Tank keeps its contents when you move it.
+    B21013:
+      quest_desc:
+        - Show the chamber any of the sixteen Botania runes or nine realm runes and it copies nine from one Livingrock. The original is not consumed.

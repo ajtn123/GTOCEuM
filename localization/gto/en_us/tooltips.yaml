@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0
+# Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+# English texts from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main)
+# by GregTech Odyssey and GTOCore's contributors. These are the lines of its machine tooltips
+# that GTOCEuM changed. A key without a text leaves its line out. The license texts are in core/LICENSES/.
+
+gtoceum_tooltips:
+  advanced_infinite_driller:
+    8: "Heat generation formula: |Temperature - 2000| / 2000"
+    14: Put a Neutronium drill head into an input bus
+  beam_generator:
+    3:
+  beam_redirector:
+    2: Use an empty hand on a face to send the beam out of it
+  beam_semi_reflector:
+    2: Use an empty hand on a face to reflect the beam out of it; sneak-use to change the reflected share by 5%
+  bio_oscillation_electric_stimulator:
+    4: At 100% intensity, one stimulation consumes 1,000 tissue points; power consumption equals the tissue's listed stimulation energy cost and scales with lower intensities. Sneak-use with an empty hand to set the intensity
+  bio_oscillation_generator:
+    6: The nutrient availability of the culture medium starts at 100% and decreases by 0.1% per second; when it falls below the set threshold, the culture medium will be emptied and the corresponding waste liquid will be output. Sneak-use with an empty hand to set the threshold
+  boss_summoner:
+    1: Uses EU to summon an Apotheosis invader that suits the owner's world tier
+  common:
+    when_this_hatch_is_not_installed: §mWhen this hatch is not installed, for every 4 times power used, machine duration ×50%§r
+  computational_data_holder:
+    2: Every 5 seconds, generates √(maximum CWU/t) Computation research points into the sample crystal inside
+  data_center:
+    6: Use /gto_research tree to open the tech tree and /gto_research export to record a recipe
+  data_export_machine:
+    1: Writes recipe data unlocked in the tech tree onto flash drives and other data carriers. Pick the recipe with /gto_research export
+  digital_miner:
+    8:
+  drawer_storage:
+    2: Put empty super or quantum chests and tanks into the input buses to raise capacity and type limit
+    3: Each container provides 1 type
+    4:
+    5: Total capacity = sum of the container capacities × (lowest hermetic casing tier + 1)
+    6: Capacity per type = total capacity / type limit. Use a stack of containers on the controller to set the limit to its size
+    8: Overflow is never voided. Use Vault Hatches for external I/O
+  drone_control_center:
+    3:
+  eye_of_harmony:
+    4: Supplied directly by the storage of the connected ME network
+    5: Startup energy is taken from the connected ME network before a recipe starts; no power is drawn while running
+    6:
+    8: Base startup energy with circuit 1 is about 2.1×10^16 EU
+    20: Each recipe start consumes 1024KB of Hydrogen and of Helium from the input hatches
+  fast_neutron_breeder:
+    8: If the temperature exceeds 2098K, the recipe fails and the reactor stays off until it cools down.
+    17: When neutron flux is E (keV), with N Iridium Neutron Reflectors in the input buses, neutron flux increases by (EN)^0.5 keV per second
+  fission_reactor:
+    4: "Temperature: starts at 298K, drops 1K per second while idle; above 1500K the reactor takes continuous damage and stops when fully damaged"
+  high_energy_laser_purification_unit:
+    6:
+  industrial_platform_deployment_tools:
+    8:
+    9:
+  intelligent_scanning_management_platform:
+    1: Consumes items from an ME network to scan them and write the scan data to a sample crystal
+    2: Set scan targets in the slots of the ME proxy, or turn on its auto-pull to scan whatever the team has not learned
+    3:
+    4:
+    5:
+    6:
+    7:
+    8:
+    9:
+    10:
+    11:
+    12:
+    13:
+    15: Scanning an item consumes 1 item
+  intelligent_scanning_me_proxy:
+    1: Connects to an ME network and provides its items to the Automated Scanning Array
+    2: Sample crystals are excluded from scan targets
+    3:
+  kuangbiao_giant_nuclear_fusion_reactor:
+    7:
+  large_algae_farm:
+    6: Updates algae growth status once per 10-second cycle
+    26: Use item buses to supply seed algae and lamps and to collect the harvest
+  large_combustion:
+    4: Air intake speed becomes §e3x§r faster
+  large_steam_circuit_assembler:
+    2: The machine requires engraving a circuit to operate and only processes that specific circuit. Put 16 of it into an input bus and sneak-use the controller with an empty hand
+    7: Multiply Mode doubles circuit output at four times the duration (enabled by default). Sneak-use the controller with an item to toggle it
+  large_steam_solar_boiler:
+    4: It will stop when the water supply is insufficient
+    6: "Width: 5"
+    7: "Length: 5 to 31"
+  magnetic_fluid_generator:
+    4: Energy is output through a Laser Source Hatch
+  me_wireless_connection_machine:
+    3: Links the ME networks on two of these machines
+    4: Works across dimensions while both ends are loaded
+    5: Linking
+    6: Sneak-use an ME Wireless Machine Configurator on the first machine, then use it on the second
+    7: Sneak-use with an empty hand to disconnect
+    8:
+    9:
+  mega_turbine:
+    9:
+    10:
+    11:
+    12:
+    13:
+    14:
+  neutron_vortex:
+    2: With the Energy Acceptor Section built, sneak-use the idle controller with an empty hand to switch the Energy Acceptor on or off
+  performance_monitor_machine:
+    1: Lists the nearby machines, or the devices of the ME grid at its rear, that took the most time over a recent window
+    2: Use an empty hand to measure machines, or sneak-use to measure the ME grid
+  primitive_distillation_tower:
+    8:
+  slaughterhouse:
+    7: Sneak-use the controller with a §bspawn egg§r to spawn only §bthe corresponding mob§r
+    8: Sneak-use the controller with an §bApotheosis Boss Summoner (item)§r to spawn only §bthe corresponding Apotheosis Boss in that dimension§r
+  solar_storm_aggregation_reactor:
+    3:
+  space_shield_hatch:
+    4: Requires at least one Laser Target Hatch installed in the machine
+  story:
+    extreme_electric_furnace:
+      2: From ore smelting to alloy preparation, electrical-thermal conversion efficiency exceeds 99.9%
+  thermodynamic_analysis_platform_machine:
+    11: During the analysis, the thermodynamic analysis platform consumes §f122,880 EU/t§r
+  vault:
+    2: Connect one Vault Hatch to an ME network to use the stored resources
+  vault_hatch:
+    1: Connects a vault to an ME network
+    2: Each vault uses one hatch
+    3:
+    4:
+  void_fluid_drilling_rig:
+    1: Insert dimension data into an input bus to set the drilling dimension
+    2: Requires ZPM voltage, at least 122,880 EU/t
+    4:
+  void_miner:
+    1: Insert dimension data into an input bus to set the mining dimension
+    6:
+  wireless_dimension_repeater:
+    1: Shows the energy that the connected ME network stores and moves
+    2: Use the controller with an empty hand to open the energy screen
+    3:
+    4:
+    5:
+    6:
+    7:
+  wireless_energy_substation:
+    1: Energy storage for the ME network it is connected to; energy hatches and interfaces on that network store into and draw from it
+    10: "Towers on one network with the same supplied voltage merge into one tier: capacity, stored energy and total throughput add up"
+    11:
+  satellite_control_center:
+    2:
+  photovoltaic_sail:
+    4:
+    7: Put 64 Daybloom Motifs into the input bus to stop power generation and fill the mana pool two blocks below the controller
+  photovoltaic_plant:
+    4: Put 64 Daybloom Motifs into the input bus to stop power generation and fill the mana pool two blocks below the controller
+  space_elevator_engineering_data_module:
+    3: When the voltage tier of the space elevator is n, the number of runs needed for each collection is multiplied by (4/(3+n))

@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  tech_1:
+    title: "Tech I: The age of steam"
+    A11001:
+      title: First tools
+      quest_desc:
+        - Break gravel for flint and leaves for sticks. One flint above a stick makes the knife. Cut short grass with it to get plant fiber.
+        - The axe takes two flint, a plant fiber and a stick. Fell a tree and craft a table from the planks.
+    A11002:
+      quest_desc:
+        - Two flint and five stone. It grinds ingots, coal, clay blocks and bricks into dust.
+    A11003:
+      title: Iron tools
+      quest_desc:
+        - The hammer takes six iron ingots and a stick. In the crafting grid it beats two ingots into one plate. The file and the wrench are made from plates.
+        - Tools stay in the grid and lose a little durability with each craft.
+    A11004:
+      quest_desc:
+        - Grind copper and tin in the mortar. Three copper dust and one tin dust mix into three bronze dust, which a furnace smelts.
+        - The alloy smelter will later make four ingots from the same metals without any grinding.
+    A11005:
+      quest_desc:
+        - It burns furnace fuel and turns water into steam. Bronze pipes carry the steam to your machines.
+        - Never let it run dry. When water reaches a hot, empty boiler, the boiler explodes. Let it cool down first.
+    A11006:
+      quest_desc:
+        - Two furnaces, six small bronze pipes and a Bricked Bronze Casing. Three copper and one tin ingot now give four bronze.
+        - Steam machines vent out of their back. If a block covers the vent, the machine stops. The steam also burns anyone standing behind it.
+    A11007:
+      title: Steam workshop
+      quest_desc:
+        - The forge hammer beats three ingots into two plates. By hand that takes four. It also turns Hot Iron Ingots into wrought iron.
+        - The compressor presses fireclay for bricks and Wood Pulp for circuit boards.
+    A11008:
+      quest_desc:
+        - It takes two diamonds. Ore gives twice as many crushed ores here as under the forge hammer.
+        - Grind planks into Wood Pulp. You need it for circuit boards.
+    A11009:
+      quest_desc:
+        - Mix brick dust and clay dust into fireclay, compress it and fire it in a furnace. Four single bricks make a block.
+        - "You need 33 blocks: 32 for the blast furnace and one for its controller. A macerator grinds a block of clay or bricks into four dust. The mortar gets only one."
+    A1100A:
+      quest_desc:
+        - Build a hollow tower three blocks wide, three deep and four high. The controller goes in the middle of one side, in the second layer.
+        - Each ingot takes two coal or charcoal and 90 seconds, but no power. Up to five wall blocks can be Primitive Blast Furnace Hatches if you want to automate it.
+    A1100B:
+      quest_desc:
+        - A vanilla Blast Furnace heats iron into Hot Iron Ingots. Hammer each one twice in the crafting grid to get wrought iron.
+        - The Primitive Blast Furnace turns wrought iron into steel in 40 seconds instead of 90.
+    A1100C:
+      quest_desc:
+        - Molds, LV casings and pistons all take steel. Keep the furnace running while you work on circuit boards.
+        - One coke replaces two coal and finishes sooner.
+    A1100D:
+      quest_desc:
+        - Twenty-five Coke Oven Bricks around an empty center, with the controller in the middle of one side. The controller takes four more.
+        - Press clay and sand in a Brick Wooden Form, smelt the result and join four pieces into a block. The oven bakes coal into coke and logs into charcoal. Its creosote preserves wood and can run a generator.
+    A1100E:
+      title: Brick kiln
+      quest_desc:
+        - Build it from Firebricks, Bricks and Stone Bricks. Items go in and out through steam buses.
+        - One coal turns eight fireclay dust straight into two Firebricks, and eight batches fire at once. Compressed Coke Clay becomes Coke Oven Bricks the same way.
+    A1100F:
+      title: Casting molds
+      quest_desc:
+        - Four steel plates, a hammer and a file make an Empty Mold. Craft it together with a hammer. The hammer's place in the grid decides the shape.
+        - Molds are never used up. In the alloy smelter, the ball mold shapes glass tubes and the plate mold shapes rubber sheets.
+    A1101B:
+      title: Glass and an extractor
+      quest_desc:
+        - A furnace no longer turns sand into glass. Grind sand and flint in the mortar and mix eight quartz sand with one flint dust. The alloy smelter melts the mix into glass with a block mold.
+        - The extractor takes one block of glass. It draws raw rubber out of Sticky Resin.
+    A11010:
+      title: Rubber and cables
+      quest_desc:
+        - Cut down a rubber tree. Its logs usually drop Sticky Resin. The extractor turns one resin into three raw rubber pulp, and the alloy smelter makes rubber from three of them and one sulfur dust.
+        - Red alloy is one copper and four redstone. Cut a red alloy plate into wire and wrap it in a rubber sheet.
+    A11011:
+      quest_desc:
+        - Two Bronze Drums, four bronze pipes, a Bricked Bronze Casing and two small bronze gears.
+        - It needs steam and about a minute of running to build a full vacuum. Once it stops, the vacuum leaks away twice as fast.
+    A11012:
+      quest_desc:
+        - Melt glass dust with the ball mold in the alloy smelter to get a Glass Tube. Add two steel bolts and three copper wires to make a Raw Vacuum Tube.
+        - Sneak and use the raw tube on a pump that has reached its vacuum. The finished tube pops out on top.
+    A11013:
+      title: Circuit board
+      quest_desc:
+        - Compress Wood Pulp into a Wood Plank, coat it with two Sticky Resin and lay eight copper wires on it.
+        - Two resistors take two Sticky Resin, two paper, two copper wires and one coal or charcoal dust.
+    A11014:
+      quest_desc:
+        - Two resistors, two vacuum tubes, a steel plate and three red alloy cables on a printed board.
+        - Nearly every LV machine takes two, so make a batch. The next chapter starts here.
+    A11015:
+      quest_desc:
+        - Eight wrought iron plates make the casing. Two pressed Wood Planks, one more wrought iron plate and two red alloy cables finish the hull.
+        - ULV machines work at 8 EU/t. You can skip them, but they take over a lot of hand work before your first turbine.
+    A11017:
+      title: ULV parts
+      quest_desc:
+        - A copper plate and two hammers make the curved plates for the motor. An iron rod and four redstone make its magnet.
+        - "The robot arm takes the most work: two motors, a piston and a vacuum tube."
+    A11016:
+      quest_desc:
+        - It gives 8 EU/t from furnace fuel, lava or creosote, enough for one ULV machine. Fuel burns away quickly.
+        - Lava and creosote must come through a pipe. The generator does not take buckets.
+    A11018:
+      quest_desc:
+        - Place it next to a running vacuum pump and pick circuit 1 with the button at the left of its window. Picking a circuit costs no item.
+        - It then makes two vacuum tubes from one Glass Tube, one steel bolt and two copper wires.
+    A11019:
+      quest_desc:
+        - Four vacuum tubes, four wrought iron plates and a Bronze Crate. It holds one kind of item in bulk, such as cobblestone, clay or coal.
+    A1101A:
+      quest_desc:
+        - Use it on a multiblock controller to load the structure. Then sneak and use it there again, and it builds the structure with blocks from your inventory.
+        - Use it in the air to change the options of the loaded structure. It takes a glass pane, four wrought iron plates, a book and a red alloy wire.

@@ -1,0 +1,582 @@
+# SPDX-License-Identifier: MIT
+# GTOCEuM Core's own English texts. Texts from GTOCore belong in ../../gto/en_us/core.yaml.
+
+# gen_lang.py fills in GTOCore's name of each technology.
+_templates:
+  research_requirement: Requires research in {name}
+
+block:
+  gtoceum_core:
+    mana_to_source_converter: Mana-to-Source Converter
+    ancient_return_anchor: Return to the Overworld
+    cryo_fuel: Cryogenic Rocket Fuel
+    ev_me_eu_output: EV ME EU Output Interface
+    hv_me_eu_output: HV ME EU Output Interface
+    iv_me_eu_output: IV ME EU Output Interface
+    luv_me_eu_output: LuV ME EU Output Interface
+    lv_me_eu_output: LV ME EU Output Interface
+    max_me_eu_output: MAX ME EU Output Interface
+    me_grid_supply: ME Grid Power Supply
+    me_teleportation_endpoint: ME Teleportation Endpoint
+    me_wireless_access_control: ME Wireless Access Control
+    mv_me_eu_output: MV ME EU Output Interface
+    opv_me_eu_output: OpV ME EU Output Interface
+    uev_me_eu_output: UEV ME EU Output Interface
+    uhv_me_eu_output: UHV ME EU Output Interface
+    uiv_me_eu_output: UIV ME EU Output Interface
+    uv_me_eu_output: UV ME EU Output Interface
+    uxv_me_eu_output: UXV ME EU Output Interface
+    wireless_dimension_repeater: ME Energy Monitor
+    wireless_energy_interface: ME EU Input Interface
+    wireless_energy_substation: ME Energy Storage Array
+    zpm_me_eu_output: ZPM ME EU Output Interface
+    lv_source_input_hatch: LV Source Input Hatch
+    mv_source_input_hatch: MV Source Input Hatch
+    hv_source_input_hatch: HV Source Input Hatch
+    ev_source_input_hatch: EV Source Input Hatch
+    iv_source_input_hatch: IV Source Input Hatch
+    luv_source_input_hatch: LuV Source Input Hatch
+    zpm_source_input_hatch: ZPM Source Input Hatch
+    uv_source_input_hatch: UV Source Input Hatch
+    uhv_source_input_hatch: UHV Source Input Hatch
+    uev_source_input_hatch: UEV Source Input Hatch
+    uiv_source_input_hatch: UIV Source Input Hatch
+    uxv_source_input_hatch: UXV Source Input Hatch
+    opv_source_input_hatch: OpV Source Input Hatch
+    lv_source_output_hatch: LV Source Output Hatch
+    mv_source_output_hatch: MV Source Output Hatch
+    hv_source_output_hatch: HV Source Output Hatch
+    ev_source_output_hatch: EV Source Output Hatch
+    iv_source_output_hatch: IV Source Output Hatch
+    luv_source_output_hatch: LuV Source Output Hatch
+    zpm_source_output_hatch: ZPM Source Output Hatch
+    uv_source_output_hatch: UV Source Output Hatch
+    uhv_source_output_hatch: UHV Source Output Hatch
+    uev_source_output_hatch: UEV Source Output Hatch
+    uiv_source_output_hatch: UIV Source Output Hatch
+    uxv_source_output_hatch: UXV Source Output Hatch
+    opv_source_output_hatch: OpV Source Output Hatch
+
+fluid:
+  gtoceum_core:
+    cryo_fuel: Cryogenic Rocket Fuel
+
+ftbquests:
+  task:
+    gtoceum_core:
+      scheduled:
+        _value: Repeat timer
+        interval_seconds: Interval in seconds
+        in_game_time: Count time while the world runs
+        fixed_boundary: Reset at the next interval boundary
+        game: Wait %s seconds of world time
+        wall: Wait %s real seconds
+        game_fixed: Every %s seconds of world time
+        wall_fixed: Every %s real seconds
+      mod:
+        _value: Installed mod
+        mod_id: Required mod ID
+        requires: Requires %s
+      difficulty:
+        _value: Pack preset
+        preset: Required preset
+        normal: Normal preset
+        any: Any preset
+        easy: Easy preset
+        expert: Expert preset
+      research: Research technology
+
+gtoceum_core:
+  tip:
+    source: "From: %s"
+    laser: Accepts Laser Hatches
+    only_laser: Accepts only Laser Hatches for energy
+    cross_recipe: Runs several different recipes at once
+    stat:
+      parallel: "Parallels: %s"
+      pattern_slots: "Pattern slots: %s"
+      recipe_type: "Recipe types: %s"
+      energy_capacity: "Energy capacity: %s"
+      voltage: "Voltage: %s"
+      time_multiplier: "Duration multiplier: %s"
+      multiplier: "Multiplier: %s"
+      main_function: "Function: %s"
+      capacity: "Capacity: %s"
+  mana_pool:
+    capacity: Holds %s mana in a 3×3 block
+    merging: Aligned pools of the same kind merge
+  alfheim:
+    needs_mead: Drink the Mead of Kvasir before you enter Alfheim
+    needs_relics: "Carry all twelve relics the first time you enter Alfheim. Missing: %s"
+    gate:
+      off: The gate is switched off
+      wrong_world: The gate opens only in the Overworld
+      disabled: The server has turned off Alfheim
+      no_frame: The gate needs a finished portal frame around this machine
+      no_mana: The gate has %s of the %s mana it needs to open
+      open: The gate is open and has %s mana
+  magic:
+    mana_to_source_converter: Converts Botania mana to Ars Source 1:1 and outputs Source from the front
+    mana_input_hatch: Receives Botania mana for multiblock recipes
+    mana_output_hatch: Sends multiblock recipe mana to Botania
+    mana_extract_hatch: Pulls up to %s mana per tick from the mana pool, Source Jar or other mana store in front of it
+    super_mana_tank:
+      0: Stores any amount of mana and keeps it when broken
+      1: Takes Botania mana and Ars Source, and fills mana and Source users next to it
+    stored_mana: "Stored mana: %s"
+    me_mana_interface:
+      0: Stores any amount of mana for an ME network, which uses it as both mana and Source
+      1: Takes Botania mana and Ars Source, and fills mana and Source users next to it
+      priority: Storage priority
+    mana_station: Runs on Botania mana instead of energy and does not overclock
+    elven_portal:
+      0: Trades with the elves for the mana a portal takes. Batches above one stack need the Elf Exchange
+      1: In place of the Elven Gateway Core in its frame, opens a gate to Alfheim for 200,000 mana and 500 mana each tick
+      2: Also draws on Mana Pools under Natura Pylons within 5 blocks. Sneak and use an empty hand to check the gate
+    mana_generator: Converts 1 EU into 1 mana
+    primitive_magic_energy: Converts 1 mana into 1 EU while enabled with an End Crystal above
+  gems:
+    sample: Gem type (optional)
+    any: Any purity
+    exclude: Exclude matches
+  jei:
+    research: Technology research
+    tree: View team research
+    scan: Sample
+    carrier: Carrier
+    unlocks: Unlocks
+    discount: Scan once for a research discount
+    record: Blank carrier for recording assembly recipes
+    gated: Research unlocks production of this resource
+    work: "%s → %s CWU after scanning"
+    needs: "%s prerequisites • %s point types"
+    parameters: Process details (%s)
+    discovery: Discover %s • +%s interstellar engineering
+    once: One discovery per team. Returns the blank chip.
+    survey: Survey %s • Drive tier %s
+    reader: Read the returned chip in a scanner to unlock travel.
+    travel: Additional flight equipment • %s
+  jade:
+    block_properties: Hardness %s • Blast resistance %s
+    unbreakable: Unbreakable
+    stock: ME stock %s
+    stock_fluid: ME stock %s mB
+    nodes: ME grid • %s nodes
+    mounts: "%s storage mounts • %s changes in 30 s"
+    timing: ME devices %s µs/t
+    ambient: Ambient
+    temperature: Temperature %s K
+    temperature_limit: Temperature %s / %s K
+    coil: Coil heat capacity %s K
+    amplifier: Power amplifier ×%s
+    accelerator: Base recipe duration %s%%
+    grid: ME grid • %s nodes • %s storage arrays
+    stored: Stored %s / %s EU
+    flow: Last 20 ticks • In %s EU • Out %s EU
+    requested: Output requested %s EU over 20 ticks
+  insulation: Each piece reduces GregTech heat damage by 25% and machine heat wave damage by 15%. Protection costs durability.
+  utilities:
+    air_vent: Collects 200 mB of local air each second while this face is unobstructed.
+    heat_interface: Connect this face to a heater or heat pipe. Capacity increases with machine tier.
+    heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
+    steam_pump: Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank.
+    grass_harvester: Use on grass, ferns or seagrass to harvest seeds and occasional vegetables.
+  charger:
+    enabled: ME charging covers enabled. Sneak-use with an empty hand to retrieve the field generator.
+    tooltip: Charges nearby teammates’ gear. Install an HV field generator and connect the controller to ME for covers.
+    cover: Face an ME cable on the same network as an upgraded HV charger to charge items in this machine.
+  drawer:
+    status: Items %s/%s types × %s each. Fluids %s/%s types × %s mB each.
+  trading:
+    boost: Station boost
+    hint: Choose a trade number under each villager. Set 0 to stop and unlock. Bottom left upgrades trade limits with field generators.
+  timer:
+    interval: Off time (ticks)
+    duration: Pulse (ticks)
+    strength: Strength
+    control: 0 Always 1 On 2 Off
+    resume: Resume 0 No 1 Yes
+  monitor:
+    busy: Sampling tick time for two seconds…
+    disconnected: Connect an ME device to the back of the monitor.
+    grid: ME device callbacks averaged %s µs per server tick.
+    count: Measured %s nearby machines. Showing up to eight slowest.
+    entry: "%s at %s averaged %s µs/t."
+  station:
+    busy: Someone else is using this crafting station.
+  endpoint:
+    title: ME destinations
+    route: "%s · %s EU"
+    charging: Charging %s / %s EU · Close to cancel
+    empty: No connected team endpoints. Check ME power and loaded chunks.
+    offline: Endpoint disconnected or access changed.
+    blocked: Landing blocked. Leave two clear blocks above the endpoint.
+    busy: Another traveler is charging this endpoint.
+    survey: Your team must survey this planet first.
+    hazard: Unsafe destination. Check your suit, oxygen and environmental protection.
+  upgrade:
+    amplifier: Up to %s× speed at proportionally higher EU/t. One per electric machine.
+    levels: Requires level 10. Each use spends up to 30,970 XP.
+    result: Duration %s%% • EU/t %s%%
+  slaughter:
+    filter: Skip drops with custom data
+    all: Keep all drops
+  platform:
+    running: Building %s. Use to pause or resume. Sneak-use to cancel.
+    status: "%s by %s • Standard %s/%s • Extended %s/%s • Special %s/%s"
+    blocked: Paused at %s. Clear the obstruction or check permissions, then use to resume.
+    finished: Platform complete
+  me_link:
+    cleared: Link cleared
+    recorded: Link recorded. Use the configurator on another ME connector.
+    joined: Joined the ME link
+    denied: Check the anchor, ownership and loaded chunks
+  factory:
+    threshold: Target stock (0 disables)
+  ae:
+    mana: Mana
+    array: Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses.
+    batch: Encode one copy for each visible provider
+    catalyst: Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.
+    cpu: "%s bytes per job · %s patterns per step · %s threads · %s busy"
+    denied: You do not have permission to use this network.
+    disk: Disk usage %s / %s bytes. Sneak-use with an empty hand to eject.
+    encode: Switch to pattern encoding
+    excluded: Excluded %s from wildcard patterns
+    exclusions: Excluded materials %s
+    included: Allowed %s in wildcard patterns
+    tags:
+      open: Browse tags. Carry an item or a filled container to narrow the list.
+      title: Item and fluid tags
+      search: Filter tags
+      allow: Allow
+      deny: Deny
+      hint: Click to add · Shift to replace · Ctrl to copy
+      limit: This filter would exceed 1,024 characters.
+      empty: No matching tags
+    preferences:
+      empty: No matching rows
+      preferred: First key wins
+      help: Drag from JEI or click with an item. Right-click a container for its fluid. Click with an empty cursor to clear.
+      mixed: Items and fluids cannot replace each other. Move them to separate rows.
+      conflict: Another row on this network already maps an input to a different key. The earlier rule wins.
+    detector:
+      offline: Connect a powered ME network and check your team access.
+      check: Scan now · Last scan completed %s tasks
+      consume_off: One-time quests · Click to start spending ME stock
+      consume_on: One-time quests · Spending enabled. Click to stop
+      repeat_off: Repeatable quests · Click to start spending ME stock
+      repeat_on: Repeatable quests · Spending enabled. Click to stop
+    card_limit: Shares the speed card limit. Sneak-use to replace the lowest tier.
+    interface_page: ME Interface page %s/4
+    manage: Manage patterns on this network
+    marked: "%s destinations · %s (%s)"
+    next: Select the next pattern provider
+    next_page: Next Universal Terminal page
+    no_landing: The destination needs solid ground and two clear blocks above it.
+    no_orders: No additional craftable materials needed
+    no_provider: No available pattern provider
+    order: Order missing inputs from this pattern
+    order_missing: Check missing materials and request craftable ones
+    private: Only the owner has wireless access. Sneak-use to share with your team.
+    provider: Provider %s / %s · %s
+    reactor: In the Overworld, surround the core with four steel blocks and place diamond blocks at the four corners.
+    routes: "%s destinations. Sneak-use with an empty hand to take the marker."
+    send: Encode and send to the selected provider
+    sent: Delivered %s patterns
+    storm: A solar storm is blocking this connection.
+    structure: Place one CPU interface, tiered glass and a bank of crafting storage cores against the controller. A parallel hatch is optional.
+    team: Wireless access is shared with your team. Sneak-use to stop sharing.
+    unavailable: "%s × %s cannot be ordered automatically"
+    wildcard: Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes.
+    requestable: Autocrafts resources that the network runs short of
+    pattern_slots: "%s pattern slots"
+    marks:
+      items: Items
+      fluids: Fluids
+    tag_filter:
+      _value: Tag filter
+      white: Allowed tags
+      black: Excluded tags
+      amount: Amount to keep in each slot
+      syntax: Combine tags with & | ^ ! and parentheses. * matches any text.
+      input: Keeps matching resources in its slots
+      stock: Uses matching resources directly from the network
+    muffler:
+      _value: Sends recovered items to the network. The front may be blocked.
+      chance: "Recovery chance: %s%%"
+      slot: Muffler hatch of LuV or higher. It sets the recovery tier.
+      cores: 4 to 16 Integrated Control Cores of the muffler's tier raise the recovery chance
+    infinite_provider:
+      _value: Supplies the network with the resources of 18 infinity cells and takes any amount of them back
+      on: Supplied
+      off: Not supplied
+    replacer:
+      busy: The network cannot take back the ingredients in this pattern buffer.
+      storage: Sneak-use on a storage access hatch to replace it. The drive and its contents stay.
+      patterns: Sneak-use on a smaller ME pattern buffer to replace it. Patterns, shared items and proxies stay.
+  condition:
+    galaxy: Requires %s
+  crafted_energy_cell: Creative Energy Cell (Inert)
+  drone:
+    launch: Maintenance drone deployed within %s blocks
+    recall: Maintenance drone recalled
+  forge:
+    uruium: Stellar forging requires Uruium coils
+  grid:
+    no_access: Aim at an active ME machine you have permission to inspect.
+    facility_hint: Shift + right-click to toggle the map pin
+    pinned: Pinned %s • %s [%s]
+    unpinned: Unpinned %s • %s [%s]
+    map: World map
+    array: ME storage array
+    pin: Pin
+    unpin: Unpin
+    count: Arrays %s    Page %s / %s
+    empty: No active storage arrays. Look at a connected ME power port.
+    flow: ME grid · last 20 ticks    In %s EU    Out %s EU
+  gui:
+    flux:
+      average: Report the average hatch flux
+      minimum: Report the lowest hatch flux
+    gravity_hatch:
+      strong_gravity:
+        disabled: "Gravity: Zero (0)"
+        enabled: "Gravity: Strong (100)"
+    output_priority:
+      _value: Multiblock Output Priority
+      desc: Higher values receive multiblock outputs first
+  heat:
+    below: Thermal contact below %s K
+    minimum: Thermal contact or coil at least %s K
+  line:
+    center: Encapsulator address saved
+    connected: Execution module connected
+    recorded: Recorded %s
+    unavailable: Check the team, active recipe, structure and data stick
+  machine:
+    stellar_forge:
+      tooltip: "Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
+    elf_exchange:
+      tooltip:
+        0: Trades with the elves in bulk. Takes a Parallel Hatch. Does not overclock
+        1: In the Nether with a circuit set, barters one Gold Ingot at a time with piglins for 10 mana/t
+        2: Circuit 2 turns away gear, potions and books, but still pays for them
+      needs_gold: Needs Gold Ingots and 10 mana/t to barter
+    mana_greenhouse:
+      tooltip: Runs Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches speed it up at the same total cost
+      rate: Needs %s mana per tick; the mana hatches are rated for %s
+    mana_garden:
+      tooltip:
+        0: Feeds generating flowers for 8 times their native mana, at 120 EU/t
+        1: Takes a Parallel Hatch. Does not overclock
+    mana_distributor:
+      tooltip: Supplies mana to the nearest %s mana hatches and stations within %s blocks
+    celestial_condenser:
+      tooltip:
+        0: Gathers sunlight by day, moonlight by night and void flux in the End. It needs a clear sky above
+        1: Gathers twice as fast in Alfheim
+        2: In orbit it gathers starlight, four times as fast
+      short:
+        solaris: "Not enough sunlight: %s / %s"
+        lunara: "Not enough moonlight: %s / %s"
+        voidflux: "Not enough void flux: %s / %s"
+        stellarm: "Not enough starlight: %s / %s"
+        any: "Not enough light of any kind: %s / %s"
+      held:
+        solaris: "Sunlight: %s"
+        lunara: "Moonlight: %s"
+        voidflux: "Void flux: %s"
+        stellarm: "Starlight: %s"
+        any: "Light of any kind: %s"
+    celestial_spire:
+      tooltip:
+        0: Gathers light 100 times as fast as a Celestial Condenser, and runs its recipes as many times at once as the light allows
+        1: It needs no clear sky. Starlight reaches it only in orbit
+        2: "Sneak and right click with an empty hand to change the overclock: each level gathers 32 times as much for 16 times the mana"
+        3: The overclock switches off when the mana runs short
+      overclock: "Overclock %s: gathers ×%s for %s mana every half second"
+  miner:
+    fluid:
+      0: Ignore fluid sources
+      1: Collect fluid sources
+      2: Void fluid sources
+    range:
+      shown: Mining area shown
+      hidden: Mining area hidden
+  transport:
+    charge: "Transport charge: %s / %s EU"
+    local_only: This command only works within your current dimension. Use /home to return to your own saved home.
+  mirror:
+    recorded: Hatch location recorded
+    connected: Mirror hatch connected
+    denied: Select a loaded hatch owned by your team in this dimension
+  steam:
+    engraving: "Circuit: %s (%s/16), output ×%s"
+  research:
+    bank_template: Record on %s. Connect a powered data bank with an optical cable.
+    capacity: Research data %s / %s bytes
+    local_template: Record on %s. Use a data access hatch or a powered data bank.
+  restricted_machine: Requires %s
+  space:
+    cable: Requires UV power, %s nanotube spools and a surface with an orbit
+    cooler: "%s cooling   up to %s mB/t of HPCA coolant   %s EU/t"
+    discovered: "%s (tier %s) — discovered"
+    drive: Requires a tier %s or higher rocket drive
+    dyson_access: Requires exclusive use of this galaxy's Dyson sphere
+    dyson_distance: "   Distance %s   %s ticks per launch   %s CWU/t"
+    dyson_status: "%s   %s/%s launches   %s%% damage   %s EU/t"
+    foreign: This station belongs to another team
+    gas: Circuit %s — %s mB of %s
+    hazard_help: Wear a sealed suit. Saturn Ring needs powered NanoMuscle or QuarkTech chest armor. The Solar Surface and its orbit require powered QuarkTech.
+    hazard_ring: Ring radiation! Seal your suit and power a NanoMuscle or QuarkTech chestplate (512 EU/s).
+    hazard_solar: Solar exposure! Seal your suit and power a QuarkTech chestplate (2,048 EU/s).
+    hazard_temperature: Extreme temperature! Seal your suit or enter a pressurized room.
+    lift: Requires a running elevator with a tier %s power module or better
+    mana_pool: Place a Mana Pool with free space two blocks below the controller
+    map: Star map
+    map_crew: Installed drive  T%s
+    map_equipped: Drive and modules ready
+    map_home: Home world
+    map_launch: Scan satellite, blank chip and 16,000 mB of %s. Scan the returned chip.
+    map_no_quests: See /gto_research tree for prerequisites.
+    map_power: Full sphere  %s CWU/t
+    map_progression: Space research
+    map_radius: Star distance  %s AU
+    map_research_complete: ✓ %s
+    map_research_pending: ○ %s
+    map_ring: Sealed suit + NanoMuscle or QuarkTech chest (512 EU/s)
+    map_seal: Carry a sealed suit and oxygen.
+    map_solar_suit: Sealed suit + QuarkTech chest (2,048 EU/s)
+    map_survey: Survey circuit %s  ·  T%s drive
+    map_team: Team surveys  %s / %s
+    module: Requires %s
+    no_collection: No collection recipe for this drone and circuit
+    no_gas: No orbital gas recipes
+    no_link: Check team ownership, power, matching X/Z coordinates and landing clearance
+    no_ores: No ore veins in this dimension
+    probe_sky: Requires a clear 9×9 sky above the receiver in orbit
+    processor: "%s CWU/t   %s to %s EU/t   %s cooling required"
+    station: Modules %s/%s · Environment %s · Dock %s · Ready %s
+    storage_backlog: Waiting for ME storage to accept the previous ore batch
+    survey: "%s (tier %s) — survey circuit %s"
+    survey_help: Use a scan satellite, blank chip, matching drive and fuel in the Satellite Control Center. Scan the chip in your team's scanner, then fit the drive to your rocket.
+    unknown: "%s (tier %s) — undiscovered"
+    workspace: Requires an adjacent docking module on a powered orbital station
+  tree:
+    templates: Templates
+    find_template: Search by output, recipe ID or technology
+    template_locked: Locked
+    record_now: Record
+    export_help: Look at your team's Recipe Exporter with a blank carrier inside, or hold one blank carrier while facing its formed data center.
+    parent: Requires %s
+    parents_pending: Complete the highlighted prerequisites
+    points_pending: Submit missing research points
+    work: Base work %s CWU · after scanning %s CWU
+    record: Record this recipe on %s, then insert it into a data hatch
+    command: Open /gto_research tree %s for team progress
+    search: Search name or ID
+    no_match: No matches
+    compute_pending: Can compute now. Points still needed.
+    all: All technologies
+    cancel: Cancel job
+    carrier: Carrier %s
+    details: Details and recipes
+    done: Unlocked
+    locked: Requirements pending
+    no_center: No team data center
+    ready: Available
+    refresh: Refresh
+    scan: Scan for discount %s
+    scanned: Scanned %s
+    start: Start
+    title: Research
+  wireless:
+    channel: Wireless channel %s
+
+item:
+  gtoceum_core:
+    cryo_fuel_bucket: Cryogenic Rocket Fuel Bucket
+    debris_deflector: Debris Deflector
+    frozen_pearl: Frozen Pearl
+    greytech_terminal: GreyTech™ Standard Issue Crafting Terminal
+    mana_p2p_tunnel: Mana P2P Tunnel
+    mana_storage_cell_1k: 1K Mana Storage Cell
+    mana_storage_cell_4k: 4K Mana Storage Cell
+    mana_storage_cell_16k: 16K Mana Storage Cell
+    mana_storage_cell_64k: 64K Mana Storage Cell
+    mana_storage_cell_256k: 256K Mana Storage Cell
+    mogler_sample: Mogler Sample
+    cell_pickup_card: Portable Cell Pickup Card
+    cell_magnet_card: Portable Cell Magnet Card
+    cell_restock_card: Portable Cell Restock Card
+    cell_deposit_card: Portable Cell Deposit Card
+    pygro_brute_sample: Pygro Brute Sample
+    pygro_sample: Pygro Sample
+    reinforced_echo_shard: Reinforced Echo Shard
+    rocket_drive_1: Rocket Drive (Tier 1)
+    rocket_drive_2: Rocket Drive (Tier 2)
+    rocket_drive_3: Rocket Drive (Tier 3)
+    rocket_drive_4: Rocket Drive (Tier 4)
+    rocket_drive_5: Rocket Drive (Tier 5)
+    rocket_drive_6: Rocket Drive (Tier 6)
+    rocket_drive_7: Rocket Drive (Tier 7)
+    rocket_drive_8: Interstellar Drive (Tier 8)
+    sulfur_creeper_sample: Sulfur Creeper Sample
+    thermal_radiation_shield: Thermal and Radiation Shield
+
+key:
+  ae2:
+    gto_cell_deposit: Deposit matching items into portable cells
+
+recipe_type:
+  gtoceum_core:
+    encapsulated_job: Packaged production line
+    extraction_job: Resource extraction
+
+advancement:
+  gtoceum_core:
+    issue:
+      warranty_void:
+        title: Warranty Void
+        description: Install an aftermarket portable cell in your standard issue terminal. GreyTech™ has logged the incident.
+      workbench:
+        title: GreyTech™ Standard Issue
+        description: Get a crafting table to receive a crafting terminal and a portable item cell. Install cells in the five slots on the right.
+      leather:
+        title: Extra pockets
+        description: Carry four leather in one stack to receive another item cell.
+      bronze:
+        title: Bronze Age supplies
+        description: Obtain a bronze ingot to receive an item cell.
+      steam:
+        title: Steam logistics
+        description: Obtain a low-pressure steam machine or boiler to receive a portable fluid cell.
+      multiblock:
+        title: Construction supplies
+        description: Obtain a brick kiln or primitive blast furnace controller to receive an item cell.
+
+config:
+  jade:
+    plugin_gtoceum_core:
+      block_properties: Block hardness and blast resistance
+      wireless_stock: ME stock through a wireless terminal
+      network_diagnostics: ME storage mounts and device timing
+      machine_readings: Odyssey machine and ME power readings
+
+apothic_attributes:
+  subtitle:
+    dodge: Attack dodged
+
+affix:
+  gtoceum_core:ultimine:
+    _value: Far-reaching
+    suffix: of the Deep Cut
+    desc: Increases the Ultimine block limit by %s%%, up to the server limit.
+  gtoceum_core:fluid:
+    _value: Dowsing
+    suffix: of the Reservoir
+    desc: Mining ore restores %s operations to this chunk's bedrock fluid deposit, up to %s%% capacity.
+  gtoceum_core:ore:
+    suffix: of the Deep Vein
+    desc: Mining ore restores %s operations to this chunk's bedrock ore deposit, up to %s%% capacity.

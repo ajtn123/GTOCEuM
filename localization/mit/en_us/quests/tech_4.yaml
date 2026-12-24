@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  tech_4:
+    title: "Tech IV: High voltage"
+    A41001:
+      quest_desc:
+        - Two stainless steel rods, a magnetic steel rod, four 2x electrum wires and two 2x silver cables.
+        - One amp of HV carries 512 EU/t. From here on, most of your power goes into the blast furnace and the freezer.
+    A41003:
+      title: HV components
+      quest_desc:
+        - Stainless steel replaces aluminium, gold cable replaces copper, and the arm takes a microprocessor assembly.
+        - Hulls, motors and cables go fast at this tier. Set up a line for stainless steel dust and let it run.
+    A41002:
+      quest_desc:
+        - It burns diesel or light fuel for 512 EU/t. Steam still works, but an HV steam turbine drinks 20,480 mB a second.
+        - Keep a few batteries in a buffer beside it. Furnaces and freezers start together more often than you expect.
+    A41004:
+      title: Eyes and voices
+      quest_desc:
+        - Both take an ender eye, chromium rods and HV circuits. The sensor adds four stainless steel plates.
+        - Hunt endermen before you need them in numbers. Wireless terminals, scanners and satellites all start here.
+    A41005:
+      quest_desc:
+        - Two robot arms, two conveyors and two HV circuits. With 480 EU/t it makes surface-mounted parts and the pieces of an ME crafting system.
+    A41006:
+      quest_desc:
+        - On circuit 1, a reactor joins 1,000 mB of ethylene and 2,000 mB of chlorine into vinyl chloride. Air turns that into liquid PVC without any heater.
+        - Aluminium cable needs a thin PVC sheet, and so does everything that runs on EV.
+    A41007:
+      title: A room without dust
+      quest_desc:
+        - The smallest cleanroom is 5 by 5 by 5 blocks. Walls and floor are plascrete or cleanroom glass. The ceiling is a plascrete edge around eight filter casings, with the controller in the middle.
+        - It uses 30 EU/t while it cleans and 4 afterward. Send power, items and fluids through machine hulls in the walls. Generators and mufflers do not belong inside.
+    A41008:
+      title: HV energy hatches
+      quest_desc:
+        - Dye any glass lens orange in a chemical bath to draw low power chips, then cut them in the cleanroom. The coil is fine black steel wire.
+        - Each hatch also takes 1,000 mB of liquid sodium potassium. A pair of HV hatches lets a multiblock run EV recipes of up to 1,920 EU/t.
+    A41009:
+      quest_desc:
+        - Put a circuit assembler into the cleanroom. Two microprocessor assemblies, four diodes, four memory chips, fine electrum wire and blue alloy bolts make one supercomputer.
+        - This is an EV circuit. The freezer takes three, the distillation tower four.
+    A4100A:
+      title: Surface-mounted parts
+      quest_desc:
+        - One craft gives 12 to 32 parts instead of a handful, and circuits accept them in place of the old ones.
+        - The assembler needs 480 EU/t. Resistors take fine electrum wire, transistors gallium foil. Capacitors use thin PVC sheets from the next plastic you make.
+    A4101C:
+      title: Superconductors
+      quest_desc:
+        - Field generators are wound with superconducting wire. Smelt a mix of manganese and phosphorus dust and draw the superconductor base on circuit 5 in a wiremill. An assembler turns 16 of them into wire with 1,000 mB of high pressure nitrogen.
+        - The gas compressor makes that nitrogen. It is a multiblock of steel and heatproof casings with invar frames. Every tier has a superconductor of its own.
+    A4100B:
+      quest_desc:
+        - The furnace melts 64 silicon dust, eight phosphorus dust and two small piles of gallium arsenide under 8,000 mB of nitrogen. That takes ten minutes at 480 EU/t.
+        - Cut it in the cleanroom into 32 wafers. The laser engraver turns each one into four finished wafers, where plain silicon gives one.
+    A4100C:
+      title: A tougher plastic
+      quest_desc:
+        - Methane and 6,000 mB of chlorine make chloroform on circuit 1. In an HV reactor two parts of chloroform and four of hydrofluoric acid make tetrafluoroethylene, and oxygen turns every 144 mB of that into 216 mB of plastic.
+        - Fluorine comes from electrolyzed lepidolite. PTFE pipes carry acids that would eat steel.
+    A4100D:
+      quest_desc:
+        - Every reactor recipe runs here too, and it overclocks without waste. The cube needs one heating coil next to its PTFE pipe core.
+        - Add 100 mB of titanium tetrachloride, and 2,160 mB of ethylene become 30 ingots of polyethylene instead of 15.
+    A4100E:
+      quest_desc:
+        - Titanium and every harder metal leaves the furnace too hot to touch. The freezer cools an ingot in a few seconds at 480 EU/t, so give it two energy hatches or an HV one.
+    A4101B:
+      quest_desc:
+        - Diodes need fine platinum wire. Dissolve purified cooperite or bornite ore in nitric acid for platinum group sludge, then refine the sludge.
+        - Platinum leaves the blast furnace hot, so the freezer comes first.
+    A4100F:
+      quest_desc:
+        - It separates every fraction of oil or fermented biomass in one pass, with one output hatch on each layer. The first fluid of a recipe leaves at the bottom layer above the base.
+        - Build it as tall as the recipe with the most fluids needs.
+    A41010:
+      quest_desc:
+        - Smelt five ilmenite dust with a carbon dust for three rutile. A reactor turns rutile, two carbon and 4,000 mB of chlorine into titanium tetrachloride.
+        - In a furnace with kanthal coils, two magnesium dust and 1,000 mB of the tetrachloride give a hot titanium ingot. Electrolyze the magnesium chloride to get magnesium and chlorine back.
+    A41011:
+      quest_desc:
+        - Two maintenance hatches, two HV robot arms, four HV circuits and a hull. It keeps a multiblock in repair by itself.
+        - Start with the furnace and the freezer, which run the most.
+    A41012:
+      title: Crafting on demand
+      quest_desc:
+        - Encode a recipe on a blank pattern, put it into the provider and set the provider against a machine or a molecular assembler. Crafting storage lets the network plan the job.
+        - Blank patterns take 1,920 EU/t in an EV assembler. At 480 EU/t, three manasteel plates make one in the HV assembler, if you have started on magic.
+    A41013:
+      title: Wireless access
+      quest_desc:
+        - A wireless receiver takes a fluix pearl, an HV sensor, two EV circuits and two curved stainless steel plates. You need one for the access point and one for the terminal.
+        - Link the terminal in the access point, charge it and carry your storage with you.
+    A4101A:
+      title: Power over ME cable
+      quest_desc:
+        - Feed a generator into the ME EU Input Interface and its power travels along ME cable, without loss and across every bridge your network has. ME energy hatches and ME EU Output Interfaces take it out again.
+        - "The ME Energy Storage Array keeps a reserve. Build a tower with an odd width of 3 to 11 blocks: tower frames along the edges, tiered glass on the faces and the controller in the middle of the bottom front edge. One LV storage unit inside holds 9,216,000 EU."
+    A41014:
+      quest_desc:
+        - Connect two endpoints to the same network. Use one with an empty hand, pick the other from the list and wait for the charge.
+        - A trip costs 8 EU for each block of distance. The network must carry HV or better for it, so feed an HV generator into an ME EU Input Interface.
+    A41015:
+      quest_desc:
+        - Place it on your network and it checks your stock against your open item quests every five seconds.
+        - By default it only looks. The dye buttons in its window allow it to spend items, one for normal quests and one for repeatable quests.
+    A41016:
+      quest_desc:
+        - It scans the ground below for ores and pulls them out without digging tunnels. A GregTech item filter picks what it takes.
+        - An assembler builds it around an MV miner. Move it when the area runs dry. The HV version is faster and needs EV circuits.
+    A41017:
+      quest_desc:
+        - With a rotor holder, a turbine rotor and a dynamo hatch it makes 1,024 EU/t before the bonus of the rotor. A stronger rotor raises it further.
+        - It returns distilled water for your boilers. Keep the space in front of the rotor clear.
+    A41018:
+      quest_desc:
+        - Eight titanium plates make the casing. A ninth plate, two polyethylene sheets and two aluminium cables finish the hull.
+        - Extreme voltage is 2,048 V. Space is close now, and the first rocket is mostly titanium.
+    A41019:
+      quest_desc:
+        - Each run makes 16 motors, pumps or other parts of one kind from the materials of twelve. The circuit number picks the part.
+        - It only makes parts up to the tier of its 18 Component Assembly Line Casings, and the controller takes four LV ones. That is a large bill in field generators, so build it when you need parts by the stack.

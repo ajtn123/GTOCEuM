@@ -1,0 +1,951 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0
+# Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+# English texts from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main)
+# by GregTech Odyssey and GTOCore's contributors. GTOCEuM gave them keys of its own and changed the wording of many.
+# The license texts are in core/LICENSES/.
+
+# gen_lang.py replaces these words in the names of GTOCore's wireless machines.
+_templates:
+  wireless_replacements:
+    Wireless Energy: ME Energy
+    Wireless Dynamo: ME Dynamo
+
+block:
+  gtoceum_core:
+    pulse_machine_maintenance_pedestal: Pulse Machine Maintenance Pedestal
+    pulse_core: Pulse Core
+    mana_beam_assembler: Mana Beam Assembler
+    exp_obelisk: Experience Obelisk
+    village_trading_station: Village Trading Station
+    virtual_coin_miner: Virtual Coin Miner
+    lv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 1
+    mv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 2
+    hv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 3
+    ev_trading_station: Pan-Galactic Greg Technology Trading Station Tier 4
+    iv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 5
+    luv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 6
+    zpm_trading_station: Pan-Galactic Greg Technology Trading Station Tier 7
+    uv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 8
+    slot_machine: Slot Machine
+    wide_slot_machine: Wide Slot Machine
+    just_get_10_game_machine: Just Get UHV Game Machine
+    game_2048_machine: Circuit 2048 Game Machine
+    game_24_machine: 24 Game Machine
+    number_puzzle_machine: Number Puzzle Game Machine
+    klotski_machine: Klotski Game Machine
+    tetris_machine: Tetris Game Machine
+    slidey_machine: Turkish Blocks Game Machine
+    sudoku_machine: Sudoku Game Machine
+    sokoban_machine: Sokoban Game Machine
+    minesweeper_core: Minesweeper Core
+    minesweeper_display: Minesweeper Cell
+    minesweeper_frame: Minesweeper Frame
+    alchemy_cauldron: Alchemy Cauldron
+    industrial_altar: Industrial Altar
+    star_stone_1: Star Stone I
+    star_stone_2: Star Stone II
+    star_stone_3: Star Stone III
+    star_stone_4: Star Stone IV
+    star_stone_5: Star Stone V
+    star_stone_6: Star Stone VI
+    star_stone_7: Star Stone VII
+    star_stone_8: Star Stone VIII
+    star_stone_9: Star Stone IX
+    star_stone_10: Star Stone X
+    star_stone_11: Star Stone XI
+    star_stone_12: Star Stone XII
+    pure_daisy: Pure Daisy Station
+    mana_pool: Mana Pool Station
+    large_mana_pool: Large Mana Pool
+    laureril_mana_pool: Laureril Mana Pool
+    large_laureril_mana_pool: Laureril Large Mana Pool
+    fluix_mana_pool: Fluix Mana Pool
+    me_mana_interface: ME Mana Interface
+    creative_heat_source: Creative Heat Source
+    standard_laureril_source_jar: Laureril Source Jar
+    large_laureril_source_jar: Laureril Large Source Jar
+    petal_apothecary: Petal Apothecary Station
+    runic_altar: Runic Altar Station
+    terra_plate: Terrestrial Agglomeration Plate Station
+    pedestal: Pedestal Station
+    imbuement_chamber: Imbuement Chamber Station
+    enchanting_apparatus: Enchanting Apparatus Station
+    elven_portal: Elven Portal Station
+    elf_exchange: Elf Exchange
+    advanced_tesseract: Advanced Tesseract
+    ancient_reactor_core: Ancient Reactor Core
+    crafting_cpu_interface: Crafting CPU Interface
+    ev_drone_hatch: §5EV§r Drone Hatch
+    hv_drone_hatch: §6HV§r Drone Hatch
+    iv_drone_hatch: §9IV§r Drone Hatch
+    max_parallel_hatch: MAX Parallel Control Hatch
+    me_catalyst_pattern_buffer_v2: ME Catalyst Pattern Buffer
+    molecular_assembly_factory_pattern_hatch: Molecular Assembly Factory Pattern Hatch
+    molecular_assembly_factory_pull_pattern_hatch: Molecular Assembly Factory Pull Pattern Hatch
+    me_wireless_connection_machine: ME Wireless Connection Machine
+    me_craft_pattern_part_machine: ME Craft Pattern Hatch
+    me_disk_box: ME Disk Box
+    me_disk_storage: ME Disk Storage
+    me_interface_ii: ME Interface II
+    me_interface_iii: ME Interface III
+    me_interface_iv: ME Interface IV
+    me_interface_v: ME Interface V
+    me_storage_access_hatch: ME Storage Access Hatch
+    me_super_computer_core: ME Super Computer Core
+    me_wildcard_pattern_buffer_v2: ME Wildcard Pattern Buffer
+    infinite_resource_provider: Infinite Resource Provider
+    me_big_storage_access_hatch: ME Big Storage Access Hatch
+    me_configurable_storage_access_hatch: Configurable Storage Access Hatch
+    me_energy_access_hatch: ME Energy Access Hatch
+    me_energy_substation: ME Energy Substation
+    me_export_buffer_v2: ME Export Buffer
+    me_extend_pattern_buffer_ultra_v2: ME Extend Pattern Buffer Ultra
+    me_extend_pattern_buffer_v2: ME Extend Pattern Buffer
+    me_input_buffer_part_machine_v2: ME Pattern-Configurable Input Buffer
+    me_io_storage_access_hatch: ME IO Port Hatch
+    me_muffler_hatch_v2: ME Muffler Hatch
+    me_requestable_input_bus_machine_v2: ME Requestable Input Bus
+    me_requestable_input_hatch_machine_v2: ME Requestable Input Hatch
+    me_tag_filter_input_bus_v2: ME Tag Filter Input Bus
+    me_tag_filter_input_hatch_v2: ME Tag Filter Input Hatch
+    me_tag_filter_stock_bus_v2: ME Tag Filter Stock Bus
+    me_tag_filter_stock_hatch_v2: ME Tag Filter Stock Hatch
+    me_void_box: ME Void Box
+    quest_ae_detector: ME Quest Detector
+    mega_se_assembler: Mega Space Elevator Assembler
+    mega_se_assembly_line: Mega Space Elevator Assembly Line
+    mega_se_mining: Mega Space Elevator Mining
+    opv_parallel_hatch: OpV Parallel Control Hatch
+    road_of_heaven: Road Of Heaven
+    stellar_computing_components: Stellar Computing Components
+    stellar_cooling_components: Stellar Cooling Components
+    t1_crafting_storage_core: T1 Crafting Storage Core
+    t1_me_storage_core: T1 ME Storage Core
+    t2_crafting_storage_core: T2 Crafting Storage Core
+    t2_me_storage_core: T2 ME Storage Core
+    t3_crafting_storage_core: T3 Crafting Storage Core
+    t3_me_storage_core: T3 ME Storage Core
+    t4_crafting_storage_core: T4 Crafting Storage Core
+    t4_me_storage_core: T4 ME Storage Core
+    t5_crafting_storage_core: T5 Crafting Storage Core
+    t5_me_storage_core: T5 ME Storage Core
+    uev_parallel_hatch: UEV Parallel Control Hatch
+    uhv_parallel_hatch: UHV Parallel Control Hatch
+    uiv_parallel_hatch: UIV Parallel Control Hatch
+    uxv_parallel_hatch: UXV Parallel Control Hatch
+
+ftbultimine:
+  shape:
+    gtoceum_core:
+      area: Shapeless (Area)
+
+gtceu:
+  jei:
+    ore_vein:
+      moon/moon_cheese_vein: Moon Cheese Vein
+
+gtoceum_core:
+  tip:
+    coil_parallel: Parallels double for every 900 K of coil temperature
+    glass_parallel: Better glass allows more parallels
+  trade:
+    currency:
+      tech: Technician Coins
+      game: Game Coins
+      energy: Energy Coins
+      compact_energy: Compact Energy Coins
+    shop:
+      account: Account
+      exchange: Exchange
+      members: Members
+      goods: Goods
+      supplies: Supplies
+      energy: Energy
+    shelf:
+      voltages: Unlock trades by voltage
+      tech: Technician Coins
+      game: Game Coins
+      convert: Convert
+      members: Membership
+      games: Game machines
+      starter: For the workshop
+      lotteries: Lotteries
+      materials: Materials
+      free: Free building blocks
+      flowers: Mystical flowers
+      sell: Sell energy
+      buy: Buy energy
+    item:
+      sword: Sword of Courage
+      shield: Shield of Valour
+      bow: Bow of the Fearless
+    unlocks: Unlocks the trades for %s
+    deposit: Put this coin into the wallet
+    withdraw: Take this coin out of the wallet
+    game_to_tech: Exchange game coins for technician coins
+    check_in: "Weekly check-in: up to 100 technician coins"
+    upgrade: Trade an empty station for the next tier
+    welcome: A gift for new members
+    steam_mechanism: Build large steam machines early
+    smelter: Smelting set
+    hunter: Dungeon hunter set
+    lottery: Do not overdo it
+    coke: Drink it and jump on a working machine to speed it up
+    titanium: For the first HV hulls
+    field_generator: An early HV field generator
+    free_blocks: Free refills
+    sell_energy: Sells the energy of 1 A at %s for %s minutes
+    buy_energy: Buys the energy of 1 A at %s for %s minutes
+    moon: Your team has discovered the Moon
+    moon_missing: Your team has to discover the Moon first
+    once: Only once for each wallet
+    once_used: Already used
+    limited: "%s times in %s minutes of game time, %s left"
+    weekly: Not used this week
+    weekly_used: Already used this week
+    free: Free
+    swap: Swap
+    cost: "You give:"
+    gain: "You get:"
+    prizes: "One of these:"
+    locked: Unlock %s on the Account page first
+    times: "Possible now: %s times"
+    unlimited: "Possible now: any number of times"
+    more: "Ctrl: 10 times. Ctrl + Shift: 100 times"
+    money: Wallet
+    no_card: Put in a membership card to trade
+    not_on_card: You are not on %s's card
+    no_account: The card holder has no wallet
+    no_network: Connect your own ME network with a Wireless Energy Tower to trade energy
+    network: "Stored in the network: %s EU"
+    input: You give
+    output: You get
+    card_slot: Membership card
+    tip:
+      _value: Trades goods, coins and energy for the wallet on its membership card
+      card: A Palm-Sized Bank issues membership cards
+      slots: "%s slots for goods in and as many for goods out"
+    card:
+      blank: A blank card. Palm-Sized Banks issue cards that work
+      owner: "Holder: %s"
+      shared: "May also use it: %s"
+    bank:
+      tip: Opens a wallet, sends money and issues membership cards
+      account: Account
+      transfer: Transfer
+      card: Card
+      none: You do not have a wallet yet
+      open: Open a wallet
+      welcome: With %s technician coins as a gift
+      currency: Currency
+      target: Send to
+      amount: Send (you have %s)
+      issue: Issue a membership card
+      price: Costs %s technician coins
+      share: Who else may use the card
+      alone: Nobody else has a wallet
+      help:
+        _value: How to trade
+        1: 1. Issue a membership card on the Card page
+        2: 2. Craft a Trading Station from a second card
+        3: 3. Put your card into the station
+        4: 4. Put coins and goods into its input
+  coke:
+    small: Drink it, then jump on a working single-block machine to advance its recipe
+    large: Drink it, then jump to advance the recipes of working single-block machines within 5×5×5 blocks
+    tier: Recipes up to %s, for %s minutes
+  game:
+    tab:
+      play: Play
+      settings: Settings
+      records: Records
+    balance: "Balance: %s"
+    withdraw: Take coins
+    restart: New game
+    access: Who can play
+    allow_others: Everyone
+    owner_only: Owner and team only
+    only_owner: Only the owner can change this
+    no_permission: You are not allowed to play this machine
+    day: Day %s, %s
+    coin_value: Worth %s
+    score: "Score: %s"
+    best_tile: "Best: %s"
+    lines: "Lines: %s"
+    level: "Speed: %s"
+    moves: "Moves: %s"
+    moves_of: "Moves: %s (best %s)"
+    time: Time
+    pays: Pays %s coins
+    pays_above: "Above %s: 1 coin per %s"
+    no_reward: No reward
+    over: Game over
+    solved: Solved!
+    size: Size
+    locked: Clear the levels before this one first
+    difficulty:
+      _value: Difficulty
+      beginner: Beginner
+      easy: Easy
+      normal: Normal
+      hard: Hard
+      expert: Expert
+      master: Master
+    levels: Levels
+    chapters: Chapters
+    level_of: Level %s of %s
+    next_level: Next level
+    total_stars: "Stars: %s. Each %s pay %s coins"
+    no_record: No records yet
+    cleared_of: Cleared %s of %s levels
+    keys:
+      move: Arrows or WASD to move
+    column:
+      player: Player
+      spins: Spins
+      staked: Bet
+      won: Won
+      return: Return
+      best_score: Best score
+      best_merged: Best tile
+      lines: Lines
+      duration: Time
+      stars: Stars
+    game_24:
+      range: 1 to %s
+      cards: Cards
+      pays: Pays %s coins for each %s puzzles
+      run: "Run: %s of %s"
+      reward: "Reward: %s of %s (%s coins)"
+      hint:
+        _value: Show answer
+        tip: This puzzle then pays nothing, and the timed run starts again
+      next: Next puzzle
+      undo: Undo
+      clear: Clear
+      wrong: That is not 24
+      goal: Use each card once to make 24
+    klotski:
+      campaign: Campaign
+      challenge: Challenge
+    sokoban:
+      pushes: "Pushes: %s (best %s)"
+    tetris:
+      next: Next
+      keys:
+        move: ← → ↓ move
+        turn: ↑ / Z rotate
+        drop: Space drops
+    slidey:
+      combo: "Combo: ×%s"
+      drag: Drag a bar sideways
+      rules:
+        _value: Bars with nothing under them fall. Full rows clear
+        combo: Clear rows on move after move for up to ×5 points
+    slots:
+      last: "Last win: %s"
+      bet: "Bet: %s"
+      limits: From %s to %s
+      spin: Spin
+      insert: Insert coins
+      paylines: Pay table (%s lines)
+      symbol: In a row
+      wild: Any
+      bonus: "Bonus: %s"
+      bonus_chance: "%s%% of wins also give a Boost: jump on working machines"
+    minesweeper:
+      easy: Beginner
+      normal: Intermediate
+      hard: Advanced
+      expert: Expert
+      hell: Hell
+      custom: Custom
+      novice: Novice
+      veteran: Veteran
+      elite: Elite
+      size: "%s×%s, %s mines"
+      flags: "Flags: %s of %s"
+      keys:
+        open: Use a cell to open it
+        flag: Sneak and use for a flag
+      unfold:
+        _value: Lay out board
+        tip: Needs free ground north-east of the machine
+      pack_up: Pack up
+      obstructed: Something is in the way. Clear the ground north-east of the machine
+      idle: Lay out the board to start
+      lost: That was a mine
+      won: Cleared! %s coins
+      cleared: Cleared
+      first_clear: First clear pays %s coins
+      custom_size: "Custom size: %s×%s, %s mines"
+      width: Width
+      height: Height
+      mines: Mines
+      campaign: "Campaign: %s"
+    sudoku:
+      variant: Rules
+      notes: Notes
+      used: "%s of 9 entered"
+      standard: Standard
+      diagonal_x: Diagonal
+      center_dots: Center dots
+      window: Window
+      color: Color
+      jigsaw: Jigsaw
+      consecutive: Consecutive
+      killer: Killer
+      rule:
+        standard: Each row, column and box has 1 to 9 once
+        diagonal_x: Both diagonals also have 1 to 9 once
+        center_dots: The centers of the nine boxes also have 1 to 9 once
+        window: The four shaded squares also have 1 to 9 once
+        color: Cells of one color also have 1 to 9 once
+        jigsaw: Irregular regions take the place of the boxes
+        consecutive: A bar marks each pair of neighbors that differ by one
+        killer: The digits in a cage add up to its number and do not repeat
+    tip:
+      slot_machine:
+        _value: 3 reels and 5 lines. Use technician coins on it to pay in
+        pay: The records tab ranks players by what they won for each coin bet
+      wide_slot_machine:
+        _value: 5 reels and 9 lines. Use technician coins on it to pay in
+        pay: Three or more of a kind from the left pay
+      just_get_10_game_machine:
+        _value: Merge groups of equal tiles into the next tier
+        pay: Pays game coins for points above 1,000
+      game_2048_machine:
+        _value: Slide the board to merge equal tiers
+        pay: Pays game coins for points above 2,000
+      game_24_machine:
+        _value: Make 24 from four cards. Each puzzle has an answer
+        pay: Pays game coins for each 10 puzzles
+      number_puzzle_machine:
+        _value: Slide the numbers into order
+        pay: Pays 1 to 40 game coins, more for larger boards
+      klotski_machine:
+        _value: Drag blocks out of the way of the red one. 2,000 levels
+        pay: Each 50 stars pay 20 game coins, or 10 in Challenge
+      tetris_machine:
+        _value: Stack falling pieces and fill rows
+        pay: Pays game coins for points above 1,000
+      slidey_machine:
+        _value: Drag bars so that they fall and fill rows
+        pay: Pays game coins for points above 1,000
+      sudoku_machine:
+        _value: Six difficulties and eight sets of rules
+        pay: Pays game coins, more for harder puzzles
+      sokoban_machine:
+        _value: Push every box onto a goal. 1,000 levels
+        pay: Each 50 stars pay 200 game coins
+      minesweeper_core:
+        _value: Lays out a board on the ground. Friends can help
+        pay: Clear boards and campaign levels for game coins. Mines hurt
+  slot_enhancer:
+    name: "%s (%s)"
+    choose: Use to choose a slot
+    spend: Sneak and use to spend %s XP points for each slot you have on one more
+    selected: "%s: %s slots. One more costs %s XP points"
+    no_slot: You have no %s slot to add to
+    needs_xp: Needs %s XP points. You have %s
+    added: Added a %s slot. You have %s now
+  gem:
+    ore_byproduct: Mined ores have a %s%% chance to drop one of their byproducts instead
+  thermal_reactor:
+    heat: "Core heat: %s%% (%s)"
+    multiplier: "Power multiplier: ×%s"
+    coolant: "Coolant: %s"
+    passive: None
+    cap:
+      _value: Highest multiplier
+      tip: 0 runs at the rated multiplier. A higher cap can drive a reactor up to 25% past it
+    zone:
+      preheating: Preheating
+      stable: Stable
+      optimal: Optimal
+      overheated: Overheated
+    tooltip:
+      loss: "The less energy it loses, the more the fuel gives: ×%s without a coolant"
+      coolant: "%s: ×%s, up to %s mB per second"
+      coolant_return: "%s: ×%s, up to %s mB per second, comes back as %s"
+      plasma: "%s: ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle"
+      matched: The plasma that suits the fuel gives ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle
+      matched_plasmas: "For UEV, UXV, OpV and MAX fuel: %s"
+      heat: The core heats up as it runs. It works best from %s to %s heat, with up to %s efficiency
+      cap: The output hatches and the cap in its window hold the multiplier down. Less power takes less coolant
+      safe: An overheated core only loses efficiency
+  jei:
+    drone: Minimum drone tier %s
+    power_module_tier: Power module tier %s
+    component_assembly_casing_tier: Component assembly casing tier %s
+    stellar_containment_tier: Stellar containment tier %s
+    hermetic_casing: Hermetic casing tier %s
+    glass_tier: Glass tier %s
+    machine_casing_tier: Machine casing tier %s
+    nano_forge_tier: Nano forge tier %s
+    filter_casing: Filter casing tier %s
+    grindball: Grinding ball tier %s
+    spool: Spool tier %s
+    module: Nanite module %s
+    data_testing_level: Data testing level %s
+    radioactivity: Initial radioactivity %s
+    radioactivity_end: Final radioactivity %s
+    FRheat: Fission heat %s
+    neutron_flux: Minimum neutron flux %s
+    neutron_flux_change: Neutron flux change %s
+    heat: Heat gain %s
+    ev_min: Minimum energy %s MeV
+    ev_max: Maximum energy %s MeV
+    evt: Energy change %s keV/t
+    ray_intensity: Beam intensity %s
+    ray_wavelength: Wavelength %s
+    ray_polarization: Polarization %s
+    convertedEnergy: Converted energy %s EU
+  jade:
+    vacuum: Vacuum tier %s
+    mana_use: "Mana use: %s/t"
+    mana_output: "Mana output: %s/t"
+    vacuum_required: Vacuum %s • Required tier %s
+  essence: "%s (%s)"
+  utilities:
+    cover_inspector: Sneak-use on a machine or pipe to inspect all six faces.
+  inspector:
+    face: "%s — %s"
+    empty: No covers installed
+    down: Bottom
+    up: Top
+    north: North
+    south: South
+    west: West
+    east: East
+  obelisk:
+    stored: "%s XP stored"
+    levels: Levels
+    vacuum: Vacuum
+    deposit: Deposit
+    withdraw: Withdraw
+    mend: Mend
+    all: All
+  upgrade:
+    capped: This upgrade is at its limit
+  oscillator:
+    status: Drain at %s%% • Remaining %s%% • Points %s • Boost %s ticks
+    intensity: Stimulation intensity %s%%
+  ae:
+    card_rate: Transfer buses and I/O ports · %s× card weight
+    void_box:
+      0: Destroys the marked items and fluids that the network sends here, or everything while nothing is marked
+      1: Can condense them into matter balls or singularities
+      marks: Resources to destroy
+      stored: Matter balls %s · Singularities %s
+      mode:
+        0: Destroy
+        1: Matter balls
+        2: Singularities
+    storage:
+      tooltip: Attach to an ME Disk Storage. Accepts drives. Sneak-use with an empty hand to eject the drive.
+      bytes: "%s / %s bytes"
+      unlimited: "%s bytes, no limit"
+      absorb:
+        _value: Transfer from network
+        tooltip: Moves the contents of the network's other storage here, as far as they fit
+      rate: Rate
+      import: Import
+      export: Export
+      running: Running
+      stopped: Stopped
+      big:
+        tooltip: Stores more than 9.2E18 of one resource when the array has no limit
+      io:
+        tooltip: Moves its contents to the network, or the network's contents here, and then stops
+      configurable:
+        tooltip: Limits the stock of chosen resources and holds reserves back from the network
+      limit:
+        input:
+          on: Input limits on
+          off: Input limits off
+          table: Highest stock · 0 refuses the resource
+          tooltip: Resources without a mark have no limit
+        output:
+          on: Reserves on
+          off: Reserves off
+          table: Reserved stock
+          tooltip: The network neither sees nor takes reserved stock
+    energy_access:
+      _value: Powers the network from an ME Energy Substation
+      detached: Not attached to a multiblock
+      stored: "%s / %s EU"
+      on: Supplying power
+      off: Switched off
+    energy_substation:
+      0: Powers an ME network with EU
+      1: An ME Energy Access Hatch connects it to the network
+      2: Each glass tier adds 30%% to the AE per EU
+      3: The extension module doubles the AE per EU
+    input_buffer:
+      0: Keeps the inputs of 9 processing patterns in stock, each with its own circuit and unconsumed inputs
+      1: Can wait for low stock or a crafting request of the product
+      configure: Click to configure this pattern
+      kept: Unconsumed items and fluids
+      stock: Stock / target
+      state:
+        0: No processing pattern
+        1: Restocking
+        2: Stopped
+      circuit:
+        _value: Circuit
+        tooltip: 0 for none. A circuit in the pattern sets this.
+      multiplier:
+        _value: Input multiplier
+        tooltip: Keeps the inputs of this many crafts
+      threshold:
+        _value: Low stock trigger
+        tooltip: Restocks only while the network holds less of the product. -1 always restocks.
+      emitter:
+        on: "Crafts on request: on"
+        off: "Crafts on request: off"
+        tooltip: Restocks only while a crafting job on the network needs the product
+      craft:
+        on: "Request missing inputs: on"
+        off: "Request missing inputs: off"
+        tooltip: Autocrafts inputs that the network runs short of
+  beam:
+    direction: "Output: %s"
+    split: "Reflected: %s%%, transmitted: %s%%"
+    north: North
+    east: East
+    south: South
+    west: West
+    up: Up
+    down: Down
+    required: Beam %s–%s nm at intensity %s or higher
+  flotation:
+    repeat: Repeat recipes across threads %s
+  galaxy:
+    barnarda: Barnard’s Star
+    none: Outside known star systems
+    proxima_centauri: Proxima Centauri
+    solar: Solar System
+  gui:
+    program:
+      follow: Follow controller mode
+      unformed: Connect to a giant electrochemical workstation to select a mode
+    turbine:
+      high_speed_mode:
+        disabled: "High Speed Mode: Off"
+        enabled: "High Speed Mode: On"
+  hatch:
+    duration: Recipe duration %s%%
+  ions:
+    ANIMIUM: Animium (−1)
+    BERYLLIUM: Be²⁺
+    CHLORIDE: Cl⁻
+    CUPRIC: Cu²⁺
+    GOLD_CHLORIDE: Gold chloride (−1)
+    HYDROXIDE: OH⁻
+    IONIC_LIQUID: Ionic liquid
+    MOLTEN_SALT: Molten salt
+    ORGANIC: Organic
+    PROTON: H⁺
+    RHODIUM: Rh³⁺
+    SODIUM: Na⁺
+    SUPERCRITICAL_FLUID: Supercritical fluid
+    SUPERCRITICAL_OXYGEN: Supercritical oxygen (−2)
+    TITANIUM3: Ti³⁺
+    WATER: Water
+    electrolyte: Electrolyte %s
+    produced: Produces %s × %s
+    required: Requires %s × %s
+  issue:
+    module_required:
+      desc: This recipe needs the %s built.
+  machine:
+    virtual_coin_miner:
+      mined: "Virtual coins mined: %s"
+      next: "CWU needed for the next coin: %s"
+      limit: "Most CWU/t:"
+      no_computation: No computation
+      tip:
+        mines: Mines virtual coins with computation and pays Osmium Coins
+        dearer: Each coin that your team mines takes more computation than the one before
+        coolant: Uses 20 mB of PCB Coolant each second
+        energy: Uses 1,920 EU for each CWU
+    creative_heat_source:
+      temperature: Temperature (K)
+    water_purification_plant:
+      units: "Linked units:"
+      no_units: No purification unit within 32 blocks
+      running: "%s: %s EU/t, success chance %s%%"
+      idle: "%s: idle"
+      range_hidden: "Link range (hidden): shows in the world where purification unit controllers are linked automatically (radius 32 blocks)"
+      range_shown: "Link range (shown): purification unit controllers within 32 blocks are linked automatically"
+    water_purification_unit:
+      success_chance: "Success chance: %s%%"
+      parallel: Parallel limit
+      parallel_tip: 1 parallel = 1 B of water per cycle
+      ph: "pH: %s"
+      temperature: "Temperature: %s K"
+      lens: "Lens wanted: %s"
+      fluid: "Fluid wanted: %s"
+      amount: "%s, %s mB"
+      no_fluid: none
+      catalysts: "Combination for this cycle: %s, %s"
+      clog: "Filter blockage: %s (stops above 100 until washed)"
+    modular_maintenance:
+      modules: Modules
+      temperature: Temperature
+      gravity_default: set by the dimension
+      no_cleanroom: none
+      set:
+        temperature: Set temperature (K)
+        gravity: Set gravity
+      slot:
+        temperature: "Electric Heater: sets the temperature from 273 to 4,800 K. Without one, the hatch takes in heat through its front face"
+        gravity: "Gravity Load Regulating Auto Maintenance Hatch: sets the gravity from 0 to 100. Without one, gravity follows the dimension"
+        vacuum: "Vacuum Load Regulating Auto Maintenance Hatch: provides a tier 4 vacuum"
+        cleanroom: "Cleanroom, Sterile or Absolute Clean Load Regulating Auto Maintenance Hatch: provides that cleanroom"
+    steam_parallel_machine:
+      oc: Each overclock halves the time and takes four times the steam
+      oc_amount: Overclocks
+      oc_unavailable: Needs a large steam input hatch. The better the hatch, the more overclocks
+    mana_alloy_blast_smelter:
+      no_mana: Needs %s mana per tick
+      tooltip:
+        0: Halves recipe duration and runs up to 16 recipes in parallel
+        1: Uses 2^(machine tier) mana per tick on top of the recipe's energy
+        2: Asks for a rune after every 60 seconds of work. Each rune not supplied within 10 seconds makes mana use 4 times higher until one is
+        3: "Emits a redstone signal for the rune: 1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter"
+    large_alchemical_device:
+      tooltip:
+        0: Runs Alchemy Cauldron recipes without outside heat, at 40%% of the duration and the same total mana
+        1: The extension module shortens them to 1%% of the duration
+    primordial_reconstructor:
+      tooltip:
+        0: Takes Apotheosis equipment apart and puts it back together. A programmed circuit chooses how
+        1: "1-4: take equipment apart, as books and canvases, as enchantment essences, as affix essences, or crush it all"
+        2: "5-7: write a book from essences, merge enchanted books, write up to 3 affixes on a canvas"
+        3: "8-9: raise the purity of gems, crush gems to dust"
+        4: "10-14: enchant, engrave affixes, raise the rarity, add a socket, insert gems"
+      mode:
+        0: Put in a programmed circuit from 1 to 14
+        1: "Take apart: books, canvases and gems"
+        2: "Take apart: enchantments become essences"
+        3: "Take apart: affixes become essences"
+        4: "Crush completely: gems need a Sigil of Withdrawal"
+        5: Write an enchanted book from essences
+        6: Merge enchanted books
+        7: Write affixes on a canvas
+        8: Raise the purity of gems
+        9: Crush gems to dust
+        10: Enchant any item from a book, up to 10 enchantments of level 16
+        11: Engrave affixes from a canvas
+        12: Raise the rarity of equipment
+        13: Add a socket to equipment, up to 8
+        14: Insert gems into equipment
+    resonance_flower:
+      tooltip:
+        0: Feeds a recipe its resonance ingredient at a steady beat while it runs, however many run at once
+        1: It waits when the resonance ingredient is missing
+        2: Learns the last 10 recipes it ran. Each level shortens a recipe and runs more of it at once
+        3: Finishing a recipe shifts the time and resonance factors, unless a stable operation is left
+        4: Right click with Nether Stars (5 stable operations each) or Stabilizer Cores (10,000,000 each) to put them in
+      item: "Resonance: %s × %s every %s ticks"
+      fluid: "Resonance: %s mB %s every %s ticks"
+      missing: Missing resonance. %s
+      level: "Recipe level %s: %s / %s operations"
+      effect: Recipe time %s%%, up to %s at once
+      stable: "Stable operations: %s"
+      time: "Time factor: ×%s"
+      element: "Resonance factor: ×%s"
+    mana_condenser:
+      tooltip:
+        0: Only specific structure forms can work in specific environments
+        1: Dimensions other than Alfheim use the standard form; Alfheim uses the Alfheim form
+        2: If the array form does not match the current dimension, the machine forms but does not work
+    sensor:
+      invert:
+        disabled: Normal redstone control
+        enabled: Inverted redstone control
+  multiblock:
+    me_energy_substation:
+      extension:
+        desc: Doubles the AE per EU and allows laser hatches
+    large_alchemical_device:
+      extension:
+        _value: Extension module
+        desc: Shortens recipes to 1%% of their duration
+    mana_condenser:
+      standard_form:
+        _value: Standard form
+        desc: Works in every dimension except Alfheim
+      alfheim_form:
+        _value: Alfheim form
+        desc: Works only in Alfheim
+    neutron_vortex:
+      energy_receiver:
+        _value: Energy receiver
+        desc: Enables electric neutron control
+        locked: Install the receiver and stop processing to switch modes
+        electric: Electric neutron control
+        kinetic: Kinetic neutron control
+    integrated_ore_processor:
+      extension:
+        _value: Ore processing extension
+        desc: Install the extension for eight parallel recipe lines
+        repeat: Repeated recipes allowed
+        distinct: Distinct recipes only
+    compound_extreme_cooling_unit:
+      wings:
+        _value: Plasma Condensing Wings
+        desc: Required for plasma condensing mode
+    magnetic_fluid_generator:
+      extension:
+        _value: Magnetohydrodynamic Accelerator Channel
+        desc: Raises base parallelism to 64 and doubles fuel duration
+  recipe:
+    cleanroom_law:
+      display_name: Absolute Clean
+  space:
+    conversion: Requires a powered orbital energy conversion module
+    map_barnarda: Barnarda
+    map_here: You are here
+    map_proxima_centauri: Proxima Centauri
+    map_solar: Solar System
+
+item:
+  gtoceum_core:
+    wreath: Wreath
+    magnetized_mana_cookie: Magnetized Mana Cookie
+    palm_sized_bank: Pan-Galactic Greg Technology Palm-Sized Bank
+    greg_membership_card: Greg Membership Card
+    gto_overseer_coke_ulv: GTO ULV Overseer Coke
+    gto_large_overseer_coke_ulv: GTO ULV Large Overseer Coke
+    gto_overseer_coke_lv: GTO LV Overseer Coke
+    gto_large_overseer_coke_lv: GTO LV Large Overseer Coke
+    gto_overseer_coke_mv: GTO MV Overseer Coke
+    gto_large_overseer_coke_mv: GTO MV Large Overseer Coke
+    gto_overseer_coke_hv: GTO HV Overseer Coke
+    gto_large_overseer_coke_hv: GTO HV Large Overseer Coke
+    gto_overseer_coke_ev: GTO EV Overseer Coke
+    gto_large_overseer_coke_ev: GTO EV Large Overseer Coke
+    gto_overseer_coke_iv: GTO IV Overseer Coke
+    gto_large_overseer_coke_iv: GTO IV Large Overseer Coke
+    gto_overseer_coke_luv: GTO LuV Overseer Coke
+    gto_large_overseer_coke_luv: GTO LuV Large Overseer Coke
+    gto_overseer_coke_zpm: GTO ZPM Overseer Coke
+    gto_large_overseer_coke_zpm: GTO ZPM Large Overseer Coke
+    gto_overseer_coke_uv: GTO UV Overseer Coke
+    gto_large_overseer_coke_uv: GTO UV Large Overseer Coke
+    gto_overseer_coke_uhv: GTO UHV Overseer Coke
+    gto_large_overseer_coke_uhv: GTO UHV Large Overseer Coke
+    gto_overseer_coke_uev: GTO UEV Overseer Coke
+    gto_large_overseer_coke_uev: GTO UEV Large Overseer Coke
+    gto_overseer_coke_uiv: GTO UIV Overseer Coke
+    gto_large_overseer_coke_uiv: GTO UIV Large Overseer Coke
+    gto_overseer_coke_uxv: GTO UXV Overseer Coke
+    gto_large_overseer_coke_uxv: GTO UXV Large Overseer Coke
+    gto_overseer_coke_opv: GTO OpV Overseer Coke
+    gto_large_overseer_coke_opv: GTO OpV Large Overseer Coke
+    gto_overseer_coke_max: GTO MAX Overseer Coke
+    gto_large_overseer_coke_max: GTO MAX Large Overseer Coke
+    game_coins_1: Game Coins I
+    game_coins_10: Game Coins II
+    game_coins_100: Game Coins III
+    game_coins_1k: Game Coins IV
+    game_coins_10k: Game Coins V
+    game_coins_100k: Game Coins VI
+    game_coins_1m: Game Coins VII
+    game_coins_10m: Game Coins VIII
+    gem_item_filter: Apotheosis Gem Filter
+    affix_canvas: Affix Canvas
+    affix_essence: Affix Essence
+    enchantment_essence: Enchantment Essence
+    barnarda_c_data_chip: Barnarda C Data Chip
+    cell_component_16m: 16M ME Storage Component
+    cell_component_1m: 1M ME Storage Component
+    cell_component_256m: 256M ME Storage Component
+    cell_component_4m: 4M ME Storage Component
+    cell_component_64m: 64M ME Storage Component
+    ceres_data_chip: Ceres Data Chip
+    enceladus_data_chip: Enceladus Data Chip
+    ev_4a_wireless_energy_receive_cover: EV 4A ME Energy Receiver
+    ev_wireless_energy_receive_cover: EV 1A ME Energy Receiver
+    ganymede_data_chip: Ganymede Data Chip
+    glacio_data_chip: Glacio Data Chip
+    hv_4a_wireless_energy_receive_cover: HV 4A ME Energy Receiver
+    hv_wireless_energy_receive_cover: HV 1A ME Energy Receiver
+    io_data_chip: Io Data Chip
+    iv_4a_wireless_energy_receive_cover: IV 4A ME Energy Receiver
+    iv_wireless_energy_receive_cover: IV 1A ME Energy Receiver
+    luv_4a_wireless_energy_receive_cover: LuV 4A ME Energy Receiver
+    luv_wireless_energy_receive_cover: LuV 1A ME Energy Receiver
+    lv_4a_wireless_energy_receive_cover: LV 4A ME Energy Receiver
+    lv_wireless_energy_receive_cover: LV 1A ME Energy Receiver
+    mars_data_chip: Mars Data Chip
+    max_4a_wireless_energy_receive_cover: MAX 4A ME Energy Receiver
+    max_wireless_energy_receive_cover: MAX 1A ME Energy Receiver
+    me_interface_ii_part: ME Interface II (Cable Part)
+    me_interface_iii_part: ME Interface III (Cable Part)
+    me_interface_iv_part: ME Interface IV (Cable Part)
+    me_interface_v_part: ME Interface V (Cable Part)
+    speed_card_ii: Acceleration Card (II)
+    ex_pattern_buffer_ultra_upgrader: Extended Pattern Buffer Ultra Upgrader
+    ex_pattern_buffer_upgrader: Extended Pattern Buffer Upgrader
+    me_bigint_storage_access_hatch_replacer: ME Big Storage Access Hatch Replacer
+    me_io_port_storage_access_hatch_replacer: ME IO Port Hatch Replacer
+    me_storage_access_hatch_replacer: ME Storage Access Hatch Replacer
+    speed_card_iii: Acceleration Card (III)
+    speed_card_iv: Acceleration Card (IV)
+    speed_card_v: Acceleration Card (V)
+    exchange_storage_monitor: ME Exchange Storage Monitor
+    me_pattern_content_sort_machine: ME Pattern Content Access Terminal
+    me_2in1_terminal: ME 2-in-1 Terminal
+    me_disk: ME Storage Disk
+    mercury_data_chip: Mercury Data Chip
+    moon_data_chip: Moon Data Chip
+    mv_4a_wireless_energy_receive_cover: MV 4A ME Energy Receiver
+    mv_wireless_energy_receive_cover: MV 1A ME Energy Receiver
+    opv_4a_wireless_energy_receive_cover: OpV 4A ME Energy Receiver
+    opv_wireless_energy_receive_cover: OpV 1A ME Energy Receiver
+    pattern_wildcard: ME Pattern Wildcard
+    planet_data_chip: Blank Planet Data Chip
+    pluto_data_chip: Pluto Data Chip
+    saturn_ring_data_chip: Saturn Ring Data Chip
+    solar_surface_data_chip: Solar Surface Data Chip
+    me_wireless_machine_configurator: ME Wireless Machine Configurator
+    tesseract_target_marker: Tesseract Target Marker
+    titan_data_chip: Titan Data Chip
+    uev_4a_wireless_energy_receive_cover: UEV 4A ME Energy Receiver
+    uev_wireless_energy_receive_cover: UEV 1A ME Energy Receiver
+    uhv_4a_wireless_energy_receive_cover: UHV 4A ME Energy Receiver
+    uhv_wireless_energy_receive_cover: UHV 1A ME Energy Receiver
+    uiv_4a_wireless_energy_receive_cover: UIV 4A ME Energy Receiver
+    uiv_wireless_energy_receive_cover: UIV 1A ME Energy Receiver
+    uv_4a_wireless_energy_receive_cover: UV 4A ME Energy Receiver
+    uv_wireless_energy_receive_cover: UV 1A ME Energy Receiver
+    uxv_4a_wireless_energy_receive_cover: UXV 4A ME Energy Receiver
+    uxv_wireless_energy_receive_cover: UXV 1A ME Energy Receiver
+    venus_data_chip: Venus Data Chip
+    wireless_facility_terminal: Wireless ME Facility Management Terminal
+    zpm_4a_wireless_energy_receive_cover: ZPM 4A ME Energy Receiver
+    zpm_wireless_energy_receive_cover: ZPM 1A ME Energy Receiver
+
+itemGroup:
+  gtoceum_core:
+    block: GTOCEuM Core | Blocks
+    item: GTOCEuM Core | Items
+    machine: GTOCEuM Core | Machines
+
+key:
+  ae2:
+    wireless_gto_facility_terminal: Open Wireless ME Facility Management Terminal
+
+recipe_category:
+  gtoceum_core:
+    nanite_ore_extraction: Nanites · Ore Extraction
+    nanite_bioengineering: Nanites · Bioengineering
+    nanite_polymer_twisting: Nanites · Polymer Twisting
+    nanite_magica: Nanites · Magica
+
+affix:
+  gtoceum_core:ore: Prospecting

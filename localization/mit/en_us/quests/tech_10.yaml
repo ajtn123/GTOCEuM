@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  tech_10:
+    title: "Tech X: Ultra high voltage"
+    AA1001:
+      quest_desc:
+        - The cable of your elevator. First make cycloparaphenylene in a large chemical reactor at 1,966,080 EU/t. Two UV energy hatches carry that.
+        - The materials factory in orbit turns it into nanotubes with methane, and keeps the rhenium plate you put in as a mold. A loom winds 16 fine wires onto each spool, so plan for 512 ingots.
+    AA1002:
+      quest_desc:
+        - Build a fifth power module into the elevator, put all 256 spools in its input bus and feed it 491,520 EU/t. The spools stay there and come back if you move it.
+        - Modules stand to the left or right, three blocks from controller to controller, at the same height and facing the same way. Start with the Assembler Module.
+    AA1003:
+      title: Another sun
+      quest_desc:
+        - Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16,000 mB of Glacial Air. An LV gas collector on circuit 9 gathers that on the spot.
+        - Barnarda C circles another star. Survey it first. It has naquadah and plutonium 239, and even trees.
+    AA1004:
+      quest_desc:
+        - This alloy breathes the air of Barnarda C. An EV gas collector on circuit 6 gathers 10,000 mB a second there.
+        - The Alloy Blast Smelter must reach 10,800 K, which tritanium coils do. One batch pours 30 ingots and takes 34 minutes, or 23 with neon, so run several.
+    AA101E:
+      title: Particle smasher
+      quest_desc:
+        - Collide curium with helium plasma to make einsteinium, then fuse that with sodium in the MK III ring for orichalcum plasma. The ring needs 600,000,000 EU to start it.
+        - Research takes 768 material points and a scan of a ZPM field generator. The same collider makes mendelevium and bohrium for the next tier.
+    AA100C:
+      title: Laboratory in orbit
+      quest_desc:
+        - Bioware research asks for 128 biology points. Seven strains of bacteria, stem cells and biological cells give 57 on their first scan.
+        - This module earns the rest. Attach it to a docking module of your station and fit the holder. With a radiation dose of 80 to 120 Sv, every wired petri dish with 16 stem cells brings 16 points.
+    AA1011:
+      title: Mining the sky
+      quest_desc:
+        - The drones stay in the module and work all 16 at once. Add a circuit and rocket fuel.
+        - "In drilling mode 10,000 mB of rocket fuel returns 1,000,000 mB of gas: hydrogen on circuit 1, fluorine on 10, oxygen on 12. In mining mode the module brings home mixed ore."
+    AA1022:
+      title: Seaweed from Tau Ceti
+      quest_desc:
+        - Bioware needs a growth medium of its own. Extract algae from an algae farm and brew them in an incubator with kelp and alien algae, which your drones bring home on circuit 14.
+        - Spin and squeeze the broth in zero gravity. Sixteen extracts and 64 stem cells make 1,000 mB of raw medium there, and a fluid heater in the cleanroom sterilizes it.
+    AA1006:
+      quest_desc:
+        - A Biochemical Reaction chamber makes one cell at a time from stem cells, enriched naquadah, mutagen and sterilized medium at 122,880 EU/t. Bioware boules return eight each when you cut them.
+        - Sixteen cells and a quantum star, with helium plasma, oxygen plasma, tin, carbon and beryllium, make 2,000 mB of mutated living solder. The gravi-star in the recipe is not used up.
+    AA1005:
+      quest_desc:
+        - Orichalcum parts, 128 fine abyssal alloy wires, two europium cables and a magnetic core of energetic netherite. A polarizer makes that from netherite blocks at 524,288 EU/t.
+        - The assembly line runs at 1,966,080 EU/t and takes living solder instead of the usual one.
+    AA1007:
+      title: UHV components
+      quest_desc:
+        - An arm takes one UHV, two UV and four ZPM circuits. Every part drinks living solder and high durability compound steel, so keep both tanks full.
+        - Finish a UHV assembler early. Coils, lasers and sample crystals all need one.
+    AA1008:
+      title: UHV emitters and sensors
+      quest_desc:
+        - An amprosium frame, a UHV motor, two gravi-stars and two UHV circuits, plus 64 foils each of abyssal alloy and Fluxed Electrum.
+        - Put the next pair into a scanner. Two UV scanners merge into one UHV model, just like last time.
+    AA1009:
+      title: Plans for UEV
+      quest_desc:
+        - One gravi-star, two emitters and 128 fine wires of the UHV superconductor.
+        - After the scan 3,119,999 CWU remain, which takes 41 minutes at 64 CWU/t. Your computers matter as much as your power plants now.
+    AA100D:
+      title: Bioware technology
+      quest_desc:
+        - Scan a bioware chip and 245,759 CWU remain. Chips are cut from boules with grade 5 water, the one from the extreme temperature unit.
+        - Each processor is a ZPM circuit built from a neuro processing unit, an HASoC and a bioware core.
+    AA100E:
+      title: A robot with steady hands
+      quest_desc:
+        - Two UV robot arms, a UV sensor, four UHV circuits, a silver swarm and two pikyonium plates. The robot stays inside the Circuit Assembly Line and is never used up.
+        - With it the line turns processors into assemblies and assemblies into computers. A bioware computer is a UHV circuit, so your wetware mainframes can retire.
+    AA100F:
+      quest_desc:
+        - "Your first UEV circuit: two computers in amprosium frames, 64 of each bioware SMD part and a gravi-star at 491,520 EU/t."
+        - The next fusion computer alone takes 16. Let the line run overnight.
+    AA1012:
+      title: Learning from work
+      quest_desc:
+        - Set this module on the free side of the elevator, opposite one that works, and put a sample crystal in the holder. It needs no power.
+        - At UV every 18 finished runs make one interstellar engineering point. A powered elevator connector in orbit at the same X and Z doubles that, and lets you ride up for free.
+    AA1014:
+      quest_desc:
+        - 2x abyssal alloy wire on europium foil, bound with liquid tritanium at 1,966,080 EU/t. The limit rises to 12,600 K.
+    AA1015:
+      quest_desc:
+        - Two UV scanners, a UHV hull, one emitter, one sensor, eight wetware mainframes, two europium cables and 1,152 mB of living solder at 491,520 EU/t.
+        - Laser parts store so much optics data that nothing smaller can read them.
+    AA1016:
+      title: First light
+      quest_desc:
+        - The diode needs a UHV assembler in a cleanroom, the lens is turned from a lithium niobate boule. Scan both, at two optics points each.
+        - The research opens excitation crystals, the Optical Resonance Testing Platform and its sampling holder.
+    AA1021:
+      title: Finer than light
+      quest_desc:
+        - Ultra-fine etching takes 32 mechanics and two optics points. Your scan of the laser diode leaves 983,039 CWU. The plant is built from eight UV laser engravers and eight UHV pistons, pumps, arms, emitters and sensors.
+        - The decay hastener makes rutherfordium, which hardens the amprosium silicon. With a lithography mask and a set of lenses the plant etches the wafers, and grade 3 water cuts each into four Nm Chips.
+    AA101F:
+      quest_desc:
+        - From here on most technologies record their recipes in living memory, among them the MK IV reactor and all UEV components. A bioware board holds two super cerebrums, two UHV circuits, 32 bioware chips and 64 Nm Chips at 491,520 EU/t. The next fusion computer takes one as a part, too.
+        - A Biochemical Extraction machine draws a cerebrum from a witch or villager spawn egg and keeps the egg. A sword with Capturing gets you one. Naquadria, mutagen and fast-growing animal cells turn it into a super cerebrum in the incubator. A written matrix can never be wiped.
+    AA1013:
+      title: A stronger lift
+      quest_desc:
+        - Scan a MK I power module and collect 1,920 interstellar engineering points. 983,039 CWU remain.
+        - MK II unlocks the next tier of module recipes and quadruples how many run at once.
+    AA1010:
+      title: UHV energy hatches
+      quest_desc:
+        - 576 energy points this time. Sampling holders on your turbines and reactors collect them while you work.
+        - Each hatch takes a UHV hull, a pump, two UHV voltage coils and two Nm Chips.
+    AA100A:
+      title: Nearly a billion
+      quest_desc:
+        - Scan your UV fusion computer and 983,039 CWU remain. The MK IV takes 16 UEV circuits, four advanced fusion coils, eight 30K space coolant cells and 16 UV field generators.
+        - Each UHV hatch stores 80,000,000 EU. Lemurite needs 960,000,000 to start, so install at least 12.
+    AA1017:
+      title: A mirror maze
+      quest_desc:
+        - Optical technology asks for 128 optics points, and scanning parts gives only a few. The test platform measures laser beams and earns the rest.
+        - A beam of 64 au is worth two points a test, and four times the intensity adds one more. Bounce it through an excitation crystal between semi-reflectors to build it up.
+    AA101A:
+      quest_desc:
+        - The sixth step of the water line, and the only way to cut optical wafers.
+        - Every 6 to 12 seconds it asks for the next lens in the order red, orange, brown, yellow, green, cyan, blue, purple, magenta, pink. Swap it within four seconds, leave it in for four more, and the success rate climbs by 10%. A redstone signal tells you when.
+    AA101B:
+      title: Components by the crate
+      quest_desc:
+        - It takes in metal as a liquid and returns 16 motors, pumps or arms per run, with a quarter less material. The casings inside set the highest component tier.
+        - The controller swallows 16 Advanced Assembly Lines and 32 UHV motors, and the research needs 384 assembly and 144 mechanics points. It is still the best investment you can make now.
+    AA101C:
+      title: Computing center
+      quest_desc:
+        - One large hall in place of many small arrays. It needs 1,024 computation and 128 data storage points, and the controller takes 16 network switches.
+        - Every position inside must be filled, but empty components count. Biocomputer casings, phase change vents and amprosium glass turn it into a hall for NICH parts.
+    AA101D:
+      title: GWCA components
+      quest_desc:
+        - Four NICH parts become one GWCA part with 1,024 CWU/t. The processor also takes two UHV field generators, the cooler four UHV pumps.
+        - At full load one processor draws 7,864,320 EU/t. Pair each with its own cooler and 64 mB of PCB coolant a tick.
+    AA1020:
+      quest_desc:
+        - Lemurite comes from livermorium and naquadria in the new ring. A neutron activator turns it into quantanium with mithril, gadolinium, energetic netherite, quantum stars, quantum eyes and fluix.
+        - Eight plates make a casing. Two mithril cables and liquid PEEK complete the hull. UEV is 8,388,608 V.
+    AA100B:
+      title: Trash to treasure
+      quest_desc:
+        - It turns a piece of scrap into 1 mB of UU amplifier at 491,520 EU/t, or a scrap box into nine at UHV. Recyclers make scrap from almost anything.
+        - Research takes 1,280 material and 128 energy points. Scan a recycler and 3,932,159 CWU remain.
+    AA1019:
+      quest_desc:
+        - 4,194,304 bytes. Three crystal components and a UHV field generator, joined with 4,608 mB of living solder.
+        - Each component takes 64 bioware chips, 64 optical slices and 32 optical RAM chips.
+    AA1018:
+      title: Optical technology
+      quest_desc:
+        - Scan a simple optical SoC and 3,932,159 CWU remain. The processors use fine dubnium wire, and dubnium needs the MK IV reactor.
+        - An optical processor is a UV circuit, made two at a time in a single step. Optical assemblies and better need a second robot, which comes with UEV.

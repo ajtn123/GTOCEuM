@@ -22,7 +22,7 @@ This is a navigation aid. See the linked plans for design decisions and implemen
 - Generated resources are kept under source sets such as `mods/gregtech-modern/src/generated/resources/`; check the owning build before editing generated output.
 - `pack/` is the packwiz manifest and index. `scripts/stage-pack.ps1` stages selected pinned and local mod builds into `local/pack-runs/`.
 - Git ignores `local/`, including the reference checkouts in `local/original/`. Port references and revisions are recorded in [core-port](core-port.md).
-- [Localization](../localization/README.md) covers language resources. The core bundles `localization/gtoceum_core` at build time.
+- [Localization](../localization/README.md) covers the YAML texts, quests included, and the language files that scripts write from them. The core bundles `localization/gtoceum_core` and `localization/gtoceum_tooltips` at build time.
 
 ## References and submodules
 

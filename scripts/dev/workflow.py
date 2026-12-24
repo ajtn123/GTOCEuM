@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 import diagnose
+from report import uv_run
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -322,16 +323,17 @@ def check_verification(report, xml, selected, pack):
 
 
 def port(command):
-    reference = 'local/original/GTOCore-Main'
-    if not (ROOT / reference / 'src/main/java/com/gtocore').is_dir():
-        raise ValueError(f"Missing {reference} checkout. See docs/core-port.md.")
-
     def convert(script, *args):
-        runner = ['uv', 'run', '--python', sys.executable, '--script'] if script == 'gen_lang' else PYTHON
-        output = logged(runner + [str(PORT / (script + '.py')), *args], script)
+        path = PORT / (script + '.py')
+        needs_packages = path.read_text(encoding='utf-8').startswith('# /// script')
+        output = logged(uv_run(path, *args) if needs_packages else PYTHON + [str(path), *args], script)
         for line in output.splitlines()[-2:]:
             print(line[:200])
 
+    convert('translations')
+    reference = 'local/original/GTOCore-Main'
+    if not (ROOT / reference / 'src/main/java/com/gtocore').is_dir():
+        raise ValueError(f"Missing {reference} checkout. See docs/core-port.md.")
     inputs = (reference, 'core')
     if command == 'port-all':
         convert('port_space_ores', *inputs)

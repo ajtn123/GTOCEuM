@@ -28,9 +28,13 @@ The layout and the English and Chinese texts of the tech and magic chapters are 
 
 The prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes.
 
+## Editing texts
+
+Titles and descriptions are in `localization/mit/<language>/quests/`, with one file per chapter and [short quest IDs as keys](../localization/README.md#format). Run `./dev.ps1 port-lang` after editing them. It writes the files in `pack/config/ftbquests/quests/lang/`. Copy texts typed in FTB's own editor into the YAML, because the next run overwrites those files.
+
 ## Authoring tasks
 
-FTB Quests needs the `.json5` extension, but write the files as [normal JSON](CONFIGURATION.md#editing-and-verification). Use these task types. Each task also needs a unique hexadecimal id. The installed mod and preset checks run on the server. A client-only mod cannot satisfy a dedicated server check.
+FTB Quests needs the `.json5` extension, but write the files as [normal JSON](CONFIGURATION.md#editing-and-verification). Use these task types. Each task also needs an [ID](#ids). The installed mod and preset checks run on the server. A client-only mod cannot satisfy a dedicated server check.
 
 | Task type | Fields | Completion rule |
 | --- | --- | --- |
@@ -40,6 +44,21 @@ FTB Quests needs the `.json5` extension, but write the files as [normal JSON](CO
 | gtoceum_core:scheduled | interval_seconds, in_game_time, fixed_boundary | A positive interval allows the first completion immediately. Later runs use the last completion of this quest by this team. Set the quest itself to repeatable. |
 
 For example, a daily check-in can use interval_seconds = 86400 with fixed_boundary enabled. Wall time is the default. Fixed wall-clock boundaries count from the Unix epoch, so the daily reset is midnight UTC. In game time the clock counts overworld ticks at 20 ticks per second and stops while the server is offline. Without fixed boundaries a full interval must pass after completion. Expiring the timer never spends the next interval on its own. FTB's own repeat cooldown and task ordering also apply.
+
+## IDs
+
+Every chapter, quest, task and reward has its own ID of ten zeros and six hexadecimal digits, such as `0000000000A11001`. The YAML texts use only the six digits:
+
+| Digit | Meaning | Values |
+| --- | --- | --- |
+| 1 | Line | `A` Tech, `B` Magic, `C` GreyTech |
+| 2 | Chapter in the line | `1` to `F`, so Tech I is `A1` and Tech XV is `AF` |
+| 3 | Type | `0` chapter, `1` quest, `2` task, `3` reward |
+| 4 to 6 | Number | Hexadecimal, from `001`. The chapter itself has `000`. |
+
+Use a letter from `A` to `F` for a new line too. YAML tools take an ID like `1E1001` for a number.
+
+FTB's own editor gives random IDs. Renumber what you make there. If two objects share an ID, FTB Quests gives one of them a random ID without a warning, and its text is lost. `./dev.ps1 check-tools` reports duplicates and IDs of any other form.
 
 ## Exchanges and recipe links
 

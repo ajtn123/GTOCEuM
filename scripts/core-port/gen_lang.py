@@ -6,7 +6,8 @@
 
 Usage: uv run --script gen_lang.py <GTOCore-Main checkout> <GTOCEuM core/ directory>
 
-Merge the adjacent YAML overrides into localization/gtoceum_core/{en_us,zh_cn}.json.
+Writes localization/gtoceum_core/{en_us,zh_cn}.json. The YAML texts in localization/, which translations.py reads, win
+over the names from GTOCore.
 
 GTOCore keeps its texts in code: the material builder calls carry the Chinese names, and data/lang has addCNEN(key,
 cn, en) calls. Item and block names, their summary tooltips and other keys come from GTOCore's generated language
@@ -20,15 +21,14 @@ import pathlib
 import re
 import sys
 
-from ruamel.yaml import YAML
-
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import translations  # noqa: E402
 from java_source import write_changed  # noqa: E402
 
 GTO = pathlib.Path(sys.argv[1]) / 'src/main/java/com/gtocore'
 CORE = pathlib.Path(sys.argv[2])
 JAVA = CORE / 'src/main/java/dev/gtoceum/core'
-# All of GTOCEuM's language files live in localization/<namespace>/; core's build packs them into its jar.
+# Core's build packs the JSON files of localization/<namespace>/ into its jar.
 OUT = CORE.parent / 'localization/gtoceum_core'
 GENERATED_LANG = pathlib.Path(sys.argv[1]) / 'src/generated/resources/assets/gtocore/lang'
 NS = 'gtoceum_core'
@@ -123,12 +123,6 @@ def machines(en, zh, generated):
             zh[key], en[key] = generated[gto_key]
         elif name in chinese:
             zh[key], en[key] = java_string(chinese[name]), english(name)
-        elif source_hatch := re.fullmatch(r'(lv|mv|hv|ev|iv|luv|zpm|uv|uhv|uev|uiv|uxv|opv)_source_(input|output)_hatch', name):
-            # Pack-specific Source variants share the mana abilities but are not named in GTOCore.
-            tier, direction = source_hatch.groups()
-            tier = {'luv': 'LuV', 'opv': 'OpV'}.get(tier, tier.upper())
-            en[key] = f'{tier} Source {direction.title()} Hatch'
-            zh[key] = f'{tier} 魔源{"输入" if direction == "input" else "输出"}仓'
         else:
             raise KeyError(f'GTOCore names no machine {name}')
 
@@ -192,53 +186,12 @@ def fluid_keys(en, zh):
         en[key], zh[key] = java_string(english_name), java_string(cn)
 
 
-def read_locale(locale):
-    path = OUT / f'{locale}.yaml'
-    data = YAML(typ='safe', pure=True).load(path)
-    if not isinstance(data, dict) or not isinstance(data.get('_templates'), dict):
-        raise ValueError(f'{path}: expected a mapping with _templates')
-    templates = data.pop('_templates')
-    if set(templates) != {'research_requirement', 'wireless_replacements'}:
-        raise ValueError(f'{path}: expected research_requirement and wireless_replacements in _templates')
-    requirement = templates['research_requirement']
-    if not isinstance(requirement, str) or '{name}' not in requirement:
-        raise ValueError(f'{path}: research_requirement must include {{name}}')
-    replacements = templates['wireless_replacements']
-    if not isinstance(replacements, dict) or not all(
-            isinstance(k, str) and k and isinstance(v, str) for k, v in replacements.items()):
-        raise ValueError(f'{path}: wireless_replacements must map nonempty string keys to strings')
-
-    translations = {}
-
-    def flatten(branch, prefix=''):
-        for part, value in branch.items():
-            if not isinstance(part, str) or not all(part.split('.')):
-                raise ValueError(f'{path}: invalid segment {part!r} under {prefix!r}. Quote numeric keys.')
-            key = f'{prefix}.{part}' if prefix else part
-            if part == '_value':
-                if not prefix or not isinstance(value, str):
-                    raise ValueError(f'{path}: _value must name a branch with a string')
-                key = prefix
-            if isinstance(value, dict) and value:
-                flatten(value, key)
-            elif not isinstance(value, str):
-                raise ValueError(f'{path}: expected a string or nonempty mapping at {key}')
-            elif key in translations:
-                raise ValueError(f'{path}: duplicate translation {key}')
-            else:
-                translations[key] = value
-
-    flatten(data)
-    return templates, translations
-
-
 def main():
-    locales, overrides = {}, {}
-    for name in ('en_us', 'zh_cn'):
-        locales[name], overrides[name] = read_locale(name)
-    different = overrides['en_us'].keys() ^ overrides['zh_cn'].keys()
-    if different:
-        raise ValueError(f'Unpaired YAML translations: {sorted(different)}')
+    templates, texts = translations.load()
+    overrides = {name: translations.core_texts(entries) for name, entries in texts.items()}
+    for name, template in templates.items():
+        if '{name}' not in template['research_requirement']:
+            raise ValueError(f'research_requirement needs {{name}} in {name}')
     # Explicit names also satisfy registry checks for entries unique to this pack.
     en, zh = overrides['en_us'].copy(), overrides['zh_cn'].copy()
     generated = generated_lang()
@@ -250,8 +203,8 @@ def main():
             zh[key], en[key] = cn, english_name
         elif source.startswith('gtocore.technode.') and source.split('.')[-1] in nodes:
             key = f"{NS}.research.{source.split('.')[-1]}"
-            en[key] = locales['en_us']['research_requirement'].format(name=english_name)
-            zh[key] = locales['zh_cn']['research_requirement'].format(name=cn)
+            en[key] = templates['en_us']['research_requirement'].format(name=english_name)
+            zh[key] = templates['zh_cn']['research_requirement'].format(name=cn)
             title = f"{NS}.technology.{source.split('.')[-1]}"
             zh[title], en[title] = cn, english_name
     texts = generated | gto_lang()
@@ -267,7 +220,7 @@ def main():
     for name, data in (('en_us', en), ('zh_cn', zh)):
         for key in data:
             if 'wireless_' in key:
-                for old, new in locales[name]['wireless_replacements'].items():
+                for old, new in templates[name]['wireless_replacements'].items():
                     data[key] = data[key].replace(old, new)
         data.update(overrides[name])
         text = json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n'

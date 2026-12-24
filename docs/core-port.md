@@ -44,7 +44,7 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 
 ## Decisions
 
-- **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. The wording of GTOCore's machine tooltips follows both PolyForm Noncommercial and CC BY-NC-SA 4.0 and has [files of its own](../localization/gtoceum_tooltips/README.md). GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
+- **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. GTOCore's wording follows both PolyForm Noncommercial and CC BY-NC-SA 4.0. It is kept [apart from GTOCEuM's own texts](../localization/README.md#licensing), and the machine tooltips have files of their own. GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
 - **Namespace:** content registers under `gtoceum_core`, not `gtocore`. GTOCEuM targets fresh worlds.
 - **GTOLib:** nothing from it is available. Each GTOLib type GTOCore uses is replaced by GregTech Modern 8's equivalent where one exists, or by a small GTOCEuM type written from GTOCore's usage.
 - **Quests:** GTO's quest data cannot be copied without permission, so the pack has [original chapters](quest-integration.md) written from its own recipes.
@@ -773,7 +773,7 @@ Arrays pool storage and throughput by supply tier. Deposits prefer higher tiers.
 
 ## Language files
 
-`scripts/core-port/gen_lang.py` writes `en_us.json` and `zh_cn.json` into `localization/gtoceum_core/`, where all of GTOCEuM's language files live (see [`localization/README.md`](../localization/README.md)). Core's build packs them into the jar as `assets/gtoceum_core/lang/`. Run `./dev.ps1 port-lang` after editing the adjacent `en_us.yaml` and `zh_cn.yaml`. Their nested entries override imported translations. GTOCore supplies these base texts:
+The texts written for GTOCEuM are YAML files in [`localization/`](../localization/README.md). `scripts/core-port/translations.py` reads them and writes the quest texts and the changed lines of the machine tooltips. `gen_lang.py` merges the others with GTOCore's texts into `localization/gtoceum_core/en_us.json` and `zh_cn.json`, which core's build packs as `assets/gtoceum_core/lang/`. A text in the YAML replaces the one from GTOCore. Run `./dev.ps1 port-lang` after editing the YAML. GTOCore supplies these base texts:
 - material names: English from the registry path, as GregTech names its own materials, or the explicit name, and Chinese from the builder call;
 - prefix names, fluid key names and tooltips, from GTOCore's `addCNEN` calls;
 - item, block, fluid, effect and recipe type names, summary tooltips, death messages and the other keys the core uses, from GTOCore's generated language files.
@@ -782,10 +782,10 @@ Rerun it after porting anything with names. GTO's built language file names 76 m
 
 ### Machine tooltips
 
-GTOCore writes its machine tooltips in both languages inside its Java files. `scripts/core-port/port_machines.py` ports the calls, and `port_tooltips.py` moves the wording to `localization/gtoceum_tooltips/`, which core's build packs as `assets/gtoceum_tooltips/lang/`. Both licenses in that folder's [README](../localization/gtoceum_tooltips/README.md) apply to it.
+GTOCore writes its machine tooltips in both languages inside its Java files. `scripts/core-port/port_machines.py` ports the calls, and `port_tooltips.py` moves the wording to `localization/gtoceum_tooltips/`, which core's build packs as `assets/gtoceum_tooltips/lang/`. [Both licenses](../localization/README.md#texts-from-gtocore) apply to it.
 
-- `changes.json` in that folder lists each line that this port words differently, or leaves out with `null`, because its machine works differently. When a ported machine changes, update its lines there and rerun `./dev.ps1 port-machines`. The converter stops when an entry names a line GTOCore no longer has.
-- The layout and the general lines, such as laser support and parallels, are the core's own MIT code and texts (`api.tooltip`, `gtoceum_core.tip.*`).
+- `localization/gto/en_us/tooltips.yaml` and `zh_cn/tooltips.yaml` list each line that this port words differently because its machine works differently. A key without a text leaves the line out. When a ported machine changes, update its lines there and run `./dev.ps1 port-lang`. If you leave out a line or remove an entry, run `./dev.ps1 port-machines` instead. That converter stops when an entry names a line GTOCore no longer has.
+- The layout and most general lines, such as laser support, are the core's own MIT code and texts (`api.tooltip`, `gtoceum_core.tip.*`). The two lines on parallels by coil and by glass keep GTOCore's wording and licenses.
 - Difficulty settings use the values of this port's machines (`VALUES` in `port_tooltips.py`).
 - The space machines are written by hand. They show GTOCore's stories and only the tips that hold for them. The arcade, trading, magic, thermal reactor and ME machines keep texts of their own.
 

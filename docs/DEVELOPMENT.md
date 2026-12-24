@@ -1,6 +1,6 @@
 # Development commands
 
-Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+. Localization also uses uv to run the pinned YAML parser. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
+Run these commands from the repository root in PowerShell 7 on Windows. Helpers use Python 3.11+. `check-tools` and the [converters](#regenerate) also need [uv](https://docs.astral.sh/uv/), which runs the pinned YAML parser. Set `GTO_PYTHON` to an interpreter path to override discovery. Gradle tasks require JDK 25. See [setup and pack prerequisites](../README.md) for local forks and packwiz.
 
 ## Survival factory replay
 
@@ -59,9 +59,9 @@ A full `verify-pack` run also checks 19 milestone builds. Results are in `local/
 | `port-diff HEAD^` | Compare the working tree with a commit containing converter reports. Defaults to HEAD. |
 | `refs` | Compare the 12 [documented checkouts](core-port.md#references) with local Git HEADs without fetching. The [upstream record](UPSTREAM.md) distinguishes updated references from ported changes. |
 | `diagnose local/dev/verify-pack.log` | Summarize tests, recipe counts, conflicts and errors with line numbers. |
-| `check-tools` | Run Python tests and check converter totals, resources, research translations and Java notices. |
+| `check-tools` | Run Python tests and check converter totals, resources, language files, research translations and Java notices. |
 
-The first four commands accept `--json` for detail. For offline CI or Linux use `python3 -B -X utf8 scripts/dev/report.py check-tools`. This needs neither submodules nor the original sources.
+The first four commands accept `--json` for detail. For offline CI or Linux use `python3 -B -X utf8 scripts/dev/report.py check-tools`. This needs neither submodules nor the original sources. uv downloads the YAML parser on the first run.
 
 ## Verify gameplay
 
@@ -131,7 +131,7 @@ The pack workflow replaces the Stellaris pin only in `local/pack-runs/<index has
 
 Check `.\dev.ps1 refs` and the [source revision](core-port.md) first. The converters read `local/original/GTOCore-Main`. Save any manual work in generated directories first.
 
-- `port-lang` merges [explicit YAML translations](../localization/README.md#editing-core-translations) with imported names and regenerates the two language JSON files.
+- `port-lang` converts the [YAML texts](../localization/README.md#editing) into the language files of the quests, the machine tooltips and, merged with GTOCore's names, core. It needs no JDK.
 - `port-machines` regenerates machines, runs data generation and copies owned models. The copy step clears the scratch directory `core/src/generated`.
 - `port-recipes` regenerates recipes and research branches.
 - `port-all` first regenerates planetary material lists, ore veins and bedrock fluid packs with `port_space_ores.py` and `port_space_fluids.py`, then runs both workflows in that order. Run one converter workflow at a time because they share outputs.
