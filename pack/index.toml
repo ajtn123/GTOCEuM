@@ -126,7 +126,7 @@ hash = "56c4f598b4b35dd236433169c3a02c170ff978615dc8a16479ddced45d041a3b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_1.json5"
-hash = "74e129ac5080b145a9b850a51befdbc3d285ef80b159f4e608e7bf5159ccfd66"
+hash = "65792482ffb330cbd0a86cbebf4ae65e227813491bade88b62213403b68063e7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_10.json5"
@@ -146,7 +146,7 @@ hash = "240fe1b9774cfefa6595432bd9ae3a55d2b26e8891a57d214dcf45cb92f31e3d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_14.json5"
-hash = "718fa7cafa066e9f9e7699990b76e669ad80a7f636b3efa2dc2ee1726227cba1"
+hash = "4a763040b519ecc6b21f27a35b2dc9ed3345db6d4c3902a189d546114e45857b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_15.json5"
@@ -158,31 +158,31 @@ hash = "500d2f8348ee7110323cb5911181c70429bb472adb417bcb17a481e7fdc52c6f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_3.json5"
-hash = "614e57680179024ebdd3966af181baa88e0f6d9a28b38a897dd92ad255bfd3d5"
+hash = "9d1ce93856c82f47694c58725503f7158d47adbf5bd5dc417507294324c5cd9d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_4.json5"
-hash = "a02eaefe40a0a29352ad06d0514dd61775935dcd5f85d52f66f47d9ce46e0561"
+hash = "fa1b53ecbc8965b1679d0f0d081cc667b053836e95b9d6c86298c5c1935df8b6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_5.json5"
-hash = "f8eaf4958bcc91e4323d0a313425d1e8e124d15f496ce60acde71f7c5284e3f5"
+hash = "680fb3e3adf516be2f04aae8b191b7df5138cf4a10da78ed998948381459b77d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_6.json5"
-hash = "6ad2f1a051f3ae3cf1ea3141e0374fb64c58291eadf29e71575ce869d745241e"
+hash = "58aec9e4e634d0e6e4427aa40624be829b73c7cccfcd5b93925c89631e36d32b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_7.json5"
-hash = "cf3dbcecd78861dfdbdcfe7cd4672b715bd50c507c54b22578fb1969673387dd"
+hash = "d1d8ee6c2d72f3663cf5d16cc847011975c5e3a3faedc15c24166ed212dd9c7d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_8.json5"
-hash = "13b37439d601670de0d6810a727092636a99ef3f361ab2c7ea2e200472a8c6f5"
+hash = "ca4848fd2aa05b532c893839058a38aaf937bf036ac7034623187d3faff6716e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_9.json5"
-hash = "53ff1a8caa4595912717f212d115daf5fea491b1d7d4b5b1d2ee62405fcda3cf"
+hash = "6c363a6d197ba02981c9b8c90011657285aea612b09f6094265a22a5bbedf9f4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/greytech.json5"
@@ -198,7 +198,7 @@ hash = "9543d10d3b1a74c92dcf5c66a69cbf5997333c8fa606e88cf27e137c40ebcda4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_1.json5"
-hash = "019be5f098deec7c37b96030c01f50b3ecc4180d988049d1ffadc9d5e449e879"
+hash = "1126aee5b50aeccaba00b68401a3cba1a14a725eb2afed39393c87216077492e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_10.json5"
@@ -218,7 +218,7 @@ hash = "a6d2df393b8703e7f39fb71fa0d2bd676b6cfaa64918d153f5fa6dc3bb14b6ca"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_14.json5"
-hash = "2df629f5a17ee0b160576b0efbb1736956744b322ffc5bc71f3c26f9ac9ad48c"
+hash = "ffd8aa8a64512ea2c293cb151c40e97afcf8e09a1838766e91853a6397c105c4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_15.json5"
@@ -230,31 +230,31 @@ hash = "59d84049871073681f8bdaa7fce671651be1cad9e46e932ea090c8c877f34c0f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_3.json5"
-hash = "7acb6a4eb77936cc14861fbf022ef13e684d3ea9b60015faa110f734fb487cce"
+hash = "610623147898139fc15d138f698026a31c008dfd82f01a37d966cf4781099258"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_4.json5"
-hash = "6dbb834734b501a799a5b94a507241d7638ed3dfd11e6317c16902a77d1ec9f1"
+hash = "162a9723f4a18200422b170a2a43e4ef1ebab2ace878ac4092079d0c61e5823a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_5.json5"
-hash = "b067004ca89d575a25356e3f44504d15acb6083d12007ced047f9293765b9f7d"
+hash = "ba532cbc9a763871e6680ebfb657912caf5763cf454387c1b5a091e1d54d05d2"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_6.json5"
-hash = "5f7199c27d79d87a06d1a5380cecdb0d100aaa112610ba1da02ba770cd1b7ce6"
+hash = "fe945f171504016cc83c040485c97418ff9437dc61a33a0a9bc86dfd9428085c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_7.json5"
-hash = "fd48bb385c1342d5e5aaef406afd85fa03cd9520c83e751c84e2c5f3c7d2a66c"
+hash = "5c66850f94f12292d8213893df0ae8336a0adfe87e01ea86136e5726e32dc8d7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_8.json5"
-hash = "59ca106f254360fc19695ba7c292660073536a3ab312ae1cfa34bd7d4539645f"
+hash = "eb470d144693b18573cdfb0a2d05c018402890f1b64d5b1be687d37834def410"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_9.json5"
-hash = "61d48132dfcff6b373b6f4d56bdcfcab6b2ac6a8936335c0683f20c2dfd9e970"
+hash = "1c4e9f9b59e897496a7616d52f2a7baec82ea77b7de3b1ba9765cabfa95ab1f0"
 
 [[files]]
 file = "config/ftbultimine-server.json5"

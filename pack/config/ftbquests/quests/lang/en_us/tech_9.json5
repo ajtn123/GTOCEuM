@@ -130,7 +130,7 @@
     "The power core inside needs four MK I power modules, eight UV field generators and 64 of those engine units. The lift will not move yet: its cable is 256 nanotube spools, and those come with UHV."
   ],
   "quest.470000000000C120.quest_desc": [
-    "Nine amprosium plates, two europium cables and two PBI plates.",
+    "Nine amprosium plates, two europium cables and two PBI sheets.",
     "UHV is 2,097,152 V. A single amp takes the whole output of a Large Naquadah Reactor, so build more power first."
   ]
 }

@@ -18,7 +18,7 @@
     "Nichrome coils raise the limit to 3,600 K. That covers tungsten steel and the superconductor inside the HV field generator."
   ],
   "quest.4700000000008104.quest_desc": [
-    "Epichlorohydrin and bisphenol A become epoxy with three sodium hydroxide. Press a plate, cover it with gold foil in sulfuric acid, then etch electrum foil onto it with iron(III) chloride.",
+    "Epichlorohydrin and bisphenol A become epoxy with three sodium hydroxide. Press a sheet, cover it with gold foil in sulfuric acid, then etch electrum foil onto it with iron(III) chloride.",
     "Both chemicals start with propene and benzene, so a cracker and a distillation tower pay off here."
   ],
   "quest.4700000000008107.quest_desc": [
@@ -134,7 +134,7 @@
     "Start with the Electric Heater to discover thermodynamics. Run /gto_research tree to see the rest and what each node wants to be shown."
   ],
   "quest.470000000000811E.quest_desc": [
-    "Nine tungsten steel plates, two platinum cables and two PTFE plates.",
+    "Nine tungsten steel plates, two platinum cables and two PTFE sheets.",
     "Insane voltage is 8,192 V. The assembly line is next, and it needs a floor plan before it needs parts."
   ]
 }

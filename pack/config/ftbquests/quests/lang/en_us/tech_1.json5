@@ -62,7 +62,7 @@
   "quest.470000000000410F.title": "Casting molds",
   "quest.470000000000410F.quest_desc": [
     "Four steel plates, a hammer and a file make an Empty Mold. Craft it together with a hammer. The hammer's place in the grid decides the shape.",
-    "Molds are never used up. In the alloy smelter, the ball mold shapes glass tubes and the plate mold shapes rubber plates."
+    "Molds are never used up. In the alloy smelter, the ball mold shapes glass tubes and the plate mold shapes rubber sheets."
   ],
   "quest.470000000000411B.title": "Glass and an extractor",
   "quest.470000000000411B.quest_desc": [
@@ -71,8 +71,8 @@
   ],
   "quest.4700000000004110.title": "Rubber and cables",
   "quest.4700000000004110.quest_desc": [
-    "Cut down a rubber tree. Its logs usually drop Sticky Resin. The extractor turns one resin into three raw rubber dust, and the alloy smelter makes rubber from three of them and one sulfur dust.",
-    "Red alloy is one copper and four redstone. Cut a red alloy plate into wire and wrap it in a rubber plate."
+    "Cut down a rubber tree. Its logs usually drop Sticky Resin. The extractor turns one resin into three raw rubber pulp, and the alloy smelter makes rubber from three of them and one sulfur dust.",
+    "Red alloy is one copper and four redstone. Cut a red alloy plate into wire and wrap it in a rubber sheet."
   ],
   "quest.4700000000004111.quest_desc": [
     "Two Bronze Drums, four bronze pipes, a Bricked Bronze Casing and two small bronze gears.",

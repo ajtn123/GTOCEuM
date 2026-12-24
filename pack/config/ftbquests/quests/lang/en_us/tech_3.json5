@@ -11,7 +11,7 @@
   "quest.4700000000006103.title": "MV components",
   "quest.4700000000006103.quest_desc": [
     "The shapes are the same as in LV, with aluminium in place of steel. A robot arm takes two motors, a piston and a good electronic circuit.",
-    "An assembler makes each part without tools, and an MV conveyor only needs rubber plates, two motors and a cable."
+    "An assembler makes each part without tools, and an MV conveyor only needs rubber sheets, two motors and a cable."
   ],
   "quest.4700000000006104.quest_desc": [
     "Two robot arms, two conveyors and two good circuits. It starts recipes of up to 120 EU/t, such as the MV energy hatch.",
@@ -53,7 +53,7 @@
   ],
   "quest.470000000000610B.title": "Small parts",
   "quest.470000000000610B.quest_desc": [
-    "Transistors take a silicon plate and fine tin wire, capacitors polyethylene and aluminium foil, inductors a steel ring and fine copper wire. All of them are sealed in liquid polyethylene.",
+    "Transistors take a silicon plate and fine tin wire, capacitors thin polyethylene sheets and aluminium foil, inductors a steel ring and fine copper wire. All of them are sealed in liquid polyethylene.",
     "With annealed copper wire, one inductor recipe gives four instead of two."
   ],
   "quest.4700000000006110.quest_desc": [
@@ -107,7 +107,7 @@
     "Sift the alumina, compress ten ceramic dust into a blank and smelt it with nitrogen on kanthal coils. One block cuts into nine bricks and each brick into four flakes."
   ],
   "quest.470000000000610D.quest_desc": [
-    "A polyethylene plate, four copper foils and 250 mB of sulfuric acid make the board. Etch it with two ceramic flakes and 250 mB of iron(III) chloride.",
+    "A polyethylene sheet, four copper foils and 250 mB of sulfuric acid make the board. Etch it with two ceramic flakes and 250 mB of iron(III) chloride.",
     "Iron dust and 3,000 mB of hydrochloric acid give 1,000 mB of the chloride."
   ],
   "quest.470000000000611E.title": "MV circuit assembler",
@@ -129,7 +129,7 @@
     "Smelting takes 480 EU/t for 55 seconds an ingot. Check that your cables can feed both hatches."
   ],
   "quest.470000000000611C.quest_desc": [
-    "Eight stainless steel plates make the casing. One more plate, two polyethylene plates and two gold cables finish the hull.",
+    "Eight stainless steel plates make the casing. One more plate, two polyethylene sheets and two gold cables finish the hull.",
     "High voltage is 512 V. Copper cable burns on it, so wire the new grid with gold or silver."
   ]
 }

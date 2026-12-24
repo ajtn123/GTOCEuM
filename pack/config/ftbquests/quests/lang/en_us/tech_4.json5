@@ -23,7 +23,7 @@
   ],
   "quest.4700000000007106.quest_desc": [
     "On circuit 1, a reactor joins 1,000 mB of ethylene and 2,000 mB of chlorine into vinyl chloride. Air turns that into liquid PVC without any heater.",
-    "Aluminium cable needs a PVC foil, and so does everything that runs on EV."
+    "Aluminium cable needs a thin PVC sheet, and so does everything that runs on EV."
   ],
   "quest.4700000000007107.title": "A room without dust",
   "quest.4700000000007107.quest_desc": [
@@ -42,7 +42,7 @@
   "quest.470000000000710A.title": "Surface-mounted parts",
   "quest.470000000000710A.quest_desc": [
     "One craft gives 12 to 32 parts instead of a handful, and circuits accept them in place of the old ones.",
-    "The assembler needs 480 EU/t. Resistors take fine electrum wire, transistors gallium foil. Capacitors use PVC foil from the next plastic you make."
+    "The assembler needs 480 EU/t. Resistors take fine electrum wire, transistors gallium foil. Capacitors use thin PVC sheets from the next plastic you make."
   ],
   "quest.470000000000711C.title": "Superconductors",
   "quest.470000000000711C.quest_desc": [
@@ -113,7 +113,7 @@
     "It returns distilled water for your boilers. Keep the space in front of the rotor clear."
   ],
   "quest.4700000000007118.quest_desc": [
-    "Eight titanium plates make the casing. A ninth plate, two polyethylene plates and two aluminium cables finish the hull.",
+    "Eight titanium plates make the casing. A ninth plate, two polyethylene sheets and two aluminium cables finish the hull.",
     "Extreme voltage is 2,048 V. Space is close now, and the first rocket is mostly titanium."
   ],
   "quest.4700000000007119.quest_desc": [
