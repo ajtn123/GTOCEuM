@@ -33,7 +33,7 @@ These tables cover [the shipped settings](../pack/config) for Minecraft 26.1.2. 
 | `compat.energy.feToEuRatio` | `4` | `1` | Set the reverse converter rate to one FE per EU. |
 | `compat.energy.euToFeRatio` | `4` | `1` | Export one FE per EU. Native FE compatibility and the ME Grid Power Supply use this rate. |
 | `machines.requireGTToolsForBlocks` | `true` | `false` | Allow ordinary mining tools on eligible GT blocks and machines. |
-| `machines.dualChamberPressurizationMode` | `1` | `2` | Require at least two energy hatches and matching voltage on all of them for a one-tier boost. Two HV hatches plus an MV hatch stay at HV. |
+| `machines.dualChamberPressurizationMode` | `1` | `2` | Require at least two energy hatches and matching voltage on all of them for a one-tier boost. Two HV hatches plus an MV hatch stay at HV. The [first OpV cable](core-port.md#parts-of-uev-to-max-machines) needs this boost. |
 | `machines.orderedAssemblyLineFluids` | `true` | `false` | Allow fluids in any order and permit multi-fluid input hatches. Item order still matters. |
 
 [Server settings](../pack/config/gtceu-server.toml) synchronize when players join.

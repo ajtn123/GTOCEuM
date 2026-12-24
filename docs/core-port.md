@@ -138,6 +138,19 @@ Not ported yet:
 | `MaterialType` | GTOCore's material classification, from its recipe generator | Step 5 |
 | Upstream art | Original GTO textures and bespoke shader models | Await asset clarification. The local build uses [original sprites and native animations](rendering.md). |
 
+### Parts of UEV to MAX machines
+
+GregTech Modern 8 keeps a list of the parts in its tiered machines, hatches and transformers, but fills it only up to UHV. Above that, 387 recipes fell back to wood, iron, lead and red alloy. [`CraftingComponents`](../core/src/main/java/dev/gtoceum/core/data/CraftingComponents.java) adds GTOCore's parts for UEV to MAX through GregTech's `CraftingComponentModificationEvent`, which runs on every data reload. GregTech's own parts up to UHV stay. Only the four UHV transformers change, because they now step up to UEV and take its Mithril cable.
+
+Three of GTOCore's entries are corrected:
+- the quadruple cables are listed as quadruple cables; GTOCore put them in the list of single wires;
+- UXV and higher cutters use Neutron saw blades, because Amprosium has none;
+- high-current transformers use the springs of their own cables; GTOCore left red alloy and tin springs.
+
+**The first OpV cable.** UXV transformers take Crystal Matrix cable. Its plasma starts from Corporeal Matter, which the Star Ultimate Material Forge Factory makes, and a Plasma Condenser turns the plasma into metal. Both jobs run at OpV before any OpV power exists. Two UXV energy hatches on each machine raise it to OpV, by the pack's [dual chamber setting](CONFIGURATION.md). The survival audit follows this route.
+
+GameTest `gtoceum_core:high_tier_parts` reads the finished recipes and fails if one from UEV to MAX takes a fallback part.
+
 ## Tag prefixes
 
 `GTOTagPrefix` registers 36 of GTOCore's item forms through the core's registrate. Most of GTOCore's builder calls carry over unchanged:

@@ -410,6 +410,11 @@ def power(graph, source):
     for tier in range(2, len(TIERS)):
         source(f'grid/{tier}', [f'power/{tier}'], f'power/{tier - 1}', GT + TIERS[tier - 1].lower() + '_transformer_1a')
 
+    # The UXV transformer already takes the OpV cable. Its crystal matrix comes through two multiblocks that run one
+    # voltage higher on two matching energy hatches (dualChamberPressurizationMode in the pack's gtceu.toml).
+    boosted = {CORE + 'ultimate_material_forge', CORE + 'plasma_condenser'}
+    source('two_uxv_hatches', ['two_uxv_hatches'], 'power/12', GT + 'uxv_energy_input_hatch')
+
     def delivery(voltage):
         return 'power/' + str(next((n for n in range(1, len(TIERS)) if 8 * 4 ** n >= voltage), len(TIERS) - 1))
 
@@ -430,7 +435,9 @@ def power(graph, source):
     for path, req in graph['requirements'].items():
         if req['voltage'] > 32:
             gates = graph['stations'].setdefault(path, [])
-            gates.append([delivery(req['voltage'])])
+            supply = delivery(req['voltage'])
+            two = supply == 'power/13' and req['machine'] in boosted
+            gates.append([supply, 'two_uxv_hatches'] if two else [supply])
             demand = req['voltage'] * req['amperage']
             if demand > 8 * 4 ** 14:
                 gates.append(list(high_current(demand)))

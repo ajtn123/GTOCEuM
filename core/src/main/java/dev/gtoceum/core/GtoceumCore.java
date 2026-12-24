@@ -120,6 +120,8 @@ public final class GtoceumCore {
         modBus.addListener(EventPriority.HIGH, false, PostMaterialEvent.class, GTMaterialExtend::modify);
         modBus.addListener(EventPriority.HIGH, false, PostMaterialEvent.class, MaterialIgnored::init);
         modBus.addListener(EventPriority.HIGH, false, PostMaterialEvent.class, GTOTagPrefix::modifyGregTechPrefixes);
+        // GregTech asks for its machines' parts on every data reload, right before it makes their recipes
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.gtoceum.core.data.CraftingComponents::addHighTiers);
         // GregTech's recipe types read their slot limits only when recipes and machines use them
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(RecipeTypeModify::init));
         if (net.neoforged.fml.ModList.get().isLoaded("ftbquests"))
