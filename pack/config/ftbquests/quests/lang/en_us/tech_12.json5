@@ -1,0 +1,151 @@
+{
+  "chapter.470000000000000F.title": "Tech XII: Ultra immense voltage",
+  "quest.470000000000F101.quest_desc": [
+    "Brewed in a heated alchemy cauldron from a Gaia pylon, a Gaia core, manipulation essence, four mana powder, four pixie dust and 8,000 mB of Gaia solvent. The magic chapters lead you there.",
+    "A cracker spends five minutes at 7,864,320 EU/t turning one soul, aether and 1,000 mB of degenerate rhenium plasma into 100,000 mB of transcending matter. That plasma comes from five double rhenium plates in the Stellar Forge."
+  ],
+  "quest.470000000000F102.quest_desc": [
+    "Rare earth chlorides and the acids of the naquadah line make naquadah-bearing rare earth. Spin the dust at 7,864,320 EU/t and every second run drops a raw adamantine compound.",
+    "Two dusts of the compound, mirabilite, nitration mixture, aqua regia and 100 mB of transcending matter react into one adamantine dust."
+  ],
+  "quest.470000000000F103.quest_desc": [
+    "16 end crystals, 16 popped chorus fruit, 2,304 mB of liquid adamantine and 10,000 mB of transcending matter, set off by a naquadria charge at 31,457,280 EU/t.",
+    "Condense the plasma and you have metal for 16 ingots. Keep a little plasma aside, because the magnets of this tier need it."
+  ],
+  "quest.470000000000F105.quest_desc": [
+    "An autoclave in zero gravity coats a gravi-star with 288 mB of adamantine at 491,520 EU/t.",
+    "Every star spends one orichalcum swarm, which comes out contaminated. Keep the Nano Forge supplied."
+  ],
+  "quest.470000000000F104.quest_desc": [
+    "Your first UIV circuit. One takes two optical computers, two quantanium frames, four Nm Chips, two gravi-stars and 64 of every optical SMD part at 1,966,080 EU/t.",
+    "Queue dozens. The machines of this chapter ask for eight or sixteen at a time."
+  ],
+  "quest.470000000000F106.quest_desc": [
+    "The SPS machine works in transcending matter. Draconium dirt, echoite and your first bedrockium all come out of it, at up to 31,457,280 EU/t.",
+    "The machine costs another antimatter pellet, 32 UEV robot arms, four naquadah swarms and a Rydberg Spinorial Assembly."
+  ],
+  "quest.470000000000F107.quest_desc": [
+    "16 exquisite echo shards, a cell of rhenium plasma, 16,000 mB of transcending matter and 1,152 mB each of liquid enderium and infuscolium give plasma for 16 ingots. The cell comes back empty.",
+    "Bedrock drills are tipped with it, and UIV field generators are wound with it."
+  ],
+  "quest.470000000000F108.title": "Making bedrock",
+  "quest.470000000000F108.quest_desc": [
+    "In the Stellar Forge a naquadria charge crushes 1,024 stone dust into one compressed stone dust. One run in a hundred also leaves a bedrockium nugget.",
+    "The SPS machine melts 128 of those with 100,000 mB of transcending matter, thulium and copernicium into a single bedrockium dust. Nine make a block, and a compressor at 31,457,280 EU/t turns the block into bedrock."
+  ],
+  "quest.470000000000F109.title": "The bedrock rig",
+  "quest.470000000000F109.quest_desc": [
+    "Four bedrock drills go into the rig and two more run it, so save up six blocks of bedrock. On circuit 1 two drills raise four bedrockium dust every 20 seconds, and they hardly wear. Each higher circuit doubles both numbers.",
+    "The rig needs bedrock nine blocks below its controller and breaks it in one run out of ten, so keep spares. Research takes 64 mechanics points and a scan of a drill."
+  ],
+  "quest.470000000000F10B.title": "Super mutated solder",
+  "quest.470000000000F10B.quest_desc": [
+    "UIV parts are joined with super mutated living solder. An autoclave brews 10,000 mB from these two piles and as much ordinary living solder at 7,864,320 EU/t.",
+    "Grow space essence in an incubator from any vein essence. The SPS machine makes draconium dirt from netherrack dust, end stone dust and a drop of dragon's breath."
+  ],
+  "quest.470000000000F10C.quest_desc": [
+    "About one purified jasper dust in seven gives up raw tengam in an electromagnetic separator. Wash it and separate it once more at 7,864,320 EU/t.",
+    "Split the result into small piles before you polarize it. A whole dust takes 125,829,120 EU/t, a small pile only 31,457,280. Put the dust back together and react it with magnetic samarium, infuscolium plasma and nitrogen plasma."
+  ],
+  "quest.470000000000F112.quest_desc": [
+    "2x adamantine wire on amprosium foil, bound with liquid titansteel at 31,457,280 EU/t. The limit rises to 16,200 K."
+  ],
+  "quest.470000000000F10A.quest_desc": [
+    "Vaporize bedrockium with xenon, then wash, spin and heat it into bedrock gas. The gas opens up stone residue, and its metal ends in dusty liquid helium. Each taranium dust costs four bedrockium dusts.",
+    "Fuse the refined helium-3 with hydrogen. It takes 1,200,000,000 EU to start, so give a MK IV reactor all 16 energy hatches. Ferment the condensed helium with activated carbon in your best fermenter, because the recipe lasts 200,000 ticks at 2 EU/t."
+  ],
+  "quest.470000000000F10D.quest_desc": [
+    "Infuscolium parts, a long attuned tengam rod, 128 fine adamantine wires, two amprosium cables and 1,152 mB each of taranium and super mutated solder.",
+    "The assembly line draws 31,457,280 EU/t. Two UEV energy hatches are enough."
+  ],
+  "quest.470000000000F10E.title": "UIV components",
+  "quest.470000000000F10E.quest_desc": [
+    "An arm takes one UIV, two UEV and four UHV circuits.",
+    "Every part drinks another 1,152 mB of taranium. That is 32 bedrockium dust each time, so let the rig dig day and night."
+  ],
+  "quest.470000000000F10F.title": "UIV emitters and sensors",
+  "quest.470000000000F10F.quest_desc": [
+    "An adamantium frame, a UIV motor, two unstable stars, two UIV circuits and 64 foils each of adamantine and Arceus Alloy 2B."
+  ],
+  "quest.470000000000F110.title": "Plans for UXV",
+  "quest.470000000000F110.quest_desc": [
+    "One unstable star, two emitters, two UIV circuits and 128 fine echoite wires.",
+    "Scan it and 28,799,998 CWU remain. Glaze the data center with taranium glass first. It then accepts 512 CWU/t and finishes in 47 minutes."
+  ],
+  "quest.470000000000F111.title": "UIV energy hatches",
+  "quest.470000000000F111.quest_desc": [
+    "2,816 energy points and a scan of a UEV hatch, then 576,716 CWU.",
+    "Each hatch takes a UIV hull, a pump, a 60K space coolant cell, a UIV circuit, two UIV voltage coils and two Pm Chips. Those are engraved on taranium-doped wafers and cut with pH neutral water."
+  ],
+  "quest.470000000000F113.title": "Fusion MK V",
+  "quest.470000000000F113.quest_desc": [
+    "Scan the MK IV computer and only 3,932,159 CWU remain. It takes no points.",
+    "The controller needs 16 UIV circuits, 16 UHV field generators and eight unstable stars. Every energy hatch now stores 160,000,000 EU, twice as much as before."
+  ],
+  "quest.470000000000F114.quest_desc": [
+    "React adamantine dust with bedrock gas and hydrochloric acid. The unstable vibranium settles when you fuse it with liquid adamantium.",
+    "It takes 1,800,000,000 EU to start, so fit the MK V reactor with at least 12 energy hatches. Condense the plasma and cast it."
+  ],
+  "quest.470000000000F115.title": "Bending time",
+  "quest.470000000000F115.quest_desc": [
+    "Time dilation takes 3,300 material points. Scan an empty laser cooling container and 7,864,318 CWU remain.",
+    "Exotic technology asks for no points at all. Scan an exotic chip, cut with the water of the sixth purification step, and 19,660,798 CWU remain."
+  ],
+  "quest.470000000000F116.quest_desc": [
+    "UHV circuits, made two at a time in a cleanroom at 7,864,320 EU/t. Each processing core comes off an assembly line and contains a Rydberg Spinorial Assembly.",
+    "Etch the boards in the PCB Factory with 100 mB of vibranium plasma."
+  ],
+  "quest.470000000000F117.title": "Exotic computers",
+  "quest.470000000000F117.quest_desc": [
+    "The third robot takes two UEV arms, a UEV sensor, four UIV circuits, a silver swarm and two pikyonium plates.",
+    "Exotic assemblies are UEV circuits, exotic computers UIV. A computer needs 32 of every exotic SMD part and two Pm Chips, half as many small parts as an optical mainframe."
+  ],
+  "quest.470000000000F118.title": "Fourth stage",
+  "quest.470000000000F118.quest_desc": [
+    "15,360 interstellar engineering points and a scan of the MK III module leave 3,932,159 CWU.",
+    "The module takes a single UIV motor. Six double uruium plates come from ore that MK III drones mine on circuit 26."
+  ],
+  "quest.470000000000F119.quest_desc": [
+    "UIV drones for the MK IV lift. On circuit 28 one run mines 40 adamantine compound ore, so you can retire the rare earth detour.",
+    "Circuit 29 brings orichalcum and mithril ore together."
+  ],
+  "quest.470000000000F11A.title": "More room for samples",
+  "quest.470000000000F11A.quest_desc": [
+    "This crystal holds 134,217,728 bytes. It takes three components, a UIV field generator and 18,432 mB of living solder. Every component contains eight exotic boards, 64 exotic chips and 16 Pm Chips.",
+    "The scanner joins four UIV circuits to a UEV hull, emitter and sensor."
+  ],
+  "quest.470000000000F11C.title": "Bent by gravity",
+  "quest.470000000000F11C.quest_desc": [
+    "Plates and foils in any amount. It runs several bending recipes at once and accepts laser and parallel hatches.",
+    "Building it takes 16 UIV circuits, 64 UV and 32 UEV field generators and 32 Laureril rods from the magic line. Research takes 108 mechanics points and a scan of a UHV lathe."
+  ],
+  "quest.470000000000F11D.title": "A whole line in one pattern",
+  "quest.470000000000F11D.quest_desc": [
+    "Record a chain of chemical plants, reaction furnaces and polymerization reactors, then run it as a single recipe. Click the access interface of a running machine with a data stick, then a terminal of the encapsulator. Repeat in production order.",
+    "Link the execution module with the same stick. It takes the outside ingredients, hands intermediates from step to step and even writes the AE2 pattern."
+  ],
+  "quest.470000000000F11E.title": "A sip of atmosphere",
+  "quest.470000000000F11E.quest_desc": [
+    "Build it on a space station and it draws 256,000 mB of the air of the planet below every two seconds. With a vacuum freezer in the input bus the air arrives liquid.",
+    "The Rocket Assembler builds it around a tier 7 drive at 4,190,000 EU/t. Research takes 2,048 interstellar and 108 mechanics points."
+  ],
+  "quest.470000000000F11F.title": "The first swarm",
+  "quest.470000000000F11F.quest_desc": [
+    "A single craft makes 64 modules, exactly one launch. It takes 64 vibrant photovoltaic blocks, a UEV emitter and sensor and tanks full of gelid cryotheum, amprosium and orichalcum.",
+    "Cryotheum is made from enderium and blizz dust. Study the casings meanwhile, first with 64 and then with 128 mechanics points. A scan of a Dyson control casing leaves 11,796,478 CWU of the second step."
+  ],
+  "quest.470000000000F11B.title": "Drink the planet dry",
+  "quest.470000000000F11B.quest_desc": [
+    "It drills five by five chunks at once and never empties a deposit. Put a drill head in the input bus and heat it to 2,000 K with liquid blaze.",
+    "Distilled water, liquid oxygen or liquid helium keep it cool. Above 10,000 K the head melts. Research takes 2,560 material points and a scan of a Large Void Miner."
+  ],
+  "quest.470000000000F121.title": "Faster scans",
+  "quest.470000000000F121.quest_desc": [
+    "The Analysis and Research Center does the work of a Sample Analysis Station, but every scan takes half the time.",
+    "4,096 computation, 1,024 data and 384 optics points. Scan a UHV world data scanner and 29,491,198 CWU remain."
+  ],
+  "quest.470000000000F120.quest_desc": [
+    "Eight vibranium plates make a casing. Two taranium cables and 144 mB of liquid Zylon complete the hull.",
+    "UXV is 134,217,728 V. From here on the voltage of a whole factory fits into a single cable."
+  ]
+}

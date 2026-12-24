@@ -46,7 +46,7 @@ The two last hatches have no upstream survival recipe in the reference snapshot.
 
 The transporter keeps a per-player return address and uses an open landing column. It never clears a room at the destination. The flat world uses the vanilla void biome with a grass surface at Y=63.
 
-Three upstream controllers currently have limited behavior. The God Forge uses 100 mB of water per second without producing an item. Its client ring animation is pending. The Large Hadron Collider is a structure with no recipe logic. The Solar Storm Aggregation Reactor checks solar surface weather, but the reference defines no aggregation recipes. These controllers do not provide survival production routes.
+Three upstream controllers currently have limited behavior. The God Forge uses 100 mB of water per second and [turns its ring](rendering.md#machine-effects) without producing an item. The Large Hadron Collider is a structure with no recipe logic. The Solar Storm Aggregation Reactor checks solar surface weather, but the reference defines no aggregation recipes. These controllers do not provide survival production routes.
 
 ## Optical paths
 

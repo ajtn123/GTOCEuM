@@ -1,0 +1,1117 @@
+{
+  "id": "4700000000000004",
+  "group": "",
+  "filename": "tech_1",
+  "order_index": 1,
+  "quests": [
+    {
+      "id": "4700000000004101",
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4700000000004201",
+          "type": "item",
+          "item": {
+            "id": "farmersdelight:flint_knife",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004202",
+          "type": "item",
+          "item": {
+            "id": "gtceu:flint_axe",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004203",
+          "type": "item",
+          "item": {
+            "id": "minecraft:crafting_table",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004301",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bread",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004302",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004102",
+      "x": 0.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000004101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004204",
+          "type": "item",
+          "item": {
+            "id": "gtceu:flint_mortar",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004303",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004304",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004103",
+      "x": 1.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000004101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004205",
+          "type": "item",
+          "item": {
+            "id": "gtceu:iron_hammer",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004206",
+          "type": "item",
+          "item": {
+            "id": "gtceu:iron_file",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004207",
+          "type": "item",
+          "item": {
+            "id": "gtceu:iron_wrench",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004305",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004306",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004104",
+      "x": 1.5,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000004102"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004208",
+          "type": "item",
+          "item": {
+            "id": "gtceu:bronze_ingot",
+            "count": 1
+          },
+          "count": 12
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004307",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 6,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004308",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004105",
+      "x": 3.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000004103",
+        "4700000000004104"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004209",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_solid_boiler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004309",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000430A",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004106",
+      "x": 3.0,
+      "y": -3.0,
+      "dependencies": [
+        "4700000000004105"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000420A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_alloy_smelter",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000430B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000430C",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004107",
+      "x": 4.5,
+      "y": -6.0,
+      "dependencies": [
+        "4700000000004106"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000420B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_forge_hammer",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000420C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_compressor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000430D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:bronze_ingot",
+            "count": 1
+          },
+          "count": 6,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000430E",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004108",
+      "x": 6.0,
+      "y": -6.0,
+      "dependencies": [
+        "4700000000004107"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000420D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_macerator",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000430F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004310",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004109",
+      "x": 4.5,
+      "y": -4.5,
+      "dependencies": [
+        "4700000000004107"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000420E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:firebricks",
+            "count": 1
+          },
+          "count": 33
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004311",
+          "type": "item",
+          "item": {
+            "id": "minecraft:clay_ball",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004312",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000410A",
+      "x": 6.0,
+      "y": -4.5,
+      "dependencies": [
+        "4700000000004109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000420F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:primitive_blast_furnace",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004313",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004314",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000410B",
+      "x": 6.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000004103"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004210",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wrought_iron_ingot",
+            "count": 1
+          },
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004315",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004316",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000410C",
+      "x": 6.0,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000410A"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004211",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steel_ingot",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004317",
+          "type": "item",
+          "item": {
+            "id": "minecraft:charcoal",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004318",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000410D",
+      "x": 3.0,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000004103"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004212",
+          "type": "item",
+          "item": {
+            "id": "gtceu:coke_oven",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004319",
+          "type": "item",
+          "item": {
+            "id": "minecraft:sand",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000431A",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000410E",
+      "x": 6.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000004109",
+        "470000000000410B"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004213",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:brick_kiln",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004214",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steam_input_bus",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004215",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steam_output_bus",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000431B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:clay_ball",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000431C",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000410F",
+      "x": 7.5,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000410C"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004216",
+          "type": "item",
+          "item": {
+            "id": "gtceu:ball_casting_mold",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004217",
+          "type": "item",
+          "item": {
+            "id": "gtceu:plate_casting_mold",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000431D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steel_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000431E",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000411B",
+      "x": 9.0,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000410F"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004218",
+          "type": "item",
+          "item": {
+            "id": "gtceu:block_casting_mold",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004219",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glass",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000421A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_extractor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000431F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:sand",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004320",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004110",
+      "x": 10.5,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000411B"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000421B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:rubber_plate",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "470000000000421C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:red_alloy_single_cable",
+            "count": 1
+          },
+          "count": 3
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004321",
+          "type": "item",
+          "item": {
+            "id": "gtceu:rubber_sapling",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004322",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004111",
+      "x": 7.5,
+      "y": -4.5,
+      "dependencies": [
+        "4700000000004107"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000421D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:lp_steam_vacuum_pump",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004323",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004324",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004112",
+      "x": 9.0,
+      "y": -4.5,
+      "dependencies": [
+        "470000000000410F",
+        "4700000000004111"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000421E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:vacuum_tube",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004325",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004326",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004113",
+      "x": 7.5,
+      "y": -6.0,
+      "dependencies": [
+        "4700000000004108"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000421F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:resistor",
+            "count": 1
+          },
+          "count": 2
+        },
+        {
+          "id": "4700000000004220",
+          "type": "item",
+          "item": {
+            "id": "gtceu:resin_printed_circuit_board",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004327",
+          "type": "item",
+          "item": {
+            "id": "minecraft:paper",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004328",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004114",
+      "x": 10.5,
+      "y": -4.5,
+      "dependencies": [
+        "4700000000004110",
+        "4700000000004112",
+        "4700000000004113"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004221",
+          "type": "item",
+          "item": {
+            "id": "gtceu:basic_electronic_circuit",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004329",
+          "type": "item",
+          "item": {
+            "id": "gtceu:resistor",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000432A",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004115",
+      "x": 10.5,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000410B",
+        "4700000000004110"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004222",
+          "type": "item",
+          "item": {
+            "id": "gtceu:ulv_machine_hull",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000432B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000432C",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004117",
+      "x": 12.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000004110",
+        "4700000000004112"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004223",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ulv_electric_motor",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004224",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ulv_electric_piston",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004225",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ulv_conveyor_module",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000004226",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ulv_robot_arm",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000432D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000432E",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004116",
+      "x": 12.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000004115",
+        "4700000000004117"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004227",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ulv_thermal_generator",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000432F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004330",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004118",
+      "x": 13.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000004115",
+        "4700000000004117"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004228",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ulv_assembler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004331",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glass",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004332",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000004119",
+      "x": 9.0,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000410B",
+        "4700000000004112"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000004229",
+          "type": "item",
+          "item": {
+            "id": "gtceu:ulv_super_chest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004333",
+          "type": "item",
+          "item": {
+            "id": "gtceu:bronze_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004334",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000411A",
+      "x": 9.0,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000410B",
+        "470000000000411B"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000422A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:terminal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000004335",
+          "type": "item",
+          "item": {
+            "id": "minecraft:ladder",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000004336",
+          "type": "xp",
+          "xp": 50,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

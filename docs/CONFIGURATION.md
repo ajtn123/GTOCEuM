@@ -137,7 +137,7 @@ Core enforces the [same-dimension travel rule and personal home exception](trans
 
 ## FTB Quests
 
-The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links the five equipment advancements and the first research unlock. The [quest file](../pack/config/ftbquests/quests/data.json5) supplies the fields required by the pinned reader.
+The [starter chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links the five equipment advancements and the first research unlock. The [tech and magic chapters](quest-integration.md) guide the rest of the pack. The [quest file](../pack/config/ftbquests/quests/data.json5) supplies the fields required by the pinned reader.
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |

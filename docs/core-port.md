@@ -47,7 +47,7 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 - **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. The wording of GTOCore's machine tooltips follows both PolyForm Noncommercial and CC BY-NC-SA 4.0 and has [files of its own](../localization/gtoceum_tooltips/README.md). GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
 - **Namespace:** content registers under `gtoceum_core`, not `gtocore`. GTOCEuM targets fresh worlds.
 - **GTOLib:** nothing from it is available. Each GTOLib type GTOCore uses is replaced by GregTech Modern 8's equivalent where one exists, or by a small GTOCEuM type written from GTOCore's usage.
-- **Quests:** deferred, decision open. GTO's quest data cannot be copied without permission.
+- **Quests:** GTO's quest data cannot be copied without permission, so the pack has [original chapters](quest-integration.md) written from its own recipes.
 - **Monitors:** GTO's monitor system is All Rights Reserved. Displays for this pack need a design, code, texts and art of their own, or GregTech Odyssey's permission.
 - **Content conversion:** by hand or with scripts where easier. Scripts written for a step live in `scripts/core-port/`.
 - **GregTech behavior:** the core changes GregTech only through hooks added to the fork (step 3 of the GregTech plan), not by copying GTO's GregTech changes.
@@ -66,7 +66,7 @@ The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7
 | AE2 integration | 84 AE2 mixins, `integration/ae` | With the AE2 GTO fork's interfaces |
 | Recipe viewer, Jade, FTB Quests integration | `integration/emi` (EMI, replaced by JEI), `integration/jade`, `integration/ftbquests` | With the content they show |
 | Rendering | [Native item and material effects](rendering.md), shaders, planet renderers | Core supplies the item animations and the [machine effects](rendering.md#machine-effects). |
-| Quests | `data/quest`, `common/quest` | Deferred |
+| Quests | `data/quest`, `common/quest` | Not ported. The pack has [original chapters](quest-integration.md). |
 
 ## Port order
 

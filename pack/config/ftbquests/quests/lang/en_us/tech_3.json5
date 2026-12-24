@@ -1,0 +1,135 @@
+{
+  "chapter.4700000000000006.title": "Tech III: Medium voltage",
+  "quest.4700000000006101.quest_desc": [
+    "Two aluminium rods, a magnetic steel rod, four 2x cupronickel wires and two copper cables. A polarizer magnetizes the steel rod.",
+    "Every MV machine takes a few of these, so keep the furnace busy with aluminium."
+  ],
+  "quest.4700000000006102.quest_desc": [
+    "It makes 128 EU/t and uses 5,120 mB of steam a second at full power, four times as much as the LV turbine. Copper cable loses 2 V per block.",
+    "An LV transformer turns one amp of MV into four amps of LV, so your old machines can share the new grid."
+  ],
+  "quest.4700000000006103.title": "MV components",
+  "quest.4700000000006103.quest_desc": [
+    "The shapes are the same as in LV, with aluminium in place of steel. A robot arm takes two motors, a piston and a good electronic circuit.",
+    "An assembler makes each part without tools, and an MV conveyor only needs rubber plates, two motors and a cable."
+  ],
+  "quest.4700000000006104.quest_desc": [
+    "Two robot arms, two conveyors and two good circuits. It starts recipes of up to 120 EU/t, such as the MV energy hatch.",
+    "The machines of this chapter follow one pattern: a hull, a few MV parts, two or three good circuits and copper cable."
+  ],
+  "quest.470000000000611D.title": "An MV workshop",
+  "quest.470000000000611D.quest_desc": [
+    "The mixer blends vanadium steel and kanthal at 120 EU/t, which is too much for its LV version. The chemical bath cools hot ingots.",
+    "The other three work on ceramic for your plastic boards. The sifter takes two item filters, made from zinc foil and steel."
+  ],
+  "quest.4700000000006105.title": "Lenses and lasers",
+  "quest.4700000000006105.quest_desc": [
+    "The cutter needs a vanadium steel buzzsaw blade. Mix seven steel dust with one vanadium and one chromium. Vanadium magnetite holds the first, and electrolyzed ruby dust gives the second.",
+    "The engraver takes an emitter with a flawless emerald inside. On the MV lathe, a gem plate becomes a lens, and the engraver keeps its lens. Ruby draws logic chips, sapphire power chips, emerald memory and diamond processors."
+  ],
+  "quest.4700000000006106.title": "Silicon wafers",
+  "quest.4700000000006106.quest_desc": [
+    "Set the blast furnace to circuit 2 and load 32 silicon dust with a small pile of gallium arsenide. One boule takes seven and a half minutes.",
+    "The cutter slices it into 16 wafers. Lubricant cuts twice as fast as water. Brew it from creosote and redstone."
+  ],
+  "quest.4700000000006107.title": "Integrated circuits",
+  "quest.4700000000006107.quest_desc": [
+    "Engrave a wafer through the ruby lens and cut it into eight chips. One chip and one resin board make two basic circuits.",
+    "Two basic ones make two good ones on a phenolic board, with fine gold wire and silver bolts. The old recipe took three circuits for one."
+  ],
+  "quest.4700000000006108.title": "MV energy hatches",
+  "quest.4700000000006108.quest_desc": [
+    "The sapphire lens draws power chips. The spooler winds the coil from a magnetic steel rod and 16 fine aluminium wires. Each hatch takes one of both.",
+    "Two of these in place of the LV hatches let the blast furnace run recipes of up to 480 EU/t. That is almost four amps of MV, so build enough turbines first."
+  ],
+  "quest.4700000000006109.title": "Hot chemistry",
+  "quest.4700000000006109.quest_desc": [
+    "Plastics form only in a hot reactor. Put a heater beside or below it and feed the heater solid fuel. It climbs to 800 K.",
+    "The front and bottom of the heater give no heat, and the block in front of it must stay empty."
+  ],
+  "quest.470000000000610A.quest_desc": [
+    "Brew plants or bio chaff into biomass and distill it on circuit 1 for ethanol. With an equal amount of sulfuric acid, the reactor turns ethanol into ethylene.",
+    "On circuit 4 at 600 K, 144 mB of ethylene and 1,000 mB of oxygen make 144 mB of liquid polyethylene. Cast it in a solidifier."
+  ],
+  "quest.470000000000610B.title": "Small parts",
+  "quest.470000000000610B.quest_desc": [
+    "Transistors take a silicon plate and fine tin wire, capacitors polyethylene and aluminium foil, inductors a steel ring and fine copper wire. All of them are sealed in liquid polyethylene.",
+    "With annealed copper wire, one inductor recipe gives four instead of two."
+  ],
+  "quest.4700000000006110.quest_desc": [
+    "The rig pumps oil, gas or brine from deposits below bedrock. Each deposit covers a square of 8 by 8 chunks, and the controller shows what lies below.",
+    "Leave when a deposit is poor. The rig runs on steel casings and four vanadium steel gears."
+  ],
+  "quest.4700000000006111.quest_desc": [
+    "Distill oil on circuit 2 for light fuel and remove the sulfur with hydrogen in a reactor. The generator burns it as it is.",
+    "Five parts of light fuel and one of heavy fuel mix into diesel, which holds more energy. Steam-cracked naphtha is another source of ethylene, and it needs no sulfuric acid."
+  ],
+  "quest.4700000000006112.quest_desc": [
+    "Mix equal parts of iron, coal and obsidian dust on circuit 3, then smelt the dust at 120 EU/t.",
+    "It goes into reinforced obsidian and the finest steam parts."
+  ],
+  "quest.4700000000006113.quest_desc": [
+    "A dark steel gear, two ULV fluid regulators, two bronze rods, two small bronze gears and two small copper springs.",
+    "Two mechanisms and a steam machine become its large version, such as the Large Steam Macerator or Furnace. Those run whole batches on steam alone and leave your EU for chips."
+  ],
+  "quest.4700000000006114.title": "The Ancient Reactor",
+  "quest.4700000000006114.quest_desc": [
+    "Iron and ender pearls fuse into pulsating alloy in an alloy smelter. A block of it, four steel plates and four gold plates make the core.",
+    "Lay a flat 3 by 3 square in the Overworld with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Use the core with an empty hand to enter the Ancient World. The block you arrive on takes you back."
+  ],
+  "quest.4700000000006115.title": "Presses from the past",
+  "quest.4700000000006115.quest_desc": [
+    "Search the Ancient World between Y 20 and 120 for certus quartz. Suspicious Sky Stone hides where its quartzite and barite layers meet.",
+    "Brush it like suspicious sand. Each block gives one of seven rewards, and four of them are the presses. Bring back some Sky Stone as well."
+  ],
+  "quest.4700000000006116.title": "ME processors",
+  "quest.4700000000006116.quest_desc": [
+    "A laser engraver prints the circuits and keeps the press. Logic takes a gold plate, calculation a certus quartz plate, engineering a diamond plate and the last press a silicon plate.",
+    "In the circuit assembler, one print, one printed silicon, redstone, a vacuum tube and 144 mB of soldering alloy make a processor."
+  ],
+  "quest.4700000000006117.title": "Your first ME network",
+  "quest.4700000000006117.quest_desc": [
+    "The energy acceptor feeds EU into the network, one AE for each EU. The controller and the drive need an MV assembler, fluix plates and vanadium steel.",
+    "Join them with cable, put the cell into the drive and open the terminal. Channels are unlimited here, so one line of cable can serve every machine."
+  ],
+  "quest.4700000000006118.title": "Machines on the network",
+  "quest.4700000000006118.quest_desc": [
+    "One craft gives eight interfaces for a hull, both cores and 576 mB of liquid polyethylene. Two pistons turn one into a storage bus.",
+    "An import bus empties the output of a machine, an export bus keeps its input filled. A storage bus on a chest shows its contents in the terminal."
+  ],
+  "quest.470000000000611A.quest_desc": [
+    "Mix equal parts of iron, aluminium and chromium dust. The ingots leave the furnace glowing hot, so cool them in a chemical bath with 100 mB of water each.",
+    "With 16 of these coils the furnace reaches 2,700 K. The ceramic for plastic boards needs that heat, and so does titanium in the next chapter."
+  ],
+  "quest.470000000000610C.title": "Alumina ceramic",
+  "quest.470000000000610C.quest_desc": [
+    "Every plastic board takes two ceramic flakes. At 650 K, sapphire dust and sodium hydroxide react into sodium aluminate. Mix it with water for aluminium hydroxide, then bake that on circuit 2 in the reaction furnace.",
+    "Sift the alumina, compress ten ceramic dust into a blank and smelt it with nitrogen on kanthal coils. One block cuts into nine bricks and each brick into four flakes."
+  ],
+  "quest.470000000000610D.quest_desc": [
+    "A polyethylene plate, four copper foils and 250 mB of sulfuric acid make the board. Etch it with two ceramic flakes and 250 mB of iron(III) chloride.",
+    "Iron dust and 3,000 mB of hydrochloric acid give 1,000 mB of the chloride."
+  ],
+  "quest.470000000000611E.title": "MV circuit assembler",
+  "quest.470000000000611E.quest_desc": [
+    "Microprocessors need 60 EU/t, more than the LV circuit assembler can take. The MV one costs two advanced integrated circuits, your first HV circuits.",
+    "Each takes two good integrated circuits, two logic chips, two memory chips, four transistors and a ceramic flake. The emerald lens draws the memory wafer."
+  ],
+  "quest.470000000000610E.title": "Microprocessors",
+  "quest.470000000000610E.quest_desc": [
+    "Draw processor chips with the diamond lens. One chip, one plastic board, four resistors, four capacitors and four transistors make two microprocessors.",
+    "They replace good circuits everywhere, at a fraction of the cost."
+  ],
+  "quest.470000000000610F.quest_desc": [
+    "Two microprocessors, four memory chips, four inductors and eight capacitors on a plastic board make two assemblies. They count as HV circuits and take the place of advanced integrated ones.",
+    "One wafer drawn with the emerald lens cuts into 32 memory chips."
+  ],
+  "quest.470000000000611B.quest_desc": [
+    "Mix six iron, one nickel, one manganese and one chromium dust on circuit 3. Electrolyzed pyrolusite gives the manganese.",
+    "Smelting takes 480 EU/t for 55 seconds an ingot. Check that your cables can feed both hatches."
+  ],
+  "quest.470000000000611C.quest_desc": [
+    "Eight stainless steel plates make the casing. One more plate, two polyethylene plates and two gold cables finish the hull.",
+    "High voltage is 512 V. Copper cable burns on it, so wire the new grid with gold or silver."
+  ]
+}

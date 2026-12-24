@@ -1,0 +1,108 @@
+{
+  "chapter.470000000000000A.title": "Tech VII: Ludicrous voltage",
+  "quest.470000000000A101.quest_desc": [
+    "Six high-speed steel G, two iridium and one osmium. It smelts at 5,000 K and cools in liquid helium.",
+    "Every LuV component has a shell of it. Bend the plates and join them in a laser welder, or melt the steel into a 3D printer later."
+  ],
+  "quest.470000000000A102.quest_desc": [
+    "The first job of your assembly line. It takes a motor enclosure, a long magnetic samarium rod, HSS-S rods, rings and rounds, 32 fine ruridit wires and two niobium titanium cables.",
+    "Fill the hatches with soldering alloy, lubricant and liquid HSS-E. Each motor takes 30 seconds at 30,720 EU/t."
+  ],
+  "quest.470000000000A103.title": "LuV components",
+  "quest.470000000000A103.quest_desc": [
+    "Export each recipe to its own data stick. One scan of the IV field generator covers all the LuV components.",
+    "Build a LuV assembler with the first set. Coils, fusion casings and rocket drives need its 30,720 EU/t."
+  ],
+  "quest.470000000000A104.title": "LuV emitters and sensors",
+  "quest.470000000000A104.quest_desc": [
+    "Two quantum stars each, with 64 palladium and 64 ruthenium foils. Plan a trip to orbit for a whole batch of stars."
+  ],
+  "quest.470000000000A108.title": "LuV energy hatches",
+  "quest.470000000000A108.quest_desc": [
+    "Each hatch takes two HPIC chips, a LuV pump, a 10K coolant cell, two voltage coils and 6,000 mB of sodium potassium.",
+    "The coils are samarium magnets in fine osmiridium wire. Osmiridium is three iridium to one osmium."
+  ],
+  "quest.470000000000A109.quest_desc": [
+    "Naquadah wire on osmium foil and mica, bound with liquid tungsten steel at 30,720 EU/t.",
+    "They allow 7,200 K. Europium and the superconductor of LuV need 6,000 K, trinium and naquadah alloy need the full 7,200."
+  ],
+  "quest.470000000000A105.title": "The next set of blueprints",
+  "quest.470000000000A105.quest_desc": [
+    "The field generator takes 128 fine indium tin barium titanium cuprate wires, two LuV emitters and a quantum star.",
+    "Scan it to unlock all the ZPM components. Larger scans need more room and power, so keep a second Sample Crystal at hand."
+  ],
+  "quest.470000000000A116.quest_desc": [
+    "Treat an HPIC wafer with eight indium gallium phosphide dust and 576 mB of liquid naquadah, then cut it into two chips. Both steps need a cleanroom and 30,720 EU/t.",
+    "An active transformer takes two and the fusion reactor 64, so keep this line running."
+  ],
+  "quest.470000000000A117.quest_desc": [
+    "Two HV circuits, 32 NOR, 64 NAND and four RAM chips with fine platinum wire, assembled in the cleanroom at 1,200 EU/t.",
+    "The Data Bank is built around one. Later technologies also outgrow the data stick, and an orb is the next carrier. Run /gto_research info with the name of a node to see what it asks for."
+  ],
+  "quest.470000000000A118.title": "Light in glass",
+  "quest.470000000000A118.quest_desc": [
+    "Vapor deposition lays a germanium core into a silica tube. The drawing tower pulls the preform into 64 rough fibers on circuit 1, and each run uses up a micro spool. Laminate the fibers with ethyl acrylate. Eight of them make one block of cable.",
+    "The first pull takes about an hour. Coils above 5,000 K speed it up, and every extra layer of the tower multiplies the effect. With naquadah coils, 96 layers finish in half a minute."
+  ],
+  "quest.470000000000A106.quest_desc": [
+    "It serves every data stick inside to all the assembly lines you connect with optical cable. One set of blueprints is enough for the whole factory.",
+    "Put the sticks into its Data Access Hatches, add an optical transmitter and give the lines an optical receiver."
+  ],
+  "quest.470000000000A10A.quest_desc": [
+    "Dissolve naquadah in fluoroantimonic acid and centrifuge the solution. Out come enriched naquadah and trinium sulfide, and zinc frees the trinium in the blast furnace at 30,720 EU/t.",
+    "Save the enriched naquadah. It is fuel now and naquadria later."
+  ],
+  "quest.470000000000A10D.quest_desc": [
+    "Autoclave exquisite emeralds in europium for raw crystal chips and fuse each with an emerald plate in the furnace under helium. Press the result with a diamond, a ruby, an emerald and a sapphire circuit into a crystal CPU.",
+    "The gem circuits come from artificial gems and special lenses, eight at a time. Each craft makes two IV circuits at 9,600 EU/t."
+  ],
+  "quest.470000000000A10E.quest_desc": [
+    "Two assemblies, four RAM, 32 NOR and 64 NAND chips. This is a ZPM circuit.",
+    "Memory is the bottleneck now. Engrave it on naquadah wafers."
+  ],
+  "quest.470000000000A107.title": "A sharper scanner",
+  "quest.470000000000A107.quest_desc": [
+    "Four ZPM circuits, a LuV emitter, a LuV sensor and a hull. Scan the scanner itself to unlock the Sample Analysis Station.",
+    "Until that station stands, crystals only collect points. Store the full ones and start new ones."
+  ],
+  "quest.470000000000A10B.title": "Coils for a small sun",
+  "quest.470000000000A10B.quest_desc": [
+    "Each coil block takes 32 2x superconductor wires and 3,456 mB of liquid trinium.",
+    "Scan the superconductor, a uranium 238 stainless steel target and then a coil block to unlock the fusion reactor. The target comes out of the physical vapor deposition machine."
+  ],
+  "quest.470000000000A10C.quest_desc": [
+    "Recipes need a large charge before the first run. Every LuV energy hatch adds 10,000,000 EU to the buffer, up to 160,000,000 with 16 hatches.",
+    "Start with helium plasma from deuterium and tritium, then make europium and duranium. Keep the ring fed, since it loses its heat while idle and has to charge again."
+  ],
+  "quest.470000000000A10F.title": "The chemical plant",
+  "quest.470000000000A10F.quest_desc": [
+    "Scan a Large Chemical Reactor to unlock it. It runs the same recipes with perfect overclocks and takes a Parallel Control Hatch.",
+    "Each coil tier above cupronickel saves another 5% of time and power, so give it your naquadah coils."
+  ],
+  "quest.470000000000A110.title": "Power by laser",
+  "quest.470000000000A110.quest_desc": [
+    "Scan a laser pipe to unlock it. The Active Transformer joins ordinary hatches and laser hatches, and one pipe carries thousands of amps in a straight line without loss.",
+    "Laser pipes do not bend. Where you need a corner, place another transformer."
+  ],
+  "quest.470000000000A111.quest_desc": [
+    "Four Extreme Combustion Engines become one machine that gives 131,072 EU/t. Liquid oxygen doubles that, and dinitrogen tetroxide on top makes it four times as much.",
+    "It is a good bridge until fusion or naquadah fuel takes over."
+  ],
+  "quest.470000000000A112.title": "Moons of Jupiter",
+  "quest.470000000000A112.quest_desc": [
+    "The drive takes four IV sensors, four IV field generators and 16 dense ostrum plates. The fuel is dimethylhydrazine with dinitrogen tetroxide.",
+    "Io has naquadah, plutonium and celestine. Ganymede has beryllium, pollucite and deposits of hydrochloric acid."
+  ],
+  "quest.470000000000A113.quest_desc": [
+    "It holds 64 machines of one kind, four times as many as the IV array.",
+    "Move your extractors, wiremills and benders in here and take the old rows apart."
+  ],
+  "quest.470000000000A114.quest_desc": [
+    "The third step of the water line. Feed it polymeric aluminum chloride in amounts that divide evenly by 100,000 mB, since every full 100,000 mB adds 10% to the success rate and leftovers reduce it.",
+    "Ozonation comes before it and makes the grade 2 water it needs."
+  ],
+  "quest.470000000000A115.quest_desc": [
+    "Nine naquadah alloy plates, two vanadium gallium cables and two PBI plates. The alloy is two naquadah, one trinium and one osmiridium, smelted at 7,200 K.",
+    "ZPM is 131,072 V. Research starts to cost real computing power, so make room for a server hall."
+  ]
+}

@@ -1,0 +1,1378 @@
+{
+  "id": "4700000000000006",
+  "group": "",
+  "filename": "tech_3",
+  "order_index": 3,
+  "quests": [
+    {
+      "id": "4700000000006101",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000005114"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006201",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_electric_motor",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006301",
+          "type": "item",
+          "item": {
+            "id": "gtceu:cupronickel_double_wire",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006302",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006102",
+      "x": 1.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000006101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006202",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_steam_turbine",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006303",
+          "type": "item",
+          "item": {
+            "id": "gtceu:copper_single_cable",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006304",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006103",
+      "x": 3.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000006101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006203",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_electric_piston",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006204",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_electric_pump",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006205",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_conveyor_module",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006206",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_robot_arm",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006305",
+          "type": "item",
+          "item": {
+            "id": "gtceu:rubber_plate",
+            "count": 1
+          },
+          "count": 6,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006306",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006104",
+      "x": 4.5,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000006103"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006207",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_assembler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006307",
+          "type": "item",
+          "item": {
+            "id": "gtceu:good_electronic_circuit",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006308",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000611D",
+      "x": 6.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000006104"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006208",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_mixer",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006209",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_compressor",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000620A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_sifter",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000620B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_electric_furnace",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000620C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_chemical_bath",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006309",
+          "type": "item",
+          "item": {
+            "id": "gtceu:copper_single_cable",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000630A",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006105",
+      "x": 7.5,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000611D"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000620D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_lathe",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000620E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_cutter",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000620F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_emitter",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006210",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_laser_engraver",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000630B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:vanadium_steel_ingot",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000630C",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006106",
+      "x": 9.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000006105"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006211",
+          "type": "item",
+          "item": {
+            "id": "gtceu:silicon_boule",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006212",
+          "type": "item",
+          "item": {
+            "id": "gtceu:silicon_wafer",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000630D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:small_gallium_arsenide_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000630E",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006107",
+      "x": 10.5,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000006106"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006213",
+          "type": "item",
+          "item": {
+            "id": "gtceu:ilc_chip",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006214",
+          "type": "item",
+          "item": {
+            "id": "gtceu:basic_integrated_circuit",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006215",
+          "type": "item",
+          "item": {
+            "id": "gtceu:good_integrated_circuit",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000630F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:diode",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006310",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006108",
+      "x": 10.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000006106"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006216",
+          "type": "item",
+          "item": {
+            "id": "gtceu:ulpic_chip",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006217",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_voltage_coil",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006218",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_energy_input_hatch",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006311",
+          "type": "item",
+          "item": {
+            "id": "gtceu:fine_aluminium_wire",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006312",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006109",
+      "x": 6.0,
+      "y": -4.5,
+      "dependencies": [
+        "4700000000006104"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006219",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_chemical_reactor",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000621A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_distillery",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000621B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:heater",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006313",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006314",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000610A",
+      "x": 7.5,
+      "y": -4.5,
+      "dependencies": [
+        "4700000000006109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000621C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:polyethylene_ingot",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006315",
+          "type": "item",
+          "item": {
+            "id": "gtceu:sulfur_dust",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006316",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000610B",
+      "x": 9.0,
+      "y": -4.5,
+      "dependencies": [
+        "470000000000610A"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000621D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:transistor",
+            "count": 1
+          },
+          "count": 8
+        },
+        {
+          "id": "470000000000621E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:capacitor",
+            "count": 1
+          },
+          "count": 8
+        },
+        {
+          "id": "470000000000621F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:inductor",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006317",
+          "type": "item",
+          "item": {
+            "id": "gtceu:fine_tin_wire",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006318",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006110",
+      "x": 7.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000611D"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006220",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_fluid_drilling_rig",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006319",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steel_normal_fluid_pipe",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000631A",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006111",
+      "x": 9.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000006110"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006221",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_combustion",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000631B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:aluminium_gear",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000631C",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006112",
+      "x": 1.5,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000006101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006222",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dark_steel_ingot",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000631D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:obsidian",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000631E",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006113",
+      "x": 3.0,
+      "y": -3.0,
+      "dependencies": [
+        "4700000000006112"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006223",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:precision_steam_mechanism",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000631F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:bronze_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006320",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006114",
+      "x": 3.0,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000006101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006224",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ancient_reactor_core",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006225",
+          "type": "item",
+          "item": {
+            "id": "minecraft:diamond_block",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "4700000000006226",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steel_block",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006321",
+          "type": "item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006322",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006115",
+      "x": 4.5,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000006114"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006227",
+          "type": "item",
+          "item": {
+            "id": "ae2:certus_quartz_crystal",
+            "count": 1
+          },
+          "count": 16
+        },
+        {
+          "id": "4700000000006228",
+          "type": "item",
+          "item": {
+            "id": "ae2:logic_processor_press",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006229",
+          "type": "item",
+          "item": {
+            "id": "ae2:calculation_processor_press",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000622A",
+          "type": "item",
+          "item": {
+            "id": "ae2:engineering_processor_press",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000622B",
+          "type": "item",
+          "item": {
+            "id": "ae2:silicon_press",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006323",
+          "type": "item",
+          "item": {
+            "id": "minecraft:brush",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006324",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006116",
+      "x": 6.0,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000006115"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000622C",
+          "type": "item",
+          "item": {
+            "id": "ae2:logic_processor",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "470000000000622D",
+          "type": "item",
+          "item": {
+            "id": "ae2:calculation_processor",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "470000000000622E",
+          "type": "item",
+          "item": {
+            "id": "ae2:engineering_processor",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006325",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006326",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006117",
+      "x": 7.5,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000611D",
+        "4700000000006116"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000622F",
+          "type": "item",
+          "item": {
+            "id": "ae2:energy_acceptor",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006230",
+          "type": "item",
+          "item": {
+            "id": "ae2:controller",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006231",
+          "type": "item",
+          "item": {
+            "id": "ae2:drive",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006232",
+          "type": "item",
+          "item": {
+            "id": "ae2:item_storage_cell_1k",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006233",
+          "type": "item",
+          "item": {
+            "id": "ae2:crafting_terminal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006327",
+          "type": "item",
+          "item": {
+            "id": "ae2:fluix_glass_cable",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006328",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000006118",
+      "x": 9.0,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000006117"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006234",
+          "type": "item",
+          "item": {
+            "id": "ae2:interface",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006235",
+          "type": "item",
+          "item": {
+            "id": "ae2:storage_bus",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006236",
+          "type": "item",
+          "item": {
+            "id": "ae2:import_bus",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000006237",
+          "type": "item",
+          "item": {
+            "id": "ae2:export_bus",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006329",
+          "type": "item",
+          "item": {
+            "id": "ae2:quartz_fiber",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000632A",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000611A",
+      "x": 7.5,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000611D"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006238",
+          "type": "item",
+          "item": {
+            "id": "gtceu:kanthal_coil_block",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000632B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:aluminium_foil",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000632C",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000610C",
+      "x": 9.0,
+      "y": -3.0,
+      "dependencies": [
+        "4700000000006105",
+        "4700000000006109",
+        "470000000000611A"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006239",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:reaction_furnace",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000623A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:alumina_ceramic_flake",
+            "count": 1
+          },
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000632D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:sapphire_dust",
+            "count": 1
+          },
+          "count": 10,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000632E",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000610D",
+      "x": 10.5,
+      "y": -4.5,
+      "dependencies": [
+        "470000000000610B",
+        "470000000000610C"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000623B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:plastic_printed_circuit_board",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000632F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:copper_foil",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006330",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000611E",
+      "x": 10.5,
+      "y": -3.0,
+      "dependencies": [
+        "4700000000006107",
+        "470000000000610B",
+        "470000000000610C"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000623C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:advanced_integrated_circuit",
+            "count": 1
+          },
+          "count": 2
+        },
+        {
+          "id": "470000000000623D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_circuit_assembler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006331",
+          "type": "item",
+          "item": {
+            "id": "gtceu:annealed_copper_screw",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006332",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000610E",
+      "x": 12.0,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000610D",
+        "470000000000611E"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000623E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:cpu_chip",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000623F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:micro_processor",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006333",
+          "type": "item",
+          "item": {
+            "id": "gtceu:fine_red_alloy_wire",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006334",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000610F",
+      "x": 13.5,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000610E"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006240",
+          "type": "item",
+          "item": {
+            "id": "gtceu:micro_processor_assembly",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006335",
+          "type": "item",
+          "item": {
+            "id": "gtceu:resistor",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006336",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000611B",
+      "x": 12.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000006108"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006241",
+          "type": "item",
+          "item": {
+            "id": "gtceu:stainless_steel_ingot",
+            "count": 1
+          },
+          "count": 9
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006337",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nickel_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000006338",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000611C",
+      "x": 13.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000611B"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000006242",
+          "type": "item",
+          "item": {
+            "id": "gtceu:hv_machine_hull",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000006339",
+          "type": "item",
+          "item": {
+            "id": "gtceu:gold_single_cable",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000633A",
+          "type": "xp",
+          "xp": 150,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

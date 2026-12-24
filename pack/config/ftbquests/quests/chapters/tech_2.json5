@@ -1,0 +1,850 @@
+{
+  "id": "4700000000000005",
+  "group": "",
+  "filename": "tech_2",
+  "order_index": 2,
+  "quests": [
+    {
+      "id": "4700000000005101",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000004114"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005201",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_machine_hull",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005301",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steel_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005302",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005102",
+      "x": 1.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000005101"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005202",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_electric_motor",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005303",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005304",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005103",
+      "x": 3.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000005102"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005203",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_steam_turbine",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005305",
+          "type": "item",
+          "item": {
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005306",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005104",
+      "x": 3.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000005102"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005204",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_electric_piston",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005205",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_electric_pump",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005206",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_conveyor_module",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005207",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_robot_arm",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005307",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tin_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005308",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005105",
+      "x": 4.5,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000005103",
+        "4700000000005104"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005208",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_assembler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005309",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000530A",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005106",
+      "x": 6.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000005105"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005209",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_bender",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000520A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_wiremill",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000520B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_lathe",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000530B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000530C",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005107",
+      "x": 6.0,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000005105"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000520C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_macerator",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000520D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_ore_washer",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000520E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_centrifuge",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000530D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:raw_iron",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000530E",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005108",
+      "x": 6.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000005105"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000520F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_extractor",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005210",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_fluid_solidifier",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000530F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glass",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005310",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005109",
+      "x": 7.5,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000005107"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005211",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_mixer",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005212",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_electrolyzer",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005213",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_chemical_reactor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005311",
+          "type": "item",
+          "item": {
+            "id": "gtceu:salt_dust",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005312",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000510A",
+      "x": 7.5,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000005106"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005214",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_spooler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005313",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005314",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000510B",
+      "x": 7.5,
+      "y": 3.0,
+      "dependencies": [
+        "4700000000005109"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005215",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_battery_buffer_4x",
+            "count": 1
+          }
+        },
+        {
+          "id": "4700000000005216",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_sodium_battery",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005315",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lead_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005316",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000510C",
+      "x": 7.5,
+      "y": -3.0,
+      "dependencies": [
+        "4700000000005106"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005217",
+          "type": "item",
+          "item": {
+            "id": "gtceu:heatproof_machine_casing",
+            "count": 1
+          },
+          "count": 12
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005317",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005318",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000510D",
+      "x": 9.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000005108",
+        "470000000000510A"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005218",
+          "type": "item",
+          "item": {
+            "id": "gtceu:cupronickel_coil_block",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005319",
+          "type": "item",
+          "item": {
+            "id": "gtceu:bronze_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000531A",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000510E",
+      "x": 9.0,
+      "y": 0.0,
+      "dependencies": [
+        "4700000000005107",
+        "470000000000510A"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005219",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_input_bus",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000521A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_output_bus",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000521B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_energy_input_hatch",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000531B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:sticky_resin",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000531C",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000510F",
+      "x": 9.0,
+      "y": -3.0,
+      "dependencies": [
+        "470000000000510C"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000521C",
+          "type": "item",
+          "item": {
+            "id": "gtceu:maintenance_hatch",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000521D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_muffler_hatch",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000531D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000531E",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005110",
+      "x": 10.5,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000510D",
+        "470000000000510E",
+        "470000000000510F"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000521E",
+          "type": "item",
+          "item": {
+            "id": "gtceu:electric_blast_furnace",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000531F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:steel_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005320",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005111",
+      "x": 9.0,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000005109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000521F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:good_electronic_circuit",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005321",
+          "type": "item",
+          "item": {
+            "id": "gtceu:silver_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005322",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005112",
+      "x": 10.5,
+      "y": 1.5,
+      "dependencies": [
+        "4700000000005111"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005220",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_circuit_assembler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005323",
+          "type": "item",
+          "item": {
+            "id": "gtceu:vacuum_tube",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005324",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005113",
+      "x": 12.0,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000005110"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005221",
+          "type": "item",
+          "item": {
+            "id": "gtceu:aluminium_ingot",
+            "count": 1
+          },
+          "count": 9
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005325",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005326",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "4700000000005114",
+      "x": 13.5,
+      "y": -1.5,
+      "dependencies": [
+        "4700000000005113"
+      ],
+      "tasks": [
+        {
+          "id": "4700000000005222",
+          "type": "item",
+          "item": {
+            "id": "gtceu:mv_machine_hull",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4700000000005327",
+          "type": "item",
+          "item": {
+            "id": "gtceu:aluminium_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "4700000000005328",
+          "type": "xp",
+          "xp": 100,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

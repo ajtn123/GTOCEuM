@@ -1,0 +1,1289 @@
+{
+  "id": "470000000000000C",
+  "group": "",
+  "filename": "tech_9",
+  "order_index": 9,
+  "quests": [
+    {
+      "id": "470000000000C101",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000B11D",
+        "470000000000B109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C201",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_electric_motor",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C301",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tritanium_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C302",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C102",
+      "x": 1.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000C101"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C202",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_electric_piston",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C203",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_electric_pump",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C204",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_conveyor_module",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C205",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_robot_arm",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C303",
+          "type": "item",
+          "item": {
+            "id": "gtceu:yttrium_barium_cuprate_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C304",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C103",
+      "x": 0.0,
+      "y": 4.5,
+      "dependencies": [
+        "470000000000B10A",
+        "470000000000B11D"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C206",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_scanner",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C305",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:data_crystal_component_mk1",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C306",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C104",
+      "x": 1.5,
+      "y": 4.5,
+      "dependencies": [
+        "470000000000B11A",
+        "470000000000C103"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C207",
+          "type": "gtoceum_core:research",
+          "node": "wetware_tech"
+        },
+        {
+          "id": "470000000000C208",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wetware_processor_computer",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C307",
+          "type": "item",
+          "item": {
+            "id": "gtceu:stem_cells",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C308",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C10A",
+      "x": 3.0,
+      "y": 4.5,
+      "dependencies": [
+        "470000000000C104"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C209",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wetware_processor_mainframe",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C309",
+          "type": "item",
+          "item": {
+            "id": "gtceu:advanced_smd_diode",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C30A",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C11D",
+      "x": 3.0,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000B11A"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C20A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:data_module",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C30B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nor_memory_chip",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C30C",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C11A",
+      "x": 4.5,
+      "y": 4.5,
+      "dependencies": [
+        "470000000000A10B"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C20B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fiber_extruder",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C20C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:thermo_press",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C20D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:carbon_fiber_polyphenylene_sulfide_composite_ingot",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C30D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:carbon_dust",
+            "count": 1
+          },
+          "count": 32,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C30E",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C105",
+      "x": 3.0,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000B10B",
+        "470000000000C102",
+        "470000000000C11D"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C20E",
+          "type": "gtoceum_core:research",
+          "node": "energy_io8"
+        },
+        {
+          "id": "470000000000C20F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_energy_input_hatch",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C30F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tritanium_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C310",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C106",
+      "x": 4.5,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000C10A",
+        "470000000000C105"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C210",
+          "type": "gtoceum_core:research",
+          "node": "tokamak_fusion_reactor3"
+        },
+        {
+          "id": "470000000000C211",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_fusion_reactor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C311",
+          "type": "item",
+          "item": {
+            "id": "gtceu:fusion_casing",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C312",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C107",
+      "x": 6.0,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000C106"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C212",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:amprosium_ingot",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C313",
+          "type": "item",
+          "item": {
+            "id": "gtceu:naquadria_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C314",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C108",
+      "x": 9.0,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000C107"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C213",
+          "type": "item",
+          "item": {
+            "id": "gtceu:gravi_star",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "470000000000C214",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_emitter",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C215",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_sensor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C315",
+          "type": "item",
+          "item": {
+            "id": "minecraft:nether_star",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C316",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C109",
+      "x": 7.5,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000C108"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C216",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_field_generator",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C217",
+          "type": "gtoceum_core:research",
+          "node": "component_in_assembly_line3"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C317",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tritanium_dust",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C318",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C110",
+      "x": 3.0,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000C105"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C218",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tritanium_coil_block",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C319",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tritanium_dust",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C31A",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C111",
+      "x": 4.5,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000C102",
+        "470000000000C11D"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C219",
+          "type": "gtoceum_core:research",
+          "node": "nanites_tech"
+        },
+        {
+          "id": "470000000000C21A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:carbon_nanites",
+            "count": 1
+          },
+          "count": 2
+        },
+        {
+          "id": "470000000000C21B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nano_forge",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C31B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:enriched_naquadah_dust",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C31C",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C112",
+      "x": 7.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000C107",
+        "470000000000C111"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C21C",
+          "type": "gtoceum_core:research",
+          "node": "circuit_assembly_line"
+        },
+        {
+          "id": "470000000000C21D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:circuit_assembly_line",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C31D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uhpic_chip",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C31E",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C113",
+      "x": 9.0,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000C109",
+        "470000000000C112"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C21E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pcb_factory",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C31F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:polybenzimidazole_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C320",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C114",
+      "x": 10.5,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000C108"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C21F",
+          "type": "gtoceum_core:research",
+          "node": "advanced_assembly_line_machine"
+        },
+        {
+          "id": "470000000000C220",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_assembly_line",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C321",
+          "type": "item",
+          "item": {
+            "id": "gtceu:hssg_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C322",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C115",
+      "x": 9.0,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000C109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C221",
+          "type": "gtoceum_core:research",
+          "node": "large_naquadah_reactor"
+        },
+        {
+          "id": "470000000000C222",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_naquadah_reactor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C323",
+          "type": "item",
+          "item": {
+            "id": "gtceu:enriched_naquadah_dust",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C324",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C116",
+      "x": 6.0,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000C10A"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C223",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:integrated_ore_processor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C325",
+          "type": "item",
+          "item": {
+            "id": "gtceu:duranium_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C326",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C117",
+      "x": 3.0,
+      "y": -1.5,
+      "dependencies": [
+        "470000000000B11B",
+        "470000000000C102"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C224",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:extreme_temperature_fluctuation_purification_unit",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C327",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:babbitt_alloy_ingot",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C328",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C118",
+      "x": 4.5,
+      "y": 6.0,
+      "dependencies": [
+        "470000000000C10A"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C225",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:petrochemical_plant",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C329",
+          "type": "item",
+          "item": {
+            "id": "gtceu:stainless_steel_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C32A",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C11C",
+      "x": 6.0,
+      "y": 6.0,
+      "dependencies": [
+        "470000000000C11A",
+        "470000000000C118"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C226",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:carbon_fiber_polyimide_composite_ingot",
+            "count": 1
+          },
+          "count": 64
+        },
+        {
+          "id": "470000000000C227",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:three_dimensional_printer",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C32B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:polyacrylonitrile_dust",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C32C",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C119",
+      "x": 10.5,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000C109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C228",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nich_computing_components",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C229",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nich_cooling_components",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C22A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:network_switch",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C32D",
+          "type": "item",
+          "item": {
+            "id": "gtceu:data_module",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C32E",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C11B",
+      "x": 10.5,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000C108"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C22B",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uv_parallel_hatch",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C32F",
+          "type": "item",
+          "item": {
+            "id": "gtceu:hsse_ingot",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C330",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C10B",
+      "x": 4.5,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000B116",
+        "470000000000C11D"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C22C",
+          "type": "gtoceum_core:research",
+          "node": "super_rocket_tech"
+        },
+        {
+          "id": "470000000000C22D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rocket_drive_7",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C22E",
+          "type": "dimension",
+          "dimension": "stellaris_far_orbits:glacio"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C331",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:planet_data_chip",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C332",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C10C",
+      "x": 6.0,
+      "y": 0.0,
+      "dependencies": [
+        "470000000000C10B"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C22F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:thermal_radiation_shield",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C230",
+          "type": "dimension",
+          "dimension": "stellaris_far_orbits:solar_surface"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C333",
+          "type": "item",
+          "item": {
+            "id": "gtceu:tritanium_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C334",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C10D",
+      "x": 6.0,
+      "y": 4.5,
+      "dependencies": [
+        "470000000000B116",
+        "470000000000C11A"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C231",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_station",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C232",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_station_docking_module",
+            "count": 1
+          }
+        },
+        {
+          "id": "470000000000C233",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_station_environmental_maintenance_module",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C335",
+          "type": "item",
+          "item": {
+            "id": "gtceu:hv_machine_hull",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C336",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C10E",
+      "x": 7.5,
+      "y": 4.5,
+      "dependencies": [
+        "470000000000C11C",
+        "470000000000C10D"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C234",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:orbital_fine_materials_factory",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C337",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:planet_scan_satellite",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C338",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C10F",
+      "x": 7.5,
+      "y": 3.0,
+      "dependencies": [
+        "470000000000C109",
+        "470000000000C10B"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C235",
+          "type": "gtoceum_core:research",
+          "node": "space_elevator"
+        },
+        {
+          "id": "470000000000C236",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_elevator_power_module_1",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "470000000000C237",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_elevator",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C339",
+          "type": "item",
+          "item": {
+            "id": "gtceu:darmstadtium_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C33A",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "470000000000C120",
+      "x": 9.0,
+      "y": 1.5,
+      "dependencies": [
+        "470000000000C109"
+      ],
+      "tasks": [
+        {
+          "id": "470000000000C238",
+          "type": "item",
+          "item": {
+            "id": "gtceu:uhv_machine_hull",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "470000000000C33B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:amprosium_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "470000000000C33C",
+          "type": "xp",
+          "xp": 800,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

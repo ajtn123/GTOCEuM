@@ -1,0 +1,111 @@
+{
+  "chapter.470000000000000E.title": "Tech XI: Ultra excessive voltage",
+  "quest.470000000000E102.quest_desc": [
+    "Bigger drones for the MK II lift, built from UHV parts. Send them mining on circuit 25 with RP-1 fuel and they return with jasper, garnet and topaz.",
+    "Jasper does not grow on any world you can walk on."
+  ],
+  "quest.470000000000E103.quest_desc": [
+    "Titanium tungsten carbide, plutonium 241, einsteinium, rhenium, erbium and jasper, with 1,000 mB of UU amplifier for every 13 ingots.",
+    "The Alloy Blast Smelter needs 12,600 K, so give it abyssal alloy coils."
+  ],
+  "quest.470000000000E110.quest_desc": [
+    "2x titansteel wire on mithril foil, bound with liquid abyssal alloy at 7,864,320 EU/t. The limit rises to 14,400 K.",
+    "You have no UEV assembler yet. A Large Assembling Factory with two UHV energy hatches does the job."
+  ],
+  "quest.470000000000E104.title": "Splitting rare earths",
+  "quest.470000000000E104.quest_desc": [
+    "A digestion tank turns rare earth chlorides and sodium oxide into rare earth oxide. Reduce that with hydrogen to get the metal dust, then spin it. Each dust falls apart into a small pile of every rare earth metal at 491,520 EU/t.",
+    "Promethium is the one you came for. Keep the others for superconductors."
+  ],
+  "quest.470000000000E105.quest_desc": [
+    "Eight ingredients melt into this alloy, among them promethium, mendelevium and naquadria. A batch yields 27 ingots at 14,400 K and 7,864,320 EU/t.",
+    "It takes 20 minutes, or 14 with neon."
+  ],
+  "quest.470000000000E106.quest_desc": [
+    "Hastelloy X-78 parts, an energetic netherite rod, 128 fine titansteel wires, two mithril cables and 1,152 mB of bohrium.",
+    "Fuse europium with neon into dubnium, which needs 720,000,000 EU to start, then collide it with helium plasma to get bohrium."
+  ],
+  "quest.470000000000E112.title": "Third stage",
+  "quest.470000000000E112.quest_desc": [
+    "7,680 interstellar engineering points and a scan of the MK II module, then 1,966,079 CWU.",
+    "Let every module run around the clock beside its engineering module, and double the points with a connector in orbit."
+  ],
+  "quest.470000000000E109.title": "A star in a box",
+  "quest.470000000000E109.quest_desc": [
+    "It sets off a charge around the material and holds the result as plasma. Any energy hatch may drive any recipe here, but the cheapest still draws 16,000,000 EU/t.",
+    "The research takes 1,800 material points. Keep the forge busy, because every run after the first takes half as long, and never let its power fail. The explosion reaches a hundred blocks."
+  ],
+  "quest.470000000000E10A.title": "Ender metal",
+  "quest.470000000000E10A.quest_desc": [
+    "A naquadria charge, an ender crystal, liquid ender air, ender eye, lead, bismuth and platinum become 2,304 mB of enderium plasma, enough for 16 ingots.",
+    "The Plasma Condenser cools plasma with 100 times its volume of liquid helium. Its research takes 1,280 thermodynamics points."
+  ],
+  "quest.470000000000E107.title": "UEV components",
+  "quest.470000000000E107.quest_desc": [
+    "Arms take one UEV, two UHV and four UV circuits. The line runs at 7,864,320 EU/t.",
+    "A Component Assembly Line with UEV casings pays off quickly here. Every later tier asks for dozens of parts at once."
+  ],
+  "quest.470000000000E108.title": "UEV emitters and sensors",
+  "quest.470000000000E108.quest_desc": [
+    "A quantanium frame, a UEV motor, two gravi-stars, two UEV circuits and 64 foils each of titansteel and dalisenite.",
+    "Dalisenite smelts for 21 hours at IV power. Give the smelter all the voltage you have and start early."
+  ],
+  "quest.470000000000E114.quest_desc": [
+    "UEV drones for the MK III lift. Circuit 27 mines bloodstone, which no planet offers.",
+    "In drilling mode circuit 28 brings back 1,000,000 mB of Barnarda C air in one run. That ends your gas flights."
+  ],
+  "quest.470000000000E10B.title": "Plans for UIV",
+  "quest.470000000000E10B.quest_desc": [
+    "One gravi-star, two emitters and 128 fine enderite wires. Enderite melts enderium together with one dust each of the six superconductors from LV to LuV.",
+    "7,679,999 CWU remain after the scan. At the 128 CWU/t that amprosium glass allows, that is 50 minutes."
+  ],
+  "quest.470000000000E10C.title": "Optical computers",
+  "quest.470000000000E10C.quest_desc": [
+    "The second robot takes two UHV arms, a UHV sensor, four UEV circuits and another silver swarm. It handles bioware and optical boards alike.",
+    "Optical assemblies are UHV circuits, optical computers UEV. Both run at only 1,966,080 EU/t."
+  ],
+  "quest.470000000000E10D.title": "Antimatter",
+  "quest.470000000000E10D.quest_desc": [
+    "The Super Particle Collider makes positrons from phosphorus and lithium, and antiprotons from liquid hydrogen and helium plasma. A mixer that holds a UV field generator joins them into antihydrogen. Collide that with antineutrons and you have antimatter.",
+    "Antineutrons are the slow part, because 200 mB of input leave only 2 mB. One pellet takes 20,000 mB, so run several colliders, then set it in a ball field shape. Research takes 2,560 material points and leaves 7,864,318 CWU after you scan the pellet."
+  ],
+  "quest.470000000000E113.quest_desc": [
+    "The Hyper Reactor, the supercritical machine, the MK V reactor and many technologies after them record their recipes on this carrier. Like the Neural Matrix, it is read through a Data Bank and can never be wiped.",
+    "The Circuit Assembly Line builds it at 7,864,320 EU/t with your second robot inside. It takes four optical boards, 32 optical processing cores, 64 HASoCs, 128 optical RAM chips, three entangled singularities and four swarms each of carbon, iridium and amprosium."
+  ],
+  "quest.470000000000E10E.title": "UEV energy hatches",
+  "quest.470000000000E10E.quest_desc": [
+    "1,280 energy points and 262,143 CWU after scanning a UHV hatch.",
+    "Each hatch takes a UEV hull, a UEV pump, a 30K space coolant cell, a UEV circuit, two Nm Chips and two UEV voltage coils."
+  ],
+  "quest.470000000000E111.quest_desc": [
+    "The seventh step of the water line. A redstone signal tells you what to pour in, and anything else spoils the batch.",
+    "Odd signals from 1 to 9 want 10,000 mB of helium or 2,000 mB of xenon. Signals 2, 4, 6, 8 and 10 want 1,000 mB of the liquid IV, LuV, ZPM, UV and UHV superconductors. At 11, 13 and 15 add 2,000 mB of liquid amprosium, at 12 and 14 nothing, and at 0 quickly 10,000 mB of liquid helium."
+  ],
+  "quest.470000000000E10F.title": "Hyper reactor",
+  "quest.470000000000E10F.quest_desc": [
+    "Hyper Fuel I with a little argon plasma gives 8,388,608 EU/t, one full amp of UEV. Later fuels reach UXV, OpV and finally MAX in the same machine.",
+    "Study atomic energy excitation first for 128 energy points, then the reactor itself for 512. Both want a scan of your Large Naquadah Reactor and leave 11,796,478 and 3,932,159 CWU."
+  ],
+  "quest.470000000000E116.title": "Overclocked research",
+  "quest.470000000000E116.quest_desc": [
+    "Later research runs into the tens of millions of CWU. With these two, a data center doubles its limit when the network offers three times as much, and quadruples it at nine times.",
+    "They take 384 biology and 2,048 computation points. Scan a biocomputer casing, then an optical computing channel."
+  ],
+  "quest.470000000000E115.title": "A living generator",
+  "quest.470000000000E115.quest_desc": [
+    "Heart tissue swings a rod that makes power. Load up to 64 pieces of tissue and a tank of medium. The tissue grows up, peaks and one day dies.",
+    "The research takes 128 biology and 300 energy points and a scan of a heart cell cluster."
+  ],
+  "quest.470000000000E117.quest_desc": [
+    "Polymerize the raw fiber in a cleanroom at 7,864,320 EU/t, then bake it in a reaction furnace. Baking takes 13 minutes a dust at MV power, so overclock it."
+  ],
+  "quest.470000000000E118.quest_desc": [
+    "The Stellar Forge makes 16 ingots a run from 24 bloodstone dust, liquid orichalcum, tin, antimony, iron, mercury and a naquadria charge at 31,457,280 EU/t.",
+    "Condense the plasma, then cool the hot ingots."
+  ],
+  "quest.470000000000E120.quest_desc": [
+    "Eight adamantium plates make a casing. Two amprosium cables and 144 mB of liquid Zylon complete the hull.",
+    "UIV is 33,554,432 V. The magic line matters more than ever now: its transcending matter goes into the next set of parts."
+  ]
+}

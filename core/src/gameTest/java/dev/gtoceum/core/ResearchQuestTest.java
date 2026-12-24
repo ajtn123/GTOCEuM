@@ -26,13 +26,21 @@ import java.util.List;
 import java.util.UUID;
 
 final class ResearchQuestTest {
-    /** Both magic chapters load with their items, prerequisites and texts. */
-    private static void magic(GameTestHelper h, ServerQuestFile file) {
+    /** The magic and tech chapters load with their items, prerequisites and texts. */
+    private static void chapters(GameTestHelper h, ServerQuestFile file) {
         if (!net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) return;
         var translations = file.getTranslationManager();
-        for (long id : new long[] {0x4700000000000002L, 0x4700000000000003L}) {
-            var chapter = file.getChapter(id);
-            h.assertTrue(chapter != null && chapter.getQuests().size() == 19, "Magic chapter " + Long.toHexString(id));
+        long[] ids = {
+                0x4700000000000002L, 0x4700000000000003L, 0x4700000000000004L, 0x4700000000000005L,
+                0x4700000000000006L, 0x4700000000000007L, 0x4700000000000008L, 0x4700000000000009L,
+                0x470000000000000AL, 0x470000000000000BL, 0x470000000000000CL, 0x470000000000000DL,
+                0x470000000000000EL, 0x470000000000000FL, 0x4700000000000010L, 0x4700000000000011L,
+                0x4700000000000012L
+        };
+        int[] sizes = {19, 19, 27, 20, 29, 28, 31, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36};
+        for (int i = 0; i < ids.length; i++) {
+            var chapter = file.getChapter(ids[i]);
+            h.assertTrue(chapter != null && chapter.getQuests().size() == sizes[i], "Quest chapter " + Long.toHexString(ids[i]));
             for (var language : List.of("en_us", "zh_cn")) {
                 h.assertTrue(translations.getStringTranslation(chapter, language, TranslationKey.TITLE).isPresent(),
                         "Chapter title in " + language);
@@ -93,7 +101,7 @@ final class ResearchQuestTest {
                     "Wrong reward link " + milestone);
         }
         h.assertTrue(file.getTask(0x4700000000000206L) instanceof ResearchTask, "Research link");
-        magic(h, file);
+        chapters(h, file);
         var chapter = new Chapter(101, file, file.getDefaultChapterGroup());
         var quest = new Quest(102, chapter);
         var task = new ResearchTask(103, quest);

@@ -88,7 +88,7 @@ In order:
 3. Check survival acquisition of satellite and elevator components. The [photovoltaic values](../core-port.md#photovoltaics) for Saturn Ring and both solar dimensions are pack defaults.
 4. Exercise the 36-array Pluto grid over multiplayer unloads and reconnects. The automated run covers 400 ticks with 27 switches.
 5. Check warning visibility alongside other mods’ notifications. The shared shelter fixture checks a survival occupant for damage and the translated warning after a breach in Saturn’s Ring.
-6. Finish replacement ingredients and quest guidance. The star map reports team progress for rockets, the elevator and probe reception.
+6. Finish replacement ingredients. The [tech chapters](../quest-integration.md) guide players to each destination, and the star map reports team progress for rockets, the elevator and probe reception.
 
 Rebuild GTOLib's planet rules from public call sites. The local Stellaris 2.1 alpha allows development ahead of release. GTO texture provenance remains unconfirmed. The GameTest server only creates its preset's dimensions, so full world checks need a dedicated server.
 
