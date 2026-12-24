@@ -55,7 +55,7 @@
   ],
   "quest.470000000000B10F.title": "Precision assembly",
   "quest.470000000000B10F.quest_desc": [
-    "Scan the Large Assembler to unlock it. The machine takes four ZPM arms, pistons and conveyors and four UV circuits.",
+    "Scan the Large Assembling Factory to unlock it. The machine takes four ZPM arms, pistons and conveyors and four UV circuits.",
     "Its casings decide the highest recipe tier, so plan them for the parts you want."
   ],
   "quest.470000000000B11E.title": "Special ceramics",
@@ -110,7 +110,7 @@
   ],
   "quest.470000000000B118.quest_desc": [
     "Fill a rod with one element and add a pinch of the next heavier one: a uranium 238 rod with one neptunium dust comes back with nine. Start the pile with a neutron source, let iridium reflectors raise the flux and use graphite to lower it.",
-    "More flux means faster work and more heat. At 2,098 K the run is lost, so cool it with water, liquid nitrogen or, best of all, liquid helium."
+    "More flux means faster work and more heat. At 2,098 K the run is lost, so cool it with distilled water, liquid nitrogen or, best of all, liquid helium."
   ],
   "quest.470000000000B119.title": "Living material",
   "quest.470000000000B119.quest_desc": [

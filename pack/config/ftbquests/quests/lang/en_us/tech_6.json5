@@ -116,7 +116,7 @@
     "The controller takes an EV alloy smelter and four tantalum carbide plates, smelted at 4,120 K."
   ],
   "quest.4700000000009118.quest_desc": [
-    "High octane gasoline or diesel gives 8,192 EU/t here, and 32,768 EU/t with 80 mB of liquid oxygen a second.",
+    "High octane gasoline or diesel gives 8,192 EU/t here. With a 4 A dynamo hatch and 80 mB of liquid oxygen a second it gives 32,768 EU/t.",
     "One engine runs the whole assembly line. Reserve the other power sources for coils and fusion."
   ],
   "quest.4700000000009119.quest_desc": [

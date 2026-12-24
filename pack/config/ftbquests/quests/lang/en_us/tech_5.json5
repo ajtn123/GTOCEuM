@@ -89,7 +89,7 @@
     "Each hatch takes 2,000 mB of liquid sodium potassium. Two of them run IV recipes in your multiblocks."
   ],
   "quest.4700000000008114.quest_desc": [
-    "It burns diesel for 2,048 EU/t and 6,144 EU/t with 20 mB of oxygen a second. It also needs a little lubricant and free air at its intakes.",
+    "It burns diesel for 2,048 EU/t. With a 4 A dynamo hatch it also takes 20 mB of oxygen a second and gives 6,144 EU/t. It needs a little lubricant and free air at its intakes.",
     "A Large Gas Turbine is the other good choice. It starts at 4,096 EU/t before the rotor bonus and burns methane or benzene."
   ],
   "quest.4700000000008115.title": "The platinum metals",

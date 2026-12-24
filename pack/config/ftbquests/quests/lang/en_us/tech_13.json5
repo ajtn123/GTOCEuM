@@ -61,7 +61,7 @@
   ],
   "quest.470000000001010D.quest_desc": [
     "Nine legendary metals meet in the forge, 576 mB each, lit by a leptonic charge and a cell of neutron plasma. The cell takes 1,000 mB each of liquid neutronium and heavy lepton mixture.",
-    "Fusion reactors make lemurite, kalendrite, ignatius, ceruclase and quicksilver. Neutron activators make alduorite and haderoth. Celenegil comes from the Mass Fabricator, and sanguinite you know already."
+    "Fusion reactors make lemurite, kalendrite, ignatius, ceruclase and quicksilver. Neutron activators make alduorite and haderoth. Celenegil comes from the Mass Fabricator, and an arc generator turns adamantium and blaze quartz into sanguinite."
   ],
   "quest.470000000001011B.title": "Computing with stars",
   "quest.470000000001011B.quest_desc": [
@@ -98,7 +98,7 @@
   "quest.4700000000010114.title": "Cosmic technology",
   "quest.4700000000010114.quest_desc": [
     "Build one processing unit core and scan it. The research needs no points, and 19,660,798 CWU remain.",
-    "The core joins heavy quark wire, four cosmic SoCs, a cosmic superconductor and a mixture of gluons, heavy quarks and heavy leptons at 31,457,280 EU/t."
+    "The core joins heavy quark wire, four cosmic SoCs, liquid cosmic superconductor and a mixture of gluons, heavy quarks and heavy leptons at 31,457,280 EU/t."
   ],
   "quest.4700000000010115.quest_desc": [
     "UEV circuits, made two at a time in a cleanroom at 31,457,280 EU/t.",
@@ -118,7 +118,7 @@
   ],
   "quest.470000000001011A.title": "Nine quintillion EU",
   "quest.470000000001011A.quest_desc": [
-    "Two batteries in a row, each wrapped around the one before. Either holds 9,223,372,038,030,775,807 EU, and the ultimate forge is built around the second.",
+    "Two batteries in a row, each wrapped around the one before. Either holds 9,223,372,036,854,775,807 EU, and the ultimate forge is built around the second.",
     "The study takes 1,024 energy points and a scan of the Really MAX Battery, and leaves 7,864,318 CWU."
   ],
   "quest.4700000000010119.title": "Forging matter itself",

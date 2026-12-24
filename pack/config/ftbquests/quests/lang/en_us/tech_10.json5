@@ -10,7 +10,7 @@
   ],
   "quest.470000000000D103.title": "Another sun",
   "quest.470000000000D103.quest_desc": [
-    "Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16,000 mB of Glacio air. An LV gas collector on circuit 9 gathers that on the spot.",
+    "Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16,000 mB of Glacial Air. An LV gas collector on circuit 9 gathers that on the spot.",
     "Barnarda C circles another star. Survey it first. It has naquadah and plutonium 239, and even trees."
   ],
   "quest.470000000000D104.quest_desc": [
@@ -47,7 +47,7 @@
   ],
   "quest.470000000000D107.title": "UHV components",
   "quest.470000000000D107.quest_desc": [
-    "An arm takes one UHV, two UV and four ZPM circuits. Every part drinks living solder and high durability steel, so keep both tanks full.",
+    "An arm takes one UHV, two UV and four ZPM circuits. Every part drinks living solder and high durability compound steel, so keep both tanks full.",
     "Finish a UHV assembler early. Coils, lasers and sample crystals all need one."
   ],
   "quest.470000000000D108.title": "UHV emitters and sensors",
@@ -89,7 +89,7 @@
   "quest.470000000000D116.title": "First light",
   "quest.470000000000D116.quest_desc": [
     "The diode needs a UHV assembler in a cleanroom, the lens is turned from a lithium niobate boule. Scan both, at two optics points each.",
-    "The research opens excitation crystals, the resonance test platform and its sampling holder."
+    "The research opens excitation crystals, the Optical Resonance Testing Platform and its sampling holder."
   ],
   "quest.470000000000D121.title": "Finer than light",
   "quest.470000000000D121.quest_desc": [
@@ -122,7 +122,7 @@
   ],
   "quest.470000000000D11A.quest_desc": [
     "The sixth step of the water line, and the only way to cut optical wafers.",
-    "Every 6 to 12 seconds it asks for the next lens in the order red, orange, brown, yellow, green, cyan, blue, purple, magenta, pink. Swap it within four seconds and the success rate climbs by 10%. A redstone signal tells you when."
+    "Every 6 to 12 seconds it asks for the next lens in the order red, orange, brown, yellow, green, cyan, blue, purple, magenta, pink. Swap it within four seconds, leave it in for four more, and the success rate climbs by 10%. A redstone signal tells you when."
   ],
   "quest.470000000000D11B.title": "Components by the crate",
   "quest.470000000000D11B.quest_desc": [
