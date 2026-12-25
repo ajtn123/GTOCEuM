@@ -1,8 +1,10 @@
 {
-  "parent": "gtceu:block/machine/part/hull",
+  "parent": "gtoceum_core:block/parts/tiered",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/ulv/bottom",
     "side": "gtceu:block/casings/voltage/ulv/side",
-    "top": "gtceu:block/casings/voltage/ulv/top"
+    "top": "gtceu:block/casings/voltage/ulv/top",
+    "overlay": "gtoceum_core:block/parts/wind_mill_turbine",
+    "tier": "gtoceum_core:block/parts/tier/ulv"
   }
 }

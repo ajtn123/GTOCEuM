@@ -36,9 +36,8 @@ SOUNDS = set(re.findall(r'SoundEntry>? (\w+) ', (GTM / 'src/main/java/com/gregte
 CIRCULAR = {'PROGRESS_BAR_BATH': 'PROGRESS_BATH', 'PROGRESS_BAR_MIXER': 'PROGRESS_MIXER'}
 # Progress bars GregTech Modern 8 renamed
 RENAMED_BARS = {'PROGRESS_BAR_CIRCUIT': 'PROGRESS_CIRCUIT_ASSEMBLER'}
-# GTOCore progress bars that GregTech Modern 8 has no texture for, and GTOCore's own; drawn as arrows for now
-ARROW_STAND_INS = {'PROGRESS_BAR_ARC_FURNACE', 'PROGRESS_BAR_UNPACKER', 'PROGRESS_BAR_REPLICATOR', 'PROGRESS_BAR_RECYCLER',
-                   'PROGRESS_BAR_MINING_MODULE', 'PROGRESS_BAR_DRILLING_MODULE'}
+# Six original illustrations for processes without a registered GregTech progress bar.
+CUSTOM_BARS = {'ARC_FURNACE', 'UNPACKER', 'REPLICATOR', 'RECYCLER', 'MINING_MODULE', 'DRILLING_MODULE'}
 # prepareBuilder bodies that only set GregTech builder values
 SIMPLE_PREPARE = re.compile(r'^\w+ -> \w+(\.(EUt|duration)\([\w.\[\] ]+\))+$')
 SINGLE_ARG_CALLS = {'setMaxIOSize', 'setEUIO', 'setXEIVisible', 'setHasResearchSlot'}
@@ -52,11 +51,11 @@ HEADER = '''\
 // - Moved from com.gtocore to dev.gtoceum.core. Recipe types register through GTOCEuM Core's registrate, under
 //   gtoceum_core, with GregTech Modern 8's recipe type builder. Names are data written by scripts/core-port/gen_lang.py,
 //   so the Chinese names are not repeated here.
-// - Progress bars and slot overlays use GregTech Modern 8's textures and UI layout builder. The bath and mixer bars are
-//   circular, as GregTech Modern 8's own are. Slot overlays name their slots: GTOCore's "last slot" overlays become
-//   ranges over the recipe type's slots.
-// - Progress bars without a GregTech Modern 8 texture are arrows for now:
-{arrows}
+// - Progress bars and slot overlays use GregTech Modern 8's UI layout builder. The bath and mixer bars are circular, as
+//   GregTech Modern 8's own are. Slot overlays name their slots: GTOCore's "last slot" overlays become ranges over the
+//   recipe type's slots.
+// - Original GTOCEuM progress bars:
+{custom_bars}
 // - Only the options GregTech Modern 8's builder has are ported. Left out until their features:
 {left_out}
 // - GTOCore's names for GregTech's recipe types are aliases of GregTech Modern 8's entries.
@@ -162,7 +161,7 @@ def overlay(args, sizes, field, left_out):
     return [f'.set{kind}SlotsOverlay({io}, {first}, {last}, GTGuiTextures.{texture})']
 
 
-def progress(args, field, arrows):
+def progress(args, field, custom_bars):
     texture = split_args(args)[0].split('.')[-1]
     if texture in CIRCULAR:
         textures = f'GTGuiTextures.{CIRCULAR[texture]}'
@@ -171,16 +170,17 @@ def progress(args, field, arrows):
     name = RENAMED_BARS.get(texture, 'PROGRESS_' + texture.removeprefix('PROGRESS_BAR_'))
     if name in PROGRESS_BARS:
         return f'.setProgressBar(GTGuiTextures.{name})'
-    if texture not in ARROW_STAND_INS:
+    custom = texture.removeprefix('PROGRESS_BAR_')
+    if custom not in CUSTOM_BARS:
         raise ValueError(f'Unknown progress bar {texture}')
-    arrows.setdefault(texture, []).append(field)
-    return '.setProgressBar(GTGuiTextures.PROGRESS_ARROW)'
+    custom_bars.setdefault(custom, []).append(field)
+    return f'.setProgressBar(ProgressBarTextures.{custom})'
 
 
 def port():
     source = GTO_TYPES.read_text(encoding='utf-8')
     source = re.sub(r'public static final (?:GTRecipeType|RecipeType) ', 'public static final TypeEntry<X> ', source)
-    declarations, left_out, gt_edits, arrows, names, aliases = [], {}, [], {}, [], []
+    declarations, left_out, gt_edits, custom_bars, names, aliases = [], {}, [], {}, [], []
     for _, field, init in statements(source, 'TypeEntry'):
         if init.startswith('('):
             gt_class, gt_type = re.match(r'\(+RecipeType\) (GTRecipeTypes|GCYMRecipeTypes)\.(\w+)', init).groups()
@@ -230,7 +230,7 @@ def port():
             elif method == 'prepareBuilder' and SIMPLE_PREPARE.match(arg):
                 builder.append(f'.prepareBuilder({arg})')
             elif method == 'setProgressBar':
-                ui.append(progress(arg, field, arrows))
+                ui.append(progress(arg, field, custom_bars))
             elif method == 'setSlotOverlay':
                 ui.extend(overlay(arg, sizes, field, left_out))
             else:
@@ -243,10 +243,10 @@ def port():
 
     lines = [line for kind, fields in sorted(left_out.items()) for line in wrap(kind, fields)]
     edit_lines = wrap('GregTech recipe types', gt_edits)
-    arrow_text = '\n'.join(line for t, f in sorted(arrows.items())
-                           for line in wrap(t.removeprefix('PROGRESS_BAR_').lower(), f))
+    bar_text = '\n'.join(line for t, f in sorted(custom_bars.items())
+                           for line in wrap(t, f))
     OUT_JAVA.write_text(HEADER.format(revision=revision(sys.argv[1]), left_out='\n'.join(lines),
-                                     gt_edits='\n'.join(edit_lines), arrows=arrow_text,
+                                     gt_edits='\n'.join(edit_lines), custom_bars=bar_text,
                                       aliases='\n'.join(aliases), declarations='\n\n'.join(declarations)),
                         encoding='utf-8', newline='\n')
     return names

@@ -9,7 +9,7 @@
   ],
   "variants": {
     "": {
-      "model": "gtoceum_core:block/machine/lv_source_output_hatch/part_0"
+      "model": "gtoceum_core:block/machine/mana_to_source_converter/part_0"
     }
   }
 }

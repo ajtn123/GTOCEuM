@@ -1,8 +1,9 @@
 {
-  "parent": "gtceu:block/machine/part/hull",
+  "parent": "gtceu:block/overlay/front",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/ev/bottom",
     "side": "gtceu:block/casings/voltage/ev/side",
-    "top": "gtceu:block/casings/voltage/ev/top"
+    "top": "gtceu:block/casings/voltage/ev/top",
+    "overlay": "gtoceum_core:block/parts/data_form_testing_me_interface"
   }
 }

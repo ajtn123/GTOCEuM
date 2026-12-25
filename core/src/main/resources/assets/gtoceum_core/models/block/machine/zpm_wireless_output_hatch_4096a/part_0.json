@@ -1,8 +1,12 @@
 {
-  "parent": "gtceu:block/machine/part/energy_output_hatch",
+  "parent": "gtoceum_core:block/parts/power",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/zpm/bottom",
     "side": "gtceu:block/casings/voltage/zpm/side",
-    "top": "gtceu:block/casings/voltage/zpm/top"
+    "top": "gtceu:block/casings/voltage/zpm/top",
+    "overlay": "gtoceum_core:block/parts/me_output",
+    "tier": "gtoceum_core:block/parts/tier/zpm",
+    "rating": "gtoceum_core:block/parts/amps/4096a",
+    "signal": "gtoceum_core:block/parts/signal/me_output"
   }
 }

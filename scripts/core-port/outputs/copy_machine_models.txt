@@ -6406,6 +6406,12 @@ src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scann
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/zpm_world_data_scanner/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/parts/drive.json
+src/main/resources/assets/gtoceum_core/models/block/parts/instrument.json
+src/main/resources/assets/gtoceum_core/models/block/parts/optic.json
+src/main/resources/assets/gtoceum_core/models/block/parts/power.json
+src/main/resources/assets/gtoceum_core/models/block/parts/tiered.json
+src/main/resources/assets/gtoceum_core/models/block/parts/vent.json
 src/main/resources/assets/gtoceum_core/models/item/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/adjustable_semi_reflector.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_assembly_line.json

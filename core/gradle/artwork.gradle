@@ -52,7 +52,7 @@ def artworkTask = tasks.register('generateArtwork', JavaExec) {
         index.removeIf { new File(root, "textures/${it}.png").isFile() }
         def manifest = new File(temporaryDir, 'textures.txt')
         manifest.setText(index.join('\n'), 'UTF-8')
-        args manifest.absolutePath, sprites.get().asFile.absolutePath
+        args manifest.absolutePath, sprites.get().asFile.absolutePath, new File(root, 'textures').absolutePath
     }
 }
 
@@ -84,6 +84,25 @@ tasks.register('checkArtwork', JavaExec) {
     doFirst {
         // Distinct sprite files alone cannot catch two items pointing at exactly the same model.
         def parser = new groovy.json.JsonSlurper()
+        // The tier, face and ammeter share a north face. Check the assembled image as well as each sprite.
+        def prefix = 'gtoceum_core:block/parts/'
+        def rows = []
+        fileTree(new File(root, 'models/block/machine')) { include '*/part_0.json' }.each { part ->
+            def model = parser.parse(part)
+            def id = part.parentFile.name
+            if (model.parent == 'gtceu:block/machine/part/hull')
+                throw new GradleException("Missing part artwork for $id")
+            if (!model.textures?.overlay?.startsWith(prefix)) return
+            def slots = [model.textures.overlay]
+            if (model.textures.overlay_pipe) slots << model.textures.overlay_pipe
+            if (model.parent in [prefix + 'power', prefix + 'tiered']) slots << model.textures.tier
+            if (model.parent == prefix + 'power') slots += [model.textures.rating, model.textures.signal]
+            if (slots.any { !it?.startsWith(prefix) }) throw new GradleException("Incomplete part artwork for $id")
+            rows << ([id, model.parent] + slots.collect { it.substring('gtoceum_core:'.length()) }).join('\t')
+        }
+        def parts = new File(temporaryDir, 'parts.tsv')
+        parts.setText(rows.sort().join('\n'), 'UTF-8')
+        args parts.absolutePath
         def seen = [:]
         fileTree(new File(root, 'items')) { include '**/*.json' }.each { definition ->
             def model = parser.parse(definition).model

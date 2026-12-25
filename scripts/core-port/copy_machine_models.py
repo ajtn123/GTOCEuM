@@ -15,14 +15,15 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from java_source import Outputs  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
+from port.part_art import part_art, templates  # noqa: E402
 
 CORE = pathlib.Path(sys.argv[1]).resolve()
 GENERATED = CORE / 'src/generated/resources'
 ASSETS = 'assets/gtoceum_core'
 
 
-# Machines that core registers outside the ported definitions and ships hand-written files for: the AE2 integration's,
-# and the Mana-to-Source Converter, which reuses the Source hatch's overlay.
+# Core registers these four machines separately and supplies their own model variants.
 OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint',
                    'mana_to_source_converter'}
 
@@ -81,13 +82,18 @@ def main():
     for file in files:
         model = json.loads((GENERATED / file).read_text(encoding='utf-8'))
         if file.startswith(f'{ASSETS}/models/block/machine/'):
-            controller_art(pathlib.PurePosixPath(file).parent.name, model)
+            part = pathlib.PurePosixPath(file)
+            controller_art(part.parent.name, model)
+            if part.name == 'part_0.json':
+                part_art(part.parent.name, model)
         elif file.startswith(f'{ASSETS}/models/item/'):
             cabinet_item(pathlib.PurePosixPath(file).stem, model)
         for machine, vanilla in (('redstone_timer', 'repeater'), ('crafting_station', 'crafting_table')):
             if file.endswith(f'/machine/{machine}/part_0.json'):
                 model = {'parent': f'minecraft:block/{vanilla}'}
         outputs.json(CORE / 'src/main/resources' / file, model)
+    for name, template in templates().items():
+        outputs.json(CORE / 'src/main/resources' / ASSETS / f'models/block/parts/{name}.json', template)
     outputs.close()
     shutil.rmtree(CORE / 'src/generated')
     print(f'{len(names)} machines; {len(outputs.written)} files')

@@ -25,12 +25,17 @@ public final class Artwork {
     public static void main(String[] args) throws IOException {
         ImageIO.setUseCache(false);
         var paths = Files.readAllLines(Path.of(args[0]));
+        // Recipe layouts ask for full UI textures directly, outside the block and item model graph.
+        for (String id : ProgressBars.NAMES) {
+            String key = ProgressBars.PREFIX + id;
+            if (args.length < 3 || !Files.isRegularFile(Path.of(args[2], key + ".png"))) paths.add(key);
+        }
         Path output = Path.of(args[1]);
         Files.createDirectories(output.getParent());
         int animated = 0, fluids = 0;
         try (var zip = new ZipOutputStream(Files.newOutputStream(output))) {
             for (String key : paths) {
-                if (!key.matches("(block|item|entity/equipment)/[a-z0-9_./-]+") || key.contains(".."))
+                if (!key.matches("(block|item|entity/equipment|gui/progress_bar)/[a-z0-9_./-]+") || key.contains(".."))
                     throw new IOException("Invalid sprite key " + key);
                 boolean effect = key.startsWith("item/effects/");
                 boolean mask = key.startsWith("item/effects/cosmic_base/");
@@ -77,6 +82,7 @@ public final class Artwork {
     }
 
     private static BufferedImage paint(String key) {
+        if (key.startsWith(ProgressBars.PREFIX)) return ProgressBars.sprite(key.substring(ProgressBars.PREFIX.length()));
         if (key.contains("/arcade/")) return Arcade.paint(key.substring(key.lastIndexOf('/') + 1));
         var image = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
         var art = new Artwork(image);
@@ -85,6 +91,7 @@ public final class Artwork {
             else if (key.startsWith("item/")) art.part(key.substring(5));
             else if (key.equals("block/basin/laureril_jar_bands")) art.jarBands();
             else if (key.startsWith("block/basin/")) Basins.draw(key.substring(12), art.g);
+            else if (key.startsWith("block/parts/")) PartFaces.draw(key.substring(12), art.g);
             else if (key.contains("/overlay_")) MachineFaces.draw(key, art.g);
             else if (key.startsWith("block/cover/")) new Covers(art.g).mounted(key.substring(12));
             else if (key.startsWith("block/ae/")) new NetworkIcons(art.g).face(key.substring(9));

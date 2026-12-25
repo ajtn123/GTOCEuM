@@ -6,16 +6,16 @@
 // - Moved from com.gtocore to dev.gtoceum.core. Recipe types register through GTOCEuM Core's registrate, under
 //   gtoceum_core, with GregTech Modern 8's recipe type builder. Names are data written by scripts/core-port/gen_lang.py,
 //   so the Chinese names are not repeated here.
-// - Progress bars and slot overlays use GregTech Modern 8's textures and UI layout builder. The bath and mixer bars are
-//   circular, as GregTech Modern 8's own are. Slot overlays name their slots: GTOCore's "last slot" overlays become
-//   ranges over the recipe type's slots.
-// - Progress bars without a GregTech Modern 8 texture are arrows for now:
-//   arc_furnace: STELLAR_FORGE_RECIPES, DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, LAVA_FURNACE_RECIPES.
-//   drilling_module: DRILLING_MODULE_RECIPES.
-//   mining_module: MINER_MODULE_RECIPES, SPACE_STATION_CONSTRUCTION_RECIPES.
-//   recycler: RECYCLER_RECIPES.
-//   replicator: MASS_FABRICATOR_RECIPES.
-//   unpacker: UNPACKER_RECIPES.
+// - Progress bars and slot overlays use GregTech Modern 8's UI layout builder. The bath and mixer bars are circular, as
+//   GregTech Modern 8's own are. Slot overlays name their slots: GTOCore's "last slot" overlays become ranges over the
+//   recipe type's slots.
+// - Original GTOCEuM progress bars:
+//   ARC_FURNACE: STELLAR_FORGE_RECIPES, DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, LAVA_FURNACE_RECIPES.
+//   DRILLING_MODULE: DRILLING_MODULE_RECIPES.
+//   MINING_MODULE: MINER_MODULE_RECIPES, SPACE_STATION_CONSTRUCTION_RECIPES.
+//   RECYCLER: RECYCLER_RECIPES.
+//   REPLICATOR: MASS_FABRICATOR_RECIPES.
+//   UNPACKER: UNPACKER_RECIPES.
 // - Only the options GregTech Modern 8's builder has are ported. Left out until their features:
 //   addCustomRecipeLogic: RECYCLER_RECIPES.
 //   addDataInfo: DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, NANITES_INTEGRATED_PROCESSING_CENTER_RECIPES,
@@ -170,7 +170,7 @@ public final class GTORecipeTypes {
             .setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(12).duration(10))
             .setSound(GTSoundEntries.ASSEMBLER)
-            .UI(b -> b.setItemSlotOverlay(IO.IN, 1, GTGuiTextures.BOX_OVERLAY).setItemSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.BOXED_OVERLAY).setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setItemSlotOverlay(IO.IN, 1, GTGuiTextures.BOX_OVERLAY).setItemSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.BOXED_OVERLAY).setProgressBar(ProgressBarTextures.UNPACKER))
             .register();
 
     public static final GTRecipeTypeEntry CLUSTER_RECIPES = register("cluster", ELECTRIC)
@@ -320,7 +320,7 @@ public final class GTORecipeTypes {
             .setEUIO(IO.IN)
             .setMaxIOSize(3, 2, 9, 2)
             .setSound(GTSoundEntries.ARC)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.ARC_FURNACE))
             .register();
 
     public static final GTRecipeTypeEntry COMPONENT_ASSEMBLY_RECIPES = register("component_assembly", MULTIBLOCK)
@@ -340,7 +340,7 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES = register("dimensionally_transcendent_plasma_forge", MULTIBLOCK)
             .setMaxIOSize(2, 2, 2, 2)
             .setEUIO(IO.IN)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.ARC_FURNACE))
             .register();
 
     public static final GTRecipeTypeEntry PLASMA_CONDENSER_RECIPES = register("plasma_condenser", MULTIBLOCK)
@@ -438,14 +438,14 @@ public final class GTORecipeTypes {
             .setEUIO(IO.IN)
             .setMaxIOSize(1, 1, 0, 0)
             .setSound(GTSoundEntries.MACERATOR)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.RECYCLER))
             .register();
 
     public static final GTRecipeTypeEntry MASS_FABRICATOR_RECIPES = register("mass_fabricator", MULTIBLOCK)
             .setEUIO(IO.IN)
             .setMaxIOSize(1, 0, 1, 1)
             .setSound(GTSoundEntries.ARC)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.REPLICATOR))
             .register();
 
     public static final GTRecipeTypeEntry CIRCUIT_ASSEMBLY_LINE_RECIPES = register("circuit_assembly_line", MULTIBLOCK)
@@ -481,14 +481,14 @@ public final class GTORecipeTypes {
             .setEUIO(IO.IN)
             .setMaxIOSize(2, 6, 1, 0)
             .setSound(GTSoundEntries.MINER)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.MINING_MODULE))
             .register();
 
     public static final GTRecipeTypeEntry DRILLING_MODULE_RECIPES = register("drilling_module", MULTIBLOCK)
             .setEUIO(IO.IN)
             .setMaxIOSize(2, 0, 1, 1)
             .setSound(GTSoundEntries.MINER)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.DRILLING_MODULE))
             .register();
 
     public static final GTRecipeTypeEntry FISHING_GROUND_RECIPES = register("fishing_ground", MULTIBLOCK)
@@ -522,7 +522,7 @@ public final class GTORecipeTypes {
             .setEUIO(IO.IN)
             .setMaxIOSize(1, 0, 0, 1)
             .setSound(GTSoundEntries.FURNACE)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.ARC_FURNACE))
             .register();
 
     public static final GTRecipeTypeEntry LARGE_GAS_COLLECTOR_RECIPES = register("large_gas_collector", MULTIBLOCK)
@@ -1009,7 +1009,7 @@ public final class GTORecipeTypes {
     public static final GTRecipeTypeEntry SPACE_STATION_CONSTRUCTION_RECIPES = register("space_station_construction", MULTIBLOCK)
             .setMaxIOSize(9, 0, 0, 0)
             .setSound(GTSoundEntries.ASSEMBLER)
-            .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .UI(b -> b.setProgressBar(ProgressBarTextures.MINING_MODULE))
             .register();
 
     public static final GTRecipeTypeEntry PIGMENT_MIXING_RECIPES = register("pigment_mixing", MULTIBLOCK)

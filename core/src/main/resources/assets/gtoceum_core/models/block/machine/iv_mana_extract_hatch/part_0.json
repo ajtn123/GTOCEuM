@@ -1,8 +1,10 @@
 {
-  "parent": "gtceu:block/machine/part/hull",
+  "parent": "gtoceum_core:block/parts/tiered",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/iv/bottom",
     "side": "gtceu:block/casings/voltage/iv/side",
-    "top": "gtceu:block/casings/voltage/iv/top"
+    "top": "gtceu:block/casings/voltage/iv/top",
+    "overlay": "gtoceum_core:block/parts/mana_extract_hatch",
+    "tier": "gtoceum_core:block/parts/tier/iv"
   }
 }

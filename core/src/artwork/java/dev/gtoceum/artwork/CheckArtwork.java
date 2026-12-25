@@ -21,13 +21,18 @@ public final class CheckArtwork {
         var small = new HashMap<IntBuffer, String>();
         var families = new TreeSet<String>();
         var fluidFrames = new HashSet<IntBuffer>();
-        int icons = 0, layers = 0, masks = 0, animations = 0;
+        int icons = 0, layers = 0, masks = 0, animations = 0, parts = 0;
         try (var zip = new ZipFile(args[0])) {
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
                 String path = entries.nextElement().getName();
                 if (!path.startsWith(ROOT) || !path.endsWith(".png")) continue;
                 String key = path.substring(ROOT.length(), path.length() - 4);
+                if (key.startsWith(ProgressBars.PREFIX)) {
+                    String id = key.substring(ProgressBars.PREFIX.length());
+                    if (!ProgressBars.NAMES.contains(id)) throw new IOException("Unknown progress bar " + key);
+                    continue;
+                }
                 if (key.startsWith("block/fluid/") || key.startsWith("block/fluids/")) {
                     checkAnimation(zip, key, 32, FluidArt.FRAMES, fluidFrames);
                     animations++;
@@ -46,7 +51,9 @@ public final class CheckArtwork {
                 if (previous != null && !(key.startsWith("item/isotopes/") && previous.startsWith("item/isotopes/")))
                     throw new IOException(key + " duplicates " + previous);
                 if (key.startsWith("item/")) icons++;
-                if (key.startsWith("block/ae/") || key.startsWith("block/cover/")
+                boolean part = key.startsWith("block/parts/");
+                if (part) parts++;
+                if (part || key.startsWith("block/ae/") || key.startsWith("block/cover/")
                         || (key.startsWith("item/") && !key.startsWith("item/arcade/") &&
                         !key.startsWith("item/isotopes/") && !key.startsWith("item/effects/")))
                     checkSmall(key, pixels, small);
@@ -58,7 +65,10 @@ public final class CheckArtwork {
                     families.add(key.substring(0, key.lastIndexOf('/') + 1));
                 }
                 int[] base = null;
-                if (emissive || bloom) {
+                if (key.startsWith("block/parts/signal/")) {
+                    masks++;
+                    base = read(zip, key.replace("/signal/", "/"), args[1], width, height);
+                } else if (emissive || bloom) {
                     masks++;
                     String suffix = bloom ? "_bloom" : "_emissive";
                     base = read(zip, key.substring(0, key.length() - suffix.length()), args[1], width, height);
@@ -81,11 +91,66 @@ public final class CheckArtwork {
                     throw new IOException("Glow can disappear at 16 pixels: " + key);
             }
             for (String family : families) checkFaces(zip, family, args[1]);
+            checkProgress(zip, args[1]);
+            if (args.length >= 3) checkParts(zip, args[1], Path.of(args[2]));
         }
-        if (icons == 0 || layers == 0 || masks == 0) throw new IOException("Missing artwork in " + args[0]);
+        if (icons == 0 || layers == 0 || masks == 0 || parts == 0) throw new IOException("Missing artwork in " + args[0]);
         System.out.printf("Checked %d distinct static sprites, %d item layers, %d machine layers, %d glow masks, " +
-                        "%d animations, %d fluid frames and %d inventory-size samples%n",
-                drawings.size(), icons, layers, masks, animations, fluidFrames.size(), small.size());
+                        "%d animations, %d fluid frames, %d part layers, %d progress bars and %d inventory-size samples%n",
+                drawings.size(), icons, layers, masks, animations, fluidFrames.size(), parts, ProgressBars.NAMES.size(),
+                small.size());
+    }
+
+    private static void checkParts(ZipFile zip, String resources, Path manifest) throws IOException {
+        var layers = new HashMap<String, int[]>();
+        var small = new HashMap<IntBuffer, String>();
+        var rows = Files.readAllLines(manifest);
+        if (rows.isEmpty()) throw new IOException("No machine parts in " + manifest);
+        for (String row : rows) {
+            String[] part = row.split("\t");
+            int[] composite = new int[32 * 32];
+            for (int i = 2; i < part.length; i++) {
+                String key = part[i];
+                if (!layers.containsKey(key)) layers.put(key, read(zip, key, resources, 32, 32));
+                int[] pixels = layers.get(key);
+                for (int j = 0; j < pixels.length; j++) {
+                    if ((pixels[j] >>> 24) == 0) continue;
+                    if (key.startsWith("block/parts/signal/") && composite[j] != pixels[j])
+                        throw new IOException("Signal obscures a marking on " + part[0]);
+                    if (key.equals("block/parts/pattern_frame") && composite[j] != 0)
+                        throw new IOException("Pattern frame overlaps the card on " + part[0]);
+                    composite[j] = pixels[j];
+                }
+            }
+            if (part[1].matches("gtoceum_core:block/parts/(optic|instrument|drive|vent)")) {
+                // The central 12 units have real walls. There is no casing directly behind them.
+                for (int y = 4; y < 28; y++) for (int x = 4; x < 28; x++)
+                    if ((composite[32 * y + x] >>> 24) != 255)
+                        throw new IOException("Open socket on " + part[0] + " at " + x + "," + y);
+            }
+            checkSmall(part[0], composite, small);
+        }
+        System.out.printf("Checked %d assembled machine parts at four sampling offsets%n", rows.size());
+    }
+
+    private static void checkProgress(ZipFile zip, String resources) throws IOException {
+        var stencils = new HashSet<IntBuffer>();
+        var active = new HashSet<IntBuffer>();
+        for (String id : ProgressBars.NAMES) {
+            int[] sheet = read(zip, ProgressBars.PREFIX + id, resources, 20, 40);
+            if (!stencils.add(IntBuffer.wrap(sheet, 0, 400)) || !active.add(IntBuffer.wrap(sheet, 400, 400)))
+                throw new IOException("Duplicate progress glyph " + id);
+            // ModularUI clips the lower half from left to right over the upper half.
+            for (int x = 1; x < 19; x++) {
+                boolean changes = false;
+                for (int i = x; i < 400; i += 20) {
+                    if ((sheet[i] >>> 24) != (sheet[i + 400] >>> 24))
+                        throw new IOException("Progress layers misaligned for " + id);
+                    changes |= sheet[i] != sheet[i + 400];
+                }
+                if (!changes) throw new IOException("Progress stalls in column " + x + " of " + id);
+            }
+        }
     }
 
     /** A tier digit or variant mark must survive any of the four nearest-neighbor sampling offsets. */

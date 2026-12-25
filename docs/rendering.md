@@ -43,6 +43,15 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 | Mana pools and arcade | Pool rims surround the fill surface. Cabinets retain their individual game displays and inventory transforms. |
 | Fluids | 31 fluids use 43 animated sheets. 12 have separate still and flowing animations. The remaining 19 are custom GregTech material sprites. |
 | Machine faces | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
+| Machine parts | 100 face designs across 611 machines. Mana uses a drop, Source a cut gem, item buses a parcel and fluid hatches a drop above a chute. Filters and tag filters have different symbols. |
+| Recessed parts | Six optical assemblies have stepped apertures. Six instruments have inset displays, eleven data holders have deep slots and four vents have grille bars in front of the fan or coolant lines. |
+| Recipe progress | Six 20×40 sheets for nine recipe types. A pickaxe marks orbital mining and station construction. A spiral bit marks drilling. The three furnaces share an electric arc. The unpacker, recycler and mass fabricator each have their own symbol. |
+
+### Reading a power hatch
+
+The top strip counts voltage tiers from ULV through MAX. Read it in rows of five lights. The strip stays on the hatch when a formed multiblock replaces its casing. Inward cyan arrows mean input and outward orange arrows mean output. On an ME hatch, follow the arrows from the multiblock's point of view. On a standalone interface, follow the GT cable connection. The MAX generator interface hatch sends power out to the ME grid.
+
+The centre symbol identifies the connection. ME hatches have a purple crystal, laser hatches a red lens and cable interfaces a bolt. The lower strip shows the current rating. Each step corresponds to one available rating, starting at 2 A, 4 A, 16 A and 64 A. Large labels use powers of two so even the largest number fits without rounding. **1 KiA = 1,024 A** and **1 MiA = 1,048,576 A**. The final 16 MiA mark means 16,777,216 A. The strip shows capacity, independent of the current load.
 
 ## Machine effects
 
@@ -69,7 +78,7 @@ The effects use the original machine positions, sizes and timing. Core supplies 
 
 The Digital Miner's settings have a button that shows its mining area. The Water Purification Plant has one that shows how far it links units.
 
-Add an effect in [EffectKind](../core/src/main/java/dev/gtoceum/core/client/effect/EffectKind.java) with its view distance and reach. Converted machines take theirs from the `EFFECTS` table in the [machine converter](../scripts/core-port/port_machines.py). Hand-written machines call `.effect("name")`.
+Add an effect in [EffectKind](../core/src/main/java/dev/gtoceum/core/client/effect/EffectKind.java) with its view distance and reach. Converted machines take theirs from the `EFFECTS` table in the machine converter. Hand-written machines call `.effect("name")`.
 
 `./dev.ps1 verify-effects` stages the pack, builds the machines in a disposable world and presents them as running to the client. The default run uses a fresh copy of the pinned Photon ZIP with its default settings. `--shaders off` disables shaders for that run. `--shaders both` runs the two clients in sequence. Each run checks the Iris state and GregTech render path at capture time and requires a screenshot for each selected machine.
 
@@ -77,11 +86,15 @@ For a focused comparison, use `./dev.ps1 verify-effects --shaders both --only "s
 
 ## Editing artwork
 
-The [item converter](../scripts/core-port/port_items.py) owns the item definitions, GT shape aliases, halo layers and Cosmic models. The [block converter](../scripts/core-port/port_blocks.py) supplies the blockstates and block models. The [material converter](../scripts/core-port/port_materials.py) lists custom fluid sprites that have no item model.
+The item converter owns the item definitions, GT shape aliases, halo layers and Cosmic models. The block converter supplies the blockstates and block models. The material converter lists custom fluid sprites that have no item model.
+
+The [part converter](../scripts/port/part_art.py) selects the front textures and generates six shared model templates. It preserves GregTech's rotation, dynamic renderers and casing texture slots. The four recessed templates keep their inner quads on the base layer because GregTech projects higher layers onto the outer block face. [PartFaces](../core/src/artwork/java/dev/gtoceum/artwork/PartFaces.java) dispatches the drawings. [PowerFaces](../core/src/artwork/java/dev/gtoceum/artwork/PowerFaces.java) shares voltage and current strips between ports.
+
+[ProgressBars](../core/src/artwork/java/dev/gtoceum/artwork/ProgressBars.java) draws the empty and full states in the upper and lower halves of each sheet. [ProgressBarTextures](../core/src/main/java/dev/gtoceum/core/common/data/ProgressBarTextures.java) binds them to GregTech's usual recipe widget. The recipe type converter selects the illustration.
 
 The [Gradle artwork task](../core/gradle/artwork.gradle) runs [Artwork](../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) and [Effects](../core/src/artwork/java/dev/gtoceum/artwork/Effects.java) in a separate build source set. `processResources` adds the generated ZIP contents to the mod. A checked-in PNG under `core/src/main/resources/assets/gtoceum_core/textures/` takes precedence at build time. Add the matching `.png.mcmeta` alongside a hand-authored animation. Player resource packs can still override either file.
 
-The current build produces 3,861 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
+The current build produces 4,004 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
 
 [Artwork](../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) dispatches items to the appropriate drawing class. Unknown item IDs fail generation. Add a drawing to the matching family before introducing a new standalone icon. [MachineFaces](../core/src/artwork/java/dev/gtoceum/artwork/MachineFaces.java) draws the sided overlays and voltage markings. [IndustrialBlocks](../core/src/artwork/java/dev/gtoceum/artwork/IndustrialBlocks.java) draws the underlying surfaces. [FluidArt](../core/src/artwork/java/dev/gtoceum/artwork/FluidArt.java) supplies the still and flowing animations. The cover and armor textures that bypass the model graph are indexed in the Gradle task.
 
@@ -89,7 +102,7 @@ The current build produces 3,861 sprites. Each fluid sheet has 16 frames at two 
 
 Run `./gradlew --offline --max-workers=1 checkArtwork checkEffects` in `core` after publishing the local forks. Neither check starts Minecraft.
 
-- [CheckArtwork](../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) checks PNG dimensions, duplicate item models, empty sprites, generator ports, glow alignment and animation frames. It checks standalone inventory icons, mounted plates and AE faces at four 16-pixel sampling offsets. Isotope payloads can share a mask because their material tint is supplied at runtime.
+- [CheckArtwork](../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) checks PNG dimensions, duplicate item models, empty sprites, generator ports, glow alignment and animation frames. It checks progress in each interior column of the recipe bar and tests standalone inventory icons, mounted plates, AE faces and assembled machine parts at four 16-pixel sampling offsets. Recessed panels must cover the entire opening. Isotope payloads can share a mask because their material tint is supplied at runtime.
 - [CheckEffects](../core/src/effectCheck/java/dev/gtoceum/core/client/effect/CheckEffects.java) checks the GregTech texture, real mesh output, three fusion orientations, assembly beam tint, surface seams and required vertex attributes in both formats. GPU shader compilation, blending, post-processing and culling still require a live client.
 
 ### Client checks

@@ -1,8 +1,12 @@
 {
-  "parent": "gtceu:block/machine/part/hull",
+  "parent": "gtoceum_core:block/parts/power",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/opv/bottom",
     "side": "gtceu:block/casings/voltage/opv/side",
-    "top": "gtceu:block/casings/voltage/opv/top"
+    "top": "gtceu:block/casings/voltage/opv/top",
+    "overlay": "gtoceum_core:block/parts/me_eu_output",
+    "tier": "gtoceum_core:block/parts/tier/opv",
+    "rating": "gtoceum_core:block/parts/amps/16a",
+    "signal": "gtoceum_core:block/parts/signal/me_eu_output"
   }
 }

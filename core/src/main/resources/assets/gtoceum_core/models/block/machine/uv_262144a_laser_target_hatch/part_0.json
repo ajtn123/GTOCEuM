@@ -1,8 +1,12 @@
 {
-  "parent": "gtceu:block/machine/part/laser_target_hatch",
+  "parent": "gtoceum_core:block/parts/power",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/uv/bottom",
     "side": "gtceu:block/casings/voltage/uv/side",
-    "top": "gtceu:block/casings/voltage/uv/top"
+    "top": "gtceu:block/casings/voltage/uv/top",
+    "overlay": "gtoceum_core:block/parts/laser_target",
+    "tier": "gtoceum_core:block/parts/tier/uv",
+    "rating": "gtoceum_core:block/parts/amps/262144a",
+    "signal": "gtoceum_core:block/parts/signal/laser_target"
   }
 }

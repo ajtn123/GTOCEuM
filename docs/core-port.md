@@ -233,7 +233,7 @@ GameTest `gtoceum_core:gto_fluids` checks:
 `scripts/core-port/port_recipe_types.py` writes `GTORecipeTypes` from GTOCore's. It registers GTOCore's 149 own recipe types through the core's registrate with GregTech Modern 8's recipe type builder, under `gtoceum_core` and in their GTOCore groups (`magic` is GTOCore's own group). Each type keeps what the builder supports: IO sizes, EU direction, sound, simple builder defaults, recipe viewer visibility and research slots.
 
 The UI parts use GregTech Modern 8's UI layout builder:
-- progress bars become GregTech Modern 8's textures. The bath and mixer bars are circular, as GregTech's own are. Bars without a GregTech Modern 8 texture (arc furnace, unpacker, replicator, recycler and GTOCore's two space module bars) are arrows for now;
+- progress bars use GregTech Modern 8's widgets. The bath and mixer bars are circular. Core draws [six original bars](rendering.md#what-the-player-sees) for arc furnaces, unpacking, replication, recycling, orbital mining and drilling.
 - slot overlays name their slots. GTOCore's "last slot" overlays become ranges over the type's slots.
 
 The builder takes ModularUI drawables, so core compiles against ModularUI too (`modularui_version` in `core/gradle.properties`). GregTech's published metadata lists ModularUI for runtime only.

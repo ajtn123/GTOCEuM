@@ -1,8 +1,12 @@
 {
-  "parent": "gtceu:block/machine/part/energy_input_hatch",
+  "parent": "gtoceum_core:block/parts/power",
   "textures": {
     "bottom": "gtceu:block/casings/voltage/luv/bottom",
     "side": "gtceu:block/casings/voltage/luv/side",
-    "top": "gtceu:block/casings/voltage/luv/top"
+    "top": "gtceu:block/casings/voltage/luv/top",
+    "overlay": "gtoceum_core:block/parts/me_input",
+    "tier": "gtoceum_core:block/parts/tier/luv",
+    "rating": "gtoceum_core:block/parts/amps/16777216a",
+    "signal": "gtoceum_core:block/parts/signal/me_input"
   }
 }

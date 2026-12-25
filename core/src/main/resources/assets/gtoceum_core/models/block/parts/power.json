@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down",
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west",
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#overlay",
+          "cullface": "north",
+          "gtceu:face_layer": "machine_face"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tier",
+          "cullface": "north",
+          "gtceu:face_layer": "machine_detail"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rating",
+          "cullface": "north",
+          "gtceu:face_layer": "machine_content"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#signal",
+          "cullface": "north",
+          "gtceu:face_layer": "emissive"
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ]
+}
