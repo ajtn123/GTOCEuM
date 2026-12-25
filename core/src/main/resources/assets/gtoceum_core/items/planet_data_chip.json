@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/data_stick"
+    "model": "gtoceum_core:item/planet_data_chip"
   }
 }

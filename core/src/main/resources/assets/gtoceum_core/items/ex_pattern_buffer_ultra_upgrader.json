@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"ae2:item/crafting_card"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/ex_pattern_buffer_ultra_upgrader"
+  }
+}

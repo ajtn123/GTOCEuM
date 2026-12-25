@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/luv_voltage_coil"
+    "model": "gtoceum_core:item/luv_power_amplifiers"
   }
 }

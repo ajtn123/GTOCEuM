@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/pattern_encoding_terminal",
+    "model": "gtoceum_core:item/me_2in1_terminal",
     "tints": [
       {
         "type": "minecraft:constant",

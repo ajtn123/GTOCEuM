@@ -1,5 +1,5 @@
 {
-  "parent": "gtoceum_core:block/machine/sokoban_machine",
+  "parent": "gtoceum_core:block/arcade/sokoban_machine",
   "textures": {
     "particle": "gtoceum_core:block/arcade/body"
   }

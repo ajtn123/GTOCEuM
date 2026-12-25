@@ -3,48 +3,106 @@ package dev.gtoceum.core.client.effect;
 
 import net.minecraft.util.Mth;
 
-/**
- * The coloured surfaces of the stars and planets, as a colour for each vertex of a sphere. The colours come from
- * noise, so no textures are needed.
- */
+/** Spherical coordinates and the two lighting states of each sample, shared by every machine. */
 enum Surface {
-    STAR(48, 96, 3.2F, 0xff7a1500, 0xffd24a05, 0xffff8c1a, 0xffffc040, 0xfffff0a8),
-    BLUE_STAR(32, 64, 3.2F, 0xff0a2a8c, 0xff1c62d8, 0xff3fa0ff, 0xff9ad8ff, 0xfff0fbff),
-    NEUTRON_STAR(48, 96, 4F, 0xff2a5cc0, 0xff5aa8f0, 0xffa0dcff, 0xffe0f6ff, 0xffffffff),
-    NETHER(16, 32, 2.6F, 0xff2a0606, 0xff5c1010, 0xff8a1e14, 0xffc8400e, 0xffffa030),
-    OVERWORLD(16, 32, 2F, 0xff0c2c78, 0xff1a52b0, 0xff2f7a34, 0xff5a9a3c, 0xfff4f8ff),
-    END(16, 32, 2.6F, 0xff2c2440, 0xff8a8660, 0xffc8c890, 0xffe2e2ac, 0xfff6f6d4);
+    STAR(Pattern.CELLS, 48, 96, 3.2F, 0x701402, 0xc33c08, 0xff8117, 0xffbf3c, 0xfff2ac),
+    BLUE_STAR(Pattern.CELLS, 36, 72, 3.2F, 0x121457, 0x1d46bd, 0x318cfc, 0x79dfff, 0xf0fbff),
+    NEUTRON_STAR(Pattern.BANDS, 48, 96, 4, 0x373096, 0x246ad0, 0x72d8ff, 0xcbf3ff, 0xffffff),
+    NETHER(Pattern.LAVA, 24, 48, 2.6F, 0x1d1028, 0x52192b, 0x99251b, 0xfb6218, 0xffd05a),
+    OVERWORLD(Pattern.SEA, 24, 48, 2, 0x112b69, 0x1b76bf, 0x2f7636, 0x93b84a, 0xf4f8ff),
+    END(Pattern.ISLANDS, 24, 48, 2.6F, 0x150d31, 0x4c2672, 0x99865c, 0xdace88, 0xfff5c8);
+
+    private enum Pattern { CELLS, BANDS, LAVA, SEA, ISLANDS }
 
     final int rows, columns;
     final float[] x, y, z;
-    final int[] color;
+    private final int[] base, lit;
+    private final float[] pulseX, pulseZ;
+    private final boolean planet;
 
-    Surface(int rows, int columns, float detail, int... colors) {
+    Surface(Pattern pattern, int rows, int columns, float detail, int... colors) {
         this.rows = rows;
         this.columns = columns;
         int size = (rows + 1) * (columns + 1);
         x = new float[size];
         y = new float[size];
         z = new float[size];
-        color = new int[size];
+        base = new int[size];
+        lit = new int[size];
+        planet = pattern != Pattern.CELLS && pattern != Pattern.BANDS;
+        pulseX = planet ? x : new float[size];
+        pulseZ = planet ? z : new float[size];
         for (int row = 0; row <= rows; row++) {
+            double tilt = Math.PI * row / rows;
+            double width = row == rows ? 0 : Math.sin(tilt);
             for (int column = 0; column <= columns; column++) {
-                double tilt = Math.PI * row / rows, turn = 2 * Math.PI * (column % columns) / columns;
+                double turn = 2 * Math.PI * (column % columns) / columns;
                 int at = index(row, column);
-                x[at] = (float) (Math.sin(tilt) * Math.cos(turn));
+                x[at] = (float) (width * Math.cos(turn));
                 y[at] = (float) Math.cos(tilt);
-                z[at] = (float) (Math.sin(tilt) * Math.sin(turn));
-                // The middle of the noise is the most common, so it is stretched over all colours.
-                float level = Mth.clamp((noise(x[at], y[at], z[at], detail) - 0.5F) * 2.2F + 0.5F, 0, 1) *
-                        (colors.length - 1);
-                int stop = Math.min((int) level, colors.length - 2);
-                color[at] = Shapes.mix(level - stop, colors[stop], colors[stop + 1]);
+                z[at] = (float) (width * Math.sin(turn));
+                paint(pattern, at, detail, colors);
             }
         }
     }
 
     int index(int row, int column) {
         return row * (columns + 1) + column;
+    }
+
+    private void paint(Pattern pattern, int at, float detail, int[] colors) {
+        float u = x[at], v = y[at], w = z[at];
+        float terrain = noise(u, v, w, detail);
+        float grain = noise(w, u, v, detail * 3);
+        float band = Mth.sin(v * 21 + (terrain - 0.5F) * 11);
+        float fault = Math.abs(terrain + grain * 0.14F - 0.55F);
+        if (!planet) {
+            // Hot cell boundaries and a travelling wave. The phase is continuous across the longitude seam.
+            float arc = 1 - Mth.clamp(fault * 14, 0, 1);
+            float level = (terrain - 0.5F) * 1.7F + (grain - 0.5F) * 0.95F + 0.43F;
+            if (pattern == Pattern.BANDS) level = 0.53F + level * 0.38F + band * 0.18F;
+            base[at] = ramp(colors, level - 0.13F);
+            lit[at] = ramp(colors, level + 0.08F + arc * arc * 0.54F);
+            float angle = terrain * 15 + u * 4 - w * 3 + grain * 5;
+            pulseX[at] = Mth.cos(angle);
+            pulseZ[at] = Mth.sin(angle);
+            return;
+        }
+        switch (pattern) {
+            case SEA -> {
+                float coast = terrain + (grain - 0.5F) * 0.2F;
+                int ground = coast < 0.5F ? Shapes.mix(6 * (coast - 0.32F), colors[0], colors[1]) :
+                        Shapes.mix((coast - 0.5F) * 5, colors[2], colors[3]);
+                float ice = (Math.abs(v) + grain * 0.2F - 0.92F) * 8;
+                float cloud = (grain - 0.60F + band * 0.09F) * 4;
+                lit[at] = Shapes.mix(Math.max(ice, cloud), ground, colors[4]);
+                base[at] = Shapes.mix(0.19F, 0x060e25, lit[at]);
+            }
+            case LAVA -> {
+                float lava = 1 - Mth.clamp(fault * 17, 0, 1);
+                int rock = ramp(colors, (grain - 0.25F) * 0.9F);
+                lit[at] = Shapes.mix(lava, rock, colors[4]);
+                base[at] = Shapes.mix(lava * lava, 0x200e1c, 0xff7512);
+            }
+            case ISLANDS -> {
+                float island = Mth.clamp((terrain + grain * 0.22F - 0.53F) * 8, 0, 1);
+                lit[at] = ramp(colors, island * 0.72F + grain * 0.28F);
+                base[at] = Shapes.mix(island, 0x351658, 0x454059);
+            }
+        }
+    }
+
+    /** Planet illumination follows the central star. Stars modulate the temperature instead. */
+    int tint(int at, float sin, float cos) {
+        float dot = pulseX[at] * sin + pulseZ[at] * cos;
+        float amount = planet ? Mth.clamp(0.47F - 0.9F * dot, 0, 1) : 0.5F + 0.5F * dot;
+        return Shapes.mix(smooth(amount), base[at], lit[at]);
+    }
+
+    private static int ramp(int[] colors, float t) {
+        float p = Mth.clamp(t, 0, 1) * (colors.length - 1);
+        int stop = Math.min((int) p, colors.length - 2);
+        return Shapes.mix(p - stop, colors[stop], colors[stop + 1]);
     }
 
     private float noise(float x, float y, float z, float detail) {

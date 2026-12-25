@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/data_module"
+    "model": "gtoceum_core:item/saturn_ring_data_chip"
   }
 }

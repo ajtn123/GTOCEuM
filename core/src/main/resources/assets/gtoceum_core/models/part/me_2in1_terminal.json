@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:part/display_base",
+  "textures": {
+    "front": "gtoceum_core:block/ae/me_2in1_terminal",
+    "particle": "gtoceum_core:block/ae/me_2in1_terminal"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/me_io_port_storage_access_hatch_replacer"
+  }
+}

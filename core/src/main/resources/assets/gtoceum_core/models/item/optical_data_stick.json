@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gtceu:item/data_stick"
+    "layer0": "gtoceum_core:item/optical_data_stick"
   }
 }

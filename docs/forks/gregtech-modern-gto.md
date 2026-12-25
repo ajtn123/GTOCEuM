@@ -161,7 +161,9 @@ Done on `26.1.2-gto`:
 
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
-The pack fork supplies its own [filters, covers, controls, spray can and nano sabers](../../mods/gregtech-modern/tools/gto-sprites.mjs). Its [notice](../../mods/gregtech-modern/NOTICE-GTO.md) credits the gameplay port and describes how to regenerate the 21 textures.
+The pack fork supplies its own [filters, covers, controls, spray can and nano sabers](../../mods/gregtech-modern/tools/gto-sprites.mjs). Its [notice](../../mods/gregtech-modern/NOTICE-GTO.md) credits the gameplay port and describes how to regenerate the 22 textures, including the neutral surface for machine lighting.
+
+[MachineLight](../../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/client/renderer/MachineLight.java) supplies the assembly beams, fusion rings and Core's [machine effects](../rendering.md#machine-effects). It selects the draw format from the same shader state as GregTech's bloom pass. With Iris shaders active, the renderer supplies a complete textured entity vertex and retains the configured beam color. The main pass advances the ring fade once, even when a second pass draws bloom.
 
 | Area | GTO behavior | GTO commits |
 | --- | --- | --- |

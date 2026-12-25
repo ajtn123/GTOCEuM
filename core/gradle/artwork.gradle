@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Generate the original sprite set at build time, without shipping an image library or client renderer.
-sourceSets { artwork }
+sourceSets {
+    artwork
+    effectCheck {
+        compileClasspath += main.output.classesDirs + main.compileClasspath
+        runtimeClasspath += compileClasspath
+    }
+}
+// The headless JVM has no Jar-in-Jar loader. GT's line geometry loads GTMath, which uses ModularUI's nested EvalEx.
+dependencies { effectCheckRuntimeOnly 'com.ezylang:EvalEx:3.6.0' }
+
 def root = file('src/main/resources/assets/gtoceum_core')
 def models = fileTree(root) { include 'models/**/*.json' }
 def fluids = file('src/artwork/fluids.txt')
@@ -33,6 +42,12 @@ def artworkTask = tasks.register('generateArtwork', JavaExec) {
             index.add(name.endsWith('_still') ? name.replaceFirst(/_still$/, '_flowing') : name + '_flow')
         }
         index.addAll(fluids.readLines('UTF-8'))
+        // Covers are drawn directly from the block atlas, outside the model graph.
+        index.findAll { it.startsWith('item/') && (it.endsWith('_wireless_energy_receive_cover') || it.endsWith('_power_amplifiers') ||
+            it in ['item/wireless_charger_cover', 'item/air_vent', 'item/heat_interface', 'item/heat_detector_cover',
+                   'item/steam_pump']) }.each { name -> index.add('block/cover/' + name.substring(5)) }
+        index.add('block/cover/steam_pump_inverted')
+        index.addAll(['entity/equipment/humanoid/heat_insulation', 'entity/equipment/humanoid_leggings/heat_insulation'])
         // A checked-in sprite always wins. Higher-priority player resource packs still work.
         index.removeIf { new File(root, "textures/${it}.png").isFile() }
         def manifest = new File(temporaryDir, 'textures.txt')
@@ -46,13 +61,44 @@ tasks.named('processResources', ProcessResources) {
     from(sprites.map { zipTree(it) })
 }
 
+tasks.register('checkEffects', JavaExec) {
+    group = 'verification'
+    description = 'Exercise native and textured machine geometry without a game client or graphics context.'
+    dependsOn tasks.named('effectCheckClasses')
+    workingDir = temporaryDir
+    classpath = sourceSets.effectCheck.runtimeClasspath
+    mainClass = 'dev.gtoceum.core.client.effect.CheckEffects'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    jvmArgs '-Djava.awt.headless=true'
+}
+
 tasks.register('checkArtwork', JavaExec) {
     group = 'verification'
-    description = 'Check inventory sprites, glow alignment and generator port openings without launching Minecraft.'
+    description = 'Check item models, animations, machine faces and glow masks without launching Minecraft.'
     dependsOn artworkTask
     classpath = sourceSets.artwork.runtimeClasspath
     mainClass = 'dev.gtoceum.artwork.CheckArtwork'
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
     jvmArgs '-Djava.awt.headless=true'
     args sprites.get().asFile.absolutePath, file('src/main/resources').absolutePath
+    doFirst {
+        // Distinct sprite files alone cannot catch two items pointing at exactly the same model.
+        def parser = new groovy.json.JsonSlurper()
+        def seen = [:]
+        fileTree(new File(root, 'items')) { include '**/*.json' }.each { definition ->
+            def model = parser.parse(definition).model
+            if (model.type != 'minecraft:model') return
+            def id = definition.name - '.json'
+            // CoreClientEvents adds block previews and tier numbers to these two sets at draw time.
+            if (model.model == 'extendedae:item/infinity_cobblestone_cell' && id ==~ /infinity_.+_cell/) return
+            if (model.model == 'ae2:item/speed_card' && id ==~ /speed_card_(ii|iii|iv|v)/) return
+            if (model.model.startsWith('gtoceum_core:')) {
+                def file = new File(root, 'models/' + model.model.substring('gtoceum_core:'.length()) + '.json')
+                if (!file.isFile()) throw new GradleException("Missing model for $id at $file")
+                model.model = parser.parse(file)
+            }
+            def previous = seen.putIfAbsent(model, id)
+            if (previous != null) throw new GradleException("Identical item models for $previous and $id")
+        }
+    }
 }

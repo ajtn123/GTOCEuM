@@ -1,5 +1,5 @@
 {
-  "parent": "gtoceum_core:block/machine/game_2048_machine",
+  "parent": "gtoceum_core:block/arcade/game_2048_machine",
   "textures": {
     "particle": "gtoceum_core:block/arcade/body"
   }

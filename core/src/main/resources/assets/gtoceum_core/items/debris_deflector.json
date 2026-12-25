@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/luv_emitter"
+    "model": "gtoceum_core:item/debris_deflector"
   }
 }

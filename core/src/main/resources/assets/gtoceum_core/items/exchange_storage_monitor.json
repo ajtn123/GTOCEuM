@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/storage_monitor",
+    "model": "gtoceum_core:item/exchange_storage_monitor",
     "tints": [
       {
         "type": "minecraft:constant",

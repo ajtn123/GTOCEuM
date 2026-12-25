@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/wireless_terminal"
+    "model": "gtoceum_core:item/wireless_facility_terminal"
   }
 }

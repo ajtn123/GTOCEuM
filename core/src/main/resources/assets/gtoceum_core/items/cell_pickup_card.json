@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/inverter_card"
+    "model": "gtoceum_core:item/cell_pickup_card"
   }
 }

@@ -11,7 +11,7 @@ import static java.lang.Math.*;
 
 /** Small looping atlas strips using fixed silhouettes and local light, so item outlines stay stable between frames. */
 final class Effects {
-    private static final int SIZE = 64, FRAMES = 24;
+    static final int SIZE = 64, FRAMES = 24;
     private static final double TAU = PI * 2;
     private static final int WHITE = 0xf2fcff, SUN = 0xffca68, CYAN = 0x68fcff;
     private static final int[] RINGS = {

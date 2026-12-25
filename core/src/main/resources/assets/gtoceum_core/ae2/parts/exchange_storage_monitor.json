@@ -4,7 +4,7 @@
     "models": [
       {
         "type": "ae2:model",
-        "model": "ae2:part/display_base"
+        "model": "gtoceum_core:part/exchange_storage_monitor"
       },
       {
         "type": "ae2:lockable_monitor",

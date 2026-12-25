@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"ae2:item/wireless_crafting_terminal"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/gregtech_terminal"
+  }
+}

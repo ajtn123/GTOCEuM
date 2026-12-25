@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/energy_card"
+    "model": "gtoceum_core:item/energy_upgrade_module"
   }
 }

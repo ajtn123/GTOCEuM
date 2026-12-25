@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:part/interface_base",
+  "textures": {
+    "front": "gtoceum_core:block/ae/me_interface_iii",
+    "particle": "gtoceum_core:block/ae/me_interface_iii"
+  }
+}

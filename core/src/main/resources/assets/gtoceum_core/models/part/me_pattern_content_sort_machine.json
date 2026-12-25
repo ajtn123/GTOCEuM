@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:part/display_base",
+  "textures": {
+    "front": "gtoceum_core:block/ae/me_pattern_content_sort_machine",
+    "particle": "gtoceum_core:block/ae/me_pattern_content_sort_machine"
+  }
+}

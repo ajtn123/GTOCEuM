@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gtoceum_core:item/philosophers_stone"
+    "layer0": "gtoceum_core:item/slot_enhancer"
   }
 }

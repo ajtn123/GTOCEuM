@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/pattern_encoding_terminal",
+  "textures": {
+    "front_base": "gtoceum_core:block/ae/me_2in1_terminal",
+    "particle": "gtoceum_core:block/ae/me_2in1_terminal"
+  }
+}

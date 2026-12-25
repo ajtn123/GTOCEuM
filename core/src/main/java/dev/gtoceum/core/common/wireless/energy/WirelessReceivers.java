@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.wireless.energy;
 
-import com.gregtechceu.gtceu.GTCEu;
+import dev.gtoceum.core.GtoceumCore;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -74,7 +74,7 @@ public final class WirelessReceivers {
             String id = GTValues.VNL[tier] + (amps == 4 ? "_4a" : "") + "_wireless_energy_receive_cover";
             var cover = REGISTRATE.cover(id, (def, holder, side) ->
                     new WirelessReceiveCover(def, holder, side, voltageTier, amps),
-                    () -> () -> new SimpleCoverRenderer(GTCEu.id("block/cover/wireless_transmitter")));
+                    () -> () -> new SimpleCoverRenderer(GtoceumCore.id("block/cover/" + id)));
             var item = REGISTRATE.item(id, ComponentItem::new)
                     .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover))).register();
             entries.add(new Receiver(item, cover));

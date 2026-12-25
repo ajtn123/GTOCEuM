@@ -375,37 +375,17 @@ def resources(ids, tags):
     # These use Core's own palette and geometry. The cookie keeps GT's second, magnetic layer.
     artwork = {'air_vent', 'heat_interface', 'heat_detector_cover', 'grass_harvester', 'cover_inspector',
                'hv_drone', 'ev_drone', 'iv_drone', 'drone_ultimate_battery', 'tier_0_heart', 'data_disc',
-               'wreath', 'stopgap_measures', 'magnetized_mana_cookie', 'reinforced_echo_shard'}
-    for item_id in ids:
-        if item_id.startswith('heat_insulation_'):
-            slot = item_id.removeprefix('heat_insulation_')
-            icon = {'helmet': 'headpiece', 'chestplate': 'chestpiece'}.get(slot, slot)
-            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model',
-                     'model': f'gtceu:item/hazmat_{icon}', 'tints': [{'type': 'minecraft:constant', 'value': 0x8C6614}]}})
-            continue
-        if item_id == 'steam_pump':
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/lv_electric_pump'}})
-            continue
-        if item_id == 'wireless_charger_cover':
-            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/mv_voltage_coil'}})
-            continue
-        if item_id.endswith('_power_amplifiers') or item_id in ('speed_upgrade_module', 'energy_upgrade_module'):
-            if item_id.endswith('_power_amplifiers'):
-                icon = 'gtceu:item/' + item_id.split('_')[0] + '_voltage_coil'
-            else:
-                icon = 'ae2:item/' + ('speed_card' if item_id.startswith('speed') else 'energy_card')
-            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': icon}})
-            continue
-        if item_id in (
-                'ulv_robot_arm', 'ulv_electric_pump', 'ulv_fluid_regulator', 'ulv_conveyor_module',
-                'ulv_electric_motor', 'ulv_electric_piston'):
-            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
-                     'textures': {'layer0': 'gtceu:item/' + item_id[1:]}})
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
-                                'tints': [{'type': 'minecraft:constant', 'value': 0xA3A3A3}]}})
-            continue
+               'wreath', 'stopgap_measures', 'magnetized_mana_cookie', 'reinforced_echo_shard',
+               'steam_pump', 'wireless_charger_cover', 'speed_upgrade_module', 'energy_upgrade_module',
+               'optical_data_stick', 'slot_enhancer', 'ulv_robot_arm', 'ulv_electric_pump', 'ulv_fluid_regulator',
+               'ulv_conveyor_module', 'ulv_electric_motor', 'ulv_electric_piston'}
+    artwork.update(name for name in ids if name.startswith('heat_insulation_') or
+                   name.endswith(('_power_amplifiers', '_dish')))
+    # WirelessReceivers registers these separately. The same IDs select their mounted plates in Core.
+    receivers = [f'{tier}_{amps}wireless_energy_receive_cover'
+                 for tier in 'lv mv hv ev iv luv zpm uv uhv uev uiv uxv opv max'.split() for amps in ('', '4a_')]
+    artwork.update(receivers)
+    for item_id in ids + receivers:
         if item_id.endswith('_kinetic_rotor'):
             tint = {'wood': 0xB88354, 'iron': 0xEEEEEE, 'steel': 0x95B1C5, 'carbon': 0x555565}[item_id.split('_')[0]]
             out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
@@ -424,17 +404,9 @@ def resources(ids, tags):
             out.json(models / f'{item_id}.json', {'parent': parent, 'textures': layers})
         else:
             text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
-            if item_id == 'optical_data_stick':
-                text = text.replace(f'{NS}:item/optical_data_stick', 'gtceu:item/data_stick')
             out.json(models / f'{item_id}.json', json.loads(text))
         out.json(definitions / f'{item_id}.json',
                    {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
-
-    # The receiver uses GregTech's transmitter as its temporary model.
-    for tier in 'lv mv hv ev iv luv zpm uv uhv uev uiv uxv opv max'.split():
-        for amps in ('', '4a_'):
-            out.json(definitions / f'{tier}_{amps}wireless_energy_receive_cover.json',
-                     {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/wireless_transmitter_cover'}})
 
     # GTOCore's own tags
     for path in sorted((GTO_GENERATED / 'data/gtocore/tags/items').rglob('*.json')):

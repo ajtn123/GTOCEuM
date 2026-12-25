@@ -1,5 +1,5 @@
 {
-  "parent": "gtoceum_core:block/machine/slot_machine",
+  "parent": "gtoceum_core:block/arcade/slot_machine",
   "textures": {
     "particle": "gtoceum_core:block/arcade/body"
   }

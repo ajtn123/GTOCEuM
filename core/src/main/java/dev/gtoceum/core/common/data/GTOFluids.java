@@ -14,6 +14,7 @@
 // - Names, block and bucket models and the experience tag are data written by scripts/core-port/gen_lang.py and
 //   port_fluids.py. The experience tag is NeoForge's c:experience, which replaces forge:experience.
 // - 26.1 picks the render layer from the textures, so the translucent render type is left out.
+// - Cryo Fuel uses the pack's own still and flowing textures.
 package dev.gtoceum.core.common.data;
 
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
@@ -98,7 +99,7 @@ public final class GTOFluids {
             .register();
 
     public static final FluidEntry<BaseFlowingFluid.Flowing> CRYO_FUEL = REGISTRATE
-            .fluid("cryo_fuel", Identifier.parse("minecraft:block/water_still"), Identifier.parse("minecraft:block/water_flow"))
+            .fluid("cryo_fuel", id("block/fluid/cryo_fuel"), id("block/fluid/cryo_fuel_flow"))
             .properties(p -> p.temperature(90).density(800).viscosity(500))
             .source(BaseFlowingFluid.Source::new).block().build().bucket().build().register();
 

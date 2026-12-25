@@ -1,4 +1,4 @@
-# Item rendering and client compatibility
+# Artwork and client rendering
 
 The pack uses normal Minecraft item models and animated atlas sprites. Shader packs are optional. Core does not ship Render Blender, an image library or upstream GTO artwork. The [asset and license notes](core-port.md) still apply to any later import.
 
@@ -19,8 +19,9 @@ The mod that owns a block or item supplies its default artwork. Disabling Pastor
 | Owner | Contents | How to rebuild |
 | --- | --- | --- |
 | [Ars Nouveau pack fork](../mods/ars-nouveau/tools/large-source-jar.mjs) | Large Source Jar texture, blockstate, stack sections and inventory model. The regular Source Jar keeps its Ars artwork. | In `mods/ars-nouveau`, run `node tools/large-source-jar.mjs`. |
-| [GregTech pack fork](../mods/gregtech-modern/tools/gto-sprites.mjs) | 21 textures for filters, controller covers, buttons, infinite spray can and four nano saber tiers, plus four animation files. | In `mods/gregtech-modern`, run `node tools/gto-sprites.mjs`. Append `--check` to verify without writing. |
-| [Core](../core/src/artwork/java/dev/gtoceum/artwork/) | The pack's inventory sprites, Laureril jar bands, industrial blocks, machine faces and their glow layers. | In `core`, run `./gradlew checkArtwork` with JDK 25. |
+| [GregTech pack fork](../mods/gregtech-modern/tools/gto-sprites.mjs) | 22 textures for filters, covers, buttons, infinite spray can, four nano saber tiers and the machine lighting surface, plus four animation files. | In `mods/gregtech-modern`, run `node tools/gto-sprites.mjs`. Append `--check` to verify without writing. |
+| [Far Orbits](../mods/stellaris-far-orbits/scripts/draw_skies.mjs) | 14 sky bodies and 12 altitude bars. | In `mods/stellaris-far-orbits`, run `node scripts/draw_skies.mjs --check`. |
+| [Core](../core/src/artwork/java/dev/gtoceum/artwork/) | Icons, equipment, industrial blocks, covers, machine faces, basins, arcade cabinets and fluid animations. | In `core`, run `./gradlew checkArtwork checkEffects` with JDK 25. |
 | [Pastoral Compat](../resources/pastoral-compat/) | Optional terrain and vegetation overrides. | Build the companion separately as described above. |
 
 The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glass and lid. Stacking replaces the intervening lid and base with glass and one joining band. The Source renderer still fills the column from the bottom. The Laureril variant reuses the same sections and adds [clamps](../core/src/main/resources/assets/gtoceum_core/models/block/large_laureril_jar_bands.json). Both [inventory layers](../core/src/main/resources/assets/gtoceum_core/items/large_laureril_source_jar.json) use three-quarter scale about the centre of the unit.
@@ -36,7 +37,12 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 | Other endgame materials, Microcosm and Atomic Archives | Animated rims behind the normal item model. The current pack applies shared rim models to 191 items, including the active nuclear forms. |
 | Industrial parts, tools, drones and samples | Original silhouettes. Rod count shows the bundle size and a diagonal stripe marks spent fuel. Stacked boards show the industrial component size. Essence colors still depend on the stored affix or enchantment. |
 | Casings, panels and coils | The 425 textures include 33 cutouts and 49 glow layers. Each glow layer follows the face beneath it, including gaps for fasteners. |
-| Machine faces | 61 shared sets, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
+| AE equipment | The Standard Issue Crafting Terminal icon shows a crafting grid and five cell sockets. The four ME interface tiers share their markings with the matching cable parts. Mana cells retain a separate status LED. Four speed cards and 17 infinity cells keep their base models because Core draws the tier or stored block over the icon. |
+| Covers and protection | 28 receiver plates show voltage tier and amperage. The Steam Pump has separate import and export plates. Heat insulation has independent worn and inventory artwork. |
+| Circuits, crystals and cultures | Board stacks, chip layouts, mineral cuts and colony shapes distinguish variants. Planet data chips and rocket drives have their own destination or tier marks. |
+| Mana pools and arcade | Pool rims surround the fill surface. Cabinets retain their individual game displays and inventory transforms. |
+| Fluids | 31 fluids use 43 animated sheets. 12 have separate still and flowing animations. The remaining 19 are custom GregTech material sprites. |
+| Machine faces | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
 
 ## Machine effects
 
@@ -44,18 +50,22 @@ Machines that GTOCore animates have a dynamic render on their model, through Gre
 
 | Render | Machines |
 | --- | --- |
-| [`gtoceum_core:effect`](../core/src/main/java/dev/gtoceum/core/client/effect/MachineEffect.java) | Cosmic Celestial Spire, God Forge, Eye of Harmony, Advanced Hyper Reactor, Annihilate Generator, both space elevators, Dimensional Focus Engraving Array, Hyperdimensional Plasma Fusion Core, Stellar Forge, Solar Storm Aggregation Reactor, Kerr-Newman Homogenizer, Kuangbiao fusion reactor, Pigment Mixer, Digital Miner, wind mills, Grind Ball Hatch |
+| [`gtoceum_core:effect`](../core/src/main/java/dev/gtoceum/core/client/effect/MachineEffect.java) | Cosmic Celestial Spire, God Forge, Eye of Harmony, Advanced Hyper Reactor, Artificial Star, both space elevators, Dimensional Focus Engraving Array, Hyperdimensional Plasma Fusion Core, Stellar Forge, Solar Storm Aggregation Reactor, Kerr-Newman Homogenizer, Kuangbiao fusion reactor, Pigment Mixer, Digital Miner, wind mills, Grind Ball Hatch |
 | GregTech's fusion ring | UHV and UEV fusion reactors |
 | GregTech's assembly line beams | Advanced Assembly Line |
 | GregTech's recipe fluid | Digestion Tank, Dissolving Tank, Clarifier |
 
-The effects follow GTOCore's positions, sizes and timing. Their shapes are simpler, since core ships none of GTOCore's art and needs no shader library:
+The effects use the original machine positions, sizes and timing. Core supplies its own geometry and colors.
 
-- Screen shaders and GPU particles are glowing meshes, and star and planet models are noise-colored spheres.
+- [Stellar surfaces](../core/src/main/java/dev/gtoceum/core/client/effect/Surface.java) combine precomputed terrain with animated temperature or day and night lighting. [Stellar effects](../core/src/main/java/dev/gtoceum/core/client/effect/StellarEffects.java) add prominences, orbital trails and a camera-facing rim around the black hole.
+- [Energy fields](../core/src/main/java/dev/gtoceum/core/client/effect/EnergyFields.java) draw the vortex, plasma filaments, scanning bands and fusion strands. The recipe determines the fusion color. Four high-energy modules unlock the upper helix.
 - The Spire turns at one speed.
-- With a shader pack, glowing shapes are bright see-through quads. Photon, which the pack turns on, paints additive ones white.
 - The God Forge's ring leaves the world on the client while it turns. When the forge stops, the ring spins on to its next half turn, then the blocks return.
 - The rainbow rings of the Kerr-Newman Homogenizer, which GTOCore has turned off, are left out.
+
+### Shader compatibility
+
+[MachineLight](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/client/renderer/MachineLight.java) in the GregTech pack fork handles both Core and GregTech draws. Without shaders it uses additive quads and opaque triangle strips. Photon makes lightning geometry white and uses flat tint on basic geometry. While Iris reports an active pack, light uses translucent emissive entity quads and solid surfaces use textured entity quads with face normals. Both sample a neutral white texture bundled with GregTech. The assembly line retains its configured color and the fusion fade advances once per frame. Toggling shaders does not require restarting the pack.
 
 The Digital Miner's settings have a button that shows its mining area. The Water Purification Plant has one that shows how far it links units.
 
@@ -69,15 +79,18 @@ The [item converter](../scripts/core-port/port_items.py) owns the item definitio
 
 The [Gradle artwork task](../core/gradle/artwork.gradle) runs [Artwork](../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) and [Effects](../core/src/artwork/java/dev/gtoceum/artwork/Effects.java) in a separate build source set. `processResources` adds the generated ZIP contents to the mod. A checked-in PNG under `core/src/main/resources/assets/gtoceum_core/textures/` takes precedence at build time. Add the matching `.png.mcmeta` alongside a hand-authored animation. Player resource packs can still override either file.
 
-The current build produces 3,103 sprites. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
+The current build produces 3,861 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
 
-[Workshop](../core/src/artwork/java/dev/gtoceum/artwork/Workshop.java), [Materials](../core/src/artwork/java/dev/gtoceum/artwork/Materials.java), [Optics](../core/src/artwork/java/dev/gtoceum/artwork/Optics.java), [Specimens](../core/src/artwork/java/dev/gtoceum/artwork/Specimens.java) and [Relics](../core/src/artwork/java/dev/gtoceum/artwork/Relics.java) draw the new item families. Add a drawing when a new item has no matching family. [MachineFaces](../core/src/artwork/java/dev/gtoceum/artwork/MachineFaces.java) draws the sided overlays and voltage markings. [IndustrialBlocks](../core/src/artwork/java/dev/gtoceum/artwork/IndustrialBlocks.java) draws the underlying surfaces.
+[Artwork](../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) dispatches items to the appropriate drawing class. Unknown item IDs fail generation. Add a drawing to the matching family before introducing a new standalone icon. [MachineFaces](../core/src/artwork/java/dev/gtoceum/artwork/MachineFaces.java) draws the sided overlays and voltage markings. [IndustrialBlocks](../core/src/artwork/java/dev/gtoceum/artwork/IndustrialBlocks.java) draws the underlying surfaces. [FluidArt](../core/src/artwork/java/dev/gtoceum/artwork/FluidArt.java) supplies the still and flowing animations. The cover and armor textures that bypass the model graph are indexed in the Gradle task.
 
 ## Verification
 
-The headless [artwork check](../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) reads the generated PNGs, checks dimensions, empty drawings, duplicate pixels, the opening for GregTech's generator ports and the alignment of glow masks. It skips the arcade's shared backplates, isotope tint layers and animated effects. To run with a warm cache and a single worker, use `./gradlew --offline --max-workers=1 checkArtwork` in `core`.
+Run `./gradlew --offline --max-workers=1 checkArtwork checkEffects` in `core` after publishing the local forks. Neither check starts Minecraft.
 
-For a client check with world rendering and resource reloads, follow the steps below.
+- [CheckArtwork](../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) checks PNG dimensions, duplicate item models, empty sprites, generator ports, glow alignment and animation frames. It checks standalone inventory icons, mounted plates and AE faces at four 16-pixel sampling offsets. Isotope payloads can share a mask because their material tint is supplied at runtime.
+- [CheckEffects](../core/src/effectCheck/java/dev/gtoceum/core/client/effect/CheckEffects.java) checks the GregTech texture, real mesh output, three fusion orientations, assembly beam tint, surface seams and required vertex attributes in both formats. GPU shader compilation, blending, post-processing and culling still require a live client.
+
+### Client checks
 
 1. Run `./dev.ps1 verify-pack` to stage the current forks. Run `./dev.ps1 verify-logins --1080p` for two real clients with Pastoral, CozyUI Modern, Sodium and ModernFix.
 2. To include Iris, add `--shader path/to/pack.zip` with a local shader ZIP whose root contains `shaders/`. Only GridEast receives the ZIP and enables its defaults. GridWest stays unshaded. The fixture uses a low frame cap and short view distance. Use a separate instance for FPS measurements.

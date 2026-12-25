@@ -4,7 +4,7 @@
     "models": [
       {
         "type": "ae2:model",
-        "model": "ae2:part/interface_base"
+        "model": "gtoceum_core:part/me_interface_ii_part"
       },
       {
         "type": "ae2:status_indicator",

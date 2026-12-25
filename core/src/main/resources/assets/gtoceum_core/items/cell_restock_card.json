@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/equal_distribution_card"
+    "model": "gtoceum_core:item/cell_restock_card"
   }
 }

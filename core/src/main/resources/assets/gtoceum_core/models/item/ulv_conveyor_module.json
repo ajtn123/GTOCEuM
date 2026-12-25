@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gtceu:item/lv_conveyor_module"
+    "layer0": "gtoceum_core:item/ulv_conveyor_module"
   }
 }

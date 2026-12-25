@@ -5,8 +5,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - One GregTech Modern 8 dynamic render draws all of them. Places, sizes and speeds are GTOCore's.
-// - Stars and planets are coloured spheres instead of GTOCore's models and textures. The screen space shaders and GPU
-//   particles are glowing meshes.
+// - Draw original stellar surfaces, trajectories and energy fields with native meshes and shader-aware entity passes.
 // - GTOCore's Spire spins faster the longer the world runs; here its speed is constant. The rainbow rings around the
 //   Kerr-Newman Homogenizer are off upstream and are not ported.
 package dev.gtoceum.core.client.effect;
@@ -16,7 +15,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblo
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
-import com.gregtechceu.gtceu.client.renderer.GTRenderTypes;
+import com.gregtechceu.gtceu.client.renderer.MachineLight;
 import com.gregtechceu.gtceu.client.renderer.block.FluidBlockRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
@@ -199,15 +198,16 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
 
     private static void star(PoseStack stack, MultiBufferSource buffer, Surface surface, float radius, int glow,
                              float x, float y, float z, float degrees) {
+        if (radius <= 0) return;
+        float phase = degrees * 0.042F;
+        stack.pushPose();
+        spin(stack, x, y, z, degrees);
+        Shapes.sphere(stack.last(), MachineLight.solid(buffer), radius, surface, phase);
+        stack.popPose();
         stack.pushPose();
         stack.mulPose(camera());
         stack.mulPose(Axis.XP.rotationDegrees(90));
-        Shapes.glowDisc(stack.last(), Glow.buffer(buffer), radius * 0.95F, radius * 1.4F, 0,
-                5, 48, (along, around) -> Shapes.color(glow, 0.7F * (1 - along) * (1 - along)));
-        stack.popPose();
-        stack.pushPose();
-        spin(stack, x, y, z, degrees);
-        Shapes.sphere(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), radius, surface);
+        StellarEffects.corona(stack.last(), MachineLight.glow(buffer), radius, glow, phase);
         stack.popPose();
     }
 
@@ -220,7 +220,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
         move(machine, stack, 61, 0);
         stack.pushPose();
         stack.mulPose(toUp(back));
-        Shapes.tube(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), 0.5F, 2, 61, 10,
+        Shapes.tube(stack.last(), MachineLight.solid(buffer), 0.5F, 2, 61, 10,
                 0xff0000ff | tint << 16 | tint << 8);
         stack.popPose();
         float rest = GodForgeRing.CENTER - 61;
@@ -228,48 +228,26 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
         star(stack, buffer, Surface.NEUTRON_STAR, 44.4F, 0x70b8ff, 0, 1, 1, tick);
     }
 
-    private static final Surface[] PLANETS = { Surface.NETHER, Surface.OVERWORLD, Surface.END };
-
     private static void eyeOfHarmony(MetaMachine machine, float tick, PoseStack stack, MultiBufferSource buffer) {
         move(machine, stack, 16, 0);
+        StellarEffects.planets(stack, MachineLight.solid(buffer), tick);
         star(stack, buffer, Surface.STAR, 1.48F, 0xff8020, 0, 1, 1, tick / 2);
-        for (int a = 1; a <= 3; a++) {
-            float scale = 0.007F + 0.003F * a;
-            float orbit = (a * 100 + 160) * scale, turn = tick * a / 80 + 0.4F;
-            stack.pushPose();
-            spin(stack, 1, 0, 1, tick * 1.5F / a);
-            stack.translate(orbit * Mth.sin(turn), 0, orbit * Mth.cos(turn));
-            Shapes.sphere(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), 74 * scale, PLANETS[a - 1]);
-            stack.popPose();
-        }
-        // The stars of the space around them
-        var right = new Vector3f(1, 0, 0).rotate(camera());
-        var up = new Vector3f(0, 1, 0).rotate(camera());
-        var glow = Glow.buffer(buffer);
-        for (int star = 0; star < 400; star++) {
-            float height = 1 - 2 * (star + 0.5F) / 400, turn = star * 2.3999632F;
-            float out = Mth.sqrt(1 - height * height) * 12.95F;
-            float shine = 0.55F + 0.45F * Mth.sin(tick / 20 + star * 1.7F);
-            Shapes.spark(stack.last(), glow, out * Mth.cos(turn), height * 12.95F, out * Mth.sin(turn), right, up,
-                    0.03F + 0.04F * (star * 7 % 10) / 10, Shapes.color(0xdfe8ff, shine));
-        }
+        var glow = MachineLight.glow(buffer);
+        StellarEffects.trails(stack, glow, tick);
+        StellarEffects.stars(stack.last(), glow, camera(), tick);
     }
 
     private static void blackHole(MetaMachine machine, float tick, PoseStack stack, MultiBufferSource buffer) {
         move(machine, stack, 34, 0);
-        var glow = Glow.buffer(buffer);
-        Shapes.sphere(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), 2.5F, 24, 48, 0xff000000);
+        Shapes.sphere(stack.last(), MachineLight.solid(buffer), 2.5F, 24, 48, 0xff000000);
+        var glow = MachineLight.glow(buffer);
         stack.pushPose();
         stack.mulPose(camera());
         stack.mulPose(Axis.XP.rotationDegrees(90));
-        Shapes.glowDisc(stack.last(), glow, 2.5F, 3.3F, 0, 4, 48,
-                (along, around) -> Shapes.color(0xffd8a0, 0.9F * (1 - along)));
+        StellarEffects.lens(stack.last(), glow, tick);
         stack.popPose();
         spin(stack, 1, 0, 0.4F, 18);
-        Shapes.glowDisc(stack.last(), glow, 2.6F, 4.5F, 0, 8, 72, (along, around) -> {
-            float stripe = 0.7F + 0.3F * Mth.sin(Mth.TWO_PI * (around * 3 - along * 2) + tick * 0.25F);
-            return Shapes.color(Shapes.mix(along, 0xfff0c8, 0xff5a10), stripe * (1 - along * along));
-        });
+        StellarEffects.accretion(stack.last(), glow, tick);
     }
 
     // Beams and fields
@@ -279,64 +257,51 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
         if (machine instanceof CoilWorkableElectricMultiblockMachine coils && coils.getCoilType().getMaterial() != null)
             rgb = coils.getCoilType().getMaterial().value().getMaterialRGB();
         float wave = Math.abs(tick % 100 - 50) / 50;
-        int color = Shapes.mix(0.1F + wave * wave, rgb, 0xffffff);
+        int color = Shapes.mix(0.1F + 0.65F * wave * wave, rgb, 0xffffff);
         move(machine, stack, 22, -18);
+        var solid = MachineLight.solid(buffer);
         for (var direction : Direction.values()) {
             stack.pushPose();
             stack.mulPose(toUp(direction));
-            Shapes.tube(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), 0.5F, 0.5F, 8, 10, color);
+            Shapes.tube(stack.last(), solid, 0.5F, 0.5F, 8, 12, color);
+            stack.popPose();
+        }
+        var glow = MachineLight.glow(buffer);
+        for (var direction : Direction.values()) {
+            stack.pushPose();
+            stack.mulPose(toUp(direction));
+            EnergyFields.engraving(stack.last(), glow, rgb, tick);
             stack.popPose();
         }
     }
 
-    private static final float[] FIELD_RADIUS = { 2.12F, 4.2F, 6.8F }, FIELD_ALPHA = { 0.75F, 0.3F, 0.14F };
-
     private void plasmaColumn(MetaMachine machine, float tick, PoseStack stack, MultiBufferSource buffer) {
         float strength = fade(machine, tick, 20, 20).level;
+        if (strength <= 0) return;
         move(machine, stack, 7, 7);
         stack.mulPose(toUp(relative(machine, RelativeDirection.UP)));
-        var glow = Glow.buffer(buffer);
-        Shapes.tube(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), 0.9F * strength, 0.9F * strength, 71, 16,
-                0xfff6ecff);
-        for (int layer = 0; layer < 3; layer++) {
-            float alpha = strength * FIELD_ALPHA[layer];
-            float speed = 0.35F - 0.08F * layer;
-            int turns = 2 + layer;
-            Shapes.glowTube(stack.last(), glow, FIELD_RADIUS[layer], 71, 48, 24, (along, around) -> {
-                float wave = 0.65F + 0.35F * Mth.sin(Mth.TWO_PI * (along * 9 + around * turns) - tick * speed);
-                float ends = Math.min(1, 8 * Math.min(along, 1 - along));
-                return Shapes.color(Shapes.mix(wave, 0x5a20ff, 0xd09cff), alpha * wave * ends);
-            });
-        }
+        Shapes.tube(stack.last(), MachineLight.solid(buffer), 0.9F * strength, 0.9F * strength, 71, 16, 0xfff6ecff);
+        EnergyFields.plasma(stack.last(), MachineLight.glow(buffer), strength, tick);
     }
 
     private void vortex(MetaMachine machine, float tick, PoseStack stack, MultiBufferSource buffer) {
         float strength = fade(machine, tick, 40, 20).level;
+        if (strength <= 0) return;
         move(machine, stack, 2, 31);
-        stack.mulPose(toUp(machine.getFrontFacing()));
-        Shapes.glowDisc(stack.last(), Glow.buffer(buffer), 0.5F, 48, 0, 24, 96,
-                (along, around) -> {
-                    // Whole up to 32 blocks, gone at 48
-                    float edge = Mth.clamp((1 - along) * 3, 0, 1);
-                    float arm = 0.5F + 0.5F * Mth.sin(Mth.TWO_PI * (around * 4 + along * 3.5F) - tick * 0.12F);
-                    return Shapes.color(Shapes.mix(along * 1.6F, 0xffe8b0, 0x7030ff),
-                            strength * edge * (0.12F + 0.6F * arm * arm));
-                });
         star(stack, buffer, Surface.STAR, 2.2F * strength, 0xffb050, 0, 1, 1, tick * 2);
+        stack.mulPose(toUp(machine.getFrontFacing()));
+        EnergyFields.vortex(stack.last(), MachineLight.glow(buffer), strength, tick);
     }
 
     private void solarStorm(MetaMachine machine, float tick, PoseStack stack, MultiBufferSource buffer) {
         float strength = fade(machine, tick, 20, 20).level;
+        if (strength <= 0) return;
         move(machine, stack, 5, -4.5F);
         var upright = toUp(relative(machine, RelativeDirection.UP));
         stack.mulPose(upright);
-        var glow = Glow.buffer(buffer);
-        Shapes.tube(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), 0.8F * strength, 0.8F * strength, 256.5F,
-                12, 0xfffff4d0);
-        Shapes.glowTube(stack.last(), glow, 2.2F, 256.5F, 64, 20, (along, around) -> {
-            float wave = 0.6F + 0.4F * Mth.sin(along * 120 - tick * 0.5F);
-            return Shapes.color(0xffa030, strength * wave * 0.7F * (1 - along * along));
-        });
+        Shapes.tube(stack.last(), MachineLight.solid(buffer), 0.8F * strength, 0.8F * strength, 256.5F, 12, 0xfffff4d0);
+        var glow = MachineLight.glow(buffer);
+        EnergyFields.solar(stack.last(), glow, strength, tick);
         var facing = new Quaternionf(upright).conjugate().mul(camera());
         var right = new Vector3f(1, 0, 0).rotate(facing);
         var up = new Vector3f(0, 1, 0).rotate(facing);
@@ -362,25 +327,15 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
             int tint = fluid == null ? -1 : RenderUtil.getFluidTint(fluid);
             fade.color = (tint & 0xffffff) == 0xffffff ? 0xffa040 : tint & 0xffffff;
         }
-        int color = fade.color;
-        float strength = fade.level;
+        if (fade.level <= 0) return;
         move(machine, stack, 19, 6);
         stack.mulPose(toUp(relative(machine, RelativeDirection.UP)));
-        var glow = Glow.buffer(buffer);
-        int core = Shapes.color(Shapes.mix(0.7F, color, 0xffffff), strength);
-        Shapes.glowCoil(stack.last(), glow, 8, 0.5F, 0, 1, 64, 8, (along, around) -> core);
-        float speed = 0.2F * (1 + 0.2F * machine.highEnergyModules());
-        Shapes.glowCoil(stack.last(), glow, 8, 1.4F, 0, 1, 96, 12, (along, around) -> {
-            float wave = Mth.sin(Mth.TWO_PI * (along * 10 + around * 2) - tick * speed);
-            return Shapes.color(Shapes.mix(0.3F * wave, color, 0xffffff), strength * (0.45F + 0.3F * wave));
-        });
-        if (machine.highEnergyModules() < 4) return;
+        var glow = MachineLight.glow(buffer);
+        int modules = machine.highEnergyModules();
+        EnergyFields.fusion(stack.last(), glow, fade.color, modules, fade.level, tick);
+        if (modules < 4) return;
         stack.translate(0, 8, 0);
-        Shapes.glowCoil(stack.last(), glow, 4.6F, 0.45F, 18.3F, 3, 120, 8, (along, around) -> {
-            float wave = 0.6F + 0.4F * Mth.sin(Mth.TWO_PI * along * 12 - tick * 0.35F);
-            return Shapes.color(Shapes.mix(0.4F, color, 0xffffff),
-                    strength * wave * Math.min(1, 10 * Math.min(along, 1 - along)));
-        });
+        EnergyFields.helix(stack.last(), glow, fade.color, fade.level, tick);
     }
 
     // Moving parts
@@ -412,7 +367,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
     private static void elevator(PoseStack stack, MultiBufferSource buffer, MetaMachine machine, float tick,
                                  float radius, float height, float size) {
         move(machine, stack, 1, 1.5F);
-        Shapes.tube(stack.last(), buffer.getBuffer(GTRenderTypes.lightRing()), radius, radius, height, 10, 0xff16161c);
+        Shapes.tube(stack.last(), MachineLight.solid(buffer), radius, radius, height, 10, 0xff16161c);
         float middle = height / 2;
         stack.translate(0, middle + (middle - 8) * Mth.sin(tick / 160), 0);
         stack.scale(size, size, size);
@@ -512,7 +467,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
         if (area == null) return;
         var pos = machine.getBlockPos();
         var box = area.move(-pos.getX(), -pos.getY(), -pos.getZ()).inflate(-0.02);
-        RenderBufferHelper.renderColorCube(stack, Glow.tinted(buffer), box, 0.3F, 0.6F, 0.3F, 0.12F,
+        RenderBufferHelper.renderColorCube(stack, MachineLight.tinted(buffer), box, 0.3F, 0.6F, 0.3F, 0.12F,
                 false);
         var lines = buffer.getBuffer(RenderTypes.lines());
         for (int axis = 0; axis < 3; axis++) {

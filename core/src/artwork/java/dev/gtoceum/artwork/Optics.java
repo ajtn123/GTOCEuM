@@ -49,14 +49,10 @@ final class Optics extends Icon {
             case "obsidian_matrix" -> memory(PURPLE, 1);
             case "neural_matrix" -> memory(PINK, 2);
             case "relativistic_spinorial_memory_system" -> memory(CYAN, 4);
-            case "hui_circuit_1" -> processor(0xf1ab54, 3, 0);
-            case "magneto_resonatic_circuit_zpm" -> processor(0x7ed6c2, 2, 0);
             case "optical_soc_containment_housing" -> processor(ICE, 1, 0);
             case "simple_optical_soc" -> processor(CYAN, 1, 1);
             case "simple_cosmic_soc" -> processor(PURPLE, 1, 1);
             case "wetware_soc" -> processor(GREEN, 1, 2);
-            case "cosmic_processing_core" -> processor(PURPLE, 1, 3);
-            case "exotic_processing_core" -> processor(PINK, 1, 3);
             case "cosmic_processing_unit_core" -> processor(PURPLE, 2, 3);
             case "suprachronal_mainframe_complex" -> processor(GOLD, 4, 2);
             case "closed_timelike_curve_computational_unit" -> processor(0xfb9458, 2, 1);

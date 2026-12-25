@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"ae2:block/interface"}}}
+{
+  "variants": {
+    "": {
+      "model": "gtoceum_core:block/me_interface_ii"
+    }
+  }
+}

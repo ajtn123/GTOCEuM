@@ -1,5 +1,5 @@
 {
-  "parent": "gtoceum_core:block/machine/klotski_machine",
+  "parent": "gtoceum_core:block/arcade/klotski_machine",
   "textures": {
     "particle": "gtoceum_core:block/arcade/body"
   }

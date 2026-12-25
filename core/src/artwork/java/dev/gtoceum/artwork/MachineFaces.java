@@ -9,7 +9,7 @@ import static dev.gtoceum.artwork.Artwork.blend;
 
 /** Cutout layers for GregTech's sided machine models. All coordinates are in 32-pixel sprites. */
 final class MachineFaces {
-    private enum Shell { COIL, ROTOR, MILL, TERMINAL, KILN, STEAM, HATCH }
+    private enum Shell { COIL, ROTOR, MILL, TERMINAL, KILN, STEAM, HATCH, VESSEL }
 
     // Each 8x8 drawing uses two pixels per cell. Steel (= :), copper (o), enamel (# -) and lit glass (+).
     private enum Design {
@@ -26,6 +26,7 @@ final class MachineFaces {
         ARC_GENERATOR(Shell.COIL, 0x76bcff, "........ .....+.. ==..+.== :o=#++=o :o=.+.=o ==.+..== ..+..... ........"),
         CLUSTER(Shell.MILL, 0xe59c59, ".==..==. =::==::= .::..::. ...==... ==+::+== ::-::-:: .==..==. .::..::."),
         CRYSTAL_EXCITER(Shell.ROTOR, 0xe67cf4, "...++... ..+###.. .+###--. .+###--. ..##--.. o..#-..o :o.++.o: .:====:."),
+        DATA_EXPORT_MACHINE(Shell.TERMINAL, 0x49cfac, ".======. =..++..= =..++..= =.++++.= =..##..= :......: :.oooo.: .::::::."),
         DEHYDRATOR(Shell.MILL, 0x60c8ff, "...#..#. ..+#..+. .+#--... .##--.#. ..--..+. ======== ..oooo.. .::::::."),
         HEATER(Shell.KILN, 0xf86834, "...oo... ..o::o.. .o..+.o. o..++..o :.+#+#.: :.#++#.: :..--..: oo:oo:oo"),
         LAMINATOR(Shell.MILL, 0x8cd2ee, "...===.. ..====.. .====... oooooooo :::::::: ...#++#. ..#++#-. .####--."),
@@ -33,23 +34,42 @@ final class MachineFaces {
         LOOM(Shell.MILL, 0xf5bd7b, ".=.=.=.. o=o=o=oo .#.#.#.. =#=#=#== .#.#.#.. o#o#o#oo .+.+.+.. .-.-.-.."),
         MOLTEN_CORE(Shell.KILN, 0xff582b, "..=oo=.. ..::::.. ...+#... ...+#... =...#..= :+#++##: .:----:. ..::::.."),
         NEUTRON_COMPRESSOR(Shell.COIL, 0xc790ff, "=......= ==.##.== :=....=: o:=++=:o o:=++=:o :=....=: ==.##.== =......="),
+        PRIMITIVE_BLAST_FURNACE_HATCH(Shell.KILN, 0xfc864b, "oo:oo:oo .======. o=....=o o=#++#=o o=----=o .======. ..:oo:.. oo:oo:oo"),
         RAYBEAM_GENERATOR(Shell.ROTOR, 0x6af8e8, "...##... .#....#. ..#..#.. #..++..# #..++..# ..#..#.. .#....#. ...##..."),
         ROLLING(Shell.MILL, 0xe6c67a, ".======. o======o .::::::. ##++++## .======. o======o .::::::. ........"),
+        STEAM_VACUUM_PUMP(Shell.STEAM, 0x83e4f2, "..====.. .=..+#=. =..+#..= =..o...= .:....:. ..::::.. ...oo... ==oooo=="),
         UNPACKER(Shell.MILL, 0xf0b347, "..+..+.. .+....+. ==....== :o====o: .o#++#o. .o####o. .o----o. .::::::."),
         VACUUM_PUMP(Shell.ROTOR, 0x6db0ef, "..=oo=.. .=....=. =.#.++.= o..#+..o o..##..o =.+..#.= .:....:. ..:oo:.."),
         WORLD_DATA_SCANNER(Shell.TERMINAL, 0x57e99c, "==.##.== =.#..#.= .##..##. ++++++++ #.#..#.# .##..##. =.#..#.= ==.--.=="),
 
+        ANNIHILATE_GENERATOR(Shell.ROTOR, 0xffac38, "...++... .o....o. ..####.. +.#++#.+ +.#++#.+ ..####.. .o....o. ...++..."),
         ATOMIC_ENERGY_EXCITATION_PLANT(Shell.ROTOR, 0x95f15b, ".##..##. #..##..# .#....#. .#.+-.#. .#.-+.#. .#....#. #..##..# .##..##."),
-        GENERAL0(Shell.TERMINAL, 0x62d6ff, "........ .##..... ..##.... ...++... ..##.... .##.###. ........ ========"),
-        GENERAL1(Shell.TERMINAL, 0x76efbe, "...##... ...##... ...++... .######. .#....#. .#....#. ++....++ --....--"),
-        GENERAL2(Shell.TERMINAL, 0xaf90fc, "......## ....##-- ..##--## ##--##-- --##--++ ##--++-- --++--.. ++--...."),
+        BIOCHEMICAL_EXTRACTION(Shell.VESSEL, 0xaee759, ".##...#. .+##.##. ..-##-.. ...##... ======== .::::::. ...++... ...##..."),
+        BIOCHEMICAL_REACTION(Shell.VESSEL, 0x48eb96, "..====.. ..=..=.. ..=+.=.. .=..#.=. =##++##= :+####-: :####--: .::::::."),
+        CRYSTAL_BUILDER(Shell.VESSEL, 0x8b9fff, "...+#... ..++#-.. #.+##-.# +#.##.#+ #-.##.-# .#-##-#. o======o .::::::."),
+        DRILLING_CONTROL_CENTER(Shell.MILL, 0xf5c04e, "..====.. ..:oo:.. .######. .-##++-. ..++##.. ..##--.. ::.##.:: oo....oo"),
+        DRONE_CONTROL_CENTER(Shell.TERMINAL, 0x5dddf3, "........ ===..=== .o....o. .######. ..:++:.. .-....-. .#....#. ........"),
+        EXTREME_COMPRESSOR(Shell.MILL, 0xfb7d75, ".=....=. :=....=: :=:##:=: o=:++:=o o=:++:=o :=:##:=: :=....=: .=....=."),
+        EXTREME_ELECTRIC_FURNACE(Shell.KILN, 0xfb5a45, ".==..==. .oo..oo. ..+..+.. .+..+... .######. =#++++#= .:----:. ..::::.."),
+        FIELD_EXTRUDER_FACTORY(Shell.COIL, 0x70dccb, "...==... ...=:... ##.=:... +##+++++ ###--### ##.=:... ...=:... ...::..."),
+        LARGE_STEAM_MIXER(Shell.STEAM, 0x58bde6, ".==..==. .oo..oo. .oo..oo. =oo..oo= :##++##: :==##==: .:----:. ..::::.."),
+        LARGE_STEAM_ORE_WASHER(Shell.STEAM, 0x7aa6ff, "ooo==ooo .+....+. .#.++.#. ..====.. .=o::o=. =#++++#= .:----:. ..oooo.."),
+        LIGHTNING_ARC(Shell.COIL, 0xaedefc, "...++#.. ..+#.... .+####-. =..+#..= o..+...o o..#...o o.====.o ::::::::"),
+        MAGNETIC_ENERGY_REACTION_FURNACE(Shell.COIL, 0xf474ae, "##....## =#..o.#= =..oo..= #.o++o.# #.o++o.# .#oooo#. ..====.. .::::::."),
+        MEGA_BATH_TANK(Shell.VESSEL, 0x49bcf8, "..====.. ...::... .======. .:o::o:. =#++++#= :##==##: :------: .::::::."),
+        MOLECULAR_ASSEMBLY_FACTORY(Shell.TERMINAL, 0xb984fa, "##....## ##.==.## ..:..:.. .=.++.=. .=.++.=. ..:..:.. ##.==.## ##....##"),
+        MOLECULAR_TRANSFORMER(Shell.COIL, 0x65e4c7, "........ ...++... ...##... ..=..=.. .:....:. +#....#+ ##====## ........"),
         NETHER_REACTOR_CORE(Shell.KILN, 0xff406e, "..oooo.. .o####o. o##--##o o#-++-#o o#-++-#o o##--##o .o####o. ..oooo.."),
+        NEUTRON_VORTEX(Shell.ROTOR, 0x9f81ff, "...####. .##...-# .#.##..# #..++-.# #.-++..# #..##.#. #-...##. .####..."),
+        RARITY_FORGE(Shell.KILN, 0xffcf61, "..+###.. .+++###. ..###-.. ...#-... ======== .:::::=. ..:oo:.. .oooooo."),
+        SUPERCONDUCTING_ELECTROMAGNETISM(Shell.COIL, 0x62c6ff, "..+..+.. .+....+. ==....== ##....oo ##....oo ##....oo .##==oo. ..::::.."),
         STEAM_CENTRIFUGE(Shell.STEAM, 0x6ec6df, "...==... ...oo... .:.::.:. .oo++oo. ..:--:.. ..:..:.. .=o..o=. .::..::."),
         STEAM_CIRCUIT_ASSEMBLER(Shell.STEAM, 0x8fd764, "..o..o.. .======. o=#--#=o .=#++#=. .=#++#=. o=#--#=o .::::::. ..o..o.."),
         STEAM_CRACKER(Shell.STEAM, 0xfca749, ".=====.. .o...o.. .o.==o=. .o.o.o.o .#.+.#.o .#.#.#.o .#+++#.o .:::::.:"),
         STEAM_MIXER(Shell.STEAM, 0x63ded4, "..====.. ...oo... ...oo... =.=oo=.= :.#==#.: :#++###: .:----:. ..::::.."),
         STEAM_ORE_WASHER(Shell.STEAM, 0x52a9f3, "...=..+. ..=oo... .:oo:.#. .:::..+. #++#..## :.##++.: .:----:. ..::::.."),
         STEAM_PRESSOR(Shell.STEAM, 0xffb657, ".======. ...oo... ...oo... .======. .::::::. ..#++#.. ======== ::::::::"),
+        STEAM_SEPARATOR(Shell.STEAM, 0xd6e575, ".=oooo=. ..:oo:.. ...::... ..====.. .=....=. .o....+. oo....## ::....--"),
         STEAM_THERMAL_CENTRIFUGE(Shell.STEAM, 0xf58545, "...==... ...oo... .o.::.o. .o=++=o. ..::::.. .#..#.#. ..++.+.. .#..#.#."),
         // Legacy resource ID for the ME Energy Storage Array. Two parallel storage cells.
         WIRELESS_ENERGY_TOWER(Shell.COIL, 0x68edfa, ".o....o. ===..=== :.:..:.: :#:..:.: :+:..:#: :+:..:+: :#:..:#: ===..===");
@@ -62,15 +82,15 @@ final class MachineFaces {
             this.shell = shell;
             this.color = color;
             this.rows = drawing.split(" ");
+            if (rows.length != 8) throw new IllegalArgumentException("Expected eight rows for " + name());
+            for (String row : rows) {
+                if (row.length() != 8) throw new IllegalArgumentException("Expected eight columns for " + name());
+            }
         }
     }
 
     private static final int INK = 0x0c1420, RECESS = 0x192839, STEEL = 0x8097a7, SILVER = 0xd9f1f3;
     private static final int COPPER = 0xd58345, GOLD = 0xffcf7e;
-    private static final int[] VOLTAGES = {
-            0xc6d7df, 0xff7739, 0xffe344, 0x8792a1, 0xffffff, 0xff9699, 0x57cec9,
-            0x8dda7a, 0xd16ceb, 0x4383ff, 0x9b53c1, 0x459f55, 0xe84450, 0x6055ff
-    };
     private final Graphics2D g;
     private final Design design;
     private final Shell shell;
@@ -79,7 +99,7 @@ final class MachineFaces {
 
     static void draw(String key, Graphics2D g) {
         int split = key.lastIndexOf("/overlay_");
-        String folder = key.substring(key.indexOf('/', "block/".length()) + 1, split);
+        String folder = key.substring("block/".length(), split);
         String[] suffix = key.substring(split + "/overlay_".length()).split("_");
         var face = new MachineFaces(g, folder, suffix.length > 1 ? suffix[1] : "", key.endsWith("_emissive"));
         boolean generator = key.startsWith("block/generators/");
@@ -106,11 +126,13 @@ final class MachineFaces {
         paused = state.equals("paused");
         int mk = folder.lastIndexOf("_mk");
         mark = mk < 0 ? 0 : Integer.parseInt(folder.substring(mk + 3));
-        design = Design.valueOf(folder.split("/")[0].toUpperCase(Locale.ROOT));
+        // Only the voltage-tier lightning rods use the generator template with a front energy port.
+        design = folder.equals("multiblock/lightning_rod") ? Design.LIGHTNING_ARC
+                : Design.valueOf(folder.split("/")[1].toUpperCase(Locale.ROOT));
         shell = design.shell;
         // Accelerate marks start at LV. Thread and overclock marks start at UV.
         int voltage = mark + (design == Design.ACCELERATE_HATCH ? 0 : 7);
-        tint = mark == 0 ? design.color : blend(design.color, VOLTAGES[voltage - 1], .65);
+        tint = mark == 0 ? design.color : blend(design.color, Icon.voltage(voltage), .65);
         alloy = switch (shell) {
             case STEAM -> 0xc68749;
             case KILN -> 0x906756;
@@ -229,6 +251,11 @@ final class MachineFaces {
                 rim(4, 2, 24, 23, shell == Shell.COIL ? 4 : 2);
                 for (int x : new int[]{2, 25}) winding(x, 6);
             }
+            case VESSEL -> {
+                rim(4, 2, 24, 23, 3);
+                sightGlass(2, 5, 5, 7);
+                sightGlass(25, 5, 5, 4);
+            }
             case KILN -> {
                 rim(4, 2, 24, 24, 5);
                 for (int y = 10; y <= 20; y += 5) {
@@ -273,6 +300,18 @@ final class MachineFaces {
             box(COPPER, x, y + i, 5, 2);
             box(GOLD, x + 1, y + i, 2, 1);
         }
+    }
+
+    private void sightGlass(int x, int y, int width, int level) {
+        bevel(x, y, width, 16, 1, INK);
+        for (int cap : new int[]{y + 1, y + 12}) {
+            box(alloy, x, cap, width, 3);
+            box(edge, x + 1, cap, width - 2, 1);
+        }
+        int fill = active ? 8 : level;
+        box(blend(tint, RECESS, .45), x + 1, y + 12 - fill, width - 2, fill);
+        box(edge, x + 1, y + 4, 1, 7);
+        light(tint, x + 1, y + 12 - fill, width - 2, 2);
     }
 
     // The generator template puts a separate voltage-tinted energy port in [8,24) on the front.
@@ -364,6 +403,14 @@ final class MachineFaces {
     private void side() {
         switch (shell) {
             case ROTOR -> fan(14);
+            case VESSEL -> {
+                for (int y : new int[]{9, 15}) {
+                    box(INK, 9, y, 14, 4);
+                    box(COPPER, 9, y + 1, 14, 2);
+                }
+                sightGlass(6, 5, 8, 4);
+                sightGlass(18, 5, 8, 7);
+            }
             case STEAM, COIL -> {
                 for (int y : new int[]{7, 16}) {
                     bevel(4, y, 24, 6, 1, INK);
@@ -437,7 +484,7 @@ final class MachineFaces {
 
     private void bottom() {
         switch (shell) {
-            case COIL, STEAM -> {
+            case COIL, STEAM, VESSEL -> {
                 for (int y : new int[]{6, 22}) {
                     box(INK, 9, y, 14, 4);
                     box(COPPER, 9, y + 1, 14, 2);

@@ -4,7 +4,7 @@
     "models": [
       {
         "type": "ae2:model",
-        "model": "ae2:part/display_base"
+        "model": "gtoceum_core:part/me_2in1_terminal"
       },
       {
         "type": "ae2:status_indicator",

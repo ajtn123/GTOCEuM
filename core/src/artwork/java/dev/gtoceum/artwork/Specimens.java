@@ -20,7 +20,14 @@ final class Specimens extends Icon {
             case "sterilized_petri_dish" -> petri(1);
             case "contaminated_petri_dish" -> petri(2);
             case "electricaly_wired_petri_dish" -> petri(3);
-            case "germ" -> microbe();
+            case "bifidobacteriumm_petri_dish" -> culture(0, PURPLE);
+            case "brevibacterium_petri_dish" -> culture(1, GOLD);
+            case "clostridium_pasteurianum_dish" -> culture(2, TEAL);
+            case "cupriavidus_petri_dish" -> culture(3, COPPER);
+            case "eschericia_petri_dish" -> culture(4, GREEN);
+            case "hyperthermophilic_archaeon_dish" -> culture(5, RED);
+            case "shewanella_petri_dish" -> culture(6, BLUE);
+            case "streptococcus_petri_dish" -> culture(7, PINK);
             case "chitin", "pygroskin" -> hide(id.equals("chitin"));
             case "dragon_bone" -> bone(0xbfa0e7, false);
             case "spirit_bone" -> bone(CYAN, false);
@@ -34,12 +41,6 @@ final class Specimens extends Icon {
             case "mercury_magma_monster_excitation_gland" -> organ(0xe95e28, true);
             case "vein_blood_mucus" -> vial(0xcd414c, RED, 8, 2, 16, 28, 14);
             case "tcetieseaweedextract" -> vial(TEAL, LIME, 7, 3, 18, 26, 11);
-            case "essence/olivine_vein", "essence/redstone_vein" -> {
-                int c = id.contains("olivine") ? LIME : RED;
-                vial(c, GOLD, 8, 1, 16, 29, 17);
-                diamond(lo(c), 16, 19, 5, 7);
-                diamond(hi(c), 16, 18, 3, 4);
-            }
             case "tcetiedandelions" -> algae();
             case "holy_root_mycelium" -> roots();
             case "colorful_mystical_flower" -> flower();
@@ -125,16 +126,58 @@ final class Specimens extends Icon {
         }
     }
 
-    private void microbe() {
-        for (int i = 0; i < 8; i++) {
-            double angle = i * Math.PI / 4;
-            int x = 16 + (int) Math.round(12 * Math.cos(angle)), y = 16 + (int) Math.round(12 * Math.sin(angle));
-            stroke(lo(LIME), 16, 16, x, y, 3);
-            disc(GREEN, x, y, 2);
+    private void culture(int mark, int c) {
+        oval(INK, 1, 8, 30, 20);
+        box(INK, 1, 12, 30, 7);
+        oval(STEEL, 2, 8, 28, 18);
+        oval(DARK, 1, 4, 30, 19);
+        oval(ICE, 2, 5, 28, 17);
+        oval(lo(c), 4, 6, 24, 14);
+        box(LIGHT, 7, 7, 6, 1);
+        switch (mark) {
+            case 0 -> {
+                for (int x : new int[]{10, 20}) {
+                    stroke(c, x, 16, x, 12, 3);
+                    for (int d : new int[]{-3, 3}) stroke(hi(c), x, 12, x + d, 9, 2);
+                }
+            }
+            case 1 -> {
+                for (int x = 9; x <= 19; x += 5) stroke(c, x, 15, x + 3, 10, 3);
+            }
+            case 2 -> {
+                for (int y : new int[]{10, 16}) {
+                    int x = y == 10 ? 9 : 22;
+                    stroke(c, x, y, 31 - x, y, 3);
+                    disc(hi(c), x, y, 3);
+                }
+            }
+            case 3 -> {
+                for (int x : new int[]{9, 15, 21}) {
+                    diamond(c, x, x == 15 ? 11 : 14, 4, 4);
+                    box(GOLD, x - 1, x == 15 ? 10 : 13, 2, 2);
+                }
+            }
+            case 4 -> {
+                stroke(c, 10, 16, 20, 10, 5);
+                stroke(hi(c), 10, 15, 18, 10, 2);
+                disc(LIME, 21, 16, 2);
+            }
+            case 5 -> {
+                disc(c, 16, 13, 6);
+                spark(GOLD, 16, 13, 4);
+                disc(COPPER, 8, 12, 2);
+                disc(COPPER, 24, 14, 2);
+            }
+            case 6 -> {
+                for (int i = 0; i < 3; i++)
+                    stroke(i == 1 ? CYAN : c, 8 + i * 5, 10 + i % 2 * 6, 13 + i * 5, 16 - i % 2 * 6, 3);
+            }
+            case 7 -> {
+                for (int i = 0; i < 5; i++) disc(i % 2 == 1 ? hi(c) : c, 8 + 4 * i, 10 + i % 3 * 3, 2);
+            }
         }
-        ball(GREEN, 16, 16, 10);
-        ball(LIME, 18, 16, 5);
-        box(lo(GREEN), 11, 19, 3, 3);
+        box(INK, 9, 21, 14, 5);
+        for (int i = 0; i < 3; i++) box((mark & 1 << i) == 0 ? LIGHT : c, 11 + 4 * i, 22, 3, 3);
     }
 
     private void hide(boolean shell) {

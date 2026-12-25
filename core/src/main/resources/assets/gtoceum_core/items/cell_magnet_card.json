@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/speed_card"
+    "model": "gtoceum_core:item/cell_magnet_card"
   }
 }

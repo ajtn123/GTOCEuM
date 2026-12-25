@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtoceum_core:item/mana_storage_cell_4k",
+    "layer1": "gtoceum_core:item/mana_cell_led"
+  }
+}

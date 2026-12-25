@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/pattern_access_terminal",
+    "model": "gtoceum_core:item/me_pattern_content_sort_machine",
     "tints": [
       {
         "type": "minecraft:constant",

@@ -1,11 +1,11 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/fluid_storage_cell_16k",
+    "model": "gtoceum_core:item/mana_storage_cell_16k",
     "tints": [
       {
         "type": "minecraft:constant",
-        "value": -4788737
+        "value": -1
       },
       {
         "type": "ae2:storage_cell_state"

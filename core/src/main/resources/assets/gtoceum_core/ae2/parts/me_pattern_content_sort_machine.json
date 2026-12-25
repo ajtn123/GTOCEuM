@@ -4,7 +4,7 @@
     "models": [
       {
         "type": "ae2:model",
-        "model": "ae2:part/display_base"
+        "model": "gtoceum_core:part/me_pattern_content_sort_machine"
       },
       {
         "type": "ae2:status_indicator",

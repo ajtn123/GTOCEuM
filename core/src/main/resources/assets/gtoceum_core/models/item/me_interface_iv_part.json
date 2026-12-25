@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/cable_interface",
+  "textures": {
+    "front": "gtoceum_core:block/ae/me_interface_iv",
+    "particle": "gtoceum_core:block/ae/me_interface_iv"
+  }
+}

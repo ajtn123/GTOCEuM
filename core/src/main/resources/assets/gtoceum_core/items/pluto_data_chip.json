@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/data_module"
+    "model": "gtoceum_core:item/pluto_data_chip"
   }
 }

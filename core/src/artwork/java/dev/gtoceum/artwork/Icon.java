@@ -13,6 +13,30 @@ abstract class Icon {
     static final int ICE = 0xc0d9e6, LIGHT = 0xf1fcff, GOLD = 0xffcb54, COPPER = 0xd87940;
     static final int RED = 0xfa5554, PINK = 0xf571b2, PURPLE = 0xae86f6, BLUE = 0x5184ee;
     static final int CYAN = 0x48dfea, GREEN = 0x6ada91, LIME = 0xc0e55a, TEAL = 0x28988e;
+    private static final java.util.List<String> TIERS = java.util.List.of(
+            "ulv", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "uxv", "opv", "max");
+    private static final int[] VOLTAGES = {0x696679, 0xc6d7df, 0xff7739, 0xffe344, 0x8792a1,
+            0xffffff, 0xff9699, 0x57cec9, 0x8dda7a, 0xd16ceb, 0x4383ff, 0x9b53c1, 0x459f55, 0xe84450, 0x6055ff};
+
+    static int tier(String name) {
+        int index = TIERS.indexOf(name);
+        if (index < 0) throw new IllegalArgumentException("Unknown voltage tier " + name);
+        return index;
+    }
+
+    static int voltage(int tier) {
+        return VOLTAGES[tier];
+    }
+
+    /** A bank of five segments with a new row at each fifth tier, readable without colour. */
+    void gauge(int x, int y, int n, int color) {
+        for (int i = 0; i < 5; i++) {
+            int height = (n + 4 - i) / 5;
+            box(INK, x + i * 4 - 1, y - 6, 4, 7);
+            box(SLATE, x + i * 4, y - 2, 2, 2);
+            if (height > 0) box(color, x + i * 4, y - 2 * height, 2, 2 * height);
+        }
+    }
 
     private final Graphics2D g;
 

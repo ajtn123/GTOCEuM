@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/ulv_conveyor_module",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 10724259
-      }
-    ]
+    "model": "gtoceum_core:item/ulv_conveyor_module"
   }
 }

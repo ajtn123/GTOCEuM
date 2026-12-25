@@ -23,12 +23,19 @@ import com.gregtechceu.gtceu.common.cover.PumpCover;
 import com.gregtechceu.gtceu.common.cover.FluidRegulatorCover;
 import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
 import com.gregtechceu.gtceu.client.renderer.cover.IOCoverRenderer;
+import com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer;
 import com.gregtechceu.gtceu.GTCEu;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
+import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.lang.ItemTooltips;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -45,8 +52,7 @@ public final class CoreItems {
     public static ItemEntry<ComponentItem> amplifier(String id, int tier) {
         var cover = REGISTRATE.cover(id, (def, host, side) ->
                         new dev.gtoceum.core.common.cover.PowerAmplifierCover(def, host, side, tier),
-                () -> () -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
-                        GTCEu.id("block/cover/wireless_transmitter")));
+                () -> () -> new SimpleCoverRenderer(GtoceumCore.id("block/cover/" + id)));
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover)))
                 .onRegister(value -> ItemTooltips.add(value, () -> Component.translatable(
@@ -103,14 +109,11 @@ public final class CoreItems {
             case "heat_detector_cover" -> HeatDetectorCover::new;
             default -> throw new IllegalArgumentException(id);
         };
-        var cover = REGISTRATE.cover(id, factory, () -> () -> switch (id) {
-            case "steam_pump" -> IOCoverRenderer.PUMP_LIKE_COVER_RENDERER;
-            case "air_vent" -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
-                    GTCEu.id("block/cover/fluid_filter"));
-            case "heat_interface" -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
-                    GTCEu.id("block/cover/machine_controller"));
-            default -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
-                    GTCEu.id("block/cover/energy_detector"));
+        var cover = REGISTRATE.cover(id, factory, () -> () -> {
+            var texture = GtoceumCore.id("block/cover/" + id);
+            return id.equals("steam_pump")
+                    ? new IOCoverRenderer(texture, texture.withSuffix("_inverted"), null, null)
+                    : new SimpleCoverRenderer(texture);
         });
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(item -> item.attachComponents(new CoverPlaceBehavior(cover)))
@@ -118,9 +121,13 @@ public final class CoreItems {
                 .register();
     }
 
-    public static ItemEntry<Item> insulation(String id, net.minecraft.world.item.equipment.ArmorType slot) {
+    public static ItemEntry<Item> insulation(String id, ArmorType slot) {
+        var base = ArmorMaterials.CHAINMAIL;
+        var insulated = new ArmorMaterial(base.durability(), base.defense(), base.enchantmentValue(), base.equipSound(),
+                base.toughness(), base.knockbackResistance(), base.repairIngredient(),
+                ResourceKey.create(EquipmentAssets.ROOT_ID, GtoceumCore.id("heat_insulation")));
         return REGISTRATE.item(id, Item::new)
-                .properties(p -> p.humanoidArmor(net.minecraft.world.item.equipment.ArmorMaterials.CHAINMAIL, slot))
+                .properties(p -> p.humanoidArmor(insulated, slot))
                 .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.insulation")))
                 .register();
     }
@@ -140,8 +147,7 @@ public final class CoreItems {
 
     public static ItemEntry<ComponentItem> chargerCover(String id) {
         var cover = REGISTRATE.cover(id, dev.gtoceum.core.common.cover.WirelessChargerCover::new,
-                () -> () -> new com.gregtechceu.gtceu.client.renderer.cover.SimpleCoverRenderer(
-                        GTCEu.id("block/cover/wireless_transmitter")));
+                () -> () -> new SimpleCoverRenderer(GtoceumCore.id("block/cover/" + id)));
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(item -> item.attachComponents(new CoverPlaceBehavior(cover)))
                 .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.charger.cover")))

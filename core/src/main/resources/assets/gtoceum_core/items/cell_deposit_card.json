@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/crafting_card"
+    "model": "gtoceum_core:item/cell_deposit_card"
   }
 }

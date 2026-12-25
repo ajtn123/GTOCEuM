@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/wireless_transmitter_cover"
+    "model": "gtoceum_core:item/iv_wireless_energy_receive_cover"
   }
 }

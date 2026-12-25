@@ -42,15 +42,8 @@ final class Relics extends Icon {
             case "pulsating_crystal" -> shard(CYAN, 4);
             case "resonating_gem" -> gem(0x778dee, 0);
             case "philosophers_stone" -> gem(RED, 1);
-            case "source_spirit_debris" -> cluster(PURPLE, 1, true);
-            case "glacio_spirit" -> cluster(ICE, 2, true);
-            case "soul_jade_crystal_giant_polycrystal" -> cluster(GREEN, 3, false);
-            case "crudely_harmonized_soul_jade_crystal_ore" -> cluster(GREEN, 1, false);
-            case "decontaminated_soul_jade_crystal_ore" -> cluster(GREEN, 2, false);
-            case "crudely_shaped_remnant_spirit_stone_ore" -> cluster(PURPLE, 1, false);
-            case "decontaminated_remnant_spirit_stone_ore" -> cluster(PURPLE, 2, false);
-            case "purify_refined_remnant_spirit_stone_ore" -> cluster(PURPLE, 3, false);
-            case "infiltrated_remnant_spirit_stone" -> cluster(PURPLE, 4, false);
+            case "source_spirit_debris" -> cluster(PURPLE, 1);
+            case "glacio_spirit" -> cluster(ICE, 2);
             case "frozen_pearl", "warped_ender_pearl" -> pearl(id.startsWith("frozen"));
             case "gaia_core" -> soul(GREEN, 0);
             case "unstable_gaia_soul" -> soul(PINK, 1);
@@ -237,21 +230,15 @@ final class Relics extends Icon {
         }
     }
 
-    private void cluster(int c, int stage, boolean debris) {
-        if (!debris) {
-            poly(INK, 2, 21, 10, 12, 25, 13, 30, 23, 23, 29, 9, 29);
-            poly(stage == 1 ? 0x866765 : SLATE, 4, 21, 11, 14, 24, 15, 28, 23, 22, 27, 9, 27);
-            line(ICE, 4, 21, 13, 24);
-        }
-        for (int i = 0; i < Math.min(3, stage); i++) {
-            int x = i == 0 ? 15 : i == 1 ? 23 : 8, h = i == 0 ? 10 : 7;
-            int y = debris ? 16 + i * 5 : (i == 0 ? 13 : 17);
+    private void cluster(int c, int count) {
+        for (int i = 0; i < count; i++) {
+            int x = i == 0 ? 15 : 23, h = i == 0 ? 10 : 7;
+            int y = 16 + i * 5;
             diamond(INK, x, y, 6, h + 1);
             diamond(c, x, y, 5, h - 1);
             poly(hi(c), x, y - h + 1, x, y + h - 1, x - 4, y);
-            if (debris) diamond(hi(c), x - 8, y + 3, 3, 5);
+            diamond(hi(c), x - 8, y + 3, 3, 5);
         }
-        if (stage == 4) spark(GOLD, 19, 15, 6);
     }
 
     private void pearl(boolean frozen) {

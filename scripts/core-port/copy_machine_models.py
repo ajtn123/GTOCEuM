@@ -27,6 +27,34 @@ OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_
                    'mana_to_source_converter'}
 
 
+def controller_art(machine, model):
+    """Give distinct controllers their own face sets. Voltage tiers keep the same symbols."""
+    textures = model.get('textures', {})
+    front = textures.get('overlay_front', '')
+    if not front.startswith('gtoceum_core:block/'):
+        return
+    folder = front.rsplit('/', 1)[0]
+    if folder in {f'gtoceum_core:block/multiblock/general{i}' for i in range(3)} or machine in {
+            'large_steam_mixer', 'large_steam_ore_washer', 'steam_separator'}:
+        target = f'gtoceum_core:block/multiblock/{machine}'
+    elif machine in {'lp_steam_vacuum_pump', 'hp_steam_vacuum_pump'}:
+        target = 'gtoceum_core:block/machines/steam_vacuum_pump'
+    elif machine in {'data_export_machine', 'primitive_blast_furnace_hatch'}:
+        target = f'gtoceum_core:block/machines/{machine}'
+    else:
+        return
+    for key, value in textures.items():
+        if value.startswith(folder + '/overlay_'):
+            textures[key] = target + value[len(folder):]
+
+
+def cabinet_item(machine, model):
+    """Carry the cabinet's display transform through to inventory. The GT loader only imports the quads."""
+    path = CORE / 'src/main/resources' / ASSETS / 'models/block/arcade' / f'{machine}.json'
+    if path.is_file() and json.loads(path.read_text(encoding='utf-8')).get('parent') == 'gtoceum_core:block/arcade/cabinet':
+        model['parent'] = f'gtoceum_core:block/arcade/{machine}'
+
+
 def machine_names():
     """The machines the data run made models for: every machine the ported definitions register."""
     return sorted(p.stem for p in (GENERATED / ASSETS / 'models/block/machine').glob('*.json')
@@ -52,6 +80,10 @@ def main():
     outputs = Outputs(CORE, 'copy_machine_models')
     for file in files:
         model = json.loads((GENERATED / file).read_text(encoding='utf-8'))
+        if file.startswith(f'{ASSETS}/models/block/machine/'):
+            controller_art(pathlib.PurePosixPath(file).parent.name, model)
+        elif file.startswith(f'{ASSETS}/models/item/'):
+            cabinet_item(pathlib.PurePosixPath(file).stem, model)
         for machine, vanilla in (('redstone_timer', 'repeater'), ('crafting_station', 'crafting_table')):
             if file.endswith(f'/machine/{machine}/part_0.json'):
                 model = {'parent': f'minecraft:block/{vanilla}'}
@@ -61,4 +93,5 @@ def main():
     print(f'{len(names)} machines; {len(outputs.written)} files')
 
 
-main()
+if __name__ == '__main__':
+    main()

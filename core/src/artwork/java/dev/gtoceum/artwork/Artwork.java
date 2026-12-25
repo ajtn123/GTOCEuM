@@ -21,33 +21,36 @@ public final class Artwork {
     private static final int DARK = 0x162432;
     private static final int EDGE = 0x0a131d;
     private static final int LIGHT = 0xdaf6ff;
-    private static final double TAU = PI * 2;
 
     public static void main(String[] args) throws IOException {
         ImageIO.setUseCache(false);
         var paths = Files.readAllLines(Path.of(args[0]));
         Path output = Path.of(args[1]);
         Files.createDirectories(output.getParent());
-        int animated = 0;
+        int animated = 0, fluids = 0;
         try (var zip = new ZipOutputStream(Files.newOutputStream(output))) {
             for (String key : paths) {
-                if (!key.matches("(block|item)/[a-z0-9_./-]+") || key.contains(".."))
+                if (!key.matches("(block|item|entity/equipment)/[a-z0-9_./-]+") || key.contains(".."))
                     throw new IOException("Invalid sprite key " + key);
                 boolean effect = key.startsWith("item/effects/");
                 boolean mask = key.startsWith("item/effects/cosmic_base/");
-                var image = effect ? Effects.sprite(key, mask) : paint(key);
+                boolean fluid = key.startsWith("block/fluid/") || key.startsWith("block/fluids/");
+                var image = fluid ? FluidArt.sprite(key) : effect ? Effects.sprite(key, mask)
+                        : key.startsWith("entity/equipment/") ? Equipment.insulation(key) : paint(key);
                 var png = new ByteArrayOutputStream();
                 ImageIO.write(image, "png", png);
                 var file = "assets/gtoceum_core/textures/" + key + ".png";
                 put(zip, file, png.toByteArray());
-                if (effect && !mask) {
-                    put(zip, file + ".mcmeta", "{\"animation\":{\"frametime\":3,\"interpolate\":true}}\n"
+                if (fluid || effect && !mask) {
+                    put(zip, file + ".mcmeta", ("{\"animation\":{\"frametime\":" + (fluid ? 2 : 3) + ",\"interpolate\":true}}\n")
                             .getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                    animated++;
+                    if (fluid) fluids++;
+                    else animated++;
                 }
             }
         }
-        System.out.printf("Built %d original pack sprites including %d animated items%n", paths.size(), animated);
+        System.out.printf("Built %d original pack sprites including %d animated items and %d fluid sheets%n",
+                paths.size(), animated, fluids);
     }
 
     private static void put(ZipOutputStream zip, String name, byte[] data) throws IOException {
@@ -80,11 +83,13 @@ public final class Artwork {
         try {
             if (key.startsWith("item/isotopes/")) art.isotope(key.substring("item/isotopes/".length()));
             else if (key.startsWith("item/")) art.part(key.substring(5));
-            else if (key.startsWith("block/basin/")) art.basin(key.substring(12));
+            else if (key.equals("block/basin/laureril_jar_bands")) art.jarBands();
+            else if (key.startsWith("block/basin/")) Basins.draw(key.substring(12), art.g);
             else if (key.contains("/overlay_")) MachineFaces.draw(key, art.g);
-            else if (key.startsWith("block/fluid/") || key.startsWith("block/fluids/")) art.grain(key, true);
+            else if (key.startsWith("block/cover/")) new Covers(art.g).mounted(key.substring(12));
+            else if (key.startsWith("block/ae/")) new NetworkIcons(art.g).face(key.substring(9));
             else if (key.startsWith("block/stone/") || key.startsWith("block/sand/") || key.endsWith("_obsidian")
-                    || key.equals("block/polished_andesite") || key.equals("block/star_stone")) art.grain(key, false);
+                    || key.equals("block/polished_andesite") || key.equals("block/star_stone")) art.grain(key);
             else IndustrialBlocks.draw(key, art.g);
         } finally {
             art.g.dispose();
@@ -174,20 +179,6 @@ public final class Artwork {
         g.fillOval(10, 10, 12, 12);
     }
 
-    private int accent(String id) {
-        if (id.contains("black")) return 0x647789;
-        if (id.contains("white")) return 0xe1e8f7;
-        if (id.contains("red_") || id.contains("fire") || id.contains("hot_")) return 0xec5446;
-        if (id.contains("cyan") || id.contains("optical")) return 0x5aebdd;
-        if (id.contains("blue") || id.contains("water") || id.contains("cooler")) return 0x438de3;
-        if (id.contains("green") || id.contains("bio") || id.contains("living")) return 0x66d991;
-        if (id.contains("gold") || id.contains("yellow") || id.contains("solar")) return 0xffcf63;
-        if (id.contains("cosmic") || id.contains("purple")) return 0xac8cff;
-        if (id.contains("exotic") || id.contains("pink")) return 0xf47ac3;
-        if (id.contains("supracausal") || id.contains("orange")) return 0xff8e4b;
-        return hue(floorMod(mix(id.hashCode()), 360) / 360.0, .55, .95);
-    }
-
     static int mix(int seed) {
         int x = (seed ^ seed >>> 16) * 0x7feb352d;
         x = (x ^ x >>> 15) * 0x846ca68b;
@@ -195,54 +186,21 @@ public final class Artwork {
     }
 
     /** Repeated motifs let players distinguish classes and variants even with the same color. */
-    private void stamp(String key, int x, int y, int color) {
-        int bits = mix(key.hashCode());
-        for (int i = 0; i < 9; i++) {
-            if (i != 4 && (bits & 1 << i) == 0) continue;
-            box(color, x + i % 3 * 3, y + i / 3 * 3, 2, 2);
-        }
-    }
-
-    /** Fluids and Core's stone and sand surfaces when terrain packs are disabled. */
-    private void grain(String key, boolean fluid) {
-        int accent = accent(key.replaceFirst("_(still|flowing|flow)$", ""));
-        int color = fluid ? accent : switch (key) {
+    private void grain(String key) {
+        int color = switch (key) {
             case "block/ender_obsidian" -> 0x224151;
             case "block/reinforced_obsidian" -> 0x332f46;
             case "block/infused_obsidian" -> 0x462f6a;
             case "block/shining_obsidian" -> 0x693e59;
             case "block/star_stone" -> 0xa39764;
             case "block/polished_andesite" -> 0x8c8b89;
-            default -> blend(0x948679, accent, .25);
+            default -> blend(0x948679, hue(floorMod(mix(key.hashCode()), 360) / 360.0, .55, .95), .25);
         };
         int seed = key.hashCode();
         for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) {
             int grain = mix(seed + x + y * 41);
-            double wave = fluid ? sin(TAU * y / 16 + sin(TAU * x / 32)) : 0;
-            double value = wave * .13 + ((grain & 31) - 16) * .008;
+            double value = ((grain & 31) - 16) * .008;
             box(blend(color, value > 0 ? LIGHT : DARK, abs(value)), x, y, 1, 1);
-        }
-    }
-
-    /** Pale stone with metal bands. Dyes multiply these colors, so they stay light. */
-    private void basin(String id) {
-        if (id.equals("laureril_jar_bands")) {
-            jarBands();
-            return;
-        }
-        for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) {
-            int grain = mix(x / 2 + y / 2 * 97 + 1709) & 31;
-            box(blend(0xd3cfc3, grain > 15 ? 0xf2efe6 : 0xa9a498, abs(grain - 16) / 30.0), x, y, 1, 1);
-        }
-        if (id.equals("stone")) return;
-        int metal = id.startsWith("laureril") ? 0xf5e2b3 : id.startsWith("fluix") ? 0x9a7fd1 : 0x6fd07a;
-        if (id.endsWith("_top")) {
-            band(metal, 0, 32);
-        } else {
-            boolean low = id.endsWith("_low"); // Only the lower half shows on an eight pixel high wall.
-            band(metal, low ? 16 : 0, low ? 4 : 6);
-            band(metal, low ? 28 : 26, low ? 4 : 6);
-            for (int x = 7; x < 32; x += 16) box(blend(metal, DARK, .25), x, low ? 22 : 13, 2, low ? 4 : 6);
         }
     }
 
@@ -271,123 +229,12 @@ public final class Artwork {
         }
     }
 
-    private void band(int metal, int y, int height) {
-        box(blend(metal, DARK, .35), 0, y, 32, height);
-        box(metal, 0, y + 1, 32, height - 2);
-        box(blend(metal, 0xffffff, .5), 0, y + 1, 32, 1);
-        for (int x = 3; x < 32; x += 8) box(blend(metal, DARK, .3), x, y + height / 2, 2, 1);
-    }
-
     private void part(String id) {
+        if (new Covers(g).draw(id) || new NetworkIcons(g).draw(id) || new Equipment(g).draw(id)
+                || new SpaceIcons(g).draw(id) || new Electronics(g).draw(id)) return;
         if (new Workshop(g).draw(id) || new Materials(g).draw(id) || new Optics(g).draw(id)
                 || new Specimens(g).draw(id) || new Relics(g).draw(id)) return;
-
-        int color = accent(id);
-        int dark = blend(DARK, color, .32);
-        int bright = blend(color, LIGHT, .53);
-        if (id.contains("wafer") || id.contains("disc") || id.contains("coin") || id.contains("disk")) {
-            circle(EDGE, 16, 16, 14);
-            circle(bright, 16, 16, 13);
-            circle(dark, 16, 16, 11);
-            if (id.contains("wafer")) {
-                for (int i = 0; i < 4; i++) {
-                    box(color, 9 + 4 * i, 8, 1, 16);
-                    box(color, 8, 9 + 4 * i, 16, 1);
-                }
-            } else {
-                circle(color, 16, 16, 8);
-                circle(DARK, 16, 16, 4);
-                circle(STEEL, 16, 16, 2);
-            }
-            return;
-        }
-        if (id.contains("circuit") || id.contains("chip") || id.contains("_processor") ||
-                id.contains("_computer") || id.endsWith("_assembly") || id.endsWith("_mainframe") ||
-                id.contains("component") || id.contains("module") || id.contains("_smd") || id.startsWith("smd_")) {
-            boolean board = id.contains("board");
-            boolean mainframe = id.endsWith("_mainframe");
-            int n = mainframe ? 4 : id.endsWith("_computer") ? 3 : id.endsWith("_assembly") ? 2 : 1;
-            int top = n >= 3 || board ? 3 : 6;
-            for (int x = 6; x < 27; x += 4) box(0xffce7d, x, top - 2, 2, 36 - 2 * top);
-            frame(3, top, 26, 32 - top * 2, dark);
-            for (int y = top + 4; y <= 26 - top; y += 4) {
-                box(color, 5, y, 22, 1);
-                box(bright, 6, y, 2, 2);
-            }
-            if (board) {
-                for (int x = 9; x < 27; x += 5) box(color, x, 6, 1, 20);
-                stamp(id, 12, 12, 0xffd685);
-            } else if (n == 1) {
-                frame(10, 9, 14, 14, DARK);
-                stamp(id, 13, 12, bright);
-            } else {
-                for (int i = 0; i < n; i++) {
-                    int x = 7 + i % 2 * 10, y = (n == 2 ? 12 : 7) + i / 2 * 10;
-                    frame(x, y, 8, 8, DARK);
-                    box(bright, x + 2, y + 2, 4, 1);
-                }
-            }
-            return;
-        }
-        if (id.contains("essence") || id.contains("cell") || id.contains("battery") ||
-                id.contains("tube") || id.contains("rod") || id.contains("tank") || id.contains("sample")) {
-            boolean vial = id.contains("essence") || id.contains("sample");
-            int x = vial ? 10 : 7;
-            frame(x + 2, 1, 28 - 2 * x, 5, STEEL);
-            frame(x, 5, 32 - x * 2, 24, STEEL);
-            frame(x + 2, 8, 28 - x * 2, 17, DARK);
-            for (int y = 11; y < 23; y++) box(blend(color, dark, (y - 11) / 16.0), x + 4, y, 24 - x * 2, 1);
-            box(bright, x + 3, 9, 2, 12);
-            if (!vial) {
-                for (int y = 12; y <= 22; y += 4) box(DARK, 16, y, 6, 2);
-            }
-            return;
-        }
-        if (id.contains("crystal") || id.contains("shard") || id.contains("gem") || id.contains("jewel")
-                || id.contains("lens") || id.contains("diamond")) {
-            polygon(EDGE, 2, 12, 9, 3, 23, 3, 30, 12, 16, 30);
-            polygon(color, 4, 12, 10, 5, 22, 5, 28, 12, 16, 27);
-            polygon(bright, 4, 12, 10, 5, 16, 5, 11, 12, 16, 27);
-            polygon(dark, 20, 12, 28, 12, 16, 27);
-            polygon(LIGHT, 11, 12, 16, 5, 20, 12);
-            return;
-        }
-        if (id.contains("singularity") || id.contains("particle") || id.contains("matter")
-                || id.contains("nucleus") || id.endsWith("core") || id.contains("sphere")) {
-            circle(EDGE, 16, 16, 13);
-            circle(color, 16, 16, 12);
-            circle(dark, 16, 16, 10);
-            circle(DARK, 17, 15, 8);
-            circle(bright, 12, 10, 3);
-            polygon(color, 1, 20, 13, 19, 31, 10, 29, 15, 18, 21, 4, 23);
-            box(LIGHT, 6, 20, 6, 1);
-            return;
-        }
-        if (id.contains("book") || id.contains("card") || id.contains("print") || id.contains("data")
-                || id.contains("pattern") || id.contains("template")) {
-            frame(6, 2, 20, 28, dark);
-            box(bright, 9, 6, 14, 9);
-            for (int y = 18; y <= 24; y += 3) box(color, 9, y, 12 - (y - 18), 1);
-            stamp(id, 12, 6, DARK);
-            return;
-        }
-        if (id.contains("dust") || id.contains("powder") || id.contains("algae") || id.contains("flake")) {
-            for (int i = 0; i < 44; i++) {
-                int r = mix(id.hashCode() + i);
-                int x = 4 + floorMod(r, 24), y = 18 + abs(16 - x) / 2 - floorMod(r >> 8, 12);
-                box(EDGE, x - 2, y - 1, 5, 5);
-                box(blend(color, LIGHT, (r & 31) / 50.0), x - 1, y, 3, 3);
-            }
-            return;
-        }
-        if (id.contains("wand") || id.contains("stick") || id.contains("knife") || id.contains("screwdriver")) {
-            polygon(EDGE, 1, 26, 21, 6, 26, 11, 6, 31);
-            polygon(STEEL, 3, 26, 21, 8, 24, 11, 6, 29);
-            circle(DARK, 23, 9, 7);
-            circle(color, 23, 9, 5);
-            box(bright, 21, 5, 3, 3);
-            return;
-        }
+        if (new ProcessParts(g).draw(id) || new Crystals(g).draw(id) || new ExoticMatter(g).draw(id)) return;
         throw new IllegalArgumentException("No item drawing for " + id);
     }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:part/display_base",
+  "textures": {
+    "front": "gtoceum_core:block/ae/exchange_storage_monitor",
+    "particle": "gtoceum_core:block/ae/exchange_storage_monitor"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtceu:item/uhv_field_generator"
+    "model": "gtoceum_core:item/rocket_drive_7"
   }
 }

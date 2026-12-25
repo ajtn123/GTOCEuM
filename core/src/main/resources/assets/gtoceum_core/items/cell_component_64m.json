@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/cell_component_64k"
+    "model": "gtoceum_core:item/cell_component_64m"
   }
 }

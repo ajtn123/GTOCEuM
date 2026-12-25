@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/wireless_receiver"
+    "model": "gtoceum_core:item/me_wireless_machine_configurator"
   }
 }

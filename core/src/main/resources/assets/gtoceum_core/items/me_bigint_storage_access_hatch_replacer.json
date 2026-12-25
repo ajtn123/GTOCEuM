@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"ae2:item/capacity_card"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "gtoceum_core:item/me_bigint_storage_access_hatch_replacer"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "gtoceum_core:block/machine/number_puzzle_machine",
+  "parent": "gtoceum_core:block/arcade/number_puzzle_machine",
   "textures": {
     "particle": "gtoceum_core:block/arcade/body"
   }
