@@ -46,13 +46,13 @@ Done:
 - 32 blocks including planetary stones, regoliths, sands and ores, Barnarda C's log and leaves, Sky Stone, Moon Cheese Ore and Cheese Block. Players can eat cheese or pack nine pieces into a block.
 - Stellaris planet records in the 2.0.12 format, with planet bars. Real bodies use published gravity and day and night temperatures (user decision, 2026-12-14). The fictional Barnarda C and Glacio keep GTO's and Ad Astra's values from GTOCore `3121e23` and Ad Astra; their single temperature is the midpoint of the range, which is the average over a Stellaris day. Oxygen follows GTO: Glacio and Barnarda C have breathable air. Orbits have no gravity, as in GTO. GTOCore-Main moved these values into GTOLib, which is closed, so later changes by GTO are unknown. The Saturn Ring and the Solar Surface have no usable GTO record; their values are chosen for gameplay.
 - Sky Aesthetics configs with GTO's sky colours and the Sun scaled by distance. Jupiter, Saturn and Charon appear over their moons and the Saturn Ring, and each orbit shows the body below.
-- Textures recoloured from Stellaris's (MIT): blocks, ores, sky bodies and planet bars.
+- Far Orbits draws 14 sky bodies and 12 altitude bars from original pixel grids. Each destination has its own surface silhouette. Stellaris supplies the rocket marker and the common orbit bar. Run `node scripts/draw_skies.mjs --check` in [Far Orbits](../../mods/stellaris-far-orbits/NOTICE.md) to verify the sprites and the records that use them.
+- Far Orbits uses recoloured Stellaris textures (MIT) for the base blocks and ores. [Pastoral Compat](../../resources/pastoral-compat/README.md) supplies optional terrain replacements.
 - Checks: the GameTest `stellaris_far_orbits:data` checks the data and samples each destination's terrain noise. `./gradlew runServer -Pverify` generates every destination on a dedicated server and checks terrain shape, surface blocks, bedrock, ores, water evaporation and the planet records.
 - Renamed (user decision, 2026-12-13): folder and jar `stellaris-far-orbits`, mod ID `stellaris_far_orbits`, display name Stellaris: Far Orbits.
 
 Not done:
 
-- GTO's own textures for the planet blocks and skies, in place of the recoloured Stellaris ones, once their provenance is settled.
 - Core adds Tartarite beneath Solar Surface lava and replaces standalone ore features on Glacio, Venus and Mercury with GregTech veins. Fresh server worlds contained Tartarite in chunk `(9, 0)` on seed 271828 and `(0, 3)` on seed 314159. Saturn Ring meteorites remain open.
 - Both seeds generated Moon Cheese Ore and Cheese Blocks at Y 84. The Moon layer and the cheese vein share a replaceable block tag because Stellaris fills most terrain at Y 84–94 with moon sand. Ordinary material ores still require a registered stone prefix.
 - Core still registers its own copies of the planet blocks (`GTOBlocks`). They move to Far Orbits' IDs when core's Stellaris integration starts.
@@ -91,7 +91,7 @@ In order:
 5. Check warning visibility alongside other mods’ notifications. The shared shelter fixture checks a survival occupant for damage and the translated warning after a breach in Saturn’s Ring.
 6. Finish replacement ingredients. The [tech chapters](../quest-integration.md) guide players to each destination, and the star map reports team progress for rockets, the elevator and probe reception.
 
-Rebuild GTOLib's planet rules from public call sites. GTO texture provenance remains unconfirmed. The GameTest server only creates its preset's dimensions, so full world checks need a dedicated server.
+Rebuild GTOLib's planet rules from public call sites. The GameTest server only creates its preset's dimensions, so full world checks need a dedicated server.
 
 ## Verification
 
