@@ -33,3 +33,7 @@
 	path = mods/cozyui-modern
 	url = https://github.com/ajtn123/cozyui-modern.git
 	branch = 26.1.2
+[submodule "resources/pastoral-compat"]
+	path = resources/pastoral-compat
+	url = https://github.com/ajtn123/pastoral-compat.git
+	branch = 26.1.2
