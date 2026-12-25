@@ -45,19 +45,22 @@ public final class CheckArtwork {
                     String suffix = bloom ? "_bloom" : "_emissive";
                     base = read(zip, key.substring(0, key.length() - suffix.length()), args[1]);
                 }
-                int visible = 0;
+                // A 16 px preview may sample any one of the four positions in each 2x2 cell.
+                int samples = 0;
                 for (int i = 0; i < pixels.length; i++) {
                     int color = pixels[i];
                     if ((color >>> 24) == 0) continue;
-                    visible++;
                     int x = i % 32, y = i / 32;
+                    samples |= 1 << (2 * (y & 1) + (x & 1));
                     if (key.startsWith("block/generators/") && key.contains("/overlay_front")
                             && x >= 8 && x < 24 && y >= 8 && y < 24)
                         throw new IOException(key + " overlaps GregTech's energy port at " + x + "," + y);
                     if (base != null && base[i] != (bloom ? IndustrialBlocks.unlit(color) | 0xff000000 : color))
                         throw new IOException(key + " misses the base drawing at " + x + "," + y);
                 }
-                if (visible == 0) throw new IOException("Empty drawing " + key);
+                if (samples == 0) throw new IOException("Empty drawing " + key);
+                if (base != null && samples != 0b1111)
+                    throw new IOException("Glow can disappear at 16 pixels: " + key);
             }
             for (String family : families) checkFaces(zip, family, args[1]);
         }

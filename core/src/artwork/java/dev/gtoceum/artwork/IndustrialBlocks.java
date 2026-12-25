@@ -321,6 +321,7 @@ final class IndustrialBlocks {
             box(c, 0, y, 32, pitch - 2);
             box(shade(c, .4), 0, y, 32, 1);
             box(LIT | heat, 0, y + 1, 32, 1);
+            if (pitch == 6) box(LIT | blend(c, heat, .5), 0, y + 2, 32, 1);
             box(LIT | shade(heat, .56), 10, y + 1, 5, 1);
             box(shade(c, .65), 12, y, 3, 1);
         }
@@ -387,6 +388,7 @@ final class IndustrialBlocks {
         for (int i = 0; i < count; i++) {
             int x = start + i * stride, width = stride - 1;
             slab(blend(c, light, .42), x, 8, width, 16, 0);
+            if (width == 3) box(LIT | blend(c, light, .65), x, 13, width, 6);
             box(LIT | light, x + width / 3, 9, max(1, width / 3), 14);
             for (int y : new int[]{7, 22}) slab(SILVER, x, y, width, 3, 0);
         }
@@ -466,6 +468,7 @@ final class IndustrialBlocks {
         box(INK, 4, 6, 24, 20);
         for (int y = 6; y <= 22; y += 4) {
             box(LIT | light, 6, y + 2, 20, 1);
+            box(LIT | shade(light, -.32), 9, y + 3, 14, 1);
             slab(shade(c, -.1), 5, y, 22, 2, 0);
         }
     }
