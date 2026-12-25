@@ -1,13 +1,13 @@
 name = "Farmer's Delight Neoforged"
-filename = "FarmersDelight-Neoforged-MC26.1.2-FD1.3.4-3.jar"
+filename = "FarmersDelight-Neoforged-MC26.1.2-FD1.3.4-5.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "411508d1d40885d9c5e9bb0e22d3800910c36baf"
+hash = "67cd8071ca68c93bc06095d4a88abfa31e709d1c"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9526832
+file-id = 10530153
 project-id = 1782500

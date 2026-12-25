@@ -1,13 +1,13 @@
 name = "Placebo"
-filename = "Placebo-26.1.2-10.0.2.jar"
+filename = "Placebo-26.1.2-10.0.3.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/tCkE8p2N/versions/c4uzJQYp/Placebo-26.1.2-10.0.2.jar"
+url = "https://cdn.modrinth.com/data/tCkE8p2N/versions/lfQEq8kr/Placebo-26.1.2-10.0.3.jar"
 hash-format = "sha512"
-hash = "a55e8d5833c8260aab27ef90b0f2db40b02d10cb49c3a32f66ac85f75cb1357d5519e69e5bcb61e277ebe724dd3852d769fd32806182910d88b11f7c53ca1dab"
+hash = "acdaaf9f7b411353410dade52737f69baa862b2a185a5fd2c831d966d9ee8d8f66a71d397f8c7642b20e7d597cc7a6d19d05d46ead446eed52e30339a1c07ab0"
 
 [update]
 [update.modrinth]
 mod-id = "tCkE8p2N"
-version = "c4uzJQYp"
+version = "lfQEq8kr"

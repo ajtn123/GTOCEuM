@@ -352,7 +352,7 @@ metafile = true
 
 [[files]]
 file = "mods/apotheosis.pw.toml"
-hash = "90641fe73cbf5abe2d534ddad745ada385b2f4edcf22a4f24e68fe40243524dd"
+hash = "386e085823dfa873a898482c37a8a5c521c0ecc975e895bc7997310aebbf26f4"
 metafile = true
 
 [[files]]
@@ -377,7 +377,7 @@ metafile = true
 
 [[files]]
 file = "mods/applied-energistics-2.pw.toml"
-hash = "c5e7009ff2898eb61be96db537082a5ad26d3d6cc59cdcad7ea4aae8c5908e41"
+hash = "644941784f827ac5214f6369768bed1e9fc64c93378e906c705dda8ce5fc87e3"
 metafile = true
 
 [[files]]
@@ -417,7 +417,7 @@ metafile = true
 
 [[files]]
 file = "mods/botania-revived.pw.toml"
-hash = "0d24d818d6c57e4bf757e1fba419c7a12260d0c8795364cd4b7c638ffddfe0ec"
+hash = "4dfe15cfa8a0d826d54d8643a9f717186e41a8001ce60618ce221a7516187867"
 metafile = true
 
 [[files]]
@@ -437,7 +437,7 @@ metafile = true
 
 [[files]]
 file = "mods/collective.pw.toml"
-hash = "ec3b74a5ff142c01f09f0f556a9efe37d269f552a75449fa2cfe2c2fb12afbde"
+hash = "528e20f9fd8000f8d3bff4c6d89d8911a07c3c0e7299c2f4583350fcc1910167"
 metafile = true
 
 [[files]]
@@ -527,7 +527,7 @@ metafile = true
 
 [[files]]
 file = "mods/farmers-delight-neoforged.pw.toml"
-hash = "abb072c388aac6c27055459d3cf94f8b6b7fba0973d250851e41e01dbe9d6c77"
+hash = "4a2278fa12c5e144f86436680c5c18269d228f5f0df4f241245b3ce19ca59976"
 metafile = true
 
 [[files]]
@@ -592,7 +592,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
-hash = "5d705f537f485d24b5b76bcc07148f6ea4c062a4582a3c0b8f92fe26f2c6e348"
+hash = "febcda37a4fa2facd1047501c5a478d9b3d2f10ecc0028361362be23eb8d56bd"
 metafile = true
 
 [[files]]
@@ -677,7 +677,7 @@ metafile = true
 
 [[files]]
 file = "mods/ldlib.pw.toml"
-hash = "8ef231220823909c2afc5ec51974b889dec578666c76e19d0f0af3ec217d843b"
+hash = "7e95a1c6650954265a6bb42d113e9dc95e0f99e6de38e45b665a13bd101f9023"
 metafile = true
 
 [[files]]
@@ -707,7 +707,7 @@ metafile = true
 
 [[files]]
 file = "mods/mezzconfig.pw.toml"
-hash = "0d9802db15457f419045809aeee8f8ef5aabfd9e10aa1e881aee7224284646c9"
+hash = "e7d2fdfc0bd3411e8d4890f2b38ed2f9b8cd672abb864d74167d34ff026e6f5d"
 metafile = true
 
 [[files]]
@@ -717,7 +717,7 @@ metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "2f032543e8dbd5e4d896197f77c3e4f23509e7d42b69b2996aac5a33089173de"
+hash = "30e5e60c5bd76e95ed00b4178d3919c0a6238e5132b37fa757a2f06bbd981105"
 metafile = true
 
 [[files]]
@@ -772,7 +772,7 @@ metafile = true
 
 [[files]]
 file = "mods/placebo.pw.toml"
-hash = "a16602c77bd7155d89d5d6b9dd5e8fe7583c03a1f71e45ad170cae7dbbb5c974"
+hash = "7fdd9e0bd0e7b1296fbec2bf50f757f41de526d4938e1be1c2f9a3f2fa003ceb"
 metafile = true
 
 [[files]]
@@ -857,7 +857,7 @@ metafile = true
 
 [[files]]
 file = "mods/structure-layout-optimizer.pw.toml"
-hash = "d893d85ec6ba9f04c2d993f66419d907a762d87aff8e3866603f8bd271fce42d"
+hash = "8bf38a398d78342362de648a8859bcae174112efdacaa17ecba46a999e536536"
 metafile = true
 
 [[files]]
@@ -892,7 +892,7 @@ metafile = true
 
 [[files]]
 file = "mods/world-of-silence.pw.toml"
-hash = "37fa65e7aff7fa34ccbf049aa1ae62bd2fe9dbc687679e1c96e925df22f91f50"
+hash = "edc5ad997f36de5354147207d80f50cd4903e704333bcf80f05056ed7658d6cd"
 metafile = true
 
 [[files]]
