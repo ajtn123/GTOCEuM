@@ -108,7 +108,7 @@ Use `/gto_starmap` or the Star map button during flight to see installed destina
 | [Mod configuration](CONFIGURATION.md) | AE2, GregTech, ExtendedAE, ME Requester and food milestones have pack defaults. Review server permissions and claims, survival, performance, client defaults and OpenLoader content next. |
 | [Pack integrations](mod-integration.md) | Check the remaining optional recipe paths and releases against the [integration audit](upstream-integrations.md). After the base pack is complete, [test optional player add-ons](mod-compatibility.md). |
 | Player experience | Play the fifteen [tech chapters](quest-integration.md) by hand and look at their layout in the quest book. Refine shared machine art and untranslated strings. |
-| Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins, asset permissions and distribution notices. |
+| Release checks | Exercise fresh-world progression through endgame, multiplayer teams, save upgrades, reconnects and client performance. Review pack pins. Follow the [rules for publishing](LICENSING.md#publishing). |
 | [Magic](magic-progression.md) | The mana machines, recipe loaders, Gaia Spirit production, Alfheim gate, larger pools and jars, and both magic quest chapters are in place. Play the quest chapters and the hard-mode Guardian by hand. |
 
 ## Development references

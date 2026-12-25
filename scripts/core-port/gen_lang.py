@@ -11,7 +11,7 @@ over the names from GTOCore.
 
 GTOCore keeps its texts in code: the material builder calls carry the Chinese names, and data/lang has addCNEN(key,
 cn, en) calls. Item and block names, their summary tooltips and other keys come from GTOCore's generated language
-files. The output files hold texts from GTOCore, so they keep GTOCore's license (see core/NOTICE-GTO.md).
+files. The output files hold texts from GTOCore, so they keep GTOCore's license (see NOTICE.md).
 English material names follow GregTech Modern's rule (each word of the registry path capitalized) unless the material
 names one.
 """

@@ -33,6 +33,7 @@ The `26.1.2` branch compiles, generates its data, and runs. 71 commits sit on to
 - GT saved data moved to `data/gtceu/<name>.dat` in each dimension folder. Data from an upgraded world is read from its old path and saved at the new one.
 - Vanilla containers expose copies of their stacks through NeoForge's resource handlers. Spoilage wraps them as modifiable handlers, so items in chests still spoil.
 - The GameTests keep their pre-26.1 positions, one block below the structure. The registration in `gametest/framework` replaces NeoForge's removed `@GameTestHolder` support. The 26.1 test area is enclosed in barriers, floor included.
+- `26.1.2-gto` draws connected textures with its own `ConnectedTextures`. Upstream and the `26.1.2` branch use code of ConnectedTexturesMod, which is under the GPL and therefore [cannot be combined with core](../LICENSING.md#adding-a-file). Every full block face looks the same with both, compared in all 256 combinations of neighbours. Upstream's code draws mirrored and smaller faces wrongly, but no model of the pack has them.
 - KubeJS 8 has no recipe stages, and 26.1 has no mipped-cutout layer.
 
 ## Remaining work
@@ -51,4 +52,4 @@ Use JDK 25. Gradle 9.9.4, ModDevGradle 2.0.150, and Lombok 1.18.42 come from the
 
 ## License and asset terms
 
-GregTech Modern uses LGPLv3. Registrate uses MPL-2.0 and is embedded through jarJar, so distributed JARs keep its license notice. Some textures come from Gregtech: Refreshed, ZedTech, GregTech: New Horizons, IMPACT, TecTech, GregTech++, and Crops++. Check their terms before distributing builds. Upstream's `fix-asset-license` branch (`77a1b9e0`, October 2024) is already contained in the base and adds no notices. [Credited works](https://github.com/GregTechCEu/GregTech-Modern/blob/d49b4309aeb87ff006339cc473d517c5c2b0ceb8/README.md#credited-works) · [Registrate license](https://github.com/tterrag1098/Registrate/blob/dcc30fa/LICENSE)
+GregTech Modern uses LGPL-3.0. The fork's [notice](../../mods/gregtech-modern/NOTICE.md) credits the bundled libraries and the textures from other projects, as upstream's README does. Upstream's `fix-asset-license` branch (`77a1b9e0`, October 2024) is already contained in the base and adds no notices.

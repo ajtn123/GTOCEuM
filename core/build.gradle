@@ -75,8 +75,7 @@ tasks.named('processResources', ProcessResources) {
     def metadata = ['minecraft_version', 'neo_version', 'mod_version', 'gtceu_version'].collectEntries { [it, project.property(it)] }
     inputs.properties metadata
     filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
-    // The language files live in ../localization/<namespace>/. GTOCore's wording is in gtoceum_tooltips; NOTICE-GTO.md
-    // gives its licenses.
+    // The language files live in ../localization/<namespace>/.
     ['gtoceum_core', 'gtoceum_tooltips'].each { namespace ->
         from("../localization/${namespace}") {
             include '*.json'
@@ -86,8 +85,9 @@ tasks.named('processResources', ProcessResources) {
 }
 
 tasks.named('jar', Jar) {
-    // GTOCEuM's own code is MIT. Files ported from GTOCore keep their license, stated in each file; the jar carries
-    // every license text and GTO's required notice.
-    from(['../LICENSE', 'NOTICE-GTO.md']) { into 'META-INF' }
-    from('LICENSES') { into 'META-INF/LICENSES' }
+    from('../NOTICE.md') { into 'META-INF' }
+    into('META-INF/LICENSES') {
+        from('../LICENSES')
+        from('../LICENSE') { rename { 'MIT.txt' } }
+    }
 }

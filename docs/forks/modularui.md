@@ -44,4 +44,4 @@ With JDK 25, run `.\dev.ps1 build-runtime` from the workspace root. This publish
 
 ## License
 
-ModularUI uses LGPLv3. The fork keeps the upstream `LICENSE` and notices. [Pinned license](https://github.com/ajtn123/ModularUI-Modern/blob/dc7472d48c7f6376172d5b3c91c1d2bca8bf7083/LICENSE)
+ModularUI uses LGPL-3.0. The fork's [notice](../../mods/modularui/NOTICE.md) also covers the bundled EvalEx.

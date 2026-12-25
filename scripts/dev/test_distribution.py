@@ -70,9 +70,15 @@ class DistributionTests(unittest.TestCase):
             root = Path(tmp)
             output = root / 'pack.mrpack'
             with patch.object(distribution, 'ROOT', root), patch.object(distribution, 'LOCAL', root), \
-                    patch.object(distribution, 'stage', stage), patch('sys.argv', ['dev.ps1', 'pack']):
+                    patch.object(distribution, 'stage', stage), patch('sys.argv', ['dev.ps1', 'pack']), \
+                    patch.object(distribution.licenses, 'check') as check, \
+                    patch.object(distribution.licenses, 'notice', return_value='notice') as notice:
                 workflow.main()
+            self.assertEqual({src.name for src in check.call_args.args[0]}, {'local.jar', 'server.jar'})
+            self.assertEqual({src.name for src in notice.call_args.args[0]},
+                             {'local.jar', 'server.jar', 'pastoral-compat.zip'})
             with ZipFile(output) as archive:
+                self.assertEqual(archive.read('overrides/NOTICE.md'), b'notice')
                 index = json.loads(archive.read('modrinth.index.json'))
                 downloads = {item['path']: item for item in index['files']}
                 self.assertEqual(set(downloads), {'mods/a.jar', 'mods/b.jar', 'resourcepacks/pastoral.zip'})
@@ -81,7 +87,7 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(downloads['resourcepacks/pastoral.zip']['env']['server'], 'unsupported')
                 self.assertEqual(downloads['mods/a.jar']['env']['server'], 'unsupported')
                 self.assertEqual(downloads['mods/b.jar']['env']['server'], 'required')
-                self.assertEqual(set(archive.namelist()), {'modrinth.index.json',
+                self.assertEqual(set(archive.namelist()), {'modrinth.index.json', 'overrides/NOTICE.md',
                                  'client-overrides/resourcepacks/pastoral-compat.zip',
                                  'client-overrides/mods/local.jar', 'server-overrides/mods/server.jar'})
 

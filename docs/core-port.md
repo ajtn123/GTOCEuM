@@ -4,25 +4,14 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 ## References
 
-| Source | Revision | License | Use |
-| --- | --- | --- | --- |
-| GTOCore-Main | `89da3af6` (2026-12-24) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
-| GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `local/original/GTOCore` |
-| GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
-| GregTech Odyssey pack | `ff7c3075` (2026-12-24) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
+| Source | Revision | Use |
+| --- | --- | --- |
+| GTOCore-Main | `89da3af6` (2026-12-24) | The behavior reference. `local/original/GTOCore-Main` |
+| GTOCore | `3121e23` (2026-08-04) | Older public repository. Only for history. `local/original/GTOCore` |
+| GTOLib | Private submodule of GTOCore-Main | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
+| GregTech Odyssey pack | `ff7c3075` (2026-12-24) | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
-[GregTech Odyssey's license statement](https://github.com/GregTech-Odyssey/GregTech-Odyssey/blob/main/README.md#license), read on 2026-12-22:
-
-| Part | License |
-| --- | --- |
-| GTOCore's code | PolyForm Noncommercial 1.0.0. Any use keeps its copyright notices and Required Notice lines. |
-| GTOCore's original textures, models, texts and other assets that are not code | CC BY-NC-SA 4.0 |
-| GTOCore's quest data: `com/gtocore/data/quest/`, the quest textures, `questbook.json` and the `gtocore.quest.*` texts | All Rights Reserved |
-| GTOCore's monitor system | All Rights Reserved |
-| GTOLib, and the pack's mod selection, configuration and scripts | All Rights Reserved |
-| GTO-Translations | CC BY-NC-SA 4.0 |
-
-Texts written inside Java files, such as the machine tooltips, fit both of the first two rows. This port follows both licenses for them.
+[Licensing](LICENSING.md#sources) lists what may be used from each source.
 
 [GTOCore-Main `89da3af6`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/89da3af6/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
 
@@ -44,7 +33,7 @@ The GTOCore-Main checkout also records GTOLib at `6dffea16` and GTOSeal at `a8ca
 
 ## Decisions
 
-- **Licensing:** each file in `core/` states its license in an SPDX header. Files ported from GTOCore-Main keep PolyForm Noncommercial 1.0.0 with GTO's Required Notice, name their source file and revision, and list what was changed. GTOCEuM's own code stays MIT. GTOCore's wording follows both PolyForm Noncommercial and CC BY-NC-SA 4.0. It is kept [apart from GTOCEuM's own texts](../localization/README.md#licensing), and the machine tooltips have files of their own. GTO textures will keep CC BY-NC-SA 4.0 when they are added; none are shipped while the question to GTO is open. The core jar carries `LICENSES/` and `NOTICE-GTO.md`. The pack stays free and open source, as the noncommercial terms require.
+- **Licensing:** ported files keep GTOCore's license, and everything else is MIT. The [notices](../NOTICE.md) state the license of files without a header.
 - **Namespace:** content registers under `gtoceum_core`, not `gtocore`. GTOCEuM targets fresh worlds.
 - **GTOLib:** nothing from it is available. Each GTOLib type GTOCore uses is replaced by GregTech Modern 8's equivalent where one exists, or by a small GTOCEuM type written from GTOCore's usage.
 - **Quests:** GTO's quest data cannot be copied without permission, so the pack has [original chapters](quest-integration.md) written from its own recipes.

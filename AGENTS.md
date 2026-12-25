@@ -5,4 +5,4 @@
 - Fix generated content in its converter. Run focused GameTests during iteration and verify the full pack for integration changes. Use Conventional Commits.
 - Write every `.json5` file as normal JSON: double-quoted keys and strings, no comments and no trailing commas. Keep the `.json5` extension, which the FTB mods need. `check-tools` enforces this.
 - Write the pack's own texts, quests included, as YAML in `localization/mit/<language>/` and GTOCore's wording in `localization/gto/<language>/`. Leave out quotes unless YAML needs them. Convert the texts with `.\dev.ps1 port-lang` and never edit the converted files by hand. See [localization](localization/README.md).
-- Preserve per-file licenses and attributions. Include notices and license texts in distributions. Resolve clear requirements directly and report unclear terms or blockers.
+- Follow the [licensing rules](docs/LICENSING.md). Preserve per-file licenses and attributions. Resolve clear requirements directly and report unclear terms or blockers.

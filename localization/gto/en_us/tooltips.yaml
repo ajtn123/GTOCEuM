@@ -2,7 +2,7 @@
 # Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 # English texts from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main)
 # by GregTech Odyssey and GTOCore's contributors. These are the lines of its machine tooltips
-# that GTOCEuM changed. A key without a text leaves its line out. The license texts are in core/LICENSES/.
+# that GTOCEuM changed. A key without a text leaves its line out. The license texts are in LICENSES/.
 
 gtoceum_tooltips:
   advanced_infinite_driller:

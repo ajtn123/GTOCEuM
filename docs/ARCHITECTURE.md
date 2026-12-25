@@ -26,9 +26,8 @@ This is a navigation aid. See the linked plans for design decisions and implemen
 ## References and submodules
 
 - `.gitmodules` declares dependency forks including GregTech Modern, ModularUI, AE2, Ars Nouveau, BetterP2P, Ars Meteorites and Far Orbits. Their paths under `mods/` are submodules.
-- Reference checkouts under `local/original/` inform ports but are ignored by Git. Consult the relevant fork or port plan for revisions and license requirements before reusing code or assets.
-- The repository [AGENTS.md](../AGENTS.md) and [licensing rules](PORTING.md#licensing) govern porting and attribution.
+- Reference checkouts under `local/original/` inform ports but are ignored by Git. Consult the relevant fork or port plan for revisions and the [licensing rules](LICENSING.md#sources) before reusing code or assets.
 
 ## Far Orbits
 
-`mods/stellaris-far-orbits` is the standalone Stellaris addon for destination dimensions and planet data. The current split, content coverage, checks and licensing are documented in [the Stellaris plan](forks/stellaris.md). Core's optional integration and remaining progression work are tracked in [mod integration](mod-integration.md).
+`mods/stellaris-far-orbits` is the standalone Stellaris addon for destination dimensions and planet data. The current split, content coverage and checks are documented in [the Stellaris plan](forks/stellaris.md). Core's optional integration and remaining progression work are tracked in [mod integration](mod-integration.md).

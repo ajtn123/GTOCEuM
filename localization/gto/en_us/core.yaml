@@ -2,7 +2,7 @@
 # Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 # English texts from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main)
 # by GregTech Odyssey and GTOCore's contributors. GTOCEuM gave them keys of its own and changed the wording of many.
-# The license texts are in core/LICENSES/.
+# The license texts are in LICENSES/.
 
 # gen_lang.py replaces these words in the names of GTOCore's wireless machines.
 _templates:

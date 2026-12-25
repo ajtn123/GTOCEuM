@@ -161,7 +161,7 @@ Done on `26.1.2-gto`:
 
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
-The pack fork supplies its own [filters, covers, controls, spray can and nano sabers](../../mods/gregtech-modern/tools/gto-sprites.mjs). Its [notice](../../mods/gregtech-modern/NOTICE-GTO.md) credits the gameplay port and describes how to regenerate the 22 textures, including the neutral surface for machine lighting.
+The pack fork supplies its own [filters, covers, controls, spray can and nano sabers](../../mods/gregtech-modern/tools/gto-sprites.mjs). Its [notice](../../mods/gregtech-modern/NOTICE.md) credits the gameplay port and describes how to regenerate the 22 textures, including the neutral surface for machine lighting.
 
 [MachineLight](../../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/client/renderer/MachineLight.java) supplies the assembly beams, fusion rings and Core's [machine effects](../rendering.md#machine-effects). It selects the draw format from the same shader state as GregTech's bloom pass. With Iris shaders active, the renderer supplies a complete textured entity vertex and retains the configured beam color. The main pass advances the ring fade once, even when a second pass draws bloom.
 
@@ -239,4 +239,4 @@ Core's `gto_optical_grid` test exercises the fork's Network Switch with six brid
 
 The GTO edition uses LGPLv3, the same as upstream, and its README applies that license to the whole project. Ported code keeps LGPLv3 and credits the GTO edition in the fork's README.
 
-The pack branch uses original LGPLv3 artwork for its additional GregTech items and controls. The [upstream contribution policy](../../mods/gregtech-modern/AI_POLICY.md) excludes AI-generated media from upstream submissions.
+The pack branch uses original LGPLv3 artwork for its additional GregTech items and controls. The [upstream contribution policy](https://github.com/GregTechCEu/GregTech-Modern/blob/d49b4309aeb87ff006339cc473d517c5c2b0ceb8/AI_POLICY.md) excludes AI-generated media from upstream submissions.

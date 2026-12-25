@@ -20,7 +20,9 @@ All export commands build from clean staging directories and write to the reposi
 - Extract `.\dev.ps1 pack --full` output `pack-full.zip` into a Minecraft 26.1.2 client instance with NeoForge 26.1.2.130 installed.
 - Extract `.\dev.ps1 pack --server` output `pack-server.zip` into a matching NeoForge server installation. Install the server and handle its EULA separately.
 
-These are local builds. Check redistribution permissions for embedded mods and packs before publishing any archive. Build and staging logs live in `local/dev/`.
+Publish only `pack.mrpack`. The other two archives contain mods that do not allow it. [Publishing](LICENSING.md#publishing)
+
+Build and staging logs live in `local/dev/`.
 
 ## Build the workspace
 

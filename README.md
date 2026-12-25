@@ -53,9 +53,20 @@ $runRoot = .\scripts\stage-pack.ps1
 .\dev.ps1 runGameTestServer runData "-Pgame_run_root=$runRoot"
 ```
 
+## Licensing & Credits
+
+* GTOCEuM by aoi
+  - [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+* Gameplay, data and texts ported from [GTOCore](https://github.com/GregTech-Odyssey/GTOCore-Main) by GregTech Odyssey and contributors, for noncommercial use only
+  - [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg?style=flat-square)](LICENSES/PolyForm-Noncommercial-1.0.0.txt)
+  - [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg?style=flat-square)](LICENSES/CC-BY-NC-SA-4.0.txt)
+* The forks and add-ons under `mods/` and [Pastoral Compat](resources/pastoral-compat/README.md) have their own licenses, and so do the mods that the pack downloads.
+
+The [notices](NOTICE.md) say which file has which license. The [licensing rules](docs/LICENSING.md) say what may be added and published.
+
 ## Workspace
 
-- `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. Files ported from GTOCore keep GTOCore's license, stated in each file. [GTOCore port](docs/core-port.md)
+- `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. [GTOCore port](docs/core-port.md)
 - `localization/` holds the texts of everything this repository builds as YAML, sorted by license and language, and the language files that scripts write from them. [Localization](localization/README.md)
 - `pack/resourcepacks/` and `pack/shaderpacks/` pin the client ZIPs. The procedural chest theme lives in `mods/cozyui-modern/`.
 - `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)

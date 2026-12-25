@@ -60,20 +60,7 @@ Not done:
 
 ## Licenses
 
-What each source allows, for Far Orbits and core:
-
-| Source | License | Usable | Blocked |
-| --- | --- | --- | --- |
-| Stellaris | MIT | Everything | — |
-| Ad Astra | Terrarium License v1: files under `resources/data/`, shaders, build scripts and source are MIT; everything else is All Rights Reserved | Code and all data: the Mars, Venus, Mercury and Glacio dimensions, biomes, noise, density functions, features, carvers, structures and their `.nbt` files, planet records, recipes, tags | Textures, models, blockstates, language files, sounds, GUI and sky art, rocket and suit art |
-| Ad Astra: Rocketed | No license, so All Rights Reserved; its rockets use Ad Astra's art with Ad Astra's permission to Rocketed | Nothing; only the idea of three more tiers | Code, the tier 5–7 rocket models and textures |
-| GTOCore `3121e23` | LGPL-3.0 for the whole repository | Code and data. Far Orbits' destinations come from it | Third-party art it may contain (see below) |
-| GTOCore-Main code | PolyForm Noncommercial 1.0.0 with a Required Notice | Code and data in core and Far Orbits, noncommercially | — |
-| GTOCore non-code assets | CC BY-NC-SA 4.0 | GTO's own textures, models and texts, with attribution and the same license | Art GTO derived from reserved sources |
-| GTOCore quest data | All Rights Reserved | — | `data/quest/**`, quest textures, `questbook.json`, `gtocore.quest.*` language keys |
-| GTOLib | Closed source, All Rights Reserved | Behavior, rebuilt from how GTOCore uses it | `Dimension`, `PlanetManagement`, the space machine interfaces, and its 13 Ad Astra mixins |
-| GTO pack repository | All Rights Reserved | — | FTB Quests chapters, `config/openloader` language overrides, configs and scripts |
-| Third-party art in GTOCore | Each its own; Darkpuppey's Modded Overhauls and Astral Sorcery are used with permission given to GTO only | — | Those files, which GTO does not list |
+[Licensing](../LICENSING.md#sources) lists what each source allows.
 
 Image comparisons against Ad Astra, Stellaris and vanilla textures (2026-12-13):
 

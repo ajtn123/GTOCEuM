@@ -9,6 +9,7 @@ import tomllib
 from pathlib import Path, PurePosixPath
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
+import licenses
 from workflow import FORK_PUBLICATIONS, GRADLE, HERE, ROOT, build_project, check_jar, core_jar, logged, publish_forks
 
 LOCAL = ROOT / 'local'
@@ -119,6 +120,12 @@ def modrinth(archive, directory):
 
 
 def export(directory, output, side):
+    folders = ('client', 'server') if side == 'modrinth' else (side,)
+    pins = {pin['Name'] for pin in json.loads((directory / 'downloads.json').read_text(encoding='utf-8'))}
+    built = {src.name: src for folder in folders for src in files(directory / folder).values()
+             if src.suffix in ('.jar', '.zip') and src.name not in pins}
+    licenses.check([src for src in built.values() if src.suffix == '.jar'])
+    notice = licenses.notice(built.values())
     # Replace the last usable archive only after the new central directory is complete.
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as stream:
         pending = Path(stream.name)
@@ -129,6 +136,8 @@ def export(directory, output, side):
             else:
                 for key, src in files(directory / side).items():
                     add(archive, key, src)
+            archive.writestr(('overrides/' if side == 'modrinth' else '') + 'NOTICE.md', notice,
+                             compress_type=ZIP_DEFLATED)
         pending.replace(output)
     finally:
         pending.unlink(missing_ok=True)

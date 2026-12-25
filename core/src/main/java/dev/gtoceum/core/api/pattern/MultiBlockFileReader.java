@@ -13,7 +13,7 @@ import java.util.zip.GZIPInputStream;
 
 /**
  * Reads GTOCore's structure files, named as GTOLib's reader, which GTOCore's machines use. The files are in the core's
- * jar at {@code /gtoceum_core/pattern/<name>.mbs}, under GTOCore's license (see NOTICE-GTO.md).
+ * jar at {@code /gtoceum_core/pattern/<name>.mbs}, under GTOCore's license (see NOTICE.md).
  * <p>
  * GTOLib is not available, so the format is read from the files: a gzip stream holding the int -1, the version 15, a
  * byte 1, the char, string and aisle directions as ordinals of UP, DOWN, LEFT, RIGHT, FRONT and BACK, a varint aisle

@@ -2,6 +2,7 @@
 """Windows developer entry points. Commands other than these are passed straight to Gradle by dev.ps1."""
 import argparse
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -14,6 +15,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 import diagnose
+import licenses
 from report import uv_run
 
 HERE = Path(__file__).resolve().parent
@@ -71,6 +73,7 @@ def build_all():
     )
     for path, *tasks in projects:
         build_project(path, *tasks)
+    licenses.check([core_jar(), *fork_jars()])
     print(f'Built {len(FORK_PUBLICATIONS) + len(projects)} projects.')
 
 
@@ -313,15 +316,22 @@ def core_jar():
     return CORE / 'build/libs' / f'gtoceum-core-{version[1]}.jar'
 
 
+def fork_jars():
+    jars = []
+    for spec in json.loads((HERE.parent / 'local-mods.json').read_text(encoding='utf-8')):
+        found = [jar for jar in (ROOT / spec['project']).glob(spec['jar'])
+                 if not re.search(r'-(sources|javadoc|raw)\.jar$', jar.name)]
+        if len(found) != 1:
+            raise ValueError(f"{spec['name']}: expected one JAR, found {[jar.name for jar in found]}")
+        jars += found
+    return jars
+
+
 def check_jar():
     jar = core_jar()
+    licenses.check([jar])
     with ZipFile(jar) as artifact:
-        required = {'META-INF/LICENSE', 'META-INF/NOTICE-GTO.md'}
-        required.update('META-INF/LICENSES/' + p.name for p in (CORE / 'LICENSES').glob('*.txt'))
         entries = set(artifact.namelist())
-        missing = required - entries
-        if missing:
-            raise ValueError(f'Missing license files in {jar.name}: {sorted(missing)}')
         if any(entry.startswith("dev/gtoceum/artwork/") for entry in entries):
             raise ValueError("Build-only artwork classes leaked into the runtime JAR")
         with ZipFile(CORE / 'build/generated/artwork/odyssey.zip') as art:
