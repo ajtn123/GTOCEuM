@@ -20,7 +20,7 @@ The packaged client merges Lucene service descriptors from the core and sandbox 
 | Assets | Provenance |
 | --- | --- |
 | Base Ars Nouveau art | Inherited from the standalone port, which uses the pre-license-change Ars Nouveau 5.4.1 revision `9f77918`. [Standalone asset notes](ars-nouveau.md#asset-terms) |
-| Large Source jar | GregTech Odyssey's original texture, block models, item model, and blockstate match the files at `dd90ba32` byte for byte. The port supplies the Minecraft 26.1.2 item definition. [Pinned GTO artwork terms](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/blob/dd90ba32e38db01f43dbb24b045133ef5c090d72/README.md#许可证) |
+| Large Source jar | The [pack fork](../../mods/ars-nouveau/tools/large-source-jar.mjs) draws the compass lid, glass and fittings and builds the blockstate and models. The inventory and Laureril models share the same proportions. GregTech Odyssey supplied the gameplay reference. |
 | AE2 Source devices | The port draws its own 17 PNGs for the ME jar, converters, cells, housing, and tunnels. The cable converter and P2P model definitions resolve shared geometry and textures through the installed AE2 mod's `ae2:` resources. Ars Énergistique supplied the gameplay reference. [Ars Énergistique](https://github.com/62832/ArsEnergistique) · [Pack's AE2 pin](../../pack/mods/applied-energistics-2.pw.toml) |
 
 ## Approach

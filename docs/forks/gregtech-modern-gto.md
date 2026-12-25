@@ -156,7 +156,7 @@ Done on `26.1.2-gto`:
 
 Deferred: GTO's storage reskins (`817abd45`, `e77ba003`) are cosmetic and need renderer work checked in a live client; they belong in step 5.
 
-GTO's textures are LGPL-3.0 like the rest of the fork. `NOTICE-GTO.md` in the fork lists each copied file and its GTO commit; the jar ships it with `LICENSE`.
+The pack fork supplies its own [filters, covers, controls, spray can and nano sabers](../../mods/gregtech-modern/tools/gto-sprites.mjs). Its [notice](../../mods/gregtech-modern/NOTICE-GTO.md) credits the gameplay port and describes how to regenerate the 21 textures.
 
 | Area | GTO behavior | GTO commits |
 | --- | --- | --- |
@@ -232,4 +232,4 @@ Core's `gto_optical_grid` test exercises the fork's Network Switch with six brid
 
 The GTO edition uses LGPLv3, the same as upstream, and its README applies that license to the whole project. Ported code keeps LGPLv3 and credits the GTO edition in the fork's README.
 
-GTO added 52 textures between `5c18ed93` and `da69c5d3`. GregTech Odyssey's pack README licenses the pack's own textures under CC BY-NC-SA 4.0. Ask GTO which terms apply to these textures before shipping them, and list them with their source.
+The pack branch uses original LGPLv3 artwork for its additional GregTech items and controls. The [upstream contribution policy](../../mods/gregtech-modern/AI_POLICY.md) excludes AI-generated media from upstream submissions.
