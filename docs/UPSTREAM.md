@@ -152,6 +152,6 @@ The projects target Minecraft 26.1.2 and NeoForge. The table records the source 
 
 All 250 GregTech GameTests, 7 ModularUI tests, 32 focused AE2 tests and 17 tooling tests passed. Core and both pack profiles passed 91 GameTests each. The stable and development reloads retained 6,749 and 6,751 recipe IDs respectively, with three known diagnostics per profile. GregTech's coverage agent still warns about the size of Minecraft's Blocks initializer. This run did not exercise the client screens.
 
-Run `runGameTestServer` in Better P2P for stock AE2. To use the built GTO fork, add `"-PgtoAe2Jar=../applied-energistics-2/build/libs/appliedenergistics2-26.1.15-beta-gto.jar"`. Both runs exercise the three-tunnel test. The earlier client check predates the protocol change.
+Run `runGameTestServer` in Better P2P for stock AE2. To use the built GTO fork, add `"-PgtoAe2Jar=../applied-energistics-2/build/libs/appliedenergistics2-26.1.16-beta-gto.jar"`. Both runs exercise the three-tunnel test. The earlier client check predates the protocol change.
 
 Use [development commands](DEVELOPMENT.md) for the standalone and two staged pack reload checks. Publish ModularUI locally before rebuilding GregTech. Verify the fork hashes in the superproject before distributing a build.
