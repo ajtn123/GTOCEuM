@@ -95,7 +95,6 @@ def main():
             for folder in ('mods', 'config'):
                 shutil.copytree(profile / kind / folder, work / folder)
             prepare_compat_packs(work, kind)
-            args = [*args, f'-PbetterP2pTestJar={cards[0]}']
             if kind == 'server':
                 detector_chapter(work)
                 shutil.copyfile(eula, work / 'eula.txt')

@@ -80,13 +80,6 @@ def extractWirelessApi = extractEmbedded('extractWirelessApi', configurations.wi
 def extractXaeroLib = extractEmbedded('extractXaeroLib', configurations.worldMapMod, worldMap.hash, 'xaerolib-*.jar')
 def extractJson5 = extractEmbedded('extractJson5', configurations.ftbLibraryMod, ftbLibrary.hash, 'json5-java-*.jar')
 
-// The optional multiplayer check compiles against the exact JAR copied into its temporary worlds.
-def betterP2pTest = providers.gradleProperty('betterP2pTestJar')
-if (betterP2pTest.isPresent()) {
-    sourceSets.gameTest.java.srcDir('src/betterP2pTest/java')
-    dependencies.add('gameTestCompileOnly', files(betterP2pTest.get()))
-}
-
 def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
 dependencies {
     ftbLibraryMod ftbLibrary.dependency
@@ -173,6 +166,11 @@ dependencies {
     // Built after Ars Nouveau by build-all. Only the optional Saturn Ring feature calls its registry.
     compileOnly fileTree('../mods/ars-meteorites/build/libs') {
         include 'arsmeteorites-26.1.2-*.jar'
+        exclude '*-sources.jar', '*-javadoc.jar'
+    }
+    // Also built before core by build-all. Only BetterP2pClient uses the mod's screen and packets.
+    gameTestCompileOnly fileTree('../mods/betterp2p/build/libs') {
+        include 'betterp2p-*.jar'
         exclude '*-sources.jar', '*-javadoc.jar'
     }
     compileOnly arsNouveau
