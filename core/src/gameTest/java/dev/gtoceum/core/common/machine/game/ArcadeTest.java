@@ -37,6 +37,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -422,6 +423,19 @@ public final class ArcadeTest {
             }
             side(bars, view, "restart");
             helper.assertTrue((record(helper, "slidey", player.getUUID()) != null) == (game == 1), "Record of game " + game);
+        }
+
+        // Higher levels lean toward fewer empty cells, but all amounts stay possible.
+        for (int level = 0; level <= 5; level++) {
+            var seen = new HashSet<Integer>();
+            for (int i = 0; i < 2000; i++) {
+                var row = new int[SlideyRules.MAX_BLOCKS * SlideyRules.STRIDE];
+                int count = SlideyRules.appendGeneratedRow(row, 0, 0, random, level * SlideyRules.RAMP_EVERY);
+                int empty = SlideyRules.COLS;
+                for (int block = 0; block < count; block++) empty -= SlideyRules.blockLength(row, block);
+                seen.add(empty);
+            }
+            helper.assertTrue(seen.equals(Set.of(2, 3, 4, 5)), "Empty cells in the rows of level " + level + ": " + seen);
         }
 
         // The machines pay back about what the original odds give.

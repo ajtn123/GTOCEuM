@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/noenergy/game/slidey/SlideyRules.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: New package, without GTOCore's comments.
+// Changes: New package, without GTOCore's comments. The odds of the empty cells are added up without rounding.
 package dev.gtoceum.core.common.machine.game;
 
 import net.minecraft.util.RandomSource;
@@ -373,7 +373,7 @@ public final class SlideyRules {
     }
 
     private static int pickEmpty(RandomSource random, int level) {
-        int total = 0;
+        double total = 0;
         double[] weights = new double[EMPTY_MAX - EMPTY_MIN + 1];
         for (int empty = EMPTY_MIN; empty <= EMPTY_MAX; empty++) {
             weights[empty - EMPTY_MIN] = 1 + level * (EMPTY_MAX - empty) * EMPTY_TILT;

@@ -143,6 +143,7 @@ A Palm-Sized Bank opens a wallet with 37 technician coins and issues membership 
 - **Energy:** trades with energy settle against the Wireless Energy Towers of the station's [ME network](core-port.md#wireless-energy), because energy belongs to a network here and not to a team. A trade moves all of its energy at once or does not happen. It needs access to that network.
 - **Moon:** the oxygen module needs the team to have discovered the Moon. GTO gates it with a quest.
 - **Coins:** exploration loot, the games, the weekly check-in and the Virtual Coin Miner supply them. Both slot machines return about 95% of what is bet.
+- **Turkish Blocks:** a new row leaves two to five cells empty and leans toward fewer on higher levels. GTO rounds these odds down while adding them up, so from the 20th row on it almost never leaves five.
 - **Overseer Coke:** after a drink, jumping on a working single-block machine advances its recipe and uses up the effect. Dungeons, jungle temples and lotteries supply the first tiers. The canner makes all small ones from lunar cheese, golden apples and cider, each from the tier below.
 
 Goods of mods that are not installed are left out. Pipes cannot reach the station's slots, as in GTO. The station has no tanks, because no trade uses fluids. The `gto_trade_*` GameTests cover the bank, the station, its energy trades, the miner and the jump.
