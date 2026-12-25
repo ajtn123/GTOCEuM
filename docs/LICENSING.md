@@ -54,4 +54,3 @@ Every JAR that this workspace builds contains
 ## Open points
 
 - GTO does not say which of its files contain [code from five other projects](../NOTICE.md#third-party-code-in-gtocore).
-- AE2's area overlay (`AreaOverlayRenderer`, `AreaOverlayManager`, `AERenderTypes`) says that it is based on PneumaticCraft: Repressurized, which is under GPL-3.0. Upstream publishes it under LGPL-3.0 without naming a permission.
