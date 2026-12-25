@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at c63ceb70:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 89da3af6:
 // src/main/java/com/gtocore/common/machine/multiblock/part/LargeSteamHatchPartMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -12,13 +12,13 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
-import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamHatchPartMachine;
 
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 
 /**
- * The large steam input hatches. Each takes one steam fluid, holds {@code 2^m} times a steam hatch, and tells a large
- * steam multiblock how far it may overclock ({@code o}) and how much of its fluid makes one EU ({@code c}).
+ * The large steam input hatches. Each takes one steam fluid, holds {@code 64 * 2^m} buckets, and tells a large steam
+ * multiblock how far it may overclock ({@code o}) and how much of its fluid makes one EU ({@code c}).
  */
 public final class LargeSteamHatchPartMachine extends FluidHatchPartMachine {
 
@@ -31,7 +31,7 @@ public final class LargeSteamHatchPartMachine extends FluidHatchPartMachine {
     public final FluidStack f;
 
     public LargeSteamHatchPartMachine(BlockEntityCreationInfo info, int o, int m, double c, FluidStack f) {
-        super(info, 0, IO.IN, new NotifiableFluidTank(1, SteamHatchPartMachine.INITIAL_TANK_CAPACITY << m, IO.IN));
+        super(info, 0, IO.IN, new NotifiableFluidTank(1, (64 * FluidType.BUCKET_VOLUME) << m, IO.IN));
         this.o = o;
         this.m = m;
         this.c = c;

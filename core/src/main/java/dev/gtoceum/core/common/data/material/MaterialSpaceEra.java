@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at a5e871ef:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 89da3af6:
 // src/main/java/com/gtocore/common/data/material/MaterialSpaceEra.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -285,7 +285,7 @@ public class MaterialSpaceEra {
                 .ingot().fluid()
                 .color(0x94d4ee)
                 .secondaryColor(0x6abed1)
-                .components(Aluminium, 20, Copper, 1, Lead, 1, Magnesium, 1, Zinc, 3)
+                .components(Aluminium, 20, Copper, 1, Magnesium, 1, Zinc, 3)
                 .blastTemp(1750, LOW, GTValues.VA[GTValues.HV], 1200)
                 .iconSet(METALLIC)
                 .flags(GENERATE_GEAR, GENERATE_SMALL_GEAR, GENERATE_LONG_ROD,

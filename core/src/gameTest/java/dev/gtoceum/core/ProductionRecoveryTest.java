@@ -113,9 +113,13 @@ final class ProductionRecoveryTest {
         reactor.setHeat(0.55);
 
         // The strongest coolant with a second's worth in stock counts, and the plasma is paid for at the start.
-        input.setFluidInTank(1, GTOMaterials.TaraniumEnrichedLiquidHelium3.getFluid(99));
+        input.setFluidInTank(1, GTOMaterials.CosmicElement.getFluid(4));
+        h.assertTrue(near(power(reactor.fullModifyRecipe(fuel)), rate / 0.001), "Cosmic Element cuts the loss to 0.1%");
+        input.setFluidInTank(1, GTOMaterials.Starlight.getFluid(4));
+        h.assertTrue(near(power(reactor.fullModifyRecipe(fuel)), rate / 0.004), "Starlight cuts the loss to 0.4%");
+        input.setFluidInTank(1, GTOMaterials.TaraniumEnrichedLiquidHelium3.getFluid(3));
         h.assertTrue(near(power(reactor.fullModifyRecipe(fuel)), rate * 2), "Too little coolant does nothing");
-        input.setFluidInTank(1, GTOMaterials.TaraniumEnrichedLiquidHelium3.getFluid(250));
+        input.setFluidInTank(1, GTOMaterials.TaraniumEnrichedLiquidHelium3.getFluid(10));
         double cooled = rate / 0.015;
         h.assertTrue(near(power(reactor.fullModifyRecipe(fuel)), cooled), "Coolant cuts the loss to 1.5%");
         input.setFluidInTank(2, GTOMaterials.DenseNeutron.getFluid(FluidStorageKeys.PLASMA, 8));
@@ -146,13 +150,13 @@ final class ProductionRecoveryTest {
                 "The fuel and the plasma are spent at the start");
         reactor.getEnergyContainer();
         for (int tick = 0; tick < 20; tick++) logic.serverTick();
-        h.assertTrue(logic.getProgress() == 20 && input.getFluidInTank(1).getAmount() == 150 && reactor.coolant() == 0,
-                "A second takes 100 mB, at " + logic.getProgress() + ", " + input.getFluidInTank(1).getAmount());
+        h.assertTrue(logic.getProgress() == 20 && input.getFluidInTank(1).getAmount() == 6 && reactor.coolant() == 0,
+                "A second takes 4 mB, at " + logic.getProgress() + ", " + input.getFluidInTank(1).getAmount());
         h.assertTrue(reactor.heat() > 0.55 && near(power(logic.getLastRecipe()), cooled * 4), "The core warms up to " + reactor.heat());
         logic.serverTick();
-        h.assertTrue(input.getFluidInTank(1).getAmount() == 50, "The next second takes as much again");
+        h.assertTrue(input.getFluidInTank(1).getAmount() == 2, "The next second takes as much again");
         for (int tick = 0; tick < 20; tick++) logic.serverTick();
-        h.assertTrue(reactor.coolant() == -1 && input.getFluidInTank(1).getAmount() == 50 && power(logic.getLastRecipe()) <
+        h.assertTrue(reactor.coolant() == -1 && input.getFluidInTank(1).getAmount() == 2 && power(logic.getLastRecipe()) <
                 rate * 8 * 1.61, "Without coolant the power falls at once: " + power(logic.getLastRecipe()));
         logic.interruptRecipe();
     }

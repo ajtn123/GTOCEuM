@@ -15,6 +15,7 @@ This inventory covers the Minecraft 26.1.2 pack. Stages reflect recipe component
 | EV | Advanced jetpack | The Advanced Power Thruster needs an EV motor, titanium and an EV assembler. |
 | Titanium access | Stellaris Rover | Surface vehicle. The recipe needs four titanium ingots, two iron ingots, a tier 1 cable, a bucket and redstone. |
 | End exploration | Elytra and fireworks | End ships provide the vanilla exploration route. |
+| Magic line | Ritual of Flight | The tablet takes three Wilden Wings, two diamonds, an ender pearl and a purple Archwood log. The brazier lets players within 60 blocks fly for a minute at a time and spends 200 Source on each minute. |
 | LuV | Creative-style flight | Install a Gravitation Engine in compatible chest armor. Its recipe needs LuV emitters. The module draws 768 EU/t before extra movement costs. |
 
 See [Equipment Foundry recipes](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/data/recipe/misc/EquipmentFoundryRecipes.java), [thruster recipes](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/data/recipe/misc/MiscRecipeLoader.java), [crafting recipes](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/data/recipe/misc/CraftingRecipeLoader.java) and [flight energy use](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/common/module/CreativeFlightModule.java).

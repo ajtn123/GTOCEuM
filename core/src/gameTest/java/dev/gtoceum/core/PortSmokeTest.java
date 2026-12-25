@@ -100,6 +100,10 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("leyline_processing"), LeylineProcessingTest::check);
             tests.register(GtoceumCore.id("source_catalyst"), SourceCatalystTest::check);
             tests.register(GtoceumCore.id("gregtech_fork"), GregTechForkTest::check);
+            tests.register(GtoceumCore.id("ars_fork"), helper -> {
+                if (ModList.get().isLoaded("ars_nouveau")) ArsForkTest.check(helper);
+                else helper.succeed();
+            });
             tests.register(GtoceumCore.id("alchemy_cauldron"), AlchemyTest::check);
             tests.register(GtoceumCore.id("mana_condenser"), ManaCondenserTest::check);
             tests.register(GtoceumCore.id("botania_pack"), BotaniaPackTest::check);

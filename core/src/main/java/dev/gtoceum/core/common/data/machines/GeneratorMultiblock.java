@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 89da3af6:
 // src/main/java/com/gtocore/common/data/machines/GeneratorMultiblock.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -301,15 +301,15 @@ public final class GeneratorMultiblock {
                     new ThermalReactorSpec.CoolantSpec(
                             () -> GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID),
                             () -> GTMaterials.Helium.getFluid(FluidStorageKeys.GAS),
-                            0.06, 100),
+                            0.06, 20),
                     new ThermalReactorSpec.CoolantSpec(
                             GTMaterials.SodiumPotassium::getFluid,
                             GTOMaterials.SupercriticalSodiumPotassium::getFluid,
-                            0.015, 20),
+                            0.015, 10),
                     new ThermalReactorSpec.CoolantSpec(
                             () -> GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.LIQUID),
                             () -> GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.GAS),
-                            0.004, 400)
+                            0.004, 40)
             },
             new ThermalReactorSpec.BoosterSpec[0]);
 
@@ -320,15 +320,15 @@ public final class GeneratorMultiblock {
                     new ThermalReactorSpec.CoolantSpec(
                             () -> GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.LIQUID),
                             () -> GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.GAS),
-                            0.06, 1000),
+                            0.06, 40),
                     new ThermalReactorSpec.CoolantSpec(
                             GTOMaterials.TaraniumEnrichedLiquidHelium3::getFluid,
                             GTMaterials.Helium3::getFluid,
-                            0.015, 40),
+                            0.015, 2),
                     new ThermalReactorSpec.CoolantSpec(
                             GTOFluids.GELID_CRYOTHEUM::get,
                             null,
-                            0.004, 40)
+                            0.004, 2)
             },
             new ThermalReactorSpec.BoosterSpec[] {
                     new ThermalReactorSpec.BoosterSpec(V[UEV], () -> GTOMaterials.Orichalcum.getFluid(FluidStorageKeys.PLASMA), 0.75, 1.60, 16),
@@ -344,15 +344,15 @@ public final class GeneratorMultiblock {
                     new ThermalReactorSpec.CoolantSpec(
                             GTOMaterials.TaraniumEnrichedLiquidHelium3::getFluid,
                             GTMaterials.Helium3::getFluid,
-                            0.015, 100),
+                            0.015, 4),
                     new ThermalReactorSpec.CoolantSpec(
-                            GTOFluids.GELID_CRYOTHEUM::get,
+                            GTOMaterials.Starlight::getFluid,
                             null,
-                            0.004, 120),
+                            0.004, 4),
                     new ThermalReactorSpec.CoolantSpec(
-                            GTOMaterials.DimensionAllyshiftedSuperFluid::getFluid,
+                            GTOMaterials.CosmicElement::getFluid,
                             null,
-                            0.001, 200)
+                            0.001, 4)
             },
             new ThermalReactorSpec.BoosterSpec[] {
                     new ThermalReactorSpec.BoosterSpec(0L, () -> GTOMaterials.Starmetal.getFluid(FluidStorageKeys.PLASMA), 0.50, 1.45, 32),

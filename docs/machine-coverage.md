@@ -84,9 +84,9 @@ The Large Naquadah Reactor, Hyper Reactor and Advanced Hyper Reactor run one loa
 
 | Reactor | Coolants: multiplier, most mB per second | Confinement plasma |
 | --- | --- | --- |
-| Large Naquadah | Liquid Helium ×16.7, 100. Sodium Potassium ×66.7, 20. Liquid Glacio Air ×250, 400. | None |
-| Hyper | Liquid Glacio Air ×16.7, 1,000. Taranium-enriched Liquid Helium-3 ×66.7, 40. Gelid Cryotheum ×250, 40. | The one for the fuel, ×4 on top, peak 160%, 1 mB per ×16: Orichalcum for UEV, Enderium for UXV, Infuscolium for OpV, Metastable Hassium for MAX |
-| Advanced Hyper | Taranium-enriched Liquid Helium-3 ×66.7, 100. Gelid Cryotheum ×250, 120. Dimensionally Allyshifted Superfluid ×1,000, 200. | Starmetal ×2, peak 145%, or Dense Neutron ×4, peak 175%, 1 mB per ×32 |
+| Large Naquadah | Liquid Helium ×16.7, 20. Sodium Potassium ×66.7, 10. Liquid Glacio Air ×250, 40. | None |
+| Hyper | Liquid Glacio Air ×16.7, 40. Taranium-enriched Liquid Helium-3 ×66.7, 2. Gelid Cryotheum ×250, 2. | The one for the fuel, ×4 on top, peak 160%, 1 mB per ×16: Orichalcum for UEV, Enderium for UXV, Infuscolium for OpV, Metastable Hassium for MAX |
+| Advanced Hyper | Taranium-enriched Liquid Helium-3 ×66.7, 4. Liquid Starlight ×250, 4. Cosmic Element ×1,000, 4. | Starmetal ×2, peak 145%, or Dense Neutron ×4, peak 175%, 1 mB per ×32 |
 
 - A reactor takes the strongest coolant with a full second's amount in its hatches, every second. Helium, Sodium Potassium, Glacio Air and Helium-3 come back through an output hatch, or are vented without room for them. Plasma for the whole cycle is taken at the start.
 - The core starts at 60% efficiency and reaches 100% at 40% heat. From 70% heat efficiency climbs to its peak, 135% without plasma, which holds between 80% and 90%. Past that it falls back to 100%. A core at its rated multiplier settles at 85% heat. Overheating does no damage.

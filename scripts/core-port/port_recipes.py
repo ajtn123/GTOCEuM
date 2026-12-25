@@ -1481,11 +1481,11 @@ def native_magic_recipes():
     if not match:
         raise ValueError('Missing upstream Gaiasteel Terrestrial Agglomeration recipe')
     ingredients = []
-    tokens = re.findall(r'Ingredient\.of\((ModItems\.\w+|ChemicalHelper\.getItem\(ingot, \w+\))\)', match[3])
+    tokens = re.findall(r'Ingredient\.of\((MythicBotanyItems\.\w+|ChemicalHelper\.getItem\(ingot, \w+\))\)', match[3])
     if len(tokens) != match[3].count('Ingredient.of('):
         raise ValueError('Review changed Gaiasteel ingredient forms')
     for token in tokens:
-        if rune := re.fullmatch(r'ModItems\.(\w+)Rune', token):
+        if rune := re.fullmatch(r'MythicBotanyItems\.(\w+)Rune', token):
             ingredients.append(f'masterfulbotany:{rune[1]}_rune')  # Mythic Botany's realm runes
         elif metal := re.fullmatch(r'ChemicalHelper\.getItem\(ingot, (Alfsteel|Runerock)\)', token):
             ingredients.append({'Alfsteel': 'masterfulbotany:alfsteel_ingot', 'Runerock': 'gtoceum_core:runerock_ingot'}[metal[1]])
@@ -1589,7 +1589,7 @@ def mana_condenser_recipes():
     def adapt(text):
         text = re.sub(r'\.inputItems\("(?:mythicbotany|botania)(:[a-z_]+)"', lambda m: '.inputItems(item("'
                       + ('masterfulbotany' if 'mythic' in m[0] else 'botania') + m[1] + '")', text)
-        text = re.sub(r'ModItems\.(\w+)Rune\b', lambda m: f'item("masterfulbotany:{m[1]}_rune")', text)
+        text = re.sub(r'\bMythicBotanyItems\.(\w+)Rune\b', lambda m: f'item("masterfulbotany:{m[1]}_rune")', text)
         text = re.sub(r'ExtraBotanyItems\.the([A-Z]\w*)', lambda m: f'item("extrabotany:the_{m[1].lower()}")', text)
         for field, id in items.items():
             text = text.replace(field, f'item("{id}")')
@@ -1597,7 +1597,7 @@ def mana_condenser_recipes():
         text = re.sub(r'\.chancedInput\((item\("[a-z_:]+"\)), Chance\.of\((\d+)\)\.dropPerOverclock\(\d+\)\)',
                       r'.chancedInput(new ItemStack(\1), \2)', text)
         text = re.sub(r'\.notConsumableFluid\((\w+(?:\.\w+)?), (\d+)\)', r'.notConsumableFluid(\1.getFluid(\2))', text)
-        if re.search(r'\b(?:BotaniaItems|ModItems|ExtraBotanyItems|ItemsRegistry|Chance)\b|"[a-z_]+:[a-z_]+"(?!\))', text):
+        if re.search(r'\b(?:BotaniaItems|MythicBotanyItems|ExtraBotanyItems|ItemsRegistry|Chance)\b|"[a-z_]+:[a-z_]+"(?!\))', text):
             raise ValueError('Review unmapped upstream Mana Condenser input')
         return text
 

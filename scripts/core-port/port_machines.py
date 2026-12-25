@@ -64,7 +64,8 @@ MANA_BASELINE = {
 
 STAND_INS = {
     'com.gregtechceu.gtceu.api.pattern.Predicates': 'com.gregtechceu.gtceu.api.multiblock.Predicates',
-    'com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate': 'com.gregtechceu.gtceu.api.multiblock.MultiPredicate',
+    'com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureCellPredicate':
+        'com.gregtechceu.gtceu.api.multiblock.MultiPredicate',
     'com.gregtechceu.gtceu.api.pattern.util.RelativeDirection':
         'com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection',
     'com.gregtechceu.gtceu.api.machine.multiblock.PartAbility':
@@ -92,8 +93,17 @@ for _name in ('OverlayTieredMachineRenderer', 'OverlayTieredActiveMachineRendere
               'OverlaySteamMachineRenderer', 'SimpleGeneratorMachineRenderer', 'WorkableSteamMachineRenderer',
               'MachineRenderer'):
     STAND_INS[f'com.gregtechceu.gtceu.client.renderer.machine.{_name}'] = f'dev.gtoceum.core.api.registry.model.{_name}'
-for _name in ['Structure', 'Symbols', 'Piece', 'Slot', 'PortKey', 'ParamKey']:
-    STAND_INS[f'com.gregtechceu.gtceu.api.machine.multiblockpro.{_name}'] = f'dev.gtoceum.core.api.pattern.{_name}'
+# The structure API of GTOCore's GregTech fork, and what the core has under dev.gtoceum.core.api.pattern for it
+STRUCTURE_API = {
+    'StructureDefinition': 'Structure',
+    'composition.StructureParameterKey': 'ParamKey',
+    'composition.StructureSlot': 'Slot',
+    'constraint.StructureConstraints': 'Symbols',
+    'shape.StructurePortKey': 'PortKey',
+    'shape.StructureShape': 'Piece',
+}
+for _path, _name in STRUCTURE_API.items():
+    STAND_INS[f'com.gregtechceu.gtceu.api.machine.multiblockpro.{_path}'] = f'dev.gtoceum.core.api.pattern.{_name}'
 for _path in (CORE_JAVA / 'dev/gtoceum/core/api/machine/multiblock').glob('*.java'):
     STAND_INS[f'com.gtolib.api.machine.multiblock.{_path.stem}'] = \
         f'dev.gtoceum.core.api.machine.multiblock.{_path.stem}'
@@ -392,8 +402,15 @@ def large_machines(text):
     return re.sub(r'\.recipeTypes\((GTORecipeTypes\.ROLLING_RECIPES)\)\s*\.recipeTypes\(', r'.recipeTypes(\1, ', text)
 
 
+def structure_api(text):
+    """The core's names for the structure API. Imports keep GTOCore's names here; port_imports resolves them."""
+    for path, name in STRUCTURE_API.items():
+        text = re.sub(rf'(?<![\w.]){path.rsplit(".", 1)[-1]}\b', name, text)
+    return text.replace('.constraints(', '.symbols(')
+
+
 def port(source, index, known):
-    text = (GTO / 'common/data' / source).read_text(encoding='utf-8')
+    text = structure_api((GTO / 'common/data' / source).read_text(encoding='utf-8'))
     if source == 'machines/ManaMachine.java':
         text = mana_baseline(text)
     if source == 'machines/GCYMMachines.java':
@@ -553,7 +570,9 @@ def port(source, index, known):
                             '(tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get()')
         text = text.replace('FusionCasings.getCoilState(tier)',
                             '(tier == GTValues.UHV ? GTOBlocks.ADVANCED_FUSION_COIL : GTOBlocks.FUSION_COIL_MK2).get()')
-        text = text.replace('TraceabilityPredicate casing =', 'var casing =')
+        text = text.replace('StructureCellPredicate casing =', 'var casing =')
+        text = text.replace('import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.'
+                            'StructureCellPredicate;\n', '')
         text = text.replace('.recipeModifiers(FusionReactorMachine::recipeModifier)',
                             '.overclock(FusionReactorMachine::recipeModifier)')
         text = text.replace('GTOPredicates.fissionComponent()',

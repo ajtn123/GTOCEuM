@@ -101,6 +101,11 @@ final class MachineCpus implements ICraftingCpuProvider {
     }
 
     @Override
+    public int getOfferedCoProcessors() {
+        return specs.processors();
+    }
+
+    @Override
     public ManagedCpu offerCpu(ICraftingPlan plan, IActionSource source) {
         if (!canOfferCpu(plan.bytes(), source)) return null;
         var cpu = createCpu(specs.bytes(), specs.processors(), host.getName());

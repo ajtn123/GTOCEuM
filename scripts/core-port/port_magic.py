@@ -39,7 +39,7 @@ HOLDERS = {
         ENCHANTED_SPELL_TURRET='spell_turret', ENCHANTING_APP_BLOCK='enchanting_apparatus',
         IMBUEMENT_BLOCK='imbuement_chamber', MAGE_BLOOM_CROP='magebloom_crop', RITUAL_BLOCK='ritual_brazier',
         ARCHWOOD_PPlate='archwood_pressure_plate', ARCHWOOD_SLABS='archwood_slab')),
-    'ModItems': ('masterfulbotany', {}),  # Mythic Botany
+    'MythicBotanyItems': ('masterfulbotany', {}),
 }
 # IDs whose item has another home in the pack. Apotheosis renamed its rarity materials.
 IDS = {
@@ -108,10 +108,10 @@ def prepare(source, text):
     text = text.replace('import static vazkii.botania.common.block.BotaniaBlocks.motifDaybloom;\n', '')
     for holder, (namespace, exceptions) in HOLDERS.items():
         text = re.sub(rf'^import [\w.]+\.{holder};\n', '', text, flags=re.M)
-        text = re.sub(rf'\b(?:mythicbotany\.register\.)?{holder}\.(\w+)\b(?!\()', lambda m: item(
+        text = re.sub(rf'\b(?:vazkii\.botania\.common\.item\.)?{holder}\.(\w+)\b(?!\()', lambda m: item(
             f'"{namespace}:{exceptions.get(m[1], snake(m[1]))}"'), text)
     text = re.sub(r'(?<![\w.":])motifDaybloom\b', item('"botania:daybloom_motif"'), text)
-    text = re.sub(r'\bmythicbotany\.register\.ModBlocks\.(\w+)', lambda m: item(
+    text = re.sub(r'\bvazkii\.botania\.common\.block\.MythicBotanyBlocks\.(\w+)', lambda m: item(
         f'"masterfulbotany:{snake(m[1])}"'), text)
     text = re.sub(r'(modItem\("[^"]+"\))\.get\(\)', r'\1', text.replace('Items.GRASS,', 'Items.SHORT_GRASS,')
                   .replace('Blocks.GRASS,', 'Blocks.SHORT_GRASS,').replace('Blocks.GRASS)', 'Blocks.SHORT_GRASS)'))

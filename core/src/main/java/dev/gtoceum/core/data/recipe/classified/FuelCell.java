@@ -1,4 +1,4 @@
-// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 7c444ff6:
+// Ported from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main) at 89da3af6:
 // src/main/java/com/gtocore/data/recipe/classified/FuelCell.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -108,7 +108,7 @@ public final class FuelCell {
                 .outputFluids(GTOMaterials.SupercriticalSteam.getFluid(4000))
                 .EUt(1L)
                 .duration(20)
-                .addData(GTORecipeDataKeys.CONVERTED_ENERGY, 1152 * 360000L)
+                .addData(GTORecipeDataKeys.CONVERTED_ENERGY, 1152 * 3_600_000L)
                 .save(CoreRecipes.output());
 
         registerFuelOxidationRecipes();

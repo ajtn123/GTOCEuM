@@ -18,7 +18,7 @@ Use the latest revision of each source. Check for newer ones before each phase.
 | --- | --- |
 | GTO edition 26.12.7, `gto` at `c01965cf86` | Behavior reference, pinned by GTOCore-Main `7c444ff6`. See the [sync record](../UPSTREAM.md). |
 | Upstream 1.7.0 at `5c18ed93` | GTO's branch point. The parity report uses it to tell GTO's changes from upstream's. |
-| Upstream `1.21` head at `2d0802757` | Reviewed. [What the fork took](#fixes-from-gregtech-modern-121) |
+| Upstream `1.21` head at `cf314e5c0` | Reviewed. [What the fork took](#fixes-from-gregtech-modern-121) |
 | `26.1.2` at `91e8efce` | Base: upstream 8.0.0 and later fixes, ported to 26.1.2. |
 
 26.12.5 changes only build metadata and dependencies from 26.12.4.
@@ -34,7 +34,7 @@ GTO's commits from 26.11.29 (`8b8b8acd`) to 26.12.4 (`2db40f17`) are not reviewe
 
 ## Fixes from GregTech Modern 1.21
 
-Commits from `0eb58d28e` to `2d0802757` that the fork took:
+Commits from `0eb58d28e` to `cf314e5c0` that the fork took:
 
 | Commit | Change |
 | --- | --- |
@@ -44,8 +44,13 @@ Commits from `0eb58d28e` to `2d0802757` that the fork took:
 | `ebc90d21c` | A multiblock pattern with an empty predicate stops with the symbol's name when it is built. |
 | `504357436` | Depleted ore veins keep their marker on the world maps. |
 | `ea07991b0` | A potion fluid keeps its potion through a brewery, and recipe viewers list each brew once. |
+| `50dc3d38c` | Blast furnace and smoker recipes are made as such and take 100 ticks. They used to become furnace recipes. |
+| `7da8bc9a5` | Combining the energy hatches of a machine works for voltages and amperages past 32 bits. |
+| `cf314e5c0` | Demagnetizing recipes have IDs of their own, so they no longer replace another recipe. |
 
-Left out: the KubeJS content event (`bff885722`, `2d0802757`), the EMI fix (`268f65a92`) and the Russian texts (`bcd3cd45d`). The fork already had `ba5d37485`.
+Left out: the KubeJS content event (`bff885722`, `2d0802757`), the EMI fix (`268f65a92`), the Russian texts (`bcd3cd45d`), the language file rework (`bafe9aabb`), a KubeJS binding (`d699264e2`) and the bloom colors with Sodium (`909146077`), which this fork draws in its own way. The fork already had `ba5d37485`.
+
+From GTO's 26.12.10 come the steam hatch's 128 buckets and energy totals that stop at the largest 64-bit number instead of turning negative. A battery buffer of very large batteries now charges until each battery is full. Three GameTests cover the energy totals, the battery buffer and the cooking recipes.
 
 The fork also keeps a dual hatch's color when a screwdriver changes its direction, and a spray can that paints connected blocks stops at a different machine, after GTOCore `3b166a0c`. `verify-core gregtech_fork` brews a potion and takes the output hatch from an Active Transformer and puts it back.
 
