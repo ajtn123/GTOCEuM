@@ -56,10 +56,10 @@ $runRoot = .\scripts\stage-pack.ps1
 ## Licensing & Credits
 
 * GTOCEuM by aoi
-  - [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+  - [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 * Gameplay, data and texts ported from [GTOCore](https://github.com/GregTech-Odyssey/GTOCore-Main) by GregTech Odyssey and contributors, for noncommercial use only
-  - [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg?style=flat-square)](LICENSES/PolyForm-Noncommercial-1.0.0.txt)
-  - [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg?style=flat-square)](LICENSES/CC-BY-NC-SA-4.0.txt)
+  - [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSES/PolyForm-Noncommercial-1.0.0.txt)
+  - [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](LICENSES/CC-BY-NC-SA-4.0.txt)
 * The forks and add-ons under `mods/` and [Pastoral Compat](resources/pastoral-compat/README.md) have their own licenses, and so do the mods that the pack downloads.
 
 The [notices](NOTICE.md) say which file has which license. The [licensing rules](docs/LICENSING.md) say what may be added and published.
