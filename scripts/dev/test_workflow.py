@@ -1,12 +1,60 @@
 # SPDX-License-Identifier: MIT
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from workflow import check_flight, check_verification
+from workflow import check_effects, check_flight, check_verification, effect_shader
 
 
 class VerificationTests(unittest.TestCase):
+    def test_effect_screenshots(self):
+        log = 'Effect capture star shaders=true\nEffect capture fusion shaders=true\nEffect gallery passed'
+        names = ['star', 'fusion']
+        check_effects(log, names, 'fusion,star', 'photon', 'test.log')
+        check_effects(log.replace('true', 'false'), names, None, 'off', 'test.log')
+        for bad, images, only in [
+            (log.replace('true', 'false', 1), names, None),
+            (log, ['fusion'], None),
+            (log, names, 'fusion,typo'),
+            (log.replace('passed', 'failed'), names, None),
+            ('Effect gallery passed', [], None),
+            (log + '\nEffect capture star shaders=true', names, None),
+            (log + '\nFailed to load model gtoceum_core:broken', names, None),
+        ]:
+            with self.subTest(bad=bad, images=images, only=only), self.assertRaises(ValueError):
+                check_effects(bad, images, only, 'photon', 'test.log')
+        with self.assertRaisesRegex(ValueError, 'Iris'):
+            check_effects(log, names, None, 'off', 'test.log')
+
+    def test_effect_shader_uses_only_the_pin(self):
+        with tempfile.TemporaryDirectory() as tmp, patch('workflow.ROOT', Path(tmp)):
+            stage = Path(tmp) / 'stage'
+            stage.mkdir()
+            source = stage / 'photon.zip'
+            source.write_bytes(b'fixture')
+            (stage / 'photon.zip.txt').write_text('player overrides')
+            pin = Path(tmp) / 'pack/shaderpacks/photon-shader.pw.toml'
+            pin.parent.mkdir(parents=True)
+            pin.write_text('filename="photon.zip"\n[download]\nhash-format="sha512"\n'
+                           f'hash="{hashlib.sha512(source.read_bytes()).hexdigest()}"\n')
+            client = Path(tmp) / 'client'
+            (client / 'config').mkdir(parents=True)
+            config = client / 'config/iris.properties'
+            effect_shader(client, stage, 'off')
+            self.assertEqual(config.read_text(), 'enableShaders=false\n')
+            self.assertFalse((client / 'shaderpacks').exists())
+            effect_shader(client, stage, 'photon')
+            self.assertEqual(config.read_text(), 'enableShaders=true\nshaderPack=photon.zip\n')
+            self.assertEqual([p.name for p in (client / 'shaderpacks').iterdir()], ['photon.zip'])
+            source.write_bytes(b'bad')
+            with self.assertRaisesRegex(ValueError, 'Photon pin'):
+                effect_shader(client, stage, 'photon')
+            source.unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing staged shader'):
+                effect_shader(client, stage, 'photon')
+
     def test_flight(self):
         trip = 'Saturn Ring shelter and roof breach verified\nSurvival flight passed'
         with self.assertRaisesRegex(ValueError, 'grid map'):

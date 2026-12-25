@@ -97,6 +97,7 @@ dependencies {
     compileOnly packPin('jei').dependency
     compileOnly packPin('jade').dependency
     compileOnly packPin('iris').dependency
+    gameTestCompileOnly packPin('iris').dependency
     gameTestCompileOnly packPin('jade').dependency
     gameTestCompileOnly packPin('betterf3').dependency
     gameTestCompileOnly packPin('patchouli').dependency

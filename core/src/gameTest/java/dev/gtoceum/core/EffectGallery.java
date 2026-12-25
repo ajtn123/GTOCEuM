@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.client.bloom.BloomShaderManager;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.space.ElevatorMachines;
 import dev.gtoceum.core.client.effect.GodForgeRing;
@@ -37,6 +38,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.Minecraft;
+import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -176,6 +178,7 @@ public final class EffectGallery {
     private static int at = -1, waited, settled;
     private static long start;
     private static CompletableFuture<BlockPos> built;
+    private static CompletableFuture<Void> screenshot;
     private static BlockPos subject;
     private static boolean done;
 
@@ -187,6 +190,14 @@ public final class EffectGallery {
             if (start == 0) start = System.nanoTime();
             if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(15))
                 throw new IllegalStateException("Timed out at " + at + " screen " + mc.screen);
+            if (screenshot != null) {
+                // The screenshot writer runs asynchronously. Keep the last frame alive until it finishes.
+                if (!screenshot.isDone()) return;
+                screenshot = null;
+                if (SHOTS.get(at).name.startsWith("window_")) mc.player.closeContainer();
+                next(mc);
+                return;
+            }
             if (at < 0) {
                 if (mc.level != null && mc.player != null) {
                     if (++waited < 40) return;
@@ -257,10 +268,16 @@ public final class EffectGallery {
             var pool = machine.getTrait(dev.gtoceum.core.api.machine.multiblock.RecordedFluid.class);
             if (pool != null && pool.getFluidOffsets().isEmpty())
                 throw new IllegalStateException(shot.name + " does not know its fluid cells on the client");
-            Screenshot.grab(mc.gameDirectory, "effect-" + shot.name + ".png", mc.getMainRenderTarget(), 1,
-                    message -> GtoceumCore.LOGGER.info("Effect {}", message.getString()));
-            if (window) mc.player.closeContainer();
-            next(mc);
+            boolean shaders = IrisApi.getInstance().isShaderPackInUse();
+            if (shaders != BloomShaderManager.isShaderPackActive())
+                throw new IllegalStateException(shot.name + " uses a different rendering path from Iris");
+            GtoceumCore.LOGGER.info("Effect capture {} shaders={}", shot.name, shaders);
+            var saved = new CompletableFuture<Void>();
+            screenshot = saved;
+            Screenshot.grab(mc.gameDirectory, "effect-" + shot.name + ".png", mc.getMainRenderTarget(), 1, message -> {
+                GtoceumCore.LOGGER.info("Effect {}", message.getString());
+                saved.complete(null);
+            });
         } catch (Throwable failure) {
             GtoceumCore.LOGGER.error("Effect gallery failed", failure);
             done = true;

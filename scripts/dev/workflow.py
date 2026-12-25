@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import tempfile
+import tomllib
 from pathlib import Path
 import subprocess
 import sys
@@ -111,13 +112,48 @@ def verify_flight(run):
         print('Survival flight passed')
 
 
-def verify_effects(run, only):
-    """Build every machine with an effect in a disposable client world and keep a screenshot of each."""
-    name = 'verify-effects'
+def effect_shader(client, shaderpacks, mode):
+    """Use a pristine copy of the pinned shader or explicitly switch Iris off in the disposable client."""
+    config = client / 'config/iris.properties'
+    if mode == 'off':
+        config.write_text('enableShaders=false\n', encoding='utf-8')
+        return
+    pin = tomllib.loads((ROOT / 'pack/shaderpacks/photon-shader.pw.toml').read_text(encoding='utf-8'))
+    pack = shaderpacks / pin['filename']
+    if not pack.is_file():
+        raise ValueError(f'Missing staged shader {pack.name}. Run verify-effects without --reuse.')
+    with pack.open('rb') as stream:
+        digest = hashlib.file_digest(stream, pin['download']['hash-format']).hexdigest()
+    if digest != pin['download']['hash']:
+        raise ValueError(f'Staged {pack.name} does not match the Photon pin.')
+    (client / 'shaderpacks').mkdir()
+    shutil.copyfile(pack, client / 'shaderpacks' / pack.name)
+    config.write_text(f'enableShaders=true\nshaderPack={pack.name}\n', encoding='utf-8')
+
+
+def check_effects(text, names, only, mode, log):
+    captures = re.findall(r'Effect capture (\S+) shaders=(true|false)', text)
+    seen = {name for name, _ in captures}
+    if 'Effect gallery passed' not in text or not seen:
+        raise ValueError(f'The effect gallery did not finish with captures. See {log}')
+    if 'Failed to load model gtoceum_core:' in text:
+        raise ValueError(f'Failed to load a model in {log}')
+    if any((active == 'true') != (mode == 'photon') for _, active in captures):
+        raise ValueError(f'Iris did not stay in {mode} mode for every effect. See {log}')
+    if seen != set(names) or len(seen) != len(captures):
+        raise ValueError(f'Missing or duplicate effect screenshots. See {log}')
+    if only and only != 'true' and seen != set(only.split(',')):
+        raise ValueError(f'Effect names differ from --only. Check {sorted(seen ^ set(only.split(",")))}')
+
+
+def verify_effects(run, only, mode):
+    """Build the effects in a disposable client. Comparison runs use separate worlds and output names."""
+    name = 'verify-effects' if mode == 'photon' else 'verify-effects-off'
     with tempfile.TemporaryDirectory(dir=run, prefix='effects-') as tmp:
         client = Path(tmp) / 'client'
-        for folder in ('mods', 'config', 'resourcepacks', 'shaderpacks'):
+        for folder in ('mods', 'config', 'resourcepacks'):
             shutil.copytree(run / 'client' / folder, client / folder)
+        effect_shader(client, run / 'client/shaderpacks', mode)
         # It slows a client in the background to one frame per second.
         for mod in (client / 'mods').glob('dynamic-fps-*.jar'):
             mod.unlink()
@@ -127,13 +163,10 @@ def verify_effects(run, only):
             'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:16\nsimulationDistance:12\nmaxFps:60\n')
         text = logged(GRADLE + ['runClient', f'-Pgame_run_root={tmp}', f'-Pverify_effects={only or "true"}'], name)
         shots = sorted((client / 'screenshots').glob('effect-*.png'))
+        check_effects(text, [shot.stem.removeprefix('effect-') for shot in shots], only, mode, LOGS / f'{name}.log')
         for shot in shots:
             shutil.copyfile(shot, LOGS / f'{name}-{shot.stem.removeprefix("effect-")}.png')
-        if 'Effect gallery passed' not in text:
-            raise ValueError(f'The effect gallery did not finish after {len(shots)} machines. See local/dev/{name}.log')
-        if 'Failed to load model gtoceum_core:' in text:
-            raise ValueError(f'Failed to load a model in local/dev/{name}.log')
-        print(f'{len(shots)} effects captured')
+        print(f'{len(shots)} effects captured with shaders {mode}')
 
 
 def restore_factory_backup(server, restored, log):
@@ -238,7 +271,9 @@ def verify(args):
         if args.command == 'verify-flight':
             return verify_flight(run)
         if args.command == 'verify-effects':
-            return verify_effects(run, args.only)
+            for mode in (('photon', 'off') if args.shaders == 'both' else (args.shaders,)):
+                verify_effects(run, args.only, mode)
+            return
         if args.command == 'verify-space':
             return verify_space(run, args.seed, args.start_only, args.restore_backup)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
@@ -393,6 +428,8 @@ def main():
         if command in ('verify-pack', 'verify-space', 'verify-flight', 'verify-effects'):
             if command == 'verify-effects':
                 parser.add_argument('--only', help='comma-separated effect names, as in EffectGallery')
+                parser.add_argument('--shaders', choices=('photon', 'off', 'both'), default='photon',
+                                    help='use pinned Photon (default), no shaders, or capture both in sequence')
             mode = parser.add_mutually_exclusive_group()
             mode.add_argument('--reuse', action='store_true', help='use an existing staged pack at the current index')
             mode.add_argument('--build-local', action='store_true', help='build local mods before staging')

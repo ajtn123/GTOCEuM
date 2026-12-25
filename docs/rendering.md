@@ -71,7 +71,9 @@ The Digital Miner's settings have a button that shows its mining area. The Water
 
 Add an effect in [EffectKind](../core/src/main/java/dev/gtoceum/core/client/effect/EffectKind.java) with its view distance and reach. Converted machines take theirs from the `EFFECTS` table in the [machine converter](../scripts/core-port/port_machines.py). Hand-written machines call `.effect("name")`.
 
-`./dev.ps1 verify-effects` (add `--reuse` for a staged pack, `--only fusion,vortex` for some effects) stages the pack, builds each of these machines in a disposable client world, makes the client believe they work and saves a screenshot of each to `local/dev/verify-effects-*.png`. Look at the pictures: the command only fails when a machine does not form, the client stops, the God Forge's ring does not turn or a model does not load.
+`./dev.ps1 verify-effects` stages the pack, builds the machines in a disposable world and presents them as running to the client. The default run uses a fresh copy of the pinned Photon ZIP with its default settings. `--shaders off` disables shaders for that run. `--shaders both` runs the two clients in sequence. Each run checks the Iris state and GregTech render path at capture time and requires a screenshot for each selected machine.
+
+For a focused comparison, use `./dev.ps1 verify-effects --shaders both --only "star,eye_of_harmony,black_hole,fusion,fusion_ring,vortex,assembly_beams"`. Add `--reuse` only when the current mods are already staged. Compare `local/dev/verify-effects-<name>.png` with `local/dev/verify-effects-off-<name>.png`. Check that the beam keeps its blue tint, the star has surface detail, and the ring and vortex have no seams. A passing capture cannot certify those visual details.
 
 ## Editing artwork
 
