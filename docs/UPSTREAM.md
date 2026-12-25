@@ -1,8 +1,66 @@
 # Upstream references
 
-## Newest GTOCore commit · 2026-12-19
+## Upstream sync · 2026-12-24
 
-[`7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/commit/7c444ff6) is the tip of GTOCore-Main. It changes five files:
+[`89da3af6`](https://github.com/GregTech-Odyssey/GTOCore-Main/commit/89da3af6) is the tip of GTOCore-Main, 22 commits after [`7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/compare/7c444ff6...89da3af6). Most commits have no message, so this record goes by change.
+
+| Change | Result here |
+| --- | --- |
+| Coolant limits of the three large reactors, new coolants for the Advanced Hyper Reactor | [Ported](machine-coverage.md#thermal-reactors). A reactor now takes a few mB per second. The Advanced Hyper Reactor uses Liquid Starlight and Cosmic Element in place of Gelid Cryotheum and Dimensionally Allyshifted Superfluid. |
+| Supercritical steam in the fuel cell holds ten times the energy | Ported. |
+| Aluminium Alloy 7050 without lead | Ported. Its mixer, blast and centrifuge recipes follow the material. |
+| Steam hatches hold 128 buckets | Ported in the GregTech fork. The large steam hatches keep their size. |
+| Mana Condenser structure | Ported. Two kinds of blocks trade places in the 3×3 layer at its center. |
+| Automatic crafting picks the CPU with the most co-processors | Ported in the AE2 fork for the CPUs that machines offer. |
+| Pattern providers push into an unconfigured ME interface of their own network | Ported in the AE2 fork. Such an order used to stop with every pattern waiting. |
+| Spell turrets leave items on the shared fake player | Ported in the Ars fork, for Place Block, Exchange, Interact, Cut and Break. |
+| The Ritual of Flight is back | [Ported](transportation.md#local-travel). The fork had removed it after GTO did. Its effect already ends when milk cures it. |
+| Battery buffers and energy hatches whose totals pass the 64-bit limit | Ported in the GregTech fork. A full buffer of very large batteries used to stop charging. |
+| GTO keeps Botania with Extra Botany and MythicBotany after all | Matches this pack, which never took the [slimmed-down version](forks/botania.md). The save migration does not apply. |
+| Turret recipes are back | Nothing to port. Core never removed them. |
+| ULV cola recipe without carbon dioxide | Core's own recipe was already right. |
+| Satellite targets, planet tiers, Super Mana Tank transfer, Advanced Assembly Line order, ME stock input, pattern buffers, creative hatches, empty machine drops | Nothing to port. The machines here have their own code or GregTech Modern 8's, which do not have these faults. |
+| Orechid costs, cave replacement tag | Nothing to port. The pack uses Botania Revived's flowers, and the tag was already right. |
+| Tag filter editor, favorites, research colors, wireless statistics, machine windows | Not ported. They change screens only. |
+| Wireless grid, Xaero grid maps, EMI, monitors, quest book, Linux ARM64, crate rendering | Not applicable. |
+
+## Reference refresh · 2026-12-24
+
+Run `./dev.ps1 refs` to check the references offline. The refs fetched for this pass are under `refs/archive/20261224/` in the local clones.
+
+| Source | Current reference | Result here |
+| --- | --- | --- |
+| GregTech Modern GTO `gto` | [`4843dce94`](https://github.com/GregTech-Odyssey/GregTech-Modern/compare/c01965cf86...4843dce94a) | Ported: the steam hatches and the energy totals. The rest is its own screens and renderers. |
+| Applied Energistics 2 GTO `gto` | [`e92a560ab`](https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/compare/9ebc21a1e8...e92a560aba) | Ported: pattern providers, and hidden text fields that took clicks. [AE2 fork](forks/applied-energistics-2.md) |
+| ExtendedAE GTO `gto` | [`1a8312f6`](https://github.com/GregTech-Odyssey/ExtendedAE-GTO-Edition/compare/f8da417e4...1a8312f67) | Nothing to port. The pack uses the released ExtendedAE. |
+| Ars Nouveau GTO `1.20` | [`93dce87b9`](https://github.com/GregTech-Odyssey/Ars-Nouveau-gto/compare/69b14766d...93dce87b9) | Ported: the Ritual of Flight, the fake player's hand and portals without a stored rotation. [Ars fork](forks/ars-nouveau-gto.md#behavior-decisions) |
+| Botania GTO `1.20.x` | [`389aeba1f`](https://github.com/GregTech-Odyssey/Botania-gto/compare/ef377ebd57...389aeba1f3) | Recorded. The pack has no Botania fork. |
+| GTOUtils `main` | [`0f2c1847`](https://github.com/GregTech-Odyssey/GTOUtils/compare/cac009b37...0f2c1847f) | Classes renamed only. |
+| EMI GTO, AE-1.20-UI | [`b0ec5e71`](https://github.com/GregTech-Odyssey/EMI-gto/compare/bad9243bf...b0ec5e713), [`0dc66653`](https://github.com/GregTech-Odyssey/AE-1.20-UI/compare/923c98741...0dc66653f) | Not applicable. |
+| GregTech Odyssey pack `0.6.0` | [`ff7c3075`](https://github.com/GregTech-Odyssey/GregTech-Odyssey/compare/345f41076...ff7c3075f) | Translations only. |
+| GregTech Modern `1.21` | [`cf314e5c0`](https://github.com/GregTechCEu/GregTech-Modern/compare/2d0802757...cf314e5c0) | [What the fork took](forks/gregtech-modern-gto.md#fixes-from-gregtech-modern-121) |
+| Applied Energistics 2 `26.1` | [`4ea851c22`](https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/7760419d7...4ea851c22) | Taken whole. This is 26.1.16-beta. AE2's `main` branch targets Minecraft 26.4.1. |
+| Ars Nouveau `main` | [`84a6e191d`](https://github.com/baileyholl/Ars-Nouveau/compare/079d8996f...84a6e191d) | Recorded. The [licensed base](forks/ars-nouveau.md#asset-terms) stays at 5.4.1. |
+| Stellaris stable | [`e3aac457`](https://github.com/st0x0ef/stellaris-2.0/compare/f73af689b...e3aac457a) | Release 2.0.12, which brings Mars. Everything now builds on it. [Stellaris](forks/stellaris.md) |
+
+ModularUI, Better P2P, Ars Nouveau `1.21.x`, Ars Meteorites, GTORenders, RecipeSearch, DataSyncLib and the old GTOCore repository have not moved. GTO's unmerged feature branches are not ported.
+
+### Pack mods
+
+116 mods, two resource packs and a shader pack were checked on Modrinth and CurseForge, and 15 mods moved to their newest build for 26.1.2.
+
+- **Stellaris 2.0.12** needs Architectury 20.2.21 and Potentials 0.12.0. Mars is now part of the pack, and the separate development profile is gone.
+- **Sodium** stays at 0.9.2. Version 0.9.4 refuses Iris older than 1.11.5, and the newest Iris for 26.1.2 is 1.11.4.
+- **Botania Revived 3.0.10** renames the eight quartz pillars, for example Mana Quartz Pillar.
+- **FlickerFix** could not be checked. CurseForge does not list its file for 26.1.2.
+
+### Checks
+
+Standalone core passes 191 GameTests, the GregTech fork 257 and the AE2 fork 104. Core's space test passed with Stellaris 2.0.12 and Far Orbits installed, and its Ars test with the Ars fork. Far Orbits passed its own data test. `verify-pack`, `verify-logins` and `verify-space` have not run with these versions yet.
+
+## GTOCore commits · 2026-12-19
+
+[`7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/commit/7c444ff6) was the tip of GTOCore-Main. It changes five files:
 
 | Change | Result here |
 | --- | --- |
@@ -27,7 +85,7 @@ The rest of `fecb86d6` does not apply: machine wireless charging, stocking bus l
 
 ## Reference refresh · 2026-12-19
 
-Run `./dev.ps1 refs` to check the references offline. The refs fetched for this pass are under `refs/archive/20261219/` in the local clones.
+The refs fetched for this pass are under `refs/archive/20261219/` in the local clones.
 
 | Source | Current reference | Result here |
 | --- | --- | --- |

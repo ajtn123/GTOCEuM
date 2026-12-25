@@ -6,10 +6,10 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 | Source | Revision | License | Use |
 | --- | --- | --- | --- |
-| GTOCore-Main | `7c444ff6` (2026-12-19) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
+| GTOCore-Main | `89da3af6` (2026-12-24) | Code: PolyForm Noncommercial 1.0.0 since `be76b59c` (2026-10-20), LGPLv3 before | The behavior reference. `local/original/GTOCore-Main` |
 | GTOCore | `3121e23` (2026-08-04) | LGPLv3 | Older public repository. Only for history. `local/original/GTOCore` |
 | GTOLib | Private submodule of GTOCore-Main | Unavailable | GTOCore's own API layer: machine, recipe, quest, wireless, data and annotation APIs, and the material builder. 971 of GTOCore-Main's 1,817 source files import it. Its behavior is rebuilt from how GTOCore uses it, on GregTech Modern 8's APIs. |
-| GregTech Odyssey pack | `345f4107` (2026-12-19) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
+| GregTech Odyssey pack | `ff7c3075` (2026-12-24) | See below | Bundles `gtocore-forge-1.20.1-26.10.5`. |
 
 [GregTech Odyssey's license statement](https://github.com/GregTech-Odyssey/GregTech-Odyssey/blob/main/README.md#license), read on 2026-12-22:
 
@@ -24,23 +24,23 @@ GTOCEuM Core (`core/`, mod ID `gtoceum_core`) rebuilds GTOCore's gameplay on Gre
 
 Texts written inside Java files, such as the machine tooltips, fit both of the first two rows. This port follows both licenses for them.
 
-[GTOCore-Main `7c444ff6`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/7c444ff6/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
+[GTOCore-Main `89da3af6`](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/89da3af6/gradle.properties) declares the dependency versions below. The last column tracks the corresponding checkouts under `local/original/` for `./dev.ps1 refs`. See the [upstream record](UPSTREAM.md) for changes since the last gameplay sync.
 
 | Reference | Version required by GTOCore-Main | Checkout revision |
 | --- | --- | --- |
-| GregTech Modern GTO | 26.12.7 | `c01965cf86` (26.12.7) |
-| GTOUtils | 26.12.1 | `cac009b37` |
+| GregTech Modern GTO | 26.12.10 | `4843dce94a` (26.12.10) |
+| GTOUtils | 26.12.2 | `0f2c1847f` |
 | GTORenders | 26.12.1 | `dd110d827` |
 | DataSyncLib | 26.11.4 | `eefdaa036` |
 | RecipeSearch | 26.8.4 | `3f0a1e778` |
-| Applied Energistics 2 GTO | 15.2612.7 | `9ebc21a1e8` |
-| ExtendedAE GTO | 1.2612.5 | `f8da417e4` |
-| Ars Nouveau GTO | 4.12.30 | `69b14766d` |
-| Botania GTO | 457.2611.6 | `ef377ebd57` (500.2611.6, [separate behavior review](forks/botania.md)) |
+| Applied Energistics 2 GTO | 15.2612.10 | `e92a560aba` |
+| ExtendedAE GTO | 1.2612.8 | `1a8312f67` |
+| Ars Nouveau GTO | 4.12.33 | `93dce87b9` |
+| Botania GTO | 457.2612.2 | `389aeba1f3` (457.2612.2, [separate behavior review](forks/botania.md)) |
 
 Converters record their actual source revision when generating files. Existing port headers retain their provenance. The 26.1.2 pack and local forks keep their own build versions.
 
-The GTOCore-Main checkout also records GTOLib at `81f4034a` and GTOSeal at `74d7efd7`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
+The GTOCore-Main checkout also records GTOLib at `6dffea16` and GTOSeal at `a8ca9734`. These are submodule pins only. GTOLib remains private and GTOSeal is outside this port.
 
 ## Decisions
 
@@ -268,7 +268,7 @@ The [AE2 progression](core-ae.md) has a separate loader. Regenerate its normal-p
 - adapts GTOLib's builder calls to GregTech Modern 8's: recipe IDs, `save()`, crafting helper outputs, fluid amounts, item stacks, cleanrooms, item IDs given as strings, blocks as items, the core's fluids as source fluids, and crafting components, which hold item stacks in GregTech Modern 8;
 - compiles the result with javac and removes what still fails, round by round. When the failing statement uses a recipe builder, the whole builder chain goes. [`core-port-recipes.md`](core-port-recipes.md) lists what is left out, by what it is missing. Rerunning the script after porting more brings those recipes back.
 
-The normal preset emits 12,015 recipe IDs in the stable staged pack including the separate AE2 loader. The 2.1 profile adds Mars satellite, world data and cosmic surveys for three additional IDs. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
+The normal preset emits 12,018 recipe IDs in the staged pack including the separate AE2 loader. This counts IDs before Minecraft checks ingredient tags and GregTech resolves lookup conflicts. The [recipe report](core-port-recipes.md) counts omitted source statements. One statement can register multiple tiered recipes.
 
 **IDs.** Recipes are `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's namespace, so a recipe with the same type and name as a GregTech recipe replaced it. Examples include plasma generator fuels and the primitive blast furnace's steel. The core removes `gtceu:<type>/<name>` for each matching recipe it adds under its own namespace (`CoreRecipes.removeReplaced`, from `CoreGTAddon.removeRecipes`).
 
@@ -416,7 +416,7 @@ GameTests:
 
 ### Space progression
 
-`SpaceBody` maps 15 destinations and 12 orbits to tiers, galaxies and available solar output values. Mars requires Stellaris 2.1. Solar Surface uses tier 7 provisionally. The pack assigns solar values of 14 to Saturn Ring, 256 to Solar Surface and 512 to Solar Surface orbit. Orbit counts as zero gravity for recipes, and natural vacuum requires an orbit without local oxygen. Pumps and maintenance hatches still work.
+`SpaceBody` maps 15 destinations and 12 orbits to tiers, galaxies and available solar output values. Solar Surface uses tier 7 provisionally. The pack assigns solar values of 14 to Saturn Ring, 256 to Solar Surface and 512 to Solar Surface orbit. Orbit counts as zero gravity for recipes, and natural vacuum requires an orbit without local oxygen. Pumps and maintenance hatches still work.
 
 Open `/gto_starmap` before launch or choose **Star map** above the Stellaris destination screen. Select a star system and a body. Filled markers show unlocked destinations, hollow ones need a survey. The map opens on the first missing survey and shows the circuit, matching drive and fuel, suit and module requirements, stellar distance and full-sphere receiver load. In a rocket it also checks the installed modules. Close the map to return to Stellaris for destination selection. The server checks travel independently.
 
@@ -443,7 +443,7 @@ The engineering station installs one motor. Fitting a drive selects its fluid. T
 | 6 | Cryogenic Rocket Fuel | 9,000 mB |
 | 7–8 | Stellar Energy Rocket Fuel | 10,000–11,000 mB |
 
-The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. Stable Stellaris charges 1,000 mB for a tier 1 launch and another 250 mB per higher drive tier. Stellaris 2.1 reads the travel graph from the planet records. The map shows native distances. When billing fuel between known destinations, core converts distances above 60 to 60 + 12 × ln(distance / 60), then Stellaris applies its fuel multiplier. This keeps outer planets reachable with the matching drive's tank. Earlier add-on records without a connected route use a core fallback. The special destination rules apply to both the surface and its orbit.
+The mixer and fuel refinery use blue ice in place of Ad Astra ice shards. A launch costs 1,000 mB with a tier 1 drive and another 250 mB for each higher tier, whatever the distance. The special destination rules apply to both the surface and its orbit.
 
 #### Life support
 
@@ -531,11 +531,11 @@ For passenger travel, place an elevator connector in a powered orbital station a
 
 The staged pack adds four surface gas recipes and 13 orbital gas recipes. Six drone tiers have debris recipes for each of three galaxies. The Planetary Gas Collector uses the station workspace. The Space Drone Dock runs the debris recipes in a powered station workspace.
 
-With Stellaris 2.1, core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits. The stable profile omits the Mars stone and its deposit.
+Core registers 305 ore variants across 11 host stones and loads 20 normal-preset bedrock fluid deposits.
 
-`port_space_ores.py` expands 45 GTOCore vein definitions into 105 entries for 12 destinations, or 93 entries without Mars. Each worldgen layer targets one dimension. Barnarda C uses ordinary stone and Glacio also accepts deepslate. The Far Orbits integration removes 12 standalone ore features from five biomes on Glacio, Mercury and Venus. Only newly generated chunks pick up these changes. The converter also ports the separate Ancient World Anima Tree Leyline into the AE progression pack: its dike replaces stone and deepslate, and does not generate in the Overworld. The two elemental crystal dikes join GregTech Modern's Overworld veins on a core layer over stone and deepslate. A fourth pack adds six veins to Alfheim, on a core layer over livingrock and with their own ore prefix: the leyline, both crystal dikes, Elementium, Manasteel and Gaia. The Otherside entries have no counterpart, since the pack's Otherside has no sculkstone ores.
+`port_space_ores.py` expands 45 GTOCore vein definitions into 105 entries for 12 destinations. Each worldgen layer targets one dimension. Barnarda C uses ordinary stone and Glacio also accepts deepslate. The Far Orbits integration removes 12 standalone ore features from five biomes on Glacio, Mercury and Venus. Only newly generated chunks pick up these changes. The converter also ports the separate Ancient World Anima Tree Leyline into the AE progression pack: its dike replaces stone and deepslate, and does not generate in the Overworld. The two elemental crystal dikes join GregTech Modern's Overworld veins on a core layer over stone and deepslate. A fourth pack adds six veins to Alfheim, on a core layer over livingrock and with their own ore prefix: the leyline, both crystal dikes, Elementium, Manasteel and Gaia. The Otherside entries have no counterpart, since the pack's Otherside has no sculkstone ores.
 
-Pluto's Certus Quartz uses Modern's layered generator. With Far Orbits installed, the Moon Cheese Vein replaces Stellaris moon sand and moon stone at Y 84–94. The dike has cluster size 40, density 0.8 and weight 20. It selects Moon Cheese Ore and Cheese Blocks at 4:1 odds. Moon deepslate is outside the lunar stone rule. Mine the ore for edible cheese, use Fortune for more or Silk Touch to keep the ore. Nine cheese pack into a block and unpack without loss. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on both profiles. It found ore on 11 stable surfaces and 12 with Mars. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. Each destination test forms an MV Fluid Drilling Rig, checks energy use and runs 20-tick cycles at initial yield, half reserves, one operation left and exhaustion. The fixture advances reserves between samples using GregTech's depletion API and checks the actual yield and remaining operations after drilling. The Glacio rig must stay idle. Both profiles passed on seeds 271828 and 314159.
+Pluto's Certus Quartz uses Modern's layered generator. With Far Orbits installed, the Moon Cheese Vein replaces Stellaris moon sand and moon stone at Y 84–94. The dike has cluster size 40, density 0.8 and weight 20. It selects Moon Cheese Ore and Cheese Blocks at 4:1 odds. Moon deepslate is outside the lunar stone rule. Mine the ore for edible cheese, use Fortune for more or Silk Touch to keep the ore. Nine cheese pack into a block and unpack without loss. Run `gto_space_progression` to check the layers, ore lookups, sample lunar placement and team data. `verify-space` checked fresh dedicated worlds on seeds 271828 and 314159, last before the move to Stellaris 2.0.12. It found ore on all 12 surfaces, Mars included. GregTech returned valid fluid yields on every expected destination, including the Solar Surface. Glacio has no deposit. Each destination test forms an MV Fluid Drilling Rig, checks energy use and runs 20-tick cycles at initial yield, half reserves, one operation left and exhaustion. The fixture advances reserves between samples using GregTech's depletion API and checks the actual yield and remaining operations after drilling. The Glacio rig must stay idle.
 
 ### First Moon flight
 
@@ -581,7 +581,7 @@ The `gto_harmony` test forms the Eye, fills the output bus and verifies that no 
 
 `gto_harmony_bulk` runs the loaded Overworld recipe. A formed storage array with MAX storage and transfer units and a UIV transfer booster pays over two server ticks. A repeated lookup on the first tick must leave all three fluids untouched. The test preloads the ME input hatch and the array, then compares every item and fluid in the ME output buffers with the recipe. It supplies AE network power separately.
 
-Start with the Overworld, then the Moon, then the End or Mars. The End supplies tier 3 on stable Stellaris. Planetary deposits determine simulation products on reload. Tier 3 and above yield 65,536 mB of raw star matter plasma per tier. Tier 6 and above also yield 16 mB of spacetime per tier. Barnarda C is tier 9. The final tier uses 64 quantum chromodynamic charges instead of a record.
+Start with the Overworld, then the Moon, then the End or Mars. Planetary deposits determine simulation products on reload. Tier 3 and above yield 65,536 mB of raw star matter plasma per tier. Tier 6 and above also yield 16 mB of spacetime per tier. Barnarda C is tier 9. The final tier uses 64 quantum chromodynamic charges instead of a record.
 
 The Solar Surface has Tartarite deposits beneath lava in its Tartarite biome. Elevator mining circuit 31 also yields Tartarite with MK5 or MK6 drones. Circuit 32 requires MK6 drones for Starmetal. Starmetal plasma from the stellar forge is an earlier source because MK6 drones themselves need Starmetal wire.
 
