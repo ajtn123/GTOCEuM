@@ -1,190 +1,132 @@
 import java.security.MessageDigest
 
 repositories {
-    maven {
-        url = 'https://maven.ftb.dev/releases/'
-        content { includeGroup 'dev.ftb.mods' }
-    }
-    maven {
-        url = 'https://www.cursemaven.com'
-        content { includeGroup 'curse.maven' }
-    }
-    mavenCentral()
-    // Use only workspace publications for these mods, even if the same version exists elsewhere.
+    // The forks come only from this workspace, even if the same version exists elsewhere.
     exclusiveContent {
         forRepository { maven { url = '../local/maven' } }
         filter {
-            includeModule('com.gregtechceu.gtceu', "gtceu-${minecraft_version}")
-            includeModule('brachy.modularui', "modularui-mc${minecraft_version}")
-            includeModule('org.appliedenergistics', 'appliedenergistics2')
-            includeModule('com.hollingsworth.ars_nouveau', "ars_nouveau-${minecraft_version}")
+            includeModule 'com.gregtechceu.gtceu', "gtceu-${minecraft_version}"
+            includeModule 'brachy.modularui', "modularui-mc${minecraft_version}"
+            includeModule 'org.appliedenergistics', 'appliedenergistics2'
+            includeModule 'com.hollingsworth.ars_nouveau', "ars_nouveau-${minecraft_version}"
         }
-    }
-    maven {
-        url = 'https://maven.gegy.dev/releases'
-        content { includeGroup 'com.tterrag.registrate' }
     }
     maven {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+    maven {
+        url = 'https://maven.gegy.dev/releases'
+        content { includeGroup 'com.tterrag.registrate' }
+    }
+    mavenCentral()
 }
 
 configurations {
-    wirelessTerminalMod { transitive = false }
-    ftbLibraryMod { transitive = false }
-    worldMapMod { transitive = false }
     localRuntime
     runtimeClasspath.extendsFrom localRuntime
+    gameTestCompileOnly.extendsFrom compileOnly
 }
 
-// Follow the pack pin on either host. Staged copies also support offline builds.
-def packPin = { String slug, String artifact = slug ->
-    def pin = file("../pack/mods/${slug}.pw.toml").text
-    def hash = (pin =~ /hash = "([a-f0-9]+)"/)[0][1]
-    def cached = file("../local/pack-downloads/${hash}")
-    def coordinate
-    if (pin.contains('[update.modrinth]')) {
-        def projectId = (pin =~ /mod-id = "([^"]+)"/)[0][1]
-        def versionId = (pin =~ /version = "([^"]+)"/)[0][1]
-        coordinate = "maven.modrinth:${projectId}:${versionId}"
-    } else {
-        def projectId = (pin =~ /project-id = ([0-9]+)/)[0][1]
-        def fileId = (pin =~ /file-id = ([0-9]+)/)[0][1]
-        coordinate = "curse.maven:${artifact}-${projectId}:${fileId}"
-    }
-    [hash: hash, dependency: cached.isFile() ? files(cached) : dependencies.create(coordinate) { transitive = false }]
+// Core compiles against the exact files the pack ships, so mods are named by their pin in ../pack/mods.
+def readPin = { String slug ->
+    file("../pack/mods/${slug}.pw.toml").readLines('UTF-8').findAll { it.contains(' = ') }
+            .collectEntries { it.split(' = ', 2)*.replace('"', '') }
+}
+def packMod = { String slug ->
+    def pin = readPin(slug)
+    // Files that staging has already downloaded also serve offline builds.
+    def staged = file("../local/pack-downloads/${pin['hash']}")
+    if (staged.isFile()) return files(staged)
+    def coordinate = pin['mod-id'] ? "maven.modrinth:${pin['mod-id']}:${pin['version']}"
+            : "curse.maven:${slug}-${pin['project-id']}:${pin['file-id']}"
+    dependencies.create(coordinate) { transitive = false }
 }
 
-// Compile against the nested API from the exact pack pin.
-def wireless = packPin('applied-energistics-2-wireless-terminals', 'ae2wtlib')
-def ftbLibrary = packPin('ftb-library-forge')
-def worldMap = packPin('xaeros-world-map')
-def extractEmbedded = { String name, def parentJar, String hash, String pattern ->
-    tasks.register(name) {
-        def apiJar = layout.buildDirectory.file("embedded/${name}.jar")
-        inputs.files(parentJar)
-        inputs.property('hash', hash)
-        inputs.property('pattern', pattern)
-        outputs.file(apiJar)
-        doLast {
-            def jar = parentJar.singleFile
-            if (MessageDigest.getInstance(hash.size() == 128 ? 'SHA-512' : 'SHA-1').digest(jar.bytes).encodeHex().toString() != hash) {
-                throw new GradleException("${jar.name} does not match the pack pin")
-            }
-            apiJar.get().asFile.bytes = zipTree(jar).matching { include "META-INF/jarjar/${pattern}" }.singleFile.bytes
+// These libraries ship only inside another mod's JAR.
+def extractNestedLibraries = tasks.register('extractNestedLibraries', Sync) {
+    into layout.buildDirectory.dir('nested-libraries')
+    includeEmptyDirs = false
+    eachFile { path = name }
+    [
+            'applied-energistics-2-wireless-terminals': '*ae2wtlib_api-*.jar',
+            'ftb-library-forge'                       : 'json5-java-*.jar',
+            'xaeros-world-map'                        : 'xaerolib-*.jar',
+    ].each { slug, library ->
+        def hash = readPin(slug)['hash']
+        def parent = configurations.detachedConfiguration(dependencies.create(packMod(slug)))
+        inputs.property slug, hash
+        from({ zipTree(parent.singleFile) }) { include "META-INF/jarjar/${library}" }
+        doFirst {
+            def jar = parent.singleFile
+            def digest = MessageDigest.getInstance(hash.size() == 128 ? 'SHA-512' : 'SHA-1').digest(jar.bytes)
+            if (digest.encodeHex().toString() != hash) throw new GradleException("${jar.name} does not match the pack pin")
         }
     }
 }
-def extractWirelessApi = extractEmbedded('extractWirelessApi', configurations.wirelessTerminalMod, wireless.hash, '*ae2wtlib_api-*.jar')
-def extractXaeroLib = extractEmbedded('extractXaeroLib', configurations.worldMapMod, worldMap.hash, 'xaerolib-*.jar')
-def extractJson5 = extractEmbedded('extractJson5', configurations.ftbLibraryMod, ftbLibrary.hash, 'json5-java-*.jar')
 
-def standaloneRuns = !providers.gradleProperty('game_run_root').isPresent()
 dependencies {
-    ftbLibraryMod ftbLibrary.dependency
-    compileOnly files(extractJson5)
-    gameTestCompileOnly files(extractJson5)
-    ['ftb-ultimine-forge', 'ftb-library-forge', 'ftb-quests-forge', 'ftb-essentials'].each { slug ->
-        def ftb = packPin(slug).dependency
-        compileOnly ftb
-        gameTestCompileOnly ftb
-    }
-    compileOnly packPin('modern-ui').dependency
-    gameTestCompileOnly packPin('modern-ui').dependency
-    compileOnly packPin('just-enough-characters').dependency
-    compileOnly packPin('bilingual-tooltips').dependency
-    compileOnly packPin('jei').dependency
-    compileOnly packPin('jade').dependency
-    compileOnly packPin('iris').dependency
-    gameTestCompileOnly packPin('iris').dependency
-    gameTestCompileOnly packPin('jade').dependency
-    gameTestCompileOnly packPin('betterf3').dependency
-    gameTestCompileOnly packPin('patchouli').dependency
-    gameTestCompileOnly packPin('bilingual-tooltips').dependency
-    compileOnly packPin('ex-pattern-provider').dependency
-    def inventory = packPin('inventory-essentials').dependency
-    compileOnly inventory
-    gameTestCompileOnly inventory
-    compileOnly packPin('easy-villagers').dependency
-    gameTestCompileOnly packPin('easy-villagers').dependency
-    compileOnly packPin('corpse').dependency
-    gameTestCompileOnly packPin('corpse').dependency
-    gameTestCompileOnly packPin('tool-belt').dependency
-    compileOnly packPin('curios').dependency
-    gameTestCompileOnly packPin('curios').dependency
-    gameTestCompileOnly packPin('jei').dependency
-    gameTestCompileOnly packPin('farmers-delight-neoforged').dependency
-    gameTestCompileOnly packPin('apothic-enchanting').dependency
-    gameTestCompileOnly packPin('ex-pattern-provider').dependency
-    gameTestCompileOnly packPin('easy-villagers').dependency
-    gameTestCompileOnly packPin('ae2-import-export-card').dependency
-    gameTestCompileOnly packPin('glodium').dependency
-    gameTestCompileOnly packPin('mouse-tweaks').dependency
-    gameTestCompileOnly packPin('extra-botany-revived').dependency
-    ['botania-revived', 'masterful-botany'].each { slug ->
-        def magic = packPin(slug).dependency
-        compileOnly magic
-        gameTestCompileOnly magic
-    }
-    // Invader selection follows the installed Apotheosis world-tier and dimension rules.
-    ['apotheosis', 'placebo'].each { slug ->
-        def dependency = packPin(slug).dependency
-        compileOnly dependency
-        gameTestCompileOnly dependency
-    }
-    worldMapMod worldMap.dependency
-    compileOnly worldMap.dependency
-    compileOnly files(extractXaeroLib)
-    compileOnly packPin('xaeros-minimap').dependency
-    gameTestCompileOnly packPin('xaeros-minimap').dependency
-    gameTestCompileOnly files(extractXaeroLib)
-    def claims = packPin('open-parties-and-claims').dependency
-    compileOnly claims
-    gameTestCompileOnly claims
-    gameTestCompileOnly packPin('architectury-api').dependency
-    // RocketEntity implements Potentials' FluidProvider. Keep both optional outside the pack.
-    ['stellaris', 'potentials'].each { slug ->
-        def pin = file("../pack/mods/${slug}.pw.toml").text
-        def versionId = (pin =~ /versions\/([^\/]+)\//)[0][1]
-        compileOnly("maven.modrinth:${slug}:${versionId}") { transitive = false }
-        gameTestCompileOnly("maven.modrinth:${slug}:${versionId}") { transitive = false }
-    }
-    // Team progress uses the effective party ID when FTB Teams is installed.
-    compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
-    gameTestCompileOnly packPin('ftb-teams-forge').dependency
-    gameTestCompileOnly packPin('ftb-xmod-compat').dependency
-    gameTestCompileOnly packPin('ftb-filter-system').dependency
-    gameTestCompileOnly packPin('spice-of-life-carrot-edition').dependency
-    gameTestCompileOnly packPin('spice-of-life-onion').dependency
-    wirelessTerminalMod wireless.dependency
-    compileOnly files(extractWirelessApi)
-    gameTestCompileOnly files(extractWirelessApi)
+    def gregtech = "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
     def ae2 = "org.appliedenergistics:appliedenergistics2:${ae2_version}"
-    def arsNouveau = "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
+    compileOnly gregtech
+    // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling.
+    compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
     compileOnly ae2
-    gameTestCompileOnly ae2
-    // Built after Ars Nouveau by build-all. Only the optional Saturn Ring feature calls its registry.
-    compileOnly fileTree('../mods/ars-meteorites/build/libs') {
-        include 'arsmeteorites-26.1.2-*.jar'
-        exclude '*-sources.jar', '*-javadoc.jar'
-    }
-    // Also built before core by build-all. Only BetterP2pClient uses the mod's screen and packets.
-    gameTestCompileOnly fileTree('../mods/betterp2p/build/libs') {
-        include 'betterp2p-*.jar'
-        exclude '*-sources.jar', '*-javadoc.jar'
-    }
-    compileOnly arsNouveau
-    gameTestCompileOnly arsNouveau
-    if (standaloneRuns) {
+    compileOnly "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
+    // A staged pack brings its own copies.
+    if (!providers.gradleProperty('game_run_root').isPresent()) {
+        localRuntime gregtech
         localRuntime ae2
     }
-    compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
-    gameTestCompileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
-    // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling
-    compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
-    gameTestCompileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
-    if (standaloneRuns) {
-        localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+
+    // build-all builds these two before core.
+    def builtMod = { String project, String name ->
+        fileTree("../mods/${project}/build/libs") {
+            include "${name}-*.jar"
+            exclude '*-sources.jar'
+        }
     }
+    compileOnly builtMod('ars-meteorites', 'arsmeteorites') // Only the optional Saturn Ring feature calls its registry.
+    gameTestCompileOnly builtMod('betterp2p', 'betterp2p') // Only BetterP2pClient uses its screen and packets.
+
+    [
+            'apotheosis', 'placebo', // Invader selection follows their world-tier and dimension rules.
+            'bilingual-tooltips',
+            'botania-revived', 'masterful-botany',
+            'corpse',
+            'curios',
+            'easy-villagers',
+            'ex-pattern-provider',
+            'ftb-essentials', 'ftb-library-forge', 'ftb-quests-forge', 'ftb-ultimine-forge',
+            'ftb-teams-forge', // Team progress uses the effective party ID.
+            'inventory-essentials',
+            'iris',
+            'jade',
+            'jei', 'just-enough-characters',
+            'modern-ui',
+            'open-parties-and-claims',
+            'stellaris', 'potentials', // RocketEntity implements Potentials' FluidProvider.
+            'xaeros-minimap', 'xaeros-world-map',
+    ].each { compileOnly packMod(it) }
+    compileOnly files(extractNestedLibraries).asFileTree
+
+    // Mods that only the GameTests touch
+    [
+            'ae2-import-export-card',
+            'apothic-enchanting',
+            'architectury-api',
+            'betterf3',
+            'extra-botany-revived',
+            'farmers-delight-neoforged',
+            'ftb-filter-system', 'ftb-xmod-compat',
+            'glodium',
+            'mouse-tweaks',
+            'patchouli',
+            'spice-of-life-carrot-edition', 'spice-of-life-onion',
+            'tool-belt',
+    ].each { gameTestCompileOnly packMod(it) }
 }

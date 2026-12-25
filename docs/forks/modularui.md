@@ -36,6 +36,8 @@ Fluid slots still use NeoForge's deprecated `IFluidTank` and `IFluidHandler` API
 | REI integration | REI draws through its own compatibility `GuiGraphics` layer. |
 | Embeddium and Sodium compatibility (`integration/embeddium`) | Embeddium is not in the pack, and the Sodium artifact nests the mod JAR. |
 
+The build does not fetch the libraries of these integrations. Add them to `dependencies.gradle` again when you re-enable one.
+
 ## Local build
 
 With JDK 25, run `.\dev.ps1 build-runtime` from the workspace root. This publishes `brachy.modularui:modularui-mc26.1.2:3.3.1` into `local/maven` before building GregTech Modern with the workspace init script. [GregTech Modern port](gregtech-modern.md)

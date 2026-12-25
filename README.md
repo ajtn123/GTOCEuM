@@ -20,7 +20,7 @@ Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and c
 .\dev.ps1 runClient
 ```
 
-After initializing the submodules, use `.\dev.ps1 build-all` for the first build of all ten projects. Subsequent core-only builds can use `.\dev.ps1 build`.
+After initializing the submodules, use `.\dev.ps1 build` for the first build of all ten projects. After that, `.\dev.ps1` without arguments builds only core.
 
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 

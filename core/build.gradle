@@ -8,9 +8,8 @@ version = mod_version
 base.archivesName = 'gtoceum-core'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-def gameRunRoot = providers.gradleProperty('game_run_root').orElse('run')
 sourceSets {
-    main.resources.srcDir('src/generated/resources')
+    main.resources.srcDir 'src/generated/resources'
     gameTest {
         compileClasspath += main.output
         runtimeClasspath += main.output
@@ -26,19 +25,24 @@ neoForge {
 
     mods {
         gtoceum_core {
-            sourceSet(sourceSets.main)
-            sourceSet(sourceSets.gameTest)
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
         }
     }
 
     runs {
         configureEach {
-            gameDirectory = file("${gameRunRoot.get()}/${name}")
+            // -Pgame_run_root runs a staged pack. Without it, core runs on its own under run/.
+            gameDirectory = file("${providers.gradleProperty('game_run_root').getOrElse('run')}/${name}")
+            // Options for the checks: -Pverify_space=true reaches the game as -Dgtoceum.verify.space=true.
+            [verify_: 'gtoceum.verify.', pack_smoke_: 'gtoceum.smoke.'].each { prefix, property ->
+                providers.gradlePropertiesPrefixedBy(prefix).get().each { option, value ->
+                    systemProperty property + (option - prefix), value
+                }
+            }
         }
         client {
             client()
-            systemProperty 'gtoceum.verify.flight', providers.gradleProperty('verify_flight').getOrElse('false')
-            systemProperty 'gtoceum.verify.effects', providers.gradleProperty('verify_effects').getOrElse('false')
             if (providers.gradleProperty('login_port').isPresent()) {
                 systemProperty 'gtoceum.verify.loginPort', providers.gradleProperty('login_port').get()
                 programArguments.addAll '--username', providers.gradleProperty('login_name').get()
@@ -47,22 +51,11 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'gtoceum.verify.start', providers.gradleProperty('verify_start').getOrElse('false')
-            systemProperty 'gtoceum.verify.space', providers.gradleProperty('verify_space').getOrElse('false')
-            systemProperty 'gtoceum.verify.backup', providers.gradleProperty('verify_backup').getOrElse('false')
-            systemProperty 'gtoceum.verify.logins', providers.gradleProperty('verify_logins').getOrElse('false')
-            systemProperty 'gtoceum.verify.restart', providers.gradleProperty('verify_restart').getOrElse('false')
         }
         gameTestServer {
             type = 'gameTestServer'
             programArguments.addAll '--tests', providers.gradleProperty('game_tests').getOrElse('gtoceum_core:*'),
                     '--report', 'gametest-report.xml'
-            systemProperty 'gtoceum.smoke.items', providers.gradleProperty('pack_smoke_items').getOrElse('')
-            systemProperty 'gtoceum.smoke.recipes', providers.gradleProperty('pack_smoke_recipes').getOrElse('')
-            systemProperty 'gtoceum.smoke.vanilla_crafting_table',
-                    providers.gradleProperty('pack_smoke_vanilla_crafting_table').getOrElse('false')
-            systemProperty 'gtoceum.smoke.nanny', providers.gradleProperty('pack_smoke_nanny').getOrElse('false')
-            systemProperty 'gtoceum.smoke.reload', providers.gradleProperty('pack_smoke_reload').getOrElse('false')
         }
         data {
             clientData()
@@ -73,44 +66,28 @@ neoForge {
     }
 }
 
-tasks.named('downloadAssets', net.neoforged.nfrtgradle.DownloadAssets) {
-    // ModDevGradle defaults this tool to Java 21. Use the project's JDK for asset downloads.
-    javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
+tasks.named('downloadAssets') {
+    // ModDevGradle defaults this tool to Java 21. Use the project's JDK.
+    javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.toString() }
 }
 
 tasks.named('processResources', ProcessResources) {
-    def metadata = [
-        minecraft_version: minecraft_version,
-        neo_version: neo_version,
-        mod_version: mod_version,
-        gtceu_version: gtceu_version,
-    ]
-    inputs.properties(metadata)
-    filesMatching('META-INF/neoforge.mods.toml') {
-        expand(metadata)
-    }
-    // All of GTOCEuM's language files live in ../localization/<namespace>/.
-    from('../localization/gtoceum_core') {
-        include '*.json'
-        into 'assets/gtoceum_core/lang'
-    }
-    // GTOCore's tooltip wording; NOTICE-GTO.md gives its licenses.
-    from('../localization/gtoceum_tooltips') {
-        include 'en_us.json', 'zh_cn.json'
-        into 'assets/gtoceum_tooltips/lang'
+    def metadata = ['minecraft_version', 'neo_version', 'mod_version', 'gtceu_version'].collectEntries { [it, project.property(it)] }
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
+    // The language files live in ../localization/<namespace>/. GTOCore's wording is in gtoceum_tooltips; NOTICE-GTO.md
+    // gives its licenses.
+    ['gtoceum_core', 'gtoceum_tooltips'].each { namespace ->
+        from("../localization/${namespace}") {
+            include '*.json'
+            into "assets/${namespace}/lang"
+        }
     }
 }
 
 tasks.named('jar', Jar) {
     // GTOCEuM's own code is MIT. Files ported from GTOCore keep their license, stated in each file; the jar carries
     // every license text and GTO's required notice.
-    from('../LICENSE') {
-        into 'META-INF'
-    }
-    from('LICENSES') {
-        into 'META-INF/LICENSES'
-    }
-    from('NOTICE-GTO.md') {
-        into 'META-INF'
-    }
+    from(['../LICENSE', 'NOTICE-GTO.md']) { into 'META-INF' }
+    from('LICENSES') { into 'META-INF/LICENSES' }
 }

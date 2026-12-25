@@ -1,33 +1,19 @@
 // SPDX-License-Identifier: MIT
 import org.gradle.api.publish.PublishingExtension
-import org.gradle.api.publish.maven.MavenPublication
 
-// Reuse the forks' Gradle publications without changing their upstream release destinations.
-// This init script lives in scripts/dev; the workspace repository is shared by builds, not users.
-def workspaceRepo = new File(gradle.startParameter.initScripts.find {
-    it.name == 'workspace-maven.init.gradle'
-}.canonicalFile.parentFile, '../..').canonicalFile
-def workspaceMods = new File(workspaceRepo, 'mods')
-workspaceRepo = new File(workspaceRepo, 'local/maven')
+// Publishes the forks to this workspace's local/maven, next to their upstream release destinations.
+def workspaceMaven = initscript.sourceFile.toPath().resolveSibling('../../local/maven').normalize().toUri()
 
 gradle.afterProject { project ->
-    if (project != project.rootProject || project.projectDir.canonicalFile.parentFile != workspaceMods) return
-
+    project.extensions.findByType(PublishingExtension)?.repositories?.maven {
+        name = 'Workspace'
+        url = workspaceMaven
+    }
+    // GregTech takes ModularUI from there, even if the same version exists elsewhere.
     if (project.projectDir.name == 'gregtech-modern') {
         project.repositories.exclusiveContent {
-            forRepository { project.repositories.maven { url = workspaceRepo.toURI() } }
-            filter { includeGroup('brachy.modularui') }
+            forRepository { project.repositories.maven { url = workspaceMaven } }
+            filter { includeGroup 'brachy.modularui' }
         }
-    }
-    if (project.projectDir.name == 'ars-nouveau') {
-        project.pluginManager.apply('maven-publish')
-        project.extensions.getByType(PublishingExtension).publications.create('shaded', MavenPublication) {
-            artifactId = project.base.archivesName.get()
-            artifact(project.tasks.named('shadowJar'))
-        }
-    }
-    project.extensions.getByType(PublishingExtension).repositories.maven {
-        name = 'Workspace'
-        url = workspaceRepo.toURI()
     }
 }
