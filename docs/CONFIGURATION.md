@@ -264,7 +264,7 @@ Core uses the full JEI search row for text. The gear and its mouse shortcuts are
 | --- | --- | --- | --- |
 | `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
 | `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
-| `resourcePacks` | `[]` | Vanilla, mod resources, `file/Pastoral Beta 1.6.4.zip` | Enable [Pastoral](https://modrinth.com/resourcepack/pastoral/version/6W31UG4I) on fresh clients. |
+| `resourcePacks` | `[]` | Vanilla, mod resources, `file/Pastoral Beta 1.6.4.zip`, `file/pastoral-compat.zip` | Load [Pastoral](https://modrinth.com/resourcepack/pastoral/version/6W31UG4I) first so [Pastoral Compat](rendering.md#pastoral-compat) can match modded terrain to its vanilla surfaces. |
 | `key_key.inventoryessentials.sort_inventory` | `key.mouse.middle` | `key.keyboard.unknown` | Leave middle-click to Inventory Tweaks Refoxed and respect its [screen exclusions](../pack/config/invtweaks-client.toml). |
 
 [CozyUI Modern](../mods/cozyui-modern/README.md) draws the chest interface separately. Existing profiles retain their resource pack selection.

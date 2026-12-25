@@ -188,6 +188,14 @@ foreach ($run in $runs) {
     foreach ($localMod in ($localMods | Where-Object Side -in @('both', $side))) {
         Copy-Item -LiteralPath $localMod.Path -Destination $destination
     }
+    if ($side -eq 'client' -and ($activePins | Where-Object Metafile -eq 'pastoral.pw.toml')) {
+        $compat = 'resourcepacks/pastoral-compat.zip'
+        if ($run -eq 'client') {
+            & (Join-Path $PSScriptRoot 'build-pastoral-compat.ps1') -OutputPath (Join-Path $runRoot "$run/$compat")
+        } else {
+            Copy-Item -LiteralPath (Join-Path $runRoot "client/$compat") -Destination (Join-Path $runRoot "$run/$compat")
+        }
+    }
     if ($run -eq 'client' -and $optionsEntry.Success) {
         $playerOptions = Join-Path $runRoot 'client/options.txt'
         if (!(Test-Path -LiteralPath $playerOptions)) {

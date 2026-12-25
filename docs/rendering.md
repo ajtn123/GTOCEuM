@@ -2,6 +2,16 @@
 
 The pack uses normal Minecraft item models and animated atlas sprites. Shader packs are optional. Core does not ship Render Blender, an image library or upstream GTO artwork. The [asset and license notes](core-port.md) still apply to any later import.
 
+## Pastoral Compat
+
+[Pastoral Compat](../resources/pastoral-compat/README.md) supplies modded ores, stonework, planetary surfaces, trees and crops. GregTech applies material tints to the ore masks. Stellaris titanium uses the active stone and deepslate textures behind the deposit. [Preview the textures](../resources/pastoral-compat/preview.png).
+
+Fresh clients load the companion above [Pastoral](https://modrinth.com/resourcepack/pastoral). For an existing profile, open **Options → Resource Packs**, enable both packs and place **Pastoral Compat** above **Pastoral**. Staging preserves the player's selection.
+
+Run `./scripts/build-pastoral-compat.ps1` to create `local/dev/pastoral-compat.zip` directly from the submodule. Normal staging does the same for client profiles. Prism downloads Pastoral separately and installs the companion from the client overrides in the `.mrpack`. Dedicated servers receive neither pack.
+
+The companion ships with its [credits](../resources/pastoral-compat/NOTICE.md) and [CC BY-NC-SA 4.0 license](../resources/pastoral-compat/LICENSE). These terms also apply to its drawing code.
+
 ## What the player sees
 
 | Family | Appearance |

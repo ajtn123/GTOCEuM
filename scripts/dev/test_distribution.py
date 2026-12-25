@@ -53,6 +53,7 @@ class DistributionTests(unittest.TestCase):
     def test_launcher_downloads(self):
         pins = [dict(Folder='mods', Name=name, Url=f'https://{host}/{name}')
                 for name, host in [('a.jar', 'cdn.modrinth.com'), ('b.jar', 'edge.forgecdn.net')]]
+        pins.append(dict(Folder='resourcepacks', Name='pastoral.zip', Url='https://cdn.modrinth.com/pastoral.zip'))
 
         def stage(root, package):
             self.assertTrue(package)
@@ -61,6 +62,8 @@ class DistributionTests(unittest.TestCase):
             put(root, 'client/mods/b.jar', b'shared')
             put(root, 'server/mods/b.jar', b'shared')
             put(root, 'client/mods/local.jar', b'local')
+            put(root, 'client/resourcepacks/pastoral.zip', b'downloaded')
+            put(root, 'client/resourcepacks/pastoral-compat.zip', b'local pack')
             put(root, 'server/mods/server.jar', b'server')
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -72,12 +75,14 @@ class DistributionTests(unittest.TestCase):
             with ZipFile(output) as archive:
                 index = json.loads(archive.read('modrinth.index.json'))
                 downloads = {item['path']: item for item in index['files']}
-                self.assertEqual(set(downloads), {'mods/a.jar', 'mods/b.jar'})
+                self.assertEqual(set(downloads), {'mods/a.jar', 'mods/b.jar', 'resourcepacks/pastoral.zip'})
                 for pin in pins:
-                    self.assertEqual(downloads['mods/' + pin['Name']]['downloads'], [pin['Url']])
+                    self.assertEqual(downloads[pin['Folder'] + '/' + pin['Name']]['downloads'], [pin['Url']])
+                self.assertEqual(downloads['resourcepacks/pastoral.zip']['env']['server'], 'unsupported')
                 self.assertEqual(downloads['mods/a.jar']['env']['server'], 'unsupported')
                 self.assertEqual(downloads['mods/b.jar']['env']['server'], 'required')
                 self.assertEqual(set(archive.namelist()), {'modrinth.index.json',
+                                 'client-overrides/resourcepacks/pastoral-compat.zip',
                                  'client-overrides/mods/local.jar', 'server-overrides/mods/server.jar'})
 
     def test_play_profiles(self):

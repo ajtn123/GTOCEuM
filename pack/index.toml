@@ -907,7 +907,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "f6772276ad6390abc0fb6468ed058f866cc87d7ab99d647e66c6bc0ab4a94887"
+hash = "0d330ea5433d7a2fabfbebc5d32da0b03cd8b462ec7357394ea0a1f848b08a1e"
 preserve = true
 
 [[files]]

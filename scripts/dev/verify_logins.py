@@ -213,8 +213,9 @@ def main():
                         raise RuntimeError(f'Unexpected Iris error in {output}: {line[:240]}')
             if 'Caught error loading resourcepacks' in text:
                 raise RuntimeError(f'Resource pack loading failed in {output}')
-            if f'file/{pastoral}' not in text:
-                raise RuntimeError(f'Missing Pastoral pack in {output}')
+            for resource in (pastoral, 'pastoral-compat.zip'):
+                if f'file/{resource}' not in text:
+                    raise RuntimeError(f'Missing {resource} in {output}')
             if 'Cannot prepare CozyUI Modern' in text or 'Invalid CozyUI Modern SVG' in text:
                 raise RuntimeError(f'CozyUI Modern failed to draw its art in {output}')
             for line in text.splitlines():
