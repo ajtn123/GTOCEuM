@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/wreath",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 9096810
-      }
-    ]
+    "model": "gtoceum_core:item/wreath"
   }
 }

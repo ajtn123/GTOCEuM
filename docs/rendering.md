@@ -12,6 +12,19 @@ Run `./scripts/build-pastoral-compat.ps1` to create `local/dev/pastoral-compat.z
 
 The companion ships with its [credits](../resources/pastoral-compat/NOTICE.md) and [CC BY-NC-SA 4.0 license](../resources/pastoral-compat/LICENSE). These terms also apply to its drawing code.
 
+## Where the artwork lives
+
+The mod that owns a block or item supplies its default artwork. Disabling Pastoral leaves the industrial parts, machine faces and Source jars intact.
+
+| Owner | Contents | How to rebuild |
+| --- | --- | --- |
+| [Ars Nouveau pack fork](../mods/ars-nouveau/tools/large-source-jar.mjs) | Large Source Jar texture, blockstate, stack sections and inventory model. The regular Source Jar keeps its Ars artwork. | In `mods/ars-nouveau`, run `node tools/large-source-jar.mjs`. |
+| [GregTech pack fork](../mods/gregtech-modern/tools/gto-sprites.mjs) | 21 textures for filters, controller covers, buttons, infinite spray can and four nano saber tiers, plus four animation files. | In `mods/gregtech-modern`, run `node tools/gto-sprites.mjs`. Append `--check` to verify without writing. |
+| [Core](../core/src/artwork/java/dev/gtoceum/artwork/) | The pack's inventory sprites, Laureril jar bands, industrial blocks, machine faces and their glow layers. | In `core`, run `./gradlew checkArtwork` with JDK 25. |
+| [Pastoral Compat](../resources/pastoral-compat/) | Optional terrain and vegetation overrides. | Build the companion separately as described above. |
+
+The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glass and lid. Stacking replaces the intervening lid and base with glass and one joining band. The Source renderer still fills the column from the bottom. The Laureril variant reuses the same sections and adds [clamps](../core/src/main/resources/assets/gtoceum_core/models/block/large_laureril_jar_bands.json). Both [inventory layers](../core/src/main/resources/assets/gtoceum_core/items/large_laureril_source_jar.json) use three-quarter scale about the centre of the unit.
+
 ## What the player sees
 
 | Family | Appearance |
@@ -21,7 +34,9 @@ The companion ships with its [credits](../resources/pastoral-compat/NOTICE.md) a
 | Cosmic material | Eleven forms use a material-colored silhouette and a star field. The secondary tint leaves the stars visible. |
 | Active breeder rods, particle sources and excited targets | Green segmented halos. Hexagonal, square and diamond frames distinguish the three targets. Only the payload takes the isotope color, so the metal frame stays visible even on dark rods. Unexcited targets and depleted rods keep the unlit icon. |
 | Other endgame materials, Microcosm and Atomic Archives | Animated rims behind the normal item model. The current pack applies shared rim models to 191 items, including the active nuclear forms. |
-| Industrial parts, covers, casings, machine faces and fluids | Original drawings shared by family, native GT material shapes and a few vanilla parent models. Some machines share icons or a casing model. Custom moving parts and individual art can be improved separately. |
+| Industrial parts, tools, drones and samples | Original silhouettes. Rod count shows the bundle size and a diagonal stripe marks spent fuel. Stacked boards show the industrial component size. Essence colors still depend on the stored affix or enchantment. |
+| Casings, panels and coils | The 425 textures include 33 cutouts and 49 glow layers. Each glow layer follows the face beneath it, including gaps for fasteners. |
+| Machine faces | 61 shared sets, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
 
 ## Machine effects
 
@@ -54,9 +69,15 @@ The [item converter](../scripts/core-port/port_items.py) owns the item definitio
 
 The [Gradle artwork task](../core/gradle/artwork.gradle) runs [Artwork](../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) and [Effects](../core/src/artwork/java/dev/gtoceum/artwork/Effects.java) in a separate build source set. `processResources` adds the generated ZIP contents to the mod. A checked-in PNG under `core/src/main/resources/assets/gtoceum_core/textures/` takes precedence at build time. Add the matching `.png.mcmeta` alongside a hand-authored animation. Player resource packs can still override either file.
 
-The current build produces 2,981 sprites. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
+The current build produces 3,103 sprites. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
+
+[Workshop](../core/src/artwork/java/dev/gtoceum/artwork/Workshop.java), [Materials](../core/src/artwork/java/dev/gtoceum/artwork/Materials.java), [Optics](../core/src/artwork/java/dev/gtoceum/artwork/Optics.java), [Specimens](../core/src/artwork/java/dev/gtoceum/artwork/Specimens.java) and [Relics](../core/src/artwork/java/dev/gtoceum/artwork/Relics.java) draw the new item families. Add a drawing when a new item has no matching family. [MachineFaces](../core/src/artwork/java/dev/gtoceum/artwork/MachineFaces.java) draws the sided overlays and voltage markings. [IndustrialBlocks](../core/src/artwork/java/dev/gtoceum/artwork/IndustrialBlocks.java) draws the underlying surfaces.
 
 ## Verification
+
+The headless [artwork check](../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) reads the generated PNGs, checks dimensions, empty drawings, duplicate pixels, the opening for GregTech's generator ports and the alignment of glow masks. It skips the arcade's shared backplates, isotope tint layers and animated effects. To run with a warm cache and a single worker, use `./gradlew --offline --max-workers=1 checkArtwork` in `core`.
+
+For a client check with world rendering and resource reloads, follow the steps below.
 
 1. Run `./dev.ps1 verify-pack` to stage the current forks. Run `./dev.ps1 verify-logins --1080p` for two real clients with Pastoral, CozyUI Modern, Sodium and ModernFix.
 2. To include Iris, add `--shader path/to/pack.zip` with a local shader ZIP whose root contains `shaders/`. Only GridEast receives the ZIP and enables its defaults. GridWest stays unshaded. The fixture uses a low frame cap and short view distance. Use a separate instance for FPS measurements.

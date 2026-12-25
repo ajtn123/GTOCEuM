@@ -1,7 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/ender_pearl",
-    "tints": [{ "type": "minecraft:constant", "value": -5979393 }]
+    "model": "gtoceum_core:item/frozen_pearl"
   }
 }

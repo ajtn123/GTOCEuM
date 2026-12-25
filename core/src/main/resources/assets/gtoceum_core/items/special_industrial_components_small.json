@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/special_industrial_components_small",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 15139055
-      }
-    ]
+    "model": "gtoceum_core:item/special_industrial_components_small"
   }
 }

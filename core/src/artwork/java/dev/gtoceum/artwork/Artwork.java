@@ -81,8 +81,11 @@ public final class Artwork {
             if (key.startsWith("item/isotopes/")) art.isotope(key.substring("item/isotopes/".length()));
             else if (key.startsWith("item/")) art.part(key.substring(5));
             else if (key.startsWith("block/basin/")) art.basin(key.substring(12));
-            else if (key.contains("/overlay_")) art.overlay(key);
-            else art.panel(key);
+            else if (key.contains("/overlay_")) MachineFaces.draw(key, art.g);
+            else if (key.startsWith("block/fluid/") || key.startsWith("block/fluids/")) art.grain(key, true);
+            else if (key.startsWith("block/stone/") || key.startsWith("block/sand/") || key.endsWith("_obsidian")
+                    || key.equals("block/polished_andesite") || key.equals("block/star_stone")) art.grain(key, false);
+            else IndustrialBlocks.draw(key, art.g);
         } finally {
             art.g.dispose();
         }
@@ -200,71 +203,33 @@ public final class Artwork {
         }
     }
 
-    private void panel(String key) {
-        boolean bloom = key.endsWith("_bloom") || key.endsWith("_emissive") || key.endsWith("_glow");
-        String base = key.replaceFirst("_(bloom|emissive|glow|active)$", "");
-        int accent = accent(base.replaceFirst("_(still|flowing|flow)$", ""));
-        int skin = blend(STEEL, accent, .32);
-        if (base.contains("glass") || base.contains("transparent")) {
-            for (int edge : new int[]{0, 30}) {
-                box(skin, edge, 0, 2, 32);
-                box(skin, 0, edge, 32, 2);
-            }
-            for (int i = 0; i < 5; i++) {
-                box(LIGHT, i + 4, 9 - i, 2, 1);
-                box(blend(LIGHT, skin, .4), i + 23, 27 - i, 2, 1);
-            }
-            return;
-        }
-        if (base.contains("/stone/") || base.contains("/sand/") || base.contains("/fluid/") || base.contains("/fluids/")) {
-            boolean fluid = base.contains("/fluid/") || base.contains("/fluids/");
-            int color = fluid ? accent : blend(0x948679, accent, .25);
-            int seed = base.hashCode();
-            for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) {
-                int grain = mix(seed + x + y * 41);
-                double wave = fluid ? sin(TAU * y / 16 + sin(TAU * x / 32)) : 0;
-                double value = wave * .13 + ((grain & 31) - 16) * .008;
-                box(blend(color, value > 0 ? LIGHT : DARK, abs(value)), x, y, 1, 1);
-            }
-            return;
-        }
-        boolean coil = base.contains("coil");
-        if (!bloom) {
-            frame(0, 0, 32, 32, skin);
-            for (int x : new int[]{3, 26}) for (int y : new int[]{3, 26}) {
-                box(DARK, x, y, 3, 3);
-                box(STEEL, x, y, 2, 2);
-                box(LIGHT, x, y, 1, 1);
-            }
-            frame(5, 6, 22, 20, blend(skin, DARK, .27));
-            if (coil) {
-                for (int y = 8; y <= 22; y += 4) {
-                    box(DARK, 6, y, 20, 4);
-                    box(blend(0xc88347, accent, .25), 7, y, 18, 3);
-                    box(0xffdaa0, 8, y, 15, 1);
-                }
-            } else if (base.contains("vent") || base.contains("filter") || base.contains("cooling")) {
-                for (int y = 9; y <= 22; y += 3) {
-                    box(EDGE, 8, y, 16, 2);
-                    box(skin, 8, y + 2, 16, 1);
-                }
-            } else {
-                frame(9, 9, 14, 14, blend(skin, DARK, .64));
-                stamp(base, 12, 12, blend(skin, LIGHT, .38));
-            }
-        }
-        int signal = bloom ? blend(accent, 0xffffff, .48) : accent;
-        if (coil && bloom) {
-            for (int y = 9; y <= 22; y += 4) box(0xffc257, 7, y, 18, 2);
-        } else {
-            box(signal, 8, 3, 16, 1);
-            box(signal, 8, 28, 16, 1);
-            if (bloom) stamp(base, 12, 12, signal);
+    /** Fluids and Core's stone and sand surfaces when terrain packs are disabled. */
+    private void grain(String key, boolean fluid) {
+        int accent = accent(key.replaceFirst("_(still|flowing|flow)$", ""));
+        int color = fluid ? accent : switch (key) {
+            case "block/ender_obsidian" -> 0x224151;
+            case "block/reinforced_obsidian" -> 0x332f46;
+            case "block/infused_obsidian" -> 0x462f6a;
+            case "block/shining_obsidian" -> 0x693e59;
+            case "block/star_stone" -> 0xa39764;
+            case "block/polished_andesite" -> 0x8c8b89;
+            default -> blend(0x948679, accent, .25);
+        };
+        int seed = key.hashCode();
+        for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) {
+            int grain = mix(seed + x + y * 41);
+            double wave = fluid ? sin(TAU * y / 16 + sin(TAU * x / 32)) : 0;
+            double value = wave * .13 + ((grain & 31) - 16) * .008;
+            box(blend(color, value > 0 ? LIGHT : DARK, abs(value)), x, y, 1, 1);
         }
     }
 
     /** Pale stone with metal bands. Dyes multiply these colors, so they stay light. */
     private void basin(String id) {
+        if (id.equals("laureril_jar_bands")) {
+            jarBands();
+            return;
+        }
         for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) {
             int grain = mix(x / 2 + y / 2 * 97 + 1709) & 31;
             box(blend(0xd3cfc3, grain > 15 ? 0xf2efe6 : 0xa9a498, abs(grain - 16) / 30.0), x, y, 1, 1);
@@ -281,6 +246,31 @@ public final class Artwork {
         }
     }
 
+    /** A four-texel belt at the top, with separate side and cap regions for the clasps. */
+    private void jarBands() {
+        int brass = 0xb38856, gold = 0xffe7ac, shadow = 0x543749;
+        box(brass, 0, 0, 32, 32);
+        box(0xfff5cb, 0, 0, 32, 1);
+        box(gold, 0, 1, 32, 1);
+        box(shadow, 0, 3, 32, 1);
+        for (int x : new int[]{4, 14, 24}) {
+            box(shadow, x, 0, 4, 4);
+            box(gold, x, 0, 4, 1);
+            box(0x77dbdb, x + 1, 1, 2, 2);
+        }
+        for (int y : new int[]{6, 20}) {
+            int h = y == 6 ? 12 : 10;
+            box(shadow, 0, y, 10, h);
+            box(gold, 0, y, 10, 2);
+            box(brass, 1, y + 2, 8, h - 3);
+            box(gold, 1, y + 2, 1, h - 4);
+            int cy = y + h / 2;
+            polygon(0x463659, 1, cy, 5, y + 1, 9, cy, 5, y + h - 1);
+            polygon(0x359f9b, 2, cy, 5, y + 3, 8, cy, 5, y + h - 2);
+            box(0xb2fff2, 4, cy - 1, 2, 2);
+        }
+    }
+
     private void band(int metal, int y, int height) {
         box(blend(metal, DARK, .35), 0, y, 32, height);
         box(metal, 0, y + 1, 32, height - 2);
@@ -288,31 +278,10 @@ public final class Artwork {
         for (int x = 3; x < 32; x += 8) box(blend(metal, DARK, .3), x, y + height / 2, 2, 1);
     }
 
-    private void overlay(String key) {
-        String id = key.substring(0, key.lastIndexOf('/'));
-        int color = accent(id);
-        boolean front = key.contains("overlay_front");
-        boolean active = key.contains("_active");
-        boolean paused = key.contains("_paused");
-        boolean glow = key.endsWith("_emissive");
-        int lamp = active ? 0x68ffb4 : paused ? 0xffac4f : blend(color, DARK, .58);
-        if (!glow && front) {
-            frame(3, 3, 26, 26, STEEL);
-            frame(6, 6, 20, 15, DARK);
-            stamp(id, 12, 9, active ? color : blend(color, STEEL, .27));
-            box(DARK, 7, 23, 18, 3);
-            for (int x = 7; x < 18; x += 3) box(color, x, 23, 2, 2);
-        } else if (!glow) {
-            frame(6, 8, 20, 16, blend(STEEL, DARK, .32));
-            for (int y = 11; y < 22; y += 3) box(DARK, 9, y, 14, 2);
-        }
-        if (front) {
-            box(lamp, 20, 23, 4, 2);
-            if (active && glow) stamp(id, 12, 9, color);
-        } else box(lamp, 19, 9, 4, 1);
-    }
-
     private void part(String id) {
+        if (new Workshop(g).draw(id) || new Materials(g).draw(id) || new Optics(g).draw(id)
+                || new Specimens(g).draw(id) || new Relics(g).draw(id)) return;
+
         int color = accent(id);
         int dark = blend(DARK, color, .32);
         int bright = blend(color, LIGHT, .53);
@@ -419,13 +388,6 @@ public final class Artwork {
             box(bright, 21, 5, 3, 3);
             return;
         }
-        // Machined housings with a stamped part number. A silhouette and socket pattern distinguish related parts.
-        polygon(EDGE, 3, 10, 10, 3, 22, 3, 29, 10, 29, 22, 22, 29, 10, 29, 3, 22);
-        polygon(STEEL, 5, 11, 11, 5, 21, 5, 27, 11, 27, 21, 21, 27, 11, 27, 5, 21);
-        box(LIGHT, 11, 5, 10, 1);
-        frame(8, 8, 16, 16, dark);
-        stamp(id, 12, 12, bright);
-        box(color, 4, 13, 3, 6);
-        box(color, 25, 13, 3, 6);
+        throw new IllegalArgumentException("No item drawing for " + id);
     }
 }

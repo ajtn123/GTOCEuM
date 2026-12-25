@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/blasting_industrial_components_medium",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 16073492
-      }
-    ]
+    "model": "gtoceum_core:item/blasting_industrial_components_medium"
   }
 }

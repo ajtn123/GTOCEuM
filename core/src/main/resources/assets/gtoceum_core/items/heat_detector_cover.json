@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/comparator"
+    "model": "gtoceum_core:item/heat_detector_cover"
   }
 }

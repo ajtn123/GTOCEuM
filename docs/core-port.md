@@ -136,7 +136,7 @@ Not ported yet:
 | --- | --- | --- |
 | `MaterialPostInit` | Layered block icon sets, fiber extrusion temperatures and wire voltages | With the recipes that use them |
 | `MaterialType` | GTOCore's material classification, from its recipe generator | Step 5 |
-| Upstream art | Original GTO textures and bespoke shader models | Await asset clarification. The local build uses [original sprites and native animations](rendering.md). |
+| Upstream art | Original GTO textures and bespoke shader models | Use [original sprites and native animations](rendering.md) in the owning mod. |
 
 ### Parts of UEV to MAX machines
 
@@ -174,7 +174,7 @@ The optical data stick uses GregTech's data stick texture. Core adds a radioacti
 
 ## Items
 
-`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 682 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
+`scripts/core-port/port_items.py` ports GTOCore's `GTOItems`. It covers 687 items, including the data disc, optical data stick, crafting components, circuits (with GTOCore's tiered universal, suprachronal and magneto resonatic sets, in GregTech's circuit tags), vein essences, algae, coins and the like. They register under `gtoceum_core` through `CoreItems`, which replaces GTOLib's item helpers, and appear in the core's item tab.
 
 GTOCore's generated resources hold what GTOLib's helpers produced. The script and `gen_lang.py` take from them:
 - names and summary tooltips, from the language files;
@@ -602,7 +602,7 @@ Run the world data scanner at the destination. Vanilla dimensions use their loca
 - The heat exchanger returns cooled alloy and one steam grade. After 800 continuous ticks it upgrades steam to high-pressure steam or high-pressure steam to supercritical steam. A missing water supply stalls the recipe.
 - The magnetic fluid generator limits plasma parallelism by laser and glass tier. Its accelerator increases parallelism and fuel duration. The Artificial Star accepts a laser output or a wireless interface with a finite local buffer. The ME grid applies port and storage limits.
 - Both reactor controllers use GregTech fluid transfers. Blocked cooling outputs preserve the input. Excess damage shuts down the controller. This port omits destructive meltdowns.
-- A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. For portable maintenance, use a charged drone in hand to deploy it and use it again to recall it. The carried drone scans one loaded chunk per tick within 32, 96 or 288 blocks. Both modes charge for completed service only. Dispatch is simulated on the server. Drone items use temporary vanilla icons.
+- A charged HV, EV or IV maintenance drone in an appropriate drone hatch services loaded same-team maintenance hatches and moves muffler contents to a free output bus. Ranges are 64, 256 and 512 blocks. For portable maintenance, use a charged drone in hand to deploy it and use it again to recall it. The carried drone scans one loaded chunk per tick within 32, 96 or 288 blocks. Both modes charge for completed service only. Dispatch is simulated on the server. The [three drone icons](rendering.md) show paired rotors, a camera and a tier marking.
 
 The Infinite Intake Hatch collects 8,000 mB of the dimension’s gas collector fluid each second when its face is open and the hatch is enabled. The Air Vent is both a crafting component and a cover for a fluid input. It collects up to 200 mB of the local gas every 20 ticks. A blocked face, a missing gas collector recipe or a full tank stops intake. The `gto_utility_covers` test checks blocked, open and removed vents.
 
@@ -724,11 +724,11 @@ The drawing tower accepts 16 to 96 drawing layers. A hotter coil and taller draw
 
 ### Industrial components
 
-The compressor takes 64 AE2 matter balls, 64 AE2 singularities or 64 neutron piles to make one small standard, extended or special component respectively. Five small components make one medium component. Five medium components make one large component. Upstream calls the standard recipe IDs `blasting_industrial_components_*` despite their standard output. The separate blasting family has no compressor chain in the reference. The four families use tinted vanilla icons pending asset clearance.
+The compressor takes 64 AE2 matter balls, 64 AE2 singularities or 64 neutron piles to make one small standard, extended or special component respectively. Five small components make one medium component. Five medium components make one large component. Upstream calls the standard recipe IDs `blasting_industrial_components_*` despite their standard output. The separate blasting family has no compressor chain in the reference. The four families use [distinct board designs](rendering.md), with one, two or three boards to mark the size.
 
 ### Plasma forging and batteries
 
-The forge produces the Infinity Catalyst from contained exotic matter, essentia matter, infinity and high-energy quark-gluon plasma. An autoclave consumes the catalyst with 1,000 mB of spacetime to make the Spacetime Catalyst. The forge reuses that catalyst to produce Spacetime Continuum. The Infinity Catalyst and Infinity Singularity use temporary vanilla icons.
+The forge produces the Infinity Catalyst from contained exotic matter, essentia matter, infinity and high-energy quark-gluon plasma. An autoclave consumes the catalyst with 1,000 mB of spacetime to make the Spacetime Catalyst. The forge reuses that catalyst to produce Spacetime Continuum. Core draws the Infinity Catalyst as an animated sprite and the Infinity Singularity with its own static core and rim.
 
 The UHV and UEV fusion computers use the normal GregTech ring with MK IV and MK V casings and their matching coils. Sixteen input hatches give 1.28 and 2.56 billion EU of startup capacity. `gto_high_fusion` forms both rings, rejects a one-EU shortfall, checks the tier boundary and verifies that a hot ring pays the startup cost once. Taranium-rich helium plasma requires 1.2 billion EU and Infinity requires 2.1 billion.
 

@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/reinforced_echo_shard",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 9685759
-      }
-    ]
+    "model": "gtoceum_core:item/reinforced_echo_shard"
   }
 }

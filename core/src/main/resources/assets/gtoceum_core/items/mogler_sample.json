@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/hoglin_spawn_egg"
+    "model": "gtoceum_core:item/mogler_sample"
   }
 }

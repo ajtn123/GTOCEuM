@@ -13,7 +13,7 @@ The normal preset uses GregTech Modern, AE2 and the installed space mods alongsi
 | Heat Interface | Assemble two steel plates with circuit 17. Attach one to a machine and connect its face to the thermal network. | The machine checks the contact temperature for heat conditions. The port shares the source’s transfer budget, loses heat while idle and retains its heat on disk. An interface is also needed for the basic heat hatch. |
 | Heat Detector | Assemble two steel plates and red alloy dust with circuit 18. Place on a thermal machine, heat hatch or machine with an interface. | Emits a strength of 0–15. A screwdriver inverts the signal. A disabled detector emits zero. |
 
-Run `./dev.ps1 verify-core gto_utility_covers` to exercise the live network, machine recipe condition, directional signal, blocked intake, filtered transfer and canceled harvest. The temporary icons use existing Minecraft and GregTech models. The [machine coverage review](machine-coverage.md) describes charger covers, permanent upgrades, power amplifiers and monitoring tools.
+Run `./dev.ps1 verify-core gto_utility_covers` to exercise the live network, machine recipe condition, directional signal, blocked intake, filtered transfer and canceled harvest. [Core draws](rendering.md) the five field tool and cover icons. The Steam Pump uses GregTech's LV electric pump model. The [machine coverage review](machine-coverage.md) describes charger covers, permanent upgrades, power amplifiers and monitoring tools.
 
 ## Equipment and special blocks
 

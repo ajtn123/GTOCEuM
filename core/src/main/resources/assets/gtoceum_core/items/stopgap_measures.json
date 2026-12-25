@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/stopgap_measures",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 5626367
-      }
-    ]
+    "model": "gtoceum_core:item/stopgap_measures"
   }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/cookie",
+    "layer0": "gtoceum_core:item/magnetized_mana_cookie",
     "layer1": "gtceu:item/material_sets/magnetic/magnetic_overlay"
   }
 }

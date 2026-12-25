@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/echo_shard"
+    "model": "gtoceum_core:item/tesseract_target_marker"
   }
 }

@@ -372,10 +372,10 @@ def resources(ids, tags):
                  {'parent': f'{NS}:item/isotopes/{name}'})
         out.json(models / 'isotopes' / f'{name}.json', {'parent': 'minecraft:item/generated',
                  'textures': {'layer0': f'{NS}:item/isotopes/{name}', 'layer1': f'{NS}:item/isotopes/{name}_frame'}})
-    # Keep established icons for utilities with a direct vanilla or GT equivalent.
-    utilities = {'air_vent': 'minecraft:block/iron_trapdoor_bottom', 'steam_pump': 'gtceu:item/lv_electric_pump',
-                 'heat_interface': 'minecraft:item/copper_ingot', 'heat_detector_cover': 'minecraft:item/comparator',
-                 'grass_harvester': 'minecraft:item/iron_hoe', 'cover_inspector': 'minecraft:item/spyglass'}
+    # These use Core's own palette and geometry. The cookie keeps GT's second, magnetic layer.
+    artwork = {'air_vent', 'heat_interface', 'heat_detector_cover', 'grass_harvester', 'cover_inspector',
+               'hv_drone', 'ev_drone', 'iv_drone', 'drone_ultimate_battery', 'tier_0_heart', 'data_disc',
+               'wreath', 'stopgap_measures', 'magnetized_mana_cookie', 'reinforced_echo_shard'}
     for item_id in ids:
         if item_id.startswith('heat_insulation_'):
             slot = item_id.removeprefix('heat_insulation_')
@@ -383,9 +383,9 @@ def resources(ids, tags):
             out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model',
                      'model': f'gtceu:item/hazmat_{icon}', 'tints': [{'type': 'minecraft:constant', 'value': 0x8C6614}]}})
             continue
-        if item_id in utilities:
-            icon = utilities[item_id]
-            out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': icon}})
+        if item_id == 'steam_pump':
+            out.json(definitions / f'{item_id}.json',
+                     {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/lv_electric_pump'}})
             continue
         if item_id == 'wireless_charger_cover':
             out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': 'gtceu:item/mv_voltage_coil'}})
@@ -397,33 +397,15 @@ def resources(ids, tags):
                 icon = 'ae2:item/' + ('speed_card' if item_id.startswith('speed') else 'energy_card')
             out.json(definitions / f'{item_id}.json', {'model': {'type': 'minecraft:model', 'model': icon}})
             continue
-        if item_id == 'reinforced_echo_shard' or item_id in (
+        if item_id in (
                 'ulv_robot_arm', 'ulv_electric_pump', 'ulv_fluid_regulator', 'ulv_conveyor_module',
                 'ulv_electric_motor', 'ulv_electric_piston'):
-            echo = item_id == 'reinforced_echo_shard'
-            texture = 'minecraft:item/echo_shard' if echo else 'gtceu:item/' + item_id[1:]
             out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
-                     'textures': {'layer0': texture}})
+                     'textures': {'layer0': 'gtceu:item/' + item_id[1:]}})
             out.json(definitions / f'{item_id}.json',
                      {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
-                                'tints': [{'type': 'minecraft:constant', 'value': 0x93CAFF if echo else 0xA3A3A3}]}})
+                                'tints': [{'type': 'minecraft:constant', 'value': 0xA3A3A3}]}})
             continue
-        # Reuse vanilla models until the upstream hand-made textures are cleared for distribution.
-        icons = {'wreath': ('vine', 0x8ACE6A), 'stopgap_measures': ('nether_star', 0x55D9FF),
-                 'magnetized_mana_cookie': ('cookie', 0x80B4FF)}
-        if item_id in icons:
-            icon, tint = icons[item_id]
-            texture = 'block/vine' if icon == 'vine' else f'item/{icon}'
-            layers = {'layer0': 'minecraft:' + texture}
-            if item_id == 'magnetized_mana_cookie':
-                layers['layer1'] = 'gtceu:item/material_sets/magnetic/magnetic_overlay'
-            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated', 'textures': layers})
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
-                                'tints': [{'type': 'minecraft:constant', 'value': tint}]}})
-            continue
-        drone_icons = {'hv_drone': 'iron_horse_armor', 'ev_drone': 'golden_horse_armor',
-                       'iv_drone': 'diamond_horse_armor', 'drone_ultimate_battery': 'redstone'}
         if item_id.endswith('_kinetic_rotor'):
             tint = {'wood': 0xB88354, 'iron': 0xEEEEEE, 'steel': 0x95B1C5, 'carbon': 0x555565}[item_id.split('_')[0]]
             out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
@@ -432,45 +414,19 @@ def resources(ids, tags):
                      {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
                                 'tints': [{'type': 'minecraft:constant', 'value': tint}]}})
             continue
-        if item_id in drone_icons:
-            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
-                     'textures': {'layer0': f'minecraft:item/{drone_icons[item_id]}'}})
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
-            continue
-        if item_id in effects:
-            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
-                     'textures': {'layer0': f'{NS}:item/effects/{item_id}'}})
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
-            continue
-        if '_industrial_components_' in item_id:
-            kind, size = item_id.split('_industrial_components_')
-            tint = {'standard': 0x66fd3c, 'extended': 0x3844f4, 'special': 0xe700ef, 'blasting': 0xf54314}[kind]
-            icon = {'small': 'iron_nugget', 'medium': 'iron_ingot', 'large': 'iron_block'}[size]
-            texture = 'block' if size == 'large' else 'item'
-            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
-                     'textures': {'layer0': f'minecraft:{texture}/{icon}'}})
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}',
-                                'tints': [{'type': 'minecraft:constant', 'value': tint}]}})
-            continue
         model = GTO_GENERATED / 'assets/gtocore/models/item' / f'{item_id}.json'
-        if not model.exists():
-            # No upstream hand-authored model or art is needed for a local inventory sprite.
-            out.json(models / f'{item_id}.json', {'parent': 'minecraft:item/generated',
-                     'textures': {'layer0': f'{NS}:item/{item_id}'}})
-            out.json(definitions / f'{item_id}.json',
-                     {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
-            continue
-        text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
-        if item_id == 'tier_0_heart':
-            text = text.replace(f'{NS}:item/organ/part/heart/tier0', 'minecraft:item/heart_of_the_sea')
-        if item_id == 'optical_data_stick':
-            text = text.replace(f'{NS}:item/optical_data_stick', 'gtceu:item/data_stick')
-        if item_id == 'data_disc':
-            text = text.replace(f'{NS}:item/data_disc', 'minecraft:item/music_disc_wait')
-        out.json(models / f'{item_id}.json', json.loads(text))
+        if item_id in artwork or item_id in effects or '_industrial_components_' in item_id or not model.exists():
+            sprite = f'effects/{item_id}' if item_id in effects else item_id
+            layers = {'layer0': f'{NS}:item/{sprite}'}
+            if item_id == 'magnetized_mana_cookie':
+                layers['layer1'] = 'gtceu:item/material_sets/magnetic/magnetic_overlay'
+            parent = 'minecraft:item/handheld' if item_id == 'grass_harvester' else 'minecraft:item/generated'
+            out.json(models / f'{item_id}.json', {'parent': parent, 'textures': layers})
+        else:
+            text = model.read_text(encoding='utf-8').replace('"gtocore:', f'"{NS}:')
+            if item_id == 'optical_data_stick':
+                text = text.replace(f'{NS}:item/optical_data_stick', 'gtceu:item/data_stick')
+            out.json(models / f'{item_id}.json', json.loads(text))
         out.json(definitions / f'{item_id}.json',
                    {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{item_id}'}})
 

@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gtoceum_core:item/magnetized_mana_cookie",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 8434943
-      }
-    ]
+    "model": "gtoceum_core:item/magnetized_mana_cookie"
   }
 }

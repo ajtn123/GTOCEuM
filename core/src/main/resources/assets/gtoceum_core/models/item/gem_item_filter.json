@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gtceu:item/item_filter",
-    "layer1": "minecraft:item/amethyst_shard"
+    "layer0": "gtoceum_core:item/gem_item_filter"
   }
 }

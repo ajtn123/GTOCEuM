@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/piglin_brute_spawn_egg"
+    "model": "gtoceum_core:item/pygro_brute_sample"
   }
 }

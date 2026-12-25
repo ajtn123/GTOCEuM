@@ -45,3 +45,14 @@ tasks.named('processResources', ProcessResources) {
     dependsOn artworkTask
     from(sprites.map { zipTree(it) })
 }
+
+tasks.register('checkArtwork', JavaExec) {
+    group = 'verification'
+    description = 'Check inventory sprites, glow alignment and generator port openings without launching Minecraft.'
+    dependsOn artworkTask
+    classpath = sourceSets.artwork.runtimeClasspath
+    mainClass = 'dev.gtoceum.artwork.CheckArtwork'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    jvmArgs '-Djava.awt.headless=true'
+    args sprites.get().asFile.absolutePath, file('src/main/resources').absolutePath
+}
