@@ -37,8 +37,8 @@ file = "config/ftblibrary-client.json5"
 hash = "98eb6603ac848ab610b31332827ff865d9bf057fe2f24e3c17ba4d51e87593ec"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/greytech.json5"
-hash = "7227ba6d7406970886915cc42f1c7ea4ff27b6660e56120fd7db9f0dae5e876a"
+file = "config/ftbquests/quests/chapters/gregtech.json5"
+hash = "65941449203396b10ce2ac2edab7434c44f56f2e68d3c7cce562de84cf914746"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/magic_1.json5"
@@ -113,8 +113,8 @@ file = "config/ftbquests/quests/data.json5"
 hash = "6af11f605a314572bbf0d3f9cfcfc3acca74ae3e1da931c45296281306bc8ae9"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/greytech.json5"
-hash = "e2009e3b0f869211d785dd34bf23804e924c157f7d85131b2f66a5678b73935b"
+file = "config/ftbquests/quests/lang/en_us/gregtech.json5"
+hash = "eb89b378a989d0439fbe9f02f5724995d7c4f9b2a09a82007e9bddabb26dfa70"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/magic_1.json5"
@@ -185,8 +185,8 @@ file = "config/ftbquests/quests/lang/en_us/tech_9.json5"
 hash = "c96a994a5b1d4c628abf1de2d4f2a1301b33fd67991fce9ed5899cc3b5bfa65c"
 
 [[files]]
-file = "config/ftbquests/quests/lang/zh_cn/greytech.json5"
-hash = "b2668276e6c6df872c10430a3b1a799d43fce85f5455bc8e9d1e5976100c6d89"
+file = "config/ftbquests/quests/lang/zh_cn/gregtech.json5"
+hash = "c9af8948b173ec33517bf30c4a419efa6d24085dd4c106c605f8d69c6f982464"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/magic_1.json5"

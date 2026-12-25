@@ -1,6 +1,6 @@
 # Quest integrations
 
-The [GreyTech chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
+The [GregTech chapter](../pack/config/ftbquests/quests/chapters/gregtech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
 
 Fifteen tech chapters with 442 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
 
@@ -51,7 +51,7 @@ Every chapter, quest, task and reward has its own ID of ten zeros and six hexade
 
 | Digit | Meaning | Values |
 | --- | --- | --- |
-| 1 | Line | `A` Tech, `B` Magic, `C` GreyTech |
+| 1 | Line | `A` Tech, `B` Magic, `C` GregTech |
 | 2 | Chapter in the line | `1` to `F`, so Tech I is `A1` and Tech XV is `AF` |
 | 3 | Type | `0` chapter, `1` quest, `2` task, `3` reward |
 | 4 to 6 | Number | Hexadecimal, from `001`. The chapter itself has `000`. |
@@ -74,6 +74,6 @@ When a player claims an item reward during death, FTB still checks eligibility, 
 
 ## Checks
 
-- Run `./dev.ps1 verify-pack --reuse gto_recipes` to check the GreyTech links, the items and both translations of the tech and magic chapters, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
+- Run `./dev.ps1 verify-pack --reuse gto_recipes` to check the GregTech links, the items and both translations of the tech and magic chapters, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
 - Run `./dev.ps1 verify-logins --1080p` to exercise two independent teams, a gated exchange, JEI lookup, changes in membership and one-time reward delivery through both respawn modes.
 - Run `./dev.ps1 verify-space --reuse --restore-backup` to reopen the saved timers and pending items on disk and in a scheduled FTB archive.

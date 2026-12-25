@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 
 quests:
-  greytech:
-    title: GreyTech™ 随身装备
+  gregtech:
+    title: GregTech™ 随身装备
     C11001:
       quest_desc:
         - 首次获得工作台时会配发合成终端和物品元件。打开终端，右侧的五个插槽可安装便携式物品或流体元件。

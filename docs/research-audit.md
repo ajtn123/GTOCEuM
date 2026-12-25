@@ -31,4 +31,4 @@ MK IV and V crystal components use the exotic and cosmic circuit-board families 
 
 Select the Research technology task in the editor and choose a node. The saved task uses `{"type":"gtoceum_core:research","node":"data_base"}`. The server checks the quest team’s research when players log in and every 20 ticks. Unknown or absent node IDs stay locked. Clicking a valid task opens that technology in the research tree.
 
-The first chapter uses the Data Access Hatch discovery and links the five portable cell advancements. Its texts are in `localization/mit/<language>/quests/greytech.yaml`. The task reads shared research without awarding extra points, granting the technology or spending a player’s crystal.
+The first chapter uses the Data Access Hatch discovery and links the five portable cell advancements. Its texts are in `localization/mit/<language>/quests/gregtech.yaml`. The task reads shared research without awarding extra points, granting the technology or spending a player’s crystal.

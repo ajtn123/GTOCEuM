@@ -58,7 +58,7 @@ public final class CoreAE {
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GtoceumCore.ID);
 
-    public static final Supplier<IssueTerminal> ISSUE_TERMINAL = ITEMS.registerItem("greytech_terminal",
+    public static final Supplier<IssueTerminal> ISSUE_TERMINAL = ITEMS.registerItem("gregtech_terminal",
             p -> new IssueTerminal(p.stacksTo(1)));
     public static final Supplier<PartItem<ExchangeStorageMonitor>> MONITOR = ITEMS.registerItem("exchange_storage_monitor",
             p -> new PartItem<>(p, ExchangeStorageMonitor.class, ExchangeStorageMonitor::new));

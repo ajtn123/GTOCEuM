@@ -1,10 +1,10 @@
-# GreyTech™ standard issue equipment
+# GregTech™ standard issue equipment
 
 ## Decision and current state
 
-The pack uses AE2 portable cells for personal storage. Five personal advancements issue starter equipment. The built-in AE2 data pack contains the [advancements](../core/src/main/resources/ae_progression/data/gtoceum_core/advancement/issue) and their loot tables. The [GreyTech chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) follows these advancements. The chapter has no item rewards of its own, so each player receives one copy per milestone.
+The pack uses AE2 portable cells for personal storage. Five personal advancements issue starter equipment. The built-in AE2 data pack contains the [advancements](../core/src/main/resources/ae_progression/data/gtoceum_core/advancement/issue) and their loot tables. The [GregTech chapter](../pack/config/ftbquests/quests/chapters/gregtech.json5) follows these advancements. The chapter has no item rewards of its own, so each player receives one copy per milestone.
 
-Upstream [Stone Age progression](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/StoneageChapter.java#L191) grants a personal backpack after the workbench and four leather. The [backpack chapter](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/BackpackChapter.java) emphasizes carrying construction materials. Preserve those benefits through equipment issued to each player. The GreyTech™ name follows the corporate theme of the upstream [Palm-Sized Bank](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/common/data/translation/GTOItemTooltips.java#L145).
+Upstream [Stone Age progression](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/StoneageChapter.java#L191) grants a personal backpack after the workbench and four leather. The [backpack chapter](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/data/quest/chapter/BackpackChapter.java) emphasizes carrying construction materials. Preserve those benefits through equipment issued to each player. The GregTech™ name follows the corporate theme of the upstream [Palm-Sized Bank](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/a5e871ef/src/main/java/com/gtocore/common/data/translation/GTOItemTooltips.java#L145).
 
 ## Personal rewards
 
@@ -28,7 +28,7 @@ Both issued and powered portable item and fluid cells fit. Powered transfers dra
 
 ## Standard issue cells
 
-The two GreyTech™ models use AE2’s 1K housing with an orange screen. Both have 512 usable bytes with an overhead of 8 bytes per type. The item cell stores up to 54 distinct types. The fluid cell stores up to 18. The internal supply powers only the local terminal and transfers. These cells have no upgrade slots, no registered charging capability and no disassembly recipe.
+The two GregTech™ models use AE2’s 1K housing with an orange screen. Both have 512 usable bytes with an overhead of 8 bytes per type. The item cell stores up to 54 distinct types. The fluid cell stores up to 18. The internal supply powers only the local terminal and transfers. These cells have no upgrade slots, no registered charging capability and no disassembly recipe.
 
 Use the cell in hand or bind AE2’s portable item and fluid hotkeys. The cells also use AE2’s Curios tag. Each shortcut tries registered cell types from highest tier down to standard issue. For matching cells of the same type the first equipped Curios stack takes precedence, then the first inventory stack. There is no lost-equipment reissue policy yet.
 

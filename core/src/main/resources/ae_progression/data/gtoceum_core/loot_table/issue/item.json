@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:greytech_item_cell"
+          "name": "ae2:gregtech_item_cell"
         }
       ]
     }

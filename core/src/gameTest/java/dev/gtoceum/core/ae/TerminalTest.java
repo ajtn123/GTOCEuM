@@ -30,7 +30,7 @@ final class TerminalTest {
     private static final BlockPos POS = new BlockPos(3, 4, 10);
 
     static void check(GameTestHelper h) {
-        var player = FakePlayerFactory.get(h.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "GreyTech"));
+        var player = FakePlayerFactory.get(h.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "GregTech"));
         var inv = player.getInventory();
         var item = CoreAE.ISSUE_TERMINAL.get();
         var terminal = new ItemStack(item);

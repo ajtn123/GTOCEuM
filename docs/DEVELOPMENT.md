@@ -99,7 +99,7 @@ Use `verify-pack --build-local` after changing local mods. Use `verify-pack --re
 
 Run `./dev.ps1 verify-space --reuse --start-only` to [check the first crafting table](survival-progression.md) in a fresh Overworld. Add `--seed 314159` for the second fixture. This test stops before the flight and restart checks.
 
-The `verify-logins` clients also open the synced FTB research task, exercise empty and matching tree searches, check the equipped cell shortcuts and reconnect across a global data reload. The fixture requires the staged GreyTech chapter and its translations.
+The `verify-logins` clients also open the synced FTB research task, exercise empty and matching tree searches, check the equipped cell shortcuts and reconnect across a global data reload. The fixture requires the staged GregTech chapter and its translations.
 
 Both clients capture the Modern UI title and pause menus in `local/dev/Grid{East,West}-{main,pause}-menu.png` and click Back to Game before testing portable cells. Check the captures for a visible star field on the title screen, the live world on pause and a dark panel limited to the buttons. Both menus share `client/menu/MenuLayout.java`. Every screen using Minecraft’s panorama shares the orbital sky in `OrbitBackdrop.java` and `shaders/core/orbit.fsh`. Check the world list, creation, loading and saving screens. Each screen retains its own blur and overlays. Setting Panorama Scroll Speed to zero freezes the sky. Nether and End portals keep their own backgrounds.
 

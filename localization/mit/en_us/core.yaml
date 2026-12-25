@@ -499,7 +499,7 @@ item:
     cryo_fuel_bucket: Cryogenic Rocket Fuel Bucket
     debris_deflector: Debris Deflector
     frozen_pearl: Frozen Pearl
-    greytech_terminal: GreyTech™ Standard Issue Crafting Terminal
+    gregtech_terminal: GregTech™ Standard Issue Crafting Terminal
     mana_p2p_tunnel: Mana P2P Tunnel
     mana_storage_cell_1k: 1K Mana Storage Cell
     mana_storage_cell_4k: 4K Mana Storage Cell
@@ -539,9 +539,9 @@ advancement:
     issue:
       warranty_void:
         title: Warranty Void
-        description: Install an aftermarket portable cell in your standard issue terminal. GreyTech™ has logged the incident.
+        description: Install an aftermarket portable cell in your standard issue terminal. GregTech™ has logged the incident.
       workbench:
-        title: GreyTech™ Standard Issue
+        title: GregTech™ Standard Issue
         description: Get a crafting table to receive a crafting terminal and a portable item cell. Install cells in the five slots on the right.
       leather:
         title: Extra pockets
