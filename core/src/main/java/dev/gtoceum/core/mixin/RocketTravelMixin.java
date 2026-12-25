@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Final authority for 2.0.11 and for autopilot destinations that changed after launch. */
+/** Final authority, also for autopilot destinations that changed after launch. */
 @Mixin(value = TeleportUtil.class, remap = false)
 abstract class RocketTravelMixin {
     @Inject(method = "teleportRocketToPlanet", at = @At("HEAD"), cancellable = true)

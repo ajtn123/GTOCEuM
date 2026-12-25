@@ -90,7 +90,7 @@ hash = "72e3a200cdc854780fa8eedaf701f529d226ed050389cbdd38dbae93ab921059"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_5.json5"
-hash = "ff8096d473c2e23c4704f1c7c544ce86dcdd7a45c9833bb123bf9ad13b067fba"
+hash = "1963731b4ac054eac836d9dfbfbb4283ae087fde546550d7b5c5dfede19e001c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_6.json5"
@@ -166,7 +166,7 @@ hash = "5116f0b1fb471c150d90890c8b88ff177ce18f74f869c592caec12d7e4da7f4a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_5.json5"
-hash = "16e31e391a38e35b1d779d3f8999983325663b889baaf2833ec21ff1173429ad"
+hash = "f84ac5897d812e104f564ba5df8925a46b2333f24d1c9d939a3e36b849951507"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_6.json5"
@@ -238,7 +238,7 @@ hash = "0eae66684a38477a2211495b369e6518dbae2aa4f2e20c59d32bcedc10ea82d5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_5.json5"
-hash = "4bf55e4db63b099f844550a1abc66592a04d046b056af38149379f2ce23ac6de"
+hash = "b04048f87e2071643f16e20d7c41d3b30e7bb1e11fac1d9b336dde41368970fc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_6.json5"
@@ -382,7 +382,7 @@ metafile = true
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
-hash = "789c7cc3c9c494cd8172df80b4d94127a801907956e4ad4248748d86eedc747d"
+hash = "e5095867a188827d8d64dc3342b698f95796246c266292a6dbaefb94dde6d9f7"
 metafile = true
 
 [[files]]
@@ -782,7 +782,7 @@ metafile = true
 
 [[files]]
 file = "mods/potentials.pw.toml"
-hash = "57a534b20a1d85188e5b4add9c1047ffe065bb619e0c07378fbd22ca22f15446"
+hash = "0fdaa8c7d15246048549d48195fff8f29c18c7490d698f53cafb629213a2a433"
 metafile = true
 
 [[files]]
@@ -852,7 +852,7 @@ metafile = true
 
 [[files]]
 file = "mods/stellaris.pw.toml"
-hash = "05b1714db1c39837be75176b8d92584238b8d83e65e9d04c958def5da8bb9230"
+hash = "21b747b8013508de79473daad463a4ace9fda71499aed6e0cf89b721cdb5b16d"
 metafile = true
 
 [[files]]

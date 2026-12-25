@@ -182,7 +182,7 @@ def itinerary(graph):
                           'visit/stellaris:earth_orbit': 1})
             yield 'Preflight', tier, True, goals
             goals = {'visit/stellaris:moon': 1}
-        # These are expedition budgets, not extra story locks. The two profiles differ on Mars.
+        # These are expedition budgets, not extra story locks.
         drive = {'IV': 4, 'LuV': 5, 'ZPM': 6, 'UV': 7, 'Lift': 8}.get(name)
         if drive:
             for level, destination in graph['destinations'].items():
@@ -346,16 +346,14 @@ def simulate(graph, supply=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--output', type=Path, help='Write the full stage ledger as JSON')
     parser.add_argument('--eu-per-tick', type=int, help='Constant supply to compare against each stage peak')
     args = parser.parse_args()
     if args.eu_per_tick is not None and args.eu_per_tick <= 0:
         parser.error('Supply must be positive')
-    graph = build(args.stellaris_dev)
+    graph = build()
     rows = simulate(graph, args.eu_per_tick)
-    default = 'factory-dev.json' if args.stellaris_dev else 'factory.json'
-    output = args.output or ROOT / 'local/dev' / default
+    output = args.output or ROOT / 'local/dev/factory.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(rows, indent=2) + '\n', encoding='utf8')
     print(f'Passed {len(rows)} checkpoints, {len(graph["research"])} research nodes and '

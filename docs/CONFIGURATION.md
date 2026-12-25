@@ -295,6 +295,6 @@ These settings are maintained by hand, using [GregTech Odyssey 0.6.0](https://gi
 Write every `.json5` file as normal JSON, with double-quoted keys and strings and without comments or trailing commas. Explain settings in this document instead. `./dev.ps1 check-tools` rejects other JSON5 syntax. The FTB mods still need the `.json5` extension.
 
 1. After editing a shipped file, run `packwiz refresh` from `pack/`. Staging verifies the index and nested config files. A changed index creates a new profile directory.
-2. Run `./dev.ps1 verify-pack` and `./dev.ps1 verify-pack --stellaris-dev` from the repository root. The pack tests check loaded GregTech and AE2 settings and ExtendedAE item and fluid capacities. Standalone core tests use mod defaults.
-3. Stage the stable pack before running `./dev.ps1 verify-logins`. The two clients check GregTech panel timing, EU display, JEI registration and reconnect behavior.
+2. Run `./dev.ps1 verify-pack` from the repository root. The pack tests check loaded GregTech and AE2 settings and ExtendedAE item and fluid capacities. Standalone core tests use mod defaults.
+3. Stage the pack before running `./dev.ps1 verify-logins`. The two clients check GregTech panel timing, EU display, JEI registration and reconnect behavior.
 4. On a fresh client, check the FTB sidebar, Jade fluid targeting, JEI search position and Xaero profile after saving. Check terrain visibility at the start of lander descent. The login and flight fixtures use their own player options.

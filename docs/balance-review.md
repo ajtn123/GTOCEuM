@@ -10,7 +10,7 @@
 | Rocket drives and elevators | The tier 7 drive requires Super Rocket Tech. The elevator controller, assembler module and resource collection module require Space Elevator. The probe receiver requires Space Probe Surface Reception. The two assembly-line recipes also require their respective recorded templates when research is enabled. |
 | Retained alternatives | The upstream tier 3 assembler module route to the Really Max Battery remains available. The Moon is still optional. |
 
-Both staged survival exports retain all four Botania recipes at MAX. The OpV check rejects early access. [GameTests](../core/src/gameTest/java/dev/gtoceum/core/BotaniaPackTest.java) try the original inputs, add one MAX core, assemble the result and check the mana charge and result counts before and after reload. The check uses the native recipe matcher. It does not simulate a physical Terra Plate consuming the full mana cost.
+The survival export retains all four Botania recipes at MAX. The OpV check rejects early access. [GameTests](../core/src/gameTest/java/dev/gtoceum/core/BotaniaPackTest.java) try the original inputs, add one MAX core, assemble the result and check the mana charge and result counts before and after reload. The check uses the native recipe matcher. It does not simulate a physical Terra Plate consuming the full mana cost.
 
 ## Research investigation before the changes
 
@@ -33,16 +33,16 @@ The separate comparison with upstream replacements covers missing conditions tha
 | Early automation | Including the bender and wiremill investment, the first-cell workshop uses 750 fewer raw copper and 857 fewer grid operations on the [factory route](factory-audit.md). | Favor automation over a global copper discount. |
 | AE2 entry | Removing Ancient World access or brushing prevents the first 1k cell, controller and entangled pair. The LV cell needs four diamond blocks for the reactor. The powered network remains distinct from personal portable storage. | Keep the existing access gate. Player-crafted AE2 Creative Energy Cells remain inert under the [placement test](../core/src/gameTest/java/dev/gtoceum/core/CraftedEnergyCellTest.java). |
 | Quantum Bridge | Direct condensation takes 256,000 units. At EV the Molecular Transformer makes a Singularity from 250 Matter Balls. At 256 units each this costs 64,000 units plus 1,920 EU/t for 18,000 ticks. The result still needs entangling. Later Matter Fabricator recipes can supply the balls from scrap. | Keep both routes. The 75% saving costs 34,560,000 EU and an EV machine. |
-| Moon | Removing the Moon survey still leaves all 363 assembly recipes and 153 research nodes. It removes lunar access and 92 reachable recipes in each profile. Earth orbit remains essential in the current graph. [Planet discovery](../core/src/main/java/dev/gtoceum/core/api/space/PlanetDiscovery.java#L36) records each body independently. | Keep the Moon optional unless visiting it is an intended milestone. A hard gate should distinguish scanning a chip from completing a landing. |
+| Moon | Removing the Moon survey still leaves all 363 assembly recipes and 153 research nodes. It removes lunar access and 92 reachable recipes. Earth orbit remains essential in the current graph. [Planet discovery](../core/src/main/java/dev/gtoceum/core/api/space/PlanetDiscovery.java#L36) records each body independently. | Keep the Moon optional unless visiting it is an intended milestone. A hard gate should distinguish scanning a chip from completing a landing. |
 | Elevator and endgame | Removing all elevator access leaves 129 research nodes. The UHV motor, Dyson silo and Eye of Harmony become unreachable. The first lift uses 256 spools. | Retain the lift requirement. Measure practical production rates before changing spool or cosmic costs. |
 
 The [travel policy](transportation.md) intentionally allows cross-dimensional returns to saved homes and paid travel to installed ME endpoints. These are not first-visit proofs. Admin exemptions, teammate access and third-party teleport mechanics need separate live checks.
 
 ## Historical trial and measured impact
 
-The original trial excluded 117 direct wire recipes, three alternate space machine recipes and four Botania creative recipes. It applied the five missing upstream research checks in memory. The shipped recipe changes retain the four creative rewards at MAX. Both profiles passed all 24 factory checkpoints, including the half-yield replay. All 363 assembly routes, 153 research nodes, 153 discoveries and 26 stable or 27 development destinations remained reachable. No additional recipe became unreachable. The only lost item IDs were the creative pool, creative spark and infrangible platform. The ordinary Mana Tablet retains its ID. Its creative variant has separate component data.
+The original trial excluded 117 direct wire recipes, three alternate space machine recipes and four Botania creative recipes. It applied the five missing upstream research checks in memory. The shipped recipe changes retain the four creative rewards at MAX. All 24 factory checkpoints passed, including the half-yield replay. All 363 assembly routes, 153 research nodes, 153 discoveries and 27 destinations remained reachable. No additional recipe became unreachable. The only lost item IDs were the creative pool, creative spark and infrangible platform. The ordinary Mana Tablet retains its ID. Its creative variant has separate component data.
 
-Repeating the research cuts on both loaded packs now finds only the upstream battery route. Removing the single-wire recipes alone was insufficient because bundled wires can be split.
+Repeating the research cuts on the loaded pack now finds only the upstream battery route. Removing the single-wire recipes alone was insufficient because bundled wires can be split.
 
 | Selected stage | Energy versus current pack | Base machine ticks versus current pack |
 | --- | ---: | ---: |
@@ -53,19 +53,19 @@ Repeating the research cuts on both loaded packs now finds only the upstream bat
 | OpV | 1.50× | 3.26× |
 | Cosmic | 2.21× | 2.93× |
 
-These ratios compare the stable profile's selected routes. They include changes in the planner's ingredient choices. The planner does not optimize late-game factories or model parallel processing. Replaying the loaded pack with the new recipes produced the same ratios at the precision shown. Botania’s Creative Crafting module stays enabled. The factory route measures industrial progression and does not buy the optional creative rewards.
+These ratios compare the selected routes. They include changes in the planner's ingredient choices. The planner does not optimize late-game factories or model parallel processing. Replaying the loaded pack with the new recipes produced the same ratios at the precision shown. Botania’s Creative Crafting module stays enabled. The factory route measures industrial progression and does not buy the optional creative rewards.
 
 ## Reproduce
 
-Run `./dev.ps1 audit-balance --replay` after `./dev.ps1 verify-pack`. Add `--stellaris-dev` to both commands for the development profile. Reports are saved to `local/dev/balance.json` and `local/dev/balance-dev.json`. The audit removes individual sources and locks research nodes in memory. Replay additionally runs the [factory simulator](factory-audit.md) against the actual pack export.
+Run `./dev.ps1 audit-balance --replay` after `./dev.ps1 verify-pack`. The report is saved to `local/dev/balance.json`. The audit removes individual sources and locks research nodes in memory. Replay additionally runs the [factory simulator](factory-audit.md) against the actual pack export.
 
 The [audit](../scripts/dev/balance.py) checks the two snow inputs, runs the grounded meteorite test and records three overlapping screens. The reversible single-input, single-output check found no profitable pair. The other two screens below account for longer paths or multiple ingredients. Removing a graph edge tests dependencies. A live world can also provide component variants, drops, trades and machine modifiers outside the graph.
 
 ## Meteorites and material loops
 
-Run `python scripts/dev/meteorite_audit.py` and `python scripts/dev/cycles.py` after a full pack export. Add `--stellaris-dev` for the second profile.
+Run `python scripts/dev/meteorite_audit.py` and `python scripts/dev/cycles.py` after a full pack export.
 
-Removing every flight leaves 41 core ritual selectors reachable on stable and 43 on development, including the default stone formula. The test assumes access to Source after obtaining the jar, brazier and tablet, and credits each possible block even if collecting it normally requires Silk Touch. This adds at most 318 and 370 graph keys respectively. Both profiles expose 21 lunar ore blocks through the EV robot arm palette. Keep the upstream selector rule and the optional Moon. The audit now fails if these drops grant a new visit, research unlock, power tier or elevator stage. The catalyst controls radius only.
+Removing every flight leaves 43 core ritual selectors reachable, including the default stone formula. The test assumes access to Source after obtaining the jar, brazier and tablet, and credits each possible block even if collecting it normally requires Silk Touch. This adds at most 370 graph keys. It exposes 21 lunar ore blocks through the EV robot arm palette. Keep the upstream selector rule and the optional Moon. The audit now fails if these drops grant a new visit, research unlock, power tier or elevator stage. The catalyst controls radius only.
 
 GregTech used to extract 1,000 mB of water or compress one ice block from a single snow layer. Crafting three snow blocks yields six layers, and the cutter produces twelve per block. Both machines and the material registry now use a full snow block. The Source Gem fix also remains in place. Packing, unpacking and hammering use nine gems per block. Imbuing an amethyst block yields four loose gems.
 

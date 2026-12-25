@@ -37,17 +37,14 @@ def source_sets(routes, external):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('targets', nargs='*', default=['cosmic_mainframe', 'timepiece', 'hyperdimensional_drone'])
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--baseline', action='store_true', help='Trace dependencies before granting external sources')
     parser.add_argument('--sources', action='store_true', help='Show one sufficient set of external inputs per baseline target')
     args = parser.parse_args()
     profile = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
-    if args.stellaris_dev:
-        profile += '-stellaris-dev'
     report = 'supply-unresolved.json' if args.baseline or args.sources else 'supply-blockers.json'
     path = ROOT / 'local/pack-runs' / profile / 'gameTestServer' / report
     if not path.exists():
-        parser.error('Run dev.ps1 verify-pack --reuse for this profile first.')
+        parser.error('Run dev.ps1 verify-pack --reuse first.')
     routes = defaultdict(list)
     inputs = set()
     outputs = set()

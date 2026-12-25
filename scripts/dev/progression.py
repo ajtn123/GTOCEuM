@@ -16,17 +16,15 @@ CARRIERS = ['gtceu:data_stick', 'gtceu:data_orb', 'gtceu:data_module'] + [
                             'closed_timelike_curve_guidance_unit', 'microcosm')]
 
 
-def report_dir(dev=False):
+def report_dir():
     profile = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
-    if dev:
-        profile += '-stellaris-dev'
     return ROOT / 'local/pack-runs' / profile / 'gameTestServer'
 
 
-def load(dev=False):
-    path = report_dir(dev) / 'supply-graph.json'
+def load():
+    path = report_dir() / 'supply-graph.json'
     if not path.exists():
-        raise SystemExit('Run dev.ps1 verify-pack for the selected profile first.')
+        raise SystemExit('Run dev.ps1 verify-pack first.')
     graph = json.loads(path.read_text(encoding='utf-8'))
     if not graph.get('research') or not all('startupEU' in req for req in graph['requirements'].values()):
         raise SystemExit('The staged report predates the host audit. Rerun dev.ps1 verify-pack.')
@@ -316,7 +314,6 @@ def check_milestones(graph):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--exclude-machine', action='append', default=[], help='Exclude a recipe type ID. Repeatable.')
     parser.add_argument('--expected', action='store_true', help='For --bill, use mean output at base chances.')
     parser.add_argument('--bill', type=int, metavar='COUNT', help='Combined recipe bill for COUNT of each target, in JSON.')
@@ -326,7 +323,7 @@ def main():
     parser.add_argument('--magic', action='store_true', help='Diagnostic only. Supply Gaia, wisdom water and Laureril.')
     parser.add_argument('targets', nargs='*')
     args = parser.parse_args()
-    graph = load(args.stellaris_dev)
+    graph = load()
     if args.exclude_machine:
         unknown = set(args.exclude_machine) - {req['machine'] for req in graph['requirements'].values()}
         if unknown:

@@ -22,10 +22,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/** Loaded only in Stellaris profiles. Both versions serialize installed modules by registry ID. */
+/** Loaded only with Stellaris, which saves installed modules by registry ID. */
 public final class SpaceTravel {
-    public static final boolean HAS_STATS = SpaceTravel.class.getClassLoader().getResource(
-            "org/exodusstudio/stellaris/common/modules/rocket/RocketStats.class") != null;
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GtoceumCore.ID);
     private static final DeferredRegister<RocketModule> MODULES = DeferredRegister.create(
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath("stellaris", "rocket_modules")), GtoceumCore.ID);
@@ -80,9 +78,6 @@ public final class SpaceTravel {
         /** The drive is also the matching tier's fuel module. */
         @Override
         public Fluid getFuel() { return fuelFluid(tier); }
-
-        // Added by Stellaris 2.1. The stable API only declares getFuel().
-        public float getFuelCostMultiplier() { return 1.0f; }
     }
 
     /** Returns the fuel accepted by the matching drive, for recipes and integrations. */
@@ -106,18 +101,6 @@ public final class SpaceTravel {
     }
 
     public static int launchCost(int tier) { return 1000 + 250 * Math.max(0, tier - 1); }
-
-    // The 2.1 record is absent from the release compile classpath.
-    public static Object boostStats(Object stats, int tier) {
-        try {
-            var type = stats.getClass();
-            int capacity = (int) type.getMethod("tankCapacity").invoke(stats);
-            float cost = (float) type.getMethod("fuelCostMultiplier").invoke(stats);
-            return type.getConstructor(int.class, float.class).newInstance(capacity + tier * 1000, cost);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Unsupported Stellaris rocket stats", e);
-        }
-    }
 
     public static @Nullable Component failure(@Nullable Player player, Iterable<RocketModule> modules,
                                                ResourceKey<Level> destination) {

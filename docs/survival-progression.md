@@ -11,7 +11,7 @@ The [factory replay](factory-audit.md) carries stock and machinery through 24 ch
 
 Run `./dev.ps1 verify-space --reuse --start-only` after staging. The dedicated test samples block loot from distinct generated locations within twelve chunks of spawn. It gathers flint and sticks first, checks the knife against empty hands and shears, and feeds each result into the live crafting manager. It tests drops and crafting in a fresh world. It does not check walking paths, harvest time or hostile encounters.
 
-Stable and Stellaris development both passed with seeds 271828 and 314159. The first seed took 33 gravel and 177 leaf samples, the second took 25 and one. These counts describe the fixtures, not a fixed cost.
+The check passed with seeds 271828 and 314159. The first seed took 33 gravel and 177 leaf samples, the second took 25 and one. These counts describe the fixtures, not a fixed cost.
 
 ## Mining on the first load
 
@@ -31,7 +31,7 @@ Dungeon, igloo and shipwreck treasure chests can contain copper coins. Dungeon r
 
 ## From steam to the endgame
 
-Run `./dev.ps1 verify-pack --reuse` after staging the stable pack. Add `--stellaris-dev` for the other profile. Both full runs export the loaded recipe graph and check 19 milestone builds. To rerun the check against an existing export, use `python scripts/dev/survival.py --check`. Add `--json` for exact target quantities, nominal durations, peak fusion ignition, fuel ticks, crystal assembler AE and outstanding recipe IDs.
+Run `./dev.ps1 verify-pack --reuse` after staging the pack. A full run exports the loaded recipe graph and checks 19 milestone builds. To rerun the check against an existing export, use `python scripts/dev/survival.py --check`. Add `--json` for exact target quantities, nominal durations, peak fusion ignition, fuel ticks, crystal assembler AE and outstanding recipe IDs.
 
 | Stage | What to make or do | What the check requires |
 | --- | --- | --- |
@@ -60,13 +60,13 @@ Earth orbit is accessible before the first planetary survey. It supplies the zer
 
 On the dedicated server a supplied MV electrolyzer processes two buckets of water collected near spawn. A powered mixer on circuit 1 converts the oxygen to 2,000 mB of Stellaris oxygen. The first module takes 1,200 mB. After draining 250 mB the reserve fills the tank again. The lunar check breaks a naturally generated ore with a diamond pickaxe and collects its drop in a survival inventory.
 
-The stable client fixture started with the full Stellaris suit, two fuel cells and a tier 1 oxygen module. It landed on the Moon with 1,160 mB, spent another 10 mB on foot and landed on Earth with 1,126 mB and full health. The Stellaris 2.1 client used the same equipment and returned at full health with 1,129 mB. The exact drain depends on travel time and movement. The test supplies an empty rocket at each pad and carries the return fuel from Earth.
+The client fixture started with the full Stellaris suit, two fuel cells and a tier 1 oxygen module. It landed on the Moon with 1,160 mB, spent another 10 mB on foot and landed on Earth with 1,126 mB and full health. The exact drain depends on travel time and movement. The test supplies an empty rocket at each pad and carries the return fuel from Earth.
 
 ### How to read the results
 
 The [survival audit](../scripts/dev/survival.py) starts with access to the Overworld. World actions require their listed tools, dimensions and supplies. The server exports actual ore drops, positive bedrock fluids, scanner rewards, crystal capacities, machine hosts and condition values. First acquisition requires all ingredient groups, a compatible machine, power, an accessible environment, research prerequisites and the required recording carrier. Unavailable cycles cannot seed themselves. Personal rewards are optional.
 
-The stable graph reaches all 363 assemblies, 153 research nodes and 153 scan targets with no grants. All 26 installed surface and orbit records have a route. The development profile adds Mars for 27. The [Botania and GregTech magic chain](magic-progression.md#laureril-and-well-of-wisdom) now supplies all nine original scenario inputs. The check also requires the twelve relics and the mead that open [Alfheim](magic-progression.md#entering-alfheim), and fails if Gaia Spirits have a route without the Guardian. Both profiles also reach LV/MV Mana and Source Hatches, ULV–MV Mana Generators, the LV Primitive Magic Energy absorber the [larger mana machines](magic-progression.md#larger-mana-machines) and the [resonance tier](magic-progression.md#resonance) up to Star Stone XII without grants. The in-memory magic scenario reaches the same totals on both profiles. A scan discount can arrive after the first unlock if the team can already afford the full computation cost.
+The graph reaches all 363 assemblies, 153 research nodes and 153 scan targets with no grants. All 27 surface and orbit records have a route, Mars included. The [Botania and GregTech magic chain](magic-progression.md#laureril-and-well-of-wisdom) now supplies all nine original scenario inputs. The check also requires the twelve relics and the mead that open [Alfheim](magic-progression.md#entering-alfheim), and fails if Gaia Spirits have a route without the Guardian. It also reaches LV/MV Mana and Source Hatches, ULV–MV Mana Generators, the LV Primitive Magic Energy absorber the [larger mana machines](magic-progression.md#larger-mana-machines) and the [resonance tier](magic-progression.md#resonance) up to Star Stone XII without grants. The in-memory magic scenario reaches the same totals. A scan discount can arrive after the first unlock if the team can already afford the full computation cost.
 
 For a material breakdown, run `python scripts/dev/survival.py --bill 256 nanotube_spool`. Each bill rounds up whole operations, shares co-products and reserves reusable tools. It expands the selected inputs to gathering or scenario sources. The milestone targets include specified machines and equipment. Additional host machinery, networks and dimension access are checked separately and are not charged to each bill. Results use base machine ticks, nominal energy and mean random yields. They do not predict elapsed time, storage sizing, tool wear, trip count or the cheapest build.
 

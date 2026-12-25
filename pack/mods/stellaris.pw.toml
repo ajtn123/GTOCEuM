@@ -1,13 +1,13 @@
 name = "Stellaris"
-filename = "stellaris-26.1.2-neoforge-2.0.11.jar"
+filename = "stellaris-26.1.2-neoforge-2.0.12.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/ItTQpuBn/versions/BoKAkIHJ/stellaris-26.1.2-neoforge-2.0.11.jar"
+url = "https://cdn.modrinth.com/data/ItTQpuBn/versions/XRcXS6e8/stellaris-26.1.2-neoforge-2.0.12.jar"
 hash-format = "sha512"
-hash = "54601e0bc39bab4fc208acc402a97762c3b1b030c6e141dbba7928ba9b42402c0c06fe4f0d3acb799f997549226b721f61c5060db1ff02d984d8c86ddce842ea"
+hash = "ada214dac54894bba5a801d6c5fedc536cd89f77aef97e59b144c12f4c75218639514fdf16b42a0f70b88ebe865ad334de560d2d7bcd9617b89fe97443297535"
 
 [update]
 [update.modrinth]
 mod-id = "ItTQpuBn"
-version = "BoKAkIHJ"
+version = "XRcXS6e8"

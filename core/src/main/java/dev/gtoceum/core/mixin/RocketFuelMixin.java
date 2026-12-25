@@ -12,15 +12,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = RocketEntity.class, remap = false)
 abstract class RocketFuelMixin {
-    // Both stable launch checks use the same amount. Stellaris 2.1 computes its own distance-based debit.
-    @ModifyConstant(method = "startRocket", constant = @Constant(intValue = 1000), require = 0)
+    // Checks the tank and debits it with the same amount.
+    @ModifyConstant(method = "startRocket", constant = @Constant(intValue = 1000))
     private int gtoceum$launchCost(int original) {
         return SpaceTravel.launchCost(SpaceTravel.driveTier(((RocketEntity) (Object) this).getRocketModules()));
     }
 
     @Inject(method = "getTankCapacity", at = @At("RETURN"), cancellable = true)
     private void gtoceum$tierCapacity(CallbackInfoReturnable<Integer> cir) {
-        if (SpaceTravel.HAS_STATS) return;
         int tier = SpaceTravel.driveTier(((RocketEntity) (Object) this).getRocketModules());
         if (tier > 0) cir.setReturnValue(cir.getReturnValue() + tier * 1000);
     }

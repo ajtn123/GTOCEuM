@@ -89,8 +89,8 @@ def check_flight(text, name):
             raise ValueError(f'Missing "{marker}" in local/dev/{name}.log')
 
 
-def verify_flight(run, dev):
-    name = 'verify-flight' + ('-dev' if dev else '')
+def verify_flight(run):
+    name = 'verify-flight'
     with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as tmp:
         client = Path(tmp) / 'client'
         for folder in ('mods', 'config', 'resourcepacks', 'shaderpacks'):
@@ -111,9 +111,9 @@ def verify_flight(run, dev):
         print('Survival flight passed')
 
 
-def verify_effects(run, dev, only):
+def verify_effects(run, only):
     """Build every machine with an effect in a disposable client world and keep a screenshot of each."""
-    name = 'verify-effects' + ('-dev' if dev else '')
+    name = 'verify-effects'
     with tempfile.TemporaryDirectory(dir=run, prefix='effects-') as tmp:
         client = Path(tmp) / 'client'
         for folder in ('mods', 'config', 'resourcepacks', 'shaderpacks'):
@@ -164,10 +164,10 @@ def restore_factory_backup(server, restored, log):
         raise ValueError('Backup is missing level metadata or the final factory checkpoint')
 
 
-def verify_space(run, dev, seed, start_only=False, restore_backup=False):
+def verify_space(run, seed, start_only=False, restore_backup=False):
     if not -(1 << 63) <= seed < (1 << 63):
         raise ValueError("World seed must fit a signed 64-bit integer")
-    name = ('verify-start' if start_only else 'verify-space') + ('-dev' if dev else '')
+    name = 'verify-start' if start_only else 'verify-space'
     if seed != 271828:
         name += f'-{seed}'
     eula = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
@@ -226,26 +226,21 @@ def verify(args):
     if selected and (not selected.isidentifier() or not (TESTS / (selected + '.json')).is_file()):
         raise ValueError("Use the name of a core test_instance JSON file without its suffix")
     tasks = ['runGameTestServer']
-    profile_suffix = '-dev' if pack and args.stellaris_dev else ''
     run = CORE / "run"
     if pack:
         digest = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
         run = ROOT / "local/pack-runs" / digest
-        if args.stellaris_dev:
-            run = run.with_name(digest + '-stellaris-dev')
         if not args.reuse:
             stage = ['pwsh', '-NoProfile', '-File', 'scripts/stage-pack.ps1']
-            if args.stellaris_dev:
-                stage.append('-StellarisDev')
             if args.build_local:
                 stage.append('-BuildLocalMods')
-            logged(stage, 'stage-pack' + profile_suffix)
+            logged(stage, 'stage-pack')
         if args.command == 'verify-flight':
-            return verify_flight(run, args.stellaris_dev)
+            return verify_flight(run)
         if args.command == 'verify-effects':
-            return verify_effects(run, args.stellaris_dev, args.only)
+            return verify_effects(run, args.only)
         if args.command == 'verify-space':
-            return verify_space(run, args.stellaris_dev, args.seed, args.start_only, args.restore_backup)
+            return verify_space(run, args.seed, args.start_only, args.restore_backup)
         if not any((run / 'gameTestServer/mods').glob('*.jar')):
             raise ValueError("No staged mods for the current pack index. Run verify-pack without --reuse.")
         tasks.extend([f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true'])
@@ -255,7 +250,7 @@ def verify(args):
         tasks.append('-Pgame_tests=gtoceum_core:' + selected)
     xml = run / 'gameTestServer/gametest-report.xml'
     previous = xml.stat().st_mtime_ns if xml.exists() else None
-    text = logged(GRADLE + tasks, args.command + profile_suffix + ('-focused' if selected else ''))
+    text = logged(GRADLE + tasks, args.command + ('-focused' if selected else ''))
     report = diagnose.analyze(text, 0)
     if not xml.exists() or xml.stat().st_mtime_ns == previous:
         raise ValueError("Missing fresh GameTest report")
@@ -264,15 +259,13 @@ def verify(args):
     check_verification(report, xml, selected, pack)
     if pack and selected in (None, 'datapack_reload'):
         meteorites = [int(n) for n in re.findall(r'Ars Meteorites/\]: Loaded (\d+) meteorite recipes', text)]
-        expected = 49 if args.stellaris_dev else 47  # Includes the fork's bundled obsidian palette.
+        expected = 49  # Includes the fork's bundled obsidian palette.
         if len(meteorites) < 2 or set(meteorites) != {expected}:
             raise ValueError(f'Expected {expected} meteorites across pack reload, got {meteorites}')
     if not selected and not pack:
         check_jar()
     if pack and not selected:
-        profile = ['--stellaris-dev'] if args.stellaris_dev else []
-        audit = logged(PYTHON + [str(HERE / 'survival.py'), '--check', *profile],
-                       'survival-dev' if args.stellaris_dev else 'survival')
+        audit = logged(PYTHON + [str(HERE / 'survival.py'), '--check'], 'survival')
         for line in audit.splitlines()[-2:]:
             print(line)
     diagnose.display(report)
@@ -398,8 +391,6 @@ def main():
         if command not in ('verify-space', 'verify-flight', 'verify-effects'):
             parser.add_argument('test', nargs='?', help='exact test ID without namespace')
         if command in ('verify-pack', 'verify-space', 'verify-flight', 'verify-effects'):
-            parser.add_argument('--stellaris-dev', action='store_true',
-                                help='stage the local Stellaris 2.1 NeoForge JAR in a separate pack profile')
             if command == 'verify-effects':
                 parser.add_argument('--only', help='comma-separated effect names, as in EffectGallery')
             mode = parser.add_mutually_exclusive_group()

@@ -225,7 +225,7 @@ public final class SpaceProgressionTest {
                         !entry.key().identifier().getPath().startsWith("ancient_world/") &&
                         !entry.key().identifier().getPath().startsWith("alfheim/") &&
                         !entry.key().identifier().getPath().startsWith("overworld/")).toList();
-        int expectedVeins = (stellaris ? 7 : 0) + (SpaceBody.MARS.installed() ? 12 : 0) + (far ? 86 : 0);
+        int expectedVeins = (stellaris ? 19 : 0) + (far ? 86 : 0);
         helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().getPath().equals("moon/moon_cheese_vein")) == far,
                 "The Moon Cheese Vein requires the Far Orbits blocks");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
@@ -270,7 +270,7 @@ public final class SpaceProgressionTest {
         var deposits = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID);
         var planetary = deposits.listElements().filter(entry ->
                 entry.key().identifier().getNamespace().equals("gtoceum_core")).toList();
-        int expected = (stellaris ? 2 : 0) + (SpaceBody.MARS.installed() ? 1 : 0) + (far ? 17 : 0);
+        int expected = (stellaris ? 3 : 0) + (far ? 17 : 0);
         helper.assertTrue(planetary.size() == expected, "Expected " + expected + " planetary deposits, got " + planetary.size());
         for (var entry : planetary) {
             var deposit = entry.value();

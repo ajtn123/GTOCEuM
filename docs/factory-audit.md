@@ -1,15 +1,14 @@
 # Survival factory audit
 
-The two staged packs pass 24 checkpoints from an empty ledger through the MAX motor, Eye of Harmony and Hyperdimensional Drone. The replay uses no scenario grants, including the nine magic inputs in the older diagnostic run. It found no new mandatory recipe blocker. This is a production plan evaluated against loaded recipes. The dedicated tests exercise individual systems in real worlds. A continuous player run is still outstanding.
+The staged pack passes 24 checkpoints from an empty ledger through the MAX motor, Eye of Harmony and Hyperdimensional Drone. The replay uses no scenario grants, including the nine magic inputs in the older diagnostic run. It found no new mandatory recipe blocker. This is a production plan evaluated against loaded recipes. The dedicated tests exercise individual systems in real worlds. A continuous player run is still outstanding.
 
 ## Reproduce
 
-Run `./dev.ps1 verify-pack` and `./dev.ps1 verify-pack --stellaris-dev` to refresh the recipe exports after changes. Run these separately from other builds that rewrite the same Gradle output. The [factory simulator](../scripts/dev/factory.py) then runs offline.
+Run `./dev.ps1 verify-pack` to refresh the recipe export after changes. Run it separately from other builds that rewrite the same Gradle output. The [factory simulator](../scripts/dev/factory.py) then runs offline.
 
 | Command | Result |
 | --- | --- |
-| `./dev.ps1 audit-factory` | Stable ledger in `local/dev/factory.json` |
-| `./dev.ps1 audit-factory --stellaris-dev` | Development ledger in `local/dev/factory-dev.json` |
+| `./dev.ps1 audit-factory` | Ledger in `local/dev/factory.json` |
 | `./dev.ps1 audit-factory --eu-per-tick 32 --output local/dev/one-turbine.json` | Compare each operation with a fixed 32 EU/t supply. This does not change its voltage gate. |
 | `python -m unittest discover -s scripts/dev` | Run the helper tests including inventory, gate, yield, travel and buffer fixtures |
 
@@ -21,12 +20,12 @@ Run `./dev.ps1 verify-pack` and `./dev.ps1 verify-pack --stellaris-dev` to refre
 | 2 | LV, LV tooling, First cell | Run an LV motor in the assembler, pay for the bender, wiremill and selectors, then obtain all four presses and make a 1k cell. |
 | 2 | MV, HV / ME | Include 16 coils, 12 heatproof casings, four ports and the muffler with the electric blast furnace. Require Dark Steel, AE2 controls, both bridge ends, paired singularities, the Advanced Memory Card and two teleportation endpoints. |
 | 3 | Earth orbit, ME expansion, Preflight, Moon | Exclude all surveyed destinations until the first landing. Budget a separate orbit trip. Assemble the survey equipment and return supplies on Earth. The lunar trip must use carried stock without gathering or crafting. |
-| 3 | IV, LuV | Include the rocket assembler, assembly line, Chemical Plant and round trips for drive tiers 2–5. Mars adds a tier 2 trip in the development profile. |
+| 3 | IV, LuV | Include the rocket assembler, assembly line, Chemical Plant and round trips for drive tiers 2–5. |
 | 4 | ZPM, UV, Lift | Require computation and upload infrastructure, a station, orbital factory and tier 6–8 expeditions. The first elevator needs 256 spools, 18 casings, four supports, base, motor, controller and hatches. |
 | 4 | UHV, UEV, UIV, UXV | Produce late motors, crystals, fusion controllers, Stellar Forge, Gravity Bending Device, Dyson launch and receiving controllers, 64 swarm modules and initial receiver coolant. |
 | 4 | Dyson launch, OpV, Cosmic | Spend the 64 stored modules on one Earth launch. Require the final crystal, fifth elevator tier, endgame outputs, every destination and all 153 research nodes and discoveries. |
 
-The trip schedule is a test itinerary. Players can travel earlier when their own research and equipment allow it. Each new destination is budgeted once with two launch charges at its drive tier and a fresh 1,200 mB oxygen allowance. The stable itinerary spends 101,500 mB across 25 round trips. Development spends 104,000 mB across 26. The fuel types differ by tier. Earth orbit and the Moon together use 4,000 mB of tier 1 fuel. Only the Moon leg draws from the preflight stock.
+The trip schedule is a test itinerary. Players can travel earlier when their own research and equipment allow it. Each new destination is budgeted once with two launch charges at its drive tier and a fresh 1,200 mB oxygen allowance. The itinerary spends 104,000 mB across 26 round trips. The fuel types differ by tier. Earth orbit and the Moon together use 4,000 mB of tier 1 fuel. Only the Moon leg draws from the preflight stock.
 
 The [independent survival check](survival-progression.md) still covers all 363 assembly routes, alternate bootstrap checks and the 62 classified unreachable recipes. That is broader than the selected builds in this ledger. The dedicated worlds on seeds 271828 and 314159 passed resource gathering, factory, space and server restart checks.
 
@@ -61,11 +60,11 @@ This initial audit preceded the [balance changes](balance-review.md). The produc
 
 ## Sustained load
 
-The [extended optical test](DEVELOPMENT.md) passed 12,000 live ticks with 36 arrays and 600 ME splits. The test verifies that power and coolant stocks recover, active machines pay for production and every array stays below 300. The two-client check requires 2,400 loaded ticks at 49,152 CWU/t and 1,600 transfers across a connector unload and reload. The final stable run logged 2,697 ticks, 4,207,798,125,227 EU transferred and 2,512 connector transfers. It also checked 256 paid crafts on eight CPUs, independent team balances, permission changes, reload, reconnect and death.
+The [extended optical test](DEVELOPMENT.md) passed 12,000 live ticks with 36 arrays and 600 ME splits. The test verifies that power and coolant stocks recover, active machines pay for production and every array stays below 300. The two-client check requires 2,400 loaded ticks at 49,152 CWU/t and 1,600 transfers across a connector unload and reload. The final run logged 2,697 ticks, 4,207,798,125,227 EU transferred and 2,512 connector transfers. It also checked 256 paid crafts on eight CPUs, independent team balances, permission changes, reload, reconnect and death.
 
-Both pack profiles ran eight Overworld Eye of Harmony batches, each lasting 1,863 recipe ticks. They paid 168,884,985,947,750,400 EU total and consumed 8,192,000,000 mB **each** of hydrogen and helium. The test advances recipe logic directly, replenishes the fixture between runs and checks the complete accumulated item and fluid outputs. Its timing measures recipe logic alone.
+The pack check ran eight Overworld Eye of Harmony batches, each lasting 1,863 recipe ticks. They paid 168,884,985,947,750,400 EU total and consumed 8,192,000,000 mB **each** of hydrogen and helium. The test advances recipe logic directly, replenishes the fixture between runs and checks the complete accumulated item and fluid outputs. Its timing measures recipe logic alone.
 
-Run `python scripts/dev/harmony.py` after a full pack check. Add `--stellaris-dev` for the second profile. The model combines the measured debit and loaded recipes for 128 consecutive batches at circuit 1. A lane means one base recipe running continuously at its declared duration. Overclocking, parallel processing and Dyson boosts can reduce the machine count.
+Run `python scripts/dev/harmony.py` after a full pack check. The model combines the measured debit and loaded recipes for 128 consecutive batches at circuit 1. A lane means one base recipe running continuously at its declared duration. Overclocking, parallel processing and Dyson boosts can reduce the machine count.
 
 | Input | mB per Eye batch | Base lanes | Extra startup time |
 | --- | ---: | ---: | ---: |

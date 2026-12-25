@@ -114,20 +114,15 @@ def convert(source, items):
 
 
 if __name__ == '__main__':
-    items = set.union(*(set(json.loads((report_dir(dev) / 'supply-survival.json').read_text(
-        encoding='utf8'))['items']) for dev in (False, True)))
+    items = set(json.loads((report_dir() / 'supply-survival.json').read_text(encoding='utf8'))['items'])
     palettes = convert(SOURCE.read_text(encoding='utf8'), items)
     if len(palettes) != 48:
         raise ValueError('Review the upstream palette count and pack reload expectations')
     for key, data in palettes.items():
         filename = 'stone' if key == 'minecraft:air' else key.split(':')[1]
-        output = OUT
-        if any(block.startswith('gtceu:mars_stone_') for block in data['meteorites']):
-            output = ROOT / 'core/src/main/resources/space/mars/data/gtoceum_core/meteorite_recipes'
-            output.mkdir(exist_ok=True, parents=True)
         encoded = json.dumps(data, indent=2)
         for array in ('weights', 'layer'):
             if array in data:
                 encoded = re.sub(rf'"{array}": \[[^]]*\]', f'"{array}": {data[array]}', encoded)
-        (output / (filename + '.json')).write_text(encoded + '\n', encoding='utf8', newline='\n')
+        (OUT / (filename + '.json')).write_text(encoded + '\n', encoding='utf8', newline='\n')
     print(len(palettes), 'meteorites')

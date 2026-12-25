@@ -31,4 +31,4 @@ The twelve other statements in the inventory have these dispositions.
 
 [Source comparison and discovery checks](research-audit.md) cover all 153 nodes. Runtime tests include `gto_research_queue`, `gto_research_branches`, `gto_research_export` and `gto_research_yield`. They exercise power, prerequisites, access revocation, media and reward accounting. The graph checks reachability. A player playthrough is still needed to measure pacing.
 
-Run `python -m unittest discover -s scripts/dev`, then the full [pack checks](DEVELOPMENT.md) and research scripts for both profiles.
+Run `python -m unittest discover -s scripts/dev`, then the full [pack checks](DEVELOPMENT.md) and research scripts.

@@ -82,12 +82,9 @@ def expected(source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--upstream', type=Path, default=ROOT / 'local/original/GTOCore-Main')
     args = parser.parse_args()
     profile = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
-    if args.stellaris_dev:
-        profile += '-stellaris-dev'
     path = ROOT / 'local/pack-runs' / profile / 'gameTestServer/supply-graph.json'
     graph = json.loads(path.read_text(encoding='utf-8'))
     nodes = graph['research']

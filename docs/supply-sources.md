@@ -31,7 +31,7 @@ The [full survival check](survival-progression.md#from-steam-to-the-endgame) als
 
 ## Machine and research constraints
 
-Run `python scripts/dev/progression.py --check` after staging. Use `--stellaris-dev` for the second profile. Provide item names to print the first route the audit found, ingredient quantities, host definitions and nominal costs. For example, `python scripts/dev/progression.py --tier HV rocket_drive_1` limits the search to 512 V. The optional `--magic` scenario supplies three deferred resources in memory only.
+Run `python scripts/dev/progression.py --check` after staging. Provide item names to print the first route the audit found, ingredient quantities, host definitions and nominal costs. For example, `python scripts/dev/progression.py --tier HV rocket_drive_1` limits the search to 512 V. The optional `--magic` scenario supplies three deferred resources in memory only.
 
 The check starts with the same core environmental sources as the ingredient audit. It also requires a host whose tier can run the recipe, a matching carrier and a recording machine for gated assembly recipes, and a path through the prerequisite tree. The first computation discount can come from scanning an available sample. Later nodes may use the data center. Fusion additionally requires sufficient startup capacity with sixteen power inputs. Every mandatory group needs a witness before an output can supply another recipe. Recipes cannot create their own first ingredient, controller or recording carrier.
 

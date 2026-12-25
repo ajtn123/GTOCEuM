@@ -95,10 +95,8 @@ if __name__ == '__main__':
     import argparse
     from survival import build, solve
 
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
-    args = parser.parse_args()
-    graph = build(args.stellaris_dev)
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    graph = build()
     result = cycles(graph, solve(graph)[1])
     print(f'{len(result)} profitable deterministic cycles')
     for path, ratio in result:

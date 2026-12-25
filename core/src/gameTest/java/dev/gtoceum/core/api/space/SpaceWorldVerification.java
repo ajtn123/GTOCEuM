@@ -102,7 +102,7 @@ public final class SpaceWorldVerification {
                     GtoceumCore.LOGGER.info("Alfheim sample ore={}", ore);
                     if (ore == null) failures.add("No natural ore in Alfheim");
                 }
-                if (checked != (SpaceBody.MARS.installed() ? 13 : 12)) failures.add("Checked " + checked + " worlds");
+                if (checked != 13) failures.add("Checked " + checked + " worlds");
                 server.submit(bridge::revokeAndDisconnect).join();
                 server.submit(() -> SpaceTravelTest.flight(server.overworld(), server.getLevel(SpaceBody.MOON.surface()))).join();
                 server.submit(() -> StationTest.verify(server.overworld(), server.getLevel(SpaceBody.EARTH.orbit()))).join();

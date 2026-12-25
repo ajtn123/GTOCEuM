@@ -165,7 +165,7 @@ def check_snow(graph):
             raise ValueError(f'{path} must consume one full snow block')
 
 
-def audit(graph, dev=False):
+def audit(graph):
     check_snow(graph)
     base, completed = solve(graph)
     research = audit_research(graph, completed)
@@ -176,19 +176,17 @@ def audit(graph, dev=False):
     loops = [dict(steps=path, ratio=str(ratio)) for path, ratio in cycles(graph, completed)]
     return dict(baseline=coverage(graph, base, completed), controls=cuts(graph, base),
                 loops=loops, materialGains=material_gains(graph, completed),
-                groundedMeteoriteChanges=meteorite_changes(graph, dev),
+                groundedMeteoriteChanges=meteorite_changes(graph),
                 recipes=recipe_checks(graph), research=research, space=space, gains=exchanges(graph, completed))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--replay', action='store_true', help='Run the factory replay on the same loaded graph')
     args = parser.parse_args()
-    dev = args.stellaris_dev
-    graph = build(dev)
-    report = audit(graph, dev)
-    output = ROOT / 'local/dev' / ('balance-dev.json' if dev else 'balance.json')
+    graph = build()
+    report = audit(graph)
+    output = ROOT / 'local/dev/balance.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
     print(output)

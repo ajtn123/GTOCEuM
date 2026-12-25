@@ -103,6 +103,5 @@ def emit(out, root, source, bodies):
     for body in sorted(bodies):
         planet = body.lower()
         namespace = 'stellaris' if planet in ('moon', 'mars') else 'stellaris_far_orbits'
-        profile = 'mars' if planet == 'mars' else namespace
         name, data = data_for_vein(source, 'gtoceum_core:' + planet, namespace + ':' + planet)
-        out.json(root / profile / 'data/gtoceum_core/gtceu/ore_vein' / planet / (name + '.json'), data)
+        out.json(root / namespace / 'data/gtoceum_core/gtceu/ore_vein' / planet / (name + '.json'), data)

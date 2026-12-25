@@ -613,6 +613,47 @@
       ]
     },
     {
+      "id": "0000000000A51020",
+      "x": 10.5,
+      "y": -4.5,
+      "dependencies": [
+        "0000000000A5100F"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000A5203A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rocket_drive_2",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000A5203B",
+          "type": "dimension",
+          "dimension": "stellaris:mars"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000A5303F",
+          "type": "item",
+          "item": {
+            "id": "stellaris:fluid_cell",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000A53040",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
       "id": "0000000000A51010",
       "x": 4.5,
       "y": 3.0,

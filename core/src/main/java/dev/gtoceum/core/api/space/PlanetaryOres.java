@@ -50,7 +50,6 @@ public final class PlanetaryOres {
 
     public static void addPacks(AddPackFindersEvent event) {
         if (SpaceBody.MOON.installed()) addPack(event, "stellaris");
-        if (SpaceBody.MARS.installed()) addPack(event, "mars");
         if (SpaceBody.IO.installed()) addPack(event, "stellaris_far_orbits");
         if (alfheimInstalled()) event.addPackFinders(GtoceumCore.id("magic/alfheim"), PackType.SERVER_DATA,
                 Component.literal("GTOCEuM Alfheim deposits"), PackSource.BUILT_IN, true, Pack.Position.TOP);

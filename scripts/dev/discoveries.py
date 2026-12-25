@@ -34,9 +34,7 @@ def audit(graph):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
-    args = parser.parse_args()
-    if audit(build(args.stellaris_dev)):
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    if audit(build()):
         raise SystemExit('Found discoveries unavailable before unlock')
     print('All discoveries reachable before unlock')

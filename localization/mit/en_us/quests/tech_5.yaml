@@ -65,6 +65,12 @@ quests:
       quest_desc:
         - Run the survey on circuit 1 with the satellite, the chip, the tier 1 drive and 16,000 mB of Rocket Fuel. Scan the recorded chip in an MV or better scanner to open the Moon for your team, then put the drive back into the rocket.
         - The Moon has neodymium, bauxite and uranium ores. A fluid drilling rig finds helium and helium-3 there.
+    A51020:
+      title: The red planet
+      quest_desc:
+        - The tier 2 drive needs 12 stronger plates. A forming press makes one from a Heavy Duty Plate 1, a double titanium plate and two double Damascus steel plates.
+        - It burns RP-1, 1,250 mB per launch. Distill coal tar and coke dust into kerosene, distill the kerosene again and mix the result with liquid oxygen at 1,920 EU/t.
+        - Survey Mars on circuit 2. It has scheelite, lithium, platinum and palladium, and radon for your quantum eyes waits under its rock.
     A51010:
       quest_desc:
         - Bathe six scheelite dust in 2,000 mB of hydrochloric acid and electrolyze the tungstic acid for tungsten. Mix it with steel dust.

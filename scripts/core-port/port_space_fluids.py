@@ -26,9 +26,8 @@ def main(source, core):
             continue
         planet = match[1].lower()
         namespace = 'stellaris' if planet in ('moon', 'mars') else 'stellaris_far_orbits'
-        profile = 'mars' if planet == 'mars' else namespace
-        folder = root / 'space' / profile
-        out.json(folder / 'pack.mcmeta', {'pack': {'description': 'GTOCEuM planetary deposits (' + profile + ')',
+        folder = root / 'space' / namespace
+        out.json(folder / 'pack.mcmeta', {'pack': {'description': 'GTOCEuM planetary deposits (' + namespace + ')',
                                                    'min_format': [101, 1], 'max_format': [101, 1]}})
         # In ternaries the second alternative is the normal preset.
         material = re.findall(r'GTO?Materials\.(\w+)(?:::|\.)getFluid', body)[-1]

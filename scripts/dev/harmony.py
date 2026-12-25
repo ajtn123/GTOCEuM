@@ -45,10 +45,10 @@ def line(demand, ticks, yield_per_job, duration, batches):
     return lanes, jobs, peak, stock, lead
 
 
-def benchmark(dev, batches):
-    requirements = build(dev)['requirements']
+def benchmark(batches):
+    requirements = build()['requirements']
     eye = requirements['cosmos_simulation/overworld']
-    log = ROOT / 'local/dev' / ('verify-pack-dev.log' if dev else 'verify-pack.log')
+    log = ROOT / 'local/dev/verify-pack.log'
     match = re.search(r'Harmony bulk passed (\d+) batches of (\d+) ticks, (\d+) EU, (\d+) mB per gas',
                       log.read_text(encoding='utf8', errors='replace'))
     if not match:
@@ -93,7 +93,5 @@ def benchmark(dev, batches):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
-    args = parser.parse_args()
-    benchmark(args.stellaris_dev, 128)
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    benchmark(128)

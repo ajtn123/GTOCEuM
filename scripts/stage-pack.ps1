@@ -2,8 +2,6 @@ param(
     [string] $PackDirectory = (Join-Path $PSScriptRoot '../pack'),
     # Build the local fork mods listed in local-mods.json before staging them.
     [switch] $BuildLocalMods,
-    # Use the 26.1-dev NeoForge build in an isolated run directory.
-    [switch] $StellarisDev,
     # Stage only the pinned mods.
     [switch] $SkipLocalMods,
     # A new, empty staging tree for playing or packaging. Never use a player's instance as input.
@@ -20,10 +18,6 @@ if ($manifest -cnotmatch ('(?m)^hash = "' + $indexHash + '"\r?$')) {
 }
 
 $runRoot = Join-Path $workspace "local/pack-runs/$indexHash"
-if ($StellarisDev) {
-    if ($SkipLocalMods) { throw 'StellarisDev requires local mods.' }
-    $runRoot += '-stellaris-dev'
-}
 $runs = @('client', 'data', 'server', 'gameTestServer')
 if ($CleanRoot) {
     if (Test-Path -LiteralPath $CleanRoot) { throw "Clean staging directory already exists: $CleanRoot" }
@@ -97,16 +91,6 @@ if ($duplicates) { throw "Duplicate mod filenames: $($duplicates.Name -join ', '
 # Fork mods built from the submodules under mods/. packwiz cannot pin a local file, so they are listed in
 # local-mods.json and copied from their build output. A fork may replace an indexed mod on the same sides.
 $localSpecs = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'local-mods.json') -Raw | ConvertFrom-Json
-if ($StellarisDev) {
-    $localSpecs += [pscustomobject]@{
-        name = 'Stellaris 2.1 development build'
-        project = 'local/stellaris-reference'
-        task = ':neoforge:shadowJar'
-        jar = 'neoforge/build/libs/stellaris-26.1.2-neoforge-2.1*.jar'
-        side = 'both'
-        replaces = 'stellaris.pw.toml'
-    }
-}
 $localMods = @()
 $replacedPins = @{}
 if (-not $SkipLocalMods) {
@@ -127,10 +111,6 @@ if (-not $SkipLocalMods) {
         $project = Join-Path $workspace $localMod.project
         if (-not (Test-Path -LiteralPath (Join-Path $project 'gradlew.bat') -PathType Leaf)) {
             throw "$($localMod.name): $($localMod.project) is not checked out. Run git submodule update --init $($localMod.project)."
-        }
-        if ($BuildLocalMods -and $localMod.project -eq 'local/stellaris-reference') {
-            & (Join-Path $project 'gradlew.bat') -p $project $localMod.task
-            if ($LASTEXITCODE -ne 0) { throw "$($localMod.name): the $($localMod.task) task failed" }
         }
         $pattern = Join-Path $project $localMod.jar
         $jars = @(Get-ChildItem -Path $pattern -File -ErrorAction SilentlyContinue |

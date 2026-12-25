@@ -13,7 +13,7 @@ import org.exodusstudio.stellaris.common.network.packets.TeleportToPlanetPacket;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-/** Reject the server-resolved target before the stable packet can place a station or close the menu. */
+/** Reject the server-resolved target before the packet can place a station or close the menu. */
 @Mixin(value = TeleportToPlanetPacket.class, remap = false)
 abstract class RocketDestinationMixin {
     @ModifyExpressionValue(method = "lambda$handle$0", at = @At(value = "INVOKE", ordinal = 0,

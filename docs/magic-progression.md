@@ -1,6 +1,6 @@
 # Magic progression baseline
 
-Botania Revived 3.0.8, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them. The dedicated server check enters and leaves Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
+Botania Revived 3.0.10, Extra Botany Revived 1.0.4 and Masterful Botany 1.0.3 are installed in the staged pack. See the [version and recipe checks](forks/botania.md). The survival audit models the ingredients and stations for native rituals, boss fights, mana generation and elven trade; it does not play them. The dedicated server check enters and leaves Alfheim. “Missing” means no demonstrated route in the audit, not necessarily that the item cannot be obtained in game.
 
 ## Mana and Source infrastructure
 
@@ -82,11 +82,11 @@ After native elven trade and Runerock production, craft the Industrial Altar in 
 
    Outputs that GTOCore's parameter tuning raises use their fully tuned yields. Star Stone dust gives a fast Cycle of Blossoms Solvent, and Soul Jade infiltration now has the dust its refining line purifies.
 
-Both no-grant audits now reach the buffer, the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes, and all 25 lava-heated Cauldron jobs above.
+The no-grant audit reaches the buffer, the existing superconducting-ion electrolyte synthesis and flow-cell charge/discharge recipes, and all 25 lava-heated Cauldron jobs above.
 
 ## Glass lenses
 
-Macerate native Managlass or Alfglass, compress the dust into plates (or cut the blocks), then turn a plate into a lens in a GregTech **Lathe** (1,200 ticks at 120 EU/t, with a small pile of dust). This follows GTOCore, which lathes these gem-less glasses; GregTech's own lens recipes still cover gem materials. Bifrost lenses use the same route. The Elf Glass Lens unlocks the Diamond Crystal Circuit engraving in both no-grant audits. Runerock Nanites also need the [leyline catalysts](#leyline-catalysts-and-runerock-nanites).
+Macerate native Managlass or Alfglass, compress the dust into plates (or cut the blocks), then turn a plate into a lens in a GregTech **Lathe** (1,200 ticks at 120 EU/t, with a small pile of dust). This follows GTOCore, which lathes these gem-less glasses; GregTech's own lens recipes still cover gem materials. Bifrost lenses use the same route. The Elf Glass Lens unlocks the Diamond Crystal Circuit engraving in the no-grant audit. Runerock Nanites also need the [leyline catalysts](#leyline-catalysts-and-runerock-nanites).
 
 ## Leyline catalysts and Runerock Nanites
 
@@ -96,7 +96,7 @@ These chains use the [leyline ores](#source-energy-catalyst-crystal), their bath
 2. **Soul Thought Catalyst Core.** The Lightning Rod (Arc Generator) makes Soul Thought Harmony from Soul Jade Crystal dust and Bone Ash Granule. Autoclave Soul Jade Crystal dust and Soul Shadow Dust into Soul Thought Condensate. Alloy it with Consciousness Thread into an Anchored Soul Core. An Arc Furnace and Soul Thought Harmony make the embryo, and an Isostatic Press with Star Debris Sand, Well of Wisdom water and liquid mana makes the core.
 3. **Remnant Erosion Catalyst Embryo.** The Microorganism Master (Incubator) makes Remnant Erosion Activate from Remnant Spirit Stone dust, Source Spirit Debris and a Mana Crystal. Mix Remnant Spirit Stone dust, Bone Ash Granule and Well of Wisdom water into a Remnant Energy Adsorber. An EV Chemical Reactor adds Spirit Bone Fragment, Activate, Well of Wisdom water and liquid mana to make the embryo.
 
-With the Mana Glass Lens, Source Energy Catalyst Crystals and Phantomic Electrolyte Buffer, both no-grant audits now reach `nano_forge/runerock_nanites`. The shard, waste-fluid and inactive-dust recycling recipes came with the [leyline refining line](#larger-mana-machines), which produces their inputs. The upstream Arc Generator recipe keeps its duplicate name, `star_vein_fusion`; its recipe type keeps the ID distinct.
+With the Mana Glass Lens, Source Energy Catalyst Crystals and Phantomic Electrolyte Buffer, the no-grant audit reaches `nano_forge/runerock_nanites`. The shard, waste-fluid and inactive-dust recycling recipes came with the [leyline refining line](#larger-mana-machines), which produces their inputs. The upstream Arc Generator recipe keeps its duplicate name, `star_vein_fusion`; its recipe type keeps the ID distinct.
 
 ## Ego, Orichalcos and Aerialite
 
@@ -106,13 +106,13 @@ Both are native Extra Botany ingots that GregTech then processes into plates and
 2. **Orichalcos.** The native Runic Altar combines the Hero Medal, Mashed Gilded Potato, two Gaia ingots and four Gaia Spirits (150,000 mana). This keeps Orichalcos behind the Guardian and Ego.
 3. **Aerialite.** Use a glass bottle in the End, away from dragon's breath, to collect Ender Air. The native Terrestrial Agglomeration Plate combines it with Dragonstone and a Phantom Membrane (500,000 mana).
 
-Both no-grant audits now reach Orichalcos plates and fluid and Aerialite plates.
+The no-grant audit reaches Orichalcos plates and fluid and Aerialite plates.
 
 ## Gaiasteel
 
 Gaiasteel is GTOCore's own alloy. Its first ingots come from the native **Terrestrial Agglomeration Plate**: the nine Masterful Botany realm runes, three Alfsteel ingots and three Runerock ingots make three Gaiasteel for 2,500,000 mana. This is the one GTOCore-only material with a native recipe, by decision, so that the Mana Condenser has its non-consumed Gaiasteel catalyst fluid. GregTech then makes the plates, gears and fluid. Gaia ingots still need Gaia Spirits from the Guardian.
 
-Both no-grant audits now reach Gaiasteel and its GregTech forms. They also reach Flowing Ciphers, which needs molten metal in an Advanced Heat Hatch and the Rune Tablet of Fimbultyr. The hard-mode Guardian of Gaia drops that tablet for a player who has drunk from the Gjallar Horn. One magic job remains: nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes.
+The no-grant audit reaches Gaiasteel and its GregTech forms. It also reaches Flowing Ciphers, which needs molten metal in an Advanced Heat Hatch and the Rune Tablet of Fimbultyr. The hard-mode Guardian of Gaia drops that tablet for a player who has drunk from the Gjallar Horn. One magic job remains: nothing makes Fibrillation Magebloom carbon fiber in GTOCore either, and nothing uses the mesh that its generated Loom recipe makes.
 
 ## Mana Condenser
 
@@ -120,7 +120,7 @@ Shape an EV or IV **Mana Machine Hull** from a GT hull with Alfsteel or Gaiastee
 
 The condenser keeps GTOCore's full structure. Its root uses Manasteel and Elementium Casings, Elf Glass, glimmering Livingwood and Dreamwood, Natura and Mana Pylons, a Petal Apothecary, Livingrock, Lapis, a Corporea Index, a Runic Altar and a Terrestrial Agglomeration Plate. Two forms attach behind the controller. The **standard form** works in every dimension except Alfheim. The **Alfheim form** adds Gaiasteel Casings, Bifrost, Shimmerrock, gold, Alfsteel blocks and pylons and Masterful Botany's Mana Infuser, and it works only in Masterful Botany's Alfheim. A condenser with the wrong form, or none, forms but rejects every recipe. The standard form takes up to 16 Mana Input Hatches and the Alfheim form up to 32. Each also takes a Parallel Hatch. Mana recipes do not overclock.
 
-The condenser runs GTOCore's recipes. Terrasteel, Alfsteel, Gaiasteel, Gaia, Aerialite and Thaumium each need their own molten metal as a catalyst that is not consumed. Gaiasteel makes nine ingots from twice the native plate's runes, Alfsteel and Runerock. Gaia ingots still need Life Essence from the Guardian. The other recipes make Nether Stars, the Universe, two superconductor wires and seven End Remastered eyes. The Cold Eye recipe needs Ad Astra's ice shard, which has no counterpart here, so that eye comes only from End Remastered loot. Both no-grant audits reach the controller and all seventeen jobs in the standard form. The staged GameTest forms the standard form, runs an Aerialite batch for exactly 51,200 mana and keeps the 144 mB catalyst.
+The condenser runs GTOCore's recipes. Terrasteel, Alfsteel, Gaiasteel, Gaia, Aerialite and Thaumium each need their own molten metal as a catalyst that is not consumed. Gaiasteel makes nine ingots from twice the native plate's runes, Alfsteel and Runerock. Gaia ingots still need Life Essence from the Guardian. The other recipes make Nether Stars, the Universe, two superconductor wires and seven End Remastered eyes. The Cold Eye recipe needs Ad Astra's ice shard, which has no counterpart here, so that eye comes only from End Remastered loot. The no-grant audit reaches the controller and all seventeen jobs in the standard form. The staged GameTest forms the standard form, runs an Aerialite batch for exactly 51,200 mana and keeps the 144 mB catalyst.
 
 ## Larger mana machines
 
@@ -204,7 +204,7 @@ Generating and functional flowers that are part of a formed multiblock work once
 
 ## Pack verification
 
-The full stable and Stellaris development runs each passed all 166 GameTests, including the active crafting-table round trip, two-price villager trades, stock upgrades, output backpressure, XP deposits and withdrawals, partial orb collection, pulse ownership and mana flow thresholds. Two clients opened both new machine screens. The no-grant checks reach all 65 Mana and Source ports, all 32 converted beam recipes and the Pulse Core through its native apparatus recipe. The full route and 24-checkpoint factory replay model availability. They do not measure the time needed for a player to build each machine.
+The full staged runs passed all 166 GameTests, including the active crafting-table round trip, two-price villager trades, stock upgrades, output backpressure, XP deposits and withdrawals, partial orb collection, pulse ownership and mana flow thresholds. Two clients opened both new machine screens. The no-grant checks reach all 65 Mana and Source ports, all 32 converted beam recipes and the Pulse Core through its native apparatus recipe. The full route and 24-checkpoint factory replay model availability. They do not measure the time needed for a player to build each machine.
 
 ## Upper hatches and Source Gems
 
@@ -250,7 +250,7 @@ Eight flowers around a Colorful Mystical Flower yield eight Wreaths. Eating one 
 
 ## The nine scenario inputs
 
-The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 363 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both audits now report one other blocked magic job, the Magebloom mesh, down from 186 in stable before the alchemy slice.
+The initial audit used nine scenario inputs. All nine now have modeled routes with no grants, so the scenario only lifts throughput limits. The no-grant audit now reaches all 363 core assembly jobs, 153 research nodes and 153 scan targets, the same as the diagnostic scenario. Both report one other blocked magic job, the Magebloom mesh, down from 186 before the alchemy slice.
 
 | Input | Route to verify or port |
 | --- | --- |

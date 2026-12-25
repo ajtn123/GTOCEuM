@@ -11,6 +11,7 @@ import net.minecraft.world.item.Items;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 import com.gregtechceu.gtceu.common.data.GTItemModules;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import org.exodusstudio.stellaris.common.utils.Utils;
@@ -34,14 +35,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import org.exodusstudio.stellaris.common.data.Planet;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
 import org.exodusstudio.stellaris.common.fluid.FluidUtil;
-import org.exodusstudio.stellaris.common.modules.Modules;
-import org.exodusstudio.stellaris.common.modules.rocket.RocketModule;
 import org.exodusstudio.stellaris.common.modules.rocket.RocketModules;
 import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModules;
 import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
@@ -56,27 +53,7 @@ final class SpaceTravelTest {
         checkShelter(earth.getServer().getLevel(SpaceBody.SATURN_RING.surface()));
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Space-Pilot"));
         var rocket = new RocketEntity(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("stellaris:rocket")), earth);
-        verifyCost(rocket);
-        if (!SpaceTravel.HAS_STATS) {
-            var launch = new RocketEntity(rocket.getType(), earth);
-            launch.setPos(8.5, earth.getMaxY() - 4, 8.5);
-            launch.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(4))));
-            // NeoForge fake players cannot mount. Use a server player with the test connection for launch.
-            var pilot = new ServerPlayer(earth.getServer(), earth, new GameProfile(UUID.randomUUID(), "Fuel-Test"),
-                    net.minecraft.server.level.ClientInformation.createDefault());
-            pilot.connection = player.connection;
-            pilot.setPos(launch.position());
-            if (!pilot.startRiding(launch, true, false)) throw new IllegalStateException("Test pilot could not mount");
-            int cost = SpaceTravel.launchCost(4);
-            launch.getFuelTank().setFuelAmount(cost - 1);
-            launch.startRocket();
-            if (launch.getFuel() != cost - 1) throw new IllegalStateException("Underfunded launch");
-            launch.getFuelTank().setFuelAmount(cost + 10);
-            launch.startRocket();
-            if (launch.getFuel() != 10) throw new IllegalStateException("Wrong launch debit " + launch.getFuel());
-            pilot.stopRiding();
-            launch.discard();
-        }
+        checkLaunch(earth, rocket.getType(), player);
         var fuels = new java.util.HashSet<net.minecraft.world.level.material.Fluid>();
         for (int tier = 1; tier <= 8; tier++) {
             rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(tier))));
@@ -310,56 +287,26 @@ final class SpaceTravelTest {
             throw new IllegalStateException("Tier 1 oxygen module use/refill cycle");
     }
 
-    private static void verifyCost(RocketEntity rocket) {
-        if (SpaceBody.MARS.installed() && !SpaceTravel.HAS_STATS)
-            throw new IllegalStateException("Missing 2.1 rocket stats");
-        if (!SpaceTravel.HAS_STATS) return;
-        try {
-            var method = Class.forName("org.exodusstudio.stellaris.common.travel.PlanetAccess")
-                    .getMethod("getFuelCost", Modules.class, Planet.class, Planet.class);
-            var origin = PlanetsData.getPlanet(SpaceBody.EARTH.surface());
-            var orbit = Planet.class.getMethod("orbit");
-            var distance = method.getDeclaringClass().getMethod("getDistance", Planet.class, Planet.class);
-            var destinations = new java.util.ArrayList<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>>();
-            for (var body : SpaceBody.values()) {
-                if (!body.installed()) continue;
-                destinations.add(body.surface());
-                if (body.orbit() != null) destinations.add(body.orbit());
-            }
-            for (var key : destinations) {
-                if (!key.identifier().getNamespace().equals("stellaris_far_orbits")) continue;
-                var planet = PlanetsData.getPlanet(key);
-                var record = ((java.util.Optional<?>) orbit.invoke(planet)).orElseThrow();
-                var parent = record.getClass().getMethod("around").invoke(record);
-                var body = SpaceBody.of(key);
-                var expected = key == body.surface() ? Identifier.parse("stellaris:sun") : body.surface().identifier();
-                if (!expected.equals(parent)) throw new IllegalStateException("Wrong orbit parent " + key);
-                if (key == body.orbit() && (double) distance.invoke(null, PlanetsData.getPlanet(body.surface()), planet) != 1)
-                    throw new IllegalStateException("Wrong orbit distance " + key);
-            }
-            if ((double) distance.invoke(null, origin, PlanetsData.getPlanet(SpaceBody.PLUTO.surface())) != 3850)
-                throw new IllegalStateException("Missing native Pluto route");
-            for (var from : destinations) for (var to : destinations) {
-                int tier = Math.max(1, Math.max(SpaceBody.of(from).tier(), SpaceBody.of(to).tier()));
-                rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(tier))));
-                int cost = (int) method.invoke(null, rocket.getRocketModules(), PlanetsData.getPlanet(from),
-                        PlanetsData.getPlanet(to));
-                if (from == to ? cost != 0 : cost <= 0 || cost > rocket.getTankCapacity())
-                    throw new IllegalStateException("Route " + from + " to " + to + " cost " + cost);
-            }
-            for (var body : SpaceBody.values()) {
-                if (!body.installed() || body == SpaceBody.EARTH) continue;
-                rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(body.tier()))));
-                int cost = (int) method.invoke(null, rocket.getRocketModules(), origin, PlanetsData.getPlanet(body.surface()));
-                if (cost <= 0 || cost > rocket.getTankCapacity())
-                    throw new IllegalStateException("Fuel cost for " + body + " is " + cost);
-                rocket.getFuelTank().setFuelAmount(cost + 1);
-                RocketEntity.class.getMethod("useFuel", int.class).invoke(rocket, cost);
-                if (rocket.getFuel() != 1) throw new IllegalStateException("Wrong debit for " + body);
-            }
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
+    /** A launch checks the tank and takes exactly the drive's cost. */
+    private static void checkLaunch(ServerLevel earth, EntityType<?> type, ServerPlayer player) {
+        var rocket = new RocketEntity(type, earth);
+        rocket.setPos(8.5, earth.getMaxY() - 4, 8.5);
+        rocket.setRocketModules(new RocketModules(List.of(SpaceTravel.drive(4))));
+        // NeoForge fake players cannot mount. Use a server player with the test connection for launch.
+        var pilot = new ServerPlayer(earth.getServer(), earth, new GameProfile(UUID.randomUUID(), "Fuel-Test"),
+                net.minecraft.server.level.ClientInformation.createDefault());
+        pilot.connection = player.connection;
+        pilot.setPos(rocket.position());
+        if (!pilot.startRiding(rocket, true, false)) throw new IllegalStateException("Test pilot could not mount");
+        int cost = SpaceTravel.launchCost(4);
+        rocket.getFuelTank().setFuelAmount(cost - 1);
+        rocket.startRocket();
+        if (rocket.getFuel() != cost - 1) throw new IllegalStateException("Underfunded launch");
+        rocket.getFuelTank().setFuelAmount(cost + 10);
+        rocket.startRocket();
+        if (rocket.getFuel() != 10) throw new IllegalStateException("Wrong launch debit " + rocket.getFuel());
+        pilot.stopRiding();
+        rocket.discard();
     }
 
     private static void checkScanner(GameTestHelper helper, BlockPos pos) {
@@ -374,6 +321,8 @@ final class SpaceTravelTest {
         var recipes = level.recipeAccess().recipeMap().byType(GTORecipeTypes.SATELLITE_LAUNCH_RECIPES.get());
         for (var body : SpaceBody.values()) {
             if (!body.installed() || body == SpaceBody.EARTH) continue;
+            // The destination screen hides planets that list a missing module. Core's own rules decide instead.
+            helper.assertTrue(PlanetsData.getPlanet(body.surface()).modulesRequired().isEmpty(), "Hidden planet " + body);
             var survey = recipes.stream().map(h -> h.value()).filter(r -> r.id.getPath().endsWith("survey_" + body.path()))
                     .findFirst().orElseThrow();
             helper.assertTrue(SpaceResources.circuit(survey) == body.ordinal() &&
@@ -393,7 +342,6 @@ final class SpaceTravelTest {
         }
         helper.assertTrue(drives == 8, "Expected all eight drive recipes, found " + drives);
         helper.assertTrue(SpaceTravel.failure(player, restored, SpaceBody.MOON.surface()) != null, "Unscanned Moon");
-        checkAccess(helper, player, restored, false);
         var survey = recipes.stream().map(h -> h.value()).filter(r -> r.id.getPath().endsWith("survey_moon"))
                 .findFirst().orElseThrow();
         scanner.importItems.setStackInSlot(0, RecipeHelper.getOutputItems(survey).getFirst().copy());
@@ -405,7 +353,6 @@ final class SpaceTravelTest {
         logic.onRecipeFinish();
         helper.assertTrue(scanner.exportItems.getStackInSlot(0).is(SpaceTravel.BLANK.get()) &&
                 SpaceTravel.failure(player, restored, SpaceBody.MOON.surface()) == null, "Completed Moon scan");
-        checkAccess(helper, player, restored, true);
         helper.assertTrue(SpaceTravel.failure(player, List.of(), SpaceBody.MOON.surface()) != null &&
                 SpaceTravel.failure(player, List.of(), SpaceBody.EARTH.surface()) == null, "Drive and return rules");
         var high = SpaceTravel.drive(8);
@@ -417,18 +364,5 @@ final class SpaceTravelTest {
                 SpaceTravel.equipment(SpaceBody.SOLAR_SURFACE, List.of(high, SpaceTravel.SHIELD.get())) == null,
                 "Higher drives and special protection");
         helper.succeed();
-    }
-
-    // Compile against the release, exercise the actual 2.1 entry point when available.
-    private static void checkAccess(GameTestHelper helper, Player player, Modules<RocketModule> modules, boolean allowed) {
-        if (!SpaceTravel.HAS_STATS) return;
-        try {
-            var method = Class.forName("org.exodusstudio.stellaris.common.travel.PlanetAccess")
-                    .getMethod("checkRequirements", Player.class, Modules.class, Planet.class);
-            var failures = (List<?>) method.invoke(null, player, modules, PlanetsData.getPlanet(SpaceBody.MOON.surface()));
-            helper.assertTrue(failures.isEmpty() == allowed, "Stellaris access after discovery=" + allowed + " " + failures);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
     }
 }

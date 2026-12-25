@@ -19,11 +19,11 @@ def group(namespace, names):
     return [namespace + key for key in names.split()]
 
 
-def build(dev=False):
-    graph = load(dev)
-    path = report_dir(dev) / 'supply-survival.json'
+def build():
+    graph = load()
+    path = report_dir() / 'supply-survival.json'
     if not path.exists():
-        raise SystemExit('Rerun dev.ps1 verify-pack gto_recipes for the selected profile.')
+        raise SystemExit('Rerun dev.ps1 verify-pack gto_recipes.')
     data = json.loads(path.read_text(encoding='utf8'))
     graph['recipes'].extend(data['recipes'])
     for key in ('requirements', 'craftingYields'):
@@ -32,7 +32,7 @@ def build(dev=False):
     graph['tools'] = data['tools']
     graph['sources'] = {}
     graph['omitted'] = data['omitted']
-    costs = json.loads((report_dir(dev) / 'supply-costs.json').read_text(encoding='utf8'))
+    costs = json.loads((report_dir() / 'supply-costs.json').read_text(encoding='utf8'))
     graph.update(costs)
     graph['handTools'] = set(graph['handTools'])
     graph['items'] = set(data['items'])
@@ -357,7 +357,7 @@ def build(dev=False):
         gates = graph['stations'].setdefault(path, [])
         if req['voltage'] > 0 and req['machine'] not in graph['poweredHosts']:
             gates.append(['source/power'])
-    research(graph, report_dir(dev), source)
+    research(graph, report_dir(), source)
     # A running controller returns one mB per mB of additive. The reactor exchanges
     # multiples of 20. Fuel and feed belong to the parent operation, never to each mB.
     for edge in graph['recipes']:
@@ -978,7 +978,6 @@ def check(graph, as_json=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--check', action='store_true', help='Verify both scenarios and milestone quantities')
     parser.add_argument('--json', action='store_true', help='Emit a machine-readable milestone report with --check')
     parser.add_argument('--magic', action='store_true', help='Supply the nine original magic inputs')
@@ -992,7 +991,7 @@ def main():
         parser.error('Use --json with --check')
     if args.bill is not None and (not args.targets or args.bill < 1):
         parser.error('--bill requires a positive quantity and at least one target')
-    graph = build(args.stellaris_dev)
+    graph = build()
     if args.check:
         return check(graph, args.json)
     known, completed = solve(graph, args.tier, args.magic)

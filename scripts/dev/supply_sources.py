@@ -55,14 +55,12 @@ def classify(graph):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stellaris-dev', action='store_true')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
     profile = hashlib.sha256((ROOT / 'pack/index.toml').read_bytes()).hexdigest()
-    directory = ROOT / 'local/pack-runs' / (profile + ('-stellaris-dev' if args.stellaris_dev else ''))
-    path = directory / 'gameTestServer/supply-graph.json'
+    path = ROOT / 'local/pack-runs' / profile / 'gameTestServer/supply-graph.json'
     if not path.exists():
-        parser.error('Run dev.ps1 verify-pack for the selected profile first')
+        parser.error('Run dev.ps1 verify-pack first')
     rows = classify(json.loads(path.read_text(encoding='utf-8')))
     if args.json:
         print(json.dumps(rows, indent=2))

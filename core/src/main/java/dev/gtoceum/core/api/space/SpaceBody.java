@@ -106,7 +106,7 @@ public enum SpaceBody {
         return (int) Math.clamp((long) base * dysonDistance() / 4, 1, Integer.MAX_VALUE);
     }
 
-    /** Missing-link fallback for older Far Orbits packs. Fuel scaling happens separately. */
+    /** Distance between two dimensions in Stellaris units, or 0 if one of them is no space destination. */
     public static double routeDistance(ResourceKey<Level> from, ResourceKey<Level> to) {
         var a = of(from);
         var b = of(to);
@@ -121,10 +121,9 @@ public enum SpaceBody {
     public ResourceKey<Level> surface() { return surface; }
     public @Nullable ResourceKey<Level> orbit() { return orbit; }
 
-    /** Registration-time check. Mars exists in Stellaris 2.1 but not in the 2.0.11 pack pin. */
+    /** Whether the mod with this destination is loaded. Works during registration. */
     public boolean installed() {
-        var mod = ModList.get().getModFileById(namespace);
-        return mod != null && mod.getFile().getContents().containsFile("data/" + namespace + "/planets/" + path() + ".json");
+        return ModList.get().isLoaded(namespace);
     }
 
     public static @Nullable SpaceBody of(ResourceKey<Level> dimension) {

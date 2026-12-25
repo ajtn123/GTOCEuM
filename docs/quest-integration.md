@@ -2,7 +2,7 @@
 
 The [GreyTech chapter](../pack/config/ftbquests/quests/chapters/greytech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
 
-Fifteen tech chapters with 441 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 14 destinations of the stable profile and 102 of the 153 research nodes.
+Fifteen tech chapters with 442 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
 
 | Chapter | Voltage | Quests | Covers |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Fifteen tech chapters with 441 quests follow this pack's own recipes from flint 
 | [Tech II](../pack/config/ftbquests/quests/chapters/tech_2.json5) | LV | 20 | The first electric machines, the Electric Blast Furnace and aluminium |
 | [Tech III](../pack/config/ftbquests/quests/chapters/tech_3.json5) | MV | 29 | Silicon wafers, polyethylene, the Ancient Reactor, the first ME network and stainless steel |
 | [Tech IV](../pack/config/ftbquests/quests/chapters/tech_4.json5) | HV | 28 | The cleanroom, large multiblocks, titanium, ME autocrafting and wireless access |
-| [Tech V](../pack/config/ftbquests/quests/chapters/tech_5.json5) | EV | 31 | The first rocket, Earth orbit, the Moon, Mercury and Venus, the platinum metals and the first research |
+| [Tech V](../pack/config/ftbquests/quests/chapters/tech_5.json5) | EV | 32 | The first rocket, Earth orbit, the Moon, Mars, Mercury and Venus, the platinum metals and the first research |
 | [Tech VI](../pack/config/ftbquests/quests/chapters/tech_6.json5) | IV | 29 | The assembly line and its research, naquadah, larger machines and Ceres |
 | [Tech VII](../pack/config/ftbquests/quests/chapters/tech_7.json5) | LuV | 24 | The first fusion reactor, crystal processors, data orbs, lasers, Io and Ganymede |
 | [Tech VIII](../pack/config/ftbquests/quests/chapters/tech_8.json5) | ZPM | 29 | The Research Data Center, special ceramics, wetware, Enceladus, Titan, Pluto and Saturn Ring |

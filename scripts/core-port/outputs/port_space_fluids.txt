@@ -1,7 +1,6 @@
-src/main/resources/space/mars/data/gtoceum_core/gtceu/bedrock_fluid/radon_deposit.json
-src/main/resources/space/mars/pack.mcmeta
 src/main/resources/space/stellaris/data/gtoceum_core/gtceu/bedrock_fluid/helium3_deposit.json
 src/main/resources/space/stellaris/data/gtoceum_core/gtceu/bedrock_fluid/helium_deposit.json
+src/main/resources/space/stellaris/data/gtoceum_core/gtceu/bedrock_fluid/radon_deposit.json
 src/main/resources/space/stellaris/pack.mcmeta
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/bedrock_fluid/benzene_deposit.json
 src/main/resources/space/stellaris_far_orbits/data/gtoceum_core/gtceu/bedrock_fluid/ceres_krypton_deposit.json
