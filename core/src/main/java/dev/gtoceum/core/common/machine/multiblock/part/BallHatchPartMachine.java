@@ -6,6 +6,7 @@
 // - Moved from com.gtocore to dev.gtoceum.core and built on GregTech Modern 8's multiblock part, with a one-slot
 //   ModularUI screen; its slot is not a recipe input of its multiblock. The ball is drawn by
 //   client.effect.MachineEffect.
+// - The hatch stops working when its mill breaks, where GTOCore's goes on hurting players.
 package dev.gtoceum.core.common.machine.multiblock.part;
 
 import dev.gtoceum.core.common.data.GTOItems;
@@ -13,6 +14,7 @@ import dev.gtoceum.core.common.data.GTOItems;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
@@ -91,10 +93,23 @@ public final class BallHatchPartMachine extends MultiblockPartMachine implements
         return super.beforeWorking(controller);
     }
 
+    /** A mill that broke and was repaired goes on with its recipe without starting it again. */
+    @Override
+    public boolean onWorking(WorkableMultiblockMachine controller) {
+        setWorking(true);
+        return super.onWorking(controller);
+    }
+
     @Override
     public void afterWorking(WorkableMultiblockMachine controller) {
         setWorking(false);
         super.afterWorking(controller);
+    }
+
+    @Override
+    public void removedFromController(MultiblockControllerMachine controller) {
+        super.removedFromController(controller);
+        setWorking(false);
     }
 
     @Override

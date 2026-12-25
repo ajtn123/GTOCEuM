@@ -92,6 +92,14 @@ public record TerminalAction(int menuId, int action) implements CustomPacketPayl
                 tell(player, "no_provider");
                 return;
             }
+            if (action == BATCH) {
+                int sent = 0;
+                for (var target : targets) {
+                    if (deliver(encoder, part, target)) sent++;
+                }
+                tell(player, "sent", sent);
+                return;
+            }
             var selected = selection.get(player);
             int index = selected == null ? -1 : targets.indexOf(selected.get());
             if (action == NEXT || index < 0) {
@@ -100,15 +108,7 @@ public record TerminalAction(int menuId, int action) implements CustomPacketPayl
                 tell(player, "provider", targets.indexOf(next) + 1, targets.size(), next.getTerminalGroup().name());
                 if (action == NEXT || selected != null) return;
             }
-            int sent = 0;
-            if (action == BATCH) {
-                for (var target : targets) {
-                    if (deliver(encoder, part, target)) sent++;
-                }
-            } else if (deliver(encoder, part, targets.get(Math.max(0, index)))) {
-                sent++;
-            }
-            tell(player, "sent", sent);
+            tell(player, "sent", deliver(encoder, part, targets.get(Math.max(0, index))) ? 1 : 0);
         }
     }
 

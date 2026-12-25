@@ -38,7 +38,7 @@ public final class DrillingControlCenterMachine extends ElectricMultiblockMachin
             if (chunk == null) continue;
             for (var pos : chunk.getBlockEntities().keySet()) {
                 if (origin.distSqr(pos) <= 256 && MetaMachine.getMachine(level, pos) instanceof DrillingControlCenterMachine center
-                        && center.isFormed() && center.isWorkingEnabled() && center.validUntil > level.getGameTime()
+                        && center.isFormed() && center.isWorkingEnabled() && center.validUntil >= level.getGameTime()
                         && team.equals(TeamResearch.team(center.getOwnerUUID()))) best = Math.max(best, center.getTier());
             }
         }

@@ -27,7 +27,8 @@ public final class PlanetScanner implements GTRecipeType.ICustomRecipeLogic {
                 if (!(value instanceof ItemStack stack) || stack.isEmpty()) continue;
                 for (var body : SpaceBody.values()) {
                     if (body == SpaceBody.EARTH || !stack.is(SpaceTravel.chip(body))) continue;
-                    return recipe(TeamResearch.get(level), TeamResearch.team(machine.getOwnerUUID()), body);
+                    var found = recipe(TeamResearch.get(level), TeamResearch.team(machine.getOwnerUUID()), body);
+                    if (found != null) return found;
                 }
             }
         }

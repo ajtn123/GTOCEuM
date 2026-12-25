@@ -28,7 +28,11 @@ import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 
 public final class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine
         implements CustomRecipeLogic.Holder, IOwnRecipeModifier {
-    public LargeSteamSolarBoilerMachine(BlockEntityCreationInfo info) { super(info, new CustomRecipeLogic()); }
+    public LargeSteamSolarBoilerMachine(BlockEntityCreationInfo info) {
+        super(info, new CustomRecipeLogic());
+        // The sun coming out does not wake the boiler.
+        getRecipeLogic().setKeepSubscribing(true);
+    }
 
     public static IBlockPattern structure(MultiblockMachineDefinition definition) {
         var root = Piece.start(RIGHT, UP, BACK).aisle("aa~aa").portAfter(PortKey.OUT).build();

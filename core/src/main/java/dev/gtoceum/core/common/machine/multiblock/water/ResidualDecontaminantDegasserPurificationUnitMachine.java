@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's purification unit. The requested fluid line is
-//   left out; the degassing control hatch's signal names it.
+//   left out; the degassing control hatch's signal names it. The signal is drawn when the cycle starts, and goes off
+//   when it is broken off.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import dev.gtoceum.core.common.machine.multiblock.part.IndicatorHatchPartMachine;
@@ -13,12 +14,15 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -94,6 +98,20 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
     }
 
     @Override
+    void onLogicReset() {
+        signal(0);
+    }
+
+    @Override
+    public boolean beforeWorking(@Nullable GTRecipe recipe) {
+        if (!super.beforeWorking(recipe)) return false;
+        int signal = (int) (Math.random() * 15);
+        signal(signal);
+        fluidStack = requested(signal);
+        return true;
+    }
+
+    @Override
     void onCycleTick() {
         if (!failed && getOffsetTimer() % 20 == 0) degas();
     }
@@ -137,12 +155,7 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
         inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(6)));
         if (inputCount > 0) {
             recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(6), inputCount)).build();
-            if (matchRecipe(recipe)) {
-                int signal = (int) (Math.random() * 15);
-                signal(signal);
-                fluidStack = requested(signal);
-                calculateVoltage(inputCount);
-            }
+            if (matchRecipe(recipe)) calculateVoltage(inputCount);
         }
         return eut;
     }

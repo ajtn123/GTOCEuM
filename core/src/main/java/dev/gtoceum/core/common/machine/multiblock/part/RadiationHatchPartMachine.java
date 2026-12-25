@@ -7,6 +7,7 @@
 //   screen of the same slot, field and lines in place of GTOCore's machine display page. It finds its source among
 //   the radiation hatch recipes itself, and its slot is not a recipe input of its multiblock.
 // - Jade's tick time monitor and GTOLib's part sharing are not ported.
+// - The hatch looks for the redstone signal at itself instead of at the neighbor that changed.
 package dev.gtoceum.core.common.machine.multiblock.part;
 
 import dev.gtoceum.core.api.machine.part.IRadiationHatch;
@@ -164,14 +165,13 @@ public final class RadiationHatchPartMachine extends MultiblockPartMachine imple
     @Override
     public void onNeighborChanged(Block neighborBlock, BlockPos neighborPos, boolean isMoving) {
         super.onNeighborChanged(neighborBlock, neighborPos, isMoving);
-        if (getLevel().hasNeighborSignal(neighborPos) && !signalPowered) {
+        boolean powered = getLevel().hasNeighborSignal(getBlockPos());
+        if (powered && !signalPowered) {
             initialRadioactivity = 0;
             time = 0;
             radioactivity = 0;
-            signalPowered = true;
-        } else if (!getLevel().hasNeighborSignal(neighborPos)) {
-            signalPowered = false;
         }
+        signalPowered = powered;
     }
 
     @Override

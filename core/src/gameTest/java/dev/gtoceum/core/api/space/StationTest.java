@@ -132,6 +132,11 @@ final class StationTest {
         core.energyContainer.changeEnergy(30000);
         core.supply();
         if (!connector.network().ready()) throw new IllegalStateException("Powered workspace " + connector.network());
+        long stored = core.energyContainer.getEnergyStored();
+        core.poweredUntil = orbit.getGameTime();
+        if (!dock.network().ready() || !connector.network().ready() ||
+                core.energyContainer.getEnergyStored() != stored - dock.network().demand())
+            throw new IllegalStateException("The first machine that needs the workspace must renew its payment once");
         life.setOwnerUUID(UUID.randomUUID());
         if (dock.network().ready()) throw new IllegalStateException("Foreign environment module");
         life.setOwnerUUID(owner);
@@ -179,6 +184,8 @@ final class StationTest {
         converter.energyContainer.changeEnergy(converter.energyContainer.getEnergyCapacity());
         converter.supply();
         if (!dock.network().conversion()) throw new IllegalStateException("Powered conversion module");
+        converter.poweredUntil = orbit.getGameTime();
+        if (!dock.network().conversion()) throw new IllegalStateException("Renewed conversion payment");
         var job = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw().duration(101).build();
         if (SpaceWorkspaceCondition.orbital(core, job).duration != 51 || job.duration != 101)
             throw new IllegalStateException("Station conversion modified the source recipe or speed");

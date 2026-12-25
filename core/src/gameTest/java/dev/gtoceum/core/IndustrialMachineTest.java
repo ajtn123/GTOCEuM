@@ -89,6 +89,8 @@ final class IndustrialMachineTest {
         helper.assertTrue(LargeSteamSolarBoilerMachine.cycle(0) == null &&
                 RecipeHelper.getOutputFluids(LargeSteamSolarBoilerMachine.cycle(9)).getFirst().getAmount() == 2700,
                 "Minimum solar collector and steam yield");
+        helper.assertTrue(((LargeSteamSolarBoilerMachine) solar).getRecipeLogic().isKeepSubscribing(),
+                "The solar boiler looks for the sun without a change in its hatches");
         var tower = MachinePortTest.form(helper, MultiBlockC.PRIMITIVE_DISTILLATION_TOWER.get(),
                 new BlockPos(5, 2, 13));
         helper.assertTrue(tower.isFormed(), "Primitive tower forms with separate heat hatches");

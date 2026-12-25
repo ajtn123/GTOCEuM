@@ -5,6 +5,7 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's purification unit. The current lens line is
 //   left out; the indicator hatch signals when to change it.
+// - The signal goes off when a cycle ends, and the timers start again with the next one.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import dev.gtoceum.core.api.machine.part.ItemPartMachine;
@@ -114,8 +115,14 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     }
 
     @Override
+    void onLogicReset() {
+        signal(0);
+    }
+
+    @Override
     public void afterWorking() {
         super.afterWorking();
+        signal(0);
         if (GTValues.RNG.nextInt(100) < chance) {
             outputFluid(WaterPurificationPlantMachine.grade(6), inputCount * 9 / 10);
         }
@@ -125,6 +132,8 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     long prepareRecipe() {
         eut = 0;
         chance = 0;
+        await = 0;
+        working = 0;
         time = GTValues.RNG.nextInt(120) + 120;
         inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(5)));
         if (inputCount > 0) {

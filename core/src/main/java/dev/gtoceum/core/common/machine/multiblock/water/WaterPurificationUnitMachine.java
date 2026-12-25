@@ -5,7 +5,7 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on GregTech Modern 8's workable multiblock. GTOLib's
 //   wireless interactor is replaced by a list of formed units that the plant searches, with the same 32-block range
-//   and owner check.
+//   and owner check. The unit keeps the position of its plant.
 // - A unit's recipe takes from and gives to all its hatches, where GTOLib's handled one group of hatches at a time.
 // - The parallel limit is a field among the unit's display lines, and starts at its most. The cooling sound is left
 //   out.
@@ -32,6 +32,7 @@ import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -82,6 +83,10 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
     long eut;
     @SaveField
     private int unitParallel = MAX_UNIT_PARALLEL;
+    /** The plant that runs this unit. Others leave the unit alone for as long as this one stands and reaches it. */
+    @SaveField
+    @Nullable
+    BlockPos plant;
     @Nullable
     GTRecipe recipe;
     /** The plant's energy, in EU/t, left for this unit while the cycle is prepared. */
@@ -223,6 +228,18 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
                 RecipeHelper.handleRecipeIO(this, recipe, io, getRecipeLogic().getChanceCaches()).isSuccess();
     }
 
+    /**
+     * Adds boosting water to the fluids of the cycle if the hatches hold it along with them. As an input of the recipe
+     * it is taken only when the cycle starts.
+     */
+    protected boolean addBoost(List<FluidStack> inputs, Fluid water, long amount) {
+        if (amount <= 0) return false;
+        inputs.add(stack(water, amount));
+        if (matchRecipe(cycle().inputFluids(inputs.toArray(FluidStack[]::new)).build())) return true;
+        inputs.removeLast();
+        return false;
+    }
+
     /** Takes the fluid from the input hatches if they hold that much; nothing for an amount of 0. */
     protected boolean inputFluid(Fluid fluid, long amount) {
         return amount > 0 && handle(GTRecipeBuilder.ofRaw().inputFluids(stack(fluid, amount)).build(), IO.IN);
@@ -260,7 +277,7 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
     /** Called every tick the plant runs this unit's recipe. */
     void onCycleTick() {}
 
-    /** Called when the unit's recipe logic is reset. */
+    /** Called when the unit's recipe logic is reset: before a cycle starts, and when one is broken off. */
     void onLogicReset() {}
 
     @Override
@@ -276,9 +293,10 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
 
     @Override
     public void invalidateStructure(String name) {
+        // The unit still has its parts here, so a cycle that is broken off can clear their signals.
+        getRecipeLogic().resetRecipeLogic();
         super.invalidateStructure(name);
         FORMED.remove(this);
-        getRecipeLogic().resetRecipeLogic();
     }
 
     @Override

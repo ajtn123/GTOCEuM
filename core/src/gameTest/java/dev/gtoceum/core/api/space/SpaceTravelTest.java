@@ -353,6 +353,14 @@ final class SpaceTravelTest {
         logic.onRecipeFinish();
         helper.assertTrue(scanner.exportItems.getStackInSlot(0).is(SpaceTravel.BLANK.get()) &&
                 SpaceTravel.failure(player, restored, SpaceBody.MOON.surface()) == null, "Completed Moon scan");
+        scanner.exportItems.setStackInSlot(0, ItemStack.EMPTY);
+        scanner.importItems.setStackInSlot(0, new ItemStack(SpaceTravel.chip(SpaceBody.MOON)));
+        scanner.importItems.setStackInSlot(1, new ItemStack(SpaceTravel.chip(SpaceBody.MARS)));
+        scanner.energyContainer.changeEnergy(scanner.energyContainer.getEnergyCapacity());
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking() && logic.getLastRecipe().id.getPath().endsWith("read_" + SpaceBody.MARS.path()),
+                "A chip that was read before does not hold up the next one");
+        logic.resetRecipeLogic();
         helper.assertTrue(SpaceTravel.failure(player, List.of(), SpaceBody.MOON.surface()) != null &&
                 SpaceTravel.failure(player, List.of(), SpaceBody.EARTH.surface()) == null, "Drive and return rules");
         var high = SpaceTravel.drive(8);

@@ -83,8 +83,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -118,6 +120,7 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.IndicatorHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.NeutronAcceleratorPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.BallHatchPartMachine;
@@ -127,12 +130,14 @@ import dev.gtoceum.core.common.machine.multiblock.electric.smelter.BlazeBlastFur
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.ThermalPowerPumpMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.ClarifierPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.FlocculationPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.ExtremeTemperatureFluctuationPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.HighEnergyLaserPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.ResidualDecontaminantDegasserPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.OzonationPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationUnitMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.LargeSteamStorageTank;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.machine.multiblock.storage.WirelessEnergySubstationMachine;
@@ -178,6 +183,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine.DEFAULT_STRUCTURE;
 
@@ -254,6 +260,7 @@ public final class MachinePortTest {
                     MachinePortTest::checkWaterPurification);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_water_purification_upper"),
                     MachinePortTest::checkUpperPurificationUnits);
+            tests.register(GtoceumCore.id("gto_water_purification_boost"), MachinePortTest::checkPurificationBoost);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_coil_temperature"),
                     MachinePortTest::checkCoilTemperature);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_brick_kiln"),
@@ -941,9 +948,18 @@ public final class MachinePortTest {
         rods.setCount(2);
         radiation.inventory.storage.insertItem(0, rods, false);
         // (50 - 0) * (1 + 1 / 64) with one rod left
-        helper.succeedWhen(() -> helper.assertTrue(radiation.getRadioactivity() == 50 &&
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(radiation.getRadioactivity() == 50 &&
                 radiation.inventory.storage.getStackInSlot(0).getCount() == 1,
-                "A uranium rod gives 50 Sv, read " + radiation.getRadioactivity()));
+                "A uranium rod gives 50 Sv, read " + radiation.getRadioactivity())).thenExecute(() -> {
+            var next = hatchPos.above();
+            var behind = hatchPos.above(2);
+            helper.setBlock(behind, Blocks.REDSTONE_BLOCK);
+            helper.setBlock(next, Blocks.GLASS);
+            helper.assertTrue(radiation.getRadioactivity() == 50, "A signal behind the block next to the hatch leaves its dose");
+            helper.setBlock(behind, Blocks.AIR);
+            helper.setBlock(next, Blocks.REDSTONE_BLOCK);
+            helper.assertTrue(radiation.getRadioactivity() == 0, "A signal at the hatch clears its dose");
+        }).thenSucceed();
     }
 
     /**
@@ -967,6 +983,11 @@ public final class MachinePortTest {
         mill.wearGrindBall(4);
         helper.assertTrue(hatch.getBall().getDamageValue() == 5,
                 "Four parallels wear the ball by 5, read " + hatch.getBall().getDamageValue());
+        helper.assertTrue(hatch.beforeWorking(mill) && hatch.isWorking(), "The balls turn when the mill starts");
+        mill.invalidateStructure();
+        helper.assertFalse(hatch.isWorking(), "The balls stop when the mill breaks");
+        mill.checkAndFormStructure();
+        helper.assertTrue(mill.isFormed() && hatch.onWorking(mill) && hatch.isWorking(), "The balls turn in a repaired mill");
         helper.succeed();
     }
 
@@ -1331,6 +1352,10 @@ public final class MachinePortTest {
         var unit = (FlocculationPurificationUnitMachine) form(helper, MultiBlockB.FLOCCULATION_PURIFICATION_UNIT.get(),
                 new BlockPos(19, 2, 1));
         helper.assertTrue(unit.isFormed(), "The Flocculation Purification Unit must form from its previewed blocks");
+        // Units of other tests may be in range.
+        var owner = UUID.randomUUID();
+        plant.setOwnerUUID(owner);
+        unit.setOwnerUUID(owner);
         helper.assertTrue(plant.createCustomRecipe() == null, "Without an energy buffer the plant does not run");
         plant.linkUnits();
         helper.assertTrue(plant.getUnits().contains(unit), "The plant links the unit 16 blocks away");
@@ -1383,34 +1408,181 @@ public final class MachinePortTest {
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(1020000) == 80,
                 "1,020,000 mB of ozone gives 80%");
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(0) == 0, "No ozone gives 0%");
+
+        var rivalPos = new BlockPos(10, 2, 4);
+        helper.setBlock(rivalPos, MultiBlockB.WATER_PURIFICATION_PLANT.get().getBlock());
+        var rival = (WaterPurificationPlantMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(rivalPos));
+        rival.setOwnerUUID(owner);
+        rival.linkUnits();
+        helper.assertTrue(rival.getUnits().isEmpty(), "A unit belongs to one plant");
+        plant.invalidateStructure();
+        rival.linkUnits();
+        helper.assertTrue(rival.getUnits().contains(unit), "The unit of a broken plant is free for another");
+        helper.getLevel().setBlockAndUpdate(plant.getBlockPos().above(), GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get()
+                .getBlock().defaultBlockState());
+        plant.checkAndFormStructure();
+        helper.assertTrue(plant.isFormed(), "The plant must form with an HV energy hatch");
+        plant.linkUnits();
+        rival.linkUnits();
+        helper.assertTrue(plant.getUnits().contains(unit) && rival.getUnits().isEmpty(),
+                "A repaired plant takes its unit back from one that is not formed");
+
+        hatch.tank.setFluidInTank(0, FluidStack.EMPTY);
+        var power = plant.getEnergyContainer();
+        power.changeEnergy(power.getEnergyCapacity());
+        var plantWork = plant.getRecipeLogic();
+        var unitWork = unit.getRecipeLogic();
+        helper.startSequence().thenIdle(10).thenExecute(() -> {
+            helper.assertFalse(plantWork.isWorking(), "Without water the plant waits");
+            hatch.tank.fill(new FluidStack(WaterPurificationPlantMachine.grade(2), 1000),
+                    IFluidHandler.FluidAction.EXECUTE);
+        }).thenIdle(10).thenExecute(() -> {
+            helper.assertTrue(plantWork.isWorking() && unitWork.isWorking(),
+                    "Water that arrives in a unit starts the plant, " + plantWork.getBestFailureReason());
+            power.changeEnergy(power.getEnergyCapacity());
+            // A plant that was just loaded has no units.
+            plant.getUnits().clear();
+        }).thenIdle(25).thenExecute(() -> helper.assertTrue(plantWork.getProgress() > 25 &&
+                Math.abs(plantWork.getProgress() - unitWork.getProgress()) <= 1, "A running unit follows its plant again, at " +
+                        unitWork.getProgress() + " of " + plantWork.getProgress())).thenSucceed();
+    }
+
+    private static List<FluidHatchPartMachine> fluidHatches(MultiblockControllerMachine machine, IO io) {
+        return machine.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == io).toList();
+    }
+
+    private static long amount(List<FluidHatchPartMachine> hatches, Fluid fluid) {
+        long amount = 0;
+        for (var hatch : hatches) {
+            for (int i = 0; i < hatch.tank.getTanks(); i++) {
+                if (hatch.tank.getFluidInTank(i).is(fluid)) amount += hatch.tank.getFluidInTank(i).getAmount();
+            }
+        }
+        return amount;
+    }
+
+    private static void fill(List<FluidHatchPartMachine> hatches, FluidStack stack) {
+        for (var hatch : hatches) {
+            for (int i = 0; i < hatch.tank.getTanks(); i++) hatch.tank.setFluidInTank(i, stack.copy());
+        }
+    }
+
+    /** Swaps a casing beside the controller for a hatch. */
+    private static FluidHatchPartMachine addHatch(MultiblockControllerMachine machine, Block hatch) {
+        var level = machine.getLevel();
+        var pos = machine.getBlockPos();
+        var place = java.util.stream.Stream.of(pos.east(), pos.west(), pos.east().above(), pos.west().above())
+                .filter(at -> level.getBlockEntity(at) == null).findFirst().orElseThrow();
+        level.setBlockAndUpdate(place, hatch.defaultBlockState());
+        return (FluidHatchPartMachine) MetaMachine.getMachine(level, place);
+    }
+
+    /** The first two units take their boosting water only when the cycle starts. */
+    private static void checkPurificationBoost(GameTestHelper helper) {
+        checkBoost(helper, (ClarifierPurificationUnitMachine) form(helper, MultiBlockB.CLARIFIER_PURIFICATION_UNIT.get(),
+                new BlockPos(16, 2, 1)), Fluids.WATER, 4, 900 / 16, 70, 100);
+        int ozone = OzonationPurificationUnitMachine.ozoneChance(20000);
+        checkBoost(helper, (OzonationPurificationUnitMachine) form(helper, MultiBlockB.OZONATION_PURIFICATION_UNIT.get(),
+                new BlockPos(16, 2, 16)), WaterPurificationPlantMachine.grade(1), 3, 900 / 4, ozone, ozone + 20);
         helper.succeed();
     }
 
+    /** A cycle of 10,000 mB of water, which gives 9,000 mB, with and without water of a higher grade. */
+    private static void checkBoost(GameTestHelper helper, WaterPurificationUnitMachine unit, Fluid water, int grade,
+                                   int boost, int plain, int boosted) {
+        var name = unit.getClass().getSimpleName();
+        helper.assertTrue(unit.isFormed(), name + " must form from its previewed blocks");
+        var input = addHatch(unit, GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock());
+        addHatch(unit, GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock());
+        unit.invalidateStructure();
+        unit.checkAndFormStructure();
+        helper.assertTrue(unit.isFormed(), name + " must form with these hatches");
+        var inputs = List.of(input);
+        var outputs = fluidHatches(unit, IO.OUT);
+        var better = WaterPurificationPlantMachine.grade(grade);
+        long eut = 5000 * unit.multiple;
+
+        input.tank.fill(new FluidStack(GTOMaterials.Ozone.getFluid(), 20000), IFluidHandler.FluidAction.EXECUTE);
+        input.tank.fill(new FluidStack(water, 1), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(unit.prepare(eut) == 0, name + " gives nothing for 1 mB of water, so it does not run");
+        input.tank.fill(new FluidStack(water, 9999), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(unit.prepare(eut) == eut && unit.getSuccessChance() == plain,
+                name + " runs without boosting water, at " + unit.getSuccessChance() + "%");
+        input.tank.fill(new FluidStack(better, 1000), IFluidHandler.FluidAction.EXECUTE);
+        fill(outputs, new FluidStack(Fluids.LAVA, 1));
+        helper.assertTrue(unit.prepare(eut) == 0 && amount(inputs, better) == 1000,
+                name + " leaves its boosting water while the output is full, " + amount(inputs, better));
+        fill(outputs, FluidStack.EMPTY);
+        helper.assertTrue(unit.prepare(eut) == eut && unit.getSuccessChance() == boosted && amount(inputs, better) == 1000,
+                name + " prepares a boosted cycle, at " + unit.getSuccessChance() + "%");
+        unit.getRecipeLogic().setupRecipe(unit.getPreparedRecipe());
+        helper.assertTrue(unit.getRecipeLogic().isWorking() && amount(inputs, water) == 0 &&
+                amount(inputs, better) == 1000 - boost, name + " takes " + boost + " mB of boosting water at the start, left " +
+                amount(inputs, better));
+        unit.getRecipeLogic().onRecipeFinish();
+        helper.assertTrue(amount(outputs, water) + amount(outputs, WaterPurificationPlantMachine.grade(
+                water == Fluids.WATER ? 1 : 2)) == 9000, name + " gives 9,000 mB");
+    }
+
     /**
-     * The Extreme Temperature Fluctuation unit cools with liquid helium and gives back helium gas; the laser wants the
-     * glass lenses in rainbow order; the degasser's signal names its fluid.
+     * The Extreme Temperature Fluctuation unit cools with liquid helium and gives back helium gas, and its water boils
+     * off once; the laser wants the glass lenses in rainbow order; the degasser's signal names its fluid. The signals
+     * of both go off with the cycle.
      */
     private static void checkUpperPurificationUnits(GameTestHelper helper) {
         var unit = (ExtremeTemperatureFluctuationPurificationUnitMachine) form(helper,
-                MultiBlockB.EXTREME_TEMPERATURE_FLUCTUATION_PURIFICATION_UNIT.get());
+                MultiBlockB.EXTREME_TEMPERATURE_FLUCTUATION_PURIFICATION_UNIT.get(), new BlockPos(25, 2, 10));
         helper.assertTrue(unit.isFormed(), "The Extreme Temperature Fluctuation unit must form from its previewed blocks");
-        var input = unit.getParts().stream()
-                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
-                .filter(part -> part.tank.getHandlerIO() == IO.IN)
-                .findFirst().orElseThrow();
-        input.tank.fill(GTMaterials.Helium.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 1000),
-                IFluidHandler.FluidAction.EXECUTE);
+        var water = fluidHatches(unit, IO.IN).getFirst().tank;
+        var coolant = fluidHatches(unit, IO.IN).getLast().tank;
+        var outputs = fluidHatches(unit, IO.OUT);
+        coolant.fill(GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000), IFluidHandler.FluidAction.EXECUTE);
+        unit.tickHeat();
+        helper.assertTrue(coolant.getFluidInTank(0).getAmount() == 1000, "Without water the unit takes no helium");
+        water.fill(new FluidStack(WaterPurificationPlantMachine.grade(4), 500), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(unit.prepare(4000) == 4000, "500 mB at 16 EU/t per 2 mB take 4,000 EU/t");
         unit.tickHeat();
         helper.assertTrue(unit.getHeat() == 4, "100 mB of liquid helium cools 298 K to the 4 K floor, read " +
                 unit.getHeat());
-        helper.assertTrue(input.tank.getFluidInTank(0).getAmount() == 900, "A second takes 100 mB of liquid helium");
-        long helium = unit.getParts().stream()
-                .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
-                .filter(part -> part.tank.getHandlerIO() == IO.OUT)
-                .mapToLong(part -> part.tank.getFluidInTank(0).is(GTMaterials.Helium.getFluid()) ?
-                        part.tank.getFluidInTank(0).getAmount() : 0)
-                .sum();
+        helper.assertTrue(coolant.getFluidInTank(0).getAmount() == 900, "A second takes 100 mB of liquid helium");
+        long helium = amount(outputs, GTMaterials.Helium.getFluid());
         helper.assertTrue(helium == 100, "The helium comes back as 100 mB of gas, gave " + helium);
+        coolant.setFluidInTank(0, GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 10));
+        unit.setHeat(12400);
+        unit.tickHeat();
+        long steam = amount(outputs, GTOMaterials.SupercriticalSteam.getFluid());
+        helper.assertTrue(steam == 4500 && unit.getHeat() == 298 && unit.getSuccessChance() == 0,
+                "Above 12,500 K 500 mB of water boil off as 4,500 mB of steam, gave " + steam);
+        fill(outputs, FluidStack.EMPTY);
+        unit.setHeat(12600);
+        unit.tickHeat();
+        unit.afterWorking();
+        helper.assertTrue(outputs.stream().allMatch(part -> part.tank.getFluidInTank(0).isEmpty()),
+                "Water that boiled off gives no more steam and no purified water");
+
+        var laser = (HighEnergyLaserPurificationUnitMachine) form(helper,
+                MultiBlockB.HIGH_ENERGY_LASER_PURIFICATION_UNIT.get(), new BlockPos(25, 2, 30));
+        helper.assertTrue(laser.isFormed(), "The High Energy Laser unit must form from its previewed blocks");
+        var lens = indicator(laser);
+        lens.setRedstoneSignalOutput(15);
+        laser.afterWorking();
+        helper.assertTrue(lens.getRedstoneSignalOutput() == 0, "The lens signal goes off when the cycle ends");
+        lens.setRedstoneSignalOutput(15);
+        laser.invalidateStructure();
+        helper.assertTrue(lens.getRedstoneSignalOutput() == 0, "The lens signal goes off when the unit breaks");
+
+        var degasser = (ResidualDecontaminantDegasserPurificationUnitMachine) form(helper,
+                MultiBlockB.RESIDUAL_DECONTAMINANT_DEGASSER_PURIFICATION_UNIT.get(), new BlockPos(25, 2, 45));
+        helper.assertTrue(degasser.isFormed(), "The degasser must form from its previewed blocks");
+        var control = indicator(degasser);
+        control.setRedstoneSignalOutput(15);
+        helper.assertTrue(degasser.beforeWorking(null) && control.getRedstoneSignalOutput() < 15 && FluidStack.matches(
+                degasser.getRequested(), ResidualDecontaminantDegasserPurificationUnitMachine.requested(
+                        control.getRedstoneSignalOutput())), "The signal names the fluid that the cycle requests");
+        control.setRedstoneSignalOutput(13);
+        degasser.invalidateStructure();
+        helper.assertTrue(control.getRedstoneSignalOutput() == 0, "The request goes off when the unit breaks");
 
         helper.assertTrue(HighEnergyLaserPurificationUnitMachine.lens(0) ==
                 com.gregtechceu.gtceu.common.data.GTItems.GLASS_LENSES.get(net.minecraft.world.item.DyeColor.RED).get(),
@@ -1421,6 +1593,11 @@ public final class MachinePortTest {
                 ResidualDecontaminantDegasserPurificationUnitMachine.requested(13).getFluid() ==
                         GTMaterials.Neutronium.getFluid(), "Signal 13 asks for 2,000 mB of neutronium");
         helper.succeed();
+    }
+
+    private static IndicatorHatchPartMachine indicator(MultiblockControllerMachine machine) {
+        return machine.getParts().stream().filter(IndicatorHatchPartMachine.class::isInstance)
+                .map(IndicatorHatchPartMachine.class::cast).findFirst().orElseThrow();
     }
 
     /**

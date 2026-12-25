@@ -5,7 +5,7 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's electric multiblock with its custom recipe
 //   logic. GTOLib's wireless interactor is replaced by a search of the formed units within 32 blocks whose owner is
-//   the plant's or in its team.
+//   the plant's or in its team. As there, a unit belongs to one plant.
 // - The link range shows as a sphere around the plant until it is switched off.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
@@ -16,6 +16,7 @@ import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IDataInfoProvider;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanelBuilder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -26,6 +27,7 @@ import com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
@@ -93,11 +95,17 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
 
     public WaterPurificationPlantMachine(BlockEntityCreationInfo info) {
         super(info, new CustomRecipeLogic(), m -> 1);
+        // Water that arrives in a unit does not wake the plant.
+        getRecipeLogic().setKeepSubscribing(true);
     }
 
-    private boolean canLink(WaterPurificationUnitMachine unit) {
-        if (unit.isRemoved() || !unit.isFormed() || unit.getLevel() != getLevel() ||
-                Math.sqrt(unit.getBlockPos().distSqr(getBlockPos())) >= LINK_RANGE) {
+    private static boolean inRange(WaterPurificationUnitMachine unit, BlockPos plant) {
+        return Math.sqrt(unit.getBlockPos().distSqr(plant)) < LINK_RANGE;
+    }
+
+    /** Whether the unit is formed, in range and of the plant's owner or their team. */
+    private boolean reaches(WaterPurificationUnitMachine unit) {
+        if (unit.isRemoved() || !unit.isFormed() || unit.getLevel() != getLevel() || !inRange(unit, getBlockPos())) {
             return false;
         }
         if (Objects.equals(unit.getOwnerUUID(), getOwnerUUID())) return true;
@@ -105,11 +113,29 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
         return owner != null && unit.getOwnerUUID() != null && owner.isPlayerInTeam(unit.getOwnerUUID());
     }
 
-    /** Links the formed units in range, keeping those that run this cycle. */
+    /** Whether another plant runs the unit. One that is not loaded keeps it, as it will go on with the unit's cycle. */
+    private boolean isTaken(WaterPurificationUnitMachine unit) {
+        var pos = unit.plant;
+        if (pos == null || pos.equals(getBlockPos()) || !inRange(unit, pos)) return false;
+        return !getLevel().isLoaded(pos) || MetaMachine.getMachine(getLevel(), pos) instanceof
+                WaterPurificationPlantMachine other && other.isFormed() && other.reaches(unit);
+    }
+
+    private boolean canLink(WaterPurificationUnitMachine unit) {
+        return reaches(unit) && !isTaken(unit);
+    }
+
+    /** Links the formed units in range that no other plant runs, keeping those that run this cycle. */
     public void linkUnits() {
         units.keySet().removeIf(unit -> !canLink(unit));
         for (var unit : WaterPurificationUnitMachine.FORMED) {
-            if (!units.containsKey(unit) && canLink(unit)) units.put(unit, false);
+            if (!canLink(unit)) continue;
+            boolean own = getBlockPos().equals(unit.plant);
+            // After loading, a unit of this plant that is running goes on with the plant's cycle.
+            units.putIfAbsent(unit, own && unit.isRunning());
+            if (own) continue;
+            unit.plant = getBlockPos();
+            unit.setChanged();
         }
     }
 
@@ -219,6 +245,7 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
 
     @Override
     public boolean onWorking() {
+        if (getOffsetTimer() % 20 == 0) linkUnits();
         int progress = getRecipeLogic().getProgress();
         for (var entry : units.object2BooleanEntrySet()) {
             if (entry.getBooleanValue()) {

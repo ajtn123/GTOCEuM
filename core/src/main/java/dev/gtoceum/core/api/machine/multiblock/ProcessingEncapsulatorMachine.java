@@ -37,7 +37,7 @@ public final class ProcessingEncapsulatorMachine extends ElectricMultiblockMachi
     }
 
     java.util.List<GTRecipe> program() {
-        if (!isFormed() || !isWorkingEnabled() || getLevel().getGameTime() >= paidUntil) return null;
+        if (!isFormed() || !isWorkingEnabled() || getLevel().getGameTime() > paidUntil) return null;
         var ports = getParts().stream().filter(MachineAccessPort.class::isInstance).map(MachineAccessPort.class::cast)
                 .filter(MachineAccessPort::isTerminal).sorted(Comparator.comparing(MachineAccessPort::getBlockPos)).toList();
         var steps = new java.util.ArrayList<GTRecipe>();
