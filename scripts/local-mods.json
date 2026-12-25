@@ -43,13 +43,6 @@
         "side": "both"
     },
     {
-        "name": "GTOCEuM Lib",
-        "project": "lib",
-        "task": "jar",
-        "jar": "build/libs/gtoceum-lib-*.jar",
-        "side": "both"
-    },
-    {
         "name": "Stellaris: Far Orbits",
         "project": "mods/stellaris-far-orbits",
         "task": "jar",

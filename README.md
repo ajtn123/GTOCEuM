@@ -20,7 +20,7 @@ Install a 64-bit JDK 25. On Windows, `dev.ps1` checks `JAVA_HOME`, `PATH`, and c
 .\dev.ps1 runClient
 ```
 
-After initializing the submodules, use `.\dev.ps1 build` for the first build of all ten projects. After that, `.\dev.ps1` without arguments builds only core.
+After initializing the submodules, use `.\dev.ps1 build` for the first build of all nine projects. After that, `.\dev.ps1` without arguments builds only core.
 
 On macOS or Linux, set `JAVA_HOME` and run the same tasks with `./gradlew` from `core/`. Build output goes to `core/build/libs/`. Each development run has its own directory under `core/run/`. The headless GameTest writes `core/run/gameTestServer/gametest-report.xml`.
 
@@ -46,7 +46,7 @@ Fresh clients enable [Pastoral Compat](resources/pastoral-compat/README.md) abov
 
 ## Pack smoke test
 
-In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Better P2P, Ars Meteorites, Stellaris Far Orbits, and GTOCEuM Lib. Clients also receive [CozyUI Modern](mods/cozyui-modern/README.md), [Pastoral](https://modrinth.com/resourcepack/pastoral) and [Photon](https://modrinth.com/shader/photon-shader). The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It uses the workspace runtime build, which publishes ModularUI before GregTech and builds the staged JARs using each fork’s wrapper. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
+In PowerShell 7, `stage-pack.ps1` checks pack and download hashes, then installs the pinned mods and [pack configuration](docs/CONFIGURATION.md) into separate client and server development profiles under `local/pack-runs/`. It also stages local builds of GregTech Modern, Ars Nouveau GTO Edition, Applied Energistics 2 GTO Edition, Better P2P, Ars Meteorites and Stellaris Far Orbits. Clients also receive [CozyUI Modern](mods/cozyui-modern/README.md), [Pastoral](https://modrinth.com/resourcepack/pastoral) and [Photon](https://modrinth.com/shader/photon-shader). The AE2 fork replaces the upstream AE2 pin in these profiles. Pass `-BuildLocalMods` to build the forks. It uses the workspace runtime build, which publishes ModularUI before GregTech and builds the staged JARs using each fork’s wrapper. Pass `-SkipLocalMods` to stage only the pinned mods, including upstream AE2.
 
 ```powershell
 $runRoot = .\scripts\stage-pack.ps1
@@ -56,7 +56,6 @@ $runRoot = .\scripts\stage-pack.ps1
 ## Workspace
 
 - `core/` builds GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. Files ported from GTOCore keep GTOCore's license, stated in each file. [GTOCore port](docs/core-port.md)
-- `lib/` builds GTOCEuM Lib, the home for ports from GregTech Odyssey's GTOUtils, GTORenders and DataSyncLib. Each file states its license. It is empty until a feature is needed. [Licensing](lib/README.md#licensing)
 - `localization/` holds the texts of everything this repository builds as YAML, sorted by license and language, and the language files that scripts write from them. [Localization](localization/README.md)
 - `pack/resourcepacks/` and `pack/shaderpacks/` pin the client ZIPs. The procedural chest theme lives in `mods/cozyui-modern/`.
 - `pack/` contains the packwiz manifest and the file index. Run `packwiz list` and `packwiz refresh` from that directory. On the current Windows workspace the CLI is also available as `..\local\tools\packwiz.exe` from `pack/`. [packwiz installation](https://packwiz.infra.link/installation/)

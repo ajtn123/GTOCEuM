@@ -113,13 +113,12 @@ def check_tools():
                 json.loads(path.read_text(encoding='utf-8'))
         except ValueError as error:
             raise ValueError(f'Write {relative} as normal JSON. {error}') from error
-    for project in ('core', 'lib'):
-        for path in (ROOT / project / 'src').rglob('*.java'):
-            header = path.read_text(encoding='utf-8')[:1500]
-            if 'SPDX-License-Identifier:' not in header:
-                raise ValueError(f'Missing SPDX header in {path}')
-            if 'Ported from GTOCore' in header and 'Required Notice:' not in header:
-                raise ValueError(f'Missing GTO notice in {path}')
+    for path in (ROOT / 'core/src').rglob('*.java'):
+        header = path.read_text(encoding='utf-8')[:1500]
+        if 'SPDX-License-Identifier:' not in header:
+            raise ValueError(f'Missing SPDX header in {path}')
+        if 'Ported from GTOCore' in header and 'Required Notice:' not in header:
+            raise ValueError(f'Missing GTO notice in {path}')
     print('Checked converter reports, resource manifests, research names, JSON5 files and Java notices.')
 
 

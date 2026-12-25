@@ -11,7 +11,7 @@ Write the game's texts in the YAML files here. Scripts convert them into the fil
 
 The first two folders keep [licenses](#licensing) and languages apart. Below them, split the files as you like. The scripts read all of them and go by the keys.
 
-`core/build.gradle` packs `gtoceum_core/` and `gtoceum_tooltips/` as `assets/<folder>/lang/`. `lib/build.gradle` does the same with `gtoceum_lib/`, which does not exist yet because Lib has no texts.
+`core/build.gradle` packs `gtoceum_core/` and `gtoceum_tooltips/` as `assets/<folder>/lang/`.
 
 ## Editing
 

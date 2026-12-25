@@ -64,15 +64,15 @@ The fork also keeps a dual hatch's color when a screwdriver changes its directio
 
 ## Dependencies
 
-None of GTO's libraries is ported. Each is replaced or dropped. A feature from GTOUtils, GTORenders or DataSyncLib that turns out to be needed is ported into `lib/` under its original license, not into this fork. [GTOCEuM Lib](../../lib/README.md)
+None of GTO's libraries is ported. Each is replaced or dropped.
 
 | GTO dependency | Use in the GTO edition | Plan |
 | --- | --- | --- |
 | LDLib 1, GTO's `uipro` and `uiwidgets`, Taffy | Every screen | ModularUI. Rebuild the controls that carry gameplay first and the convenience views after. |
 | DataSyncLib (LGPLv3) | Sync and saving, 198 files | GregTech Modern 8's own sync and save code. |
 | `com.gto.registrate` | Bundled copy of Registrate | Registrate `MC26.1-1.5.7`, already used. |
-| GTOUtils (PolyForm Noncommercial) | Tick scheduler, `LoadedChunks`, `LevelStore` | Not needed for gameplay. If a feature is needed, port it into `lib/`. |
-| GTORenders (PolyForm Noncommercial) | Ring and particle effects | Cosmetic. Recorded for later; port the effects into `lib/` on 26.1's render pipelines. |
+| GTOUtils (PolyForm Noncommercial) | Tick scheduler, `LoadedChunks`, `LevelStore` | Not needed for gameplay. |
+| GTORenders (PolyForm Noncommercial) | Ring and particle effects | Cosmetic. Core draws [its own machine effects](../rendering.md#machine-effects). |
 | FastCollection, RecipeSearch | Collections and recipe lookup | No license, so they cannot be used. Use fastutil and GregTech Modern 8's lookup. |
 | Duplicationless | `RegistryEntry` helper | Not needed. GregTech Modern 8 looks up registries directly. |
 | AE2 keys as GregTech container storage | Internal inventories | Keep GregTech Modern 8's handlers. AE2 access uses the existing AE2 integration. |

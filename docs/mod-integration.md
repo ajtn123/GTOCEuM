@@ -14,7 +14,7 @@ GTOCEuM targets Minecraft 26.1.2 and NeoForge 26.1.2.130. The default developmen
 
 | Project | How the pack uses it |
 | --- | --- |
-| [GTOCEuM Core](core-port.md) and [Lib](../lib/README.md) | Core implements pack gameplay as a GregTech add-on. Lib provides shared utilities and synchronization. The private GTOLib dependency is replaced through public APIs and observable behavior. |
+| [GTOCEuM Core](core-port.md) | Core implements pack gameplay as a GregTech add-on. The private GTOLib dependency is replaced through public APIs and observable behavior. |
 | [GregTech Modern](forks/gregtech-modern-gto.md) | The GTO fork supplies machines, materials and pack-specific behavior. It bundles [ModularUI](forks/modularui.md) for machine screens. |
 | [Applied Energistics 2](forks/applied-energistics-2.md) | The GTO build replaces the [upstream packwiz pin](../pack/mods/applied-energistics-2.pw.toml) during staging. See [AE2 gameplay](core-ae.md) for storage, crafting, power and wireless access. |
 | [Better P2P](forks/better-p2p.md) | Combine an AE2 Memory Card and Network Tool to make the Advanced Memory Card for linking and naming tunnels. |

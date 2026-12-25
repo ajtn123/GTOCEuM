@@ -67,7 +67,6 @@ def build_all():
         ('mods/betterp2p', 'jar'),
         ('mods/ars-meteorites', 'jar'),
         ('mods/stellaris-far-orbits', 'jar'),
-        ('lib', 'build'),
         ('core', 'build', 'gameTestClasses'),
     )
     for path, *tasks in projects:
