@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 
+import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
@@ -103,6 +104,9 @@ public final class ElevatorMachines {
         return multiblock(id, title, info -> new ElevatorModuleMachine(info, mega))
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.MINER_MODULE_RECIPES, GTORecipeTypes.DRILLING_MODULE_RECIPES)
+            // Sub-tick overclocking can multiply a shipment even with the normal parallel limit set to one.
+            .overclock((machine, recipe) -> (recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get() ?
+                    GTRecipeModifiers.OC_NON_PERFECT : GTRecipeModifiers.OC_NON_PERFECT_SUBTICK).getModifier(machine, recipe))
             .block(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
                             RelativeDirection.BACK)

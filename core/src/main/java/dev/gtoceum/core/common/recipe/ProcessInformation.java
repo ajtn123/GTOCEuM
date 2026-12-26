@@ -59,6 +59,8 @@ public final class ProcessInformation {
         if (recipe.recipeType == GTORecipeTypes.DRILLING_MODULE_RECIPES.get() ||
                 recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get()) {
             if (recipe.data.contains(TIER)) lines.add(label("drone", recipe.data.getIntOr(TIER, 0)));
+            if (recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get())
+                lines.add(Component.translatable("gtoceum_core.space.mining_limit"));
         }
         if (!withPanels || recipe.recipeType != GTORecipeTypes.ELEMENTAL_RESONANCE.get()) {
             var resonance = ResonanceFlowerMachine.describe(recipe);

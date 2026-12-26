@@ -4,7 +4,8 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import dev.gtoceum.core.api.mining.MiningFixtures;
+import dev.gtoceum.core.api.mining.MiningPlanChecks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
@@ -42,12 +43,10 @@ public final class DigitalBatchTest {
         helper.assertTrue(miner.batchSize() == 4 && logic.getActiveSpeed() == 20, "HV rate");
         miner.energyContainer.changeEnergy(8192);
         logic.resetArea(true);
-        // The scanner throttles its queue under server load. Count the accepted positions in its first scan.
-        var origin = helper.absolutePos(first);
-        int scanned = logic.getY() == origin.getY() && logic.getZ() == origin.getZ()
-                ? Math.min(6, logic.getX() - origin.getX() - 1) : 6;
-        helper.assertTrue(scanned > 0, "Miner scanned at least one matching ore");
-        miner.setWorkingEnabled(true);
+        logic.serverTick();
+        helper.assertTrue(helper.getBlockState(first.east()).is(Blocks.COAL_ORE), "No excavation without a work order");
+        MiningPlanChecks.main(new String[0]);
+        MiningFixtures.shaft(logic, helper.getLevel(), helper.absolutePos(pos).below(), 3);
         var pumpPos = pos.east(6);
         helper.setBlock(pumpPos, GTOMachines.DIGITAL_MINER[GTValues.HV].get().getBlock());
         var pump = (SingleDigitalMiner) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pumpPos));
@@ -64,20 +63,14 @@ public final class DigitalBatchTest {
         pump.getRecipeLogic().setCurrentRadius(1);
         pump.getRecipeLogic().resetArea(true);
         pump.energyContainer.changeEnergy(8192);
-        pump.setWorkingEnabled(true);
-        // The pump and miner have independent tick offsets. Observe the first batch before waiting for the pump.
-        helper.startSequence().thenWaitUntil(() ->
-                helper.assertTrue(!helper.getBlockState(first.east()).is(Blocks.COAL_ORE), "First mining cycle"))
-                .thenExecute(() -> {
-                    int expected = Math.min(4, scanned);
-                    for (int i = 1; i <= 6; i++) {
-                        helper.assertTrue(helper.getBlockState(first.east(i)).is(Blocks.COAL_ORE) == (i > expected),
-                                "HV cycle should mine " + expected + " of " + scanned + " queued positions, index " + i);
-                    }
-                }).thenWaitUntil(() -> {
+        MiningFixtures.shaft(pump.getRecipeLogic(), helper.getLevel(), helper.absolutePos(pumpPos).below(), 1);
+        helper.startSequence().thenWaitUntil(() -> {
+            for (int i = 1; i <= 6; i++) {
+                helper.assertTrue(helper.getBlockState(first.east(i)).isAir(), "Missing cut at target " + i);
+            }
             helper.assertTrue(pump.harvested().getFluidInTank(0).getAmount() == 1000 &&
                     !helper.getBlockState(source).getFluidState().isSource(), "Collect exactly one fluid source");
             helper.assertTrue(helper.getBlockState(first).is(Blocks.IRON_ORE), "Filtered ore untouched");
-        }).thenSucceed();
+        }).thenExecute(() -> MiningFixtures.pit(helper, miner)).thenSucceed();
     }
 }

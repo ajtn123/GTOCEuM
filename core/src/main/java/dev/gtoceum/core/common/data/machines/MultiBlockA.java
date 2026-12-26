@@ -23,10 +23,10 @@ import com.gregtechceu.gtceu.common.data.*;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.*;
-import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
+import dev.gtoceum.core.api.mining.MineController;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
 import dev.gtoceum.core.api.pattern.Piece;
@@ -50,7 +50,6 @@ import dev.gtoceum.core.common.machine.multiblock.electric.miner.DigitalMiner;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IntegratedOreProcessor;
 import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidFluidDrillingRigMachine;
-import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AdvancedPrimitiveBlastFurnaceMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCircuitAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamMultiblockMachine;
@@ -410,12 +409,10 @@ public final class MultiBlockA {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), GTCEu.id("block/multiblock/fluid_drilling_rig"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> VOID_MINER = multiblock("void_miner", "虚空采矿机", VoidMinerMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> VOID_MINER = multiblock("void_miner", "虚空采矿机", MineController::outpost)
             .nonYAxisRotation()
-            .tips(GTOMachineStories.VoidMinerTooltips)
-            .tips(GTOMachineTooltips.VoidMinerTooltips)
             .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
-            .recipeModifier(IParallelMachine.accurateParallel(64))
+            .noRecipeModifier()
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("void_miner").build())
@@ -436,13 +433,10 @@ public final class MultiBlockA {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/large_miner"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> LARGE_VOID_MINER = multiblock("large_void_miner", "大型虚空采矿厂", ElectricMultiblockMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> LARGE_VOID_MINER = multiblock("large_void_miner", "大型虚空采矿厂", MineController::regional)
             .nonYAxisRotation()
-            .recipeTypes(GTORecipeTypes.LARGE_VOID_MINER_RECIPES)
-            .recipeTypes(GTORecipeTypes.RANDOM_ORE_RECIPES)
-            .tips(GTOMachineStories.LargeVoidMinerTooltips)
-            .tips(GTOMachineTooltips.LargeVoidMinerTooltips)
-            .recipeModifier(ProductionModifiers.VOID_MINER)
+            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)
+            .noRecipeModifier()
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("large_void_miner").build())
@@ -450,7 +444,10 @@ public final class MultiBlockA {
                             .where('a', controller(definition))
                             .wherePart('b', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
                                     .setMinGlobalLimited(110)
-                                    .or(autoAbilities(definition.getRecipeTypes()))
+                                    .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setMinGlobalLimited(1))
+                                    .or(abilities(IMPORT_FLUIDS).setExactLimit(1))
+                                    .or(abilities(IMPORT_ITEMS).setExactLimit(1))
+                                    .or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1))
                                     .or(abilities(MAINTENANCE).setExactLimit(1)))
                             .where('c', GTOPredicates.frame(GTMaterials.Ultimet))
                             .where('d', blocks(GTBlocks.CASING_TITANIUM_STABLE.get())))

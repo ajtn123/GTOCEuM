@@ -1632,10 +1632,6 @@ public final class MachinePortTest {
                 "Laser welder bonus leaked to precision engraving");
         helper.assertTrue(ProductionModifiers.SWARM.applyModifier(furnace, precision).duration == 5
                 && precision.duration == 100, "Swarm multiplier mutated source recipe");
-        helper.assertTrue(ProductionModifiers.oreLimit(GTValues.ZPM - 1) == 1
-                && ProductionModifiers.oreLimit(GTValues.ZPM) == 1
-                && ProductionModifiers.oreLimit(GTValues.UV) == 4
-                && ProductionModifiers.oreLimit(GTValues.UHV) == 16, "Random ore parallel tiers");
         helper.assertTrue(ProductionModifiers.depositionDuration(5400) == 0.8
                 && Math.abs(ProductionModifiers.depositionDuration(14400) - 0.32) < 1e-8
                 && ProductionModifiers.depositionDuration(23400) == 0.2, "CVD heat scaling and floor");
@@ -1853,10 +1849,16 @@ public final class MachinePortTest {
         miner.getRecipeLogic().resetArea(false);
         helper.assertTrue(miner.shownArea() == null, "The mining area is hidden at first");
         miner.setShowRange(true);
-        int width = miner.getRecipeLogic().getCurrentRadius() * 2 + 1;
-        helper.assertTrue(miner.shownArea() != null && miner.shownArea().getXsize() == width &&
-                miner.shownArea().getZsize() == width && miner.shownArea().maxY == miner.getBlockPos().getY(),
-                "The shown area is the mined one " + miner.shownArea());
+        helper.assertTrue(miner.shownArea() == null, "No footprint before planning");
+        miner.setShowRange(false);
+        var planned = dev.gtoceum.core.api.mining.MiningFixtures.preview(miner.getRecipeLogic(), helper.getLevel());
+        miner.setShowRange(true);
+        var area = miner.shownArea();
+        helper.assertTrue(area != null && area.getXsize() == planned.width() && area.getZsize() == planned.width()
+                        && area.getYsize() == planned.depth() && area.minX == planned.x() - planned.radius()
+                        && area.minZ == planned.z() - planned.radius()
+                        && area.minY == Math.min(planned.y(), planned.yAt(planned.end() - 1)),
+                "The overlay must match the approved work envelope " + area);
         var rig = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.INFFluidDrillMachine)
                 form(helper, MultiBlockD.INFINITY_FLUID_DRILLING_RIG.get(), new BlockPos(19, 12, 48));
         helper.assertTrue(rig.isFormed() && rig.getTier() >= GTValues.ZPM, "Rig power tier " + rig.getTier());
@@ -1895,28 +1897,35 @@ public final class MachinePortTest {
 
     private static void checkVoidExtraction(GameTestHelper helper) {
         var owner = java.util.UUID.randomUUID();
-        for (int i = 0; i < 2; i++) {
-            var rig = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine)
-                    form(helper, (i == 0 ? MultiBlockA.VOID_MINER : MultiBlockA.VOID_FLUID_DRILLING_RIG).get(),
-                            new BlockPos(16 + 32 * i, 12, 24));
-            rig.setOwnerUUID(owner);
-            helper.assertTrue(rig.isFormed() && rig.createCustomRecipe() == null, "Missing survey record " + i);
-            var bus = (com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine)
-                    rig.getParts().stream().filter(p -> PartAbility.IMPORT_ITEMS.isApplicable(p.getDefinition().getBlock()))
-                    .findFirst().orElseThrow();
-            var inv = bus.getInventory().storage;
-            inv.setStackInSlot(0, GTOItems.DIMENSION_DATA.asStack());
-            helper.assertTrue(rig.createCustomRecipe() == null, "Blank dimension record");
-            inv.setStackInSlot(0, dev.gtoceum.core.api.recipe.DimensionRecords.stack(net.minecraft.world.level.Level.OVERWORLD));
-            if (i == 1) {
-                helper.assertTrue(rig.createCustomRecipe() == null, "Fluid extraction requires a circuit");
-                inv.setStackInSlot(1, com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1));
-            }
-            var job = rig.createCustomRecipe();
-            helper.assertTrue(job != null && (i == 0 ? job.getOutputContents(ItemRecipeCapability.CAP).size() == 4 :
-                    job.getOutputContents(com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability.CAP).size() == 1),
-                    "Registered dimension output at tier " + rig.getTier() + " rig " + i);
-        }
+        var mine = (dev.gtoceum.core.api.mining.MineController) form(helper, MultiBlockA.VOID_MINER.get(),
+                new BlockPos(16, 12, 24));
+        mine.setOwnerUUID(owner);
+        helper.assertTrue(mine.isFormed(), "Remote mining controller");
+        var record = dev.gtoceum.core.api.recipe.DimensionRecords.stack(net.minecraft.world.level.Level.OVERWORLD);
+        var recordBus = (com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine)
+                mine.getParts().stream().filter(p -> PartAbility.IMPORT_ITEMS.isApplicable(p.getDefinition().getBlock()))
+                        .findFirst().orElseThrow();
+        recordBus.getInventory().storage.setStackInSlot(0, record);
+        mine.getRecipeLogic().serverTick();
+        helper.assertTrue(!mine.getRecipeLogic().isWorking() && mine.getRecipeLogic().getLastRecipe() == null,
+                "A dimension record alone cannot create ore");
+        var rig = (dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidFluidDrillingRigMachine)
+                form(helper, MultiBlockA.VOID_FLUID_DRILLING_RIG.get(), new BlockPos(48, 12, 24));
+        rig.setOwnerUUID(owner);
+        helper.assertTrue(rig.isFormed() && rig.createCustomRecipe() == null, "Missing survey record");
+        var bus = (com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine)
+                rig.getParts().stream().filter(p -> PartAbility.IMPORT_ITEMS.isApplicable(p.getDefinition().getBlock()))
+                        .findFirst().orElseThrow();
+        var inv = bus.getInventory().storage;
+        inv.setStackInSlot(0, GTOItems.DIMENSION_DATA.asStack());
+        helper.assertTrue(rig.createCustomRecipe() == null, "Blank dimension record");
+        inv.setStackInSlot(0, record.copy());
+        helper.assertTrue(rig.createCustomRecipe() == null, "Fluid extraction requires a circuit");
+        inv.setStackInSlot(1, com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1));
+        var job = rig.createCustomRecipe();
+        helper.assertTrue(job != null && job.getOutputContents(
+                com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability.CAP).size() == 1,
+                "The registered fluid deposit should still work at tier " + rig.getTier());
         helper.succeed();
     }
 
@@ -3693,7 +3702,7 @@ public final class MachinePortTest {
                     state = GTMachines.ENERGY_INPUT_HATCH[rig.getTier()].get().getBlock().defaultBlockState();
                 if (pos.equals(posController.relative(side.getOpposite())))
                     state = GTMachines.FLUID_EXPORT_HATCH[GTValues.UV].get().getBlock().defaultBlockState();
-            } else if (controller instanceof dev.gtoceum.core.api.space.StarcoreMiner) {
+            } else if (definition == dev.gtoceum.core.api.space.SpaceInfrastructure.STARCORE.get()) {
                 if (PartAbility.EXPORT_ITEMS.isApplicable(state.getBlock()))
                     state = com.gregtechceu.gtceu.common.data.machines.GTAEMachines.ITEM_EXPORT_BUS_ME.get()
                             .getBlock().defaultBlockState();
@@ -3727,7 +3736,8 @@ public final class MachinePortTest {
             } else if (definition == MultiBlockD.FISSION_REACTOR.get() ||
                     definition == MultiBlockD.EYE_OF_HARMONY.get() ||
                     definition == MultiBlockH.FAST_NEUTRON_BREEDER_REACTOR.get() ||
-                    controller instanceof dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidMinerMachine ||
+                    controller instanceof dev.gtoceum.core.api.mining.MineController ||
+                    controller instanceof dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidFluidDrillingRigMachine ||
                     controller instanceof dev.gtoceum.core.api.space.SpaceElevatorMachine ||
                     controller instanceof dev.gtoceum.core.api.space.ElevatorModuleMachine ||
                     controller instanceof dev.gtoceum.core.api.space.OrbitalMachine ||

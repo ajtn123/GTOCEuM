@@ -85,13 +85,13 @@
   ],
   "quest.0000000000A81014.title": "Wet ore processing",
   "quest.0000000000A81014.quest_desc": [
-    "Scan an IV macerator to unlock both. The mill grinds ore with soapstone or aluminium grind balls, the flotation cell lifts a froth from it and the Vacuum Drying Furnace turns that into dust.",
+    "Scan an IV macerator to unlock both machines. Grind ore with soapstone or aluminium balls, float the ground ore into froth and dry it in the Vacuum Drying Furnace. For enriched naquadah froth, feed the mill 16 raw naquadah or 16 naquadah ore blocks.",
     "4,000 mB of platinum froth give 64 platinum and 32 each of iridium, osmium and palladium, without the long acid chain."
   ],
-  "quest.0000000000A81015.title": "Ore without a planet",
+  "quest.0000000000A81015.title": "Regional Mining Controller",
   "quest.0000000000A81015.quest_desc": [
-    "Grow an essence seed with the ores of one vein in an incubator. The Large Void Miner turns that essence and 1,000,000 mB of drilling fluid into hundreds of blocks of the same ores.",
-    "Without an essence it needs only 10,000 mB, but works longer and brings back a random mix. The controller takes four large miners each of EV, IV and LuV."
+    "Four large miners each of EV, IV and LuV go into the Regional Mining Controller. Supply drilling fluid and plan up to eight marked sites. For each other dimension, leave matching Dimension Data from the World Data Scanner in an item input bus.",
+    "Survey each site and press Start to dig. From IV on, switch between depth slices on the heatmap to find rich layers. Set an ore quota to pause the job when you have enough. Leave room in storage for the rock you dig out."
   ],
   "quest.0000000000A8100A.title": "Room for bigger samples",
   "quest.0000000000A8100A.quest_desc": [
@@ -101,7 +101,7 @@
   "quest.0000000000A81016.title": "Worlds past Jupiter",
   "quest.0000000000A81016.quest_desc": [
     "The drive takes four LuV sensors, four LuV field generators and 16 dense calorite plates. Mix blue ice, cetane-boosted diesel and explosive hydrazine for its cryogenic fuel.",
-    "Enceladus has titanium and the platinum ores, Titan has desh, chromite and benzene, Pluto has naquadah, plutonium 239 and nitric acid. Every newly surveyed tier 6 world also pays 64 interstellar engineering points."
+    "Enceladus has titanium and platinum ores. Titan has desh, chromite and benzene. Pluto has naquadah, plutonium-239 and nitric acid. Look for Trinium Compound in Pluto’s Radioactive Core veins. Each new tier 6 survey earns 64 interstellar engineering points."
   ],
   "quest.0000000000A81017.title": "The rings of Saturn",
   "quest.0000000000A81017.quest_desc": [

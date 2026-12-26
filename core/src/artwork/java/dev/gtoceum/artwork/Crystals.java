@@ -5,7 +5,7 @@ import java.awt.Graphics2D;
 
 import static dev.gtoceum.artwork.Artwork.blend;
 
-/** Vein cultures, algae, leyline refining and individual crystal components. */
+/** Algae, leyline refining and individual crystal components. */
 final class Crystals extends Icon {
     private enum Mineral {
         ORIGIN(0xf2e8c6, 0x52cf90), STAR(0x7b68ee, 0xff6983),
@@ -24,7 +24,6 @@ final class Crystals extends Icon {
     }
 
     boolean draw(String id) {
-        if (id.startsWith("essence/")) return vein(id.substring(8));
         switch (id) {
             case "algae/blue" -> algae(CYAN, 0);
             case "algae/brown" -> algae(0xbc7b48, 1);
@@ -77,78 +76,6 @@ final class Crystals extends Icon {
             default -> { return false; }
         }
         return true;
-    }
-
-    // The sprout comes from the common Essence Seed. Its fruit shows the ores used by the incubator.
-    // Mineral facets run from + through # to -. The associated ore is o with a pale edge *.
-    private boolean vein(String ore) {
-        switch (ore) {
-            case "apatite_vein" -> fruit(0x4bbace, 0xf0ddbf, "....+#.. .+#.+#-. +##-+#-. +##-+#-. +##-+#o. .##-#*oo .-##ooo. ..----..");
-            case "banded_iron_vein" -> fruit(0xbf5b44, GOLD, "........ ..++++.. .o####-. +#oooo#- ###---## -o###ooo .--ooo-. ..----..");
-            case "bauxite_vein" -> fruit(0xbc693f, 0xc6d4ea, "...+#... ..+##-.. .###-.*o +#-.#ooo ##+###o- .##o#--. .--##--. ...---..");
-            case "beryllium_vein" -> fruit(0x85c8a6, 0x2ce17d, "...++... .++###-. .+#--#-. .+#oo#-. .+#*o#-. .+#oo#-. .-###--. ...--...");
-            case "cassiterite_vein" -> fruit(0x907767, 0xd4e7f5, "....*... ..+#oo.. .+##-o-. *+#-oo#- o##-o##- .#-o#--. .-o#-#-. ..----..");
-            case "certus_quartz" -> fruit(0x81caff, 0xedf3ff, "..*..... .+*o..+. .+#o.+#- .+#o+#-- .+#o#--. .#*o--.. ..o##-.. ...--...");
-            case "coal_vein" -> fruit(0x495164, 0x8997a9, "........ ...+##.. ..+o###. .+#---#- +###+#-- #--###-- .-o#---. ..----..");
-            case "copper_tin_vein" -> fruit(0xf38743, 0xbcd6db, ".....**. .++.*ooo +##-ooo. +##oo--. ##oo++#- .oo###-- .o##---. .-----..");
-            case "copper_vein" -> fruit(0xf48348, 0xffcf65, "........ ..++#... .+###-.. +##o##-. -#oo++#- .--###-- ..--#o-. ...---..");
-            case "diamond_vein" -> fruit(0x45edeb, 0x556077, "........ ..++++.. .+#++##. +##++##- .#-##-#. ..-##-.. ..o--o.. .oo..oo.");
-            case "galena_vein" -> fruit(0x9784ba, 0xe1e2fc, ".++++... .+##-... .+##-**. .---*ooo .+##ooo- +##-ooo- ###----. ---.....");
-            case "garnet_tin_vein" -> fruit(0xd9595e, 0xc8d8e1, "..*o.... .ooo..+. .oo-.+#- ...+##-. .+###-oo +##-.*oo .-#-oo-. ..----..");
-            case "garnet_vein" -> fruit(0xdf3656, 0xffb438, "..++##.. .+##-##. +#-#o#-- #--ooo## ##-ooo#- .##-o--. .-##-#-. ..----..");
-            case "iron_vein" -> fruit(0xde9874, 0x8ab780, "........ ....++#. .+++###- +###---# -##oo##- .--o##-. ..----.. ........");
-            case "lapis_vein" -> fruit(0x3562d5, 0xd0e0ff, "...++... .++###+. +#o#-##- +##-#oo- #-#o###- -###-##- .--#o--. ...--...");
-            case "lubricant_vein" -> fruit(0x8dbd7a, 0xe7eee2, "...++... ...+#... ..+###.. .+####-. .+####-. .##--##. *o----*o oo....oo");
-            case "magnetite_vein" -> fruit(0x72768c, GOLD, "o*....*o ##....## +#....+# +#....+# +#-..+#- .##++#-. .-####-. ..----..");
-            case "manganese_vein" -> fruit(0xab8cba, 0xba586a, "...+..*. .+##-*o. .+##oo.. *o###++# oo+#-##- .oo-#--. ..-##-.. ..---...");
-            case "mica_vein" -> fruit(0xe6cec0, 0x678fd4, "........ ...+++#. .++###-- +##---*o --oo*oo- .ooo-##- .-###--. ..---...");
-            case "mineral_sand_vein" -> fruit(0xdfb179, 0x777986, "........ ..+..o.. ....+#.. .o.+##-. .++#-oo. +#oo###- o##-o##- --------");
-            case "molybdenum_vein" -> fruit(0x91aeca, 0xffb05d, "...+#... .+.+#-.. .##-#-+# .o#o##-- +oo##--. -##--##. .--##--. ...--...");
-            case "monazite_vein" -> fruit(0xc77a43, 0xb58ac4, "....+... ..++##.. .+###-.. .+##o-#. .+##oo#- .-##o#-- ..-###-. ...---..");
-            case "naquadah_vein" -> fruit(0x374955, 0x64ff8b, "..++++.. .+#oo#-. +#o--o#- ##-oo-## ##-oo-## -#o--o#- .-#oo#-. ..----..");
-            case "nether_quartz_vein" -> fruit(0xffefe1, 0xdb5341, "...++... ...+#-.. .+.+#-.. +#-+#-.+ +#-+#-+# .#-+#-#- .o#--oo. ..oooo..");
-            case "nickel_vein" -> fruit(0xe4df96, 0x6dada6, "........ ..++.... .+##-**. +#oo-oo- #o-++##- -#+###-. .-###-.. ..---...");
-            case "oilsands_vein" -> fruit(0x444252, 0xd8a578, "....#... ...+#... ..+###.. ..+##-.. .*#--#o. *oo##ooo .oo--oo. ..oooo..");
-            case "olivine_vein" -> fruit(0x9ecc38, 0x758279, "..+##... .+#-##.. .+#-##.. .+#-##o. .+#-##oo .-#-#oo. ..--oo.. ...--...");
-            case "pitchblende_vein" -> fruit(0x485643, 0xc4ee34, "...++... .oo##oo. +oo--oo- ##-oo-## -#-oo-#- .#-..-#. .-oooo-. ..----..");
-            case "redstone_vein" -> fruit(0xee2737, 0xff8a65, "....+##. ...+##-. ..+#o-.. .+####-. .---o##. ...+#-.. ..+#-... ..#-....");
-            case "niter_vein" -> fruit(0xf3eecb, 0x6ac8fe, "..+..... .+#-..+o .+#-.+oo +##-+##. -##oo#-. ..+##--. .+####-. .------.");
-            case "salts_vein" -> fruit(0xeaf3fc, 0xfa929d, "...***.. ...*oo.. +++*oo-. +##-..++ +##-.+#- ---+*##- ..*oo--. ..ooo...");
-            case "sapphire_vein" -> fruit(0x4068ed, 0x36c994, "...++... ..+#-#.. .+#--##. +##--##- .###--#. ..o##o.. ..*oo*.. ...oo...");
-            case "scheelite_vein" -> fruit(0xeebe52, 0x88bdeb, "..+..+.. .+##+#-. .+##-#-. .+#--#-. oo#oo##o .o##oo-. ..--#-.. ...--...");
-            case "cooperite_vein" -> fruit(0xf6efbc, 0xc67669, "...+++#. ..+####- .+##-o-- .-oo*o.. .*oo#++# +##-##-- -###--.. .---....");
-            case "sulfur_vein" -> fruit(0xffe540, 0xf39a43, "....+... ...+#... .+.+##.. .#+###-. +###oo#- #++#o##- .#-#oo-. ..----..");
-            case "tetrahedrite_vein" -> fruit(0xa94842, 0xf2995c, "...+.... ..+#-... ..+#-+.. .+##-#-. .+oo-##. +oo#-##- ####---- .------.");
-            case "topaz_vein" -> fruit(0xf2a13b, 0x67dcf7, "...++... ..+##-.. .+o##o-. .+o##o-. .-o##o-. ..-##-.. ...--... ...-....");
-            default -> { return false; }
-        }
-        return true;
-    }
-
-    private void fruit(int mineral, int companion, String drawing) {
-        leaves();
-        spark(hi(mineral), 5, 7, 2);
-        spark(hi(companion), 26, 12, 2);
-        String[] rows = drawing.split(" ");
-        for (int pass = 0; pass < 2; pass++) {
-            for (int row = 0; row < 8; row++) for (int col = 0; col < 8; col++) {
-                char cell = rows[row].charAt(col);
-                if (cell == '.') continue;
-                int x = 8 + 2 * col, y = 4 + 2 * row;
-                if (pass == 0) box(INK, x - 1, y - 1, 4, 4);
-                else {
-                    int color = switch (cell) {
-                        case '+' -> hi(mineral);
-                        case '#' -> mineral;
-                        case '-' -> lo(mineral);
-                        case 'o' -> companion;
-                        case '*' -> hi(companion);
-                        default -> throw new IllegalArgumentException(drawing);
-                    };
-                    box(color, x, y, 2, 2);
-                }
-            }
-        }
     }
 
     private void leaves() {

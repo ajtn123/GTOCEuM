@@ -8,5 +8,6 @@
     "stellaris_far_orbits:sky_stone",
     "stellaris_far_orbits:saturn_ring_stone"
   ],
-  "weights": [100, 50, 1]
+  "weights": [100, 50, 1],
+  "survey": "stellaris_far_orbits:saturn_ring"
 }

@@ -29,6 +29,12 @@ gtoceum_tooltips:
   data_export_machine:
     1: Writes recipe data unlocked in the tech tree onto flash drives and other data carriers. Pick the recipe with /gto_research export
   digital_miner:
+    2: Cuts shafts and galleries to actual ore blocks
+    3: Use a compass to plan a shaft or an open pit
+    4: With higher voltage and a matching framework
+    5: The maximum radius doubles up to 128 blocks
+    6: Excavation speed increases up to the server limit
+    7: Power use rises with voltage
     8:
   drawer_storage:
     2: Put empty super or quantum chests and tanks into the input buses to raise capacity and type limit
@@ -135,9 +141,6 @@ gtoceum_tooltips:
     1: Insert dimension data into an input bus to set the drilling dimension
     2: Requires ZPM voltage, at least 122,880 EU/t
     4:
-  void_miner:
-    1: Insert dimension data into an input bus to set the mining dimension
-    6:
   wireless_dimension_repeater:
     1: Shows the energy that the connected ME network stores and moves
     2: Use the controller with an empty hand to open the energy screen

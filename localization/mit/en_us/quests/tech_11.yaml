@@ -5,7 +5,7 @@ quests:
     title: "Tech XI: Ultra excessive voltage"
     AB1002:
       quest_desc:
-        - Bigger drones for the MK II lift, built from UHV parts. Send them mining on circuit 25 with RP-1 fuel and they return with jasper, garnet and topaz.
+        - Build 16 MK II drones from UHV parts. On the MK II lift, use drilling mode with Dense Hydrazine Fuel Mixture and circuit 14 for neon or 18 for radon. For jasper, survey the Coal Measures in the Overworld.
         - Jasper does not grow on any world you can walk on.
     AB1003:
       quest_desc:
@@ -55,7 +55,7 @@ quests:
         - Dalisenite smelts for 21 hours at IV power. Give the smelter all the voltage you have and start early.
     AB1014:
       quest_desc:
-        - UEV drones for the MK III lift. Circuit 27 mines bloodstone, which no planet offers.
+        - Put 16 MK III drones made from UEV parts on the MK III lift. In mining mode, circuit 26 brings back 60 Uruium ore and circuit 27 brings back 64 Bloodstone ore. Both draw on the same team shipment limit.
         - In drilling mode circuit 28 brings back 1,000,000 mB of Barnarda C air in one run. That ends your gas flights.
     AB100B:
       title: Plans for UIV

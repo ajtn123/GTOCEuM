@@ -199,10 +199,13 @@ public final class SpaceProgressionTest {
         }
         helper.assertTrue(components.isEmpty(), "Missing HPCA upgrade recipes " + components);
         for (var mode : SpaceResources.CollectionMode.values()) {
-            var first = SpaceResources.collection(recipes, mode, 1, 1);
+            var first = SpaceResources.collection(recipes, mode, 1,
+                    mode == SpaceResources.CollectionMode.MINING ? 14 : 1);
             helper.assertTrue(first.size() == 2 && first.stream().allMatch(r -> r.duration == 400 || r.duration == 600),
                     "Expected two MK1 fuels for " + mode + ", found " + first.size());
         }
+        helper.assertTrue(SpaceResources.collection(recipes, SpaceResources.CollectionMode.MINING, 6, 1).isEmpty(),
+                "The old mixed ore cargoes must be absent even at MK6");
         helper.assertTrue(SpaceResources.collection(recipes, SpaceResources.CollectionMode.DRILLING, 6, 31).size() == 1 &&
                 SpaceResources.collection(recipes, SpaceResources.CollectionMode.DRILLING, 1, 31).isEmpty(),
                 "Stellar drilling must require MK6");
@@ -257,7 +260,7 @@ public final class SpaceProgressionTest {
             var stone = TagPrefix.ORES.get(prefix).stoneType().get();
             helper.assertTrue(!stone.isAir() && BuiltInRegistries.BLOCK.getKey(stone.getBlock())
                     .equals(body.surface().identifier().withSuffix("_stone")), "Wrong stone for " + body);
-            // The host list also includes rocks used only in meteorite palettes.
+            // The installed planetary deposits determine the available host forms.
             helper.assertTrue(GTMaterialBlocks.MATERIAL_BLOCKS.row(prefix).keySet().equals(Set.copyOf(ores)),
                     "Wrong registered ores for " + body);
             helper.assertTrue(prefix.isIgnored(GTMaterials.Neutronium.get()), "Foreign ores must be excluded from " + body);

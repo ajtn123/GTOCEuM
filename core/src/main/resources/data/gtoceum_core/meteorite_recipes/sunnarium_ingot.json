@@ -1,26 +1,25 @@
 {
   "input": "gtoceum_core:sunnarium_ingot",
-  "source": 1500,
+  "source": 530,
   "model": 3,
   "catalysts": "gtoceum_core:super_cerebrum",
   "meteorites": [
     "stellaris_far_orbits:titan_stone",
-    "stellaris_far_orbits:titan_grunt",
-    "gtoceum_core:titan_stone_desh_ore",
-    "gtceu:titan_stone_uraninite_ore",
-    "gtceu:titan_stone_green_sapphire_ore",
-    "gtceu:titan_stone_pyrope_ore",
-    "gtceu:titan_stone_magnetite_ore",
-    "gtceu:titan_stone_pyrochlore_ore",
-    "gtceu:titan_stone_diatomite_ore",
     "gtceu:titan_stone_chromite_ore",
-    "gregtech_mineralogy:titan_stone_phosphorite_ore",
-    "gtceu:titan_stone_sapphire_ore",
+    "gtceu:titan_stone_coal_ore",
+    "gtceu:titan_stone_ilmenite_ore",
     "gtceu:titan_stone_magnesite_ore",
+    "gtceu:titan_stone_magnetite_ore",
+    "gtceu:titan_stone_olivine_ore",
+    "gtceu:titan_stone_pitchblende_ore",
+    "gtceu:titan_stone_pyrite_ore",
+    "gtceu:titan_stone_talc_ore",
+    "gtceu:titan_stone_uraninite_ore",
     "gtceu:titan_stone_vanadium_magnetite_ore",
-    "stellaris_far_orbits:titan_stone",
-    "stellaris_far_orbits:titan_grunt"
+    "gtoceum_core:titan_stone_desh_ore",
+    "stellaris_far_orbits:titan_stone"
   ],
-  "weights": [200, 50, 100, 93, 214, 428, 168, 166, 400, 225, 333, 214, 200, 56, 200, 50],
-  "layer": [14, 2, 60, 10]
+  "weights": [6451, 567, 122, 146, 320, 146, 44, 304, 113, 58, 304, 567, 858, 1],
+  "layer": [13, 1, 4, 1],
+  "survey": "stellaris_far_orbits:titan"
 }

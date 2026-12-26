@@ -38,9 +38,10 @@ GTOLib is private, and GregTech Modern 8 lacks the structure API of GTOCore's Gr
 | Chemical vapor deposition | Time falls with coil temperature, down to 20% |
 | Thermo press, plasma condenser | Time ×0.9 per hermetic tier, or ÷1.1 per glass tier |
 | Engraving laser plant | Parallel Hatches, and welding five times as fast. Precision engraving runs once at a time. |
-| Large void miner | Four times the parallels per tier above ZPM for random ores |
 | Vacuum drying furnace | Blast furnace heat bonuses while vacuum drying |
 | Swarm core | Nano forge jobs in 5% of the time, then perfect overclocking |
+
+[Mining controllers](mining.md) allocate work to individual sites. Their capacity depends on the number of heads, available power and the common server limits.
 
 ## Cleanrooms
 

@@ -28,6 +28,12 @@ Mineralogy defines the ore materials, dimension layers, host restrictions and [v
 Core supplies the installed destinations, registers the 36 pack materials in order and enables their data packs.
 Far Orbits supplies terrain and has no ore or cheese registrations.
 
+GT8 calls [Mineralogy's chunk handler](../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/OreDistricts.java)
+after ordinary placement to add the local part of an industrial deposit and save initial layer counts.
+Core installs a [mining driver](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/common/machine/trait/miner/MiningDriver.java)
+on GT's miners and deep drills. [Physical work orders](core/mining.md) live in Core and use actual machine
+inventories, energy and filters. GT's standalone fallback remains available without Core.
+
 [Mineralogy's catalog](../mods/gregtech-mineralogy/src/main/catalog) records mineral groups, variety parents
 and the ore blocks needed outside the vein grid. Gradle reads it together with the
 [veins](../mods/gregtech-mineralogy/src/main/resources/veins) and [pack rules](../mods/gregtech-mineralogy/gradle/resource-paths.json)

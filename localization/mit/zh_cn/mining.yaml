@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: MIT
+block:
+  gtoceum_core:
+    void_miner: 远程采矿控制器
+    large_void_miner: 区域采矿控制器
+    planet_core_drilling: 行星采矿网络
+  gtceu:
+    mv_bedrock_ore_miner: §b深层地质钻机 I§r
+    hv_bedrock_ore_miner: §6深层地质钻机 II§r
+    ev_bedrock_ore_miner: §5深层地质钻机 III§r
+gtoceum_core:
+  technology:
+    void_miner: 远程采矿
+  research:
+    void_miner: 需要研究远程采矿
+  space:
+    mining_cooldown: 团队将在 %s 秒后获得下一次矿物运输额度。
+    mining_limit: 全队的所有太空电梯每五分钟共可运输一批矿物
+  mining:
+    title: 矿区规划
+    header: "%s · 矿区规划"
+    open: 手持指南针右键控制器，规划并启动采矿。
+    tool: 手持指南针潜行右键地面，标记开采起始层。
+    remote_tip: 先标记矿区。跨维度采矿时，在输入总线中放入对应的维度数据。
+    outpost_tip: EV · 2 个矿区 · 1 个作业头 · 钻井液 10 mB/t
+    regional_tip: ZPM · 8 个矿区 · 2 个作业头 · 每个作业头消耗钻井液 25 mB/t
+    planet_tip: UHV · 24 个矿区 · 4 个作业头 · 无需钻井液
+    deep_tip: 开凿竖井和巷道，采掘地层中实际存在的矿石。
+    satellite_tip: ZPM · 副手持行星芯片或维度数据，主手用指南针右键定位大型矿床。
+    form: 请先完成多方块结构。
+    marked: 已标记 %s 的 %s。再次标记同一位置可取消。
+    unmarked: 已清除矿区标记。
+    new: 新建
+    pit: 露天矿
+    shaft: 竖井
+    raise: 天井
+    use_mark: 使用标记点
+    front: 控制器前方
+    beneath: 沿钻机轴线
+    need_mark: 手持指南针潜行右键矿区第一层的中心方块。
+    pit_hint: 矿坑近侧边缘距控制器正面两格。
+    shaft_hint: 沿中心开凿竖井，在各层掘进巷道。
+    pit_unlock: MV 及以上等级还可开采露天矿。
+    plan: 查看规划
+    plan_hint: 先保存并检查矿区范围，确认后再启动采矿。
+    preview_rate: 每个作业头每秒最多处理 %s 个方块。启动前请检查边界。
+    help: 操作说明
+    help_text: 手持指南针潜行右键顶层中心方块进行标记，再右键采矿机进行规划。设置半径、深度和采矿上限。回填时，将装有方块的容器紧贴控制器指定的供料面。
+    radius: 半径
+    depth: 深度
+    quota: 矿石上限
+    limit: 最大 %s · 宽度 %s
+    depth_limit: 最深 %s 层
+    unlimited: 0 表示不限
+    supply: 供料面 · %s
+    up: 顶面
+    down: 底面
+    north: 北面
+    south: 南面
+    west: 西面
+    east: 东面
+    auto: 采完自动回填
+    leave: 保留矿坑
+    feed_hint: 将装有方块的容器紧贴控制器的供料面。
+    section: 剖面
+    report: 岩芯报告
+    survey: 勘探
+    start: 启动
+    pause: 暂停
+    resume: 继续
+    backfill: 回填
+    fill_now: 结束采矿
+    fill_warning: 回填会结束本次采矿。点击“结束采矿”确认。
+    fill_hint: 结束采矿，从坑底向上回填。只填补本次开挖留下的空位，每处消耗一个供料容器中的方块。
+    quota_set: 矿石上限 · %s
+    quota_hint: 达到指定矿石方块数时暂停。点击切换剩余配额。
+    priority: 移至队首
+    outline: 显示边界
+    remove: 移除矿区
+    confirm: 确认删除
+    forget_hint: 移除矿区会删除开采记录，无法再用采矿机回填该矿坑。
+    refresh: 刷新
+    size: "%s · 宽 %s 格 × 深 %s 格"
+    bounds: X %s…%s   Z %s…%s
+    bottom: 终点 Y %s · 共 %s 格
+    original: 生成时约有 %s 格矿石
+    yields: 矿石 %s 格 · 废石 %s 格
+    holes: 已填 %s 格 · 待填 %s 格
+    head: 工作面 %s, %s, %s
+    estimate: 矿石 %s 格 · 围岩 %s 格
+    sample: 岩芯样本
+    scanning: 勘探中 · %s%%
+    sample_hint: 仅反映勘探时的情况，不含收藏矿物
+    all_depths: 全部地层
+    slice: 第 %s/8 层
+    ready: 已就绪。启动后将开挖地形并输出废石。
+    dig: 正在采掘
+    paused: 已暂停
+    disabled: 请启用控制器。
+    exhausted: 采掘完毕
+    restored: 回填完毕
+    satellite_tier: 需要已成型并启用的 ZPM 及以上等级卫星控制中心。
+    satellite_proof: 副手持行星芯片或维度数据，留空则勘探当前维度。
+    leads: "%s 的潜在矿床，请前往现场勘探确认。"
+    lead: "%s · %s，位于 %s 附近"
+    no_leads: 附近未发现潜在的大型矿床。
+    large: 大型
+    giant: 巨型
+    supergiant: 超巨型
+    wait:
+      owner: 仅所有者及其队友可操作此矿区。
+      range: 请检查半径、深度、等级、标记和维度数据。
+      protected: 工作面位于受保护区域。
+      energy: 请检查供电、蒸汽、排气口和钻井液。
+      storage: 等待输出空间
+      fluid: 请排出液体或检查数字型采矿机的流体过滤器。
+      filter: 被过滤的矿石挡住了巷道。
+      blocked: 请清除工作面上的障碍。
+      chunk: 等待工作区块加载
+      placement: 提供的方块无法放置在这里。
+      supply: 请在选定的供料面提供方块。
+      occupied: 该位置已被占用。
+      quota: 请先提高矿石上限再继续。

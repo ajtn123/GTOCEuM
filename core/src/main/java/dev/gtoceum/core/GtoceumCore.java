@@ -42,6 +42,7 @@ public final class GtoceumCore {
     }
 
     public GtoceumCore(IEventBus modBus) {
+        dev.gtoceum.core.api.mining.PhysicalMining.register(modBus);
         WirelessGrid.register(modBus);
         dev.gtoceum.core.common.GrassFiber.register(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("ftbultimine")) AreaShape.register();

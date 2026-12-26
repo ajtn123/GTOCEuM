@@ -1,22 +1,18 @@
 {
   "input": "minecraft:air",
   "source": 1,
-  "model": 0,
+  "model": 3,
   "catalysts": "ars_nouveau:source_gem",
   "meteorites": [
     "minecraft:stone",
-    "minecraft:deepslate",
-    "minecraft:andesite",
-    "minecraft:diorite",
-    "minecraft:granite",
-    "minecraft:tuff",
-    "minecraft:cobblestone",
-    "minecraft:blackstone",
-    "minecraft:basalt",
-    "minecraft:calcite",
-    "minecraft:magma_block",
-    "gtceu:iron_ore",
-    "gtceu:gold_ore"
+    "gtceu:goethite_ore",
+    "gtceu:gold_ore",
+    "gtceu:hematite_ore",
+    "gtceu:magnetite_ore",
+    "gtceu:vanadium_magnetite_ore",
+    "gtceu:yellow_limonite_ore",
+    "minecraft:stone"
   ],
-  "weights": [200, 180, 150, 150, 150, 120, 100, 80, 60, 40, 20, 5, 1]
+  "weights": [9854, 41, 9, 35, 28, 19, 14, 1],
+  "layer": [7, 1, 4, 1]
 }

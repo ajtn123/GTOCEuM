@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.stream.Stream;
 
-/** Dimension-wide mining uses material entries from unrestricted veins. Keep repeated occurrences for the Void Miner. */
+/** The Eye of Harmony uses weighted unrestricted ore entries from a dimension's profile. */
 public record IndustrialOre(Material material, int share) {
     public static Stream<IndustrialOre> in(RegistryAccess registries, ResourceKey<Level> dimension) {
         return registries.lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
@@ -20,7 +20,7 @@ public record IndustrialOre(Material material, int share) {
                 .flatMap(vein -> vein.veinGenerator().getAllEntries().stream())
                 .filter(entry -> entry.chance() > 0)
                 .flatMap(entry -> entry.vein().right().stream()
-                        .filter(material -> !MineralCatalog.isSpecimen(material))
+                        .filter(material -> !MineralCatalog.isCollectible(material))
                         .map(material -> new IndustrialOre(material, entry.chance())));
     }
 }

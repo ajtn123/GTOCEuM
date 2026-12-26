@@ -2,10 +2,9 @@
 import json
 import re
 import unittest
-from collections import Counter
 
-from audit.vein_origins import feature_materials, host_config, materials, ore_id, pairs, specimens
-from port import meteorites, mineralogy
+from audit.vein_origins import feature_materials, host_config, materials, meteorite_ores, ore_id, pairs, specimens
+from port import mineralogy
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from port.recipe_rewrites import mineral_ores
 
@@ -14,9 +13,9 @@ class OreConversionTests(unittest.TestCase):
     def test_ore_identities_are_shared(self):
         for original, target in [('Tungstate', 'wolframite'), ('TricalciumPhosphate', 'phosphorite')]:
             self.assertEqual(mineralogy.ORE_REPLACEMENTS[original], target)
-            self.assertEqual(meteorites.ore('mars_stone_', 'GTMaterials.' + original),
-                             f'gregtech_mineralogy:mars_stone_{target}_ore')
-            self.assertEqual(meteorites.ore('', original), f'gregtech_mineralogy:{target}_ore')
+            material = f'gregtech_mineralogy:{mineralogy.ORE_REPLACEMENTS[original]}'
+            self.assertEqual(ore_id('mars_stone', material), f'gregtech_mineralogy:mars_stone_{target}_ore')
+            self.assertEqual(ore_id('stone', material), f'gregtech_mineralogy:{target}_ore')
 
     def test_processing_keeps_the_chemicals(self):
         source = '''package test;
@@ -35,27 +34,29 @@ class OreConversionTests(unittest.TestCase):
         self.assertIn('TagPrefix.dust, GTMaterials.TricalciumPhosphate)', result)
         self.assertEqual(mineral_ores(result), result)
 
-    def test_vein_essence_names(self):
-        ids = json.loads((RESOURCES / 'data/gtoceum_core/tags/item/vein_essence.json').read_text())['values']
-        items = (CORE_JAVA / 'common/data/GTOItems.java').read_text()
-        essences = re.findall(r'item\("(\w+_vein_essence)"\)', items)
-        self.assertEqual(len(essences), 36)
-        # Certus Quartz shares this tag but has a separate item name in GTOCore.
-        self.assertCountEqual(ids, ['gtoceum_core:' + key for key in [*essences, 'certus_quartz_essence']])
-        assets = RESOURCES / 'assets/gtoceum_core'
+    def test_space_essence_uses_the_seed_directly(self):
         recipes = CORE_JAVA / 'data/recipe/classified'
-        for old, new in [('sheldonite', 'cooperite'), ('saltpeter', 'niter')]:
-            item = new + '_vein_essence'
-            self.assertIn('gtoceum_core:' + item, ids)
-            self.assertNotIn(f'gtoceum_core:{old}_vein_essence', ids)
-            self.assertTrue((assets / f'items/{item}.json').is_file())
-            model = json.loads((assets / f'models/item/{item}.json').read_text())
-            self.assertEqual(model['textures']['layer0'], f'gtoceum_core:item/essence/{new}_vein')
-            for path in (recipes / 'Incubator.java', recipes / 'LargeVoidMiner.java'):
-                text = path.read_text()
-                self.assertIn(f'CoreRecipes.id("{item}")', text)
-                self.assertIn(f'GTOItems.{item.upper()}', text)
-                self.assertEqual(text, mineralogy.rename_vein_essences(text))
+        incubator = (recipes / 'Incubator.java').read_text()
+        space = incubator.split('CoreRecipes.id("space_essence")', 1)[1].split('.save(', 1)[0]
+        self.assertIn('.outputItems(GTOItems.ESSENCE_SEED, 16)', (recipes / 'Mixer.java').read_text())
+        self.assertIn('.inputItems(GTOItems.ESSENCE_SEED)', space)
+        self.assertIn('.outputItems(GTOItems.SPACE_ESSENCE)', space)
+        self.assertNotRegex(incubator + (CORE_JAVA / 'common/data/GTOItems.java').read_text(),
+                            r'(?i)vein(?:_end)?_essence|certus_quartz_essence')
+        self.assertFalse((RESOURCES / 'data/gtoceum_core/tags/item/vein_essence.json').exists())
+
+    def test_mine_controllers_have_no_ore_recipe_maps(self):
+        data = CORE_JAVA / 'common/data'
+        machines = (data / 'machines/MultiBlockA.java').read_text()
+        for field, factory in [('VOID_MINER', 'outpost'), ('LARGE_VOID_MINER', 'regional')]:
+            definition = machines.split(f' {field} = ', 1)[1].split('.register()', 1)[0]
+            self.assertIn(f'MineController::{factory}', definition)
+            self.assertEqual(re.findall(r'\.recipeTypes\((.*?)\)', definition), ['GTORecipeTypes.DUMMY_RECIPES'])
+            self.assertIn('.noRecipeModifier()', definition)
+            for part in ('INPUT_ENERGY', 'IMPORT_ITEMS', 'EXPORT_ITEMS', 'IMPORT_FLUIDS', 'MAINTENANCE'):
+                self.assertIn(f'abilities({part})', definition)
+        self.assertNotRegex((data / 'GTORecipeTypes.java').read_text(), r'(RANDOM_ORE|LARGE_VOID_MINER)_RECIPES')
+        self.assertFalse((CORE_JAVA / 'data/recipe/classified/LargeVoidMiner.java').exists())
 
 
 @unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
@@ -122,23 +123,20 @@ class MineralCatalogTests(unittest.TestCase):
                 self.assertIn('gtceu:apatite', minerals, key)
 
     def test_meteorite_ore_hosts(self):
-        folder = RESOURCES / 'data/gtoceum_core/meteorite_recipes'
-        blocks = Counter(name for path in folder.glob('*.json') for name in json.loads(path.read_text())['meteorites'])
+        self.assertNotIn('meteorites', host_config())
+        blocks = meteorite_ores(self.veins)
         self.assertFalse(any(k.endswith(('tungstate_ore', 'tricalcium_phosphate_ore')) for k in blocks))
-        config = host_config()
-        inventory = {ore_id(host, mat) for host, ids in config['meteorites'].items() for mat in ids}
-        self.assertEqual(inventory, {key for key in blocks if key.endswith('_ore')
-                                     and key.startswith(('gtceu:', 'gtoceum_core:', 'gregtech_mineralogy:'))})
         grid = set().union(*(pairs(vein) for vein in self.veins.values()))
         features = {('stone', mat) for ids in feature_materials().values() for mat in ids}
         deposits = {ore_id(*pair) for pair in grid | features}
-        self.assertEqual((len(deposits), len(inventory), len(inventory - deposits)), (852, 415, 148))
+        self.assertEqual((len(grid), len(deposits), len(blocks)), (839, 858, 332))
+        self.assertLessEqual(blocks.keys(), {ore_id(*pair) for pair in grid})
         registered = specimens()
         self.assertEqual(sum(mat in registered for _, mat in grid | features), 378)
         self.assertEqual({key.split(':')[1]: count for key, count in blocks.items()
                           if key.endswith(('wolframite_ore', 'phosphorite_ore'))}, {
-            'ceres_stone_wolframite_ore': 1, 'mars_stone_wolframite_ore': 1, 'phosphorite_ore': 2,
-            'titan_stone_phosphorite_ore': 2, 'mars_stone_phosphorite_ore': 2, 'pluto_stone_phosphorite_ore': 1})
+            'ceres_stone_wolframite_ore': 1, 'mars_stone_wolframite_ore': 1, 'phosphorite_ore': 1,
+            'titan_stone_phosphorite_ore': 1, 'mars_stone_phosphorite_ore': 1, 'pluto_stone_phosphorite_ore': 1})
 
     @unittest.skipUnless(GREGTECH.is_dir(), 'GregTech submodule required')
     def test_standalone_gt8_retains_its_own_catalog(self):

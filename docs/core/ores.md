@@ -79,34 +79,33 @@ chloride. The original lithium tungstate bath remains available. Both industrial
 small and tiny dusts. Their ore forms are disabled while Mineralogy is installed.
 
 Ore forms of Salt, Rock Salt, Saltpeter and Yellow Limonite display as Halite, Sylvite, Niter and Limonite.
-Their product IDs and labels are unchanged. Cooperite and Opal display as 硫铂矿 and 蛋白石. The two renamed
-vein essences use the same Cooperite and Niter names as their deposits.
+Their product IDs and labels are unchanged. Cooperite and Opal display as 硫铂矿 and 蛋白石. Recipes for the former vein essences have been retired.
 
 ## Distribution
 
-| World | Veins | Pools | Features |
-| --- | ---: | ---: | ---: |
-| [Overworld](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld) | 34 | 4 | 0 |
-| [Nether](../../mods/gregtech-mineralogy/src/main/resources/veins/nether) | 14 | 2 | 0 |
-| [The End](../../mods/gregtech-mineralogy/src/main/resources/veins/end) | 7 | 1 | 0 |
-| [Alfheim](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim) | 11 | 2 | 0 |
-| [Ancient World](../../mods/gregtech-mineralogy/src/main/resources/veins/ancient_world) | 1 | 1 | 2 |
-| [Otherside](../../mods/gregtech-mineralogy/src/main/resources/veins/otherside) | 11 | 3 | 0 |
-| [Moon](../../mods/gregtech-mineralogy/src/main/resources/veins/moon) | 8 | 2 | 0 |
-| [Mars](../../mods/gregtech-mineralogy/src/main/resources/veins/mars) | 7 | 1 | 0 |
-| [Venus](../../mods/gregtech-mineralogy/src/main/resources/veins/venus) | 7 | 1 | 0 |
-| [Mercury](../../mods/gregtech-mineralogy/src/main/resources/veins/mercury) | 5 | 1 | 0 |
-| [Ceres](../../mods/gregtech-mineralogy/src/main/resources/veins/ceres) | 5 | 1 | 0 |
-| [Io](../../mods/gregtech-mineralogy/src/main/resources/veins/io) | 5 | 1 | 0 |
-| [Ganymede](../../mods/gregtech-mineralogy/src/main/resources/veins/ganymede) | 6 | 1 | 0 |
-| [Enceladus](../../mods/gregtech-mineralogy/src/main/resources/veins/enceladus) | 6 | 1 | 0 |
-| [Titan](../../mods/gregtech-mineralogy/src/main/resources/veins/titan) | 7 | 1 | 0 |
-| [Pluto](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto) | 6 | 1 | 0 |
-| Saturn Ring | 0 | 0 | 1 |
-| [Glacio](../../mods/gregtech-mineralogy/src/main/resources/veins/glacio) | 9 | 1 | 0 |
-| Solar Surface | 0 | 0 | 1 |
-| [Barnarda C](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c) | 8 | 1 | 0 |
-| **Total** | **157** | **26** | **4** |
+| World | Veins | Pools | Features | Eligible for large deposits |
+| --- | ---: | ---: | ---: | ---: |
+| [Overworld](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld) | 34 | 4 | 0 | 11 |
+| [Nether](../../mods/gregtech-mineralogy/src/main/resources/veins/nether) | 14 | 2 | 0 | 5 |
+| [The End](../../mods/gregtech-mineralogy/src/main/resources/veins/end) | 7 | 1 | 0 | 4 |
+| [Alfheim](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim) | 11 | 2 | 0 | 2 |
+| [Ancient World](../../mods/gregtech-mineralogy/src/main/resources/veins/ancient_world) | 1 | 1 | 2 | 0 |
+| [Otherside](../../mods/gregtech-mineralogy/src/main/resources/veins/otherside) | 11 | 3 | 0 | 0 |
+| [Moon](../../mods/gregtech-mineralogy/src/main/resources/veins/moon) | 8 | 2 | 0 | 3 |
+| [Mars](../../mods/gregtech-mineralogy/src/main/resources/veins/mars) | 7 | 1 | 0 | 3 |
+| [Venus](../../mods/gregtech-mineralogy/src/main/resources/veins/venus) | 7 | 1 | 0 | 3 |
+| [Mercury](../../mods/gregtech-mineralogy/src/main/resources/veins/mercury) | 5 | 1 | 0 | 2 |
+| [Ceres](../../mods/gregtech-mineralogy/src/main/resources/veins/ceres) | 5 | 1 | 0 | 2 |
+| [Io](../../mods/gregtech-mineralogy/src/main/resources/veins/io) | 5 | 1 | 0 | 3 |
+| [Ganymede](../../mods/gregtech-mineralogy/src/main/resources/veins/ganymede) | 6 | 1 | 0 | 3 |
+| [Enceladus](../../mods/gregtech-mineralogy/src/main/resources/veins/enceladus) | 6 | 1 | 0 | 3 |
+| [Titan](../../mods/gregtech-mineralogy/src/main/resources/veins/titan) | 7 | 1 | 0 | 3 |
+| [Pluto](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto) | 6 | 1 | 0 | 2 |
+| Saturn Ring | 0 | 0 | 1 | 0 |
+| [Glacio](../../mods/gregtech-mineralogy/src/main/resources/veins/glacio) | 9 | 1 | 0 | 3 |
+| Solar Surface | 0 | 0 | 1 | 0 |
+| [Barnarda C](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c) | 8 | 1 | 0 | 3 |
+| **Total** | **157** | **26** | **4** | **55** |
 
 Each eligible grid point has one weighted draw per pool. The default grid spacing is three chunks on
 each axis. The 27 layers share 26 pools because the Moon Cheese dike competes with lunar minerals.
@@ -128,6 +127,11 @@ cuboid and nine layered seams cover the other 17 veins. Size, density and mix de
 body. Height bounds, host rocks and air exposure can reduce the actual yield. Adding a candidate
 does not add a draw. Widening a body can increase GregTech's search radius for every chunk.
 
+**Large deposits** reuse 55 of the grid definitions in 16 worlds. Each 768 × 768 cell rolls once
+for a larger body. The eligible minerals come from the main and band lists, excluding specimens and
+pockets. [District generation](../../mods/gregtech-mineralogy/README.md#industrial-deposits) evaluates
+only the part inside the current chunk. [Mining and surveys](mining.md) describes how to find them.
+
 The four [features](../../mods/gregtech-mineralogy/src/main/resources/deposits) have their own placement
 rules. The Ancient World adds silica around Certus and amphiboles around Sky Stone. Saturn Ring
 meteorites receive attached metal nodules. On the Solar Surface the refractory rim can replace lava
@@ -145,10 +149,10 @@ When any dependency is absent, Stellaris keeps its own generation.
 
 The [catalog compiler](../../mods/gregtech-mineralogy/gradle/catalog.gradle) reads the authored vein files,
 [special deposits](../../mods/gregtech-mineralogy/src/main/resources/deposits),
-[meteorite palettes](../../mods/gregtech-mineralogy/src/main/catalog/hosts.json) and pack rules.
-The full pack requests **1,058 distinct GT ore blocks** across 371 ore materials. The grid and features
-use 852 pairs of host and material. The meteorite recipe palettes need another 148 pairs, and existing
-processing or machine routes keep 58 additional stone forms. A specimen only gets the hosts it uses.
+[managed hosts](../../mods/gregtech-mineralogy/src/main/catalog/hosts.json) and pack rules.
+The full pack requests **935 distinct GT ore blocks** across 371 ore materials. The grid and features
+use 858 pairs of host and material. All 332 pairs in the industrial meteorite recipes occur in those
+deposits. Processing and machine recipes keep 77 more stone forms. A specimen only gets the hosts it uses.
 The map and recipe viewer can show an ore even when its stone form does not exist.
 
 The [replacement rules](../../mods/gregtech-mineralogy/src/main/resources/replacements) remove 52 direct
@@ -157,9 +161,10 @@ blocks from Minecraft, Stellaris, Masterful Botany and World of Silence. The res
 ore features and Terralith's extra cave coal. The large copper and iron noise veins have a separate GT
 switch. Structures, terrain, drops and crystal growth can still supply materials.
 
-[IndustrialOre](../../core/src/main/java/dev/gtoceum/core/api/space/IndustrialOre.java) limits dimension-wide
-mining and surveys to established materials in unrestricted grid veins. It skips collectible specimens,
-biome-only veins and explicit native block targets. Recheck yields when redesigning those machines.
+[IndustrialOre](../../core/src/main/java/dev/gtoceum/core/api/space/IndustrialOre.java) supplies the Eye
+of Harmony with the industrial share of unrestricted grid veins. It omits collectibles, biome-only veins
+and explicit native targets. Physical miners can recover any actual ore in the work area, subject to
+their filters. See [mining](mining.md) for the elevator and meteorite exceptions.
 
 ## Editing and verification
 

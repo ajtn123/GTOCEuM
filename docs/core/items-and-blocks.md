@@ -4,7 +4,7 @@ Everything here registers under `gtoceum_core`. The converters are `port-items`,
 
 ## Converted content
 
-**Items.** `CoreItems` stands in for GTOLib's item helpers and registers about 690 items: circuits, discs, vein essences, algae, coins and parts. Names, tooltips, models and GTOCore's own tags come from GTOCore's generated resources. GregTech's tags follow GregTech Modern 8's paths, for example `gtceu:crafting_tools/file`. GTOLib's animated text colors are fixed colors here, except for the full-color tier, which cycles its hue.
+**Items.** `CoreItems` stands in for GTOLib's item helpers and registers circuits, discs, algae, coins and parts. Names, tooltips, models and GTOCore's own tags come from GTOCore's generated resources. GregTech's tags follow GregTech Modern 8's paths, for example `gtceu:crafting_tools/file`. GTOLib's animated text colors are fixed colors here, except for the full-color tier, which cycles its hue.
 
 **Blocks.** `CoreBlocks` registers about 430 blocks: casings, glass, heating coils, ULV and UEV to OpV hermetic casings, stones, wood, the twelve grades of Star Stone, tower units for ME energy storage and the law filter casing for the [third cleanroom level](machines.md#cleanrooms). `BlockMap` keeps GTOCore's tier maps for multiblock structures. Every block drops itself. Casings use GregTech's `gtceu:mineable/pickaxe_or_wrench` tag. Blocks for which GTOCore has a hand-made model get one of core's panel textures or a vanilla parent.
 

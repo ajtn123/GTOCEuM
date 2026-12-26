@@ -65,8 +65,7 @@ class MineralArtworkTests(unittest.TestCase):
         rows = mineral_art.examples(SOURCE)
         covered = {(r['id'], r['host']) for r in rows}
         self.assertEqual(len(covered), len(rows))
-        # Meteorite recipes can add or remove host variants. Every covered material must
-        # have artwork for all of its registered hosts, including retained stone forms.
+        # Each covered material needs artwork on all its hosts, including retained stone forms.
         materials = {r['id'] for r in rows}
         registered = {(m.split(':')[1], h) for m, h in pairs}
         self.assertEqual(len(materials), 326)

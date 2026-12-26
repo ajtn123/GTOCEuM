@@ -1,6 +1,6 @@
 # Status
 
-GTOCEuM is in development. GTOCore's content is ported as far as this pack can use it, and an audit finds a route through all of it. **Nobody has played the pack from start to end yet.**
+GTOCEuM is in development. The last full progression audit predates the mining redesign. **Nobody has played the pack from start to end yet.**
 
 `.\dev.ps1 status` counts what is ported and left out. The [porting page](PORTING.md#references) says which commits of GTO and the other projects the port follows.
 
@@ -10,6 +10,7 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 | --- | --- |
 | [Materials, items and blocks](core/materials.md) | Ported |
 | [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds. All 213 specimens have [Pastoral ore textures](pack/rendering.md#mineral-textures). |
+| [Mining](core/mining.md) | Finite shafts, terraced pits, player-supplied backfill and remote work orders. The integration tests still need an in-game run. |
 | [Recipes](core/recipes.md) | Ported, except for mods and systems that the pack lacks |
 | [Machines](core/machines.md) | Ported. Every machine left out has a [reason](core/machine-coverage.md). |
 | [Research](core/research.md) | All 153 nodes, templates, data centers and sampling |
@@ -24,12 +25,12 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 
 | Area | Work |
 | --- | --- |
-| Playing | Play the [survival route](progression/survival.md) and all quest chapters by hand, with the layout of the quest book and the hard Guardian of Gaia. Everything up to now was checked by tests and audits. |
+| Playing | Play the [survival route](progression/survival.md) and all quest chapters by hand, with the layout of the quest book and the hard Guardian of Gaia. Refresh the survival export after the mining changes. |
 | Looks | Check [four states on 501 machine fronts](pack/rendering.md#reading-a-controller), the [recipe panels](core/recipes.md#recipe-viewer), machine sounds, newest parts, machine effects, magic blocks, resonance machines and the reactor window in a client, with and without Photon. Check Far Orbits' skies. Translate what is still untranslated. |
 | Servers | Longer runs with several teams, chunk unloading and many players. Test ME power, optical computation and extraction together. |
 | Factories | Build the [supply of the Eye of Harmony](progression/factory.md#sustained-load) for real, and measure late factories before changing their costs. |
 | Space | Try more seeds than the two tested ones. |
-| Mineralogy | Test fresh chunks, yields, gem pockets, Blacklight reactions, prospecting and variety processing in game. Check [mineral textures](pack/rendering.md#mineral-textures) and inventory icons before and after reloading a resource pack. Revisit dimension-wide miners with their redesign. |
+| Mineralogy | Test fresh chunks, yields, gem pockets, Blacklight reactions, prospecting and variety processing in game. Check [mineral textures](pack/rendering.md#mineral-textures) and inventory icons before and after reloading a resource pack. Test regional deposits, satellite leads, actual cuts, backfill, protection, restarts and the elevator shipment limit. |
 | Settings | Review permissions and claims on servers, performance, and defaults of client mods. |
 | Release | Review the pinned mods and follow the [rules for publishing](LICENSING.md#publishing). |
 

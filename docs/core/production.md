@@ -75,12 +75,12 @@ Tests: `gto_processing_tanks`, `gto_pigment_mixer`.
 
 The World Data Scanner records the dimension it stands in. Vanilla dimensions need their own dust and air, others stone dust, air and the circuit that the recipe viewer shows. Each record takes a data stick and PCB coolant.
 
-- **Void rigs** take a dimension record and drilling fluid. The fluid rig also takes the circuit of a deposit. The infinite rig draws from the local deposit without using it up, at 256 times the yield at ZPM and 384 times at UV.
+- The **Void Fluid Drilling Rig** takes a dimension record, drilling fluid and the circuit of a deposit. The infinite fluid rig draws from the local deposit without using it up, at 256 times the yield at ZPM and 384 times at UV.
 - **Advanced infinite drill:** surveys 5×5 chunks. It needs a drill head and blaze or blaze cube fluid to reach 2,000 K. A neutron head yields more with heat. Distilled water, liquid oxygen and liquid helium cool it. The best drilling control center within 16 blocks adds 50% per tier above IV.
-- **Digital miners** follow GregTech's rules for ores, enchantments and protection. The single HV miner mines 4 blocks per cycle, the multiblock `4 × 2^tier`. One item filter goes on the controller. An empty bucket switches between ignoring, collecting and voiding fluids, and a fluid filter limits them. Sneak with an empty hand to take the filters out.
+- **Ore miners** use [finite work orders](mining.md) with a shaft or a terraced pit. Digital miners accept an item filter on the controller. An empty bucket switches between ignoring, collecting and voiding fluids, and a fluid filter limits them. Sneak with an empty hand to take the filters out.
 - **Infinite Intake Hatch:** 8,000 mB of local air a second through a free face.
 
-Tests: `gto_void_extraction`, `gto_infinite_drilling`, `gto_digital_batch`.
+The focused GameTests are `gto_void_extraction`, `gto_infinite_drilling` and `gto_digital_batch`.
 
 ## Energy and heat exchange
 

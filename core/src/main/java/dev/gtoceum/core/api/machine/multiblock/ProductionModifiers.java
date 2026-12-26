@@ -4,7 +4,6 @@
 // Changes: Compose public controller bonuses with Modern recipe modifiers and native hatch limits.
 package dev.gtoceum.core.api.machine.multiblock;
 
-import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.ManaRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
@@ -57,16 +56,6 @@ public final class ProductionModifiers {
             recipe.recipeType == GTORecipeTypes.DEHYDRATOR_RECIPES.get()
                     ? GTRecipeModifiers.OC_NON_PERFECT_SUBTICK.getModifier(machine, recipe)
                     : GTRecipeModifiers.ebfOverclock(machine, recipe);
-
-    public static final RecipeModifier VOID_MINER = (machine, recipe) -> {
-        if (recipe.recipeType != GTORecipeTypes.RANDOM_ORE_RECIPES.get()) return ModifierFunction.IDENTITY;
-        int tier = ((ElectricMultiblockMachine) machine).getTier();
-        return IParallelMachine.accurateParallel(oreLimit(tier)).getModifier(machine, recipe);
-    };
-
-    public static long oreLimit(int tier) {
-        return 1L << (2 * Math.clamp(tier - GTValues.ZPM, 0, 15));
-    }
 
     public static final RecipeModifier SWARM = (machine, recipe) -> duration(recipe, 0.05);
 

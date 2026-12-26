@@ -32,7 +32,10 @@ import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.common.machine.multiblock.part.research.SimpleResearchTagPartMachine;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import dev.gtoceum.core.api.mining.MineController;
+import dev.gtoceum.core.api.mining.MiningFixtures;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Items;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -205,9 +208,14 @@ final class StationTest {
         var side = lift.getFrontFacing().getClockWise();
         var assembler = (ElevatorModuleMachine) form(earth, base.relative(side, 3), ElevatorMachines.MEGA_ASSEMBLER.get(), owner);
         var miner = (ElevatorModuleMachine) form(earth, base.relative(side, -3), ElevatorMachines.MEGA_RESOURCES.get(), owner);
-        if (assembler.parent() != lift || miner.parent() != lift ||
-                miner.getParallelLimit() != (1L << (3 * (lift.moduleTier() - 1))))
+        if (assembler.parent() != lift || miner.parent() != lift)
             throw new IllegalStateException("Mega module attachment");
+        miner.setBatchEnabled(true);
+        if (miner.getParallelLimit() != 1 || miner.isBatchEnabled())
+            throw new IllegalStateException("Mega module can multiply an ore shipment");
+        miner.cycleActiveRecipeType();
+        if (miner.getParallelLimit() != (1L << (3 * (lift.moduleTier() - 1))) || !miner.isBatchEnabled())
+            throw new IllegalStateException("Mega drilling lost its parallel or batch mode");
         miner.setOwnerUUID(UUID.randomUUID());
         if (miner.parent() != null) throw new IllegalStateException("Foreign mega module attachment");
         miner.invalidateStructure();
@@ -230,7 +238,7 @@ final class StationTest {
                 ElevatorMachines.RESOURCES.get(), owner);
         var input = SatelliteCenterTest.bus(resources, IO.IN).getInventory().storage;
         input.insertItem(0, GTOItems.SPACE_DRONE_MK1.asStack(16), false);
-        input.insertItem(1, IntCircuitBehaviour.stack(1), false);
+        input.insertItem(1, IntCircuitBehaviour.stack(14), false);
         SatelliteCenterTest.fill(resources, GTMaterials.RocketFuel.getFluid(10000));
         data.setOwnerUUID(UUID.randomUUID());
         EngineeringModule.record(lift, 200);
@@ -424,34 +432,37 @@ final class StationTest {
         if (hatch.tank.getFluidInTank(0).getAmount() != 100 || input.getStackInSlot(0).isEmpty())
             throw new IllegalStateException("Probe yield or catalyst");
         verifyDyson(orbit, owner, receiver, hatch);
-        var miner = (StarcoreMiner) form(orbit, pos.above(8), SpaceInfrastructure.STARCORE.get(), owner);
-        if (miner.createCustomRecipe() != null) throw new IllegalStateException("Orbital ore exploit");
+        var miner = (MineController) form(orbit, pos.above(8), SpaceInfrastructure.STARCORE.get(), owner);
+        miner.getRecipeLogic().serverTick();
+        if (miner.getRecipeLogic().isWorking()) throw new IllegalStateException("Unassigned network started");
         var moon = orbit.getServer().getLevel(SpaceBody.MOON.surface());
-        var ores = StarcoreMiner.outputs(moon);
-        if (ores.isEmpty() || ores.stream().anyMatch(stack -> stack.getCount() != 65536) ||
-                ores.stream().map(stack -> stack.getItem()).distinct().count() != ores.size())
-            throw new IllegalStateException("Incorrect lunar ore set " + ores);
-        var surface = (StarcoreMiner) form(moon, LUNAR_DRILL, SpaceInfrastructure.STARCORE.get(), owner);
+        var surface = (MineController) form(moon, LUNAR_DRILL, SpaceInfrastructure.STARCORE.get(), owner);
         var power = surface.getEnergyContainer();
         power.changeEnergy(power.getEnergyCapacity());
         var drilling = surface.getRecipeLogic();
-        drilling.findAndHandleRecipe();
-        if (!drilling.isWorking()) throw new IllegalStateException("Lunar drill start " + drilling.getBestFailureReason());
         long before = power.getEnergyStored();
-        for (int tick = 0; tick < 20; tick++) drilling.serverTick();
-        long cost = 20L * GTValues.VA[GTValues.MAX];
-        if (before - power.getEnergyStored() != cost)
-            throw new IllegalStateException("Lunar drill power " + (before - power.getEnergyStored()));
+        var face = LUNAR_DRILL.offset(-4, -5, -4);
+        moon.setBlockAndUpdate(face, Blocks.STONE.defaultBlockState());
+        MiningFixtures.shaft(drilling, moon, face, 1);
+        drilling.serverTick();
+        if (!moon.isEmptyBlock(face) || before - power.getEnergyStored() != GTValues.VA[surface.getTier()])
+            throw new IllegalStateException("Planetary controller did not cut one real block for one tick of power");
+        var bus = surface.getParts().stream().filter(MEOutputBusPartMachine.class::isInstance)
+                .map(MEOutputBusPartMachine.class::cast).filter(b -> b.storageIterator().hasNext())
+                .findFirst().orElseThrow();
+        var cut = bus.storageIterator().next();
+        if (!cut.getKey().equals(AEItemKey.of(Items.COBBLESTONE)) || cut.getLongValue() != 1)
+            throw new IllegalStateException("Expected the removed stone's actual drop");
+        // A test load fills the small cell so a second cut must wait for additional storage.
+        var load = new net.minecraft.world.item.ItemStack(Items.COBBLESTONE, 65535);
+        if (!bus.getInventory().insertItemInternal(0, load, false).isEmpty())
+            throw new IllegalStateException("ME test buffer rejected load");
         power.changeEnergy(-power.getEnergyStored());
-        var buffered = new java.util.HashMap<net.minecraft.world.item.Item, Long>();
-        for (var part : surface.getParts()) {
-            if (part instanceof MEOutputBusPartMachine bus)
-                bus.storageIterator().forEachRemaining(entry ->
-                        buffered.merge(((AEItemKey) entry.getKey()).getItem(), entry.getLongValue(), Long::sum));
-        }
-        if (buffered.size() != ores.size() || ores.stream().anyMatch(ore -> buffered.getOrDefault(ore.getItem(), 0L) != 65536L))
-            throw new IllegalStateException("Lunar drill ME output " + buffered + " expected " + ores.size());
-        GtoceumCore.LOGGER.info("Starcore ME buffer received {} lunar ores at 65536 each", ores.size());
+        moon.setBlockAndUpdate(face.below(), Blocks.STONE.defaultBlockState());
+        MiningFixtures.shaft(drilling, moon, face.below(), 1);
+        drilling.serverTick();
+        if (!moon.getBlockState(face.below()).is(Blocks.STONE) || !MiningFixtures.waiting(drilling, moon, "storage"))
+            throw new IllegalStateException("Expected full storage to block the next cut before power draw");
         pos = pos.above(8);
         for (var machine : java.util.List.of(SpaceInfrastructure.SMELTER, SpaceInfrastructure.FORGE,
                 SpaceInfrastructure.NANO, SpaceInfrastructure.DRONES, SpaceInfrastructure.BIO, SpaceInfrastructure.PRINTER)) {
@@ -494,7 +505,7 @@ final class StationTest {
     /** Connect the loaded output bus only after checking its offline buffer. */
     static Runnable connectDrive(ServerLevel moon) {
         moon.setChunkForced(0, 0, true);
-        var surface = (StarcoreMiner) MetaMachine.getMachine(moon, LUNAR_DRILL);
+        var surface = (MineController) MetaMachine.getMachine(moon, LUNAR_DRILL);
         var bus = surface.getParts().stream().filter(MEOutputBusPartMachine.class::isInstance)
                 .map(MEOutputBusPartMachine.class::cast).filter(b -> b.storageIterator().hasNext()).findFirst().orElseThrow();
         var side = java.util.Arrays.stream(net.minecraft.core.Direction.values()).filter(dir ->
@@ -506,43 +517,36 @@ final class StationTest {
         moon.setBlockAndUpdate(pos, AEBlocks.DRIVE.block().defaultBlockState());
         var drive = (DriveBlockEntity) moon.getBlockEntity(pos);
         drive.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
-        var ores = StarcoreMiner.outputs(moon);
         var power = surface.getEnergyContainer();
-        long cost = 20L * GTValues.VA[GTValues.MAX];
+        long cost = GTValues.VA[surface.getTier()];
         power.changeEnergy(cost);
         return () -> {
             if (!bus.isOnline() || !bus.storageIterator().hasNext() || power.getEnergyStored() != cost ||
-                    surface.getRecipeLogic().isWorking())
-                throw new IllegalStateException("Starcore ignored full storage or lost grid power");
+                    surface.getRecipeLogic().isWorking() || !moon.getBlockState(LUNAR_DRILL.offset(-4, -6, -4)).is(Blocks.STONE))
+                throw new IllegalStateException("Planetary network ignored full storage or lost grid power");
             var storage = drive.getMainNode().getGrid().getStorageService().getInventory();
             var queued = new java.util.HashMap<AEItemKey, Long>();
             bus.storageIterator().forEachRemaining(e -> queued.put((AEItemKey) e.getKey(), e.getLongValue()));
-            long accepted = 0;
-            for (var ore : ores) {
-                var key = AEItemKey.of(ore);
-                long stored = storage.extract(key, Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
-                if (stored + queued.getOrDefault(key, 0L) != 65536) throw new IllegalStateException("Lost " + ore);
-                accepted += stored;
-            }
-            if (accepted == 0) throw new IllegalStateException("No partial transfer to the 1k cell");
+            var key = AEItemKey.of(Items.COBBLESTONE);
+            long stored = storage.extract(key, Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
+            if (stored <= 0 || stored + queued.getOrDefault(key, 0L) != 65536)
+                throw new IllegalStateException("Partial transfer did not conserve the load");
             drive.getInternalInventory().setItemDirect(1, AEItems.ITEM_CELL_256K.stack());
             drive.getInternalInventory().setItemDirect(2, AEItems.ITEM_CELL_256K.stack());
         };
     }
 
     static void verifyRecovery(ServerLevel moon) {
-        var surface = (StarcoreMiner) MetaMachine.getMachine(moon, LUNAR_DRILL);
+        var surface = (MineController) MetaMachine.getMachine(moon, LUNAR_DRILL);
         var bus = surface.getParts().stream().filter(MEOutputBusPartMachine.class::isInstance)
                 .map(MEOutputBusPartMachine.class::cast).findFirst().orElseThrow();
         var storage = bus.getMainNode().getGrid().getStorageService().getInventory();
-        var ores = StarcoreMiner.outputs(moon);
-        for (var ore : ores) {
-            long stored = storage.extract(AEItemKey.of(ore), Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
-            if (stored != 131072) throw new IllegalStateException("Expected two cycles, stored " + stored + " of " + ore);
-        }
-        if (bus.storageIterator().hasNext() || surface.getEnergyContainer().getEnergyStored() != 0)
-            throw new IllegalStateException("Starcore did not resume exactly once");
-        GtoceumCore.LOGGER.info("Starcore ME cell verified {} ore blocks after backpressure", 131072L * ores.size());
+        long stored = storage.extract(AEItemKey.of(Items.COBBLESTONE), Long.MAX_VALUE,
+                Actionable.SIMULATE, IActionSource.empty());
+        if (stored != 65537 || !moon.isEmptyBlock(LUNAR_DRILL.offset(-4, -6, -4)) ||
+                bus.storageIterator().hasNext() || surface.getEnergyContainer().getEnergyStored() != 0)
+            throw new IllegalStateException("Planetary network must finish its last real block exactly once, stored " + stored);
+        GtoceumCore.LOGGER.info("Planetary mine resumed after ME backpressure and depleted the test face");
     }
 
     private static void verifyDyson(ServerLevel orbit, UUID owner, ProbeReceiver probe, FluidHatchPartMachine hatch) {

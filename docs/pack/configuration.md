@@ -73,9 +73,11 @@ ME hatches and buses use the default `compat.ae2.meHatchEnergyUsage` of 4 AE/t. 
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
-| `baseRadius` | `7` | `5` | Start with a smaller meteorite before adding extra ingredients. |
-| `maxRadius` | `30` | `50` | Allow additional ingredients to grow the radius to 50 blocks. |
-| `enableRecipe` | `true` | `false` | Disable built-in recipes and integrations. The default data loader still accepts `data/<namespace>/meteorite_recipes/`. |
+| `baseRadius` | `7` | `5` | Start at 515 positions. The default stone mix takes 515 Source. |
+| `maxRadius` | `30` | `10` | Each size ingredient adds one block of radius, up to 4,169 positions. |
+| `enableRecipe` | `true` | `false` | Disable built-in recipes and integrations. Data packs supply the [49 active palettes](../forks/ars-meteorites.md#palette-sources). |
+
+The brazier fills air by default. Each active ritual checks up to 64 positions and draws up to 2,500 Source per tick. Space recipes require a matching survey record on an adjacent Arcane Pedestal.
 
 ## Spice of Life Carrot Edition
 

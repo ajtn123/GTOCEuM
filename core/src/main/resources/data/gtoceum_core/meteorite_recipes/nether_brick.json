@@ -1,23 +1,14 @@
 {
   "input": "minecraft:nether_brick",
-  "source": 10,
-  "model": 0,
+  "source": 21,
+  "model": 3,
   "catalysts": "ars_nouveau:source_gem",
   "meteorites": [
     "minecraft:netherrack",
-    "minecraft:blackstone",
-    "minecraft:basalt",
-    "minecraft:magma_block",
-    "minecraft:soul_sand",
-    "minecraft:soul_soil",
-    "minecraft:glowstone",
-    "minecraft:shroomlight",
     "gtceu:netherrack_nether_quartz_ore",
-    "gtceu:netherrack_gold_ore",
-    "minecraft:gilded_blackstone",
-    "minecraft:cracked_nether_bricks",
-    "minecraft:chiseled_nether_bricks",
-    "minecraft:red_nether_bricks"
+    "gtceu:netherrack_quartzite_ore",
+    "minecraft:netherrack"
   ],
-  "weights": [200, 180, 150, 120, 50, 40, 30, 25, 20, 15, 15, 2, 1, 1]
+  "weights": [7690, 1155, 1155, 1],
+  "layer": [3, 1, 4, 1]
 }

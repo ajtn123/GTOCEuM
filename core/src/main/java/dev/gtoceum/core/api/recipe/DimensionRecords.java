@@ -50,6 +50,18 @@ public final class DimensionRecords {
                     .inputFluids(GTMaterials.PCBCoolant, 1000).inputFluids(GTMaterials.Air, 64000)
                     .outputItems(stack(key)).dimension(key).EUt(480).duration(4000).save(CoreRecipes.output());
         }
+        int circuit = 25;
+        for (var location : List.of("masterfulbotany:alfheim", "world_of_silence:otherside", "gtoceum_core:ancient_world")) {
+            var id = net.minecraft.resources.Identifier.parse(location);
+            int selector = circuit++;
+            if (!net.neoforged.fml.ModList.get().isLoaded(id.getNamespace())) continue;
+            ResourceKey<Level> key = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, id);
+            GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.recipeBuilder(CoreRecipes.id("local_" + id.getPath()))
+                    .circuitMeta(selector)
+                    .inputItems(GTItems.TOOL_DATA_STICK).inputItems(TagPrefix.dust, GTMaterials.Stone, 64)
+                    .inputFluids(GTMaterials.PCBCoolant, 1000).inputFluids(GTMaterials.Air, 64000)
+                    .outputItems(stack(key)).dimension(key).EUt(480).duration(4000).save(CoreRecipes.output());
+        }
         for (var key : List.of(Level.OVERWORLD, Level.NETHER, Level.END)) {
             var dust = key == Level.END ? GTMaterials.Endstone : key == Level.NETHER ? GTMaterials.Netherrack : GTMaterials.Stone;
             var air = key == Level.END ? GTMaterials.EnderAir : key == Level.NETHER ? GTMaterials.NetherAir : GTMaterials.Air;

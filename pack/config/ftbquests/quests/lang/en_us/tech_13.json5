@@ -110,8 +110,8 @@
     "Cosmic assemblies are UIV circuits, cosmic computers UXV. Every computer also needs two Fm Chips."
   ],
   "quest.0000000000AD1017.quest_desc": [
-    "UXV drones for the MK V lift. Circuit 31 brings 80 vibranium and 60 tartarite ore a run, circuit 30 enderium ore.",
-    "Vibranium from ore needs neither bedrock nor a fusion reactor."
+    "Build 16 MK V drones from UXV parts and put them on the MK V lift. In mining mode, circuit 31 brings home 64 Vibranium ore per shipment.",
+    "Processing this ore saves bedrock and fusion power. For Enderium, survey Shattered Island Ring deposits in the End."
   ],
   "quest.0000000000AD1018.quest_desc": [
     "Four UXV circuits with a UIV hull, emitter and sensor. The biggest samples of the last research need it."

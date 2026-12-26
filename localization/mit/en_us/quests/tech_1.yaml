@@ -35,8 +35,8 @@ quests:
         - The compressor presses fireclay for bricks and Wood Pulp for circuit boards.
     A11008:
       quest_desc:
-        - It takes two diamonds. Ore gives twice as many crushed ores here as under the forge hammer.
-        - Grind planks into Wood Pulp. You need it for circuit boards.
+        - It takes two diamonds. You get twice as much crushed ore here as with a forge hammer. Grind planks into Wood Pulp for circuit boards.
+        - With two more diamonds, build a Low Pressure Steam Miner and pipe in steam. Use a regular compass on the miner. Set the shaft radius and depth, plan the site and survey it. The core report lists minerals. Press Start to dig below the machine.
     A11009:
       quest_desc:
         - Mix brick dust and clay dust into fireclay, compress it and fire it in a furnace. Four single bricks make a block.

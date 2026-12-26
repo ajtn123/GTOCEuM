@@ -14,9 +14,8 @@
     "minecraft:red_sandstone",
     "minecraft:cactus",
     "minecraft:dead_bush",
-    "gtceu:gold_ore",
     "minecraft:rail",
     "minecraft:chiseled_sandstone"
   ],
-  "weights": [180, 160, 140, 120, 100, 80, 60, 50, 40, 30, 20, 5, 5]
+  "weights": [180, 160, 140, 120, 100, 80, 60, 50, 40, 30, 5, 5]
 }

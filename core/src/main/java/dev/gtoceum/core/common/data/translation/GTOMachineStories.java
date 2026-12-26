@@ -196,12 +196,6 @@ public final class GTOMachineStories {
         t.lore(t.tr("gtoceum_tooltips.story.void_fluid_drill.2"));
     });
 
-    // 虚空采矿机
-    public static final TipSpec VoidMinerTooltips = GTOTips.of(t -> {
-        t.lore(t.tr("gtoceum_tooltips.story.void_miner.1"));
-        t.lore(t.tr("gtoceum_tooltips.story.void_miner.2"));
-    });
-
     // 能量注入仪
     public static final TipSpec EnergyInjectorTooltips = GTOTips.of(t -> {
         t.lore(t.tr("gtoceum_tooltips.story.energy_injector.1"));
@@ -427,15 +421,6 @@ public final class GTOMachineStories {
         t.lore(t.tr("gtoceum_tooltips.story.heat_exchanger.4"));
     });
 
-    // 大型虚空采矿厂
-    public static final TipSpec LargeVoidMinerTooltips = GTOTips.of(t -> {
-        t.lore(t.tr("gtoceum_tooltips.story.large_void_miner.1"));
-        t.lore(t.tr("gtoceum_tooltips.story.large_void_miner.2"));
-        t.lore(t.tr("gtoceum_tooltips.story.large_void_miner.3"));
-        t.lore(t.tr("gtoceum_tooltips.story.large_void_miner.4"));
-        t.lore(t.tr("gtoceum_tooltips.story.large_void_miner.5"));
-    });
-
     // 无尽流体钻机
     public static final TipSpec InfinityFluidDrillingRigTooltips = GTOTips.of(t -> {
         t.lore(t.tr("gtoceum_tooltips.story.infinity_fluid_drilling_rig.1"));
@@ -632,16 +617,6 @@ public final class GTOMachineStories {
         t.lore(t.tr("gtoceum_tooltips.story.molecular_transformer.3"));
         t.warning(t.tr("gtoceum_tooltips.story.molecular_transformer.4"));
         t.line(TipRole.SUMMARY, t.tr("gtoceum_tooltips.story.molecular_transformer.5"));
-    });
-
-    // 星核钻机
-    public static final TipSpec PlanetCoreDrillingTooltips = GTOTips.of(t -> {
-        t.feature(t.tr("gtoceum_tooltips.story.planet_core_drilling.1"));
-        t.feature(t.tr("gtoceum_tooltips.story.planet_core_drilling.2"));
-        t.feature(t.tr("gtoceum_tooltips.story.planet_core_drilling.3"));
-        t.feature(t.tr("gtoceum_tooltips.story.planet_core_drilling.4"));
-        t.lore(t.tr("gtoceum_tooltips.story.planet_core_drilling.5"));
-        t.line(TipRole.SUMMARY, t.tr("gtoceum_tooltips.story.planet_core_drilling.6"));
     });
 
     // 进阶集成矿石处理厂

@@ -10,7 +10,7 @@ from port import magic
 from port.common import CORE_JAVA, GTO_JAVA, Rewrites
 from port.java import Source, add_import, argument, replace, replace_calls, snake, split_args, sub
 from port.javac import class_names
-from port.mineralogy import ORE_REPLACEMENTS, rename_vein_essences
+from port.mineralogy import ORE_REPLACEMENTS
 
 before, after = Rewrites(), Rewrites()
 LOADED = 'net.neoforged.fml.ModList.get().isLoaded("%s")'
@@ -59,7 +59,6 @@ RENAMED_PATTERNS = {
 
 
 def renamed(text):
-    text = rename_vein_essences(text)
     for old, new in RENAMED.items():
         text = text.replace(old, new)
     for pattern, new in RENAMED_PATTERNS.items():
@@ -207,8 +206,20 @@ def assembly_line_a_presses(text):
         'RegistriesUtils.getItem("ad_astra:mercury_stone")': stone})
 
 
-@after('classified/Incubator.java', 'classified/MinerModule.java', 'classified/LargeVoidMiner.java',
-       'classified/ExpertFluidProcessing.java', 'magic/BotaniaRecipes.java')
+@before('classified/$ClassifiedRecipe.java')
+def classified_loaders(text):
+    return replace(text, {'        LargeVoidMiner.init();\n': ''})
+
+
+@after('classified/Incubator.java')
+def space_essence(text):
+    """Incubate the seed directly. The 37 vein variants only selected ore recipes on the former void miner."""
+    text = sub(r'(?m)^        INCUBATOR_RECIPES\.recipeBuilder\(CoreRecipes\.id\("'
+               r'(?:\w+_vein(?:_end)?|certus_quartz)_essence"\)\)[^;]+;\n\n', '', text, 37)
+    return replace(text, {'TagUtils.createItemTag(GtoceumCore.id("vein_essence"))': 'GTOItems.ESSENCE_SEED'})
+
+
+@after('classified/ExpertFluidProcessing.java', 'magic/BotaniaRecipes.java')
 def mineral_ores(text):
     """Replace mined materials without redirecting recipes for the refined chemicals."""
     for field, mineral in ORE_REPLACEMENTS.items():
@@ -224,24 +235,37 @@ def mineral_ores(text):
 
 @before('classified/MinerModule.java')
 def miner_module(text):
+    """Keep the five space cargoes, their circuit, drone progression and fuels. Each shipment fits one stack."""
+    cargoes = {14: 'AlienAlgae', 26: 'Uruium', 27: 'Bloodstone', 31: 'Vibranium', 32: 'Starmetal'}
+    shipments = []
+    for circuit, material in cargoes.items():
+        route = re.search(rf'buildMinerModuleInputOres\({circuit}, (\d+), .*?ore\((\d+), {material}\)', text)
+        if not route:
+            raise ValueError(f'GTOCore changed space mining circuit {circuit} for {material}')
+        tier, count = map(int, route.groups())
+        shipments.append(f'        buildMinerModule({circuit}, {tier}, '
+                         f'ChemicalHelper.get(TagPrefix.ore, GTOMaterials.{material}, {min(count, 64)}));')
+    text = sub(r'(?s)    public static void init\(\) \{.*\Z',
+               '    public static void init() {\n' + '\n'.join(shipments) + '\n    }\n}\n', text)
+    text = sub(r'(?s)    @SafeVarargs\n.*?    private static void buildMinerModule\(String id, .*?\) \{',
+               '    private static void buildMinerModule(int circuit, int minDroneTier, ItemStack cargo) {', text, 1)
     text = sub(r'(?m)^        SpaceResourceIndex\.add.*\n', '', text)
+    text = sub(r'(?m)^import static [\w.]+\.GTO?Materials\.\*;\n', '', text, 2)
     for name in ('dev.gtoceum.core.common.data.GTOFluids', 'dev.gtoceum.core.common.data.GTOMaterials',
-                 'dev.gtoceum.core.common.data.GTOItems', 'com.gregtechceu.gtceu.common.data.GTMaterials',
-                 'net.neoforged.neoforge.fluids.FluidStack',
-                 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry'):
+                 'com.gregtechceu.gtceu.common.data.GTMaterials', 'net.neoforged.neoforge.fluids.FluidStack'):
         text = add_import(text, name)
     fuels = (GTO_JAVA / 'api/data/RocketFuels.java').read_text()
     fuels = re.search(r'(?s)FluidStack\[\]\[\] fuels = \{.*?\n    };', fuels)
-    text = replace(text, {
+    return replace(text, {
         '    private static final int[] baseTime':
             f'    private static final {fuels[0]}\n    private static final int[] baseTime',
-        'RocketFuels.fuels': 'fuels', 'RocketFuels.drones': 'DrillingModule.drones',
-        'IntObjectHolder<Material>': 'ItemStack', '    @SafeVarargs\n': '',
-        'ore(int count, Material mat)': 'ore(int count, MaterialRegistryEntry mat)',
-        'new IntObjectHolder<>(count, mat)': 'ChemicalHelper.get(TagPrefix.ore, mat, count)',
+        'RocketFuels.fuels': 'fuels', 'minDroneTire': 'minDroneTier',
+        'var build = MINER_MODULE_RECIPES.recipeBuilder(id +': 'MINER_MODULE_RECIPES.recipeBuilder("space_ore_" + circuit +',
+        'notConsumable(RocketFuels.drones[i], 16)': 'notConsumable(new ItemStack(DrillingModule.drones[i], 16))',
+        '.duration(baseTime[j] >> i);\n                for (ItemStack block : blocks) build.outputItems(block);\n'
+        '                build.save();': '.duration(baseTime[j] >> i)\n                        .outputItems(cargo)\n'
+        '                        .save();',
         'ModFluids.CRYO_FUEL.get()': '(net.minecraft.world.level.material.Fluid) GTOFluids.CRYO_FUEL.getSource()'})
-    return sub(r'(?s)        ItemStack\[\] blocks = new ItemStack\[oreHolders.*?minDroneTire, blocks\);',
-               '        buildMinerModule(id, circuit, minDroneTire, oreHolders);', text)
 
 
 @before('classified/DrillingModule.java')
@@ -817,6 +841,40 @@ def stone_dust_process(text):
     return replace(text, {'GTOBlocks.SATURN_RING_STONE.asItem()': 'java.util.Objects.requireNonNullElse('
                           'CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_stone"), '
                           'GTOBlocks.SATURN_RING_STONE.asItem())'})
+
+
+@after('processing/StoneDustProcess.java')
+def gaia_core_dust(text):
+    return replace(text, {
+        'CoreRecipes.id("gaia_core_or1e")': 'CoreRecipes.id("gaia_core_dust_from_asteroid")',
+        '.outputItems(TagPrefix.ore, GTOMaterials.GaiaCore)': '.outputItems(TagPrefix.dust, GTOMaterials.GaiaCore)',
+    })
+
+
+@after('processing/Lanthanidetreatment.java')
+def adamantine_residue(text):
+    return replace(text, {
+        'CoreRecipes.id("raw_adamantine")': 'CoreRecipes.id("adamantine_compounds_dust")',
+        '.chancedOutput(TagPrefix.rawOre, GTOMaterials.AdamantineCompounds,':
+            '.chancedOutput(TagPrefix.dust, GTOMaterials.AdamantineCompounds,',
+    })
+
+
+@after('classified/IsaMill.java')
+def mill_naquadah(text):
+    # Enrichment happens in the mill and flotation cell. Both the raw and whole-block paths take a batch.
+    text = sub(r'\.inputItems\(TagPrefix\.rawOre, GTMaterials\.NaquadahEnriched, 16\)',
+               '.inputItems(TagPrefix.rawOre, GTMaterials.Naquadah, 16)', text, count=2)
+    return sub(r'\.inputItems\(TagUtils\.createCItemTag\("ores/enriched_naquadah"\)\)',
+               '.inputItems(TagUtils.createCItemTag("ores/naquadah"), 16)', text, count=2)
+
+
+@after('magic/BotaniaRecipes.java')
+def quartz_infusion(text):
+    return replace(text, {
+        '"iron_ore_to_quartz_ore", Items.IRON_ORE, new ItemStack(Items.NETHER_QUARTZ_ORE)':
+            '"iron_ingot_to_quartz", Items.IRON_INGOT, new ItemStack(Items.QUARTZ)',
+    })
 
 
 @after('classified/BiochemicaReaction.java')

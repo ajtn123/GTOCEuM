@@ -11,7 +11,7 @@ Core connects GTOCore's space progression to [Stellaris](../forks/stellaris.md) 
 
 The control center's recipe takes a Quantum Eye in its HV field generator, which Earth orbit's zero gravity makes.
 
-**Commands:** `/gto_starmap`, or **Star map** in the rocket's screen, shows each world with its requirements and the next missing survey. `/gto_space` lists tiers, circuits and discoveries, `/gto_space gas io` the gases of an orbit, and `/gto_space mining 1 1` or `drilling 1 1` the results for a drone tier and circuit. Operators have `/gto_space unlock <player> <body>`.
+**Commands:** `/gto_starmap`, or **Star map** in the rocket's screen, shows each world with its requirements and the next missing survey. `/gto_space` lists tiers, circuits and discoveries, `/gto_space gas io` the gases of an orbit, and `/gto_space mining 1 14` or `drilling 1 1` the results for a drone tier and circuit. Operators have `/gto_space unlock <player> <body>`.
 
 ### Rocket fuel
 
@@ -74,9 +74,22 @@ Elevator, assembler and resource module are 3×3×3. A module's controller stand
 
 - **Elevator:** runs at UV on a world with an orbit and keeps 256 nanotube spools in its bus. Its power module limits the modules' recipes. Upgrades II to V need research.
 - **Assembler:** makes the three space probes and other late parts. The interstellar drive (tier 8) takes a tier 7 drive, a wetware mainframe, Glacio air and UV parts, and leads to Barnarda C.
-- **Resource module:** 16 reusable drones, a circuit and rocket fuel. With MK1 drones and circuit 1, 10,000 mB of Rocket Fuel give mixed ores or 1,000,000 mB of hydrogen. Each power module upgrade gives four times the parallels.
+- The **Resource Module** takes 16 reusable drones, a circuit and rocket fuel. MK I drones on drilling circuit 1 can return 1,000,000 mB of hydrogen for 10,000 mB of Rocket Fuel. Ore deliveries follow the team limit below.
 - **Interstellar Engineering Module:** stands opposite a working module. With a data crystal in the team's data holder, 18 units of work at UV give a point, twice as many with a powered connector in orbit above the elevator.
-- **Road of Heaven:** the large elevator with 1,024 spools. The mega assembler and mega miner need it and gain eight times the parallels per tier. The mega assembly line needs it too.
+- **Road of Heaven** is the large elevator with 1,024 spools. It supports the mega assembler, mega resource module and mega assembly line. The eightfold parallel bonus for each additional module tier applies to assembly and fluid jobs.
+
+**Ore deliveries** share one team allowance across all dimensions, including mega modules. One shipment
+can arrive every 6,000 game ticks (five minutes at 20 TPS). The module reserves the slot when it spends
+fuel. The timer starts on delivery. An abandoned reservation expires after 6,000 ticks. A paid job
+that resumes after another delivery waits for the next opening. Mining disables batching and parallels.
+
+| Circuit | Minimum drone | Cargo | Blocks |
+| ---: | --- | --- | ---: |
+| 14 | MK I | Alien Algae | 20 |
+| 26 | MK III | Uruium | 60 |
+| 27 | MK III | Bloodstone | 64 |
+| 31 | MK V | Vibranium | 64 |
+| 32 | MK VI | Starmetal | 60 |
 
 **Travel:** put an elevator connector into a powered station at the same X and Z, with two free blocks above. Sneak-use either end with an empty hand. Both ends must be loaded. It takes no fuel.
 
@@ -102,7 +115,7 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 - **Gases:** the pack has four surface recipes for gas collectors and 13 for the Planetary Gas Collector, whose circuit selects the gas.
 - **Debris:** the Space Drone Dock has recipes for six drone tiers in each of three galaxies.
 - **Space Probe Receiver:** in orbit with 9×9 free blocks above. Circuit 1 gives Heavy Lepton Mixture, 2 Starlight and 3 Cosmic Element, for better probes each. A free sphere of at least 200 launches multiplies the result by its full hundreds.
-- The **Starcore Miner** produces 65,536 blocks of each eligible industrial ore per cycle at MAX voltage. Use an ME Output Bus. It waits while ore is left in the bus.
+- The **Planetary Mining Network** manages 24 [physical sites](mining.md) and runs up to four heads. It checks Dimension Data for remote destinations and pauses excavation while an ME Output Bus still has items to transfer.
 
 ### Ores and deposits
 
@@ -113,13 +126,13 @@ uses normal stone. Glacio also accepts deepslate and has no bedrock fluid deposi
 contains Certus Quartz. Core's `port-space` writes the 20 bedrock fluid deposits.
 
 Overworld titanium gets its own draw. Lunar desh, iron and titanium share a separate lunar draw.
-The Starcore Miner, Void Miner and cosmic surveys skip mineral specimens, biome-only veins and
-explicit blocks such as native Stellaris ores. Edible cheese is a raw ore with no dust or industrial
-processing chain.
+A [satellite survey](mining.md) forecasts large deposits. Physical excavation recovers whatever is
+actually present. The Eye of Harmony's industrial reward list excludes specimens, biome-only veins
+and explicit blocks such as native Stellaris ores. Edible cheese has no dust or industrial processing chain.
 
 - The Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes and Alfheim seven livingrock veins.
 - **Moon Cheese** competes with the other pack minerals on the Moon at Y 84 to 94. Its dike can replace both stone and sand. GT8 generates the lunar cheese ore, which drops edible cheese. Silk Touch keeps the ore. The dike also places one storage block per four ore blocks on average. Nine pieces of cheese craft into one block and back.
-- **Tartarite:** below the lava of the Solar Surface, or mining circuit 31 with MK5 drones. Circuit 32 with MK6 drones gives Starmetal, but its plasma comes from the stellar forge first.
+- **Tartarite** lies below the lava of the Solar Surface. Mining circuit 31 carries Vibranium. Circuit 32 carries Starmetal, whose plasma comes from the stellar forge first.
 
 ## Eye of Harmony
 

@@ -65,7 +65,7 @@ class RecipeArtTest(unittest.TestCase):
                 details[name] = panel
         self.assertEqual(grids, {
             'satellite_launch': 'LAUNCH', 'heat_exchanger': 'HEAT_EXCHANGER', 'component_assembly': 'COMPONENTS',
-            'random_ore': 'WIDE', 'cosmos_simulation': 'WIDE', 'precision_assembler': 'PRECISION',
+            'cosmos_simulation': 'WIDE', 'precision_assembler': 'PRECISION',
             'circuit_assembly_line': 'ASSEMBLY', 'suprachronal_assembly_line': 'ASSEMBLY',
             'assembler_module': 'ASSEMBLY', 'dimensional_focus_engraving_array': 'ENGRAVING',
             'electrochemical_deposition': 'HALF_REACTION', 'fuel_cell_energy_absorption': 'HALF_REACTION',

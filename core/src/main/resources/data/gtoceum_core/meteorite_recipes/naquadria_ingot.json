@@ -1,27 +1,17 @@
 {
   "input": "gtceu:naquadria_ingot",
-  "source": 800,
+  "source": 621,
   "model": 3,
   "catalysts": "gtoceum_core:silicon_nitride_ceramic_flake",
   "meteorites": [
     "stellaris_far_orbits:io_stone",
-    "stellaris_far_orbits:io_ash",
-    "gtceu:io_stone_bentonite_ore",
-    "gtceu:io_stone_wulfenite_ore",
-    "gtoceum_core:io_stone_celestine_ore",
+    "gtceu:io_stone_naquadah_ore",
     "gtceu:io_stone_plutonium_239_ore",
-    "gtceu:io_stone_magnetite_ore",
-    "gtceu:io_stone_gypsum_ore",
-    "gtceu:io_stone_cooperite_ore",
-    "gtceu:io_stone_olivine_ore",
-    "gtceu:io_stone_powellite_ore",
-    "gtceu:io_stone_molybdenum_ore",
-    "gtceu:io_stone_molybdenite_ore",
-    "gtceu:io_stone_coal_ore",
-    "gtceu:io_stone_glauconite_sand_ore",
-    "stellaris_far_orbits:io_stone",
-    "stellaris_far_orbits:io_ash"
+    "gtceu:io_stone_pyrite_ore",
+    "gtceu:io_stone_sulfur_ore",
+    "stellaris_far_orbits:io_stone"
   ],
-  "weights": [200, 50, 187, 53, 150, 93, 125, 200, 150, 125, 17, 17, 35, 90, 62, 200, 50],
-  "layer": [15, 2, 60, 10]
+  "weights": [5545, 3330, 720, 180, 225, 1],
+  "layer": [5, 1, 4, 1],
+  "survey": "stellaris_far_orbits:io"
 }

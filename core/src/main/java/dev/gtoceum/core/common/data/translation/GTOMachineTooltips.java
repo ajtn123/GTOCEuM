@@ -387,17 +387,6 @@ public final class GTOMachineTooltips {
         t.bonus(t.tr("gtoceum_tooltips.chemical_factory.1"));
     });
 
-    // 大型虚空采矿厂
-    public static final TipSpec LargeVoidMinerTooltips = GTOTips.of(t -> {
-        t.heading(t.tr("gtoceum_tooltips.large_void_miner.1"));
-        t.feature(t.tr("gtoceum_tooltips.large_void_miner.2"));
-
-        t.heading(t.tr("gtoceum_tooltips.large_void_miner.3"));
-        t.requirement(t.tr("gtoceum_tooltips.large_void_miner.4"));
-        t.feature(t.tr("gtoceum_tooltips.large_void_miner.5"));
-        t.attention(t.tr("gtoceum_tooltips.large_void_miner.6"));
-    });
-
     // 通用工厂
     public static final TipSpec ProcessingPlantTooltips = GTOTips.of(t -> {
         t.heading(ComponentSlang.RunningRequirements);
@@ -741,10 +730,6 @@ public final class GTOMachineTooltips {
         t.feature(t.tr("gtoceum_tooltips.biochemical_extraction.12"));
     });
 
-    public static final TipSpec PlanetCoreDrillingTooltips = GTOTips.of(t -> {
-        t.feature(t.tr("gtoceum_tooltips.planet_core_drilling.1"));
-    });
-
     public static final TipSpec AdvancedInfiniteDrillerTooltips = GTOTips.of(t -> {
         t.lore(t.tr("gtoceum_tooltips.advanced_infinite_driller.1"));
         t.heading(t.tr("gtoceum_tooltips.advanced_infinite_driller.2"));
@@ -808,15 +793,6 @@ public final class GTOMachineTooltips {
     public static final TipSpec NanitesModuleTooltips = GTOTips.of(t -> {
         t.heading(ComponentSlang.RunningRequirements);
         t.requirement(t.tr("gtoceum_tooltips.nanites_module.1"));
-    });
-
-    public static final TipSpec VoidMinerTooltips = GTOTips.of(t -> {
-        t.heading(ComponentSlang.RunningRequirements);
-        t.control(t.tr("gtoceum_tooltips.void_miner.1"));
-        t.requirement(t.tr("gtoceum_tooltips.void_miner.2"));
-        t.heading(t.tr("gtoceum_tooltips.void_miner.3"));
-        t.feature(t.tr("gtoceum_tooltips.void_miner.4"));
-        t.bonus(t.tr("gtoceum_tooltips.void_miner.5"));
     });
 
     public static final TipSpec PrecisionAssemblerTooltips = GTOTips.of(t -> {

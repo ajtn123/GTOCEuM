@@ -300,7 +300,7 @@
           "id": "0000000000A2300D",
           "type": "item",
           "item": {
-            "id": "minecraft:raw_iron",
+            "id": "minecraft:iron_ingot",
             "count": 1
           },
           "count": 16,

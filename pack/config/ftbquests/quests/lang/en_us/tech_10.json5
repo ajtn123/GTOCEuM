@@ -27,14 +27,14 @@
     "Bioware research asks for 128 biology points. Seven strains of bacteria, stem cells and biological cells give 57 on their first scan.",
     "This module earns the rest. Attach it to a docking module of your station and fit the holder. With a radiation dose of 80 to 120 Sv, every wired petri dish with 16 stem cells brings 16 points."
   ],
-  "quest.0000000000AA1011.title": "Mining the sky",
+  "quest.0000000000AA1011.title": "Space mining and drilling",
   "quest.0000000000AA1011.quest_desc": [
-    "The drones stay in the module and work all 16 at once. Add a circuit and rocket fuel.",
-    "In drilling mode 10,000 mB of rocket fuel returns 1,000,000 mB of gas: hydrogen on circuit 1, fluorine on 10, oxygen on 12. In mining mode the module brings home mixed ore."
+    "Leave 16 reusable MK I drones in the module and add rocket fuel. In mining mode, set circuit 14 for 20 Alien Algae ore. Your team can receive one mining shipment every 6,000 game ticks, about five minutes at full speed. All elevators share this limit.",
+    "In drilling mode, 10,000 mB of rocket fuel returns 1,000,000 mB of gas. Choose circuit 1 for hydrogen, 10 for fluorine or 12 for oxygen. Drilling runs independently of mining shipments."
   ],
   "quest.0000000000AA1022.title": "Seaweed from Tau Ceti",
   "quest.0000000000AA1022.quest_desc": [
-    "Bioware needs a growth medium of its own. Extract algae from an algae farm and brew them in an incubator with kelp and alien algae, which your drones bring home on circuit 14.",
+    "Bioware needs its own growth medium. Extract algae from an algae farm and incubate them with kelp and Alien Algae from your circuit 14 mining shipment.",
     "Spin and squeeze the broth in zero gravity. Sixteen extracts and 64 stem cells make 1,000 mB of raw medium there, and a fluid heater in the cleanroom sterilizes it."
   ],
   "quest.0000000000AA1006.quest_desc": [
@@ -103,7 +103,7 @@
   "quest.0000000000AA1013.title": "A stronger lift",
   "quest.0000000000AA1013.quest_desc": [
     "Scan a MK I power module and collect 1,920 interstellar engineering points. 983,039 CWU remain.",
-    "MK II unlocks the next tier of module recipes and quadruples how many run at once."
+    "MK II unlocks the next tier of module recipes. It quadruples the parallel capacity of the Assembler Module. Mining still delivers one batch at a time."
   ],
   "quest.0000000000AA1010.title": "UHV energy hatches",
   "quest.0000000000AA1010.quest_desc": [

@@ -3,12 +3,16 @@ package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.mojang.serialization.JsonOps;
+import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -86,16 +90,42 @@ public final class ElevatorTest {
     private static void collect(GameTestHelper helper, ElevatorModuleMachine machine) {
         var input = SatelliteCenterTest.bus(machine, IO.IN).getInventory().storage;
         input.insertItem(0, GTOItems.SPACE_DRONE_MK1.asStack(16), false);
-        input.insertItem(1, IntCircuitBehaviour.stack(1), false);
-        SatelliteCenterTest.fill(machine, GTMaterials.RocketFuel.getFluid(10000));
+        input.insertItem(1, IntCircuitBehaviour.stack(14), false);
+        machine.setBatchEnabled(true);
+        SatelliteCenterTest.fill(machine, GTMaterials.RocketFuel.getFluid(20000));
         var logic = machine.getRecipeLogic();
         logic.findAndHandleRecipe();
         helper.assertTrue(logic.isWorking(), "Mining failed " + logic.getBestFailureReason());
+        var team = TeamResearch.team(machine.getOwnerUUID());
+        var schedule = ElevatorShipments.get(helper.getLevel());
+        long now = helper.getLevel().getServer().overworld().getGameTime();
+        helper.assertTrue(schedule.remaining(team, now, IO.IN) == 6000 && schedule.remaining(team, now, IO.OUT) == 0 &&
+                schedule.remaining(UUID.randomUUID(), now, IO.IN) == 0 && schedule.remaining(team, now + 6000, IO.IN) == 0,
+                "Only the launching team should reserve a shipment, and abandoned launches must expire");
+
+        // A second lift delivered while this one was unloaded. The first cargo must wait without being lost.
+        schedule.record(team, now - 5999, IO.OUT);
         logic.onRecipeFinish();
         var output = SatelliteCenterTest.bus(machine, IO.OUT).getInventory().storage;
-        helper.assertTrue(!output.getStackInSlot(0).isEmpty(), "Mining produced no ore");
+        helper.assertTrue(logic.isWaiting() && output.getStackInSlot(0).isEmpty(), "Overlapping mining deliveries");
+        schedule.record(team, now - 6000, IO.OUT);
+        logic.onRecipeFinish();
+        var ore = ChemicalHelper.get(TagPrefix.ore, GTOMaterials.AlienAlgae);
+        helper.assertTrue(output.getStackInSlot(0).is(ore.getItem()) && output.getStackInSlot(0).getCount() == 20,
+                "Expected exactly one Alien Algae shipment");
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isIdle(), "Cached mining recipe restarted during cooldown");
+        var saved = ElevatorShipments.CODEC.encodeStart(JsonOps.INSTANCE, schedule).getOrThrow();
+        var restored = ElevatorShipments.CODEC.parse(JsonOps.INSTANCE, saved).getOrThrow();
+        helper.assertTrue(restored.remaining(team, now, IO.IN) == 6000 && restored.remaining(team, now + 5999, IO.OUT) == 1 &&
+                restored.remaining(team, now + 6000, IO.IN) == 0 && restored.remaining(team, now + 6000, IO.OUT) == 0,
+                "Team delivery cooldown must survive a reload for exactly 6,000 ticks");
+
+        // The other 10,000 mB must still be available for drilling on the same module.
+        input.extractItem(1, 1, false);
+        input.insertItem(1, IntCircuitBehaviour.stack(1), false);
+        machine.setBatchEnabled(false);
         machine.cycleActiveRecipeType();
-        SatelliteCenterTest.fill(machine, GTMaterials.RocketFuel.getFluid(10000));
         logic.findAndHandleRecipe();
         helper.assertTrue(logic.isWorking(), "Drilling failed " + logic.getBestFailureReason());
         logic.onRecipeFinish();

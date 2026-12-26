@@ -12,7 +12,7 @@
 | Ported by hand | `ME_ENERGY_SUBSTATION` | With its access hatch in [EnergyAccessHatch](../../core/src/main/java/dev/gtoceum/core/ae/EnergyAccessHatch.java). The test `ae_hatch_energy` forms it with and without its extension. |
 | Replaced | `ME_SIMPLE_PATTERN_BUFFER`, `LEGACY_ME_SIMPLE_PATTERN_BUFFER` | GregTech Modern 8's pattern buffer. GTOCore only offers both with its simple buffer rule. |
 | Removed | `CARVING_CENTER` | It needs Chisel, which the pack does not have. |
-| Not needed | `DUMMY_MULTIBLOCK` | A private fallback that only shows the Void Miner. |
+| Not needed | `DUMMY_MULTIBLOCK` | An upstream display fallback for the machine now called the Remote Mining Controller. |
 | Ported by hand | `WIDE_SLOT_MACHINE`, `SLOT_MACHINE`, `GAME_2048`, `GAME_24`, `JUST_GET_10`, `KLOTSKI`, `MINESWEEPER_CORE`, `NUMBER_PUZZLE`, `SLIDEY`, `SOKOBAN`, `SUDOKU`, `TETRIS` | [ArcadeMachines](../../core/src/main/java/dev/gtoceum/core/common/data/machines/ArcadeMachines.java). The `gto_arcade_*` tests play every game through its window. |
 | Ported by hand | `VIRTUAL_COIN_MINER` | GTOCore's structure and prices. `gto_trade_coin_miner` mines two coins with real computation. |
 | Ported by hand | `TRADING_STATION` | LV to UV, see [arcade and trading](machines.md#arcade-and-trading). |

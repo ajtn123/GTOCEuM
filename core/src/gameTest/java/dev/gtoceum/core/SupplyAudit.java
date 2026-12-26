@@ -25,6 +25,7 @@ import net.minecraft.world.level.Level;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import dev.gtoceum.core.api.space.SpaceBody;
+import dev.gtoceum.core.api.space.SpaceResources;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
@@ -116,6 +117,36 @@ final class SupplyAudit {
         return edge.path.startsWith("assembly_line/") || edge.path.startsWith("suprachronal_assembly_line/");
     }
 
+    private static void checkElevatorCargoes(GameTestHelper helper) {
+        var recipes = helper.getLevel().getServer().getRecipeManager().recipeMap();
+        record Cargo(int circuit, int tier, ItemStack ore) {}
+        var cargoes = List.of(
+                new Cargo(14, 1, ChemicalHelper.get(TagPrefix.ore, GTOMaterials.AlienAlgae, 20)),
+                new Cargo(26, 3, ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Uruium, 60)),
+                new Cargo(27, 3, ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Bloodstone, 64)),
+                new Cargo(31, 5, ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Vibranium, 64)),
+                new Cargo(32, 6, ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Starmetal, 60)));
+        var checked = new HashSet<Identifier>();
+        for (var cargo : cargoes) {
+            helper.assertFalse(cargo.ore().isEmpty(), "Missing elevator ore on circuit " + cargo.circuit());
+            for (int mk = 1; mk <= 6; mk++) {
+                var routes = SpaceResources.collection(recipes, SpaceResources.CollectionMode.MINING, mk, cargo.circuit());
+                helper.assertTrue(routes.size() == (mk < cargo.tier() ? 0 : 2),
+                        "Wrong fuel or drone options for circuit " + cargo.circuit() + " MK" + mk);
+                for (var recipe : routes) {
+                    var output = RecipeHelper.getOutputItems(recipe);
+                    helper.assertTrue(checked.add(recipe.id) && output.size() == 1 &&
+                            output.getFirst().is(cargo.ore().getItem()) && output.getFirst().getCount() == cargo.ore().getCount() &&
+                            RecipeHelper.getOutputFluids(recipe).isEmpty() &&
+                            recipe.data.getIntOr(GTORecipeDataKeys.TIER, 0) == cargo.tier(),
+                            "Wrong elevator shipment " + recipe.id);
+                }
+            }
+        }
+        helper.assertTrue(checked.size() == recipes.byType(GTORecipeTypes.MINER_MODULE_RECIPES.get()).size(),
+                "Unexpected elevator mining route");
+    }
+
     private static void checkEndgame(GameTestHelper helper, Set<String> supplied) {
         var recipes = helper.getLevel().getServer().getRecipeManager().recipeMap();
         if (SpaceBody.GLACIO.installed()) {
@@ -155,13 +186,7 @@ final class SupplyAudit {
         }
         helper.assertTrue(tiers.contains(1) && tiers.contains(10) && HarmonyMachine.cost(10, 4).bitLength() > 63 &&
                 HarmonyMachine.runsToAdvance(1) == 21, "Missing first or final simulation");
-        for (int circuit : List.of(31, 32)) {
-            var ore = ChemicalHelper.get(TagPrefix.ore, circuit == 31 ? GTOMaterials.Tartarite : GTOMaterials.Starmetal);
-            helper.assertTrue(!ore.isEmpty() && recipes.byType(GTORecipeTypes.MINER_MODULE_RECIPES.get()).stream()
-                    .map(holder -> holder.value()).anyMatch(recipe -> recipe.id.getPath().contains("space_ore_" + circuit + "_") &&
-                            RecipeHelper.getOutputItems(recipe).stream().anyMatch(s -> s.is(ore.getItem()) && s.getCount() == 60)),
-                    "Missing elevator ore route on circuit " + circuit);
-        }
+        checkElevatorCargoes(helper);
         if (SpaceBody.SATURN_RING.installed()) {
             var stone = BuiltInRegistries.ITEM.getOptional(Identifier.parse("stellaris_far_orbits:saturn_ring_stone"))
                     .orElseThrow().getDefaultInstance();

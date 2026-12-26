@@ -177,6 +177,28 @@ def ore_id(host, material):
     return f"{namespace}:{'' if host == 'stone' else host + '_'}{name}_ore"
 
 
+def meteorite_ores(veins):
+    """Rituals reuse ordinary vein blocks. They cannot grant new host permissions."""
+    excluded = specimens()
+    eligible = set()
+    for vein in veins.values():
+        generator = vein['generator']
+        if (generator['type'] != f'{ADDON}:deposit' or generator.get('region', {}).get('only')
+                or isinstance(vein.get('biomes'), list)):
+            continue
+        bulk = dict(vein, generator=dict(generator, trace=[], pocket=None))
+        eligible.update(ore_id(host, mat) for host, mat in pairs(bulk) if mat not in excluded)
+    recipes = RESOURCES / 'data/gtoceum_core/meteorite_recipes'
+    counts = Counter(block for path in recipes.glob('*.json')
+                     for block in json.loads(path.read_text(encoding='utf-8'))['meteorites']
+                     if block.endswith('_ore'))
+    if not counts:
+        raise ValueError('Missing meteorite ore palettes')
+    if extra := counts.keys() - eligible:
+        raise ValueError(f'Meteorites contain ores outside regular vein bands: {sorted(extra)}')
+    return counts
+
+
 def equivalents(material, blocks):
     """Same mineral name only. Neither registry identity nor drop equivalence follows from this."""
     prefixes = ('', 'deepslate_', 'nether_', 'moon_', 'moon_stone_', 'mars_stone_', 'glacio_', 'venus_',
@@ -228,7 +250,6 @@ def verify_host_profiles(catalog, config, veins):
             data = json.loads(source.read_text(encoding='utf-8'))['config']
             expected[profile].update(('stone', mat) for mat in data.get('core', []))
             expected[profile].update(('stone', item['block']) for item in data['fringe'])
-    expected['stellaris'].update((host, mat) for host, ids in config['meteorites'].items() for mat in ids)
     actual = {profile: {(host, mat) for host, ids in entries.items() for mat in ids}
               for profile, entries in catalog['hosts'].items()}
     if catalog.get('pockets') != pockets:
@@ -312,13 +333,7 @@ def origins(veins, built=False):
                             materials=sorted(materials(vein)))
     features = {name: sorted(register('stone', mat) for mat in ids) for name, ids in feature_materials().items()}
     deposits = sum(block['material'] is not None for block in blocks.values())
-    meteorites = {register(host, mat) for host, ids in config['meteorites'].items() for mat in ids}
-    recipes = RESOURCES / 'data/gtoceum_core/meteorite_recipes'
-    expected = {name for path in recipes.glob('*.json') for name in json.loads(path.read_text())['meteorites']
-                if name.endswith('_ore') and name.split(':')[0] in {'gtceu', NAMESPACE, ADDON}}
-    if meteorites != expected:
-        raise ValueError(f'Meteorite ore inventory mismatch: {sorted(meteorites ^ expected)}')
-    after_meteorites = sum(block['material'] is not None for block in blocks.values())
+    meteorites = meteorite_ores(veins)
     stone = retained_stone_ores(categories)
     for mat in sorted(stone):
         register('stone', mat)
@@ -335,14 +350,14 @@ def origins(veins, built=False):
         if generated != registered:
             raise ValueError(f'Generated host inventory differs: {sorted(generated ^ registered)}')
     return dict(veins=entries, features=features, blocks=blocks, materials=minerals, registered=len(registered),
-                deposit_pairs=deposits, meteorite_only=after_meteorites - deposits,
-                processing_only=len(registered) - after_meteorites, revision=mineralogy.REVISION)
+                deposit_pairs=deposits, meteorite_pairs=len(meteorites),
+                processing_only=len(registered) - deposits, revision=mineralogy.REVISION)
 
 
 def print_origins(report):
     print(f"{len(report['veins'])} GT veins and {len(report['features'])} additional features")
-    print(f"{report['registered']} GT ore blocks including {report['deposit_pairs']} deposit pairs, "
-          f"{report['meteorite_only']} additional meteorite pairs and {report['processing_only']} processing forms")
+    print(f"{report['registered']} GT ore blocks including {report['deposit_pairs']} deposit pairs "
+          f"and {report['processing_only']} processing forms. Meteorites reuse {report['meteorite_pairs']} deposit pairs.")
     for category in ('materials', 'blocks'):
         records = report[category]
         counts = Counter(row['origin'] for row in records.values())

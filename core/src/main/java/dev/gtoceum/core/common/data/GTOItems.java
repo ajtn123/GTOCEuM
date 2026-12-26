@@ -6,7 +6,8 @@
 // - Moved from com.gtocore to dev.gtoceum.core. Items register through GTOCEuM Core's registrate, under gtoceum_core.
 // - GTOLib's item helpers are replaced by CoreItems. Names, models and tags are data from GTOCore's generated
 //   resources, so the Chinese names, texture paths and tags are not repeated here.
-// - Vein essences and algae are declared by their item IDs. GTOLib's registerCircuits is CoreItems.circuits.
+// - Space Essence grows directly from an Essence Seed. The obsolete vein essences are omitted.
+// - Algae are declared by their item IDs. GTOLib's registerCircuits is CoreItems.circuits.
 // - Tooltip lines use translatable components; GTOLib's StringUtils colours are TextStyles stand-ins.
 // - Item.Properties.defaultDurability is durability in 26.1.
 // - The Gelid Cryotheum and Blazing Pyrotheum buckets are declared with their fluids, in GTOFluids.
@@ -247,43 +248,6 @@ public final class GTOItems {
     public static final ItemEntry<Item> COMBINED_SINGULARITY_13 = item("combined_singularity_13");
     public static final ItemEntry<Item> COMBINED_SINGULARITY_14 = item("combined_singularity_14");
     public static final ItemEntry<Item> COMBINED_SINGULARITY_15 = item("combined_singularity_15");
-    public static final ItemEntry<Item> APATITE_VEIN_ESSENCE = item("apatite_vein_essence");
-    public static final ItemEntry<Item> BANDED_IRON_VEIN_ESSENCE = item("banded_iron_vein_essence");
-    public static final ItemEntry<Item> BAUXITE_VEIN_ESSENCE = item("bauxite_vein_essence");
-    public static final ItemEntry<Item> BERYLLIUM_VEIN_ESSENCE = item("beryllium_vein_essence");
-    public static final ItemEntry<Item> CASSITERITE_VEIN_ESSENCE = item("cassiterite_vein_essence");
-    public static final ItemEntry<Item> CERTUS_QUARTZ_ESSENCE = item("certus_quartz_essence");
-    public static final ItemEntry<Item> COAL_VEIN_ESSENCE = item("coal_vein_essence");
-    public static final ItemEntry<Item> COPPER_TIN_VEIN_ESSENCE = item("copper_tin_vein_essence");
-    public static final ItemEntry<Item> COPPER_VEIN_ESSENCE = item("copper_vein_essence");
-    public static final ItemEntry<Item> DIAMOND_VEIN_ESSENCE = item("diamond_vein_essence");
-    public static final ItemEntry<Item> GALENA_VEIN_ESSENCE = item("galena_vein_essence");
-    public static final ItemEntry<Item> GARNET_TIN_VEIN_ESSENCE = item("garnet_tin_vein_essence");
-    public static final ItemEntry<Item> GARNET_VEIN_ESSENCE = item("garnet_vein_essence");
-    public static final ItemEntry<Item> IRON_VEIN_ESSENCE = item("iron_vein_essence");
-    public static final ItemEntry<Item> LAPIS_VEIN_ESSENCE = item("lapis_vein_essence");
-    public static final ItemEntry<Item> LUBRICANT_VEIN_ESSENCE = item("lubricant_vein_essence");
-    public static final ItemEntry<Item> MAGNETITE_VEIN_END_ESSENCE = item("magnetite_vein_essence");
-    public static final ItemEntry<Item> MANGANESE_VEIN_ESSENCE = item("manganese_vein_essence");
-    public static final ItemEntry<Item> MICA_VEIN_ESSENCE = item("mica_vein_essence");
-    public static final ItemEntry<Item> MINERAL_SAND_VEIN_ESSENCE = item("mineral_sand_vein_essence");
-    public static final ItemEntry<Item> MOLYBDENUM_VEIN_ESSENCE = item("molybdenum_vein_essence");
-    public static final ItemEntry<Item> MONAZITE_VEIN_ESSENCE = item("monazite_vein_essence");
-    public static final ItemEntry<Item> NAQUADAH_VEIN_ESSENCE = item("naquadah_vein_essence");
-    public static final ItemEntry<Item> NETHER_QUARTZ_VEIN_ESSENCE = item("nether_quartz_vein_essence");
-    public static final ItemEntry<Item> NICKEL_VEIN_ESSENCE = item("nickel_vein_essence");
-    public static final ItemEntry<Item> OILSANDS_VEIN_ESSENCE = item("oilsands_vein_essence");
-    public static final ItemEntry<Item> OLIVINE_VEIN_ESSENCE = item("olivine_vein_essence");
-    public static final ItemEntry<Item> PITCHBLENDE_VEIN_ESSENCE = item("pitchblende_vein_essence");
-    public static final ItemEntry<Item> REDSTONE_VEIN_ESSENCE = item("redstone_vein_essence");
-    public static final ItemEntry<Item> NITER_VEIN_ESSENCE = item("niter_vein_essence");
-    public static final ItemEntry<Item> SALTS_VEIN_ESSENCE = item("salts_vein_essence");
-    public static final ItemEntry<Item> SAPPHIRE_VEIN_ESSENCE = item("sapphire_vein_essence");
-    public static final ItemEntry<Item> SCHEELITE_VEIN_ESSENCE = item("scheelite_vein_essence");
-    public static final ItemEntry<Item> COOPERITE_VEIN_ESSENCE = item("cooperite_vein_essence");
-    public static final ItemEntry<Item> SULFUR_VEIN_ESSENCE = item("sulfur_vein_essence");
-    public static final ItemEntry<Item> TETRAHEDRITE_VEIN_ESSENCE = item("tetrahedrite_vein_essence");
-    public static final ItemEntry<Item> TOPAZ_VEIN_ESSENCE = item("topaz_vein_essence");
     public static final ItemEntry<Item> REACTOR_URANIUM_SIMPLE = item("reactor_uranium_simple");
     public static final ItemEntry<Item> REACTOR_URANIUM_DUAL = item("reactor_uranium_dual");
     public static final ItemEntry<Item> REACTOR_URANIUM_QUAD = item("reactor_uranium_quad");

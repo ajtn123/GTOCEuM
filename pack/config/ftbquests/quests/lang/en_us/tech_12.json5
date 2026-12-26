@@ -5,7 +5,7 @@
     "A cracker spends five minutes at 7,864,320 EU/t turning one soul, aether and 1,000 mB of degenerate rhenium plasma into 100,000 mB of transcending matter. That plasma comes from five double rhenium plates in the Stellar Forge."
   ],
   "quest.0000000000AC1002.quest_desc": [
-    "Rare earth chlorides and the acids of the naquadah line make naquadah-bearing rare earth. Spin the dust at 7,864,320 EU/t and every second run drops a raw adamantine compound.",
+    "Make naquadah-bearing rare earth fluoride in the Arc Generator and digest it with hydrogen. Centrifuge the resulting rare earth dust at 7,864,320 EU/t for a 50% chance of one pile of Adamantine Compounds dust.",
     "Two dusts of the compound, mirabilite, nitration mixture, aqua regia and 100 mB of transcending matter react into one adamantine dust."
   ],
   "quest.0000000000AC1003.quest_desc": [
@@ -41,7 +41,7 @@
   "quest.0000000000AC100B.title": "Super mutated solder",
   "quest.0000000000AC100B.quest_desc": [
     "UIV parts are joined with super mutated living solder. An autoclave brews 10,000 mB from these two piles and as much ordinary living solder at 7,864,320 EU/t.",
-    "Grow space essence in an incubator from any vein essence. The SPS machine makes draconium dirt from netherrack dust, end stone dust and a drop of dragon's breath."
+    "Incubate an Essence Seed with Sky Stone Dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of Sterilized Growth Medium at 180 Sv for Space Essence. The SPS makes draconium dirt from netherrack dust, end stone dust and a drop of dragon’s breath."
   ],
   "quest.0000000000AC100C.quest_desc": [
     "About one purified jasper dust in seven gives up raw tengam in an electromagnetic separator. Wash it and separate it once more at 7,864,320 EU/t.",
@@ -103,11 +103,11 @@
   "quest.0000000000AC1018.title": "Fourth stage",
   "quest.0000000000AC1018.quest_desc": [
     "15,360 interstellar engineering points and a scan of the MK III module leave 3,932,159 CWU.",
-    "The module takes a single UIV motor. Six double uruium plates come from ore that MK III drones mine on circuit 26."
+    "The module takes one UIV motor and six double Uruium plates. For the plates, send MK III drones on circuit 26 in mining mode and process the Uruium ore."
   ],
   "quest.0000000000AC1019.quest_desc": [
-    "UIV drones for the MK IV lift. On circuit 28 one run mines 40 adamantine compound ore, so you can retire the rare earth detour.",
-    "Circuit 29 brings orichalcum and mithril ore together."
+    "Build MK IV drones from UIV parts. A set of 16 can run the earlier mining orders on the MK IV lift. Keep the rare earth centrifuge running for Adamantine Compounds dust.",
+    "Mine Mithril in Alfheim’s Dragonstone Garden veins and Orichalcum in its Gaia Heart veins. Set a miner over each deposit and use a compass to plan the shafts."
   ],
   "quest.0000000000AC101A.title": "More room for samples",
   "quest.0000000000AC101A.quest_desc": [
@@ -137,7 +137,7 @@
   "quest.0000000000AC101B.title": "Drink the planet dry",
   "quest.0000000000AC101B.quest_desc": [
     "It drills five by five chunks at once and never empties a deposit. Put a drill head in the input bus and heat it to 2,000 K with liquid blaze.",
-    "Distilled water, liquid oxygen or liquid helium keep it cool. Above 10,000 K the head melts. Research takes 2,560 material points and a scan of a Large Void Miner."
+    "Cool the drill with distilled water, liquid oxygen or liquid helium. Above 10,000 K the head melts. Research takes 2,560 material points and a scan of a Regional Mining Controller."
   ],
   "quest.0000000000AC1021.title": "Faster scans",
   "quest.0000000000AC1021.quest_desc": [

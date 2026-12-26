@@ -524,9 +524,9 @@ public final class Lanthanidetreatment {
                 .EUt(491520)
                 .save(CoreRecipes.output());
 
-        RARE_EARTH_CENTRIFUGAL_RECIPES.recipeBuilder(CoreRecipes.id("raw_adamantine"))
+        RARE_EARTH_CENTRIFUGAL_RECIPES.recipeBuilder(CoreRecipes.id("adamantine_compounds_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.NaquadahContainRareEarth)
-                .chancedOutput(TagPrefix.rawOre, GTOMaterials.AdamantineCompounds, 5000)
+                .chancedOutput(TagPrefix.dust, GTOMaterials.AdamantineCompounds, 5000)
                 .outputItems(TagPrefix.dust, GTMaterials.EnrichedNaquadahSulfate, 6)
                 .outputItems(TagPrefix.dust, GTMaterials.NaquadriaSulfate, 6)
                 .EUt(7864320)

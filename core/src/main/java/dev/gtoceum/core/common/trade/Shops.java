@@ -210,9 +210,6 @@ public final class Shops {
         coke(3, 256);
 
         shelf("materials");
-        for (var ore : List.of(GTMaterials.Iron, GTMaterials.Copper, GTMaterials.Tin, GTMaterials.Coal)) {
-            add(sale(ChemicalHelper.get(TagPrefix.ore, ore, 64), 24));
-        }
         for (var stack : List.of(new ItemStack(Items.HONEYCOMB, 16), new ItemStack(Items.CHORUS_FRUIT),
                 new ItemStack(Items.RABBIT_FOOT, 16), item("apotheosis:gem_dust", 64), new ItemStack(Items.GLOW_INK_SAC, 8),
                 item("apotheosis:godforged_pearl", 1))) add(sale(stack, 32));

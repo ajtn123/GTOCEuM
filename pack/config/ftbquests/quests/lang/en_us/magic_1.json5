@@ -5,7 +5,7 @@
     "The flowers grow in the wild. Floral Fertilizer grows more of them."
   ],
   "quest.0000000000B11002.quest_desc": [
-    "Fill the apothecary with water, throw in petals and finish with a seed. This makes the functional and generating flowers."
+    "Fill the apothecary with water, add petals and finish with a seed. For building stone, an Orechid changes stone into granite, diorite or andesite and deepslate into calcite or tuff. An Orechid Ignem turns netherrack into basalt or blackstone."
   ],
   "quest.0000000000B11003.title": "Living materials",
   "quest.0000000000B11003.quest_desc": [
@@ -16,7 +16,7 @@
     "Drop furnace fuel near an Endoflame. Bind it to a Mana Spreader with the Wand of the Forest and aim the spreader at a pool."
   ],
   "quest.0000000000B11005.quest_desc": [
-    "Throw an item into a filled pool to infuse it. The pool is also the supply for the machines later in this chapter."
+    "Drop items into a filled Mana Pool to infuse them. The pool also powers machines later in this chapter. With a Dimension Catalyst beneath the pool, one iron ingot and 2,000 mana yield one Nether Quartz."
   ],
   "quest.0000000000B11006.title": "Infused materials",
   "quest.0000000000B11006.quest_desc": [
@@ -55,7 +55,7 @@
   ],
   "quest.0000000000B1100E.title": "Source",
   "quest.0000000000B1100E.quest_desc": [
-    "The Imbuement Chamber turns amethyst or lapis into Source Gems. Sourcelinks fill nearby jars with Source."
+    "Imbue amethyst or lapis to make Source Gems. Sourcelinks fill nearby Source Jars. For the Meteorites ritual, offer a selector to the Ritual Brazier and supply Source. The 21 planetary recipes also need matching Dimension Data on an Arcane Pedestal touching the brazier. Reuse the record and mine the meteorite after it forms."
   ],
   "quest.0000000000B1100F.quest_desc": [
     "Feed this machine mana and face its output towards a Source Jar. It converts up to 32 mana each tick at 1:1 and cannot run backwards."

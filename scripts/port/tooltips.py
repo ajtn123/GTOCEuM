@@ -24,7 +24,8 @@ STAND_INS = {f'com.gregtechceu.gtceu.api.tooltip.{name}': f'dev.gtoceum.core.api
     'com.gtocore.api.lang.Tx': 'dev.gtoceum.core.api.tooltip.Tx'}
 
 # Tooltips whose machines the core writes by hand with texts of its own, or does not have
-EXCLUDED = set('''
+MINE_TOOLTIPS = {'VoidMinerTooltips', 'LargeVoidMinerTooltips', 'PlanetCoreDrillingTooltips'}
+EXCLUDED = MINE_TOOLTIPS | set('''
 SlotMachineTooltips WideSlotMachineTooltips JustGet10MachineTooltips Game2048MachineTooltips TetrisTooltips
 SlideyTooltips SokobanTooltips Game24MachineTooltips NumberPuzzleTooltips KlotskiTooltips SudokuTooltips
 MinesweeperCoreTooltips VillageTradingStationTooltips PanGalaxyGregTechTradingStationTooltips slotBonusTips percentText
@@ -176,12 +177,20 @@ def recipe_type_names(text):
     return re.sub(r'Component\.translatable\("gtceu\.(\w+)"\)', name, text)
 
 
+def without_excluded(text):
+    for start, end in reversed(members(text)):
+        if (name := member_name(text[start:end])) in EXCLUDED:
+            # The former miners have a single-line title that would otherwise label the next controller.
+            if name in MINE_TOOLTIPS and (title := re.search(r'(?m)^    // [^\n]+\n    \Z', text[:start])):
+                start = title.start()
+            text = text[:start].rstrip() + '\n' + text[end:]
+    return text
+
+
 def translation(source, text, wording):
     """Ports one of GTOCore's tooltip classes."""
     story = 'story.' if 'Stories' in source else ''
-    for start, end in reversed(members(text)):
-        if (name := member_name(text[start:end])) in EXCLUDED:
-            text = text[:start].rstrip() + '\n' + text[end:]
+    text = without_excluded(text)
     text = re.sub(r'\n[ \t]*@RegisterLanguage\((?:[^()"]|"(?:[^"\\]|\\.)*")*\)', '', text)
     text = re.sub(r'\n[ \t]*private static final String TR_\w+ = [^;]*;', '', text)
     text = text.replace('@DataGeneratorScanned\n', '')

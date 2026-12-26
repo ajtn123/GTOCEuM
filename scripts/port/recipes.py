@@ -25,7 +25,8 @@ REPORT = ROOT / 'docs/generated/left-out-recipes.md'
 # one, and the loaders in mod/, ae2/ and builder/.
 SOURCES = sorted([
     *(path.relative_to(LOADERS).as_posix() for folder in ('classified', 'processing', 'research')
-      for path in (LOADERS / folder).glob('*.java') if f'{folder}/{path.name}' not in magic.SOURCES),
+      for path in (LOADERS / folder).glob('*.java')
+      if f'{folder}/{path.name}' not in magic.SOURCES and path.name != 'LargeVoidMiner.java'),
     'generated/DyeRecipes.java', 'generated/ElementCopying.java', 'generated/GlassRecipe.java',
     'generated/PetrochemRecipes.java', 'generated/RadiationHatchRecipes.java', 'generated/WoodRecipes.java',
     'misc/SpaceStationRecipes.java', 'misc/ComponentRecipes.java', 'FuelRecipe.java', 'GCYRecipes.java',

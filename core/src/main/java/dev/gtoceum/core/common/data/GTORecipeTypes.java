@@ -378,22 +378,6 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("matter_fabricator")))
             .register();
 
-    public static final GTRecipeTypeEntry LARGE_VOID_MINER_RECIPES = register("large_void_miner", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(1, 4, 1, 0)
-            .setSound(GTSoundEntries.MINER)
-            .UI(b -> b.setProgressBar(ProgressBarTextures.bar("large_void_miner")))
-            .register();
-
-    public static final GTRecipeTypeEntry RANDOM_ORE_RECIPES = register("random_ore", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(0, 200, 1, 0)
-            .setXEIVisible(false)
-            .setSound(GTSoundEntries.MINER)
-            .UI(b -> b.setProgressBar(ProgressBarTextures.bar("random_ore"))
-                    .customRecipeTypeUI(RecipeLayouts.WIDE))
-            .register();
-
     public static final GTRecipeTypeEntry ANNIHILATE_GENERATOR_RECIPES = register("annihilate_generator", MULTIBLOCK)
             .setEUIO(IO.OUT)
             .setMaxIOSize(1, 1, 0, 0)

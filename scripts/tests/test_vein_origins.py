@@ -120,7 +120,7 @@ class MineralogyResourceTests(unittest.TestCase):
                 if isinstance(target, list):
                     states.update(option['state']['Name'] for option in target)
         self.assertEqual(Counter(mat.split(':')[0] for mat in ores),
-                         {'gtceu': 113, 'gtoceum_core': 23, 'gregtech_mineralogy': 210})
+                         {'gtceu': 113, 'gtoceum_core': 29, 'gregtech_mineralogy': 210})
         self.assertIn('gregtech_mineralogy:cheese_block', states)
         cheese = json.loads((self.resources / 'veins/moon/cheese.json').read_text())
         self.assertEqual(pairs(cheese), {('moon_stone', 'gregtech_mineralogy:cheese')})
@@ -153,7 +153,13 @@ class MineralogyResourceTests(unittest.TestCase):
             self.assertEqual(name, f'{prefix}/{expected}' if prefix else expected)
             self.assertNotIn(path, names)
             if not prefix:
-                self.assertFalse(any(mat.startswith('gtoceum_core:') for mat in materials(json.loads(source.read_text()))),
+                vein = json.loads(source.read_text())
+                for row in vein['generator'].get('trace', []):
+                    if 'without_core' in row:
+                        self.assertTrue(row['block'].startswith('gtoceum_core:'), path)
+                        self.assertIn(row['without_core'], materials(vein), path)
+                        row['block'] = row['without_core']
+                self.assertFalse(any(mat.startswith('gtoceum_core:') for mat in materials(vein)),
                                  f'Base deposit requires Core in {path}')
             names.add(path)
             counts[prefix] += 1

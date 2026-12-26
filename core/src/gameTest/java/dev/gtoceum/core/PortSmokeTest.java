@@ -346,8 +346,6 @@ public final class PortSmokeTest {
             "The bioware processor must be a ZPM circuit");
         helper.assertTrue(GTOItems.DISPOSABLE_FILE.asStack().is(CustomTags.CRAFTING_FILES),
             "The disposable file must be a crafting file");
-        var veinEssence = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(GtoceumCore.ID, "vein_essence"));
-        helper.assertTrue(GTOItems.APATITE_VEIN_ESSENCE.asStack().is(veinEssence), "Vein essences must be tagged");
         helper.assertTrue(GTOItems.GRINDBALL_SOAPSTONE.asStack().getMaxDamage() == 50,
             "The soapstone grindball must last 50 uses");
         helper.assertTrue(ChemicalHelper.get(GTOTagPrefix.COIN.get(), GTOMaterials.Neutron.get()).getItem()

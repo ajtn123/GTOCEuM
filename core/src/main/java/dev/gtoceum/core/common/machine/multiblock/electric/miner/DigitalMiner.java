@@ -3,6 +3,7 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use the native ore miner with framework-limited power and range and no drilling fluid.
+// Show the actual work envelope in the range overlay.
 package dev.gtoceum.core.common.machine.multiblock.electric.miner;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -67,6 +68,8 @@ public final class DigitalMiner extends LargeMinerMachine implements DigitalMini
     private net.minecraft.core.BlockPos areaCorner = net.minecraft.core.BlockPos.ZERO;
     @com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient
     private int areaWidth;
+    @com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient
+    private int areaTop;
 
     public boolean isShowRange() { return showRange; }
 
@@ -83,15 +86,20 @@ public final class DigitalMiner extends LargeMinerMachine implements DigitalMini
     public net.minecraft.world.phys.AABB shownArea() {
         if (!showRange || areaWidth <= 0) return null;
         return new net.minecraft.world.phys.AABB(areaCorner.getX(), areaCorner.getY(), areaCorner.getZ(),
-                areaCorner.getX() + areaWidth, getBlockPos().getY(), areaCorner.getZ() + areaWidth);
+                areaCorner.getX() + areaWidth, areaTop, areaCorner.getZ() + areaWidth);
     }
 
     private void updateArea() {
-        var logic = getRecipeLogic();
-        if (!showRange || logic.getStartX() == Integer.MAX_VALUE) return;
-        var corner = new net.minecraft.core.BlockPos(logic.getStartX(), getLevel().getMinY(), logic.getStartZ());
-        int width = logic.getCurrentRadius() * 2 + 1;
-        if (corner.equals(areaCorner) && width == areaWidth) return;
+        if (!showRange || !(getLevel() instanceof net.minecraft.server.level.ServerLevel level)) return;
+        var plan = dev.gtoceum.core.api.mining.PhysicalMining.footprint(level, getBlockPos());
+        int width = plan == null ? 0 : plan.width();
+        int bottom = plan == null ? 0 : Math.min(plan.y(), plan.yAt(plan.end() - 1));
+        int top = plan == null ? 0 : bottom + plan.depth();
+        var corner = plan == null ? net.minecraft.core.BlockPos.ZERO :
+                new net.minecraft.core.BlockPos(plan.x() - plan.radius(), bottom, plan.z() - plan.radius());
+        if (corner.equals(areaCorner) && width == areaWidth && top == areaTop) return;
+        areaTop = top;
+        getSyncDataHolder().markClientSyncFieldDirty("areaTop");
         areaCorner = corner;
         areaWidth = width;
         getSyncDataHolder().markClientSyncFieldDirty("areaCorner");

@@ -68,15 +68,6 @@ def outputs():
 
 # Ore identities only. Mining machines and meteorites use the same substitutions as natural deposits.
 ORE_REPLACEMENTS = {'Tungstate': 'wolframite', 'TricalciumPhosphate': 'phosphorite'}
-VEIN_NAMES = {'sheldonite': 'cooperite', 'saltpeter': 'niter'}
-
-
-def rename_vein_essences(text):
-    """Keep the item ID, Java field, recipes and tags in sync with the deposit name."""
-    for source, target in VEIN_NAMES.items():
-        text = text.replace(source + '_vein', target + '_vein')
-        text = text.replace(source.upper() + '_VEIN', target.upper() + '_VEIN')
-    return text
 
 
 def definition(name, magic, body):

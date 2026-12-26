@@ -54,7 +54,7 @@ final class IsaMill {
 
         ISA_MILL_RECIPES.recipeBuilder(CoreRecipes.id("milled_enriched_naquadah_ral"))
                 .circuitMeta(10)
-                .inputItems(TagPrefix.rawOre, GTMaterials.NaquadahEnriched, 16)
+                .inputItems(TagPrefix.rawOre, GTMaterials.Naquadah, 16)
                 .inputFluids(GTMaterials.DistilledWater, 50)
                 .outputItems(GTOTagPrefix.MILLED, GTMaterials.NaquadahEnriched, 36)
                 .EUt(1920)
@@ -64,7 +64,7 @@ final class IsaMill {
 
         ISA_MILL_RECIPES.recipeBuilder(CoreRecipes.id("milled_enriched_naquadah_rgs"))
                 .circuitMeta(1)
-                .inputItems(TagPrefix.rawOre, GTMaterials.NaquadahEnriched, 16)
+                .inputItems(TagPrefix.rawOre, GTMaterials.Naquadah, 16)
                 .inputFluids(GTMaterials.DistilledWater, 50)
                 .outputItems(GTOTagPrefix.MILLED, GTMaterials.NaquadahEnriched, 48)
                 .EUt(1920)
@@ -144,7 +144,7 @@ final class IsaMill {
 
         ISA_MILL_RECIPES.recipeBuilder(CoreRecipes.id("milled_enriched_naquadah_bal"))
                 .circuitMeta(10)
-                .inputItems(TagUtils.createCItemTag("ores/enriched_naquadah"))
+                .inputItems(TagUtils.createCItemTag("ores/naquadah"), 16)
                 .inputFluids(GTMaterials.DistilledWater, 100)
                 .outputItems(GTOTagPrefix.MILLED, GTMaterials.NaquadahEnriched, 72)
                 .EUt(1920)
@@ -154,7 +154,7 @@ final class IsaMill {
 
         ISA_MILL_RECIPES.recipeBuilder(CoreRecipes.id("milled_enriched_naquadah_bgs"))
                 .circuitMeta(1)
-                .inputItems(TagUtils.createCItemTag("ores/enriched_naquadah"))
+                .inputItems(TagUtils.createCItemTag("ores/naquadah"), 16)
                 .inputFluids(GTMaterials.DistilledWater, 100)
                 .outputItems(GTOTagPrefix.MILLED, GTMaterials.NaquadahEnriched, 96)
                 .EUt(1920)

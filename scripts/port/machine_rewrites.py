@@ -284,7 +284,6 @@ def multiblock_a(text):
         text, CHEMICAL_PLANT='.recipeModifier(ProductionModifiers.coilDiscount(0.25))',
         PLASMA_CONDENSER='.recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()',
         ENGRAVING_LASER_PLANT='.recipeModifier(ProductionModifiers.LASER).perfectOverclock()',
-        LARGE_VOID_MINER='.recipeModifier(ProductionModifiers.VOID_MINER)',
         VACUUM_DRYING_FURNACE='.overclock(ProductionModifiers.DRYER)')
     text = recovery(text, 'VACUUM_DRYING_FURNACE', 'MufflerRecovery::drying')
 
@@ -298,9 +297,20 @@ def multiblock_a(text):
     text = in_definition(text, 'STELLAR_FORGE', {
         '.allRotation()': '.allRotation()\n            '
                           '.tips(Component.translatable("gtoceum_core.machine.stellar_forge.tooltip"))'})
+    # MineController schedules physical work at linked sites. Neither controller runs a recipe map.
+    text = add_import(text, 'dev.gtoceum.core.api.mining.MineController')
+    for field, factory in [('VOID_MINER', 'outpost'), ('LARGE_VOID_MINER', 'regional')]:
+        text = definition(text, field, lambda body: sub(
+            r'(?s)(?:VoidMinerMachine|ElectricMultiblockMachine)::new\)\n +\.nonYAxisRotation\(\).*?(?=\n +\.block\()',
+            f'MineController::{factory})\n            .nonYAxisRotation()\n'
+            '            .recipeTypes(GTORecipeTypes.DUMMY_RECIPES)\n            .noRecipeModifier()', body, 1))
     fluids = '.or(abilities(IMPORT_FLUIDS).setExactLimit(1))'
-    text = in_definition(text, 'VOID_MINER', {fluids: f'{fluids}\n                                    '
-                                                      '.or(abilities(IMPORT_ITEMS).setExactLimit(1))'})
+    items = '.or(abilities(IMPORT_ITEMS).setExactLimit(1))'
+    text = in_definition(text, 'VOID_MINER', {fluids: f'{fluids}\n                                    {items}'})
+    text = in_definition(text, 'LARGE_VOID_MINER', {
+        '.or(autoAbilities(definition.getRecipeTypes()))': '\n                                    '.join([
+            '.or(abilities(INPUT_ENERGY).setMaxGlobalLimited(2).setMinGlobalLimited(1))',
+            fluids, items, '.or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1))'])})
     return replace(text, {
         '.renderer(DigitalMinerRenderer::new)':
             '.workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), '

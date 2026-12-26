@@ -124,10 +124,10 @@
     "The tier 3 drive takes two EV sensors, two EV emitters and tungsten steel armor. It burns a mix of hydrazine and methanol. Survey Venus on circuit 3 and Mercury on circuit 4.",
     "Venus has desh and molybdenum, Mercury has calorite, cobalt and platinum. Deuterium waits under the rock of Mercury."
   ],
-  "quest.0000000000A5101A.title": "Mining the void",
+  "quest.0000000000A5101A.title": "Remote Mining Controller",
   "quest.0000000000A5101A.quest_desc": [
-    "The controller is built around an HV bedrock ore miner, which takes four MV digital miners. Record the dimension you stand in with a World Data Scanner, a data stick, stone dust, PCB coolant and 64,000 mB of its air. Put the record into the miner.",
-    "It pulls four raw ores a second out of that dimension for 1,920 EU/t and 1,000 mB of drilling fluid."
+    "Four MV Digital Miners make the Deep Geological Drill II used in this controller. Supply drilling fluid. Sneak and use a compass on the ground to mark a site. Use it on the controller, set radius and depth, then plan and survey the site. From HV on, check estimated reserves and the heatmap before pressing Start.",
+    "For a mine in another dimension, run a World Data Scanner there with a data stick, 64 piles of dust, 1,000 mB of PCB coolant and 64,000 mB of air. Check JEI for the right dust, air and circuit. Leave the reusable Dimension Data in the controller’s item input bus."
   ],
   "quest.0000000000A5101B.title": "Clean water",
   "quest.0000000000A5101B.quest_desc": [

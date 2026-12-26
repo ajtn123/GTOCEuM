@@ -109,8 +109,8 @@ quests:
         - By default it only looks. The dye buttons in its window allow it to spend items, one for normal quests and one for repeatable quests.
     A41016:
       quest_desc:
-        - It scans the ground below for ores and pulls them out without digging tunnels. A GregTech item filter picks what it takes.
-        - An assembler builds it around an MV miner. Move it when the area runs dry. The HV version is faster and needs EV circuits.
+        - Build the Digital Miner around an MV miner. Use an item filter to select ores. From MV on, you can open a pit in front of the machine or sink a shaft below it. To choose a nearby pit site, sneak and use a compass on the ground, then use it on the miner and select the mark.
+        - For a pit, place a chest of fill blocks against the miner and select that side as the supply. Enable automatic backfill or press Backfill later. Starting early ends the cut. Each placement uses one block from the chest. The miner works from the bottom up and skips caves and anything you’ve built.
     A41017:
       quest_desc:
         - With a rotor holder, a turbine rotor and a dynamo hatch it makes 1,024 EU/t before the bonus of the rotor. A stronger rotor raises it further.

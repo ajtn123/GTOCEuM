@@ -17,11 +17,9 @@ import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
-import dev.gtoceum.core.utils.TagUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -32,30 +30,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.INCUBATOR_RECIPES;
 final class Incubator {
 
     public static void init() {
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("certus_quartz_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/quartzite"))
-                .inputItems(TagUtils.createCItemTag("ores/certus_quartz"))
-                .inputItems(TagUtils.createCItemTag("ores/barite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.CERTUS_QUARTZ_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("monazite_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/bastnasite"))
-                .inputItems(TagUtils.createCItemTag("ores/molybdenum"))
-                .inputItems(TagUtils.createCItemTag("ores/neodymium"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.MONAZITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("biomediumraw"))
                 .inputItems(GTOItems.BIOLOGICAL_CELLS, 64)
                 .inputItems(GTOItems.TCETIESEAWEEDEXTRACT, 16)
@@ -65,19 +39,6 @@ final class Incubator {
                 .duration(1200)
                 .addCondition(new GravityCondition(true))
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("iron_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/goethite"))
-                .inputItems(TagUtils.createCItemTag("ores/yellow_limonite"))
-                .inputItems(TagUtils.createCItemTag("ores/hematite"))
-                .inputItems(TagUtils.createCItemTag("ores/malachite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.IRON_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
                 .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood"))
@@ -95,32 +56,6 @@ final class Incubator {
                 .save(CoreRecipes.output());
 
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("lubricant_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/soapstone"))
-                .inputItems(TagUtils.createCItemTag("ores/talc"))
-                .inputItems(TagUtils.createCItemTag("ores/glauconite_sand"))
-                .inputItems(TagUtils.createCItemTag("ores/pentlandite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.LUBRICANT_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("lapis_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/lazurite"))
-                .inputItems(TagUtils.createCItemTag("ores/sodalite"))
-                .inputItems(TagUtils.createCItemTag("ores/lapis"))
-                .inputItems(TagUtils.createCItemTag("ores/calcite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.LAPIS_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("stem_cells"))
                 .chancedInput(new ItemStack(GTOItems.GLACIO_SPIRIT.asItem()), 2000)
                 .inputItems(GTItems.STEM_CELLS, 32)
@@ -131,55 +66,6 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
                 .save(CoreRecipes.output());
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("copper_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/chalcopyrite"))
-                .inputItems(TagUtils.createCItemTag("ores/iron"))
-                .inputItems(TagUtils.createCItemTag("ores/pyrite"))
-                .inputItems(TagUtils.createCItemTag("ores/copper"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.COPPER_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("nickel_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/garnierite"))
-                .inputItems(TagUtils.createCItemTag("ores/nickel"))
-                .inputItems(TagUtils.createCItemTag("ores/cobaltite"))
-                .inputItems(TagUtils.createCItemTag("ores/pentlandite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.NICKEL_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("oilsands_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/oilsands"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.OILSANDS_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("banded_iron_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/goethite"))
-                .inputItems(TagUtils.createCItemTag("ores/yellow_limonite"))
-                .inputItems(TagUtils.createCItemTag("ores/hematite"))
-                .inputItems(TagUtils.createCItemTag("ores/gold"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.BANDED_IRON_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("chorus_fruit"))
                 .notConsumable(new ItemStack(Blocks.CHORUS_FLOWER.asItem(), 64))
                 .inputFluids(GTOMaterials.UnknowWater, 1000)
@@ -188,30 +74,6 @@ final class Incubator {
                 .EUt(120)
                 .duration(1200)
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 230)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("magnetite_vein_end_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/magnetite"))
-                .inputItems(TagUtils.createCItemTag("ores/vanadium_magnetite"))
-                .inputItems(TagUtils.createCItemTag("ores/chromite"))
-                .inputItems(TagUtils.createCItemTag("ores/gold"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.MAGNETITE_VEIN_END_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("pitchblende_vein_end_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/pitchblende"))
-                .inputItems(TagUtils.createCItemTag("ores/uraninite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.PITCHBLENDE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
                 .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("seaweedbroth"))
@@ -229,44 +91,6 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 80)
                 .save(CoreRecipes.output());
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("galena_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/galena"))
-                .inputItems(TagUtils.createCItemTag("ores/silver"))
-                .inputItems(TagUtils.createCItemTag("ores/lead"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.GALENA_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("niter_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/saltpeter"))
-                .inputItems(TagUtils.createCItemTag("ores/diatomite"))
-                .inputItems(TagUtils.createCItemTag("ores/electrotine"))
-                .inputItems(TagUtils.createCItemTag("ores/alunite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.NITER_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("molybdenum_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/wulfenite"))
-                .inputItems(TagUtils.createCItemTag("ores/molybdenite"))
-                .inputItems(TagUtils.createCItemTag("ores/molybdenum"))
-                .inputItems(TagUtils.createCItemTag("ores/powellite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.MOLYBDENUM_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("dragon_cells"))
                 .chancedInput(new ItemStack(GTOItems.GLACIO_SPIRIT.asItem()), 6000)
                 .inputItems(GTOItems.DRAGON_CELLS, 32)
@@ -275,43 +99,6 @@ final class Incubator {
                 .EUt(491520)
                 .duration(1600)
                 .addData(GTORecipeDataKeys.FILTER_CASING, 3)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("salts_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/rock_salt"))
-                .inputItems(TagUtils.createCItemTag("ores/salt"))
-                .inputItems(TagUtils.createCItemTag("ores/lepidolite"))
-                .inputItems(TagUtils.createCItemTag("ores/spodumene"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.SALTS_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("redstone_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/redstone"))
-                .inputItems(TagUtils.createCItemTag("ores/ruby"))
-                .inputItems(TagUtils.createCItemTag("ores/cinnabar"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.REDSTONE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("apatite_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/apatite"))
-                .inputItems(TagUtils.createCItemTag("ores/phosphorite"))
-                .inputItems(TagUtils.createCItemTag("ores/pyrochlore"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.APATITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
                 .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("xenoxene"))
@@ -323,190 +110,6 @@ final class Incubator {
                 .duration(2400)
                 .addData(GTORecipeDataKeys.FILTER_CASING, 3)
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 360)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("cooperite_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/bornite"))
-                .inputItems(TagUtils.createCItemTag("ores/cooperite"))
-                .inputItems(TagUtils.createCItemTag("ores/platinum"))
-                .inputItems(TagUtils.createCItemTag("ores/palladium"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.COOPERITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("mica_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/kyanite"))
-                .inputItems(TagUtils.createCItemTag("ores/mica"))
-                .inputItems(TagUtils.createCItemTag("ores/bauxite"))
-                .inputItems(TagUtils.createCItemTag("ores/pollucite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.MICA_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("nether_quartz_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/nether_quartz"))
-                .inputItems(TagUtils.createCItemTag("ores/quartzite"))
-                .inputItems(Blocks.ANCIENT_DEBRIS.asItem(), 5)
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.NETHER_QUARTZ_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("olivine_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/bentonite"))
-                .inputItems(TagUtils.createCItemTag("ores/magnetite"))
-                .inputItems(TagUtils.createCItemTag("ores/olivine"))
-                .inputItems(TagUtils.createCItemTag("ores/glauconite_sand"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.OLIVINE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("beryllium_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/beryllium"))
-                .inputItems(TagUtils.createCItemTag("ores/emerald"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.BERYLLIUM_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("mineral_sand_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/basaltic_mineral_sand"))
-                .inputItems(TagUtils.createCItemTag("ores/granitic_mineral_sand"))
-                .inputItems(TagUtils.createCItemTag("ores/fullers_earth"))
-                .inputItems(TagUtils.createCItemTag("ores/gypsum"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.MINERAL_SAND_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("topaz_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/blue_topaz"))
-                .inputItems(TagUtils.createCItemTag("ores/topaz"))
-                .inputItems(TagUtils.createCItemTag("ores/chalcocite"))
-                .inputItems(TagUtils.createCItemTag("ores/bornite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.TOPAZ_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("manganese_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/grossular"))
-                .inputItems(TagUtils.createCItemTag("ores/pyrolusite"))
-                .inputItems(TagUtils.createCItemTag("ores/tantalite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.MANGANESE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("cassiterite_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/tin"))
-                .inputItems(TagUtils.createCItemTag("ores/cassiterite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.CASSITERITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("naquadah_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/naquadah"))
-                .inputItems(TagUtils.createCItemTag("ores/plutonium"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.NAQUADAH_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("sapphire_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/almandine"))
-                .inputItems(TagUtils.createCItemTag("ores/pyrope"))
-                .inputItems(TagUtils.createCItemTag("ores/sapphire"))
-                .inputItems(TagUtils.createCItemTag("ores/green_sapphire"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.SAPPHIRE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("diamond_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/graphite"))
-                .inputItems(TagUtils.createCItemTag("ores/diamond"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.DIAMOND_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("bauxite_vein_end_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/bauxite"))
-                .inputItems(TagUtils.createCItemTag("ores/ilmenite"))
-                .inputItems(TagUtils.createCItemTag("ores/aluminium"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.BAUXITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("garnet_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/red_garnet"))
-                .inputItems(TagUtils.createCItemTag("ores/yellow_garnet"))
-                .inputItems(TagUtils.createCItemTag("ores/amethyst"))
-                .inputItems(TagUtils.createCItemTag("ores/opal"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.GARNET_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("garnet_tin_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/cassiterite_sand"))
-                .inputItems(TagUtils.createCItemTag("ores/garnet_sand"))
-                .inputItems(TagUtils.createCItemTag("ores/asbestos"))
-                .inputItems(TagUtils.createCItemTag("ores/diatomite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.GARNET_TIN_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
                 .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("biological_cells"))
@@ -531,33 +134,8 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 40)
                 .save(CoreRecipes.output());
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("tetrahedrite_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/tetrahedrite"))
-                .inputItems(TagUtils.createCItemTag("ores/copper"))
-                .inputItems(TagUtils.createCItemTag("ores/stibnite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.TETRAHEDRITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("copper_tin_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/chalcopyrite"))
-                .inputItems(TagUtils.createCItemTag("ores/zeolite"))
-                .inputItems(TagUtils.createCItemTag("ores/cassiterite"))
-                .inputItems(TagUtils.createCItemTag("ores/realgar"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.COPPER_TIN_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("space_essence"))
-                .inputItems(TagUtils.createItemTag(GtoceumCore.id("vein_essence")))
+                .inputItems(GTOItems.ESSENCE_SEED)
                 .inputItems(AEItems.SKY_DUST.asItem())
                 .inputItems(TagPrefix.dustTiny, GTMaterials.NetherStar)
                 .inputFluids(GTMaterials.Biomass, 100)
@@ -583,18 +161,6 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 380)
                 .save(CoreRecipes.output());
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("sulfur_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/sulfur"))
-                .inputItems(TagUtils.createCItemTag("ores/pyrite"))
-                .inputItems(TagUtils.createCItemTag("ores/sphalerite"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.SULFUR_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood1"))
                 .inputItems(GTOBlocks.BARNARDA_C_LOG.asItem(), 64)
                 .inputItems(Blocks.WARPED_STEM.asItem(), 16)
@@ -607,28 +173,6 @@ final class Incubator {
                 .duration(2400)
                 .addData(GTORecipeDataKeys.FILTER_CASING, 3)
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 440)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("coal_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/coal"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.COAL_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
-                .save(CoreRecipes.output());
-
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("scheelite_vein_essence"))
-                .inputItems(GTOItems.ESSENCE_SEED)
-                .inputItems(TagUtils.createCItemTag("ores/scheelite"))
-                .inputItems(TagUtils.createCItemTag("ores/wolframite"))
-                .inputItems(TagUtils.createCItemTag("ores/lithium"))
-                .inputFluids(GTMaterials.Biomass, 10000)
-                .inputFluids(GTMaterials.Milk, 10000)
-                .outputItems(GTOItems.SCHEELITE_VEIN_ESSENCE, 64)
-                .EUt(480)
-                .duration(12000)
                 .save(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("super_cerebrum"))

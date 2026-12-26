@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: MIT
+block:
+  gtoceum_core:
+    void_miner: Remote Mining Controller
+    large_void_miner: Regional Mining Controller
+    planet_core_drilling: Planetary Mining Network
+  gtceu:
+    mv_bedrock_ore_miner: §bDeep Geological Drill I§r
+    hv_bedrock_ore_miner: §6Deep Geological Drill II§r
+    ev_bedrock_ore_miner: §5Deep Geological Drill III§r
+gtoceum_core:
+  technology:
+    void_miner: Remote Mining
+  research:
+    void_miner: Requires research in Remote Mining
+  space:
+    mining_cooldown: The team's next ore shipment is available in %s s.
+    mining_limit: One ore shipment per team every five minutes across all elevators
+  mining:
+    title: Mine planning
+    header: "%s · Mine planning"
+    open: Use a compass on the controller to plan and start a mine.
+    tool: Sneak-use a compass on terrain to mark the first layer.
+    remote_tip: Mark a site. For other worlds, supply matching Dimension Data in an input bus.
+    outpost_tip: EV · 2 sites · 1 head · 10 mB/t drilling fluid
+    regional_tip: ZPM · 8 sites · 2 heads · 25 mB/t drilling fluid per head
+    planet_tip: UHV · 24 sites · 4 heads · No drilling fluid
+    deep_tip: Sinks a shaft and cuts galleries to actual ore.
+    satellite_tip: ZPM · Use a compass with a planet chip or Dimension Data in your off hand to locate large deposits.
+    form: Form the multiblock first.
+    marked: Marked %s at %s. Use the same spot again to clear.
+    unmarked: Mine marker cleared.
+    new: New
+    pit: Open pit
+    shaft: Shaft
+    raise: Raise
+    use_mark: Marked site
+    front: In front of controller
+    beneath: On the drill axis
+    need_mark: Sneak-use a compass on the first block of the site.
+    pit_hint: The near rim starts two blocks in front of the rig.
+    shaft_hint: A central shaft connects galleries on each level.
+    pit_unlock: MV and higher can also excavate open pits.
+    plan: Review plan
+    plan_hint: Save this footprint. Start the excavation separately after reviewing it.
+    preview_rate: Up to %s blocks/s per head. Review before starting.
+    help: Controls
+    help_text: Sneak-use a compass to mark the centre of the top layer. Use a compass on the miner to plan. Set the radius, depth and ore limit. For backfill, place a container of blocks against the selected side of the controller.
+    radius: Radius
+    depth: Depth
+    quota: Ore limit
+    limit: Max %s  ·  Width %s
+    depth_limit: Max %s layers
+    unlimited: 0 for unlimited
+    supply: Feed · %s
+    up: Top
+    down: Bottom
+    north: North
+    south: South
+    west: West
+    east: East
+    auto: Backfill when done
+    leave: Leave open
+    feed_hint: Place a container of blocks against the feed side.
+    section: Profile
+    report: Report
+    survey: Survey
+    start: Start
+    pause: Pause
+    resume: Resume
+    backfill: Backfill
+    fill_now: End cut
+    fill_warning: Backfilling ends this cut. Press End cut to confirm.
+    fill_hint: Ends excavation and fills only the cells this pit removed, from the bottom up. Uses one supplied block per placement.
+    quota_set: Ore limit · %s
+    quota_hint: Pause after this many ore blocks. Click to cycle the remaining allowance.
+    priority: Move first
+    outline: Outline
+    remove: Forget site
+    confirm: Confirm deletion
+    forget_hint: Forgetting a site deletes its cut record. The rig can no longer backfill that pit.
+    refresh: Refresh
+    size: "%s · %s wide × %s deep"
+    bounds: X %s…%s   Z %s…%s
+    bottom: Ends at Y %s · %s cells
+    original: At formation · ~%s ore
+    yields: "%s ore · %s spoil"
+    holes: "%s filled · %s open"
+    head: Head at %s, %s, %s
+    estimate: Sample · %s ore · %s rock
+    sample: Core sample
+    scanning: Surveying · %s%%
+    sample_hint: Snapshot · excludes collectibles
+    all_depths: All layers
+    slice: Slice %s/8
+    ready: Ready. Start cuts terrain and exports the spoil.
+    dig: Excavating
+    paused: Paused
+    disabled: Enable the controller to run this order.
+    exhausted: Excavation complete
+    restored: Backfill complete
+    satellite_tier: Use a formed, enabled Satellite Control Center at ZPM or higher.
+    satellite_proof: Hold a planet chip or Dimension Data in your off hand, or leave it empty for this world.
+    leads: Potential deposits in %s. Survey on site to verify.
+    lead: "%s · %s near %s"
+    no_leads: No nearby large deposits predicted.
+    large: Large
+    giant: Giant
+    supergiant: Supergiant
+    wait:
+      owner: Only the owner's team can operate this mine.
+      range: Check radius, depth, tier, marker and dimension record.
+      protected: The work face is protected.
+      energy: Check power, steam, venting and drilling fluid.
+      storage: Waiting for output space
+      fluid: Pump the liquid or check the digital fluid filter.
+      filter: An excluded ore blocks the route.
+      blocked: Clear the obstruction at the work face.
+      chunk: Waiting for the working chunk
+      placement: The supplied block cannot be placed here.
+      supply: Supply block items on the selected side.
+      occupied: The cell is occupied.
+      quota: Raise the ore limit before resuming.

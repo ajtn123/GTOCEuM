@@ -36,7 +36,11 @@ The Matter Condenser takes 256,000 units. At EV, the Molecular Transformer makes
 
 ## Meteorites
 
-`.\dev.ps1 audit-meteorites` checks which blocks a [ritual](../forks/ars-meteorites.md) gives before any flight. 43 of core's selectors can be had by then, and the EV robot arm brings 21 lunar ores. This is GTOCore's rule and stays. The audit fails if the drops open a world, research, a voltage or an elevator tier.
+The [ritual](../forks/ars-meteorites.md) provides a repeatable source of industrial ores. Its 34 industrial recipes reuse 332 ordinary ore blocks from Mineralogy's deposits. Specimens, trace minerals and rare pockets stay in the field. Source cost scales with the size of the meteorite, expected ore yield and the value assigned to the deposit.
+
+The 21 space recipes require Dimension Data recorded locally with a World Data Scanner. For example, the EV Robot Arm can select a lunar mix only with a Moon record on an adjacent Arcane Pedestal. The arm is consumed and the record is reusable. The default stone mix and Nether recipes need no survey.
+
+`.\dev.ps1 audit-meteorites` removes flights from the progression graph and grants every possible block from each reachable Core recipe. The audit fails if a surveyed recipe runs, a planetary ore becomes available, or a drop unlocks a new world, research, voltage or elevator tier.
 
 ## Material loops
 

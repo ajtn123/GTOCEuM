@@ -112,7 +112,7 @@ quests:
       title: Fuel from a star
       quest_desc:
         - Scan Stellar Energy Rocket Fuel. The research also takes 180 interstellar engineering points, and surveying everything up to Ganymede plus two tier 6 worlds is enough.
-        - "Glacio is worth the trip: ostrum, celestine, zircon, lithium, tungsten and platinum."
+        - Glacio has ostrum, celestine, zircon, lithium, tungsten and platinum. Survey its Monazite Gravel deposits for traces of Force.
     A9100C:
       title: Standing on the Sun
       quest_desc:

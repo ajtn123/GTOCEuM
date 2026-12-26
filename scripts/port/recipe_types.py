@@ -272,6 +272,8 @@ def port():
                     (GTO_JAVA / path).read_text())
     types = RecipeTypes()
     for _, field, init in statements(source, 'TypeEntry'):
+        if field in ('LARGE_VOID_MINER_RECIPES', 'RANDOM_ORE_RECIPES'):
+            continue  # The replacement controllers mine placed blocks at linked sites.
         (types.add_alias if init.startswith('(') else types.add)(field, init)
     changes = CHANGES + [
         ('Original GTOCEuM progress bars:', types.custom_bars),

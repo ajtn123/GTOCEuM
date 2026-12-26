@@ -149,9 +149,7 @@ public final class SpaceInfrastructure {
                     GTCEu.id("block/multiblock/research_station")).register();
 
     public static final MachineEntry<MultiblockMachineDefinition> STARCORE = MachineRegisterUtils.multiblock(
-            "planet_core_drilling", null, StarcoreMiner::new)
-            .tips(GTOMachineStories.PlanetCoreDrillingTooltips)
-            .tips(GTOMachineTooltips.PlanetCoreDrillingTooltips)
+            "planet_core_drilling", null, dev.gtoceum.core.api.mining.MineController::planetary)
             .nonYAxisRotation().recipeTypes(GTRecipeTypes.DUMMY_RECIPES).block(GTOBlocks.MOLECULAR_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
                             RelativeDirection.BACK)
@@ -159,6 +157,7 @@ public final class SpaceInfrastructure {
                     .symbols(Symbols.create().where('~', controller(definition))
                             .where('P', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
                             .where('C', blocks(GTOBlocks.MOLECULAR_CASING.get())
+                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
                                     .or(abilities(EXPORT_ITEMS).setMinGlobalLimited(1))
                                     .or(abilities(INPUT_ENERGY).setExactLimit(1))))
                     .build())

@@ -78,7 +78,7 @@
     "Each hatch takes an OpV hull, a pump, a 60K space coolant cell, an OpV circuit, two Fm Chips and two OpV voltage coils. A pair of them runs MAX recipes at 2,013,265,920 EU/t."
   ],
   "quest.0000000000AE100C.quest_desc": [
-    "OpV drones for the MK V lift. Circuit 32 brings home 60 starmetal ore a run.",
+    "Build 16 MK VI drones from OpV parts for the MK V lift. In mining mode, circuit 32 brings home 60 Starmetal ore per shipment.",
     "Build 64 and switch the module to fluids. Circuit 29 then drains white dwarf matter and circuit 30 black dwarf matter, 100,000 mB at a time."
   ],
   "quest.0000000000AE100D.title": "Heavier than neutronium",
@@ -135,13 +135,13 @@
     "6,400 material points and a scan of a Mass Fabricator leave 11,796,478 CWU. The build also takes four OpV circuits, eight unstable stars and an Extremely MAX Battery."
   ],
   "quest.0000000000AE101A.quest_desc": [
-    "The assembler module builds it with circuit 8 and four OpV motors, once the lift has its MK V power module.",
-    "It mines industrial ores from veins found across the dimension. It skips mineral specimens and biome-specific veins. Every second it produces 65,536 blocks of each eligible ore for 2,013,265,920 EU/t. Connect an ME Output Bus to a large storage system. The miner stops when ore backs up."
+    "With a MK V power module on the lift, use circuit 8 and four OpV motors in the Assembler Module to build the Planetary Mining Network.",
+    "Queue up to 24 compass-marked sites. Keep matching Dimension Data in an item input bus for each destination outside this dimension. Survey each site and press Start. The network excavates real blocks without drilling fluid. Connect an ME Output Bus and leave room for the rock."
   ],
   "quest.0000000000AE101B.title": "Road of Heaven",
   "quest.0000000000AE101B.quest_desc": [
     "A draconic core takes four UXV circuits, four dragon stem cells, a stabilizer core and eight UEV integrated control cores.",
-    "Eight of them, 64 Space Elevators, 64 UXV circuits and 16 Extremely MAX Batteries make the bigger lift. It hangs on 1,024 spools. Only this one carries the mega modules, whose parallels grow eightfold with every power module instead of fourfold."
+    "Eight draconic cores, 64 Space Elevators, 64 UXV circuits and 16 Extremely MAX Batteries make the bigger lift. Load 1,024 spools. It supports mega modules. Mining still runs one batch at a time, with one shipment per team every 6,000 game ticks."
   ],
   "quest.0000000000AE1025.title": "A loop in time",
   "quest.0000000000AE1025.quest_desc": [

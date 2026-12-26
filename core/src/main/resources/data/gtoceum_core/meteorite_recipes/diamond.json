@@ -1,17 +1,16 @@
 {
   "input": "minecraft:diamond",
-  "source": 50,
-  "model": 0,
+  "source": 43,
+  "model": 3,
   "catalysts": "ars_nouveau:source_gem",
   "meteorites": [
-    "gtceu:diamond_ore",
-    "gtceu:deepslate_diamond_ore",
-    "minecraft:diamond_block",
     "minecraft:deepslate",
-    "minecraft:tuff",
-    "minecraft:sculk",
-    "minecraft:obsidian",
-    "minecraft:budding_amethyst"
+    "gtceu:deepslate_diamond_ore",
+    "gtceu:deepslate_graphite_ore",
+    "gtceu:deepslate_olivine_ore",
+    "gtceu:deepslate_pyrope_ore",
+    "minecraft:deepslate"
   ],
-  "weights": [35, 30, 5, 25, 20, 10, 3, 1]
+  "weights": [8589, 403, 792, 130, 86, 1],
+  "layer": [5, 1, 4, 1]
 }

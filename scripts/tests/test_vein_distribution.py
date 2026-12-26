@@ -74,7 +74,6 @@ class VeinDistributionTests(unittest.TestCase):
         ordinary = {item for v in self.veins.values()
                     for item in targets(dict(v['generator'], pocket=None)) if isinstance(item, str)}
         ordinary.update(item for ids in feature_materials().values() for item in ids)
-        ordinary.update(item for ids in host_config()['meteorites'].values() for item in ids)
         for path, (name, host, odds) in expected.items():
             identifier = 'gregtech_mineralogy:' + name
             vein = self.veins['gregtech_mineralogy:' + path]
@@ -98,7 +97,8 @@ class VeinDistributionTests(unittest.TestCase):
         self.assertEqual(routes('gregtech_mineralogy:pigeonite'), {'moon/mare'})
         self.assertEqual(routes('gregtech_mineralogy:watermelon_tourmaline'), {'alfheim/mana'})
         self.assertIn('gregtech_mineralogy:schreibersite', feature_materials()['meteorite'])
-        self.assertFalse(routes('gtoceum_core:jasper') | routes('gtoceum_core:bloodstone'))
+        self.assertEqual(routes('gtoceum_core:jasper'), {'overworld/coal'})
+        self.assertFalse(routes('gtoceum_core:bloodstone'))
         zinc = self.veins['gregtech_mineralogy:overworld/zinc']
         lens = self.veins['gregtech_mineralogy:overworld/franklinite']
         self.assertEqual(materials(lens), {'gtceu:calcite', 'gtceu:zincite', 'gregtech_mineralogy:franklinite',
@@ -201,6 +201,25 @@ class VeinDistributionTests(unittest.TestCase):
             self.assertGreater(min(weights.values()), 0)
             self.assertLessEqual(weights.keys(), self.specimens)
 
+    def test_industrial_districts(self):
+        eligible = {key: vein for key, vein in self.veins.items() if vein['generator'].get('district')}
+        self.assertEqual(len(eligible), 55)
+        self.assertEqual(len({key.split('/')[0] for key in eligible}), 16)
+        pocket_only = {vein['generator']['pocket']['block'] for vein in self.veins.values()
+                       if 'pocket' in vein['generator']}
+        bulk = set()
+        for key, vein in eligible.items():
+            gen = vein['generator']
+            self.assertEqual(gen['type'], 'gregtech_mineralogy:deposit')
+            self.assertFalse(gen.get('region', {}).get('only'), key)
+            self.assertNotIsInstance(vein.get('biomes'), list, key)
+            self.assertTrue(any(isinstance(ore['block'], str) and ore['block'] not in self.specimens | pocket_only
+                                for ore in gen['main']), key)
+            bulk.update(ore['block'] for part in ('main', 'band') for ore in gen.get(part, [])
+                        if isinstance(ore['block'], str) and ore['block'] not in self.specimens | pocket_only)
+        self.assertEqual(len(bulk), 93)
+        self.assertFalse(bulk & {'gtoceum_core:trinium_compound', 'gtoceum_core:enderium'})
+
     def test_unrestricted_routes(self):
         required = {
             'overworld': 'tin iron copper chalcopyrite coal gold vanadium_magnetite ruby sapphire green_sapphire redstone',
@@ -231,6 +250,7 @@ class VeinDistributionTests(unittest.TestCase):
         features = feature_materials()
         for key in ('ancient_certus', 'ancient_sky_stone'):
             sources['ancient_world'].update(mat.split(':')[1] for mat in features[key])
-        self.assertEqual(len(established), 139)
+        self.assertEqual(len(established), 144)
+        self.assertNotIn('gtoceum_core:enderium', established)
         for world, ids in required.items():
             self.assertFalse(set(ids.split()) - sources[world], world)

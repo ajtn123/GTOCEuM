@@ -363,10 +363,10 @@ public final class StoneDustProcess {
                 .EUt(1536)
                 .duration(520)
                 .save(CoreRecipes.output());
-        MANA_INFUSER_RECIPES.recipeBuilder(CoreRecipes.id("gaia_core_or1e"))
+        MANA_INFUSER_RECIPES.recipeBuilder(CoreRecipes.id("gaia_core_dust_from_asteroid"))
                 .notConsumable(TagPrefix.block, GTOMaterials.Livingrock)
                 .inputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment, 4)
-                .outputItems(TagPrefix.ore, GTOMaterials.GaiaCore)
+                .outputItems(TagPrefix.dust, GTOMaterials.GaiaCore)
                 .circuitMeta(1)
                 .duration(50)
                 .MANAt(512)

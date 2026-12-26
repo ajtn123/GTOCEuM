@@ -60,7 +60,6 @@ public final class $ClassifiedRecipe {
         PrecisionAssembler.init();
         CircuitAssemblyLine.init();
         DecayHastener.init();
-        LargeVoidMiner.init();
         TranscendingCrafting.init();
         PlasmaCondenser.init();
         DimensionallytranscendentPlasmaForge.init();

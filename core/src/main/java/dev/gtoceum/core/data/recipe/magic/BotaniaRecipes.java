@@ -387,7 +387,7 @@ public final class BotaniaRecipes {
             InfusionManaPoolRecipe("stone_to_end_stone", Items.STONE, new ItemStack(Items.END_STONE), 500, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
             InfusionManaPoolRecipe("cobblestone_to_nether_rack", Items.COBBLESTONE, new ItemStack(Items.NETHERRACK), 500, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
             InfusionManaPoolRecipe("sand_to_soul_sand", Items.SAND, new ItemStack(Items.SOUL_SAND), 500, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
-            InfusionManaPoolRecipe("iron_ore_to_quartz_ore", Items.IRON_ORE, new ItemStack(Items.NETHER_QUARTZ_ORE), 2000, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
+            InfusionManaPoolRecipe("iron_ingot_to_quartz", Items.IRON_INGOT, new ItemStack(Items.QUARTZ), 2000, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
             InfusionManaPoolRecipe("blaze_rod_dupe", Items.BLAZE_ROD, new ItemStack(Items.BLAZE_ROD, 2), 2000, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
             InfusionManaPoolRecipe("nether_star_to_totem_of_undying", Items.NETHER_STAR, new ItemStack(Items.TOTEM_OF_UNDYING), 50000, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
             InfusionManaPoolRecipe("the_origin_to_elytra", CoreRecipes.modItem("extrabotany:the_origin"), new ItemStack(Items.ELYTRA), 50000, CoreRecipes.modItem("extrabotany:dimension_catalyst").asItem(), null);
