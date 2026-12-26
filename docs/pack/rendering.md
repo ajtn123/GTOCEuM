@@ -42,10 +42,24 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 | Circuits, crystals and cultures | Board stacks, chip layouts, mineral cuts and colony shapes distinguish variants. Planet data chips and rocket drives have their own destination or tier marks. |
 | Mana pools and arcade | Pool rims surround the fill surface. Cabinets retain their individual game displays and inventory transforms. |
 | Fluids | 31 fluids use 43 animated sheets. 12 have separate still and flowing animations. The remaining 19 are custom GregTech material sprites. |
-| Machine faces | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
+| Machine families | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
+| Individual controllers | 286 distinct front symbols and 46 additional panels on the 21 machines with side, top, bottom or rear fittings. Each panel has four states and matching glow masks. |
 | Machine parts | 100 face designs across 611 machines. Mana uses a drop, Source a cut gem, item buses a parcel and fluid hatches a drop above a chute. Filters and tag filters have different symbols. |
 | Recessed parts | Six optical assemblies have stepped apertures. Six instruments have inset displays, eleven data holders have deep slots and four vents have grille bars in front of the fan or coolant lines. |
 | Recipe progress | Six 20×40 sheets for nine recipe types. A pickaxe marks orbital mining and station construction. A spiral bit marks drilling. The three furnaces share an electric arc. The unpacker, recycler and mass fabricator each have their own symbol. |
+
+### Reading a controller
+
+The centre symbol identifies the process. For example, the Dyson receiver has a dish under the Sun, the Greenhouse has a sprout under glass and the ME Energy Monitor has a lightning bolt on a screen. The bottom right mark shows the state GregTech reports.
+
+| Mark | State |
+| --- | --- |
+| Blue dash | Idle |
+| Green triangle | Working |
+| Amber hourglass | Waiting |
+| Coral pause bars | Suspended |
+
+On tiered panels the lower left strip counts voltage levels, starting at one light for ULV and ending at fifteen for MAX. Other panels use the five lights as a second indication of state. They do not measure recipe progress.
 
 ### Reading a power hatch
 
@@ -88,13 +102,15 @@ For a focused comparison, use `.\dev.ps1 verify-effects --shaders both --only "s
 
 The item converter owns the item definitions, GT shape aliases, halo layers and Cosmic models. The block converter supplies the blockstates and block models. The material converter lists custom fluid sprites that have no item model.
 
+The [machine converter](../../scripts/port/machine_models.py) reads each controller's recipe state from its model variants. It assigns a drawing to each fitted face and leaves the casing, rotation and dynamic effects in place. Edit the [front symbols](../../core/src/artwork/resources/controllers.txt) and [other panels](../../core/src/artwork/resources/controller_fittings.txt) to change the illustrations. [ControllerFaces](../../core/src/artwork/java/dev/gtoceum/artwork/ControllerFaces.java) draws each 10×9 design at two texels per cell inside a 32×32 overlay. Editing an existing drawing only requires rebuilding Core.
+
 The [part converter](../../scripts/port/part_art.py) selects the front textures and generates six shared model templates. It preserves GregTech's rotation, dynamic renderers and casing texture slots. The four recessed templates keep their inner quads on the base layer because GregTech projects higher layers onto the outer block face. [PartFaces](../../core/src/artwork/java/dev/gtoceum/artwork/PartFaces.java) dispatches the drawings. [PowerFaces](../../core/src/artwork/java/dev/gtoceum/artwork/PowerFaces.java) shares voltage and current strips between ports.
 
 [ProgressBars](../../core/src/artwork/java/dev/gtoceum/artwork/ProgressBars.java) draws the empty and full states in the upper and lower halves of each sheet. [ProgressBarTextures](../../core/src/main/java/dev/gtoceum/core/common/data/ProgressBarTextures.java) binds them to GregTech's usual recipe widget. The recipe type converter selects the illustration.
 
 The [Gradle artwork task](../../core/gradle/artwork.gradle) runs [Artwork](../../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) and [Effects](../../core/src/artwork/java/dev/gtoceum/artwork/Effects.java) in a separate build source set. `processResources` adds the generated ZIP contents to the mod. A checked-in PNG under `core/src/main/resources/assets/gtoceum_core/textures/` takes precedence at build time. Add the matching `.png.mcmeta` alongside a hand-authored animation. Player resource packs can still override either file.
 
-The current build produces 4,004 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
+The current build produces 6,660 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
 
 [Artwork](../../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) dispatches items to the appropriate drawing class. Unknown item IDs fail generation. Add a drawing to the matching family before introducing a new standalone icon. [MachineFaces](../../core/src/artwork/java/dev/gtoceum/artwork/MachineFaces.java) draws the sided overlays and voltage markings. [IndustrialBlocks](../../core/src/artwork/java/dev/gtoceum/artwork/IndustrialBlocks.java) draws the underlying surfaces. [FluidArt](../../core/src/artwork/java/dev/gtoceum/artwork/FluidArt.java) supplies the still and flowing animations. The cover and armor textures that bypass the model graph are indexed in the Gradle task.
 
@@ -102,7 +118,8 @@ The current build produces 4,004 sprites. Each fluid sheet has 16 frames at two 
 
 Run `./gradlew --offline --max-workers=1 checkArtwork checkEffects` in `core` after publishing the local forks. Neither check starts Minecraft.
 
-- [CheckArtwork](../../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) checks PNG dimensions, duplicate item models, empty sprites, generator ports, glow alignment and animation frames. It checks progress in each interior column of the recipe bar and tests standalone inventory icons, mounted plates, AE faces and assembled machine parts at four 16-pixel sampling offsets. Recessed panels must cover the entire opening. Isotope payloads can share a mask because their material tint is supplied at runtime.
+- [CheckArtwork](../../core/src/artwork/java/dev/gtoceum/artwork/CheckArtwork.java) checks PNG dimensions, duplicate item models, empty sprites, generator ports, glow alignment and animation frames. It checks progress in each interior column of the recipe bar and tests standalone inventory icons, mounted plates, controller faces and masks, AE faces and assembled machine parts at four 16-pixel sampling offsets. Recessed panels must cover the entire opening. Isotope payloads can share a mask because their material tint is supplied at runtime.
+- The [controller tests](../../scripts/tests/test_controller_art.py) check all four model bindings, voltage markings, and the silhouettes of the drawings with the color and frame removed.
 - [CheckEffects](../../core/src/effectCheck/java/dev/gtoceum/core/client/effect/CheckEffects.java) checks the GregTech texture, real mesh output, three fusion orientations, assembly beam tint, surface seams and required vertex attributes in both formats. GPU shader compilation, blending, post-processing and culling still require a live client.
 
 ### Client checks

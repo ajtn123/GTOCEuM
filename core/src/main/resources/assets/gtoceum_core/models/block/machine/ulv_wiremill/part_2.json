@@ -1,11 +1,11 @@
 {
   "parent": "gtceu:block/casings/voltage/ulv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/wiremill/overlay_front_active",
-    "overlay_front_emissive": "gtceu:block/machines/wiremill/overlay_front_active_emissive",
-    "overlay_side": "gtceu:block/machines/wiremill/overlay_side_active",
-    "overlay_side_emissive": "gtceu:block/machines/wiremill/overlay_side_active_emissive",
-    "overlay_top": "gtceu:block/machines/wiremill/overlay_top_active",
-    "overlay_top_emissive": "gtceu:block/machines/wiremill/overlay_top_active_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/ulv_wiremill/overlay_front_waiting",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/ulv_wiremill/overlay_front_waiting_emissive",
+    "overlay_side": "gtoceum_core:block/controllers/ulv_wiremill/overlay_side_waiting",
+    "overlay_side_emissive": "gtoceum_core:block/controllers/ulv_wiremill/overlay_side_waiting_emissive",
+    "overlay_top": "gtoceum_core:block/controllers/ulv_wiremill/overlay_top_waiting",
+    "overlay_top_emissive": "gtoceum_core:block/controllers/ulv_wiremill/overlay_top_waiting_emissive"
   }
 }

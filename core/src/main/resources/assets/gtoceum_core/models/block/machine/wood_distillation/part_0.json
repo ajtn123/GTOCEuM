@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtceu:block/casings/hpca/high_power_casing",
-    "overlay_front": "gtceu:block/multiblock/blast_furnace/overlay_front",
-    "overlay_front_emissive": "gtceu:block/multiblock/blast_furnace/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/wood_distillation/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/wood_distillation/overlay_front_emissive"
   }
 }

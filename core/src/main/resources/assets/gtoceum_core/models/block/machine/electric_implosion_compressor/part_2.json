@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
-    "overlay_front": "gtceu:block/multiblock/implosion_compressor/overlay_front_active",
-    "overlay_front_emissive": "gtceu:block/multiblock/implosion_compressor/overlay_front_active_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/electric_implosion_compressor/overlay_front_waiting",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/electric_implosion_compressor/overlay_front_waiting_emissive"
   }
 }

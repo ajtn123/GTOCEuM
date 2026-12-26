@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtoceum_core:block/casings/inconel_625_casing",
-    "overlay_front": "gtceu:block/multiblock/gcym/large_maceration_tower/overlay_front_active",
-    "overlay_front_emissive": "gtceu:block/multiblock/gcym/large_maceration_tower/overlay_front_active_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/isa_mill/overlay_front_waiting",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/isa_mill/overlay_front_waiting_emissive"
   }
 }

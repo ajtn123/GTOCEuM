@@ -92,6 +92,7 @@ public final class Artwork {
             else if (key.equals("block/basin/laureril_jar_bands")) art.jarBands();
             else if (key.startsWith("block/basin/")) Basins.draw(key.substring(12), art.g);
             else if (key.startsWith("block/parts/")) PartFaces.draw(key.substring(12), art.g);
+            else if (key.startsWith(ControllerFaces.PREFIX)) ControllerFaces.draw(key, art.g);
             else if (key.contains("/overlay_")) MachineFaces.draw(key, art.g);
             else if (key.startsWith("block/cover/")) new Covers(art.g).mounted(key.substring(12));
             else if (key.startsWith("block/ae/")) new NetworkIcons(art.g).face(key.substring(9));

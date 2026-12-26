@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtoceum_core:block/boron_carbide_ceramic_radiation_resistant_mechanical_cube",
-    "overlay_front": "gtceu:block/multiblock/gcym/large_chemical_bath/overlay_front",
-    "overlay_front_emissive": "gtceu:block/multiblock/gcym/large_chemical_bath/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/neutron_irradiation_chamber/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/neutron_irradiation_chamber/overlay_front_emissive"
   }
 }

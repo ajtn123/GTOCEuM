@@ -1,13 +1,13 @@
 {
   "parent": "gtceu:block/casings/voltage/lv",
   "textures": {
-    "overlay_back": "gtceu:block/machines/autoclave/overlay_back",
-    "overlay_back_emissive": "gtceu:block/machines/autoclave/overlay_back_emissive",
-    "overlay_front": "gtceu:block/machines/autoclave/overlay_front",
-    "overlay_front_emissive": "gtceu:block/machines/autoclave/overlay_front_emissive",
-    "overlay_side": "gtceu:block/machines/autoclave/overlay_side",
-    "overlay_side_emissive": "gtceu:block/machines/autoclave/overlay_side_emissive",
-    "overlay_top": "gtceu:block/machines/autoclave/overlay_top",
-    "overlay_top_emissive": "gtceu:block/machines/autoclave/overlay_top_emissive"
+    "overlay_back": "gtoceum_core:block/controllers/pure_daisy/overlay_back",
+    "overlay_back_emissive": "gtoceum_core:block/controllers/pure_daisy/overlay_back_emissive",
+    "overlay_front": "gtoceum_core:block/controllers/pure_daisy/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/pure_daisy/overlay_front_emissive",
+    "overlay_side": "gtoceum_core:block/controllers/pure_daisy/overlay_side",
+    "overlay_side_emissive": "gtoceum_core:block/controllers/pure_daisy/overlay_side_emissive",
+    "overlay_top": "gtoceum_core:block/controllers/pure_daisy/overlay_top",
+    "overlay_top_emissive": "gtoceum_core:block/controllers/pure_daisy/overlay_top_emissive"
   }
 }

@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: MIT
+// Fitted panels inherit the front's alloy and accent. Each drawing follows the key machine/face.
+// The ten columns use the same material symbols as controllers.txt.
+
+// Orbital modules and air intakes
+space_elevator_connector_module/top ...o..o... .==o==o==. .==o==o==. ...o..o... ##=++++=## ...o..o... .==o==o==. .==o==o==. ...o..o...
+space_elevator_connector_module/side .:......:. .:oooooo:. .:------:. .:......:. =:##++##:= .:......:. .:------:. .:oooooo:. .:......:.
+space_station/top .#.====.#. #.=::::=.# .==....==. ::..==..:: ::.=++=.:: ::..==..:: .==....==. #.=::::=.# .#.====.#.
+large_expandable_space_station_core_module/top =..====..= .#..::..#. ..=####=.. =.##..##.= =::#++#::= =.##..##.= ..=####=.. .#..::..#. =..====..=
+space_station_environmental_maintenance_module/top ...====... .==....==. =.##.gg..= =..##g..#= =g..++..g= =#..g##..= =..gg.##.= .==....==. ...====...
+space_station_environmental_maintenance_module/side .=..==..=. .=..==..=. .#.g..g.#. .#.#..#.#. .+.#..#.+. .#.#..#.#. .#.g..g.#. .=..==..=. .=..==..=.
+space_station_environmental_maintenance_module/back .======... .:.==.:.oo .:+##+:.o. .:.==.:.o. .:....:.o. .:.==.:.o. .:b##b:.o. .:.==.:.oo .======...
+space_station_environmental_maintenance_module/bottom ..==..==.. .o::.o::.. .o##..##o. .o..::..o. :=.++++.=: .o..::..o. .o##..##o. ..::o.::o. ..==..==..
+celestial_condenser/top ...bbbb... ..#....#.. .#..oo..#. .#.o++o.#. =.=#++#=.= .#.o++o.#. .#..oo..#. ..#....#.. ...bbbb...
+celestial_condenser/side ..oo..oo.. .:o....o:. .:bb..bb:. .:bb..bb:. .=++==++=. ..:....:.. ..======.. ....oo.... ...oooo...
+celestial_condenser/back ....##.... ...=++=... ..=::::=.. .:=####=:. .:..bb..:. .o..bb..o. .o.====.o. .:o::::o:. ..:oooo:..
+celestial_condenser/bottom .o.====.o. ..=....=.. .:..bb..:. =.b####b.= =.b#++#b.= =.b####b.= .:..bb..:. ..=....=.. .o.====.o.
+large_gas_collector/top ..======.. .=.#....=. =..###...= =....#..#= =##.++.##= =#..#....= =...###..= .=....#.=. ..======..
+large_gas_collector/side .========. .:......:. .=##==##=. .:......:. .=++++++=. .:......:. .=##==##=. .:......:. .========.
+large_gas_collector/back ....==.... .==o::o==. .::....::. .:.#++#.:. .:.#--#.:. .:.#++#.:. .::....::. .==o::o==. ....==....
+large_gas_collector/bottom .==....==. .:=....=:. .:=.++.=:. .:=.##.=:. .:=.##.=:. .:=.##.=:. .:=.++.=:. .:=....=:. .==....==.
+
+// Mining head drives, cable drums and exhausts
+lv_digital_miner/top .===..===. .:::..:::. .:======:. ..:oooo:.. ...:++:... ....##.... ....::.... ....--.... .===..===.
+lv_digital_miner/side .o......o. .o.oooo.o. .o=....=o. .:==##==:. .:+#--#+:. .:==##==:. ..=....=.. ...oooo... .==....==.
+lv_digital_miner/back .========. .::....::. .::oo..::. .:.#+#..:. .:.#-#..:. .::oo..::. .::....::. .========. .o......o.
+mv_digital_miner/top .==.oo.==. .:=.oo.=:. ..======.. ...oooo... ..##++##.. ...####... ....::.... .o..==..o. ==......==
+mv_digital_miner/side .:..oo..:. .o======o. .o:oooo:o. :o=::::=o: :o=++++=o: :o=::::=o: .o:oooo:o. .o======o. .:..oo..:.
+mv_digital_miner/back .===..===. .=:....:=. .=:####:=. .=:+##+:=. .==....==. .=:----:=. .=:####:=. .=:....:=. .===..===.
+hv_digital_miner/top .==.==.==. .oo.oo.oo. ..======.. .:######:. .:##++##:. ..:####:.. .o.:##:.o. .:.::::.:. ==..==..==
+hv_digital_miner/side ..oo==oo.. .o==..==o. o.##..##.o o.#====#.o :=++##++=: o.#====#.o o.##..##.o .o==..==o. ..oo==oo..
+hv_digital_miner/back ..======.. .==....==. .::=oo=::. .::####::. .::++++::. .::####::. .::=oo=::. .==....==. ..======..
+digital_miner/top =.=....=.= o.o....o.o .===..===. .ooo..ooo. .##+..+##. ..##..##.. ..:-..-:.. ...:..:... .==....==.
+digital_miner/side ==.====.== :o..::..o: .o==::==o. .o#....#o. .o+####+o. .o#....#o. .o==::==o. :o..::..o: ==.====.==
+digital_miner/back ==..oo..== .:..oo..:. .:##..##:. .:++..++:. .:##..##:. .:......:. .:==..==:. .:##..##:. .:======:.
+
+// Steam and low voltage machinery
+boiler/top .o..==..o. ..oooooo.. .o#====#o. .o=:..:=o. =o=++++=o= .o=:..:=o. .o#====#o. ..oooooo.. .o..==..o.
+boiler/side ooo....ooo .:......:. .:bb..bb:. .:bb..bb:. .:++oo++:. .:bb..bb:. .:bb..bb:. .:......:. ooo....ooo
+steam_bath/side ....oo.... ..o====o.. .o.:..:.o. .:.#+#..:. .:bbbbbb:. .:bbbbbb:. .:oooooo:. ..:====:.. ...::::...
+large_steam_bath/side .oo....oo. .==....==. .:o....o:. .:o.++.o:. :bb####bb: :bbbbbbbb: :o..oo..o: :========: ..::..::..
+ulv_assembler/top .oo....oo. .:======:. .:=.##.=:. ...o..o... .##.++.##. ...o..o... .:=.##.=:. .:======:. .oo....oo.
+ulv_wiremill/top .o..==..o. oo..==..oo .oo.==.oo. ..oo==oo.. ...o++o... ..oo==oo.. .oo.==.oo. oo..==..oo .o..==..o.
+ulv_wiremill/side .==....==. :==oooo==: :==::::==: :==oooo==: :==+##+==: :==oooo==: :==::::==: :==oooo==: .==....==.
+
+// Petals, mana and Source
+pure_daisy/top ....==.... .==.==.==. .==.##.==. ...#**#... ===*++*=== ...#**#... .==.##.==. .==.==.==. ....==....
+pure_daisy/side .gg....gg. ..gg..gg.. .g..==..g. g..====..g ..+=**=+.. g..====..g .g..==..g. ..gg..gg.. .gg....gg.
+pure_daisy/back ...g..g... .g.g..g.g. .gg.==.gg. ...g++g... ....gg.... .gg.gg.gg. ..gggggg.. ....gg.... .ooo==ooo.
+petal_apothecary/top ..======.. .:bbbbbb:. :b#b..bgb: :bb+#.bgb: :b.bbbb.b: :bg..b*bb: :bggbb*#b: .:bbbbbb:. ..======..
+petal_apothecary/side ...#..#... ...+##+... ..gg..gg.. .g..gg..g. o...oo...o .o.oooo.o. ..oo..oo.. ..gg..gg.. .g......g.
+petal_apothecary/back .==....==. .=#.gg.#=. ..##++##.. ....gg.... ..g.gg.g.. .gggggggg. .:..gg..:. .o..oo..o. ..======..
+mana_pool/side ...=..=... .##....##. .#b.++.b#. ..#bbbb#.. ...####... :::::::::: =.==..==.= .:..==..:. ..======..
+terra_plate/top ..gggggg.. .=bb##bb=. gb.#++#.bg gb#....#bg g#+.==.+#g gb#....#bg gb.#++#.bg .=bb##bb=. ..gggggg..
+terra_plate/side ...*..*... ..gg..gg.. ..g.++.g.. ...g##g... ==..gg..== :bbb==bbb: ::######:: ..======.. ....::....
+enchanting_apparatus/top .*......*. ..##..##.. .#..##..#. .#.#++#.#. ..#*##*#.. .#.#++#.#. .#..##..#. ..##..##.. .*......*.
+imbuement_chamber/side ...o..o... ..oo##oo.. .o.#++#.o. .:.#--#.:. .:.####.:. .o..##..o. ..o.##.o.. ...oooo... ....==....

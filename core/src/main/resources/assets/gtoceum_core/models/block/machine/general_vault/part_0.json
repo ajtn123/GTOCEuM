@@ -2,6 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtceu:block/casings/steam/steel/side",
-    "overlay_front": "gtceu:block/multiblock/multiblock_tank/overlay_front"
+    "overlay_front": "gtoceum_core:block/controllers/general_vault/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/general_vault/overlay_front_emissive"
   }
 }

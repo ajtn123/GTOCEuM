@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "block/polished_andesite",
-    "overlay_front": "gtceu:block/multiblock/implosion_compressor/overlay_front",
-    "overlay_front_emissive": "gtceu:block/multiblock/implosion_compressor/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/pulse_machine_maintenance_pedestal/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/pulse_machine_maintenance_pedestal/overlay_front_emissive"
   }
 }

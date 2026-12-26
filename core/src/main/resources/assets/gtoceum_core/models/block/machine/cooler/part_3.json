@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/casings/voltage/ulv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/fluid_solidifier/overlay_front",
-    "overlay_front_emissive": "gtceu:block/machines/fluid_solidifier/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/cooler/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/cooler/overlay_front_paused_emissive"
   }
 }

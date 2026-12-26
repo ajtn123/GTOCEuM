@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/casings/voltage/ulv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/electric_furnace/overlay_front",
-    "overlay_front_emissive": "gtceu:block/machines/electric_furnace/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/heater/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/heater/overlay_front_emissive"
   }
 }

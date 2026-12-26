@@ -1,9 +1,9 @@
 {
   "parent": "gtceu:block/casings/voltage/ulv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/assembler/overlay_front",
-    "overlay_front_emissive": "gtceu:block/machines/assembler/overlay_front_emissive",
-    "overlay_top": "gtceu:block/machines/assembler/overlay_top",
-    "overlay_top_emissive": "gtceu:block/machines/assembler/overlay_top_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/ulv_assembler/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/ulv_assembler/overlay_front_emissive",
+    "overlay_top": "gtoceum_core:block/controllers/ulv_assembler/overlay_top",
+    "overlay_top_emissive": "gtoceum_core:block/controllers/ulv_assembler/overlay_top_emissive"
   }
 }

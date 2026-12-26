@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtoceum_core:block/casings/sps_casing",
-    "overlay_front": "gtceu:block/multiblock/gcym/large_centrifuge/overlay_front_active",
-    "overlay_front_emissive": "gtceu:block/multiblock/gcym/large_centrifuge/overlay_front_active_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/comprehensive_tombarthite_processing_facility/overlay_front_active",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/comprehensive_tombarthite_processing_facility/overlay_front_active_emissive"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "gtceu:block/casings/voltage/ulv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/lathe/overlay_front"
+    "overlay_front": "gtoceum_core:block/controllers/ulv_lathe/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/ulv_lathe/overlay_front_paused_emissive"
   }
 }

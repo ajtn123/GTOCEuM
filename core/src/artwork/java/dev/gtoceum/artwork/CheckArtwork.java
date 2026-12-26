@@ -21,7 +21,7 @@ public final class CheckArtwork {
         var small = new HashMap<IntBuffer, String>();
         var families = new TreeSet<String>();
         var fluidFrames = new HashSet<IntBuffer>();
-        int icons = 0, layers = 0, masks = 0, animations = 0, parts = 0;
+        int icons = 0, layers = 0, masks = 0, animations = 0, parts = 0, fronts = 0;
         try (var zip = new ZipFile(args[0])) {
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
@@ -53,7 +53,9 @@ public final class CheckArtwork {
                 if (key.startsWith("item/")) icons++;
                 boolean part = key.startsWith("block/parts/");
                 if (part) parts++;
-                if (part || key.startsWith("block/ae/") || key.startsWith("block/cover/")
+                boolean controller = key.startsWith(ControllerFaces.PREFIX);
+                if (controller && key.endsWith("/overlay_front")) fronts++;
+                if (part || controller || key.startsWith("block/ae/") || key.startsWith("block/cover/")
                         || (key.startsWith("item/") && !key.startsWith("item/arcade/") &&
                         !key.startsWith("item/isotopes/") && !key.startsWith("item/effects/")))
                     checkSmall(key, pixels, small);
@@ -94,7 +96,10 @@ public final class CheckArtwork {
             checkProgress(zip, args[1]);
             if (args.length >= 3) checkParts(zip, args[1], Path.of(args[2]));
         }
-        if (icons == 0 || layers == 0 || masks == 0 || parts == 0) throw new IOException("Missing artwork in " + args[0]);
+        if (icons == 0 || layers == 0 || masks == 0 || parts == 0 || fronts == 0)
+            throw new IOException("Missing artwork in " + args[0]);
+        System.out.printf("Checked %d individual controller fronts and their fitted panels at four sampling offsets%n",
+                fronts);
         System.out.printf("Checked %d distinct static sprites, %d item layers, %d machine layers, %d glow masks, " +
                         "%d animations, %d fluid frames, %d part layers, %d progress bars and %d inventory-size samples%n",
                 drawings.size(), icons, layers, masks, animations, fluidFrames.size(), parts, ProgressBars.NAMES.size(),
@@ -199,13 +204,37 @@ public final class CheckArtwork {
     }
 
     private static void checkFaces(ZipFile zip, String family, String resources) throws IOException {
+        boolean controller = family.startsWith(ControllerFaces.PREFIX);
+        String id = controller ? family.substring(ControllerFaces.PREFIX.length(), family.length() - 1) : "";
+        String[] states = controller ? new String[]{"", "_active", "_waiting", "_paused"}
+                : new String[]{"", "_active", "_paused"};
         for (String side : new String[]{"front", "back", "side", "top", "bottom"}) {
-            for (String state : new String[]{"", "_active", "_paused"}) {
+            // A controller has only the auxiliary panels present on its actual casing.
+            if (controller && !side.equals("front") && !ControllerFaces.hasFitting(id, side)) continue;
+            for (String state : states) {
                 for (String glow : new String[]{"", "_emissive"}) {
                     String path = ROOT + family + "overlay_" + side + state + glow + ".png";
                     if (zip.getEntry(path) == null && !Files.isRegularFile(Path.of(resources, path)))
                         throw new IOException("Missing machine layer " + path);
                 }
+            }
+        }
+        if (controller) checkIndicators(zip, family, resources, states);
+    }
+
+    private static void checkIndicators(ZipFile zip, String family, String resources, String[] states) throws IOException {
+        // Compare only the silhouette of the 6 by 6 status light, ignoring its colour and the adjacent meter.
+        var seen = new HashSet<Integer>();
+        for (String state : states) {
+            String key = family + "overlay_front" + state + "_emissive";
+            int[] pixels = read(zip, key, resources, 32, 32);
+            for (int offset = 0; offset < 4; offset++) {
+                int mask = 0;
+                for (int y = 24 + offset / 2; y < 30; y += 2)
+                    for (int x = 20 + offset % 2; x < 26; x += 2)
+                        mask = (mask << 1) | (pixels[y * 32 + x] >>> 31);
+                if (mask == 0 || !seen.add((mask << 2) | offset))
+                    throw new IOException("Indistinct status light at 16 pixels on " + key);
             }
         }
     }

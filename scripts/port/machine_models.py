@@ -21,12 +21,30 @@ OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_
                    'mana_to_source_converter'}
 # Machines with the look of a vanilla block
 VANILLA = {'redstone_timer': 'repeater', 'crafting_station': 'crafting_table'}
+CONTROLLERS = f'{NAMESPACE}:block/controllers/'
+STATUS = {'idle': '', 'working': '_active', 'waiting': '_waiting', 'suspend': '_paused'}
 
 
-def controller_art(machine, model):
-    """Give distinct controllers their own face sets. Voltage tiers keep the same symbols."""
+def controller_states(model):
+    """Look up the state from the variant binding. GT can number the parts in any order."""
+    return {variant['model'].rsplit('/', 1)[-1]: key.removeprefix('recipe_logic_status=')
+            for key, variant in model.get('variants', {}).items() if key.startswith('recipe_logic_status=')}
+
+
+def controller_art(machine, model, state=None):
+    """Keep each shell's casing and fitted panels. Replace stock controller markings in every state."""
     textures = model.get('textures', {})
     front = textures.get('overlay_front', '')
+    if front.startswith(('gtceu:block/', CONTROLLERS)):
+        if state not in STATUS:
+            raise ValueError(f'Missing controller state for {machine}: {state}')
+        for face in ('front', 'side', 'top', 'bottom', 'back'):
+            slot = f'overlay_{face}'
+            if slot in textures:
+                sprite = f'{CONTROLLERS}{machine}/{slot}{STATUS[state]}'
+                textures[slot] = sprite
+                textures[slot + '_emissive'] = sprite + '_emissive'
+        return
     if not front.startswith(f'{NAMESPACE}:block/'):
         return
     folder = front.rsplit('/', 1)[0]
@@ -63,11 +81,14 @@ def copy():
         files += sorted(path.relative_to(root).as_posix() for path in (root / MACHINES / name).rglob('*.json'))
     # Outputs publishes nothing before it has read all files.
     out = Outputs('machine_models')
+    states = {}
     for file in files:
         model = json.loads((root / file).read_text())
         path = PurePosixPath(file)
-        if file.startswith(MACHINES):
-            controller_art(path.parent.name, model)
+        if path.parent == PurePosixPath(MACHINES):
+            states[path.stem] = controller_states(model)
+        elif file.startswith(MACHINES):
+            controller_art(path.parent.name, model, states[path.parent.name].get(path.stem))
             if path.name == 'part_0.json':
                 part_art(path.parent.name, model)
             if path.name == 'part_0.json' and path.parent.name in VANILLA:

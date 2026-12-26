@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtoceum_core:block/reinforced_obsidian",
-    "overlay_front": "gtceu:block/multiblock/implosion_compressor/overlay_front_paused",
-    "overlay_front_emissive": "gtceu:block/multiblock/implosion_compressor/overlay_front_paused_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/void_transporter/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/void_transporter/overlay_front_paused_emissive"
   }
 }

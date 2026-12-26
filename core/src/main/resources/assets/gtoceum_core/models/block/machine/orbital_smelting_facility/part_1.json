@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
-    "overlay_front": "gtceu:block/multiblock/electric_blast_furnace/overlay_front_active",
-    "overlay_front_emissive": "gtceu:block/multiblock/electric_blast_furnace/overlay_front_active_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/orbital_smelting_facility/overlay_front_active",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/orbital_smelting_facility/overlay_front_active_emissive"
   }
 }

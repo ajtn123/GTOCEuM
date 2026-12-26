@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtoceum_core:block/casings/antifreeze_heatproof_machine_casing",
-    "overlay_front": "gtceu:block/multiblock/fusion_reactor/overlay_front",
-    "overlay_front_emissive": "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/bio_oscillation_generator/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/bio_oscillation_generator/overlay_front_paused_emissive"
   }
 }

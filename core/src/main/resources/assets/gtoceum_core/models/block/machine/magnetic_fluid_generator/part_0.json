@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
-    "overlay_front": "gtceu:block/multiblock/generator/extreme_combustion_engine/overlay_front",
-    "overlay_front_emissive": "gtceu:block/multiblock/generator/extreme_combustion_engine/overlay_front_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/magnetic_fluid_generator/overlay_front",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/magnetic_fluid_generator/overlay_front_emissive"
   }
 }

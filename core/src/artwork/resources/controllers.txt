@@ -1,0 +1,317 @@
+// SPDX-License-Identifier: MIT
+// One 10 by 9 pixel drawing per machine, read left to right from the top.
+// Machine ID, frame, accent in RGB, nine rows. The optional frame/tier adds a voltage strip.
+// . glass   + luminous core   # enamel   - shaded enamel   = silver   : steel   o copper   * gold
+// b fluid   g leaf   r flame. A cell is two texels wide, so the figure survives a 16 px item draw.
+
+// Stars, spacetime and gravitational fields
+eye_of_harmony STAR 72dbff ....**.... ..======.. .=.####.=. =.#++.-#.= :.#-..-#.: .=.--#-.=. ..======.. ....**.... ....oo....
+god_forge STAR ff9946 .*..++..*. .o.####.o. ...#++#... ....##.... =========. .:======:: ...:::::.. ....oo.... ..oooooo..
+stellar_forge STAR ffd34c .....+#... .o..+##.o. ..o####o.. .####++##. ..####-... .o.##.-.o. =..#.....= :=......=: .:oooooo:.
+cosmic_celestial_spire_of_convergence STAR 73e7ef ....++.... .=..##..=. ..=+##+=.. ...:##:... o..:##:..o .oo:##:oo. ...=##=... ..==##==.. .===::===.
+dyson_sphere_receiving_station SPACE ffb43b ...o##o... ..o#++#o.. ..o####o.. ...o##o... =..b..b..= .=......=. ..======.. ....::.... ..======..
+solar_storm_aggregation_reactor STAR ff8351 ..o....#.. o...##*..o ..#**-##.. .##*++.-o. *#-+..+##* .o-.++*##. ..##-**#.. o..*##...o ..#....o..
+kerr_newman_homogenizer STAR ce88fc ......###. ...##+...# ..#+...... .#+....oo* oooo**oooo *oo....+#. ......+#.. #...+##... .###......
+gravity_bending_device FIELD a58aff ==......== ..==..==.. .##.==.##. ..##..##.. ...#++#... ..##..##.. .##.==.##. ..==..==.. ==......==
+dimensional_focus_engraving_array FIELD 57e3d1 =..o..o..= .#.:..:.#. ..#.==.#.. ...#::#... ....++.... ...#++#... ..+....+.. .========. ..::::::..
+hyperdimensional_plasma_fusion_core FIELD ff76d0 .##...=... #..#.=.==. #..#=.#..= .##.+#..#= ...=++=... =#..#+.##. =..#.=#..# .==.=.#..# ...=...##.
+magnetic_confinement_dimensionality_shock_device FIELD 68baff ==..##..== oo.#..#.oo :.#+..+#.: :.#.##.#.: o.+#++#+.o :.#.##.#.: :.#+..+#.: oo.#..#.oo ==..##..==
+quantum_force_transformer FIELD 69efe5 ==....##.. :.=..#++#. ..=#..##.. ...=#...:# **..++..** #:...#=... ..##..#=.. .#++#..=.: ..##....==
+phase_change_cube COLD 7be1ff ..====.... .=#---=... =###---=.. =###===:.. =###=.:.#. :=##=..+#. .:===.#++# ...::.#bb# .......##.
+dragon_egg_copier RUNE bd8aff ....++.... .##....##. #--#..#--# #+--##+--# #--#..#--# .##....##. ...o..o... ..==oo==.. ...::::...
+element_copying LAB 75edbd .....==... ....=..=.. .=##....=. .#++#...:. .#++#..##. ..##..#++# .:....#++# ..=..=.##. ...==.....
+the_primordial_reconstructor RUNE e9a0f5 .#...#++#. .+....##.. .....o..*. .=##o..... =..o##==.. =.o.##.=.. .=....=... ..====...+ ...#....#.
+nyarlathoteps_tentacle STAR d891de ..####.... .#+..##... .#.##.#-.= .##..:#-== ....#:#-=. ..==#+#-:. .==..##-:. =..##--... ...--.....
+hand_of_arachne FAB f0bb73 =...##...= .=.#..#.=. ..=....=.. .#.=..=.#. #...++...# .#.o..o.#. ..o....o.. .o.#..#.o. o...##...o
+
+// Reactors, accelerators and particle processing
+uhv_fusion_reactor ATOM/uhv cf7bf5 ...====... .=#....#=. =.+####+.= =.#....#.= o.#.++.#.o =.#....#.= =.+####+.= .=#....#=. ...====...
+uev_fusion_reactor ATOM/uev 629dff ...#++#... .##.==.##. .#.o..o.#. #:o.##.o:# +:=#++#=:+ #:o.##.o:# .#.o..o.#. .##.==.##. ...#++#...
+luv_kuangbiao_one_giant_nuclear_fusion_reactor ATOM/luv ff838e .o..#..o.. .###..###. #...##...# #.##++##.# .##.**.##. #.##++##.# #...##...# .###..###. ..o..#..o.
+fission_reactor ATOM aced6b ....++.... ...####... ..######.. ...:..:... ....++.... .##....##. ###.==.### ###.==.### .#..::..#.
+fast_neutron_breeder_reactor ATOM a1ff91 .==.==.==. .::.::.::. .##.##.##. .+#.#-.+#. .##.#+.##. .#-.##.#-. .::.:+.::. .==.==.==. ...bbbb...
+large_naquadah_reactor ATOM 78eb66 ...####... ..#+..+#.. .##....##. .#.####.#. =o.#++#.o= .#.####.#. .##....##. ..#+..+#.. ...####...
+hyper_reactor ATOM b98cff .#.====.#. #..:..:..# #..#++#..# .#.####.#. ..#....#.. .#.####.#. #..#++#..# #..:..:..# .#.====.#.
+advanced_hyper_reactor ATOM e597ff .#......#. #.o.##.o.# #.o#++#o.# .##....##. ==#*++*#== .##....##. #.o#++#o.# #.o.##.o.# .#......#.
+neutron_activator ATOM 72e4ae ....++.... .....#.... .o..#..oo. ...###.... .###++###. ...###.... .o..#..oo. ...#...... ...++.....
+neutron_irradiation_chamber ATOM 9fe973 .==.==.==. ..:.::.:.. ...#..#... ....++.... ..#....#.. .#..##..#. #..####..# ========== .::::::::.
+neutron_compressor ATOM cca2ff ..==..==.. .o..##..o. :o......o: :=#.++.#=: ==##++##== :=#.++.#=: :o......o: .o..##..o. ..==..==..
+neutron_forging_anvil MILL a295fe ...++..... .....#..#. .=.#...++: .::.=..#.. ....++.... ========== .:======:. ...::::... ..======..
+lhc FIELD 72c5fc ...====... .==....==. =..####..= =.#....#.= +##....##+ =.#....#.= =..####..= .==....==. ...====...
+super_particle_collider FIELD 8ff4eb .=......=. =.#....#.= =..#..#..= =..#++#..= +##.**.##+ =..#++#..= =..#..#..= =.#....#.= .=......=.
+decay_hastener ATOM c8e061 .========. .:.####.:. ..:.##.:.. ...:..:... ....++.... ...:..:... ..:.#..:.. .:.####.:. .========.
+particle_stream_matrix_filling_machine FIELD 8eeccc +..+..+..+ .##.##.##. ..:....:.. ...:##:... ....##.... .===++===. .:#.#..#:. .:.#..#.:. .:======:.
+plasma_centrifuge FIELD ff72bc ..###..##. .#--...++# #.+..#...# #...##-... ..-#++#-.. ...-##...# #...#..+.# #++...--#. .##..###..
+plasma_extraction FIELD fe8953 ....+..... ...#.+.... ..#++##... ..-####... =..---...= :=......=: .========. ....oo.... ....##....
+plasma_condenser COLD ff8f67 .+..#..+.. ..#.+.#... .:.#.#..:. .:..##..:. .========. ...:##:... ....+#.... ....##.... ..bbbbbb..
+entropy_flux_engine POWER 9ef9b8 +.o....o.+ .#.#..#.#. ..#..#.#.. :o..##..o: :o.#++#.o: :o..##..o: ..#..#.#.. .#.#..#.#. +.o....o.+
+superconducting_magnetic_presser FIELD 6accff .o......o. .o..##..o. .o..++..o. ..oooooo.. ...####... ...=++=... =..====..= :#......#: .########.
+energy_injector POWER 65ecfc ===......+ .==....+#. ..==..+#.. ...==+#... oo..++..oo ...+#==... ..+#..==.. .+#....==. +......===
+sps_crafting FAB c89ffc ...====... ...:oo:... ...:##:... .=..++..=. .:.#..#.:. ....##.... .o..++..o. .========. ..::::::..
+advanced_sps_crafting FAB fe84d2 .===..===. ..oo..oo.. .#++..++#. ..##..##.. .:..##..:. ..#.++.#.. o..####..o ========== .::::::::.
+
+// Power conversion, turbines, ME power and solar collection
+me_energy_substation POWER bda1ff .===..===. .:o:..:o:. .:#:..:#:. .:+:##:+:. .:#:++:#:. .:#:##:#:. .:o:..:o:. .===..===. ....##....
+wireless_dimension_repeater DATA ae89f9 ========== =........= :....+#..: :...##...: :..+###+.: :....#...: :...#....: .========. ...::::...
+wireless_charger POWER 81e6ff ...####... .##....##. #..####..# ..#....#.. ....++.... ..======.. ..=##=-=.. ..=#++#=.. ..::::::..
+energetic_photovoltaic_power_station POWER f59148 ..*.*..... ...++..*.. .*.##..... .....*.... ..=======. .#b:#b:#b: .========= #b:#b:#b:. ....::....
+pulsating_photovoltaic_power_station POWER 7cdfae ...*..*... ..*.++.*.. ....##.... ..*....*.. .========. .b##::##b. =========: b##::##b-. ..::..::..
+vibrant_photovoltaic_power_station POWER d1ed5a .*.****.*. ..*#++#*.. *..####..* ..*....*.. ========== ##:b..b:## ==:=..=:== ##:b..b:## ::..::..::
+energetic_photovoltaic_sail_controller SPACE ff9f51 .....*.... ....*#...+ ...*##.... ..*#b#.... .*#bb#.... *####*.... ....oo===: ...o...... .**.......
+pulsating_photovoltaic_sail_controller SPACE 74e0ba ....**...+ ...*#b*... ..*#bb#*.. .*####b#*. *###**###* .o..::..o. ..o.::.o.. ...=##=... ....++....
+vibrant_photovoltaic_sail_controller SPACE c7ea65 .**....**. .#b*..*b#. .b##**##b. ..**++**.. ..**##**.. .b##**##b. .#b*..*b#. .**.==.**. ...=.+=...
+large_arc_generator POWER 70bffa ....++.... ..+#..#+.. .+#....#+. :=....=..: oo=.+#.=oo oo=##..=oo :=....=..: .:......:. ..::::::..
+magnetic_fluid_generator FIELD 58f5ca ....##.... ...#++#... =..#b##..= =...##...= #........r #...++...r ##......rr .##====rr. ..::::::..
+chemical_energy_devourer KILN ff7f36 ..b...#.*. ....##.... .b.##+..r. ..#++#.#.. .##++####. .r#####-r. ..rr--rr.. oo======oo ::o....o::
+large_semi_fluid_generator POWER 57c9b1 ...o..o... ...o##o... ...+#-.... ..+##--... ..####-... .:.---.o=. .:....oo=. :======o=: ....::....
+gas_mega_turbine POWER 65edb3 ....##===. ..#.#--... .##.#..... =##.++..## .--+==+--. ##..++.-#= .....#.-#. ...--#.#.. .===##....
+steam_mega_turbine STEAM 87d6f1 ..b...b... .b...b.... ..b...b... ...==o#... .==.:#o... .o#o++o#o. ...o#:.==. ...#o==... ....::....
+supercritical_steam_turbine STEAM 55e4ee .#..##..#. ..b.##.b.. ..o.oo.o.. ..oo++oo.. =---++---= ..o#oo#o.. .o##..##o. .o......o. ...====...
+supercritical_mega_steam_turbine STEAM 6fc9fb +...==...+ .##.oo.##. .o##..##o. ..-#++#-.. =oo+==+oo= ..-#++#-.. .o##..##o. .##.oo.##. +...==...+
+rocket_large_turbine POWER ff935d ....==.... ...====... ..:=++=:.. ..::##::.. .:..##..:. ...o==o... ..o####o.. ...r++r... ....rr....
+rocket_mega_turbine POWER ff6558 .==....==. .:==..==:. .:+####+:. .=:====:=. ::o.oo.o:: .oo.oo.oo. .##.##.##. .+#.++.#+. ..r.rr.r..
+thermal_power_pump KILN ff985a ...====... .==.##.==. .:..++..:. .:..##..:. :====:...: .:..::.... .#.o..o.#. .r..##..r. .#..rr..#.
+heat_exchanger TANK fc8150 rrrr..bbbb ...r..b... ==.r..b.== :+:r..b:+: :.:r..b:.: ==.r..b.== ...r..b... bbbb..rrrr ...=..=...
+large_steam_solar_boiler STEAM ffca52 ..*..*.... ...++...b. .*.##.*b.. ...**...b. .========. .o......o. .o#bbbb#o. .o======o. ...oooo...
+large_steam_storage_tank STEAM 80d6fd ....oo.... ..======.. .o...#..o. .o..+#..o. .o.#--..o. .o..##..o. .o=bbbb=o. ..======.. ..o....o..
+
+// Spaceflight and orbital industry
+space_elevator SPACE 70e3ff ...****... ....==.... ....::.... ...=##=... ...=++=... ...=##=... ....::.... ..o.==.o.. :========:
+road_of_heaven STAR ffc464 ....++.... ..**++**.. .:..##..:. .:.====.:. .:.#++#.:. .:.====.:. .:..##..:. oo.####.oo ..==::==..
+space_elevator_connector_module SPACE/hv 63cefc .==.##.==. ..:.##.:.. .========= .o.:++:.o. .o.:##:.o. .========= ..:.##.:.. .==.##.==. ....##....
+space_station SPACE/hv 72acff ....==.... ...====... ##.:..:.## bb.=++=.bb ##==##==## bb.=++=.bb ##.:..:.## ....==.... ....::....
+large_expandable_space_station_core_module SPACE/hv 97e6ff =...##...= .==.##.==. ..======.. ..=.++.=.. ##=+::+=## ..=.++.=.. ..======.. .==.##.==. =...##...=
+space_station_extension_module SPACE/hv 7fc6ff .##....##. .:==..==:. .:.:..:.:. .:.=++=.:. ===####=== .:.=++=.:. .:.:..:.:. .:==..==:. .##....##.
+space_station_observation_deck_module SPACE/hv 60dfe8 ...====... ..=#++#=.. .=+#..-#=. .:##*..#:. .:b---bb:. .:bbbbbb:. ====::==== ..==::==.. ....oo....
+space_station_environmental_maintenance_module SPACE/hv 7be4b1 .==....==. .::.bb.::. .#:.#b.:#. .#:.+#.:#. .#:.##.:#. .#:....:#. .::.gg.::. .==g..g==. ...=..=...
+space_probe_surface_reception SPACE ebad70 ....++..*. ..##...... .=..#.=... ..=..#.=.. ...=..#.=. ....=..=.o .....==..o ....::oo.. .========.
+satellite_control_center DATA 5dcfff .....##.++ ..*..==.## .:=#=.##.. :.#++#.=*. ..=##==:.. ##...=.... ==....o... ...o..:... ...:===...
+space_drone_dock SPACE 66e3ed ===....=== .:......:. .o======o. ...:#-:... ....++.... ..:....:.. =.:....:.= :========: .::....::.
+rocket_assembler FAB ff9558 ....==.... ...====... ...=##=... ==.=++=.== .o.=##=.o. ...=::=... ..==##==.. ..=.rr.=.. .:..++..:.
+dyson_sphere_launch_silo SPACE ffc955 ..*....*.. .*.#++#.*. ..*.##.*.. .:..==..:. .:.=##=.:. .:.=##=.:. .:.o..o.:. .:.r++r.:. ==......==
+planetary_gas_collector SPACE 65eddd ...o==o... ....::.... ....++.... .#..bb..#. .#b....b#. ..#bbbb#.. ...####... .===::===. =:######:=
+planet_core_drilling MINE ff9b54 ...=oo=... ...=##=... ..======.. ....##.... .oo.:+.oo. o..:#+:..o .##.::.-#. .r##..##r. ..rrrrrr..
+mega_se_mining SPACE ffc46b .**....**. ...=++=... ..==::==.. ....##.... ...:##:... ....:#.... .o...:..o. ===....=== ##=oooo=##
+mega_se_assembler SPACE 54dadd .o..==..o. .o.:++:.o. .o..##..o. .:..##..:. ..=....=.. ....==.... ..:====:.. ..o:==:o.. ==========
+mega_se_assembly_line SPACE efbd65 ....**.... .==.++.==. .::.##.::. .o..##..o. .o..==..o. ..=....=.. ##..##..## ========== .o..oo..o.
+space_3d_printer SPACE 5fd3fe *..====..* ....::.... .o..++..o. .o...#..o. .o..==..o. .o..##..o. .o.=##=.o. .o=----=o. .========.
+orbital_smelting_facility SPACE ff7957 .o.#++#.o. ..o....o.. ...oooo... ..o....o.. #..r..r..# :.#r##r#.: :#++++++#: .:######:. ..::::::..
+orbital_fine_materials_factory SPACE efb280 .#..==..#. .o..++..o. ..#....#.. .*.o..o.*. ....##.... ..o#++#o.. ...=##=... ..======.. ==......==
+orbital_nanoprecision_processing_chamber SPACE 92e6ed ..======.. ...:++:... .==.##.==. .:..++..:. ..*.##.*.. .#.=..=.#. #.=.##.=.# .#.=..=.#. .========.
+space_bio_research_module SPACE 82da82 *..####..* ..#.++.#.. .#..gg..#. .#.g.g..#. .#...gg.#. .#..gg..#. .#...#..#. ..======.. oo......oo
+celestial_condenser SPACE/hv 77cffa .*.#..#.*. ..#..+.#.. ....++.... :=......=: .:======:. ...:##:... ....#-.... ....bb.... ...bbbb...
+
+// Mining, ore treatment and drilling
+lv_digital_miner MINE/lv b2d9e8 =:......:= ...====... ..=.o:==.. ...o..:=.. ..o....=.. .o.......# o......+## ..:...:##- ==....:::-
+mv_digital_miner MINE/mv ff9659 :.======.: .==.o.===. ...o....=. ..o..+#... .o..#++#.. o....##... ...:#..:#. .:#--.:#-- :--..:--..
+hv_digital_miner MINE/hv ffd564 =.:.#..:.= ...####... ..#+==##.. =.=oo..#.= .o.o....#. .:o..+.#.. .o..###-.. o..#-..##. ==....--==
+digital_miner MINE 74f0db =..####..= .##.oo.##. =..o..o..= ..o.++.o.. .o.#++#.o. ..=.##.=.. .o......o. ##..oo..## --##..##--
+void_miner MINE b597ff ..======.. ...:##:... =...##...= .:..+#..:. ..#.::.#.. .#..##..#. :..#++#..: .#..##..#. ..#....#..
+large_void_miner MINE e68bfa .==.==.==. .oo.oo.oo. .##.##.##. ..-.++.-.. .#......#. #.##..##.# #-..++..-# .#-.##.-#. ..######..
+infinity_fluid_drilling_rig MINE 6fe9f3 ==..##..== .o.:++:.o. ..:.##.:.. .##.:#b##. #..#.##..# #...##...# .##.++.##. ....bb.... bbb....bbb
+advanced_infinite_driller MINE b887fe ..==..==.. ..oo..oo.. ..##..##.. ..-+..+-.. ##..##..## #.-#++#-.# ##..##..## ..#....#.. oo.-..-.oo
+void_fluid_drilling_rig MINE 508ff7 ....::.... ===####=== ...:##:... ....+#.... .#..--..#. b.#....#.b .b.####.b. ..b.++.b.. .bbbbbbbb.
+integrated_ore_processor MINE e39846 .==....... =##=..ooo. =--=..+.#. .==..#++#. ....ooo... =.=:..#### :=:.=.#--# .::..:#### ...:....-.
+advanced_integrated_ore_processor MINE ffd35f .##....##. #+-#..#-+# .##....##. .oo....oo. ..==++==.. ....::.... .#..==..#. :+:.==.:+: ===....===
+ore_extraction_module MINE cfac78 ...:##:... ..o+##+o.. .o:----:o. ..::::::.. ..=....=.. ..:....:.. ...:..:... ....++.... .##.==.##.
+isa_mill MILL d1a566 ...==o=... ....::.... .===::===. .:o=::=#:. .:==##==:. .:#o++o#:. .:o====o:. .:#o##o#:. ..::::::..
+large_crusher MILL ec9251 =.==..==.= o.oo..oo.o .==:..:==. .::#++#::. ....##.... #.==..==.# .#-....-#. --#=oo=#-- ==========
+large_rock_crusher MINE eba949 .==....==. :oo:..:oo: =.==##==.= .:#+##+#:. ..:####:.. ....::.... .#......#. --..##..-- ==.====.==
+mantle_crusher MINE ef654b =..====..= .o.#++#.o. .#o.##.o#. ##.o..o.## .==.##.==. ....rr.... ..######.. .##rrrr##. rr#++++#rr
+industrial_flotation_cell TANK 59dcc8 .o..==..o. .:b.::..:. .:..::.+:. .:bb::bb:. .:=#++#=:. .:#-##-#:. .:o....o:. .:oooooo:. ..======..
+giant_flotation_tank TANK 60bfec .+..o..+.. :.b.:.b..: :.#.:.b#.: :bb.#..bb: :#+#++#+#: :#--##--#: :o.b..b.o: :oo....oo: :=oooooo=:
+rare_earth_centrifugal MILL f6cb78 ..##.oo... .#..#..#.. ..#.:.#... ...#++:... ==.:++:.== ...:oo#... ..#.:.o#.. .#..#..o#. ..oo.##...
+comprehensive_tombarthite_processing_facility MILL e69776 .g..**..b. ggg.**.bbb .g..**..b. ..=....=.. ...:++:... ....##.... .========. .o..==..o. ooo.==.ooo
+resource_collection_module MINE 6ddeb0 ##..**..bb #-..**..bb .#..+...b. .o..##..o. ..o.##.o.. ...o++o... ..======.. ..:####:.. ..::::::..
+recycler MILL 7fdf82 ...###.... ..##.+#... .##..###.. .....---.. .##.....## ####....-# -#...#..## .#...+###. ..##.#....
+
+// Water purification, heat and cooling
+water_purification_plant WATER 54caff ....++.... ...+###... ..+#bb##.. .+#bb###-. .#b##++#-. .-####---. ...----... bb......bb ..bbbbbb..
+clarifier_purification_unit WATER 54d9fa ....##.... .:.#++#.:. .:.#bb#.:. .:..##..:. .:bbbbbb:. .:......:. .:o..oo.:. ..=oooo=.. ...====...
+ozonation_purification_unit WATER 5d8fff ....##.... ...#++#... ....##.... ...:..:... .##....##. #++#..#++# .##....##. bbb....bbb ...bbbb...
+flocculation_purification_unit WATER 50d4cc .o...o..o. ...o...o.. .:..++..:. .:.#..#.:. .:bbbbbb:. ..#o..o#.. ..oo##oo.. ...oooo... ..======..
+ph_neutralization_purification_unit WATER 83eabd ..r....b.. .rrr..bbb. ..r....... .====.===. .:rr...b:. .:rr++bb:. .:######:. .:------:. ..======..
+extreme_temperature_fluctuation_purification_unit WATER 9ad7ff ..r.=..b.. .rrr=.bbb. r*r.=..b.. .r..=..##. .:..++..:. .##.=..r.. ..b.=.r*r. .bbb=.rrr. ..b.=..r..
+high_energy_laser_purification_unit WATER ff7381 ==......== :o=....=o: ..#....#.. ...#..#... ....++.... :.bb##bb.: :bb.##.bb: .:..##..:. ..======..
+residual_decontaminant_degasser_purification_unit WATER 60c3ed ..o...o... ....#...+. ...#.#.... .:..+.o.:. .:...#..:. .:bb..bb:. .:bbbbbb:. .:------:. ..======..
+absolute_baryonic_perfection_purification_unit WATER 8cf7ef ...:++:... ..:.##.:.. .:.#..#.:. :.#+..+#.: :.#.##.#.: :.#+..+#.: .:.#++#.:. ..:.##.:.. ...====...
+cooler COLD/ulv 58b6f9 ....##.... ...#++#... ..#+bb##.. ..#bbb-#.. ...####... ....oo.... .========. ..b.b.b... .bbbbbbbb.
+advanced_cooler COLD/mv 60edd9 .=..##..=. ..#.++.#.. ...####... ..#....#.. =###++###= ..#....#.. ...####... ..#.++.#.. .=..##..=.
+cold_ice_freezer COLD a1e5fe ....++.... .#..##..#. ..#.##.#.. ...####... b###++###b ...####... ..#.##.#.. .#..##..#. ....++....
+compound_extreme_cooling_unit COLD 9fbcff .#..==..#. ###.==.### .#.::::.#. .b.#++#.b. =.++##++.= .b.#++#.b. .#.::::.#. ###.==.### .#..==..#.
+heater KILN/ulv fa8743 ..#...#... .+#..+#... .#...#..#. ..#...#.+. ..+...+... ========== :ooo..ooo: .:oooooo:. ..::::::..
+electric_heater POWER/lv feb448 ....+##... ...+##.... ..+###--.. .....+#... ....+#.... ...+#..... oooooooooo :o::oo::o: .::::::::.
+boiler STEAM/ulv 82e0ff ...b..b... ..b..b.... .o..oo..o. .:======:. .:bbbbbb:. .:#++++#:. .:======:. ..r.rr.r.. .r*r**r*r.
+atomizing_condenser COLD 79cff4 b...#...b. ..#.b.#... +...##...+ .:b.++.b:. ..=....=.. ...====... ....##.... ...#++#... ....##....
+vacuum_drying_furnace KILN ff9056 ...o==o... ....::.... .=......=. :..#..#..: :..+.#+..: :.r#r##r.: .:======:. ..#....#.. ..:oooo:..
+mega_vacuum_drying_furnace KILN ffba5c ..o====o.. ...:..:... .o.#..#.o. .:.+..+.:. .:.#rr#.:. .:======:. .:.####.:. .:======:. oooooooooo
+liquefaction_furnace KILN ff9351 ..====.... ..:##:.... ..::::.o.. .o....o=.. .o####:#.. .:++++:.#. ..::::..+. .......### ......:rr:
+evaporation_plant TANK 64dcd7 ...+..+... ..#..#..#. ...#..#..+ =...#....= :........: :########: :bbbbbbbb: .:oooooo:. ..======..
+large_gas_collector TANK 8adfad .##....##. +.##..##.+ .b......b. .:#....#:. ..:####:.. ...:++:... ...:##:... ...oooo... ..======..
+
+// Steam workshops, first electric machines and industrial furnaces
+steam_bath STEAM 62bee8 ....oo.... ...o..o... ....bb.... ..:..+..:. .o=####=o. .o=bbbb=o. .o======o. ..:oooo:.. ....::....
+large_steam_bath STEAM 6adde7 .oo....oo. .::....::. .#......#. ..b.++.b.. o...==...o :=##==##=: :bbbbbbbb: .:oooooo:. ..======..
+steam_piston_hammer STEAM d6a060 ..======.. ...oooo... ...oooo... ..======.. ..::::::.. .....+.... =..#++#..= :========: ..::::::..
+large_steam_forge_hammer STEAM f3ae4f .oo.==.oo. .oo.==.oo. .========. .:======:. ...+..+... ##*.##.*## .========. ...:oo:... ..======..
+steam_crusher STEAM e5af69 .==....==. .oo.##.oo. .o=.+#.=o. =o=....=o= .:==##==:. ...::::... .o..--..o. ..-....-.. .========.
+large_steam_crusher STEAM f5bf5c o..====..o o..#++#..o o...--...o ==.o..o.== :o=....=o: .o==..==o. ...:#-:... ..#....#.. oooooooooo
+large_steam_macerator STEAM e59056 .ooo..ooo. o:==oo==:o o:#=..=#:o o:++..++:o .::::::::. .o..##..o. ...#..#... .-..--..-. ==========
+steam_foundry STEAM f08b40 .b...b..=. ..b....==. .====.o==. .:###o==:. .:#++##.:. .:####.o:. ..:---:o.. ...ooo..+. ...:::..#.
+large_steam_furnace STEAM fc8358 .==oooo==. .o.====.o. .o.=..=.o. .o...#..o. .o.##+#.o. .o.r++r.o. .o######o. .========. ..o....o..
+ulv_assembler FAB/ulv afecae ==......== o=......=o .==....==. ..o.++.o.. ..::##::.. ....==.... .#:====:#. .#===:==#. ==========
+ulv_chemical_reactor LAB/ulv 79e6bb ...====... ....::.... ....::.... ...:..:... ..:.+..:.. .=.#+##.=. =.###bb#.= :bbbbbbb-: .:======:.
+ulv_fluid_solidifier COLD/ulv 74cfe9 ..o==o.... ....::.... ....++.... ....b..... ..=.##.=.. ..=####=.. ..=#--#=.. ..=####=.. .========.
+ulv_lathe MILL/ulv e8b06a .......... ....==.... ....oo.... =..=++=..= :oo####oo: =..=--=..= ....::.... ...o==o... ==========
+ulv_packer VAULT/ulv fab964 ....++.... ..#....#.. .#======#. .o..oo..o. .o..**..o. .o..oo..o. .o......o. .oooooooo. ..::::::..
+ulv_wiremill MILL/ulv ffa352 =....====. :o..oo..o: :o.o.###o: .oo.o.#-o. ...o.#+#o. ooo.o.#-o. .:.o.###o: ..:.oo..o: .....====.
+leap_forward_one_blast_furnace KILN ec9c52 .oooo..... .o..o..bb. .o..ooooo. .o.##...o. .o.++#..o. .o####..o. .o----..o. .oooooooo. :=:=:=:=:=
+blaze_blast_furnace KILN ffc139 .#..rr..#. o..#++#..o .r#####r.. .#.--.--#. o.##rr##.o ..#++++#.. o..####..o .r..oo..r. :=oooooo=:
+large_coke_oven KILN cd8855 ..oooooo.. .o======o. o=..==..=o o:.:==:.:o o:.::::.:o o:##++##:o o:--rr--:o .o======o. ..o....o..
+wood_distillation KILN d5a066 ooo.====== .oo.:....: .o.o:..#.: ..o.o.#+.: .:.oo..#.: .:...o..o: .:======o. ...rr...#. ..====..-.
+large_pyrolyse_oven KILN f5844e ..oo..oo.. ..oo..oo.. .:======:. .:oooooo:. .:----:::. .:oo++oo:. .:======:. .#r#rr#r#. .========.
+lava_furnace KILN ff6636 ......##.. .##...+#.. .+#...##.. .####.#+.. ..#rr##+.. :#++###r#: :r###++rr: :=====::=: .::::::::.
+reaction_furnace KILN fe9c55 .##....##. .+##..##+. ..r#..#r.. =...++...= :..####..: :.o#++#o.: .:oooooo:. .========. ...#..#...
+sintering_furnace KILN f49263 ...r..r... ..r..r..r. .#..+#..#. .#..##..#. .......... .oo.oo.oo. .==.==.==. ========== .o..oo..o.
+giant_sintering_array KILN ee935f .#..#..#.. .+..+..+.. .o..o..o.. .==.==.==. ==.==.==.= .......... oooooooooo ========== .o.oooo.o.
+super_blast_smelter KILN ed6660 .#..r..#.. .#..#..##. .+##+#.#+. #+##++##+# r##++++##r =.r####r.= :=.rrrr.=: .:======:. ...:oo:...
+high_temperature_reaction_hub KILN ff8661 ==.o..o.== .=#...r#=. ..#r##r#.. oo#r++r#oo ..r++++r.. oo#r++r#oo ..#r##r#.. .=#r...#=. ==.o..o.==
+star_ultimate_material_forge_factory STAR ffa74f .*.o..o.*. ....++.... ..##++##.. .##+**+##. ..##++##.. ....##.... ========== .::oooo::. ...====...
+
+// Chemical processing, deposition and electrochemistry
+chemical_plant TANK 77d995 .==...oo.. .::..o..o. .::==o..o. :=#:.o..:. :.+:.#..:. :##:=+==:. :--:.#..:. ====.###:. ....====:.
+chemical_complex TANK 80edba .==.oo.==. .::o..o::. .##....##. .:==++==:. #::....::# +::o..o::+ #::o##o::# .=======:. ..::..::..
+petrochemical_plant TANK edb953 ..====..o. ..:.o:..o. ..:o::==o. =.:..:..:. :.#oo:.##. :.+..:.+#. :.###:.--. o.====.==. oo....o..o
+fuel_refining_complex TANK e68c42 ...##..oo. ..+###..o. ..####..o. ...--...:. .o..====== .o.:....:. .o.:.##.:. .==:.++.:. ...:====:.
+compound_distillation_fractionator TANK 59dacd .oo====... .o.:..:... ..:=##:=o. ..:...:... .o:=##=:.. ..:..+:... ..:=##:=o. ..:...:... ..=oooo=..
+desulfurizer TANK f5dd4a .##....##. #++#..#++# .##....##. ========== .:......:. .:#....#:. .:..##..:. .:======:. .o......o.
+large_cracker TANK ffbb5c ....oo.... .o==..==o. .o:....:o. ..:====:.. .o:....:o. .o==..==o. ....++.... ..#r..r#.. ooo====ooo
+cracker_hub POWER f3a652 ..oo..oo.. .o......o. .o.=##=.o. ===#++#=== ..:#--#:.. ===#++#=== .o.=##=.o. .o......o. ..oo..oo..
+polymerization_reactor TANK abddf1 .##...##.. #++#.#--#. .##===##.. .....:.... ..##===##. .#--#.#++# ..##...##. :........: .========.
+polymer_twisting_module MILL b38cf6 .##....==. ..##..==.. ...##==... ....++.... ...==##... ..==..##.. .==....##. ..==..##.. ...oooo...
+chemical_vapor_deposition TANK eba65a ...oooo... ..o....o.. .o..##..o. o..#++#..o .#..##..#. ..#....#.. .#.#..#.#. ========== .::::::::.
+physical_vapor_deposition FIELD 89ccfe .========. .o======o. ..+....+.. ..#....#.. ...#..#... :..####..: .:#....#:. ..o=##=o.. ...oooo...
+integrated_vapor_deposition_system TANK e298f9 ========== .#..##..#. .:..++..:. .=......=. ..======.. ..#.##.#.. .o......o. ========== :..oooo..:
+crystallization_chamber TANK 78deeb ....++.... ...+###... ..#+###-.. ..+####-.. ..###---.. :..----..: :bb.##.bb: :bbbbbbbb: .:======:.
+large_crystallization_chamber TANK 699deb ....##.... ...+###... .#.#++-.#. #+##-###++ --##-###-- .-##-##--. ::bb--bb:: .:bbbbbb:. ..======..
+electroplating_bath TANK ffba60 ..oo..oo.. .o..==..o. .:.#++#.:. .:.#--#.:. :#bbbbbb#: :#booobb#: :#.oooo.#: .:bbbbbb:. ..======..
+giant_electrochemical_workstation POWER 68d8ef .oo....oo. .::....::. .#:.++.o:. :#:=##=o:: b#b.##.obb b#b.++.obb :#:=##=o:: .##....oo. .========.
+pigment_mixer TANK c590ff .rr.**.bb. ..r.**.b.. ....::.... .#..::..#. .:==++==:. .:######:. .:#----#:. ..======.. ....::....
+dissolving_tank TANK 68dfb0 ..oo...... ..o#..##.. ...#..+#.. =......#.= :bbb..bbb: :b.:##:.b: :.##..##.: .:------:. ..======..
+dissolution_core TANK 9ade75 .o======o. .:..==..:. .:.:++:.:. ..:####:.. ..#....#.. .#..#...#. .b.#.##.b. :bbbbbbbb: .========.
+digestion_tank TANK ceac6e ...======. ...:...o:. .o.::...:. ooo.:..b:. .o.:==++:. ....:bbb:. :bbbbbbbb: .:oooooo:. ..======..
+gas_compressor MILL 8ce9d5 .==....==. .oo....oo. =:..#...:= .:=#+##=:. ..=+##+=.. .:=##+#=:. =:...#..:= .oo....oo. .==....==.
+mega_brewer TANK e69755 .o..oo..o. .:.o..o.:. .:..++..:. :=#....#=: :.##**##.: :###oo###: .:------:. ..oooooo.. ...=..=...
+
+// ME storage, research and computation
+drawer_storage VAULT c68a56 .========. .oo====oo. .oo.++.oo. .========. .......... .========. .oo====oo. .oo.++.oo. .::::::::.
+item_vault VAULT ffb347 ..======.. .=oooooo=. .=o.==.o=. .=o#++#o=. .=o####o=. .=o----o=. .=oooooo=. ..======.. .::....::.
+fluid_vault VAULT 5cbcf8 .========. .=..##..=. .=.#++#.=. .=.+#b#.=. .=.#bb#.=. .=..##..=. .=bbbbbb=. .========. .::....::.
+general_vault VAULT c195ff ========== =.##..bb.= =.+#..+b.= =...==...= ::==++==:: =...==...= =.oo..gg.= =.oo..gg.= ==========
+gemini_containment_system VAULT 8ebcfc ...#...... ..#++++..= ...#..=..: ooo....ooo o=o.##.o=o ooo....ooo :..=..#... =..++++#.. ......#...
+void_transporter FIELD b88afa .####..... #+..##.... #....#..== ##..===##: .#+.==.++# :##===..## ==..#....# ....##..+# .....####.
+data_center DATA 76e1e6 ========== =.#.##.++= .::::::::. =.#.##.+-= .::::::::. =.#.##.++= ========== ....oo.... ..======..
+supercomputing_center DATA 5be4cb .#.#..#.#. .========. #:..##..:# .=.#++#.=. #=.####.=# .=.#--#.=. #:..##..:# .========. .#.#..#.#.
+analysis_and_research_center DATA 83acff ..=====... .=.##..=.. =.#++#..=. =..##...=. .=....==.. ..====oo.. ......:oo. .......:oo .###....:.
+data_form_testing_plant DATA b687f9 ...##...=. ..+###.=:= .#++--#:=. .#---##=:o ..#-##..oo ...##....o .==..==..: .##..##... .--..--...
+dataunit_scanning_station DATA 60dd97 ==......== =..####..= ..#++++#.. ..#----#.. ++++++++++ ..######.. ..:oooo:.. =........= ==......==
+intelligent_scanning_management_platform DATA 62c8fc .#...==... .+.=++++=. .#..:==:.. .#..####.. .#..----.. .#.==..==. .+======== .#..::::.. .#..#..#..
+laser_computation_testing_platform DATA ff7e99 ==......== .o=....=o. ..#....#.. ...#..#... ....++.... .===##===. .:##==##:. .:..==..:. .o.o..o.o.
+thermodynamic_analysis_platform DATA ff915c ..==...... .=##=...#. .=--=..#+# .=##=.#..# .=++=.#... .#++#.#... #+++#.#... .###..==== .:::......
+engineered_data_module DATA 66d7ed ==....==== =.####...= =.#++#oo.= =.#--#...= =.####oo.= =......:.= ========== .#.#..#.#. .o.o..o.o.
+virtual_coin_miner DATA f8c258 ..######.. .#******#. #*..++..*# #*.+##+.*# #*.+..+.*# #*.+##+.*# #*..++..*# .#******#. ..######..
+uhv_parallel_hatch DATA/uhv e286fc .++....++. .##....##. .#-....#-. .::....::. .========. ....##.... ....##.... ....++.... ....##....
+uev_parallel_hatch DATA/uev 649cff ++..++..++ ##..##..## #-..#-..#- ::..::..:: ========== ....##.... ....##.... ....++.... ....##....
+uiv_parallel_hatch DATA/uiv c383f0 +..+..+..+ #..#..#..# #..#..#..# :..:..:..: ========== ....##.... ....##.... ....++.... ....##....
+uxv_parallel_hatch DATA/uxv 82cf7a +.+.+.+.+. #.#.#.#.#. #.#.#.#.#. :.:.:.:.:. =========. ....##.... ....##.... ....++.... ....##....
+opv_parallel_hatch DATA/opv f76a7d ++..++..++ ##..##..## ::..::..:: ========== .##.##.##. .++....++. .::....::. .========. ....++....
+max_parallel_hatch DATA/max 9481ff +.+.++.+.+ #.#.##.#.# :.:.::.:.: ========== :.:.::.:.: #.#.##.#.# +.+.++.+.+ .===##===. ....++....
+
+// Fabrication, metalworking and cutting
+large_rolling MILL f6b65f ..======.. .o######o. .:======:. .......... ++++++++++ .......... .o======o. .:######:. ..======..
+heavy_rolling MILL eb905b .oo====oo. :o.====.o: .:======:. ...:oo:... ####++#### ...:oo:... .:======:. :o.====.o: .oo====oo.
+large_laminator MILL 89cded ....=====. ...=====-. ..:::::-.. .o======o. .:======:. ##++++++## .o======o. .:======:. ..oooooo..
+large_laser_welder FAB ff5e78 ..======.. ...:oo:... ....##.... ..#.+#.#.. ...#++#... ==..##..== :===++===: ::..oo..:: ..::::::..
+high_energy_laser_lathe MILL ff7d72 ..======.. ....oo.... ....##.... ....++.... ==..+#..== :=##++##=: ==..#-..== ...::::... ==......==
+engraving_laser_plant FAB fa7dae .:==oo==:. .:.#..#.:. .:#.++.#:. .+..##..+. .#..##..#. ...#++#... .ggg..ggg. .g.####.g. .gggggggg.
+neutronium_wire_cutting MILL b08cf5 ==......== .:=....=:. ..:o..o:.. ...====... ####++#### ...=oo=... ..=....=.. .=.+..+.=. ==......==
+drawing_tower MILL 8bcade .:======:. .o..##..o. .o..++..o. .o.:##:.o. .o..##..o. .o..##..o. .o.=##=.o. .o.::::.o. ==========
+fiber_extruder MILL 9ee4bd .===.##... .:oo.##..# ==oo.#:##. :===.#.... :==+++#### :===.#.... ==oo.#:##. .:oo.##..# .===.##...
+mega_wiremill MILL e8a850 ..o..ooo.. .o#o.o#o.. .#+#.o+o.. o#-#o#-#o. ========== .o.o.o.o.o o.#.o.#.o. .o+o.o+o.. ..o...o...
+isostatic_press MILL 89b9e3 ...====... :..:##:..: ::..##..:: :##....##: o##.++.##o :##....##: ::..##..:: :..:##:..: ...====...
+thermo_press KILN ffab52 ..======.. ...oooo... .========. .::::::::. ...r..r... .##++++##. .-#rrrr#-. ========== .::::::::.
+electric_implosion_compressor FIELD cda3ff #+......+# .#=....=#. .::=..=::. ...:#-:... ..##++##.. ...:-#:... .::=..=::. .#=....=#. #+......+#
+three_dimensional_printer FAB 77e8d8 .========. .:..oo..:. .:..++..:. .:..#...:. .:.====.:. .:.####.:. .:.----.:. .:======:. ==========
+mass_fabricator FIELD 5df0e7 =.#....#.= o..#..#..o :...++...: .##....##. ...####... ..#++++#.. ..#-##-#.. ..#----#.. ...====...
+advanced_mass_fabricator FIELD b38df9 =..#..#..= .o.++++.o. ..o#++#o.. .:.####.:. ....==.... .##....##. #++#..#++# #--#..#--# .==....==.
+matter_fabricator FIELD 849dff .#.====.#. .+=.##.=+. .:=#++#=:. ..:####:.. ...----... .#..==..#. .+.####.+. .:..##..:. .===..===.
+nano_forge FAB cd91ff +....#...+ ..#.=o=.#. .#..:+:... ...#.##.#. ..#.+#.#.. .o..##..o. ========== .:o::::o:. ...====...
+pulse_machine_maintenance_pedestal FAB 66ded6 .....==... ...#.=...= ..o..===== .o..===..o .o.==..#.o .o==.##.o. ..#.++..#. ..======.. .::....::.
+
+// Assembly lines, encapsulators and nanite modules
+advanced_assembly_line FAB 70ddd9 ========== .:..::..:. oo..oo..oo .#..++..#. .#..##..#. .o......o. ##..==..## ========== .o..oo..o.
+circuit_assembly_line FAB 87df94 .=.====.=. ...:oo:... ....++.... .ggg##ggg. .g*====*g. .ggg##ggg. ========== .o.oooo.o. ..======..
+component_assembly_line FAB f2be5a .==....==. .::o..o::. .o..##..o. ....++.... ..:....:.. ==:.oo.:== ##:.##.:oo ========== .:.:..:.:.
+disassembly MILL fa9f64 .#..oo..#. ##..++..## .#......#. ...####... ..=#--#=.. .o:....:o. oo..##..oo ::======:: .:......:.
+component_assembler FAB f6af61 ..======.. ==..::..== .o..::..o. .:..++..:. .:o.##.o:. ..#....#.. .==.oo.==. :##::::##: ==========
+integrated_assembler FAB 53c4a3 .o..==..o. =:..##..:= :.o.++.o.: ..:....:.. ..:.##.:.. .=:====:=. =#..##..#= .:#::::#:. ..======..
+precision_assembler FAB 69d7ff ==..==..== .:..oo..:. ..:.++.:.. ...:##:... ....==.... ..o.++.o.. ..#....#.. .:======:. ..o....o..
+precision_assembly_center FAB 70e1f5 .====..==. :.#..##..: .#.:.++.:. =.o..##.o= ===..++..= =.o..##.o= .#.:.++.:. :.#..##..: .====..==.
+assembler_module FAB 92e579 .:#....#:. :.#....#.: ..======.. ...:++:... ....##.... ...====... .#..##..#. .:#....#:. .:======:.
+pcb_factory FAB 6cec92 .o.oooo.o. .gggggggg. .g*..o.*g. .go=++=og. .g.=##=.g. .go====og. .g*.oo.*g. .gggggggg. .o.oooo.o.
+iv_processing_array DATA/iv 8ce1f2 ==##..##== =.##..##.= ....::.... ..==++==.. ..:####:.. ..==++==.. ....::.... =.##..##.= ==##..##==
+luv_processing_array DATA/luv f39db5 ##..##..## #-.#++#.-# ..:.==.:.. ##=....=## ++=.##.=++ ##=....=## ..:.==.:.. #-.#++#.-# ##..##..##
+processing_plant FAB 74c6a6 ..======.. .:#..##.:. .o.#..#.o. .o.:++:.o. oo.#==#.oo .:.####.:. .:------:. ==..oo..== ::======::
+processing_encapsulator DATA c598ff ##......## #+..==..+# ..o====o.. ..=#++#=.. oo=####=oo ..=#--#=.. ..o====o.. #+..==..+# ##......##
+encapsulator_execution_module DATA 9a8eff ....##.... ..=#++#=.. ...=##=... ....::.... .o======o. .=.#..#.=. .:.####.:. .=.----.=. .========.
+nanites_circuit_assembly_factory DATA 78ebb8 .+.####.+. +..:++:..+ ..:.##.:.. .#.#..#.#. .ggo==ogg. .go=##=og. .g.====.g. .gggooggg. .o.o..o.o.
+nanites_integrated_processing_center DATA e1a1ec .##.==.##. .+#.##.#+. ...o..o... #.:====:.# +=.++++.=+ #.:====:.# ...o..o... .+#.##.#+. .##.==.##.
+swarm_core DATA c38bf3 ..#....#.. .##.##.##. .-.#++#.-. #.#.==.#.# ##+=##=+## #.#.==.#.# .-.#++#.-. .##.##.##. ..#....#..
+nano_phagocytosis_plant LAB e682ad .#.#..##.. #.+#.+..#. .#....o... ...#.o.#-. ..#++++##. .-#++##..# .#-...-.#. ..#----#.. ....##....
+
+// Living systems, farms and food
+greenhouse GREEN 86d967 ....++.... ..==..==.. .=......=. =....gg..= :..g.g#..: :..gg#...: :...##...: :oooooooo: ==========
+large_greenhouse GREEN b4e36c ..+....+.. .===..===. =...==...= :.g.::.g.: :gg.::gg.: :.#g::.#g: :.#.::.#.: :oo:oo:oo: ==========
+tree_growth_simulator GREEN 6fc959 ....gg.... ...g++g... ..gg##gg.. ..##gg##.. .gg####gg. ....oo.... .#.goo..#. ooo:oo:ooo ...:..:...
+algae_farm GREEN 51d8ab .#...b..+. .b..gg..#. ....#..gg. :.gg..g.#: :..#.gg.#: :bb#bb#b#: :..#..#..: .:gggggg:. ..======..
+large_algae_farm GREEN 69dd91 .+.b..+.b. .g.#..g.#. :g.#g.g.#: :#g.##.#g: :########: :bbb==bbb: :ggg==ggg: .:------:. ..======..
+transliminal_oasis GREEN 55dec6 ....**.... ..##++##.. .#..gg..#. #.gggg...# #...#gg..# #..go..g.# :..oo....: bbbbbbbbbb ..bb..bb..
+fishing_ground WATER 59c2d9 .=oooooo.. .:.....o.. ...#..oo.. ..#+#....# .#+###..## #.#######- .----#..## ..##.....# bbb..bbb..
+electric_cooking KILN ffbb5e ..#..+..#. .+..#..#.. ......oo.. ========== :r#o##g#o: .:======:. ...:oo:... .rr.++.rr. ..oooooo..
+slaughterhouse MILL f37570 ...o==.... ...=++=... .===::===. ..=:..:=.. ...=..=... ....==.... ..r..r..r. .rrr.rr.rr ..r..r..r.
+incubator LAB 99db73 ...====... ..=.##.=.. .=.#+##.=. :..g++g..: :..-gg-..: .:.----.:. ..======.. ..o.oo.o.. ..::::::..
+large_incubator LAB f1b279 .===..===. =...==...= :.##::##.: :.#.:.##.: :++#:##++: :.#.::.#.: .===..===. ..o####o.. ==oooooo==
+microorganism_master LAB 77d695 ....g..#.. .ggg..#... g#++g...#g .ggg.#..g. .....g.... .#..#ggg.. ...g#++#g. .g..gggg.. ..#....#..
+bioengineering_module LAB 66e0ac #....==... .##.=.ggg. ..#+..gg-. .==##.g... .=..##..=. ...g.##==. .-gg..+#.. .ggg.=.##. ...==....#
+bio_oscillation_electric_stimulator LAB 9eef72 .r...##... .##.+#.... ..-##.g... .g..###.g. .gg#.#.gg. ..g.+#g... ====###=== ...o#o.... ...oo.....
+bio_oscillation_generator POWER 85e78e .g......g. .gg....gg. ..g#..#g.. ...#..#... +##.+#..## ..##.##+.. ..#.##.#.. .o.:==:.o. oo.::::.oo
+life_forge GREEN 81e9aa ..gg..gg.. .g##gg##g. .g+#+++#g. .-######-. ..-####-.. ...-##-... ========== ..::oo::.. ...====...
+
+// Flowers, mana, Source and ritual equipment
+pure_daisy GREEN/lv ffe577 ....==.... .==.==.==. .========. ..==++==.. ===#**#=== ..==++==.. .========. .==.==.==. ....gg....
+petal_apothecary GREEN/lv f97ba1 ..#.*..g.. .+##.gg#.. ...#..+... ==bbbbbb== .:======:. ...:==:... ....==.... ...:==:... ..======..
+mana_pool RUNE/zpm 50dcfc ....++.... ..b....+.. ...##..... =........= =##++++##= :bbbbbbbb: .:======:. ..::::::.. .========.
+runic_altar RUNE/hv 6eedef ....++.... ...#..#... ..*.##.*.. ..#....#.. ...#..#... ========== .::#++#::. ..:====:.. .========.
+terra_plate GREEN/ev 6fe97b ....**.... ...#++#... .g..##..b. .+..==..+. .########. .g######g. ==b====b== .:bbbbbb:. ..======..
+enchanting_apparatus RUNE/hv ac92ff .=...*..=. .o..++..o. ..*.##.*.. *..#++#..* ...=##=... :=..==..=: .:======:. .*.o..o.*. .:======:.
+imbuement_chamber RUNE/lv d36ae1 ...====... ..#....#.. .#..++..#. .#.+###.#. .#.#---.#. .#..##..#. .o.#..#.o. .o======o. ..::::::..
+pedestal RUNE/mv d28bf7 ....++.... ...####... ....--.... ..======.. ...:oo:... ....##.... ...:oo:... ..======.. .:======:.
+elven_portal GREEN/zpm 83ed9c ...oooo... ..o####o.. .go#++#og. g.o#--#o.g ..o####o.. .go#++#og. ..o####o.. .oo====oo. .g.o..o.g.
+elf_exchange GREEN 7cdca6 .g......g. .g..#..gg. .g.++++#g. .g..#...g. .o......o. .o...#..o. .o#++++.o. .o...#..o. oo======oo
+mana_infuser RUNE 6bd4ff ....bb.... ...#++#... ...####... .b..##..b. .#..++..#. .+..gg..+. ..#gggg#.. ....gg.... .========.
+industrial_altar RUNE b89bff ...#..#... .+.#++#.+. .o..##..o. .o......o. ========== .:=#++#=:. ..:####:.. ..:====:.. ==..oo..==
+mana_beam_assembler RUNE 68f1ec ==......== .:+....+:. ..b....b.. ...#..#... ....++.... ...#**#... ..b.##.b.. .o======o. .::....::.
+base_mana_distributor RUNE 65c7fb ....++.... ...#bb#... ....##.... ....bb.... ..#++++#.. .#......#. .#......#. ###....### .b......b.
+advanced_mana_distributor RUNE 77ecfb ++..##..++ .#..##..#. ..#.bb.#.. ...#++#... ##bb++bb## ...#++#... ..#.bb.#.. .#..##..#. ++..##..++
+mana_condenser RUNE 62baff .b..##..b. .#b....b#. ..##..##.. ....++.... .========. ....##.... ...#+##... ..#++###.. ...####...
+mana_alloy_blast_smelter KILN 63d6f7 .b.#..#.b. .#..++..#. .#..##..#. .o.#rr#.o. .o#r##r#o. :######rr: .:++++++:. ..:====:.. ...oooo...
+mana_garden GREEN 58d6ef .##....##. #++#..#++# .##.bb.##. .g..++..g. gg.g##g.gg ..gg..gg.. .b.g..g.b. bbb####bbb .========.
+mana_greenhouse GREEN 59bbff ....bb.... ...#++#... ..==##==.. .=......=. =.#.gg.#.= :.gg##gg.: :..g##g..: :bbb++bbb: .========.
+resonance_flower GREEN ed83ec .#..##..#. .#.####.#. ..#b++b#.. ..g#++#g.. .#g.##.g#. .#..gg..#. g..g..g..g .gg.gg.gg. ....gg....
+large_perfusion_device RUNE 9be2a2 .g..++..g. .##.bb.##. .:##bb##:. .:..gg..:. .:--gg--:. ..=####=.. .##====##. .bb.gg.bb. oo======oo
+alchemy_cauldron RUNE b49bfc ..#...+... ....#..g.. ..+.gg.#.. ========== :##gg++##: :---###--: .:------:. ..oooooo.. .oo....oo.
+large_alchemical_device RUNE ce96fc ..==..==.. ..::..::.. ..#:..:+.. .#++##++#. o.##..##.o o..####..o .o..##..o. ..======.. .*..oo..*.
+rune_engraving_chamber RUNE fd94c1 .==.++.==. .o..##..o. .o..++..o. .#.====.#. .:=#..#=:. .:==##==:. .:==#===:. ..======.. ooo....ooo
+holy_separator RUNE ffe497 ....++.... .#..##..#. ..#....#.. .==####==. .=..##..=. .o.#..#.o. ..#....#.. .b#....#r. bbb....rrr
+magica_module RUNE c082fb +...##...+ ..##++##.. .#.o..o.#. .#..##..#. o.#+**+#.o .#..##..#. .#.o..o.#. ..##++##.. +...##...+
+boss_summoner RUNE ff687c ...####... .##====##. .#======#. #=..==..=# #=++==++=# #===..===# .#:====:#. .#.=..=.#. oo......oo

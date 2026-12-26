@@ -1,6 +1,7 @@
 {
   "parent": "gtceu:block/casings/voltage/hv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/packer/overlay_front_active"
+    "overlay_front": "gtoceum_core:block/controllers/space_station_extension_module/overlay_front_active",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/space_station_extension_module/overlay_front_active_emissive"
   }
 }

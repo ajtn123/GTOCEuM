@@ -1,6 +1,7 @@
 {
   "parent": "gtceu:block/casings/voltage/mv",
   "textures": {
-    "overlay_front": "gtceu:block/machines/forge_hammer/overlay_front"
+    "overlay_front": "gtoceum_core:block/controllers/pedestal/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/pedestal/overlay_front_paused_emissive"
   }
 }

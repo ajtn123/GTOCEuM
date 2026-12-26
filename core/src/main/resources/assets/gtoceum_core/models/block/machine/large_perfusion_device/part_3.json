@@ -2,7 +2,7 @@
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
     "all": "gtoceum_core:block/casings/source_stone_casing",
-    "overlay_front": "gtceu:block/multiblock/gcym/large_chemical_bath/overlay_front_paused",
-    "overlay_front_emissive": "gtceu:block/multiblock/gcym/large_chemical_bath/overlay_front_paused_emissive"
+    "overlay_front": "gtoceum_core:block/controllers/large_perfusion_device/overlay_front_paused",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/large_perfusion_device/overlay_front_paused_emissive"
   }
 }
