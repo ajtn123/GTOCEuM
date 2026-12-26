@@ -60,7 +60,7 @@ class OreTests(unittest.TestCase):
     def test_native_drop_is_preserved(self):
         source = 'other:quartz'
         feature = 'other:quartz_config'
-        replacement = 'gregtech_mineralogy:other/quartz'
+        replacement = 'gregtech_mineralogy:moon/minerals/quartz'
         height = {'type': 'minecraft:uniform', 'min_inclusive': {'above_bottom': 8}, 'max_inclusive': {'below_top': 8}}
         placed = {'feature': feature, 'placement': [{'count': 6}, {'height': height}]}
         entries = [
@@ -77,8 +77,13 @@ class OreTests(unittest.TestCase):
                       cluster_size=12, density=0.3, discard_chance_on_air_exposure=0,
                       layer='gregtech_mineralogy:moon', biomes='#other:moon', dimension_filter=['other:moon'],
                       height_range={'height': height})
-        entries.append(('data/gregtech_mineralogy/gtceu/ore_vein/other/quartz.json', target))
+        entries.append(('data/gregtech_mineralogy/gtceu/ore_vein/moon/minerals/quartz.json', target))
         self.assertEqual(inventory(entries)['placements'][source]['replacement'], replacement)
+        second = 'data/gregtech_mineralogy/gtceu/ore_vein/moon/minerals/quartz_deep.json'
+        with self.assertRaisesRegex(ValueError, 'Ambiguous replacement'):
+            inventory([*entries, (second, target)])
+        with self.assertRaisesRegex(ValueError, 'Unreferenced Mineralogy veins'):
+            inventory([*entries, (second, {**target, 'height_range': {'height': {}}})])
         for key, value, error in [
             ('neoforge:conditions', [{'type': 'neoforge:mod_loaded', 'modid': 'other'}], 'must load together'),
             ('discard_chance_on_air_exposure', 1, 'height or air exposure'),
@@ -97,13 +102,11 @@ class OreTests(unittest.TestCase):
         entry = 'data/gtceu/gtceu/ore_vein/coal.json', {}
         with self.assertRaisesRegex(ValueError, 'Two definitions for vein gtceu:coal'):
             inventory([entry, entry])
-        with self.assertRaisesRegex(ValueError, 'still has a placed feature'):
+        with self.assertRaisesRegex(ValueError, 'Unexpected Mineralogy placed feature'):
             inventory([('data/gregtech_mineralogy/worldgen/placed_feature/other/quartz.json', {})])
-        with self.assertRaisesRegex(ValueError, 'Unreferenced Mineralogy veins'):
-            inventory([('data/gregtech_mineralogy/gtceu/ore_vein/other/quartz.json', {})])
 
     def test_pack_selection(self):
-        name = 'data/gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein.json'
+        name = 'data/gregtech_mineralogy/gtceu/ore_vein/moon/minerals/cheese.json'
         for prefix in ('gtoceum/stellaris/', 'gtoceum/overworld/', 'gtoceum/ancient_world/', 'gtoceum/alfheim/'):
             self.assertEqual(active_path(prefix + name), name)
         for prefix in ('default_ore_veins/', 'gtoceum/unknown/', 'gtoceum/moon_cheese/',

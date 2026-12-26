@@ -14,11 +14,12 @@ for the new cluster sizes and densities.
 
 ## Finding a vein
 
-Open [veins](../../mods/gregtech-mineralogy/src/main/resources/veins) and choose a dimension. Each leaf folder
-represents one weighted draw. For example, [Mars iron](../../mods/gregtech-mineralogy/src/main/resources/veins/mars/iron.json)
-competes with the other Mars veins. The Overworld has four folders for its four draws.
-Gradle uses [resource-paths.json](../../mods/gregtech-mineralogy/gradle/resource-paths.json) to turn each short
-filename into its original registry path. The JSON still controls the dimension, layer, weight and biome filter.
+Open [veins](../../mods/gregtech-mineralogy/src/main/resources/veins) and choose a dimension. The path below
+that root gives the registry ID. For example, [Mars iron](../../mods/gregtech-mineralogy/src/main/resources/veins/mars/iron.json)
+is `gregtech_mineralogy:mars/iron` and competes with the other Mars veins. Overworld stone, deepslate,
+crystals and titanium each get their own draw. Gradle selects the optional pack using
+[resource-paths.json](../../mods/gregtech-mineralogy/gradle/resource-paths.json).
+The JSON controls the dimension, layer, weight and biome filter.
 
 The [extra gold vein](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim/botany/extra_gold.json)
 only enters the draw in Golden Fields. GregTech samples the biome at Y=0 near the grid point before choosing
@@ -48,7 +49,7 @@ handles Certus Quartz, suspicious Sky Stone and Sky Stone separately. The 18 Oth
 World of Silence. The [host registration](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreLayers.java),
 Solar Surface blobs and Saturn Ring meteorites use separate Java code.
 
-Of the 114 entries, 86 share a GT8 name after removing a trailing `_vein`, 80 have the same set of ore
+Of the 114 entries, 88 share a short filename with a GT8 default, 80 have the same set of ore
 materials as a GT8 vein and 53 have identical generator JSON. These comparisons are independent. For example,
 lunar Bauxite shares materials with End Bauxite, whose generator also includes an End Stone layer.
 
@@ -102,7 +103,7 @@ Comparing names alone cannot establish identical drops, processing, tool levels 
 
 The [Stellaris pack](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/VeinPack.java) loads when
 GTOCEuM Core, Stellaris and Far Orbits are all installed. It contains **109 veins**. The converter generates
-105 entries under `gtoceum_core`. The other four under `gregtech_mineralogy` replace Stellaris's Overworld
+105 entries. The other four replace Stellaris's Overworld
 titanium and lunar desh, iron and titanium. Their [biome modifier](../../mods/gregtech-mineralogy/src/main/resources/replacements/stellaris.json)
 loads with the replacements. When the pack is disabled, Stellaris keeps its own ore generation.
 

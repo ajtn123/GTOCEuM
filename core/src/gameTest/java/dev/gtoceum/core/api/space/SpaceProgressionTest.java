@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.mineralogy.Mineralogy;
+import cc.aoii.mineralogy.NativeLayer;
 import cc.aoii.mineralogy.gto.HostMaterials;
 import com.google.gson.JsonObject;
 import com.gregtechceu.gtceu.api.block.OreBlock;
@@ -44,6 +46,7 @@ import net.neoforged.fml.ModList;
 import java.util.UUID;
 
 public final class SpaceProgressionTest {
+    static final Identifier CHEESE_VEIN = Identifier.parse("gregtech_mineralogy:moon/minerals/cheese");
     static final Identifier CHEESE = Identifier.parse("gregtech_mineralogy:cheese");
     static final Identifier CHEESE_ORE = Identifier.parse("gregtech_mineralogy:moon_stone_cheese_ore");
     static final Identifier CHEESE_BLOCK = Identifier.parse("gregtech_mineralogy:cheese_block");
@@ -251,12 +254,12 @@ public final class SpaceProgressionTest {
             helper.assertTrue(prefix.isIgnored(GTMaterials.Neutronium.get()), "Foreign ores must be excluded from " + body);
         }
         var veins = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
-                .filter(entry -> entry.key().identifier().getNamespace().equals("gtoceum_core") &&
-                        !entry.key().identifier().getPath().startsWith("ancient_world/") &&
-                        !entry.key().identifier().getPath().startsWith("alfheim/") &&
-                        !entry.key().identifier().getPath().startsWith("overworld/")).toList();
+                .filter(entry -> entry.key().identifier().getNamespace().equals(Mineralogy.ID) &&
+                        !(entry.value().layer() instanceof NativeLayer) &&
+                        entry.value().dimensionFilter().stream()
+                                .anyMatch(dim -> dim != Level.OVERWORLD && SpaceBody.of(dim) != null)).toList();
         int expectedVeins = planetaryOres ? 105 : 0;
-        helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().getPath().equals("moon/moon_cheese_vein")) == planetaryOres,
+        helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().equals(CHEESE_VEIN)) == planetaryOres,
                 "Mineralogy enables Moon Cheese with the planetary veins");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
         // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
@@ -264,7 +267,7 @@ public final class SpaceProgressionTest {
         helper.assertTrue(searchSize > 0 && searchSize <= 64, "Ore vein search size " + searchSize);
         for (var entry : veins) {
             var vein = entry.value();
-            if (entry.key().identifier().getPath().equals("moon/bauxite_vein")) placeLunarOre(helper, vein);
+            if (entry.key().identifier().getPath().equals("moon/minerals/bauxite")) placeLunarOre(helper, vein);
             var dimension = vein.dimensionFilter().iterator().next();
             var body = SpaceBody.of(dimension);
             helper.assertTrue(body != null && body.installed() && dimension == body.surface() &&
@@ -276,7 +279,7 @@ public final class SpaceProgressionTest {
             helper.assertTrue(target.test(host, helper.getLevel().getRandom()) &&
                     !target.test(Blocks.AIR.defaultBlockState(), helper.getLevel().getRandom()), "Wrong host " + entry.key());
             var prefix = ChemicalHelper.getOrePrefix(host).orElseThrow();
-            if (entry.key().identifier().getPath().equals("moon/moon_cheese_vein")) {
+            if (entry.key().identifier().equals(CHEESE_VEIN)) {
                 checkCheese(helper, vein, prefix);
                 continue;
             }

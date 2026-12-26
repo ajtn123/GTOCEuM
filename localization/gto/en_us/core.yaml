@@ -139,11 +139,6 @@ ftbultimine:
     gtoceum_core:
       area: Shapeless (Area)
 
-gtceu:
-  jei:
-    ore_vein:
-      moon/moon_cheese_vein: Moon Cheese Vein
-
 gtoceum_core:
   tip:
     coil_parallel: Parallels double for every 900 K of coil temperature

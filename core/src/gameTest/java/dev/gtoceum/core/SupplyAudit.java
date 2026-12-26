@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import cc.aoii.mineralogy.Mineralogy;
+import cc.aoii.mineralogy.NativeLayer;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -86,11 +88,12 @@ final class SupplyAudit {
             supplied.add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
         }
         for (var entry : registry.lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements().toList()) {
-            if (!entry.key().identifier().getNamespace().equals(GtoceumCore.ID)) continue;
             var vein = entry.value();
+            if (!entry.key().identifier().getNamespace().equals(Mineralogy.ID) ||
+                    vein.layer() instanceof NativeLayer) continue;
             for (var dimension : vein.dimensionFilter()) {
                 var body = SpaceBody.of(dimension);
-                if (body == null || !body.installed()) continue;
+                if (body == null || body == SpaceBody.EARTH || !body.installed()) continue;
                 var prefix = body == SpaceBody.BARNARDA_C ? ChemicalHelper.getOrePrefix(Blocks.STONE.defaultBlockState())
                         .orElseThrow() : PlanetaryOres.prefix(body);
                 if (prefix == null) continue;
@@ -181,7 +184,7 @@ final class SupplyAudit {
         var biome = registry.lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME,
                 Identifier.fromNamespaceAndPath("stellaris_far_orbits", "solar_surface_tartarite_biome"))).value();
         var blob = registry.lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(
-                Registries.PLACED_FEATURE, GtoceumCore.id("solar_surface_tartarite_blob"))).value();
+                Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Mineralogy.ID, "solar_surface_tartarite"))).value();
         helper.assertTrue(biome.getGenerationSettings().hasFeature(blob), "Missing Solar Surface Tartarite deposits");
         supplied.add(item(ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Tartarite)));
     }

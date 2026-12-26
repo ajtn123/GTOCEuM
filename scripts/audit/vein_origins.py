@@ -5,7 +5,7 @@ import re
 from collections import Counter, defaultdict
 from zipfile import ZipFile
 
-from audit.ores import active_path, archives, folders
+from audit.ores import ADDON, active_path, archives, folders
 from port import mineralogy, space
 from port.common import CORE_JAVA, GREGTECH_JAVA, NAMESPACE
 from workspace import ROOT
@@ -34,18 +34,18 @@ def materials(vein):
 
 def ported_veins(veins):
     """Rebuild the optional profiles in memory and check both the source and selected runtime data."""
-    out, allowed, definitions = mineralogy.catalog()
+    out, allowed, definitions, used = mineralogy.catalog()
     mineralogy.check_catalog(out)
     paths = {}
     for path, raw in out.pending.items():
         if '/veins/' not in path:
             continue
         source = mineralogy.ADDON / path
-        key = NAMESPACE + ':' + mineralogy.packaged_path(source).split('/ore_vein/')[1][:-5]
+        key = ADDON + ':' + source.relative_to(mineralogy.RESOURCES / 'veins').with_suffix('').as_posix()
         if veins.get(key) != json.loads(raw):
             raise ValueError(f'{key} differs from port-mineralogy')
         paths[key] = source.relative_to(ROOT).as_posix()
-    return paths, allowed, definitions
+    return paths, allowed, definitions, used
 
 
 def ore_properties(definitions):
@@ -93,7 +93,8 @@ def block_data(built=False):
         with ZipFile(path) as archive:
             addon = path.name.startswith('gregtech-mineralogy-')
             for name in archive.namelist():
-                if name.endswith('_ore_replaceables.json') and '/tags/block/' in name:
+                if (name.endswith('_ore_replaceables.json') and '/tags/block/' in name or
+                        addon and '/tags/block/hosts/' in name and name.endswith('.json')):
                     key = active_path(name) if addon else name
                     if key.startswith('data/'):
                         add(key, json.loads(archive.read(name)))
@@ -102,7 +103,7 @@ def block_data(built=False):
     if not built:
         for name, source in mineralogy.server_data().items():
             key = active_path(name)
-            if key.startswith('data/') and key.endswith('_ore_replaceables.json') and '/tags/block/' in key:
+            if key.startswith(f'data/{ADDON}/tags/block/hosts/'):
                 add(key, json.loads(source.read_text(encoding='utf-8')))
     for folder in folders(built):
         for path in folder.glob('*/tags/block/*_ore_replaceables.json'):
@@ -132,13 +133,12 @@ def hosts_by_layer(allowed, tags, standard):
     for body in ('glacio', 'moon'):
         known[f'{space.mod_of(body)}:{body}_stone'] = body + '_stone'
     known['stellaris:moon_sand'] = 'moon_stone'
-    lunar = resolve_tag(tags, 'gregtech_mineralogy:moon_cheese_ore_replaceables')
+    lunar = resolve_tag(tags, f'{ADDON}:hosts/moon_cheese')
     if lunar != {'stellaris:moon_sand', 'stellaris:moon_stone'}:
         raise ValueError('Cheese must accept lunar stone and sand')
     hosts['moon_cheese'] = {known[block] for block in lunar}
     for layer in ('overworld', 'ancient_world', 'glacio', 'moon'):
-        tag = 'ancient' if layer == 'ancient_world' else layer
-        blocks = resolve_tag(tags, f'{NAMESPACE}:{tag}_ore_replaceables')
+        blocks = resolve_tag(tags, f'{ADDON}:hosts/{layer}')
         hosts[layer] = {known[block] for block in blocks if block in known}
         if not hosts[layer]:
             raise ValueError(f'No ore hosts for {layer}')
@@ -159,20 +159,20 @@ def equivalents(material, blocks):
 
 
 def origins(veins, built=False):
-    paths, allowed, ore_materials = ported_veins(veins)
-    if set(paths) != {name for name in veins if name.startswith(NAMESPACE + ':')}:
+    paths, allowed, ore_materials, used = ported_veins(veins)
+    independent = [f'{ADDON}:{mineralogy.CHEESE}']
+    if set(paths) != {name for name, vein in veins.items()
+                      if vein['layer'].startswith(NAMESPACE + ':') or name in independent}:
         raise ValueError('The optional catalog and port-mineralogy output differ')
     source = mineralogy.original('common/data/GTOOres.java')
     definitions = set(re.findall(r'create\("(\w+)"', source))
-    independent = [f'{NAMESPACE}:{mineralogy.CHEESE}']
-    used = {name.split('/')[-1] for name in paths if name not in independent}
     if used - definitions:
         raise ValueError(f'Unrecognized GTOCore definitions: {sorted(used - definitions)}')
     tags, external = block_data(built)
     gt, extensions, pack = ore_properties(ore_materials)
     standard = standard_hosts()
     hosts = hosts_by_layer(allowed, tags, standard)
-    defaults = {name: entry for name, entry in veins.items() if name.startswith('gtceu:')}
+    defaults = {name: entry for name, entry in veins.items() if entry['layer'].startswith('gtceu:')}
     stock_minerals = {key: materials(vein) for key, vein in defaults.items()}
     stock_targets = set().union(*stock_minerals.values())
     entries, blocks, minerals = {}, {}, {}

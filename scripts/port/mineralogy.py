@@ -10,15 +10,16 @@ from port.common import GTOCORE, NAMESPACE, Outputs
 from port.java import snake
 from port.materials import DECLARATION, port_common, port_materials
 from port.space import mod_of
-from workspace import ROOT, git, write_changed
+from workspace import ROOT, git
 
 # Never read the working tree or the pack's current reference here. That revision has different license terms.
 REVISION = '4c4e354d2287be04f1f9ebe92234f104ac60ba3c'
 ADDON = ROOT / 'mods/gregtech-mineralogy'
+MOD_ID = 'gregtech_mineralogy'
 JAVA = ADDON / 'src/main/java/cc/aoii/mineralogy/gto'
 RESOURCES = ADDON / 'src/main/resources'
 PROFILES = {'overworld': 2, 'stellaris': 105, 'alfheim': 6, 'ancient_world': 1}
-CHEESE = 'moon/moon_cheese_vein'
+CHEESE = 'moon/minerals/cheese'
 STONE = ['#minecraft:stone_ore_replaceables', '#minecraft:deepslate_ore_replaceables']
 HOST_TAGS = {
     'overworld': STONE,
@@ -37,12 +38,17 @@ def resource_paths():
 def packaged_path(path):
     """Resolve a server JSON file just as Mineralogy's processResources does."""
     key = path.relative_to(RESOURCES).with_suffix('').as_posix()
-    folder, _, stem = key.rpartition('/')
     routes = resource_paths()
-    target = routes.get(key) or routes.get(folder + '/*')
-    if not target:
-        raise ValueError(f'No Mineralogy resource path for {key}')
-    return target.replace('*', stem) + '.json'
+    packs = [name for name, roots in routes['packs'].items()
+             if any(key == root or key.startswith(root + '/') for root in roots)]
+    if len(packs) > 1:
+        raise ValueError(f'Conflicting packs for {key}: {packs}')
+    prefix = f'gtoceum/{packs[0]}/' if packs else ''
+    for pattern, target in routes['paths'].items():
+        if match := re.fullmatch(pattern, key):
+            # The build uses Java's $1, $2 syntax for captured path components.
+            return prefix + 'data/' + match.expand(target.replace('$', '\\')) + '.json'
+    raise ValueError(f'No Mineralogy resource path for {key}')
 
 
 def server_data():
@@ -152,7 +158,7 @@ def vein_data(source, layer, dimension):
 def moon_cheese():
     """Far Orbits integration. Use the pack's lunar mining and crafting tests as the gameplay specification."""
     state = {'Name': 'gregtech_mineralogy:cheese_block'}
-    host = {'predicate_type': 'minecraft:tag_match', 'tag': 'gregtech_mineralogy:moon_cheese_ore_replaceables'}
+    host = {'predicate_type': 'minecraft:tag_match', 'tag': 'gregtech_mineralogy:hosts/moon_cheese'}
     return {
         'dimension_filter': ['stellaris:moon'], 'layer': 'gregtech_mineralogy:moon_cheese',
         'height_range': {'height': uniform({'absolute': 84}, {'absolute': 94})},
@@ -164,12 +170,11 @@ def moon_cheese():
     }
 
 
-def vein_path(name):
-    dimension, stem = name.split('/')
+def vein_name(dimension, stem):
     pool = {'overworld': 'overworld/crystals', 'alfheim': 'alfheim/minerals',
             'moon': 'moon/minerals'}.get(dimension, dimension)
-    short = 'cheese' if name == CHEESE else stem.removesuffix('_vein').removeprefix('crystal_vein_')
-    return RESOURCES / 'veins' / pool / f'{short}.json'
+    short = stem.removesuffix('_vein').removeprefix('crystal_vein_')
+    return f'{pool}/{short}'
 
 
 def read_veins(out):
@@ -178,10 +183,11 @@ def read_veins(out):
     hosts = set(re.findall(r'TagPrefix (\w+)_STONE = ore\(', prefixes)) - {'SCULK', 'LIVING'}
     ores, alfheim = defaultdict(set), set()
     counts = Counter()
+    used = set()
 
     def emit(profile, name, data):
-        path = vein_path(name)
-        if packaged_path(path) != f'gtoceum/{profile}/data/{NAMESPACE}/gtceu/ore_vein/{name}.json':
+        path = RESOURCES / 'veins' / f'{name}.json'
+        if packaged_path(path) != f'gtoceum/{profile}/data/{MOD_ID}/gtceu/ore_vein/{name}.json':
             raise ValueError(f'{path} would change the pack or registry ID of {name}')
         if path.relative_to(ADDON).as_posix() in out.written:
             raise ValueError(f'Duplicate vein {name}')
@@ -194,7 +200,8 @@ def read_veins(out):
             if data['generator']['type'] != 'gtceu:dike':
                 raise ValueError(f'Review the changed Overworld generator for {name}')
             data['generator']['type'] = 'gregtech_mineralogy:dike'
-        emit(profile, f'{layer}/{name}', data)
+        used.add(name)
+        emit(profile, vein_name(layer, name), data)
 
     def magic(source, layer, dimension):
         source = re.sub(r'(?<=BlockDefinition\()\w+|(?<=surfaceRock\()\w+', lambda m: 'GTOMaterials.' + m[0], source)
@@ -229,7 +236,7 @@ def read_veins(out):
         out.json(RESOURCES / f'hosts/{name}.json', {'values': ids})
     allowed = {body.lower(): {material(key) for key in keys} for body, keys in ores.items()}
     allowed['alfheim'] = {material('GTOMaterials.' + name) for name in alfheim}
-    return allowed
+    return allowed, used
 
 
 def host_lists(allowed):
@@ -291,13 +298,13 @@ def generated_section(path, content, indent):
 def catalog():
     """Keep the generated Java sections, veins and host tags in the same dry-run buffer."""
     out = outputs()
-    allowed = read_veins(out)
+    allowed, used = read_veins(out)
     definitions = ore_definitions()
     constants = ',\n\n'.join(value for _, value in definitions.values()) + ';'
     for name, content, indent in [('OreMaterial', constants, 4), ('HostMaterials', host_lists(allowed), 12)]:
         path = JAVA / f'{name}.java'
         out.pending[path.relative_to(ADDON).as_posix()] = generated_section(path, content, indent)
-    return out, allowed, definitions
+    return out, allowed, definitions, used
 
 
 def check_catalog(out):
@@ -310,7 +317,7 @@ def check_catalog(out):
 
 
 def port(check=False):
-    out, allowed, definitions = catalog()
+    out, allowed, definitions, _ = catalog()
     if check:
         check_catalog(out)
     else:

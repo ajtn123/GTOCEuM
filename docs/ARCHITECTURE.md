@@ -29,8 +29,9 @@ Core supplies the installed destinations, registers the 36 pack materials in ord
 Far Orbits supplies terrain and has no ore or cheese registrations.
 
 Mineralogy groups its [veins](../mods/gregtech-mineralogy/src/main/resources/veins) by dimension and draw pool.
-Gradle uses the [path map](../mods/gregtech-mineralogy/gradle/resource-paths.json) to keep registry IDs and
-pack membership independent of source filenames. Mineralogy supplies the 40 GT8 defaults, so the fork leaves
+Every vein uses the `gregtech_mineralogy` namespace and its path below `veins/` as its ID. The
+[pack rules](../mods/gregtech-mineralogy/gradle/resource-paths.json) select which resources load together.
+Mineralogy supplies the 40 GT8 defaults, so the fork leaves
 its standalone catalog disabled. [`port-mineralogy`](../scripts/port/mineralogy.py) supplies another 114 entries.
 The Overworld has separate stone, deepslate, crystal and titanium draws. Both elemental dikes use the recorded
 vein center. Moon Cheese shares a draw with other lunar minerals and has its own ground filter for sand.

@@ -139,11 +139,6 @@ ftbultimine:
     gtoceum_core:
       area: 不定形 (不连续)
 
-gtceu:
-  jei:
-    ore_vein:
-      moon/moon_cheese_vein: 月球奶酪矿脉
-
 gtoceum_core:
   tip:
     coil_parallel: 线圈温度每900 K，并行数翻倍

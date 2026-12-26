@@ -21,6 +21,7 @@ import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -121,9 +122,9 @@ final class AlchemyTest {
         for (String name : List.of("alchemy1", "alchemy8", "final_purifier")) recipe(helper, name);
         // The elemental crystal dikes replace both Overworld stone and deepslate.
         var random = helper.getLevel().getRandom();
-        for (String name : List.of("crystal_vein_water_fire", "crystal_vein_earth_wind")) {
+        for (String name : List.of("water_fire", "earth_wind")) {
             var vein = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN)
-                    .getValue(GtoceumCore.id("overworld/" + name));
+                    .getValue(Identifier.parse("gregtech_mineralogy:overworld/crystals/" + name));
             helper.assertTrue(vein != null && vein.dimensionFilter().equals(Set.of(Level.OVERWORLD)) &&
                     vein.layer().getTarget().test(Blocks.STONE.defaultBlockState(), random) &&
                     vein.layer().getTarget().test(Blocks.DEEPSLATE.defaultBlockState(), random) &&

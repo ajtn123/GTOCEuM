@@ -5,7 +5,7 @@ import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
-import cc.aoii.mineralogy.Mineralogy;
+import cc.aoii.mineralogy.NativeLayer;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -543,7 +543,7 @@ final class SurvivalReport {
             for (var dimension : vein.dimensionFilter()) {
                 if (!installed(helper, dimension)) continue;
                 // Explicit states retain their own loot and tool requirements. The Otherside has no GT prefix.
-                if (entry.key().identifier().getNamespace().equals(Mineralogy.ID)) {
+                if (vein.layer() instanceof NativeLayer) {
                     var byTool = nativeOreDrops.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
                     for (var state : vein.veinGenerator().getAllBlocks()) {
                         var tool = new ItemStack(Items.IRON_PICKAXE);

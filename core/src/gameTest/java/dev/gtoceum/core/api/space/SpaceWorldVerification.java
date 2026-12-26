@@ -316,7 +316,7 @@ public final class SpaceWorldVerification {
     // Inspect natural placements in the finished chunk, without placing any sample blocks.
     private static void verifyMoonCheese(ServerLevel level) {
         var server = level.getServer();
-        var id = GtoceumCore.id("moon/moon_cheese_vein");
+        var id = SpaceProgressionTest.CHEESE_VEIN;
         var generator = new com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerator();
         int grid = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
         var found = new java.util.HashSet<String>();

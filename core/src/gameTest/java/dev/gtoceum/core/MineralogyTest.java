@@ -3,6 +3,8 @@ package dev.gtoceum.core;
 
 import cc.aoii.mineralogy.Mineralogy;
 import cc.aoii.mineralogy.MineralogyAddon;
+import cc.aoii.mineralogy.NativeLayer;
+import cc.aoii.mineralogy.OrePlacements;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -21,12 +23,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 final class MineralogyTest {
@@ -131,7 +137,7 @@ final class MineralogyTest {
                             actual.subList(0, 3).equals(draw(original, previousLayers, previous, seed)),
                     "Preserve stone, deepslate and crystal draws and center seeds for " + seed);
             if (titanium) helper.assertTrue(actual.getLast().id().equals(
-                    Identifier.parse("gregtech_mineralogy:stellaris/ore_titanium")), "Draw titanium last");
+                    Identifier.parse("gregtech_mineralogy:overworld/titanium")), "Draw titanium last");
         }
         for (var crystal : crystals) dike(helper, crystal.vein().value());
     }
@@ -180,50 +186,73 @@ final class MineralogyTest {
             }
         }
         var registry = registries.lookupOrThrow(Registries.PLACED_FEATURE);
-        helper.assertTrue(registry.keySet().stream().noneMatch(id -> id.getNamespace().equals(Mineralogy.ID)),
-                "Mineralogy must not register placed feature wrappers");
+        var deposits = new HashSet<String>();
+        if (ModList.get().isLoaded("ae2")) deposits.addAll(Set.of("ancient_certus", "ancient_sky_stone"));
+        if (planetary) deposits.addAll(Set.of("meteorite", "solar_surface_tartarite"));
+        for (var id : registry.keySet()) {
+            if (!id.getNamespace().equals(Mineralogy.ID)) continue;
+            helper.assertTrue(deposits.remove(id.getPath()) && attached.contains(id),
+                    "Unexpected or detached special deposit " + id);
+        }
+        helper.assertTrue(deposits.isEmpty(), "Missing special deposits " + deposits);
         var veins = registries.lookupOrThrow(GTRegistries.Keys.ORE_VEIN);
-        helper.assertTrue(veins.keySet().stream().filter(id -> id.getNamespace().equals("gtceu")).count() == 40,
-                "The managed catalog retains the 40 GT8 vein IDs");
+        helper.assertTrue(veins.keySet().stream().allMatch(id -> id.getNamespace().equals(Mineralogy.ID)),
+                "Mineralogy owns the full vein catalog");
+        helper.assertTrue(veins.stream().filter(vein -> vein.layer().getSerializedName().startsWith("gtceu:")).count() == 40,
+                "The managed catalog contains all 40 GT8 defaults");
+
+        // Each native conversion must account for one removed set of block states. Some heights share outputs.
+        var outputs = new ArrayList<Set<BlockState>>();
+        for (var modifier : registries.lookupOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS)) {
+            if (!(modifier instanceof OrePlacements rule)) continue;
+            for (var slot : rule.remove()) {
+                var source = slot.getKey().identifier();
+                helper.assertTrue(!attached.contains(source), "Original placement is still active " + source);
+                var original = (OreConfiguration) slot.value().feature().value().config();
+                var states = original.targetStates.stream().map(target -> target.state).toList();
+                if (states.stream().map(state -> BuiltInRegistries.BLOCK.getKey(state.getBlock()))
+                        .allMatch(id -> id.getNamespace().equals("minecraft") && id.getPath().endsWith("_ore"))) continue;
+                outputs.add(Set.copyOf(states));
+            }
+        }
         int expected = (replaceVanilla ? 2 : 0) + (ModList.get().isLoaded("masterfulbotany") ? 4 : 0) +
                 (planetary ? 4 : 0) + (ModList.get().isLoaded("world_of_silence") ? 18 : 0);
         int converted = 0;
         for (var id : veins.keySet()) {
-            if (!id.getNamespace().equals(Mineralogy.ID)) continue;
-            converted++;
-            var source = Identifier.parse(id.getPath().replaceFirst("/", ":"));
-            helper.assertTrue(!attached.contains(source), "Original placement is still active " + source);
-            var original = (OreConfiguration) registry.getValue(source).feature().value().config();
             var vein = veins.getValue(id);
+            if (!(vein.layer() instanceof NativeLayer)) continue;
+            converted++;
             helper.assertTrue(vein.veinGenerator() instanceof LayeredVeinGenerator && vein.canGenerate() &&
                             vein.biomes().size() > 0 && vein.dimensionFilter().equals(vein.layer().getLevels()),
-                    "Expected an eligible GT layer and biome filter for " + source);
-            helper.assertTrue(new HashSet<>(vein.veinGenerator().getAllBlocks()).equals(
-                    new HashSet<>(original.targetStates.stream().map(target -> target.state).toList())),
-                    "Preserve all native outputs for " + source);
+                    "Expected an eligible GT layer and biome filter for " + id);
+            helper.assertTrue(outputs.remove(Set.copyOf(vein.veinGenerator().getAllBlocks())),
+                    "No removed deposit supplies the outputs of " + id);
         }
+        helper.assertTrue(outputs.isEmpty(), "Unmatched native outputs " + outputs);
         helper.assertTrue(converted == expected, "Expected " + expected + " converted veins, got " + converted);
         if (ModList.get().isLoaded("stellaris")) {
-            for (var feature : Set.of("ore_titanium", "moon_desh_ore", "moon_stone_iron_ore", "moon_titanium_ore")) {
+            Map.of("ore_titanium", "overworld/titanium", "moon_desh_ore", "moon/stellaris/desh",
+                    "moon_stone_iron_ore", "moon/stellaris/iron", "moon_titanium_ore", "moon/stellaris/titanium")
+                    .forEach((feature, path) -> {
                 var original = Identifier.fromNamespaceAndPath("stellaris", feature);
-                var replacement = Identifier.fromNamespaceAndPath(Mineralogy.ID, "stellaris/" + feature);
+                var replacement = Identifier.fromNamespaceAndPath(Mineralogy.ID, path);
                 helper.assertTrue(veins.containsKey(replacement) == planetary && attached.contains(original) != planetary,
                         "Exactly one source for " + original);
-            }
+            });
         }
         if (replaceVanilla) {
             helper.assertTrue(!attached.contains(Identifier.parse("terralith:cave/fungal/ore_coal_extra")),
                     "Fungal caves use GregTech coal");
         }
-        for (var feature : Set.of("ore_ancient_debris_large", "ore_debris_small")) {
-            helper.assertTrue(veins.containsKey(Identifier.parse("gregtech_mineralogy:minecraft/" + feature)) == replaceVanilla &&
+        Map.of("ore_ancient_debris_large", "large", "ore_debris_small", "small").forEach((feature, size) -> {
+            helper.assertTrue(veins.containsKey(Identifier.parse("gregtech_mineralogy:nether/ancient_debris/" + size)) == replaceVanilla &&
                             attached.contains(Identifier.parse("minecraft:" + feature)) != replaceVanilla,
                     "Exactly one source of Nether debris for " + feature);
-        }
+        });
         if (ModList.get().isLoaded("world_of_silence")) {
-            for (var feature : Set.of("resonant_quarz_ore", "echo_slade_resonant_quarz_ore")) {
-                helper.assertTrue(veins.containsKey(Identifier.parse("gregtech_mineralogy:world_of_silence/" + feature)),
-                        "The Otherside retains " + feature + " for Resonarium");
+            for (var pool : Set.of("sculkstone", "echo_slade")) {
+                helper.assertTrue(veins.containsKey(Identifier.parse("gregtech_mineralogy:otherside/" + pool + "/resonant_quartz")),
+                        "The Otherside retains resonant quartz in " + pool);
             }
         }
     }
