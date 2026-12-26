@@ -4,7 +4,7 @@ import re
 import unittest
 from collections import Counter
 
-from audit.vein_origins import materials
+from audit.vein_origins import feature_materials, host_config, materials, ore_id, pairs, specimens
 from port import meteorites, mineralogy
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from port.recipe_rewrites import mineral_ores
@@ -13,13 +13,10 @@ from port.recipe_rewrites import mineral_ores
 class OreConversionTests(unittest.TestCase):
     def test_ore_identities_are_shared(self):
         for original, target in [('Tungstate', 'wolframite'), ('TricalciumPhosphate', 'phosphorite')]:
-            self.assertEqual(mineralogy.material(original), 'gregtech_mineralogy:' + target)
+            self.assertEqual(mineralogy.ORE_REPLACEMENTS[original], target)
             self.assertEqual(meteorites.ore('mars_stone_', 'GTMaterials.' + original),
                              f'gregtech_mineralogy:mars_stone_{target}_ore')
             self.assertEqual(meteorites.ore('', original), f'gregtech_mineralogy:{target}_ore')
-        self.assertEqual(mineralogy.material('Lithium'), 'gtceu:lithium')
-        self.assertEqual(mineralogy.vein_name('mars', 'sheldonite_vein'), 'mars/cooperite')
-        self.assertEqual(mineralogy.vein_name('mercury', 'saltpeter_vein'), 'mercury/niter')
 
     def test_processing_keeps_the_chemicals(self):
         source = '''package test;
@@ -93,33 +90,45 @@ class MineralCatalogTests(unittest.TestCase):
         targets = {key: materials(vein) for key, vein in self.veins.items()}
         ores = set().union(*targets.values())
         self.assertTrue(ores.isdisjoint({'gtceu:tungstate', 'gtceu:tricalcium_phosphate'}))
-        self.assertEqual({key for key in ores if key.startswith('gregtech_mineralogy:')},
-                         {'gregtech_mineralogy:cheese', 'gregtech_mineralogy:wolframite',
-                          'gregtech_mineralogy:phosphorite'})
+        features = {mat for ids in feature_materials().values() for mat in ids}
+        self.assertEqual(len(ores & specimens()), 199)
+        self.assertEqual((ores | features) & specimens(), specimens())
+        self.assertEqual({key for key in ores - specimens() if key.startswith('gregtech_mineralogy:')},
+                         {'gregtech_mineralogy:cheese', 'gregtech_mineralogy:wolframite', 'gregtech_mineralogy:phosphorite'})
         self.assertEqual({key for key, ids in targets.items() if 'gregtech_mineralogy:phosphorite' in ids},
-                         {d + '/apatite' for d in ('barnarda_c', 'mars', 'overworld/stone', 'pluto', 'titan')})
+                         {d + '/phosphate' for d in ('barnarda_c', 'mars', 'overworld', 'pluto', 'titan')})
         scheelite = {key for key, ids in targets.items() if 'gregtech_mineralogy:wolframite' in ids}
-        self.assertEqual(scheelite, {d + '/scheelite' for d in ('ceres', 'end', 'glacio', 'mars')})
+        self.assertEqual(scheelite, {d + '/tungsten' for d in ('ceres', 'end', 'glacio', 'mars')})
         for key in scheelite:
-            self.assertIn('gtceu:lithium', targets[key])
+            self.assertTrue({'gtceu:scheelite', 'gtceu:lithium'} <= targets[key])
+        for key, minerals in targets.items():
+            if 'gregtech_mineralogy:phosphorite' in minerals:
+                self.assertIn('gtceu:apatite', minerals, key)
 
     def test_meteorite_ore_hosts(self):
         folder = RESOURCES / 'data/gtoceum_core/meteorite_recipes'
         blocks = Counter(name for path in folder.glob('*.json') for name in json.loads(path.read_text())['meteorites'])
         self.assertFalse(any(k.endswith(('tungstate_ore', 'tricalcium_phosphate_ore')) for k in blocks))
+        config = host_config()
+        inventory = {ore_id(host, mat) for host, ids in config['meteorites'].items() for mat in ids}
+        self.assertEqual(inventory, {key for key in blocks if key.endswith('_ore')
+                                     and key.startswith(('gtceu:', 'gtoceum_core:', 'gregtech_mineralogy:'))})
+        grid = set().union(*(pairs(vein) for vein in self.veins.values()))
+        features = {('stone', mat) for ids in feature_materials().values() for mat in ids}
+        deposits = {ore_id(*pair) for pair in grid | features}
+        self.assertEqual((len(deposits), len(inventory), len(inventory - deposits)), (840, 415, 148))
+        registered = specimens()
+        self.assertEqual(sum(mat in registered for _, mat in grid | features), 369)
         self.assertEqual({key.split(':')[1]: count for key, count in blocks.items()
                           if key.endswith(('wolframite_ore', 'phosphorite_ore'))}, {
             'ceres_stone_wolframite_ore': 1, 'mars_stone_wolframite_ore': 1, 'phosphorite_ore': 2,
             'titan_stone_phosphorite_ore': 2, 'mars_stone_phosphorite_ore': 2, 'pluto_stone_phosphorite_ore': 1})
 
     @unittest.skipUnless(GREGTECH.is_dir(), 'GregTech submodule required')
-    def test_default_distributions_match_the_standalone_pack(self):
+    def test_standalone_gt8_retains_its_own_catalog(self):
         folder = GREGTECH / 'src/generated/resources/default_ore_veins/data/gtceu/gtceu/ore_vein'
-        defaults = [vein for vein in self.veins.values() if vein['layer'].startswith('gtceu:')]
-        expected = []
-        for path in folder.glob('*.json'):
-            raw = path.read_text().replace('"gtceu:tungstate"', '"gregtech_mineralogy:wolframite"')
-            raw = raw.replace('"gtceu:tricalcium_phosphate"', '"gregtech_mineralogy:phosphorite"')
-            expected.append(json.loads(raw))
+        defaults = list(folder.glob('*.json'))
         self.assertEqual(len(defaults), 40)
-        self.assertCountEqual(defaults, expected)
+        for path in defaults:
+            self.assertNotIn('gregtech_mineralogy:', path.read_text())
+        self.assertEqual(self.veins['overworld/iron']['generator']['type'], 'gregtech_mineralogy:deposit')

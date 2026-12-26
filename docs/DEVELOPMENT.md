@@ -110,10 +110,12 @@ Core replaces the title and pause menus with Modern UI if that mod is there. `-D
 
 `audit-ores` uses source data for GregTech, Mineralogy, Far Orbits and Core, plus the cached Minecraft JAR,
 server-side downloads and other local mod JARs. With `--built`, the first three come from their JARs.
-Add `--origins` with the GTOCore checkout to reproduce [the 114 pack veins and their ore block counts](core/ores.md).
-The audit matches the default vein IDs to GT's standalone catalog. It checks the removal of named ore and
-scattered ore placements and compares the 28 converted veins' block states, hosts, heights, weights and air
-exposure to their sources. Mixed terrain, structures and code-driven deposits have separate generation paths.
-The `mineralogy` GameTest checks registered blocks, selection, lunar ground filters, dike positions and biome
-attachments. The `gto_space_progression` test checks the GT8 cheese ore, its drops and reversible food storage.
+Add `--origins` with the GTOCore checkout to verify the 36 ported materials and enumerate
+[ore blocks by deposit and host](core/ores.md). With `--built`, the audit compares the packaged
+definitions and each pack's compiled ore inventory to the working tree. It also checks the group and
+family tags by gem grade. Both modes verify the removal of named ore and scattered ore placements,
+including the target states and replacement rules of the 28 native placements
+covered by 18 veins. Structures, mixed terrain and crystal growth have separate generation paths.
+The `mineralogy` GameTest checks ore blocks, variety tags and processing, regional weights, lunar ground
+filters, dike positions and biome attachments. The `gto_space_progression` test checks the GT8 cheese ore, its drops and reversible food storage.
 Run it in both the core and full pack profiles after a build.

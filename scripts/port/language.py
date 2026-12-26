@@ -74,12 +74,12 @@ def materials():
 
 
 def tag_prefixes(texts):
-    from port.mineralogy import JAVA
+    from port.mineralogy import CATALOG
     source = core('api/data/tag/GTOTagPrefix.java')
-    hosts = re.findall(r'case "(\w+)" -> List.of', (JAVA / 'HostMaterials.java').read_text())
+    hosts = json.loads((CATALOG / 'hosts.json').read_text(encoding='utf-8'))['managed']
     names = {*re.findall(r'(?:tagPrefix|component|target)\("([a-z_]+)"', source),
              *re.findall(r'"tag_prefix\.gtoceum_core\.([a-z_]+)"', source), 'living_rock',
-             *(f'{body}_stone' for body in hosts if body != 'alfheim')}
+             *(host for host in hosts if host.endswith('_stone'))}
     for name in sorted(names):
         yield f'tag_prefix.{NAMESPACE}.{name}', texts[f'tagprefix.{name}']
 

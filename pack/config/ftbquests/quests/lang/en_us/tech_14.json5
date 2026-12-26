@@ -136,7 +136,7 @@
   ],
   "quest.0000000000AE101A.quest_desc": [
     "The assembler module builds it with circuit 8 and four OpV motors, once the lift has its MK V power module.",
-    "It mines the whole dimension at once. Every second brings 65,536 ore blocks of each material in the local veins, for 2,013,265,920 EU/t. Connect an ME Output Bus to a very large storage, because the miner stops when ore piles up."
+    "It mines industrial ores from veins found across the dimension. It skips mineral specimens and biome-specific veins. Every second it produces 65,536 blocks of each eligible ore for 2,013,265,920 EU/t. Connect an ME Output Bus to a large storage system. The miner stops when ore backs up."
   ],
   "quest.0000000000AE101B.title": "Road of Heaven",
   "quest.0000000000AE101B.quest_desc": [

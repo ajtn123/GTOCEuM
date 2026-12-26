@@ -33,6 +33,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static com.gregtechceu.gtceu.api.GTValues.L;
@@ -120,16 +121,25 @@ final class AlchemyTest {
         assertChance(helper, gaiaBuffer, IO.OUT, PhantomicElectrolyteBuffer.getFluid(), 4_500, 10000);
         assertChance(helper, recipe(helper, "gaia_solvent_slow"), IO.OUT, GaiaSolvent.getFluid(), 1000, 10000);
         for (String name : List.of("alchemy1", "alchemy8", "final_purifier")) recipe(helper, name);
-        // The elemental crystal dikes replace both Overworld stone and deepslate.
+        // Each elemental dike carries two parts Perditio for one of each elemental crystal.
         var random = helper.getLevel().getRandom();
-        for (String name : List.of("water_fire", "earth_wind")) {
-            var vein = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN)
-                    .getValue(Identifier.parse("gregtech_mineralogy:overworld/crystals/" + name));
+        var veins = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN);
+        var crystals = Map.of("earth", Set.of(PerditioCrystal.get(), GnomeCrystal.get(), SylphCrystal.get()),
+                "water", Set.of(PerditioCrystal.get(), SalamanderCrystal.get(), UndineCrystal.get()));
+        crystals.forEach((name, expected) -> {
+            var vein = veins.getValue(Identifier.parse("gregtech_mineralogy:overworld/" + name));
             helper.assertTrue(vein != null && vein.dimensionFilter().equals(Set.of(Level.OVERWORLD)) &&
+                    vein.weight() == 20 && vein.layer().getSerializedName().equals("gtoceum_core:overworld") &&
                     vein.layer().getTarget().test(Blocks.STONE.defaultBlockState(), random) &&
                     vein.layer().getTarget().test(Blocks.DEEPSLATE.defaultBlockState(), random) &&
-                    !vein.veinGenerator().getAllEntries().isEmpty(), "The Overworld has the " + name);
-        }
+                    !vein.layer().getTarget().test(Blocks.NETHERRACK.defaultBlockState(), random),
+                    "Wrong Overworld crystal hosts or weight for " + name);
+            var entries = vein.veinGenerator().getAllEntries();
+            helper.assertTrue(Set.copyOf(vein.veinGenerator().getAllMaterials()).equals(expected) &&
+                    entries.stream().mapToInt(entry -> entry.chance()).sum() == 4 &&
+                    entries.stream().filter(entry -> entry.mapToMaterial() == PerditioCrystal.get())
+                            .mapToInt(entry -> entry.chance()).sum() == 2, "Wrong crystal mix for " + name);
+        });
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
             for (String name : List.of("alchemy_herbs_ingot", "wilden_essence_1", "blaze_rod", "alchemy_ender_eye")) {
                 recipe(helper, name);

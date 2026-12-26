@@ -2,9 +2,11 @@
 import json
 import re
 import unittest
+from io import BytesIO
+from zipfile import ZipFile
 from collections import Counter
 
-from audit.vein_origins import equivalents, hosts_by_layer, materials, ore_id, resolve_tag, targets
+from audit.vein_origins import equivalents, hosts_by_layer, materials, ore_id, pairs, resolve_tag, targets, verify_gem_tags
 from port import mineralogy
 from port.common import CORE_JAVA, Outputs
 from workspace import ROOT
@@ -34,6 +36,27 @@ class VeinOriginsTests(unittest.TestCase):
         self.assertFalse(list(root.rglob('cheese*')))
         for file in root.glob('data/stellaris_far_orbits/worldgen/biome/*.json'):
             self.assertNotIn('_ore"', file.read_text())
+
+    def test_gem_tags_keep_identity_and_grade(self):
+        catalog = {'families': {'test:beryl': ['test:aquamarine', 'test:beryl']}, 'groups': {'axinite': []}}
+
+        def check(wrong_grade=False, override=False):
+            with ZipFile(BytesIO(), 'w') as jar:
+                for grade in ('gems', 'chipped_gems', 'flawed_gems', 'flawless_gems', 'exquisite_gems'):
+                    path = f'data/gregtech_mineralogy/tags/item/families/beryl/{grade}.json'
+                    source = 'gems' if wrong_grade else grade
+                    jar.writestr(path, json.dumps({'values': [
+                        {'id': f'#c:{source}/aquamarine', 'required': False},
+                        {'id': f'#c:{grade}/beryl', 'required': False}]}))
+                if override:
+                    jar.writestr('data/c/tags/item/gems/beryl.json', '{"values": ["test:aquamarine"]}')
+                return verify_gem_tags(jar, catalog)
+
+        self.assertEqual(check(), 5)
+        with self.assertRaisesRegex(ValueError, 'grade'):
+            check(wrong_grade=True)
+        with self.assertRaisesRegex(ValueError, 'exact gem tags'):
+            check(override=True)
 
     def test_materials_skip_indicators_and_unreachable_rare_targets(self):
         vein = dict(indicators=[{'block': 'other:indicator'}], generator=dict(
@@ -80,27 +103,25 @@ class MineralogyResourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = mineralogy.server_data()
-        cls.ported = {mineralogy.ADDON / path for path in mineralogy.outputs().previous if '/veins/' in path}
+        cls.grid = list((cls.resources / 'veins').rglob('*.json'))
 
     def test_mineralogy_vein_targets(self):
-        self.assertEqual(len(self.ported), 114)
-        self.assertEqual(len({path.name for path in self.ported}), 51)
-        packs = Counter(mineralogy.packaged_path(path).split('/')[1] for path in self.ported)
-        self.assertEqual(packs, mineralogy.PROFILES)
+        self.assertFalse(any('/veins/' in path for path in mineralogy.outputs().previous))
+        self.assertEqual(len(self.grid), 156)
         ores, states = set(), set()
-        for path in self.ported:
+        for path in self.grid:
             vein = json.loads(path.read_text())
             ores.update(materials(vein))
+            self.assertEqual({mat for host, mat in pairs(vein)}, materials(vein), path)
             for target in targets(vein['generator']):
                 if isinstance(target, list):
                     states.update(option['state']['Name'] for option in target)
-        self.assertEqual(len(ores), 135)
-        self.assertEqual(sum(key.startswith('gtceu:') for key in ores), 109)
-        self.assertEqual({key.split(':')[1] for key in ores if key.startswith('gregtech_mineralogy:')},
-                         {'cheese', 'wolframite', 'phosphorite'})
-        self.assertEqual(states, {'gregtech_mineralogy:cheese_block'})
-        cheese = self.resources / 'veins/moon/minerals/cheese.json'
-        self.assertEqual(json.loads(cheese.read_text()), mineralogy.moon_cheese())
+        self.assertEqual(Counter(mat.split(':')[0] for mat in ores),
+                         {'gtceu': 111, 'gtoceum_core': 23, 'gregtech_mineralogy': 202})
+        self.assertIn('gregtech_mineralogy:cheese_block', states)
+        cheese = json.loads((self.resources / 'veins/moon/cheese.json').read_text())
+        self.assertEqual(pairs(cheese), {('moon_stone', 'gregtech_mineralogy:cheese')})
+        self.assertEqual([b['weight'] for b in cheese['generator']['blocks']], [4, 1])
 
     def test_vein_folders_match_dimension_and_draw_pool(self):
         pools = {}
@@ -112,9 +133,10 @@ class MineralogyResourceTests(unittest.TestCase):
             pool = vein['layer']
             if pool == 'gregtech_mineralogy:moon_cheese':
                 pool = 'gtoceum_core:moon'
+            self.assertEqual(len(path.relative_to(self.resources / 'veins').parts), 2)
             self.assertEqual(pools.setdefault(pool, path.parent), path.parent, path)
         self.assertEqual(len(pools), 26)
-        self.assertEqual(len(set(pools.values())), 26)
+        self.assertEqual(len(set(pools.values())), 18)
 
     def test_short_vein_ids_and_pack_membership(self):
         names = set()
@@ -129,9 +151,9 @@ class MineralogyResourceTests(unittest.TestCase):
             self.assertNotIn(path, names)
             names.add(path)
             counts[prefix] += 1
-        self.assertEqual(len(names), 182)
-        self.assertEqual(counts, {'': 64, 'gtoceum/overworld': 2, 'gtoceum/ancient_world': 1,
-                                  'gtoceum/alfheim': 6, 'gtoceum/stellaris': 109})
+        self.assertEqual(len(names), 156)
+        self.assertEqual(counts, {'': 66, 'gtoceum/overworld': 2, 'gtoceum/ancient_world': 1,
+                                  'gtoceum/alfheim': 7, 'gtoceum/stellaris': 80})
         with self.assertRaisesRegex(ValueError, 'No Mineralogy resource path'):
             mineralogy.packaged_path(self.resources / 'unknown/iron.json')
 
@@ -153,10 +175,12 @@ class MineralogyResourceTests(unittest.TestCase):
         rule = json.loads(modifier.read_text())
         self.assertCountEqual(rule['remove'], ['stellaris:ore_titanium', 'stellaris:moon_desh_ore',
                                                'stellaris:moon_stone_iron_ore', 'stellaris:moon_titanium_ore'])
-        ids = ['overworld/titanium', 'moon/stellaris/desh', 'moon/stellaris/iron', 'moon/stellaris/titanium']
+        ids = ['overworld/titanium', 'moon/native']
         files = [self.data[base + f'gtceu/ore_vein/{name}.json'] for name in ids]
         layers = Counter(json.loads(path.read_text())['layer'] for path in files)
-        self.assertEqual(layers, {'gregtech_mineralogy:titanium': 1, 'gregtech_mineralogy:moon': 3})
+        self.assertEqual(layers, {'gregtech_mineralogy:titanium': 1, 'gregtech_mineralogy:moon': 1})
+        lunar = json.loads(files[1].read_text())
+        self.assertEqual([p['weight'] for p in lunar['generator']['profiles']], [16, 10, 6])
 
     def test_combined_planetary_pack(self):
         packs = {key.split('/')[1] for key in self.data if key.startswith('gtoceum/')}
@@ -169,9 +193,9 @@ class MineralogyResourceTests(unittest.TestCase):
                              for key, path in self.data.items()
                              if key.startswith(self.space + 'gregtech_mineralogy/gtceu/ore_vein/'))
         self.assertEqual(dimensions.pop('minecraft:overworld'), 1)
-        self.assertEqual(dimensions.pop('stellaris:moon'), 11)
-        self.assertEqual(dimensions.pop('stellaris:mars'), 12)
-        self.assertEqual(sum(dimensions.values()), 85)
+        self.assertEqual(dimensions.pop('stellaris:moon'), 8)
+        self.assertEqual(dimensions.pop('stellaris:mars'), 7)
+        self.assertEqual(sum(dimensions.values()), 64)
         self.assertTrue(all(key.startswith('stellaris_far_orbits:') for key in dimensions))
 
     def test_special_deposit_ids(self):
@@ -194,7 +218,7 @@ class MineralogyResourceTests(unittest.TestCase):
     def test_lunar_cheese_resources(self):
         for locale in ('en_us', 'zh_cn'):
             lang = json.loads((self.resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
-            self.assertIn('ore_vein.gregtech_mineralogy.moon/minerals/cheese', lang)
+            self.assertIn('ore_vein.gregtech_mineralogy.moon/cheese', lang)
             self.assertIn('item.gregtech_mineralogy.cheese', lang)
         self.assertFalse(list(self.resources.glob('assets/*/blockstates/*_ore.json')))
         food = self.data[self.space + 'c/tags/item/raw_materials/cheese.json']

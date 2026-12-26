@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/electric/voidseries/VoidMinerMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Use registered dimension veins and a reusable record in the item bus.
+// Changes: Use unrestricted industrial ores and a reusable dimension record in the item bus.
 package dev.gtoceum.core.common.machine.multiblock.electric.voidseries;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -10,12 +10,12 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
 import dev.gtoceum.core.api.recipe.DimensionRecords;
+import dev.gtoceum.core.api.space.IndustrialOre;
 import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -46,11 +46,8 @@ public class VoidMinerMachine extends ElectricMultiblockMachine implements Custo
         if (getTier() < GTValues.EV) return null;
         var target = survey();
         if (target == null) return null;
-        var ores = target.registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
-                .map(holder -> holder.value()).filter(vein -> vein.dimensionFilter().contains(target.dimension()))
-                .flatMap(vein -> vein.veinGenerator().getAllEntries().stream())
-                .flatMap(entry -> entry.vein().right().stream())
-                .map(material -> ChemicalHelper.get(TagPrefix.rawOre, material))
+        var ores = IndustrialOre.in(target.registryAccess(), target.dimension())
+                .map(ore -> ChemicalHelper.get(TagPrefix.rawOre, ore.material()))
                 .filter(stack -> !stack.isEmpty()).toList();
         if (ores.isEmpty()) return null;
         var builder = job(target).inputFluids(GTMaterials.DrillingFluid, 1000);

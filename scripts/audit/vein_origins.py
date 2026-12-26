@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Explain the ore blocks targeted by the GTOCore conversion, without running datagen or Minecraft."""
+"""Audit the live Mineralogy deposit, host and material inventory without launching Minecraft."""
 import json
 import re
 from collections import Counter, defaultdict
@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from audit.ores import ADDON, active_path, archives, folders
 from port import mineralogy, space
-from port.common import CORE_JAVA, GREGTECH_JAVA, NAMESPACE
+from port.common import CORE_JAVA, GREGTECH_JAVA, NAMESPACE, RESOURCES
 from port.java import snake
 from workspace import ROOT
 
@@ -15,6 +15,11 @@ from workspace import ROOT
 def targets(generator):
     """Material IDs and explicit state lists. Indicators and the veined generator's filler are separate."""
     kind = generator['type'].split(':')[1]
+    if kind == 'seam':
+        return [target for profile in generator['profiles']
+                for target in targets(dict(profile, type='gtceu:layer'))]
+    if kind == 'deposit':
+        return [entry['block'] for zone in ('main', 'band', 'trace') for entry in generator.get(zone, [])]
     if kind == 'layer':
         return [target for pattern in generator['layer_patterns'] for layer in pattern for target in layer['targets']]
     if kind == 'classic':
@@ -22,7 +27,7 @@ def targets(generator):
     if kind == 'cuboid':
         return [generator[key]['targets'] for key in ('bottom', 'middle', 'top', 'spread')]
     if kind == 'dike':
-        return [entry['block'] for entry in generator['blocks']]
+        return [entry['block'] for entry in generator['blocks'] + generator.get('fringe', {}).get('blocks', [])]
     if kind == 'veined':
         rare = generator['rare_blocks'] if generator['rare_block_chance'] > 0 else []
         return [entry['block'] for entry in generator['ore_blocks'] + rare]
@@ -33,20 +38,35 @@ def materials(vein):
     return {target for target in targets(vein['generator']) if isinstance(target, str)}
 
 
-def ported_veins(veins):
-    """Rebuild the optional profiles in memory and check both the source and selected runtime data."""
-    out, allowed, definitions, used = mineralogy.catalog()
-    mineralogy.check_catalog(out)
-    paths = {}
-    for path, raw in out.pending.items():
-        if '/veins/' not in path:
-            continue
-        source = mineralogy.ADDON / path
-        key = ADDON + ':' + source.relative_to(mineralogy.RESOURCES / 'veins').with_suffix('').as_posix()
-        if veins.get(key) != json.loads(raw):
-            raise ValueError(f'{key} differs from port-mineralogy')
-        paths[key] = source.relative_to(ROOT).as_posix()
-    return paths, allowed, definitions, used
+def pairs(vein):
+    """Exact ore blocks. A native alternative never expands to a GT material."""
+    generator = vein['generator']
+    if generator['type'] == 'gtceu:cuboid':
+        return {('endstone', material) for material in materials(vein)}
+    if generator['type'] == f'{ADDON}:dike':
+        result = {(host, entry['block']) for host in generator['hosts']
+                  for entry in generator['blocks'] if isinstance(entry['block'], str)}
+        if fringe := generator.get('fringe'):
+            result.update((fringe['host'], entry['block']) for entry in fringe['blocks'])
+        return result
+    return {(host, material) for host in generator.get('hosts', []) for material in materials(vein)}
+
+
+def host_config():
+    return json.loads((mineralogy.CATALOG / 'hosts.json').read_text(encoding='utf-8'))
+
+
+def feature_materials():
+    result = {}
+    for path in sorted((mineralogy.RESOURCES / 'deposits').glob('*/configured.json')):
+        config = json.loads(path.read_text(encoding='utf-8'))['config']
+        result[path.parent.name] = [*config.get('core', []), *(item['block'] for item in config['fringe'])]
+    return result
+
+
+def specimens():
+    source = (mineralogy.JAVA.parent / 'Specimens.java').read_text(encoding='utf-8')
+    return {f'{ADDON}:{name}' for name in re.findall(r'(?:dust|gem)\("(\w+)"', source)}
 
 
 def ore_properties(definitions):
@@ -58,7 +78,7 @@ def ore_properties(definitions):
     for path in (GREGTECH_JAVA / 'common/data/materials').glob('*.java'):
         text = path.read_text(encoding='utf-8')
         for key, name, body in re.findall(r'(\w+)\s*=\s*REGISTRATE\.material\("(\w+)",(.*?);', text, re.S):
-            if '.ore(' in body:
+            if re.search(r'\.(?:ore|washedIn|separatedInto|oreSmeltInto|oreByproducts)\(', body):
                 gt.add('gtceu:' + name)
             elif key in extensions:
                 extended.add('gtceu:' + name)
@@ -160,47 +180,98 @@ def equivalents(material, blocks):
     return sorted(block for block in blocks if block.split(':')[1] in names)
 
 
+def verify_gem_tags(jar, catalog):
+    """An opt-in recipe must never pick up other gem grades or expand the original c: tag."""
+    grades = ('gems', 'chipped_gems', 'flawed_gems', 'flawless_gems', 'exquisite_gems')
+    expected, exact = {}, set()
+    for kind in ('families', 'groups'):
+        for key, members in catalog[kind].items():
+            if not members:
+                continue
+            name = key.split(':')[-1]
+            for grade in grades:
+                path = f'data/{ADDON}/tags/item/{kind}/{name}/{grade}.json'
+                exact.update(f"data/c/tags/item/{grade}/{entry.split(':')[1]}.json" for entry in members)
+                expected[path] = [{'id': f"#c:{grade}/{entry.split(':')[1]}", 'required': False}
+                                  for entry in members]
+    generated = {path for path in jar.namelist() if path.endswith('.json') and
+                 path.startswith((f'data/{ADDON}/tags/item/families/', f'data/{ADDON}/tags/item/groups/'))}
+    if generated != expected.keys():
+        raise ValueError(f'Missing or stale mineral tags: {sorted(generated ^ expected.keys())}')
+    for path, values in expected.items():
+        if json.loads(jar.read(path)) != {'values': values}:
+            raise ValueError(f'Wrong family, group or grade in {path}')
+    if overridden := exact.intersection(jar.namelist()):
+        raise ValueError(f'Mineralogy overrides exact gem tags: {sorted(overridden)}')
+    return len(generated)
+
+
+def verify_host_profiles(catalog, config, veins):
+    """Compare packs separately, since matching the union can conceal a disabled dependency."""
+    expected = defaultdict(set)
+    for path, source in mineralogy.server_data().items():
+        profile = path.split('/')[1] if path.startswith('gtoceum/') else 'base'
+        if '/gtceu/ore_vein/' in path:
+            name = path.split('/gtceu/ore_vein/')[1].removesuffix('.json')
+            expected[profile].update(pairs(veins[f'{ADDON}:{name}']))
+        elif '/worldgen/configured_feature/' in path:
+            data = json.loads(source.read_text(encoding='utf-8'))['config']
+            expected[profile].update(('stone', mat) for mat in data.get('core', []))
+            expected[profile].update(('stone', item['block']) for item in data['fringe'])
+    expected['stellaris'].update((host, mat) for host, ids in config['meteorites'].items() for mat in ids)
+    actual = {profile: {(host, mat) for host, ids in entries.items() for mat in ids}
+              for profile, entries in catalog['hosts'].items()}
+    if set(catalog['managed']) != set(config['managed']) or actual.keys() != expected.keys():
+        raise ValueError('Managed hosts or pack profiles differ from the catalog')
+    for profile, wanted in expected.items():
+        if actual[profile] != wanted:
+            raise ValueError(f'Wrong ore permissions for {profile}: {sorted(actual[profile] ^ wanted)}')
+    return {ore_id(*pair) for entries in actual.values() for pair in entries}
+
+
 def origins(veins, built=False):
-    paths, allowed, ore_materials, used = ported_veins(veins)
-    independent = [f'{ADDON}:{mineralogy.CHEESE}']
-    if set(paths) != {name for name, vein in veins.items()
-                      if vein['layer'].startswith(NAMESPACE + ':') or name in independent}:
-        raise ValueError('The optional catalog and port-mineralogy output differ')
-    source = mineralogy.original('common/data/GTOOres.java')
-    definitions = set(re.findall(r'create\("(\w+)"', source))
-    if used - definitions:
-        raise ValueError(f'Unrecognized GTOCore definitions: {sorted(used - definitions)}')
+    out, definitions = mineralogy.catalog()
+    mineralogy.check_catalog(out)
+    gt, extensions, pack = ore_properties(definitions)
+    extra = {f'{ADDON}:{name}' for name in mineralogy.ORE_REPLACEMENTS.values()}
+    categories = {mat: kind for materials_in_kind, kind in [
+        (gt, 'GT8'), (extensions, 'Mineralogy extension'), (pack, 'Mineralogy material'),
+        (extra, 'Mineralogy deposit'), (specimens(), 'Mineralogy specimen'),
+        ({'gtoceum_core:starmetal'}, 'Core byproduct ore'),
+        ({f'{ADDON}:cheese'}, 'Mineralogy cheese')] for mat in materials_in_kind}
     tags, external = block_data(built)
-    gt, extensions, pack = ore_properties(ore_materials)
+    config = host_config()
     standard = standard_hosts()
-    hosts = hosts_by_layer(allowed, tags, standard)
-    defaults = {name: entry for name, entry in veins.items() if entry['layer'].startswith('gtceu:')}
-    default_minerals = {key: materials(vein) for key, vein in defaults.items()}
-    stock_targets = gt.intersection(set().union(*default_minerals.values()))
-    entries, blocks, minerals = {}, {}, {}
-    deposits = {mineralogy.material(name) for name in mineralogy.ORE_REPLACEMENTS}
-    categories = {mat: origin for names, origin in [(gt, 'GT8'), (extensions, 'Mineralogy extension'),
-                  (deposits, 'Mineralogy deposit'),
-                  (pack, 'Mineralogy material'), (['gregtech_mineralogy:cheese'], 'Mineralogy cheese')] for mat in names}
-    allowed['moon_cheese'] = {'gregtech_mineralogy:cheese'}
-    for key, path in sorted(paths.items()):
+    planets = {host.removesuffix('_stone') for host in config['managed'] if host.endswith('_stone')}
+    hosts = hosts_by_layer(planets, tags, standard)
+    hosts.update(stone={'stone'}, deepslate={'deepslate'}, netherrack={'netherrack', 'basalt', 'blackstone'},
+                 endstone={'endstone'}, sculkstone={'sculkstone'}, echo_slade={'echo_slade'})
+    sources = {f'{ADDON}:' + p.relative_to(mineralogy.RESOURCES / 'veins').with_suffix('').as_posix(): p
+               for p in (mineralogy.RESOURCES / 'veins').rglob('*.json')}
+    if sources.keys() != veins.keys():
+        raise ValueError(f'Vein inventory differs from source: {sorted(sources.keys() ^ veins.keys())}')
+    blocks, entries, minerals = {}, {}, {}
+
+    def register(host, mat):
+        if mat not in categories or host not in config['managed']:
+            raise ValueError(f'Unknown ore or host: {host} / {mat}')
+        if mat not in minerals:
+            minerals[mat] = dict(origin=categories[mat], other_ores=equivalents(mat, external))
+        target = ore_id(host, mat)
+        owner = categories[mat] if host in standard.values() else 'Mineralogy host'
+        blocks[target] = dict(host=host, material=mat, origin=owner)
+        return target
+
+    for key, path in sorted(sources.items()):
         vein = veins[key]
+        if vein != json.loads(path.read_text(encoding='utf-8')):
+            raise ValueError(f'Vein differs from source: {key}')
         layer = vein['layer'].split(':')[1]
-        ores = materials(vein)
         ids, other = set(), set()
-        for mat in sorted(ores):
-            if mat not in categories:
-                raise ValueError(f'Unknown ore property for {mat}')
-            if layer in allowed and mat not in allowed[layer]:
-                raise ValueError(f'{key} targets an excluded material {mat}')
-            origin = categories[mat]
-            if mat not in minerals:
-                minerals[mat] = dict(origin=origin, in_gt8_veins=mat in stock_targets, other_ores=equivalents(mat, external))
-            for host in hosts[layer]:
-                target = ore_id(host, mat)
-                owner = origin if host in standard.values() or layer == 'moon_cheese' else 'Mineralogy host'
-                blocks[target] = dict(host=host, material=mat, origin=owner)
-                ids.add(target)
+        for host, mat in sorted(pairs(vein)):
+            if host not in hosts.get(layer, set()):
+                raise ValueError(f'{key} cannot place {mat} on {host} in {layer}')
+            ids.add(register(host, mat))
         for target in targets(vein['generator']):
             if isinstance(target, str):
                 continue
@@ -209,26 +280,47 @@ def origins(veins, built=False):
                 if name in external:
                     blocks[name] = dict(host=None, material=None, origin='Other mod')
                     ids.add(name)
+                elif name.endswith('_ore'):
+                    raise ValueError(f'Unrecognized ore target {name}')
                 else:
-                    if name.endswith('_ore'):
-                        raise ValueError(f'Unrecognized ore target {name}')
                     other.add(name)
-        entries[key] = dict(path=path, blocks=sorted(ids), other_blocks=sorted(other), materials=sorted(ores),
-                            same_materials=sorted(k for k, m in default_minerals.items() if m == ores),
-                            same_generator=sorted(k for k, v in defaults.items() if v['generator'] == vein['generator']))
-    return dict(source_definitions=len(definitions), used_definitions=len(used), omitted=sorted(definitions - used),
-                independent=independent, revision=mineralogy.REVISION,
-                veins=entries, blocks=blocks, materials=minerals)
+        entries[key] = dict(path=path.relative_to(ROOT).as_posix(), blocks=sorted(ids), other_blocks=sorted(other),
+                            materials=sorted(materials(vein)))
+    features = {name: sorted(register('stone', mat) for mat in ids) for name, ids in feature_materials().items()}
+    deposits = sum(block['material'] is not None for block in blocks.values())
+    meteorites = {register(host, mat) for host, ids in config['meteorites'].items() for mat in ids}
+    recipes = RESOURCES / 'data/gtoceum_core/meteorite_recipes'
+    expected = {name for path in recipes.glob('*.json') for name in json.loads(path.read_text())['meteorites']
+                if name.endswith('_ore') and name.split(':')[0] in {'gtceu', NAMESPACE, ADDON}}
+    if meteorites != expected:
+        raise ValueError(f'Meteorite ore inventory mismatch: {sorted(meteorites ^ expected)}')
+    after_meteorites = sum(block['material'] is not None for block in blocks.values())
+    for mat, kind in sorted(categories.items()):
+        if kind not in ('Mineralogy specimen', 'Mineralogy cheese'):
+            register('stone', mat)
+    registered = {name for name, data in blocks.items() if data['material']}
+    if built:
+        path = next(p for p in archives(True) if p.name.startswith('gregtech-mineralogy-'))
+        with ZipFile(path) as jar:
+            catalog = json.loads(jar.read('META-INF/mineralogy/catalog.json'))
+            verify_gem_tags(jar, catalog)
+        if missing := categories.keys() - catalog['minerals'].keys():
+            raise ValueError(f'Ore materials missing from hierarchy: {sorted(missing)}')
+        generated = verify_host_profiles(catalog, config, veins)
+        generated.update(ore_id('stone', mat) for mat, kind in categories.items()
+                         if kind not in ('Mineralogy specimen', 'Mineralogy cheese'))
+        if generated != registered:
+            raise ValueError(f'Generated host inventory differs: {sorted(generated ^ registered)}')
+    return dict(veins=entries, features=features, blocks=blocks, materials=minerals, registered=len(registered),
+                deposit_pairs=deposits, meteorite_only=after_meteorites - deposits,
+                processing_only=len(registered) - after_meteorites, revision=mineralogy.REVISION)
 
 
 def print_origins(report):
-    print(f"{len(report['veins'])} port-mineralogy outputs from {report['used_definitions']} of "
-          f"{report['source_definitions']} LGPL GTOCore definitions plus {len(report['independent'])} original dike")
+    print(f"{len(report['veins'])} GT veins and {len(report['features'])} additional features")
+    print(f"{report['registered']} GT ore blocks including {report['deposit_pairs']} deposit pairs, "
+          f"{report['meteorite_only']} additional meteorite pairs and {report['processing_only']} processing forms")
     for category in ('materials', 'blocks'):
         records = report[category]
         counts = Counter(row['origin'] for row in records.values())
         print(f"{len(records)} {category}, " + ', '.join(f'{key} {count}' for key, count in sorted(counts.items())))
-    new = sum(row['origin'].startswith('Mineralogy') for row in report['blocks'].values())
-    other = sum(row['origin'] != 'GT8' and bool(row['other_ores']) for row in report['materials'].values())
-    print(f'{new} block variants require Mineralogy. {other} minerals without a GT8 ore have other named ores.')
-    print('Omitted source IDs: ' + ', '.join(report['omitted']))

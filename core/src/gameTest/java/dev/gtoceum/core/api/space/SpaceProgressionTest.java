@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
+import com.gregtechceu.gtceu.api.data.worldgen.generator.VeinGenerator;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
@@ -43,36 +44,45 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
 import net.neoforged.fml.ModList;
 
+import java.util.Set;
 import java.util.UUID;
 
 public final class SpaceProgressionTest {
-    static final Identifier CHEESE_VEIN = Identifier.parse("gregtech_mineralogy:moon/minerals/cheese");
+    static final Identifier CHEESE_VEIN = Identifier.parse("gregtech_mineralogy:moon/cheese");
     static final Identifier CHEESE = Identifier.parse("gregtech_mineralogy:cheese");
     static final Identifier CHEESE_ORE = Identifier.parse("gregtech_mineralogy:moon_stone_cheese_ore");
     static final Identifier CHEESE_BLOCK = Identifier.parse("gregtech_mineralogy:cheese_block");
 
-    // The test preset lacks lunar terrain. Run actual placement callbacks against temporary lunar stone.
-    private static void placeLunarOre(GameTestHelper helper, GTOreDefinition vein) {
+    // The test preset lacks planetary terrain. Try the same placer in a forbidden rock and its intended host.
+    private static void placeSample(GameTestHelper helper, GTOreDefinition vein, TagPrefix prefix, TagPrefix excluded) {
         var level = helper.getLevel();
         var origin = helper.absolutePos(BlockPos.ZERO).above(32);
         var placements = vein.veinGenerator().generate(level, RandomSource.create(42L), vein, origin);
-        var stone = TagPrefix.ORES.get(PlanetaryOres.prefix(SpaceBody.MOON)).stoneType().get();
+        var stone = TagPrefix.ORES.get(prefix).stoneType().get();
+        var other = TagPrefix.ORES.get(excluded).stoneType().get();
         try (var access = new BulkSectionAccess(level)) {
-            for (var pos : BlockPos.betweenClosed(origin.offset(-2, -2, -2), origin.offset(2, 2, 2))) {
+            for (var pos : BlockPos.betweenClosed(origin.offset(-5, -5, -5), origin.offset(5, 5, 5))) {
                 var placer = placements.get(pos);
                 if (placer == null || !access.getBlockState(pos).isAir()) continue;
                 var section = access.getSection(pos);
                 int x = pos.getX() & 15, y = pos.getY() & 15, z = pos.getZ() & 15;
-                var old = section.setBlockState(x, y, z, stone, false);
+                var old = section.setBlockState(x, y, z, other, false);
                 try {
                     placer.placeBlock(access, section);
-                    if (access.getBlockState(pos).getBlock() instanceof OreBlock) return;
+                    helper.assertTrue(access.getBlockState(pos) == other, prefix.name + " vein replaced " + excluded.name);
+                    section.setBlockState(x, y, z, stone, false);
+                    placer.placeBlock(access, section);
+                    if (access.getBlockState(pos).getBlock() instanceof OreBlock ore) {
+                        helper.assertTrue(ore.tagPrefix == prefix && vein.veinGenerator().getAllMaterials().contains(ore.material),
+                                "Unexpected sample ore for " + prefix.name);
+                        return;
+                    }
                 } finally {
                     section.setBlockState(x, y, z, old, false);
                 }
             }
         }
-        helper.fail("Lunar bauxite generator placed no ore in the sample");
+        helper.fail("No ore in the " + prefix.name + " sample");
     }
 
     private static void checkCheese(GameTestHelper helper, GTOreDefinition vein, TagPrefix prefix) {
@@ -247,10 +257,9 @@ public final class SpaceProgressionTest {
             var stone = TagPrefix.ORES.get(prefix).stoneType().get();
             helper.assertTrue(!stone.isAir() && BuiltInRegistries.BLOCK.getKey(stone.getBlock())
                     .equals(body.surface().identifier().withSuffix("_stone")), "Wrong stone for " + body);
-            for (var ore : ores) {
-                helper.assertTrue(GTMaterialBlocks.MATERIAL_BLOCKS.contains(prefix, ore),
-                        "Missing " + body + " " + ore.getResourceLocation());
-            }
+            // The host list also includes rocks used only in meteorite palettes.
+            helper.assertTrue(GTMaterialBlocks.MATERIAL_BLOCKS.row(prefix).keySet().equals(Set.copyOf(ores)),
+                    "Wrong registered ores for " + body);
             helper.assertTrue(prefix.isIgnored(GTMaterials.Neutronium.get()), "Foreign ores must be excluded from " + body);
         }
         var veins = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
@@ -258,27 +267,42 @@ public final class SpaceProgressionTest {
                         !(entry.value().layer() instanceof NativeLayer) &&
                         entry.value().dimensionFilter().stream()
                                 .anyMatch(dim -> dim != Level.OVERWORLD && SpaceBody.of(dim) != null)).toList();
-        int expectedVeins = planetaryOres ? 105 : 0;
+        int expectedVeins = planetaryOres ? 78 : 0;
         helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().equals(CHEESE_VEIN)) == planetaryOres,
                 "Mineralogy enables Moon Cheese with the planetary veins");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
         // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
         int searchSize = com.gregtechceu.gtceu.common.data.GTOreVeins.getLargestVeinSize();
         helper.assertTrue(searchSize > 0 && searchSize <= 64, "Ore vein search size " + searchSize);
+        var deepGlacio = Set.of("glacio/cleft", "glacio/ostrum", "glacio/platinum", "glacio/schist", "glacio/tungsten");
+        var ops = helper.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        int samples = 0;
         for (var entry : veins) {
             var vein = entry.value();
-            if (entry.key().identifier().getPath().equals("moon/minerals/bauxite")) placeLunarOre(helper, vein);
+            String path = entry.key().identifier().getPath();
             var dimension = vein.dimensionFilter().iterator().next();
             var body = SpaceBody.of(dimension);
             helper.assertTrue(body != null && body.installed() && dimension == body.surface() &&
-                    vein.layer().getLevels().equals(java.util.Set.of(dimension)) &&
-                    entry.key().identifier().getPath().startsWith(body.path() + "/"), "Wrong layer for " + entry.key());
-            var host = body == SpaceBody.BARNARDA_C ? Blocks.STONE.defaultBlockState() :
-                    TagPrefix.ORES.get(PlanetaryOres.prefix(body)).stoneType().get();
+                    vein.dimensionFilter().equals(Set.of(dimension)) && vein.layer().getLevels().equals(Set.of(dimension)) &&
+                    path.startsWith(body.path() + "/"), "Wrong layer for " + entry.key());
+            // The shared Glacio layer accepts both rocks. Each deposit selects just one of them.
+            var prefix = body == SpaceBody.BARNARDA_C ? TagPrefix.ore.value() :
+                    deepGlacio.contains(path) ? TagPrefix.oreDeepslate.value() : PlanetaryOres.prefix(body);
+            var host = TagPrefix.ORES.get(prefix).stoneType().get();
             var target = vein.layer().getTarget();
             helper.assertTrue(target.test(host, helper.getLevel().getRandom()) &&
-                    !target.test(Blocks.AIR.defaultBlockState(), helper.getLevel().getRandom()), "Wrong host " + entry.key());
-            var prefix = ChemicalHelper.getOrePrefix(host).orElseThrow();
+                    !target.test(Blocks.AIR.defaultBlockState(), helper.getLevel().getRandom()) &&
+                    ChemicalHelper.getOrePrefix(host).orElseThrow() == prefix, "Wrong host " + entry.key());
+            var hosts = VeinGenerator.DIRECT_CODEC.encodeStart(ops, vein.veinGenerator()).getOrThrow()
+                    .getAsJsonObject().getAsJsonArray("hosts");
+            helper.assertTrue(hosts.size() == 1 && hosts.get(0).getAsString().equals(prefix.name),
+                    "Unexpected host restriction for " + entry.key());
+            if (path.equals("moon/feldspar") || path.equals("glacio/celestine") || path.equals("glacio/platinum")) {
+                var excluded = body == SpaceBody.MOON ? TagPrefix.ore.value() :
+                        deepGlacio.contains(path) ? PlanetaryOres.prefix(body) : TagPrefix.oreDeepslate.value();
+                placeSample(helper, vein, prefix, excluded);
+                samples++;
+            }
             if (entry.key().identifier().equals(CHEESE_VEIN)) {
                 checkCheese(helper, vein, prefix);
                 continue;
@@ -288,9 +312,11 @@ public final class SpaceProgressionTest {
             for (var block : blocks) {
                 var material = block.vein().right().orElseThrow();
                 var ore = ChemicalHelper.getBlock(prefix, material);
-                helper.assertTrue(ore != null && ore != Blocks.AIR, "Missing " + material + " in " + entry.key());
+                helper.assertTrue(ore instanceof OreBlock placed && placed.tagPrefix == prefix && placed.material == material,
+                        "Missing " + prefix.name + " " + material + " in " + entry.key());
             }
         }
+        helper.assertValueEqual(samples, planetaryOres ? 3 : 0, "Lunar and Glacio placement samples");
         var deposits = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID);
         var planetary = deposits.listElements().filter(entry ->
                 entry.key().identifier().getNamespace().equals("gtoceum_core")).toList();

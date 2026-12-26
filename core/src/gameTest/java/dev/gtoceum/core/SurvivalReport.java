@@ -9,8 +9,7 @@ import cc.aoii.mineralogy.NativeLayer;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
-import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
-import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
@@ -24,7 +23,6 @@ import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.scanning.DataScanningManager;
-import dev.gtoceum.core.api.space.PlanetaryOres;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.api.space.SpaceTravel;
 import dev.gtoceum.core.common.recipe.condition.BeamCondition;
@@ -469,15 +467,6 @@ final class SurvivalReport {
         yields.put(path, output.getCount());
     }
 
-    private static TagPrefix prefix(ResourceKey<Level> dimension) {
-        var body = SpaceBody.of(dimension);
-        if (dimension.equals(Level.OVERWORLD) || dimension.equals(AncientWorld.DIMENSION) || body == SpaceBody.BARNARDA_C)
-            return ChemicalHelper.getOrePrefix(Blocks.STONE.defaultBlockState()).orElseThrow();
-        if (dimension == Level.NETHER) return ChemicalHelper.getOrePrefix(Blocks.NETHERRACK.defaultBlockState()).orElse(null);
-        if (dimension == Level.END) return ChemicalHelper.getOrePrefix(Blocks.END_STONE.defaultBlockState()).orElse(null);
-        return PlanetaryOres.prefix(dimension);
-    }
-
     private static boolean installed(GameTestHelper helper, ResourceKey<Level> dimension) {
         // GameTestServer instantiates only the three vanilla levels. Dedicated travel checks cover
         // the installed Stellaris destinations in the same profile.
@@ -542,10 +531,12 @@ final class SurvivalReport {
             if (vein.weight() <= 0 || vein.density() <= 0 || vein.veinGenerator() == null) continue;
             for (var dimension : vein.dimensionFilter()) {
                 if (!installed(helper, dimension)) continue;
-                // Explicit states retain their own loot and tool requirements. The Otherside has no GT prefix.
+                // Native blocks and host-specific GT ores can share one deposit in the Otherside.
                 if (vein.layer() instanceof NativeLayer) {
                     var byTool = nativeOreDrops.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
-                    for (var state : vein.veinGenerator().getAllBlocks()) {
+                    for (var part : vein.veinGenerator().getAllEntries()) {
+                        var state = part.vein().left().orElse(null);
+                        if (state == null) continue;
                         var tool = new ItemStack(Items.IRON_PICKAXE);
                         if (!tool.isCorrectToolForDrops(state)) tool = new ItemStack(Items.DIAMOND_PICKAXE);
                         helper.assertTrue(tool.isCorrectToolForDrops(state), "Cannot mine native ore " + state);
@@ -554,15 +545,13 @@ final class SurvivalReport {
                         var result = byTool.computeIfAbsent(item(tool), ignored -> new TreeSet<>());
                         for (var drop : drops) if (!drop.isEmpty()) result.add(item(drop));
                     }
-                    continue;
                 }
-                var prefix = prefix(dimension);
-                if (prefix == null) continue;
                 var blocks = ores.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
-                for (var part : vein.veinGenerator().getAllEntries()) {
-                    if (part.chance() <= 0) continue;
-                    var block = part.map(state -> state.getBlock(), material -> ChemicalHelper.getBlock(prefix, material));
-                    if (block == null || block == Blocks.AIR) continue;
+                var targets = vein.veinGenerator().getAllEntries().stream().filter(part -> part.chance() > 0)
+                        .flatMap(part -> part.map(state -> java.util.stream.Stream.of(state.getBlock()),
+                                material -> OreGenerationProvider.get().oreBlocks(vein, material))).distinct().toList();
+                for (var block : targets) {
+                    if (block == Blocks.AIR) continue;
                     var id = item(new ItemStack(block));
                     if (id.isEmpty() || blocks.containsKey(id)) continue;
                     if (block instanceof com.gregtechceu.gtceu.api.block.OreBlock ore) {

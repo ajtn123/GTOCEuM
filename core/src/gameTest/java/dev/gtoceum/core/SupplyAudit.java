@@ -23,10 +23,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
-import dev.gtoceum.core.api.space.PlanetaryOres;
+import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
-import net.minecraft.world.level.block.Blocks;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.core.mixins.ShapedRecipeAccessor;
@@ -94,13 +93,10 @@ final class SupplyAudit {
             for (var dimension : vein.dimensionFilter()) {
                 var body = SpaceBody.of(dimension);
                 if (body == null || body == SpaceBody.EARTH || !body.installed()) continue;
-                var prefix = body == SpaceBody.BARNARDA_C ? ChemicalHelper.getOrePrefix(Blocks.STONE.defaultBlockState())
-                        .orElseThrow() : PlanetaryOres.prefix(body);
-                if (prefix == null) continue;
-                for (var block : vein.veinGenerator().getAllEntries()) block.vein().right().ifPresent(material -> {
-                    var ore = ChemicalHelper.getBlock(prefix, material);
-                    if (ore != null && ore != Blocks.AIR) supplied.add(item(new ItemStack(ore)));
-                });
+                for (var part : vein.veinGenerator().getAllEntries()) {
+                    part.vein().right().stream().flatMap(mat -> OreGenerationProvider.get().oreBlocks(vein, mat))
+                            .forEach(block -> supplied.add(item(new ItemStack(block))));
+                }
             }
         }
         supplied.remove("");

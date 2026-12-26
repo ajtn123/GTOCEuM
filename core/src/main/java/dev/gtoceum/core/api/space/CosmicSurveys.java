@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/data/recipe/classified/CosmosSimulation.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Read active Modern deposits on every reload, use exact scanner records and avoid shift overflow.
+// Changes: Read active industrial ores on reload, scale vein weights, use exact scanner records and avoid shift overflow.
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -48,13 +48,9 @@ public final class CosmicSurveys {
 
     private static void survey(RegistryAccess.Frozen registries, ResourceKey<Level> world, int tier) {
         var ores = new TreeMap<Material, Integer>(Comparator.comparing(Material::getResourceLocation));
-        registries.lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements().forEach(holder -> {
-            var vein = holder.value();
-            if (!vein.dimensionFilter().contains(world)) return;
-            for (var entry : vein.veinGenerator().getAllEntries()) {
-                entry.vein().right().ifPresent(material -> ores.merge(material, entry.chance(), Math::max));
-            }
-        });
+        // Convert display shares to the old reward scale. Shares of 1, 4, 9, 16 and 25 start tiers 1–5.
+        IndustrialOre.in(registries, world).forEach(ore ->
+                ores.merge(ore.material(), Math.min(5, (int) Math.sqrt(ore.share())), Math::max));
         if (world.equals(SpaceBody.SOLAR_SURFACE.surface())) ores.put(GTOMaterials.Tartarite.get(), 1);
         var dusts = new TreeMap<Item, Integer>(Comparator.comparing(BuiltInRegistries.ITEM::getKey));
         ores.forEach((material, weight) -> {

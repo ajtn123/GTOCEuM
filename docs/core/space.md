@@ -102,15 +102,22 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 - **Gases:** the pack has four surface recipes for gas collectors and 13 for the Planetary Gas Collector, whose circuit selects the gas.
 - **Debris:** the Space Drone Dock has recipes for six drone tiers in each of three galaxies.
 - **Space Probe Receiver:** in orbit with 9×9 free blocks above. Circuit 1 gives Heavy Lepton Mixture, 2 Starlight and 3 Cosmic Element, for better probes each. A free sphere of at least 200 launches multiplies the result by its full hundreds.
-- **Starcore Miner:** at MAX voltage each cycle gives 65,536 ore blocks of every material in the dimension's veins. Use an ME Output Bus. It waits while ore is left in the bus.
+- The **Starcore Miner** produces 65,536 blocks of each eligible industrial ore per cycle at MAX voltage. Use an ME Output Bus. It waits while ore is left in the bus.
 
 ### Ores and deposits
 
-Mineralogy supplies [105 planetary veins](ores.md) for 12 worlds and 306 ore variants in 11 planetary stones, including Moon Cheese. Each vein layer belongs to one dimension. Barnarda C uses normal stone. Glacio accepts deepslate too and has no bedrock fluid deposit. Pluto's Certus Quartz uses GregTech Modern 8's layered generator. Core's `port-space` writes the 20 bedrock fluid deposits.
+Mineralogy's [Stellaris pack](ores.md#planetary-pack) adds 79 veins across 12 other worlds and
+one titanium vein in the Overworld. Eleven planetary stones have their own ore prefixes. Barnarda C
+uses normal stone. Glacio also accepts deepslate and has no bedrock fluid deposit. The
+[Pluto vug](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto/violet.json)
+contains Certus Quartz. Core's `port-space` writes the 20 bedrock fluid deposits.
 
-The same [Stellaris pack](ores.md#planetary-pack) includes four more veins. Overworld titanium has its own draw. Lunar desh, iron and titanium share a separate lunar draw. The Starcore Miner, Void Miner and cosmic surveys read GT material entries. Native Stellaris ores and the cheese storage block are explicit targets. Edible cheese is a raw ore with no dust or industrial processing chain.
+Overworld titanium gets its own draw. Lunar desh, iron and titanium share a separate lunar draw.
+The Starcore Miner, Void Miner and cosmic surveys skip mineral specimens, biome-only veins and
+explicit blocks such as native Stellaris ores. Edible cheese is a raw ore with no dust or industrial
+processing chain.
 
-- **Magic:** the Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes, and Alfheim six veins with ores in livingrock.
+- The Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes and Alfheim seven livingrock veins.
 - **Moon Cheese** competes with the other pack minerals on the Moon at Y 84 to 94. Its dike can replace both stone and sand. GT8 generates the lunar cheese ore, which drops edible cheese. Silk Touch keeps the ore. The dike also places one storage block per four ore blocks on average. Nine pieces of cheese craft into one block and back.
 - **Tartarite:** below the lava of the Solar Surface, or mining circuit 31 with MK5 drones. Circuit 32 with MK6 drones gives Starmetal, but its plasma comes from the stellar forge first.
 

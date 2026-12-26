@@ -28,19 +28,21 @@ Mineralogy defines the ore materials, dimension layers, host restrictions and [v
 Core supplies the installed destinations, registers the 36 pack materials in order and enables their data packs.
 Far Orbits supplies terrain and has no ore or cheese registrations.
 
-Mineralogy groups its [veins](../mods/gregtech-mineralogy/src/main/resources/veins) by dimension and draw pool.
-Every vein uses the `gregtech_mineralogy` namespace and its path below `veins/` as its ID. The
-[pack rules](../mods/gregtech-mineralogy/gradle/resource-paths.json) select which resources load together.
-Mineralogy supplies 40 adapted defaults, so the fork leaves
-its standalone catalog disabled. [`port-mineralogy`](../scripts/port/mineralogy.py) supplies another 114 entries.
-The Overworld has separate stone, deepslate, crystal and titanium draws. Both elemental dikes use the recorded
-vein center. Moon Cheese shares a draw with other lunar minerals and has its own ground filter for sand.
+[Mineralogy's catalog](../mods/gregtech-mineralogy/src/main/catalog) records mineral groups, variety parents
+and the ore blocks needed outside the vein grid. Gradle reads it together with the
+[veins](../mods/gregtech-mineralogy/src/main/resources/veins) and [pack rules](../mods/gregtech-mineralogy/gradle/resource-paths.json)
+to determine eligible rock and mineral pairs before block registration. The fork supplies the factories,
+links varieties to their processing materials and keeps its standalone veins disabled when Mineralogy is installed.
 
-The 24 base conversions and four Stellaris conversions place the source mods' own blocks.
-Seven weighted pools run after the existing draws. Their [biome modifiers](../mods/gregtech-mineralogy/src/main/resources/replacements)
-remove 52 named placements at the full pack's default settings.
-GregTech's `removeVanillaOreGen` switch controls both the vanilla removals
-(including Terralith coal) and the new debris veins.
+The full pack loads 156 grid veins and four features. A vein's ID is its path below `veins/` in the
+`gregtech_mineralogy` namespace. Mineralogy samples biomes at each draw's horizontal center, adjusts
+relative weights and returns the winners to GregTech. Moon Cheese shares a draw with the lunar minerals
+and has its own ground filter for sand.
+
+The [replacement rules](../mods/gregtech-mineralogy/src/main/resources/replacements) remove 52 named
+placements at default settings. Eighteen veins cover 28 of those placements using the source mods' own
+blocks. GregTech's `removeVanillaOreGen` switch controls the vanilla removals, extra Terralith coal
+and the two height profiles in the Nether debris vein.
 
 ## Core
 

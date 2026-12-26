@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/electric/voidseries/StarcoreMinerMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Derive the ore set from the current server's GregTech vein registry.
+// Changes: Derive the industrial ore set from the current server's GregTech vein registry.
 package dev.gtoceum.core.api.space;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -12,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEOutputBusPartMachine;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
@@ -28,11 +27,8 @@ public final class StarcoreMiner extends ElectricMultiblockMachine implements Cu
     }
 
     static List<ItemStack> outputs(ServerLevel level) {
-        return level.registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
-                .map(holder -> holder.value())
-                .filter(vein -> vein.dimensionFilter().contains(level.dimension()))
-                .flatMap(vein -> vein.veinGenerator().getAllEntries().stream())
-                .flatMap(entry -> entry.vein().right().stream()).distinct()
+        return IndustrialOre.in(level.registryAccess(), level.dimension())
+                .map(IndustrialOre::material).distinct()
                 .map(material -> ChemicalHelper.get(TagPrefix.ore, material, 65536))
                 .filter(stack -> !stack.isEmpty()).toList();
     }
