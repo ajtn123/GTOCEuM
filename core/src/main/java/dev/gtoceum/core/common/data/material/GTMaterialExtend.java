@@ -18,7 +18,7 @@
 //   skipped with a warning.
 // - Properties that GregTech Modern 8 refuses to overwrite are removed first, as GTOCore did for Neutron's tool and
 //   rotor. Ore properties are added only to materials without one, so GregTech Modern 8's own ores stay.
-// - Ore byproducts are replaced with setOreByProducts, which replaces them in GregTech Modern 8.
+// - Mineralogy supplies ore properties and byproducts during this event.
 // - Rhodium-Plated Palladium does not get DISABLE_ALLOY_PROPERTY: GTOCore also removes its blast property, which the
 //   flag requires, and without one GregTech adds no alloy blast property anyway.
 // - GTToolType.BUZZSAW is GregTech Modern 8's BUZZSAW_LV.
@@ -27,6 +27,7 @@ package dev.gtoceum.core.common.data.material;
 
 import java.util.List;
 
+import cc.aoii.mineralogy.gto.OreProperties;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlag;
@@ -298,23 +299,7 @@ public final class GTMaterialExtend {
         // The molecular branch's hollow casing consumes four apatite rods.
         flags(Apatite, GENERATE_ROD);
         liquid(Phosphorus);
-        ore(Tellurium, new OreProperty());
-        ore(Rubidium, new OreProperty());
-        Rubidium.getPropertyOrThrow(ORE).setOreByProducts(Caesium, Potassium, Sodium);
-        ore(Titanium, new OreProperty());
-        Titanium.getPropertyOrThrow(ORE).setOreByProducts(Aluminium, Iron);
-        ore(Tungsten, new OreProperty());
-        Tungsten.getPropertyOrThrow(ORE).setOreByProducts(Lithium, Calcium);
-        ore(Indium, new OreProperty());
-        Indium.getPropertyOrThrow(ORE).setOreByProducts(Aluminium, Zinc);
-        ore(Borax, new OreProperty(2, 1, false));
-        Borax.getPropertyOrThrow(ORE).setOreByProducts(Lithium, Boron);
-        ore(NaquadahEnriched, new OreProperty());
-        NaquadahEnriched.getPropertyOrThrow(ORE).setOreByProducts(Naquadah, Sulfur);
-        Naquadah.getPropertyOrThrow(ORE).setOreByProducts(NaquadahOxideMixture);
-        Palladium.getPropertyOrThrow(ORE).setOreByProducts(PalladiumMetal);
-        Cooperite.getPropertyOrThrow(ORE).setOreByProducts(Nickel, Nickel, Cobalt, PalladiumMetal);
-        Nickel.getPropertyOrThrow(ORE).setOreByProducts(Cobalt, Iron, PlatinumMetal);
+        OreProperties.extend(NaquadahOxideMixture, PalladiumMetal, PlatinumMetal);
         liquid(EchoShard);
         ingot(Graphite);
         flags(VanadiumSteel, GENERATE_FRAME);
@@ -426,11 +411,6 @@ public final class GTMaterialExtend {
                                                               T property) {
         if (material.hasProperty(key)) material.removeProperty(key);
         material.setProperty(key, property);
-    }
-
-    /** Gives a material an ore, unless GregTech Modern 8 already gives it one. */
-    private static void ore(MaterialRegistryEntry material, OreProperty ore) {
-        if (!material.hasProperty(ORE)) material.setProperty(ORE, ore);
     }
 
     private static void carcinogen(MaterialRegistryEntry material, HazardProperty.HazardTrigger trigger,

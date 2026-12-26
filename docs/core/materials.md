@@ -2,7 +2,12 @@
 
 `.\dev.ps1 port-materials` converts GTOCore's elements, flags, icon sets, tag prefixes and materials. The header of each converted file lists what was changed. Tests: `gto_materials`, `gto_material_edits`, `gto_tag_prefixes`, `high_tier_parts`.
 
-Core has GTOCore's 74 elements and about 1,420 materials under `gtoceum_core`. None shares a name with a material of GregTech Modern 8. They include the `LEGEND` and `COSMIC` rarities and three more fluid storage keys. [Materials with moving cosmic textures and halos](../pack/rendering.md) have art of their own.
+Core registers 74 elements and 1,436 materials under `gtoceum_core`. [Mineralogy](ores.md) defines the 36 ore
+materials in [OreMaterial](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java).
+Core binds 18 in `MagicMaterial` and 18 in `MaterialA`, preserving their order, IDs and Chinese names.
+With Far Orbits installed, Mineralogy also registers its own `gregtech_mineralogy:cheese` material.
+The pack adds the `LEGEND` and `COSMIC` rarities and three fluid storage keys.
+[Materials with moving cosmic textures and halos](../pack/rendering.md) have art of their own.
 
 `CoreMaterialBuilder` stands in for GTOLib's material builder. GregTech runs a material's builder chain when the material registers, because tool types cannot load earlier. What GregTech's builder has no place for is in `MaterialExtras`: Chinese names, temperatures, rarities and glow.
 

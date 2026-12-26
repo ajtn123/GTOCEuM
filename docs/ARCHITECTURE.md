@@ -24,18 +24,22 @@
 [Mineralogy](../mods/gregtech-mineralogy/README.md) selects ore blocks, indicators and veins through the
 [ore provider](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/data/worldgen/ores/OreGenerationProvider.java)
 in GregTech's `26.1.2-gto` branch. GregTech registers the blocks and owns the single chunk pass and prospecting data.
-Core supplies the dimension layers, host restrictions and [converted veins](../scripts/port/space.py).
-This keeps the GTOCore data in core and the addon usable on its own.
+Mineralogy defines the ore materials, dimension layers, host restrictions and [veins](core/ores.md).
+Core supplies the installed destinations, registers the 36 pack materials in order and enables their data packs.
+Far Orbits supplies terrain and has no ore or cheese registrations.
 
 Mineralogy owns [40 default GT8 veins](../mods/gregtech-mineralogy/src/main/resources/data/gtceu/gtceu/ore_vein)
 under their original IDs. The fork mounts its standalone catalog only without a provider supplying those defaults.
-Core's 114 entries come from `port-space`. The Overworld keeps separate stone, deepslate and crystal draws.
-Both elemental dikes use the recorded vein center.
+The [114 pack entries](../mods/gregtech-mineralogy/src/main/resources/gtoceum) come from
+[`port-mineralogy`](../scripts/port/mineralogy.py). The Overworld keeps separate stone, deepslate and crystal
+draws. Both elemental dikes use the recorded vein center. Moon Cheese shares a draw with other lunar minerals
+and has its own ground filter so it can form in sand.
 
 With the full pack and default settings, [28 more veins](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein)
 place the source mods' own blocks. Seven new weighted pools run after the existing draws. The Overworld gains
 Stellaris titanium. The [biome modifiers](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/neoforge/biome_modifier)
-remove 52 named placements. Core's Far Orbits data pack removes another 12 on its planets. GregTech's
+remove 52 named placements. With Far Orbits and no Core, Mineralogy enables a separate set of 12 planetary veins.
+GregTech's
 `removeVanillaOreGen` switch controls both the vanilla removals (including Terralith coal) and the new debris veins.
 
 ## Core

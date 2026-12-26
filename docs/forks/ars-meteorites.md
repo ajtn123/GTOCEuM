@@ -17,7 +17,7 @@
 
 Without a special item, the ritual uses [stone](../../core/src/main/resources/data/gtoceum_core/meteorite_recipes/stone.json) with iron and gold ore. The item that selects a palette is used up. Source Gems make the meteorite larger, from a radius of 5 up to 50.
 
-Saturn Ring has meteorites of the same palettes, made by core's [`MeteoriteFeature`](../../core/src/main/java/dev/gtoceum/core/api/space/MeteoriteFeature.java): one in four chunks, with a radius of 3 to 8.
+Mineralogy's [`MeteoriteFeature`](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/MeteoriteFeature.java) uses these palettes on Saturn Ring. Meteorites appear in one in four chunks with a radius of 3 to 8. [Core](../../core/src/main/java/dev/gtoceum/core/api/space/SpaceDeposits.java) looks up the active Ars Meteorites palettes at placement time.
 
 `.\dev.ps1 port-meteorites` converts the palettes from GTOCore. Run it after a full `verify-pack`, because it needs the pack's registries. The nuke's slot takes industrial TNT, the Mars ice shard's packed ice, and Saturn's palette is chosen by blocks of Far Orbits. The [balance page](../progression/balance.md#meteorites) says what can be had early.
 

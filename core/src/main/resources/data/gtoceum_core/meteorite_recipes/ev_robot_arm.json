@@ -6,7 +6,7 @@
   "meteorites": [
     "stellaris:moon_stone",
     "stellaris:moon_sand",
-    "stellaris_far_orbits:moon_cheese_ore",
+    "gregtech_mineralogy:moon_stone_cheese_ore",
     "gtceu:moon_stone_garnet_sand_ore",
     "gtceu:moon_stone_uraninite_ore",
     "gtceu:moon_stone_monazite_ore",
@@ -30,7 +30,7 @@
     "gtceu:moon_stone_glauconite_sand_ore",
     "stellaris:moon_stone",
     "stellaris:moon_sand",
-    "stellaris_far_orbits:moon_cheese_ore"
+    "gregtech_mineralogy:moon_stone_cheese_ore"
   ],
   "weights": [200, 50, 20, 800, 93, 150, 300, 1200, 600, 300, 250, 5333, 375, 200, 600, 400, 2666, 800, 150, 561, 125, 400, 450, 250, 200, 50, 20],
   "layer": [24, 3, 60, 10]

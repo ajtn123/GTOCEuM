@@ -6,8 +6,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Only the recipes of the bank, the first Trading Station, the Virtual Coin Miner and the Overseer Cokes.
-// - Plain golden apples replace magnetized ones, Far Orbits' cheese Ad Astra's, and Farmer's Delight's cider the
-//   strong one of Farmer's Respite. None of those are in the pack.
+// - The drinks use plain golden apples, Mineralogy's lunar cheese and Farmer's Delight's apple cider.
 // - Fluid amounts stop at the largest that a fluid stack can hold, which the UXV Coke and the ones above exceed.
 package dev.gtoceum.core.common.recipe;
 
@@ -44,7 +43,7 @@ final class TradeRecipes {
 
     private static void cokes() {
         var cider = CoreRecipes.optionalItem("farmersdelight:apple_cider");
-        var cheese = CoreRecipes.optionalItem("stellaris_far_orbits:cheese");
+        var cheese = CoreRecipes.optionalItem("gregtech_mineralogy:cheese");
         if (cider == null || cheese == null) return;
         flavoring("golden_apple_flavoring", Items.GOLDEN_APPLE, cider, 75, 300);
         flavoring("enchanted_golden_apple_flavoring", Items.ENCHANTED_GOLDEN_APPLE, cider, 1000, 700);

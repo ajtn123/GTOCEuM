@@ -106,12 +106,12 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 
 ### Ores and deposits
 
-`port-space` writes [105 planetary veins](ores.md) for 12 worlds, 20 bedrock fluid deposits and 305 ore variants in 11 stones. Only new chunks have them. Each vein layer belongs to one dimension. Barnarda C uses normal stone. Glacio accepts deepslate too and has no bedrock fluid deposit. Pluto's Certus Quartz uses GregTech Modern 8's layered generator. Far Orbits' own ore placements in five biomes on Glacio, Mercury and Venus are removed.
+Mineralogy supplies [105 planetary veins](ores.md) for 12 worlds and 306 ore variants in 11 planetary stones, including Moon Cheese. Each vein layer belongs to one dimension. Barnarda C uses normal stone. Glacio accepts deepslate too and has no bedrock fluid deposit. Pluto's Certus Quartz uses GregTech Modern 8's layered generator. Core's `port-space` writes the 20 bedrock fluid deposits.
 
-Mineralogy adds a separate lunar draw for Stellaris desh, iron and titanium. The Starcore Miner, Void Miner and cosmic surveys read GT material entries. Explicit block targets such as native Stellaris ores and Moon Cheese stay outside those material lists.
+Mineralogy adds a separate lunar draw for Stellaris desh, iron and titanium. The Starcore Miner, Void Miner and cosmic surveys read GT material entries. Native Stellaris ores and the cheese storage block are explicit targets. Edible cheese is a raw ore with no dust or industrial processing chain.
 
 - **Magic:** the Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes, and Alfheim six veins with ores in livingrock.
-- **Moon cheese:** with Far Orbits, a vein at Y 84 to 94 on the Moon gives cheese ore and blocks, 4 to 1. Fortune gives more, Silk Touch keeps the ore.
+- **Moon Cheese** competes with the other pack minerals on the Moon at Y 84 to 94. Its dike can replace both stone and sand. GT8 generates the lunar cheese ore, which drops edible cheese. Silk Touch keeps the ore. The dike also places one storage block per four ore blocks on average. Nine pieces of cheese craft into one block and back.
 - **Tartarite:** below the lava of the Solar Surface, or mining circuit 31 with MK5 drones. Circuit 32 with MK6 drones gives Starmetal, but its plasma comes from the stellar forge first.
 
 ## Eye of Harmony

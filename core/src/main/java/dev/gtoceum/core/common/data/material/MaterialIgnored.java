@@ -12,13 +12,14 @@
 //   makes those.
 //   MythicBotany is replaced by Masterful Botany, which has the Alfsteel items. GTOCore skipped Alfsteel outside
 //   production because MythicBotany was not in its development runs.
-// - Ore byproducts are replaced with setOreByProducts, which replaces them in GregTech Modern 8.
+// - Pass the pack's processing materials to Mineralogy for byproducts and washing.
 // - GregTech items are looked up with ChemicalHelper.getItemOrThrow: GregTech resolves these suppliers while tags load,
 //   before item components are bound, so no ItemStack may be made.
 package dev.gtoceum.core.common.data.material;
 
 import java.util.function.Supplier;
 
+import cc.aoii.mineralogy.gto.OreProperties;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
@@ -28,7 +29,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.fml.ModList;
 
-import static com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey.ORE;
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 import static com.gregtechceu.gtceu.common.data.GTItems.CARBON_FIBERS;
 import static com.gregtechceu.gtceu.common.data.GTItems.CARBON_MESH;
@@ -55,18 +55,8 @@ public final class MaterialIgnored {
         plateDouble.setIgnored(ElfGlass);
         plateDouble.setIgnored(BifrostPerm);
 
-        Bastnasite.getPropertyOrThrow(ORE).setOreByProducts(Neodymium, Monazite);
-        Redstone.getPropertyOrThrow(ORE).setOreByProducts(Cinnabar, Ruby, Glowstone);
-        Neodymium.getPropertyOrThrow(ORE).setOreByProducts(SamariumRefinedPowder);
-        Monazite.getPropertyOrThrow(ORE).setOreByProducts(Thorium, Neodymium, Bastnasite);
-
-        var oreProp = GaiaCore.getPropertyOrThrow(ORE);
-        oreProp.setOreByProducts(PerditioCrystal, NetherEmber, NetherEmber, Gaia);
-        oreProp.setWashedIn(FlowingCiphers, 500);
-
-        oreProp = NetherEmber.getPropertyOrThrow(ORE);
-        oreProp.setOreByProducts(PerditioCrystal, GaiaCore, GaiaCore, NetherStar);
-        oreProp.setWashedIn(Undine, 500);
+        OreProperties.processing(SamariumRefinedPowder, GaiaCore, PerditioCrystal, NetherEmber, Gaia,
+                FlowingCiphers, Undine);
 
         item(gem, Fluix, "ae2:fluix_crystal");
         block(block, Fluix, "ae2:fluix_block");

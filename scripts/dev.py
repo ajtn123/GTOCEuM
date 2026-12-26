@@ -114,7 +114,9 @@ def commands():
 
     port = 'port.pipeline:port'
     cli.add('port-lang', port, 'convert the texts in localization/')
-    cli.add('port-all', port, 'convert all that follows from GTOCore, except the meteorites', steps=STEPS)
+    command = cli.add('port-mineralogy', 'port.mineralogy:port', 'regenerate the LGPL ore catalog in Mineralogy')
+    command.add_argument('--check', action='store_true', help='compare the catalog without changing any files')
+    cli.add('port-all', port, 'convert Core except meteorites, leaving the separate Mineralogy catalog alone', steps=STEPS)
     for step, content in STEPS.items():
         cli.add(f'port-{step.replace("_", "-")}', port, f'convert {content}', steps=[step])
     cli.add('port-meteorites', port, 'convert the meteorites, after verify-pack', steps=['meteorites'])
@@ -141,7 +143,7 @@ def commands():
     cli.add('audit-discoveries', 'audit.discoveries:audit_discoveries', 'look for research that needs its own results')
     cli.add('audit-meteorites', 'audit.meteorites:audit_meteorites', 'check what meteorites give')
     command = with_json(cli.add('audit-ores', 'audit.ores:audit_ores', 'check Mineralogy without starting Minecraft'))
-    command.add_argument('--built', action='store_true', help='read GregTech and Mineralogy from their built JARs')
+    command.add_argument('--built', action='store_true', help='read GregTech, Mineralogy and Far Orbits from built JARs')
     command.add_argument('--origins', action='store_true', help='verify GTOCore port provenance and ore block ownership')
     command = cli.add('audit-harmony', 'audit.harmony:audit_harmony', 'plan the supply of the Eye of Harmony')
     command.add_argument('--batches', type=number, default=128)

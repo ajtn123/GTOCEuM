@@ -78,7 +78,7 @@ public final class SpaceWorldVerification {
                         failures.add("Missing dimension " + body);
                         continue;
                     }
-                    if (body == SpaceBody.MOON) verifyMoonCheese(level);
+                    if (body == SpaceBody.MOON && SpaceBody.IO.installed()) verifyMoonCheese(level);
                     String fluid = server.submit(() -> fluid(level)).join();
                     String ore = null;
                     int grid = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
@@ -331,12 +331,19 @@ public final class SpaceWorldVerification {
                     var chunk = level.getChunk(center.x(), center.z());
                     for (int y = 84; y <= 94; y++) for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
                         var at = center.getBlockAt(x, y, z);
-                        var block = BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(at).getBlock());
+                        var placed = chunk.getBlockState(at).getBlock();
+                        var block = BuiltInRegistries.BLOCK.getKey(placed);
                         counts.merge(block.toString(), 1, Integer::sum);
-                        if (!block.getNamespace().equals("stellaris_far_orbits")) continue;
-                        if (block.getPath().equals("moon_cheese_ore") || block.getPath().equals("cheese_block")) {
-                            if (found.add(block.getPath())) GtoceumCore.LOGGER.info("Natural lunar {} at {}", block, at);
+                        if (!block.equals(SpaceProgressionTest.CHEESE_ORE) && !block.equals(SpaceProgressionTest.CHEESE_BLOCK))
+                            continue;
+                        if (!found.add(block.getPath())) continue;
+                        if (block.equals(SpaceProgressionTest.CHEESE_ORE)) {
+                            if (!(placed instanceof OreBlock ore) || ore.tagPrefix != PlanetaryOres.prefix(SpaceBody.MOON))
+                                throw new IllegalStateException("Wrong Moon stone ore at " + at);
+                            var cheese = BuiltInRegistries.ITEM.getOptional(SpaceProgressionTest.CHEESE).orElseThrow();
+                            mineMoonOre(level, at, cheese);
                         }
+                        GtoceumCore.LOGGER.info("Natural lunar {} at {}", block, at);
                     }
                 }
             }).join();

@@ -44,8 +44,8 @@ GregTech Odyssey does not endorse GTOCEuM. Its work comes without warranties. Co
 | `gtoceum_core/pattern/` | `src/main/resources/pattern/` and `platforms/gtocore/`, unchanged |
 | `gtoceum_core/platforms.json` | `PlatformTemplateStorage.java` and `src/main/resources/platforms/gtocore/`, with the designers' names |
 | `assets/`, tags, loot tables and damage types in `data/` | `src/generated/resources/`. GregTech Modern's model builders made the machine models from the ported definitions. |
-| Ore veins and bedrock fluids in `data/`, `space/`, `magic/alfheim/` and `ae_progression/` | `common/data/GTOOres.java`, `GTOBedrockFluids.java` |
-| Dimensions and world generation in the same folders | `src/main/resources/data/gtocore/`, `common/worldgen/feature/MeteoriteFeature.java` |
+| Bedrock fluids in `space/` | `common/data/GTOBedrockFluids.java` |
+| Dimensions and world generation in `data/` and `ae_progression/` | `src/main/resources/data/gtocore/` |
 | `data/gtoceum_core/recipe/`, `magic/source/` | `data/recipe/magic/{MagicRecipesA,BotaniaRecipes}.java`, `data/recipe/classified/Vanilla.java` |
 | `data/gtoceum_core/meteorite_recipes/` | `data/recipe/mod/MeteoriteRecipe.java`, `data/recipe/builder/ars/MeteoriteRegistryHelper.java` |
 | `data/gtoceum_core/apotheosis/affixes/` | `src/main/resources/data/apotheosis/affixes/` |

@@ -3,7 +3,8 @@ import json
 import unittest
 
 from audit.activities import mines, nether_and_end
-from audit.ores import RESOURCES, VANILLA, inventory
+from audit.ores import VANILLA, active_path, inventory
+from port import mineralogy
 
 
 def ore(block):
@@ -101,8 +102,16 @@ class OreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unreferenced Mineralogy veins'):
             inventory([('data/gregtech_mineralogy/gtceu/ore_vein/other/quartz.json', {})])
 
+    def test_pack_selection(self):
+        name = 'data/gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein.json'
+        for prefix in ('gtoceum/moon_cheese/', 'gtoceum/overworld/', 'far_orbits/'):
+            self.assertEqual(active_path(prefix + name), name)
+        for prefix in ('default_ore_veins/', 'far_orbits_standalone/', 'gtoceum/unknown/'):
+            self.assertEqual(active_path(prefix + name), prefix + name)
+
+    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
     def test_crystal_dikes(self):
-        path = RESOURCES / 'data/gtoceum_core/gtceu/ore_vein/overworld'
+        path = mineralogy.vein_path('overworld', 'overworld/example').parent
         self.assertEqual({file.stem for file in path.glob('*.json')},
                          {'crystal_vein_earth_wind', 'crystal_vein_water_fire'})
         for file in path.glob('*.json'):

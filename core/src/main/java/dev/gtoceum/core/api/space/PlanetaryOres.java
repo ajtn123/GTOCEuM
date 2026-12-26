@@ -2,125 +2,60 @@
 // src/main/java/com/gtocore/api/data/tag/GTOTagPrefix.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Resolve host stone lazily by ID and give Mineralogy the vein layers and allowed ore materials.
+// Changes: Delegate ore layers and material restrictions to Mineralogy. Core supplies destinations and enables packs.
 package dev.gtoceum.core.api.space;
 
-import cc.aoii.mineralogy.OreHosts;
-import cc.aoii.mineralogy.VeinPools;
-import com.gregtechceu.gtceu.api.block.OreBlock;
-import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
+import cc.aoii.mineralogy.gto.OreLayers;
+import cc.aoii.mineralogy.gto.VeinPack;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
-import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
-import com.gregtechceu.gtceu.utils.TagUtil;
+import dev.gtoceum.core.CoreRegistration;
 import dev.gtoceum.core.GtoceumCore;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import net.minecraft.world.level.material.MapColor;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.Arrays;
 
-import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
-
+/** Bind Mineralogy's ore catalog to the pack's destinations. Core's planetary packs carry bedrock fluids. */
 public final class PlanetaryOres {
-    private static final Map<SpaceBody, TagPrefixEntry> PREFIXES = new EnumMap<>(SpaceBody.class);
-    private static final ResourceKey<Level> ALFHEIM = ResourceKey.create(Registries.DIMENSION,
-            Identifier.fromNamespaceAndPath("masterfulbotany", "alfheim"));
-    private static @Nullable TagPrefixEntry alfheim;
+    private static final OreLayers LAYERS = new OreLayers();
 
     private PlanetaryOres() {}
 
     public static void addPacks(AddPackFindersEvent event) {
-        if (SpaceBody.MOON.installed()) addPack(event, "stellaris");
-        if (SpaceBody.IO.installed()) addPack(event, "stellaris_far_orbits");
-        if (alfheimInstalled()) event.addPackFinders(GtoceumCore.id("magic/alfheim"), PackType.SERVER_DATA,
-                Component.literal("GTOCEuM Alfheim deposits"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        VeinPack.OVERWORLD.add(event);
+        if (SpaceBody.MOON.installed()) planet(event, "stellaris", VeinPack.STELLARIS);
+        if (SpaceBody.IO.installed()) planet(event, "stellaris_far_orbits", VeinPack.STELLARIS_FAR_ORBITS);
+        if (ModList.get().isLoaded("masterfulbotany")) VeinPack.ALFHEIM.add(event);
     }
 
-    private static boolean alfheimInstalled() {
-        return net.neoforged.fml.ModList.get().isLoaded("masterfulbotany");
-    }
-
-    private static void addPack(AddPackFindersEvent event, String profile) {
-        event.addPackFinders(GtoceumCore.id("space/" + profile), PackType.SERVER_DATA,
-                Component.literal("GTOCEuM planetary deposits (" + profile + ")"),
-                PackSource.BUILT_IN, true, Pack.Position.TOP);
+    private static void planet(AddPackFindersEvent event, String name, VeinPack ores) {
+        ores.add(event);
+        event.addPackFinders(GtoceumCore.id("space/" + name), PackType.SERVER_DATA,
+                Component.literal("GTOCEuM planetary deposits (" + name + ")"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 
     public static void init() {
-        for (var body : SpaceBody.values()) {
-            if (!body.installed() || (body != SpaceBody.BARNARDA_C && PlanetaryMaterials.forBody(body).isEmpty())) continue;
-            var stone = body.surface().identifier().withSuffix("_stone");
-            VeinPools.registerLayer(REGISTRATE, body.path(), body.surface(),
-                    () -> body == SpaceBody.GLACIO || body == SpaceBody.MOON ?
-                            new TagMatchTest(TagKey.create(Registries.BLOCK,
-                                    GtoceumCore.id(body.path() + "_ore_replaceables"))) :
-                            new BlockMatchTest(body == SpaceBody.BARNARDA_C ? Blocks.STONE :
-                                    BuiltInRegistries.BLOCK.getValue(stone)));
-            if (body == SpaceBody.BARNARDA_C) continue;
-            PREFIXES.put(body, prefix(stone.getPath(), stone,
-                    Character.toUpperCase(body.path().charAt(0)) + body.path().substring(1)));
-        }
-        if (!alfheimInstalled()) return;
-        var livingrock = Identifier.fromNamespaceAndPath("botania", "livingrock");
-        VeinPools.registerLayer(REGISTRATE, "alfheim", ALFHEIM,
-                () -> new BlockMatchTest(BuiltInRegistries.BLOCK.getValue(livingrock)));
-        alfheim = prefix("living_rock", livingrock, "Livingrock");
+        LAYERS.register(CoreRegistration.REGISTRATE, Arrays.stream(SpaceBody.values())
+                .filter(SpaceBody::installed).map(SpaceBody::surface).toList());
     }
 
-    private static TagPrefixEntry prefix(String name, Identifier stone, String lang) {
-        // The standard ore prefix resolves c:ores/<material> even for ignored pairs. That would
-        // trigger hammer and macerator recipes for a stone with no matching block.
-        return REGISTRATE.tagPrefix(name)
-                .customTagPath("ores/%s", (prefix, material) -> TagUtil.createItemTag(
-                        (prefix.isIgnored(material) ? "ores_in_ground/" + name + "/" : "ores/") + material.getName()))
-                .prefixOnlyTagPath("ores_in_ground/%s").unformattedTagPath("ores")
-                .materialIconType(MaterialIconType.ore).miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .unificationEnabled(true).blockConstructor(OreBlock::new)
-                .generationCondition(TagPrefix.Conditions.hasOreProperty)
-                .lang(lang + " %s Ore")
-                .registerOre(() -> BuiltInRegistries.BLOCK.getValue(stone).defaultBlockState(), null,
-                        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
-                                .strength(3.0F, 3.0F), stone.withPrefix("block/"))
-                .register();
-    }
-
-    /** Modern's ore block registration uses the ignore list, independent of the prefix generation predicate. */
     public static void restrictMaterials() {
-        PREFIXES.forEach((body, entry) -> restrict(entry, PlanetaryMaterials.forBody(body)));
-        if (alfheim != null) restrict(alfheim, PlanetaryMaterials.forAlfheim());
-    }
-
-    private static void restrict(TagPrefixEntry entry, Set<MaterialRegistryEntry> materials) {
-        OreHosts.restrict(entry.value(), materials.stream().map(MaterialRegistryEntry::get).toList());
+        LAYERS.restrictMaterials();
     }
 
     public static @Nullable TagPrefix prefix(SpaceBody body) {
-        var entry = PREFIXES.get(body);
-        return entry == null ? null : entry.value();
+        return LAYERS.prefix(body.surface());
     }
 
-    /** The ore prefix of a dimension with its own host stone. */
     public static @Nullable TagPrefix prefix(ResourceKey<Level> dimension) {
-        if (dimension.equals(ALFHEIM)) return alfheim == null ? null : alfheim.value();
         var body = SpaceBody.of(dimension);
-        return body == null ? null : prefix(body);
+        return LAYERS.prefix(body == null ? dimension : body.surface());
     }
 }

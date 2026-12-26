@@ -8,7 +8,8 @@
 | --- | --- |
 | Stellaris | The rocket and its modules, Earth, Earth orbit, the Moon, Mars, planet records, oxygen, gravity |
 | Far Orbits | Twelve worlds with orbits, terrain, blocks, skies and planet records. It only needs Stellaris and may be released on its own. |
-| Core | Drives, fuels and their tiers, surveys and travel rules, ores and fluids, suits, space machines, recipes, research. It refers to Far Orbits by ID only. |
+| GregTech Mineralogy | GT8 ore blocks, veins, Moon Cheese, Solar Surface Tartarite and Saturn Ring deposits. |
+| Core | Drives, fuels and their tiers, surveys, travel rules, bedrock fluids, suits, space machines, recipes and research. Core activates the pack's ore profiles. |
 
 ## Decisions
 
@@ -36,9 +37,9 @@
 
 - **Values:** real bodies have published gravity and temperatures. Glacio and Barnarda C keep Ad Astra's and GTO's, and only these two have breathable air. The values of Saturn Ring and the Solar Surface are our own, because GTO's are in the private GTOLib. Water evaporates everywhere except on Barnarda C and Glacio. Orbits have no gravity.
 - **Terrain:** GTO's worlds use vanilla's Overworld shape. The value 26.1 needs for it (`preliminary_surface_level`) is built as in vanilla.
-- **Blocks:** 32, with recolored Stellaris textures. [Pastoral Compat](../pack/rendering.md#pastoral-compat) has others. The Sky Stone is Far Orbits' own, and the Sun's sea is lava.
+- **Far Orbits** adds 22 terrain and vegetation blocks with recolored Stellaris textures. The Sky Stone is Far Orbits' own, and the Sun's sea is lava.
 - **Skies:** `node scripts/draw_skies.mjs` draws 14 bodies and 12 altitude bars. `--check` compares them.
-- **Added by core:** ore veins instead of the plain ores, Tartarite under the Sun's lava, Moon Cheese on the Moon and the meteorites of Saturn Ring. Moon Cheese can also replace moon sand, which is most of the ground at its height.
+- **Mineralogy** supplies [planetary veins](../core/ores.md) and lunar cheese. Without Core it adds 12 GT veins on Glacio, Venus and Mercury plus the Moon Cheese dike. With Core it uses the pack's catalog and special deposits. Far Orbits alone registers no ores, cheese or ore placements.
 
 Nine globe textures and `barnard_star.png` of GTO are recolored from Ad Astra, so they cannot be used.
 
@@ -47,6 +48,6 @@ Nine globe textures and `barnard_star.png` of GTO are recolored from Ad Astra, s
 `.\dev.ps1 build` includes Far Orbits. In `mods/stellaris-far-orbits`:
 
 - `.\gradlew.bat runGameTestServer` checks the data and samples each terrain.
-- `.\gradlew.bat runServer -Pverify` makes every world and checks shape, blocks, ores, water and planet records.
+- `.\gradlew.bat runServer -Pverify` makes every world and checks shape, blocks, water and planet records.
 
 `.\dev.ps1 verify-space` and `verify-flight` test [with core](../DEVELOPMENT.md#tests).

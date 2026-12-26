@@ -2,6 +2,7 @@
 package dev.gtoceum.core.api.space;
 
 import cc.aoii.mineralogy.Mineralogy;
+import cc.aoii.mineralogy.gto.HostMaterials;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.GtoceumCore;
@@ -20,8 +21,8 @@ public final class AlfheimOresTest {
         var alfheim = ResourceKey.create(Registries.DIMENSION, Identifier.parse("masterfulbotany:alfheim"));
         var prefix = PlanetaryOres.prefix(alfheim);
         helper.assertTrue(prefix != null && PlanetaryOres.prefix(Level.NETHER) == null, "Alfheim has its own ore prefix");
-        for (var material : PlanetaryMaterials.forAlfheim())
-            helper.assertTrue(ChemicalHelper.getBlock(prefix, material.get()) != null, "Missing ore of " + material.getId());
+        for (var material : HostMaterials.resolve("alfheim"))
+            helper.assertTrue(ChemicalHelper.getBlock(prefix, material) != null, "Missing ore of " + material);
         helper.assertTrue(ChemicalHelper.getBlock(prefix, GTOMaterials.Tartarite.get()) == null, "Other ores stay out");
         var veins = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements()
                 .filter(entry -> entry.value().dimensionFilter().contains(alfheim)).toList();

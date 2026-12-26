@@ -50,12 +50,16 @@ These differences are intended, so do not undo them in a sync:
 
 ## Converters
 
-They read `local/original/GTOCore-Main` and write into `core/` and `localization/`. Each command also reports what it left out.
+Core's converters read `local/original/GTOCore-Main` and write into `core/` and `localization/`.
+The separate [`port-mineralogy`](../scripts/port/mineralogy.py) command reads the LGPL revision
+`4c4e354d` directly from the checkout's Git history. It writes the addon's two Java sections and its
+[optional packs](../mods/gregtech-mineralogy/src/main/resources/gtoceum). Use `--check` to compare them in
+memory. This command runs separately from `port-all` so a Core sync leaves the public addon untouched.
 
 | Command | Converts |
 | --- | --- |
 | `port-materials`, `port-items`, `port-blocks`, `port-fluids`, `port-recipe-types` | The definitions of that name |
-| `port-space` | Planetary materials, ore veins and bedrock fluids |
+| `port-space` | 20 planetary bedrock fluid deposits |
 | `port-machines` | Machine definitions, tooltips, structures and models. It runs core's data generation, so it needs Java. |
 | `port-recipes` | Recipes and research |
 | `port-ae` | AE2 recipes and research |

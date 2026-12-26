@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.mineralogy.gto.HostMaterials;
 import com.google.gson.JsonObject;
 import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -21,14 +22,21 @@ import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
 import net.neoforged.fml.ModList;
@@ -36,6 +44,10 @@ import net.neoforged.fml.ModList;
 import java.util.UUID;
 
 public final class SpaceProgressionTest {
+    static final Identifier CHEESE = Identifier.parse("gregtech_mineralogy:cheese");
+    static final Identifier CHEESE_ORE = Identifier.parse("gregtech_mineralogy:moon_stone_cheese_ore");
+    static final Identifier CHEESE_BLOCK = Identifier.parse("gregtech_mineralogy:cheese_block");
+
     // The test preset lacks lunar terrain. Run actual placement callbacks against temporary lunar stone.
     private static void placeLunarOre(GameTestHelper helper, GTOreDefinition vein) {
         var level = helper.getLevel();
@@ -60,28 +72,45 @@ public final class SpaceProgressionTest {
         helper.fail("Lunar bauxite generator placed no ore in the sample");
     }
 
-    private static void checkCheese(GameTestHelper helper) {
+    private static void checkCheese(GameTestHelper helper, GTOreDefinition vein, TagPrefix prefix) {
         var level = helper.getLevel();
-        var ore = BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse("stellaris_far_orbits:moon_cheese_ore"));
-        var cheese = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("stellaris_far_orbits:cheese"));
-        var tool = new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE);
+        var material = GTRegistries.MATERIALS.getValueOrThrow(ResourceKey.create(GTRegistries.Keys.MATERIAL, CHEESE));
+        var ore = BuiltInRegistries.BLOCK.getOptional(CHEESE_ORE).orElseThrow();
+        var cheese = BuiltInRegistries.ITEM.getOptional(CHEESE).orElseThrow();
+        var storage = BuiltInRegistries.BLOCK.getOptional(CHEESE_BLOCK).orElseThrow();
+        helper.assertTrue(prefix == PlanetaryOres.prefix(SpaceBody.MOON) &&
+                ore instanceof OreBlock lunar && lunar.tagPrefix == prefix && lunar.material == material &&
+                ChemicalHelper.getBlock(prefix, material) == ore && BuiltInRegistries.ITEM.getKey(ore.asItem()).equals(CHEESE_ORE),
+                "Lunar cheese must be GregTech's Moon stone ore");
+        helper.assertTrue(ChemicalHelper.getItem(TagPrefix.rawOre, material) == cheese &&
+                ChemicalHelper.getBlock(TagPrefix.rawOreBlock.value(), material) == storage,
+                "GT must unify both edible cheese and its storage block");
+        var entries = vein.veinGenerator().getAllEntries();
+        helper.assertTrue(entries.size() == 2 && entries.stream().anyMatch(part -> part.chance() == 4 &&
+                part.vein().right().orElse(null) == material) && entries.stream().anyMatch(part -> part.chance() == 1 &&
+                part.vein().left().filter(state -> state.is(storage)).isPresent()) &&
+                vein.weight() == 20 && vein.density() == 0.8f &&
+                vein.clusterSize().minInclusive() == 40 && vein.clusterSize().maxInclusive() == 40,
+                "Moon cheese dikes require four parts ore to one part storage block");
+
+        var tool = new ItemStack(Items.DIAMOND_PICKAXE);
         var pos = helper.absolutePos(BlockPos.ZERO);
-        var drops = net.minecraft.world.level.block.Block.getDrops(ore.defaultBlockState(), level, pos, null, null, tool);
-        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(cheese) && drops.getFirst().getCount() == 1 &&
-                drops.getFirst().has(net.minecraft.core.component.DataComponents.FOOD), "Expected edible lunar cheese " + drops);
+        var drops = Block.getDrops(ore.defaultBlockState(), level, pos, null, null, tool);
+        // GregTech may also drop dust from the host rock.
+        helper.assertTrue(drops.stream().anyMatch(stack -> stack.is(cheese) && stack.getCount() == 1 &&
+                stack.has(DataComponents.FOOD) && stack.has(DataComponents.CONSUMABLE)), "Expected edible lunar cheese " + drops);
         tool.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
-                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH), 1);
-        var silk = net.minecraft.world.level.block.Block.getDrops(ore.defaultBlockState(), level, pos, null, null, tool);
+                .getOrThrow(Enchantments.SILK_TOUCH), 1);
+        var silk = Block.getDrops(ore.defaultBlockState(), level, pos, null, null, tool);
         helper.assertTrue(silk.size() == 1 && silk.getFirst().is(ore.asItem()), "Silk Touch must preserve the ore");
-        var grid = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, java.util.Collections.nCopies(9, new ItemStack(cheese)));
+        var grid = CraftingInput.of(3, 3, java.util.Collections.nCopies(9, new ItemStack(cheese)));
         var recipes = level.getServer().getRecipeManager();
-        var packed = recipes.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, grid, level)
-                .orElseThrow().value().assemble(grid);
-        helper.assertTrue(BuiltInRegistries.ITEM.getKey(packed.getItem()).toString().equals("stellaris_far_orbits:cheese_block"),
+        var packed = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value().assemble(grid);
+        helper.assertTrue(packed.is(storage.asItem()) && packed.getCount() == 1 &&
+                BuiltInRegistries.ITEM.getKey(packed.getItem()).equals(CHEESE_BLOCK),
                 "Nine cheese must pack into one block");
-        var single = net.minecraft.world.item.crafting.CraftingInput.of(1, 1, java.util.List.of(packed));
-        var unpacked = recipes.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, single, level)
-                .orElseThrow().value().assemble(single);
+        var single = CraftingInput.of(1, 1, java.util.List.of(packed));
+        var unpacked = recipes.getRecipeFor(RecipeType.CRAFTING, single, level).orElseThrow().value().assemble(single);
         helper.assertTrue(unpacked.is(cheese) && unpacked.getCount() == 9, "Cheese storage must round-trip");
     }
 
@@ -208,15 +237,15 @@ public final class SpaceProgressionTest {
                         "Missing live orbit " + body);
             }
             var prefix = PlanetaryOres.prefix(body);
-            var ores = PlanetaryMaterials.forBody(body);
+            var ores = HostMaterials.resolve(body.path());
             helper.assertTrue((prefix != null) == (body.installed() && !ores.isEmpty()), "Unexpected prefix for " + body);
             if (prefix == null) continue;
             var stone = TagPrefix.ORES.get(prefix).stoneType().get();
             helper.assertTrue(!stone.isAir() && BuiltInRegistries.BLOCK.getKey(stone.getBlock())
                     .equals(body.surface().identifier().withSuffix("_stone")), "Wrong stone for " + body);
             for (var ore : ores) {
-                helper.assertTrue(GTMaterialBlocks.MATERIAL_BLOCKS.contains(prefix, ore.get()),
-                        "Missing " + body + " " + ore.getId());
+                helper.assertTrue(GTMaterialBlocks.MATERIAL_BLOCKS.contains(prefix, ore),
+                        "Missing " + body + " " + ore.getResourceLocation());
             }
             helper.assertTrue(prefix.isIgnored(GTMaterials.Neutronium.get()), "Foreign ores must be excluded from " + body);
         }
@@ -227,7 +256,7 @@ public final class SpaceProgressionTest {
                         !entry.key().identifier().getPath().startsWith("overworld/")).toList();
         int expectedVeins = (stellaris ? 19 : 0) + (far ? 86 : 0);
         helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().getPath().equals("moon/moon_cheese_vein")) == far,
-                "The Moon Cheese Vein requires the Far Orbits blocks");
+                "Mineralogy enables the Moon Cheese Vein with Far Orbits");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
         // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
         int searchSize = com.gregtechceu.gtceu.common.data.GTOreVeins.getLargestVeinSize();
@@ -246,21 +275,12 @@ public final class SpaceProgressionTest {
             helper.assertTrue(target.test(host, helper.getLevel().getRandom()) &&
                     !target.test(Blocks.AIR.defaultBlockState(), helper.getLevel().getRandom()), "Wrong host " + entry.key());
             var prefix = ChemicalHelper.getOrePrefix(host).orElseThrow();
-            var blocks = vein.veinGenerator().getAllEntries();
-            helper.assertTrue(!blocks.isEmpty(), "Empty vein " + entry.key());
             if (entry.key().identifier().getPath().equals("moon/moon_cheese_vein")) {
-                checkCheese(helper);
-                var weights = new java.util.HashMap<String, Integer>();
-                for (var block : blocks) {
-                    var state = block.vein().left().orElseThrow();
-                    weights.put(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(), block.chance());
-                }
-                helper.assertTrue(weights.equals(java.util.Map.of("stellaris_far_orbits:moon_cheese_ore", 4,
-                        "stellaris_far_orbits:cheese_block", 1)) && vein.weight() == 20 && vein.density() == 0.8f &&
-                        vein.clusterSize().minInclusive() == 40 && vein.clusterSize().maxInclusive() == 40,
-                        "Moon cheese dike weights " + weights);
+                checkCheese(helper, vein, prefix);
                 continue;
             }
+            var blocks = vein.veinGenerator().getAllEntries();
+            helper.assertTrue(!blocks.isEmpty(), "Empty vein " + entry.key());
             for (var block : blocks) {
                 var material = block.vein().right().orElseThrow();
                 var ore = ChemicalHelper.getBlock(prefix, material);

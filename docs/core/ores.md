@@ -1,93 +1,104 @@
 # Ore generation and the GTOCore port
 
-The full pack has **182 GregTech vein entries across 18 dimensions and 26 layers** with default settings.
-[GregTech Mineralogy](../../mods/gregtech-mineralogy/README.md) supplies the original 40 GT8 IDs and 28
-conversions of native deposits. Core supplies the 114 entries below. The conversion of the 28 uses existing
-blocks and adds no ore block IDs.
+The full pack has **182 GregTech veins across 18 dimensions** with default settings.
+[GregTech Mineralogy](../../mods/gregtech-mineralogy/README.md) supplies all 182 definitions. It ships the
+40 GT8 defaults, 28 layered conversions of native deposits and 114 pack entries. The 28 conversions place the
+original blocks so their drops stay available. The GregTech fork mounts its own 40 defaults only when an
+addon does not supply them.
 
-The default GT grid selects one weighted vein per eligible layer every three chunks along each axis.
-The 28 conversions occupy seven additional layers, drawn after the existing layers. A weight describes a
-choice within one layer. Terrain, host tests, Y and exposure still affect how many blocks appear. The new
-cluster sizes and densities need testing in fresh terrain.
+The GT grid normally makes one weighted choice per eligible pool every three chunks along each axis.
+There are **27 layers in 26 pools**. Moon Cheese and ordinary lunar minerals share a pool so only the
+cheese dike can replace Moon sand. The seven pools for converted deposits draw after the existing ones.
+Terrain, height and exposure affect how many blocks actually appear. Fresh-world testing is still needed
+for the new cluster sizes and densities.
 
 ## Where the 114 came from
 
-All 114 JSON files and the [host material lists](../../core/src/main/java/dev/gtoceum/core/api/space/PlanetaryMaterials.java)
-are reproducible from [port-space](../../scripts/port/space.py). **Zero vein files are hand-authored**.
-The [output manifest](../../scripts/port/outputs/space.txt) lists 51 distinct vein names spread over 15 layers.
-The same source definition can produce several registry entries. The reference is
-[GTOCore's GTOOres.java at 89da3af6](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/89da3af61d72e972e49d77e904c4bf9ecc1a3224/src/main/java/com/gtocore/common/data/GTOOres.java).
+[`port-mineralogy`](../../scripts/port/mineralogy.py) writes all 114 files and the
+[host lists](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/HostMaterials.java).
+The [manifest](../../mods/gregtech-mineralogy/scripts/gtoceum.txt) lists 51 distinct names across 16 layers.
+The converter reads [GTOOres.java at the LGPL revision 4c4e354d](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/src/main/java/com/gtocore/common/data/GTOOres.java).
+It expands 50 of the 51 source definitions into 113 entries. The remaining entry, Moon Cheese, has its own
+implementation in the converter based on the pack's mining tests.
 
-| Conversion path | Entries | What the converter does |
+| Conversion path | Entries | Behavior |
 | --- | ---: | --- |
-| Planetary material veins | 104 | Expand supported dimensions using GT8 generators. Pluto's custom Certus Quartz pattern becomes a layered vein. |
-| Moon Cheese | 1 | Read the two explicit targets and use the lunar stone and sand tag. The Far Orbits pack supplies both blocks. |
-| Alfheim | 6 | Resolve magic materials in Core's namespace and use livingrock. |
+| Planetary materials | 104 | Expand supported dimensions using GT8 generators. Pluto's custom Certus Quartz becomes a layered vein. |
+| Moon Cheese | 1 | Mix the cheese material and storage block on Moon stone or sand. |
+| Alfheim | 6 | Resolve magic materials in the pack namespace and use livingrock. |
 | Ancient World | 1 | Keep the Anima Tree Leyline. |
-| Overworld | 2 | Use Mineralogy's centered dike generator for the two elemental crystal veins. |
+| Overworld | 2 | Use Mineralogy's centered dike generator for the elemental crystals. |
 
-The two unused source names are `nether_quartz_vein` and `sky_stone_vein`. GT8 has Nether Quartz.
-The [Ancient World code](../../core/src/main/java/dev/gtoceum/core/ae/AncientWorld.java) handles Certus Quartz,
-suspicious Sky Stone and Sky Stone separately. The original Otherside assignments are omitted. The 18 current
-Otherside entries come from World of Silence. The [planetary host rules](../../core/src/main/java/dev/gtoceum/core/api/space/PlanetaryOres.java)
-and dimension registration are hand-written. Solar Surface blobs and Saturn Ring meteorites also use separate code.
+GT8 already has Nether Quartz, the one omitted name in the LGPL source. The newer
+[pack reference](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/89da3af61d72e972e49d77e904c4bf9ecc1a3224/src/main/java/com/gtocore/common/data/GTOOres.java)
+also names Sky Stone and Moon Cheese. [AncientDeposit](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/AncientDeposit.java)
+handles Certus Quartz, suspicious Sky Stone and Sky Stone separately. The 18 Otherside entries come from
+World of Silence. The [host registration](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreLayers.java),
+Solar Surface blobs and Saturn Ring meteorites use separate Java code.
 
 Of the 114 entries, 86 share a GT8 name after removing a trailing `_vein`, 80 have the same set of ore
-materials as a GT8 vein, and 53 have identical generator JSON. These comparisons are independent. For example,
+materials as a GT8 vein and 53 have identical generator JSON. These comparisons are independent. For example,
 lunar Bauxite shares materials with End Bauxite, whose generator also includes an End Stone layer.
 
 ## Which blocks already exist
 
-**465 distinct eligible ore block IDs** include **409 that depend on Core**, **55 stock GT8 blocks** and
-**one Far Orbits block**. Each material and host pair counts once. This is the set of allowed outputs.
-Individual worlds can contain a subset. Surface indicators, processing items, fillers and blocks merely
-registered for other rocks are excluded.
+The 114 entries can place **465 distinct ore block IDs**. **55** exist in stock GT8 and **410** require
+Mineralogy. GT8 registers each selected material and host pair. The counts exclude indicators, processing
+items, fillers, the edible cheese storage block and variants registered only for other rocks.
 
-| Core layer | Veins | Require Core | Stock GT8 | Other mod |
-| --- | ---: | ---: | ---: | ---: |
-| Overworld | 2 | 45 | 0 | 0 |
-| Ancient World | 1 | 36 | 0 | 0 |
-| Alfheim | 6 | 18 | 0 | 0 |
-| Moon | 8 | 21 | 0 | 1 |
-| Mars | 12 | 42 | 0 | 0 |
-| Venus | 9 | 29 | 0 | 0 |
-| Mercury | 7 | 26 | 0 | 0 |
-| Ceres | 9 | 31 | 0 | 0 |
-| Io | 8 | 27 | 0 | 0 |
-| Ganymede | 7 | 20 | 0 | 0 |
-| Enceladus | 7 | 23 | 0 | 0 |
-| Titan | 8 | 25 | 0 | 0 |
-| Pluto | 8 | 24 | 0 | 0 |
-| Glacio | 13 | 41 | 33 | 0 |
-| Barnarda C | 9 | 1 | 22 | 0 |
-| **Total** | **114** | **409** | **55** | **1** |
+| Destination | Veins | Require Mineralogy | Stock GT8 |
+| --- | ---: | ---: | ---: |
+| Overworld | 2 | 45 | 0 |
+| Ancient World | 1 | 36 | 0 |
+| Alfheim | 6 | 18 | 0 |
+| Moon | 8 | 22 | 0 |
+| Mars | 12 | 42 | 0 |
+| Venus | 9 | 29 | 0 |
+| Mercury | 7 | 26 | 0 |
+| Ceres | 9 | 31 | 0 |
+| Io | 8 | 27 | 0 |
+| Ganymede | 7 | 20 | 0 |
+| Enceladus | 7 | 23 | 0 |
+| Titan | 8 | 25 | 0 |
+| Pluto | 8 | 24 | 0 |
+| Glacio | 13 | 41 | 33 |
+| Barnarda C | 9 | 1 | 22 |
+| **Total** | **114** | **410** | **55** |
 
-- **323 variants need new hosts.** Eleven planetary stones account for 305 and livingrock for 18.
-  GT8 names a block using its material's namespace. For example, `gtceu:mars_stone_iron_ore` requires
-  the Mars prefix even though iron is a stock material. Stellaris has a separate ID for Mars iron.
-- **85 variants put Core materials in standard rocks.** The two Overworld dikes have five materials
+- **323 variants use the ported hosts.** Eleven planetary stones account for 305 and livingrock for 18.
+  GT8 uses the material's namespace. For example, `gtceu:mars_stone_iron_ore` needs the Mars prefix
+  even though iron is a stock material. Stellaris has a separate ID for Mars iron.
+- **85 variants put pack materials in standard rocks.** The two Overworld dikes have five materials
   and the Ancient World leyline has four. Each accepts nine registered hosts via the stone and deepslate
-  tags. Those are stone, granite, diorite, andesite, red granite, marble, deepslate, tuff and blackstone.
-  This gives 81 variants. Glacio adds three deepslate variants and Barnarda C adds stone Calorite.
-- **One more variant is deepslate Tungsten.** Core grants GT8's Tungsten an ore property. The Glacio
-  stone version is already in the 323. The [material extensions](../../core/src/main/java/dev/gtoceum/core/common/data/material/GTMaterialExtend.java)
-  also enable borax and titanium.
-- The Moon Cheese dike directly places `stellaris_far_orbits:moon_cheese_ore` and the non-ore
-  `stellaris_far_orbits:cheese_block` with weights 4 and 1.
+  tags. These include stone, granite, diorite, andesite, red granite, marble, deepslate, tuff and blackstone.
+  That gives 81 variants. Glacio adds three deepslate variants and Barnarda C adds stone Calorite.
+- **One variant is deepslate Tungsten.** [OreProperties](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreProperties.java)
+  enables the ore property on GT8's Tungsten. Glacio stone Tungsten is already among the 323.
+- **One variant is Moon Cheese.** GT8 combines `moon_stone` and `gregtech_mineralogy:cheese` to create
+  `gregtech_mineralogy:moon_stone_cheese_ore`. It drops edible cheese. The dike's weights are four for
+  the ore and one for `gregtech_mineralogy:cheese_block`.
 
 ### Materials and equivalent names
 
-The veins reference **134 distinct ore materials**. Of these, 111 are GT8 materials and 23 are Core materials.
-GT8 already has ore forms for 108, including 106 represented in its default veins. Cobalt and trona have
-ore forms outside the defaults. Of the other 26, **four** have same-mineral ore blocks elsewhere.
-Stellaris has titanium and desh. Masterful Botany has dragonstone and elementium. The remaining 22 have
-no matching named ore in the scanned blockstates. A matching mineral alone does not guarantee the same drops,
-processing, tool level or host. Moon Cheese uses explicit blocks outside the 134.
+The veins reference **135 ore materials**. Of these, 111 belong to GT8, 23 use the pack namespace
+and cheese belongs to Mineralogy. GT8 already has ore forms for 108, including 106 represented in its default
+veins. Cobalt and trona have ore forms outside the defaults. Of the other 27, **four** have same-mineral ore
+blocks elsewhere. Stellaris has titanium and desh. Masterful Botany has dragonstone and elementium.
+Comparing names alone cannot establish identical drops, processing, tool levels or host rocks.
+
+### Far Orbits without Core
+
+Far Orbits supplies terrain. With GT8 and Mineralogy it gains the cheese dike and a
+[standalone profile](../../mods/gregtech-mineralogy/src/main/resources/far_orbits_standalone)
+with 12 layered veins. Glacio has coal, copper, iron and lapis in planetary stone and deepslate.
+Venus has coal, diamond and gold. Mercury has iron. GT8 supplies the ore models and drops.
+With Core installed these 12 entries stay disabled and the pack uses its 105 planetary entries instead.
+The eight former custom stone ores have no duplicate registrations or old-ID redirects.
 
 ## Reproduce the counts
 
 With the [reference checkout](../PORTING.md#references) and cached pack inputs, run
 `.\dev.ps1 audit-ores --origins`. Add `--json` for the source path, matched GT8 veins, material IDs,
-host variants and other named ores. Add `--built` to read the packaged GregTech and Mineralogy JARs.
-The [audit](../../scripts/audit/vein_origins.py) compares the converter's output in memory, follows the pack's
-host tags and checks the material declarations. It does not start Minecraft or change generated files.
+host variants and other named ores. Add `--built` to read the packaged GregTech, Mineralogy and Far Orbits JARs.
+The [audit](../../scripts/audit/vein_origins.py) compares the converter's output in memory, follows the active
+host tags and checks the 36 material bindings. It leaves Minecraft closed and generated files unchanged.

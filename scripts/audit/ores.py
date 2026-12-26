@@ -10,11 +10,13 @@ from zipfile import ZipFile
 
 from build import jar
 from pack import staging
+from port import mineralogy
 from workspace import CORE, MODS, PACK, ROOT
 
 ADDON = 'gregtech_mineralogy'
 VANILLA = {'type': f'{ADDON}:replace_vanilla_ores'}
-CATALOGS = ('mods/gregtech-modern', 'mods/gregtech-mineralogy')
+CATALOGS = ('mods/gregtech-modern', 'mods/gregtech-mineralogy', 'mods/stellaris-far-orbits')
+PROFILES = tuple(f'gtoceum/{name}/' for name in mineralogy.PROFILES) + ('far_orbits/',)
 RESOURCES = CORE / 'src/main/resources'
 RESOURCE = re.compile(r'data/([^/]+)/(worldgen/configured_feature|worldgen/placed_feature|'
                       r'neoforge/biome_modifier|gtceu/ore_vein)/(.+)\.json')
@@ -34,20 +36,37 @@ def archives(built=False):
             yield jar(mod)
 
 
+def active_path(name):
+    """Strip only the nested packs enabled in GTOCEuM. Standalone profiles stay out of the audit."""
+    for prefix in PROFILES:
+        if name.startswith(prefix):
+            return name.removeprefix(prefix)
+    return name
+
+
+def folders(built=False):
+    yield RESOURCES / 'data'
+    yield from RESOURCES.glob('*/data')
+    yield from RESOURCES.glob('*/*/data')
+    if not built:
+        for mod in CATALOGS:
+            for source in ('main', 'generated'):
+                yield ROOT / mod / f'src/{source}/resources/data'
+        for profile in PROFILES:
+            yield mineralogy.PACKS.parent / profile / 'data'
+
+
 def resources(built=False):
     for path in archives(built):
         if not path.is_file():
             raise ValueError(f'Missing cached input {path}. Build the local mods and stage the pack first.')
         with ZipFile(path) as archive:
+            addon = path.name.startswith('gregtech-mineralogy-')
             for name in archive.namelist():
-                if RESOURCE.fullmatch(name):
-                    yield name, json.loads(archive.read(name))
-    # Include core's optional packs but never GT's standalone default_ore_veins pack.
-    folders = [RESOURCES / 'data', *RESOURCES.glob('*/data'), *RESOURCES.glob('*/*/data')]
-    if not built:
-        for mod in CATALOGS:
-            folders.extend(ROOT / mod / f'src/{source}/resources/data' for source in ('main', 'generated'))
-    for folder in folders:
+                key = active_path(name) if addon else name
+                if RESOURCE.fullmatch(key):
+                    yield key, json.loads(archive.read(name))
+    for folder in folders(built):
         for kind in ('worldgen/configured_feature', 'worldgen/placed_feature', 'neoforge/biome_modifier', 'gtceu/ore_vein'):
             for path in folder.glob(f'*/{kind}/**/*.json'):
                 yield path.relative_to(folder.parent).as_posix(), json.loads(path.read_text())
@@ -130,8 +149,7 @@ def inventory(entries):
         replacement = f"{ADDON}:{key.replace(':', '/')}"
         if replacement in veins:
             check_conversion(key, data, definition['config'], rule, veins[replacement])
-        elif (key.startswith('stellaris_far_orbits:') or
-              all(block.startswith('minecraft:') and block.endswith('_ore') for block in blocks)):
+        elif all(block.startswith('minecraft:') and block.endswith('_ore') for block in blocks):
             replacement = None
         else:
             raise ValueError(f'{key} needs a replacement vein to preserve {blocks}')
@@ -153,7 +171,7 @@ def audit_ores(as_json=False, built=False, origins=False):
         raise ValueError('Mineralogy and the GregTech standalone pack must supply the same default vein IDs')
     if origins:
         from audit import vein_origins
-        data['origins'] = vein_origins.origins(veins)
+        data['origins'] = vein_origins.origins(veins, built)
     if as_json:
         print(json.dumps(data, indent=2, sort_keys=True))
         return

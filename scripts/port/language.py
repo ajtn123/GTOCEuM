@@ -62,18 +62,24 @@ def research(generated, templates):
 
 def materials():
     call = re.compile(rf'\b(?:material|magicMaterial)\("([a-z0-9_]+)",\s*{TEXT}(?:,\s*{TEXT})?,')
+    ore = re.compile(rf'\boreMaterial\(OreMaterial\.([A-Z0-9_]+),\s*{TEXT}\)')
     for path in sorted((CORE_JAVA / 'common/data/material').glob('*.java')):
-        for name, first, second in call.findall(path.read_text()):
+        source = path.read_text()
+        for name, first, second in call.findall(source):
             texts = (string(first), string(second)) if second else (spoken(name), string(first))
             yield f'material.{NAMESPACE}.{name}', texts
+        for identifier, chinese in ore.findall(source):
+            name = identifier.lower()
+            yield f'material.{NAMESPACE}.{name}', (spoken(name), string(chinese))
 
 
 def tag_prefixes(texts):
+    from port.mineralogy import JAVA
     source = core('api/data/tag/GTOTagPrefix.java')
+    hosts = re.findall(r'case "(\w+)" -> List.of', (JAVA / 'HostMaterials.java').read_text())
     names = {*re.findall(r'(?:tagPrefix|component|target)\("([a-z_]+)"', source),
              *re.findall(r'"tag_prefix\.gtoceum_core\.([a-z_]+)"', source), 'living_rock',
-             *(f'{body.lower()}_stone'
-               for body in re.findall(r'case (\w+) -> Set.of', core('api/space/PlanetaryMaterials.java')))}
+             *(f'{body}_stone' for body in hosts if body != 'alfheim')}
     for name in sorted(names):
         yield f'tag_prefix.{NAMESPACE}.{name}', texts[f'tagprefix.{name}']
 

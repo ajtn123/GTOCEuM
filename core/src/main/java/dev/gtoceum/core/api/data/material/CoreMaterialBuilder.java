@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.data.material;
 
+import cc.aoii.mineralogy.gto.OreMaterial;
+
 import java.util.Collection;
 import java.util.function.UnaryOperator;
 
@@ -46,6 +48,20 @@ public final class CoreMaterialBuilder {
     private CoreMaterialBuilder(MaterialBuilder builder, MaterialExtras.Builder extras) {
         this.builder = builder;
         this.extras = extras;
+    }
+
+    /** Keep Core's names and item metadata while Mineralogy declares the actual GT8 material. */
+    public static MaterialRegistryEntry oreMaterial(OreMaterial ore, String chineseName) {
+        var extras = MaterialExtras.declare(ore.path(), chineseName);
+        if (ore.rarity() != null) extras.rarity(ore.rarity());
+        if (ore.temperature() > 0) extras.temperature(ore.temperature());
+        return ore.register(CoreRegistration.REGISTRATE, () -> OreInputs.INSTANCE);
+    }
+
+    private static final class OreInputs {
+        private static final OreMaterial.Inputs INSTANCE = new OreMaterial.Inputs(CoreRegistration.REGISTRATE,
+                GTOMaterialIconSet.ENDERITE, GTOMaterialFlags.GENERATE_NANITES, GTOMaterialFlags.GENERATE_CURVED_PLATE,
+                GTOMaterialFlags.GENERATE_COMPONENT, GTOMaterialFlags.DISABLE_GEM_RECIPES);
     }
 
     /**

@@ -13,7 +13,7 @@ STEPS = {
     'blocks': 'the blocks',
     'fluids': 'the fluids',
     'recipe_types': 'the recipe types',
-    'space': 'the ore veins and fluid fields of space',
+    'space': 'the bedrock fluid fields of space',
     'machines': 'the machines and their models',
     'recipes': 'the recipes and research nodes',
     'ae': 'the AE2 recipes and research nodes',

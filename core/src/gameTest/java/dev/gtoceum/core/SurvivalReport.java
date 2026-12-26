@@ -568,11 +568,14 @@ final class SurvivalReport {
                     if (block instanceof com.gregtechceu.gtceu.api.block.OreBlock ore) {
                         var primary = MaterialLootTest.primaryDrop(level, helper.absolutePos(net.minecraft.core.BlockPos.ZERO), ore);
                         blocks.put(id, Set.of(BuiltInRegistries.ITEM.getKey(primary).toString()));
-                    } else if (entry.key().identifier().equals(dev.gtoceum.core.GtoceumCore.id("moon/moon_cheese_vein"))) {
-                        var drops = net.minecraft.world.level.block.Block.getDrops(block.defaultBlockState(), level,
+                    } else if (id.equals("gregtech_mineralogy:cheese_block")) {
+                        // The dike's material ore follows the normal GT drop path above. Its storage block drops itself.
+                        var drops = Block.getDrops(block.defaultBlockState(), level,
                                 helper.absolutePos(net.minecraft.core.BlockPos.ZERO), null, null,
-                                new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE));
-                        blocks.put(id, drops.stream().map(SupplyAudit::item).collect(java.util.stream.Collectors.toSet()));
+                                new ItemStack(Items.DIAMOND_PICKAXE));
+                        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(block.asItem()) &&
+                                drops.getFirst().getCount() == 1, "Missing lunar cheese storage block drop");
+                        blocks.put(id, Set.of(id));
                     }
                 }
             }

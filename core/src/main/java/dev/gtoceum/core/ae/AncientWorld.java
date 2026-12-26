@@ -3,20 +3,15 @@ package dev.gtoceum.core.ae;
 
 import java.util.Set;
 
-import appeng.core.definitions.AEBlocks;
-import cc.aoii.mineralogy.VeinPools;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import dev.gtoceum.core.CoreRegistration;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -24,55 +19,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Ancient World deposits. Keep the placement frequency and height in the placed features. */
-public final class AncientWorld extends Feature<NoneFeatureConfiguration> {
+/** The Ancient World dimension and its two-way reactor. */
+public final class AncientWorld {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("ancient_world"));
-    public static void registerOreLayer() {
-        VeinPools.registerLayer(CoreRegistration.REGISTRATE, DIMENSION.identifier().getPath(), DIMENSION,
-                () -> new TagMatchTest(TagKey.create(Registries.BLOCK, GtoceumCore.id("ancient_ore_replaceables"))));
-    }
 
-    private final boolean certus;
-
-    public AncientWorld(boolean certus) {
-        super(NoneFeatureConfiguration.CODEC);
-        this.certus = certus;
-    }
-
-    @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        var level = context.level();
-        var origin = context.origin();
-        var random = context.random();
-        if (!level.getLevel().dimension().equals(DIMENSION)) return false;
-        int radius = certus ? 4 : 5;
-        var sky = AEBlocks.SKY_STONE_BLOCK.block();
-        var quartz = ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTMaterials.CertusQuartz);
-        var quartzite = ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTMaterials.Quartzite);
-        var barite = ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTMaterials.Barite);
-        boolean placed = false;
-        for (var pos : BlockPos.betweenClosed(origin.offset(-radius, -2, -radius), origin.offset(radius, 2, radius))) {
-            var dy = pos.getY() - origin.getY();
-            if (pos.distSqr(origin) + 3 * dy * dy > radius * radius) continue;
-            if (random.nextFloat() >= (certus ? 0.25f : 0.8f)) continue;
-            var state = level.getBlockState(pos);
-            if (!state.is(BlockTags.STONE_ORE_REPLACEABLES) && !state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)) continue;
-            Block block = sky;
-            if (certus) {
-                block = dy < 0 ? quartzite : dy == 0 ? quartz : barite;
-                if (random.nextInt(12) == 0) block = AEBlocks.SUSPICIOUS_SKY_STONE.block();
-            }
-            // Use the worldgen writer so brushable blocks receive a block entity and loot on chunk promotion.
-            placed |= level.setBlock(pos.immutable(), block.defaultBlockState(), Block.UPDATE_CLIENTS);
-        }
-        return placed;
-    }
+    private AncientWorld() {}
 
     static final class Reactor extends Block {
         Reactor(Properties properties) {

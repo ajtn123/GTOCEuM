@@ -3,7 +3,7 @@
 import re
 
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
-from port.java import add_import
+from port.java import add_import, tidy_imports
 from workspace import CORE, write_changed
 
 MOVED = 'Moved from com.gtocore to dev.gtoceum.core.'
@@ -21,6 +21,25 @@ MATERIAL_CHANGES = [
     "GregTech Modern's icon sets are imported directly; GTOCore's GTOMaterialIconSet inherited them.",
 ]
 MATERIAL_FILES = ['MagicMaterial', 'MaterialA', 'MaterialB', 'MaterialC', 'MaterialSpaceEra', 'MaterialComposite']
+DECLARATION = re.compile(r'^( +)(\w+) = (material|magicMaterial)\("([a-z0-9_]+)", ("[^"]*"), b -> b([^;]*\))\);', re.M)
+
+
+def bind_ores(text):
+    """Keep the original declaration order, Core's field names and its translations. Mineralogy owns the builders."""
+    def bind(match):
+        indent, field, _, name, chinese, body = match.groups()
+        if '.ore(' not in body:
+            return match[0]
+        return f'{indent}{field} = oreMaterial(OreMaterial.{name.upper()}, {chinese});'
+
+    result = DECLARATION.sub(bind, text)
+    if '.ore(' in result:
+        raise ValueError('Review the unrecognized ore declaration before porting it to Mineralogy')
+    if result != text:
+        result = add_import(result, 'cc.aoii.mineralogy.gto.OreMaterial')
+        result = add_import(result, 'dev.gtoceum.core.api.data.material.CoreMaterialBuilder.oreMaterial', static=True)
+        result = tidy_imports(result)
+    return result
 
 
 def port_common(text):
@@ -150,6 +169,9 @@ def port():
     fluids = set()
     for path, (convert, changes) in FILES.items():
         text = convert(port_common((GTO_JAVA / path).read_text()))
+        if convert is port_materials and '.ore(' in text:
+            text = bind_ores(text)
+            changes = [*changes, "Bind ore declarations to Mineralogy in their original order."]
         write_changed(CORE_JAVA / path, header(path, 'port-materials', changes) + text)
         for name, body in re.findall(r'\bmaterial\("([^"]+)"([^;]*?\.customStill\(\))', text):
             fluids.add(f'block/fluids/fluid.{name}' + ('_plasma' if '.plasma(' in body else ''))

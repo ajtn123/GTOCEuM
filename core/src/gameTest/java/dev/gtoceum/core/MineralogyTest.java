@@ -48,10 +48,13 @@ final class MineralogyTest {
         for (var material : GTRegistries.MATERIALS) {
             if (!material.hasProperty(PropertyKey.ORE)) continue;
             var indicator = GTMaterialBlocks.SURFACE_ROCK_BLOCKS.get(material);
-            helper.assertTrue(indicator != null && indicator.getId().equals(
-                    material.getResourceLocation().withSuffix("_indicator")), "Missing indicator for " + material);
+            boolean cheese = material.getResourceLocation().equals(Identifier.parse("gregtech_mineralogy:cheese"));
+            helper.assertTrue(cheese ? indicator == null : indicator != null && indicator.getId().equals(
+                    material.getResourceLocation().withSuffix("_indicator")), "Wrong indicator for " + material);
             for (var host : TagPrefix.ORES.keySet()) {
                 var ore = GTMaterialBlocks.MATERIAL_BLOCKS.get(host, material);
+                if (cheese) helper.assertTrue((ore != null) == host.name.equals("moon_stone"),
+                        "Cheese ore must be limited to Moon stone, checking " + host.name);
                 if (host.isIgnored(material)) {
                     helper.assertTrue(ore == null, "Ignored pair registered for " + host.name + " and " + material);
                     continue;
@@ -64,8 +67,24 @@ final class MineralogyTest {
         }
         if (ModList.get().isLoaded("stellaris")) {
             var sand = BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris:moon_sand"));
-            helper.assertTrue(ChemicalHelper.getOrePrefix(sand.defaultBlockState()).isEmpty(),
-                    "A direct Moon Cheese target must not admit ordinary ores");
+            var state = sand.defaultBlockState();
+            boolean far = ModList.get().isLoaded("stellaris_far_orbits");
+            helper.assertTrue(ChemicalHelper.getOrePrefix(state).map(p -> p.name.equals("moon_stone")).orElse(false) == far,
+                    "Moon sand should resolve to the lunar stone host when cheese is enabled");
+            var layers = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.WORLD_GEN_LAYER);
+            var lunar = layers.getValue(Identifier.parse("gtoceum_core:moon"));
+            helper.assertTrue(!lunar.getTarget().test(state, helper.getLevel().getRandom()),
+                    "Ordinary lunar veins must leave sand intact");
+            if (far) {
+                var cheese = layers.getValue(Identifier.parse("gregtech_mineralogy:moon_cheese"));
+                helper.assertTrue(cheese.getTarget().test(state, helper.getLevel().getRandom()),
+                        "Moon cheese must also accept lunar sand");
+                var candidates = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN)
+                        .listElements().filter(v -> v.value().layer() == lunar || v.value().layer() == cheese)
+                        .map(v -> new WeightedVein(v, v.value().weight())).toList();
+                helper.assertTrue(draw(OreGenerationProvider.get(), List.of(lunar, cheese), candidates, 42L).size() == 1,
+                        "Moon cheese and lunar minerals must share one draw");
+            }
         }
     }
 

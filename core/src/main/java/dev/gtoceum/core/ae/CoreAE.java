@@ -11,11 +11,13 @@ import appeng.api.networking.InterdimensionalLinkEvent;
 import appeng.api.networking.WirelessTerminalAccessEvent;
 import appeng.api.stacks.GenericStack;
 import appeng.api.upgrades.Upgrades;
+import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.items.materials.StorageComponentItem;
 import appeng.items.parts.PartItem;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
+import cc.aoii.mineralogy.gto.AncientDeposit;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -129,8 +131,11 @@ public final class CoreAE {
         // The upstream AE2 fallback does not register the brushable block or our two feature types.
         bus.addListener((AddPackFindersEvent event) -> event.addPackFinders(id("ae_progression"),
                 PackType.SERVER_DATA, Component.literal("GTOCEuM AE2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
-        FEATURES.register("ancient_certus", () -> new AncientWorld(true));
-        FEATURES.register("ancient_sky_stone", () -> new AncientWorld(false));
+        bus.addListener(cc.aoii.mineralogy.gto.VeinPack.ANCIENT_WORLD::add);
+        FEATURES.register("ancient_certus", () -> AncientDeposit.certus(AncientWorld.DIMENSION,
+                () -> AEBlocks.SUSPICIOUS_SKY_STONE.block()));
+        FEATURES.register("ancient_sky_stone", () -> AncientDeposit.skyStone(AncientWorld.DIMENSION,
+                () -> AEBlocks.SKY_STONE_BLOCK.block()));
         FEATURES.register(bus);
         ITEMS.registerSimpleBlockItem(REACTOR);
         for (String suffix : List.of("ii", "iii", "iv", "v")) {

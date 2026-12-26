@@ -45,7 +45,7 @@ ENTRY_POINTS = [
     'magic.BotaniaRecipes', 'magic.ArsNouveauRecipes', 'magic.MagicRecipesA', 'magic.MagicRecipesB']
 # Recipes that core adds by hand
 HAND_PORTED = {
-    # TradeRecipes: the drinks use plain golden apples, regular apple cider and the cheese of Far Orbits.
+    # The drinks in TradeRecipes use plain golden apples, regular apple cider and Mineralogy's lunar cheese.
     'processing/ColaRecipes.java': ['malic_acid_dust', 'malic_acid_d4ust', 'gto_exclusive_cola_lactic_acid',
                                     'gto_overseer_coke_'],
     'classified/AssemblyLineA.java': ['virtual_coin_miner'],

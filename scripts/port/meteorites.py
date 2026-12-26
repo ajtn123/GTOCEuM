@@ -52,6 +52,8 @@ def convert(source, items):
             return GT + 'industrial_tnt'
         if key == 'MARS_ICE_SHARD_ORE':
             return 'minecraft:packed_ice'
+        if owner == 'ModBlocks' and key == 'MOON_CHEESE_ORE':
+            return 'gregtech_mineralogy:moon_stone_cheese_ore'
         if owner in ('Items', 'Blocks'):
             return 'minecraft:' + key.lower()
         if owner == 'ItemsRegistry':
