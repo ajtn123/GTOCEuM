@@ -108,7 +108,10 @@ Core replaces the title and pause menus with Modern UI if that mod is there. `-D
 
 `status`, `port-diff`, `refs` and `diagnose` take `--json`. `check-tools` needs neither submodules nor reference checkouts, so CI runs it as well.
 
-`audit-ores` reads the cached Minecraft JAR, server-side pack downloads, local mod JARs and core's data packs.
-It resolves named ore and scattered ore features across mods, including ancient debris. It skips mixed terrain,
-structures and code-driven deposits. The `mineralogy` GameTest checks registered blocks, selection, dike positions
-and biome attachments. Run it in both the core and full pack profiles after a build.
+`audit-ores` uses source data for GregTech, Mineralogy and core, plus the cached Minecraft JAR, server-side
+downloads and other local mod JARs. Use `--built` after a build to check the GregTech and Mineralogy JARs too.
+The audit matches the default vein IDs to GT's standalone catalog. It checks the removal of named ore and
+scattered ore placements and compares the 28 converted veins' block states, hosts, heights, weights and air
+exposure to their sources. Mixed terrain, structures and code-driven deposits have separate generation paths.
+The `mineralogy` GameTest checks registered blocks, selection, dike positions and biome attachments.
+Run it in both the core and full pack profiles after a build.

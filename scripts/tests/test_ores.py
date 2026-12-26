@@ -2,11 +2,12 @@
 import json
 import unittest
 
-from audit.ores import RESOURCES, inventory
+from audit.ores import RESOURCES, VANILLA, inventory
 
 
 def ore(block):
-    return {'type': 'minecraft:ore', 'config': {'targets': [{'state': {'Name': block}}]}}
+    target = {'predicate_type': 'tag_match', 'tag': 'stone_ore_replaceables'}
+    return {'type': 'minecraft:ore', 'config': {'targets': [{'target': target, 'state': {'Name': block}}]}}
 
 
 def rule(**options):
@@ -24,7 +25,7 @@ class OreTests(unittest.TestCase):
             inventory(entries)
         with self.assertRaisesRegex(ValueError, 'vanilla ore setting'):
             inventory([*entries, rule(remove=['other:caves/extra'])])
-        removal = rule(remove=['other:caves/extra'], follow_vanilla_config=True)
+        removal = rule(remove=['other:caves/extra'], **{'neoforge:conditions': [VANILLA]})
         self.assertEqual(list(inventory([removal, *entries])['placements']), ['other:caves/extra'])
         with self.assertRaisesRegex(ValueError, 'Two ore rules'):
             inventory([removal, *entries, removal])
@@ -33,20 +34,34 @@ class OreTests(unittest.TestCase):
         source = 'other:quartz'
         feature = 'other:quartz_config'
         replacement = 'gregtech_mineralogy:other/quartz'
+        height = {'type': 'minecraft:uniform', 'min_inclusive': {'above_bottom': 8}, 'max_inclusive': {'below_top': 8}}
+        placed = {'feature': feature, 'placement': [{'count': 6}, {'height': height}]}
         entries = [
-            ('data/other/worldgen/placed_feature/quartz.json', {'feature': feature}),
+            ('data/other/worldgen/placed_feature/quartz.json', placed),
             ('data/other/worldgen/configured_feature/quartz_config.json', ore('other:quartz_ore')),
+            rule(remove=[source]),
         ]
         with self.assertRaisesRegex(ValueError, 'needs a replacement'):
-            inventory([*entries, rule(remove=[source])])
-        entries.append(rule(replacements={source: replacement}))
-        with self.assertRaisesRegex(ValueError, 'must preserve'):
             inventory(entries)
-        target = {'feature': feature, 'placement': [{'type': 'gregtech_mineralogy:ore_distribution', 'source': source}]}
-        entries.append(('data/gregtech_mineralogy/worldgen/placed_feature/other/quartz.json', target))
+        host = {'predicate_type': 'minecraft:tag_match', 'tag': 'minecraft:stone_ore_replaceables'}
+        state = {'target': host, 'state': {'Name': 'other:quartz_ore'}}
+        layer = {'targets': [[state]]}
+        target = dict(generator={'type': 'gtceu:layer', 'layer_patterns': [[layer]]}, weight=6,
+                      cluster_size=12, density=0.3, discard_chance_on_air_exposure=0,
+                      layer='gregtech_mineralogy:moon', biomes='#other:moon', dimension_filter=['other:moon'],
+                      height_range={'height': height})
+        entries.append(('data/gregtech_mineralogy/gtceu/ore_vein/other/quartz.json', target))
         self.assertEqual(inventory(entries)['placements'][source]['replacement'], replacement)
-        target['neoforge:conditions'] = [{'type': 'neoforge:mod_loaded', 'modid': 'other'}]
-        with self.assertRaisesRegex(ValueError, 'must load together'):
+        for key, value, error in [
+            ('neoforge:conditions', [{'type': 'neoforge:mod_loaded', 'modid': 'other'}], 'must load together'),
+            ('discard_chance_on_air_exposure', 1, 'height or air exposure'),
+            ('weight', 1, 'original count'),
+            ('height_range', {'height': {}}, 'height or air exposure'),
+        ]:
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, error):
+                inventory([*entries[:-1], (entries[-1][0], {**target, key: value})])
+        host['tag'] = 'other:wrong'
+        with self.assertRaisesRegex(ValueError, 'must preserve'):
             inventory(entries)
 
     def test_stale_rules_and_duplicate_veins(self):
@@ -55,6 +70,10 @@ class OreTests(unittest.TestCase):
         entry = 'data/gtceu/gtceu/ore_vein/coal.json', {}
         with self.assertRaisesRegex(ValueError, 'Two definitions for vein gtceu:coal'):
             inventory([entry, entry])
+        with self.assertRaisesRegex(ValueError, 'still has a placed feature'):
+            inventory([('data/gregtech_mineralogy/worldgen/placed_feature/other/quartz.json', {})])
+        with self.assertRaisesRegex(ValueError, 'Unreferenced Mineralogy veins'):
+            inventory([('data/gregtech_mineralogy/gtceu/ore_vein/other/quartz.json', {})])
 
     def test_crystal_dikes(self):
         path = RESOURCES / 'data/gtoceum_core/gtceu/ore_vein/overworld'

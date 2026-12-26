@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
 import com.gregtechceu.gtceu.api.data.worldgen.IWorldGenLayer;
 import com.gregtechceu.gtceu.api.data.worldgen.WorldGeneratorUtils.WeightedVein;
+import com.gregtechceu.gtceu.api.data.worldgen.generator.veins.LayeredVeinGenerator;
 import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
@@ -33,6 +34,10 @@ final class MineralogyTest {
 
     static void check(GameTestHelper helper) {
         helper.assertTrue(OreGenerationProvider.get() instanceof MineralogyAddon, "Mineralogy owns ore generation");
+        helper.assertTrue(OreGenerationProvider.get().suppliesDefaultVeins() &&
+                        !helper.getLevel().getServer().getPackRepository().getSelectedIds()
+                                .contains("mod/gtceu:default_ore_veins"),
+                "Mineralogy replaces the standalone GregTech vein pack");
         blocks(helper);
         selection(helper);
         placements(helper);
@@ -82,13 +87,21 @@ final class MineralogyTest {
                 .map(vein -> new WeightedVein(vein, vein.value().weight())).toList();
         var crystals = candidates.stream().filter(vein -> vein.vein().value().layer().getSerializedName()
                 .equals("gtoceum_core:overworld")).toList();
-        helper.assertTrue(candidates.size() == 24 && crystals.size() == 2 && crystals.stream().allMatch(v -> v.weight() == 20),
-                "The Overworld has 22 ordinary veins and two equally weighted dikes");
+        boolean titanium = ModList.get().isLoaded("stellaris");
+        var previousLayers = layers.stream().filter(layer ->
+                !layer.getSerializedName().startsWith(Mineralogy.ID + ":")).toList();
+        var previous = candidates.stream().filter(v -> previousLayers.contains(v.vein().value().layer())).toList();
+        helper.assertTrue(previous.size() == 24 && crystals.size() == 2 &&
+                        crystals.stream().allMatch(v -> v.weight() == 20) && candidates.size() == (titanium ? 25 : 24),
+                "Overworld pools contain 22 ordinary veins, two crystal dikes and optional Stellaris titanium");
         var original = new OreGenerationProvider();
         for (long seed : new long[]{271828L, 314159L}) {
             var actual = draw(OreGenerationProvider.get(), layers, candidates, seed);
-            helper.assertTrue(actual.size() == 3 && actual.equals(draw(original, layers, candidates, seed)),
-                    "One stone, deepslate and crystal draw with GT's center seeds for " + seed);
+            helper.assertTrue(actual.size() == (titanium ? 4 : 3) &&
+                            actual.subList(0, 3).equals(draw(original, previousLayers, previous, seed)),
+                    "Preserve stone, deepslate and crystal draws and center seeds for " + seed);
+            if (titanium) helper.assertTrue(actual.getLast().id().equals(
+                    Identifier.parse("gregtech_mineralogy:stellaris/ore_titanium")), "Draw titanium last");
         }
         for (var crystal : crystals) dike(helper, crystal.vein().value());
     }
@@ -137,25 +150,41 @@ final class MineralogyTest {
             }
         }
         var registry = registries.lookupOrThrow(Registries.PLACED_FEATURE);
-        for (var id : registry.keySet()) {
+        helper.assertTrue(registry.keySet().stream().noneMatch(id -> id.getNamespace().equals(Mineralogy.ID)),
+                "Mineralogy must not register placed feature wrappers");
+        var veins = registries.lookupOrThrow(GTRegistries.Keys.ORE_VEIN);
+        helper.assertTrue(veins.keySet().stream().filter(id -> id.getNamespace().equals("gtceu")).count() == 40,
+                "The managed catalog retains the 40 GT8 vein IDs");
+        int expected = (replaceVanilla ? 2 : 0) + (ModList.get().isLoaded("masterfulbotany") ? 4 : 0) +
+                (ModList.get().isLoaded("stellaris") ? 4 : 0) + (ModList.get().isLoaded("world_of_silence") ? 18 : 0);
+        int converted = 0;
+        for (var id : veins.keySet()) {
             if (!id.getNamespace().equals(Mineralogy.ID)) continue;
+            converted++;
             var source = Identifier.parse(id.getPath().replaceFirst("/", ":"));
-            if (!replaceVanilla && source.getNamespace().equals("minecraft")) continue;
             helper.assertTrue(!attached.contains(source), "Original placement is still active " + source);
-            helper.assertTrue(registry.getValue(id).feature().equals(registry.getValue(source).feature()),
-                    "Preserve the native configured feature for " + source);
+            var original = (OreConfiguration) registry.getValue(source).feature().value().config();
+            var vein = veins.getValue(id);
+            helper.assertTrue(vein.veinGenerator() instanceof LayeredVeinGenerator && vein.canGenerate() &&
+                            vein.biomes().size() > 0 && vein.dimensionFilter().equals(vein.layer().getLevels()),
+                    "Expected an eligible GT layer and biome filter for " + source);
+            helper.assertTrue(new HashSet<>(vein.veinGenerator().getAllBlocks()).equals(
+                    new HashSet<>(original.targetStates.stream().map(target -> target.state).toList())),
+                    "Preserve all native outputs for " + source);
         }
+        helper.assertTrue(converted == expected, "Expected " + expected + " converted veins, got " + converted);
         if (replaceVanilla) {
             helper.assertTrue(!attached.contains(Identifier.parse("terralith:cave/fungal/ore_coal_extra")),
                     "Fungal caves use GregTech coal");
-            for (var feature : Set.of("ore_ancient_debris_large", "ore_debris_small")) {
-                helper.assertTrue(attached.contains(Identifier.parse("gregtech_mineralogy:minecraft/" + feature)),
-                        "Nether biomes retain " + feature);
-            }
+        }
+        for (var feature : Set.of("ore_ancient_debris_large", "ore_debris_small")) {
+            helper.assertTrue(veins.containsKey(Identifier.parse("gregtech_mineralogy:minecraft/" + feature)) == replaceVanilla &&
+                            attached.contains(Identifier.parse("minecraft:" + feature)) != replaceVanilla,
+                    "Exactly one source of Nether debris for " + feature);
         }
         if (ModList.get().isLoaded("world_of_silence")) {
             for (var feature : Set.of("resonant_quarz_ore", "echo_slade_resonant_quarz_ore")) {
-                helper.assertTrue(attached.contains(Identifier.parse("gregtech_mineralogy:world_of_silence/" + feature)),
+                helper.assertTrue(veins.containsKey(Identifier.parse("gregtech_mineralogy:world_of_silence/" + feature)),
                         "The Otherside retains " + feature + " for Resonarium");
             }
         }

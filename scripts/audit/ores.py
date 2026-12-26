@@ -10,15 +10,17 @@ from zipfile import ZipFile
 
 from build import jar
 from pack import staging
-from workspace import CORE, MODS, PACK
+from workspace import CORE, MODS, PACK, ROOT
 
 ADDON = 'gregtech_mineralogy'
+VANILLA = {'type': f'{ADDON}:replace_vanilla_ores'}
+CATALOGS = ('mods/gregtech-modern', 'mods/gregtech-mineralogy')
 RESOURCES = CORE / 'src/main/resources'
 RESOURCE = re.compile(r'data/([^/]+)/(worldgen/configured_feature|worldgen/placed_feature|'
                       r'neoforge/biome_modifier|gtceu/ore_vein)/(.+)\.json')
 
 
-def archives():
+def archives(built=False):
     """Read the same server-side mods as staging, with the forks in place of their published pins."""
     version = tomllib.loads((PACK / 'pack.toml').read_text())['versions']['minecraft']
     gradle = Path(os.environ.get('GRADLE_USER_HOME', Path.home() / '.gradle'))
@@ -28,20 +30,24 @@ def archives():
         if pin.folder == 'mods' and pin.side != 'client' and pin.metafile not in replaced:
             yield staging.CACHE / pin.hash
     for mod in MODS:
-        if mod.side in ('both', 'server'):
+        if mod.side in ('both', 'server') and (built or mod.path not in CATALOGS):
             yield jar(mod)
 
 
-def resources():
-    for path in archives():
+def resources(built=False):
+    for path in archives(built):
         if not path.is_file():
             raise ValueError(f'Missing cached input {path}. Build the local mods and stage the pack first.')
         with ZipFile(path) as archive:
             for name in archive.namelist():
                 if RESOURCE.fullmatch(name):
                     yield name, json.loads(archive.read(name))
-    # Include core's optional data packs even when the last dev run used the smaller profile.
-    for folder in [RESOURCES / 'data', *RESOURCES.glob('*/data'), *RESOURCES.glob('*/*/data')]:
+    # Include core's optional packs but never GT's standalone default_ore_veins pack.
+    folders = [RESOURCES / 'data', *RESOURCES.glob('*/data'), *RESOURCES.glob('*/*/data')]
+    if not built:
+        for mod in CATALOGS:
+            folders.extend(ROOT / mod / f'src/{source}/resources/data' for source in ('main', 'generated'))
+    for folder in folders:
         for kind in ('worldgen/configured_feature', 'worldgen/placed_feature', 'neoforge/biome_modifier', 'gtceu/ore_vein'):
             for path in folder.glob(f'*/{kind}/**/*.json'):
                 yield path.relative_to(folder.parent).as_posix(), json.loads(path.read_text())
@@ -52,6 +58,38 @@ def outputs(configuration):
         return []
     states = {target['state']['Name'] for target in configuration['config']['targets']}
     return sorted(state for state in states if state.endswith('_ore') or state == 'minecraft:ancient_debris')
+
+
+def canonical_targets(targets):
+    """Minecraft accepts an omitted minecraft: namespace in rule tests."""
+    for target in targets:
+        rule = dict(target['target'])
+        for field in ('predicate_type', 'tag', 'block'):
+            if field in rule and ':' not in rule[field]:
+                rule[field] = 'minecraft:' + rule[field]
+        yield dict(target=rule, state=target['state'])
+
+
+def check_conversion(key, placed, config, rule, vein):
+    if vein.get('neoforge:conditions') != rule.get('neoforge:conditions'):
+        raise ValueError(f'{key} and its biome modifier must load together')
+    if not vein['dimension_filter'] or not vein['biomes'] or not vein['layer'].startswith(f'{ADDON}:'):
+        raise ValueError(f'{key} needs a dimension, biome filter and Mineralogy layer')
+    generator = vein['generator']
+    if generator['type'] != 'gtceu:layer':
+        raise ValueError(f'{key} must use the GT layer generator')
+    patterns = generator['layer_patterns']
+    # A list of alternative host tests is one target. Rolling stone and deepslate independently loses ore.
+    if (len(patterns) != 1 or len(patterns[0]) != 1 or
+            patterns[0][0]['targets'] != [list(canonical_targets(config['targets']))]):
+        raise ValueError(f'{key} must preserve the original hosts and block states')
+    height = next((entry['height'] for entry in placed['placement'] if 'height' in entry), None)
+    if (vein['height_range']['height'] != height or
+            vein['discard_chance_on_air_exposure'] != config.get('discard_chance_on_air_exposure', 0)):
+        raise ValueError(f'{key} changed its height or air exposure')
+    count = next((entry['count'] for entry in placed['placement'] if 'count' in entry), 1)
+    if vein['weight'] != count or vein['cluster_size'] <= 0 or not 0 < vein['density'] <= 1:
+        raise ValueError(f'{key} needs its original count as weight and a nonempty cluster')
 
 
 def inventory(entries):
@@ -67,50 +105,52 @@ def inventory(entries):
         elif kind == 'worldgen/configured_feature':
             configured[key] = data
         elif kind == 'worldgen/placed_feature':
+            if namespace == ADDON:
+                raise ValueError(f'Mineralogy still has a placed feature {key}')
             placed[key] = data
         elif data.get('type') == f'{ADDON}:ore_placements':
-            for source in [*data.get('remove', []), *data.get('replacements', {})]:
+            for source in data['remove']:
                 if source in rules:
                     raise ValueError(f'Two ore rules for {source}')
                 rules[source] = data
 
     deposits = {}
     for key, data in placed.items():
-        if key.startswith(f'{ADDON}:'):
-            continue
         feature = data['feature']
-        blocks = outputs(configured.get(feature, {}) if isinstance(feature, str) else feature)
+        definition = configured.get(feature, {}) if isinstance(feature, str) else feature
+        blocks = outputs(definition)
         if not blocks:
             continue
         if key not in rules:
             raise ValueError(f'Unmanaged ore placement {key} produces {blocks}')
         rule = rules[key]
-        replacement = rule.get('replacements', {}).get(key)
-        if isinstance(feature, str) and feature.startswith('minecraft:') and not rule.get('follow_vanilla_config'):
+        if (isinstance(feature, str) and feature.startswith('minecraft:') and
+                VANILLA not in rule.get('neoforge:conditions', [])):
             raise ValueError(f'{key} must honor the GregTech vanilla ore setting')
-        if replacement is not None:
-            target = placed.get(replacement, {})
-            expected = [{'type': f'{ADDON}:ore_distribution', 'source': key}]
-            if (not replacement.startswith(f'{ADDON}:') or target.get('feature') != feature or
-                    target.get('placement') != expected):
-                raise ValueError(f'{replacement} must preserve the configured feature and distribution of {key}')
-            if target.get('neoforge:conditions') != rule.get('neoforge:conditions'):
-                raise ValueError(f'{replacement} and its biome modifier must load together')
-        elif (not key.startswith('stellaris_far_orbits:') and
-              not all(block.startswith('minecraft:') and block.endswith('_ore') for block in blocks)):
-            raise ValueError(f'{key} needs a replacement to preserve {blocks}')
+        replacement = f"{ADDON}:{key.replace(':', '/')}"
+        if replacement in veins:
+            check_conversion(key, data, definition['config'], rule, veins[replacement])
+        elif (key.startswith('stellaris_far_orbits:') or
+              all(block.startswith('minecraft:') and block.endswith('_ore') for block in blocks)):
+            replacement = None
+        else:
+            raise ValueError(f'{key} needs a replacement vein to preserve {blocks}')
         deposits[key] = dict(blocks=blocks, feature=feature, replacement=replacement)
     if stale := rules.keys() - deposits.keys():
         raise ValueError(f'Ore rules with no matching ore placement: {sorted(stale)}')
     targets = {entry['replacement'] for entry in deposits.values() if entry['replacement']}
-    if unused := {name for name in placed if name.startswith(f'{ADDON}:')} - targets:
-        raise ValueError(f'Unreferenced Mineralogy placements: {sorted(unused)}')
+    if unused := {name for name in veins if name.startswith(f'{ADDON}:')} - targets:
+        raise ValueError(f'Unreferenced Mineralogy veins: {sorted(unused)}')
     return dict(veins=veins, placements=deposits)
 
 
-def audit_ores(as_json=False):
-    data = inventory(resources())
+def audit_ores(as_json=False, built=False):
+    data = inventory(resources(built))
     veins, placements = data['veins'], data['placements']
+    fallback = ROOT / CATALOGS[0] / 'src/generated/resources/default_ore_veins/data/gtceu/gtceu/ore_vein'
+    keys = {f'gtceu:{path.stem}' for path in fallback.glob('*.json')}
+    if not keys or keys != {key for key in veins if key.startswith('gtceu:')}:
+        raise ValueError('Mineralogy and the GregTech standalone pack must supply the same default vein IDs')
     if as_json:
         print(json.dumps(data, indent=2, sort_keys=True))
         return
@@ -118,6 +158,6 @@ def audit_ores(as_json=False):
     dimensions = {dim for vein in veins.values() for dim in vein['dimension_filter']}
     print(f'{len(veins)} veins in {len(layers)} layers across {len(dimensions)} dimensions')
     replacements = sum(row['replacement'] is not None for row in placements.values())
-    print(f'{len(placements)} direct ore placements, {replacements} replaced and {len(placements) - replacements} removed')
+    print(f'{len(placements)} direct placements removed, {replacements} converted to GT veins')
     for source, count in sorted(Counter(key.split(':')[0] for key in placements).items()):
         print(f'  {source:24} {count:3}')

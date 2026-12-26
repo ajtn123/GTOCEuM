@@ -27,10 +27,16 @@ in GregTech's `26.1.2-gto` branch. GregTech registers the blocks and owns the si
 Core supplies the dimension layers, host restrictions and [converted veins](../scripts/port/space.py).
 This keeps the GTOCore data in core and the addon usable on its own.
 
-The Overworld keeps separate stone, deepslate and crystal draws. Both elemental dikes use the recorded vein center.
-The [placement catalog](../mods/gregtech-mineralogy/src/main/ore_placements.json) lists ordinary features to remove
-and native deposits to replace in their existing biome slots. Core's Far Orbits data pack declares the twelve
-planetary features to remove when the replacement veins are available.
+Mineralogy owns [40 default GT8 veins](../mods/gregtech-mineralogy/src/main/resources/data/gtceu/gtceu/ore_vein)
+under their original IDs. The fork mounts its standalone catalog only without a provider supplying those defaults.
+Core's 114 entries come from `port-space`. The Overworld keeps separate stone, deepslate and crystal draws.
+Both elemental dikes use the recorded vein center.
+
+With the full pack and default settings, [28 more veins](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein)
+place the source mods' own blocks. Seven new weighted pools run after the existing draws. The Overworld gains
+Stellaris titanium. The [biome modifiers](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/neoforge/biome_modifier)
+remove 52 named placements. Core's Far Orbits data pack removes another 12 on its planets. GregTech's
+`removeVanillaOreGen` switch controls both the vanilla removals (including Terralith coal) and the new debris veins.
 
 ## Core
 
