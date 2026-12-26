@@ -1,37 +1,94 @@
-# Porting lookup
+# Porting
 
-The behavior reference is `local/original/GTOCore-Main`. GTOLib is private. See [the port plan](core-port.md) for versions and decisions.
+GTOCEuM Core (`gtoceum_core`) rebuilds GTOCore's gameplay on GregTech Modern 8. The [core pages](README.md#core) describe the result, this page how it is made.
+
+## Decisions
+
+- **Licenses:** ported files keep GTOCore's license, and everything else is MIT. [Licensing](LICENSING.md#adding-a-file)
+- **Namespace:** content is in `gtoceum_core`, not `gtocore`. Forms that GregTech makes for materials stay in `gtceu`. Old worlds are not migrated.
+- **GTOLib** is private. Use GregTech Modern 8's equivalent, or write a small type from how GTOCore uses it.
+- **GregTech** changes only through hooks in [the fork](forks/gregtech-modern.md#rules).
+- **Preset:** only GTO's normal difficulty.
+- **Quests** are our own, because GTO reserves all rights to its quests. So are any monitor displays, if we ever make some.
+- **Art:** none of GTO's textures. Core draws its own.
+- **Viewer:** JEI in place of EMI.
+- **Convert or write:** use a converter when it saves work, and write the rest by hand.
+
+## References
+
+`scripts/references.toml` lists GTO's projects with the commits that the port follows. Clone each to `local/original/` under its name there. `.\dev.ps1 refs` compares them offline. GTOCore-Main is the reference for behavior. GTO's forks are the reference for changes inside other mods.
+
+| Other source | Followed up to |
+| --- | --- |
+| GregTech Modern `1.21` | [`cf314e5c0`](https://github.com/GregTechCEu/GregTech-Modern/commit/cf314e5c0) |
+| ModularUI `1.21.1` | [`5b2a6c8`](https://github.com/brachy84/ModularUI-Modern/tree/5b2a6c8) |
+| Applied Energistics 2 `26.1` | [`4ea851c22`](https://github.com/AppliedEnergistics/Applied-Energistics-2/commit/4ea851c22), 26.1.16-beta |
+| Ars Nouveau | [`9f77918`](https://github.com/baileyholl/Ars-Nouveau/tree/9f77918), the [last one with a free license](forks/ars-nouveau.md#asset-terms) |
+| Ars Meteorites `1.21.1` | [`9e8daee4`](https://github.com/wanggugu197/Ars-Meteorites/tree/9e8daee4) |
+| Better P2P `1.21` | [`c19a420`](https://github.com/LasmGratel/BetterP2P/tree/c19a420) |
+| Stellaris | Release 2.0.12 |
+
+## Syncing
+
+1. Fetch the clones in `local/original/` and read the commits since the pinned ones. GTO's commits often have no message, so go by their changes.
+2. Sort each change: port it, already right here, does not apply, or not wanted. A change of screens alone is usually not wanted. Unmerged branches of GTO are not followed.
+3. Move GTOCore-Main to the new commit, run the converters and read the difference. `.\dev.ps1 port-diff` shows the counts.
+4. Port changes inside other mods to our forks.
+5. Look for new versions of the pinned mods.
+6. Update `references.toml`, the table above and the pages of what changed. Put the list of changes into the commit message.
+
+These differences are intended, so do not undo them in a sync:
+
+- The primordial reconstructor allows ten enchantments and eight sockets. GTOCore's changelog says five and seven, but its code says ten and eight.
+- The Analysis and Research Center and its two holders stay. They do something here.
+- GregTech Modern 8's World Accelerators, Research Station and Object Holder stay.
+- ME Requester, wireless terminals and card add-ons are mods of their own. GTO's AE2 contains them.
+- Ars Nouveau and AE2 keep separate fake players.
+- Steam hatches hold 128 buckets, but core's large ones keep their size.
+- GTO's screens for tag filters, favorites, wireless statistics and machine windows are not ported.
+- **Sodium** stays at 0.9.2 until Iris has a version for 26.1.2 that newer ones accept.
+
+## Converters
+
+They read `local/original/GTOCore-Main` and write into `core/` and `localization/`. Each command also reports what it left out.
+
+| Command | Converts |
+| --- | --- |
+| `port-materials`, `port-items`, `port-blocks`, `port-fluids`, `port-recipe-types` | The definitions of that name |
+| `port-space` | Planetary materials, ore veins and bedrock fluids |
+| `port-machines` | Machine definitions, tooltips, structures and models. It runs core's data generation, so it needs Java. |
+| `port-recipes` | Recipes and research |
+| `port-ae` | AE2 recipes and research |
+| `port-lang` | The [YAML texts](../localization/README.md) into language files |
+| `port-all` | All of these in order |
+| `port-meteorites` | Meteorites, after a full `verify-pack`, because it needs the pack's registries |
+
+- **Never edit a converted file.** Its header names the converter in `scripts/port/`. Rules for single recipes are in `recipe_rewrites.py`.
+- Machines and recipes that do not compile are left out and [listed](generated/left-out-machines.md). The next run tries them again.
+- The same input must give the same output. `scripts/port/outputs/` lists the files that a converter owns, so it can remove old ones.
+- `java.py` reads Java source, `javac.py` asks the compiler what is missing. Look there before writing another parser.
+- After a run, read `git diff --stat`, then run `check-tools` and the tests of what changed.
+
+### Language files
+
+Texts come from the YAML in `localization/` and from GTOCore's names: materials from their builders, prefixes and tooltips from `addCNEN` calls, the rest from its generated language files. A text in the YAML wins. GTO-Translations corrects 317 English names but is not used. It would need a folder of its own.
+
+Machine tooltips are written inside GTOCore's Java files. `port-machines` moves them to `localization/gtoceum_tooltips/`. `localization/gto/<language>/tooltips.yaml` holds each line that must differ because the machine works differently here, and a key without text drops the line. After changing a text, `port-lang` is enough. After dropping a line or removing an entry, run `port-machines`. `verify-core gto_machine_tooltips` checks them all.
 
 ## Common equivalents
 
-| Source concept | Local equivalent | Example |
+| GTOCore | Here | Example |
 | --- | --- | --- |
-| GTOLib `RecipeBuilder` | `GTRecipeBuilder`, `CoreRecipes.id(...)` and `save(CoreRecipes.output())` | [ComponentRecipes.java](../core/src/main/java/dev/gtoceum/core/data/recipe/misc/ComponentRecipes.java) |
-| Registered recipe type | `GTRecipeTypeEntry` | [GTORecipeTypes.java](../core/src/main/java/dev/gtoceum/core/common/data/GTORecipeTypes.java) |
-| GTO machine builder | `GTOMachineBuilder` | [GTOMachineBuilder.java](../core/src/main/java/dev/gtoceum/core/api/registry/GTOMachineBuilder.java) |
-| Multiblock registration helpers | `MultiblockBuilder` | [MultiblockBuilder.java](../core/src/main/java/dev/gtoceum/core/api/registry/MultiblockBuilder.java) |
-| `MetaMachineBlockEntity` constructor argument | `BlockEntityCreationInfo` | [PatternHatches.java](../core/src/main/java/dev/gtoceum/core/ae/PatternHatches.java) |
-| `@SaveToDisk` | `@SaveField` | [DataCenter.java](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
-| Machine `getPos()` | `getBlockPos()` | [DiskBay.java](../core/src/main/java/dev/gtoceum/core/ae/DiskBay.java) |
-| Filtered part inventory | `ItemPartMachine` | [ItemPartMachine.java](../core/src/main/java/dev/gtoceum/core/api/machine/part/ItemPartMachine.java) |
-| Research dependency lookup | `ResearchNode.require("id")` | [AssemblyLine.java](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/AssemblyLine.java) |
-| Assembly line templates | Add the node condition and save through `CoreRecipes.output()`. GregTech indexes the full recipe ID on the tier's data carrier. | [ResearchTemplate.java](../core/src/main/java/dev/gtoceum/core/api/research/ResearchTemplate.java) |
-| Recipe input capability enumeration | `getCapabilitiesFlat(...)` | [CrystalScanner.java](../core/src/main/java/dev/gtoceum/core/api/research/scanning/CrystalScanner.java) |
-| Consume from import hatches | `RecipeHelper.matchContents` then `RecipeHelper.handleRecipeIO` with `IO.IN`. External drain fails on input-only tanks. | [DataCenter.refill](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
+| GTOLib's `RecipeBuilder` | `GTRecipeBuilder` with `CoreRecipes.id(…)`, saved with `CoreRecipes.output()` | [ComponentRecipes](../core/src/main/java/dev/gtoceum/core/data/recipe/misc/ComponentRecipes.java) |
+| A recipe type | `GTRecipeTypeEntry` | [GTORecipeTypes](../core/src/main/java/dev/gtoceum/core/common/data/GTORecipeTypes.java) |
+| GTO's machine builder | [`GTOMachineBuilder`](../core/src/main/java/dev/gtoceum/core/api/registry/GTOMachineBuilder.java), [`MultiblockBuilder`](../core/src/main/java/dev/gtoceum/core/api/registry/MultiblockBuilder.java) | [GTOMachines](../core/src/main/java/dev/gtoceum/core/common/data/GTOMachines.java) |
+| `MetaMachineBlockEntity` in a constructor | `BlockEntityCreationInfo` | [PatternHatches](../core/src/main/java/dev/gtoceum/core/ae/PatternHatches.java) |
+| `@SaveToDisk` | `@SaveField` | [DataCenter](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
+| `getPos()` | `getBlockPos()` | [DiskBay](../core/src/main/java/dev/gtoceum/core/ae/DiskBay.java) |
+| A part with an inventory | `ItemPartMachine` | [ItemPartMachine](../core/src/main/java/dev/gtoceum/core/api/machine/part/ItemPartMachine.java) |
+| A research requirement | `ResearchNode.require("id")` | [AssemblyLine](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/AssemblyLine.java) |
+| An assembly line template | The node's condition. GregTech finds the recipe by its ID. | [ResearchTemplate](../core/src/main/java/dev/gtoceum/core/api/research/ResearchTemplate.java) |
+| The inputs of a machine | `getCapabilitiesFlat(…)` | [CrystalScanner](../core/src/main/java/dev/gtoceum/core/api/research/scanning/CrystalScanner.java) |
+| Taking from import hatches | `RecipeHelper.matchContents`, then `handleRecipeIO` with `IO.IN`. Draining from outside fails on input tanks. | [DataCenter](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
 
-## Porting notes
-
-- Confirm signatures in the pinned GregTech Modern GTO fork and this checkout. APIs can be fork-specific.
-- Keep recipe IDs, tags, models, language keys and tests in the `gtoceum_core` namespace. GregTech-generated material forms generally remain under `gtceu`.
-- Preserve recipe duration, EU/t, chances, conditions and output behavior when switching builders.
-- Use `BlockEntityCreationInfo` for machine construction inputs and `@SaveField` for machine state that must persist. Resolve registry entries at the lifecycle point where they are available.
-- For input hatches, follow the established `RecipeHelper.matchContents` and `handleRecipeIO` flow. Check item and fluid capabilities with `getCapabilitiesFlat` where relevant.
-- Add focused GameTests for gameplay behavior. Examples live in [core GameTests](../core/src/gameTest/java/dev/gtoceum/core/).
-
-## Converter scripts
-
-Scripts live in `scripts/core-port/`. Check `java_source.py`, `java_structure.py` and `mbs.py` before extending parsing. Keep output deterministic, document conversions and compare generated diffs with the pinned original. Keep hand-maintained behavior out of generated files. Run the structural checks after changing parser behavior.
-
-## Licensing
-
-[Licensing](LICENSING.md) shows the header of a ported file and lists what may be taken from each source.
+Keep a recipe's time, EU/t, chances, conditions and outputs. Look up registry entries only when they are ready. Add a [GameTest](../core/src/gameTest/java/dev/gtoceum/core/) for new behavior.

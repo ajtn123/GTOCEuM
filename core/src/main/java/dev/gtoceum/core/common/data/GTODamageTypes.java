@@ -4,12 +4,11 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core. The damage types are under gtoceum_core.
-// - The damage types are data files (data/gtoceum_core/damage_type/), copied from GTOCore's generated data by
-//   scripts/core-port/port_fluids.py, so the datagen bootstrap is left out.
+// - The damage types are data files (data/gtoceum_core/damage_type/), which dev.ps1 port-fluids copies from GTOCore's
+//   generated data, so the datagen bootstrap is left out.
 // - Holders are looked up with 26.1's lookupOrThrow and getOrThrow.
 // - The machine heat wave source takes the machine's name and temperature instead of GTOLib's IHeatContainer.
-// - GTOCore's language keys are under gtoceum_core; the death.attack keys keep their names. Their texts are written by
-//   scripts/core-port/gen_lang.py.
+// - GTOCore's language keys are under gtoceum_core; the death.attack keys keep their names.
 package dev.gtoceum.core.common.data;
 
 import com.gregtechceu.gtceu.api.GTValues;

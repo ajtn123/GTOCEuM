@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: MIT
+"""Copies the ported machines' blockstates, models and client items from core's data run into its resources.
+
+GregTech Modern 8 makes machine models with its own model builders in data runs. The converters write every other
+block's and item's resources.
+"""
+import json
+import shutil
+import tempfile
+from pathlib import Path, PurePosixPath
+
+from port.common import NAMESPACE, RESOURCES, Outputs
+from port.part_art import part_art, templates
+from workspace import CORE, LOGS, ROOT, gradle, logged
+
+GENERATED = CORE / 'src/generated'
+ASSETS = f'assets/{NAMESPACE}'
+MACHINES = f'{ASSETS}/models/block/machine/'
+# Core registers these four machines separately and supplies their own model variants.
+OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint',
+                   'mana_to_source_converter'}
+# Machines with the look of a vanilla block
+VANILLA = {'redstone_timer': 'repeater', 'crafting_station': 'crafting_table'}
+
+
+def controller_art(machine, model):
+    """Give distinct controllers their own face sets. Voltage tiers keep the same symbols."""
+    textures = model.get('textures', {})
+    front = textures.get('overlay_front', '')
+    if not front.startswith(f'{NAMESPACE}:block/'):
+        return
+    folder = front.rsplit('/', 1)[0]
+    if folder in {f'{NAMESPACE}:block/multiblock/general{i}' for i in range(3)} or machine in {
+            'large_steam_mixer', 'large_steam_ore_washer', 'steam_separator'}:
+        target = f'{NAMESPACE}:block/multiblock/{machine}'
+    elif machine in {'lp_steam_vacuum_pump', 'hp_steam_vacuum_pump'}:
+        target = f'{NAMESPACE}:block/machines/steam_vacuum_pump'
+    elif machine in {'data_export_machine', 'primitive_blast_furnace_hatch'}:
+        target = f'{NAMESPACE}:block/machines/{machine}'
+    else:
+        return
+    for key, value in textures.items():
+        if value.startswith(folder + '/overlay_'):
+            textures[key] = target + value[len(folder):]
+
+
+def cabinet_item(machine, model):
+    """Carry the cabinet's display transform through to inventory. The GT loader only imports the quads."""
+    path = RESOURCES / ASSETS / f'models/block/arcade/{machine}.json'
+    if path.is_file() and json.loads(path.read_text()).get('parent') == f'{NAMESPACE}:block/arcade/cabinet':
+        model['parent'] = f'{NAMESPACE}:block/arcade/{machine}'
+
+
+def copy():
+    root = GENERATED / 'resources'
+    names = sorted(path.stem for path in (root / MACHINES).glob('*.json') if path.stem not in OWNED_ELSEWHERE)
+    if not names:
+        raise ValueError('The data run wrote no machine models.')
+    files = []
+    for name in names:
+        files += [f'{ASSETS}/blockstates/{name}.json', f'{ASSETS}/items/{name}.json',
+                  f'{MACHINES}{name}.json', f'{ASSETS}/models/item/{name}.json']
+        files += sorted(path.relative_to(root).as_posix() for path in (root / MACHINES / name).rglob('*.json'))
+    # Outputs publishes nothing before it has read all files.
+    out = Outputs('machine_models')
+    for file in files:
+        model = json.loads((root / file).read_text())
+        path = PurePosixPath(file)
+        if file.startswith(MACHINES):
+            controller_art(path.parent.name, model)
+            if path.name == 'part_0.json':
+                part_art(path.parent.name, model)
+            if path.name == 'part_0.json' and path.parent.name in VANILLA:
+                model = {'parent': f'minecraft:block/{VANILLA[path.parent.name]}'}
+        elif file.startswith(f'{ASSETS}/models/item/'):
+            cabinet_item(path.stem, model)
+        out.json(RESOURCES / file, model)
+    for name, template in templates().items():
+        out.json(RESOURCES / ASSETS / f'models/block/parts/{name}.json', template)
+    out.close()
+    print(f'{len(names)} machines with {len(out.written)} model files')
+
+
+def port():
+    if GENERATED.exists():
+        raise ValueError(f'Remove {GENERATED.relative_to(ROOT)} first. It is the rest of another data run.')
+    try:
+        logged(gradle('runData'), 'port-data')
+        copy()
+        shutil.rmtree(GENERATED)
+    finally:
+        # Core's build would pack these files next to the converted ones. Keep what a failed run wrote for inspection.
+        if GENERATED.is_dir() and not GENERATED.is_symlink():
+            backup = Path(tempfile.mkdtemp(dir=LOGS, prefix='failed-datagen-')) / 'generated'
+            GENERATED.rename(backup)
+            print(f'Incomplete generated resources saved under {backup.relative_to(ROOT)}')

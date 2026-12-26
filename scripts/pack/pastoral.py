@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+"""Packs the committed files of resources/pastoral-compat. Needs neither Node nor a copy of Pastoral."""
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
+
+from workspace import LOGS, ROOT, replacing
+
+SOURCE = ROOT / 'resources/pastoral-compat'
+
+
+def build(target):
+    if not (SOURCE / 'pack.mcmeta').is_file():
+        raise ValueError('Missing Pastoral Compat. Run git submodule update --init resources/pastoral-compat.')
+    names = ['pack.mcmeta', 'pack.png', 'LICENSE', 'NOTICE.md']
+    names += [path.relative_to(SOURCE).as_posix() for path in (SOURCE / 'assets').rglob('*')
+              if path.suffix in ('.json', '.png', '.mcmeta')]
+    with replacing(target) as pending, ZipFile(pending, 'w') as archive:
+        for name in sorted(names):
+            entry = ZipInfo(name, date_time=(2000, 1, 1, 0, 0, 0))  # Equal files give an equal archive.
+            entry.compress_type = ZIP_STORED if name.endswith('.png') else ZIP_DEFLATED
+            archive.writestr(entry, (SOURCE / name).read_bytes())
+
+
+def pastoral_compat():
+    target = LOGS / 'pastoral-compat.zip'
+    build(target)
+    print(target)

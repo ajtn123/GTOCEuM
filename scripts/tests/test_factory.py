@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: MIT
+import unittest
+
+from audit.factory import Factory, route, supply_profile
+
+
+def fixture():
+    return dict(items={'wood', 'ore', 'bench', 'hammer', 'plate', 'box', 'dust'},
+                environment=['world'], handTools=set(), requirements={}, stations={'press': [['bench']]},
+                craftingYields={'build': 1, 'forge': 1, 'pack': 1}, tools={'press': [1]},
+                coproducts={'press': {'plate': 2, 'dust': 1}},
+                sources={'gather': dict(inputs=[['world']], outputs=['wood', 'ore'])},
+                research={}, recipes=[
+                    dict(path='build', inputs=[['wood']], outputs=['bench']),
+                    dict(path='forge', inputs=[['ore']], outputs=['hammer']),
+                    dict(path='press', inputs=[['ore'], ['hammer']], outputs=['plate', 'dust']),
+                    dict(path='pack', inputs=[['plate'], ['plate'], ['plate']], outputs=['box'])])
+
+
+class FactoryTest(unittest.TestCase):
+    def test_carry_and_reservation(self):
+        graph = fixture()
+        factory = Factory(graph)
+        plan = route(graph, 'LV')
+        first = factory.stage('a', plan, {'box': 1, 'dust': 1})
+        self.assertEqual(factory.stock, {'bench': 1, 'hammer': 1, 'plate': 1, 'dust': 2, 'box': 1})
+        self.assertEqual(factory.reserved, {'bench': 1, 'hammer': 1})
+        self.assertEqual(next(a[4]['ore'] for a in first if a[0] == 'source/gather'), 3)
+        second = factory.stage('b', plan, {'box': 2})
+        self.assertEqual({a[0] for a in second}, {'source/gather', 'press', 'pack'})
+        self.assertEqual(factory.stock['dust'], 3)
+        self.assertEqual(factory.stock['plate'], 0)
+        self.assertFalse(factory.stage('c', plan, {'box': 2}))
+
+    def test_cannot_spend_installed_machine(self):
+        graph = fixture()
+        graph['recipes'][-1]['inputs'] = [['plate'], ['bench']]
+        factory = Factory(graph)
+        actions = factory.stage('a', route(graph, 'ULV'), {'box': 1})
+        self.assertEqual(next(a[1] for a in actions if a[0] == 'build'), 2)
+        self.assertEqual(factory.stock['bench'], 1)
+
+    def test_no_self_bootstrap_or_free_scenario_inputs(self):
+        graph = fixture()
+        graph['stations']['build'] = [['plate']]
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            Factory(graph).stage('a', route(graph, 'MAX'), {'box': 1})
+
+    def test_no_invented_yield(self):
+        graph = fixture()
+        del graph['craftingYields']['forge']
+        with self.assertRaisesRegex(ValueError, 'unknown yield'):
+            Factory(graph).stage('a', route(graph, 'LV'), {'plate': 1})
+
+    def test_first_reliable_alternative(self):
+        graph = fixture()
+        graph['sources']['lucky'] = dict(inputs=[['world']], outputs=['plate'])
+        graph['defer'] = {'source/lucky': {'plate'}}
+        self.assertEqual(route(graph, 'LV')[0]['plate'], 'press')
+        graph['stations']['press'] = [['plate']]
+        self.assertEqual(route(graph, 'LV')[0]['plate'], 'source/lucky')
+
+    def test_income_threshold_requires_both_samples(self):
+        graph = fixture()
+        graph['research'] = {'test': dict(parents=[], work=0, points={'science': 2})}
+        graph['income'] = {'source/one': {'science': 1}, 'source/two': {'science': 1}}
+        graph['sources']['one'] = dict(inputs=[['bench']], outputs=[])
+        graph['sources']['two'] = dict(inputs=[['hammer']], outputs=[])
+        factory = Factory(graph)
+        factory.stage('a', route(graph, 'LV'), {'research/test': 1})
+        self.assertEqual(factory.stock, {'bench': 1, 'hammer': 1})
+        self.assertIn('points/science/2', factory.unlocked)
+
+    def test_low_yield_only_scales_chance_outputs(self):
+        graph = fixture()
+        graph['hosts'] = {'press': {'bench': 1}}
+        graph['requirements']['press'] = dict(machine='press', voltage=8, conditions=[],
+            inputs=[dict(choices=['ore'], quantity=1, chance=10000),
+                    dict(choices=['hammer'], quantity=1, chance=0)],
+            outputs=[dict(choices=['plate'], quantity=2, chance=10000, maxChance=10000),
+                     dict(choices=['dust'], quantity=1, chance=5000, maxChance=10000)])
+        plan = route(graph, 'LV')
+        for stress, plates in [(False, 4), (True, 8)]:
+            factory = Factory(graph, low_yield=stress)
+            factory.stage('a', plan, {'dust': 1})
+            self.assertEqual(factory.stock['plate'], plates)
+            self.assertEqual(factory.stock['hammer'], 1)
+
+    def test_activity_consumes_saved_inputs_once(self):
+        graph = fixture()
+        graph['activities'] = {'launch'}
+        graph['recipes'].append(dict(path='launch', inputs=[['box']], outputs=[]))
+        plan = route(graph, 'LV')
+        factory = Factory(graph)
+        factory.stage('a', plan, {'box': 1})
+        actions = factory.stage('b', plan, {'activity/launch': 1})
+        self.assertEqual([a[0] for a in actions], ['launch'])
+        self.assertEqual(factory.stock['box'], 0)
+        self.assertFalse(factory.stage('c', plan, {'activity/launch': 1}))
+
+    def test_preflight_excludes_all_landings(self):
+        graph = fixture()
+        graph['sources']['fly/moon'] = dict(inputs=[['bench']], outputs=['visit/moon'])
+        self.assertNotIn('visit/moon', route(graph, 'EV', preflight=True)[0])
+        self.assertIn('visit/moon', route(graph, 'EV')[0])
+
+    def test_power_buffer_allows_recharge(self):
+        profile = supply_profile([(120, 10, 3), (16, 5, 1)], 32)
+        self.assertEqual(profile['singleRunBufferEU'], 880)
+        self.assertEqual(profile['generationTicks'], 115)
+        with self.assertRaises(ValueError):
+            supply_profile([], 0)

@@ -34,8 +34,8 @@ import dev.gtoceum.core.CoreRegistration;
  * Modern builds registrate materials when their registry event fires, and the chain runs then, as GregTech's own
  * materials do. Tool types and other registry content in the chain cannot be loaded earlier.
  * <p>
- * The delegates between the generated markers come from GregTech Modern's {@link MaterialBuilder}:
- * {@code scripts/core-port/gen_material_builder.py} regenerates them.
+ * The delegates between the generated markers come from GregTech Modern's {@link MaterialBuilder}.
+ * {@code dev.ps1 port-materials} regenerates them.
  * The other methods carry GTOCore's material options that GregTech Modern's builder does not have. Their values are
  * kept in {@link MaterialExtras} for the port steps that use them.
  */

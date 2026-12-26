@@ -43,7 +43,7 @@ import java.util.function.Supplier;
  * <li>GTOLib's tooltip helpers do nothing. Tooltips given as components are kept.</li>
  * </ul>
  * Calls GTOCore makes that have no counterpart here are left out by the machine converter and listed in
- * docs/core-port-machines.md.
+ * docs/generated/left-out-machines.md.
  */
 public final class GTOMachineBuilder {
 

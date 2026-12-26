@@ -1,0 +1,54 @@
+# Balance
+
+The pack's own balance rules and the checks behind them. `.\dev.ps1 audit-balance` looks for ways around research and progression in the last export of `verify-pack`. With `--replay` it also runs the [factory plan](factory.md). The report is `local/dev/balance.json`. It never changes a recipe.
+
+## Rules
+
+| Area | Rule |
+| --- | --- |
+| Botania's creative items | Each Terra Plate recipe also takes **one MAX Integrated Control Core**. The pool and tablet still cost 1,000,000 mana, the Corporea Spark and the four platforms 500,000. [`RecipeFixes`](../../core/src/main/java/dev/gtoceum/core/RecipeFixes.java) changes the recipes while they load and keeps their IDs. |
+| Orbital machines | The Planetary Gas Collector, Space 3D Printer and Space Station Energy Conversion Module come from the Rocket Assembler with Laser Space Engineering. |
+| Drives and elevators | The tier 7 drive needs Super Rocket Tech. The elevator controller, assembler module and resource collection module need Space Elevator, the probe receiver Space Probe Surface Reception. |
+| Really Max Battery | The assembler module's recipe stays open without Ultimate Battery II, as in GTOCore. It needs a tier 3 power module and 8,388,608 EU/t. |
+| Moon | Optional. All assembly recipes and research nodes can be reached without it, but Earth orbit is needed. |
+| AE2 | The first cell, controller and bridge pair need the Ancient World. Creative Energy Cells that players craft give no power. |
+| Snow | Machines take a whole snow block for water or ice. A single layer used to be enough, which made water from nothing. |
+| Mana Infuser | Copying coal takes 2,100 mana and a blaze rod 2,000, as in the Mana Pool Station. For less, an Endoflame could pay for the copy by burning it. |
+
+### Superconductors
+
+GregTech makes superconductor wire directly from ingots. Core removes 117 of these recipes for 18 materials, because they skip the research and energy of the finishing recipe. For Echoite, the difference is 30 EU/t against 31,457,280 EU/t.
+
+Make the base wire in the wiremill with circuit 5, then finish it by the material's assembler, assembly line or magic recipe. Bundling, splitting, fine wire and ordinary conductors work as usual. [`CoreRecipes`](../../core/src/main/java/dev/gtoceum/core/api/recipe/CoreRecipes.java) holds the list.
+
+This makes some late stages longer. On the route of the factory plan:
+
+| Stage | Energy | Machine time |
+| --- | ---: | ---: |
+| ZPM | 1.21× | 1.12× |
+| UXV | 1.27× | 1.27× |
+| OpV | 1.50× | 3.26× |
+| Cosmic | 2.21× | 2.93× |
+
+## Two ways to a singularity
+
+The Matter Condenser takes 256,000 units. At EV, the Molecular Transformer makes one from 250 Matter Balls, so 64,000 units, 1,920 EU/t and 18,000 ticks. That saves 75% of the material for 34,560,000 EU. Both need the entangling explosion afterwards.
+
+## Meteorites
+
+`.\dev.ps1 audit-meteorites` checks which blocks a [ritual](../forks/ars-meteorites.md) gives before any flight. 43 of core's selectors can be had by then, and the EV robot arm brings 21 lunar ores. This is GTOCore's rule and stays. The audit fails if the drops open a world, research, a voltage or an elevator tier.
+
+## Material loops
+
+`.\dev.ps1 audit-cycles` looks for recipes that give back more than they took, over up to eight steps with one input each. It finds 34, all of them wanted:
+
+| Loops | Route |
+| ---: | --- |
+| 20 | Mana recipes double an ingredient with a catalyst. |
+| 12 | The Pure Daisy turns ice into packed and blue ice, which give 9 or 81 dust. |
+| 1 | Sugar cane gives four times the water it was grown with. |
+| 1 | Apothic Enchanting makes four echo shards out of one. The first has to be found. |
+
+A second search solves for pairs of jobs with several inputs and side products. It finds the same mana recipes in their other machines, the echo shard, and four recipes that fill honey bottles and Gjallar Horns with magic and return the empty container with 250 mB.
+
+Neither search counts energy, mana, experience or tool wear, and longer mixed loops are not covered.

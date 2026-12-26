@@ -20,7 +20,7 @@ The first two folders keep [licenses](#licensing) and languages apart. Below the
 3. After a change to a quest, run `packwiz refresh` from `pack/`.
 4. Commit the converted files with the YAML. `./dev.ps1 check-tools` fails when they do not match.
 
-The commands need [uv](https://docs.astral.sh/uv/), which runs the pinned YAML parser. Core's names also need the checkout in `local/original/GTOCore-Main`. Without it, `port-lang` stops after the quests and tooltips. [Language files](../docs/core-port.md#language-files) describes what comes from GTOCore. A text in the YAML replaces the one from GTOCore.
+`port-lang` also reads GTOCore's names, so it needs the [checkout](../docs/PORTING.md#references) in `local/original/GTOCore-Main`. [Language files](../docs/PORTING.md#language-files) describes what comes from GTOCore. A text in the YAML replaces the one from GTOCore.
 
 The scripts write English and Simplified Chinese. To add another language to Core, add a JSON file named for its Minecraft language code, such as `gtoceum_core/ja_jp.json`.
 
@@ -44,7 +44,7 @@ Write texts without quotes. Numbers, IDs and words such as `No` need none either
 - starts or ends with a space, or
 - contains `: ` or ` #`, or ends with a colon.
 
-Quests are grouped by chapter file. A quest's key is the last six digits of its [ID](../docs/quest-integration.md#ids). Each list entry is one paragraph:
+Quests are grouped by chapter file. A quest's key is the last six digits of its [ID](../docs/pack/quests.md#ids). Each list entry is one paragraph:
 
 ```yaml
 quests:
@@ -57,7 +57,7 @@ quests:
         - The axe takes two flint, a plant fiber and a stick.
 ```
 
-Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the patterns that `gen_lang.py` applies to GTOCore's names.
+Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the patterns that `port-lang` applies to GTOCore's names.
 
 ## Licensing
 
@@ -65,11 +65,11 @@ Put a text in `gto/` when its English or Chinese wording comes from GTOCore, als
 
 - `mit/` holds GTOCEuM's own texts under the MIT License. They stay MIT in the converted files.
 - `gto/`, `gtoceum_core/` and `gtoceum_tooltips/` hold texts from GTOCore under both of its licenses.
-- Texts taken from another project keep that project's license. Give them a folder of their own beside `mit/` and `gto/`, and add it to `LICENSES` in `scripts/core-port/translations.py`. [Licensing](../docs/LICENSING.md#sources) lists what may be used. GTOCore's quest and monitor texts may not.
+- Texts taken from another project keep that project's license. Give them a folder of their own beside `mit/` and `gto/`, and add it to `LICENSES` in `scripts/port/translations.py`. [Licensing](../docs/LICENSING.md#sources) lists what may be used. GTOCore's quest and monitor texts may not.
 
 ### Texts from GTOCore
 
-The machine tooltips are GTOCore's statistics, tips and stories at `7c444ff686aa021e231d4e7dcb3a5aa85b1e25d5`. They come from these files in `src/main/java/com/gtocore/common/data/`:
+The machine tooltips are GTOCore's statistics, tips and stories at `89da3af61d72e972e49d77e904c4bf9ecc1a3224`. They come from these files in `src/main/java/com/gtocore/common/data/`:
 
 - `translation/GTOMachineTooltips.java`, `GTOMachineTooltipsA.java`, `GTOMachineStories.java` and `ComponentSlang.java`
 - `GTOMachines.java` and `machines/`

@@ -1,0 +1,122 @@
+# Mods
+
+Which mods the pack uses in place of GTO's, how core connects them, and what players should know when they add others. The [dependency lists](../generated/dependency-forest.md) have every installed mod with its version and side, `pack/mods/` the pins. [AE2 add-ons](ae-addons.md), [configuration](configuration.md) and [transportation](transportation.md) have pages of their own.
+
+## Built from source
+
+| Project | Role |
+| --- | --- |
+| [GTOCEuM Core](../PORTING.md) | GTO's content as an add-on for GregTech. It replaces the private GTOLib. |
+| [GregTech Modern](../forks/gregtech-modern.md) | GTO fork, with [ModularUI](../forks/modularui.md) inside |
+| [Applied Energistics 2](../forks/applied-energistics-2.md) | GTO fork |
+| [Ars Nouveau](../forks/ars-nouveau.md) | GTO fork with large jars and Source in ME networks |
+| [Better P2P](../forks/better-p2p.md) | Links and names P2P tunnels |
+| [Ars Meteorites](../forks/ars-meteorites.md) | Calls meteorites, with 49 palettes in use |
+| [Far Orbits](../forks/stellaris.md) | More worlds for Stellaris, replacing Ad Astra Rocketed |
+| Pastoral Compat | [Terrain and plants of other mods](rendering.md#pastoral-compat) in the style of Pastoral |
+
+## In place of GTO's mods
+
+| GTO | This pack | Notes |
+| --- | --- | --- |
+| Ad Astra | Stellaris | [Space progression](../core/space.md) |
+| Botania, Extrabotany, MythicBotany | [Botania Revived, Extra Botany Revived, Masterful Botany](../forks/botania.md) | |
+| Farmer's Delight | Farmer's Delight Neoforged | Cutting an onion over obsidian has a 5% chance to turn it into crying obsidian. |
+| Deeper and Darker | [World of Silence](#world-of-silence) | |
+| EMI | JEI | Shows research, nanite modules, survey chips and quests |
+| MoreMoreLang | Bilingual Tooltips | Core also shows both languages for nested names, fluids and Jade's titles. |
+| Item Filters | FTB Filter System | |
+| Advanced Backups | FTB Backups 3 | |
+| AdvancementNoMore | Advancement Disable | |
+| Armor Points ++ | Overflowing Bars | |
+| NaN Health Fixer | NaNny | [`fml.toml`](../../pack/config/fml.toml) corrects its version range. |
+| Oculus | Iris and Sodium | Core adds the overlay sampler that Iris 1.11.4 needs. |
+| Open Loader | Global Packs | |
+| Spice of Life Classic | Spice of Life Onion | |
+| Xtones Reworked | Rechiseled, with its AE2 add-on | |
+| Sophisticated Backpacks | [Portable cells](../core/portable-cells.md) | |
+| Building Gadgets, Construction Wands | Effortless Building | Up to 2,000 blocks at once, also from a wireless terminal |
+| Chisel, Chipped | Rechiseled | |
+| Pipez, More Red, Modular Routers | GregTech, AE2 and redstone | |
+| Useful Clipboard | Book and Quill on a lectern | |
+| Too Fast | `/gamerule minecraft:player_movement_check false` | Affects all players and elytras. It stays on by default. |
+| Fix Experience Bug, Model Gap Fix | Not needed | Minecraft fixed both. |
+
+GTO Seal Runtime, Botarium, Duplicationless and Event Wrapper only served mods that are gone.
+
+## What core adds to other mods
+
+- **Mouse Tweaks and Inventory Essentials** skip ghost, hidden and locked slots of GregTech's and AE2's screens. The server checks this too.
+- **Just Enough Characters:** Pinyin search in AE2's facility list and the research tree.
+- **FTB Ultimine:** the shape **Shapeless (Area)** reaches matching blocks up to three blocks away. The start is 32 blocks for GregTech tools, 16 for tool parts and 1 for others. Mining hammers, drills on ore and the LV chainsaw on wood give four times that, electric tools twice per tier, spell books 64 to 256. The server's limit always wins. AE2's cable buses are excluded.
+- **Jade:** vacuum, heat, coil temperature, upgrades and accelerators of machines, and the power of all jobs of a cross-recipe machine. See [ME details](#me-details-in-jade).
+- **Apotheosis:** the Gem Filter (eight Livingsteel foils around a steel plate) selects gems by type and purity. Breaker affixes strengthen Ultimine and refill a fluid deposit when mining ore. The Gem of the Royal Family gives ore byproducts at 15% to 40%.
+- **Xaero's maps:** the [ME grid map](../core/power.md) and facility list can pin a place for you. The map key opens the normal map.
+- **Open Parties and Claims:** monsters and patrols do not appear in claims. Visitors get no extra rights.
+- **FTB Teams and Quests:** [quests](quests.md) follow research. Item rewards claimed while dead come after respawning.
+- **Corpse, Easy Villagers:** old corpse previews are dropped before they fill memory, but the items stay.
+- **End Remastered:** the Witch Eye is an Ender Eye with a Witch Pupil.
+
+### ME details in Jade
+
+Look at a port or array of the [power network](../core/power.md) for its size and energy, and hold the details key for the flow of the last 20 ticks. On an AE2 block of your team, the details list storage mounts and how long the network's devices take per tick. With a charged, linked wireless terminal, Jade shows the network's stock of the block or item you look at.
+
+All of it needs ownership or the team, and permission from every access controller. The server only reads what AE2 already knows and loads no chunks.
+
+## World of Silence
+
+It adds the Otherside. Clear the sculk veins from the portal of an ancient city and light it with Sculk Flint and Steel (four sculk, four sculk shriekers, flint and steel).
+
+GTO's progression needs two things from it: [Resonarium](../../core/src/main/java/dev/gtoceum/core/common/recipe/ResonariumSeed.java) from Resonant Quartz, and [Soul Crystals](../../core/src/main/java/dev/gtoceum/core/data/recipe/classified/Crystallization.java) from Echo Grass. Without them the Eye of Harmony is out of reach, so replace both before removing the mod.
+
+Core removes the recipe of its Dimension Changer, which would lead to the End without the portal's eyes.
+
+## Client mods
+
+- **Sound Control & Manager:** search, preview and adjust sounds. Its key O is also used by Iris and Sky Aesthetics. Keep the NeoForge pin, because CurseForge's file 8161803 is for Fabric.
+- **Toast Control:** hides popups of advancements, recipes and tutorials.
+- **Particle Muter:** open it from the mod list, or bind a key.
+- **Invisible Armor Model:** a resource pack that hides vanilla armor, off by default. Its license does not allow redistribution, so the exports only link to it.
+- **Crafting Tweaks** rotates, balances and clears crafting grids. **Mouse Tweaks** handles drags and the wheel, without the empty-handed left drag. **Inventory Essentials** moves single items, stacks and whole inventories and refills tools. **Inventory Tweaks Refoxed** sorts with the middle mouse button. If two mods sort at once, unbind **Sort Inventory** of Inventory Essentials.
+
+**Performance:** ModernFix, FerriteCore, Lithium, AI Improvements, Clumps, Structure Layout Optimizer, FastWorkbench, FastFurnace, FastSuite, Sodium, ImmediatelyFast, Entity Culling, More Culling, BadOptimizations, Gnetum, Dynamic FPS and spark.
+
+## Fixes for other mods
+
+Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` and the client's localization code. No file of another mod is copied.
+
+| Mod | Fix |
+| --- | --- |
+| NeoForge 26.1.2.130 | `HolderSetNamedMixin` makes tag listeners thread-safe. Loading GregTech's vein tags crashed now and then. |
+| Factory Blocks 1.4.2 | Its two recipes for Chipped only load with Chipped. |
+| Apothic Enchanting 2.1.0 | An old list file in `loot_modifiers` is skipped. |
+| Apothic Attributes 3.1.0 | The missing caption for the dodge sound |
+| OpenBlocks Elevator 1.16.4 | Two broken language files are completed (Czech, British English). |
+| Bilingual Tooltips 1.0.1 | Repeated keys in a language file no longer stop it from loading. |
+| Minecraft 26.1.2 | Two missing old names in the language files are ignored. |
+
+**Harmless log messages:** Mixin refmap warnings (26.1 needs none), and one error about an empty refmap from AE2 Toggleable View Cell. Botania's models for Sophisticated Storage. CreativeCore's default style. FTB Library's missing mob icons in development.
+
+## Adding or removing mods
+
+The pack is not tested with other mods. These were in it once and left for the reason given:
+
+| Mod | Why it left |
+| --- | --- |
+| Extreme Sound Muffler | Sound Control & Manager |
+| Hide Experimental Warning | The world list should keep the hint. |
+| Building Gadgets 2, Construction Wands Revived | Effortless Building. GTO's [template encoding](../forks/building-gadgets.md) is a feature of its own. |
+| Chisel Reborn | Rechiseled |
+| Modular Routers, More Red, Pipez | GregTech, AE2 and redstone |
+| Sophisticated Backpacks and Core | Portable cells |
+| Camera Mod | Extra Botany has a camera. |
+| Dungeon Crawl, When Dungeons Arise | More loot than the progression allows for, such as early netherite |
+| Hang Glider, Immersive Aircraft | [Travel progression](transportation.md) |
+| Magnum Torch | [Claims](configuration.md#claim-spawn-protection) stop monsters. |
+| Measurements, Shrink. | Not needed |
+
+- **Moonrise 1.0.3** does not start with Open Parties and Claims.
+- **Sodium** stays at 0.9.2, because newer versions refuse Iris 1.11.4, the newest for 26.1.2. Sodium Extra and Reese's Sodium Options need a newer Sodium.
+- **C2ME, ScalableLux and AsyncParticles** were only prereleases that change threading.
+
+To test a mod, copy a clean profile, add only that mod with its libraries, and try it in a new world and on a dedicated server with a reload and a restart.

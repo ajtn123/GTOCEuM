@@ -1,47 +1,22 @@
-# ModularUI source port
+# ModularUI
 
-ModularUI is the GUI library GregTech Modern 8.0 uses in place of LDLib. The submodule in `mods/modularui` targets Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The fork started at `7ea7292` on `1.21.1`. Revision `fe161cc` includes upstream fixes through `5b2a6c8` adapted to the 26.1 schema renderer. See the [sync record](../UPSTREAM.md).
+`mods/modularui` is the library behind GregTech's screens. The fork is based on upstream's `1.21.1` at `7ea7292` with its fixes up to `5b2a6c8`.
 
-## Verification
-
-| Check | Result |
-| --- | --- |
-| Compilation and unit tests | Compiles. All 8 unit tests pass, including the GUI atlas resource check. |
-| GameTest server | Boots, and GregTech Modern's 250 GameTests pass with it. |
-| Dedicated server | Loads with GregTech Modern. The client packet handler is initialized on the physical client only. Two clients passed the logout and rejoin check. |
-| Client GUIs | GregTech Modern's machine screens, buttons, slots, and schema page work. |
-
-## Port changes
+## What 26.1 changed
 
 | Area | Change |
 | --- | --- |
-| Rendering | 26.1 GUIs extract render state first and draw later, so `RenderSystem`, `BufferBuilder`, `Tesselator`, and stencil calls no longer work in GUIs. `GuiDraw.submit` records a `MuiRenderState` with the current pose and scissor. `MuiPipelines` registers fan, strip, and triangle pipelines through `RegisterRenderPipelinesEvent`. Shader color and texture are `GuiDraw` state. |
-| GUI atlas | [Explicit sprites](../../mods/modularui/src/main/resources/assets/minecraft/atlases/gui.json) keep ModularUI's shared widgets and animated gradient in the atlas. A directory source for `gui` would also load every mod's backgrounds and entire sheets from resource packs. `GuiDraw.setupTexture` binds unlisted files on demand and keeps their original UVs. |
-| Clipping | `Stencil` uses the GUI scissor stack. Rotated areas and custom shapes clip to their bounding box. A partial `CircularProgressDrawable` over a plain `UITexture` draws as a textured fan. |
-| Poses | The GUI pose is a 2D `Matrix3x2fStack`. ModularUI keeps its 3D viewport matrices and projects them with `MatrixUtils.to2D`. |
-| Screens | Panels are separated with `graphics.nextStratum()`. Container screens draw their background in `extractBackground` and use the vanilla carried-item and snapback hooks. |
-| Access transformers | Remove `final` from `MutableComponent` so `ModularComponent` keeps its API, and from `AbstractContainerScreen.imageWidth` and `imageHeight`. |
-| Schema renderer | `SchemaRenderer` draws through a picture-in-picture renderer with a perspective projection. GregTech Modern's multiblock previews use it. |
-| Recipe access | The `WorldLoader` mixin hooks the head of `ReloadableServerResources.loadResources`, since clients have no recipe manager. |
-| Text | `GuiDraw.drawText(String)` applies `§` formatting codes, as `Font.drawInBatch` did before 26.1. |
-| JEI slots | A recipe viewer slot that JEI gave no slot, because it was created after the recipe layout, draws its first item and count. Upstream drew nothing there, which left GregTech Modern's multiblock parts list empty under JEI. |
+| Rendering | 26.1 collects a screen first and draws it later. `GuiDraw.submit` records a `MuiRenderState` with the pose and clipping, and `MuiPipelines` registers the pipelines. |
+| GUI atlas | Only the [listed sprites](../../mods/modularui/src/main/resources/assets/minecraft/atlases/gui.json) go into the atlas. Listing the whole `gui` folder would load every background of every mod and resource pack and make the atlas 16 times as large. `GuiDraw.setupTexture` loads other files when they are used. |
+| Clipping | `Stencil` uses the clipping stack, so rotated and odd shapes clip to their box. |
+| Poses | The pose is 2D now. `MatrixUtils.to2D` projects the 3D matrices. |
+| Access | `MutableComponent` and the size of container screens are no longer final. |
+| Multiblock previews | `SchemaRenderer` draws them as a picture in a picture. |
+| Recipes | The mixin hooks `ReloadableServerResources.loadResources`, because clients have no recipes. |
+| JEI | A slot that JEI does not know draws its first item itself. Without this, the parts list of multiblocks is empty. |
 
-Fluid slots still use NeoForge's deprecated `IFluidTank` and `IFluidHandler` API. Moving to the transfer API changes ModularUI's public API and is deferred.
+Fluid slots still use NeoForge's old fluid interfaces, because a change would break ModularUI's API.
 
-## Excluded from compilation
+EMI, REI, Embeddium and Sodium support are excluded from the build. To bring one back, add its library to `dependencies.gradle`.
 
-| Feature | Reason |
-| --- | --- |
-| EMI integration | No 26.1 build. |
-| REI integration | REI draws through its own compatibility `GuiGraphics` layer. |
-| Embeddium and Sodium compatibility (`integration/embeddium`) | Embeddium is not in the pack, and the Sodium artifact nests the mod JAR. |
-
-The build does not fetch the libraries of these integrations. Add them to `dependencies.gradle` again when you re-enable one.
-
-## Local build
-
-With JDK 25, run `.\dev.ps1 build-runtime` from the workspace root. This publishes `brachy.modularui:modularui-mc26.1.2:3.3.1` into `local/maven` before building GregTech Modern with the workspace init script. [GregTech Modern port](gregtech-modern.md)
-
-## License
-
-ModularUI uses LGPL-3.0. The fork's [notice](../../mods/modularui/NOTICE.md) also covers the bundled EvalEx.
+`.\dev.ps1 build-runtime` publishes the library to `local/maven` before it builds GregTech. It is LGPL-3.0, with EvalEx inside. [Notice](../../mods/modularui/NOTICE.md)

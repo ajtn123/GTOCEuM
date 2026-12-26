@@ -397,7 +397,7 @@ public final class PortSmokeTest {
     }
 
     // GTOCore's fluids, buckets, effects and damage types, and what Gelid Cryotheum and Blazing Pyrotheum do to mobs.
-    // GTOCore's own recipes, ported by scripts/core-port/port_recipes.py and added through GregTech's addon hook.
+    // GTOCore's own recipes, converted by dev.ps1 port-recipes and added through GregTech's addon hook.
     private static void checkRecipes(GameTestHelper helper) {
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
             var ae = appeng.core.AEConfig.instance();

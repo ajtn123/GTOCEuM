@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT
+# GregTech Odyssey's projects that the port follows, with the commit that was last compared. Clone each to
+# local/original/ under its name here. `.\dev.ps1 refs` compares the clones with these commits.
+# "version" is the release that GTOCore-Main's gradle.properties asks for.
+
+[GTOCore-Main]
+url = "https://github.com/GregTech-Odyssey/GTOCore-Main"
+commit = "89da3af6"
+
+[GTOCore]  # The older public repository, only for its history.
+url = "https://github.com/GregTech-Odyssey/GTOCore"
+commit = "3121e23"
+
+[GregTech-Odyssey]  # The modpack.
+url = "https://github.com/GregTech-Odyssey/GregTech-Odyssey"
+commit = "ff7c3075"
+
+[GregTech-Modern]
+url = "https://github.com/GregTech-Odyssey/GregTech-Modern"
+commit = "4843dce94a"
+version = "26.12.10"
+
+[GTOUtils]
+url = "https://github.com/GregTech-Odyssey/GTOUtils"
+commit = "0f2c1847f"
+version = "26.12.2"
+
+[GTORenders]
+url = "https://github.com/GregTech-Odyssey/GTORenders"
+commit = "dd110d827"
+version = "26.12.1"
+
+[DataSyncLib]
+url = "https://github.com/GregTech-Odyssey/DataSyncLib"
+commit = "eefdaa036"
+version = "26.11.4"
+
+[RecipeSearch]
+url = "https://github.com/GregTech-Odyssey/RecipeSearch"
+commit = "3f0a1e778"
+version = "26.8.4"
+
+[Applied-Energistics-2-gto]
+url = "https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto"
+commit = "e92a560aba"
+version = "15.2612.10"
+
+[ExtendedAE-GTO-Edition]
+url = "https://github.com/GregTech-Odyssey/ExtendedAE-GTO-Edition"
+commit = "1a8312f67"
+version = "1.2612.8"
+
+[Ars-Nouveau-gto]
+url = "https://github.com/GregTech-Odyssey/Ars-Nouveau-gto"
+commit = "93dce87b9"
+version = "4.12.33"
+
+[Botania-gto]
+url = "https://github.com/GregTech-Odyssey/Botania-gto"
+commit = "389aeba1f3"
+version = "457.2612.2"

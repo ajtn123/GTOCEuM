@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # GTOCEuM Core's own English texts. Texts from GTOCore belong in ../../gto/en_us/core.yaml.
 
-# gen_lang.py fills in GTOCore's name of each technology.
+# port-lang fills in GTOCore's name of each technology.
 _templates:
   research_requirement: Requires research in {name}
 

@@ -1,0 +1,133 @@
+# Production
+
+How the longer production chains and the machines with rules of their own work. [Machines](machines.md) covers the rest. Each section names its GameTests.
+
+## Components and materials
+
+- **First motors:** hand-form curved copper plates with a hammer for the first ULV motors. Pump, regulator, arm and conveyor also work as covers. Two regulators go into the precision steam mechanism.
+- **Superconductor bases** use wiremill circuit 5.
+- **Ceramics:** sinter blanks, cut each block into nine bricks and each brick into four flakes.
+- **Mesh:** the loom turns two fibers into mesh on circuit 4.
+- **Chips:** cut silicon carbide and germanium-doped crystals into 64 wafers each in an EV cleanroom. At IV, engrave them and cut each into six IGBT or FPGA chips.
+- **Nanoscale niobium and zirconium** come from the Nano Phagocytosis Plant.
+- **Super blast smelter:** its recipe takes 64 rotary hearth furnaces and 64 blast alloy smelters and needs the research for laser high-temperature processing.
+
+**Industrial components.** The compressor turns 64 AE2 matter balls, 64 singularities or 64 neutron piles into a small standard, extended or special component. Five small ones make a medium one, and five of those a large one. The separate blasting family has no such chain in GTOCore either.
+
+**Stand-ins for missing mods**
+
+| GTOCore uses | This pack uses |
+| --- | --- |
+| Sculk bone (Deeper and Darker) | Sculk catalyst, for reinforced echo shards |
+| Soul crystal | World of Silence echo grass, a silicon seed, liquid echo shards and helium, with a reusable soul-touched sculkshelf |
+| Resonarium | 16 resonant quartz and 16 echo shard dust with 1,000 mB of transcending matter in an autoclave. GregTech's gem recipes make the higher grades. |
+| Frozen pearl (Torchmaster) | An ender pearl frozen at 120 EU/t for 600 ticks. Arc-smelt it with 576 mB of blaze for a warped ender pearl. |
+| Ad Astra duct and ice shards | Tungsten steel fluid pipe, blue ice |
+| Ad Astra spawn eggs | Reusable samples, see [Glacio](#processing-tanks) |
+| Prototype Heart | Bioware Processor |
+
+The greenhouse works by the weakest light over its nine plants. Darkness stops it, and light levels 1 to 12 slow it down.
+
+**Infinite Cell Component.** It is an ingredient, not a cell: the Suprachronal Assembly Line needs 64 of them, and scanning one gives 120 Data Storage points. Each takes 64 of the 256M components and 64 Creative Energy Cells (Inert), which are crafted from a UV Field Generator and eight Dense Energy Cells. The crafted cell cannot power a network.
+
+## Heat and processing encapsulation
+
+Connect heater and consumer with copper heat pipes. A valve closes the path by redstone, and a screwdriver inverts it. A network has up to 256 nodes in loaded chunks. A boiler checks for room for the steam before it uses water. Test: `gto_heat_network`.
+
+**Encapsulation** runs several machines as one:
+
+1. Use a GregTech data stick on the access port of a running chemical plant, reaction furnace or polymerization reactor.
+2. Use the stick on a terminal of the powered encapsulation center. Terminals run from bottom to top, then north to south, then west to east.
+3. Link the center to the execution module with the stick.
+
+The machines must be loaded and of one team. The module takes the outside inputs and passes products from step to step. A blank AE2 pattern asks for an encoded one. Steps with chances or unusual ingredients are refused. GTOLib's rules are private, so these are the port's own. Test: `gto_encapsulation`.
+
+## Electrochemistry
+
+**Electroplating bath.** It runs one balanced pair of half reactions per batch. Seen from the front, put input hatches on opposite sides of the top layer, and outputs and one membrane hatch in the center strip. The basic hatch holds one membrane. The advanced one holds nine and picks the right one.
+
+For a first run, put 2,000 mB of hydrogen on one side and 1,000 mB of oxygen on the other, with a proton exchange membrane and room for 2,000 mB of water. A cation membrane does not replace a proton membrane.
+
+The charges set the smallest whole batches, and each side supplies the ions that the other asks for. Leftover ions make water, hydrochloric acid, salt or sodium hydroxide, in that order. A Parallel Hatch allows more batches. The membrane's material changes time and EU/t. Test: `gto_electrochemistry`.
+
+**Giant electrochemical workstation.** It needs the research Laser Reaction Condition Control. In plating mode it pools all input hatches. Parallels double per 900 K of coil temperature, from four with Cupronickel. In electrolyzer mode it runs GregTech's recipes without a membrane. A Thread Hatch runs several recipes at once: 4 at UV, twice as many per tier, up to 256 at MAX. It needs a Parallel Hatch of its own tier. Changing the mode only affects new recipes. Test: `gto_electrochemical_workstation`.
+
+**Membranes** wear at the start of a run, by the square root of the batches in the basic hatch and the fourth root in the advanced one. What is left of the membrane limits the batches.
+
+**Programmable Hatches** (LV to OpV) each form a separate group of inputs. Put both halves of a reaction into the same hatch. A screwdriver switches between plating, electrolysis and following the controller, and sneaking with it shows the choice. Power, membrane and outputs are shared. Other machines see a normal dual hatch. Test: `gto_programmable_inputs`.
+
+**Flow fuel cell.** Charging takes fuel with its reactants on one side and spent electrolyte on the other, a fitting membrane and power. Idle, it can switch to discharging: each batch turns 200 mB of charged electrolyte into energy and 190 mB of spent electrolyte in 200 ticks. The energy of a fuel comes from GregTech's generator recipes at each reload: 38 fluids and metallic hydrogen with six electrolytes. Test: `gto_flow_fuel_cell`.
+
+**Chemical Energy Devourer.** It takes air through an open intake and 10 mB of lubricant every 72 ticks. From UV, 320 mB of liquid oxygen doubles the power, and 480 mB of dinitrogen tetroxide on top quadruples it. Test: `gto_chemical_energy_devourer`.
+
+## Processing tanks
+
+**Samples from Glacio.** Far Orbits has no Glacian Rams. A World Data Scanner on Glacio turns 20 Glacio stone and a reusable Glacio record into a spirit. A spirit and 16 gold ingots, gilded blackstone, raw porkchops or gunpowder give the Pygro, Pygro Brute, Mogler or Sulfur Creeper sample.
+
+- **Extraction tank:** the first 400 ticks give nothing. Supply concentrated cloud seed at tick 100, fire water at 300 and vapor of levity at 400, and only that one. Nutrient distillation is due every 20 ticks. The tank waits up to 100 ticks for ME parts.
+- **Digestion tank:** checks its coil heat. The pool burns whoever touches it.
+- **Dissolving tank:** a wrong ratio uses up the batch for nothing. With the extension, the surplus stays in the hatch.
+- **Pigment mixer:** perfect overclocking.
+
+Tests: `gto_processing_tanks`, `gto_pigment_mixer`.
+
+## Extraction
+
+The World Data Scanner records the dimension it stands in. Vanilla dimensions need their own dust and air, others stone dust, air and the circuit that the recipe viewer shows. Each record takes a data stick and PCB coolant.
+
+- **Void rigs** take a dimension record and drilling fluid. The fluid rig also takes the circuit of a deposit. The infinite rig draws from the local deposit without using it up, at 256 times the yield at ZPM and 384 times at UV.
+- **Advanced infinite drill:** surveys 5×5 chunks. It needs a drill head and blaze or blaze cube fluid to reach 2,000 K. A neutron head yields more with heat. Distilled water, liquid oxygen and liquid helium cool it. The best drilling control center within 16 blocks adds 50% per tier above IV.
+- **Digital miners** follow GregTech's rules for ores, enchantments and protection. The single HV miner mines 4 blocks per cycle, the multiblock `4 × 2^tier`. One item filter goes on the controller. An empty bucket switches between ignoring, collecting and voiding fluids, and a fluid filter limits them. Sneak with an empty hand to take the filters out.
+- **Infinite Intake Hatch:** 8,000 mB of local air a second through a free face.
+
+Tests: `gto_void_extraction`, `gto_infinite_drilling`, `gto_digital_batch`.
+
+## Energy and heat exchange
+
+- **Heat exchanger:** returns cooled alloy and steam. After 800 ticks without a break, the steam is one grade better. Missing water stops it.
+- **Magnetic fluid generator:** laser and glass tier limit its parallels. The accelerator adds parallels and fuel time.
+- **Artificial Star:** gives power through a laser or an ME interface.
+- **Reactors:** a blocked cooling output keeps the input. Too much damage shuts the reactor down but does not blow it up.
+- **Compound extreme cooling unit:** needs its wings to condense plasma.
+
+Tests: `gto_heat_exchange`, `gto_reactors`.
+
+## Maintenance drones
+
+A charged HV, EV or IV drone in its hatch services the team's maintenance hatches within 64, 256 or 512 blocks and empties mufflers into an output bus. A drone in the hand can be deployed and recalled, with a range of 32, 96 or 288 blocks. Both only pay for work done. Test: `gto_drones`.
+
+## Block conversion
+
+The room converts the blocks below its controller each second. With a block bus and a Conversion Simulation Card on the controller, it converts items instead. The small room does up to four times the voltage tier minus seven blocks, the large one 64 at MV and twice as many per tier above UHV. Test: `gto_block_conversion`.
+
+## Arrays
+
+Use a stack of equal machines on a formed controller to install or swap it, or use the Machine Access Interface, which pipes can reach too. A running array locks its stack, and a broken controller drops it.
+
+- **Processing Array:** 16 single-block machines at IV, 64 at LuV. The lowest glass tier limits their tier. They set recipe type, voltage and parallels.
+- **Processing plant:** takes one machine of its tier. The extension raises the parallels from four to eight times the tier.
+- **Generator Array:** four generators of one kind at 1.3 times their voltage. It throws side products away. Use an ME dynamo for wireless output.
+
+Tests: `gto_processing_array`, `gto_threaded_wiremill`.
+
+## Optical fiber
+
+The drawing tower has 16 to 96 layers. Hotter coils and a taller tower save time, and above 10,000 K the coils add parallels. Each run uses the spool in its hatch: circuits 1, 2, 3, 14 and 15 select micro to jumbo, and the two largest need vacuum tier 4. Silica tube and preform remember their step. Test: `gto_drawing_tower`.
+
+## Plasma, fusion and batteries
+
+- **Catalysts:** the plasma forge makes the Infinity Catalyst from exotic matter, essentia matter, infinity and high-energy quark-gluon plasma. With 1,000 mB of spacetime an autoclave turns it into the Spacetime Catalyst, which the forge reuses for Spacetime Continuum.
+- **Fusion at UHV and UEV:** GregTech's ring with MK IV or MK V casings and coils. Sixteen hatches store 1.28 or 2.56 billion EU for the start.
+- **Hyperdimensional Plasma Fusion Core:** use one kind of coil. Uruium does stellar forging and plasma up to 32,000 K, Infinity up to 36,000 K.
+- **MAX batteries:** five, from UEV to MAX, with 9,223,372,036,854,775,807 EU each.
+
+Tests: `gto_plasma_forge`, `gto_stellar_forge`, `gto_high_fusion`.
+
+## Nanites
+
+- **Nanite processing center:** carries controllers for ore extraction, bioengineering and polymer twisting, all of one team. Use a stack of booster nanites on it. Each adds 1 percentage point (iron, ZPM) to 1.6 (eternity, OpV) to the chance to keep the nanites of a recipe clean.
+- **PCB Factory:** gold, orichalcum or enderium nanites for tiers 1 to 3. Tiers 2 and 3 need their extension and 30,720 or 491,520 EU/t.
+- **Nano Forge:** carbon, amprosium and draconium. The lower of structure and nanite tier counts. Each tier above the recipe's doubles the parallels with perfect overclocking.
+- **Assembly lines:** the Component Assembly Line checks its casing tier and has [bulk recipes](recipes.md#gregtechs-own-recipes). The Advanced Assembly Line has 3 to 15 layers and follows GregTech's setting for ordered inputs.
+
+Tests: `gto_nanite_module`, `gto_swarm_tiers`, `gto_industrial_machines`, `gto_max_production`.

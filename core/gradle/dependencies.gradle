@@ -83,7 +83,7 @@ dependencies {
         localRuntime ae2
     }
 
-    // build-all builds these two before core.
+    // `dev.ps1 build` builds these two before core.
     def builtMod = { String project, String name ->
         fileTree("../mods/${project}/build/libs") {
             include "${name}-*.jar"

@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core. Textures are under gtoceum_core.
-// - The Chinese names are in the language files, written by scripts/core-port/gen_lang.py.
+// - The Chinese names are in the language files.
 // - getMaterial returns the material's holder and getTexture an Identifier, as GregTech Modern 8's ICoilType asks.
 package dev.gtoceum.core.common.block;
 

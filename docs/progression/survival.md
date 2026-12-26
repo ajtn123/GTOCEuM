@@ -1,0 +1,90 @@
+# Survival route
+
+The audits read the recipes, drops and machines that the staged pack loads and look for a way from an empty inventory to every goal. Run `.\dev.ps1 verify-pack` once to export them. After that the audits need no game.
+
+Nobody has played the whole route in one run yet.
+
+## First crafting table
+
+1. Break gravel for three flint and leaves for two sticks. Gravel can be placed and broken again.
+2. Stack one flint over one stick in the inventory grid for the Farmer's Delight knife. Cut short grass with it for plant fiber. If a cut gives wheat seeds, try again. Shears keep the grass.
+3. Place two flint across the top row, then plant fiber and a stick below, for the GregTech flint axe.
+4. Fell a tree, turn the logs into four planks and fill the inventory grid. Normal difficulty uses vanilla's crafting table recipe.
+
+`.\dev.ps1 verify-space --reuse --start-only` checks these steps in a fresh world. It collects real drops near spawn and crafts with each result. It does not check walking, harvest time or monsters.
+
+GregTech prepares its loot tables before Minecraft loads the loot registry. If they come with the recipes instead, ores drop nothing until the first `/reload`. `gto_recipes` checks ore drops before a reload.
+
+## Stages
+
+A full `verify-pack` checks 19 builds, from a workbench to the Eye of Harmony. `.\dev.ps1 audit-survival --check` repeats that on the last export.
+
+| Stage | What to make | What the check requires |
+| --- | --- | --- |
+| Stone | Knife, axe, workbench, stone pick, furnace | Real drops up to the workbench, then loaded recipes |
+| Bronze | Copper, tin and bronze, a boiler, alloy smelter, macerator, Primitive Blast Furnace | Water, fuel and the low-pressure machines |
+| ULV | Brick Kiln and hatch, the six ULV components, the first LV turbine and electronic circuit | Steam only. It can run nominal LV recipes for glass and steel. |
+| LV | A turbine, hull, assembler and storage | A basic circuit, a motor, the ULV Super Chest and Tank |
+| MV | Electric Blast Furnace, Dark Steel | A hull, motor, scanner and Precision Steam Mechanism |
+| HV and AE2 | [Ancient Reactor](../core/ae2.md#ancient-world) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
+| ME expansion | Cells for one resource. Easy Villagers supplies villagers. | A tier III speed card and interface, Pattern Content Access Terminal, factory cell and all 16 concrete colors |
+| EV and Moon | Earth orbit, the Quantum Eye, Satellite Control Center, lunar survey | The flight equipment and fuel without landing on any planet |
+| IV | Recording assembly templates | Motor, scanner, Recipe Exporter, MK I crystal, Rocket Assembler |
+| LuV | Better chemistry and assembly | Motor and Chemical Plant |
+| ZPM | HPCA, optical link, data center | Motor, computing and cooling parts, both hatches, MK II crystal, sampling station |
+| UV | A UV scanner for wetware, a tier 6 drive, a station in Earth orbit | Motor, elevator controller, Orbital Fine Materials Factory, also without anything the elevator gives |
+| First elevator | Controller, 18 mechanical casings, four supports, module base, power module, two hatches | A UHV motor, HV input bus, UV energy hatch and 256 spools, which stay in the bus |
+| UHV | A UHV scanner from two UV scanners | Scanner, MK III crystal, UHV fusion, Stellar Forge |
+| UEV to OpV | A motor per tier and more computation. Two UXV energy hatches on each multiblock make the [first OpV cable](../core/materials.md#parts-of-uev-to-max-machines). | The motors, MK IV at UIV, MK V at OpV, UEV fusion, Gravity Bending Device |
+| Cosmic | Hatches for high current, both assembly lines | MAX motor, Eye of Harmony, Hyperdimensional Drone |
+
+With no grants the audit reaches all assembly recipes, research nodes, scan targets and destinations. It also requires the twelve relics and the mead for [Alfheim](../core/magic.md#entering-alfheim), and it fails if Gaia Spirits have a source without the Guardian.
+
+## The first Moon flight
+
+Earth orbit is open before any survey. Its zero gravity makes the Quantum Eye for the Satellite Control Center. The survey uses up the satellite and 16,000 mB of fuel.
+
+Take two full fuel cells of 2,000 mB, so the return fuel comes along, and a full first oxygen module of 1,200 mB. On Earth, electrolyzed water and a mixer on circuit 1 give the oxygen.
+
+`.\dev.ps1 verify-flight` flies the round trip in a client, and `verify-space` checks the oxygen and mines lunar ore on a server. The [test descriptions](../DEVELOPMENT.md#tests) say what each supplies for free.
+
+## Coins
+
+Treasure chests in dungeons, igloos and shipwrecks can hold copper coins: one to twelve in dungeons, one to eight in the others. Eight coins make one of the next kind and back again, from copper over cupronickel, silver, gold, osmium, naquadah, amprosium, adamantine and infinity to neutron. The optional scan for Virtual Coin Currency takes a gold coin, so 512 copper coins.
+
+## Jobs without a route
+
+62 of core's recipes have no route, and all of them are known. A new one fails the check.
+
+| Jobs | Reason |
+| ---: | --- |
+| 1 | The Magebloom mesh, whose carbon fiber has no source in GTOCore either. Nothing uses the mesh. |
+| 54 | Raw ore of 17 materials without a vein in GTOCore, such as Mithril, Enderium and Vibranium |
+| 7 | Items made from command blocks |
+
+Some routes that are easy to miss:
+
+- Hydrogen deuterium comes from mixing 1,000 mB each of hydrogen and deuterium. Separating it gives the same back, so it is no first source of deuterium.
+- A crystallizer at 5,200 K grows semiconductor-grade diamond from an exquisite diamond, a diamond seed, hydrogen and helium. A tiny dust of boron, phosphorus or silicon gives the doped gems. An autoclave turns each of the four exquisite gems into seeds.
+- The villager egg for the biochemical reaction drops through Apothic Spawners' Capturing enchantment.
+- Scrap boxes in the Recycler can give Zero Point Module fragments. 64 make a module.
+
+## Using the audits
+
+| Command | Use |
+| --- | --- |
+| `.\dev.ps1 audit-survival --check` | The 19 builds and the jobs without a route. `--json` lists amounts, times and recipes. |
+| `.\dev.ps1 audit-survival --tier EV moon_data_chip` | The route to an item up to a voltage |
+| `.\dev.ps1 audit-survival --bill 256 nanotube_spool` | The material for a number of items |
+| `.\dev.ps1 audit-progression --check` | A stricter look at core's own recipes. It assumes that other mods supply their items. |
+| `.\dev.ps1 audit-progression --bill 1 rocket_drive_1` | Amounts for one batch. `--expected` plans with average yields, `--exclude-machine` leaves a machine out. |
+| `.\dev.ps1 audit-supply --baseline cosmic_mainframe` | What is missing directly before an item. `--sources` names inputs that would open the route. |
+| `.\dev.ps1 audit-cycles` | [Loops that make material](balance.md#material-loops) |
+
+Items may leave out the namespace. Fluids start with `fluid/`.
+
+**What counts as a route:** every ingredient has a source, a machine that can run the recipe exists, its power, dimension and conditions are within reach, the research is unlocked and its template can be recorded. A loop cannot supply its own first item.
+
+**What a bill does:** it rounds up whole operations, shares side products and counts tools once. It takes the first route it finds, which is not the cheapest, and shows machine time without overclocks.
+
+**What no audit sees:** item components, space for machines, walking, fights, tool wear and the real throughput of a factory. The [factory plan](factory.md) comes closer, because it carries stock from stage to stage.

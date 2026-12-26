@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+"""Flies from Earth to the Moon and back in a client that is thrown away afterwards."""
+import re
+import tempfile
+from pathlib import Path
+
+from verify.instances import copy_client, reject, require, staged_pack
+from workspace import LOGS, gradle, logged
+
+SCREENSHOTS = ('earth-research', 'earth-grid', 'earth-stock', 'earth-warning', 'orbit-elevator', 'earth-ascent',
+               'earth-map', 'earth-ring', 'moon-descent', 'moon-ascent', 'earth-descent')
+
+
+def check_flight(text, log):
+    # Name the phase that failed first. Later checks only miss what it did not reach.
+    if failure := re.search(r'Survival flight failed in [^\r\n]+(?:\r?\n[^\r\n]+)?', text):
+        raise ValueError(f'{failure[0][:340]}. See {log}')
+    reject(text, log, 'Caught error loading resourcepacks', 'Received passengers for unknown entity',
+           'Failed to load model gtoceum_core:')
+    require(text, log, 'Saturn Ring shelter and roof breach verified',
+            "Survival grid map showed the pilot's powered storage array", 'Survival flight passed')
+
+
+def verify_flight(reuse=False, build_local=False):
+    run = staged_pack(reuse, build_local)
+    with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as folder:
+        client = Path(folder) / 'client'
+        copy_client(run, client, 'renderDistance:3', 'simulationDistance:5', 'maxFps:30',
+                    folders=('mods', 'config', 'resourcepacks', 'shaderpacks'))
+        text = logged(gradle('runClient', f'-Pgame_run_root={folder}', '-Pverify_flight=true'), 'verify-flight')
+        check_flight(text, 'local/dev/verify-flight.log')
+        for name in SCREENSHOTS:
+            screenshot = client / f'screenshots/{name}.png'
+            if not screenshot.exists():
+                raise ValueError(f'Missing screenshot {name}. See local/dev/verify-flight.log')
+            screenshot.copy(LOGS / f'verify-flight-{name}.png')
+    print('Survival flight passed')

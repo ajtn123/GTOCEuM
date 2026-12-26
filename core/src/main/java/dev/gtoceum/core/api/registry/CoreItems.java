@@ -43,8 +43,8 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 /**
  * Registers GTOCEuM Core's plain items. These stand in for GTOLib's item registration helpers.
  * <p>
- * Names come from the language files, which {@code scripts/core-port/gen_lang.py} writes. Models and tags are written
- * by {@code scripts/core-port/port_items.py}, because the core does not run Registrate's data generators.
+ * Names come from the language files. {@code dev.ps1 port-items} writes them and the models and tags, because the core
+ * does not run Registrate's data generators.
  */
 public final class CoreItems {
     private CoreItems() {}

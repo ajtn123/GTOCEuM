@@ -1,33 +1,51 @@
-# Architecture map
+# Architecture
 
-This is a navigation aid. See the linked plans for design decisions and implementation detail.
-
-## Entry points
-
-- `README.md` covers JDK setup, Gradle tasks, local fork build order and pack smoke testing.
-- `dev.ps1` dispatches the Windows development workflow. `core/` is the NeoForge Gradle build.
-- `core/src/main/java/dev/gtoceum/core/` contains core registration and gameplay, divided into `api`, `common`, `client`, `data`, `config`, `mixin` and related packages.
-- `core/src/gameTest/` contains NeoForge GameTests. Port planning and coverage are in [core-port](core-port.md), [machines](core-port-machines.md), [recipes](core-port-recipes.md) and [AE2](core-ae.md).
+| Folder | Contents |
+| --- | --- |
+| `core/` | GTOCEuM Core, the port of GTOCore's gameplay, and its GameTests. A Gradle build of its own. |
+| `mods/` | Forks and add-ons as submodules, each with its own build |
+| `resources/pastoral-compat/` | The resource pack with textures for the pack's mods, a submodule |
+| `pack/` | The packwiz pack: pinned mods, settings and quests |
+| `localization/` | All texts as YAML, and the language files made from them |
+| `scripts/` | The commands behind `dev.ps1` |
+| `docs/` | [This documentation](README.md) |
+| `local/` | Ignored by Git: reference checkouts in `local/original/`, built libraries in `local/maven/`, test instances and logs |
 
 ## Where work belongs
 
-- Put gameplay using public APIs in core. [GtoceumCore](../core/src/main/java/dev/gtoceum/core/GtoceumCore.java) initializes registries. [CoreGTAddon](../core/src/main/java/dev/gtoceum/core/CoreGTAddon.java) hooks into GregTech recipe loading and replacement. Put internal changes in the corresponding GTO branch. GregTech owns the miner queue and AE2 owns interface paging, stock validation and standard cell capacities. The core miners and interface blocks supply the gameplay choices. Ars Meteorites and Far Orbits are pack-specific without separate GTO branches. See the [GregTech fork plan](forks/gregtech-modern-gto.md).
-- Use an independent addon when content can stand alone. [Stellaris integration](forks/stellaris.md) places destinations in `mods/stellaris-far-orbits`. GregTech-dependent space gameplay belongs in core.
-- Forks and addon checkouts are under `mods/`. [Mod integration](mod-integration.md) records selected dependencies and compatibility work. Fork-specific plans are under [docs/forks](forks/).
+- **Core** has the gameplay that public interfaces allow. [`GtoceumCore`](../core/src/main/java/dev/gtoceum/core/GtoceumCore.java) registers its content, [`CoreGTAddon`](../core/src/main/java/dev/gtoceum/core/CoreGTAddon.java) connects it to GregTech.
+- **A fork's `-gto` branch** has what must change inside that mod: a small hook, or behavior that GTO changed in it. Do not use mixins in core for our own forks.
+- **Ars Meteorites and Far Orbits** exist for this pack, so they need no such branch.
+- **An add-on** is right for content that works without core, such as Far Orbits' worlds.
+- **Data packs and settings** in `pack/` are enough for many changes.
 
-## Source, generated and shipped files
+## Core
 
-- Core mixes generated and handwritten files under `core/src/main/`. Check the header for the converter. Machine declarations live in `common/data/machines`, implementations in `common/machine`, generated recipes in `data/recipe` and conversion scripts in [scripts/core-port](../scripts/core-port/).
-- Generated resources are kept under source sets such as `mods/gregtech-modern/src/generated/resources/`; check the owning build before editing generated output.
-- `pack/` is the packwiz manifest and index. `scripts/stage-pack.ps1` stages selected pinned and local mod builds into `local/pack-runs/`.
-- Git ignores `local/`, including the reference checkouts in `local/original/`. Port references and revisions are recorded in [core-port](core-port.md).
-- [Localization](../localization/README.md) covers the YAML texts, quests included, and the language files that scripts write from them. The core bundles `localization/gtoceum_core` and `localization/gtoceum_tooltips` at build time.
+| Package in `dev.gtoceum.core` | Contents |
+| --- | --- |
+| `api` | Base classes and systems: machines, structures, research, space, energy |
+| `common` | Items, blocks, materials, machine definitions (`common/data/machines`) and their classes (`common/machine`) |
+| `data` | Recipes and generated data |
+| `ae`, `integration` | AE2 and other mods |
+| `client` | Screens, models and effects |
+| `mixin` | Changes to mods without a fork here |
 
-## References and submodules
+`core/src/gameTest/` has the tests and `core/src/artwork/` the programs that draw the textures during the build.
 
-- `.gitmodules` declares dependency forks including GregTech Modern, ModularUI, AE2, Ars Nouveau, BetterP2P, Ars Meteorites and Far Orbits. Their paths under `mods/` are submodules.
-- Reference checkouts under `local/original/` inform ports but are ignored by Git. Consult the relevant fork or port plan for revisions and the [licensing rules](LICENSING.md#sources) before reusing code or assets.
+**Converted and handwritten files** are side by side. The header of a converted file names its converter in `scripts/port/`. Change the converter, not the file. [Porting](PORTING.md)
 
-## Far Orbits
+## Scripts
 
-`mods/stellaris-far-orbits` is the standalone Stellaris addon for destination dimensions and planet data. The current split, content coverage and checks are documented in [the Stellaris plan](forks/stellaris.md). Core's optional integration and remaining progression work are tracked in [mod integration](mod-integration.md).
+`dev.ps1` starts `scripts/dev.py` through [uv](https://docs.astral.sh/uv/). Tasks that `dev.py` does not know go to core's Gradle.
+
+| Path in `scripts/` | Contents |
+| --- | --- |
+| `dev.py` | The list of commands |
+| `workspace.py`, `build.py`, `licenses.py` | Paths and Java, building all projects, checking JARs |
+| `checks.py`, `status.py`, `refs.py`, `diagnose.py` | Checks without Java, counts, reference checkouts, log summaries |
+| `pack/` | Staging the pack and exporting it |
+| `verify/` | GameTests, test clients and test servers |
+| `audit/` | Questions about progression, answered from exported recipes |
+| `port/` | The converters from GTOCore |
+| `parity/` | Comparing GregTech builds |
+| `tests/` | Unit tests |

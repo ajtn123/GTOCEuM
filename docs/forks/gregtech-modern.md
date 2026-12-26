@@ -1,55 +1,111 @@
-# GregTech Modern source port
+# GregTech Modern
 
-Target Minecraft 26.1.2, NeoForge 26.1.2.130, and Java 25. The submodule in `mods/gregtech-modern` tracks the fork's `26.1.2` branch, which starts from upstream `1.21` at `d49b4309` (GregTech Modern 8.0.0, Minecraft 1.21.1). GTO's changes are replayed afterwards on a separate `26.1.2-gto` branch. None of this work goes back upstream. [Fork branch](https://github.com/ajtn123/GregTech-Modern/tree/26.1.2) · [Upstream base](https://github.com/GregTechCEu/GregTech-Modern/tree/d49b4309aeb87ff006339cc473d517c5c2b0ceb8)
+`mods/gregtech-modern` is GregTech Modern 8.0.0 for Minecraft 26.1.2, with the gameplay of GregTech Odyssey's (GTO) edition.
 
-## Status
-
-The `26.1.2` branch compiles, generates its data, and runs. 71 commits sit on top of `d49b4309`, from `c4fff042` (build targets) to `91e8efce`.
-
-| Check | Result |
+| Branch | Contents |
 | --- | --- |
-| Data generation | `runData` runs, and the generated resources are committed. |
-| Dedicated server | Starts and loads a world with all 39,965 recipes. The circuit tags for UEV to MAX are generated empty, because 26.1 rejects a recipe that names a missing tag. GT has no circuits for those tiers, so their recipes load but cannot be crafted, as before 26.1. |
-| Client | Opens a world. Machines, their ModularUI screens, the schema page, covers, pipes, and machine items render, also under Sodium 0.9.2. |
-| Bloom | Screenshots match upstream at `d49b4309` (1.21.1), for both bloom types, with and without Sodium. They differ by about 2 levels on average. |
-| GameTests | `runGameTestServer` passes all 178 required tests. |
+| `26.1.2` | Upstream's `1.21` at `d49b4309`, ported to 26.1.2 and NeoForge |
+| `26.1.2-gto` | The same with GTO's gameplay and the hooks for core. The pack uses this one. |
 
-| Integration | State |
+## Rules
+
+- **GregTech Modern 8 stays as it is** unless GTO changed something on purpose for gameplay. GTO branched off at 1.7.0 (`5c18ed93`), so read the commit behind each difference. Side effects of refactors, clashing recipe IDs and slips do not count. Upstream's changes since 1.7.0 stay.
+- **Port behavior, not code.** Write it with GregTech Modern 8's machines, ModularUI, sync and recipe lookup. Copy GTO's code only where it fits. It is LGPL-3.0 and needs a credit in the [notice](../../mods/gregtech-modern/NOTICE.md).
+- **GregTech holds what GTO changed inside GregTech.** GTOCore's content goes into core. The fork gets small hooks for what core needs.
+- **None of GTO's libraries is used.** ModularUI replaces LDLib and its widgets, GregTech's own sync replaces DataSyncLib, JEI replaces EMI. GTOUtils and GTORenders are not needed, and FastCollection and RecipeSearch have no license.
+- **Compare with data.** The [parity tools](../../scripts/parity/README.md) dump the recipes, items, machines and materials of upstream 1.7.0, GTO's edition and the fork, and sort each difference by who made it.
+
+## What 26.1 changed
+
+- **Bloom** draws its own meshes of the glowing faces, collected while sections compile in vanilla or Sodium, because 26.1 has a fixed set of chunk layers. The option `client.bloom.safe_mode` is gone. Bloom is off while a shader pack is on, as before.
+- With Sodium, glowing faces keep their transparent texels, so bordered lamps glow more. That was so before.
+- `neighborChanged` no longer gets the neighbor's position. `NeighborUpdateSource` records it, so pipes check only that side.
+- Saved data is in `data/gtceu/<name>.dat` of each dimension.
+- Vanilla containers show copies of their stacks. Spoilage wraps them, so items in chests still spoil.
+- The circuit tags from UEV to MAX exist but are empty, because 26.1 rejects a recipe with a missing tag. Core fills them.
+- 26.1 binds new tags only after the recipes. GregTech therefore makes its derived recipes and fills its lookups when the server finishes loading. Otherwise `/reload` fails with an unbound tag such as `c:acidic_osmium_solution`. Each reload starts from an empty dynamic pack. `DatapackReloadTest` covers this.
+- KubeJS 8 has no recipe stages.
+- **Integrations:** JEI, Jade, AE2, Curios, KubeJS, CC: Tweaked, Xaero's maps, ModernFix and FTB's mods work. EMI and Embeddium are removed. Create, Sable, JourneyMap, FTB Chunks, Argonauts and Heracles are excluded in `build.gradle`.
+- **Connected textures** use code of the fork. Upstream's come from ConnectedTexturesMod, whose GPL [does not go with core](../LICENSING.md#adding-a-file). Every full block looks the same.
+
+## Taken from GTO
+
+| Area | What |
 | --- | --- |
-| JEI, Jade, AE2, Curios, KubeJS 8, CC: Tweaked | Ported. The JEI multiblock preview renders, parts list included. |
-| Xaero's Minimap and World Map | Ported. Ore veins show as map icons with tooltips. |
-| ModernFix | Ported. |
-| FTB Library, Teams, and Quests | Compiled against 26.1.2. |
-| EMI and Embeddium | Removed. They are not in the pack. |
-| Create, Sable, JourneyMap, FTB Chunks, Argonauts, Heracles | Excluded from compilation in `build.gradle`, so they can be re-enabled later. None is in the pack. |
-| Sodium and Iris | Bloom faces are copied from Sodium's chunk meshing. GT's custom chunk passes are excluded: after the bloom port they only served the Sodium face layer pass. Normal machine and pipe rendering matches vanilla under Sodium. Machine overlays render without z-fighting under Sodium, near and at 16 blocks. Bloom is off while an Iris shader pack is in use, as before 26.1. GT's pipelines are assigned to Iris programs through its API, so Iris logs no missing programs for them. |
+| Hatches | Dual hatches from LV, buffers up to MAX and laser hatches at MAX, with GTO's sizes. The Machine Control Hatch. A switch per bus or hatch that turns off its recipe use. An anti-clog switch, off by default, that keeps an item to one input slot. The steam hatch holds 128 buckets. |
+| Machines | A limit on overclocks, a recipe lock, the crate's sort button. A sterile cleanroom also counts as a plain one. An enchanted book slot on miners. Large turbines repair Mending rotors with experience fluid. |
+| Covers and filters | Advanced Machine Controller, Recipe Handler Control, filters by item ID, component data, durability and fluid ID. Filter covers on output buses start in extract mode, so they do not block the output. |
+| Storage | ULV Super Chest and Tank, capacities in powers of two, filling from the inventory. Drawer-like use with the option `superStorageInteraction`. |
+| Equipment | Nano Saber I to IV, 16 A charging, coated rotors and the `MAGICAL` flag, the infinite spray can. GregTech 8's modular armor stays and gets GTO's protection by grade and its cleansing, regeneration and mechanical assist modules. |
+| Energy | Power takes the route with the least loss, then the fewest cables. The option `dualChamberPressurizationMode`. |
+| Removed | Energy converters, passthrough hatches, long-distance pipelines, and pollution with its ducts. Material hazards stay. |
+| Messages | A multiblock that is no longer formed when its chunk loads tells the owner's team where it is. `sendMultiblockErrorMessages` turns this off. |
+| Screens | Tick time in Jade, part positions in the world, the tool setting key (J, with Shift for which setting), an overview of the six sides, a list of reasons why a machine stands still, a panel with inputs, controller and outputs, a free camera in the structure preview |
 
-## 26.1 behavior notes
+GTOCore has the recipes of the Machine Control Hatch, the Advanced Machine Controller, the ULV storage, the coatings, the spray can and sabers II to IV, so they are in core.
 
-- Bloom draws GT's own per-section meshes of the faces with bloom. They are collected while sections compile, from vanilla's `SectionCompiler` or Sodium's chunk meshing, because 26.1 has a fixed set of chunk layers. The `client.bloom.safe_mode` option is removed.
-- With Sodium, bloom faces keep their transparent texels, as GT's old Sodium chunk pass did. Without Sodium they are discarded, as the old safe mode did. Bordered lamps glow more with Sodium, as before.
-- `BloomPostChain` runs the old `bloom_unity` and `bloom_unreal` passes as 1.21.1 ran them: unblended, each output cleared first. The unity down-sampling passes draw nothing, because their program never set `ProjMat`. That is kept so unity bloom looks the same.
-- 26.1 no longer passes the changed neighbor's position to `neighborChanged`. `NeighborUpdateSource` records it, so pipes recheck only the changed side.
-- GT saved data moved to `data/gtceu/<name>.dat` in each dimension folder. Data from an upgraded world is read from its old path and saved at the new one.
-- Vanilla containers expose copies of their stacks through NeoForge's resource handlers. Spoilage wraps them as modifiable handlers, so items in chests still spoil.
-- The GameTests keep their pre-26.1 positions, one block below the structure. The registration in `gametest/framework` replaces NeoForge's removed `@GameTestHolder` support. The 26.1 test area is enclosed in barriers, floor included.
-- `26.1.2-gto` draws connected textures with its own `ConnectedTextures`. Upstream and the `26.1.2` branch use code of ConnectedTexturesMod, which is under the GPL and therefore [cannot be combined with core](../LICENSING.md#adding-a-file). Every full block face looks the same with both, compared in all 256 combinations of neighbours. Upstream's code draws mirrored and smaller faces wrongly, but no model of the pack has them.
-- KubeJS 8 has no recipe stages, and 26.1 has no mipped-cutout layer.
+These differ from GTO on purpose:
 
-## Remaining work
+- The Machine Control Hatch leaves its machine alone while redstone mode is off.
+- Output every 5 ticks as in GregTech 8 instead of 20. `autoIOInterval` changes it.
+- Fortune stays with the loot tables instead of being rolled on every drop. The Large Miner's crushed ore keeps Fortune 5 unless the book is better.
+- The memory card copies a bus's distinct mode, as GTO's data stick does.
+- GTO's four-fold faster distillery and its changed glass block recipe were accidents, so they are left out.
 
-| Work | Scope |
+## Taken from upstream since the base
+
+Of upstream's `1.21` up to `cf314e5c0`:
+
+| Commit | Change |
 | --- | --- |
-| GTO changes | Rebuild the GTO edition's gameplay on `26.1.2-gto`. [Port plan](gregtech-modern-gto.md) |
+| `aa41a5245` | The ZPM large pipe component is iridium. |
+| `2b8ba6f6b`, `d7f5df8f5`, `7af74d1a0` | Machines handle spoilage only while it is on. |
+| `d88f86dcc` | HPCA tooltips work without a controller. |
+| `ebc90d21c` | A pattern with an empty predicate names its symbol. |
+| `504357436` | Empty veins stay marked on the maps. |
+| `ea07991b0` | Potions keep their effect through a brewery. |
+| `50dc3d38c` | Blast furnace and smoker recipes are made as such. |
+| `7da8bc9a5` | Combined energy hatches work past 32 bits. |
+| `cf314e5c0` | Demagnetizing recipes have IDs of their own. |
 
-## Local build
+Left out: the KubeJS events and bindings, the EMI fix, Russian texts, the new language files and bloom colors with Sodium.
 
-Use JDK 25. Gradle 9.9.4, ModDevGradle 2.0.150, and Lombok 1.18.42 come from the build. The workspace init script makes GregTech resolve ModularUI from `local/maven`. Registrate `MC26.1-1.5.7` comes from Registrate's own Maven, `maven.gegy.dev/releases`; it is built from `26.1/dev` at `dcc30fa`. [Registrate source](https://github.com/tterrag1098/Registrate/tree/dcc30fa)
+## The fork's own changes
 
-1. Run `.\dev.ps1 build-runtime` from the workspace root to publish ModularUI and GregTech (and build the other staged mods). [ModularUI port](modularui.md)
-2. GregTech Modern: from `mods/gregtech-modern`, run `.\gradlew.bat -I ../../scripts/dev/workspace-maven.init.gradle runGameTestServer` to test against the workspace ModularUI. Use `runData` instead to regenerate `src/generated/resources`.
-3. Pack: `scripts/stage-pack.ps1 -BuildLocalMods` builds the GregTech Modern JAR and stages it with the pinned mods. LDLib2 and Configuration come from the pack. [Pack smoke test](../../README.md#pack-smoke-test)
+- **Recipe time:** the options `recipeDurationMultiplier` and `generatorDurationMultiplier`, both 1.
+- **Capabilities:** a cover, shutter, turned machine or changed output side now invalidates them, so other mods notice. GregTech caches its own neighbors with this.
+- **Speed:** item and energy nets keep their routes when only contents change, and a running recipe does not copy its contents every tick. The manual `Benchmark` GameTests measure 300 machines.
+- **Ore veins** are searched by their real size. The widest cluster no longer widens the search everywhere.
+- **Material tags** keep a fixed order. [Wildcard patterns](../core/ae2.md#terminals-and-patterns) take the first item.
+- **Lenses** need no gem. The recipes for them skip materials without one.
+- **Dual hatches** keep their color when a screwdriver turns them, and a spray can stops at a different machine.
+- **Energy totals** stop at the largest 64-bit number. A buffer of huge batteries charges until each is full.
+- **Network switches** ask again after an empty request, because another consumer can find new computation later in the same tick. `gto_optical_grid` covers this.
+- **Hooks for core:** tick rates in mana with `MANAt`, other steams in steam multiblocks (`createSteamEnergy`), miners for other targets than ore (`IMiner`), JEI catalysts per recipe category, `getDisplayEUt()` for Jade, a third tank in the mixer and a second fluid in the chemical bath.
+- **Art:** [`tools/gto-sprites.mjs`](../../mods/gregtech-modern/tools/gto-sprites.mjs) draws the textures of the added items and buttons. `MachineLight` draws [glowing effects](../pack/rendering.md#shader-compatibility) with and without shaders.
 
-## License and asset terms
+## Not taken from GTO
 
-GregTech Modern uses LGPL-3.0. The fork's [notice](../../mods/gregtech-modern/NOTICE.md) credits the bundled libraries and the textures from other projects, as upstream's README does. Upstream's `fix-asset-license` branch (`77a1b9e0`, October 2024) is already contained in the base and adds no notices.
+| What | Why |
+| --- | --- |
+| Turbine rotors as one item per material, GTO's armor sets | GregTech 8's items do the same. |
+| Energy reserve in multiblocks (`7f49130b`) | No faster here, empties hatches early and is lost with the controller |
+| Round-robin in energy and fluid nets (`8fd14b2b`), output only at the front (`a0d48f52`) | Would change how existing factories run |
+| GTO's scheduler, structure, recipe and computation internals | GregTech 8 has its own. |
+| Build panel and preview screen | GregTech 8's terminal builds from the inventory and ME. |
+| World accelerator removal (`2db40f17`), the removed prospection command | GregTech 8 keeps both. |
+| Stronger furnaces (`eb71b727`), recipes for the filters (`86f5dda8`), clearing filter fields with right-click (`21f8237f`), vein search on the world map (`9dfa935c`) | Not reviewed yet |
+| Storage that looks like a chosen block (`817abd45`, `e77ba003`), color schemes (`591114ed`) | Cosmetic. A resource pack can already replace ModularUI's themes. |
+
+## Building and tests
+
+`.\dev.ps1 build-runtime` builds ModularUI and then GregTech. In `mods/gregtech-modern`, these use the ModularUI of the workspace:
+
+```powershell
+.\gradlew.bat -I ../../scripts/workspace-maven.init.gradle runGameTestServer
+.\gradlew.bat -I ../../scripts/workspace-maven.init.gradle runData
+```
+
+`runData` writes `src/generated/resources`. Registrate comes from `maven.gegy.dev`.
+
+Upstream does not accept AI-made media, so nothing of this art can go back there.

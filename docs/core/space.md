@@ -1,0 +1,131 @@
+# Space
+
+Core connects GTOCore's space progression to [Stellaris](../forks/stellaris.md) and Far Orbits: 15 worlds and 12 orbits with tiers, surveys, fuels and hazards. Tests: `gto_space_progression`, `gto_satellite_center`, `gto_elevator`, `gto_dyson`, `gto_harmony`, `gto_harmony_bulk`, `gto_platform_deployment`. `verify-space` checks fresh worlds and `verify-flight` a real flight to the Moon.
+
+## Reaching a world
+
+1. **Drive:** build the drive of the world's tier and a planet scan satellite. Tiers 1 to 6 use the assembler, tier 7 the assembly line and tier 8 the assembler module of the Space Elevator.
+2. **Survey:** put satellite, blank planet data chip, drive and 16,000 mB of fuel into the Satellite Control Center and choose the world's circuit. For the Moon that is circuit 1, a tier 1 drive and Rocket Fuel. After 6,000 ticks the chip has the data. The drive stays for the rocket.
+3. **Unlock:** a team member's GregTech scanner reads the chip in 600 ticks at 120 EU/t. That unlocks the world and its orbit for the team and returns a blank chip.
+4. **Fly:** install the drive at the engineering station. A drive also covers lower tiers. The Saturn Ring needs a debris deflector as well, and the Solar Surface and its orbit a thermal and radiation shield. Flights back to Earth need no drive, and creative players skip all checks.
+
+The control center's recipe takes a Quantum Eye in its HV field generator, which Earth orbit's zero gravity makes.
+
+**Commands:** `/gto_starmap`, or **Star map** in the rocket's screen, shows each world with its requirements and the next missing survey. `/gto_space` lists tiers, circuits and discoveries, `/gto_space gas io` the gases of an orbit, and `/gto_space mining 1 1` or `drilling 1 1` the results for a drone tier and circuit. Operators have `/gto_space unlock <player> <body>`.
+
+### Rocket fuel
+
+The drive selects the fuel. A tank holds 3,000 mB and 1,000 mB more per drive tier. A launch costs 1,000 mB with tier 1 and 250 mB more per tier, whatever the distance.
+
+| Drive | Fuel |
+| --- | --- |
+| 1 | Rocket Fuel |
+| 2 | RP-1 |
+| 3 | Dense Hydrazine Fuel Mixture |
+| 4 | Rocket Fuel CN3H7O3 |
+| 5 | Rocket Fuel H8N4C2O4 |
+| 6 | Cryogenic Rocket Fuel |
+| 7 and 8 | Stellar Energy Rocket Fuel |
+
+### Life support
+
+- **Oxygen:** a Stellaris helmet with a filled oxygen module works with NanoMuscle and QuarkTech armor. A mixer with circuit 1 turns GregTech's oxygen into as much of Stellaris'.
+- **Temperature:** above 60 °C or below −50 °C, an open suit takes 2 damage a second. A sealed suit or a pressurized room protects.
+- **Saturn Ring:** NanoMuscle or QuarkTech with a charged battery in the chestplate, at 512 EU/s. Without it, radiation does 2 damage a second.
+- **Solar Surface and orbit:** QuarkTech at 2,048 EU/s, else 4 damage a second.
+
+A pressurized room with a solid roof protects from radiation too. Passengers of a rocket are safe on the way, but its shields do not help after landing.
+
+### The first flight
+
+The satellite is made at HV: two sensors, four cadmium batteries, two emitters, two advanced power thrusters, two solar panel covers, a robot arm, four stainless steel rods, 16 plates and 1,152 mB of PVC. The tier 1 drive takes a sensor, an emitter, four thrusters, eight small steel fluid pipes, 12 tier 1 heavy-duty plates and 2,304 mB of aluminium.
+
+Craft the suit and its tier 1 oxygen module, and fill the helmet. The rocket needs an engineering station, eight titanium ingots, a nose cone, four fins, an engine and tanks, and a launch pad of titanium plating. Take Rocket Fuel for the survey and both flights.
+
+## Stations
+
+Build in an orbit that has a [world](#reaching-a-world). A Space Station controller with HV power, a docking module and an environmental maintenance module must touch each other in a chain, all of one team and loaded. Use any module to inspect the station.
+
+- A standard core supports four blocks with itself, a large one 16. Each extension adds four, up to 32. Two cores in one station block each other.
+- The core uses 32 EU/t and 12 EU/t per block. A station energy converter with UXV power halves processing times.
+- Environmental maintenance is for machines. Players still need life support.
+
+**Orbital machines** need a dock beside their controller, and power and hatches of their own: Planetary Gas Collector, Space Drone Dock, Orbital Smelting Facility, Orbital Fine Materials Factory, Orbital Nanoprecision Processing Chamber, Space Bio Research Module and Space 3D Printer. Work pauses without the station and goes on when it is back. The smelter only takes zero-gravity recipes.
+
+**3D printers** need a cleanroom, the material and a Data Disc. Make the first part from bent plates in the Laser Welder and scan it with a blank disc, which uses both up. The printer keeps the disc. The six shapes are the housings of motors, pumps, pistons, emitters, sensors and field generators.
+
+## Solar power
+
+A ground station takes a hull (HV, IV or ZPM) and four panels, and the sail controller for orbits two station control casings more. Nine panels need a free roof.
+
+Energetic, pulsating and vibrant arrays multiply the world's solar value by 1, 4 and 16. A ground array gives 15 times that in EU/t in full daylight. A sail gives 16 times that and uses a quarter of the value in mB of distilled water per second. An energetic sail in Earth orbit gives 512 EU/t for 8 mB.
+
+| Place | Value | Energetic array |
+| --- | ---: | --- |
+| Saturn Ring | 14 | Up to 210 EU/t by daylight |
+| Solar Surface | 256 | 3,840 EU/t, always |
+| Solar Surface orbit | 512 | 8,192 EU/t with a sail and 128 mB of water |
+
+These three values are choices of the pack. With 64 Daybloom Motifs in a bus and a Mana Pool two blocks below the controller, the array makes mana instead, one per EU.
+
+## Space Elevator
+
+Elevator, assembler and resource module are 3×3×3. A module's controller stands three blocks beside the elevator's, at the same height and facing the same way, and each has its own power.
+
+- **Elevator:** runs at UV on a world with an orbit and keeps 256 nanotube spools in its bus. Its power module limits the modules' recipes. Upgrades II to V need research.
+- **Assembler:** makes the three space probes and other late parts. The interstellar drive (tier 8) takes a tier 7 drive, a wetware mainframe, Glacio air and UV parts, and leads to Barnarda C.
+- **Resource module:** 16 reusable drones, a circuit and rocket fuel. With MK1 drones and circuit 1, 10,000 mB of Rocket Fuel give mixed ores or 1,000,000 mB of hydrogen. Each power module upgrade gives four times the parallels.
+- **Interstellar Engineering Module:** stands opposite a working module. With a data crystal in the team's data holder, 18 units of work at UV give a point, twice as many with a powered connector in orbit above the elevator.
+- **Road of Heaven:** the large elevator with 1,024 spools. The mega assembler and mega miner need it and gain eight times the parallels per tier. The mega assembly line needs it too.
+
+**Travel:** put an elevator connector into a powered station at the same X and Z, with two free blocks above. Sneak-use either end with an empty hand. Both ends must be loaded. It takes no fuel.
+
+A shield hatch with a laser input also gives a workspace in orbit to machines that accept it.
+
+## Dyson sphere
+
+The Launch Silo stands on a world. A launch takes 64 Dyson Swarm Modules, 512 CWU/t and 31,457,280 EU/t for 50 ticks per unit of distance: 200 ticks from Earth, 7,900 from Pluto. All teams of a galaxy share its sphere of up to 100,000 launches. `/gto_space dyson` shows it.
+
+The Receiving Station takes a computation hatch on top, one fluid input and up to eight outputs. For N launches it needs:
+
+- floor(√N) mB of Gelid Cryotheum per second
+- max(1, floor(N × distance / 10)) CWU/t
+
+Each launch gives one MAX voltage of power. The distance is in quarters of an astronomical unit from the star, at least one, with [JPL's orbits](https://ssd.jpl.nasa.gov/planets/approx_pos.html) and [NASA's for Ceres](https://science.nasa.gov/dwarf-planets/ceres/facts/). Glacio counts as 1 AU and Barnarda C as 0.3 AU.
+
+Running it damages the sphere. Above 60% damage the power falls and the station gives a redstone signal. The next launch repairs instead of adding. At 100% a launch is lost. Only one station or boosted probe can use a sphere at a time.
+
+The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery.
+
+## Gas, ore and probes
+
+- **Gases:** the pack has four surface recipes for gas collectors and 13 for the Planetary Gas Collector, whose circuit selects the gas.
+- **Debris:** the Space Drone Dock has recipes for six drone tiers in each of three galaxies.
+- **Space Probe Receiver:** in orbit with 9×9 free blocks above. Circuit 1 gives Heavy Lepton Mixture, 2 Starlight and 3 Cosmic Element, for better probes each. A free sphere of at least 200 launches multiplies the result by its full hundreds.
+- **Starcore Miner:** at MAX voltage each cycle gives 65,536 ore blocks of every material in the dimension's veins. Use an ME Output Bus. It waits while ore is left in the bus.
+
+### Ores and deposits
+
+`port-space` writes 105 ore veins for 12 worlds, 20 bedrock fluid deposits and 305 ore variants in 11 stones. Only new chunks have them. Each vein layer belongs to one dimension. Barnarda C also uses normal stone, Glacio deepslate too. Glacio has no deposit. Pluto's certus quartz uses GregTech Modern 8's layered generator. Far Orbits' own ores in five biomes on Glacio, Mercury and Venus are removed.
+
+- **Magic:** the Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes, and Alfheim six veins with ores in livingrock.
+- **Moon cheese:** with Far Orbits, a vein at Y 84 to 94 on the Moon gives cheese ore and blocks, 4 to 1. Fortune gives more, Silk Touch keeps the ore.
+- **Tartarite:** below the lava of the Solar Surface, or mining circuit 31 with MK5 drones. Circuit 32 with MK6 drones gives Starmetal, but its plasma comes from the stellar forge first.
+
+## Eye of Harmony
+
+After Universe Simulation, the Eye simulates a dimension. It takes a record of the World Data Scanner, a circuit from 1 to 4, 1,024,000 mB of cosmic element and 1,024,000,000 mB each of hydrogen and helium. The ME network pays the EU in advance, over as many ticks as it needs. Each circuit step doubles the speed at eight times the energy.
+
+The machine rises a tier after 17 plus four times its tier runs of that tier. Start with the Overworld, then the Moon, then the End or Mars. Barnarda C is tier 9. The last tier takes 64 quantum chromodynamic charges instead of a record. Products follow the deposits of the world. From tier 3 there are 65,536 mB of raw star matter plasma per tier, from tier 6 also 16 mB of spacetime per tier.
+
+**Late materials**
+
+| Material | Source |
+| --- | --- |
+| Aether | 2,000 mB from 121,000 mB of liquid Glacio air. Cracking gives back 999 mB per bucket, so it needs a first supply. |
+| Salamander | 3,000 mB from 121,000 mB of liquid Jupiter air. With Botania's blaze quartz, the arc generator makes sanguinite. |
+| Abyssal Alloy | Alloy blast smelter at 10,800 K with Barnarda air and radon, for cosmic diodes |
+| Legendarium plasma | Soul crystals, through celenegil |
+| BlazeCube plasma | Apotheosis gem dust and sculk catalysts in the stellar forge |
+| Dragon breath | Extracted from Apothic Enchanting's infused breath |
+| Barnarda C logs | Far Orbits' logs, one for one by crafting, for the incubator |

@@ -31,9 +31,9 @@ import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
  * Registers GTOCEuM Core's plain blocks. These stand in for GTOLib's block registration helpers, and follow GregTech
  * Modern 8's casing, glass, coil and hermetic casing helpers in GTBlocks.
  * <p>
- * Names come from the language files, which {@code scripts/core-port/gen_lang.py} writes. Blockstates, models, loot
- * tables and tags are written by {@code scripts/core-port/port_blocks.py}, because the core does not run Registrate's
- * data generators. GregTech's mining tags, such as {@code gtceu:mineable/pickaxe_or_wrench}, are part of that data.
+ * Names come from the language files. {@code dev.ps1 port-blocks} writes them and the blockstates, models, loot tables
+ * and tags, because the core does not run Registrate's data generators. GregTech's mining tags, such as
+ * {@code gtceu:mineable/pickaxe_or_wrench}, are part of that data.
  */
 public final class CoreBlocks {
     private CoreBlocks() {}

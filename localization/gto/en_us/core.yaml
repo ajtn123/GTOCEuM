@@ -4,7 +4,7 @@
 # by GregTech Odyssey and GTOCore's contributors. GTOCEuM gave them keys of its own and changed the wording of many.
 # The license texts are in LICENSES/.
 
-# gen_lang.py replaces these words in the names of GTOCore's wireless machines.
+# port-lang replaces these words in the names of GTOCore's wireless machines.
 _templates:
   wireless_replacements:
     Wireless Energy: ME Energy

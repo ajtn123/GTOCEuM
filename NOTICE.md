@@ -50,7 +50,7 @@ GregTech Odyssey does not endorse GTOCEuM. Its work comes without warranties. Co
 | `data/gtoceum_core/apotheosis/affixes/` | `src/main/resources/data/apotheosis/affixes/` |
 | `data/ftbultimine/` | `config/GTOConfig.java` |
 
-Java paths start at `src/main/java/com/gtocore/`. The files were converted to the formats and IDs of Minecraft 26.1.2 and the pack's mods, mostly by `scripts/core-port/`. The [port's documentation](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/docs/core-port.md) lists the differences.
+Java paths start at `src/main/java/com/gtocore/`. The files were converted to the formats and IDs of Minecraft 26.1.2 and the pack's mods, mostly by `scripts/port/`. The [documentation](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/docs/README.md#core) lists the differences.
 
 ### Third-party code in GTOCore
 

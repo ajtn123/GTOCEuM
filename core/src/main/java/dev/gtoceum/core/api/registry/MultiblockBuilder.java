@@ -60,7 +60,7 @@ import java.util.function.Supplier;
  * show the core's own short texts. The module, multiplier, lossy overclock and part sharing helpers do nothing.</li>
  * </ul>
  * Calls GTOCore makes that have no counterpart here are left out by the machine converter and listed in
- * docs/core-port-machines.md.
+ * docs/generated/left-out-machines.md.
  */
 public final class MultiblockBuilder {
 

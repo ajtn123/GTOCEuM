@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # GTOCEuM Core's own Simplified Chinese texts. Texts from GTOCore belong in ../../gto/zh_cn/core.yaml.
 
-# gen_lang.py fills in GTOCore's name of each technology.
+# port-lang fills in GTOCore's name of each technology.
 _templates:
   research_requirement: 需要研究 {name}
 

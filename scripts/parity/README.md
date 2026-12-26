@@ -1,6 +1,6 @@
 # GregTech parity dumps
 
-These tools check the GTO gameplay port on `mods/gregtech-modern` (`26.1.2-gto`) against the GTO edition. Three builds write the same dump: registries, machines, covers, recipe types, recipes in one shared schema, materials, and config. `compare.py` then classifies every difference between the GTO edition and the port against upstream 1.7.0, where the GTO edition branched. [Port plan](../../docs/forks/gregtech-modern-gto.md)
+These tools check the GTO gameplay port on `mods/gregtech-modern` (`26.1.2-gto`) against the GTO edition. Three builds write the same dump: registries, machines, covers, recipe types, recipes in one shared schema, materials, and config. `compare.py` then classifies every difference between the GTO edition and the port against upstream 1.7.0, where the GTO edition branched. [Rules of the port](../../docs/forks/gregtech-modern.md#rules)
 
 | Build | Dumper | Run |
 | --- | --- | --- |
@@ -20,8 +20,8 @@ The dumps start a game test server, so no `eula.txt` is needed, and stop it as s
 
 ## Report
 
-```
-python -I scripts/parity/compare.py local/parity/gtm-1.7.0 local/parity/gto-<version> mods/gregtech-modern/build/parity local/parity/report.md
+```powershell
+.\dev.ps1 audit-parity
 ```
 
 The comparison maps `forge:` tags to `c:`, molten and renamed fluids and items to their 26.1 IDs, and treats a tag ingredient as matching an item ingredient when the port's tag holds the item. Entry lists compare as multisets.

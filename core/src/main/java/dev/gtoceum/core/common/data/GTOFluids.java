@@ -11,8 +11,8 @@
 //   defaults with GTOCore's properties.
 // - Their buckets, declared in GTOCore's GTOItems, are the fluids' registrate buckets.
 // - The buckets are in the core's item tab, until the core has a fluid tab.
-// - Names, block and bucket models and the experience tag are data written by scripts/core-port/gen_lang.py and
-//   port_fluids.py. The experience tag is NeoForge's c:experience, which replaces forge:experience.
+// - dev.ps1 port-fluids writes the names, the block and bucket models and the experience tag. The tag is NeoForge's
+//   c:experience, which replaces forge:experience.
 // - 26.1 picks the render layer from the textures, so the translucent render type is left out.
 // - Cryo Fuel uses the pack's own still and flowing textures.
 package dev.gtoceum.core.common.data;
