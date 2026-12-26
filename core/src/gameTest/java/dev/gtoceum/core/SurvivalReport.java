@@ -5,6 +5,7 @@ import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
+import cc.aoii.mineralogy.Mineralogy;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -41,8 +42,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import velrondevs.botania.api.recipe.BotaniaRecipe;
@@ -478,7 +481,8 @@ final class SurvivalReport {
     private static boolean installed(GameTestHelper helper, ResourceKey<Level> dimension) {
         // GameTestServer instantiates only the three vanilla levels. Dedicated travel checks cover
         // the installed Stellaris destinations in the same profile.
-        if (dimension.equals(AncientWorld.DIMENSION) || dimension.equals(ManaCondenserMachine.ALFHEIM)) {
+        if (dimension.equals(AncientWorld.DIMENSION) || dimension.equals(ManaCondenserMachine.ALFHEIM) ||
+                dimension.identifier().equals(Identifier.parse("world_of_silence:otherside"))) {
             var path = dimension.identifier().withPrefix("dimension/").withSuffix(".json");
             return helper.getLevel().getServer().getResourceManager().getResource(path).isPresent();
         }
@@ -523,6 +527,7 @@ final class SurvivalReport {
         var level = helper.getLevel();
         var fluids = new TreeMap<String, Set<String>>();
         var ores = new TreeMap<String, Map<String, Set<String>>>();
+        var nativeOreDrops = new TreeMap<String, Map<String, Set<String>>>();
         for (var entry : level.registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements().toList()) {
             var deposit = entry.value();
             if (deposit.getWeight() <= 0 || deposit.getMinimumYield() <= 0) continue;
@@ -536,8 +541,23 @@ final class SurvivalReport {
             var vein = entry.value();
             if (vein.weight() <= 0 || vein.density() <= 0 || vein.veinGenerator() == null) continue;
             for (var dimension : vein.dimensionFilter()) {
+                if (!installed(helper, dimension)) continue;
+                // Explicit states retain their own loot and tool requirements. The Otherside has no GT prefix.
+                if (entry.key().identifier().getNamespace().equals(Mineralogy.ID)) {
+                    var byTool = nativeOreDrops.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
+                    for (var state : vein.veinGenerator().getAllBlocks()) {
+                        var tool = new ItemStack(Items.IRON_PICKAXE);
+                        if (!tool.isCorrectToolForDrops(state)) tool = new ItemStack(Items.DIAMOND_PICKAXE);
+                        helper.assertTrue(tool.isCorrectToolForDrops(state), "Cannot mine native ore " + state);
+                        var drops = Block.getDrops(state, level, helper.absolutePos(net.minecraft.core.BlockPos.ZERO),
+                                null, null, tool);
+                        var result = byTool.computeIfAbsent(item(tool), ignored -> new TreeSet<>());
+                        for (var drop : drops) if (!drop.isEmpty()) result.add(item(drop));
+                    }
+                    continue;
+                }
                 var prefix = prefix(dimension);
-                if (prefix == null || !installed(helper, dimension)) continue;
+                if (prefix == null) continue;
                 var blocks = ores.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
                 for (var part : vein.veinGenerator().getAllEntries()) {
                     if (part.chance() <= 0) continue;
@@ -591,6 +611,6 @@ final class SurvivalReport {
                 Map.entry("recipes", recipes.stream().sorted(Comparator.comparing(Edge::path)).toList()),
                 Map.entry("requirements", requirements), Map.entry("craftingYields", yields), Map.entry("stations", stations),
                 Map.entry("tools", tools), Map.entry("omitted", omitted), Map.entry("ores", ores), Map.entry("fluids", fluids),
-                Map.entry("bodies", bodies), Map.entry("items", registry)));
+                Map.entry("nativeOreDrops", nativeOreDrops), Map.entry("bodies", bodies), Map.entry("items", registry)));
     }
 }

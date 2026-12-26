@@ -106,7 +106,9 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 
 ### Ores and deposits
 
-`port-space` writes 105 ore veins for 12 worlds, 20 bedrock fluid deposits and 305 ore variants in 11 stones. Only new chunks have them. Each vein layer belongs to one dimension. Barnarda C also uses normal stone, Glacio deepslate too. Glacio has no deposit. Pluto's certus quartz uses GregTech Modern 8's layered generator. Far Orbits' own ores in five biomes on Glacio, Mercury and Venus are removed.
+`port-space` writes [105 planetary veins](ores.md) for 12 worlds, 20 bedrock fluid deposits and 305 ore variants in 11 stones. Only new chunks have them. Each vein layer belongs to one dimension. Barnarda C uses normal stone. Glacio accepts deepslate too and has no bedrock fluid deposit. Pluto's Certus Quartz uses GregTech Modern 8's layered generator. Far Orbits' own ore placements in five biomes on Glacio, Mercury and Venus are removed.
+
+Mineralogy adds a separate lunar draw for Stellaris desh, iron and titanium. The Starcore Miner, Void Miner and cosmic surveys read GT material entries. Explicit block targets such as native Stellaris ores and Moon Cheese stay outside those material lists.
 
 - **Magic:** the Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes, and Alfheim six veins with ores in livingrock.
 - **Moon cheese:** with Far Orbits, a vein at Y 84 to 94 on the Moon gives cheese ore and blocks, 4 to 1. Fortune gives more, Silk Touch keeps the ore.

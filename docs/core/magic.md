@@ -68,7 +68,7 @@ A player needs the **Mead of Kvasir** each time. The first time they must also c
 
 An Elven Portal Station in Botania's portal frame opens a gate for 200,000 mana and 500 per tick, from its buffer and the pools under Natura Pylons within five blocks. Standing in it for six seconds travels once. The way back leads to where the player stood.
 
-Alfheim has [six veins](space.md#ores-and-deposits) with 18 ores, such as Dragonstone, Mana Diamond, Thaumium and Source Gem. Tests: `alfheim_gate`, `alfheim_entry`, `alfheim_ores`.
+Alfheim has [six Core veins](ores.md) with 18 livingrock ores, such as Dragonstone, Mana Diamond, Thaumium and Source Gem. A separate Mineralogy draw places Masterful Botany's dragonstone, elementium or gold ore. Golden Fields adds a fourth candidate for extra gold. The tests are `alfheim_gate`, `alfheim_entry` and `alfheim_ores`.
 
 ## Mana Condenser
 

@@ -2,6 +2,7 @@
 import json
 import unittest
 
+from audit.activities import mines, nether_and_end
 from audit.ores import RESOURCES, VANILLA, inventory
 
 
@@ -15,6 +16,31 @@ def rule(**options):
 
 
 class OreTests(unittest.TestCase):
+    def test_native_mining_uses_exported_tool_and_dimension(self):
+        routes = {}
+
+        def source(name, outputs, *inputs):
+            routes[name] = (set(outputs), inputs)
+
+        def vanilla(name, names, *inputs):
+            source(name, ['minecraft:' + key for key in names.split()], *inputs)
+
+        pick = 'minecraft:diamond_pickaxe'
+        crystal = 'world_of_silence:resonant_quarz'
+        debris = 'minecraft:ancient_debris'
+        drops = {'world_of_silence:otherside': {pick: [crystal]}, 'minecraft:the_nether': {pick: [debris]}}
+        nether_and_end(source, vanilla, drops)
+        mines(dict(ores={}, fluids={}, nativeOreDrops=drops), source)
+        for level, loot in drops.items():
+            expected = loot[pick][0]
+            self.assertEqual([inputs for items, inputs in routes.values() if expected in items],
+                             [('visit/' + level, pick)])
+        self.assertIn('visit/world_of_silence:otherside', routes['otherside'][0])
+        routes.clear()
+        nether_and_end(source, vanilla, {})
+        self.assertIn(debris, routes['ancient_debris'][0])
+        self.assertIn(crystal, routes['otherside'][0])
+
     def test_cross_namespace_and_ordinary_rocks(self):
         entries = [
             ('data/other/worldgen/placed_feature/caves/extra.json', {'feature': 'minecraft:ore_coal'}),

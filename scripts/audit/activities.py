@@ -35,7 +35,7 @@ def build():
     overworld(source, vanilla)
     ars(source)
     botania(graph, source)
-    nether_and_end(source, vanilla)
+    nether_and_end(source, vanilla, data.get('nativeOreDrops', {}))
     storage(graph, source)
     mines(data, source)
     flights(graph, data, source)
@@ -184,11 +184,14 @@ def botania(graph, source):
     source('open_vier_bag', ['extrabotany:void_archives'], 'extrabotany:vier_reward_bag')
 
 
-def nether_and_end(source, vanilla):
+def nether_and_end(source, vanilla, native_ores):
     for name in ('water', 'lava'):
         source(name, ['fluid/' + MC + name, MC + name + '_bucket'], OW, MC + 'bucket')
     source('portal', [MC + 'obsidian'], MC + 'diamond_pickaxe', 'fluid/minecraft:water', 'fluid/minecraft:lava')
-    source('otherside', ['world_of_silence:resonant_quarz', 'world_of_silence:echo_grass'],
+    otherside = ['visit/world_of_silence:otherside', 'world_of_silence:echo_grass']
+    if 'world_of_silence:otherside' not in native_ores:
+        otherside.append('world_of_silence:resonant_quarz')
+    source('otherside', otherside,
            'world_of_silence:otherside', MC + 'diamond_pickaxe', MC + 'echo_shard')
     source('warden', ['apothic_enchanting:warden_tendril'], OW, MC + 'echo_shard')
     source('apotheosis_drops', ['apotheosis:gem'], OW, MC + 'iron_pickaxe')
@@ -211,7 +214,9 @@ def nether_and_end(source, vanilla):
     source('infusion', ['source/infusion'], MC + 'enchanting_table', MC + 'lapis_lazuli',
            ['apothic_enchanting:hellshelf', 'apothic_enchanting:seashelf'])
     source('nether', [NETHER], MC + 'obsidian', MC + 'flint_and_steel')
-    vanilla('nether_resources', 'netherrack ancient_debris quartz glowstone_dust magma_block soul_sand '
+    if MC + 'the_nether' not in native_ores:
+        vanilla('ancient_debris', 'ancient_debris', NETHER, MC + 'diamond_pickaxe')
+    vanilla('nether_resources', 'netherrack quartz glowstone_dust magma_block soul_sand '
             'soul_soil blackstone basalt nether_wart crimson_fungus warped_fungus shroomlight', NETHER)
     vanilla('bastion', 'gilded_blackstone', NETHER, 'source/silk_touch')
     vanilla('nether_mobs', 'blaze_rod wither_skeleton_skull ghast_tear magma_cream', NETHER)
@@ -278,6 +283,9 @@ def storage(graph, source):
 
 
 def mines(data, source):
+    for level, tools in data.get('nativeOreDrops', {}).items():
+        for tool, drops in tools.items():
+            source(f'mine/{level}/{tool}', drops, 'visit/' + level, tool)
     for level, blocks in data['ores'].items():
         # Overworld iron and copper can be mined with stone. Require an iron pick for the wider vein catalog.
         drops = {key for values in blocks.values() for key in values}
