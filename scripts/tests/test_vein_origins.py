@@ -26,85 +26,6 @@ class VeinOriginsTests(unittest.TestCase):
             self.assertEqual(re.findall(r'^    ([A-Z0-9_]+)\(', text, re.M), keys)
             self.assertEqual(text.count('.ore('), 36)
 
-    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
-    def test_mineralogy_vein_targets(self):
-        paths = sorted(path for path in mineralogy.outputs().previous if '/ore_vein/' in path)
-        self.assertEqual(len(paths), 114)
-        self.assertEqual(len({path.split('/')[-1] for path in paths}), 51)
-        self.assertEqual(Counter(path.split('/gtoceum/')[1].split('/')[0] for path in paths), mineralogy.PROFILES)
-        ores, states = set(), set()
-        for path in paths:
-            vein = json.loads((mineralogy.ADDON / path).read_text())
-            ores.update(materials(vein))
-            for target in targets(vein['generator']):
-                if isinstance(target, list):
-                    states.update(option['state']['Name'] for option in target)
-        self.assertEqual(len(ores), 135)
-        self.assertEqual(sum(key.startswith('gtceu:') for key in ores), 111)
-        self.assertIn('gregtech_mineralogy:cheese', ores)
-        self.assertEqual(states, {'gregtech_mineralogy:cheese_block'})
-        cheese = mineralogy.vein_path('stellaris', mineralogy.CHEESE)
-        self.assertEqual(json.loads(cheese.read_text()), mineralogy.moon_cheese())
-
-    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
-    def test_mineralogy_ships_only_full_pack_veins(self):
-        resources = mineralogy.PACKS.parent
-        defaults = set((resources / 'data/gtceu/gtceu/ore_vein').rglob('*.json'))
-        converted = set((resources / 'data/gregtech_mineralogy/gtceu/ore_vein').rglob('*.json'))
-        stellaris = set((mineralogy.PACKS / 'stellaris/data/gregtech_mineralogy/gtceu/ore_vein').rglob('*.json'))
-        ported = {mineralogy.ADDON / path for path in mineralogy.outputs().previous if '/ore_vein/' in path}
-        self.assertEqual((len(defaults), len(converted), len(stellaris), len(ported)), (40, 24, 4, 114))
-        self.assertEqual(set(resources.rglob('ore_vein/**/*.json')), defaults | converted | stellaris | ported)
-
-    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
-    def test_stellaris_conversions_and_removals_share_one_pack(self):
-        data = mineralogy.PACKS / 'stellaris/data/gregtech_mineralogy'
-        modifier = data / 'neoforge/biome_modifier/stellaris_ores.json'
-        self.assertEqual(list(mineralogy.PACKS.parent.rglob('stellaris_ores.json')), [modifier])
-        rule = json.loads(modifier.read_text())
-        files = list((data / 'gtceu/ore_vein/stellaris').glob('*.json'))
-        self.assertEqual({file.stem for file in files},
-                         {'ore_titanium', 'moon_desh_ore', 'moon_stone_iron_ore', 'moon_titanium_ore'})
-        self.assertCountEqual(rule['remove'], [f'stellaris:{file.stem}' for file in files])
-        layers = Counter(json.loads(file.read_text())['layer'] for file in files)
-        self.assertEqual(layers, {'gregtech_mineralogy:titanium': 1, 'gregtech_mineralogy:moon': 3})
-
-    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
-    def test_combined_planetary_pack(self):
-        resources = mineralogy.PACKS.parent
-        packs = {path.parent.relative_to(resources).as_posix() for path in resources.rglob('pack.mcmeta')}
-        self.assertEqual(packs, {'gtoceum/overworld', 'gtoceum/alfheim', 'gtoceum/ancient_world', 'gtoceum/stellaris'})
-        data = mineralogy.PACKS / 'stellaris/data'
-        core = data / 'gtoceum_core'
-        dimensions = Counter(json.loads(path.read_text())['dimension_filter'][0]
-                             for path in (core / 'gtceu/ore_vein').rglob('*.json'))
-        self.assertEqual(dimensions.pop('stellaris:moon'), 8)
-        self.assertEqual(dimensions.pop('stellaris:mars'), 12)
-        self.assertEqual(sum(dimensions.values()), 85)
-        self.assertTrue(all(key.startswith('stellaris_far_orbits:') for key in dimensions))
-        for modifier in ('meteorite', 'solar_surface_tartarite'):
-            rule = json.loads((core / f'neoforge/biome_modifier/{modifier}.json').read_text())
-            placed = rule['features'].removeprefix('gtoceum_core:')
-            feature = json.loads((core / f'worldgen/placed_feature/{placed}.json').read_text())
-            name = feature['feature'].removeprefix('gtoceum_core:')
-            self.assertTrue((core / f'worldgen/configured_feature/{name}.json').is_file())
-
-    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
-    def test_lunar_cheese_resources(self):
-        resources = mineralogy.PACKS.parent
-        data = mineralogy.PACKS / 'stellaris/data'
-        for locale in ('en_us', 'zh_cn'):
-            lang = json.loads((resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
-            self.assertIn('gtceu.jei.ore_vein.moon/moon_cheese_vein', lang)
-            self.assertIn('item.gregtech_mineralogy.cheese', lang)
-        self.assertFalse(list(resources.glob('assets/*/blockstates/*_ore.json')))
-        food = data / 'c/tags/item/raw_materials/cheese.json'
-        self.assertEqual(json.loads(food.read_text())['values'], ['gregtech_mineralogy:cheese'])
-        cheese = data / 'gregtech_mineralogy'
-        self.assertTrue((cheese / 'loot_table/blocks/cheese_block.json').is_file())
-        for name in ('cheese_block', 'cheese_from_block'):
-            self.assertTrue((cheese / f'recipe/{name}.json').is_file())
-
     @unittest.skipUnless((ROOT / 'mods/stellaris-far-orbits/src').is_dir(), 'Far Orbits submodule required')
     def test_far_orbits_is_terrain_only(self):
         root = ROOT / 'mods/stellaris-far-orbits/src/main/resources'
@@ -149,3 +70,120 @@ class VeinOriginsTests(unittest.TestCase):
         self.assertEqual(ore_id('moon_stone', 'gtceu:gold'), 'gtceu:moon_stone_gold_ore')
         blocks = {'minecraft:gold_ore', 'other:infused_gold_ore', 'far:venus_gold_ore'}
         self.assertEqual(equivalents('gtceu:gold', blocks), ['far:venus_gold_ore', 'minecraft:gold_ore'])
+
+
+@unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
+class MineralogyResourceTests(unittest.TestCase):
+    resources = mineralogy.RESOURCES
+    space = 'gtoceum/stellaris/data/'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = mineralogy.server_data()
+        cls.ported = {mineralogy.ADDON / path for path in mineralogy.outputs().previous if '/veins/' in path}
+
+    def test_mineralogy_vein_targets(self):
+        self.assertEqual(len(self.ported), 114)
+        self.assertEqual(len({path.name for path in self.ported}), 51)
+        packs = Counter(mineralogy.packaged_path(path).split('/')[1] for path in self.ported)
+        self.assertEqual(packs, mineralogy.PROFILES)
+        ores, states = set(), set()
+        for path in self.ported:
+            vein = json.loads(path.read_text())
+            ores.update(materials(vein))
+            for target in targets(vein['generator']):
+                if isinstance(target, list):
+                    states.update(option['state']['Name'] for option in target)
+        self.assertEqual(len(ores), 135)
+        self.assertEqual(sum(key.startswith('gtceu:') for key in ores), 111)
+        self.assertIn('gregtech_mineralogy:cheese', ores)
+        self.assertEqual(states, {'gregtech_mineralogy:cheese_block'})
+        cheese = self.resources / 'veins/moon/minerals/cheese.json'
+        self.assertEqual(json.loads(cheese.read_text()), mineralogy.moon_cheese())
+
+    def test_vein_folders_match_dimension_and_draw_pool(self):
+        pools = {}
+        for path in (self.resources / 'veins').rglob('*.json'):
+            vein = json.loads(path.read_text())
+            dimension, = vein['dimension_filter']
+            self.assertEqual(path.relative_to(self.resources).parts[1],
+                             dimension.split(':')[1].removeprefix('the_'), path)
+            pool = vein['layer']
+            if pool == 'gregtech_mineralogy:moon_cheese':
+                pool = 'gtoceum_core:moon'
+            self.assertEqual(pools.setdefault(pool, path.parent), path.parent, path)
+        self.assertEqual(len(pools), 26)
+        self.assertEqual(len(set(pools.values())), 26)
+
+    def test_source_names_keep_registry_ids(self):
+        examples = {
+            'data/gtceu/gtceu/ore_vein/nether_redstone': 'nether/netherrack/redstone',
+            self.space + 'gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein': 'moon/minerals/cheese',
+            self.space + 'gtoceum_core/gtceu/ore_vein/mars/iron_vein': 'mars/iron',
+            self.space + 'gregtech_mineralogy/gtceu/ore_vein/stellaris/moon_desh_ore': 'moon/stellaris/desh',
+            'data/gregtech_mineralogy/gtceu/ore_vein/world_of_silence/sculk_ore_generation':
+                'otherside/sculkstone/sculk_deep',
+        }
+        for name, path in examples.items():
+            self.assertEqual(self.data[name + '.json'], self.resources / f'veins/{path}.json')
+        with self.assertRaisesRegex(ValueError, 'No Mineralogy resource path'):
+            mineralogy.packaged_path(self.resources / 'veins/unknown/iron.json')
+
+    def test_mineralogy_ships_only_full_pack_veins(self):
+        def veins(prefix):
+            return {path for name, path in self.data.items() if name.startswith(prefix + '/gtceu/ore_vein/')}
+
+        defaults = veins('data/gtceu')
+        converted = veins('data/gregtech_mineralogy')
+        stellaris = veins(self.space + 'gregtech_mineralogy')
+        self.assertEqual((len(defaults), len(converted), len(stellaris), len(self.ported)), (40, 24, 4, 114))
+        self.assertEqual(set((self.resources / 'veins').rglob('*.json')),
+                         defaults | converted | stellaris | self.ported)
+        self.assertEqual({path for name, path in self.data.items() if '/gtoceum_core/gtceu/ore_vein/' in name},
+                         self.ported)
+
+    def test_stellaris_conversions_and_removals_share_one_pack(self):
+        base = self.space + 'gregtech_mineralogy/'
+        modifier = self.data[base + 'neoforge/biome_modifier/stellaris_ores.json']
+        self.assertEqual(modifier, self.resources / 'replacements/stellaris.json')
+        rule = json.loads(modifier.read_text())
+        files = {name.split('/')[-1][:-5]: path for name, path in self.data.items()
+                 if name.startswith(base + 'gtceu/ore_vein/stellaris/')}
+        self.assertEqual(set(files), {'ore_titanium', 'moon_desh_ore', 'moon_stone_iron_ore', 'moon_titanium_ore'})
+        self.assertCountEqual(rule['remove'], [f'stellaris:{key}' for key in files])
+        layers = Counter(json.loads(path.read_text())['layer'] for path in files.values())
+        self.assertEqual(layers, {'gregtech_mineralogy:titanium': 1, 'gregtech_mineralogy:moon': 3})
+
+    def test_combined_planetary_pack(self):
+        packs = {key.split('/')[1] for key in self.data if key.startswith('gtoceum/')}
+        self.assertEqual(packs, {'overworld', 'alfheim', 'ancient_world', 'stellaris'})
+        template = (self.resources / 'pack.mcmeta.template').read_text()
+        for pack in packs:
+            metadata = json.loads(template.replace('$profile', pack))['pack']
+            self.assertEqual(metadata['description'], f'GregTech Mineralogy ({pack})')
+        core = self.space + 'gtoceum_core/'
+        dimensions = Counter(json.loads(path.read_text())['dimension_filter'][0]
+                             for key, path in self.data.items() if key.startswith(core + 'gtceu/ore_vein/'))
+        self.assertEqual(dimensions.pop('stellaris:moon'), 8)
+        self.assertEqual(dimensions.pop('stellaris:mars'), 12)
+        self.assertEqual(sum(dimensions.values()), 85)
+        self.assertTrue(all(key.startswith('stellaris_far_orbits:') for key in dimensions))
+        for modifier in ('meteorite', 'solar_surface_tartarite'):
+            rule = json.loads(self.data[core + f'neoforge/biome_modifier/{modifier}.json'].read_text())
+            placed = rule['features'].removeprefix('gtoceum_core:')
+            feature = json.loads(self.data[core + f'worldgen/placed_feature/{placed}.json'].read_text())
+            name = feature['feature'].removeprefix('gtoceum_core:')
+            self.assertIn(core + f'worldgen/configured_feature/{name}.json', self.data)
+
+    def test_lunar_cheese_resources(self):
+        for locale in ('en_us', 'zh_cn'):
+            lang = json.loads((self.resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
+            self.assertIn('gtceu.jei.ore_vein.moon/moon_cheese_vein', lang)
+            self.assertIn('item.gregtech_mineralogy.cheese', lang)
+        self.assertFalse(list(self.resources.glob('assets/*/blockstates/*_ore.json')))
+        food = self.data[self.space + 'c/tags/item/raw_materials/cheese.json']
+        self.assertEqual(json.loads(food.read_text())['values'], ['gregtech_mineralogy:cheese'])
+        cheese = self.space + 'gregtech_mineralogy/'
+        self.assertIn(cheese + 'loot_table/blocks/cheese_block.json', self.data)
+        for name in ('cheese_block', 'cheese_from_block'):
+            self.assertIn(cheese + f'recipe/{name}.json', self.data)

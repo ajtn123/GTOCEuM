@@ -52,8 +52,6 @@ def folders(built=False):
         for mod in CATALOGS:
             for source in ('main', 'generated'):
                 yield ROOT / mod / f'src/{source}/resources/data'
-        for profile in PROFILES:
-            yield mineralogy.PACKS.parent / profile / 'data'
 
 
 def resources(built=False):
@@ -66,6 +64,11 @@ def resources(built=False):
                 key = active_path(name) if addon else name
                 if RESOURCE.fullmatch(key):
                     yield key, json.loads(archive.read(name))
+    if not built:
+        for name, source in mineralogy.server_data().items():
+            key = active_path(name)
+            if RESOURCE.fullmatch(key):
+                yield key, json.loads(source.read_text(encoding='utf-8'))
     for folder in folders(built):
         for kind in ('worldgen/configured_feature', 'worldgen/placed_feature', 'neoforge/biome_modifier', 'gtceu/ore_vein'):
             for path in folder.glob(f'*/{kind}/**/*.json'):

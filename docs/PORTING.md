@@ -52,9 +52,10 @@ These differences are intended, so do not undo them in a sync:
 
 Core's converters read `local/original/GTOCore-Main` and write into `core/` and `localization/`.
 The separate [`port-mineralogy`](../scripts/port/mineralogy.py) command reads the LGPL revision
-`4c4e354d` directly from the checkout's Git history. It writes the addon's two Java sections and its
-[optional packs](../mods/gregtech-mineralogy/src/main/resources/gtoceum). Use `--check` to compare them in
-memory. This command runs separately from `port-all` so a Core sync leaves the public addon untouched.
+`4c4e354d` directly from the checkout's Git history. It writes the addon's two Java sections,
+[114 veins](../mods/gregtech-mineralogy/src/main/resources/veins) and [host tags](../mods/gregtech-mineralogy/src/main/resources/hosts).
+Gradle assembles the four built-in packs. Use `--check` to compare the converter's outputs in memory.
+This command runs separately from `port-all` so a Core sync leaves the public addon untouched.
 
 | Command | Converts |
 | --- | --- |

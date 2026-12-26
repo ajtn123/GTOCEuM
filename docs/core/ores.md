@@ -12,6 +12,18 @@ cheese dike can replace Moon sand. The seven pools for converted deposits draw a
 Terrain, height and exposure affect how many blocks actually appear. Fresh-world testing is still needed
 for the new cluster sizes and densities.
 
+## Finding a vein
+
+Open [veins](../../mods/gregtech-mineralogy/src/main/resources/veins) and choose a dimension. Each leaf folder
+represents one weighted draw. For example, [Mars iron](../../mods/gregtech-mineralogy/src/main/resources/veins/mars/iron.json)
+competes with the other Mars veins. The Overworld has four folders for its four draws.
+Gradle uses [resource-paths.json](../../mods/gregtech-mineralogy/gradle/resource-paths.json) to turn each short
+filename into its original registry path. The JSON still controls the dimension, layer, weight and biome filter.
+
+The [extra gold vein](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim/botany/extra_gold.json)
+only enters the draw in Golden Fields. GregTech samples the biome at Y=0 near the grid point before choosing
+the final center for each layer. A vein can extend into another biome.
+
 ## Where the 114 came from
 
 [`port-mineralogy`](../../scripts/port/mineralogy.py) writes all 114 files and the
@@ -88,10 +100,10 @@ Comparing names alone cannot establish identical drops, processing, tool levels 
 
 ### Planetary pack
 
-The [Stellaris pack](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris) loads when
+The [Stellaris pack](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/VeinPack.java) loads when
 GTOCEuM Core, Stellaris and Far Orbits are all installed. It contains **109 veins**. The converter generates
 105 entries under `gtoceum_core`. The other four under `gregtech_mineralogy` replace Stellaris's Overworld
-titanium and lunar desh, iron and titanium. Their [biome modifier](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris/data/gregtech_mineralogy/neoforge/biome_modifier/stellaris_ores.json)
+titanium and lunar desh, iron and titanium. Their [biome modifier](../../mods/gregtech-mineralogy/src/main/resources/replacements/stellaris.json)
 loads with the replacements. When the pack is disabled, Stellaris keeps its own ore generation.
 
 The pack also supplies the host tags, Moon Cheese recipes and loot, Saturn Ring meteorites and Solar Surface

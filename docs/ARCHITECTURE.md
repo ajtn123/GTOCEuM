@@ -28,17 +28,16 @@ Mineralogy defines the ore materials, dimension layers, host restrictions and [v
 Core supplies the installed destinations, registers the 36 pack materials in order and enables their data packs.
 Far Orbits supplies terrain and has no ore or cheese registrations.
 
-Mineralogy owns [40 default GT8 veins](../mods/gregtech-mineralogy/src/main/resources/data/gtceu/gtceu/ore_vein)
-under their original IDs. The fork mounts its standalone catalog only without a provider supplying those defaults.
-The [114 pack entries](../mods/gregtech-mineralogy/src/main/resources/gtoceum) come from
-[`port-mineralogy`](../scripts/port/mineralogy.py). The Overworld keeps separate stone, deepslate and crystal
-draws. Both elemental dikes use the recorded vein center. Moon Cheese shares a draw with other lunar minerals
-and has its own ground filter so it can form in sand.
+Mineralogy groups its [veins](../mods/gregtech-mineralogy/src/main/resources/veins) by dimension and draw pool.
+Gradle uses the [path map](../mods/gregtech-mineralogy/gradle/resource-paths.json) to keep registry IDs and
+pack membership independent of source filenames. Mineralogy supplies the 40 GT8 defaults, so the fork leaves
+its standalone catalog disabled. [`port-mineralogy`](../scripts/port/mineralogy.py) supplies another 114 entries.
+The Overworld has separate stone, deepslate, crystal and titanium draws. Both elemental dikes use the recorded
+vein center. Moon Cheese shares a draw with other lunar minerals and has its own ground filter for sand.
 
-The [24 base conversions](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein)
-and [four Stellaris conversions](../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris/data/gregtech_mineralogy/gtceu/ore_vein/stellaris)
-place the source mods' own blocks. Seven weighted pools run after the existing draws. Each catalog carries its
-own biome modifiers. Together they remove 52 named placements at the full pack's default settings.
+The 24 base conversions and four Stellaris conversions place the source mods' own blocks.
+Seven weighted pools run after the existing draws. Their [biome modifiers](../mods/gregtech-mineralogy/src/main/resources/replacements)
+remove 52 named placements at the full pack's default settings.
 GregTech's `removeVanillaOreGen` switch controls both the vanilla removals
 (including Terralith coal) and the new debris veins.
 

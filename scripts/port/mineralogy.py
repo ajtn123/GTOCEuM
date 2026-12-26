@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Build Mineralogy's optional pack catalog from the LGPL version of GTOCore-Main."""
+import json
 import re
 from collections import Counter, defaultdict
 from functools import cache
@@ -15,18 +16,46 @@ from workspace import ROOT, git, write_changed
 REVISION = '4c4e354d2287be04f1f9ebe92234f104ac60ba3c'
 ADDON = ROOT / 'mods/gregtech-mineralogy'
 JAVA = ADDON / 'src/main/java/cc/aoii/mineralogy/gto'
-PACKS = ADDON / 'src/main/resources/gtoceum'
+RESOURCES = ADDON / 'src/main/resources'
 PROFILES = {'overworld': 2, 'stellaris': 105, 'alfheim': 6, 'ancient_world': 1}
 CHEESE = 'moon/moon_cheese_vein'
 STONE = ['#minecraft:stone_ore_replaceables', '#minecraft:deepslate_ore_replaceables']
 HOST_TAGS = {
-    'overworld': {'overworld': STONE},
-    'ancient_world': {'ancient': STONE},
-    'stellaris': {
-        'moon': ['stellaris:moon_stone'],
-        'glacio': ['stellaris_far_orbits:glacio_stone', 'minecraft:deepslate'],
-    },
+    'overworld': STONE,
+    'ancient_world': STONE,
+    'moon': ['stellaris:moon_stone'],
+    'moon_cheese': ['stellaris:moon_stone', 'stellaris:moon_sand'],
+    'glacio': ['stellaris_far_orbits:glacio_stone', 'minecraft:deepslate'],
 }
+
+
+@cache
+def resource_paths():
+    return json.loads((ADDON / 'gradle/resource-paths.json').read_text(encoding='utf-8'))
+
+
+def packaged_path(path):
+    """Resolve a server JSON file just as Mineralogy's processResources does."""
+    key = path.relative_to(RESOURCES).with_suffix('').as_posix()
+    folder, _, stem = key.rpartition('/')
+    routes = resource_paths()
+    target = routes.get(key) or routes.get(folder + '/*')
+    if not target:
+        raise ValueError(f'No Mineralogy resource path for {key}')
+    return target.replace('*', stem) + '.json'
+
+
+def server_data():
+    """Index Mineralogy's authored server files by the paths Gradle gives them in the JAR."""
+    files = {}
+    for source in RESOURCES.rglob('*.json'):
+        if source.is_relative_to(RESOURCES / 'assets'):
+            continue
+        target = packaged_path(source)
+        if target in files:
+            raise ValueError(f'{source} and {files[target]} both provide {target}')
+        files[target] = source
+    return files
 
 
 @cache
@@ -135,8 +164,12 @@ def moon_cheese():
     }
 
 
-def vein_path(profile, name):
-    return PACKS / profile / 'data' / NAMESPACE / 'gtceu/ore_vein' / f'{name}.json'
+def vein_path(name):
+    dimension, stem = name.split('/')
+    pool = {'overworld': 'overworld/crystals', 'alfheim': 'alfheim/minerals',
+            'moon': 'moon/minerals'}.get(dimension, dimension)
+    short = 'cheese' if name == CHEESE else stem.removesuffix('_vein').removeprefix('crystal_vein_')
+    return RESOURCES / 'veins' / pool / f'{short}.json'
 
 
 def read_veins(out):
@@ -147,7 +180,9 @@ def read_veins(out):
     counts = Counter()
 
     def emit(profile, name, data):
-        path = vein_path(profile, name)
+        path = vein_path(name)
+        if packaged_path(path) != f'gtoceum/{profile}/data/{NAMESPACE}/gtceu/ore_vein/{name}.json':
+            raise ValueError(f'{path} would change the pack or registry ID of {name}')
         if path.relative_to(ADDON).as_posix() in out.written:
             raise ValueError(f'Duplicate vein {name}')
         out.json(path, data)
@@ -188,16 +223,10 @@ def read_veins(out):
     if hosts != ores.keys():
         raise ValueError(f'Missing planetary ore sets: {hosts - ores.keys()}')
     emit('stellaris', CHEESE, moon_cheese())
-    out.json(PACKS / 'stellaris/data/gregtech_mineralogy/tags/block/moon_cheese_ore_replaceables.json',
-             {'values': ['stellaris:moon_stone', 'stellaris:moon_sand']})
     if counts != PROFILES:
         raise ValueError(f'Review the Mineralogy profiles: {counts}')
-    for profile in PROFILES:
-        out.json(PACKS / profile / 'pack.mcmeta', {'pack': {
-            'description': f'GregTech Mineralogy ({profile})', 'min_format': [101, 1], 'max_format': [101, 1]}})
-    for profile, tags in HOST_TAGS.items():
-        for name, ids in tags.items():
-            out.json(PACKS / profile / f'data/{NAMESPACE}/tags/block/{name}_ore_replaceables.json', {'values': ids})
+    for name, ids in HOST_TAGS.items():
+        out.json(RESOURCES / f'hosts/{name}.json', {'values': ids})
     allowed = {body.lower(): {material(key) for key in keys} for body, keys in ores.items()}
     allowed['alfheim'] = {material('GTOMaterials.' + name) for name in alfheim}
     return allowed
@@ -260,7 +289,7 @@ def generated_section(path, content, indent):
 
 
 def catalog():
-    """Keep the generated Java sections and nested data in the same dry-run buffer."""
+    """Keep the generated Java sections, veins and host tags in the same dry-run buffer."""
     out = outputs()
     allowed = read_veins(out)
     definitions = ore_definitions()

@@ -110,11 +110,10 @@ class OreTests(unittest.TestCase):
                        'gtoceum/stellaris_far_orbits/', 'far_orbits/'):
             self.assertEqual(active_path(prefix + name), prefix + name)
 
-    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
+    @unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
     def test_crystal_dikes(self):
-        path = mineralogy.vein_path('overworld', 'overworld/example').parent
-        self.assertEqual({file.stem for file in path.glob('*.json')},
-                         {'crystal_vein_earth_wind', 'crystal_vein_water_fire'})
+        path = mineralogy.RESOURCES / 'veins/overworld/crystals'
+        self.assertEqual({file.stem for file in path.glob('*.json')}, {'earth_wind', 'water_fire'})
         for file in path.glob('*.json'):
             vein = json.loads(file.read_text())
             self.assertEqual(vein['dimension_filter'], ['minecraft:overworld'])

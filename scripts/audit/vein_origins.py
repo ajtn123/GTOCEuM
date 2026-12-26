@@ -38,12 +38,13 @@ def ported_veins(veins):
     mineralogy.check_catalog(out)
     paths = {}
     for path, raw in out.pending.items():
-        if '/ore_vein/' not in path:
+        if '/veins/' not in path:
             continue
-        key = NAMESPACE + ':' + path.split('/ore_vein/')[1][:-5]
+        source = mineralogy.ADDON / path
+        key = NAMESPACE + ':' + mineralogy.packaged_path(source).split('/ore_vein/')[1][:-5]
         if veins.get(key) != json.loads(raw):
             raise ValueError(f'{key} differs from port-mineralogy')
-        paths[key] = (mineralogy.ADDON / path).relative_to(ROOT).as_posix()
+        paths[key] = source.relative_to(ROOT).as_posix()
     return paths, allowed, definitions
 
 
@@ -98,6 +99,11 @@ def block_data(built=False):
                         add(key, json.loads(archive.read(name)))
                 if name.endswith('_ore.json') and (match := re.fullmatch(r'assets/([^/]+)/blockstates/([^/]+)\.json', name)):
                     blocks.add(match[1] + ':' + match[2])
+    if not built:
+        for name, source in mineralogy.server_data().items():
+            key = active_path(name)
+            if key.startswith('data/') and key.endswith('_ore_replaceables.json') and '/tags/block/' in key:
+                add(key, json.loads(source.read_text(encoding='utf-8')))
     for folder in folders(built):
         for path in folder.glob('*/tags/block/*_ore_replaceables.json'):
             add(path.relative_to(folder.parent).as_posix(), json.loads(path.read_text(encoding='utf-8')))
