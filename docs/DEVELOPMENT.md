@@ -21,7 +21,7 @@ Logs are in `local/dev/`. `.\dev.ps1 diagnose <log>` sums one up with line numbe
 | `.\dev.ps1` | Builds only core |
 | `.\dev.ps1 runClient` | Any other word is a Gradle task of core. This one starts core with its libraries only. |
 
-ModularUI, GregTech, AE2 and Ars Nouveau are published to `local/maven`, where the others find them through [`workspace-maven.init.gradle`](../scripts/workspace-maven.init.gradle). Core also compiles against the JARs of Ars Meteorites and Better P2P. Every project has its own Gradle wrapper. Core's versions are in `core/gradle.properties`.
+ModularUI, GregTech, AE2 and Ars Nouveau are published to `local/maven`, where the others find them through [`workspace-maven.init.gradle`](../scripts/workspace-maven.init.gradle). Core also compiles against the JARs of GregTech Mineralogy, Ars Meteorites and Better P2P. Every project has its own Gradle wrapper. Core's versions are in `core/gradle.properties`.
 
 ## Play and package
 
@@ -103,6 +103,12 @@ Core replaces the title and pause menus with Modern UI if that mod is there. `-D
 | `.\dev.ps1 port-diff [commit]` | How these counts differ from a commit |
 | `.\dev.ps1 refs` | Whether the reference checkouts match the [pinned commits](PORTING.md#references) |
 | `.\dev.ps1 audit-…` | [Questions about progression](progression/survival.md#using-the-audits) |
+| `.\dev.ps1 audit-ores` | Checks direct ore placements against [Mineralogy's rules](ARCHITECTURE.md#ore-generation). Add `--json` for the full vein and placement inventory. |
 | `.\dev.ps1 audit-dependencies` | Writes the [dependency lists](generated/dependency-forest.md) of the staged mods |
 
 `status`, `port-diff`, `refs` and `diagnose` take `--json`. `check-tools` needs neither submodules nor reference checkouts, so CI runs it as well.
+
+`audit-ores` reads the cached Minecraft JAR, server-side pack downloads, local mod JARs and core's data packs.
+It resolves named ore and scattered ore features across mods, including ancient debris. It skips mixed terrain,
+structures and code-driven deposits. The `mineralogy` GameTest checks registered blocks, selection, dike positions
+and biome attachments. Run it in both the core and full pack profiles after a build.

@@ -8,6 +8,7 @@ Which mods the pack uses in place of GTO's, how core connects them, and what pla
 | --- | --- |
 | [GTOCEuM Core](../PORTING.md) | GTO's content as an add-on for GregTech. It replaces the private GTOLib. |
 | [GregTech Modern](../forks/gregtech-modern.md) | GTO fork, with [ModularUI](../forks/modularui.md) inside |
+| [GregTech Mineralogy](../ARCHITECTURE.md#ore-generation) | Controls ore blocks, vein selection and replacements for vanilla and modded ore placements |
 | [Applied Energistics 2](../forks/applied-energistics-2.md) | GTO fork |
 | [Ars Nouveau](../forks/ars-nouveau.md) | GTO fork with large jars and Source in ME networks |
 | [Better P2P](../forks/better-p2p.md) | Links and names P2P tunnels |

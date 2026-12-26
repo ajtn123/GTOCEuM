@@ -15,9 +15,22 @@
 
 - **Core** has the gameplay that public interfaces allow. [`GtoceumCore`](../core/src/main/java/dev/gtoceum/core/GtoceumCore.java) registers its content, [`CoreGTAddon`](../core/src/main/java/dev/gtoceum/core/CoreGTAddon.java) connects it to GregTech.
 - **A fork's `-gto` branch** has what must change inside that mod: a small hook, or behavior that GTO changed in it. Do not use mixins in core for our own forks.
-- **Ars Meteorites and Far Orbits** exist for this pack, so they need no such branch.
+- **Ars Meteorites, Far Orbits and GregTech Mineralogy** use their regular branches.
 - **An add-on** is right for content that works without core, such as Far Orbits' worlds.
 - **Data packs and settings** in `pack/` are enough for many changes.
+
+### Ore generation
+
+[Mineralogy](../mods/gregtech-mineralogy/README.md) selects ore blocks, indicators and veins through the
+[ore provider](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/data/worldgen/ores/OreGenerationProvider.java)
+in GregTech's `26.1.2-gto` branch. GregTech registers the blocks and owns the single chunk pass and prospecting data.
+Core supplies the dimension layers, host restrictions and [converted veins](../scripts/port/space.py).
+This keeps the GTOCore data in core and the addon usable on its own.
+
+The Overworld keeps separate stone, deepslate and crystal draws. Both elemental dikes use the recorded vein center.
+The [placement catalog](../mods/gregtech-mineralogy/src/main/ore_placements.json) lists ordinary features to remove
+and native deposits to replace in their existing biome slots. Core's Far Orbits data pack declares the twelve
+planetary features to remove when the replacement veins are available.
 
 ## Core
 

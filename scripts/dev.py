@@ -140,6 +140,7 @@ def commands():
     cli.add('audit-research', 'audit.research:audit_research', "compare the tech tree with GTOCore's")
     cli.add('audit-discoveries', 'audit.discoveries:audit_discoveries', 'look for research that needs its own results')
     cli.add('audit-meteorites', 'audit.meteorites:audit_meteorites', 'check what meteorites give')
+    with_json(cli.add('audit-ores', 'audit.ores:audit_ores', 'check Mineralogy against the full pack without starting Minecraft'))
     command = cli.add('audit-harmony', 'audit.harmony:audit_harmony', 'plan the supply of the Eye of Harmony')
     command.add_argument('--batches', type=number, default=128)
     cli.add('audit-dependencies', 'audit.dependencies:audit_dependencies', 'write the dependency forest of the mods')
